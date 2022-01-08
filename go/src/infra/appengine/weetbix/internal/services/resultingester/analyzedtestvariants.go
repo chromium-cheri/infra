@@ -7,6 +7,7 @@ package resultingester
 import (
 	"context"
 	"fmt"
+	"sort"
 	"time"
 
 	"cloud.google.com/go/spanner"
@@ -65,7 +66,7 @@ func createOrUpdateAnalyzedTestVariants(ctx context.Context, realm, builder stri
 	ks := testVariantKeySet(realm, tvs)
 	_, err = span.ReadWriteTransaction(ctx, func(ctx context.Context) error {
 		found := make(map[testVariantKey]*pb.AnalyzedTestVariant)
-		err := analyzedtestvariants.ReadStatus(ctx, ks, func(atv *pb.AnalyzedTestVariant) error {
+		err := analyzedtestvariants.ReadStatusAndTags(ctx, ks, func(atv *pb.AnalyzedTestVariant) error {
 			k := testVariantKey{atv.TestId, atv.VariantHash}
 			found[k] = atv
 			return nil
@@ -95,7 +96,8 @@ func createOrUpdateAnalyzedTestVariants(ctx context.Context, realm, builder stri
 				ms = append(ms, m)
 				tvToEnQTime[k] = enqueueTime
 			} else {
-				if atv.Status == pb.AnalyzedTestVariantStatus_FLAKY {
+				nts := updatedTags(extractRequiredTags(tv), atv.Tags)
+				if atv.Status == pb.AnalyzedTestVariantStatus_FLAKY && len(nts) == 0 {
 					// The saved analyzed test variant is a known flake, any status of the new
 					// test variant would not change its status.
 					continue
@@ -110,14 +112,20 @@ func createOrUpdateAnalyzedTestVariants(ctx context.Context, realm, builder stri
 					logging.Errorf(ctx, "Update test variant %s: %s", tvStr, err)
 					continue
 				}
+				if ns == atv.Status && len(nts) == 0 {
+					continue
+				}
 
+				vals := map[string]interface{}{
+					"Realm":       atv.Realm,
+					"TestId":      atv.TestId,
+					"VariantHash": atv.VariantHash,
+				}
+				if len(nts) > 0 {
+					vals["Tags"] = nts
+				}
 				if ns != atv.Status {
-					vals := map[string]interface{}{
-						"Realm":       atv.Realm,
-						"TestId":      atv.TestId,
-						"VariantHash": atv.VariantHash,
-						"Status":      int64(ns),
-					}
+					vals["Status"] = int64(ns)
 					if atv.Status == pb.AnalyzedTestVariantStatus_CONSISTENTLY_EXPECTED || atv.Status == pb.AnalyzedTestVariantStatus_NO_NEW_RESULTS {
 						// The test variant starts to have unexpected failures again, need
 						// to start updating its status.
@@ -125,9 +133,8 @@ func createOrUpdateAnalyzedTestVariants(ctx context.Context, realm, builder stri
 						vals["NextUpdateTaskEnqueueTime"] = now
 						tvToEnQTime[k] = now
 					}
-
-					ms = append(ms, spanutil.UpdateMap("AnalyzedTestVariants", vals))
 				}
+				ms = append(ms, spanutil.UpdateMap("AnalyzedTestVariants", vals))
 			}
 		}
 		span.BufferWrite(ctx, ms...)
@@ -256,4 +263,62 @@ func extractRequiredTags(tv *rdbpb.TestVariant) []*pb.StringPair {
 		}
 	}
 	return tags
+}
+
+func compareTags(newTags, oldTags []*pb.StringPair) bool {
+	if len(newTags) != len(oldTags) {
+		return false
+	}
+	ntStrings := pbutil.StringPairsToStrings(newTags...)
+	sort.Strings(ntStrings)
+	otStrings := pbutil.StringPairsToStrings(oldTags...)
+	sort.Strings(otStrings)
+
+	for i, t := range ntStrings {
+		if t != otStrings[i] {
+			return false
+		}
+	}
+	return true
+}
+
+func updatedTags(newTags, oldTags []*pb.StringPair) []*pb.StringPair {
+	switch {
+	case len(newTags) == 0:
+		return nil
+	case len(oldTags) == 0:
+		return newTags
+	}
+
+	if same := compareTags(newTags, oldTags); same {
+		return nil
+	}
+
+	// Convert oldTags to a map.
+	// It should be safe to do so because the required tags (as of Jan 2022)
+	// should not have duplicate keys.
+	otMap := make(map[string]string, len(oldTags))
+	visited := make(map[string]bool, len(oldTags))
+	for _, t := range oldTags {
+		otMap[t.Key] = t.Value
+		visited[t.Key] = false
+	}
+
+	ret := make([]*pb.StringPair, 0, len(newTags))
+	for _, nt := range newTags {
+		v, ok := otMap[nt.Key]
+		switch {
+		case !ok:
+			ret = append(ret, nt)
+		case v != nt.Value:
+			ret = append(ret, nt)
+			visited[nt.Key] = true
+		}
+	}
+	for k, v := range visited {
+		if !v {
+			ret = append(ret, pbutil.StringPair(k, otMap[k]))
+		}
+	}
+	return ret
 }
