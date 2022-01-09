@@ -156,6 +156,24 @@
       "parentUuid": "1e661531_d7c86a90",
       "revId": "cfccb7621457f89ebf64b5f2492b0da38fe9519d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cbb409b_4a46fcb5",
+        "filename": "3pp/httpd/install.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-01-09T23:57:48Z",
+      "side": 1,
+      "message": "I don\u0027t have a suggestion at this point, just a question -- have you tested that these shared library modules work as expected, when the package is installed to a location other than $PREFIX?\n\nIf it doesn\u0027t work, it might be better to either disable these modules (if they aren\u0027t needed), or link them statically, if that is supported.\n\nRegarding the php module, that is built as a separate 3pp package? That could be tricky; Swarming is designed to keep the various CIPD packages in separate locations from each other. If there is no way to specify multiple search paths for the modules at runtime, you might need to build the php module as part of this same 3pp package (but see the above question about loading these modules).",
+      "parentUuid": "b81e674e_2facd0cf",
+      "revId": "cfccb7621457f89ebf64b5f2492b0da38fe9519d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
