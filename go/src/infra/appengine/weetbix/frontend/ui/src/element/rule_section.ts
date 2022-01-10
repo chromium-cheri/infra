@@ -96,7 +96,7 @@ export class RuleSection extends LitElement {
                     </tr>
                     <tr>
                         <th>Associated Bug</th>
-                        <td><a href="${r.bugUrl}">${r.bugName}</a></td>
+                        <td><a href="${r.bug.url}">${r.bug.name}</a></td>
                     </tr>
                     <tr>
                         <th>Enabled</th>
@@ -354,17 +354,21 @@ interface RuleToUpdate {
 // Rule is the failure association rule information sent by the server.
 interface Rule {
     project: string;
-    ruleID: string;
+    ruleId: string;
     ruleDefinition: string;
     creationTime: string; // RFC 3339 encoded date/time.
     creationUser: string;
     lastUpdated: string; // RFC 3339 encoded date/time.
     lastUpdatedUser: string;
-    bug: BugId;
-    bugName: string;
-    bugUrl: string;
+    bugId: BugId;
+    bug: Bug;
     isActive: boolean;
     sourceCluster: ClusterId;
+}
+
+interface Bug {
+    name: string;
+    url: string;
 }
 
 interface BugId {
