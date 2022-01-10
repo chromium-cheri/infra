@@ -24,13 +24,6 @@ type Access interface {
 	Ping(ctx context.Context, resourceName string, count int) error
 	// Run executes command on device by SSH related to resource name.
 	Run(ctx context.Context, resourceName, command string) *RunResult
-	// InitServod initiates servod daemon on servo-host.
-	InitServod(ctx context.Context, req *InitServodRequest) error
-	// StopServod stops servod daemon on servo-host.
-	StopServod(ctx context.Context, resourceName string) error
-	// CallServod executes a command on servod related to resource name.
-	// Commands will be run against servod on servo-host.
-	CallServod(ctx context.Context, req *CallServodRequest) *CallServodResponse
 	// CopyFileTo copies file to remote device from local.
 	CopyFileTo(ctx context.Context, req *CopyRequest) error
 	// CopyFileFrom copies file from remote device to local.
@@ -39,6 +32,8 @@ type Access interface {
 	CopyDirectoryTo(ctx context.Context, req *CopyRequest) error
 	// CopyDirectoryFrom copies directory from remote device to local, recursively.
 	CopyDirectoryFrom(ctx context.Context, req *CopyRequest) error
+	// Provide access to the
+	Servod() ServoAccess
 	// SetPowerSupply manages power supply for requested.
 	SetPowerSupply(ctx context.Context, req *SetPowerSupplyRequest) *SetPowerSupplyResponse
 	// ListResourcesForUnit provides list of resources names related to target unit.
@@ -57,6 +52,28 @@ type Access interface {
 	Close() error
 }
 
+type ServoAccess interface {
+	// InitServoHost initiates servo-host without servod daemon.
+	InitServoHost(ctx context.Context, req *InitServoHostRequest) error
+	// InitServod initiates servod daemon on servo-host.
+	InitServod(ctx context.Context, req *InitServodRequest) error
+	// StopServod stops servod daemon on servo-host.
+	StopServod(ctx context.Context, resourceName string) error
+	// CallServod executes a command on servod related to resource name.
+	// Commands will be run against servod on servo-host.
+	CallServod(ctx context.Context, req *CallServodRequest) *CallServodResponse
+	// Run executes command on device by SSH related to resource name.
+	Run(ctx context.Context, req *RunRequest) *RunResult
+	// CopyFileTo copies file to remote device from local.
+	CopyFileTo(ctx context.Context, req *CopyRequest) error
+	// CopyFileFrom copies file from remote device to local.
+	CopyFileFrom(ctx context.Context, req *CopyRequest) error
+	// CopyDirectoryTo copies directory to remote device from local, recursively.
+	CopyDirectoryTo(ctx context.Context, req *CopyRequest) error
+	// CopyDirectoryFrom copies directory from remote device to local, recursively.
+	CopyDirectoryFrom(ctx context.Context, req *CopyRequest) error
+}
+
 // ProvisionRequest provides data to perform provisioning of the device.
 type ProvisionRequest struct {
 	// Resource name
@@ -67,6 +84,14 @@ type ProvisionRequest struct {
 	SystemImagePath string
 	// Prevent reboot during provision OS.
 	PreventReboot bool
+}
+
+// RunRequest represents result of executed command.
+type RunRequest struct {
+	// Resource name
+	Resource string
+	// Command executed on the resource.
+	Command string
 }
 
 // RunResult represents result of executed command.
@@ -159,6 +184,13 @@ const (
 type ServodOptions struct {
 	// Use recovery mode when start servod
 	RecoveryMode bool
+}
+
+// InitServoHostRequest represents data to initiate servo-host without servod daemon on it.
+//
+// For Containerized servod it creates container, for other cases it will do nothing.
+type InitServoHostRequest struct {
+	Resource string
 }
 
 // InitServodRequest represents data to initiate servod daemon on servo-host.
