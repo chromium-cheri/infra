@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f88501e9_ac0c9c5c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2022-01-10T06:18:49Z",
+      "side": 1,
+      "message": "I have put the test name as an input command argument.\n\nFor each test, the system will download the required number of latest log contents in both failed and good statuses. \n\nThe initial downloads will be from the same board. However, if the system already checked all histories in the recent 1 month and the download number still has not been satisfied, latest results from other boards will be downloaded instead. (If the required number still has not been satisfied, the system will stop the checking and downloading action.)",
+      "revId": "3e8bc6d2c448b6129056950c1b460c79ba154132",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
