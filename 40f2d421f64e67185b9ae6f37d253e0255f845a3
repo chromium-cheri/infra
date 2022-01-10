@@ -63,6 +63,30 @@
       },
       "revId": "40f2d421f64e67185b9ae6f37d253e0255f845a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e484bcaf_33bb2252",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/element/reclustering_progress_indicator.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-01-10T03:46:49Z",
+      "side": 1,
+      "message": "ah, I read it backwards, ie rules \u003e config \u003e algorithms.  No problems then.",
+      "parentUuid": "0a8535f3_fa3a773a",
+      "range": {
+        "startLine": 92,
+        "startChar": 34,
+        "endLine": 92,
+        "endChar": 66
+      },
+      "revId": "40f2d421f64e67185b9ae6f37d253e0255f845a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
