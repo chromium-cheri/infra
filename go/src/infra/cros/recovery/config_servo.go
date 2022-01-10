@@ -163,7 +163,8 @@ const servoRepairPlanBody = `
 			"servo_topology_dual_setup"
 		],
 		"recovery_actions": [
-			"servo_host_servod_restart"
+			"servo_host_servod_restart",
+			"servo_pd_toggle_once"
 		],
 		"exec_name":"sample_pass"
 	},
@@ -273,7 +274,8 @@ const servoRepairPlanBody = `
 			"servo_is_sbu_voltage_issue"
 		],
 		"recovery_actions": [
-			"servo_host_servod_restart"
+			"servo_host_servod_restart",
+			"servo_pd_toggle_once"
 		]
 	},
 	"servo_is_sbu_voltage_issue": {
@@ -293,7 +295,8 @@ const servoRepairPlanBody = `
 			"servo_is_sbu_voltage_issue"
 		],
 		"recovery_actions": [
-			"servo_host_servod_restart"
+			"servo_host_servod_restart",
+			"servo_pd_toggle_once"
 		],
 		"exec_name":"sample_fail"
 	},
@@ -312,7 +315,8 @@ const servoRepairPlanBody = `
 			"any_one:true"
 		],
 		"recovery_actions": [
-			"servo_host_servod_restart"
+			"servo_host_servod_restart",
+			"servo_pd_toggle_once"
 		],
 		"exec_name":"servod_can_read_all"
 	},
@@ -553,5 +557,17 @@ const servoRepairPlanBody = `
 	},
 	"servod_restart_dut": {
 		"exec_name":"sample_pass"
+	},
+	"servo_pd_toggle_once":{
+		"exec_timeout": {
+			"seconds": 600
+		},
+		"docs":[
+			"Toggle the servod command servo_pd_role only once. TODO: Add dependency for servo initialize."
+		],
+		"exec_extra_args": [
+			"toggle_times:1"
+		],
+		"exec_name":"servo_servod_toggle_pd_role"
 	}
 }`
