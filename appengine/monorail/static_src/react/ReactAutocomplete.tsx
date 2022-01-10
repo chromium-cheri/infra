@@ -86,12 +86,19 @@ function _filterOptions<T>(getOptionDescription: (option: T) => string) {
     if (!inputValue.length) {
       return [];
     }
+    const topMatch = (option: T) => {
+      const label = getOptionLabel(option);
+      return label.substring(0, inputValue.length).toLowerCase() == inputValue.toLowerCase();
+    }
+    const topMatchOptions = options.filter(topMatch);
+
     const regex = _matchRegex(inputValue);
     const predicate = (option: T) => {
-      return getOptionLabel(option).match(regex) ||
-        getOptionDescription(option).match(regex);
+      return !topMatchOptions.includes(option) && (getOptionLabel(option).match(regex) ||
+        getOptionDescription(option).match(regex));
     }
-    return options.filter(predicate).slice(0, MAX_AUTOCOMPLETE_OPTIONS);
+    const matchOptions = options.filter(predicate);
+    return topMatchOptions.concat(matchOptions).slice(0, MAX_AUTOCOMPLETE_OPTIONS);
   }
 }
 
