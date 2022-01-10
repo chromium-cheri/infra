@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0452a0fa_1f3776a8",
+        "filename": "go/src/infra/appengine/weetbix/frontend/handlers/rules.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-01-10T05:56:06Z",
+      "side": 0,
+      "message": "fields bundled into new Bug struct defined in bug_helper.go",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 87,
+        "endChar": 30
+      },
+      "revId": "60f3263fafc7c1427ea8c44ef0e4a89408194eac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "891a484e_771e0bfa",
+        "filename": "go/src/infra/appengine/weetbix/frontend/handlers/rules.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-01-10T05:56:06Z",
+      "side": 0,
+      "message": "content substantially moved to createBug in bug_helper.go",
+      "revId": "60f3263fafc7c1427ea8c44ef0e4a89408194eac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
