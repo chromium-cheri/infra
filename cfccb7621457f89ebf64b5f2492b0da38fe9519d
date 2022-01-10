@@ -174,6 +174,24 @@
       "parentUuid": "b81e674e_2facd0cf",
       "revId": "cfccb7621457f89ebf64b5f2492b0da38fe9519d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5c8100b_48a63be2",
+        "filename": "3pp/httpd/install.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1476473
+      },
+      "writtenOn": "2022-01-10T23:09:51Z",
+      "side": 1,
+      "message": "Brian, my feeling is it will work, as long as the paths of the shared libraries relatively to httpd did not change.\n\nI just checked how dependencies are specified in DEPS. Looks like for one path we can specify multiple packages? If we can install the lib built from php package to the same location of the httpd libs, we should be good.\n\nI suggest we land this first. I will then make another cl to update DEPS, and make sure it works from end to end. If anything went wrong, I will correct that with another CL. (This is also the agreement I reached with hypan@",
+      "parentUuid": "7cbb409b_4a46fcb5",
+      "revId": "cfccb7621457f89ebf64b5f2492b0da38fe9519d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
