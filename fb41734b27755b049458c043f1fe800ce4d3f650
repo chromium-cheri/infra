@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "de4b51ee_100c1b45",
+        "filename": "go/src/infra/cros/recovery/config_servo.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 566,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-11T18:11:44Z",
+      "side": 1,
+      "message": "why do you need 10 minutes for that?",
+      "range": {
+        "startLine": 566,
+        "startChar": 14,
+        "endLine": 566,
+        "endChar": 17
+      },
+      "revId": "fb41734b27755b049458c043f1fe800ce4d3f650",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6d88e807_3edd63c4",
         "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_power_execs.go",
         "patchSetId": 7
