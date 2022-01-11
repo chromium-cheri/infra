@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5869f4a8_f325283c",
+        "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/btpeer_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-01-11T00:53:27Z",
+      "side": 1,
+      "message": "Can we have a comment for explaining what this exec function is doing.",
+      "revId": "93c7cb0665588ab39ac580649b36be457fa2612b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03906a72_60e2e0e4",
+        "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/btpeer_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-01-11T00:53:27Z",
+      "side": 1,
+      "message": "shouldn\u0027t this one be extracted as an rpc constant?",
+      "range": {
+        "startLine": 42,
+        "startChar": 39,
+        "endLine": 42,
+        "endChar": 58
+      },
+      "revId": "93c7cb0665588ab39ac580649b36be457fa2612b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
