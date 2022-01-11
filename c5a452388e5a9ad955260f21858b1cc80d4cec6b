@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f76fd9a7_870c3bf0",
+        "filename": "go/src/infra/cros/recovery/config_servo.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-01-11T06:45:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a9d5435_f13ec573",
+      "range": {
+        "startLine": 209,
+        "startChar": 14,
+        "endLine": 209,
+        "endChar": 17
+      },
+      "revId": "c5a452388e5a9ad955260f21858b1cc80d4cec6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "03d29490_da0d13fe",
@@ -58,6 +82,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "238817c7_b6a37a17",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 556,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-01-11T06:45:17Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "03d29490_da0d13fe",
+      "revId": "c5a452388e5a9ad955260f21858b1cc80d4cec6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c3d662ce_7fc9588b",
@@ -71,6 +113,30 @@
       "writtenOn": "2022-01-05T21:21:40Z",
       "side": 1,
       "message": "i think we need default 1 attempt to try out. which mean we need pass default value to the AsInt function to get 1 if we fail to parse the value.",
+      "range": {
+        "startLine": 558,
+        "startChar": 1,
+        "endLine": 558,
+        "endChar": 63
+      },
+      "revId": "c5a452388e5a9ad955260f21858b1cc80d4cec6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac7c52fe_08fc2618",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 558,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-01-11T06:45:17Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c3d662ce_7fc9588b",
       "range": {
         "startLine": 558,
         "startChar": 1,
@@ -104,6 +170,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fcbcc5e_1607090d",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 564,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-01-11T06:45:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "58babecf_e4370230",
+      "range": {
+        "startLine": 562,
+        "startChar": 1,
+        "endLine": 564,
+        "endChar": 5
+      },
+      "revId": "c5a452388e5a9ad955260f21858b1cc80d4cec6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "65360922_289b0f8a",
@@ -127,6 +217,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "019b49bc_6d9a4106",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 565,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-01-11T06:45:17Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "65360922_289b0f8a",
+      "range": {
+        "startLine": 565,
+        "startChar": 15,
+        "endLine": 565,
+        "endChar": 35
+      },
+      "revId": "c5a452388e5a9ad955260f21858b1cc80d4cec6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2030214e_57cbc32e",
@@ -140,6 +254,24 @@
       "writtenOn": "2022-01-05T21:21:40Z",
       "side": 1,
       "message": "please move them close to other consts used servo_updater",
+      "revId": "c5a452388e5a9ad955260f21858b1cc80d4cec6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bbb861c_6cdf74b7",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_updater.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-01-11T06:45:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2030214e_57cbc32e",
       "revId": "c5a452388e5a9ad955260f21858b1cc80d4cec6b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -213,6 +345,78 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "26e8862e_177220ad",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_updater.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-01-11T06:45:17Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1e8b33ca_a892063e",
+      "range": {
+        "startLine": 100,
+        "startChar": 26,
+        "endLine": 100,
+        "endChar": 45
+      },
+      "revId": "c5a452388e5a9ad955260f21858b1cc80d4cec6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be556452_45b9bc8b",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_updater.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-01-11T06:45:17Z",
+      "side": 1,
+      "message": "We also need device.Type when using fmt.Sprintf to generate the servo device fw cmd.",
+      "parentUuid": "4fe1ab77_4b0200ea",
+      "range": {
+        "startLine": 100,
+        "startChar": 66,
+        "endLine": 100,
+        "endChar": 95
+      },
+      "revId": "c5a452388e5a9ad955260f21858b1cc80d4cec6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20e7e9a0_9e30ff43",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_updater.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-01-11T06:45:17Z",
+      "side": 1,
+      "message": "how about createServoDeviceFwUpdateCmd?\n\nAs it is generating each one of the servo device\u0027s fw update cmd.",
+      "parentUuid": "3e3a2f05_c2d9c93c",
+      "range": {
+        "startLine": 100,
+        "startChar": 5,
+        "endLine": 100,
+        "endChar": 25
+      },
+      "revId": "c5a452388e5a9ad955260f21858b1cc80d4cec6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "130d0c54_b2a3efc9",
@@ -226,6 +430,30 @@
       "writtenOn": "2022-01-05T21:21:40Z",
       "side": 1,
       "message": "fwUpdaterTimeout",
+      "range": {
+        "startLine": 116,
+        "startChar": 1,
+        "endLine": 116,
+        "endChar": 20
+      },
+      "revId": "c5a452388e5a9ad955260f21858b1cc80d4cec6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "669ab03c_897298e7",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_updater.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-01-11T06:45:17Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "130d0c54_b2a3efc9",
       "range": {
         "startLine": 116,
         "startChar": 1,
@@ -259,6 +487,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6d5ab98_346f0ece",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_updater.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-01-11T06:45:17Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "53461008_cd69a229",
+      "range": {
+        "startLine": 118,
+        "startChar": 1,
+        "endLine": 118,
+        "endChar": 32
+      },
+      "revId": "c5a452388e5a9ad955260f21858b1cc80d4cec6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4d668a0c_7fb20983",
@@ -272,6 +524,30 @@
       "writtenOn": "2022-01-05T21:21:40Z",
       "side": 1,
       "message": "findActiveUpdatersCoreCmd",
+      "range": {
+        "startLine": 120,
+        "startChar": 1,
+        "endLine": 120,
+        "endChar": 20
+      },
+      "revId": "c5a452388e5a9ad955260f21858b1cc80d4cec6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9a8b091_91a31d59",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_updater.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-01-11T06:45:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d668a0c_7fb20983",
       "range": {
         "startLine": 120,
         "startChar": 1,
@@ -305,6 +581,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf8709d1_8fe62007",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_updater.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-01-11T06:45:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8751ddd5_8898c9f3",
+      "range": {
+        "startLine": 121,
+        "startChar": 1,
+        "endLine": 121,
+        "endChar": 21
+      },
+      "revId": "c5a452388e5a9ad955260f21858b1cc80d4cec6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7789289f_a00306fc",
@@ -318,6 +618,30 @@
       "writtenOn": "2022-01-05T21:21:40Z",
       "side": 1,
       "message": "killActiveUpdatersCmd",
+      "range": {
+        "startLine": 122,
+        "startChar": 1,
+        "endLine": 122,
+        "endChar": 20
+      },
+      "revId": "c5a452388e5a9ad955260f21858b1cc80d4cec6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a49a725_927b912b",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_updater.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-01-11T06:45:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7789289f_a00306fc",
       "range": {
         "startLine": 122,
         "startChar": 1,
@@ -351,6 +675,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2647c51_25343129",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_updater.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-01-11T06:45:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e184507c_99f286f8",
+      "range": {
+        "startLine": 126,
+        "startChar": 46,
+        "endLine": 126,
+        "endChar": 65
+      },
+      "revId": "c5a452388e5a9ad955260f21858b1cc80d4cec6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7e151c7a_6b152226",
@@ -364,6 +712,30 @@
       "writtenOn": "2022-01-05T22:44:00Z",
       "side": 1,
       "message": "i think the check need to be after we run update http://cs/chromeos_public/src/third_party/labpack/files/site_utils/admin_audit/servo_updater.py?l\u003d278\n\nbut before run the update we do re-check also http://cs/chromeos_public/src/third_party/labpack/files/site_utils/admin_audit/servo_updater.py?l\u003d99",
+      "range": {
+        "startLine": 128,
+        "startChar": 1,
+        "endLine": 131,
+        "endChar": 2
+      },
+      "revId": "c5a452388e5a9ad955260f21858b1cc80d4cec6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d5bfe55_539b90af",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_updater.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-01-11T06:45:17Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7e151c7a_6b152226",
       "range": {
         "startLine": 128,
         "startChar": 1,
@@ -399,6 +771,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b206176b_48a72dde",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_updater.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-01-11T06:45:17Z",
+      "side": 1,
+      "message": "We don\u0027t need this check at all because it will be taken care by line: 209 (!topology.IsItemGood(ctx, device)) in the FailedFwUpdateBoards func.",
+      "parentUuid": "d05c4dcb_863ec6f9",
+      "range": {
+        "startLine": 132,
+        "startChar": 4,
+        "endLine": 132,
+        "endChar": 18
+      },
+      "revId": "c5a452388e5a9ad955260f21858b1cc80d4cec6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "76e99226_703cf273",
         "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_updater.go",
         "patchSetId": 5
@@ -410,6 +806,24 @@
       "writtenOn": "2022-01-05T22:44:00Z",
       "side": 1,
       "message": "i think defer need to be register before call retry",
+      "revId": "c5a452388e5a9ad955260f21858b1cc80d4cec6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bca084e4_f0a2871f",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_updater.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-01-11T06:45:17Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "76e99226_703cf273",
       "revId": "c5a452388e5a9ad955260f21858b1cc80d4cec6b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -433,6 +847,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7bc0d0b2_577ecd74",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_updater.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-01-11T06:45:17Z",
+      "side": 1,
+      "message": "Could u be more specific on this? \"retry\" as in?",
+      "parentUuid": "ff575bec_013434ae",
+      "revId": "c5a452388e5a9ad955260f21858b1cc80d4cec6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d336bf96_64d2ba08",
         "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_updater.go",
         "patchSetId": 5
@@ -444,6 +876,30 @@
       "writtenOn": "2022-01-05T21:21:40Z",
       "side": 1,
       "message": "please print success",
+      "range": {
+        "startLine": 188,
+        "startChar": 2,
+        "endLine": 188,
+        "endChar": 12
+      },
+      "revId": "c5a452388e5a9ad955260f21858b1cc80d4cec6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bab7550_b21d77f2",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_updater.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-01-11T06:45:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d336bf96_64d2ba08",
       "range": {
         "startLine": 188,
         "startChar": 2,
@@ -477,6 +933,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "70d7d41f_5f8afefd",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_updater.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-01-11T06:45:17Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7cf70dc6_91a75fd9",
+      "range": {
+        "startLine": 194,
+        "startChar": 4,
+        "endLine": 194,
+        "endChar": 20
+      },
+      "revId": "c5a452388e5a9ad955260f21858b1cc80d4cec6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5d6c7812_87125d6a",
@@ -490,6 +970,30 @@
       "writtenOn": "2022-01-05T21:21:40Z",
       "side": 1,
       "message": "please use const from topology package",
+      "range": {
+        "startLine": 195,
+        "startChar": 1,
+        "endLine": 195,
+        "endChar": 11
+      },
+      "revId": "c5a452388e5a9ad955260f21858b1cc80d4cec6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e43b9eb2_1d0aa47f",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_updater.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-01-11T06:45:17Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5d6c7812_87125d6a",
       "range": {
         "startLine": 195,
         "startChar": 1,
@@ -563,6 +1067,72 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cdbd061b_f4f06b3f",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_updater.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-01-11T06:45:17Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "38789125_189da325",
+      "range": {
+        "startLine": 205,
+        "startChar": 46,
+        "endLine": 205,
+        "endChar": 66
+      },
+      "revId": "c5a452388e5a9ad955260f21858b1cc80d4cec6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82aefde2_2bacf4ac",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_updater.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-01-11T06:45:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b254857_4c2e3ca7",
+      "revId": "c5a452388e5a9ad955260f21858b1cc80d4cec6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3795fda_0b5965e4",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_updater.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-01-11T06:45:17Z",
+      "side": 1,
+      "message": "Could u be more specific on this?\n\nDo you mean making this function as a method of a struct called: \"ServoUpdater\"?",
+      "parentUuid": "d152e10c_f5a5537c",
+      "range": {
+        "startLine": 205,
+        "startChar": 5,
+        "endLine": 205,
+        "endChar": 25
+      },
+      "revId": "c5a452388e5a9ad955260f21858b1cc80d4cec6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b5a11786_811f981a",
@@ -576,6 +1146,30 @@
       "writtenOn": "2022-01-05T21:21:40Z",
       "side": 1,
       "message": "please receive devices by this methods",
+      "range": {
+        "startLine": 207,
+        "startChar": 1,
+        "endLine": 207,
+        "endChar": 68
+      },
+      "revId": "c5a452388e5a9ad955260f21858b1cc80d4cec6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8911eb48_070c7354",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_updater.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-01-11T06:45:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b5a11786_811f981a",
       "range": {
         "startLine": 207,
         "startChar": 1,
@@ -609,6 +1203,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "71abfeb1_d81fc903",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_updater.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-01-11T06:45:17Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3f3995ac_9ecf1366",
+      "range": {
+        "startLine": 210,
+        "startChar": 3,
+        "endLine": 210,
+        "endChar": 11
+      },
+      "revId": "c5a452388e5a9ad955260f21858b1cc80d4cec6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "673dacc9_82f93a14",
@@ -632,6 +1250,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c13023bc_1a105333",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_updater.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-01-11T06:45:17Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "673dacc9_82f93a14",
+      "range": {
+        "startLine": 213,
+        "startChar": 3,
+        "endLine": 213,
+        "endChar": 11
+      },
+      "revId": "c5a452388e5a9ad955260f21858b1cc80d4cec6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9f9e6308_d57a2e4f",
@@ -645,6 +1287,30 @@
       "writtenOn": "2022-01-05T21:21:40Z",
       "side": 1,
       "message": "please log to debug success of update",
+      "range": {
+        "startLine": 223,
+        "startChar": 4,
+        "endLine": 223,
+        "endChar": 12
+      },
+      "revId": "c5a452388e5a9ad955260f21858b1cc80d4cec6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9113edc_eb5fcda5",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_updater.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-01-11T06:45:17Z",
+      "side": 1,
+      "message": "Change it to log.Info()? As it can be a useful information when seeing the progress of the servo plan?",
+      "parentUuid": "9f9e6308_d57a2e4f",
       "range": {
         "startLine": 223,
         "startChar": 4,
