@@ -16,6 +16,155 @@
       "message": "I have put the test name as an input command argument.\n\nFor each test, the system will download the required number of latest log contents in both failed and good statuses. \n\nThe initial downloads will be from the same board. However, if the system already checked all histories in the recent 1 month and the download number still has not been satisfied, latest results from other boards will be downloaded instead. (If the required number still has not been satisfied, the system will stop the checking and downloading action.)",
       "revId": "3e8bc6d2c448b6129056950c1b460c79ba154132",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7ff6cee_5c68917b",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-01-11T07:13:35Z",
+      "side": 1,
+      "message": "There is an optional fourth part which can also have underscores e.g. tast.health.DiagnosticsRun.battery_capacity",
+      "range": {
+        "startLine": 49,
+        "startChar": 45,
+        "endLine": 49,
+        "endChar": 56
+      },
+      "revId": "3e8bc6d2c448b6129056950c1b460c79ba154132",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f38db17_e7809485",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-01-11T07:13:35Z",
+      "side": 1,
+      "message": "It doesn\u0027t matter while this is an offline experimental tool, but structuring the logic like this means you will be executing potentially many queries, each of which takes time and cost.\n\nThe usual way is to try to find a single SQL query capable of expressing everything you need in one query, and then postprocessing the results in code.  This works well with bigquery as bigquery scans all data for every query, so there is no performance or cost penalty for doing a more complex query over the same data, but there are penalties for requerying the data with a number of simpler queries.\n\nNote that this does not apply to loopDate, as the table is partitioned by date, meaning the data for only the days requested will be scanned.",
+      "revId": "3e8bc6d2c448b6129056950c1b460c79ba154132",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8aee06b0_04634d87",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-01-11T07:13:35Z",
+      "side": 1,
+      "message": "I\u0027m a little concerned with this.  What happens if we download all failures from one board, then all passes from another board?  We will end up just highlighting the differences between the boards rather than the differences between pass and fail.\n\nIt is probably ok for now, but either leave a comment that this is a problem, or just remove the different board logic for now.",
+      "range": {
+        "startLine": 80,
+        "startChar": 2,
+        "endLine": 80,
+        "endChar": 16
+      },
+      "revId": "3e8bc6d2c448b6129056950c1b460c79ba154132",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "398b3478_ee770d84",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-01-11T07:13:35Z",
+      "side": 1,
+      "message": "optional: remaining would be a more conventional name for this.",
+      "range": {
+        "startLine": 95,
+        "startChar": 10,
+        "endLine": 95,
+        "endChar": 11
+      },
+      "revId": "3e8bc6d2c448b6129056950c1b460c79ba154132",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f582949_d123f322",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-01-11T07:13:35Z",
+      "side": 1,
+      "message": "optional: currentDate would be more conventional",
+      "range": {
+        "startLine": 96,
+        "startChar": 3,
+        "endLine": 96,
+        "endChar": 11
+      },
+      "revId": "3e8bc6d2c448b6129056950c1b460c79ba154132",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f009b2e_51daa807",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-01-11T07:13:35Z",
+      "side": 1,
+      "message": "This is good.  Sometimes you might see people use board \u003d\u003d \"\" instead, but then you have to be very sure that board will never be empty, now or in future code modifications.",
+      "range": {
+        "startLine": 135,
+        "startChar": 4,
+        "endLine": 135,
+        "endChar": 18
+      },
+      "revId": "3e8bc6d2c448b6129056950c1b460c79ba154132",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35871419_d7c0c356",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-01-11T07:13:35Z",
+      "side": 1,
+      "message": "you probably should capture which board it was, it may be important for the analysis at some point (even just to display a warning to developers that results may be less accurate as passing or failing runs had to be taken for other board X.",
+      "revId": "3e8bc6d2c448b6129056950c1b460c79ba154132",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
