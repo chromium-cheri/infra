@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc4528b0_7c564a4d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2022-01-11T18:28:26Z",
+      "side": 1,
+      "message": "overall LGTM, let\u0027s hold off on submitting until we try out the instructions today?",
+      "revId": "9434c5fe0e5795c4b959dd66ea4d3de18b73ed3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7079296d_7a005214",
+        "filename": "appengine/monorail/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2022-01-11T18:28:26Z",
+      "side": 1,
+      "message": "s/vertual/virtual",
+      "range": {
+        "startLine": 204,
+        "startChar": 40,
+        "endLine": 204,
+        "endChar": 47
+      },
+      "revId": "9434c5fe0e5795c4b959dd66ea4d3de18b73ed3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "361940fa_fd5d5bb4",
+        "filename": "appengine/monorail/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2022-01-11T18:28:26Z",
+      "side": 1,
+      "message": "I\u0027m not sure we need to do `sudo`?",
+      "range": {
+        "startLine": 210,
+        "startChar": 3,
+        "endLine": 212,
+        "endChar": 28
+      },
+      "revId": "9434c5fe0e5795c4b959dd66ea4d3de18b73ed3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d3088e9_298450e1",
+        "filename": "appengine/monorail/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2022-01-11T18:28:26Z",
+      "side": 1,
+      "message": "how about \"this may be caused installing the wrong version of six.\" ?",
+      "range": {
+        "startLine": 220,
+        "startChar": 2,
+        "endLine": 220,
+        "endChar": 51
+      },
+      "revId": "9434c5fe0e5795c4b959dd66ea4d3de18b73ed3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
