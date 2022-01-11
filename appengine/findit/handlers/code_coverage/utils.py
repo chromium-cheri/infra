@@ -81,11 +81,11 @@ def GetMatchedDependencyRepository(manifest, file_path):  # pragma: no cover.
   return None
 
 
-def GetActiveReferenceCommit(server_host, project):
-  """Returns commit against which coverage is to be generated.
+def GetActiveReferenceCommits(server_host, project):
+  """Returns commits against which coverage is to be generated.
 
-  Returns id of the CoverageReportModifier corresponding to the active
-  reference commit.
+  Returns ids of the CoverageReportModifier corresponding to the active
+  reference commits.
   """
   query = CoverageReportModifier.query(
       CoverageReportModifier.server_host == server_host,
@@ -95,8 +95,25 @@ def GetActiveReferenceCommit(server_host, project):
   for x in query.fetch():
     if x.reference_commit:
       modifier_ids.append(x.key.id())
-  assert len(modifier_ids) <= 1, "More than one reference commit found"
-  return modifier_ids[0] if modifier_ids else None
+  return modifier_ids
+
+
+def GetActiveReferenceCommitForYear(server_host, project, year):
+  """Returns commit against which coverage is to be generated.
+
+  Args:
+    server_host (str): Gitiles hostname, e.g. "chromium.googlesource.com".
+    project (str): Gitiles project name, e.g. "chromium/src.git".
+    year (int): Year whose last commit is considered the reference commit.
+
+  Note: This function assumes that there exists only one reference commit
+  per year.
+  """
+  modifier_ids = GetActiveReferenceCommits(server_host, project)
+  for modifier_id in modifier_ids:
+    if CoverageReportModifier.Get(
+        modifier_id).reference_commit_timestamp.year == year:
+      return modifier_id
 
 
 def GetFileContentFromGitiles(manifest, file_path,
