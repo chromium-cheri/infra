@@ -94,6 +94,30 @@
       },
       "revId": "80585b1337b45e535e43e36958668bcaca63942b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ab44cdf_392b505c",
+        "filename": "appengine/monorail/module-latency-insensitive.yaml",
+        "patchSetId": 6
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2022-01-11T23:04:51Z",
+      "side": 1,
+      "message": "deployed to monorail-dev with this patched in. works great",
+      "parentUuid": "80f5a875_4f6bd05b",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 51
+      },
+      "revId": "80585b1337b45e535e43e36958668bcaca63942b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
