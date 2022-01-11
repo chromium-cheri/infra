@@ -732,6 +732,10 @@ type TestNameClusteringRule struct {
 	// * '%' for wildcard match of an arbitrary number of characters, and
 	// * '_' for single character wildcard match.
 	//
+	// To match literal '%' or '_', escape the operator with a '\',
+	// i.e. use "\%" or "\_" to match literal '%' and '_' respectively.
+	// To match literal '\', you should use "\\".
+	//
 	// The template can refer to parts of the test name matched by
 	// the rule pattern using ${name}, where name refers to the capture
 	// group (see pattern). To insert the literal '$', the sequence '$$'
