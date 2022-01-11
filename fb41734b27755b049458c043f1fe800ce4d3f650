@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d88e807_3edd63c4",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_power_execs.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-11T18:07:28Z",
+      "side": 1,
+      "message": "Info accept params\n```\nlog.Info(ctx, `Try setting \"servo_pd_role\" to %s, Attempt: %d`, servodPdRoleValueSrc, i+1)\n```",
+      "range": {
+        "startLine": 47,
+        "startChar": 2,
+        "endLine": 47,
+        "endChar": 105
+      },
+      "revId": "fb41734b27755b049458c043f1fe800ce4d3f650",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bbf9814_b0aeace8",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_power_execs.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-11T18:07:28Z",
+      "side": 1,
+      "message": "i think that need to be able to be adjusted as here https://source.corp.google.com/chromeos_public/src/third_party/labpack/files/server/hosts/servo_repair.py;l\u003d1157 we have 30 seconds\n\n\nplease keep it outside the if/else block as we need wait in both cases after fail and when it did not fail.",
+      "range": {
+        "startLine": 52,
+        "startChar": 3,
+        "endLine": 52,
+        "endChar": 35
+      },
+      "revId": "fb41734b27755b049458c043f1fe800ce4d3f650",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "754ebee4_31622872",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_power_execs.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-11T18:07:28Z",
+      "side": 1,
+      "message": "probably you can return from here and report success?",
+      "range": {
+        "startLine": 59,
+        "startChar": 3,
+        "endLine": 59,
+        "endChar": 8
+      },
+      "revId": "fb41734b27755b049458c043f1fe800ce4d3f650",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40e9c842_21557148",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_power_execs.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-11T18:07:28Z",
+      "side": 1,
+      "message": "please use scope\n```\nif pdRoleValue, err :\u003d servodGetString(ctx, args, servodPdRoleCmd); err !\u003d nil {\n\treturn errors.Annotate(err, \"servod pd role toggle\").Err()\n} else if pdRoleValue \u003d\u003d servodPdRoleValueSrc {\n\tbreak\n}\n```",
+      "range": {
+        "startLine": 54,
+        "startChar": 2,
+        "endLine": 60,
+        "endChar": 3
+      },
+      "revId": "fb41734b27755b049458c043f1fe800ce4d3f650",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b660648_a2ea0b7a",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_power_execs.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-11T18:07:28Z",
+      "side": 1,
+      "message": "please use scope",
+      "range": {
+        "startLine": 62,
+        "startChar": 1,
+        "endLine": 68,
+        "endChar": 2
+      },
+      "revId": "fb41734b27755b049458c043f1fe800ce4d3f650",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a13dc5d5_5e5c0142",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_power_execs.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-11T18:07:28Z",
+      "side": 1,
+      "message": "if we fail please just log it as the main action is succeed.",
+      "range": {
+        "startLine": 72,
+        "startChar": 2,
+        "endLine": 72,
+        "endChar": 60
+      },
+      "revId": "fb41734b27755b049458c043f1fe800ce4d3f650",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9243c5d7_05f1ac79",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_power_execs.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-11T18:07:28Z",
+      "side": 1,
+      "message": "can we add actionArgs{reboot:true} to active it here and for other repair actions so we can use the action to do something without reboot?",
+      "range": {
+        "startLine": 71,
+        "startChar": 1,
+        "endLine": 73,
+        "endChar": 2
+      },
+      "revId": "fb41734b27755b049458c043f1fe800ce4d3f650",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

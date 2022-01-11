@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9d78907_63d46bd3",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_power_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-11T18:07:28Z",
+      "side": 1,
+      "message": "\u003e \"chaning\" is a possible misspelling of \"chaining\" or \"changing\".\n\nPlease fix.",
+      "parentUuid": "39d9648b_870d280f",
+      "range": {
+        "startLine": 19,
+        "startChar": 56,
+        "endLine": 19,
+        "endChar": 63
+      },
+      "revId": "bf620be86db90c860a135e1062db7f50dd369a5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
