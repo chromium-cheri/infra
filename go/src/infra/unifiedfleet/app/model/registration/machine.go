@@ -30,6 +30,7 @@ type MachineEntity struct {
 	// ufspb.Machine.Name
 	ID               string   `gae:"$id"`
 	SerialNumber     string   `gae:"serial_number"`
+	AssetTag         string   `gae:"asset_tag"`
 	KVMID            string   `gae:"kvm_id"`
 	KVMPort          string   `gae:"kvm_port"`
 	RPMID            string   `gae:"rpm_id"`
@@ -84,6 +85,7 @@ func newMachineEntity(ctx context.Context, pm proto.Message) (ufsds.FleetEntity,
 	return &MachineEntity{
 		ID:               p.GetName(),
 		SerialNumber:     p.GetSerialNumber(),
+		AssetTag:         p.GetAssetTag(),
 		KVMID:            p.GetChromeBrowserMachine().GetKvmInterface().GetKvm(),
 		KVMPort:          p.GetChromeBrowserMachine().GetKvmInterface().GetPortName(),
 		RPMID:            p.GetChromeBrowserMachine().GetRpmInterface().GetRpm(),
