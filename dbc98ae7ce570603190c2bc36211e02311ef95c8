@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e209184a_0a86eeea",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2022-01-11T19:21:44Z",
+      "side": 1,
+      "message": "You can get Gerrit to link this CL to the bug by adding this footer: \n\nBug: monorail:10420",
+      "revId": "dbc98ae7ce570603190c2bc36211e02311ef95c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b1d11752_1dabbbd1",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
@@ -36,6 +53,138 @@
         "startChar": 9,
         "endLine": 13,
         "endChar": 16
+      },
+      "revId": "dbc98ae7ce570603190c2bc36211e02311ef95c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3fb49990_fc92bb5b",
+        "filename": "appengine/monorail/Makefile",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2022-01-11T19:21:44Z",
+      "side": 1,
+      "message": "It would be better to move this change to a separate CL given that it\u0027s unrelated to autocomplete.",
+      "revId": "dbc98ae7ce570603190c2bc36211e02311ef95c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50cec644_0e9fa23c",
+        "filename": "appengine/monorail/static_src/react/ReactAutocomplete.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2022-01-11T19:21:44Z",
+      "side": 1,
+      "message": "Nit: topMatch is not an indicative name to me - could we:\n\n1. Call this something like prefixMatch()?\n2. Add a comment explaining what this logic is doing and why, so people aren\u0027t confused in the future. ie: \n\n```\n// Checks if an autocomplete option starts with the user\u0027s input.\n```",
+      "range": {
+        "startLine": 89,
+        "startChar": 10,
+        "endLine": 89,
+        "endChar": 18
+      },
+      "revId": "dbc98ae7ce570603190c2bc36211e02311ef95c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70149d35_d7deb3d6",
+        "filename": "appengine/monorail/static_src/react/ReactAutocomplete.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2022-01-11T19:21:44Z",
+      "side": 1,
+      "message": "Nit: Prefer \u003d\u003d\u003d over \u003d\u003d. \n\nSee Google JS style guide: https://google.github.io/styleguide/jsguide.html#features-equality-checks",
+      "range": {
+        "startLine": 91,
+        "startChar": 65,
+        "endLine": 91,
+        "endChar": 67
+      },
+      "revId": "dbc98ae7ce570603190c2bc36211e02311ef95c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6dc1b497_a7644959",
+        "filename": "appengine/monorail/static_src/react/ReactAutocomplete.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2022-01-11T19:21:44Z",
+      "side": 1,
+      "message": "Same as above here. We could call this somethings like `prefixMatches`",
+      "range": {
+        "startLine": 93,
+        "startChar": 10,
+        "endLine": 93,
+        "endChar": 25
+      },
+      "revId": "dbc98ae7ce570603190c2bc36211e02311ef95c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38907fc9_f0a53c59",
+        "filename": "appengine/monorail/static_src/react/ReactAutocomplete.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2022-01-11T19:21:44Z",
+      "side": 1,
+      "message": "Nit: This could be slightly more efficient if we make topMatchOptions a set: ie:\n\n`const topMatchOptions \u003d new Set(options.filter(topMatch));`\n\nThen here, we could do: \n\n`!topMatchOptions.has(option)`\n\nIt\u0027s a small optimization but right now, this search is O(n^2) where n is number of options, and if we use a set it becomes O(n).",
+      "range": {
+        "startLine": 97,
+        "startChar": 14,
+        "endLine": 97,
+        "endChar": 38
+      },
+      "revId": "dbc98ae7ce570603190c2bc36211e02311ef95c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e1ff9e1_c8acb97f",
+        "filename": "appengine/monorail/static_src/react/ReactAutocomplete.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2022-01-11T19:21:44Z",
+      "side": 1,
+      "message": "Optional nit: You could potentially do `[...topMatchOptions, ...matchOptions]` here instead which uses modern JS features to be a bit more readable.",
+      "range": {
+        "startLine": 101,
+        "startChar": 11,
+        "endLine": 101,
+        "endChar": 47
       },
       "revId": "dbc98ae7ce570603190c2bc36211e02311ef95c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
