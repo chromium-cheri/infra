@@ -44,7 +44,8 @@ const servoRepairPlanBody = `
 			"seconds": 120
 		},
 		"recovery_actions": [
-			"servo_host_servod_restart"
+			"servo_host_servod_restart",
+			"servo_repair_power_delivery"
 		]
 	},
 	"servo_host_info": {
@@ -164,7 +165,8 @@ const servoRepairPlanBody = `
 		],
 		"recovery_actions": [
 			"servo_host_servod_restart",
-			"servo_pd_toggle_once"
+			"servo_pd_toggle_once",
+			"servo_repair_power_delivery"
 		],
 		"exec_name":"sample_pass"
 	},
@@ -231,11 +233,17 @@ const servoRepairPlanBody = `
 		"exec_extra_args": [
 			"command:ppdut5_mv"
 		],
+		"recovery_actions": [
+			"servo_repair_power_delivery"
+		],
 		"exec_name":"servo_check_servod_control"
 	},
 	"servo_get_ppchg5_mv": {
 		"exec_extra_args": [
 			"command:ppchg5_mv"
+		],
+		"recovery_actions": [
+			"servo_repair_power_delivery"
 		],
 		"exec_name":"servo_check_servod_control"
 	},
@@ -253,6 +261,9 @@ const servoRepairPlanBody = `
 		"exec_extra_args": [
 			"command:servo_pd_role",
 			"expected_string_value:snk"
+		],
+		"recovery_actions": [
+			"servo_repair_power_delivery"
 		],
 		"exec_name":"servo_check_servod_control",
 		"allow_fail_after_recovery": true
@@ -275,7 +286,8 @@ const servoRepairPlanBody = `
 		],
 		"recovery_actions": [
 			"servo_host_servod_restart",
-			"servo_pd_toggle_once"
+			"servo_pd_toggle_once",
+			"servo_repair_power_delivery"
 		]
 	},
 	"servo_is_sbu_voltage_issue": {
@@ -284,7 +296,8 @@ const servoRepairPlanBody = `
 			"expected_string_value:on"
 		],
 		"recovery_actions": [
-			"servo_pd_toggle_once"
+			"servo_pd_toggle_once",
+			"servo_repair_power_delivery"
 		],
 		"exec_name":"servo_check_servod_control"
 	},
@@ -319,7 +332,8 @@ const servoRepairPlanBody = `
 		],
 		"recovery_actions": [
 			"servo_host_servod_restart",
-			"servo_pd_toggle_once"
+			"servo_pd_toggle_once",
+			"servo_repair_power_delivery"
 		],
 		"exec_name":"servod_can_read_all"
 	},
@@ -327,6 +341,9 @@ const servoRepairPlanBody = `
 		"exec_extra_args": [
 			"command:cr50_testlab",
 			"expected_string_value:on"
+		],
+		"recovery_actions": [
+			"servo_repair_power_delivery"
 		],
 		"exec_name":"servo_check_servod_control"
 	},
@@ -369,7 +386,8 @@ const servoRepairPlanBody = `
 			"expected_string_value:release"
 		],
 		"recovery_actions": [
-			"servo_host_servod_restart"
+			"servo_host_servod_restart",
+			"servo_repair_power_delivery"
 		],
 		"exec_name":"servo_check_servod_control",
 		"allow_fail_after_recovery": true
@@ -380,7 +398,8 @@ const servoRepairPlanBody = `
 			"servo_v4_type_a"
 		],
 		"recovery_actions": [
-			"servo_host_servod_restart"
+			"servo_host_servod_restart",
+			"servo_repair_power_delivery"
 		],
 		"exec_name":"servo_low_ppdut5"
 	},
@@ -410,6 +429,9 @@ const servoRepairPlanBody = `
 	"battery_last_charge_readable": {
 		"exec_extra_args": [
 			"command:battery_full_charge_mah"
+		],
+		"recovery_actions": [
+			"servo_repair_power_delivery"
 		],
 		"exec_name":"servo_check_servod_control"
 	},
@@ -490,6 +512,9 @@ const servoRepairPlanBody = `
 		"exec_extra_args": [
 			"command:warm_reset"
 		],
+		"recovery_actions": [
+			"servo_repair_power_delivery"
+		],
 		"exec_name":"servo_check_servod_control"
 	},
 	"servo_warm_reset_pin": {
@@ -504,7 +529,8 @@ const servoRepairPlanBody = `
 			"expected_string_value:off"
 		],
 		"recovery_actions": [
-			"servo_host_servod_restart"
+			"servo_host_servod_restart",
+			"servo_repair_power_delivery"
 		],
 		"exec_name":"servo_check_servod_control"
 	},
@@ -517,7 +543,8 @@ const servoRepairPlanBody = `
 			"expected_string_value:off"
 		],
 		"recovery_actions": [
-			"servo_host_servod_restart"
+			"servo_host_servod_restart",
+			"servo_repair_power_delivery"
 		],
 		"exec_name":"servo_check_servod_control"
 	},
@@ -527,7 +554,8 @@ const servoRepairPlanBody = `
 			"seconds": 30
 		},
 		"recovery_actions": [
-			"servo_host_servod_restart"
+			"servo_host_servod_restart",
+			"servo_repair_power_delivery"
 		]
 	},
 	"update_servo_type_label":{
@@ -540,6 +568,9 @@ const servoRepairPlanBody = `
 		"exec_extra_args": [
 			"command:dut_controller_missing_fault",
 			"expected_string_value:off"
+		],
+		"recovery_actions": [
+			"servo_repair_power_delivery"
 		],
 		"exec_name":"servo_check_servod_control"
 	},
@@ -556,6 +587,9 @@ const servoRepairPlanBody = `
 		"exec_extra_args": [
 			"command:active_dut_controller"
 		],
+		"recovery_actions": [
+			"servo_repair_power_delivery"
+		],
 		"exec_name":"servo_check_servod_control"
 	},
 	"servod_restart_dut": {
@@ -570,6 +604,18 @@ const servoRepairPlanBody = `
 		],
 		"exec_extra_args": [
 			"toggle_times:1"
+		],
+		"exec_name":"servo_servod_toggle_pd_role"
+	},
+	"servo_repair_power_delivery":{
+		"exec_timeout": {
+			"seconds": 600
+		},
+		"docs":[
+			"Toggle the servod command servo_pd_role only once. TODO: Add dependency for servo initialize."
+		],
+		"exec_extra_args": [
+			"toggle_times:5"
 		],
 		"exec_name":"servo_servod_toggle_pd_role"
 	}
