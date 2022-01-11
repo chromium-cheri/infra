@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7729e049_5975bf3d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-01-11T00:36:44Z",
+      "side": 1,
+      "message": "LGTM % nits as discussion this morning resolved the more substantive comments on this CL.",
+      "revId": "96bd6fd2e24ce4f9105b68bbb4b1cfc592001de2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e719d203_c9cbc1ad",
@@ -335,6 +352,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7033509_d325b0ab",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/element/failure_table.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-01-11T00:36:44Z",
+      "side": 1,
+      "message": "As agreed in discussion this morning, we are going with the last option.\nThis requires no change in this CL, the change will be in how the summary totals are calculated.",
+      "parentUuid": "b5a229e1_6420f7ea",
+      "range": {
+        "startLine": 380,
+        "startChar": 16,
+        "endLine": 380,
+        "endChar": 17
+      },
+      "revId": "96bd6fd2e24ce4f9105b68bbb4b1cfc592001de2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2ccb0d72_e366dfc7",
@@ -352,6 +393,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "382594b3_3ee92b43",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/element/failure_table.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-01-11T00:36:44Z",
+      "side": 1,
+      "message": "See above. No longer applicable due to decision made this morning.",
+      "parentUuid": "2ccb0d72_e366dfc7",
+      "revId": "96bd6fd2e24ce4f9105b68bbb4b1cfc592001de2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b4040e68_42b0c5dc",
@@ -365,6 +424,24 @@
       "writtenOn": "2022-01-05T23:24:43Z",
       "side": 1,
       "message": "As above, in our cluster total impact calculation, we have the additional check:\n\nif (ingested_invocation_result_index + 1 \u003d ingested_invocation_result_count) {\n   return undefined;\n}\nI.E. Attribute impact only to the last failure in ingestion.\n\n\nSame discussion of alternatives applies.",
+      "revId": "96bd6fd2e24ce4f9105b68bbb4b1cfc592001de2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b167d5f4_8a09c15b",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/element/failure_table.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-01-11T00:36:44Z",
+      "side": 1,
+      "message": "See above. No longer applicable due to decision made this morning.",
+      "parentUuid": "b4040e68_42b0c5dc",
       "revId": "96bd6fd2e24ce4f9105b68bbb4b1cfc592001de2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
