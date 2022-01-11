@@ -22,6 +22,30 @@
       },
       "revId": "5e3f6aa83848691dcd4115ea0a1cfb1053d2ca9a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d06e467b_f4df1914",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/resultingester/analyzedtestvariants.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-01-11T18:40:11Z",
+      "side": 1,
+      "message": "Updated to newStatus.(Technically they are only used in this single inner block, so I think it should be fine. )",
+      "parentUuid": "627f3a61_2d429c8b",
+      "range": {
+        "startLine": 105,
+        "startChar": 4,
+        "endLine": 105,
+        "endChar": 6
+      },
+      "revId": "5e3f6aa83848691dcd4115ea0a1cfb1053d2ca9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
