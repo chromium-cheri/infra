@@ -16,6 +16,24 @@
       "message": "still need this?",
       "revId": "d2e0ab56a127da5d02b16f7c8c75ec641e95c79d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e76a46a2_3f21f371",
+        "filename": "go/src/infra/go.mod",
+        "patchSetId": 4
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2022-01-11T03:46:02Z",
+      "side": 1,
+      "message": "I think so as there are still other GAE applications using go111.",
+      "parentUuid": "17b85f76_06cef04c",
+      "revId": "d2e0ab56a127da5d02b16f7c8c75ec641e95c79d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
