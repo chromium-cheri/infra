@@ -21,22 +21,19 @@ Here's how to run Monorail locally for development on MacOS and Debian stretch/b
 1.  Make sure you have the AppEngine SDK:
     1.  It should be fetched for you by step 1 above (during runhooks)
     1.  Otherwise, you can download it from https://developers.google.com/appengine/downloads#Google_App_Engine_SDK_for_Python
-1.  Spin up dependent services.
-    1. We use docker and docker-compose to orchestrate. So install [docker](https://docs.docker.com/get-docker/) and [docker-compose](https://docs.docker.com/compose/install/) first. For glinux users see [go/docker](http://go/docker)
-    1.  Make sure to authenticate with the App Engine SDK and configure Docker. This is needed to install Cloud Tasks Emulator.
-        1.  `gcloud auth login`
-        1.  `gcloud auth configure-docker`
-            1. If you get authentication errors here, run `setenv PATH = $PATH;/path/to/gcloud/bin`
-    1. Run `docker-compose -f dev-services.yml up -d`. This should spin up:
-        1. MySQL v5.6
-        1. Redis
-        1. Cloud Tasks Emulator
-            1. [TODO](https://github.com/aertje/cloud-tasks-emulator/issues/4) host this publicly and remove section.
-            1. This will require you to authenticate to Google Container Registry to pull the docker image: `gcloud auth login` `gcloud auth configure-docker`. If you're an open source developer and do not have access to the monorail project and thereby its container registry you will need to start the Cloud Tasks Emulator from [source](https://github.com/aertje/cloud-tasks-emulator)
+1.  Install CIPD dependencies:
+    1. `gclient runhooks`
+1.  Install MySQL v5.6.
+    1. On a Debian derivative, download and unpack [this bundle](https://dev.mysql.com/get/Downloads/MySQL-5.6/mysql-server_5.6.40-1ubuntu14.04_amd64.deb-bundle.tar):
+        1.  `tar -xf mysql-server_5.6.40-1ubuntu14.04_amd64.deb-bundle.tar`
+        1. Install the packages in the order of `mysql-common`,`mysql-community-client`, `mysql-client`, then `mysql-community-server`.
+    1. On Mac, use [homebrew](https://brew.sh/) to install MySQL v5.6:
+            1.  `brew install mysql@5.6`
+    1. Otherwise, download from the [official page](http://dev.mysql.com/downloads/mysql/5.6.html#downloads).
+        1.  **Do not download v5.7 (as of April 2016)**
 1.  Set up SQL database. (You can keep the same sharding options in settings.py that you have configured for production.).
     1. Copy setup schema into the docker container
-        1.  `docker cp schema/. mysql:/schema`
-        1.  `docker exec -it mysql bash`
+        1.  `mysql --user=root -e 'CREATE DATABASE monorail;'`
         1.  `mysql --user=root monorail < schema/framework.sql`
         1.  `mysql --user=root monorail < schema/project.sql`
         1.  `mysql --user=root monorail < schema/tracker.sql`
@@ -55,16 +52,13 @@ Here's how to run Monorail locally for development on MacOS and Debian stretch/b
             1.  Install node version manager `brew install nvm`
             1.  See the brew instructions on updating your shell's configuration
             1.  Install node and npm `nvm install 12.13.0`
-            1.  Add the following to the end of your `~/.zshrc` file: 
+            1.  Add the following to the end of your `~/.zshrc` file:
 
                     export NVM_DIR="$HOME/.nvm"
                     [ -s "/usr/local/opt/nvm/nvm.sh" ] && . "/usr/local/opt/nvm/nvm.sh"  # This loads nvm
                     [ -s "/usr/local/opt/nvm/etc/bash_completion.d/nvm" ] && . "/usr/local/opt/nvm/etc/bash_completion.d/nvm"  # This loads nvm bash_completion
 
 1.  Install Python and JS dependencies:
-    1.  Install MySQL, needed for mysqlclient
-        1. For mac: `brew install mysql@5.6`
-        1. For Debian derivatives, download and unpack [this bundle](https://dev.mysql.com/get/Downloads/MySQL-5.6/mysql-server_5.6.40-1ubuntu14.04_amd64.deb-bundle.tar): `tar -xf mysql-server_5.6.40-1ubuntu14.04_amd64.deb-bundle.tar`. Install the packages in the order of `mysql-common`,`mysql-community-client`, `mysql-client`, then `mysql-community-server`.
     1.  Optional: You may need to install `pip`. You can verify whether you have it installed with `which pip`.
         1. `curl -O https://bootstrap.pypa.io/2.7/get-pip.py`
         1. `sudo python get-pip.py`
@@ -78,6 +72,7 @@ Here's how to run Monorail locally for development on MacOS and Debian stretch/b
     1.  `make deps`
 1.  Run the app:
     1.  `make serve`
+    1.  Start MySQL: `mysqld`
 1.  Browse the app at localhost:8080 your browser.
 1. Set up your test user account (these steps are a little odd, but just roll with it):
        1.  Sign in using `test@example.com`
@@ -85,7 +80,7 @@ Here's how to run Monorail locally for development on MacOS and Debian stretch/b
        1.  Log out and finally log in again as `test@example.com`.
        1.  Everything should work fine now.
 1.  Modify your Monorail User row in the database and make that user a site admin. You will need to be a site admin to gain access to create projects through the UI.
-    1.  `docker exec mysql mysql --user=root monorail -e "UPDATE User SET is_site_admin = TRUE WHERE email = 'test@example.com';"`
+    1.  `mysql --user=root monorail -e "UPDATE User SET is_site_admin = TRUE WHERE email = 'test@example.com';"`
     1.  If the admin change isn't immediately apparent, you may need to restart your local dev appserver. If you kill the dev server before running the docker command, the restart may not be necessary.
 
 Instructions for deploying Monorail to an existing instance or setting up a new instance are [here](doc/deployment.md).
@@ -97,7 +92,7 @@ To set up FLT/Approvals in Monorail:
 1. Visit the gear > Development Process > Labels and fields
 1. Add at least one custom field with type "Approval" (this will be your approval
 1. Visit gear > Development Process > Templates
-1. Check "Include Gates and Approval Tasks in issue" 
+1. Check "Include Gates and Approval Tasks in issue"
 1. Fill out the chart - The top row is the gates/phases on your FLT issue and you can select radio buttons for which gate each approval goes
 
 ## Testing
@@ -161,7 +156,7 @@ on port 8080, you can run `kill $(lsof -ti:8080)`.
 
 *   `RuntimeError: maximum recursion depth exceeded while calling a Python object`
 
-If running `make serve` gives an output similar to [this](https://paste.googleplex.com/4693398234595328), make sure you're using a virtual environment (see above for how to configure one). Then, make the changes outlined in [this CL](https://chromium-review.googlesource.com/c/infra/infra/+/3152656). 
+If running `make serve` gives an output similar to [this](https://paste.googleplex.com/4693398234595328), make sure you're using a virtual environment (see above for how to configure one). Then, make the changes outlined in [this CL](https://chromium-review.googlesource.com/c/infra/infra/+/3152656).
 
 *   `gcloud: command not found`
 
