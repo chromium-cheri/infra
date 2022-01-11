@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "627f3a61_2d429c8b",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/resultingester/analyzedtestvariants.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-01-11T06:48:15Z",
+      "side": 1,
+      "message": "nit: I\u0027m finding all the similar 2 and 3 letter variables very hard to follow in this code.\n\nPer the style guide: A small scope is one in which one or two small operations are performed, say 1-7 lines.\n\ngo/go-style/decisions#variable-names",
+      "range": {
+        "startLine": 105,
+        "startChar": 4,
+        "endLine": 105,
+        "endChar": 6
+      },
+      "revId": "5e3f6aa83848691dcd4115ea0a1cfb1053d2ca9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
