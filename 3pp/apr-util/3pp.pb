@@ -6,6 +6,7 @@ create {
       version: "1.6.1"
     }
     unpack_archive: true
+    cpe_base_address: "cpe:/a:psutil_project:psutil"
   }
 
   build {
