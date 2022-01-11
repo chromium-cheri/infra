@@ -82,7 +82,7 @@ test_coverage:
 # devserver requires an application ID (-A) to be specified.
 # We are using `-A monorail-staging` because ml spam code is set up
 # to impersonate monorail-staging in the local environment.
-serve:
+serve: serve_cloud_tasks
 	@echo "---[Starting SDK AppEngine Server]---"
 	$(GAE_PY) devserver -A monorail-staging -- $(DEV_APPSERVER_FLAGS)& $(WEBPACK_PATH) --watch
 
@@ -114,7 +114,7 @@ serve_cloud_tasks:
 		--queue projects/monorail-staging/locations/us-central1/queues/deleteusers \
 		--queue projects/monorail-staging/locations/us-central1/queues/pubsub-issueupdates \
 		-host localhost \
-		-port 9090
+		-port 9090&
 
 run: serve
 
