@@ -33,7 +33,8 @@ const paris = "paris"
 // value.
 //
 // TODO(gregorynisbet): This function is not finished; we need to take the labstation pool into account as well.
-func RouteRepairTask(ctx context.Context, botID string, expectedState string, randFloat float64) (string, error) {
+// Note that the UFS client can be nil.
+func RouteRepairTask(ctx context.Context, botID string, expectedState string, pools []string, randFloat float64) (string, error) {
 	if !(0.0 <= randFloat && randFloat <= 1.0) {
 		return "", fmt.Errorf("create repair task: randfloat %f is not in [0, 1]", randFloat)
 	}
@@ -41,6 +42,7 @@ func RouteRepairTask(ctx context.Context, botID string, expectedState string, ra
 	labstationRecoveryEnabled := parisCfg.GetEnableLabstationRecovery()
 	threshold := parisCfg.GetLabstationRecoveryPermille()
 	optinAllLabstations := parisCfg.GetOptinAllLabstations()
+	optinLabstationPools := parisCfg.GetOptinLabstationPool()
 	if !heuristics.LooksLikeLabstation(botID) {
 		logging.Infof(ctx, "non-labstations always use legacy flow")
 		return "", nil
@@ -53,6 +55,15 @@ func RouteRepairTask(ctx context.Context, botID string, expectedState string, ra
 		return "", fmt.Errorf("create repair task: a threshold of zero is inconsistent with optinAllLabstations being unset")
 	}
 	if labstationRecoveryEnabled {
+		// We need to fall back to the old flow when we have not deliberately opted in
+		// all labstations and our labstation does not have a pool on the allowlist of pools.
+		//
+		// For example, if we use "paris-labstation" to mark pools that should use "paris" and
+		// `optinLabstationPools` is false, then a labstation with the pool "ordinary-labstation"
+		// would use the legacy flow and not the paris flow.
+		if isDisjoint(optinLabstationPools, pools) && !optinAllLabstations {
+			return "", nil
+		}
 		// If we make it this far, then it's possible for us to use the new flow.
 		// However, we should only actually do it if our value exceeds the threshold.
 		myValue := math.Round(1000.0 * randFloat)
@@ -66,10 +77,11 @@ func RouteRepairTask(ctx context.Context, botID string, expectedState string, ra
 // CreateRepairTask kicks off a repair job.
 //
 // This function will either schedule a legacy repair task or a PARIS repair task.
-func CreateRepairTask(ctx context.Context, botID string, expectedState string, randFloat float64) (string, error) {
+// Note that the ufs client can be nil.
+func CreateRepairTask(ctx context.Context, botID string, expectedState string, pools []string, randFloat float64) (string, error) {
 	logging.Infof(ctx, "Creating repair task for %q expected state %q with random input %f", botID, expectedState, randFloat)
 	// If we encounter an error picking paris or legacy, do the safe thing and use legacy.
-	taskType, err := RouteRepairTask(ctx, botID, expectedState, randFloat)
+	taskType, err := RouteRepairTask(ctx, botID, expectedState, pools, randFloat)
 	if err != nil {
 		logging.Infof(ctx, "create repair task: falling back to legacy repair by default: %s", err)
 	}
@@ -109,4 +121,18 @@ func isRecoveryEnabledForLabstation(ctx context.Context) bool {
 	enabled := true
 	enabled = enabled && config.Get(ctx).GetParis().GetEnableLabstationRecovery()
 	return enabled
+}
+
+// IsDisjoint returns true if and only if two sequences have no elements in common.
+func isDisjoint(a []string, b []string) bool {
+	bMap := make(map[string]bool, len(b))
+	for _, item := range b {
+		bMap[item] = true
+	}
+	for _, item := range a {
+		if bMap[item] {
+			return false
+		}
+	}
+	return true
 }
