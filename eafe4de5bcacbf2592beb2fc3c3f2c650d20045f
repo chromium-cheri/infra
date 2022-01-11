@@ -16,6 +16,138 @@
       "message": "PTAL",
       "revId": "eafe4de5bcacbf2592beb2fc3c3f2c650d20045f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b464b48_01d04786",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-01-11T01:18:06Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "eafe4de5bcacbf2592beb2fc3c3f2c650d20045f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b7b5f74_8016f394",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/resultingester/analyzedtestvariants.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-01-11T01:18:06Z",
+      "side": 1,
+      "message": "nit: it seems we can delete this if-statement, and the behaviour of the code will not change. Why not delete it?",
+      "range": {
+        "startLine": 100,
+        "startChar": 4,
+        "endLine": 104,
+        "endChar": 5
+      },
+      "revId": "eafe4de5bcacbf2592beb2fc3c3f2c650d20045f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9bf28da8_abeb6f39",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/resultingester/analyzedtestvariants.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-01-11T01:18:06Z",
+      "side": 1,
+      "message": "nit: tagsEqual or tagSetsEqual ?\n\nmaybe also add a description explaining the type of equality check you are performing. Currently it looks like set equality.",
+      "range": {
+        "startLine": 268,
+        "startChar": 5,
+        "endLine": 268,
+        "endChar": 16
+      },
+      "revId": "eafe4de5bcacbf2592beb2fc3c3f2c650d20045f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34fa49c3_775083b9",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/resultingester/analyzedtestvariants.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-01-11T01:18:06Z",
+      "side": 1,
+      "message": "maybe a description here would be nice about what this method does. (Merges newTags and oldTags together, returning ... )\n\nThe method is currently quite intricate so it is not immediately obvious what exactly it returns.",
+      "range": {
+        "startLine": 285,
+        "startChar": 5,
+        "endLine": 285,
+        "endChar": 16
+      },
+      "revId": "eafe4de5bcacbf2592beb2fc3c3f2c650d20045f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2738c361_e08b553b",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/resultingester/analyzedtestvariants.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-01-11T01:18:06Z",
+      "side": 1,
+      "message": "nit: oldTagsMap?",
+      "range": {
+        "startLine": 300,
+        "startChar": 1,
+        "endLine": 300,
+        "endChar": 6
+      },
+      "revId": "eafe4de5bcacbf2592beb2fc3c3f2c650d20045f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1a5d986_62d3fc11",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/resultingester/analyzedtestvariants.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-01-11T01:18:06Z",
+      "side": 1,
+      "message": "This is quite intricate and difficult to follow.\n\nCan it be simplifed to:\n```\nresultMap :\u003d make(map[string]string)\nfor _, t :\u003d range oldTags {\n   resultMap[t.Key] \u003d t.Value\n}\nfor _, t :\u003d range newTags {\n   resultMap[t.Key] \u003d t.Value\n}\n\nvar result []*pb.StringPair\nfor k, v :\u003d range resultMap {\n   result \u003d append(result, pbutil.StringPair{k, v})\n}\n// Optionally sort the output by key before returning,\n// as iterating over a map does not yield a stable order.\n// sort.Slice(result, ...)\nreturn result\n```\n?",
+      "range": {
+        "startLine": 301,
+        "startChar": 0,
+        "endLine": 322,
+        "endChar": 2
+      },
+      "revId": "eafe4de5bcacbf2592beb2fc3c3f2c650d20045f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
