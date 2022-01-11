@@ -11,6 +11,73 @@ import (
 	"github.com/google/go-cmp/cmp"
 )
 
+func TestIsDisjoint(t *testing.T) {
+	t.Parallel()
+
+	cases := []struct {
+		name string
+		a    []string
+		b    []string
+		out  bool
+	}{
+		{
+			name: "nil nil is technically disjoint",
+			a:    nil,
+			b:    nil,
+			out:  true,
+		},
+		{
+			name: "[] nil is technically disjoint",
+			a:    []string{},
+			b:    nil,
+			out:  true,
+		},
+		{
+			name: "nil [] is technically disjoint",
+			a:    nil,
+			b:    []string{},
+			out:  true,
+		},
+		{
+			name: "[] [] is technically disjoint",
+			a:    []string{},
+			b:    []string{},
+			out:  true,
+		},
+		{
+			name: `["a"] [] is disjoint`,
+			a:    []string{"a"},
+			b:    []string{},
+			out:  true,
+		},
+		{
+			name: `[] ["a"] is disjoint`,
+			a:    []string{"a"},
+			b:    []string{},
+			out:  true,
+		},
+		{
+			name: `["a"] ["a"] is NOT disjoint`,
+			a:    []string{"a"},
+			b:    []string{"a"},
+			out:  false,
+		},
+	}
+
+	for i, tt := range cases {
+		tt := tt
+		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
+			expected := tt.out
+			actual := isDisjoint(tt.a, tt.b)
+			if diff := cmp.Diff(expected, actual); diff != "" {
+				t.Errorf("unexpected diff (-want +got) in subtest %d: %s", i, diff)
+			}
+		})
+	}
+
+}
+
 // TestRouteRepairTask tests that we correctly make
 // a decision on whether to use recovery for labstations based on the config
 // file.
@@ -22,6 +89,7 @@ func TestRouteRepairTask(t *testing.T) {
 		in            *config.Paris
 		botID         string
 		expectedState string
+		pools         []string
 		randFloat     float64
 		out           string
 		hasErr        bool
@@ -32,6 +100,7 @@ func TestRouteRepairTask(t *testing.T) {
 			botID:         "foo-labstation1",
 			expectedState: "ready",
 			randFloat:     0.5,
+			pools:         nil,
 			out:           "",
 			hasErr:        false,
 		},
@@ -44,6 +113,7 @@ func TestRouteRepairTask(t *testing.T) {
 			botID:         "foo-labstation1",
 			expectedState: "ready",
 			randFloat:     0.5,
+			pools:         nil,
 			out:           "paris",
 			hasErr:        false,
 		},
@@ -59,6 +129,7 @@ func TestRouteRepairTask(t *testing.T) {
 			},
 			botID:         "foo-labstation1",
 			expectedState: "ready",
+			pools:         nil,
 			randFloat:     0.5,
 			out:           "",
 			hasErr:        true,
@@ -68,9 +139,11 @@ func TestRouteRepairTask(t *testing.T) {
 			in: &config.Paris{
 				EnableLabstationRecovery:   true,
 				LabstationRecoveryPermille: 499,
+				OptinAllLabstations:        true,
 			},
 			botID:         "foo-labstation1",
 			expectedState: "ready",
+			pools:         nil,
 			randFloat:     0.5,
 			out:           "paris",
 			hasErr:        false,
@@ -80,9 +153,41 @@ func TestRouteRepairTask(t *testing.T) {
 			in: &config.Paris{
 				EnableLabstationRecovery:   true,
 				LabstationRecoveryPermille: 501,
+				OptinAllLabstations:        true,
 			},
 			botID:         "foo-labstation1",
 			expectedState: "ready",
+			pools:         nil,
+			randFloat:     0.5,
+			out:           "",
+			hasErr:        false,
+		},
+		{
+			name: "good pool",
+			in: &config.Paris{
+				EnableLabstationRecovery:   true,
+				LabstationRecoveryPermille: 500,
+				OptinAllLabstations:        false,
+				OptinLabstationPool:        []string{"paris"},
+			},
+			botID:         "foo-labstation1",
+			expectedState: "ready",
+			pools:         []string{"paris"},
+			randFloat:     0.5,
+			out:           "paris",
+			hasErr:        false,
+		},
+		{
+			name: "bad pool",
+			in: &config.Paris{
+				EnableLabstationRecovery:   true,
+				LabstationRecoveryPermille: 500,
+				OptinAllLabstations:        false,
+				OptinLabstationPool:        []string{"paris"},
+			},
+			botID:         "foo-labstation1",
+			expectedState: "ready",
+			pools:         []string{"NOT PARIS"},
 			randFloat:     0.5,
 			out:           "",
 			hasErr:        false,
@@ -101,7 +206,7 @@ func TestRouteRepairTask(t *testing.T) {
 			cfg.Paris = tt.in
 			ctx = config.Use(ctx, cfg)
 			expected := tt.out
-			actual, err := RouteRepairTask(ctx, tt.botID, tt.expectedState, tt.randFloat)
+			actual, err := RouteRepairTask(ctx, tt.botID, tt.expectedState, tt.pools, tt.randFloat)
 			if diff := cmp.Diff(expected, actual); diff != "" {
 				t.Errorf("unexpected diff (-want +got) in subtest %d: %s", i, diff)
 			}
