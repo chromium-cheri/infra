@@ -153,7 +153,8 @@ export class MrReactAutocomplete extends connectStore(LitElement) {
   _options(): string[] {
     switch (this.vocabularyName) {
       case 'component': {
-        return [...this._components.keys()];
+        const filteredComponentsMap = new Map([...this._components].filter(([k, v]) => !v.deprecated));
+        return [...filteredComponentsMap.keys()];
       } case 'label': {
         // The label map keys are lowercase. Use the LabelDef label name instead.
         return [...this._labels.values()].map((labelDef: LabelDef) => labelDef.label);

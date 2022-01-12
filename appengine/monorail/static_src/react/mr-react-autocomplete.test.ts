@@ -92,6 +92,16 @@ describe('mr-react-autocomplete', () => {
     assert.deepEqual(element._options(), ['Infra>UI', 'Bird>Penguin']);
   });
 
+  it('_options does not get deprecated components', () => {
+    element.vocabularyName = 'component';
+    element._components = new Map([
+      ['Infra>UI>Deprecated', {deprecated: true, docstring: 'Test docs'}],
+      ['Infra>UI>NotDeprecated', {docstring: 'Test docs'}],
+    ]);
+
+    assert.deepEqual(element._options(), ['Infra>UI', 'Bird>Penguin']);
+  });
+
   it('_options gets label names', () => {
     element.vocabularyName = 'label';
     element._labels = new Map([
