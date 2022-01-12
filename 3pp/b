@@ -1,0 +1,2 @@
+awk: cmd. line:1: warning: escape sequence `\.' treated as plain `.'
++ /ssd/iinfra/infra/recipes/recipes.py -O recipe_engine=/ssd/iinfra/infra/recipes/.recipe_deps/recipe_engine run --workdir /ssd/iinfra/.3pp_wd 3pp 'package_locations=[{"repo": "file:///ssd/iinfra/infra", "ref": "HEAD", "subdir": "3pp"}]' '$recipe_engine/runtime={"is_experimental": true}' package_prefix=rubensf_at_google.com 'platform="windows-amd64"' 'to_build=["build_support/mingw"]'
