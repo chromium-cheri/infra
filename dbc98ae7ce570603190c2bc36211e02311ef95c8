@@ -169,6 +169,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "71eb9b26_220d1e1f",
+        "filename": "appengine/monorail/static_src/react/ReactAutocomplete.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-01-12T01:41:11Z",
+      "side": 1,
+      "message": "Note that if we make it a Set, we\u0027d want to sort it before returning it to the user below.\n\nDo we think it\u0027s more readable to do two simpler filters rather than having a more complex predicate?",
+      "parentUuid": "38907fc9_f0a53c59",
+      "range": {
+        "startLine": 97,
+        "startChar": 14,
+        "endLine": 97,
+        "endChar": 38
+      },
+      "revId": "dbc98ae7ce570603190c2bc36211e02311ef95c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8e1ff9e1_c8acb97f",
         "filename": "appengine/monorail/static_src/react/ReactAutocomplete.tsx",
         "patchSetId": 3
