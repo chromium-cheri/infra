@@ -118,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9d41c13_ee485d65",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/queue/queue.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-01-12T23:27:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b81b2129_06144044",
+      "range": {
+        "startLine": 78,
+        "startChar": 8,
+        "endLine": 78,
+        "endChar": 10
+      },
+      "revId": "c7ec8fa16550b36dae4b7fbdf240d957f3c49ef0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "78239525_b94013f2",
@@ -131,6 +155,30 @@
       "writtenOn": "2022-01-12T18:57:44Z",
       "side": 1,
       "message": "this case working only for DUTs but not for labstations. please update to \n```\nif res.GetChromeosMachineLse().GetDeviceLse().GetDut() !\u003d nil {\nreturn res.GetChromeosMachineLse().GetDeviceLse().GetDut().GetPools(), nil\n}\nreturn res.GetChromeosMachineLse().GetDeviceLse(). GetLabstation().GetPools(), nil\n```",
+      "range": {
+        "startLine": 47,
+        "startChar": 1,
+        "endLine": 47,
+        "endChar": 75
+      },
+      "revId": "c7ec8fa16550b36dae4b7fbdf240d957f3c49ef0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c6d3b9f_de0be843",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/ufs/ufs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-01-12T23:27:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78239525_b94013f2",
       "range": {
         "startLine": 47,
         "startChar": 1,
