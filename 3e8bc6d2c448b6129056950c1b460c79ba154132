@@ -43,6 +43,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ed2e3a80_f47a4e10",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-01-12T02:12:36Z",
+      "side": 1,
+      "message": "Tests may also contain numbers:\ncrostini.VerifyAppX11.bullseye_stable\n\nSuggest using \\w instead of [a-z] and [A-Za-z].",
+      "range": {
+        "startLine": 49,
+        "startChar": 31,
+        "endLine": 49,
+        "endChar": 56
+      },
+      "revId": "3e8bc6d2c448b6129056950c1b460c79ba154132",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4f38db17_e7809485",
         "filename": "go/src/infra/experimental/loganalysis/main.go",
         "patchSetId": 1
@@ -76,6 +99,29 @@
         "startChar": 2,
         "endLine": 80,
         "endChar": 16
+      },
+      "revId": "3e8bc6d2c448b6129056950c1b460c79ba154132",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32f68072_22e9747a",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-01-12T02:12:36Z",
+      "side": 1,
+      "message": "maybe add a comment to explaining this is subtracting one month / checking if the date is more than one month old.",
+      "range": {
+        "startLine": 83,
+        "startChar": 32,
+        "endLine": 83,
+        "endChar": 50
       },
       "revId": "3e8bc6d2c448b6129056950c1b460c79ba154132",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
@@ -163,6 +209,29 @@
       "writtenOn": "2022-01-11T07:13:35Z",
       "side": 1,
       "message": "you probably should capture which board it was, it may be important for the analysis at some point (even just to display a warning to developers that results may be less accurate as passing or failing runs had to be taken for other board X.",
+      "revId": "3e8bc6d2c448b6129056950c1b460c79ba154132",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e99beecb_2397791e",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-01-12T02:12:36Z",
+      "side": 1,
+      "message": "Repeating common parts of the query is not very desirable, as it can lead to issues if one is modified but not the other.\n\nThere are two ways you could address this:\nvar whereClause string\nif specifiedBoard {\n whereClause \u003d \"board !\u003d @board\"\n} else {\n whereClause \u003d \"board \u003d\u003d @board\"\n}\n\nq \u003d client.Query(`\n  SELECT \n    ...\n  WHERE _TABLE_SUFFIX \u003d @date\n   AND ... \n   AND (` + whereClause + `)\n   AND ...\n`)\n\nNot this is not a SQL injection issue as the inputs into the concatenation are safe constants.\n\nAlternatively, you could pass sameBoard as a parameter and do \n\n`AND ((@sameBoard AND board \u003d @board) \n      OR (NOT @sameboard AND board !\u003d @board)) `\n      \nHowever, as Matthew notes in his comment above, you probably want to modify your query to return both same board and not same board, with a preference for the former. This will make this whole comment redundant.",
+      "range": {
+        "startLine": 152,
+        "startChar": 4,
+        "endLine": 163,
+        "endChar": 11
+      },
       "revId": "3e8bc6d2c448b6129056950c1b460c79ba154132",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
