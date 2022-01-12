@@ -585,6 +585,13 @@ func servoValidateBatteryChargingExec(ctx context.Context, args *execs.RunArgs, 
 	return nil
 }
 
+//
+func initDutForServoExec(ctx context.Context, args *execs.RunArgs, actionArgs []string) error {
+	return nil
+}
+
+//
+
 func init() {
 	execs.Register("servo_host_servod_init", servodInitActionExec)
 	execs.Register("servo_host_servod_stop", servodStopActionExec)
@@ -603,4 +610,5 @@ func init() {
 	execs.Register("servo_labstation_disk_cleanup", servoLabstationDiskCleanUpExec)
 	execs.Register("servo_servod_old_logs_cleanup", servoServodOldLogsCleanupExec)
 	execs.Register("servo_battery_charging", servoValidateBatteryChargingExec)
+	execs.Register("init_dut_for_servo", initDutForServoExec)
 }

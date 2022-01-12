@@ -78,6 +78,24 @@ func ServodCallHas(ctx context.Context, in *execs.RunArgs, command string) (*tlw
 	return res, nil
 }
 
+// ServodCallHwInit calls servod with hwinit method and re-initializes all servod controls.
+func ServodCallHwInit(ctx context.Context, in *execs.RunArgs, command string) (*tlw.CallServodResponse, error) {
+	if command == "" {
+		return nil, errors.Reason("servod call hwinit: command is empty").Err()
+	}
+	res := in.Access.CallServod(ctx, &tlw.CallServodRequest{
+		Resource: in.DUT.Name,
+		Method:   tlw.ServodMethodHwInit,
+		Args:     packToXMLRPCValues(command),
+		Options:  defaultServodOptions,
+	})
+	log.Debug(ctx, "Servod call hwinit %q: received %s", command, res.Value.String())
+	if res.Fault {
+		return nil, errors.Reason("servod call hwinit %q: received %s", command, res.Value.GetString_()).Err()
+	}
+	return res, nil
+}
+
 // packToXMLRPCValues packs values to XMLRPC structs.
 func packToXMLRPCValues(values ...interface{}) []*xmlrpc.Value {
 	var r []*xmlrpc.Value
