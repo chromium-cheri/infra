@@ -13,6 +13,9 @@ const config: Configuration = {
             { test: /\.ts$/, use: 'ts-loader' },
         ],
     },
+    resolve: {
+      extensions: ['.ts', '.js', '.css'],
+    },
 };
 
 export default config;
