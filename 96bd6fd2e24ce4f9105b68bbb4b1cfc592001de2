@@ -75,6 +75,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "37b54253_05b6b9a2",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/element/failure_table.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-01-12T06:13:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e719d203_c9cbc1ad",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "96bd6fd2e24ce4f9105b68bbb4b1cfc592001de2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "58a8c66b_1fa06054",
@@ -88,6 +112,30 @@
       "writtenOn": "2022-01-06T03:09:38Z",
       "side": 1,
       "message": "nit:\nuse early return to reduce indentation.\n```\nif (!this.failures) {\n  return\n}\n```",
+      "range": {
+        "startLine": 59,
+        "startChar": 8,
+        "endLine": 59,
+        "endChar": 28
+      },
+      "revId": "96bd6fd2e24ce4f9105b68bbb4b1cfc592001de2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "358422ec_2a4457cb",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/element/failure_table.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-01-12T06:13:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "58a8c66b_1fa06054",
       "range": {
         "startLine": 59,
         "startChar": 8,
@@ -121,6 +169,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fec6beb_b31c3302",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/element/failure_table.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-01-12T06:13:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c58a64d0_bb76c2ae",
+      "range": {
+        "startLine": 70,
+        "startChar": 66,
+        "endLine": 70,
+        "endChar": 68
+      },
+      "revId": "96bd6fd2e24ce4f9105b68bbb4b1cfc592001de2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cf4d857a_ef0af7c0",
@@ -134,6 +206,30 @@
       "writtenOn": "2022-01-06T23:20:48Z",
       "side": 1,
       "message": "clar: what does this mean?",
+      "range": {
+        "startLine": 96,
+        "startChar": 50,
+        "endLine": 96,
+        "endChar": 106
+      },
+      "revId": "96bd6fd2e24ce4f9105b68bbb4b1cfc592001de2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5870aadf_336eb902",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/element/failure_table.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-01-12T06:13:51Z",
+      "side": 1,
+      "message": "Changed groupFailures to groupAndSortFailures and removed this comment.",
+      "parentUuid": "cf4d857a_ef0af7c0",
       "range": {
         "startLine": 96,
         "startChar": 50,
@@ -167,6 +263,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "edc81d78_89c8f027",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/element/failure_table.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-01-12T06:13:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01ba90c0_ac27e57c",
+      "range": {
+        "startLine": 118,
+        "startChar": 8,
+        "endLine": 118,
+        "endChar": 39
+      },
+      "revId": "96bd6fd2e24ce4f9105b68bbb4b1cfc592001de2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f8c5a33f_58af88c5",
@@ -180,6 +300,30 @@
       "writtenOn": "2022-01-06T23:20:48Z",
       "side": 1,
       "message": "Is it possible to order the variants by tag, so that they appear in a consistent order? I think this will make them easier to interpret.\nE.g. https://screenshot.googleplex.com/8jN9tan5kGiGcGQ.png\n\n(Also, maybe for a follow-up CL: display the variant key?)",
+      "range": {
+        "startLine": 157,
+        "startChar": 24,
+        "endLine": 157,
+        "endChar": 121
+      },
+      "revId": "96bd6fd2e24ce4f9105b68bbb4b1cfc592001de2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d14660f1_71da8725",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/element/failure_table.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-01-12T06:13:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f8c5a33f_58af88c5",
       "range": {
         "startLine": 157,
         "startChar": 24,
@@ -213,6 +357,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfc7c0d2_e9cbce24",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/element/failure_table.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-01-12T06:13:51Z",
+      "side": 1,
+      "message": "Done - Last time I did this was angular and you could only return a single element, thanks.",
+      "parentUuid": "854cbff7_8f2e6840",
+      "range": {
+        "startLine": 180,
+        "startChar": 8,
+        "endLine": 180,
+        "endChar": 51
+      },
+      "revId": "96bd6fd2e24ce4f9105b68bbb4b1cfc592001de2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f68da361_5b2d949f",
@@ -236,6 +404,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7604106_eb251133",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/element/failure_table.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-01-12T06:13:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f68da361_5b2d949f",
+      "range": {
+        "startLine": 186,
+        "startChar": 16,
+        "endLine": 188,
+        "endChar": 29
+      },
+      "revId": "96bd6fd2e24ce4f9105b68bbb4b1cfc592001de2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bb3ef7bd_49d23d3b",
@@ -249,6 +441,30 @@
       "writtenOn": "2022-01-06T03:09:38Z",
       "side": 1,
       "message": "(just my opinion and feel free to reject)\n\nI find the code for constructing (and processing) the tree pretty hard to track.\n\nI think having a dedicated `Node` class can make things cleaner.\n\n1. Make a class that represents the tree node.\n2. The node class constructor should take the groupers, split the failures into groups (very easy with `groupBy` from `lodash`), and pass each group to a child node constructor.\n3. In the node class, add property getters to calculate the node count from the child nodes. (if needed, you can cache the result on a private property, or use mobx to do that automatically)\n\nYou can also put the node class in a separate file and make it testable. Since the node class is a standalone model rather than just a UI thing.\n\nI think it should look similar to this.\n```\nclass FailureGroupNode {\n  constructor(failures: ClusterFailure[], groupers: Array\u003c(f: ClusterFailure) \u003d\u003e string\u003e, depth: number) {\n    if (depth \u003d\u003d\u003d groupers.length) {\n      // leaf node, do some processing.\n      ...\n      return;\n    }\n    \n    const grouper \u003d groupers[0];\n    // note: for convenience, groupers is a list of functions that returns the \n    // grouping key at each level, rather than a single function return a list\n    // of grouping keys at each level.\n    const groups \u003d groupBy(failures, groupers[depth]);\n    this.children \u003d Object.values(groups).map((g) \u003d\u003e new FailureGroup(g, groupers, depth + 1));\n    \n    ...\n    \n  \n  }\n  \n  get distinctFailureIds() {\n    if (this.children.length \u003d\u003d\u003d 0) {\n       // Handle leaf node.\n       ...\n    }\n    \n    return new Set(this.children.flatMap((c) \u003d\u003e [...c.distinceFailureIds]))\n  }\n  \n  ...\n}\n\n```",
+      "range": {
+        "startLine": 292,
+        "startChar": 6,
+        "endLine": 292,
+        "endChar": 19
+      },
+      "revId": "96bd6fd2e24ce4f9105b68bbb4b1cfc592001de2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99112dee_84a73045",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/element/failure_table.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-01-12T06:13:51Z",
+      "side": 1,
+      "message": "You should have seen it before I cleaned it up 😊\n\nIn any case, this CL is delayed long enough so I will just leave it as is for now.\n\nThanks for the detailed suggestion.",
+      "parentUuid": "bb3ef7bd_49d23d3b",
       "range": {
         "startLine": 292,
         "startChar": 6,
@@ -295,6 +511,54 @@
       "writtenOn": "2022-01-06T23:20:48Z",
       "side": 1,
       "message": "nit: The method description currently does not address the fact this method returns a set. It may be simpler to explain if this method returns the set of distinct values returned by featureExtractor for each failure below each group in the tree, and also passes the distinct set seen for each group to the group callback function.",
+      "range": {
+        "startLine": 339,
+        "startChar": 3,
+        "endLine": 339,
+        "endChar": 113
+      },
+      "revId": "96bd6fd2e24ce4f9105b68bbb4b1cfc592001de2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c02080ff_0196d3c4",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/element/failure_table.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-01-12T06:13:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c984058f_2c546aa5",
+      "range": {
+        "startLine": 339,
+        "startChar": 114,
+        "endLine": 339,
+        "endChar": 115
+      },
+      "revId": "96bd6fd2e24ce4f9105b68bbb4b1cfc592001de2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "004cda9b_a73d3d45",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/element/failure_table.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-01-12T06:13:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d35a6d71_f3924f54",
       "range": {
         "startLine": 339,
         "startChar": 3,
@@ -487,6 +751,54 @@
         "startChar": 72,
         "endLine": 443,
         "endChar": 84
+      },
+      "revId": "96bd6fd2e24ce4f9105b68bbb4b1cfc592001de2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd11bc1c_73d7675a",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/element/failure_table.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 443,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-01-12T06:13:51Z",
+      "side": 1,
+      "message": "It doesn\u0027t type check (I don\u0027t think it can infer that the result will always be number)",
+      "parentUuid": "c778bc4b_841d36d4",
+      "range": {
+        "startLine": 443,
+        "startChar": 72,
+        "endLine": 443,
+        "endChar": 84
+      },
+      "revId": "96bd6fd2e24ce4f9105b68bbb4b1cfc592001de2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c443670_5ad459a5",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/element/failure_table.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 443,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-01-12T06:13:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "adc16531_354c59c7",
+      "range": {
+        "startLine": 443,
+        "startChar": 10,
+        "endLine": 443,
+        "endChar": 14
       },
       "revId": "96bd6fd2e24ce4f9105b68bbb4b1cfc592001de2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
