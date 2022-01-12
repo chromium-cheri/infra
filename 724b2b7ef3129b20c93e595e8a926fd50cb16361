@@ -16,6 +16,24 @@
       "message": "It not obvious to me why never_leased\u003d\u003dNone means v2 API.",
       "revId": "724b2b7ef3129b20c93e595e8a926fd50cb16361",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba93cfa6_1996edb2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-01-12T21:42:36Z",
+      "side": 1,
+      "message": "Yeah it\u0027s pretty derpy; basically the Build model has two \u0027modes\u0027, and the various lease-related properties indicate if it\u0027s a v1 build or a v2 build. I just added it to this clause as the easiest one to piggyback on, since v2 builds have no associated leasing metadata.\n\nHopefully this can all be deleted soon anyway (which is what the log is supposed to demonstrate...)",
+      "parentUuid": "94b56edf_4d82d268",
+      "revId": "724b2b7ef3129b20c93e595e8a926fd50cb16361",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
