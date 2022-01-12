@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8db57828_a6dfd141",
+        "filename": "appengine/findit/model/code_coverage.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1423280
+      },
+      "writtenOn": "2022-01-12T22:06:54Z",
+      "side": 1,
+      "message": "I have removed this assumption from the code.\n\nGetActiveReferenceCommitForYear() now scans for all commits in an year and returns the last one.",
+      "parentUuid": "27648cdb_16d1ae70",
+      "range": {
+        "startLine": 176,
+        "startChar": 2,
+        "endLine": 176,
+        "endChar": 28
+      },
+      "revId": "734f8f5fcad694966dcbce7ebe80e6f7f024327b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cf745c8f_d925d64b",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-01-12T19:49:09Z",
       "side": 1,
       "message": "nit: This looks error prone. Should we just use 2021 for \" 2021 beginning\" and ditto for 2022?",
+      "range": {
+        "startLine": 140,
+        "startChar": 78,
+        "endLine": 140,
+        "endChar": 82
+      },
+      "revId": "734f8f5fcad694966dcbce7ebe80e6f7f024327b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f84b44d_b2151386",
+        "filename": "appengine/findit/ui/elements/cats-app.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1423280
+      },
+      "writtenOn": "2022-01-12T22:06:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf745c8f_d925d64b",
       "range": {
         "startLine": 140,
         "startChar": 78,
