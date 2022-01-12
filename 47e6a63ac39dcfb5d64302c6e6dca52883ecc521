@@ -131,6 +131,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "93d87db9_c9fb9a60",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/createrepair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-12T18:40:56Z",
+      "side": 1,
+      "message": "forgot you need add it before this to make it like \n```\nif optinAllLabstations {\n return paris, nil\n}\nif threshold \u003d\u003d 0 {\n\treturn \"\", fmt.Errorf(\"create repair task: a threshold of zero is inconsistent with optinAllLabstations being unset\")\n}\n```",
+      "parentUuid": "30f3525d_887ac254",
+      "revId": "47e6a63ac39dcfb5d64302c6e6dca52883ecc521",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1f52dbda_2a7d6974",
         "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/createrepair.go",
         "patchSetId": 2
