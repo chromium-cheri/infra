@@ -86,6 +86,110 @@
       "parentUuid": "c06d4d9b_922d5fa5",
       "revId": "9f7128fa966edb6336fe57049fa9e44e602941b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa4d3f3b_f804a6be",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/dut_state.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-12T23:31:29Z",
+      "side": 1,
+      "message": "+1 it need to be single and i think that is single state for swarming and we need field for export/import process?\n\nI think here we need wifi_router_state and then each router need to have field state.",
+      "parentUuid": "df47171d_066da512",
+      "revId": "9f7128fa966edb6336fe57049fa9e44e602941b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c525f4ad_e20859c8",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/peripherals.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-12T23:31:29Z",
+      "side": 1,
+      "message": "nit: Maybe Setup or TopologyType as Topology it self mean description of details?",
+      "range": {
+        "startLine": 129,
+        "startChar": 7,
+        "endLine": 129,
+        "endChar": 15
+      },
+      "revId": "9f7128fa966edb6336fe57049fa9e44e602941b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17353092_ccf5117f",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/peripherals.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-12T23:31:29Z",
+      "side": 1,
+      "message": "`hostname` as we have for DUT?",
+      "range": {
+        "startLine": 154,
+        "startChar": 9,
+        "endLine": 154,
+        "endChar": 13
+      },
+      "revId": "9f7128fa966edb6336fe57049fa9e44e602941b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aeee2280_48d4c69c",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/peripherals.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-12T23:31:29Z",
+      "side": 1,
+      "message": "i think need to be started from UNSPECIFIED?",
+      "revId": "9f7128fa966edb6336fe57049fa9e44e602941b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9df395ba_5604ea5c",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/peripherals.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-12T23:31:29Z",
+      "side": 1,
+      "message": "wonder is it type or role? the question that is the same hardware just set in different behavior or different hardware?",
+      "range": {
+        "startLine": 160,
+        "startChar": 2,
+        "endLine": 160,
+        "endChar": 16
+      },
+      "revId": "9f7128fa966edb6336fe57049fa9e44e602941b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
