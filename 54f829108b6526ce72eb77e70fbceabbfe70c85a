@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43f0e480_54a04563",
+        "filename": "go/src/infra/cros/recovery/config_servo.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-12T19:13:29Z",
+      "side": 1,
+      "message": "please drop it as used to print the values only",
+      "range": {
+        "startLine": 236,
+        "startChar": 2,
+        "endLine": 238,
+        "endChar": 4
+      },
+      "revId": "54f829108b6526ce72eb77e70fbceabbfe70c85a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a31a4254_a9b8f726",
+        "filename": "go/src/infra/cros/recovery/config_servo.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-12T19:13:29Z",
+      "side": 1,
+      "message": "not related. here we need try rpm-cycle",
+      "range": {
+        "startLine": 245,
+        "startChar": 2,
+        "endLine": 247,
+        "endChar": 4
+      },
+      "revId": "54f829108b6526ce72eb77e70fbceabbfe70c85a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6140f786_453b80fd",
+        "filename": "go/src/infra/cros/recovery/config_servo.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-12T19:13:29Z",
+      "side": 1,
+      "message": "used as condition",
+      "range": {
+        "startLine": 433,
+        "startChar": 2,
+        "endLine": 435,
+        "endChar": 4
+      },
+      "revId": "54f829108b6526ce72eb77e70fbceabbfe70c85a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afddd2cd_8e56feb4",
+        "filename": "go/src/infra/cros/recovery/config_servo.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 517,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-12T19:13:29Z",
+      "side": 1,
+      "message": "drop as condition",
+      "range": {
+        "startLine": 515,
+        "startChar": 2,
+        "endLine": 517,
+        "endChar": 4
+      },
+      "revId": "54f829108b6526ce72eb77e70fbceabbfe70c85a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c2be5f1_17294657",
+        "filename": "go/src/infra/cros/recovery/config_servo.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 618,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-12T19:13:29Z",
+      "side": 1,
+      "message": "please link which python repair action you migrating here.",
+      "revId": "54f829108b6526ce72eb77e70fbceabbfe70c85a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
