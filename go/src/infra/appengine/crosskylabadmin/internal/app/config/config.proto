@@ -314,6 +314,20 @@ message Paris {
   //
   // The smallest permissible value is 0. The largest is 1000.
   int32 labstation_recovery_permille = 4;
+
+  // Enable_dut_recovery is set to true when recovery is enabled at all. If it is set to false, the entire
+  // DUT recovery flow for PARIS is skipped and the legacy flow is used instead.
+  bool enable_dut_recovery = 5;
+
+  // Optin_all_duts opts in every DUT (regardless of optin_dut_prefix) if set to true.
+  bool optin_all_duts = 6;
+
+  // Optin_dut_pool controls on a per-bool basis.
+  repeated string optin_dut_pool = 7;
+
+  // Dut_recovery_permille is the probability (out of 1000) that we use the new flow for a labstation if
+  // we are permitted to repair the labstation in question by the other settings in the config file.
+  int32 dut_recovery_permille = 8;
 }
 
 // UFSConfig contains information about UFS, such as its hostname.
