@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa5d0eb3_cf24cbb4",
+        "filename": "appengine/monorail/Makefile",
+        "patchSetId": 3
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2022-01-12T23:53:12Z",
+      "side": 1,
+      "message": "Good point - I ended up editing the Makefile so we don\u0027t run this in the background. I don\u0027t think anything bad happens if we run it twice but it feels weird to just have random background processes lingering.",
+      "parentUuid": "99d6698b_40cc8495",
+      "revId": "037c3a7fd2e56719545c8ec44b59e2f1f427c332",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "02f0ff84_adf21164",
@@ -53,6 +71,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf33b4d1_909931d2",
+        "filename": "appengine/monorail/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2022-01-12T23:53:12Z",
+      "side": 1,
+      "message": "Done, kept mysqld as a suggestion for Linux",
+      "parentUuid": "1d4d9e9b_2651d88f",
+      "revId": "037c3a7fd2e56719545c8ec44b59e2f1f427c332",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "172b1550_8d7796ee",
@@ -66,6 +102,24 @@
       "writtenOn": "2022-01-12T02:00:30Z",
       "side": 1,
       "message": "s/docker/mysql",
+      "revId": "037c3a7fd2e56719545c8ec44b59e2f1f427c332",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12885642_f396aa62",
+        "filename": "appengine/monorail/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2022-01-12T23:53:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "172b1550_8d7796ee",
       "revId": "037c3a7fd2e56719545c8ec44b59e2f1f427c332",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
