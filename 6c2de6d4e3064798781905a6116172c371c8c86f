@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "43fecdb8_9b83c130",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2022-01-12T22:57:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "80bb4cab_cd8f7747",
+      "range": {
+        "startLine": 7,
+        "startChar": 5,
+        "endLine": 7,
+        "endChar": 54
+      },
+      "revId": "6c2de6d4e3064798781905a6116172c371c8c86f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1500c406_5ecb5f2b",
@@ -72,6 +96,54 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f9c0badf_fc28175c",
+        "filename": "go/src/infra/unifiedfleet/app/model/inventory/machine_lse.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2022-01-12T22:57:31Z",
+      "side": 1,
+      "message": "I left it as host_port since hostname seems to be an established term. But host port is technically two words... I can change to hostport if preferred.",
+      "parentUuid": "1500c406_5ecb5f2b",
+      "range": {
+        "startLine": 486,
+        "startChar": 22,
+        "endLine": 486,
+        "endChar": 31
+      },
+      "revId": "6c2de6d4e3064798781905a6116172c371c8c86f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "edc61c2b_cd1951ba",
+        "filename": "go/src/infra/unifiedfleet/app/model/inventory/machine_lse.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2022-01-12T22:57:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e9edee5d_db5cfde1",
+      "range": {
+        "startLine": 483,
+        "startChar": 1,
+        "endLine": 486,
+        "endChar": 32
+      },
+      "revId": "6c2de6d4e3064798781905a6116172c371c8c86f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c62ef302_d065d7ab",
         "filename": "go/src/infra/unifiedfleet/app/util/input.go",
         "patchSetId": 1
@@ -83,6 +155,30 @@
       "writtenOn": "2022-01-12T22:06:20Z",
       "side": 1,
       "message": "associatedhost? associatedport?",
+      "range": {
+        "startLine": 131,
+        "startChar": 42,
+        "endLine": 131,
+        "endChar": 51
+      },
+      "revId": "6c2de6d4e3064798781905a6116172c371c8c86f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b296476_b3a45447",
+        "filename": "go/src/infra/unifiedfleet/app/util/input.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2022-01-12T22:57:31Z",
+      "side": 1,
+      "message": "Ack. Will move to another CL when need to filter.",
+      "parentUuid": "c62ef302_d065d7ab",
       "range": {
         "startLine": 131,
         "startChar": 42,
