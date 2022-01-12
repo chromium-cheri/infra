@@ -10,6 +10,8 @@ option go_package = "infra/unifiedfleet/api/v1/models/chromeos/lab;ufspb";
 
 import "infra/unifiedfleet/api/v1/models/chromeos/lab/chameleon.proto";
 import "infra/unifiedfleet/api/v1/models/chromeos/lab/servo.proto";
+import "infra/unifiedfleet/api/v1/models/peripherals.proto";
+
 
 // This proto defines setup labels in lab config of a DUT.
 
@@ -99,7 +101,7 @@ message Audio {
   bool audio_cable = 3;
 }
 
-// Next Tag: 4
+// Next Tag: 6
 message Wifi {
   // Indicate if the device is inside a hermetic wifi cell.
   bool wificell = 1;
@@ -122,6 +124,46 @@ message Wifi {
   // Indicate if the device is in a pre-setup environment with 802.11ax routers.
   // crbug.com/1044786
   Router router = 3;
+
+  // Wifi peripheral topology to indicate wifi lab environment setting
+  enum Topology {
+    //Unknown topology configuration
+    UNKNOWN = 0;
+    //Over the air wificell setup with 2 Gale (Google WiFi) routers
+    LEGACY_NOMINAL = 1;
+    //WiFi performance testing setup using 2 Gales
+    LEGACY_PERF = 2;
+    //Conductive WiFi testbed using 2 Gales
+    LEGACY_CONDUCTIVE = 3;
+    //Over the air wificell setup with 2 OpenWRT routers
+    OPENWRT_NOMINAL = 4;
+    //WiFi performance testing setup using 2 OpenWRT routers
+    OPENWRT_PERF = 5;
+    //Conductive WiFi testbed using 2 OpenWRT routers
+    OPENWRT_CONDUCTIVE = 6;
+  }
+  Topology topology = 4;
+
+  // collections of routers used for wifi testing.
+  repeated WifiRouter wifi_routers = 5;
+}
+
+// Next Tag: 6
+message WifiRouter {
+
+  string name = 1;
+
+  enum Type {
+    AP = 0;
+    PCAP = 1;
+  }
+  Type type = 2;
+
+  string build_target = 3;
+  string model = 4;
+
+  // RPM from infra/unifiedfleet/api/v1/models/peripherals.proto
+  RPM rpm = 5;
 }
 
 // Next Tag: 2
