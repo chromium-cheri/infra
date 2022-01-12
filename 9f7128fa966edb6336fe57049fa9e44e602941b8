@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c27f69d6_ade5c500",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-01-12T23:10:48Z",
+      "side": 1,
+      "message": "Forgot to click on reply. opps",
+      "revId": "9f7128fa966edb6336fe57049fa9e44e602941b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c06d4d9b_922d5fa5",
@@ -48,6 +65,24 @@
       "writtenOn": "2022-01-12T22:54:51Z",
       "side": 1,
       "message": "if this needs to be updated in repair job, putting it in dutstate is easier. Although why we want to expose the states of all wifi routers as dut state?",
+      "parentUuid": "c06d4d9b_922d5fa5",
+      "revId": "9f7128fa966edb6336fe57049fa9e44e602941b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3379467_d2e2e049",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/dut_state.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-01-12T23:10:48Z",
+      "side": 1,
+      "message": "I was not sure if we can do put it under WifiRouter. I was trying to follow servo and chameleon and put them in under dut_state.proto and thinking we can map the router_states to the repeated wifiRouters.  \n\nRepair job will need to update the state of each wifi routers. And the Wifi peripheral state determined by all the wifi_routers. \n\nXixuan I\u0027m not sure what expose all wifi routers as dut state means. Do you mean expose to swarming? or to UFS?  I believe we are only exposing single wifi PeripheralState to swarming.",
       "parentUuid": "c06d4d9b_922d5fa5",
       "revId": "9f7128fa966edb6336fe57049fa9e44e602941b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
