@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1eb308df_461927cd",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/createrepair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-01-12T23:21:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba3c84eb_355b9955",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 39
+      },
+      "revId": "2a174b58232720b276db443a781f662f8b3db119",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "142a1583_27bee25e",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-01-12T18:57:44Z",
       "side": 1,
       "message": "nit: move close to usage.",
+      "range": {
+        "startLine": 45,
+        "startChar": 1,
+        "endLine": 45,
+        "endChar": 58
+      },
+      "revId": "2a174b58232720b276db443a781f662f8b3db119",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81ab8ff1_2f8f683c",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/createrepair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-01-12T23:21:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "142a1583_27bee25e",
       "range": {
         "startLine": 45,
         "startChar": 1,
