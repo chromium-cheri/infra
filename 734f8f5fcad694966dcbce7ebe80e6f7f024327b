@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a146e4c1_82d2ad63",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2022-01-12T19:49:09Z",
+      "side": 1,
+      "message": "lgtm after comments are resolved",
+      "revId": "734f8f5fcad694966dcbce7ebe80e6f7f024327b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27648cdb_16d1ae70",
+        "filename": "appengine/findit/model/code_coverage.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2022-01-12T19:49:09Z",
+      "side": 1,
+      "message": "Will we ensure only one |CoverageReportModifier| has this property in each year?",
+      "range": {
+        "startLine": 176,
+        "startChar": 2,
+        "endLine": 176,
+        "endChar": 28
+      },
+      "revId": "734f8f5fcad694966dcbce7ebe80e6f7f024327b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf745c8f_d925d64b",
+        "filename": "appengine/findit/ui/elements/cats-app.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2022-01-12T19:49:09Z",
+      "side": 1,
+      "message": "nit: This looks error prone. Should we just use 2021 for \" 2021 beginning\" and ditto for 2022?",
+      "range": {
+        "startLine": 140,
+        "startChar": 78,
+        "endLine": 140,
+        "endChar": 82
+      },
+      "revId": "734f8f5fcad694966dcbce7ebe80e6f7f024327b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
