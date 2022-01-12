@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "faecbebb_ee255c0a",
+        "filename": "bootstrap/cipd/cipd_linux_amd64.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-01-12T03:43:23Z",
+      "side": 1,
+      "message": "this one is used to bootstrap it for `env.py` users on Linux",
+      "range": {
+        "startLine": 33,
+        "startChar": 41,
+        "endLine": 33,
+        "endChar": 94
+      },
+      "revId": "e5442b0b9ecebc4bf1274c590ecfab80c3fed4f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56ce9f71_f200bbc0",
+        "filename": "bootstrap/cipd/cipd_mac_amd64.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-01-12T03:43:23Z",
+      "side": 1,
+      "message": "Same for OSX users.",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 92
+      },
+      "revId": "e5442b0b9ecebc4bf1274c590ecfab80c3fed4f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a183059f_854faa61",
+        "filename": "recipes/recipe_modules/cloudbuildhelper/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-01-12T03:43:23Z",
+      "side": 1,
+      "message": "this one is used by some builders (that build stuff not in infra.git, we have one such builder)",
+      "range": {
+        "startLine": 19,
+        "startChar": 14,
+        "endLine": 19,
+        "endChar": 69
+      },
+      "revId": "e5442b0b9ecebc4bf1274c590ecfab80c3fed4f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
