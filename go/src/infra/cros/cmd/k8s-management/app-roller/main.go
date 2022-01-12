@@ -62,17 +62,21 @@ func main() {
 
 func innerMain() error {
 	var (
-		serviceAccountJSON = flag.String("service-account-json", "", "Path to JSON file with service account credentials to use")
+		serviceAccountJSON = flag.String("service-account-json", "", "Path to JSON file with service account credentials to use (default is to use the docker auth)")
 		netrcPath          = flag.String("netrc", "", "Path to .netrc file used to access the gerrit server")
 		appsYAMLURL        = flag.String("apps-yaml-url", "", "URL to a yaml file which includes all applications data")
 	)
 	flag.Parse()
 
-	content, err := os.ReadFile(*serviceAccountJSON)
-	if err != nil {
-		return fmt.Errorf("read credential %q: %s", *serviceAccountJSON, err)
+	var auth authn.Authenticator
+	var err error
+	if *serviceAccountJSON != "" {
+		content, err := os.ReadFile(*serviceAccountJSON)
+		if err != nil {
+			return fmt.Errorf("read credential %q: %s", *serviceAccountJSON, err)
+		}
+		auth = google.NewJSONKeyAuthenticator(string(content))
 	}
-	auth := google.NewJSONKeyAuthenticator(string(content))
 
 	var nr *netrc.Netrc
 	if *netrcPath == "" {
@@ -372,7 +376,13 @@ func (g *gcrRepo) allTagsOnImage(auth authn.Authenticator, tag string) ([]string
 	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
 	defer cancel()
 
-	tags, err := google.List(repo, google.WithAuth(auth), google.WithContext(ctx))
+	var ao google.Option
+	if auth != nil {
+		ao = google.WithAuth(auth)
+	} else {
+		ao = google.WithAuthFromKeychain(authn.DefaultKeychain)
+	}
+	tags, err := google.List(repo, ao, google.WithContext(ctx))
 	if err != nil {
 		return nil, fmt.Errorf("all tags on image %q:%q: %s", g, tag, err)
 	}
