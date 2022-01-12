@@ -16,6 +16,29 @@
       "message": "Hi, Otabek,\n\nI fixed according to all of your suggestions and requests. But there are 5 unresolved comments I probably need you to clarify more. \n\nThanks,\nDavid",
       "revId": "e586ccc5a75eadc869d08cfea65329bc84feee10",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4edddf96_1dc8268a",
+        "filename": "go/src/infra/cros/recovery/config_servo.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 480,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-12T19:50:21Z",
+      "side": 1,
+      "message": "please check formating",
+      "range": {
+        "startLine": 480,
+        "startChar": 25,
+        "endLine": 480,
+        "endChar": 26
+      },
+      "revId": "e586ccc5a75eadc869d08cfea65329bc84feee10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -417,6 +417,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4757a96_141b90f5",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_updater.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-12T19:50:21Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "be556452_45b9bc8b",
+      "range": {
+        "startLine": 100,
+        "startChar": 66,
+        "endLine": 100,
+        "endChar": 95
+      },
+      "revId": "c5a452388e5a9ad955260f21858b1cc80d4cec6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "130d0c54_b2a3efc9",
@@ -793,6 +817,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9a08001_b3e3648e",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_updater.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-12T19:50:21Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b206176b_48a72dde",
+      "range": {
+        "startLine": 132,
+        "startChar": 4,
+        "endLine": 132,
+        "endChar": 18
+      },
+      "revId": "c5a452388e5a9ad955260f21858b1cc80d4cec6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "76e99226_703cf273",
@@ -859,6 +907,24 @@
       "side": 1,
       "message": "Could u be more specific on this? \"retry\" as in?",
       "parentUuid": "ff575bec_013434ae",
+      "revId": "c5a452388e5a9ad955260f21858b1cc80d4cec6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10754fa9_13ae7406",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_updater.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-12T19:50:21Z",
+      "side": 1,
+      "message": "use package http://cs/chromium_infra/go/src/infra/cros/recovery/internal/retry/retry.go",
+      "parentUuid": "7bc0d0b2_577ecd74",
       "revId": "c5a452388e5a9ad955260f21858b1cc80d4cec6b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -1135,6 +1201,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c302fb29_93672a77",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_updater.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-12T19:50:21Z",
+      "side": 1,
+      "message": "to make it like \n```\nFailedFwUpdateBoards(ctx context.Context, r execs.Runner, req *FwUpdateDeviceRequest) []*tlw.ServoTopologyItem\n```\n\nand then \n```\ntype FwUpdateDeviceRequest struct{\n FirmwareChannel\n Devices []*tlw.ServoTopologyItem\n AttemptCount int, \n UseForceUpdateAfterFail bool, \n OnlyForceUpdate bool,\n IgnoreVersion bool\n}\n```\n\nkeep devices as separate request is good too",
+      "parentUuid": "e3795fda_0b5965e4",
+      "range": {
+        "startLine": 205,
+        "startChar": 5,
+        "endLine": 205,
+        "endChar": 25
+      },
+      "revId": "c5a452388e5a9ad955260f21858b1cc80d4cec6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b5a11786_811f981a",
         "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_updater.go",
         "patchSetId": 5
@@ -1311,6 +1401,30 @@
       "side": 1,
       "message": "Change it to log.Info()? As it can be a useful information when seeing the progress of the servo plan?",
       "parentUuid": "9f9e6308_d57a2e4f",
+      "range": {
+        "startLine": 223,
+        "startChar": 4,
+        "endLine": 223,
+        "endChar": 12
+      },
+      "revId": "c5a452388e5a9ad955260f21858b1cc80d4cec6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a9eed85_7a0422fe",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_updater.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-12T19:50:21Z",
+      "side": 1,
+      "message": "Debug logs still is available for use. Info is only for critical information",
+      "parentUuid": "d9113edc_eb5fcda5",
       "range": {
         "startLine": 223,
         "startChar": 4,
