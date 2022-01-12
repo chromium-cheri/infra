@@ -128,6 +128,8 @@ var (
 	SerialNumberFilterName         string = "serialnumber"
 	BbnumFilterName                string = "bbnum"
 	AssetTagFilterName             string = "assettag"
+	AssociatedHostnameFilterName   string = "assochost"
+	AssociatedHostPortFilterName   string = "assocport"
 )
 
 const separator string = "/"
