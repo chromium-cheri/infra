@@ -70,6 +70,41 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8214c25a_70d13862",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1377977
+      },
+      "writtenOn": "2022-01-13T00:24:58Z",
+      "side": 1,
+      "message": "Thank you for the review!",
+      "revId": "fcc7fca1b99a74871ea77cf2f27c04b22bfb8e90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53062dcf_c54ab63f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1377977
+      },
+      "writtenOn": "2022-01-13T00:24:58Z",
+      "side": 1,
+      "message": "It turns out I crossed the streams with a different CL. Sorry for the noise.",
+      "parentUuid": "437bd89d_e900eeb1",
+      "revId": "fcc7fca1b99a74871ea77cf2f27c04b22bfb8e90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fca09324_9b927950",
@@ -83,6 +118,24 @@
       "writtenOn": "2022-01-12T23:19:29Z",
       "side": 1,
       "message": "Nit: This logic seems to be:\n\n- converting `this._components` into an Array\n- converting that back into a Map\n- converting the Map back into an Array\n\nWe can potentially simplify this by only converting `this._components` into a Map once. \n\nExample:\n\n```\nreturn [...this._components.keys()].filter((v) \u003d\u003e !v.deprecated);\n```",
+      "revId": "fcc7fca1b99a74871ea77cf2f27c04b22bfb8e90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27979c02_6af2df4d",
+        "filename": "appengine/monorail/static_src/react/mr-react-autocomplete.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1377977
+      },
+      "writtenOn": "2022-01-13T00:24:58Z",
+      "side": 1,
+      "message": "I may be misunderstanding, but I believe that `.keys()` only returns the key names (as strings), which means that we can\u0027t then filter on an attribute of the map value since the full object is not present at that point.\n\nThis is what v8 says:\n\n```\n\u003e x \u003d new Map([[\"NotDeprecated\", {fnord: false}], [\"Deprecated\", {deprecated:true}]]);\n\u003e [...x.keys()].forEach((v) \u003d\u003e {console.log(typeof(v));});\nstring\nstring\n```",
+      "parentUuid": "fca09324_9b927950",
       "revId": "fcc7fca1b99a74871ea77cf2f27c04b22bfb8e90",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
