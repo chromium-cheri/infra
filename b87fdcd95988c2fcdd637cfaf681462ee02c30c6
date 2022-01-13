@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "669124de_493c9951",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-01-13T07:27:44Z",
+      "side": 1,
+      "message": "What about tests with neither FAIL or GOOD status (e.g. SKIP)?",
+      "range": {
+        "startLine": 111,
+        "startChar": 3,
+        "endLine": 115,
+        "endChar": 4
+      },
+      "revId": "b87fdcd95988c2fcdd637cfaf681462ee02c30c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

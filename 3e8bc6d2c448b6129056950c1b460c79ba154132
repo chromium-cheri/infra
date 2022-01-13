@@ -149,6 +149,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "04b45062_13e446cd",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-01-13T07:27:44Z",
+      "side": 1,
+      "message": "I don\u0027t see any reduction in BigQuery statements in the new patchset. We may run the same day with both `checkSameBoard` being true and (later) false.\n\nDid I overlook something?",
+      "parentUuid": "a13be378_23547c42",
+      "revId": "3e8bc6d2c448b6129056950c1b460c79ba154132",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8aee06b0_04634d87",
         "filename": "go/src/infra/experimental/loganalysis/main.go",
         "patchSetId": 1
