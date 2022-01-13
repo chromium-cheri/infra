@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcdac9d6_9877e289",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-01-13T18:40:42Z",
+      "side": 1,
+      "message": "will update with the new change after syncing up with wifi team.",
+      "revId": "9f7128fa966edb6336fe57049fa9e44e602941b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c06d4d9b_922d5fa5",
@@ -108,6 +125,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d77090f5_3e35311b",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/dut_state.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-01-13T18:40:42Z",
+      "side": 1,
+      "message": "Ok I\u0027ll put wifi_routers inside WifiRouter and wifi_peripheral_state in dut_state. Let me know if there is any concern.",
+      "parentUuid": "aa4d3f3b_f804a6be",
+      "revId": "9f7128fa966edb6336fe57049fa9e44e602941b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c525f4ad_e20859c8",
         "filename": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/peripherals.proto",
         "patchSetId": 1
@@ -119,6 +154,30 @@
       "writtenOn": "2022-01-12T23:31:29Z",
       "side": 1,
       "message": "nit: Maybe Setup or TopologyType as Topology it self mean description of details?",
+      "range": {
+        "startLine": 129,
+        "startChar": 7,
+        "endLine": 129,
+        "endChar": 15
+      },
+      "revId": "9f7128fa966edb6336fe57049fa9e44e602941b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2da7328b_a35ff170",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/peripherals.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-01-13T18:40:42Z",
+      "side": 1,
+      "message": "let me sync up with wifi team to come up with a better name. is WifiTopology ok?",
+      "parentUuid": "c525f4ad_e20859c8",
       "range": {
         "startLine": 129,
         "startChar": 7,
@@ -154,6 +213,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b60b7ebd_6f117915",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/peripherals.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-01-13T18:40:42Z",
+      "side": 1,
+      "message": "hm.. I used hostname in my initial design but you suggested it to name.  i wonder if that was related to servo hostname vs servo name  I\u0027ll change it back to hostname.",
+      "parentUuid": "17353092_ccf5117f",
+      "range": {
+        "startLine": 154,
+        "startChar": 9,
+        "endLine": 154,
+        "endChar": 13
+      },
+      "revId": "9f7128fa966edb6336fe57049fa9e44e602941b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "aeee2280_48d4c69c",
         "filename": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/peripherals.proto",
         "patchSetId": 1
@@ -171,6 +254,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "24817e4f_10f93daf",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/peripherals.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-01-13T18:40:42Z",
+      "side": 1,
+      "message": "Great catch.  I\u0027ll update that.",
+      "parentUuid": "aeee2280_48d4c69c",
+      "revId": "9f7128fa966edb6336fe57049fa9e44e602941b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9df395ba_5604ea5c",
         "filename": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/peripherals.proto",
         "patchSetId": 1
@@ -182,6 +283,30 @@
       "writtenOn": "2022-01-12T23:31:29Z",
       "side": 1,
       "message": "wonder is it type or role? the question that is the same hardware just set in different behavior or different hardware?",
+      "range": {
+        "startLine": 160,
+        "startChar": 2,
+        "endLine": 160,
+        "endChar": 16
+      },
+      "revId": "9f7128fa966edb6336fe57049fa9e44e602941b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4fcf9f78_fdcaf174",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/peripherals.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-01-13T18:40:42Z",
+      "side": 1,
+      "message": "build_target and model will specify the hardware. type will specify whether if it\u0027s ap/pcap. I can sync up with wifi team to come up with another term if type is too generic.",
+      "parentUuid": "9df395ba_5604ea5c",
       "range": {
         "startLine": 160,
         "startChar": 2,
