@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af80719f_90c47c12",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/createrepair.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-01-13T02:09:29Z",
+      "side": 1,
+      "message": "string, no need to wrap s\n\nBut why not return error directly? return error msg looks weird",
+      "range": {
+        "startLine": 76,
+        "startChar": 98,
+        "endLine": 76,
+        "endChar": 105
+      },
+      "revId": "e06a34076841e09f2177d04d0672aa7a715d490f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
