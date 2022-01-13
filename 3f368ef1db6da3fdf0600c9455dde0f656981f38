@@ -16,6 +16,29 @@
       "message": "Demo: https://46391-6550dab-tainted-mwarton-weetbix-dot-chops-weetbix-dev.appspot.com",
       "revId": "3f368ef1db6da3fdf0600c9455dde0f656981f38",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a81a73d9_683d3125",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/element/failure_table.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-01-13T23:26:24Z",
+      "side": 1,
+      "message": "comment: I personally find it a little unusual the number is linked (instead of a link next to the failure saying CV run), but I think it is fine to submit as-is.",
+      "range": {
+        "startLine": 183,
+        "startChar": 19,
+        "endLine": 187,
+        "endChar": 45
+      },
+      "revId": "3f368ef1db6da3fdf0600c9455dde0f656981f38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
