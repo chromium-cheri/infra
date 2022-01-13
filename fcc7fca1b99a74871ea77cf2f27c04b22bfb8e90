@@ -156,6 +156,24 @@
       "parentUuid": "fca09324_9b927950",
       "revId": "fcc7fca1b99a74871ea77cf2f27c04b22bfb8e90",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a886af33_69f1703b",
+        "filename": "appengine/monorail/static_src/react/mr-react-autocomplete.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2022-01-13T00:33:29Z",
+      "side": 1,
+      "message": "Ahh, thank you - definitely tried to review this too hastily. :) In that case, one alternate proposal if is suits you could be: \n\n```\nreturn [...this._components.values()].filter((v) \u003d\u003e !v.deprecated).map((v) \u003d\u003e v.path);\n```",
+      "parentUuid": "27979c02_6af2df4d",
+      "revId": "fcc7fca1b99a74871ea77cf2f27c04b22bfb8e90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
