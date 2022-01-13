@@ -11,7 +11,6 @@ import './element/cluster_page.ts';
 import './element/not_found_page.ts';
 import './element/title_bar.ts';
 
-
 const outlet = document.getElementById('outlet');
 const router = new Router(outlet);
 // serverRoute can be used as the action of routes that should be handled by the server
