@@ -16,6 +16,24 @@
       "message": "Otabek, please take another look. I think putting every configuration setting related to the slow rollout of Paris under the Paris configuration struct is a mistake. This CL organizes it better. Further CLs will add the logic for routing tasks correctly.",
       "revId": "ee18b29f926f880704e97f559c0535fcbbb811bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "908d04ba_63b686bd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-13T20:40:22Z",
+      "side": 1,
+      "message": "I think you can just use RolloutConfig in Paris directly and just name field to tell what for it is. E.g.\n```\ntype Paris struct {\n   ....\n  // DUT_repair controls the repair task.\n  RolloutConfig labstation_repair \u003d 1;\n\n  // DUT_repair controls the repair task.\n  RolloutConfig dut_repair \u003d 1;\n\n  // DUT_verify controls the verify task.\n  RolloutConfig dut_verify \u003d 2;\n\n  // DUT_audit controls the audit task.\n  RolloutConfig dut_audit  \u003d 3;\n}\n```",
+      "parentUuid": "27ba2995_3ed7fb17",
+      "revId": "ee18b29f926f880704e97f559c0535fcbbb811bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
