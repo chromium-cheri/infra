@@ -17,6 +17,7 @@ import (
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/server/auth"
+	"go.chromium.org/luci/server/auth/xsrf"
 	"go.chromium.org/luci/server/router"
 	"go.chromium.org/luci/server/span"
 
@@ -109,6 +110,7 @@ func ruleETag(rule *rules.FailureAssociationRule) string {
 type ruleUpdateRequest struct {
 	Rule       *rules.FailureAssociationRule `json:"rule"`
 	UpdateMask *field_mask.FieldMask         `json:"updateMask"`
+	XSRFToken  string                        `json:"xsrfToken"`
 }
 
 // PatchRule serves a PATCH request for
@@ -157,6 +159,10 @@ func (h *Handlers) PatchRule(ctx *router.Context) {
 }
 
 func updateRule(ctx context.Context, projectID string, cfg *configpb.ProjectConfig, ruleID string, request *ruleUpdateRequest, requestedETag string) (*rules.FailureAssociationRule, error) {
+	if err := xsrf.Check(ctx, request.XSRFToken); err != nil {
+		return nil, ValidationErrorTag.Apply(err)
+	}
+
 	user := auth.CurrentUser(ctx).Email
 
 	var updatedRule *rules.FailureAssociationRule
