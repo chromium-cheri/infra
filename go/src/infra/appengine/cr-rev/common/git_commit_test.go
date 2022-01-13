@@ -75,7 +75,7 @@ func TestGitCommit(t *testing.T) {
 				CommitMessage: "foo\n\ngit-svn-id: svn://svn.chromium.org/chrome/trunk/src@42 00000000-0000-0000-0000-000000000000",
 			}
 			position, err := commit.GetPositionNumber()
-			So(err, ShouldBeNil)
+			So(err, ErrNoPositionFooter)
 			So(position.Number, ShouldEqual, 42)
 			So(position.Name, ShouldEqual, "svn://svn.chromium.org/chrome/trunk/src")
 		})
