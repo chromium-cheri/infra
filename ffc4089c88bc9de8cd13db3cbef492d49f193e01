@@ -69,6 +69,24 @@
       "parentUuid": "1cd4fc23_8bed71a7",
       "revId": "ffc4089c88bc9de8cd13db3cbef492d49f193e01",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66d85425_8a53a35b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2022-01-13T18:43:55Z",
+      "side": 1,
+      "message": "LGTM\n\nRan it locally with:\n - $ git checkout f3aced855e7e194d921857ba6b019bbdad6ca529\n - Pasting in tiff\u0027s files manually\n - Tweaking the mysqld configuration\n - Verified creating issues and commenting works",
+      "parentUuid": "b35b865b_89cf0f1b",
+      "revId": "ffc4089c88bc9de8cd13db3cbef492d49f193e01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

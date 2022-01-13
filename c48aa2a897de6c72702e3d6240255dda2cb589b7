@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "592c3e3c_120b787e",
+        "filename": "appengine/monorail/README.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2022-01-13T18:43:55Z",
+      "side": 0,
+      "message": "I had to go through this on my own system and after some poking around I suggest we append something like:\n\nOn MacOS one can `touch ~/.my.cnf` and edit the file to contain\n```\n[mysqld]\nsql_mode \u003d \"\"\n```\n\nHappy to do this in a follow up CL if you prefer",
+      "range": {
+        "startLine": 188,
+        "startChar": 0,
+        "endLine": 188,
+        "endChar": 131
+      },
+      "revId": "c48aa2a897de6c72702e3d6240255dda2cb589b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
