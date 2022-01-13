@@ -1,6 +1,46 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8f58de6_cc7334fd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-13T03:07:50Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "e06a34076841e09f2177d04d0672aa7a715d490f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fea288ae_0633d0a9",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/createrepair.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-13T03:07:50Z",
+      "side": 1,
+      "message": "nit: please start sentence from upper case.",
+      "range": {
+        "startLine": 49,
+        "startChar": 22,
+        "endLine": 49,
+        "endChar": 23
+      },
+      "revId": "e06a34076841e09f2177d04d0672aa7a715d490f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "af80719f_90c47c12",
@@ -20,6 +60,70 @@
         "endLine": 76,
         "endChar": 105
       },
+      "revId": "e06a34076841e09f2177d04d0672aa7a715d490f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86836196_40420fe7",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/createrepair.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-13T03:07:50Z",
+      "side": 1,
+      "message": "+1 to error message.",
+      "parentUuid": "af80719f_90c47c12",
+      "range": {
+        "startLine": 76,
+        "startChar": 98,
+        "endLine": 76,
+        "endChar": 105
+      },
+      "revId": "e06a34076841e09f2177d04d0672aa7a715d490f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15e8c2ed_b30748e2",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/createrepair.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-13T03:07:50Z",
+      "side": 1,
+      "message": "sorry. fro late comment. looks like it is good to create type with options PARIS, LAGACY to make it clear.",
+      "range": {
+        "startLine": 76,
+        "startChar": 91,
+        "endLine": 76,
+        "endChar": 97
+      },
+      "revId": "e06a34076841e09f2177d04d0672aa7a715d490f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e3c7c76_11c05535",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/ufs/ufs.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-13T03:07:50Z",
+      "side": 1,
+      "message": "honestly by the same logic you can tell that is labstation or not! :)",
       "revId": "e06a34076841e09f2177d04d0672aa7a715d490f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
