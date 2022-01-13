@@ -190,6 +190,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b6c0e7fd_5784e76b",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/peripherals.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-13T19:32:54Z",
+      "side": 1,
+      "message": "Topology or WifiTopology still description of topology. as mentioned that is not critical and can be stay as it is. The list of routers is your topology and type of connection is information of each router. I think it treated for swarming only and to provide information of topology by tells which topology is set on in setup. The name of field can be different from what reported to swarming to make clear meaning in ufs and understandable for swarming users.",
+      "parentUuid": "2da7328b_a35ff170",
+      "range": {
+        "startLine": 129,
+        "startChar": 7,
+        "endLine": 129,
+        "endChar": 15
+      },
+      "revId": "9f7128fa966edb6336fe57049fa9e44e602941b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "17353092_ccf5117f",
         "filename": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/peripherals.proto",
         "patchSetId": 1
@@ -225,6 +249,30 @@
       "side": 1,
       "message": "hm.. I used hostname in my initial design but you suggested it to name.  i wonder if that was related to servo hostname vs servo name  I\u0027ll change it back to hostname.",
       "parentUuid": "17353092_ccf5117f",
+      "range": {
+        "startLine": 154,
+        "startChar": 9,
+        "endLine": 154,
+        "endChar": 13
+      },
+      "revId": "9f7128fa966edb6336fe57049fa9e44e602941b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c80d601_31e08b9b",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/peripherals.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-13T19:32:54Z",
+      "side": 1,
+      "message": "paris using name, f20 using Id, DUT in UFS using the hostname.\n\nAsk here was to match representation of instances. Sorry if it bring confusion.",
+      "parentUuid": "b60b7ebd_6f117915",
       "range": {
         "startLine": 154,
         "startChar": 9,
@@ -307,6 +355,30 @@
       "side": 1,
       "message": "build_target and model will specify the hardware. type will specify whether if it\u0027s ap/pcap. I can sync up with wifi team to come up with another term if type is too generic.",
       "parentUuid": "9df395ba_5604ea5c",
+      "range": {
+        "startLine": 160,
+        "startChar": 2,
+        "endLine": 160,
+        "endChar": 16
+      },
+      "revId": "9f7128fa966edb6336fe57049fa9e44e602941b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b43daa77_4a1fc6cb",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/peripherals.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-13T19:32:54Z",
+      "side": 1,
+      "message": "Sorry for not clear question.\n\nDoes the AP and PCAP describe hardware difference or purpose of usage the devices. Does AP device can perform PCAP functionality? if yes then that is just `role` expected from the device, if not then it is the type of device.",
+      "parentUuid": "4fcf9f78_fdcaf174",
       "range": {
         "startLine": 160,
         "startChar": 2,
