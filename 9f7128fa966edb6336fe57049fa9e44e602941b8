@@ -143,6 +143,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4a99b66f_861fb505",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/dut_state.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-01-13T20:25:56Z",
+      "side": 1,
+      "message": "SG.\n\nRe xixuan\u0027s question: Yes, they needs to be updated in repair job, but my concern is that we have multiple routers under a DUT, so how do we map state to each individual routers(e.g. are the order guaranteed)?\n\nMaybe a question to Xixuan, what\u0027s the downside of router state is tracked in WifiRouter message instead of in DutState?",
+      "parentUuid": "d77090f5_3e35311b",
+      "revId": "9f7128fa966edb6336fe57049fa9e44e602941b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c525f4ad_e20859c8",
         "filename": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/peripherals.proto",
         "patchSetId": 1
