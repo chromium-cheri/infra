@@ -61,6 +61,7 @@ func (c *GitCommit) GetFooters(name string) []string {
 			c.footers[result[1]] = []string{result[2]}
 		}
 	}
+
 	return c.footers[name]
 }
 
