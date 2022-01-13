@@ -12,6 +12,7 @@ import { TextArea } from '@material/mwc-textarea';
 import '@material/mwc-textfield';
 import '@material/mwc-snackbar';
 import { Snackbar } from '@material/mwc-snackbar';
+import { ObtainXSRFToken } from '../libs/xsrf';
 
 /**
  * RuleSection displays a rule tracked by Weetbix.
@@ -177,15 +178,17 @@ export class RuleSection extends LitElement {
 
         this.validationMessage = "";
 
-        const request: RuleUpdateRequest = {
-            rule: {
-                ruleDefinition: ruleDefinition.value,
-            },
-            updateMask: {
-                paths: ["ruleDefinition"],
-            },
-        }
         try {
+            const request: RuleUpdateRequest = {
+                rule: {
+                    ruleDefinition: ruleDefinition.value,
+                },
+                updateMask: {
+                    paths: ["ruleDefinition"],
+                },
+                xsrfToken: await ObtainXSRFToken(),
+            }
+
             const validationError = await this.applyUpdate(request);
             if (validationError != null) {
                 this.validationMessage = validationError;
@@ -194,21 +197,23 @@ export class RuleSection extends LitElement {
             this.showSnackbar(err as string);
         }
     }
-
+    
     async toggleActive() {
         if (!this.rule) {
             throw new Error('invariant violated: toggleActive cannot be called before rule is loaded');
         }
-        const request: RuleUpdateRequest = {
-            rule: {
-                isActive: !this.rule.isActive,
-            },
-            updateMask: {
-                paths: ["isActive"],
-            },
-        }
 
         try {
+            const request: RuleUpdateRequest = {
+                rule: {
+                    isActive: !this.rule.isActive,
+                },
+                updateMask: {
+                    paths: ["isActive"],
+                },
+                xsrfToken: await ObtainXSRFToken(),
+            }
+
             const validationError = await this.applyUpdate(request);
             if (validationError != null) {
                 throw validationError;
@@ -338,6 +343,7 @@ export interface RuleChangedEvent {
 interface RuleUpdateRequest {
     rule: RuleToUpdate;
     updateMask: FieldMask;
+    xsrfToken: string;
 }
 
 interface FieldMask {
@@ -349,7 +355,6 @@ interface RuleToUpdate {
     bugId?: BugId;
     isActive?: boolean;
 }
-
 
 // Rule is the failure association rule information sent by the server.
 interface Rule {
