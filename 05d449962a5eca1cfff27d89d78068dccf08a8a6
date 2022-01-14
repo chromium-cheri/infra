@@ -98,6 +98,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1d1cb012_aee6397f",
+        "filename": "go/src/infra/appengine/weetbix/frontend/handlers/routes.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-01-14T03:36:07Z",
+      "side": 1,
+      "message": "\u003e \u003e A web app doesn\u0027t send preflight requests to its own origin.\n\u003e \n\u003e Can XSRF happen on the same origin? Isn\u0027t the whole point about XSRF is that it\u0027s a request from a different \u0027site\u0027?\n\nRight, XSRF is about protection from rogue cross-origin requests. I was commenting on why Patrick didn\u0027t see anything in the chrome console. There was no cross-origin requests.\n\n\u003e \n\u003e \u003e Cross-origin requests that use only cookies do *not* send preflight requests and that\u0027s why XSRF tokens are important for them.\n\u003e \n\u003e That\u0027s only true for simple request though. And PATCH is not one of them.\n\u003e https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS#simple_requests\n\nYes, non-simple requests is what I called \"requests that match some particular conditions\" since I forgot the technical term for them. I also forgot that PATCH is a non-simple request. Services usually use POST for modification, which IS simple.\n\nUsing PATCH authenticated via cookies, without XSRF is fine. Using POST authenticated via cookies without XSRF is NOT fine. Using anything at all authenticated via Authorization header is fine (requests with Authorization header are non-simple as well).\n\nConsidering how arbitrary these rules are, and that adding XSRF tokens is not that hard, in cookie-based stuff I own I usually prefer to add them to all state-modifying requests just to be safe from someone forgetting that changing PATCH to POST would introduce a security issue.\n\nNote if you explicitly want to support non-simple (i.e. PATCH or with Authorization header) cross-origin requests, then you\u0027ll need to start responding to prefligh requests with CORs headers. pRPC has some minimal support for that (see AccessControl in https://pkg.go.dev/go.chromium.org/luci/grpc/prpc#Server). If you don\u0027t care about such cross-origin requests, ignoring preflights are fine.",
+      "parentUuid": "f1e4345a_e76f0bd8",
+      "range": {
+        "startLine": 19,
+        "startChar": 1,
+        "endLine": 19,
+        "endChar": 61
+      },
+      "revId": "05d449962a5eca1cfff27d89d78068dccf08a8a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d88ed31d_f9d5ac44",
         "filename": "go/src/infra/appengine/weetbix/frontend/handlers/rules.go",
         "patchSetId": 2
