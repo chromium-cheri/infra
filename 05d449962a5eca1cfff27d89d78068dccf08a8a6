@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f9b25249_cd6b0e3d",
+        "filename": "go/src/infra/appengine/weetbix/frontend/handlers/routes.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-01-14T02:58:46Z",
+      "side": 1,
+      "message": "How PatchRule is authenticated? If it is authenticated using cookies, it needs XSRF tokens. If it is authenticated using \"Authorization\" header with ID or OAuth tokens, it doesn\u0027t need XSRF tokens.\n\nA web app doesn\u0027t send preflight requests to its own origin. Preflight requests matter only for cross-origin calls that match some particular conditions (like using particular headers). By default cross-origin requests that use Authorization headers are denied, and that\u0027s why by default we don\u0027t bother with XSRF tokens for e.g. pRPC APIs.\n\nCross-origin requests that use only cookies do *not* send preflight requests and that\u0027s why XSRF tokens are important for them.",
+      "parentUuid": "0dc34a22_ca6dadb4",
+      "range": {
+        "startLine": 19,
+        "startChar": 1,
+        "endLine": 19,
+        "endChar": 61
+      },
+      "revId": "05d449962a5eca1cfff27d89d78068dccf08a8a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d88ed31d_f9d5ac44",
         "filename": "go/src/infra/appengine/weetbix/frontend/handlers/rules.go",
         "patchSetId": 2
