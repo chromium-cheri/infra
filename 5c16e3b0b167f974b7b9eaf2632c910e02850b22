@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d33c460b_f78d1e82",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-01-14T07:40:03Z",
+      "side": 1,
+      "message": "Otabek, this CL fixes the issue that servo_fw_need_update used to face with specific servo types. \n\nI have tested this on a DUT. \n\nCan you kindly review this? ",
+      "revId": "5c16e3b0b167f974b7b9eaf2632c910e02850b22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
