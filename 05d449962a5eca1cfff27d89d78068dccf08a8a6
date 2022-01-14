@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0dc34a22_ca6dadb4",
+        "filename": "go/src/infra/appengine/weetbix/frontend/handlers/routes.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-01-14T02:49:17Z",
+      "side": 1,
+      "message": "TIL pre-flight requests.\n\nI\u0027m going to add vadimsh@ to this CL as he probably knows more about what LUCI server framework does w.r.t handling of pre-flight requests, and xinyuoffline@ who did the security review for Weetbix in crbug.com/1245877.\n\nFor what it is worth, opening up developer tools in Chrome, I can\u0027t see any pre-flight requests happening in the network tab when modifying rules on https://chops-weetbix-dev.appspot.com/. Maybe I don\u0027t know where to look, or these are only sent for cross-origin requests. (Vadim, Xinyu, et. al.  -- feel free to click into a cluster, hit the \"edit\" button on a rule and modify the rule, e.g. by adding \"AND TRUE\").\n\nNonetheless, assuming the pre-flight requests are there, and we wanted to use them, we need to make sure these are configured with the correct Access-Control-Allow-Origin.\n\nHaving worked with some of the OWASP materials previously, I looked up their advice on the topic:\nhttps://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html\n - \"If framework does not have built-in CSRF protection add CSRF tokens to all state changing requests (requests that cause actions on the site) and validate them on backend\" - \n\nI suspect a reason for this advice is that (although maybe not strictly necessary), by putting the XSRF tokens on all state-changing requests, it becomes much easier to audit that the application is in fact secure. One does not need to review the endpoint type and handling of pre-flight requests.\n\nThoughts?\n\nPatrick",
+      "parentUuid": "6eccc483_932598ec",
+      "range": {
+        "startLine": 19,
+        "startChar": 1,
+        "endLine": 19,
+        "endChar": 61
+      },
+      "revId": "05d449962a5eca1cfff27d89d78068dccf08a8a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d88ed31d_f9d5ac44",
         "filename": "go/src/infra/appengine/weetbix/frontend/handlers/rules.go",
         "patchSetId": 2
