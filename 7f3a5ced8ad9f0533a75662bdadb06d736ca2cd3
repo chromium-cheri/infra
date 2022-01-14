@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "004cd69f_85931181",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-14T21:24:44Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "7f3a5ced8ad9f0533a75662bdadb06d736ca2cd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e6a5448d_49edac1e",
@@ -53,6 +70,76 @@
         "startChar": 5,
         "endLine": 23,
         "endChar": 37
+      },
+      "revId": "7f3a5ced8ad9f0533a75662bdadb06d736ca2cd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3970433_51ce2e60",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/dut_state.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-14T21:24:44Z",
+      "side": 1,
+      "message": "just idea:\n```\nwifi_peripheral_state sets based on router\u0027s state and represent state for swarming. If all is good the state is WORKING, if one or more bad then BROKEN.\n```",
+      "parentUuid": "e6a5448d_49edac1e",
+      "range": {
+        "startLine": 23,
+        "startChar": 5,
+        "endLine": 23,
+        "endChar": 37
+      },
+      "revId": "7f3a5ced8ad9f0533a75662bdadb06d736ca2cd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cdeb3f3_0171dba7",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/dut_state.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-14T21:24:44Z",
+      "side": 1,
+      "message": "nit: Just idea to rephrase.\n```\n// wifi_state represents state for internal DUT\u0027s wifi component.\n```",
+      "range": {
+        "startLine": 59,
+        "startChar": 2,
+        "endLine": 59,
+        "endChar": 64
+      },
+      "revId": "7f3a5ced8ad9f0533a75662bdadb06d736ca2cd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00544682_d115ad4e",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/peripherals.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-14T21:24:44Z",
+      "side": 1,
+      "message": "just `state` i think will be enough here.",
+      "range": {
+        "startLine": 136,
+        "startChar": 18,
+        "endLine": 136,
+        "endChar": 30
       },
       "revId": "7f3a5ced8ad9f0533a75662bdadb06d736ca2cd3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
