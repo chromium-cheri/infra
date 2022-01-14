@@ -140,8 +140,14 @@ def run_script(api, *args, **kwargs):
                         stdout=stdout, step_test_data=step_test_data)
 
     elif interpreter == 'python':
-      return api.python(step_name, args[0], args[1:],
-                        stdout=stdout, step_test_data=step_test_data,
-                        venv=True)
+      return api.step(
+          step_name,
+          [
+              'vpython3',
+              '-u',
+          ] + list(args),
+          stdout=stdout,
+          step_test_data=step_test_data,
+      )
 
   raise AssertionError('impossible') # pragma: no cover
