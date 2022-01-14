@@ -271,6 +271,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c09b6dbd_59ef1438",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/peripherals.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-01-14T04:22:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f1567952_a657b04d",
+      "range": {
+        "startLine": 129,
+        "startChar": 7,
+        "endLine": 129,
+        "endChar": 15
+      },
+      "revId": "9f7128fa966edb6336fe57049fa9e44e602941b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "17353092_ccf5117f",

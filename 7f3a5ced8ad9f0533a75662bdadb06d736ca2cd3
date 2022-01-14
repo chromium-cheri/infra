@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04a35351_9082500f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-01-14T04:22:06Z",
+      "side": 1,
+      "message": "I have uploaded new set.  \n\nMove router_states from DutState to WifiRouter. Will change it back if there is concern. \n\nRemoved Topology for now. Will include the labels once wifi team come back with their proposal. \n\nRemove Type for now. Also will get back to this after Wifi\u0027s proposal.  ",
+      "revId": "7f3a5ced8ad9f0533a75662bdadb06d736ca2cd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
