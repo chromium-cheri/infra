@@ -56,6 +56,29 @@
       "message": "Could you do s/master/main in this file?",
       "revId": "37ca2711cc5ce1229c72b245fcad5f96b5cf95c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23874d11_9991f21e",
+        "filename": "go/src/infra/appengine/cr-rev/common/git_commit_test.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1367998
+      },
+      "writtenOn": "2022-01-14T18:40:21Z",
+      "side": 1,
+      "message": "nit: multiple",
+      "range": {
+        "startLine": 111,
+        "startChar": 10,
+        "endLine": 111,
+        "endChar": 19
+      },
+      "revId": "37ca2711cc5ce1229c72b245fcad5f96b5cf95c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
