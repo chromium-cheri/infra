@@ -249,6 +249,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f1567952_a657b04d",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/peripherals.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-01-14T01:25:06Z",
+      "side": 1,
+      "message": "Synced up with wifi team today. I\u0027ll remove this tag till they finalize the need on their end.",
+      "parentUuid": "b6c0e7fd_5784e76b",
+      "range": {
+        "startLine": 129,
+        "startChar": 7,
+        "endLine": 129,
+        "endChar": 15
+      },
+      "revId": "9f7128fa966edb6336fe57049fa9e44e602941b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "17353092_ccf5117f",
         "filename": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/peripherals.proto",
         "patchSetId": 1
@@ -318,6 +342,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bb231e2_73d31371",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/peripherals.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-01-14T01:25:06Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b60b7ebd_6f117915",
+      "range": {
+        "startLine": 154,
+        "startChar": 9,
+        "endLine": 154,
+        "endChar": 13
+      },
+      "revId": "9f7128fa966edb6336fe57049fa9e44e602941b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aeee2280_48d4c69c",
@@ -349,6 +397,24 @@
       "side": 1,
       "message": "Great catch.  I\u0027ll update that.",
       "parentUuid": "aeee2280_48d4c69c",
+      "revId": "9f7128fa966edb6336fe57049fa9e44e602941b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b571c005_a80e744f",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/peripherals.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-01-14T01:25:06Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "24817e4f_10f93daf",
       "revId": "9f7128fa966edb6336fe57049fa9e44e602941b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -414,6 +480,30 @@
       "side": 1,
       "message": "Sorry for not clear question.\n\nDoes the AP and PCAP describe hardware difference or purpose of usage the devices. Does AP device can perform PCAP functionality? if yes then that is just `role` expected from the device, if not then it is the type of device.",
       "parentUuid": "4fcf9f78_fdcaf174",
+      "range": {
+        "startLine": 160,
+        "startChar": 2,
+        "endLine": 160,
+        "endChar": 16
+      },
+      "revId": "9f7128fa966edb6336fe57049fa9e44e602941b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20954d7a_b5c8a3ec",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/peripherals.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-01-14T01:25:06Z",
+      "side": 1,
+      "message": "Let me drop this for now since we can distinguish them from their hostnames. I\u0027ll clarify the characteristics of AP/PCAP type/role.",
+      "parentUuid": "b43daa77_4a1fc6cb",
       "range": {
         "startLine": 160,
         "startChar": 2,
