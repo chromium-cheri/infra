@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a9e893a0_d0ee39ba",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-01-14T04:16:19Z",
+      "side": 1,
+      "message": "nit: might be better to do -30 days, at different times of the year this will range from -28 to -31 days.",
+      "range": {
+        "startLine": 88,
+        "startChar": 46,
+        "endLine": 88,
+        "endChar": 48
+      },
+      "revId": "b87fdcd95988c2fcdd637cfaf681462ee02c30c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "669124de_493c9951",
         "filename": "go/src/infra/experimental/loganalysis/main.go",
         "patchSetId": 2
