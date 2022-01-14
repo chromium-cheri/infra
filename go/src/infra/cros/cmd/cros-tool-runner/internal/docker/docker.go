@@ -83,6 +83,20 @@ func pullImage(ctx context.Context, image string) error {
 	return nil
 }
 
+// auth auths the local environment to connect to the gcr repo.
+func auth(ctx context.Context) error {
+	// Assumes keys are present on the drone, which they should be.
+	cmd := exec.Command("sudo",  "gcloud", "auth", "activate-service-account",
+		"--key-file=/creds/service_accounts/skylab-drone.json")
+	out, _, err := runWithTimeout(ctx, cmd, time.Minute)
+	if err != nil {
+		log.Printf("Failed running gcloud auth: %s", err)
+		return errors.Annotate(err, "gcloud auth").Err()
+	}
+	log.Printf("gcloud auth done. Result: %s", out)
+	return nil
+}
+
 // Remove removes the containers with matched name.
 func (d *Docker) Remove(ctx context.Context) error {
 	if d == nil {
