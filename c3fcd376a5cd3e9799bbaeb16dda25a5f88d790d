@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4206cfa_33ef3d08",
+        "filename": "appengine/monorail/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2022-01-14T22:51:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8dd63c3a_0a3b0c0a",
+      "revId": "c3fcd376a5cd3e9799bbaeb16dda25a5f88d790d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0787aba8_520ac59a",
@@ -65,6 +83,24 @@
       "writtenOn": "2022-01-14T22:40:06Z",
       "side": 1,
       "message": "I think it\u0027s a bit cleaner to download this somewhere other than $PWD since it will then need to be `git restore`d in order to pull/rebase.\n\n```\ncurl -O /tmp/get-pip.py https://bootstrap.pypa.io/pip/2.7/get-pip.py\nsudo python /tmp/get-pip.py\n```",
+      "revId": "c3fcd376a5cd3e9799bbaeb16dda25a5f88d790d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c560e14_ed6c5c93",
+        "filename": "appengine/monorail/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2022-01-14T22:51:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0787aba8_520ac59a",
       "revId": "c3fcd376a5cd3e9799bbaeb16dda25a5f88d790d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -92,6 +128,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9625243_c5ad3de7",
+        "filename": "appengine/monorail/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2022-01-14T22:51:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b6976c30_2af1bf74",
+      "range": {
+        "startLine": 65,
+        "startChar": 12,
+        "endLine": 65,
+        "endChar": 16
+      },
+      "revId": "c3fcd376a5cd3e9799bbaeb16dda25a5f88d790d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "72cedb52_3644207c",
@@ -105,6 +165,30 @@
       "writtenOn": "2022-01-14T22:40:06Z",
       "side": 1,
       "message": "I think this didn\u0027t work because systemwide `virtualenv` (python3) can conflict. Instead, I\u0027d recommend:\n\n```\npython -m virtualenv venv`\n```",
+      "range": {
+        "startLine": 66,
+        "startChar": 12,
+        "endLine": 66,
+        "endChar": 22
+      },
+      "revId": "c3fcd376a5cd3e9799bbaeb16dda25a5f88d790d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6464c843_c0751910",
+        "filename": "appengine/monorail/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2022-01-14T22:51:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "72cedb52_3644207c",
       "range": {
         "startLine": 66,
         "startChar": 12,
