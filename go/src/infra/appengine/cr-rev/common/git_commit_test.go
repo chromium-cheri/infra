@@ -32,15 +32,15 @@ func TestGitCommit(t *testing.T) {
 			commit := &GitCommit{
 				CommitMessage: "foo\n\nbar:",
 			}
-			So(commit.GetFooters("foo"), ShouldBeEmpty)
-			So(commit.GetFooters("bar"), ShouldResemble, []string{""})
+			So(commit.GetFooters("Foo"), ShouldBeEmpty)
+			So(commit.GetFooters("Bar"), ShouldResemble, []string{""})
 		})
 
 		Convey("multiple values", func() {
 			commit := &GitCommit{
 				CommitMessage: "foo\n\nBar: 42\nBar: 43",
 			}
-			So(commit.GetFooters("Bar"), ShouldResemble, []string{"42", "43"})
+			So(commit.GetFooters("Bar"), ShouldResemble, []string{"43", "42"})
 		})
 
 		Convey("quoted values not extracted", func() {
@@ -114,7 +114,7 @@ func TestGitCommit(t *testing.T) {
 			}
 			position, err := commit.GetPositionNumber()
 			So(err, ShouldBeNil)
-			So(position.Number, ShouldEqual, 43)
+			So(position.Number, ShouldEqual, 42)
 		})
 
 		Convey("invalid format", func() {
