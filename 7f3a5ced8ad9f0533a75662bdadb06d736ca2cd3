@@ -16,6 +16,46 @@
       "message": "I have uploaded new set.  \n\nMove router_states from DutState to WifiRouter. Will change it back if there is concern. \n\nRemoved Topology for now. Will include the labels once wifi team come back with their proposal. \n\nRemove Type for now. Also will get back to this after Wifi\u0027s proposal.  ",
       "revId": "7f3a5ced8ad9f0533a75662bdadb06d736ca2cd3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0386e59f_21d5ebf7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-01-14T21:04:03Z",
+      "side": 1,
+      "message": "lgtm % comments",
+      "revId": "7f3a5ced8ad9f0533a75662bdadb06d736ca2cd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6a5448d_49edac1e",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/dut_state.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-01-14T21:04:03Z",
+      "side": 1,
+      "message": "may need rephrase",
+      "range": {
+        "startLine": 23,
+        "startChar": 5,
+        "endLine": 23,
+        "endChar": 37
+      },
+      "revId": "7f3a5ced8ad9f0533a75662bdadb06d736ca2cd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
