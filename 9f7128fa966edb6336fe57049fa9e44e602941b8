@@ -178,6 +178,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "42c33dc5_60ce0c6a",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/dut_state.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-01-14T21:02:13Z",
+      "side": 1,
+      "message": "just more code work to update it. sounds like put router_state into router makes more sense.",
+      "parentUuid": "4a99b66f_861fb505",
+      "revId": "9f7128fa966edb6336fe57049fa9e44e602941b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c525f4ad_e20859c8",
         "filename": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/peripherals.proto",
         "patchSetId": 1
