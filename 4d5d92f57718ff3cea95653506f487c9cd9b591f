@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d23e025a_7d2af60f",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_updater.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-14T22:15:02Z",
+      "side": 1,
+      "message": "you can just do \n```\nif !updatableServoNames[device.Type] {\n   ...\n}\n```",
+      "range": {
+        "startLine": 41,
+        "startChar": 4,
+        "endLine": 41,
+        "endChar": 50
+      },
+      "revId": "4d5d92f57718ff3cea95653506f487c9cd9b591f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d49a29b3_f9cb633c",
         "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_updater.go",
         "patchSetId": 3
