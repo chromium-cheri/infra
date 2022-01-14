@@ -16,6 +16,24 @@
       "message": "Ahh, sorry, one other thing I forgot to mention in the last round of review - could we add a test for this case? \n\nHere\u0027s an example of an existing place where we test our filtering code in React: https://source.chromium.org/chromium/infra/infra/+/main:appengine/monorail/static_src/react/ReactAutocomplete.test.tsx;l\u003d42",
       "revId": "51169c54ad8fd4aac0209d461af5a36078ee213f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd478697_c2a2f56a",
+        "filename": "appengine/monorail/static_src/react/ReactAutocomplete.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2022-01-14T00:02:04Z",
+      "side": 1,
+      "message": "thanks for the reminder. what is the script to run the react unit test? `make karma` didn\u0027t seems work",
+      "parentUuid": "a69135e3_11a3c629",
+      "revId": "51169c54ad8fd4aac0209d461af5a36078ee213f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
