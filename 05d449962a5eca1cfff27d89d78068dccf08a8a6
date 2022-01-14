@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f1e4345a_e76f0bd8",
+        "filename": "go/src/infra/appengine/weetbix/frontend/handlers/routes.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-01-14T03:23:04Z",
+      "side": 1,
+      "message": "\u003e A web app doesn\u0027t send preflight requests to its own origin.\n\nCan XSRF happen on the same origin? Isn\u0027t the whole point about XSRF is that it\u0027s a request from a different \u0027site\u0027?\n\n\u003e Cross-origin requests that use only cookies do *not* send preflight requests and that\u0027s why XSRF tokens are important for them.\n\nThat\u0027s only true for simple request though. And PATCH is not one of them.\nhttps://developer.mozilla.org/en-US/docs/Web/HTTP/CORS#simple_requests",
+      "parentUuid": "f9b25249_cd6b0e3d",
+      "range": {
+        "startLine": 19,
+        "startChar": 1,
+        "endLine": 19,
+        "endChar": 61
+      },
+      "revId": "05d449962a5eca1cfff27d89d78068dccf08a8a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d88ed31d_f9d5ac44",
         "filename": "go/src/infra/appengine/weetbix/frontend/handlers/rules.go",
         "patchSetId": 2
