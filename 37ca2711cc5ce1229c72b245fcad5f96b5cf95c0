@@ -120,6 +120,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "85ca513c_90f9229e",
+        "filename": "go/src/infra/appengine/cr-rev/common/git_commit_test.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1367998
+      },
+      "writtenOn": "2022-01-14T19:32:00Z",
+      "side": 1,
+      "message": "Josip probably means replace instances of \"master\" with \"main in this file, as per sed syntax",
+      "parentUuid": "4843611b_094242be",
+      "revId": "37ca2711cc5ce1229c72b245fcad5f96b5cf95c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "23874d11_9991f21e",
         "filename": "go/src/infra/appengine/cr-rev/common/git_commit_test.go",
         "patchSetId": 17
