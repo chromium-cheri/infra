@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d5c3571_8503ab04",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-01-14T06:40:24Z",
+      "side": 1,
+      "message": "This is a good optimisation :-)",
+      "range": {
+        "startLine": 11,
+        "startChar": 2,
+        "endLine": 12,
+        "endChar": 45
+      },
+      "revId": "ea4fce41880c9333b2739faa2345b47b4182ff72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a97e44c4_ad0717d1",
+        "filename": "go/src/infra/appengine/weetbix/internal/analysis/cluster_summaries.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-01-14T06:40:24Z",
+      "side": 1,
+      "message": "Within realm, ingested_invocation_id, test_id, variant_hash:\n - variant\n - presubmit_run_id\n - partition_time\n - is_ingested_invocation_blocked\n - is_exonerated\nshould all always be the same.\n\nSo it might be clearer to remove these from the \"group by\" clause and ANY_VALUE them up top instead (the query output should remain unchanged). (Though maybe exception should be made for partition_time, since it is what the table is partitioned by and what you order by.)",
+      "range": {
+        "startLine": 380,
+        "startChar": 3,
+        "endLine": 382,
+        "endChar": 16
+      },
+      "revId": "ea4fce41880c9333b2739faa2345b47b4182ff72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
