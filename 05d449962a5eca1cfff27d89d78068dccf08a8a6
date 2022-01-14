@@ -122,6 +122,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "46f8d110_6728c160",
+        "filename": "go/src/infra/appengine/weetbix/frontend/handlers/routes.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-01-14T03:38:45Z",
+      "side": 1,
+      "message": "\u003e I was commenting on why Patrick didn\u0027t see anything in the chrome console. There was no cross-origin requests.\n\nI see.\n\n\u003e Considering how arbitrary these rules are, and that adding XSRF tokens is not that hard, in cookie-based stuff I own I usually prefer to add them to all state-modifying requests just to be safe from someone forgetting that changing PATCH to POST would introduce a security issue.\n\nI think this is fair. Those rules are indeed very arbitrary.",
+      "parentUuid": "1d1cb012_aee6397f",
+      "range": {
+        "startLine": 19,
+        "startChar": 1,
+        "endLine": 19,
+        "endChar": 61
+      },
+      "revId": "05d449962a5eca1cfff27d89d78068dccf08a8a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d88ed31d_f9d5ac44",
         "filename": "go/src/infra/appengine/weetbix/frontend/handlers/rules.go",
         "patchSetId": 2
