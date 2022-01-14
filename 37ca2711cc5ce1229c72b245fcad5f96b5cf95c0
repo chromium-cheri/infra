@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "00f94de2_67709b30",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 17
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2022-01-14T19:28:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f8bcf43_16f4dd5a",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 21
+      },
+      "revId": "37ca2711cc5ce1229c72b245fcad5f96b5cf95c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0128586f_a5a50829",
@@ -37,6 +61,24 @@
       "writtenOn": "2022-01-14T17:36:50Z",
       "side": 1,
       "message": "It appears that footer.ParseMessage will reformat string, so let\u0027s add a comment why it\u0027s not \"git-svn-id\" (since commits do use that form, e.g.\nhttps://chromium.googlesource.com/chromium/src/+/c14d891d44f0afff64e56ed7c9702df1d807b1ee )",
+      "revId": "37ca2711cc5ce1229c72b245fcad5f96b5cf95c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66c72d77_4db9f616",
+        "filename": "go/src/infra/appengine/cr-rev/common/git_commit.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2022-01-14T19:28:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0128586f_a5a50829",
       "revId": "37ca2711cc5ce1229c72b245fcad5f96b5cf95c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -60,6 +102,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4843611b_094242be",
+        "filename": "go/src/infra/appengine/cr-rev/common/git_commit_test.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2022-01-14T19:28:59Z",
+      "side": 1,
+      "message": "What do you mean?",
+      "parentUuid": "4c40be9b_fb3a743c",
+      "revId": "37ca2711cc5ce1229c72b245fcad5f96b5cf95c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "23874d11_9991f21e",
         "filename": "go/src/infra/appengine/cr-rev/common/git_commit_test.go",
         "patchSetId": 17
@@ -71,6 +131,30 @@
       "writtenOn": "2022-01-14T18:40:21Z",
       "side": 1,
       "message": "nit: multiple",
+      "range": {
+        "startLine": 111,
+        "startChar": 10,
+        "endLine": 111,
+        "endChar": 19
+      },
+      "revId": "37ca2711cc5ce1229c72b245fcad5f96b5cf95c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "508529a8_03962384",
+        "filename": "go/src/infra/appengine/cr-rev/common/git_commit_test.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1529602
+      },
+      "writtenOn": "2022-01-14T19:28:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "23874d11_9991f21e",
       "range": {
         "startLine": 111,
         "startChar": 10,
