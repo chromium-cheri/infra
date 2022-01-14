@@ -144,6 +144,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7f1b51d_869d5cb2",
+        "filename": "go/src/infra/appengine/weetbix/frontend/handlers/routes.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-01-14T04:07:52Z",
+      "side": 1,
+      "message": "\u003e How PatchRule is authenticated? If it is authenticated using cookies, it needs XSRF tokens. If it is authenticated using \"Authorization\" header with ID or OAuth tokens, it doesn\u0027t need XSRF tokens.\n\nWe\u0027re using what (I believe) is the standard LUCI auth solution, being the `auth.Authenticate(srv.CookieAuth)` middleware. Requests in Chrome show LUCISID (LUCI Session ID?) cookie, no Authorisation header. So I think it\u0027s fairly safe to say we\u0027re using Cookie-based auth.\n\n\u003e Considering how arbitrary these rules are, and that adding XSRF tokens is not that hard, in cookie-based stuff I own I usually prefer to add them to all state-modifying requests just to be safe from someone forgetting that changing PATCH to POST would introduce a security issue.\n\nSGTM.",
+      "parentUuid": "46f8d110_6728c160",
+      "range": {
+        "startLine": 19,
+        "startChar": 1,
+        "endLine": 19,
+        "endChar": 61
+      },
+      "revId": "05d449962a5eca1cfff27d89d78068dccf08a8a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d88ed31d_f9d5ac44",
