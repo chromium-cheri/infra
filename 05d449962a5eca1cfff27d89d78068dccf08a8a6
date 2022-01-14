@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6eccc483_932598ec",
+        "filename": "go/src/infra/appengine/weetbix/frontend/handlers/routes.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-01-14T01:12:21Z",
+      "side": 1,
+      "message": "warning: I\u0027m not a security expert.\n\nSince this is not a simple request and is protected by the preflight request when requested by a 3rd party domain. I think there\u0027s no way to trigger XSRF.\n\nBut I could be wrong.",
+      "range": {
+        "startLine": 19,
+        "startChar": 1,
+        "endLine": 19,
+        "endChar": 61
+      },
+      "revId": "05d449962a5eca1cfff27d89d78068dccf08a8a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d88ed31d_f9d5ac44",
+        "filename": "go/src/infra/appengine/weetbix/frontend/handlers/rules.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-01-14T01:12:21Z",
+      "side": 1,
+      "message": "XSRF is a HTTP concept. Is there any reason we check it here rather than in PatchRule?",
+      "range": {
+        "startLine": 162,
+        "startChar": 1,
+        "endLine": 164,
+        "endChar": 2
+      },
+      "revId": "05d449962a5eca1cfff27d89d78068dccf08a8a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "174ac1f5_55443ab0",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/libs/xsrf.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-01-14T01:12:21Z",
+      "side": 1,
+      "message": "do we need to update this elsewhere?\ncan we use a module-scoped variable instead?\ne.g.\n```\n\nlet xsrfToken: XSRFTokenCache | null \u003d null;\n\nexport async function ObtainXSRFToken() {\n  ...\n}\n```",
+      "range": {
+        "startLine": 3,
+        "startChar": 23,
+        "endLine": 3,
+        "endChar": 32
+      },
+      "revId": "05d449962a5eca1cfff27d89d78068dccf08a8a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d899a266_dfc0f51f",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/libs/xsrf.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-01-14T01:12:21Z",
+      "side": 1,
+      "message": "why do we use PascalCase instead of camelCase here?",
+      "range": {
+        "startLine": 8,
+        "startChar": 22,
+        "endLine": 8,
+        "endChar": 37
+      },
+      "revId": "05d449962a5eca1cfff27d89d78068dccf08a8a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
