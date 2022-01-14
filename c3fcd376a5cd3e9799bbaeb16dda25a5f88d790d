@@ -16,6 +16,103 @@
       "message": "Built from https://docs.google.com/document/d/1HWtB2mh_JJzS4tABdLCiroglr5lQXEDM3VUtkjY_Zlw/edit",
       "revId": "c3fcd376a5cd3e9799bbaeb16dda25a5f88d790d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24bb1bfd_221d6902",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1377977
+      },
+      "writtenOn": "2022-01-14T22:40:06Z",
+      "side": 1,
+      "message": "Thank you for incorporating these changes, Andrew!\n\nLGTM with a few blocking comments.",
+      "revId": "c3fcd376a5cd3e9799bbaeb16dda25a5f88d790d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8dd63c3a_0a3b0c0a",
+        "filename": "appengine/monorail/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1377977
+      },
+      "writtenOn": "2022-01-14T22:40:06Z",
+      "side": 1,
+      "message": "Maybe worth adding the instructions:\n\n```\nsudo apt install python2.7 python2.7-dev python-is-python2\n```",
+      "revId": "c3fcd376a5cd3e9799bbaeb16dda25a5f88d790d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0787aba8_520ac59a",
+        "filename": "appengine/monorail/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1377977
+      },
+      "writtenOn": "2022-01-14T22:40:06Z",
+      "side": 1,
+      "message": "I think it\u0027s a bit cleaner to download this somewhere other than $PWD since it will then need to be `git restore`d in order to pull/rebase.\n\n```\ncurl -O /tmp/get-pip.py https://bootstrap.pypa.io/pip/2.7/get-pip.py\nsudo python /tmp/get-pip.py\n```",
+      "revId": "c3fcd376a5cd3e9799bbaeb16dda25a5f88d790d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6976c30_2af1bf74",
+        "filename": "appengine/monorail/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1377977
+      },
+      "writtenOn": "2022-01-14T22:40:06Z",
+      "side": 1,
+      "message": "sudo should not be required here. Otherwise, the created `venv` dir is owned by root and harder to work with.",
+      "range": {
+        "startLine": 65,
+        "startChar": 12,
+        "endLine": 65,
+        "endChar": 16
+      },
+      "revId": "c3fcd376a5cd3e9799bbaeb16dda25a5f88d790d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72cedb52_3644207c",
+        "filename": "appengine/monorail/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1377977
+      },
+      "writtenOn": "2022-01-14T22:40:06Z",
+      "side": 1,
+      "message": "I think this didn\u0027t work because systemwide `virtualenv` (python3) can conflict. Instead, I\u0027d recommend:\n\n```\npython -m virtualenv venv`\n```",
+      "range": {
+        "startLine": 66,
+        "startChar": 12,
+        "endLine": 66,
+        "endChar": 22
+      },
+      "revId": "c3fcd376a5cd3e9799bbaeb16dda25a5f88d790d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
