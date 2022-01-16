@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea2ffb64_f10d4c0f",
+        "filename": "recipes/recipe_modules/support_3pp/run_script.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-01-16T23:36:43Z",
+      "side": 1,
+      "message": "Have you checked that all the fetch.py scripts are py3-compatible?",
+      "revId": "fd30b8a30c7edc439fbaee4797fc3430fac022f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "276e8d48_90eb1d57",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-01-16T23:36:43Z",
+      "side": 1,
+      "message": "nit: May as well say \"archives\" now",
+      "revId": "fd30b8a30c7edc439fbaee4797fc3430fac022f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
