@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "68bc878d_035619fe",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_updater.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-01-16T01:18:29Z",
+      "side": 1,
+      "message": "Indeed! That is simple and elegant.\n\nI have updated the CL with this.",
+      "parentUuid": "d23e025a_7d2af60f",
+      "range": {
+        "startLine": 41,
+        "startChar": 4,
+        "endLine": 41,
+        "endChar": 50
+      },
+      "revId": "4d5d92f57718ff3cea95653506f487c9cd9b591f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d49a29b3_f9cb633c",
@@ -37,6 +61,24 @@
       "writtenOn": "2022-01-14T22:12:53Z",
       "side": 1,
       "message": "probably separate CL. but can we log error if it happened.",
+      "revId": "4d5d92f57718ff3cea95653506f487c9cd9b591f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc31d365_84cf1cfd",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_updater.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-01-16T01:18:29Z",
+      "side": 1,
+      "message": "Ack. I will create a separate CL for that.",
+      "parentUuid": "d49a29b3_f9cb633c",
       "revId": "4d5d92f57718ff3cea95653506f487c9cd9b591f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
