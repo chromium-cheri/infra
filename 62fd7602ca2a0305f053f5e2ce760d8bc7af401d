@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9499a071_d5e44552",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-01-16T23:30:05Z",
+      "side": 1,
+      "message": "Nicely done!",
+      "revId": "62fd7602ca2a0305f053f5e2ce760d8bc7af401d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "921d1b20_df349d85",
+        "filename": "3pp/apr/install.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-01-16T23:30:05Z",
+      "side": 1,
+      "message": "Just fyi, in another package I ran across an issue where setting CFLAGS in the environment caused certain default flags, like -O2, not to be used. The behavior probably varies per-package; you may just want to double-check that the final flags include any sensible ones like optimization.",
+      "revId": "62fd7602ca2a0305f053f5e2ce760d8bc7af401d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5af3c9c_22d394e7",
+        "filename": "3pp/apr/patches/0001-Handle-macOS-11-and-later-properly.patch",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-01-16T23:30:05Z",
+      "side": 1,
+      "message": "Is this just taking a patch from upstream? If so, you might want to link to the original in the description.\n\nIf it\u0027s your own patch, could you explain a little more what the issue is and how this fixes it?",
+      "revId": "62fd7602ca2a0305f053f5e2ce760d8bc7af401d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
