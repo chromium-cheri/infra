@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55b707d2_3817200e",
+        "filename": "go/src/infra/appengine/weetbix/frontend/handlers/rules.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-01-17T06:02:05Z",
+      "side": 1,
+      "message": "nit: the etag is not used when checking xsrf token. move this just before L143",
+      "range": {
+        "startLine": 142,
+        "startChar": 1,
+        "endLine": 142,
+        "endChar": 52
+      },
+      "revId": "fddf212c492848c7225d455b2dcf42ad4c8e4f65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
