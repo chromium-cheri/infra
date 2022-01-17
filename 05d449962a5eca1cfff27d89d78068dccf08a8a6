@@ -191,6 +191,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "daaf6789_2e19b39a",
+        "filename": "go/src/infra/appengine/weetbix/frontend/handlers/rules.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-01-17T05:34:19Z",
+      "side": 1,
+      "message": "Good point. I think at the time I thought it was easier to re-use the same error handling as for ValidationErrors, but it is probably cleaner overall to keep the separation of HTTP concepts from the logical update.",
+      "parentUuid": "d88ed31d_f9d5ac44",
+      "range": {
+        "startLine": 162,
+        "startChar": 1,
+        "endLine": 164,
+        "endChar": 2
+      },
+      "revId": "05d449962a5eca1cfff27d89d78068dccf08a8a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "174ac1f5_55443ab0",
@@ -214,6 +238,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "777fe239_e94436a3",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/libs/xsrf.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-01-17T05:34:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "174ac1f5_55443ab0",
+      "range": {
+        "startLine": 3,
+        "startChar": 23,
+        "endLine": 3,
+        "endChar": 32
+      },
+      "revId": "05d449962a5eca1cfff27d89d78068dccf08a8a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d899a266_dfc0f51f",
@@ -227,6 +275,30 @@
       "writtenOn": "2022-01-14T01:12:21Z",
       "side": 1,
       "message": "why do we use PascalCase instead of camelCase here?",
+      "range": {
+        "startLine": 8,
+        "startChar": 22,
+        "endLine": 8,
+        "endChar": 37
+      },
+      "revId": "05d449962a5eca1cfff27d89d78068dccf08a8a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "196664e0_39f733ce",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/libs/xsrf.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-01-17T05:34:19Z",
+      "side": 1,
+      "message": "Because my head was still writing go code :). Thanks.",
+      "parentUuid": "d899a266_dfc0f51f",
       "range": {
         "startLine": 8,
         "startChar": 22,
