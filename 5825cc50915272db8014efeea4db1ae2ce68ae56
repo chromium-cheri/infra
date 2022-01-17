@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "001c94cd_b19bd4dc",
+        "filename": "go/src/infra/appengine/gofindit/proto/gofindit.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-01-17T06:00:04Z",
+      "side": 1,
+      "message": "This should probably be in a separate service so it can be access controlled and it doesn\u0027t confuse readers of this API.",
+      "revId": "5825cc50915272db8014efeea4db1ae2ce68ae56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d905b956_24c6c37c",
+        "filename": "go/src/infra/appengine/gofindit/proto/gofindit.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-01-17T06:00:04Z",
+      "side": 1,
+      "message": "I would like to see a list of in-progress/completed runs with results and links to the builders that are part of this analysis.\n\nApart from being useful for debugging, showing in-progress builds will give sheriffs confidence the system is working, and if there are errors in the bisection, this will enable other interested parties to investigate the errors without needing to rely on us.",
+      "revId": "5825cc50915272db8014efeea4db1ae2ce68ae56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60903c1e_a5461c76",
+        "filename": "go/src/infra/appengine/gofindit/proto/gofindit.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-01-17T06:00:04Z",
+      "side": 1,
+      "message": "This isn\u0027t capable of representing an n-section.  Is that a problem?",
+      "revId": "5825cc50915272db8014efeea4db1ae2ce68ae56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4bf09c62_e4544e10",
+        "filename": "go/src/infra/appengine/gofindit/proto/gofindit.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-01-17T06:00:04Z",
+      "side": 1,
+      "message": "maybe leave this out for now as the design states it is compile failure only",
+      "revId": "5825cc50915272db8014efeea4db1ae2ce68ae56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
