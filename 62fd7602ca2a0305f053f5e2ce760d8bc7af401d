@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "823ee42d_ddb8c6a9",
+        "filename": "3pp/apr/install.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1476473
+      },
+      "writtenOn": "2022-01-17T18:28:00Z",
+      "side": 1,
+      "message": "Thanks Brian. Looks -O2 and -g will be omitted when CFLAGS is presented in the env, compared to when it is not set. so I will just add it back in the CFLAGS.",
+      "parentUuid": "921d1b20_df349d85",
+      "revId": "62fd7602ca2a0305f053f5e2ce760d8bc7af401d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e5af3c9c_22d394e7",
@@ -48,6 +66,24 @@
       "writtenOn": "2022-01-16T23:30:05Z",
       "side": 1,
       "message": "Is this just taking a patch from upstream? If so, you might want to link to the original in the description.\n\nIf it\u0027s your own patch, could you explain a little more what the issue is and how this fixes it?",
+      "revId": "62fd7602ca2a0305f053f5e2ce760d8bc7af401d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "722b2597_25d90c0b",
+        "filename": "3pp/apr/patches/0001-Handle-macOS-11-and-later-properly.patch",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1476473
+      },
+      "writtenOn": "2022-01-17T18:28:00Z",
+      "side": 1,
+      "message": "Added the link to the original. Thanks!",
+      "parentUuid": "e5af3c9c_22d394e7",
       "revId": "62fd7602ca2a0305f053f5e2ce760d8bc7af401d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
