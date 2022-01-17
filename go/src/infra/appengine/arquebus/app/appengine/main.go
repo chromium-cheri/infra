@@ -20,6 +20,9 @@ import (
 
 	"google.golang.org/appengine"
 
+	// TODO: remove(crbug/1242998): remove once safe get becomes datastore default.
+	_ "go.chromium.org/luci/gae/service/datastore/crbug1242998safeget"
+
 	"go.chromium.org/luci/appengine/gaemiddleware/standard"
 	"go.chromium.org/luci/appengine/tq"
 	"go.chromium.org/luci/common/data/rand/mathrand"
