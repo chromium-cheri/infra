@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a190f7f_a852130b",
+        "filename": "recipes/recipe_modules/support_3pp/run_script.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1483389
+      },
+      "writtenOn": "2022-01-17T00:48:46Z",
+      "side": 1,
+      "message": "Oops, this is not required for this change. This was for when I was trying to make my own install.py script, and the zstandard wheel was only on py3.\n\nReverted.",
+      "parentUuid": "ea2ffb64_f10d4c0f",
+      "revId": "fd30b8a30c7edc439fbaee4797fc3430fac022f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "276e8d48_90eb1d57",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-01-16T23:36:43Z",
       "side": 1,
       "message": "nit: May as well say \"archives\" now",
+      "revId": "fd30b8a30c7edc439fbaee4797fc3430fac022f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f55df7b_fa7fdc01",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1483389
+      },
+      "writtenOn": "2022-01-17T00:48:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "276e8d48_90eb1d57",
       "revId": "fd30b8a30c7edc439fbaee4797fc3430fac022f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
