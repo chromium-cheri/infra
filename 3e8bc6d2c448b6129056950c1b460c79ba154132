@@ -165,6 +165,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcb78e41_8daf6185",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2022-01-18T02:22:39Z",
+      "side": 1,
+      "message": "I think I have updated them in the last updated version.\nLet me close this comment first as it corresponds to the initial version and we can refer to the latest patchset.",
+      "parentUuid": "04b45062_13e446cd",
+      "revId": "3e8bc6d2c448b6129056950c1b460c79ba154132",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8aee06b0_04634d87",
@@ -202,6 +220,30 @@
       "side": 1,
       "message": "Because we can now know whether the test results are from the specified board or other boards according to the path to logs files in storage. I will leave the corresponding warning in the analysis process when coming to the condition.",
       "parentUuid": "8aee06b0_04634d87",
+      "range": {
+        "startLine": 80,
+        "startChar": 2,
+        "endLine": 80,
+        "endChar": 16
+      },
+      "revId": "3e8bc6d2c448b6129056950c1b460c79ba154132",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "199785f4_23665c44",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2022-01-18T02:22:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "85a1dbdf_208a00c2",
       "range": {
         "startLine": 80,
         "startChar": 2,
