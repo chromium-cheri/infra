@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "103f1901_e0c2a819",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2022-01-18T20:14:01Z",
+      "side": 1,
+      "message": "Let\u0027s add \n\n`bug: monorail:6891`\n\nhere, so that there\u0027s a paper trail for this project tied to this CL.",
+      "revId": "cb3b38c449575a60e37cc32ffd1948541fbc8ee6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce20ce98_27d52814",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/IssueWizardUtils.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2022-01-18T20:14:01Z",
+      "side": 1,
+      "message": "It\u0027s hard to review these functions without context on why these data types are being generated - ie: why does the UI need these questions in these particular Maps? \n\nCould we add JS docs explaining what these functions are for/trying to do?",
+      "revId": "cb3b38c449575a60e37cc32ffd1948541fbc8ee6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6bc9c604_d8aeaef4",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/IssueWizardUtils.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2022-01-18T20:14:01Z",
+      "side": 1,
+      "message": "Nit: Are these functions missing return type annotations?",
+      "range": {
+        "startLine": 3,
+        "startChar": 52,
+        "endLine": 3,
+        "endChar": 55
+      },
+      "revId": "cb3b38c449575a60e37cc32ffd1948541fbc8ee6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f2b0147_ef83386b",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/IssueWizardUtils.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2022-01-18T20:14:01Z",
+      "side": 1,
+      "message": "Nit: Questions",
+      "range": {
+        "startLine": 19,
+        "startChar": 30,
+        "endLine": 19,
+        "endChar": 39
+      },
+      "revId": "cb3b38c449575a60e37cc32ffd1948541fbc8ee6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
