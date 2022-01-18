@@ -30,7 +30,8 @@ const servoRepairPlanBody = `
 	"init_dut_for_servo",
 	"servo_testlab_enabled",
 	"servo_detect_usbkey",
-	"update_servo_type_label"
+	"update_servo_type_label",
+	"servo_working_final_state"
 ],
 "actions": {
 	"servo_host_servod_start": {
@@ -47,7 +48,16 @@ const servoRepairPlanBody = `
 			"servo_host_servod_restart"
 		]
 	},
+	"servo_host_info_prior_state": {
+		"exec_extra_args": [
+			"state:MISSING_CONFIG"
+		],
+		"exec_name": "servo_set_servo_state"
+	},
 	"servo_host_info": {
+		"dependencies": [
+			"servo_host_info_prior_state"
+		],
 		"exec_name":"dut_has_name"
 	},
 	"servod_info": {
@@ -552,5 +562,11 @@ const servoRepairPlanBody = `
 	},
 	"servod_restart_dut": {
 		"exec_name":"sample_pass"
+	},
+	"servo_working_final_state": {
+		"exec_extra_args": [
+			"state:WORKING"
+		],
+		"exec_name": "servo_set_servo_state"
 	}
 }`
