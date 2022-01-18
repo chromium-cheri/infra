@@ -113,10 +113,6 @@ You need to <a href="{{.Login}}">login</a> with @google.com account to access co
 </html>`))
 )
 
-func init() {
-	http.Handle("/compiler_proxy_log/", http.StripPrefix("/compiler_proxy_log/", http.HandlerFunc(compilerProxyLogHandler)))
-}
-
 // compilerProxyLogHandler handles /<path> for compiler_proxy.INFO log file in gs://chrome-goma-log/<path>
 func compilerProxyLogHandler(w http.ResponseWriter, req *http.Request) {
 	ctx := req.Context()

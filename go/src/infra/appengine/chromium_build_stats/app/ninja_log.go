@@ -248,11 +248,6 @@ ninja end: {{ .EndTime }} <br />
 `))
 )
 
-func init() {
-	http.Handle("/ninja_log/", http.StripPrefix("/ninja_log/", http.HandlerFunc(ninjaLogHandler)))
-	http.Handle("/upload_ninja_log/", http.HandlerFunc(uploadNinjaLogHandler))
-}
-
 func uploadNinjaLogHandler(w http.ResponseWriter, r *http.Request) {
 	ctx := r.Context()
 

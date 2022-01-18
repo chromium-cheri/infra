@@ -29,10 +29,6 @@ type Req struct {
 	pubsub.PubsubMessage `json:"message"`
 }
 
-func init() {
-	http.Handle("/_ah/push-handlers/pubsub", http.HandlerFunc(pubsubHandler))
-}
-
 func pubsubHandler(w http.ResponseWriter, req *http.Request) {
 	ctx := req.Context()
 	body, err := ioutil.ReadAll(req.Body)
