@@ -477,7 +477,7 @@ func servoHostIsLabstationExec(ctx context.Context, args *execs.RunArgs, actionA
 
 // servoUsesServodContainerExec checks if the servo uses a servod-container.
 func servoUsesServodContainerExec(ctx context.Context, args *execs.RunArgs, actionArgs []string) error {
-	if !IsContainerizedServoHost(ctx, args) {
+	if !IsContainerizedServoHost(ctx, args.DUT.ServoHost.ContainerName) {
 		return errors.Reason("servo not using servod container").Err()
 	}
 	return nil
@@ -608,6 +608,48 @@ func initDutForServoExec(ctx context.Context, args *execs.RunArgs, actionArgs []
 	return nil
 }
 
+// servoUpdateServoFirmwareExec will update all the servo devices' firmware based on the condition specified by the actionArgs
+//
+// @params try_attempt_count:  Count of attempts to update servo. For force option the count attempts is always 1 (one).
+// @params try_force_update_after_fail:   Try force force option if fail to update in normal mode.
+// @params force_update:       Run updater with force option. Override try_force_update option.
+// @params ignore_version:     Do not check the version on the device.
+//
+// @params: actionArgs should be in the format of:
+// ["try_attempt_count:3", "try_force_update_after_fail:true", "force_update:false", "ignore_version:false"]
+func servoUpdateServoFirmwareExec(ctx context.Context, args *execs.RunArgs, actionArgs []string) error {
+	fwUpdateMap := execs.ParseActionArgs(ctx, actionArgs, execs.DefaultSplitter)
+	tryAttemptCount := fwUpdateMap.AsInt(ctx, "try_attempt_count")
+	// if the passed in "try_attempt_count" is either 0 or cannot be parsed successfully,
+	// then, we default the count to be 1 to at least try to update it once.
+	if tryAttemptCount == 0 {
+		tryAttemptCount = 1
+	}
+	tryForceUpdateAfterFail := fwUpdateMap.AsBool(ctx, "try_force_update_after_fail")
+	forceUpdate := fwUpdateMap.AsBool(ctx, "force_update")
+	ignoreVersion := fwUpdateMap.AsBool(ctx, "ignore_version")
+	run := args.NewRunner(args.DUT.ServoHost.Name)
+	if forceUpdate {
+		tryAttemptCount = 1
+		tryForceUpdateAfterFail = false
+	}
+	devices := topology.AllDevices(args.DUT.ServoHost.ServoTopology)
+	fwUpdateDeviceReq := FwUpdateDeviceRequest{
+		ServoHostName:           args.DUT.ServoHost.Name,
+		FirmwareChannel:         args.DUT.ServoHost.Servo.FirmwareChannel,
+		Devices:                 devices,
+		TryAttemptCount:         tryAttemptCount,
+		TryForceUpdateAfterFail: tryForceUpdateAfterFail,
+		ForceUpdate:             forceUpdate,
+		IgnoreVersion:           ignoreVersion,
+	}
+	failBoards := fwUpdateDeviceReq.FailedFwUpdateBoards(ctx, run)
+	if len(failBoards) != 0 {
+		return errors.Reason("servo update servo firmware: %d servo devices fails the update process", len(failBoards)).Err()
+	}
+	return nil
+}
+
 func init() {
 	execs.Register("servo_host_servod_init", servodInitActionExec)
 	execs.Register("servo_host_servod_stop", servodStopActionExec)
@@ -627,4 +669,5 @@ func init() {
 	execs.Register("servo_servod_old_logs_cleanup", servoServodOldLogsCleanupExec)
 	execs.Register("servo_battery_charging", servoValidateBatteryChargingExec)
 	execs.Register("init_dut_for_servo", initDutForServoExec)
+	execs.Register("servo_update_servo_firmware", servoUpdateServoFirmwareExec)
 }
