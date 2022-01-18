@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b08c5745_e0cd3302",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-18T17:23:37Z",
+      "side": 1,
+      "message": "LGTM % commnets.\n\nI am ok to address them later",
+      "revId": "13fcaaaba8d137c0f1ec0a90cb5f2e97f851e765",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2d5a234_99f17342",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/config/config.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-18T17:23:37Z",
+      "side": 1,
+      "message": "next CL: we can add labstation config and the drop thenm on the next to make more clear.",
+      "revId": "13fcaaaba8d137c0f1ec0a90cb5f2e97f851e765",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7eee2e84_dfcbe5fe",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/config/config.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-18T17:23:37Z",
+      "side": 1,
+      "message": "nit: if possible add example to the desscription.",
+      "revId": "13fcaaaba8d137c0f1ec0a90cb5f2e97f851e765",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
