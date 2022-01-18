@@ -110,8 +110,7 @@ func mainServoDeviceHelper(servoType string) (string, error) {
 }
 
 // IsContainerizedServoHost checks if the servohost is using servod container.
-func IsContainerizedServoHost(ctx context.Context, args *execs.RunArgs) bool {
-	servodContainerName := args.DUT.ServoHost.ContainerName
+func IsContainerizedServoHost(ctx context.Context, servodContainerName string) bool {
 	if servodContainerName == "" {
 		return false
 	}
