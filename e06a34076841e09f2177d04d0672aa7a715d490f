@@ -113,6 +113,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "3cec7515_29edbde6",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/createrepair.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-01-18T17:45:20Z",
+      "side": 1,
+      "message": "It isn\u0027t an error message; it\u0027s the reason for the decision. I changed the name of this type to \"reason\" and made it an enum. routeLabstationRepairTask returns the reason why it made the decision that it made for both paths, the paris path and the legacy path.",
+      "parentUuid": "86836196_40420fe7",
+      "range": {
+        "startLine": 76,
+        "startChar": 98,
+        "endLine": 76,
+        "endChar": 105
+      },
+      "revId": "e06a34076841e09f2177d04d0672aa7a715d490f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "2e3c7c76_11c05535",
         "filename": "go/src/infra/appengine/crosskylabadmin/internal/ufs/ufs.go",
         "patchSetId": 6
