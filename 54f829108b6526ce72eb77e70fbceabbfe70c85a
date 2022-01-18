@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2820c76f_effcdc28",
+        "filename": "go/src/infra/cros/recovery/config_servo.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-01-18T23:58:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "43f0e480_54a04563",
+      "range": {
+        "startLine": 236,
+        "startChar": 2,
+        "endLine": 238,
+        "endChar": 4
+      },
+      "revId": "54f829108b6526ce72eb77e70fbceabbfe70c85a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a31a4254_a9b8f726",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-01-12T19:13:29Z",
       "side": 1,
       "message": "not related. here we need try rpm-cycle",
+      "range": {
+        "startLine": 245,
+        "startChar": 2,
+        "endLine": 247,
+        "endChar": 4
+      },
+      "revId": "54f829108b6526ce72eb77e70fbceabbfe70c85a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e38261d7_8019c7ca",
+        "filename": "go/src/infra/cros/recovery/config_servo.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-01-18T23:58:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a31a4254_a9b8f726",
       "range": {
         "startLine": 245,
         "startChar": 2,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a2f50a2_bb854a5b",
+        "filename": "go/src/infra/cros/recovery/config_servo.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-01-18T23:58:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6140f786_453b80fd",
+      "range": {
+        "startLine": 433,
+        "startChar": 2,
+        "endLine": 435,
+        "endChar": 4
+      },
+      "revId": "54f829108b6526ce72eb77e70fbceabbfe70c85a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "afddd2cd_8e56feb4",
@@ -93,6 +165,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d271d550_341c70f7",
+        "filename": "go/src/infra/cros/recovery/config_servo.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 517,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-01-18T23:58:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "afddd2cd_8e56feb4",
+      "range": {
+        "startLine": 515,
+        "startChar": 2,
+        "endLine": 517,
+        "endChar": 4
+      },
+      "revId": "54f829108b6526ce72eb77e70fbceabbfe70c85a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1c2be5f1_17294657",
@@ -106,6 +202,24 @@
       "writtenOn": "2022-01-12T19:13:29Z",
       "side": 1,
       "message": "please link which python repair action you migrating here.",
+      "revId": "54f829108b6526ce72eb77e70fbceabbfe70c85a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a43a345_7e378fc8",
+        "filename": "go/src/infra/cros/recovery/config_servo.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 618,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-01-18T23:58:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c2be5f1_17294657",
       "revId": "54f829108b6526ce72eb77e70fbceabbfe70c85a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
