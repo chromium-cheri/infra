@@ -2,7 +2,7 @@ create {
   platform_re: ".*-arm.*|.*-mips.*"
   unsupported: true
   source {
-    cpe_base_address: "cpe:/a:gnu:binutils:-"
+    cpe_base_address: "cpe:/a:bibutils_project:bibutils"
   }
 }
 
