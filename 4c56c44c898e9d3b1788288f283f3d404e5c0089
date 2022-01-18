@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73aa954a_33ed3df5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2022-01-18T19:59:38Z",
+      "side": 1,
+      "message": "Hey Brain,\n\nSuch land-and-revert is really pain for users.\nIs there any plan to support trybot for internal 3pp builders in Q1? It should not require lots of work, given my experience on chromium_3pp recipe.\n",
+      "revId": "4c56c44c898e9d3b1788288f283f3d404e5c0089",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
