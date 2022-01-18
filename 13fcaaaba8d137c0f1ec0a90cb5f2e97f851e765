@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa2490e8_ea92d35b",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/config/config.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-01-18T17:41:25Z",
+      "side": 1,
+      "message": "Ack. I\u0027ll fix the grouping of the labstation-related config values and deprecate their fields in later CLs.",
+      "parentUuid": "d2d5a234_99f17342",
+      "revId": "13fcaaaba8d137c0f1ec0a90cb5f2e97f851e765",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7eee2e84_dfcbe5fe",
@@ -48,6 +66,24 @@
       "writtenOn": "2022-01-18T17:23:37Z",
       "side": 1,
       "message": "nit: if possible add example to the desscription.",
+      "revId": "13fcaaaba8d137c0f1ec0a90cb5f2e97f851e765",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1378d51c_ad244b2c",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/config/config.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-01-18T17:41:25Z",
+      "side": 1,
+      "message": "Added example.",
+      "parentUuid": "7eee2e84_dfcbe5fe",
       "revId": "13fcaaaba8d137c0f1ec0a90cb5f2e97f851e765",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
