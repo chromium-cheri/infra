@@ -1,0 +1,232 @@
+// Copyright 2022 The Chromium Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+syntax = "proto3";
+
+package gofindit;
+
+option go_package = "infra/appengine/gofindit/proto;gofindit";
+
+service GoFinditService {
+  // QueryAnalysis is used to query for the status and result of an analysis
+  // The user can pass in the analysis_id (if known), or the failed build id
+  rpc QueryAnalysis(QueryAnalysisRequest) returns (QueryAnalysisResponse);
+
+  // TriggerAnalysis is used to trigger an analysis for a failed build.
+  // This RPC is called from a GoFindit client like SoM or Milo.
+  // If an existing analysis is found for the same failure, no new analysis
+  // will be triggered.
+  rpc TriggerAnalysis(TriggerAnalysisRequest) returns (TriggerAnalysisResponse);
+
+  // RPC called from bots to update the analysis progress
+  rpc UpdateAnalysis(UpdateAnalysisRequest) returns (UpdateAnalysisResponse);
+}
+
+message QueryAnalysisRequest {
+  // If the client knows the analysis id, they can use it.
+  string analysis_id = 1;
+  // Alternatively, they can pass the build failure information
+  // to query for the analysis.
+  BuildFailure build_failure = 2;
+  // Optionally, they can pass the bug associated with the failure.
+  // Findit will update the bug with analysis progress/result if it has not
+  // done so.
+  // This is mainly for SoM, which has information about bugs associated
+  // with a failure.
+  repeated BugInfo bug_info = 3;
+}
+
+message QueryAnalysisResponse {
+  // The analysis result corresponding to the analysis.
+  // Note that the analysis returned may be for a different build
+  // of the same builder, but GoFindit may determine that they are
+  // actually the same failure.
+  AnalysisResult result = 1;
+}
+
+message TriggerAnalysisRequest {
+  // failure for which to trigger the analysis.
+  BuildFailure build_failure = 1;
+  // Optionally, the client can pass the bug associated with the failure.
+  // Findit will update the bug with analysis progress/result.
+  // This is mainly for SoM, which has information about bugs associated
+  // with a failure.
+  repeated BugInfo bug_info = 2;
+}
+
+message TriggerAnalysisResponse {
+  // The analysis result corresponding to the request.
+  // It is either a new analysis or an existing one.
+  AnalysisResult result = 1;
+  // is_new_analysis will be set to true if a new analysis is triggered.
+  // It will be set to false if an existing analysis is used instead.
+  bool is_new_analysis = 2;
+}
+
+// RPC called from swarming bots to update the analysis progress
+message UpdateAnalysisRequest {
+  // The analysis that the bot runs
+  string analysis_id = 1;
+  // Swarming bot id
+  string bot_id = 2;
+  // Result of the rerun
+  RerunResult rerun_result = 3;
+}
+
+message UpdateAnalysisResponse {
+  // The next revision for the bot to run.
+  // This is because we can compile faster when the same bot runs
+  // multiple revisions.
+  // If this is not set, then there is no further revision to run.
+  // The bot can finish and be released.
+  Revision next_revision_to_run = 1;
+}
+
+// Analysis result contains result of an analysis
+message AnalysisResult {
+  // Id to identify this analysis  
+  string analysis_id = 1;
+  // The failure associated with the analysis.
+  BuildFailure build_failure = 2;
+  // Status of the analysis
+  AnalysisStatus status = 3;
+  // Buildbucket ID for the last passed build
+  int64 last_passed_bbid = 4;
+  // Buildbucket ID for the first failed build
+  int64 first_failed_bbid = 5;
+  // Result of heuristic analysis
+  HeuristicAnalysisResult heuristic_result = 6;
+  // Result of bisection analysis
+  BisectionAnalysisResult bisection_result= 7;
+  // Optional, if status = FOUND 
+  Revision culprit = 8;
+  // Actions we have taken with the culprit.
+  // More than one action may be taken, for example, reverting the culprit and
+  // commenting on the bug.
+  repeated CulpritAction culprit_action = 9;
+}
+
+message HeuristicAnalysisResult {
+  // The status of the heuristic analysis.
+  AnalysisStatus status = 1;
+  // One or more suspects of the heuristic analysis.
+  // This field exists only when status = FINISHED.
+  repeated HeuristicSuspect suspects = 2;
+}
+
+message HeuristicSuspect {
+  // A suspect revision of heuristic analysis.
+  Revision suspect = 1;
+  // A number from 0.0 to 1.0. The higher the number, the more likely the suspect
+  // is indeed the culprit.
+  float confidence = 2;
+  // The reason why heuristic analysis thinks the suspect is a possible culprit.
+  string reason = 3;
+  // Whether the suspect has been verified by the culprit verification component.
+  bool verified = 4;
+}
+
+message BisectionAnalysisResult {
+  // The status of the bisection analysis.
+  AnalysisStatus status = 1;
+  // Optional, the culprit revision, when status = FOUND
+  Revision culprit = 2;
+  // Optional, whether the culprit has been verified, when status = FOUND
+  bool verified = 3;
+  // Optional, when status = RUNNING
+  RegressionRange regressionRange = 4;
+  // Optional, when status = ERROR
+  string error_message = 5;
+}
+
+enum AnalysisStatus {
+  // The analysis has been created, but not yet started.
+  CREATED = 0;
+  // The analysis is running, but results have not been finalised.
+  RUNNING = 1;
+  // The analysis has finished and found the culprit/suspects
+  FOUND = 2;
+  // The analysis has finished but no culprit/suspect has been found
+  NOTFOUND = 3;
+  // The analysis results in an error
+  ERROR = 4;
+}
+
+// An action that GoFindit has taken with the culprit
+message CulpritAction {
+  CulpritActionType action_type = 1;
+  // URL to the revert CL, if action_type = CULPRIT_AUTO_REVERTED
+  // or REVERT_CL_CREATED
+  string revert_cl_url = 2;
+  // URL to the bug, if action_type = BUG_COMMENTED
+  string bug_url = 3;
+}
+
+enum CulpritActionType {
+  // No action has been taken with the culprit
+  NO_ACTION = 0;
+  // The culprit was auto reverted by GoFindit
+  CULPRIT_AUTO_REVERTED = 1;
+  // The revert CL for the culprit was created.
+  // Maybe waiting for a human to review or for the verification process
+  // to finish.
+  REVERT_CL_CREATED = 2;
+  // GoFindit made a comment on the culprit CL
+  CULPRIT_CL_COMMENTED = 3;
+  // GoFindit commented on the bug for the failure
+  BUG_COMMENTED = 4;
+}
+
+// Regression range is (last_passed..first_failed]
+message RegressionRange {
+  Revision lass_passed = 1;
+  Revision first_failed = 2;
+  // How many revisions between last passed (exclusively) and first failed (inclusively).
+  int32 number_of_revisions = 3;
+}
+
+message Revision {
+  string gitiles_host = 1;
+  string gitiles_project = 2;
+  string gitiles_ref = 3;
+  string gitiles_id = 4;
+  int32 commit_position = 5;
+}
+
+// RerunResult contains the result of one rerun.
+// It is for the bots to update result back to GoFindit.
+message RerunResult {
+  // The revision that the bot runs
+  Revision revision = 1;
+  // Status of the rerun
+  RerunStatus rerun_status = 2;
+  // Error message, in case of FAILED or INFRA_FAILED status
+  string error_message = 3;
+}
+
+// Build failure record a failure in a build.
+message BuildFailure {
+  // Buildbucket id for the failed build
+  int64 bbid = 1;
+  // failed_step_name should be 'compile' for compile failures.
+  string failed_step_name = 2;
+  // test_id of the failed test, in case of test failure.
+  string failed_test_id = 3;
+}
+
+// Information about a bug associated with a failure.
+// At the mean time, GoFindit only supports Monorail bug.
+message BugInfo {
+  // The project of the bug, e.g. chromium
+  string project = 1;
+  // Monorail bug ID
+  int32 bug_id = 2;
+}
+
+enum RerunStatus {
+  UNKNOWN = 0;
+  PASSED = 1;
+  FAILED = 2;
+  INFRA_FAILED = 3;
+}
