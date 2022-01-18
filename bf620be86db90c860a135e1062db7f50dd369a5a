@@ -23,6 +23,30 @@
       },
       "revId": "bf620be86db90c860a135e1062db7f50dd369a5a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53aa9b15_7d568dc8",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_power_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-01-18T23:58:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9d78907_63d46bd3",
+      "range": {
+        "startLine": 19,
+        "startChar": 56,
+        "endLine": 19,
+        "endChar": 63
+      },
+      "revId": "bf620be86db90c860a135e1062db7f50dd369a5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

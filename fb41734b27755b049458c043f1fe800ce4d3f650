@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb2be352_2e84534f",
+        "filename": "go/src/infra/cros/recovery/config_servo.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 566,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-01-18T23:58:37Z",
+      "side": 1,
+      "message": "As discussed last time, change it to 120 seconds.",
+      "parentUuid": "de4b51ee_100c1b45",
+      "range": {
+        "startLine": 566,
+        "startChar": 14,
+        "endLine": 566,
+        "endChar": 17
+      },
+      "revId": "fb41734b27755b049458c043f1fe800ce4d3f650",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6d88e807_3edd63c4",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0924ed00_fd78e980",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_power_execs.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-01-18T23:58:37Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6d88e807_3edd63c4",
+      "range": {
+        "startLine": 47,
+        "startChar": 2,
+        "endLine": 47,
+        "endChar": 105
+      },
+      "revId": "fb41734b27755b049458c043f1fe800ce4d3f650",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0bbf9814_b0aeace8",
@@ -60,6 +108,30 @@
       "writtenOn": "2022-01-11T18:07:28Z",
       "side": 1,
       "message": "i think that need to be able to be adjusted as here https://source.corp.google.com/chromeos_public/src/third_party/labpack/files/server/hosts/servo_repair.py;l\u003d1157 we have 30 seconds\n\n\nplease keep it outside the if/else block as we need wait in both cases after fail and when it did not fail.",
+      "range": {
+        "startLine": 52,
+        "startChar": 3,
+        "endLine": 52,
+        "endChar": 35
+      },
+      "revId": "fb41734b27755b049458c043f1fe800ce4d3f650",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "918f1ed2_fb1cd3d1",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_power_execs.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-01-18T23:58:37Z",
+      "side": 1,
+      "message": "pass by actionArgs, 5 default/",
+      "parentUuid": "0bbf9814_b0aeace8",
       "range": {
         "startLine": 52,
         "startChar": 3,
@@ -95,6 +167,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b29d15a0_e58768dd",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_power_execs.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-01-18T23:58:37Z",
+      "side": 1,
+      "message": "Since we add the reboot request parameter, will not return nil here. Still goes to the end of the function to see if the reboot parameter is true.",
+      "parentUuid": "754ebee4_31622872",
+      "range": {
+        "startLine": 59,
+        "startChar": 3,
+        "endLine": 59,
+        "endChar": 8
+      },
+      "revId": "fb41734b27755b049458c043f1fe800ce4d3f650",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "40e9c842_21557148",
         "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_power_execs.go",
         "patchSetId": 7
@@ -106,6 +202,30 @@
       "writtenOn": "2022-01-11T18:07:28Z",
       "side": 1,
       "message": "please use scope\n```\nif pdRoleValue, err :\u003d servodGetString(ctx, args, servodPdRoleCmd); err !\u003d nil {\n\treturn errors.Annotate(err, \"servod pd role toggle\").Err()\n} else if pdRoleValue \u003d\u003d servodPdRoleValueSrc {\n\tbreak\n}\n```",
+      "range": {
+        "startLine": 54,
+        "startChar": 2,
+        "endLine": 60,
+        "endChar": 3
+      },
+      "revId": "fb41734b27755b049458c043f1fe800ce4d3f650",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a755ed9_287451f4",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_power_execs.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-01-18T23:58:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "40e9c842_21557148",
       "range": {
         "startLine": 54,
         "startChar": 2,
@@ -139,6 +259,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e87ef5fb_b7e9df5f",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_power_execs.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-01-18T23:58:37Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5b660648_a2ea0b7a",
+      "range": {
+        "startLine": 62,
+        "startChar": 1,
+        "endLine": 68,
+        "endChar": 2
+      },
+      "revId": "fb41734b27755b049458c043f1fe800ce4d3f650",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a13dc5d5_5e5c0142",
@@ -162,6 +306,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b945190_36a19b58",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_power_execs.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-01-18T23:58:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a13dc5d5_5e5c0142",
+      "range": {
+        "startLine": 72,
+        "startChar": 2,
+        "endLine": 72,
+        "endChar": 60
+      },
+      "revId": "fb41734b27755b049458c043f1fe800ce4d3f650",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9243c5d7_05f1ac79",
@@ -175,6 +343,30 @@
       "writtenOn": "2022-01-11T18:07:28Z",
       "side": 1,
       "message": "can we add actionArgs{reboot:true} to active it here and for other repair actions so we can use the action to do something without reboot?",
+      "range": {
+        "startLine": 71,
+        "startChar": 1,
+        "endLine": 73,
+        "endChar": 2
+      },
+      "revId": "fb41734b27755b049458c043f1fe800ce4d3f650",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac17e1ad_ddb34d8f",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_power_execs.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-01-18T23:58:37Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9243c5d7_05f1ac79",
       "range": {
         "startLine": 71,
         "startChar": 1,
