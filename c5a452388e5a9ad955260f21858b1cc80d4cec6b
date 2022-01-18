@@ -929,6 +929,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "921970be_f4024493",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_updater.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-01-18T19:34:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "10754fa9_13ae7406",
+      "revId": "c5a452388e5a9ad955260f21858b1cc80d4cec6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d336bf96_64d2ba08",
@@ -1223,6 +1241,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba93942e_0fcb551d",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_updater.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-01-18T19:34:02Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c302fb29_93672a77",
+      "range": {
+        "startLine": 205,
+        "startChar": 5,
+        "endLine": 205,
+        "endChar": 25
+      },
+      "revId": "c5a452388e5a9ad955260f21858b1cc80d4cec6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b5a11786_811f981a",
@@ -1425,6 +1467,30 @@
       "side": 1,
       "message": "Debug logs still is available for use. Info is only for critical information",
       "parentUuid": "d9113edc_eb5fcda5",
+      "range": {
+        "startLine": 223,
+        "startChar": 4,
+        "endLine": 223,
+        "endChar": 12
+      },
+      "revId": "c5a452388e5a9ad955260f21858b1cc80d4cec6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4723de3d_ba0ce0ec",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_updater.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-01-18T19:34:02Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6a9eed85_7a0422fe",
       "range": {
         "startLine": 223,
         "startChar": 4,
