@@ -339,6 +339,24 @@
       "parentUuid": "527583b4_2e2a4aa7",
       "revId": "2a174b58232720b276db443a781f662f8b3db119",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffb58cff_b4b04999",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/ufs/ufs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-01-18T18:51:57Z",
+      "side": 1,
+      "message": "The swarming client for CrOS Skylab Admin, right now, has the ability to list DUTs by pool, but does not have the ability to get the pools associated with a specific DUT.\n\nI want to avoid adding new features to the swarming client so that we can eventually remove it and have CSA talk to UFS only instead of UFS and swarming.",
+      "parentUuid": "f6f6e136_466cfddf",
+      "revId": "2a174b58232720b276db443a781f662f8b3db119",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
