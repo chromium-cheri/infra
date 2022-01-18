@@ -16,6 +16,24 @@
       "message": "LGTM.\nnote: I expect there need to be CLs to change csa and then we need push them to prod before merge this one?",
       "revId": "d5fb01a948a0be8ef06b8882679ca84225737eee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ee6f642_503d84f5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-01-18T22:27:22Z",
+      "side": 1,
+      "message": "Please see b:214249743 comment #3. This CL is safe to push to production without any other changes being made to CrOSSkylabAdmin.",
+      "parentUuid": "6afd63e8_b1b73fd4",
+      "revId": "d5fb01a948a0be8ef06b8882679ca84225737eee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
