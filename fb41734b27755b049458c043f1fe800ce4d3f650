@@ -189,6 +189,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "54ac1988_dbcd29aa",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_power_execs.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-19T06:00:44Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b29d15a0_e58768dd",
+      "range": {
+        "startLine": 59,
+        "startChar": 3,
+        "endLine": 59,
+        "endChar": 8
+      },
+      "revId": "fb41734b27755b049458c043f1fe800ce4d3f650",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "40e9c842_21557148",
