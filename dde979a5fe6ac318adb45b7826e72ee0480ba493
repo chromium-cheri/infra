@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "52150c7b_af400206",
+        "filename": "appengine/monorail/build_release.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-01-19T21:09:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "10978f35_48a932e4",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 16
+      },
+      "revId": "dde979a5fe6ac318adb45b7826e72ee0480ba493",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "15e8af04_b6e05010",
@@ -94,6 +118,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2849a925_32442f65",
+        "filename": "appengine/monorail/build_release.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-01-19T21:09:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "54ae2010_7da53a93",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 11
+      },
+      "revId": "dde979a5fe6ac318adb45b7826e72ee0480ba493",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "016d1f5c_d0125bff",
+        "filename": "appengine/monorail/build_release.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-01-19T21:09:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e20044cc_4ca66964",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 11
+      },
+      "revId": "dde979a5fe6ac318adb45b7826e72ee0480ba493",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e7f178f9_22ba34ac",
@@ -117,6 +189,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2ae5498_7c0632e7",
+        "filename": "appengine/monorail/build_release.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-01-19T21:09:32Z",
+      "side": 1,
+      "message": "Yes, this is Gitiles: https://chromium.googlesource.com/infra/infra/+/refs/releases/monorail/68\n\nThe script uses it instead of local git commands to avoid depending on correct local git state (I don\u0027t think refs/releases/... is fetched by default by \"git fetch\").",
+      "parentUuid": "e7f178f9_22ba34ac",
+      "range": {
+        "startLine": 91,
+        "startChar": 4,
+        "endLine": 91,
+        "endChar": 11
+      },
+      "revId": "dde979a5fe6ac318adb45b7826e72ee0480ba493",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "75544b7c_e1d85657",
@@ -130,6 +226,30 @@
       "writtenOn": "2022-01-19T20:53:10Z",
       "side": 1,
       "message": "a?",
+      "range": {
+        "startLine": 134,
+        "startChar": 20,
+        "endLine": 134,
+        "endChar": 22
+      },
+      "revId": "dde979a5fe6ac318adb45b7826e72ee0480ba493",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eba1dffe_10ac22a4",
+        "filename": "appengine/monorail/build_release.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-01-19T21:09:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "75544b7c_e1d85657",
       "range": {
         "startLine": 134,
         "startChar": 20,
