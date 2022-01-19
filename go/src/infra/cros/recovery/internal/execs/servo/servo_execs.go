@@ -608,6 +608,17 @@ func initDutForServoExec(ctx context.Context, args *execs.RunArgs, actionArgs []
 	return nil
 }
 
+// servoVerifyPortNumberExec verifies that the servo host attached to
+// the DUT has a port number configured for running servod daemon on
+// the servo host.
+func servoVerifyPortNumberExec(ctx context.Context, args *execs.RunArgs, actionArgs []string) error {
+	if args.DUT != nil && args.DUT.ServoHost != nil && args.DUT.ServoHost.ServodPort != 0 {
+		log.Debug(ctx, "Servo Verify Port Number Exec: %d", args.DUT.ServoHost.ServodPort)
+		return nil
+	}
+	return errors.Reason("Servo Verify Port Number Exec: port number is not available").Err()
+}
+
 func init() {
 	execs.Register("servo_host_servod_init", servodInitActionExec)
 	execs.Register("servo_host_servod_stop", servodStopActionExec)
@@ -627,4 +638,5 @@ func init() {
 	execs.Register("servo_servod_old_logs_cleanup", servoServodOldLogsCleanupExec)
 	execs.Register("servo_battery_charging", servoValidateBatteryChargingExec)
 	execs.Register("init_dut_for_servo", initDutForServoExec)
+	execs.Register("servo_servod_port_present", servoVerifyPortNumberExec)
 }
