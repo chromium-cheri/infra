@@ -64,7 +64,8 @@ func RouteRepairTask(ctx context.Context, botID string, expectedState string, po
 		return "", fmt.Errorf("Route repair task: randfloat %f is not in [0, 1]", randFloat)
 	}
 	if heuristics.LooksLikeLabstation(botID) {
-		out, reason := routeLabstationRepairTask(config.Get(ctx).GetParis().GetLabstationRepair(), pools, randFloat)
+		out, r := routeLabstationRepairTask(config.Get(ctx).GetParis().GetLabstationRepair(), pools, randFloat)
+		reason := reasonMessageMap[r]
 		logging.Infof(ctx, "Sending labstation repair to %q because %s", out, reason)
 		return out, nil
 	}
