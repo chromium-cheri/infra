@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9e5e5a66_421fc36f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-01-19T23:10:36Z",
+      "side": 1,
+      "message": "One question. How does the TLS/TLW project as a whole become aware of these new protos?",
+      "revId": "38532f9a4a4c9daff4d3519c2844d294830587d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e552079b_f1457d06",
         "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
         "patchSetId": 1
