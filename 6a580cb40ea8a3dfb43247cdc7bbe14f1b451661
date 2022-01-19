@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "441d1544_6d2f0620",
+        "filename": "appengine/findit/handlers/code_coverage/export_gerrit_filter_coverage.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2022-01-19T21:28:27Z",
+      "side": 1,
+      "message": "nit: 2022? (Not sure if we need to change this because new files are mostly from renames)",
+      "range": {
+        "startLine": 1,
+        "startChar": 12,
+        "endLine": 1,
+        "endChar": 16
+      },
+      "revId": "6a580cb40ea8a3dfb43247cdc7bbe14f1b451661",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbc56d31_63b56647",
+        "filename": "appengine/findit/handlers/code_coverage/export_gerrit_filter_coverage.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2022-01-19T21:28:27Z",
+      "side": 1,
+      "message": "nit: Should we use ExportAllGerritFilterCoverageMetricsCron for clear meaning? All coverage metrics sounds covering other full codebase and referenced coverage.",
+      "range": {
+        "startLine": 21,
+        "startChar": 6,
+        "endLine": 21,
+        "endChar": 34
+      },
+      "revId": "6a580cb40ea8a3dfb43247cdc7bbe14f1b451661",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f5f6118_cf5e53ee",
+        "filename": "appengine/findit/handlers/code_coverage/export_gerrit_filter_coverage.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2022-01-19T21:28:27Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 39,
+        "startChar": 6,
+        "endLine": 39,
+        "endChar": 30
+      },
+      "revId": "6a580cb40ea8a3dfb43247cdc7bbe14f1b451661",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b317bdb_5a104a62",
+        "filename": "appengine/findit/handlers/code_coverage/export_gerrit_filter_coverage.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2022-01-19T21:28:27Z",
+      "side": 1,
+      "message": "nit: Should we add description tests for what these info are?\nE.g.: \u0027modifier_id:%d, gerrit_hashtag:%s, author:%s\u0027",
+      "range": {
+        "startLine": 76,
+        "startChar": 19,
+        "endLine": 76,
+        "endChar": 31
+      },
+      "revId": "6a580cb40ea8a3dfb43247cdc7bbe14f1b451661",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
