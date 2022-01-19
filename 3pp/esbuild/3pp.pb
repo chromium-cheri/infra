@@ -8,6 +8,7 @@ create {
       repo: "https://github.com/evanw/esbuild.git"
       tag_pattern: "v%s"
     }
+    cpe_base_address: "cpe:/a:easybuild_project:easybuild"
   }
   build {
     tool: "tools/go"
