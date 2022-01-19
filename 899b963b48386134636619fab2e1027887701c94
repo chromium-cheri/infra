@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e242c69_e04742eb",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/firmware/v3_programmer.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-19T18:03:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "60e24cd5_5634adfb",
+      "revId": "899b963b48386134636619fab2e1027887701c94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "63cb0d52_8d37a915",
@@ -52,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffb273db_3ac1899a",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/firmware/v3_programmer.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-19T18:03:01Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "63cb0d52_8d37a915",
+      "revId": "899b963b48386134636619fab2e1027887701c94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0a37ef0b_bd62bb5b",
@@ -65,6 +101,30 @@
       "writtenOn": "2022-01-19T06:41:55Z",
       "side": 1,
       "message": "Very minor: \"image %q exist: filed does not exist\"",
+      "range": {
+        "startLine": 117,
+        "startChar": 31,
+        "endLine": 117,
+        "endChar": 64
+      },
+      "revId": "899b963b48386134636619fab2e1027887701c94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcab604d_bd4729d2",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/firmware/v3_programmer.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-19T18:03:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0a37ef0b_bd62bb5b",
       "range": {
         "startLine": 117,
         "startChar": 31,
