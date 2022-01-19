@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d67aac9_fe1fc971",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1476473
+      },
+      "writtenOn": "2022-01-19T22:03:30Z",
+      "side": 1,
+      "message": "Hi Brian, can you help review this again?\n\nChanges made here as compared to the reverted one:\n1. your change in php to use tools/httpd.\n2. Another patch in apr-util to rewrite the paths when creating the file.",
+      "revId": "075f399bac654ee84be4b26ad46148dd13008490",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
