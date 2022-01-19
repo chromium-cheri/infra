@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc7ddc82_36558a89",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-01-19T00:55:32Z",
+      "side": 1,
+      "message": "Re https://chromium-review.googlesource.com/c/infra/infra/+/3376685/comments/4f38db17_e7809485:\n\nI believe the logic here is still running with checkSameBoard \u003d false first, and then checkSameBoard \u003d true -\u003e i.e. up to two BQ statements per day.\n\nAnyway, I will approve this CL to unblock you.",
+      "range": {
+        "startLine": 90,
+        "startChar": 4,
+        "endLine": 90,
+        "endChar": 26
+      },
+      "revId": "4eded6d4d57f3b8dd7acc145252a01c8a108af55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
