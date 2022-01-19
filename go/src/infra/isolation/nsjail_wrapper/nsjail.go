@@ -15,9 +15,11 @@
 package main
 
 import (
+	"bufio"
 	_ "embed"
 	"errors"
 	"fmt"
+	"io"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -48,11 +50,28 @@ func RunInNsjail(command []string) error {
 	cmdConfig := append([]string{"--config", configName}, command...)
 	nsjailCmd := execCommand(nsjailPath, cmdConfig...)
 
-	// TODO(yulanlin): handle log output properly
-	_, err = nsjailCmd.CombinedOutput()
+	stdin, err := nsjailCmd.StdinPipe()
+	if err != nil {
+		return fmt.Errorf("stdinpipe issue: %s", err.Error())
+	}
+	defer stdin.Close()
 
+	s := bufio.NewScanner(os.Stdin)
+	w := bufio.NewWriter(stdin)
+	go func(w io.Writer) {
+		for s.Scan() {
+			w.Write(s.Bytes())
+		}
+	}(w)
+
+	err = nsjailCmd.Start()
 	if err != nil {
 		return fmt.Errorf("problem running nsjail: %s", err.Error())
+	}
+
+	err = nsjailCmd.Wait()
+	if err != nil {
+		return fmt.Errorf("nsjail completed with error: %s", err.Error())
 	}
 
 	return nil
