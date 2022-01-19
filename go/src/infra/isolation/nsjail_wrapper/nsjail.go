@@ -48,11 +48,18 @@ func RunInNsjail(command []string) error {
 	cmdConfig := append([]string{"--config", configName}, command...)
 	nsjailCmd := execCommand(nsjailPath, cmdConfig...)
 
-	// TODO(yulanlin): handle log output properly
-	_, err = nsjailCmd.CombinedOutput()
+	nsjailCmd.Stdin = os.Stdin
 
+	defer os.Stdin.Close()
+
+	err = nsjailCmd.Start()
 	if err != nil {
 		return fmt.Errorf("problem running nsjail: %s", err.Error())
+	}
+
+	err = nsjailCmd.Wait()
+	if err != nil {
+		return fmt.Errorf("nsjail completed with error: %s", err.Error())
 	}
 
 	return nil
