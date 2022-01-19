@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e85a5e62_f3c8558b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-01-19T08:05:33Z",
+      "side": 1,
+      "message": "nice 😊",
+      "revId": "086fd0095ae23b8f1bbaccf5f5a040afa2910ba5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae09dd29_fb96a7d8",
+        "filename": "go/src/infra/isolation/nsjail_wrapper/nsjail.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-01-19T08:05:33Z",
+      "side": 1,
+      "message": "I think you actually want to close this right after Start but before Wait\u0027ing",
+      "revId": "086fd0095ae23b8f1bbaccf5f5a040afa2910ba5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
