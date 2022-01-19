@@ -95,6 +95,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "72492f7e_439fd04d",
+        "filename": "appengine/findit/handlers/code_coverage/export_gerrit_filter_coverage.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2022-01-19T22:38:58Z",
+      "side": 1,
+      "message": "Thanks! SGTM.",
+      "parentUuid": "63e3d97d_b72a80fe",
+      "range": {
+        "startLine": 21,
+        "startChar": 6,
+        "endLine": 21,
+        "endChar": 34
+      },
+      "revId": "6a580cb40ea8a3dfb43247cdc7bbe14f1b451661",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5f5f6118_cf5e53ee",
