@@ -149,25 +149,9 @@
     "name": "gclient runhooks"
   },
   {
-    "cmd": [],
-    "name": "RECIPE CRASH (Uncaught exception)",
-    "~followup_annotations": [
-      "@@@STEP_EXCEPTION@@@",
-      "The recipe has crashed at point 'Uncaught exception'!",
-      "",
-      "Traceback (most recent call last):",
-      "  File \"RECIPE_REPO[infra]/recipes/recipes/build_wheels.py\", line 78, in RunSteps",
-      "    with PlatformSdk(api, platforms), api.context(",
-      "  File \"PYTHON/lib/python2.7/contextlib.py\", in __enter__",
-      "    return self.gen.next()",
-      "  File \"RECIPE_REPO[infra]/recipes/recipes/build_wheels.py\", line 166, in PlatformSdk",
-      "    'Must specify either 32-bit or 64-bit windows platforms.')",
-      "ValueError('Must specify either 32-bit or 64-bit windows platforms.')"
-    ]
-  },
-  {
     "failure": {
-      "humanReason": "Uncaught Exception: ValueError('Must specify either 32-bit or 64-bit windows platforms.')"
+      "failure": {},
+      "humanReason": "Must specify either 32-bit or 64-bit windows platforms."
     },
     "name": "$result"
   }
