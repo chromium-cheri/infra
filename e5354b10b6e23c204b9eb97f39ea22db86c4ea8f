@@ -1,0 +1,274 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d67d3a7_d69b6fa0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2022-01-19T23:19:43Z",
+      "side": 1,
+      "message": "Thanks for adding docs - that was helpful for understanding what you were trying to do. High level - let\u0027s add tests for this file as well. ",
+      "revId": "e5354b10b6e23c204b9eb97f39ea22db86c4ea8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49b9bf48_3ecaf349",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/IssueWizardUtils.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2022-01-19T23:19:43Z",
+      "side": 1,
+      "message": "Make sure to add a copyright/license header to new files:\n\n```\n// Copyright 2022 The Chromium Authors. All rights reserved.\n// Use of this source code is governed by a BSD-style license that can be\n// found in the LICENSE file.\n```",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 65
+      },
+      "revId": "e5354b10b6e23c204b9eb97f39ea22db86c4ea8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30e759ba_12b78e35",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/IssueWizardUtils.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2022-01-19T23:19:43Z",
+      "side": 1,
+      "message": "Per comments on the other CL: https://chromium-review.googlesource.com/c/infra/infra/+/3393002\n\nCan we rename this concept to \"Persona\"? I know I had suggested \"UserGroup\" before, but in code it ends up being a confusing suggestion because \"UserGroup\" also already has a meaning in Monorail. (a Google group that users belong to)",
+      "range": {
+        "startLine": 3,
+        "startChar": 67,
+        "endLine": 3,
+        "endChar": 77
+      },
+      "revId": "e5354b10b6e23c204b9eb97f39ea22db86c4ea8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2e0bc75_30d512e1",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/IssueWizardUtils.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2022-01-19T23:19:43Z",
+      "side": 1,
+      "message": "nit: issue catelog -\u003e issue categories",
+      "range": {
+        "startLine": 4,
+        "startChar": 51,
+        "endLine": 4,
+        "endChar": 64
+      },
+      "revId": "e5354b10b6e23c204b9eb97f39ea22db86c4ea8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "005f4f34_e3a5bec8",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/IssueWizardUtils.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2022-01-19T23:19:43Z",
+      "side": 1,
+      "message": "Optional suggestion: I often find it helpful to name maps that deal with two different data types with the naming convention: valueTypeByKeyType - this makes it obvious to people reading the map name what the map contains and in what format. \n\nFor example, in this case we could rename:\n\n* GetIssueCategoryMap -\u003e GetCategoriesByPersona\n\n(Suggesting dropping `Issue` mostly for length)",
+      "range": {
+        "startLine": 5,
+        "startChar": 16,
+        "endLine": 5,
+        "endChar": 35
+      },
+      "revId": "e5354b10b6e23c204b9eb97f39ea22db86c4ea8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "164a8cca_cb4c59b5",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/IssueWizardUtils.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2022-01-19T23:19:43Z",
+      "side": 1,
+      "message": "Nit: Space after the `:`, here and below.\n\nWere you able to get ESLint set up on your local development environment?",
+      "range": {
+        "startLine": 5,
+        "startChar": 61,
+        "endLine": 5,
+        "endChar": 62
+      },
+      "revId": "e5354b10b6e23c204b9eb97f39ea22db86c4ea8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e62052eb_2068fd0d",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/IssueWizardUtils.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2022-01-19T23:19:43Z",
+      "side": 1,
+      "message": "Similar to the naming suggestion above, we can rename the variables in this function to match the new function name.",
+      "range": {
+        "startLine": 18,
+        "startChar": 9,
+        "endLine": 18,
+        "endChar": 34
+      },
+      "revId": "e5354b10b6e23c204b9eb97f39ea22db86c4ea8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6cac7682_2dd491a3",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/IssueWizardUtils.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2022-01-19T23:19:43Z",
+      "side": 1,
+      "message": "Nit: It would be more canonical to call this parameter \"categories\" since \"issues\" makes it seem like this is an Array of filled in issues.",
+      "range": {
+        "startLine": 23,
+        "startChar": 43,
+        "endLine": 23,
+        "endChar": 49
+      },
+      "revId": "e5354b10b6e23c204b9eb97f39ea22db86c4ea8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6376095c_2e01a7d9",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/IssueWizardUtils.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2022-01-19T23:19:43Z",
+      "side": 1,
+      "message": "Per naming convention above, we could call this: \n\n* GetIssueCustomQuestionsMap -\u003e GetQuestionsByCategory",
+      "range": {
+        "startLine": 23,
+        "startChar": 16,
+        "endLine": 23,
+        "endChar": 42
+      },
+      "revId": "e5354b10b6e23c204b9eb97f39ea22db86c4ea8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44567ae6_0fe938f2",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/IssueWizardUtils.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2022-01-19T23:19:43Z",
+      "side": 1,
+      "message": "Nit: Space after the colon",
+      "range": {
+        "startLine": 23,
+        "startChar": 67,
+        "endLine": 23,
+        "endChar": 68
+      },
+      "revId": "e5354b10b6e23c204b9eb97f39ea22db86c4ea8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80c89e5d_f581116d",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/IssueWizardUtils.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2022-01-19T23:19:43Z",
+      "side": 1,
+      "message": "Nit: Space after this comma",
+      "range": {
+        "startLine": 24,
+        "startChar": 48,
+        "endLine": 24,
+        "endChar": 49
+      },
+      "revId": "e5354b10b6e23c204b9eb97f39ea22db86c4ea8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "398972f5_6d9958ba",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/IssueWizardUtils.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2022-01-19T23:19:43Z",
+      "side": 1,
+      "message": "Nit: Same as above: issue -\u003e category",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 18
+      },
+      "revId": "e5354b10b6e23c204b9eb97f39ea22db86c4ea8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
