@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e74b96e2_5c0f33f0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2022-01-19T17:43:28Z",
+      "side": 1,
+      "message": "In the CL\u0027s commit message, you probably want a new line to after the first line that summarizes the change. Otherwise a lot of our tools try to concatenate everything into one line",
+      "revId": "6a9df33db2ca8f9104f683bb803390137b35618f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4a5b6cac_8469216a",
