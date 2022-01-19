@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1dea6cb4_94a4c514",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-01-19T23:09:31Z",
+      "side": 1,
+      "message": "LGTM except for use of raw fields instead of GetField.",
+      "revId": "38532f9a4a4c9daff4d3519c2844d294830587d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e552079b_f1457d06",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-01-19T23:09:31Z",
+      "side": 1,
+      "message": "please use GetResource.",
+      "revId": "38532f9a4a4c9daff4d3519c2844d294830587d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dcb972c4_01fc7499",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-01-19T23:09:31Z",
+      "side": 1,
+      "message": "please use GetCommand.",
+      "revId": "38532f9a4a4c9daff4d3519c2844d294830587d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "506eac11_3090d3cf",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-01-19T23:09:31Z",
+      "side": 1,
+      "message": "please use GetResource.",
+      "revId": "38532f9a4a4c9daff4d3519c2844d294830587d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df34ac3d_7add16bf",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-01-19T23:09:31Z",
+      "side": 1,
+      "message": "please use GetCommand.",
+      "revId": "38532f9a4a4c9daff4d3519c2844d294830587d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c2ea15c_c3d36053",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-01-19T23:09:31Z",
+      "side": 1,
+      "message": "same.",
+      "revId": "38532f9a4a4c9daff4d3519c2844d294830587d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
