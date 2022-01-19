@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1088990_d014c55b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-01-19T06:41:55Z",
+      "side": 1,
+      "message": "LGTM.\n\nVery minor suggestions.",
+      "revId": "899b963b48386134636619fab2e1027887701c94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60e24cd5_5634adfb",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/firmware/v3_programmer.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-01-19T06:41:55Z",
+      "side": 1,
+      "message": "Will it be possible to add the godoc documentation for this function?",
+      "revId": "899b963b48386134636619fab2e1027887701c94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63cb0d52_8d37a915",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/firmware/v3_programmer.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-01-19T06:41:55Z",
+      "side": 1,
+      "message": "Very minor: \"File exists\"",
+      "revId": "899b963b48386134636619fab2e1027887701c94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a37ef0b_bd62bb5b",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/firmware/v3_programmer.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-01-19T06:41:55Z",
+      "side": 1,
+      "message": "Very minor: \"image %q exist: filed does not exist\"",
+      "range": {
+        "startLine": 117,
+        "startChar": 31,
+        "endLine": 117,
+        "endChar": 64
+      },
+      "revId": "899b963b48386134636619fab2e1027887701c94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
