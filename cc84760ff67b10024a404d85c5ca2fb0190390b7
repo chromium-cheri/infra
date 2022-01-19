@@ -16,6 +16,92 @@
       "message": "Otabek, this CL is the implementation of servod_info action. \n\nI have tested this on a DUT.\n\nCan you kindly review this? ",
       "revId": "cc84760ff67b10024a404d85c5ca2fb0190390b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3688c518_a8a7416a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-19T06:05:17Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "cc84760ff67b10024a404d85c5ca2fb0190390b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "428974c0_728ab790",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 615,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-19T06:05:17Z",
+      "side": 1,
+      "message": "please use `port \u003e 9000` as we do not support negative values",
+      "range": {
+        "startLine": 615,
+        "startChar": 82,
+        "endLine": 615,
+        "endChar": 84
+      },
+      "revId": "cc84760ff67b10024a404d85c5ca2fb0190390b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a3ea167_5b45afa8",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 619,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-19T06:05:17Z",
+      "side": 1,
+      "message": "error messages need to be in lower case and no need add exec at the end\n```\nservo verify port number:...\n```",
+      "range": {
+        "startLine": 619,
+        "startChar": 23,
+        "endLine": 619,
+        "endChar": 52
+      },
+      "revId": "cc84760ff67b10024a404d85c5ca2fb0190390b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85656e62_9bfc0b73",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 641,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-19T06:05:17Z",
+      "side": 1,
+      "message": "let move to servo_info_execs.go",
+      "range": {
+        "startLine": 641,
+        "startChar": 1,
+        "endLine": 641,
+        "endChar": 71
+      },
+      "revId": "cc84760ff67b10024a404d85c5ca2fb0190390b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
