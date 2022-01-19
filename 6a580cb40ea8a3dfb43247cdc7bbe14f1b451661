@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1a666f5_66c30dc3",
+        "filename": "appengine/findit/handlers/code_coverage/export_gerrit_filter_coverage.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1423280
+      },
+      "writtenOn": "2022-01-19T21:36:58Z",
+      "side": 1,
+      "message": "This year refers to the year of file creation. Hence it should be 2021",
+      "parentUuid": "441d1544_6d2f0620",
+      "range": {
+        "startLine": 1,
+        "startChar": 12,
+        "endLine": 1,
+        "endChar": 16
+      },
+      "revId": "6a580cb40ea8a3dfb43247cdc7bbe14f1b451661",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bbc56d31_63b56647",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-01-19T21:28:27Z",
       "side": 1,
       "message": "nit: Should we use ExportAllGerritFilterCoverageMetricsCron for clear meaning? All coverage metrics sounds covering other full codebase and referenced coverage.",
+      "range": {
+        "startLine": 21,
+        "startChar": 6,
+        "endLine": 21,
+        "endChar": 34
+      },
+      "revId": "6a580cb40ea8a3dfb43247cdc7bbe14f1b451661",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63e3d97d_b72a80fe",
+        "filename": "appengine/findit/handlers/code_coverage/export_gerrit_filter_coverage.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1423280
+      },
+      "writtenOn": "2022-01-19T21:36:58Z",
+      "side": 1,
+      "message": "I chose this name because this class is part of export_gerrit_filter_coverage module and hence the context for \u0027all\u0027 is established\n\nLet me know if you think otherwise.",
+      "parentUuid": "bbc56d31_63b56647",
       "range": {
         "startLine": 21,
         "startChar": 6,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "90742c5c_6ecfe8a0",
+        "filename": "appengine/findit/handlers/code_coverage/export_gerrit_filter_coverage.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1423280
+      },
+      "writtenOn": "2022-01-19T21:36:58Z",
+      "side": 1,
+      "message": "same as above",
+      "parentUuid": "5f5f6118_cf5e53ee",
+      "range": {
+        "startLine": 39,
+        "startChar": 6,
+        "endLine": 39,
+        "endChar": 30
+      },
+      "revId": "6a580cb40ea8a3dfb43247cdc7bbe14f1b451661",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5b317bdb_5a104a62",
@@ -83,6 +155,30 @@
       "writtenOn": "2022-01-19T21:28:27Z",
       "side": 1,
       "message": "nit: Should we add description tests for what these info are?\nE.g.: \u0027modifier_id:%d, gerrit_hashtag:%s, author:%s\u0027",
+      "range": {
+        "startLine": 76,
+        "startChar": 19,
+        "endLine": 76,
+        "endChar": 31
+      },
+      "revId": "6a580cb40ea8a3dfb43247cdc7bbe14f1b451661",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "293fd01b_57446dd8",
+        "filename": "appengine/findit/handlers/code_coverage/export_gerrit_filter_coverage.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1423280
+      },
+      "writtenOn": "2022-01-19T21:36:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b317bdb_5a104a62",
       "range": {
         "startLine": 76,
         "startChar": 19,
