@@ -16,6 +16,24 @@
       "message": "TODO: Simplify the return value since that second element is no longer used.\n\nI\u0027ll do another pass to remove no-longer-needed functionality more generally as well.",
       "revId": "f79543ef91a9ab9a460a123480f303d3078bac24",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8963eccd_c4745685",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1002410
+      },
+      "writtenOn": "2022-01-19T22:59:09Z",
+      "side": 1,
+      "message": "Are you planning to address this TODO as part of this CL?",
+      "parentUuid": "d6b89daf_2abda605",
+      "revId": "f79543ef91a9ab9a460a123480f303d3078bac24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

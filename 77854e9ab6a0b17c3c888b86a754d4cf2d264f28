@@ -16,6 +16,24 @@
       "message": "Hi! I would like to submit this and the updated guidelines CLs in the near future. Could someone do a first pass of this? Thanks!",
       "revId": "77854e9ab6a0b17c3c888b86a754d4cf2d264f28",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbe5c162_0a1ca576",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002410
+      },
+      "writtenOn": "2022-01-19T22:59:09Z",
+      "side": 1,
+      "message": "Note: IIUC, messages on CLs are not sent to reviewers until the CL moves out of [WIP] state.",
+      "parentUuid": "11ce51cb_8d428e0d",
+      "revId": "77854e9ab6a0b17c3c888b86a754d4cf2d264f28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
