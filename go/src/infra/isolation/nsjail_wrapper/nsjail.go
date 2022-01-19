@@ -15,12 +15,13 @@
 package main
 
 import (
-	_ "embed"
 	"errors"
 	"fmt"
 	"os"
 	"os/exec"
 	"path/filepath"
+
+	_ "embed"
 )
 
 // This compiles `task.cfg` into the final program as a []byte
@@ -48,12 +49,23 @@ func RunInNsjail(command []string) error {
 	cmdConfig := append([]string{"--config", configName}, command...)
 	nsjailCmd := execCommand(nsjailPath, cmdConfig...)
 
-	// TODO(yulanlin): handle log output properly
-	_, err = nsjailCmd.CombinedOutput()
+	nsjailCmd.Stdin = os.Stdin
+	nsjailCmd.Stdout = os.Stdout
+	nsjailCmd.Stderr = os.Stderr
 
+	err = nsjailCmd.Start()
 	if err != nil {
 		return fmt.Errorf("problem running nsjail: %s", err.Error())
 	}
+
+	os.Stdin.Close()
+
+	err = nsjailCmd.Wait()
+	if err != nil {
+		return fmt.Errorf("nsjail completed with error: %s", err.Error())
+	}
+
+	defer os.Stdout.Close()
 
 	return nil
 }
