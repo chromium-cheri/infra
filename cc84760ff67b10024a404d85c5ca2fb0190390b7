@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "994699bd_d878721d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-01-19T03:12:04Z",
+      "side": 1,
+      "message": "Otabek, this CL is the implementation of servod_info action. \n\nI have tested this on a DUT.\n\nCan you kindly review this? ",
+      "revId": "cc84760ff67b10024a404d85c5ca2fb0190390b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
