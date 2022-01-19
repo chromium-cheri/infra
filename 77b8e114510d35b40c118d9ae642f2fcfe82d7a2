@@ -16,6 +16,23 @@
       "message": "We should be ready to revert this if it starts causing builder timeouts. I\u0027m particularly concerned about short running builders.",
       "revId": "77b8e114510d35b40c118d9ae642f2fcfe82d7a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e25c5767_7fee0bee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2022-01-19T19:47:52Z",
+      "side": 1,
+      "message": "Are we sure that this module is only being used for Gitiles-related retries?",
+      "revId": "77b8e114510d35b40c118d9ae642f2fcfe82d7a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
