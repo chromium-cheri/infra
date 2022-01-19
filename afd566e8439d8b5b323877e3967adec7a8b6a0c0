@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "615d196d_e8054425",
+        "filename": "go/src/infra/isolation/nsjail_wrapper/nsjail.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-01-19T01:29:21Z",
+      "side": 1,
+      "message": "er... why doesn\u0027t `nsjailCmd.Stdin \u003d os.Stdin` and then close os.Stdin after starting nsjailCmd work?",
+      "revId": "afd566e8439d8b5b323877e3967adec7a8b6a0c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
