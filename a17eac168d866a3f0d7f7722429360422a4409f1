@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7dfb3ee6_51281e63",
+        "filename": "go/src/infra/cros/recovery/docker/docker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-01-19T23:44:10Z",
+      "side": 1,
+      "message": "Please consider adding an explicit field for whether we are in a docker container or not.\n\nA nil client can also be result of an error. I think it\u0027s safer not to assume that we are always in a valid state.",
+      "revId": "a17eac168d866a3f0d7f7722429360422a4409f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb3ab8b2_8c5ad344",
+        "filename": "go/src/infra/cros/recovery/docker/docker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-01-19T23:44:10Z",
+      "side": 1,
+      "message": "Please use \"not implemented\" instead of \"not ready\".",
+      "revId": "a17eac168d866a3f0d7f7722429360422a4409f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f519b15d_ddcd5957",
+        "filename": "go/src/infra/cros/recovery/docker/docker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-01-19T23:44:10Z",
+      "side": 1,
+      "message": "char. Please only remove the first char if it is a `/`.",
+      "range": {
+        "startLine": 196,
+        "startChar": 19,
+        "endLine": 196,
+        "endChar": 23
+      },
+      "revId": "a17eac168d866a3f0d7f7722429360422a4409f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
