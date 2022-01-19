@@ -4,17 +4,17 @@
 
 """Classes representing the monitoring interface for tasks or devices."""
 
-
 import base64
 import httplib2
 import json
 import logging
+import six
 import socket
 import traceback
 
 from googleapiclient import discovery
 from googleapiclient import errors
-from infra_libs import httplib2_utils
+from gae_ts_mon import httplib2_utils
 from infra_libs.ts_mon.common import interface
 from infra_libs.ts_mon.common import http_metrics
 from infra_libs.ts_mon.common import pb_to_popo
@@ -58,12 +58,17 @@ class GCECredentials(CredentialFactory):
 class AppengineCredentials(CredentialFactory):
   def create(self, scopes):  # pragma: no cover
     # This import doesn't work outside appengine, so delay it until it's used.
-    try: # pragma: no cover
-      from oauth2client import appengine
-    except ImportError: # pragma: no cover
-      # Try oauth2client 3.0.0 location.
-      from oauth2client.contrib import appengine
-    return appengine.AppAssertionCredentials(scopes)
+    if six.PY2:
+      try: # pragma: no cover
+        from oauth2client import appengine
+      except ImportError: # pragma: no cover
+        # Try oauth2client 3.0.0 location.
+        from oauth2client.contrib import appengine
+      return appengine.AppAssertionCredentials(scopes)
+    else:
+      import google.auth
+      credentials, _ = google.auth.default(scopes)
+      return credentials
 
 
 class FileCredentials(CredentialFactory):
@@ -90,7 +95,8 @@ class DelegateServiceAccountCredentials(CredentialFactory):
   def create(self, scopes):
     logging.info('Delegating to service account %s', self.service_account_email)
     http = httplib2_utils.InstrumentedHttp('actor-credentials')
-    http = self.base.create([self.IAM_SCOPE]).authorize(http)
+    if six.PY2:
+      http = self.base.create([self.IAM_SCOPE]).authorize(http)
     return httplib2_utils.DelegateServiceAccountCredentials(
         http, self.service_account_email, scopes)
 
