@@ -16,6 +16,24 @@
       "message": "is it for analysis and planing to be rollback after attempt?",
       "revId": "c52b80b992c9d97dbb5f2a7721077c02ce259132",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06b7aaba_17dd8564",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-01-19T18:36:53Z",
+      "side": 1,
+      "message": "This change itself will NOT be rolled back. Instead, I will set the configuration constant (DescribeMyDirectoryAndEnvironment) to false and remove the dead code.",
+      "parentUuid": "3cb40ba5_6e3b741a",
+      "revId": "c52b80b992c9d97dbb5f2a7721077c02ce259132",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
