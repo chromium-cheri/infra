@@ -149,6 +149,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5f45ad77_ba1addf0",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 558,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-19T05:34:09Z",
+      "side": 1,
+      "message": "can we change AsInt to get default value? like \n```\nfwUpdateMap.AsInt(ctx, \"try_attempt_count\", 1)\n```",
+      "parentUuid": "ac7c52fe_08fc2618",
+      "range": {
+        "startLine": 558,
+        "startChar": 1,
+        "endLine": 558,
+        "endChar": 63
+      },
+      "revId": "c5a452388e5a9ad955260f21858b1cc80d4cec6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "58babecf_e4370230",
         "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
         "patchSetId": 5
