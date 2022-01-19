@@ -112,23 +112,23 @@ func (c *tlwClient) Ping(ctx context.Context, resourceName string, count int) er
 }
 
 // Run executes command on device by SSH related to resource name.
-func (c *tlwClient) Run(ctx context.Context, resourceName, command string) *tlw.RunResult {
-	dut, err := c.getDevice(ctx, resourceName)
+func (c *tlwClient) Run(ctx context.Context, req *tlw.RunRequest) *tlw.RunResult {
+	dut, err := c.getDevice(ctx, req.Resource)
 	if err != nil {
 		return &tlw.RunResult{
-			Command:  command,
+			Command:  req.Command,
 			ExitCode: -1,
 			Stderr:   err.Error(),
 		}
 	}
-	if c.isServoHost(resourceName) && isServodContainer(dut) {
+	if c.isServoHost(req.Resource) && isServodContainer(dut) {
 		return &tlw.RunResult{
-			Command:  command,
+			Command:  req.Command,
 			ExitCode: -1,
 			Stderr:   "Running commands on servod container is not supported yet!",
 		}
 	}
-	return ssh.Run(ctx, c.sshPool, localproxy.BuildAddr(resourceName), command)
+	return ssh.Run(ctx, c.sshPool, localproxy.BuildAddr(req.Resource), req.Command)
 }
 
 // InitServod initiates servod daemon on servo-host.
