@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "10978f35_48a932e4",
+        "filename": "appengine/monorail/build_release.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1351423
+      },
+      "writtenOn": "2022-01-19T20:53:10Z",
+      "side": 1,
+      "message": "Could we go with a singular pls? :)",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 16
+      },
+      "revId": "dde979a5fe6ac318adb45b7826e72ee0480ba493",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "15e8af04_b6e05010",
         "filename": "appengine/monorail/build_release.py",
         "patchSetId": 4
@@ -14,6 +37,53 @@
       "writtenOn": "2022-01-19T17:49:22Z",
       "side": 1,
       "message": "It would be nice to have a top file-level comment explaining the rough purpose of this file and also to list a mailing list to contact if we\u0027re having trouble. I imagine that we\u0027ll also eventually link to the documentation",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 11
+      },
+      "revId": "dde979a5fe6ac318adb45b7826e72ee0480ba493",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e20044cc_4ca66964",
+        "filename": "appengine/monorail/build_release.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1351423
+      },
+      "writtenOn": "2022-01-19T20:53:10Z",
+      "side": 1,
+      "message": "nit: main at the bottom, near the __name__ wrapper?",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 11
+      },
+      "revId": "dde979a5fe6ac318adb45b7826e72ee0480ba493",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54ae2010_7da53a93",
+        "filename": "appengine/monorail/build_release.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1351423
+      },
+      "writtenOn": "2022-01-19T20:53:10Z",
+      "side": 1,
+      "message": "We could put go/monorail-deploy in the comment as that\u0027s the doc which is being updated.",
+      "parentUuid": "15e8af04_b6e05010",
       "range": {
         "startLine": 19,
         "startChar": 0,
@@ -42,6 +112,29 @@
         "startChar": 4,
         "endLine": 91,
         "endChar": 11
+      },
+      "revId": "dde979a5fe6ac318adb45b7826e72ee0480ba493",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75544b7c_e1d85657",
+        "filename": "appengine/monorail/build_release.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1351423
+      },
+      "writtenOn": "2022-01-19T20:53:10Z",
+      "side": 1,
+      "message": "a?",
+      "range": {
+        "startLine": 134,
+        "startChar": 20,
+        "endLine": 134,
+        "endChar": 22
       },
       "revId": "dde979a5fe6ac318adb45b7826e72ee0480ba493",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
