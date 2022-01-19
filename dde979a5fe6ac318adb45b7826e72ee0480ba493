@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15e8af04_b6e05010",
+        "filename": "appengine/monorail/build_release.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2022-01-19T17:49:22Z",
+      "side": 1,
+      "message": "It would be nice to have a top file-level comment explaining the rough purpose of this file and also to list a mailing list to contact if we\u0027re having trouble. I imagine that we\u0027ll also eventually link to the documentation",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 11
+      },
+      "revId": "dde979a5fe6ac318adb45b7826e72ee0480ba493",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7f178f9_22ba34ac",
+        "filename": "appengine/monorail/build_release.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2022-01-19T17:49:22Z",
+      "side": 1,
+      "message": "Do we still use gitiles?",
+      "range": {
+        "startLine": 91,
+        "startChar": 4,
+        "endLine": 91,
+        "endChar": 11
+      },
+      "revId": "dde979a5fe6ac318adb45b7826e72ee0480ba493",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
