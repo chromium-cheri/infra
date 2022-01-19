@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f47f9327_a6d95622",
+        "filename": "go/src/infra/isolation/nsjail_wrapper/nsjail.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-01-19T08:31:29Z",
+      "side": 1,
+      "message": "worth checking error, I think (though I don\u0027t know what the error could be...)",
+      "revId": "79ea2407908137d9410c73ffb8c4483cf4471742",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f56ca17_c3ea45e1",
+        "filename": "go/src/infra/isolation/nsjail_wrapper/nsjail.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-01-19T08:31:29Z",
+      "side": 1,
+      "message": "I\u0027m not sure you want to close these; probably your wrapper needs to use these for stuff, too?",
+      "revId": "79ea2407908137d9410c73ffb8c4483cf4471742",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
