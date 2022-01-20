@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "052afd5a_816f2064",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2022-01-20T23:58:45Z",
+      "side": 1,
+      "message": "I have one additional comment. Please take a look. Thanks.",
+      "revId": "db6f6b7d8cc4a63bc8af0bdafd753b5a099fa4b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89bf7f82_87e6d24e",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/tasks/testexec.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2022-01-20T23:58:45Z",
+      "side": 1,
+      "message": "merge this two lines to follow golang convention.\n\n```\nif err, token \u003d dockerAuth(ctx, c.dockerKeyFile); err !\u003d nil {\n ...\n}\n```",
+      "revId": "db6f6b7d8cc4a63bc8af0bdafd753b5a099fa4b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
