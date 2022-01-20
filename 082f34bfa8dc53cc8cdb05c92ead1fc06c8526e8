@@ -16,6 +16,23 @@
       "message": "Thanks, Gabriel! Looks good other than the pending TODO",
       "revId": "082f34bfa8dc53cc8cdb05c92ead1fc06c8526e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6beab955_dd42174a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001310
+      },
+      "writtenOn": "2022-01-20T19:57:53Z",
+      "side": 1,
+      "message": "I will assume that you added three reviewers because you wanted this reviewed fast.  If you indeed still want my review, please re-add me to the reviewer list.",
+      "revId": "082f34bfa8dc53cc8cdb05c92ead1fc06c8526e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
