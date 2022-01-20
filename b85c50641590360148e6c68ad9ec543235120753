@@ -129,6 +129,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a4078b6_42020984",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/docker/docker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2022-01-20T17:08:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e79b6638_ded3cbba",
+      "range": {
+        "startLine": 90,
+        "startChar": 1,
+        "endLine": 98,
+        "endChar": 50
+      },
+      "revId": "b85c50641590360148e6c68ad9ec543235120753",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "37380d39_c2d771ed",
@@ -202,6 +226,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "31ccd52d_318c7eac",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/docker/docker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2022-01-20T17:08:25Z",
+      "side": 1,
+      "message": "dont know, need to test. For phosphorus it _seemed_ to be per process, but i need to test this (before landing) once jaq enables the led test runner flow",
+      "parentUuid": "b4ccfa44_7c506265",
+      "revId": "b85c50641590360148e6c68ad9ec543235120753",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e67ea594_94cd0832",
         "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/docker/docker.go",
         "patchSetId": 1
@@ -213,6 +255,24 @@
       "writtenOn": "2022-01-20T03:06:48Z",
       "side": 1,
       "message": "Also, please add --non-interactive for sudo. I want to make sure we don\u0027t prompt for password. Thanks.",
+      "revId": "b85c50641590360148e6c68ad9ec543235120753",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1e3fd2d_13c32b46",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/docker/docker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2022-01-20T17:08:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e67ea594_94cd0832",
       "revId": "b85c50641590360148e6c68ad9ec543235120753",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -230,6 +290,24 @@
       "writtenOn": "2022-01-20T02:04:01Z",
       "side": 1,
       "message": "remove this blank line.",
+      "revId": "b85c50641590360148e6c68ad9ec543235120753",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0b74ecd_2658e72b",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/docker/docker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2022-01-20T17:08:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c00cefb_6c932c95",
       "revId": "b85c50641590360148e6c68ad9ec543235120753",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -282,6 +360,30 @@
       "writtenOn": "2022-01-20T02:55:40Z",
       "side": 1,
       "message": "each error has to be separatte\n```\np, err :\u003d createImagePath(image)\nif err !\u003d nil {\n\treturn errors.Annotate(err, \"failed to create image for cros-test-finder\").Err()\n}\nr, err :\u003d createRegistryName(image)\nif err !\u003d nil {\n\treturn errors.Annotate(err, \"failed to create registry for cros-test-finder\").Err()\n}\n```",
+      "range": {
+        "startLine": 131,
+        "startChar": 1,
+        "endLine": 135,
+        "endChar": 2
+      },
+      "revId": "b85c50641590360148e6c68ad9ec543235120753",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47d4dbac_1449a2cc",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/services/services.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2022-01-20T17:08:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4fa55427_b81b05b1",
       "range": {
         "startLine": 131,
         "startChar": 1,
@@ -359,6 +461,24 @@
       "side": 1,
       "message": "No i doubt it would. I can check if the keyfile is present, and if its not skip the auth.\n\nTo do it with an env var then someone needs to go update drones and we can test this in n days when that gets merged into prod",
       "parentUuid": "8bafe557_203878cb",
+      "revId": "b85c50641590360148e6c68ad9ec543235120753",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e988b166_63d87d57",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/services/utils.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2022-01-20T17:08:25Z",
+      "side": 1,
+      "message": "see the auth method in new docker.go",
+      "parentUuid": "fe0ba1a8_7d17c679",
       "revId": "b85c50641590360148e6c68ad9ec543235120753",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
