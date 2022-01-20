@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9930007d_9ce56161",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-01-20T04:22:45Z",
+      "side": 1,
+      "message": "looks pretty good to me.",
+      "revId": "f8ae0c7cff8880b68af607cda87445d1e3464a03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31284516_3c35b18d",
+        "filename": "go/src/infra/appengine/gofindit/proto/gofindit.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-01-20T04:22:45Z",
+      "side": 1,
+      "message": "Is there an RPC to get the initial revision to run, or is that assumed to be passed in the recipe invocation?",
+      "revId": "f8ae0c7cff8880b68af607cda87445d1e3464a03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "029005a2_b1ff01ac",
+        "filename": "go/src/infra/appengine/gofindit/proto/gofindit.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-01-20T04:22:45Z",
+      "side": 1,
+      "message": "swarming is deprecated, best not to name the field after it at this point.",
+      "revId": "f8ae0c7cff8880b68af607cda87445d1e3464a03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
