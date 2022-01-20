@@ -157,6 +157,24 @@
       "parentUuid": "33d64e1d_ddfec4fd",
       "revId": "f43b6ecd3f5db98466b4d45a0c8dcf3aceff6a38",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e8f8272_e6937fa2",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/docker/docker.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2022-01-20T23:37:36Z",
+      "side": 1,
+      "message": "will do in next patch... working on it now (forgot it in Patch 3)",
+      "parentUuid": "9ee66153_50fc6981",
+      "revId": "f43b6ecd3f5db98466b4d45a0c8dcf3aceff6a38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
