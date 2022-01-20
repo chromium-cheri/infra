@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aaad30fc_68815462",
+        "filename": "go/src/infra/cros/recovery/config_servo.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 583,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-01-20T20:29:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b3d32635_13fe0407",
+      "revId": "c8ae89d5306c66a8f61c4a031adda752ab32629f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fb6c213b_df3041de",
@@ -31,6 +49,30 @@
       "writtenOn": "2022-01-19T06:00:44Z",
       "side": 1,
       "message": "same, probably default is 1",
+      "range": {
+        "startLine": 37,
+        "startChar": 16,
+        "endLine": 37,
+        "endChar": 58
+      },
+      "revId": "c8ae89d5306c66a8f61c4a031adda752ab32629f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76d80ea6_938f3cf2",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_power_execs.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-01-20T20:29:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb6c213b_df3041de",
       "range": {
         "startLine": 37,
         "startChar": 16,
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "62c7294b_e44c17b0",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_power_execs.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-01-20T20:29:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "839799d3_be59dae5",
+      "range": {
+        "startLine": 42,
+        "startChar": 25,
+        "endLine": 42,
+        "endChar": 78
+      },
+      "revId": "c8ae89d5306c66a8f61c4a031adda752ab32629f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7af65347_540ab911",
@@ -77,6 +143,30 @@
       "writtenOn": "2022-01-19T06:00:44Z",
       "side": 1,
       "message": "let make it as action_args value with default 1",
+      "range": {
+        "startLine": 50,
+        "startChar": 1,
+        "endLine": 50,
+        "endChar": 24
+      },
+      "revId": "c8ae89d5306c66a8f61c4a031adda752ab32629f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51e17906_c3a23e7c",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_power_execs.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-01-20T20:29:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7af65347_540ab911",
       "range": {
         "startLine": 50,
         "startChar": 1,
@@ -110,6 +200,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5c536de_b20532ec",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_power_execs.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-01-20T20:29:21Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "fdb90af8_0e7bdc13",
+      "range": {
+        "startLine": 51,
+        "startChar": 1,
+        "endLine": 51,
+        "endChar": 35
+      },
+      "revId": "c8ae89d5306c66a8f61c4a031adda752ab32629f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e4a646f4_1d6820d0",
@@ -123,6 +237,30 @@
       "writtenOn": "2022-01-19T06:00:44Z",
       "side": 1,
       "message": "we need to wait even we fail to set as that still can take a time.\n```\nif _, err :\u003d ServodCallSet(ctx, args, servodPdRoleCmd, servodPdRoleValueSrc); err !\u003d nil {\n\tlog.Debug(ctx, \"Error setting the servo_pd_role: %q\", err.Error())\n}\n// Waiting a few seconds as it can be change to snk if PD on servo has issue.\ntime.Sleep(time.Duration(powerRestoreWaitTime) * time.Second)\n```",
+      "range": {
+        "startLine": 53,
+        "startChar": 2,
+        "endLine": 58,
+        "endChar": 3
+      },
+      "revId": "c8ae89d5306c66a8f61c4a031adda752ab32629f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85d8e124_cd8eae35",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_power_execs.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-01-20T20:29:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4a646f4_1d6820d0",
       "range": {
         "startLine": 53,
         "startChar": 2,
@@ -156,6 +294,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "edad1bc8_e162802b",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_power_execs.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-01-20T20:29:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "762ae22f_e68f47aa",
+      "range": {
+        "startLine": 76,
+        "startChar": 44,
+        "endLine": 76,
+        "endChar": 51
+      },
+      "revId": "c8ae89d5306c66a8f61c4a031adda752ab32629f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c8e8cbb7_f0823784",
@@ -169,6 +331,30 @@
       "writtenOn": "2022-01-19T06:00:44Z",
       "side": 1,
       "message": "i though we talk about just stop instead reboot as it will be faster.\n```\nif err :\u003d args.Access.StopServod(ctx, args.DUT.Name); err !\u003d nil {\n    log.Debug(ctx,\"Restart failed: %s\", err)\n}\n```\n\nmaybe action_arg rename from require_reboot to stop_servod_at_end or something like that to tell that we stop servod if it succeed.\n\nanother idea to wrap it in config, like (below) in that case we do not need incapsulate it in each exec. \n```\n\"toggle_pd_once\":{\n   args...\n   exec...\n}\n\"recover by toggel pd once\":{\n   dependencies:[toggle_pd_once]\n   exec: stop_servod\n}\n```",
+      "range": {
+        "startLine": 75,
+        "startChar": 2,
+        "endLine": 78,
+        "endChar": 3
+      },
+      "revId": "c8ae89d5306c66a8f61c4a031adda752ab32629f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "380b68f4_28951b45",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_power_execs.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-01-20T20:29:21Z",
+      "side": 1,
+      "message": "Sorry, just remembered. I think the \"wrap it in config\" approach makes more sense. I will proceed with this.",
+      "parentUuid": "c8e8cbb7_f0823784",
       "range": {
         "startLine": 75,
         "startChar": 2,
