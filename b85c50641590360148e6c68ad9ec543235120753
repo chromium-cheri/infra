@@ -244,6 +244,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fdcee4b0_8f27a667",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/docker/docker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2022-01-20T17:12:25Z",
+      "side": 1,
+      "message": "I will test this once we get the test_runner flow up and usable",
+      "parentUuid": "31ccd52d_318c7eac",
+      "revId": "b85c50641590360148e6c68ad9ec543235120753",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e67ea594_94cd0832",
         "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/docker/docker.go",
         "patchSetId": 1
@@ -343,6 +361,24 @@
       "side": 1,
       "message": "yes, we had issues when not doing it on phosphorus. Long term when we move this back out of here we can look to cleaner auth",
       "parentUuid": "20336373_35c53004",
+      "revId": "b85c50641590360148e6c68ad9ec543235120753",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1250f81_1a50253d",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/docker/docker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2022-01-20T17:12:25Z",
+      "side": 1,
+      "message": "will test this once we have test_runner side before landing this CL :D",
+      "parentUuid": "3525610c_d5e683f1",
       "revId": "b85c50641590360148e6c68ad9ec543235120753",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
