@@ -29,10 +29,20 @@ const servoRepairPlanBody = `
 	"init_dut_for_servo",
 	"servo_testlab_enabled",
 	"servo_detect_usbkey",
-	"update_servo_type_label"
+	"update_servo_type_label",
+	"servo_working_final_state"
 ],
 "actions": {
+	"servo_host_servod_start_prior_state": {
+		"exec_extra_args": [
+			"state:SERVOD_ISSUE"
+		],
+		"exec_name": "servo_set_servo_state"
+	},
 	"servo_host_servod_start": {
+		"dependencies": [
+			"servo_host_servod_start_prior_state"
+		],
 		"exec_timeout": {
 			"seconds": 120
 		},
@@ -46,8 +56,23 @@ const servoRepairPlanBody = `
 			"servo_host_servod_restart"
 		]
 	},
+	"servo_host_info_prior_state": {
+		"exec_extra_args": [
+			"state:MISSING_CONFIG"
+		],
+		"exec_name": "servo_set_servo_state"
+	},
 	"servo_host_info": {
+		"dependencies": [
+			"servo_host_info_prior_state"
+		],
 		"exec_name":"dut_has_name"
+	},
+	"servod_info_prior_state": {
+		"exec_extra_args": [
+			"state:MISSING_CONFIG"
+		],
+		"exec_name": "servo_set_servo_state"
 	},
 	"servod_info": {
 		"docs" : ["Verify that servo port is available, and servo serial is readable.",
@@ -57,24 +82,43 @@ const servoRepairPlanBody = `
 		],
 		"dependencies": [
 			"servo_servod_port_present",
-			"servod_get_serialname"
+			"servod_get_serialname",
+			"servod_info_prior_state"
 		],
 		"exec_name":"sample_pass"
+	},
+	"init_docker_host_prior_state": {
+		"exec_extra_args": [
+			"state:SERVO_HOST_ISSUE"
+		],
+		"exec_name": "servo_set_servo_state"
 	},
 	"init_docker_host": {
 		"docs": [
 			"Only to create docker. Need close docker host, and add to cros plan."
 		],
+		"dependencies": [
+			"init_docker_host_prior_state"
+		],
 		"exec_name":"sample_pass"
 	},
-	"servo_v3_uptime": {
-		"exec_name":"cros_validate_uptime",
+	"servo_v3_uptime_prior_state": {
 		"exec_extra_args": [
-			"max_duration:96h"
+			"state:SERVO_HOST_ISSUE"
 		],
+		"exec_name": "servo_set_servo_state"
+	},
+	"servo_v3_uptime": {
 		"conditions": [
 			"is_servo_v3"
 		],
+		"dependencies": [
+			"servo_v3_uptime_prior_state"
+		],
+		"exec_extra_args": [
+			"max_duration:96h"
+		],
+		"exec_name":"cros_validate_uptime",
 		"recovery_actions": [
 			"reboot"
 		]
@@ -100,6 +144,12 @@ const servoRepairPlanBody = `
 		],
 		"exec_name":"servo_is_v3"
 	},
+	"lock_labstation_prior_state": {
+		"exec_extra_args": [
+			"state:SERVO_HOST_ISSUE"
+		],
+		"exec_name": "servo_set_servo_state"
+	},
 	"lock_labstation": {
 		"docs": [
 			"create lock file is_in_use"
@@ -107,7 +157,16 @@ const servoRepairPlanBody = `
 		"conditions": [
 			"is_labstation"
 		],
+		"dependencies": [
+			"lock_labstation_prior_state"
+		],
 		"exec_name":"cros_create_servo_in_use"
+	},
+	"has_enough_disk_space_prior_state": {
+		"exec_extra_args": [
+			"state:SERVO_HOST_ISSUE"
+		],
+		"exec_name": "servo_set_servo_state"
 	},
 	"has_enough_disk_space": {
 		"docs":[
@@ -116,10 +175,13 @@ const servoRepairPlanBody = `
 		"conditions": [
 			"is_not_container"
 		],
-		"exec_name":"cros_has_enough_storage_space",
+		"dependencies": [
+			"has_enough_disk_space_prior_state"
+		],
 		"exec_extra_args":[
 			"/mnt/stateful_partition:0.5"
 		],
+		"exec_name":"cros_has_enough_storage_space",
 		"recovery_actions": [
 			"servo_servod_and_labstation_disk_cleanup"
 		]
@@ -157,6 +219,17 @@ const servoRepairPlanBody = `
 		],
 		"exec_name":"sample_pass"
 	},
+	"servo_topology_prior_state": {
+		"docs": [
+			"We are setting a prior state to be future proof here. But at this",
+			" time, this state will be immediately over-ridden by the prior",
+			" states of the dependencies."
+		],
+		"exec_extra_args": [
+			"state:TOPOLOGY_ISSUE"
+		],
+		"exec_name": "servo_set_servo_state"
+	},
 	"servo_topology": {
 		"docs": [
 			"host.check_diskspace('/mnt/stateful_partition', 0.5)"
@@ -165,6 +238,7 @@ const servoRepairPlanBody = `
 			"is_not_servo_v3"
 		],
 		"dependencies": [
+			"servo_topology_prior_state",
 			"cros_ssh",
 			"servo_topology_single_child",
 			"servo_topology_dual_setup"
@@ -199,51 +273,107 @@ const servoRepairPlanBody = `
 		],
 		"allow_fail_after_recovery": true
 	},
+	"servo_v3_root_present_prior_state": {
+		"exec_extra_args": [
+			"state:SERVO_HOST_ISSUE"
+		],
+		"exec_name": "servo_set_servo_state"
+	},
 	"servo_v3_root_present": {
 		"docs": [
 			"This remains to be implemented."
 		],
-		"dependencies": [
-			"cros_ssh"
-		],
 		"conditions": [
 			"is_servo_v3"
 		],
+		"dependencies": [
+			"cros_ssh",
+			"servo_v3_root_present_prior_state"
+		],
 		"exec_name":"sample_pass"
+	},
+	"servo_v4_root_present_prior_state": {
+		"exec_extra_args": [
+			"state:SERVO_HOST_ISSUE"
+		],
+		"exec_name": "servo_set_servo_state"
 	},
 	"servo_v4_root_present": {
 		"dependencies": [
-			"cros_ssh"
+			"cros_ssh",
+			"servo_v4_root_present_prior_state"
 		],
 		"conditions": [
 			"is_not_servo_v3"
 		]
+	},
+	"servo_fw_need_update_prior_state": {
+		"exec_extra_args": [
+			"state:SERVO_HOST_ISSUE"
+		],
+		"exec_name": "servo_set_servo_state"
 	},
 	"servo_fw_need_update": {
 		"conditions": [
 			"is_not_servo_v3"
 		],
+		"dependencies": [
+			"servo_fw_need_update_prior_state"
+		],
 		"recovery_actions": [
 			"servo_fw_update"
 		]
+	},
+	"servod_get_serialname_prior_state": {
+		"exec_extra_args": [
+			"state:SERVOD_ISSUE"
+		],
+		"exec_name": "servo_set_servo_state"
 	},
 	"servod_get_serialname": {
 		"docs":[
 			"run command from xmlrpc"
 		],
+		"dependencies": [
+			"servod_get_serialname_prior_state"
+		],
 		"exec_name":"servod_echo"
 	},
+	"servo_get_ppdut5_mv_prior_state": {
+		"exec_extra_args": [
+			"state:SERVO_HOST_ISSUE"
+		],
+		"exec_name": "servo_set_servo_state"
+	},
 	"servo_get_ppdut5_mv": {
+		"dependencies": [
+			"servo_get_ppdut5_mv_prior_state"
+		],
 		"exec_extra_args": [
 			"command:ppdut5_mv"
 		],
 		"exec_name":"servo_check_servod_control"
 	},
+	"servo_get_ppchg5_mv_prior_state": {
+		"exec_extra_args": [
+			"state:SERVO_HOST_ISSUE"
+		],
+		"exec_name": "servo_set_servo_state"
+	},
 	"servo_get_ppchg5_mv": {
+		"dependencies": [
+			"servo_get_ppchg5_mv_prior_state"
+		],
 		"exec_extra_args": [
 			"command:ppchg5_mv"
 		],
 		"exec_name":"servo_check_servod_control"
+	},
+	"servod_servo_pd_prior_state": {
+		"exec_extra_args": [
+			"state:SERVO_HOST_ISSUE"
+		],
+		"exec_name": "servo_set_servo_state"
 	},
 	"servod_servo_pd": {
 		"docs":[
@@ -254,7 +384,8 @@ const servoRepairPlanBody = `
 		],
 		"dependencies": [
 			"servo_get_ppdut5_mv",
-			"servo_get_ppchg5_mv"
+			"servo_get_ppchg5_mv",
+			"servod_servo_pd_prior_state"
 		],
 		"exec_extra_args": [
 			"command:servo_pd_role",
@@ -273,11 +404,20 @@ const servoRepairPlanBody = `
 		],
 		"exec_name":"sample_pass"
 	},
+	"servo_cr50_low_sbu_prior_state": {
+		"exec_extra_args": [
+			"state:SBU_LOW_VOLTAGE"
+		],
+		"exec_name": "servo_set_servo_state"
+	},
 	"servo_cr50_low_sbu": {
 		"conditions": [
 			"is_not_servo_v3",
 			"servo_v4_type_c",
 			"servo_is_sbu_voltage_issue"
+		],
+		"dependencies": [
+			"servo_cr50_low_sbu_prior_state"
 		],
 		"recovery_actions": [
 			"servo_host_servod_restart"
@@ -290,6 +430,12 @@ const servoRepairPlanBody = `
 		],
 		"exec_name":"servo_check_servod_control"
 	},
+	"servo_cr50_enumerated_prior_state": {
+		"exec_extra_args": [
+			"state:CR50_NOT_ENUMERATED"
+		],
+		"exec_name": "servo_set_servo_state"
+	},
 	"servo_cr50_enumerated": {
 		"docs": [
 			"prev name servo_cr50_off"
@@ -299,10 +445,19 @@ const servoRepairPlanBody = `
 			"servo_v4_type_c",
 			"servo_is_sbu_voltage_issue"
 		],
+		"dependencies": [
+			"servo_cr50_enumerated_prior_state"
+		],
 		"recovery_actions": [
 			"servo_host_servod_restart"
 		],
 		"exec_name":"sample_fail"
+	},
+	"servo_cr50_console_prior_state": {
+		"exec_extra_args": [
+			"state:CR50_CONSOLE_MISSING"
+		],
+		"exec_name": "servo_set_servo_state"
 	},
 	"servo_cr50_console": {
 		"docs": [
@@ -312,7 +467,8 @@ const servoRepairPlanBody = `
 			"is_not_servo_v3"
 		],
 		"dependencies": [
-			"init_dut_for_servo"
+			"init_dut_for_servo",
+			"servo_cr50_console_prior_state"
 		],
 		"exec_extra_args": [
 			"commands:cr50_ccd_level,cr50_testlab,cr50_ccd_state_flags",
@@ -330,12 +486,19 @@ const servoRepairPlanBody = `
 		],
 		"exec_name":"servo_check_servod_control"
 	},
+	"init_dut_for_servo_prior_state": {
+		"exec_extra_args": [
+			"state:SERVO_HOST_ISSUE"
+		],
+		"exec_name": "servo_set_servo_state"
+	},
 	"init_dut_for_servo": {
 		"conditions": [
 			"is_not_servo_v3"
 		],
 		"dependencies": [
-			"servod_set_main_device"
+			"servod_set_main_device",
+			"init_dut_for_servo_prior_state"
 		]
 	},
 	"servo_connection_pins": {
@@ -359,12 +522,30 @@ const servoRepairPlanBody = `
 		],
 		"exec_name":"dut_check_model"
 	},
+	"dut_has_model_name_prior_state": {
+		"exec_extra_args": [
+			"state:MISSING_CONFIG"
+		],
+		"exec_name": "servo_set_servo_state"
+	},
+	"dut_has_model_name": {
+		"dependencies": [
+			"dut_has_model_name_prior_state"
+		]
+	},
+	"servo_pwr_button_pin_prior_state": {
+		"exec_extra_args": [
+			"state:POWER_BUTTON_PIN_ISSUE"
+		],
+		"exec_name": "servo_set_servo_state"
+	},
 	"servo_pwr_button_pin": {
 		"conditions": [
 			"pwr_button_supported_models"
 		],
 		"dependencies": [
-			"dut_has_model_name"
+			"dut_has_model_name",
+			"servo_pwr_button_pin_prior_state"
 		],
 		"exec_extra_args": [
 			"command:pwr_button",
@@ -376,10 +557,19 @@ const servoRepairPlanBody = `
 		"exec_name":"servo_check_servod_control",
 		"allow_fail_after_recovery": true
 	},
+	"servo_dut_detected_prior_state": {
+		"exec_extra_args": [
+			"state:DUT_NOT_CONNECTED"
+		],
+		"exec_name": "servo_set_servo_state"
+	},
 	"servo_dut_detected": {
 		"conditions": [
 			"is_not_servo_v3",
 			"servo_v4_type_a"
+		],
+		"dependencies": [
+			"servo_dut_detected_prior_state"
 		],
 		"recovery_actions": [
 			"servo_host_servod_restart"
@@ -406,10 +596,19 @@ const servoRepairPlanBody = `
 		],
 		"exec_name":"servo_check_servod_control"
 	},
+	"servo_ec_console_prior_state": {
+		"exec_extra_args": [
+			"state:EC_BROKEN"
+		],
+		"exec_name": "servo_set_servo_state"
+	},
 	"servo_ec_console": {
 		"conditions": [
 			"is_not_servo_v3",
 			"dut_has_cros_ec"
+		],
+		"dependencies": [
+			"servo_ec_console_prior_state"
 		],
 		"exec_extra_args": [
 			"commands:ec_system_powerstate,ec_board",
@@ -426,25 +625,52 @@ const servoRepairPlanBody = `
 		],
 		"exec_name":"servo_check_servod_control"
 	},
+	"servo_battery_charging_prior_state": {
+		"exec_extra_args": [
+			"state:SERVO_HOST_ISSUE"
+		],
+		"exec_name": "servo_set_servo_state"
+	},
 	"servo_battery_charging": {
 		"conditions": [
 			"is_not_servo_v3",
 			"dut_has_cros_ec",
 			"battery_last_charge_readable"
 		],
+		"dependencies": [
+			"servo_battery_charging_prior_state"
+		],
 		"allow_fail_after_recovery": true
+	},
+	"servo_testlab_enabled_prior_state": {
+		"exec_extra_args": [
+			"state:CCD_TESTLAB_ISSUE"
+		],
+		"exec_name": "servo_set_servo_state"
 	},
 	"servo_testlab_enabled": {
 		"conditions": [
 			"is_not_servo_v3",
 			"servo_v4_type_c"
 		],
+		"dependencies": [
+			"servo_testlab_enabled_prior_state"
+		],
 		"exec_name":"sample_pass"
+	},
+	"servo_detect_usbkey_prior_state": {
+		"exec_extra_args": [
+			"state:SERVO_HOST_ISSUE"
+		],
+		"exec_name": "servo_set_servo_state"
 	},
 	"servo_detect_usbkey": {
 		"docs": [
 			"Will detect the path to USB Drive on servo-host.",
 			"Verify that usb-key is responsive"
+		],
+		"dependencies": [
+			"servo_detect_usbkey_prior_state"
 		],
 		"allow_fail_after_recovery": true
 	},
@@ -459,7 +685,16 @@ const servoRepairPlanBody = `
 	"servo_v4_type_c": {
 		"exec_name":"sample_pass"
 	},
+	"servo_lid_open_prior_state": {
+		"exec_extra_args": [
+			"state:LID_OPEN_FAILED"
+		],
+		"exec_name": "servo_set_servo_state"
+	},
 	"servo_lid_open": {
+		"dependencies": [
+			"servo_lid_open_prior_state"
+		],
 		"recovery_actions": [
 			"servo_host_servod_restart"
 		],
@@ -480,9 +715,18 @@ const servoRepairPlanBody = `
 	"is_not_dual_setup": {
 		"exec_name":"sample_pass"
 	},
+	"servod_set_main_device_prior_state": {
+		"exec_extra_args": [
+			"state:SERVO_HOST_ISSUE"
+		],
+		"exec_name": "servo_set_servo_state"
+	},
 	"servod_set_main_device": {
 		"conditions" : [
 			"servo_has_active_dut_controller"
+		],
+		"dependencies": [
+			"servod_set_main_device_prior_state"
 		],
 		"recovery_actions": [
 			"servo_host_servod_restart"
@@ -505,12 +749,21 @@ const servoRepairPlanBody = `
 		],
 		"exec_name":"servo_check_servod_control"
 	},
+	"servo_warm_reset_pin_prior_state": {
+		"exec_extra_args": [
+			"state:WARM_RESET_PIN_ISSUE"
+		],
+		"exec_name": "servo_set_servo_state"
+	},
 	"servo_warm_reset_pin": {
 		"docs": [
 			"TODO: If the type C has warm reset, we can drop this condition."
 		],
 		"conditions": [
 			"servo_warm_reset_supported"
+		],
+		"dependencies": [
+			"servo_warm_reset_pin_prior_state"
 		],
 		"exec_extra_args": [
 			"command:warm_reset",
@@ -521,18 +774,39 @@ const servoRepairPlanBody = `
 		],
 		"exec_name":"servo_check_servod_control"
 	},
+	"dut_has_cros_ec": {
+		"exec_name":"sample_pass"
+	},
+	"servo_cold_reset_pin_prior_state": {
+		"exec_extra_args": [
+			"state:COLD_RESET_PIN_ISSUE"
+		],
+		"exec_name": "servo_set_servo_state"
+	},
 	"servo_cold_reset_pin": {
+		"dependencies": [
+			"servo_cold_reset_pin_prior_state"
+		],
 		"exec_extra_args": [
 			"command:cold_reset",
 			"expected_string_value:off"
 		],
+		"exec_name":"servo_check_servod_control",
 		"recovery_actions": [
 			"servo_host_servod_restart"
+		]
+	},
+	"servo_host_servod_start_prior_state": {
+		"exec_extra_args": [
+			"state:SERVOD_ISSUE"
 		],
-		"exec_name":"servo_check_servod_control"
+		"exec_name": "servo_set_servo_state"
 	},
 	"servo_servod_echo_host": {
 		"docs": ["Uses a servod control to check whether the servod daemon is responsive."],
+		"dependencies": [
+			"servo_host_servod_start_prior_state"
+		],
 		"exec_timeout": {
 			"seconds": 30
 		},
@@ -540,13 +814,31 @@ const servoRepairPlanBody = `
 			"servo_host_servod_restart"
 		]
 	},
+	"update_servo_type_label_prior_state": {
+		"exec_extra_args": [
+			"state:SERVO_HOST_ISSUE"
+		],
+		"exec_name": "servo_set_servo_state"
+	},
 	"update_servo_type_label":{
 		"docs":[
 			"Update the servo type label for the DUT info."
 		],
+		"dependencies": [
+			"update_servo_type_label_prior_state"
+		],
 		"exec_name":"servo_update_servo_type_label"
 	},
+	"dut_controller_missing_fault_off_prior_state": {
+		"exec_extra_args": [
+			"state:SERVOD_DUT_CONTROLLER_MISSING"
+		],
+		"exec_name": "servo_set_servo_state"
+	},
 	"dut_controller_missing_fault_off":{
+		"dependencies": [
+			"dut_controller_missing_fault_off_prior_state"
+		],
 		"exec_extra_args": [
 			"command:dut_controller_missing_fault",
 			"expected_string_value:off"
@@ -567,5 +859,23 @@ const servoRepairPlanBody = `
 	},
 	"servod_restart_dut": {
 		"exec_name":"sample_pass"
+	},
+	"cros_ssh_prior_state": {
+		"exec_extra_args": [
+			"state:NO_SSH"
+		],
+		"exec_name": "servo_set_servo_state"
+	},
+	"cros_ssh": {
+		"dependencies": [
+			"cros_ssh_prior_state"
+		],
+		"exec_name":"cros_ssh"
+	},
+	"servo_working_final_state": {
+		"exec_extra_args": [
+			"state:WORKING"
+		],
+		"exec_name": "servo_set_servo_state"
 	}
 }`
