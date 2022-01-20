@@ -16,6 +16,23 @@
       "message": "As per commit message, not entirely sure how to handle the `--tag` going forward ",
       "revId": "8d95529a6ba6a4f0ddb418cc20e09d8624985eff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b243f074_c377ed5c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003293
+      },
+      "writtenOn": "2022-01-20T21:18:41Z",
+      "side": 1,
+      "message": "There\u0027ll be more issues related to \n\n                // Push whatever we tagged (if anything) to the registry.\n\t\tImages: pushImages,\n\t\t\nAnd how the cloudbuildhelper discovers the sha256 digest of the produced container. \n\nRight now the final push is done by Cloud Build runtime and the digest becomes part of the Cloud Build API response. When pushing from a GCE VM we need a different way to communicate it.\n\nI need some testing environment when gke-windows-builder, then I\u0027ll take care of tweaking cloudbuildhelper myself.",
+      "revId": "8d95529a6ba6a4f0ddb418cc20e09d8624985eff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
