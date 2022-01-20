@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c67ebb22_508679d3",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-20T03:27:00Z",
+      "side": 1,
+      "message": "q: do you need this change in the CL?",
+      "revId": "0efa1b3e64bbe8e514e29c1b51232953819b9e58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48de17bb_ce2284ad",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-20T03:27:00Z",
+      "side": 1,
+      "message": "it can be nil?",
+      "range": {
+        "startLine": 115,
+        "startChar": 24,
+        "endLine": 115,
+        "endChar": 33
+      },
+      "revId": "0efa1b3e64bbe8e514e29c1b51232953819b9e58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49482a4a_49b4918e",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_updater.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-20T03:27:00Z",
+      "side": 1,
+      "message": "please keep original description as it gives more details.",
+      "range": {
+        "startLine": 54,
+        "startChar": 1,
+        "endLine": 54,
+        "endChar": 48
+      },
+      "revId": "0efa1b3e64bbe8e514e29c1b51232953819b9e58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "adc5783a_47d2f923",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_updater.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-20T03:27:00Z",
+      "side": 1,
+      "message": "please try to create local const if needed. not everything need to be global const.",
+      "range": {
+        "startLine": 144,
+        "startChar": 45,
+        "endLine": 144,
+        "endChar": 78
+      },
+      "revId": "0efa1b3e64bbe8e514e29c1b51232953819b9e58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a1e687a_a0cf4e94",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_updater.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-20T03:27:00Z",
+      "side": 1,
+      "message": "you can use named return value instead internal one\n```\nfwUpdateErr :\u003d retry.WithTimeout(ctx, 0*time.Second, fwUpdaterTimeout, func() (err error) {\n\tfwUpdateStdOut, err \u003d r(ctx, updateCmd)\n\treturn err\n}, \"servo device fw update\")\n```",
+      "range": {
+        "startLine": 154,
+        "startChar": 1,
+        "endLine": 158,
+        "endChar": 29
+      },
+      "revId": "0efa1b3e64bbe8e514e29c1b51232953819b9e58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b24bdf6_977a593c",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_updater.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-20T03:27:00Z",
+      "side": 1,
+      "message": "nit: maybe just UpdateBoards?",
+      "range": {
+        "startLine": 209,
+        "startChar": 28,
+        "endLine": 209,
+        "endChar": 48
+      },
+      "revId": "0efa1b3e64bbe8e514e29c1b51232953819b9e58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2fc3ed09_473ffc5c",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_updater.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-20T03:27:00Z",
+      "side": 1,
+      "message": "wonder if we can use internal struct too for easier reading what we passing",
+      "range": {
+        "startLine": 222,
+        "startChar": 40,
+        "endLine": 222,
+        "endChar": 143
+      },
+      "revId": "0efa1b3e64bbe8e514e29c1b51232953819b9e58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
