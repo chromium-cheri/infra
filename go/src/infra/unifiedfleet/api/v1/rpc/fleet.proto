@@ -2237,6 +2237,13 @@ message GetDeviceDataRequest {
   string device_id = 1;
   // Hostname of the DUT/MachineLSE.
   string hostname = 2;
+  // The name of the SchedulingUnit to retrieve.
+  // Pattern is 'schedulingunits/{ipv4}'
+  string scheduling_unit_name = 3 [
+    (google.api.resource_reference) = {
+      type: "unified-fleet-system.appspot.com/SchedulingUnit"
+    }
+  ];
 }
 
 message GetDeviceDataResponse {

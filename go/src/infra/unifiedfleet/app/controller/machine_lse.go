@@ -1765,3 +1765,8 @@ func validateRenameMachineLSE(ctx context.Context, oldName, newName string, lse 
 	}
 	return nil
 }
+
+// GetAttachedDeviceData returns AttachedDeviceData for the given id/hostname from UFS.
+func GetAttachedDeviceData(ctx context.Context, id, hostname string) (*ufsAPI.AttachedDeviceData, error) {
+	return nil, nil
+}
