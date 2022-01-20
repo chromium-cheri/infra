@@ -262,6 +262,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ee3bd21f_d7451ac2",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/docker/docker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2022-01-20T17:29:25Z",
+      "side": 1,
+      "message": "I think these two step should be done at the beginning of cros-tool-runner: \n\n```\nsudo gcloud auth activate-service-account --key-file\u003d/creds/service_accounts/skylab-drone.json  \nsudo gcloud auth print-access-token`\n```\n\nThis step\n``` \nsudo docker login -u oauth2accesstoken -p ${token} ${registry}\n```\n\ncan be done before we pull each docker image.",
+      "parentUuid": "fdcee4b0_8f27a667",
+      "revId": "b85c50641590360148e6c68ad9ec543235120753",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e67ea594_94cd0832",
         "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/docker/docker.go",
         "patchSetId": 1
@@ -515,6 +533,24 @@
       "side": 1,
       "message": "see the auth method in new docker.go",
       "parentUuid": "fe0ba1a8_7d17c679",
+      "revId": "b85c50641590360148e6c68ad9ec543235120753",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "893b3c5e_8f525cef",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/services/utils.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2022-01-20T17:29:25Z",
+      "side": 1,
+      "message": "If we don\u0027t want to do environment variable, then we should new flag\n\n--docker_key_file\n\nExample:\n\ncros-tool-runner test ... --docker_key_file/creds/service_accounts/skylab-drone.json",
+      "parentUuid": "e988b166_63d87d57",
       "revId": "b85c50641590360148e6c68ad9ec543235120753",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
