@@ -215,6 +215,30 @@ func TestRouteLabstationRepairTask(t *testing.T) {
 			out:       legacy,
 			reason:    wrongPool,
 		},
+		{
+			name: "ignore UFS error",
+			in: &config.RolloutConfig{
+				Enable:          true,
+				RolloutPermille: 500,
+				OptinAllDuts:    true,
+				UfsErrorPolicy:  "lax",
+			},
+			randFloat: 0.5,
+			out:       paris,
+			reason:    scoreExceedsThreshold,
+		},
+		{
+			name: "don't ignore UFS error if we're below the threshold",
+			in: &config.RolloutConfig{
+				Enable:          true,
+				RolloutPermille: 503,
+				OptinAllDuts:    true,
+				UfsErrorPolicy:  "lax",
+			},
+			randFloat: 0.5,
+			out:       legacy,
+			reason:    scoreTooLow,
+		},
 	}
 
 	for i, tt := range cases {
