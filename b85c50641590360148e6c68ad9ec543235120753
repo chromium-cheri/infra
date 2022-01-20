@@ -60,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6922689b_9886f3d5",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/docker/docker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2022-01-20T16:47:54Z",
+      "side": 1,
+      "message": "what?",
+      "parentUuid": "a2f97786_a4f06ddc",
+      "range": {
+        "startLine": 32,
+        "startChar": 1,
+        "endLine": 32,
+        "endChar": 16
+      },
+      "revId": "b85c50641590360148e6c68ad9ec543235120753",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e79b6638_ded3cbba",
         "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/docker/docker.go",
         "patchSetId": 1
@@ -118,6 +142,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "41c1230e_8ce55937",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/docker/docker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2022-01-20T16:47:54Z",
+      "side": 1,
+      "message": "then its something that needs to be passed in from test_runner, or an env variable set on the drone, neither was on the MVP scope",
+      "parentUuid": "559efdec_e051a5ab",
+      "revId": "b85c50641590360148e6c68ad9ec543235120753",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e67ea594_94cd0832",
         "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/docker/docker.go",
         "patchSetId": 1
@@ -163,6 +205,24 @@
       "writtenOn": "2022-01-20T02:04:01Z",
       "side": 1,
       "message": "Is it necessary to run all commands with sudo?",
+      "revId": "b85c50641590360148e6c68ad9ec543235120753",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3525610c_d5e683f1",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/docker/docker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2022-01-20T16:47:54Z",
+      "side": 1,
+      "message": "yes, we had issues when not doing it on phosphorus. Long term when we move this back out of here we can look to cleaner auth",
+      "parentUuid": "20336373_35c53004",
       "revId": "b85c50641590360148e6c68ad9ec543235120753",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -239,6 +299,24 @@
       "side": 1,
       "message": "I think env variable is good. Something like CTR_DOCKER_KEYFILE. \n\nIf we use env variable, we don\u0027t need to new command line option.",
       "parentUuid": "537af44f_2ab4770d",
+      "revId": "b85c50641590360148e6c68ad9ec543235120753",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe0ba1a8_7d17c679",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/services/utils.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2022-01-20T16:47:54Z",
+      "side": 1,
+      "message": "No i doubt it would. I can check if the keyfile is present, and if its not skip the auth.\n\nTo do it with an env var then someone needs to go update drones and we can test this in n days when that gets merged into prod",
+      "parentUuid": "8bafe557_203878cb",
       "revId": "b85c50641590360148e6c68ad9ec543235120753",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
