@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d221232_88001f35",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2022-01-20T02:09:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d67d3a7_d69b6fa0",
+      "revId": "e5354b10b6e23c204b9eb97f39ea22db86c4ea8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "49b9bf48_3ecaf349",
@@ -31,6 +49,30 @@
       "writtenOn": "2022-01-19T23:19:43Z",
       "side": 1,
       "message": "Make sure to add a copyright/license header to new files:\n\n```\n// Copyright 2022 The Chromium Authors. All rights reserved.\n// Use of this source code is governed by a BSD-style license that can be\n// found in the LICENSE file.\n```",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 65
+      },
+      "revId": "e5354b10b6e23c204b9eb97f39ea22db86c4ea8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50fbe0fa_4bd165b7",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/IssueWizardUtils.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2022-01-20T02:09:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "49b9bf48_3ecaf349",
       "range": {
         "startLine": 1,
         "startChar": 0,
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6722c67_12883b72",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/IssueWizardUtils.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2022-01-20T02:09:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "30e759ba_12b78e35",
+      "range": {
+        "startLine": 3,
+        "startChar": 67,
+        "endLine": 3,
+        "endChar": 77
+      },
+      "revId": "e5354b10b6e23c204b9eb97f39ea22db86c4ea8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e2e0bc75_30d512e1",
@@ -77,6 +143,30 @@
       "writtenOn": "2022-01-19T23:19:43Z",
       "side": 1,
       "message": "nit: issue catelog -\u003e issue categories",
+      "range": {
+        "startLine": 4,
+        "startChar": 51,
+        "endLine": 4,
+        "endChar": 64
+      },
+      "revId": "e5354b10b6e23c204b9eb97f39ea22db86c4ea8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7470d87_57c8991d",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/IssueWizardUtils.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2022-01-20T02:09:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2e0bc75_30d512e1",
       "range": {
         "startLine": 4,
         "startChar": 51,
@@ -133,6 +223,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "773b65ad_9d9088b5",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/IssueWizardUtils.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2022-01-20T02:09:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "005f4f34_e3a5bec8",
+      "range": {
+        "startLine": 5,
+        "startChar": 16,
+        "endLine": 5,
+        "endChar": 35
+      },
+      "revId": "e5354b10b6e23c204b9eb97f39ea22db86c4ea8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77c841ed_f07506d4",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/IssueWizardUtils.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2022-01-20T02:09:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "164a8cca_cb4c59b5",
+      "range": {
+        "startLine": 5,
+        "startChar": 61,
+        "endLine": 5,
+        "endChar": 62
+      },
+      "revId": "e5354b10b6e23c204b9eb97f39ea22db86c4ea8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e62052eb_2068fd0d",
@@ -146,6 +284,30 @@
       "writtenOn": "2022-01-19T23:19:43Z",
       "side": 1,
       "message": "Similar to the naming suggestion above, we can rename the variables in this function to match the new function name.",
+      "range": {
+        "startLine": 18,
+        "startChar": 9,
+        "endLine": 18,
+        "endChar": 34
+      },
+      "revId": "e5354b10b6e23c204b9eb97f39ea22db86c4ea8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bac87a3c_61e2657d",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/IssueWizardUtils.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2022-01-20T02:09:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e62052eb_2068fd0d",
       "range": {
         "startLine": 18,
         "startChar": 9,
@@ -225,6 +387,78 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5c7195b_f0b51726",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/IssueWizardUtils.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2022-01-20T02:09:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6376095c_2e01a7d9",
+      "range": {
+        "startLine": 23,
+        "startChar": 16,
+        "endLine": 23,
+        "endChar": 42
+      },
+      "revId": "e5354b10b6e23c204b9eb97f39ea22db86c4ea8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c36b9f5e_3b5f9fc4",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/IssueWizardUtils.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2022-01-20T02:09:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6cac7682_2dd491a3",
+      "range": {
+        "startLine": 23,
+        "startChar": 43,
+        "endLine": 23,
+        "endChar": 49
+      },
+      "revId": "e5354b10b6e23c204b9eb97f39ea22db86c4ea8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ebe21e0_ead992c0",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/IssueWizardUtils.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2022-01-20T02:09:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "44567ae6_0fe938f2",
+      "range": {
+        "startLine": 23,
+        "startChar": 67,
+        "endLine": 23,
+        "endChar": 68
+      },
+      "revId": "e5354b10b6e23c204b9eb97f39ea22db86c4ea8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "80c89e5d_f581116d",
@@ -248,6 +482,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5155b16c_5ed96bff",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/IssueWizardUtils.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2022-01-20T02:09:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "80c89e5d_f581116d",
+      "range": {
+        "startLine": 24,
+        "startChar": 48,
+        "endLine": 24,
+        "endChar": 49
+      },
+      "revId": "e5354b10b6e23c204b9eb97f39ea22db86c4ea8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "398972f5_6d9958ba",
@@ -261,6 +519,30 @@
       "writtenOn": "2022-01-19T23:19:43Z",
       "side": 1,
       "message": "Nit: Same as above: issue -\u003e category",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 18
+      },
+      "revId": "e5354b10b6e23c204b9eb97f39ea22db86c4ea8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4cb91ef_055a57ee",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/IssueWizardUtils.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2022-01-20T02:09:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "398972f5_6d9958ba",
       "range": {
         "startLine": 25,
         "startChar": 0,
