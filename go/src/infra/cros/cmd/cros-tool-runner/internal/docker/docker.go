@@ -28,6 +28,10 @@ const (
 type Docker struct {
 	// Requested docker image, if not exist then use FallbackImageName.
 	RequestedImageName string
+	// Registry to auth for docker interactions.
+	Registry string
+	// token to token
+	Token string
 	// Fall back docker image name. Used if RequestedImageName is empty or image not found.
 	FallbackImageName string
 	// ServicePort tells which port need to bing bind from docker to the host.
@@ -75,11 +79,36 @@ func (d *Docker) PullImage(ctx context.Context) (err error) {
 // docker-cli has to have permission to download images from required repos.
 func pullImage(ctx context.Context, image string) error {
 	cmd := exec.Command("docker", "pull", image)
-	if _, _, err := runWithTimeout(ctx, cmd, 2*time.Minute); err != nil {
+	if _, _, err := RunWithTimeout(ctx, cmd, 2*time.Minute); err != nil {
 		log.Printf("Pull image %q: failed with error %s", image, err)
 		return errors.Annotate(err, "pull image").Err()
 	}
 	log.Printf("Pull image %q: successful pulled.", image)
+	return nil
+}
+
+// Auth with docker registry so that pulling and stuff works.
+func (d *Docker) Auth(ctx context.Context) (err error) {
+	if d.Registry == "" {
+		return errors.Reason("docker auth: failed").Err()
+	}
+
+	if err = auth(ctx, d.Registry, d.Token); err != nil {
+		return errors.Annotate(err, "docker auth").Err()
+	}
+	return nil
+}
+
+// auth authorizes the current process to the given registry, using keys on the drone.
+// This will give permissions for pullImage to work :)
+func auth(ctx context.Context, registry string, token string) error {
+	cmd := exec.Command("sudo", "--non-interactive", "docker", "login", "-u", "oauth2accesstoken",
+		"-p", token, registry)
+	_, _, err := RunWithTimeout(ctx, cmd, 2*time.Minute)
+
+	if err != nil {
+		return errors.Annotate(err, "failed running 'docker login'").Err()
+	}
 	return nil
 }
 
@@ -90,7 +119,7 @@ func (d *Docker) Remove(ctx context.Context) error {
 	}
 	// Use force to avoid any un-related issues.
 	cmd := exec.Command("docker", "rm", "--force", d.Name)
-	out, _, err := runWithTimeout(ctx, cmd, time.Minute)
+	out, _, err := RunWithTimeout(ctx, cmd, time.Minute)
 	if err != nil {
 		log.Printf("Remote container %q: failed with %s", d.Name, err)
 		return errors.Annotate(err, "remove container %q", d.Name).Err()
@@ -132,7 +161,7 @@ func (d *Docker) runDockerImage(ctx context.Context) (string, error) {
 	if len(d.ExecCommand) > 0 {
 		args = append(args, d.ExecCommand...)
 	}
-	so, se, err := runWithTimeout(ctx, exec.Command("docker", args...), time.Hour)
+	so, se, err := RunWithTimeout(ctx, exec.Command("docker", args...), time.Hour)
 	log.Printf("Run docker image %q: output: %s", d.Name, so)
 	if err != nil {
 		return so, errors.Annotate(err, "run docker image %q: %s", d.Name, se).Err()
@@ -170,8 +199,9 @@ func CreateImageNameFromInputInfo(di *api.DutInput_DockerImage, defaultRepoPath,
 	return CreateImageName(repoPath, tag)
 }
 
-// runWithTimeout runs command with timeout limit.
-func runWithTimeout(ctx context.Context, cmd *exec.Cmd, timeout time.Duration) (stdout string, stderr string, err error) {
+// TODO: move this into a common utils. Not just in docker.
+// RunWithTimeout runs command with timeout limit.
+func RunWithTimeout(ctx context.Context, cmd *exec.Cmd, timeout time.Duration) (stdout string, stderr string, err error) {
 	newCtx, cancel := context.WithTimeout(ctx, timeout)
 	defer cancel()
 	cw := make(chan error, 1)
