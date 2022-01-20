@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fada503_5e96ef53",
+        "filename": "go/src/infra/appengine/gofindit/proto/gofindit.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-01-20T04:10:13Z",
+      "side": 1,
+      "message": "Put it in a separate service",
+      "parentUuid": "87128513_bac86d73",
+      "revId": "5825cc50915272db8014efeea4db1ae2ce68ae56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d905b956_24c6c37c",
@@ -49,6 +67,24 @@
       "writtenOn": "2022-01-17T06:00:04Z",
       "side": 1,
       "message": "I would like to see a list of in-progress/completed runs with results and links to the builders that are part of this analysis.\n\nApart from being useful for debugging, showing in-progress builds will give sheriffs confidence the system is working, and if there are errors in the bisection, this will enable other interested parties to investigate the errors without needing to rely on us.",
+      "revId": "5825cc50915272db8014efeea4db1ae2ce68ae56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5328d4f1_e6a5c94a",
+        "filename": "go/src/infra/appengine/gofindit/proto/gofindit.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-01-20T04:10:13Z",
+      "side": 1,
+      "message": "I have updated the proto",
+      "parentUuid": "d905b956_24c6c37c",
       "revId": "5825cc50915272db8014efeea4db1ae2ce68ae56",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -70,6 +106,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5033efb7_f5a3a563",
+        "filename": "go/src/infra/appengine/gofindit/proto/gofindit.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-01-20T04:10:13Z",
+      "side": 1,
+      "message": "It is actually the remaining nth-section range (SoM can use this to display the progress). I have updated the comments",
+      "parentUuid": "60903c1e_a5461c76",
+      "revId": "5825cc50915272db8014efeea4db1ae2ce68ae56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4bf09c62_e4544e10",
@@ -83,6 +137,24 @@
       "writtenOn": "2022-01-17T06:00:04Z",
       "side": 1,
       "message": "maybe leave this out for now as the design states it is compile failure only",
+      "revId": "5825cc50915272db8014efeea4db1ae2ce68ae56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e58b8232_daca5fab",
+        "filename": "go/src/infra/appengine/gofindit/proto/gofindit.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-01-20T04:10:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4bf09c62_e4544e10",
       "revId": "5825cc50915272db8014efeea4db1ae2ce68ae56",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
