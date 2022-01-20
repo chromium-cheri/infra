@@ -28,6 +28,8 @@ const (
 type Docker struct {
 	// Requested docker image, if not exist then use FallbackImageName.
 	RequestedImageName string
+	// Registry to auth for docker interactions.
+	Registry string
 	// Fall back docker image name. Used if RequestedImageName is empty or image not found.
 	FallbackImageName string
 	// ServicePort tells which port need to bing bind from docker to the host.
@@ -80,6 +82,47 @@ func pullImage(ctx context.Context, image string) error {
 		return errors.Annotate(err, "pull image").Err()
 	}
 	log.Printf("Pull image %q: successful pulled.", image)
+	return nil
+}
+
+// Auth with docker registry so that pulling and stuff works.
+func (d *Docker) Auth(ctx context.Context) (err error) {
+	if d.Registry != "" {
+		if err = auth(ctx, d.Registry); err == nil {
+			return nil
+		}
+	}
+	if err != nil {
+		return errors.Annotate(err, "docker auth").Err()
+	}
+	return errors.Reason("docker auth: failed").Err()
+}
+// auth authorizes the current process to the given registry, using keys on the drone.
+// This will give permissions for pullImage to work :)
+func auth(ctx context.Context, registry string) error {
+	// Assumes keys are present on the drone, which they should be.
+	cmd := exec.Command("sudo",  "gcloud", "auth", "activate-service-account",
+		"--key-file=/creds/service_accounts/skylab-drone.json")
+	out, _, err := runWithTimeout(ctx, cmd, time.Minute)
+	if err != nil {
+		log.Printf("Failed running gcloud auth: %s", err)
+		return errors.Annotate(err, "gcloud auth").Err()
+	}
+	log.Printf("gcloud auth done. Result: %s", out)
+
+	cmd = exec.Command("sudo", "gcloud", "auth", "print-access-token")
+	out, _, err = runWithTimeout(ctx, cmd, time.Minute)
+
+	if err != nil {
+		return errors.Annotate(err, "failed running 'gcloud auth print-access-token'").Err()
+	}
+	cmd = exec.Command("sudo", "docker", "login", "-u", "oauth2accesstoken",
+		"-p", out, registry,)
+	_, _, err = runWithTimeout(ctx, cmd, 2*time.Minute)
+
+	if err != nil {
+		return errors.Annotate(err, "failed running 'docker login'").Err()
+	}
 	return nil
 }
 
