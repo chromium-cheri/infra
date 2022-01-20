@@ -104,35 +104,45 @@ func New(ctx context.Context, ts oauth2.TokenSource, cfg manifest.CloudBuildConf
 //
 // ID of the returned build can be used to query its status later in Check(...).
 func (b *Builder) Trigger(ctx context.Context, r Request) (*Build, error) {
-	var pushImages []string
-	dockerArgs := append([]string{
-		"build",
-		".",
-		"--network", "cloudbuild", // this is what "gcloud build submit" uses, it is documented
-		"--no-cache", // state of the cache on Cloud Build workers is not well defined
-	}, r.Labels.AsBuildArgs()...)
+	var pushImages, dockerArgs []string
+	var dockerContainer string
+
+	if b.cfg.DockerContainer != "" {
+		dockerContainer = b.cfg.DockerContainer
+	} else {
+		// Version of gcr.io/cloud-builders/docker image to use.
+		var dockerVer string
+		switch v := b.cfg.Docker; {
+		case v == "":
+			dockerVer = ":latest"
+		case strings.HasPrefix(v, "sha256:"):
+			dockerVer = "@" + v
+		default:
+			dockerVer = ":" + v
+		}
+
+		dockerContainer = "gcr.io/cloud-builders/docker" + dockerVer
+		dockerArgs = append([]string{
+			"build",
+			".",
+			"--network", "cloudbuild", // this is what "gcloud build submit" uses, it is documented
+			"--no-cache", // state of the cache on Cloud Build workers is not well defined
+		}, r.Labels.AsBuildArgs()...)
+	}
 
 	// If asked to push the image, tag it locally and ask Cloud Build to push out
-	// this tag to the registry as well.
+	// this tag to the registry as well. Note that tagging must be done manually
+	// for docker containers that are manually specified.
 	if r.Image != "" {
-		dockerArgs = append(dockerArgs, "--tag", r.Image)
 		pushImages = append(pushImages, r.Image)
+		if b.cfg.DockerContainer == "" {
+			dockerArgs = append(dockerArgs, "--tag", r.Image)
+		}
 	}
 
-	// Version of gcr.io/cloud-builders/docker image to use.
-	var dockerVer string
-	switch v := b.cfg.Docker; {
-	case v == "":
-		dockerVer = ":latest"
-	case strings.HasPrefix(v, "sha256:"):
-		dockerVer = "@" + v
-	default:
-		dockerVer = ":" + v
-	}
+	dockerArgs = append(dockerArgs, b.cfg.DockerArgs...)
 
-	// Note: this call roughly matches what "gcloud build submit --tag ..." does,
-	// except we tweak options a bit.
-	call := b.builds.Create(b.cfg.Project, &cloudbuild.Build{
+	runCfg := &cloudbuild.Build{
 		// See https://cloud.google.com/cloud-build/docs/api/reference/rest/Shared.Types/Build#BuildOptions
 		Options: &cloudbuild.BuildOptions{
 			LogStreamingOption:    "STREAM_ON",
@@ -153,14 +163,24 @@ func (b *Builder) Trigger(ctx context.Context, r Request) (*Build, error) {
 		// Build "." and tag it locally (on the worker).
 		Steps: []*cloudbuild.BuildStep{
 			{
-				Name: "gcr.io/cloud-builders/docker" + dockerVer,
+				Name: dockerContainer,
 				Args: dockerArgs,
 			},
 		},
 
 		// Push whatever we tagged (if anything) to the registry.
 		Images: pushImages,
-	})
+	}
+
+	if b.cfg.Pool != "" {
+		runCfg.Options.Pool = &cloudbuild.PoolOption{
+			Name: b.cfg.Pool,
+		}
+	}
+
+	// Note: this call roughly matches what "gcloud build submit --tag ..." does,
+	// except we tweak options a bit.
+	call := b.builds.Create(b.cfg.Project, runCfg)
 
 	op, err := call.Context(ctx).Do()
 	if err != nil {

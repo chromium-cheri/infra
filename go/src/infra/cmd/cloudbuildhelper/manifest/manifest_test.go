@@ -287,8 +287,9 @@ func TestExtends(t *testing.T) {
 						Storage:  "gs://mid-storage",
 						Registry: "mid-registry",
 						CloudBuild: CloudBuildConfig{
-							Project: "mid-project",
-							Docker:  "mid-docker",
+							Project:    "mid-project",
+							Docker:     "mid-docker",
+							DockerArgs: []string{"mid-args1", "mid-args2"},
 						},
 						Notify: []NotifyConfig{notifyMid},
 					},
@@ -309,7 +310,8 @@ func TestExtends(t *testing.T) {
 					"mid": { // partial override
 						Registry: "leaf-registry",
 						CloudBuild: CloudBuildConfig{
-							Docker: "leaf-docker",
+							Docker:     "leaf-docker",
+							DockerArgs: []string{"leaf-args"},
 						},
 					},
 				},
@@ -346,13 +348,17 @@ func TestExtends(t *testing.T) {
 						Storage:  "gs://base-storage",
 						Registry: "base-registry",
 						Notify:   []NotifyConfig{notifyBase},
+						CloudBuild: CloudBuildConfig{
+							DockerArgs: []string{},
+						},
 					},
 					"mid": {
 						Storage:  "gs://mid-storage",
 						Registry: "leaf-registry",
 						CloudBuild: CloudBuildConfig{
-							Project: "mid-project",
-							Docker:  "leaf-docker",
+							Project:    "mid-project",
+							Docker:     "leaf-docker",
+							DockerArgs: []string{"leaf-args", "mid-args1", "mid-args2"},
 						},
 						Notify: []NotifyConfig{notifyMid},
 					},

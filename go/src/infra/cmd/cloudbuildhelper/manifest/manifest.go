@@ -249,13 +249,23 @@ func (i *Infra) rebaseOnTop(b Infra) {
 // CloudBuildConfig contains configuration of Cloud Build infrastructure.
 type CloudBuildConfig struct {
 	Project string `yaml:"project"` // name of Cloud Project to use for builds
-	Docker  string `yaml:"docker"`  // version of "docker" tool to use for builds
+	// DEPRECATED. version of "docker" tool to use for builds.
+	// Use DockerContainer below - this will be ignored if DockerContainer is set.
+	Docker string `yaml:"docker"`
+	// fully qualified docker container, include version
+	DockerContainer string   `yaml:"docker_container"`
+	DockerArgs      []string `yaml:"os"` // args to pass to cloudbuilder docker container
+	// private worker pool - see
+	// https://cloud.google.com/build/docs/private-pools/run-builds-in-private-pool
+	Pool string `yaml:"pool"`
 }
 
 // rebaseOnTop implements "extends" logic.
 func (c *CloudBuildConfig) rebaseOnTop(b CloudBuildConfig) {
 	setIfEmpty(&c.Project, b.Project)
 	setIfEmpty(&c.Docker, b.Docker)
+	setIfEmpty(&c.Pool, b.Pool)
+	c.DockerArgs = joinStringSets(c.DockerArgs, b.DockerArgs)
 }
 
 // BuildStep is one local build operation.
