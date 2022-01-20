@@ -43,6 +43,7 @@ import (
 	"text/template"
 	"time"
 
+	"cloud.google.com/go/bigquery"
 	"github.com/google/go-containerregistry/pkg/authn"
 	"github.com/google/go-containerregistry/pkg/name"
 	"github.com/google/go-containerregistry/pkg/v1/google"
@@ -51,6 +52,8 @@ import (
 	k8sMetaV1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/client-go/kubernetes"
 	"k8s.io/client-go/rest"
+
+	"infra/cros/cmd/k8s-management/app-roller/internal/changelog"
 )
 
 func main() {
@@ -65,6 +68,9 @@ func innerMain() error {
 		serviceAccountJSON = flag.String("service-account-json", "", "Path to JSON file with service account credentials to use")
 		netrcPath          = flag.String("netrc", "", "Path to .netrc file used to access the Gerrit server")
 		appsYAMLURL        = flag.String("apps-yaml-url", "", "URL to a yaml file which includes all applications data")
+		loggingProject     = flag.String("cloud-project", "cros-lab-servers", "The cloud project to log resource changes")
+		dataset            = flag.String("dataset", "", "Dataset name of the BigQuery tables")
+		tableName          = flag.String("table", "", "BigQuery table name")
 	)
 	flag.Parse()
 
@@ -93,6 +99,11 @@ func innerMain() error {
 	if err != nil {
 		return err
 	}
+
+	ctx := context.WithValue(context.Background(), clusterContextKey{}, cluster)
+	ctx, uploadFunc := changelog.WithBQUploader(ctx, *loggingProject, *dataset, *tableName, *serviceAccountJSON)
+	defer uploadFunc()
+
 	ch := make(chan string, len(apps))
 	var wg sync.WaitGroup
 	for _, a := range apps {
@@ -104,7 +115,7 @@ func innerMain() error {
 		wg.Add(1)
 		go func(a app) {
 			defer wg.Done()
-			if err := rolloutApp(a, auth, downloader); err != nil {
+			if err := rolloutApp(ctx, a, auth, downloader); err != nil {
 				log.Printf("Apply %q: %s", a, err)
 				ch <- fmt.Sprintf("%q", a)
 			}
@@ -122,6 +133,9 @@ func innerMain() error {
 	}
 	return nil
 }
+
+// clusterContextKey is a type used to save cluster name in a context.
+type clusterContextKey struct{}
 
 // stringInSlice returns true if a string in a slice, otherwise false.
 func stringInSlice(s string, slice []string) bool {
@@ -148,7 +162,7 @@ func loadApps(d downloader, fileURL string) ([]app, error) {
 }
 
 // rolloutApp generates application YAML file and apply to K8s.
-func rolloutApp(a app, auth authn.Authenticator, d downloader) error {
+func rolloutApp(ctx context.Context, a app, auth authn.Authenticator, d downloader) error {
 	yamlTemplate, err := d.download(a.Source)
 	if err != nil {
 		return fmt.Errorf("roll out app %q: %s", a, err)
@@ -166,7 +180,7 @@ func rolloutApp(a app, auth authn.Authenticator, d downloader) error {
 		return fmt.Errorf("roll out app %q: %s", a, err)
 	}
 	for _, d := range yamlDocs {
-		if err := applyToK8s(d); err != nil {
+		if err := applyToK8s(ctx, d); err != nil {
 			return fmt.Errorf("roll out app %q: %s", a, err)
 		}
 	}
@@ -387,12 +401,18 @@ func (g *gcrRepo) allTagsOnImage(auth authn.Authenticator, tag string) ([]string
 }
 
 // applyToK8s applies the generated YAML to K8s.
-func applyToK8s(generatedYAML string) error {
-	// TODO(guocb): log to BigQuery.
-	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+func applyToK8s(ctx context.Context, generatedYAML string) error {
+	ctx, cancel := context.WithTimeout(ctx, 10*time.Second)
 	defer cancel()
-	if _, err := k8sApply(ctx, generatedYAML); err != nil {
+	c, err := k8sApply(ctx, generatedYAML)
+	if err != nil {
 		return fmt.Errorf("apply to k8s: %s", err)
+	}
+	if c != nil {
+		cluster, ok := ctx.Value(clusterContextKey{}).(string)
+		if ok {
+			changelog.LogChange(ctx, &bqRow{cluster: cluster, change: *c})
+		}
 	}
 	return nil
 }
@@ -444,4 +464,24 @@ func splitYAMLDoc(content string) ([]string, error) {
 		docs = append(docs, string(s))
 	}
 	return docs, nil
+}
+
+// bqRow is a struct used to upload data to BigQuery.
+type bqRow struct {
+	cluster string
+	change
+}
+
+// Save implements the interface required for BigQuery data uploading.
+func (i *bqRow) Save() (row map[string]bigquery.Value, insertID string, err error) {
+	row = map[string]bigquery.Value{
+		"timestamp": i.timestamp,
+		"cluster":   i.cluster,
+		"namespace": i.namespace,
+		"resource":  i.resource,
+		"before":    i.before,
+		"after":     i.after,
+		"diff":      i.diff,
+	}
+	return row, "", nil
 }
