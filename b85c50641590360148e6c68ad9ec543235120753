@@ -82,6 +82,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f04fc400_d03c82df",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/docker/docker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-20T16:51:04Z",
+      "side": 1,
+      "message": "sorry, i thought i removed it. please ignore it.",
+      "parentUuid": "6922689b_9886f3d5",
+      "range": {
+        "startLine": 32,
+        "startChar": 1,
+        "endLine": 32,
+        "endChar": 16
+      },
+      "revId": "b85c50641590360148e6c68ad9ec543235120753",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e79b6638_ded3cbba",
@@ -154,6 +178,24 @@
       "side": 1,
       "message": "then its something that needs to be passed in from test_runner, or an env variable set on the drone, neither was on the MVP scope",
       "parentUuid": "559efdec_e051a5ab",
+      "revId": "b85c50641590360148e6c68ad9ec543235120753",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4ccfa44_7c506265",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/docker/docker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-20T16:51:04Z",
+      "side": 1,
+      "message": "do we need to do it every-time for each docker image, or once for all dockers?",
+      "parentUuid": "41c1230e_8ce55937",
       "revId": "b85c50641590360148e6c68ad9ec543235120753",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
