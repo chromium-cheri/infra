@@ -189,6 +189,24 @@
       "parentUuid": "c6a03242_98afb730",
       "revId": "b85c50641590360148e6c68ad9ec543235120753",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bafe557_203878cb",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/services/utils.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2022-01-20T03:02:26Z",
+      "side": 1,
+      "message": "I think env variable is good. Something like CTR_DOCKER_KEYFILE. \n\nIf we use env variable, we don\u0027t need to new command line option.",
+      "parentUuid": "537af44f_2ab4770d",
+      "revId": "b85c50641590360148e6c68ad9ec543235120753",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
