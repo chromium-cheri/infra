@@ -22,6 +22,30 @@
       },
       "revId": "4a1a66debfde4492001bf9eb7c9d0818e70df5ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e912e60_8d3cf902",
+        "filename": "appengine_module/gae_ts_mon/config.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2022-01-20T23:08:29Z",
+      "side": 1,
+      "message": "In our case, argv is\n```\n[\u0027python3 -m unittest\u0027, \u0027discover\u0027, \u0027-p\u0027, \u0027*_test.py\u0027]\n```\n\nSo I think that this shorter check would fail?",
+      "parentUuid": "f2ab07e0_1c11a87d",
+      "range": {
+        "startLine": 98,
+        "startChar": 24,
+        "endLine": 99,
+        "endChar": 34
+      },
+      "revId": "4a1a66debfde4492001bf9eb7c9d0818e70df5ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
