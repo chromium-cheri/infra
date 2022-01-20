@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa2a76c2_ae47321a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1476473
+      },
+      "writtenOn": "2022-01-20T20:54:48Z",
+      "side": 1,
+      "message": "Folks, Do you think if it is possible we put dependency to the same folder where it is built? For example for apr, we put it to .../static_libs/apr? If we keep put it into same folder, it will a lot easier.",
+      "revId": "643c13b28f77602f2c56510757e9ef8351bf0714",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
