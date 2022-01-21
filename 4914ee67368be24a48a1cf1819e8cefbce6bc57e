@@ -22,6 +22,30 @@
       },
       "revId": "4914ee67368be24a48a1cf1819e8cefbce6bc57e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fa26879_80a85183",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/manifest/manifest.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-01-21T21:23:44Z",
+      "side": 1,
+      "message": "I don\u0027t know, probably no. I copied it from Cloud Build API documentation.",
+      "parentUuid": "095dfdc5_0a1e91dc",
+      "range": {
+        "startLine": 311,
+        "startChar": 19,
+        "endLine": 311,
+        "endChar": 20
+      },
+      "revId": "4914ee67368be24a48a1cf1819e8cefbce6bc57e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -22,6 +22,30 @@
       },
       "revId": "688be68ec6c4b39b80b7c37d85d65cb8ff9ae8d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23d0bf45_943e5066",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/cmdbuild.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-01-21T21:23:44Z",
+      "side": 0,
+      "message": "Returned \"already\", but changed the code to call GetImage directly.",
+      "parentUuid": "92ba8869_2321b40d",
+      "range": {
+        "startLine": 406,
+        "startChar": 41,
+        "endLine": 406,
+        "endChar": 48
+      },
+      "revId": "688be68ec6c4b39b80b7c37d85d65cb8ff9ae8d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
