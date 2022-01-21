@@ -12,6 +12,8 @@ import (
 	"google.golang.org/grpc/codes"
 
 	. "github.com/smartystreets/goconvey/convey"
+	"go.chromium.org/luci/common/logging"
+	"go.chromium.org/luci/common/logging/gologger"
 	. "go.chromium.org/luci/common/testing/assertions"
 	code "google.golang.org/genproto/googleapis/rpc/code"
 	"google.golang.org/grpc/status"
@@ -31,6 +33,32 @@ func mockMachineLSE(id string) *ufspb.MachineLSE {
 	return &ufspb.MachineLSE{
 		Name:     util.AddPrefix(util.MachineLSECollection, id),
 		Hostname: id,
+	}
+}
+
+func mockDutMachineLSE(id string) *ufspb.MachineLSE {
+	dut := &chromeosLab.DeviceUnderTest{
+		Hostname: id,
+	}
+	device := &ufspb.ChromeOSDeviceLSE_Dut{
+		Dut: dut,
+	}
+	deviceLse := &ufspb.ChromeOSDeviceLSE{
+		Device: device,
+	}
+	chromeosLse := &ufspb.ChromeOSMachineLSE_DeviceLse{
+		DeviceLse: deviceLse,
+	}
+	chromeOSMachineLse := &ufspb.ChromeOSMachineLSE{
+		ChromeosLse: chromeosLse,
+	}
+	lse := &ufspb.MachineLSE_ChromeosMachineLse{
+		ChromeosMachineLse: chromeOSMachineLse,
+	}
+	return &ufspb.MachineLSE{
+		Name:     util.AddPrefix(util.MachineLSECollection, id),
+		Hostname: id,
+		Lse:      lse,
 	}
 }
 
@@ -1695,6 +1723,111 @@ func TestListSchedulingUnits(t *testing.T) {
 			_, err := tf.Fleet.ListSchedulingUnits(tf.C, req)
 			So(err, ShouldNotBeNil)
 			So(err.Error(), ShouldContainSubstring, ufsAPI.InvalidFilterFormat)
+		})
+	})
+}
+
+func TestGetDeviceData(t *testing.T) {
+	t.Parallel()
+	ctx := testingContext()
+	ctx = gologger.StdConfig.Use(ctx)
+	ctx = logging.SetLevel(ctx, logging.Debug)
+	tf, validate := newTestFixtureWithContext(ctx, t)
+	defer validate()
+
+	su, _ := inventory.CreateSchedulingUnit(ctx, &ufspb.SchedulingUnit{
+		Name: "su-1",
+	})
+
+	machine := &ufspb.Machine{
+		Name: "machine-1",
+		Device: &ufspb.Machine_ChromeosMachine{
+			ChromeosMachine: &ufspb.ChromeOSMachine{
+				ReferenceBoard: "test",
+				BuildTarget:    "test",
+				Model:          "test",
+				Hwid:           "test",
+			},
+		},
+	}
+	registration.CreateMachine(ctx, machine)
+
+	machinelse := mockDutMachineLSE("lse-1")
+	machinelse.Machines = []string{"machine-1"}
+	inventory.CreateMachineLSE(ctx, machinelse)
+
+	Convey("GetDeviceData", t, func() {
+		Convey("Get SchedulingUnit by existing ID - happy path", func() {
+			req := &ufsAPI.GetDeviceDataRequest{
+				Hostname: util.AddPrefix(util.SchedulingUnitCollection, "su-1"),
+			}
+			resp, err := tf.Fleet.GetDeviceData(tf.C, req)
+			So(err, ShouldBeNil)
+			So(resp, ShouldNotBeNil)
+			resp.GetSchedulingUnit().Name = util.RemovePrefix(resp.GetSchedulingUnit().Name)
+			So(resp.GetSchedulingUnit(), ShouldResembleProto, su)
+		})
+
+		Convey("Get SchedulingUnit - Invalid input empty name", func() {
+			req := &ufsAPI.GetDeviceDataRequest{
+				Hostname: "",
+			}
+			resp, err := tf.Fleet.GetDeviceData(tf.C, req)
+			So(resp, ShouldBeNil)
+			So(err, ShouldNotBeNil)
+			So(err.Error(), ShouldContainSubstring, "no valid device found")
+		})
+
+		Convey("Get SchedulingUnit - Invalid input invalid characters", func() {
+			req := &ufsAPI.GetDeviceDataRequest{
+				Hostname: util.AddPrefix(util.SchedulingUnitCollection, "a.b)7&"),
+			}
+			resp, err := tf.Fleet.GetDeviceData(tf.C, req)
+			So(resp, ShouldBeNil)
+			So(err, ShouldNotBeNil)
+			So(err.Error(), ShouldContainSubstring, "no valid device found")
+		})
+
+		Convey("Get ChromeOSDeviceData by existing hostname - happy path", func() {
+			req := &ufsAPI.GetDeviceDataRequest{
+				Hostname: util.AddPrefix(util.MachineLSECollection, "lse-1"),
+			}
+			resp, err := tf.Fleet.GetDeviceData(tf.C, req)
+			So(err, ShouldBeNil)
+			So(resp, ShouldNotBeNil)
+			So(resp.GetChromeOsDeviceData().GetLabConfig(), ShouldResembleProto, machinelse)
+			So(resp.GetChromeOsDeviceData().GetMachine(), ShouldResembleProto, machine)
+		})
+
+		Convey("Get ChromeOSDeviceData by existing asset tag - happy path", func() {
+			req := &ufsAPI.GetDeviceDataRequest{
+				DeviceId: "machine-1",
+			}
+			resp, err := tf.Fleet.GetDeviceData(tf.C, req)
+			So(err, ShouldBeNil)
+			So(resp, ShouldNotBeNil)
+			So(resp.GetChromeOsDeviceData().GetLabConfig(), ShouldResembleProto, machinelse)
+			So(resp.GetChromeOsDeviceData().GetMachine(), ShouldResembleProto, machine)
+		})
+
+		Convey("Get ChromeOSDeviceData - Invalid input empty name", func() {
+			req := &ufsAPI.GetDeviceDataRequest{
+				Hostname: "",
+			}
+			resp, err := tf.Fleet.GetDeviceData(tf.C, req)
+			So(resp, ShouldBeNil)
+			So(err, ShouldNotBeNil)
+			So(err.Error(), ShouldContainSubstring, "no valid device found")
+		})
+
+		Convey("Get ChromeOSDeviceData - Invalid input invalid characters", func() {
+			req := &ufsAPI.GetDeviceDataRequest{
+				Hostname: "a.b)7&",
+			}
+			resp, err := tf.Fleet.GetDeviceData(tf.C, req)
+			So(resp, ShouldBeNil)
+			So(err, ShouldNotBeNil)
+			So(err.Error(), ShouldContainSubstring, "no valid device found")
 		})
 	})
 }

@@ -80,6 +80,20 @@ func mockLabstationMachineLSE(name string) *ufspb.MachineLSE {
 	}
 }
 
+func mockAttachedDeviceMachineLSE(name string) *ufspb.MachineLSE {
+	return &ufspb.MachineLSE{
+		Name:     name,
+		Hostname: name,
+		Lse: &ufspb.MachineLSE_AttachedDeviceLse{
+			AttachedDeviceLse: &ufspb.AttachedDeviceLSE{
+				OsVersion: &ufspb.OSVersion{
+					Value: "test",
+				},
+			},
+		},
+	}
+}
+
 func TestCreateMachineLSE(t *testing.T) {
 	t.Parallel()
 	ctx := testingContext()
@@ -2592,6 +2606,86 @@ func TestRenameMachineLSE(t *testing.T) {
 			So(changes[1].NewValue, ShouldEqual, "machinelse-20")
 			So(changes[0].OldValue, ShouldEqual, "RENAME")
 			So(changes[0].NewValue, ShouldEqual, "RENAME")
+		})
+	})
+}
+
+func TestGetAttachedDeviceData(t *testing.T) {
+	t.Parallel()
+	ctx := testingContext()
+	ctx = external.WithTestingContext(ctx)
+	ctx = useTestingCfg(ctx)
+
+	machine := &ufspb.Machine{
+		Name: "machine-1",
+		Device: &ufspb.Machine_AttachedDevice{
+			AttachedDevice: &ufspb.AttachedDevice{
+				Manufacturer: "Apple",
+				DeviceType:   ufspb.AttachedDeviceType_ATTACHED_DEVICE_TYPE_APPLE_PHONE,
+				BuildTarget:  "test",
+				Model:        "test",
+			},
+		},
+	}
+	registration.CreateMachine(ctx, machine)
+
+	admlse := mockAttachedDeviceMachineLSE("lse-1")
+	admlse.Machines = []string{"machine-1"}
+	inventory.CreateMachineLSE(ctx, admlse)
+
+	dutState := mockDutState("machine-1", "lse-1")
+	UpdateDutState(ctx, dutState)
+
+	Convey("TestGetAttachedDeviceData", t, func() {
+		Convey("GetAttachedDeviceData - id happy path", func() {
+			resp, err := GetAttachedDeviceData(ctx, "machine-1", "")
+			So(err, ShouldBeNil)
+			So(resp, ShouldNotBeNil)
+			So(resp.GetLabConfig(), ShouldResembleProto, admlse)
+			So(resp.GetMachine(), ShouldResembleProto, machine)
+			So(resp.GetDutState(), ShouldResembleProto, dutState)
+		})
+
+		Convey("GetAttachedDeviceData - hostname happy path", func() {
+			resp, err := GetAttachedDeviceData(ctx, "", "lse-1")
+			So(err, ShouldBeNil)
+			So(resp, ShouldNotBeNil)
+			So(resp.GetLabConfig(), ShouldResembleProto, admlse)
+			So(resp.GetMachine(), ShouldResembleProto, machine)
+			So(resp.GetDutState(), ShouldResembleProto, dutState)
+		})
+
+		Convey("GetAttachedDeviceData - machine not found by hostname", func() {
+			admlse := mockAttachedDeviceMachineLSE("lse-2")
+			admlse.Machines = []string{"machine-2"}
+			inventory.CreateMachineLSE(ctx, admlse)
+
+			resp, err := GetAttachedDeviceData(ctx, "", "lse-2")
+			So(err, ShouldBeNil)
+			So(resp, ShouldNotBeNil)
+			So(resp.GetLabConfig(), ShouldResembleProto, admlse)
+			So(resp.GetMachine(), ShouldBeNil)
+			So(resp.GetDutState(), ShouldBeNil)
+		})
+
+		Convey("GetAttachedDeviceData - machine not found by id", func() {
+			admlse := mockAttachedDeviceMachineLSE("lse-3")
+			admlse.Machines = []string{"machine-3"}
+			inventory.CreateMachineLSE(ctx, admlse)
+
+			resp, err := GetAttachedDeviceData(ctx, "machine-3", "")
+			So(err, ShouldBeNil)
+			So(resp, ShouldNotBeNil)
+			So(resp.GetLabConfig(), ShouldResembleProto, admlse)
+			So(resp.GetMachine(), ShouldBeNil)
+			So(resp.GetDutState(), ShouldBeNil)
+		})
+
+		Convey("GetAttachedDeviceData - machinelse not found Error", func() {
+			resp, err := GetAttachedDeviceData(ctx, "machine-4", "")
+			So(resp, ShouldBeNil)
+			So(err, ShouldNotBeNil)
+			So(err.Error(), ShouldContainSubstring, "NotFound")
 		})
 	})
 }
