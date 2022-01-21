@@ -72,3 +72,11 @@ indexes:
   - name: status_v2
   - name: tags
   - name: create_time
+
+# used to calculate metrics.v2.ConsecutiveFailureCount
+- kind: Build
+  properties:
+  - name: bucket_id
+  - name: status_v2
+  - name: tags
+  - name: status_changed_time
