@@ -16,6 +16,46 @@
       "message": "Please take a look.\n\nthanks,\nDavid",
       "revId": "36b8192f4820da605e26ef942c71dc4628e36ab2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8a82158_44f0dbf1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-21T17:45:35Z",
+      "side": 1,
+      "message": "LGTM % comment",
+      "revId": "36b8192f4820da605e26ef942c71dc4628e36ab2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a544ed86_86df7864",
+        "filename": "go/src/infra/cros/recovery/config_servo.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 624,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-21T17:45:35Z",
+      "side": 1,
+      "message": "please set \"run_control\": 1,",
+      "range": {
+        "startLine": 624,
+        "startChar": 2,
+        "endLine": 624,
+        "endChar": 29
+      },
+      "revId": "36b8192f4820da605e26ef942c71dc4628e36ab2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
