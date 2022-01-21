@@ -1,0 +1,163 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97d6c59c_931fe8a4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-01-21T19:26:05Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "9107d174dfb69e920f85a63c407f451fd91242f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7683eee_a3c7e3af",
+        "filename": "go/src/infra/cros/recovery/docker/docker.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-01-21T19:26:05Z",
+      "side": 1,
+      "message": "Why rename this package?",
+      "revId": "9107d174dfb69e920f85a63c407f451fd91242f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa4f4b5d_4c8fa49f",
+        "filename": "go/src/infra/cros/recovery/docker/docker.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-01-21T19:26:05Z",
+      "side": 1,
+      "message": "Please explain that this is a configuration variable and should be set to false eventually.",
+      "revId": "9107d174dfb69e920f85a63c407f451fd91242f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e97a76a_9d37f4e0",
+        "filename": "go/src/infra/cros/recovery/docker/docker.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-01-21T19:26:05Z",
+      "side": 1,
+      "message": "Consider: enable debug logging.",
+      "revId": "9107d174dfb69e920f85a63c407f451fd91242f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19c6dc18_9c687b1b",
+        "filename": "go/src/infra/cros/recovery/docker/docker.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-01-21T19:26:05Z",
+      "side": 1,
+      "message": "Please include an example name.",
+      "revId": "9107d174dfb69e920f85a63c407f451fd91242f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2951b107_69ca6088",
+        "filename": "go/src/infra/cros/recovery/docker/docker.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-01-21T19:26:05Z",
+      "side": 1,
+      "message": "We don\u0027t need to name the return values here.",
+      "range": {
+        "startLine": 45,
+        "startChar": 58,
+        "endLine": 45,
+        "endChar": 88
+      },
+      "revId": "9107d174dfb69e920f85a63c407f451fd91242f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3521cb8_dfc64a66",
+        "filename": "go/src/infra/cros/recovery/docker/docker.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-01-21T19:26:05Z",
+      "side": 1,
+      "message": "The args generation here looks somewhat complicated. Please add a TODO saying to move it into a separate function. This should be a separate TODO from the migration to the docker SDK since I think migrating to the docker SDK will take longer.",
+      "revId": "9107d174dfb69e920f85a63c407f451fd91242f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9dc0914f_9edeecb9",
+        "filename": "go/src/infra/cros/recovery/docker/docker.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-01-21T19:26:05Z",
+      "side": 1,
+      "message": "The API of this function is confusing. Sometimes the exit status is from the command, sometimes it is set by us to -1 because we encountered an error.\n\nPlease do one of the following two things:\n\n1. (int, string, string, error)\n\nAnd return 0, \"\", \"\", fmt.Errorf(...) when we encounter an error.\n\n2. (execResult, error)\n\nexecResult would be a struct containing the exit status, as well as stdout and stderr and possibly more stuff.",
+      "revId": "9107d174dfb69e920f85a63c407f451fd91242f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1cb6848a_8f36349b",
+        "filename": "go/src/infra/cros/recovery/docker/docker.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-01-21T19:26:05Z",
+      "side": 1,
+      "message": "Please use strings.TrimPrefix(...).",
+      "revId": "9107d174dfb69e920f85a63c407f451fd91242f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
