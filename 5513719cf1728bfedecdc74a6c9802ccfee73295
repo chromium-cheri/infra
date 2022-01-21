@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f3d2fe5_05b29f0b",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2022-01-21T02:31:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c7a9a60f_6a328346",
+      "range": {
+        "startLine": 29,
+        "startChar": 6,
+        "endLine": 29,
+        "endChar": 24
+      },
+      "revId": "5513719cf1728bfedecdc74a6c9802ccfee73295",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "066db8f3_8d177494",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-01-19T01:21:11Z",
       "side": 1,
       "message": "you could define this as a constant somewhere and share it with /collection/main.go",
+      "range": {
+        "startLine": 59,
+        "startChar": 1,
+        "endLine": 59,
+        "endChar": 60
+      },
+      "revId": "5513719cf1728bfedecdc74a6c9802ccfee73295",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49760833_a2d9699e",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2022-01-21T02:31:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "066db8f3_8d177494",
       "range": {
         "startLine": 59,
         "startChar": 1,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "29d983d8_708c8e3d",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2022-01-21T02:31:54Z",
+      "side": 1,
+      "message": "I have restructured the codes a bit so that the helper methods will be clearer corresponds to each functionality. While for later test purpose, we may need to further restructure a bit again.",
+      "parentUuid": "c25b7b91_5ec4264e",
+      "range": {
+        "startLine": 109,
+        "startChar": 1,
+        "endLine": 142,
+        "endChar": 2
+      },
+      "revId": "5513719cf1728bfedecdc74a6c9802ccfee73295",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "91e344bb_9a2a91e9",
@@ -100,6 +172,30 @@
       "writtenOn": "2022-01-19T01:21:11Z",
       "side": 1,
       "message": "There is an O(N * M) loop here, where N is the number of logLines in the original log file and M is the number of log lines in the compared log file.\n\nCan you figure out a suitable data structure/algorithm to improve this? :)",
+      "range": {
+        "startLine": 154,
+        "startChar": 1,
+        "endLine": 155,
+        "endChar": 40
+      },
+      "revId": "5513719cf1728bfedecdc74a6c9802ccfee73295",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61341fd4_817da97b",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2022-01-21T02:31:54Z",
+      "side": 1,
+      "message": "In the corresponding helper method (which is mainly in \"transformFilesToHashes\"), I utilized Maps to avoid comparing line by line.",
+      "parentUuid": "91e344bb_9a2a91e9",
       "range": {
         "startLine": 154,
         "startChar": 1,
@@ -133,6 +229,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6160769_eb935b27",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2022-01-21T02:31:54Z",
+      "side": 1,
+      "message": "I set some helper methods that utilized inside other helper methods to be private now?",
+      "parentUuid": "e2f93f82_157c2dff",
+      "range": {
+        "startLine": 168,
+        "startChar": 5,
+        "endLine": 168,
+        "endChar": 19
+      },
+      "revId": "5513719cf1728bfedecdc74a6c9802ccfee73295",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b6c49921_3f7d71e7",
@@ -146,6 +266,30 @@
       "writtenOn": "2022-01-19T01:21:11Z",
       "side": 1,
       "message": "nit: New... or Create... LogLines would be more typical naming given the behaviour of this method.\n\nEven more typical would be to call this NewLogLine and extract the loop out to the caller (I don\u0027t think this is used from more than one place anyway, and it is common to expose a constructor for a type with the name New\u003cType\u003e).",
+      "range": {
+        "startLine": 194,
+        "startChar": 5,
+        "endLine": 194,
+        "endChar": 22
+      },
+      "revId": "5513719cf1728bfedecdc74a6c9802ccfee73295",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "961dabc9_2467c8c6",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2022-01-21T02:31:54Z",
+      "side": 1,
+      "message": "Combined these short codes in the main method.",
+      "parentUuid": "b6c49921_3f7d71e7",
       "range": {
         "startLine": 194,
         "startChar": 5,
@@ -179,6 +323,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b4599b4_4926ba47",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2022-01-21T02:31:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f66e17f_fa21f355",
+      "range": {
+        "startLine": 215,
+        "startChar": 5,
+        "endLine": 215,
+        "endChar": 17
+      },
+      "revId": "5513719cf1728bfedecdc74a6c9802ccfee73295",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dc8e4f81_f68fead4",
@@ -192,6 +360,30 @@
       "writtenOn": "2022-01-19T01:21:11Z",
       "side": 1,
       "message": "I believe this method is now downloading exactly one log file. Its name and signature should be updated appropriately. (return only LogsInfo, not []LogsInfo).",
+      "range": {
+        "startLine": 222,
+        "startChar": 0,
+        "endLine": 222,
+        "endChar": 128
+      },
+      "revId": "5513719cf1728bfedecdc74a6c9802ccfee73295",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f13baaea_d9210bcb",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2022-01-21T02:31:54Z",
+      "side": 1,
+      "message": "I have edited it and added the corresponding errors inside the helper method as well.",
+      "parentUuid": "dc8e4f81_f68fead4",
       "range": {
         "startLine": 222,
         "startChar": 0,
