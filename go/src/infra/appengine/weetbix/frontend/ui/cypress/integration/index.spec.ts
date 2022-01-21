@@ -19,8 +19,12 @@ describe('Index Page', () => {
     })
     it('loads a cluster page', () => {
         cy.get('cluster-table').get('[data-cy=cluster-link]').first().click();
-        cy.get('body').contains('Breakdown');
+        cy.get('body').contains('Recent Failures');
         // Check that the analysis section is showing at least one group.
         cy.get('td.group');
+    })
+    it('loads new rule page', () => {
+        cy.get('cluster-table').get('[data-cy=new-rule-button]').first().click();
+        cy.get('body').contains('Supported is AND, OR, =, <>, NOT, IN, LIKE');
     })
 })
