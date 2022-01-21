@@ -78,6 +78,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d5a9f4fd_2e361562",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/fleet.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 2250,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-01-21T23:53:22Z",
+      "side": 1,
+      "message": "True, but I think have type included would be more convenient for user to form their logic, especially say if we adding more type of devices in the future.(Assume not much work to add type in response).\n\nYou may make the call based on the work load.",
+      "parentUuid": "d431d69c_1c72b90b",
+      "revId": "d68ad0d1f0f3811cfe5744cab91a67d997359c68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a34d6f3a_2cfbb701",
         "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
         "patchSetId": 3
