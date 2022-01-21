@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e749a60a_3bdd7f96",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-01-21T06:39:18Z",
+      "side": 1,
+      "message": "Will do this part when previous CLs are all in and I have new binaries built.",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 62
+      },
+      "revId": "ac2fc1ee4b476e889b20e2699dc4ca567559750c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "edad70a9_e8f71c4a",
+        "filename": "build/images/base.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-01-21T06:39:18Z",
+      "side": 1,
+      "message": "Do we need to support multi-arch images with all 2004+20H2+ltsc2019? If yes, more hacks will be needed.\n\nThe problem right now is that cloudbuildhelper doesn\u0027t support lines like\n\n  FROM mcr.microsoft.com/windows/servercore:${WINDOWS_VERSION}\n  \n(it resolved base images locally into hashes, to eventually support skipping rebuilds if nothing has changed. It doesn\u0027t know what to do with undefined ${WINDOWS_VERSION}).\n  \nBut gke-windows-builder relies on such FROM line to build multi-arch images. I have ideas how to hack it all together, but I\u0027d rather not do it if we are fine with single-arch images, e.g. with Dockerfile like:\n\n  FROM mcr.microsoft.com/windows/servercore:ltsc2019",
+      "range": {
+        "startLine": 51,
+        "startChar": 10,
+        "endLine": 51,
+        "endChar": 35
+      },
+      "revId": "ac2fc1ee4b476e889b20e2699dc4ca567559750c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
