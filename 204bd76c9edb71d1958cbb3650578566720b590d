@@ -1,0 +1,129 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "613e3891_704a29d9",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-01-21T19:35:51Z",
+      "side": 1,
+      "message": "Consider removing this helper function. It will make the function a bit longer, but easier to read in my opinion.",
+      "range": {
+        "startLine": 126,
+        "startChar": 1,
+        "endLine": 132,
+        "endChar": 2
+      },
+      "revId": "204bd76c9edb71d1958cbb3650578566720b590d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb232f30_24767519",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-01-21T19:35:51Z",
+      "side": 1,
+      "message": "Please add a comment above this `if` explaining why this case is special and what we are doing.",
+      "revId": "204bd76c9edb71d1958cbb3650578566720b590d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d5cf0ce_9222d14f",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-01-21T19:35:51Z",
+      "side": 1,
+      "message": "Personally I would prefer something like this. What do you think?\n\n```\nelse {\n   if !up {\n     return \u0026tlw.RunResult{...}\n   }\n   // explain why proceeding is okay.\n}\n```",
+      "revId": "204bd76c9edb71d1958cbb3650578566720b590d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d05e3db_85d15916",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-01-21T19:35:51Z",
+      "side": 1,
+      "message": "req.Resource -\u003e req.GetResource()",
+      "revId": "204bd76c9edb71d1958cbb3650578566720b590d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21094869_ea191fbd",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-01-21T19:35:51Z",
+      "side": 1,
+      "message": "Please add a comment explaining why this serial number is hardcoded.",
+      "revId": "204bd76c9edb71d1958cbb3650578566720b590d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e81e21d2_98e2feb3",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-01-21T19:35:51Z",
+      "side": 1,
+      "message": "Please put this timeout in a constant.",
+      "revId": "204bd76c9edb71d1958cbb3650578566720b590d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22f808f2_b18ee066",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-01-21T19:35:51Z",
+      "side": 1,
+      "message": "Please remove the else block and put the logic immediately after the if.",
+      "revId": "204bd76c9edb71d1958cbb3650578566720b590d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
