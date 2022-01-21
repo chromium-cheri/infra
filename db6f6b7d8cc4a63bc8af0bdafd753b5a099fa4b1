@@ -33,6 +33,24 @@
       "message": "merge this two lines to follow golang convention.\n\n```\nif err, token \u003d dockerAuth(ctx, c.dockerKeyFile); err !\u003d nil {\n ...\n}\n```",
       "revId": "db6f6b7d8cc4a63bc8af0bdafd753b5a099fa4b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a37b803a_5471b291",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/tasks/testexec.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2022-01-21T02:24:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "89bf7f82_87e6d24e",
+      "revId": "db6f6b7d8cc4a63bc8af0bdafd753b5a099fa4b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -70,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1be180ab_d4fc4494",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/docker/docker.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2022-01-21T02:24:57Z",
+      "side": 1,
+      "message": "i did the move.",
+      "parentUuid": "b08b3bd1_d6e6a5af",
+      "revId": "dd012ab2f897f3d7b070b91c0ef85d68d1d68726",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f9245052_71bca5e1",
@@ -83,6 +101,24 @@
       "writtenOn": "2022-01-20T23:48:20Z",
       "side": 1,
       "message": "Token?",
+      "revId": "dd012ab2f897f3d7b070b91c0ef85d68d1d68726",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8ecc6f6_cc15b68d",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/services/services.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2022-01-21T02:24:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9245052_71bca5e1",
       "revId": "dd012ab2f897f3d7b070b91c0ef85d68d1d68726",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -104,6 +140,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a8fb61b_a99301f8",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/services/services.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2022-01-21T02:24:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "41f19648_b5a48ecc",
+      "revId": "dd012ab2f897f3d7b070b91c0ef85d68d1d68726",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0cff22b3_6ae77d80",
@@ -117,6 +171,24 @@
       "writtenOn": "2022-01-20T23:48:20Z",
       "side": 1,
       "message": "I think need the same change for the provision and test-finder subcommand.",
+      "revId": "dd012ab2f897f3d7b070b91c0ef85d68d1d68726",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2586d720_1e78548a",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/tasks/testexec.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2022-01-21T02:24:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0cff22b3_6ae77d80",
       "revId": "dd012ab2f897f3d7b070b91c0ef85d68d1d68726",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
