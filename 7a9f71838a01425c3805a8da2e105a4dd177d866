@@ -87,6 +87,24 @@
       "parentUuid": "4234fab5_4402f54a",
       "revId": "7a9f71838a01425c3805a8da2e105a4dd177d866",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "070661a6_44499773",
+        "filename": "build/images/pins.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1483389
+      },
+      "writtenOn": "2022-01-21T20:41:42Z",
+      "side": 1,
+      "message": "nanoserver:1809 does correspond to windows 2019. It\u0027s the one we\u0027ve been using with RBE on windows 2019 images. Confusing? Very.\n\n... yes, gke-windows-builder is much worse than I initially expected :/",
+      "parentUuid": "d8d5976e_8617de28",
+      "revId": "7a9f71838a01425c3805a8da2e105a4dd177d866",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
