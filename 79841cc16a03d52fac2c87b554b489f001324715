@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "17dca8c5_aedf975b",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/IssueWizardUtils.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2022-01-21T19:42:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e936069e_ec0d3bc0",
+      "range": {
+        "startLine": 9,
+        "startChar": 68,
+        "endLine": 9,
+        "endChar": 69
+      },
+      "revId": "79841cc16a03d52fac2c87b554b489f001324715",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f48eee2c_6069542c",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-01-20T22:55:37Z",
       "side": 1,
       "message": "Nit: We can omit the \"Map\" from the this variable name. (categoriesByPersonaMap -\u003e categoriesByPersona) - From the context of this code and the variable name it\u0027s not hard to tell this is a Map.",
+      "range": {
+        "startLine": 10,
+        "startChar": 8,
+        "endLine": 10,
+        "endChar": 30
+      },
+      "revId": "79841cc16a03d52fac2c87b554b489f001324715",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fdf78cb_62a99c2d",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/IssueWizardUtils.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2022-01-21T19:42:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f48eee2c_6069542c",
       "range": {
         "startLine": 10,
         "startChar": 8,
@@ -110,6 +158,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c9fcce3_4a00098d",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/IssueWizardUtils.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2022-01-21T19:42:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a9d50d7f_f5140558",
+      "range": {
+        "startLine": 28,
+        "startChar": 8,
+        "endLine": 28,
+        "endChar": 30
+      },
+      "revId": "79841cc16a03d52fac2c87b554b489f001324715",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ad7d4d83_a5ad4b20",
@@ -123,6 +195,24 @@
       "writtenOn": "2022-01-20T22:55:37Z",
       "side": 1,
       "message": "Nit: Add line break between the copyright header and the first import.",
+      "revId": "79841cc16a03d52fac2c87b554b489f001324715",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c05396e6_caa03d0e",
+        "filename": "appengine/monorail/static_src/react/tests/IssueWizard.test.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2022-01-21T19:42:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad7d4d83_a5ad4b20",
       "revId": "79841cc16a03d52fac2c87b554b489f001324715",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -150,6 +240,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba235bf4_179d25de",
+        "filename": "appengine/monorail/static_src/react/tests/IssueWizard.test.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2022-01-21T19:42:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3dad24a1_1f10e2a7",
+      "range": {
+        "startLine": 9,
+        "startChar": 58,
+        "endLine": 9,
+        "endChar": 63
+      },
+      "revId": "79841cc16a03d52fac2c87b554b489f001324715",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1fe583fe_b29c306b",
@@ -163,6 +277,30 @@
       "writtenOn": "2022-01-20T22:55:37Z",
       "side": 1,
       "message": "Nit: Remove async here as well.",
+      "range": {
+        "startLine": 30,
+        "startChar": 58,
+        "endLine": 30,
+        "endChar": 63
+      },
+      "revId": "79841cc16a03d52fac2c87b554b489f001324715",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21b274a2_2030fdf1",
+        "filename": "appengine/monorail/static_src/react/tests/IssueWizard.test.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2022-01-21T19:42:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1fe583fe_b29c306b",
       "range": {
         "startLine": 30,
         "startChar": 58,
