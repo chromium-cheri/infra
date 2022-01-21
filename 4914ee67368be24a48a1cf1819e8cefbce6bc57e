@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "095dfdc5_0a1e91dc",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/manifest/manifest.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1483389
+      },
+      "writtenOn": "2022-01-21T19:22:34Z",
+      "side": 1,
+      "message": "wouldn\u0027t this then also accept m (minute) and h (hour)?",
+      "range": {
+        "startLine": 311,
+        "startChar": 19,
+        "endLine": 311,
+        "endChar": 20
+      },
+      "revId": "4914ee67368be24a48a1cf1819e8cefbce6bc57e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

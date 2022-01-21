@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92ba8869_2321b40d",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/cmdbuild.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1483389
+      },
+      "writtenOn": "2022-01-21T19:22:34Z",
+      "side": 0,
+      "message": "I kinda like the already - I think _this_ redundancy prevents possible confusion",
+      "range": {
+        "startLine": 406,
+        "startChar": 41,
+        "endLine": 406,
+        "endChar": 48
+      },
+      "revId": "688be68ec6c4b39b80b7c37d85d65cb8ff9ae8d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
