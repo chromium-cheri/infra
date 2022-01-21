@@ -6,6 +6,7 @@ package frontend
 
 import (
 	"context"
+	"fmt"
 
 	empty "github.com/golang/protobuf/ptypes/empty"
 	"go.chromium.org/luci/common/errors"
@@ -21,6 +22,7 @@ import (
 	ufsAPI "infra/unifiedfleet/api/v1/rpc"
 	"infra/unifiedfleet/app/controller"
 	"infra/unifiedfleet/app/external"
+	"infra/unifiedfleet/app/model/inventory"
 	"infra/unifiedfleet/app/util"
 )
 
@@ -715,5 +717,62 @@ func (fs *FleetServerImpl) GetDeviceData(ctx context.Context, req *ufsAPI.GetDev
 	defer func() {
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
 	}()
-	return nil, nil
+
+	// Set up datastore namespace
+	if req.GetNamespace() == ufsAPI.GetDeviceDataRequest_BROWSER_NAMESPACE {
+		ctx, _ = util.SetupDatastoreNamespace(ctx, util.BrowserNamespace)
+	} else if req.GetNamespace() == ufsAPI.GetDeviceDataRequest_OS_NAMESPACE {
+		ctx, _ = util.SetupDatastoreNamespace(ctx, util.OSNamespace)
+	}
+
+	// Find LSE for hostname/asset tag
+	var lse *ufspb.MachineLSE
+	if req.GetHostname() != "" {
+		// Try to query and return SchedulingUnit first
+		name := util.RemovePrefix(req.GetHostname())
+		su, _ := controller.GetSchedulingUnit(ctx, name)
+		if su != nil {
+			su.Name = util.AddPrefix(util.SchedulingUnitCollection, su.Name)
+			return &ufsAPI.GetDeviceDataResponse{
+				Resource: &ufsAPI.GetDeviceDataResponse_SchedulingUnit{
+					SchedulingUnit: su,
+				},
+			}, nil
+		}
+		lse, _ = controller.GetMachineLSE(ctx, req.GetHostname())
+	} else if req.GetDeviceId() != "" {
+		machinelses, err := inventory.QueryMachineLSEByPropertyName(ctx, "machine_ids", req.GetDeviceId(), false)
+		if err != nil {
+			return nil, err
+		}
+		if len(machinelses) == 0 {
+			return nil, grpcStatus.Error(codes.NotFound, fmt.Sprintf("device not found w/ asset id %s", req.GetDeviceId()))
+		}
+		lse = machinelses[0]
+	}
+
+	// Get data based on device type
+	if lse.GetChromeosMachineLse() != nil {
+		device, err := controller.GetChromeOSDeviceData(ctx, req.GetDeviceId(), req.GetHostname())
+		if err != nil {
+			return nil, err
+		}
+		return &ufsAPI.GetDeviceDataResponse{
+			Resource: &ufsAPI.GetDeviceDataResponse_ChromeOsDeviceData{
+				ChromeOsDeviceData: device,
+			},
+		}, nil
+	} else if lse.GetAttachedDeviceLse() != nil {
+		device, err := controller.GetAttachedDeviceData(ctx, req.GetDeviceId(), req.GetHostname())
+		if err != nil {
+			return nil, err
+		}
+		return &ufsAPI.GetDeviceDataResponse{
+			Resource: &ufsAPI.GetDeviceDataResponse_AttachedDeviceData{
+				AttachedDeviceData: device,
+			},
+		}, nil
+	}
+
+	return nil, grpcStatus.Error(codes.NotFound, "no valid device found")
 }

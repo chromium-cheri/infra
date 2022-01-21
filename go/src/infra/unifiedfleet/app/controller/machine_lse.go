@@ -1765,3 +1765,42 @@ func validateRenameMachineLSE(ctx context.Context, oldName, newName string, lse 
 	}
 	return nil
 }
+
+// GetAttachedDeviceData returns AttachedDeviceData for the given id/hostname from UFS.
+func GetAttachedDeviceData(ctx context.Context, id, hostname string) (*ufsAPI.AttachedDeviceData, error) {
+	var lse *ufspb.MachineLSE
+	var err error
+	if hostname != "" {
+		logging.Debugf(ctx, "getting full configs for attached device %s", hostname)
+		lse, err = GetMachineLSE(ctx, hostname)
+		if err != nil {
+			return nil, err
+		}
+		if len(lse.GetMachines()) != 0 {
+			id = lse.GetMachines()[0]
+		}
+	} else {
+		logging.Debugf(ctx, "getting full configs for attached device machine %s", id)
+		machinelses, err := inventory.QueryMachineLSEByPropertyName(ctx, "machine_ids", id, false)
+		if err != nil {
+			return nil, err
+		}
+		if len(machinelses) == 0 {
+			return nil, status.Error(codes.NotFound, fmt.Sprintf("attached device not found for asset id %s", id))
+		}
+		lse = machinelses[0]
+	}
+	dutState, err := state.GetDutState(ctx, id)
+	if err != nil {
+		logging.Warningf(ctx, "DutState for %s not found. Error: %s", id, err)
+	}
+	machine, err := GetMachine(ctx, id)
+	if err != nil {
+		logging.Errorf(ctx, "Machine for %s not found. Error: %s", id, err)
+	}
+	return &ufsAPI.AttachedDeviceData{
+		LabConfig: lse,
+		Machine:   machine,
+		DutState:  dutState,
+	}, nil
+}

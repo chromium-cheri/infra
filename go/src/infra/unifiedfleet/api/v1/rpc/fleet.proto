@@ -2237,6 +2237,14 @@ message GetDeviceDataRequest {
   string device_id = 1;
   // Hostname of the DUT/MachineLSE.
   string hostname = 2;
+  // Namespace of datastore to search in
+  Namespace namespace = 3;
+
+  enum Namespace {
+    UNSPECIFIED_NAMESPACE = 0;
+    OS_NAMESPACE = 1;
+    BROWSER_NAMESPACE = 2;
+  }
 }
 
 message GetDeviceDataResponse {
