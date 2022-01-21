@@ -33,6 +33,69 @@
       "message": "LGTM",
       "revId": "d11a1396dd4431d38b6813b3fabb47ac03cb03f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8132ec6_e70571f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-21T17:37:39Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "d11a1396dd4431d38b6813b3fabb47ac03cb03f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0a33cb9_cef6691f",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/tasks/utils.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-21T17:37:39Z",
+      "side": 1,
+      "message": "please add detail for the method.",
+      "range": {
+        "startLine": 65,
+        "startChar": 5,
+        "endLine": 65,
+        "endChar": 15
+      },
+      "revId": "d11a1396dd4431d38b6813b3fabb47ac03cb03f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f84dc8f5_f007369e",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/tasks/utils.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-21T17:37:39Z",
+      "side": 1,
+      "message": "nit: i think error expected always be the last return args",
+      "range": {
+        "startLine": 65,
+        "startChar": 54,
+        "endLine": 65,
+        "endChar": 67
+      },
+      "revId": "d11a1396dd4431d38b6813b3fabb47ac03cb03f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
