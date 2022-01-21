@@ -904,6 +904,12 @@ SPECS.update({
             pyversions=['py2'],
         ),
         SourceOrPrebuilt(
+            'tensorflow-io-gcs-filesystem',
+            '0.23.1',
+            packaged=(),
+            pyversions=['py3'],
+        ),
+        SourceOrPrebuilt(
             'typed-ast',
             '1.4.2',
             packaged=(),
