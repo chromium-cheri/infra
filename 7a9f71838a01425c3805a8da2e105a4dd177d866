@@ -105,6 +105,24 @@
       "parentUuid": "d8d5976e_8617de28",
       "revId": "7a9f71838a01425c3805a8da2e105a4dd177d866",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7919c594_6de754aa",
+        "filename": "build/images/pins.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-01-21T21:34:12Z",
+      "side": 1,
+      "message": "Added mcr.microsoft.com/windows/nanoserver:1809 to pins.yaml.",
+      "parentUuid": "070661a6_44499773",
+      "revId": "7a9f71838a01425c3805a8da2e105a4dd177d866",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
