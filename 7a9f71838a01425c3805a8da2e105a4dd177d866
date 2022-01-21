@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "988bfd05_84934be9",
+        "filename": "build/images/base.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-01-21T20:30:56Z",
+      "side": 1,
+      "message": "Terraform configs define a machine type of Cloud Build workers, this settings defined a machine type of the Windows GCE VM that will build the image.",
+      "parentUuid": "b86ff76a_d451123b",
+      "revId": "7a9f71838a01425c3805a8da2e105a4dd177d866",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4234fab5_4402f54a",
@@ -48,6 +66,24 @@
       "writtenOn": "2022-01-21T20:18:26Z",
       "side": 1,
       "message": "Found it - :1809 https://goma-internal.googlesource.com/goma/+/refs/heads/master/doc/internal/windows-rbe.md?autodive\u003d0%2F%2F%2F%2F%2F",
+      "parentUuid": "4234fab5_4402f54a",
+      "revId": "7a9f71838a01425c3805a8da2e105a4dd177d866",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8d5976e_8617de28",
+        "filename": "build/images/pins.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-01-21T20:30:56Z",
+      "side": 1,
+      "message": "There may be issues building it via gke-windows-builder :-/ It supports only stuff that runs on GKE, in particular these https://github.com/GoogleCloudPlatform/kubernetes-engine-windows-tools/blob/master/gke-windows-builder/builder/main.go#L59 \n\nIIUC, one of the constraints is that the host Windows VM image family that is used to build a container must match the \"family\" of the container. That\u0027s why if we want to build a ltsc2019 image we need to launch windows-2019-core-for-containers VM image. These relations are hardcoded in gke-windows-builder.\n\nI guess if nanoserver:1809 corresponds to windows-2019-core-for-containers GCE VM image family (does it?) we can pass \"--versions ltsc2019\" to gke-windows-builder (so it launches windows-2019-core-for-containers VM), but use nanoserver:1809 in Dockerfile.\n\nThis will not work if we ever need to build multi-arch images using ${WINDOWS_VERSION} stuff.\n\nIf nanoserver:1809 requires an image family not hardcoded in gke-windows-builder versionMap, then we are screwed (and will need to change gke-windows-builder). TBH I don\u0027t like gke-windows-builder at all, it is very adhoc.",
       "parentUuid": "4234fab5_4402f54a",
       "revId": "7a9f71838a01425c3805a8da2e105a4dd177d866",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
