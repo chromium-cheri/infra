@@ -1,0 +1,130 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d3a5ba1_68ad50c6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2022-01-21T22:37:47Z",
+      "side": 1,
+      "message": "LGTM with some minor nits",
+      "revId": "3cf89c930e7916a9b11efc99fe09b45164321bb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a12700d9_0122d33f",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/LandingStep.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2022-01-21T22:37:47Z",
+      "side": 1,
+      "message": "Awesome, great to see typing for Props being added. :D",
+      "revId": "3cf89c930e7916a9b11efc99fe09b45164321bb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57bb180d_e9552229",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/LandingStep.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2022-01-21T22:37:47Z",
+      "side": 1,
+      "message": "Nit: Space after the colon.",
+      "range": {
+        "startLine": 82,
+        "startChar": 41,
+        "endLine": 82,
+        "endChar": 42
+      },
+      "revId": "3cf89c930e7916a9b11efc99fe09b45164321bb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f52732c_7f0b7118",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/LandingStep.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2022-01-21T22:37:47Z",
+      "side": 1,
+      "message": "Nit: It\u0027s usually prefer to assign TODOs to either a bug or a person. That way if they get left behind people can learn more about them. \n\nie: `TODO(yuxuanch):` or `TODO(crbug.com/monorail/6891):`",
+      "range": {
+        "startLine": 83,
+        "startChar": 5,
+        "endLine": 83,
+        "endChar": 10
+      },
+      "revId": "3cf89c930e7916a9b11efc99fe09b45164321bb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eae12dae_318babbb",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/LandingStep.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2022-01-21T22:37:47Z",
+      "side": 1,
+      "message": "Mostly a note for the future - one thing Olivia missed in her mocks for the wizard was adding somewhere where we can show a description for each of these categories, to help users know what categories mean.",
+      "range": {
+        "startLine": 136,
+        "startChar": 0,
+        "endLine": 136,
+        "endChar": 122
+      },
+      "revId": "3cf89c930e7916a9b11efc99fe09b45164321bb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b1c63f4_cb1b6533",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/LandingStep.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2022-01-21T22:37:47Z",
+      "side": 1,
+      "message": "Nit: indent nested tag",
+      "range": {
+        "startLine": 140,
+        "startChar": 0,
+        "endLine": 140,
+        "endChar": 82
+      },
+      "revId": "3cf89c930e7916a9b11efc99fe09b45164321bb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
