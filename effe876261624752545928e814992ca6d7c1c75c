@@ -22,6 +22,30 @@
       },
       "revId": "effe876261624752545928e814992ca6d7c1c75c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "278fdf86_3d2242ad",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/cmdbuild.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-01-21T20:19:42Z",
+      "side": 1,
+      "message": "It is applied later by `cloudbuildhelper` itself if it was asked to. For this particular image, it does so due to this: https://chromium.googlesource.com/infra/infra/+/refs/heads/main/recipes/recipes/images_builder.py#200",
+      "parentUuid": "16da2865_ce713555",
+      "range": {
+        "startLine": 457,
+        "startChar": 12,
+        "endLine": 457,
+        "endChar": 18
+      },
+      "revId": "effe876261624752545928e814992ca6d7c1c75c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
