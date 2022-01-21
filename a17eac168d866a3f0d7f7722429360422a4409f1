@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4946018_2076c331",
+        "filename": "go/src/infra/cros/recovery/docker/docker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-21T03:09:01Z",
+      "side": 1,
+      "message": "removed comment as it is wrong.",
+      "parentUuid": "7dfb3ee6_51281e63",
+      "revId": "a17eac168d866a3f0d7f7722429360422a4409f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fb3ab8b2_8c5ad344",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "34540434_fa1767c2",
+        "filename": "go/src/infra/cros/recovery/docker/docker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-21T03:09:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb3ab8b2_8c5ad344",
+      "revId": "a17eac168d866a3f0d7f7722429360422a4409f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f519b15d_ddcd5957",
@@ -48,6 +84,30 @@
       "writtenOn": "2022-01-19T23:44:10Z",
       "side": 1,
       "message": "char. Please only remove the first char if it is a `/`.",
+      "range": {
+        "startLine": 196,
+        "startChar": 19,
+        "endLine": 196,
+        "endChar": 23
+      },
+      "revId": "a17eac168d866a3f0d7f7722429360422a4409f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d35c35cd_5449ea7a",
+        "filename": "go/src/infra/cros/recovery/docker/docker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-21T03:09:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f519b15d_ddcd5957",
       "range": {
         "startLine": 196,
         "startChar": 19,
