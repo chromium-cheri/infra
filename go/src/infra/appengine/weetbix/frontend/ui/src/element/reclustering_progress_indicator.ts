@@ -77,9 +77,9 @@ export class ReclusteringProgressIndicator extends LitElement {
     }
 
     render() {
-        if (this.progress === undefined ||
-            this.hasRule === undefined ||
-            (this.hasRule && !this.ruleLastUpdated)) {
+        if (this.project === undefined ||
+            (this.hasRule && !this.ruleLastUpdated) ||
+            this.progress === undefined) {
             // Still loading.
             return html``;
         }

@@ -3,9 +3,9 @@
 // found in the LICENSE file.
 
 import { LitElement, html, customElement, property, css, state } from 'lit-element';
-import { BeforeEnterObserver, RouterLocation } from '@vaadin/router';
-import { RuleChangedEvent } from './rule_section';
+import { BeforeEnterObserver, RouterLocation, Router } from '@vaadin/router';
 
+import { RuleChangedEvent } from './rule_section';
 import "./failure_table.ts";
 import './reclustering_progress_indicator.ts';
 import './rule_section.ts';
@@ -50,14 +50,6 @@ export class ClusterPage extends LitElement implements BeforeEnterObserver {
 
     render() {
         const c = this.cluster;
-        const clusterCriteriaValue = (cluster: Cluster): string => {
-            if (cluster.clusterId.algorithm.startsWith("testname-")) {
-                return cluster.exampleTestId;
-            } else if (cluster.clusterId.algorithm.startsWith("failurereason-")) {
-                return cluster.exampleFailureReason;
-            }
-            return `${cluster.clusterId.algorithm}/${cluster.clusterId.id}`;
-        }
         const metric = (counts: Counts): number => {
             return counts.nominal;
         }
@@ -75,15 +67,15 @@ export class ClusterPage extends LitElement implements BeforeEnterObserver {
             var criteriaName = ""
             if (this.clusterAlgorithm.startsWith("testname-")) {
                 criteriaName = "Test name-based clustering";
-            } else if (this.clusterAlgorithm.startsWith("failurereason-")) {
+            } else if (this.clusterAlgorithm.startsWith("reason-")) {
                 criteriaName = "Failure reason-based clustering";
             }
 
             definitionSection = html`
             <div class="definition-box-container">
-                <pre class="definition-box">${clusterCriteriaValue(c)}</pre>
+                <pre class="definition-box">${c.title}</pre>
             </div>
-            <table>
+            <table class="definition-table">
                 <tbody>
                     <tr>
                         <th>Type</th>
@@ -95,6 +87,7 @@ export class ClusterPage extends LitElement implements BeforeEnterObserver {
                     </tr>
                 </tbody>
             </table>
+            <mwc-button raised @click=${this.associateBugClicked}>New Rule from Cluster</mwc-button>
             `
         }
 
@@ -151,6 +144,19 @@ export class ClusterPage extends LitElement implements BeforeEnterObserver {
         `;
     }
 
+    associateBugClicked() {
+        if (!this.cluster) {
+            throw new Error('invariant violated: associateBugClicked cannot be called before cluster is loaded');
+        }
+        let projectParam = encodeURIComponent(this.project)
+        let ruleParam = encodeURIComponent(this.cluster.failureAssociationRule)
+        let sourceAlgParam = encodeURIComponent(this.clusterAlgorithm)
+        let sourceIdParam = encodeURIComponent(this.clusterId)
+
+        let newRuleURL = `/projects/${projectParam}/rules/new?rule=${ruleParam}&sourceAlg=${sourceAlgParam}&sourceId=${sourceIdParam}`
+        Router.go(newRuleURL)
+    }
+
     // Called when the rule displayed in the rule section is loaded
     // for the first time, or updated.
     ruleChanged(e: CustomEvent<RuleChangedEvent>) {
@@ -201,6 +207,9 @@ export class ClusterPage extends LitElement implements BeforeEnterObserver {
             white-space: pre-wrap;
             overflow-wrap: anywhere;
         }
+        .definition-table {
+            margin-bottom: 10px;
+        }
         table {
             border-collapse: collapse;
             max-width: 100%;
@@ -226,6 +235,8 @@ export class ClusterPage extends LitElement implements BeforeEnterObserver {
 // Cluster is the cluster information sent by the server.
 interface Cluster {
     clusterId: ClusterId;
+    title: string;
+    failureAssociationRule: string;
     presubmitRejects1d: Counts;
     presubmitRejects3d: Counts;
     presubmitRejects7d: Counts;
@@ -235,11 +246,6 @@ interface Cluster {
     failures1d: Counts;
     failures3d: Counts;
     failures7d: Counts;
-    affectedTests1d: SubCluster[] | null;
-    affectedTests3d: SubCluster[] | null;
-    affectedTests7d: SubCluster[] | null;
-    exampleFailureReason: string;
-    exampleTestId: string;
 }
 
 interface Counts {
@@ -252,9 +258,4 @@ interface Counts {
 interface ClusterId {
     algorithm: string;
     id: string;
-}
-
-interface SubCluster {
-    value: string;
-    numFails: number;
 }

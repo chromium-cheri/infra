@@ -4,11 +4,13 @@
 // found in the LICENSE file.
 
 import { LitElement, html, customElement, property, css, state } from 'lit-element';
+import '@material/mwc-button';
 import '@material/mwc-checkbox';
 import '@material/mwc-formfield';
 import "@material/mwc-icon/mwc-icon";
 import "@material/mwc-list/mwc-list-item";
 import '@material/mwc-select';
+import { Router } from '@vaadin/router';
 
 // ClusterTable lists the clusters tracked by Weetbix.
 @customElement('cluster-table')
@@ -198,6 +200,8 @@ export class ClusterTable extends LitElement {
         .failure-reason {
             word-break: break-all;
             font-size: var(--font-size-small);
+        }
+        .new-rule-button {
         }
         a[data-suggested] {
             font-style: italic;
