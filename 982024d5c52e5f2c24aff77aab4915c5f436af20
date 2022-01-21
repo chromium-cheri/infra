@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebbb275b_09b1fd5e",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/createrepair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-01-21T20:15:39Z",
+      "side": 1,
+      "message": "Ack. The TODO mentions this. I will rename this function and update the reason messages to be more generic in later CLs.",
+      "parentUuid": "ed12fac3_57be6328",
+      "range": {
+        "startLine": 100,
+        "startChar": 5,
+        "endLine": 100,
+        "endChar": 30
+      },
+      "revId": "982024d5c52e5f2c24aff77aab4915c5f436af20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bd9dd68c_0c6cb1bd",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-01-21T17:28:14Z",
       "side": 1,
       "message": "that is always true. we can remove it.",
+      "range": {
+        "startLine": 120,
+        "startChar": 4,
+        "endLine": 120,
+        "endChar": 24
+      },
+      "revId": "982024d5c52e5f2c24aff77aab4915c5f436af20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25914431_e8d6abde",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/createrepair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-01-21T20:15:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd9dd68c_0c6cb1bd",
       "range": {
         "startLine": 120,
         "startChar": 4,
