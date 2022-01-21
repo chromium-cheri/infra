@@ -8,6 +8,7 @@ package localtlw
 import (
 	"context"
 	"fmt"
+	"time"
 
 	"go.chromium.org/chromiumos/config/go/api/test/xmlrpc"
 	"go.chromium.org/luci/common/errors"
@@ -19,6 +20,7 @@ import (
 	"infra/cros/recovery/internal/localtlw/dutinfo"
 
 	"infra/cros/dutstate"
+	"infra/cros/recovery/docker"
 	tlwio "infra/cros/recovery/internal/localtlw/io"
 	"infra/cros/recovery/internal/localtlw/localinfo"
 	"infra/cros/recovery/internal/localtlw/localproxy"
@@ -82,6 +84,8 @@ type tlwClient struct {
 	hostTypes map[string]hostType
 	// Map to provide name if the DUT host as value and other hosts as key.
 	hostToParents map[string]string
+	// Map to provide name of dockers used for recovery processes.
+	containers map[string]*docker.DockerClient
 }
 
 // New build new local TLW Access instance.
@@ -94,12 +98,18 @@ func New(ufs UFSClient, csac CSAClient) (tlw.Access, error) {
 		devices:       make(map[string]*tlw.Dut),
 		hostTypes:     make(map[string]hostType),
 		hostToParents: make(map[string]string),
+		containers:    make(map[string]*docker.DockerClient),
 	}
 	return c, nil
 }
 
 // Close closes all used resources.
 func (c *tlwClient) Close(ctx context.Context) error {
+	for name, dc := range c.containers {
+		if err := dc.StopContainer(ctx); err != nil {
+			log.Debug(ctx, "Fail to stop container %q!", name)
+		}
+	}
 	if err := c.sshPool.Close(); err != nil {
 		return errors.Annotate(err, "tlw client").Err()
 	}
@@ -113,19 +123,36 @@ func (c *tlwClient) Ping(ctx context.Context, resourceName string, count int) er
 
 // Run executes command on device by SSH related to resource name.
 func (c *tlwClient) Run(ctx context.Context, req *tlw.RunRequest) *tlw.RunResult {
-	dut, err := c.getDevice(ctx, req.GetResource())
-	if err != nil {
+	createError := func(mgs string) *tlw.RunResult {
 		return &tlw.RunResult{
 			Command:  req.GetCommand(),
 			ExitCode: -1,
-			Stderr:   err.Error(),
+			Stderr:   mgs,
 		}
 	}
+	dut, err := c.getDevice(ctx, req.GetResource())
+	if err != nil {
+		return createError(err.Error())
+	}
 	if c.isServoHost(req.GetResource()) && isServodContainer(dut) {
-		return &tlw.RunResult{
-			Command:  req.GetCommand(),
-			ExitCode: -1,
-			Stderr:   "Running commands on servod container is not supported yet!",
+		d, err := c.dockerClient(ctx, servoContainerName(dut))
+		if err != nil {
+			return createError(err.Error())
+		}
+		if up, err := d.ContainerIsUp(ctx); err != nil {
+			return createError(err.Error())
+		} else if !up {
+			return createError("run: container is down")
+		}
+		// TODO: Receive timeout from request.
+		if exitCode, out, err := d.ExecContainer(ctx, time.Hour, req.GetCommand()); err != nil {
+			return createError(err.Error())
+		} else {
+			return &tlw.RunResult{
+				Command:  req.GetCommand(),
+				ExitCode: exitCode,
+				Stdout:   out,
+			}
 		}
 	}
 	return ssh.Run(ctx, c.sshPool, localproxy.BuildAddr(req.GetResource()), req.GetCommand())
@@ -141,7 +168,10 @@ func (c *tlwClient) InitServod(ctx context.Context, req *tlw.InitServodRequest) 
 		return errors.Reason("init servod %q: servo is not found", req.Resource).Err()
 	}
 	if isServodContainer(dut) {
-		return errors.Reason("Running commands on servod container is not supported yet").Err()
+		if err := c.startServodContainer(ctx, dut); err != nil {
+			return errors.Annotate(err, "init servod %q", req.Resource).Err()
+		}
+		return nil
 	}
 	s, err := c.servodPool.Get(
 		localproxy.BuildAddr(dut.ServoHost.Name),
@@ -158,6 +188,58 @@ func (c *tlwClient) InitServod(ctx context.Context, req *tlw.InitServodRequest) 
 	return nil
 }
 
+const (
+	// TODO(otabek): Value has to come here from somewhere.
+	dockerServodImageName = "us-docker.pkg.dev/chromeos-partner-moblab/common-core/servod:release"
+)
+
+// startServodContainer start servod container if required.
+func (c *tlwClient) startServodContainer(ctx context.Context, dut *tlw.Dut) error {
+	d, err := c.dockerClient(ctx, servoContainerName(dut))
+	if err != nil {
+		return errors.Annotate(err, "start servod container").Err()
+	}
+	if up, err := d.ContainerIsUp(ctx); err != nil {
+		return errors.Annotate(err, "start servod container").Err()
+	} else if up {
+		log.Info(ctx, "Servod container %s is already up!", d.Name())
+		return nil
+	}
+	// TODO: Receive timeout from request.
+	sp := fmt.Sprintf("%d", dut.ServoHost.ServodPort)
+	os, es, err := d.StartContainer(ctx, &docker.StartContainerRequest{
+		Detached:    true,
+		ImageName:   dockerServodImageName,
+		ExposePorts: []string{sp},
+		EnvVar: []string{
+			fmt.Sprintf("PORT=%s", sp),
+			fmt.Sprintf("BOARD=%s", dut.Board),
+			fmt.Sprintf("MODEL=%s", dut.Model),
+			"SERIAL=C1804021651",
+			"DUAL_V4=1",
+			"CONFIG=cr50.xml",
+			"REC_MODE=1",
+		},
+		Volumes:    []string{"/dev:/dev"},
+		Privileged: true,
+		Exec:       []string{"bash", "/start_servod.sh"},
+	}, time.Hour)
+	if err != nil {
+		return errors.Annotate(err, "start servod container").Err()
+	}
+	// Sleep 5 seconds as look like container is not fully initialized
+	// and when run servodtool it fail randomly
+	time.Sleep(5 * time.Second)
+	log.Debug(ctx, "Container started with id:%s\n with errout: %s", os, es)
+	// Waiting 1 minutes to finish servod start.
+	cmd := fmt.Sprintf("servodtool instance wait-for-active -p %s --timeout 60", sp)
+	if _, _, err := d.ExecContainer(ctx, time.Hour, cmd); err != nil {
+		return errors.Annotate(err, "start servod container").Err()
+	}
+	log.Debug(ctx, "Servod container %s started and up!", d.Name())
+	return nil
+}
+
 // StopServod stops servod daemon on servo-host.
 func (c *tlwClient) StopServod(ctx context.Context, resourceName string) error {
 	dut, err := c.getDevice(ctx, resourceName)
@@ -168,7 +250,12 @@ func (c *tlwClient) StopServod(ctx context.Context, resourceName string) error {
 		return errors.Reason("stop servod %q: servo is not found", resourceName).Err()
 	}
 	if isServodContainer(dut) {
-		return errors.Reason("Running commands on servod container is not supported yet!").Err()
+		if d, err := c.dockerClient(ctx, servoContainerName(dut)); err != nil {
+			return errors.Annotate(err, "stop servod %q", resourceName).Err()
+		} else {
+			err := d.StopContainer(ctx)
+			return errors.Annotate(err, "stop servod %q", resourceName).Err()
+		}
 	}
 	s, err := c.servodPool.Get(
 		localproxy.BuildAddr(dut.ServoHost.Name),
@@ -580,9 +667,33 @@ func (c *tlwClient) Provision(ctx context.Context, req *tlw.ProvisionRequest) er
 	return errors.Annotate(err, "provision").Err()
 }
 
+// dockerClient provides docker client for target container by expected name of container.
+func (c *tlwClient) dockerClient(ctx context.Context, name string) (*docker.DockerClient, error) {
+	if d, ok := c.containers[name]; ok {
+		return d, nil
+	}
+	d, err := docker.NewClient(ctx, name)
+	if err != nil {
+		return nil, errors.Annotate(err, "docker client").Err()
+	}
+	if err = d.PrintAllContainers(ctx); err != nil {
+		return nil, errors.Annotate(err, "docker client").Err()
+	}
+	c.containers[d.Name()] = d
+	return d, nil
+}
+
 // isServodContainer checks if DUT using servod-container.
 // For now just simple check if servod container is provided.
 // Later need distinguish when container running on the same host or remove one.
 func isServodContainer(d *tlw.Dut) bool {
-	return d != nil && d.ServoHost != nil && d.ServoHost.ContainerName != ""
+	return servoContainerName(d) != ""
+}
+
+// servoContainerName returns container name specified for servo-host.
+func servoContainerName(d *tlw.Dut) string {
+	if d == nil || d.ServoHost == nil {
+		return ""
+	}
+	return d.ServoHost.ContainerName
 }
