@@ -22,6 +22,30 @@
       },
       "revId": "4eded6d4d57f3b8dd7acc145252a01c8a108af55",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbf69f37_a85a2ac1",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2022-01-21T03:20:41Z",
+      "side": 1,
+      "message": "I have already moved all the data collection codes to be together with the analysis codes. So the following changes will be in the \"Add analysis framework for identical hash comparisons\" CL.\n\nI also considered the problem earlier, I previously wanted to make sure (1) we download different-board cases until we cannot get enough files from the same-board tests, and (2) we will not download the same amount of days\u0027 data from other boards compared to the same-board logs (i.e. for different-board logs, once the required number is enough, we will terminate downloading). Thus, it will lead to the most expected results when we go through all logs files in the analysis stage.\n\nHowever, if we want to shrink BQ statement to 1, what I plan to do is to: download all logs information first (same-board + different-board), and then do the ordered filtering before we use the logs information to download logs\u0027 contents locally.",
+      "parentUuid": "fc7ddc82_36558a89",
+      "range": {
+        "startLine": 90,
+        "startChar": 4,
+        "endLine": 90,
+        "endChar": 26
+      },
+      "revId": "4eded6d4d57f3b8dd7acc145252a01c8a108af55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
