@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ddf12070_7fc4869d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-01-21T22:09:46Z",
+      "side": 1,
+      "message": "PTAL, it is ready to land now.\n\nI verified it still can build Linux images and can build Windows images now (e.g. https://pantheon.corp.google.com/gcr/images/chops-public-images-dev/global/win/test@sha256:e4aae85ec8ce866ed9c63e74dc37d5abc2c8d690a63a547e9924be985269d56e/details).",
+      "revId": "2fed42bb9c1f4c0526d0c55c20508c7a6f38cb30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
