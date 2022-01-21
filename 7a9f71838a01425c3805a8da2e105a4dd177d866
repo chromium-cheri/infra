@@ -33,6 +33,24 @@
       "message": "We\u0027ll also need nanoserver... Just not sure which tag right now (I just can\u0027t remember where the current Dockerfile - which was written maybe 3 yrs ago - is located), but I believe :1809",
       "revId": "7a9f71838a01425c3805a8da2e105a4dd177d866",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2baa1018_d267d7ce",
+        "filename": "build/images/pins.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1483389
+      },
+      "writtenOn": "2022-01-21T20:18:26Z",
+      "side": 1,
+      "message": "Found it - :1809 https://goma-internal.googlesource.com/goma/+/refs/heads/master/doc/internal/windows-rbe.md?autodive\u003d0%2F%2F%2F%2F%2F",
+      "parentUuid": "4234fab5_4402f54a",
+      "revId": "7a9f71838a01425c3805a8da2e105a4dd177d866",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
