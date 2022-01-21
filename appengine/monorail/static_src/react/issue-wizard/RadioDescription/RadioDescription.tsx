@@ -39,13 +39,19 @@ const getUserGroupSelectors = (
  *
  * @returns React.ReactElement
  */
-export const RadioDescription = ({ value, setValue }: { value: string, setValue: Function }): React.ReactElement => {
+type Props = {
+  selectedRadio: string,
+  onClickRadio: Function,
+}
+
+export const RadioDescription = (props: Props): React.ReactElement => {
+  const { selectedRadio, onClickRadio } = props;
   const classes = useStyles();
 
   const handleRoleSelectionClick = (userGroup: string) =>
-     (event: React.MouseEvent<HTMLElement>) => setValue(userGroup);
+     (event: React.MouseEvent<HTMLElement>) => onClickRadio(userGroup);
 
-  const userGroupsSelectors = getUserGroupSelectors(value, handleRoleSelectionClick);
+  const userGroupsSelectors = getUserGroupSelectors(selectedRadio, handleRoleSelectionClick);
 
   return (
     <div className={classes.flex}>
