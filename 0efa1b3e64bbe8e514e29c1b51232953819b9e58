@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3352e7b8_b8b05430",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-01-21T21:50:55Z",
+      "side": 1,
+      "message": "created separate cl for this change.",
+      "parentUuid": "c67ebb22_508679d3",
+      "revId": "0efa1b3e64bbe8e514e29c1b51232953819b9e58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "48de17bb_ce2284ad",
@@ -31,6 +49,30 @@
       "writtenOn": "2022-01-20T03:27:00Z",
       "side": 1,
       "message": "it can be nil?",
+      "range": {
+        "startLine": 115,
+        "startChar": 24,
+        "endLine": 115,
+        "endChar": 33
+      },
+      "revId": "0efa1b3e64bbe8e514e29c1b51232953819b9e58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfea43a9_79c7c132",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-01-21T21:50:55Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "48de17bb_ce2284ad",
       "range": {
         "startLine": 115,
         "startChar": 24,
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "91abfce7_ef9a5190",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_updater.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-01-21T21:50:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "49482a4a_49b4918e",
+      "range": {
+        "startLine": 54,
+        "startChar": 1,
+        "endLine": 54,
+        "endChar": 48
+      },
+      "revId": "0efa1b3e64bbe8e514e29c1b51232953819b9e58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "adc5783a_47d2f923",
@@ -77,6 +143,30 @@
       "writtenOn": "2022-01-20T03:27:00Z",
       "side": 1,
       "message": "please try to create local const if needed. not everything need to be global const.",
+      "range": {
+        "startLine": 144,
+        "startChar": 45,
+        "endLine": 144,
+        "endChar": 78
+      },
+      "revId": "0efa1b3e64bbe8e514e29c1b51232953819b9e58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97857028_d8486115",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_updater.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-01-21T21:50:55Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "adc5783a_47d2f923",
       "range": {
         "startLine": 144,
         "startChar": 45,
@@ -110,6 +200,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2f0593d_7bc9d4c4",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_updater.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-01-21T21:50:55Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9a1e687a_a0cf4e94",
+      "range": {
+        "startLine": 154,
+        "startChar": 1,
+        "endLine": 158,
+        "endChar": 29
+      },
+      "revId": "0efa1b3e64bbe8e514e29c1b51232953819b9e58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5b24bdf6_977a593c",
@@ -133,6 +247,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0367538_4db7d63d",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_updater.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-01-21T21:50:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b24bdf6_977a593c",
+      "range": {
+        "startLine": 209,
+        "startChar": 28,
+        "endLine": 209,
+        "endChar": 48
+      },
+      "revId": "0efa1b3e64bbe8e514e29c1b51232953819b9e58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2fc3ed09_473ffc5c",
@@ -146,6 +284,30 @@
       "writtenOn": "2022-01-20T03:27:00Z",
       "side": 1,
       "message": "wonder if we can use internal struct too for easier reading what we passing",
+      "range": {
+        "startLine": 222,
+        "startChar": 40,
+        "endLine": 222,
+        "endChar": 143
+      },
+      "revId": "0efa1b3e64bbe8e514e29c1b51232953819b9e58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39891e4d_6462efb7",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_updater.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-01-21T21:50:55Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2fc3ed09_473ffc5c",
       "range": {
         "startLine": 222,
         "startChar": 40,
