@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b86ff76a_d451123b",
+        "filename": "build/images/base.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1483389
+      },
+      "writtenOn": "2022-01-21T20:02:15Z",
+      "side": 1,
+      "message": "Isn\u0027t this already defined in the pool configs for default?",
+      "revId": "7a9f71838a01425c3805a8da2e105a4dd177d866",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4234fab5_4402f54a",
+        "filename": "build/images/pins.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1483389
+      },
+      "writtenOn": "2022-01-21T20:02:15Z",
+      "side": 1,
+      "message": "We\u0027ll also need nanoserver... Just not sure which tag right now (I just can\u0027t remember where the current Dockerfile - which was written maybe 3 yrs ago - is located), but I believe :1809",
+      "revId": "7a9f71838a01425c3805a8da2e105a4dd177d866",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

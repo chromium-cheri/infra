@@ -45,6 +45,30 @@
       },
       "revId": "ac2fc1ee4b476e889b20e2699dc4ca567559750c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7480531_54914c8c",
+        "filename": "build/images/base.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1483389
+      },
+      "writtenOn": "2022-01-21T20:02:15Z",
+      "side": 1,
+      "message": "\u003e Do we need to support multi-arch images with all 2004+20H2+ltsc2019? If yes, more hacks will be needed.\n\nNo. IIRC 2019 is the only windows version available in RBE, and docker\u0027s version needs to match the VM version.",
+      "parentUuid": "edad70a9_e8f71c4a",
+      "range": {
+        "startLine": 51,
+        "startChar": 10,
+        "endLine": 51,
+        "endChar": 35
+      },
+      "revId": "ac2fc1ee4b476e889b20e2699dc4ca567559750c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
