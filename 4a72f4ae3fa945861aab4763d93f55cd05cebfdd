@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe497cb3_3dacec85",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/createrepair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-01-21T20:03:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a486dba2_4ec3e191",
+      "range": {
+        "startLine": 64,
+        "startChar": 5,
+        "endLine": 64,
+        "endChar": 25
+      },
+      "revId": "4a72f4ae3fa945861aab4763d93f55cd05cebfdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "96c487b5_d38525da",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-01-21T17:31:38Z",
       "side": 1,
       "message": "probably we want to lower case it before compare.",
+      "range": {
+        "startLine": 65,
+        "startChar": 8,
+        "endLine": 65,
+        "endChar": 14
+      },
+      "revId": "4a72f4ae3fa945861aab4763d93f55cd05cebfdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15c09171_8c160861",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/createrepair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-01-21T20:03:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "96c487b5_d38525da",
       "range": {
         "startLine": 65,
         "startChar": 8,
