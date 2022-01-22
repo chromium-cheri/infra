@@ -33,6 +33,29 @@
       "message": "LGTM% please test on devices before merge",
       "revId": "8f5d9445d2159cb0bfa0036aac202637b2db46ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6e0c09b_047db401",
+        "filename": "go/src/infra/cros/recovery/config_servo.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 514,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-22T00:41:06Z",
+      "side": 1,
+      "message": "please apply\n\"conditions\": [\n\t\"is_not_servo_v3\"\n],",
+      "range": {
+        "startLine": 514,
+        "startChar": 2,
+        "endLine": 514,
+        "endChar": 17
+      },
+      "revId": "8f5d9445d2159cb0bfa0036aac202637b2db46ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
