@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1af5b483_6c72f8c3",
+        "filename": "go/src/infra/cros/recovery/docker/docker.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-22T01:14:50Z",
+      "side": 1,
+      "message": "we have another error package import",
+      "parentUuid": "e7683eee_a3c7e3af",
+      "revId": "9107d174dfb69e920f85a63c407f451fd91242f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fa4f4b5d_4c8fa49f",
@@ -48,6 +66,24 @@
       "writtenOn": "2022-01-21T19:26:05Z",
       "side": 1,
       "message": "Please explain that this is a configuration variable and should be set to false eventually.",
+      "revId": "9107d174dfb69e920f85a63c407f451fd91242f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2e079a6_12e7e45f",
+        "filename": "go/src/infra/cros/recovery/docker/docker.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-22T01:14:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa4f4b5d_4c8fa49f",
       "revId": "9107d174dfb69e920f85a63c407f451fd91242f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "236357c2_5064beb8",
+        "filename": "go/src/infra/cros/recovery/docker/docker.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-22T01:14:50Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9e97a76a_9d37f4e0",
+      "revId": "9107d174dfb69e920f85a63c407f451fd91242f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "19c6dc18_9c687b1b",
@@ -82,6 +136,24 @@
       "writtenOn": "2022-01-21T19:26:05Z",
       "side": 1,
       "message": "Please include an example name.",
+      "revId": "9107d174dfb69e920f85a63c407f451fd91242f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "568a0f0d_32bdd0a6",
+        "filename": "go/src/infra/cros/recovery/docker/docker.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-22T01:14:50Z",
+      "side": 1,
+      "message": "add link for more details.",
+      "parentUuid": "19c6dc18_9c687b1b",
       "revId": "9107d174dfb69e920f85a63c407f451fd91242f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -109,6 +181,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "690db81f_4ee366c8",
+        "filename": "go/src/infra/cros/recovery/docker/docker.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-22T01:14:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2951b107_69ca6088",
+      "range": {
+        "startLine": 45,
+        "startChar": 58,
+        "endLine": 45,
+        "endChar": 88
+      },
+      "revId": "9107d174dfb69e920f85a63c407f451fd91242f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c3521cb8_dfc64a66",
@@ -122,6 +218,24 @@
       "writtenOn": "2022-01-21T19:26:05Z",
       "side": 1,
       "message": "The args generation here looks somewhat complicated. Please add a TODO saying to move it into a separate function. This should be a separate TODO from the migration to the docker SDK since I think migrating to the docker SDK will take longer.",
+      "revId": "9107d174dfb69e920f85a63c407f451fd91242f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3a9c2cd_fcb26f04",
+        "filename": "go/src/infra/cros/recovery/docker/docker.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-22T01:14:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3521cb8_dfc64a66",
       "revId": "9107d174dfb69e920f85a63c407f451fd91242f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -143,6 +257,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cd3dd32_fd2053c8",
+        "filename": "go/src/infra/cros/recovery/docker/docker.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-22T01:14:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9dc0914f_9edeecb9",
+      "revId": "9107d174dfb69e920f85a63c407f451fd91242f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1cb6848a_8f36349b",
@@ -156,6 +288,24 @@
       "writtenOn": "2022-01-21T19:26:05Z",
       "side": 1,
       "message": "Please use strings.TrimPrefix(...).",
+      "revId": "9107d174dfb69e920f85a63c407f451fd91242f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d022983_47b6e60d",
+        "filename": "go/src/infra/cros/recovery/docker/docker.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-22T01:14:50Z",
+      "side": 1,
+      "message": "Good advice. Forgot about that.",
+      "parentUuid": "1cb6848a_8f36349b",
       "revId": "9107d174dfb69e920f85a63c407f451fd91242f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
