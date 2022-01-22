@@ -10,6 +10,6 @@ set -o pipefail
 PREFIX="$1"
 DEPS_PREFIX="$2"
 
-./configure --prefix="$PREFIX" --with-apr="$DEPS_PREFIX"
+./configure --prefix="$PREFIX" --with-apr="$DEPS_PREFIX" --with-expat="$DEPS_PREFIX"
 make "-j$(nproc)"
 make install

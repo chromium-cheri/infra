@@ -12,6 +12,7 @@ create {
 
   build {
     dep: "static_libs/apr"
+    dep: "static_libs/expat"
   }
 }
 
