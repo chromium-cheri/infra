@@ -1,0 +1,100 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "383d2e05_f3001490",
+        "filename": "recipes/recipe_modules/windows_scripts_executor/cipd_manager.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-01-22T01:25:18Z",
+      "side": 1,
+      "message": "\u003e \"uploded\" is a possible misspelling of \"uploaded\".\n\nPlease fix.",
+      "parentUuid": "a5d989ca_2a8385ba",
+      "range": {
+        "startLine": 107,
+        "startChar": 69,
+        "endLine": 107,
+        "endChar": 76
+      },
+      "revId": "dd57ced81d7099919c50cbd7f2dbf5d0cd51d735",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9b0176d_34159348",
+        "filename": "recipes/recipe_modules/windows_scripts_executor/gcs_manager.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-01-22T01:25:18Z",
+      "side": 1,
+      "message": "\u003e \"dowloads\" is a possible misspelling of \"downloads\".\n\nPlease fix.",
+      "parentUuid": "e0931786_0664f45e",
+      "range": {
+        "startLine": 89,
+        "startChar": 25,
+        "endLine": 89,
+        "endChar": 33
+      },
+      "revId": "dd57ced81d7099919c50cbd7f2dbf5d0cd51d735",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee638ab5_3d37110c",
+        "filename": "recipes/recipe_modules/windows_scripts_executor/gcs_manager.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-01-22T01:25:18Z",
+      "side": 1,
+      "message": "\u003e \"refrencing\" is a possible misspelling of \"referencing\".\n\nPlease fix.",
+      "parentUuid": "06cdda11_769b31e7",
+      "range": {
+        "startLine": 91,
+        "startChar": 38,
+        "endLine": 91,
+        "endChar": 48
+      },
+      "revId": "dd57ced81d7099919c50cbd7f2dbf5d0cd51d735",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf7c74fd_9a1721c6",
+        "filename": "recipes/recipe_modules/windows_scripts_executor/git_manager.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-01-22T01:25:18Z",
+      "side": 1,
+      "message": "\u003e \"determinstic\" is a possible misspelling of \"deterministic\".\n\nPlease fix.",
+      "parentUuid": "f2f7a240_e8af6d58",
+      "range": {
+        "startLine": 53,
+        "startChar": 47,
+        "endLine": 53,
+        "endChar": 59
+      },
+      "revId": "dd57ced81d7099919c50cbd7f2dbf5d0cd51d735",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
