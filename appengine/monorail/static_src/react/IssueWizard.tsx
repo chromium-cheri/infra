@@ -57,6 +57,9 @@ export function IssueWizard(): ReactElement {
   );
 }
 
+
+// Detect the user's operating system.
+
 /**
  * Renders the issue filing wizard page.
  * @param mount HTMLElement that the React component should be
