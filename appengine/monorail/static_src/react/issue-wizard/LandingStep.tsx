@@ -67,7 +67,7 @@ const useStyles = makeStyles({
   },
 });
 
-export default function LandingStep({ checkExisting, setCheckExisting, userType, setUserType, category, setCategory }:
+export default function LandingStep({ checkExisting, setCheckExisting, userType, setUserType, category, setCategory, osName, browserName }:
   { checkExisting: boolean, setCheckExisting: Function, userType: string, setUserType: Function, category: string, setCategory: Function }) {
   const classes = useStyles();
 
@@ -87,6 +87,12 @@ export default function LandingStep({ checkExisting, setCheckExisting, userType,
         Please select your following role: <span className={classes.red}>*</span>
       </p>
       <RadioDescription value={userType} setValue={setUserType} />
+
+      <p className={classes.subheader}>
+          Please confirm that the following version information is correct. {osName}
+      </p>
+
+
       <div className={classes.subheader}>
         Which of the following best describes the issue that you are reporting? <span className={classes.red}>*</span>
       </div>
