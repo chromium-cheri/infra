@@ -1,0 +1,193 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "124b9e83_31b648c5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-22T00:38:48Z",
+      "side": 1,
+      "message": "LGTM % comments \n\nPlease check the final version on the servo devices with different channels",
+      "revId": "f850709c51b3d6c0025048ec0a4a6c65c2ef4226",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ec5f6fd_e77ad21c",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 611,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-22T00:38:48Z",
+      "side": 1,
+      "message": "`updates`",
+      "range": {
+        "startLine": 611,
+        "startChar": 32,
+        "endLine": 611,
+        "endChar": 43
+      },
+      "revId": "f850709c51b3d6c0025048ec0a4a6c65c2ef4226",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97c99e77_19661e0b",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 615,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-22T00:38:48Z",
+      "side": 1,
+      "message": "`try_force_update_after_fail`",
+      "range": {
+        "startLine": 615,
+        "startChar": 71,
+        "endLine": 615,
+        "endChar": 87
+      },
+      "revId": "f850709c51b3d6c0025048ec0a4a6c65c2ef4226",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebc9be56_99267785",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 616,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-22T00:38:48Z",
+      "side": 1,
+      "message": "`Skip`",
+      "range": {
+        "startLine": 616,
+        "startChar": 31,
+        "endLine": 616,
+        "endChar": 37
+      },
+      "revId": "f850709c51b3d6c0025048ec0a4a6c65c2ef4226",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b81ab47a_ce196b99",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 619,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-22T00:38:48Z",
+      "side": 1,
+      "message": "that is example? as action can be changes and then this information can be wrong.",
+      "range": {
+        "startLine": 618,
+        "startChar": 0,
+        "endLine": 619,
+        "endChar": 108
+      },
+      "revId": "f850709c51b3d6c0025048ec0a4a6c65c2ef4226",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd8775c3_71dd090f",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_updater.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-22T00:38:48Z",
+      "side": 1,
+      "message": "please remove empty line",
+      "revId": "f850709c51b3d6c0025048ec0a4a6c65c2ef4226",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24f2ff80_7a6de8f7",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_updater.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-22T00:38:48Z",
+      "side": 1,
+      "message": "`run update servo device fw attempt: issue with servo_updater detected`",
+      "range": {
+        "startLine": 166,
+        "startChar": 33,
+        "endLine": 166,
+        "endChar": 67
+      },
+      "revId": "f850709c51b3d6c0025048ec0a4a6c65c2ef4226",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2a37acd_96679e9c",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_updater.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-22T00:38:48Z",
+      "side": 1,
+      "message": "please set state Need_replacement for servo_host. before return error",
+      "range": {
+        "startLine": 166,
+        "startChar": 4,
+        "endLine": 166,
+        "endChar": 25
+      },
+      "revId": "f850709c51b3d6c0025048ec0a4a6c65c2ef4226",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5f4b5f4_5237c338",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_updater.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-22T00:38:48Z",
+      "side": 1,
+      "message": "please add check the version before proceed to the update. http://cs/chromeos_public/src/third_party/labpack/files/site_utils/admin_audit/servo_updater.py?l\u003d99",
+      "revId": "f850709c51b3d6c0025048ec0a4a6c65c2ef4226",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
