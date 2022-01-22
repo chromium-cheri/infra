@@ -87,6 +87,23 @@ export default function LandingStep({ checkExisting, setCheckExisting, userType,
         Please select your following role: <span className={classes.red}>*</span>
       </p>
       <RadioDescription value={userType} setValue={setUserType} />
+
+      <div className={classes.subheader}>
+          Please confirm that the following version information is correct.
+      </div>
+      <script>
+        HTMLDocument.prototype.e = document.getElementById;
+        var Name = "Not known";
+        if (navigator.appVersion.indexOf("Win") != -1) Name =
+          "Windows OS";
+        if (navigator.appVersion.indexOf("Mac") != -1) Name =
+          "MacOS";
+        if (navigator.appVersion.indexOf("X11") != -1) Name =
+          "UNIX OS";
+        if (navigator.appVersion.indexOf("Linux") != -1) Name =
+          "Linux OS";
+    </script>
+
       <div className={classes.subheader}>
         Which of the following best describes the issue that you are reporting? <span className={classes.red}>*</span>
       </div>
