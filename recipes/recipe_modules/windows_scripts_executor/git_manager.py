@@ -50,14 +50,14 @@ class GITManager:
     """ pin_package replaces a volatile ref to deterministic ref in given
         git_src """
     url = self.get_gitiles_url(git_src)
-    if self._pinned_srcs.has_key(url):
-      return self._pinned_srcs[url]
+    if self._pinning_cache.has_key(url):
+      return self._pinning_cache[url]
     else:
       commits, _ = self._gitiles.log(git_src.repo,
                                      git_src.ref + '/' + git_src.src)
       # pin the file to the latest available commit
       git_src.ref = commits[0]['commit']
-      self._pinned_srcs[url] = git_src
+      self._pinning_cache[url] = git_src
       return git_src
 
   def download_package(self, git_src):
