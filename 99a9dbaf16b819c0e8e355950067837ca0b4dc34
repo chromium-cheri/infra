@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "502d1c44_cd6a113b",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/createrepair.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-22T00:14:41Z",
+      "side": 1,
+      "message": "not understand when we will use it for now. if you ok let\u0027s drop it for now.",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 94
+      },
+      "revId": "99a9dbaf16b819c0e8e355950067837ca0b4dc34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0f35f83_65635dbf",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/createrepair.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-22T00:14:41Z",
+      "side": 1,
+      "message": "As we creating move value. can we name them like in protobuf \n\n{type-name}State -\u003e strict \u003d\u003e UFSErrorPolicyStrict\n\n\nIf all options is private probably should not be public?",
+      "range": {
+        "startLine": 64,
+        "startChar": 1,
+        "endLine": 64,
+        "endChar": 7
+      },
+      "revId": "99a9dbaf16b819c0e8e355950067837ca0b4dc34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
