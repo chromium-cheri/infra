@@ -24,6 +24,17 @@ func servoVerifyPortNumberExec(ctx context.Context, args *execs.RunArgs, actionA
 	return errors.Reason("servo verify port number: port number is not available").Err()
 }
 
+// servoVerifySerialNumberExec verifies that the servo host attached
+// to the DUT has a serial number configured.
+func servoVerifySerialNumberExec(ctx context.Context, args *execs.RunArgs, actionArgs []string) error {
+	if args.DUT != nil && args.DUT.ServoHost != nil && args.DUT.ServoHost.Servo != nil && args.DUT.ServoHost.Servo.SerialNumber != "" {
+		log.Debug(ctx, "Servo Verify Serial Number : %q", args.DUT.ServoHost.Servo.SerialNumber)
+		return nil
+	}
+	return errors.Reason("servo verify serial number: serial number is not available").Err()
+}
+
 func init() {
 	execs.Register("servo_servod_port_present", servoVerifyPortNumberExec)
+	execs.Register("servo_has_serial", servoVerifySerialNumberExec)
 }
