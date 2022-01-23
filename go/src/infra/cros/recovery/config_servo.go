@@ -6,30 +6,57 @@ package recovery
 
 const servoRepairPlanBody = `
 "critical_actions": [
+	"set_state_missing_config",
 	"servo_host_info",
+	"servo_servod_port_present",
 	"servod_info",
+	"set_state_wrong_config",
+	"servo_has_serial",
 	"init_docker_host",
+	"cros_ping",
+	"set_state_no_ssh",
 	"cros_ssh",
 	"servo_v3_uptime",
+	"set_state_broken",
 	"lock_labstation",
 	"has_enough_disk_space",
+	"set_state_not_connected",
 	"servo_root_check",
+	"set_state_topology_issue",
 	"servo_topology",
+	"set_state_servo_updater_issue",
 	"servo_fw_need_update",
+	"set_state_servod_issue",
 	"servo_host_servod_start",
+	"set_state_servo_host_issue",
+	"servod_get_serialname",
+	"set_state_servod_proxy_issue",
 	"servo_servod_echo_host",
-	"servo_connection_pins",
+	"set_state_cold_reset_pin_issue",
+	"servo_cold_reset_pin",
+	"set_state_warm_reset_pin_issue",
+	"servo_warm_reset_pin",
+	"set_state_dut_not_connected",
 	"servo_dut_detected",
+	"set_state_servod_issue",
 	"servod_servo_pd",
+	"set_state_cr50_not_enumerated",
 	"servo_cr50_checks",
+	"set_state_servod_dut_controller_missing",
 	"dut_controller_missing_fault_off",
+	"set_state_cr50_console_missing",
 	"servo_cr50_console",
+	"set_state_ec_broken",
 	"servo_ec_check",
+	"set_state_servod_issue",
 	"servod_set_main_device",
 	"init_dut_for_servo",
+	"set_state_ccd_testlab_issue",
 	"servo_testlab_enabled",
+	"set_state_broken",
 	"servo_detect_usbkey",
-	"update_servo_type_label"
+	"update_servo_type_label",
+	"servo_working_final_state"
 ],
 "actions": {
 	"servo_host_servod_start": {
@@ -56,7 +83,6 @@ const servoRepairPlanBody = `
 			"is_not_servo_v3"
 		],
 		"dependencies": [
-			"servo_servod_port_present",
 			"servod_get_serialname"
 		],
 		"exec_name":"sample_pass"
@@ -338,17 +364,6 @@ const servoRepairPlanBody = `
 			"servod_set_main_device"
 		]
 	},
-	"servo_connection_pins": {
-		"conditions": [
-			"is_servo_v3",
-			"servo_v4_type_a"
-		],
-		"dependencies": [
-			"servo_cold_reset_pin",
-			"servo_warm_reset_pin"
-		],
-		"exec_name":"sample_pass"
-	},
 	"pwr_button_supported_models": {
 		"docs": [
 			"power button check is not applicable for these models"
@@ -510,7 +525,9 @@ const servoRepairPlanBody = `
 			"TODO: If the type C has warm reset, we can drop this condition."
 		],
 		"conditions": [
-			"servo_warm_reset_supported"
+			"servo_warm_reset_supported",
+			"is_servo_v3",
+			"servo_v4_type_a"
 		],
 		"exec_extra_args": [
 			"command:warm_reset",
@@ -522,6 +539,10 @@ const servoRepairPlanBody = `
 		"exec_name":"servo_check_servod_control"
 	},
 	"servo_cold_reset_pin": {
+		"conditions": [
+			"is_servo_v3",
+			"servo_v4_type_a"
+		],
 		"exec_extra_args": [
 			"command:cold_reset",
 			"expected_string_value:off"
@@ -567,5 +588,123 @@ const servoRepairPlanBody = `
 	},
 	"servod_restart_dut": {
 		"exec_name":"sample_pass"
+	},
+	"set_state_missing_config": {
+		"exec_extra_args": [
+			"state:MISSING_CONFIG"
+		],
+		"exec_name": "servo_set_servo_state"
+	},
+	"set_state_wrong_config": {
+		"exec_extra_args": [
+			"state:WRONG_CONFIG"
+		],
+		"exec_name": "servo_set_servo_state"
+	},
+	"servo_has_serial": {
+		"doc": ["New action, added while finalizing the servo states."],
+		"exec_name":"sample_pass"
+	},
+	"set_state_no_ssh": {
+		"exec_extra_args": [
+			"state:NO_SSH"
+		],
+		"exec_name": "servo_set_servo_state"
+	},
+	"set_state_broken": {
+		"exec_extra_args": [
+			"state:BROKEN"
+		],
+		"exec_name": "servo_set_servo_state"
+	},
+	"set_state_not_connected": {
+		"exec_extra_args": [
+			"state:NOT_CONNECTED"
+		],
+		"exec_name": "servo_set_servo_state"
+	},
+	"set_state_topology_issue": {
+		"exec_extra_args": [
+			"state:TOPOLOGY_ISSUE"
+		],
+		"exec_name": "servo_set_servo_state"
+	},
+	"set_state_servo_updater_issue": {
+		"exec_extra_args": [
+			"state:SERVO_UPDATER_ISSUE"
+		],
+		"exec_name": "servo_set_servo_state"
+	},
+	"set_state_servod_issue": {
+		"exec_extra_args": [
+			"state:SERVOD_ISSUE"
+		],
+		"exec_name": "servo_set_servo_state"
+	},
+	"set_state_servo_host_issue": {
+		"exec_extra_args": [
+			"state:SERVO_HOST_ISSUE"
+		],
+		"exec_name": "servo_set_servo_state"
+	},
+	"set_state_servod_proxy_issue": {
+		"exec_extra_args": [
+			"state:SERVOD_PROXY_ISSUE"
+		],
+		"exec_name": "servo_set_servo_state"
+	},
+	"set_state_cold_reset_pin_issue": {
+		"exec_extra_args": [
+			"state:COLD_RESET_PIN_ISSUE"
+		],
+		"exec_name": "servo_set_servo_state"
+	},
+	"set_state_warm_reset_pin_issue": {
+		"exec_extra_args": [
+			"state:WARM_RESET_PIN_ISSUE"
+		],
+		"exec_name": "servo_set_servo_state"
+	},
+	"set_state_dut_not_connected": {
+		"exec_extra_args": [
+			"state:DUT_NOT_CONNECTED"
+		],
+		"exec_name": "servo_set_servo_state"
+	},
+	"set_state_cr50_not_enumerated": {
+		"exec_extra_args": [
+			"state:CR50_NOT_ENUMERATED"
+		],
+		"exec_name": "servo_set_servo_state"
+	},
+	"set_state_servod_dut_controller_missing": {
+		"exec_extra_args": [
+			"state:SERVOD_DUT_CONTROLLER_MISSING"
+		],
+		"exec_name": "servo_set_servo_state"
+	},
+	"set_state_cr50_console_missing": {
+		"exec_extra_args": [
+			"state:CR50_CONSOLE_MISSING"
+		],
+		"exec_name": "servo_set_servo_state"
+	},
+	"set_state_ec_broken": {
+		"exec_extra_args": [
+			"state:EC_BROKEN"
+		],
+		"exec_name": "servo_set_servo_state"
+	},
+	"set_state_ccd_testlab_issue": {
+		"exec_extra_args": [
+			"state:CCD_TESTLAB_ISSUE"
+		],
+		"exec_name": "servo_set_servo_state"
+	},
+	"servo_working_final_state": {
+		"exec_extra_args": [
+			"state:WORKING"
+		],
+		"exec_name": "servo_set_servo_state"
 	}
 }`
