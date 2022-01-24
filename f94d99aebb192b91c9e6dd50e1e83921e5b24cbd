@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72f7f0be_a3ec984c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-01-24T09:21:49Z",
+      "side": 1,
+      "message": "Otabek, this CL implements an action \"servo_has_ccd_cr50\".\n\nI have tested this on a DUT.\n\nCan you kindly review this?",
+      "revId": "f94d99aebb192b91c9e6dd50e1e83921e5b24cbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
