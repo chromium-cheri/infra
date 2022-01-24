@@ -16,6 +16,24 @@
       "message": "before why we record? why we don\u0027t need record now?",
       "revId": "6deed1f6971c386b1850675d3fbe413f89ac1b8b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69b6a37c_2668802a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-01-24T20:20:58Z",
+      "side": 1,
+      "message": "Record was used so that we could trigger pinning/downloading using a single function call. This was useful because we could just record everything in the given config and then trigger pin, followed by download. This worked well because both pinning and downloading were done on the same builder. \n\nIf we consider that we need image_config_processor and online_builder now. This functionality becomes an issue. As we would want to run pinning in image_config_processor and downloading in other builders. This simplifies the code base for using the same core recipe_module for all the builders.",
+      "parentUuid": "fc167425_a72a2358",
+      "revId": "6deed1f6971c386b1850675d3fbe413f89ac1b8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
