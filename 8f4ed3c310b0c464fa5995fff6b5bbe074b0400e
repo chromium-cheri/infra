@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b53acd5_325d7de2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2022-01-24T07:41:42Z",
+      "side": 1,
+      "message": "I fixed the CL upload problem by adding go.sum (one line). \n\nThe new patchset fixed most of the TODOs that will occur in some extreme cases and generated the corresponding warnings.",
+      "revId": "8f4ed3c310b0c464fa5995fff6b5bbe074b0400e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
