@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "382592e0_6e879c54",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-01-24T18:53:17Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "4ffe5c59b79f85a54fdb3b1161c3265b7d7218ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7398cf0_b6fdfa8c",
+        "filename": "go/src/infra/cros/recovery/tlw/models.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-01-24T18:53:17Z",
+      "side": 1,
+      "message": "Please remove these comments.",
+      "revId": "4ffe5c59b79f85a54fdb3b1161c3265b7d7218ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
