@@ -9,6 +9,7 @@ import (
 	"fmt"
 	"strconv"
 	"strings"
+	"time"
 
 	"go.chromium.org/luci/common/errors"
 
@@ -622,6 +623,33 @@ func servoUpdateServoFirmwareExec(ctx context.Context, args *execs.RunArgs, acti
 	return nil
 }
 
+const (
+	// disconnectionDelayInMS is the delay to disconnect in milliseconds.
+	disconnectionDelayInMS = 100
+	// disconnectionTimeoutInMS is the timeout to wait to restore the connection.
+	disconnectionTimeoutInMS = 2000
+	// executeFakeDisconnectionCmdTimeout is the timeout to execute the command and apply effect.
+	executeFakeDisconnectionCmdTimeout = (disconnectionDelayInMS+disconnectionTimeoutInMS)/1000 + 2
+	// fakeDisconnectingTemplateCmd is the template for creating the fake disconnecting cmd.
+	fakeDisconnectingTemplateCmd = `fakedisconnect %d %d`
+)
+
+// servoServodFakeDisconnectingServoExec trie to repair servod by mimic reconnection of servo.
+func servoServodFakeDisconnectingServoExec(ctx context.Context, args *execs.RunArgs, actionArgs []string) error {
+	disconnectCmd := fmt.Sprintf(`fakedisconnect %d %d`, disconnectionDelayInMS, disconnectionTimeoutInMS)
+	servodUartCmd := "servo_v4_uart_cmd"
+	if _, err := ServodCallHas(ctx, args, servodUartCmd); err != nil {
+		log.Debug(ctx, "Servod control %q is not supported", servodUartCmd)
+		servodUartCmd = "servo_v4p1_uart_cmd"
+		log.Debug(ctx, "Using Servod control %q instead", servodUartCmd)
+	}
+	if _, err := ServodCallSet(ctx, args, servodUartCmd, disconnectCmd); err != nil {
+		return errors.Annotate(err, "servod fake disconnect servo").Err()
+	}
+	time.Sleep(time.Duration(executeFakeDisconnectionCmdTimeout) * time.Second)
+	return nil
+}
+
 func init() {
 	execs.Register("servo_host_servod_init", servodInitActionExec)
 	execs.Register("servo_host_servod_stop", servodStopActionExec)
@@ -640,4 +668,5 @@ func init() {
 	execs.Register("servo_battery_charging", servoValidateBatteryChargingExec)
 	execs.Register("init_dut_for_servo", initDutForServoExec)
 	execs.Register("servo_update_servo_firmware", servoUpdateServoFirmwareExec)
+	execs.Register("servo_servod_fake_disconnecting_servo", servoServodFakeDisconnectingServoExec)
 }
