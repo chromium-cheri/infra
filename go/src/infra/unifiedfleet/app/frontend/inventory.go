@@ -715,5 +715,20 @@ func (fs *FleetServerImpl) GetDeviceData(ctx context.Context, req *ufsAPI.GetDev
 	defer func() {
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
 	}()
+	if req.GetHostname() != "" {
+		lse, err := controller.GetMachineLSE(ctx, req.GetHostname())
+		if err != nil {
+			return nil, err
+		}
+		if lse.GetChromeBrowserMachineLse() != nil {
+			return &ufsAPI.GetDeviceDataResponse{
+				Resource: &ufsAPI.GetDeviceDataResponse_BrowserDeviceData{
+					BrowserDeviceData: &ufsAPI.BrowserDeviceData{
+						Host: lse,
+					},
+				},
+			}, nil
+		}
+	}
 	return nil, nil
 }
