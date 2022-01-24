@@ -72,7 +72,8 @@ const servoRepairPlanBody = `
 		},
 		"recovery_actions": [
 			"servo_host_servod_restart",
-			"servo_power_delivery_repair"
+			"servo_power_delivery_repair",
+			"servo_fake_disconnecting_repair"
 		]
 	},
 	"servo_host_info": {
@@ -201,7 +202,8 @@ const servoRepairPlanBody = `
 		"recovery_actions": [
 			"servo_host_servod_restart",
 			"servo_power_cycle_repair",
-			"servo_power_delivery_repair"
+			"servo_power_delivery_repair",
+			"servo_fake_disconnecting_repair"
 		],
 		"exec_name":"sample_pass"
 	},
@@ -295,7 +297,8 @@ const servoRepairPlanBody = `
 			"expected_string_value:snk"
 		],
 		"recovery_actions": [
-			"servo_power_delivery_repair"
+			"servo_power_delivery_repair",
+			"servo_fake_disconnecting_repair"
 		],
 		"exec_name":"servo_check_servod_control",
 		"allow_fail_after_recovery": true
@@ -319,7 +322,8 @@ const servoRepairPlanBody = `
 		"recovery_actions": [
 			"servo_host_servod_restart",
 			"servo_power_cycle_repair",
-			"servo_power_delivery_repair"
+			"servo_power_delivery_repair",
+			"servo_fake_disconnecting_repair"
 		]
 	},
 	"servo_is_sbu_voltage_issue": {
@@ -329,7 +333,8 @@ const servoRepairPlanBody = `
 		],
 		"recovery_actions": [
 			"servo_power_cycle_repair",
-			"servo_power_delivery_repair"
+			"servo_power_delivery_repair",
+			"servo_fake_disconnecting_repair"
 		],
 		"exec_name":"servo_check_servod_control"
 	},
@@ -365,7 +370,8 @@ const servoRepairPlanBody = `
 		"recovery_actions": [
 			"servo_host_servod_restart",
 			"servo_power_cycle_repair",
-			"servo_power_delivery_repair"
+			"servo_power_delivery_repair",
+			"servo_fake_disconnecting_repair"
 		],
 		"exec_name":"servod_can_read_all"
 	},
@@ -375,7 +381,8 @@ const servoRepairPlanBody = `
 			"expected_string_value:on"
 		],
 		"recovery_actions": [
-			"servo_power_delivery_repair"
+			"servo_power_delivery_repair",
+			"servo_fake_disconnecting_repair"
 		],
 		"exec_name":"servo_check_servod_control"
 	},
@@ -410,7 +417,8 @@ const servoRepairPlanBody = `
 		],
 		"recovery_actions": [
 			"servo_host_servod_restart",
-			"servo_power_delivery_repair"
+			"servo_power_delivery_repair",
+			"servo_fake_disconnecting_repair"
 		],
 		"exec_name":"servo_check_servod_control",
 		"allow_fail_after_recovery": true
@@ -422,7 +430,8 @@ const servoRepairPlanBody = `
 		],
 		"recovery_actions": [
 			"servo_host_servod_restart",
-			"servo_power_delivery_repair"
+			"servo_power_delivery_repair",
+			"servo_fake_disconnecting_repair"
 		],
 		"exec_name":"servo_low_ppdut5"
 	},
@@ -568,7 +577,8 @@ const servoRepairPlanBody = `
 		],
 		"recovery_actions": [
 			"servo_host_servod_restart",
-			"servo_power_delivery_repair"
+			"servo_power_delivery_repair",
+			"servo_fake_disconnecting_repair"
 		],
 		"exec_name":"servo_check_servod_control"
 	},
@@ -583,7 +593,8 @@ const servoRepairPlanBody = `
 		],
 		"recovery_actions": [
 			"servo_host_servod_restart",
-			"servo_power_delivery_repair"
+			"servo_power_delivery_repair",
+			"servo_fake_disconnecting_repair"
 		],
 		"exec_name":"servo_check_servod_control"
 	},
@@ -594,7 +605,8 @@ const servoRepairPlanBody = `
 		},
 		"recovery_actions": [
 			"servo_host_servod_restart",
-			"servo_power_delivery_repair"
+			"servo_power_delivery_repair",
+			"servo_fake_disconnecting_repair"
 		]
 	},
 	"update_servo_type_label":{
@@ -609,7 +621,8 @@ const servoRepairPlanBody = `
 			"expected_string_value:off"
 		],
 		"recovery_actions": [
-			"servo_power_delivery_repair"
+			"servo_power_delivery_repair",
+			"servo_fake_disconnecting_repair"
 		],
 		"exec_name":"servo_check_servod_control"
 	},
@@ -624,7 +637,8 @@ const servoRepairPlanBody = `
 			"command:active_dut_controller"
 		],
 		"recovery_actions": [
-			"servo_power_delivery_repair"
+			"servo_power_delivery_repair",
+			"servo_fake_disconnecting_repair"
 		],
 		"exec_name":"servo_check_servod_control"
 	},
@@ -801,5 +815,18 @@ const servoRepairPlanBody = `
 			"state:WORKING"
 		],
 		"exec_name": "servo_set_servo_state"
+	},
+	"servo_fake_disconnecting_repair":{
+		"docs":[
+			"Try to repair servod by mimic reconnection of servo."
+		],
+		"dependencies": [
+			"servo_servod_fake_disconnecting_servo"
+		],
+		"exec_timeout": {
+			"seconds": 600
+		},
+		"run_control": 1,
+		"exec_name":"servo_host_servod_stop"
 	}
 }`
