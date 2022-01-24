@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "64ff6d15_5d07384e",
+        "filename": "appengine/monorail/static_src/react/IssueWizard.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1434285
+      },
+      "writtenOn": "2022-01-24T21:21:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c331cd4_d3b13a74",
+      "revId": "14707af67b7fb04278cda3da442d790ce5c78eec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "82e10782_cf15c273",
@@ -48,6 +66,24 @@
       "writtenOn": "2022-01-24T17:57:24Z",
       "side": 1,
       "message": "I think we may want to pass the setOsName and setBrowserName function downstream\nso user is able to update.",
+      "revId": "14707af67b7fb04278cda3da442d790ce5c78eec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37a7b16a_f3fc844c",
+        "filename": "appengine/monorail/static_src/react/IssueWizard.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1434285
+      },
+      "writtenOn": "2022-01-24T21:21:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "82e10782_cf15c273",
       "revId": "14707af67b7fb04278cda3da442d790ce5c78eec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -71,6 +107,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3f44728a_801dbf0a",
+        "filename": "appengine/monorail/static_src/react/IssueWizard.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1434285
+      },
+      "writtenOn": "2022-01-24T21:21:26Z",
+      "side": 1,
+      "message": "I tried to do this, but it seemed to break things in staging.",
+      "parentUuid": "79beb7e6_ef9b5a95",
+      "revId": "14707af67b7fb04278cda3da442d790ce5c78eec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dc5c30f6_fb439811",
         "filename": "appengine/monorail/static_src/react/issue-wizard/LandingStep.tsx",
         "patchSetId": 6
@@ -82,6 +136,24 @@
       "writtenOn": "2022-01-24T17:57:24Z",
       "side": 1,
       "message": "I feel we should add this part to the \u003cDetailSteps\u003e instead. \nfor the landing page we just ask for user group and issue type.\nsince not all the user group will allow to create issue",
+      "revId": "14707af67b7fb04278cda3da442d790ce5c78eec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b105b5c_8981474d",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/LandingStep.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1434285
+      },
+      "writtenOn": "2022-01-24T21:21:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc5c30f6_fb439811",
       "revId": "14707af67b7fb04278cda3da442d790ce5c78eec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
