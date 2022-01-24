@@ -45,7 +45,7 @@ class CIPDManager:
           cipd_src: sources.CIPDSrc object representing an cipd package
     """
     unpinned_url = self.get_cipd_url(cipd_src)
-    if not self._pinning_cache.has_key(unpinned_url):
+    if not unpinned_url in self._pinning_cache:
       desc = self._cipd.describe(
           '/'.join([cipd_src.package, cipd_src.platform]), cipd_src.refs)
       # update the refs with the corresponding instance id
@@ -60,7 +60,7 @@ class CIPDManager:
           cipd_src: sources.CIPDSrc object representing a cipd package
     """
     local_path = self.get_local_src(cipd_src)
-    if not self._downloads_cache.has_key(local_path):
+    if not local_path in self._downloads_cache:
       e_file = self._cipd.EnsureFile()
       # cipd expects unix path
       loc = '/'.join([cipd_src.refs, cipd_src.package, cipd_src.platform])

@@ -50,7 +50,7 @@ class GITManager:
     """ pin_package replaces a volatile ref to deterministic ref in given
         git_src """
     url = self.get_gitiles_url(git_src)
-    if self._pinning_cache.has_key(url):
+    if url in self._pinning_cache:
       return self._pinning_cache[url]
     else:
       commits, _ = self._gitiles.log(git_src.repo,
@@ -63,7 +63,7 @@ class GITManager:
   def download_package(self, git_src):
     with self._step.nest('Download {}'.format(self.get_gitiles_url(git_src))):
       local_path = self.get_local_src(git_src)
-      if not self._downloads_cache.has_key(local_path):
+      if not local_path in self._downloads_cache:
         download_path = self._cache.join(git_src.ref)
         self._git.checkout(
             step_suffix=git_src.src,

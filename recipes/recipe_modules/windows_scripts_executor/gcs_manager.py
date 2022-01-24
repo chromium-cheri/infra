@@ -42,7 +42,7 @@ class GCSManager:
           gcs_src: sources.GCSSrc type referring to a package
     """
     pkg_url = self.get_gs_url(gcs_src)
-    if self._pinned_srcs.has_key(pkg_url):
+    if pkg_url in self._pinned_srcs:
       return self._pinned_srcs[pkg_url]  # pragma: no cover
     else:
       pin_url = self.get_orig(pkg_url)
@@ -67,7 +67,7 @@ class GCSManager:
         ok_ret='any')
     ret_code = res.exc_result.retcode
     if ret_code == 0:
-      text = res.stdout
+      text = res.stdout.decode('utf-8')
       # return the given url if not pinned
       orig_url = url
       for line in text.split('\n'):
@@ -89,7 +89,7 @@ class GCSManager:
         gcs_src: source.GCSSrc object referencing a package
     """
     local_path = self.get_local_src(gcs_src)
-    if not self._downloaded_srcs.has_key(local_path):
+    if not local_path in self._downloaded_srcs:
       self._gsutil.download(
           gcs_src.bucket,
           gcs_src.source,
