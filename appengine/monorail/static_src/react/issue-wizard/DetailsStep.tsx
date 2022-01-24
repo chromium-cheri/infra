@@ -35,8 +35,8 @@ const useStyles = makeStyles((theme: Theme) =>
   }), {defaultTheme: theme}
 );
 
-export default function DetailsStep({textValues, setTextValues, category}:
-  {textValues: Object, setTextValues: Function, category: string}): React.ReactElement {
+export default function DetailsStep({textValues, setTextValues, category, osName, browserName}:
+  {textValues: Object, setTextValues: Function, category: string, osName: string, browserName: string }): React.ReactElement {
   const classes = useStyles();
 
   const handleChange = (valueName: string) => (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -60,6 +60,13 @@ export default function DetailsStep({textValues, setTextValues, category}:
             <h3 className={classes.head}>Additional Comments</h3>
             <TextField multiline rows={3} id="outlined-basic-4" variant="outlined" onChange={handleChange('additionalComments')}/>
         </form>
+        <h3 className={classes.subheader}>
+          Please confirm that the following version information is correct.
+        </h3>
+        <h4 className={classes.subheader}> Operating System: {osName} | Browser: {browserName} </p>
+
+
     </>
+
   );
 }
