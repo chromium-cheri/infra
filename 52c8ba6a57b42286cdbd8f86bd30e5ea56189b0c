@@ -16,6 +16,23 @@
       "message": "Otabek, this CL implements the new action to check servo serial number that was added when we finalized the servo states.\n\nI have tested this on a DUT.\n\nCan you kindly review this?",
       "revId": "52c8ba6a57b42286cdbd8f86bd30e5ea56189b0c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1443524_ae2b892e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-24T07:17:54Z",
+      "side": 1,
+      "message": "LGTM % comment",
+      "revId": "52c8ba6a57b42286cdbd8f86bd30e5ea56189b0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
