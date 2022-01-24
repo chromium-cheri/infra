@@ -16,6 +16,24 @@
       "message": "Why is this parent rather than project?",
       "revId": "5fb9af605b785f1adb08bae4856014616fcfac24",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7d721ba_ce7afb1b",
+        "filename": "go/src/infra/appengine/weetbix/proto/v1/rules.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-01-24T06:16:16Z",
+      "side": 1,
+      "message": "https://google.aip.dev/132 says a field with the name of the parent resource must be included, and it should be called parent.\n\nWe could rename it project, but I thought that might be confusing in the context of it being the resource name for the project (i.e. \u0027projects/{project}\u0027) and not the LUCI project itself (as in line 47).",
+      "parentUuid": "107535da_40ce458b",
+      "revId": "5fb9af605b785f1adb08bae4856014616fcfac24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4058202_faed5204",
+        "filename": "go/src/infra/appengine/weetbix/proto/v1/rules.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-01-24T06:16:16Z",
+      "side": 1,
+      "message": "FYI, AIPs would say these methods should be called GetRule, ListRules, CreateRule, UpdateRule. I chopped the name of the entity off since the service is after it, this is a pattern I\u0027ve observed in some of the GCP APIs and it made sense to me.\n\nFlagging this for discussion in case there is disagreement about the approach.",
+      "range": {
+        "startLine": 21,
+        "startChar": 6,
+        "endLine": 21,
+        "endChar": 9
+      },
+      "revId": "ec5dd95a9408ae62a88de70e2d732a6ad4f88665",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
