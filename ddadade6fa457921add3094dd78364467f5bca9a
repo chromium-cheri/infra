@@ -16,6 +16,92 @@
       "message": "Otabek, this is the CL for servo states. \n\nThe unit test are all pasing on this CL.\n\nCan you kindly review this? ",
       "revId": "ddadade6fa457921add3094dd78364467f5bca9a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aaac5f51_c453b204",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-24T07:16:04Z",
+      "side": 1,
+      "message": "LGTM % a fe small notes.",
+      "revId": "ddadade6fa457921add3094dd78364467f5bca9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "acd658af_5a5274fb",
+        "filename": "go/src/infra/cros/recovery/config_servo.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-24T07:16:04Z",
+      "side": 1,
+      "message": "let ping after no_ssh as it have case when device is not access-able. sorry for putting it late.",
+      "range": {
+        "startLine": 16,
+        "startChar": 1,
+        "endLine": 16,
+        "endChar": 12
+      },
+      "revId": "ddadade6fa457921add3094dd78364467f5bca9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f1709fc_4e50fe08",
+        "filename": "go/src/infra/cros/recovery/config_servo.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-24T07:16:04Z",
+      "side": 1,
+      "message": "please replace it with set_state_servo_host_issue as if we cannot lock then we have issue that host is not responsive.",
+      "range": {
+        "startLine": 20,
+        "startChar": 2,
+        "endLine": 20,
+        "endChar": 18
+      },
+      "revId": "ddadade6fa457921add3094dd78364467f5bca9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef7151bb_a9313859",
+        "filename": "go/src/infra/cros/recovery/config_servo.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-24T07:16:04Z",
+      "side": 1,
+      "message": "let set broken before this action",
+      "range": {
+        "startLine": 22,
+        "startChar": 2,
+        "endLine": 22,
+        "endChar": 23
+      },
+      "revId": "ddadade6fa457921add3094dd78364467f5bca9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
