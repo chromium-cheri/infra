@@ -11,7 +11,7 @@
   * [infra_cipd](#recipe_modules-infra_cipd) (Python3 ✅)
   * [infra_system](#recipe_modules-infra_system) (Python3 ✅)
   * [omahaproxy](#recipe_modules-omahaproxy) (Python3 ✅)
-  * [powershell](#recipe_modules-powershell)
+  * [powershell](#recipe_modules-powershell) (Python3 ✅)
   * [provenance](#recipe_modules-provenance) (Python3 ✅)
   * [recipe_autoroller](#recipe_modules-recipe_autoroller) (Python3 ✅)
   * [support_3pp](#recipe_modules-support_3pp) (Python3 ✅) &mdash; Allows uniform cross-compiliation, version tracking and archival for third-party software packages (libs+tools) for distribution via CIPD.
@@ -522,7 +522,7 @@ APIs for interacting with omahaproxy.
 
 [DEPS](/recipes/recipe_modules/powershell/__init__.py#5): [recipe\_engine/json][recipe_engine/recipe_modules/json], [recipe\_engine/python][recipe_engine/recipe_modules/python], [recipe\_engine/step][recipe_engine/recipe_modules/step]
 
-PYTHON_VERSION_COMPATIBILITY: PY2
+PYTHON_VERSION_COMPATIBILITY: PY2+3
 
 #### **class [PowershellAPI](/recipes/recipe_modules/powershell/api.py#9)([RecipeApi][recipe_engine/wkt/RecipeApi]):**
 
@@ -1016,24 +1016,32 @@ PYTHON_VERSION_COMPATIBILITY: PY2
 
 API for using Windows PowerShell scripts.
 
-&mdash; **def [download\_all\_packages](/recipes/recipe_modules/windows_scripts_executor/api.py#194)(self, custs):**
+&mdash; **def [download\_all\_packages](/recipes/recipe_modules/windows_scripts_executor/api.py#203)(self, custs):**
 
-&mdash; **def [execute\_customizations](/recipes/recipe_modules/windows_scripts_executor/api.py#199)(self, custs):**
+download_all_packages downloads all the packages referenced by given
+custs.
+Args:
+  customizations: List of Customizations object from customizations.py
+
+&mdash; **def [execute\_customizations](/recipes/recipe_modules/windows_scripts_executor/api.py#213)(self, custs):**
 
 Executes the windows image builder user config.
-    
+Args:
+  customizations: List of Customizations object from customizations.py
 
-&mdash; **def [filter\_executable\_customizations](/recipes/recipe_modules/windows_scripts_executor/api.py#182)(self, customizations):**
+&mdash; **def [filter\_executable\_customizations](/recipes/recipe_modules/windows_scripts_executor/api.py#189)(self, customizations):**
 
 filter_executable_customizations generates a list of customizations
 that need to be executed.
+Args:
+  customizations: List of Customizations object from customizations.py
 
-&mdash; **def [gen\_canonical\_configs](/recipes/recipe_modules/windows_scripts_executor/api.py#82)(self, customizations):**
+&mdash; **def [gen\_canonical\_configs](/recipes/recipe_modules/windows_scripts_executor/api.py#88)(self, customizations):**
 
 gen_canonical_configs strips all the names in the config and returns
 individual configs containing one customization per image.
 Args:
-  config: wib.Image proto representing the image to be generated
+  customizations: List of Customizations object from customizations.py
 Example:
   Given an Image
     Image{
@@ -1105,7 +1113,7 @@ Example:
   etc,. are set to empty before calculating the hash to maintain the
   uniqueness of the hash.
 
-&mdash; **def [get\_executable\_configs](/recipes/recipe_modules/windows_scripts_executor/api.py#206)(self, custs):**
+&mdash; **def [get\_executable\_configs](/recipes/recipe_modules/windows_scripts_executor/api.py#222)(self, custs):**
 
 get_executable_config takes list of customizations and returns a list
 of wib.Image proto objects that can be used to trigger other builders
@@ -1118,14 +1126,17 @@ init initializes all the dirs and sub modules required.
 Args:
   config: wib.Image proto object representing the image to be created
 
-&mdash; **def [pin\_customizations](/recipes/recipe_modules/windows_scripts_executor/api.py#76)(self, customizations):**
+&mdash; **def [pin\_customizations](/recipes/recipe_modules/windows_scripts_executor/api.py#79)(self, customizations):**
 
 pin_customizations pins all the sources in the customizations
+Args:
+  customizations: List of Customizations object from customizations.py
 
 &mdash; **def [process\_customizations](/recipes/recipe_modules/windows_scripts_executor/api.py#66)(self):**
 
 process_customizations pins all the volatile srcs, generates
-canonnical configs, filters customizations that need to be executed
+canonnical configs, filters customizations that need to be executed.
+Returns list of customizations that can be executed.
 ### *recipe_modules* / [windows\_sdk](/recipes/recipe_modules/windows_sdk)
 
 [DEPS](/recipes/recipe_modules/windows_sdk/__init__.py#5): [recipe\_engine/cipd][recipe_engine/recipe_modules/cipd], [recipe\_engine/context][recipe_engine/recipe_modules/context], [recipe\_engine/json][recipe_engine/recipe_modules/json], [recipe\_engine/path][recipe_engine/recipe_modules/path], [recipe\_engine/platform][recipe_engine/recipe_modules/platform], [recipe\_engine/step][recipe_engine/recipe_modules/step]
