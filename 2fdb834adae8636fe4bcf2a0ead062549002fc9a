@@ -50,6 +50,24 @@
       "message": "lgtm, but using `tags` instead of `builder` makes me sad",
       "revId": "2fdb834adae8636fe4bcf2a0ead062549002fc9a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49c21995_b9a7fdc6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-01-24T19:39:29Z",
+      "side": 1,
+      "message": "Chan and I discussed about the topic a little bit in crrev.com/c/3408010. I will do some cross checks and then replace all the metrics for metric computations that use BuilderID.",
+      "parentUuid": "210dbf15_5d96dfb8",
+      "revId": "2fdb834adae8636fe4bcf2a0ead062549002fc9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
