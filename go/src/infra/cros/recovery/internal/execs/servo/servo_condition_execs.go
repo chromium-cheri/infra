@@ -50,8 +50,28 @@ func servoUsesServodContainerExec(ctx context.Context, args *execs.RunArgs, acti
 	return nil
 }
 
+const (
+	// ccdCr50ForServoType is part of the servo type string if the servo uses ccd cr50.
+	ccdCr50ForServoType = "ccd_cr50"
+)
+
+// servoUsesTypeCExec checks if the servo is using type c by finding whether the servo is using ccd c50.
+func servoUsesTypeCExec(ctx context.Context, args *execs.RunArgs, actionArgs []string) error {
+	servoHost := args.DUT.ServoHost
+	if servoHost == nil || servoHost.Servo == nil {
+		return errors.Reason("servo uses typc c: DUT's servohost or servo information is incomplete").Err()
+	}
+	servoTypeFromInv := args.DUT.ServoHost.Servo.Type
+	if strings.Contains(servoTypeFromInv, ccdCr50ForServoType) {
+		log.Info(ctx, "Servo using ccd cr50")
+		return nil
+	}
+	return errors.Reason("servo doesn't use type c").Err()
+}
+
 func init() {
 	execs.Register("servo_is_v3", servoIsV3Exec)
 	execs.Register("servo_host_is_labstation", servoHostIsLabstationExec)
 	execs.Register("servo_uses_servod_container", servoUsesServodContainerExec)
+	execs.Register("servo_uses_type_c", servoUsesTypeCExec)
 }
