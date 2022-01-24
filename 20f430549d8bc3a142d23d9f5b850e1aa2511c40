@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e79a0bf_4cfff0ca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-24T07:29:17Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "20f430549d8bc3a142d23d9f5b850e1aa2511c40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1dfba089_7f921895",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_info_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-24T07:29:17Z",
+      "side": 1,
+      "message": "wonder if we need include details that v4p1 also possible board we chan by this  action?",
+      "range": {
+        "startLine": 37,
+        "startChar": 62,
+        "endLine": 37,
+        "endChar": 64
+      },
+      "revId": "20f430549d8bc3a142d23d9f5b850e1aa2511c40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6be11a73_69144a2e",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_info_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-24T07:29:17Z",
+      "side": 1,
+      "message": "wonder if using servodGetString is applicable here?",
+      "revId": "20f430549d8bc3a142d23d9f5b850e1aa2511c40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
