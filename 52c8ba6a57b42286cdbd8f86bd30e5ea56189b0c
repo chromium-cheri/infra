@@ -50,6 +50,24 @@
       "message": "just idea. Maybe move it to the dut package as we verify info of DUT instance which not related to servo and cros devices. For now DUT package is only verify ada provided by inventory.",
       "revId": "52c8ba6a57b42286cdbd8f86bd30e5ea56189b0c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e28d914_fc9e8d0c",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_info_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-01-24T23:14:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8cd2fe9f_ea7991ec",
+      "revId": "52c8ba6a57b42286cdbd8f86bd30e5ea56189b0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
