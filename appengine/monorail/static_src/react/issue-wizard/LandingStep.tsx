@@ -67,8 +67,8 @@ const useStyles = makeStyles({
   },
 });
 
-export default function LandingStep({ checkExisting, setCheckExisting, userType, setUserType, category, setCategory }:
-  { checkExisting: boolean, setCheckExisting: Function, userType: string, setUserType: Function, category: string, setCategory: Function }) {
+export default function LandingStep({ checkExisting, setCheckExisting, userType, setUserType, category, setCategory}:
+  { checkExisting: boolean, setCheckExisting: Function, userType: string, setUserType: Function, category: string, setCategory: Function}) {
   const classes = useStyles();
 
   const handleCheckChange = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -87,6 +87,7 @@ export default function LandingStep({ checkExisting, setCheckExisting, userType,
         Please select your following role: <span className={classes.red}>*</span>
       </p>
       <RadioDescription value={userType} setValue={setUserType} />
+
       <div className={classes.subheader}>
         Which of the following best describes the issue that you are reporting? <span className={classes.red}>*</span>
       </div>
