@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "107535da_40ce458b",
+        "filename": "go/src/infra/appengine/weetbix/proto/v1/rules.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-01-24T05:46:03Z",
+      "side": 1,
+      "message": "Why is this parent rather than project?",
+      "revId": "5fb9af605b785f1adb08bae4856014616fcfac24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
