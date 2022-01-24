@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2c542b9_2a5969b6",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/element/new_rule_page.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-01-24T05:27:42Z",
+      "side": 1,
+      "message": "Do them in parallel?\n\nconst [projectConfig, _] \u003d await Promise.allSettled([readProjectConfig(this.project), obtainXSRFToken()]);\n\nOf course is probably unnecessary with moving to pRPC.",
+      "range": {
+        "startLine": 102,
+        "startChar": 8,
+        "endLine": 106,
+        "endChar": 31
+      },
+      "revId": "48cab36d2822f56d2cc3d3a7938f41299e4e5ae0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
