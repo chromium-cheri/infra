@@ -6,6 +6,7 @@ package frontend
 
 import (
 	"context"
+	"fmt"
 
 	empty "github.com/golang/protobuf/ptypes/empty"
 	"go.chromium.org/luci/common/errors"
@@ -21,6 +22,7 @@ import (
 	ufsAPI "infra/unifiedfleet/api/v1/rpc"
 	"infra/unifiedfleet/app/controller"
 	"infra/unifiedfleet/app/external"
+	"infra/unifiedfleet/app/model/inventory"
 	"infra/unifiedfleet/app/util"
 )
 
@@ -715,5 +717,78 @@ func (fs *FleetServerImpl) GetDeviceData(ctx context.Context, req *ufsAPI.GetDev
 	defer func() {
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
 	}()
+
+	// Find LSE for hostname/asset tag
+	var lse *ufspb.MachineLSE
+	var machineId string
+	if req.GetHostname() != "" {
+		// Try to query and return SchedulingUnit first. If error, try to fetch other device data.
+		rsp, _ = getSchedulingUnitDeviceDataIfExists(ctx, req.GetHostname())
+		if rsp != nil {
+			return rsp, nil
+		}
+
+		// Query MachineLSE by hostname
+		lse, err = controller.GetMachineLSE(ctx, req.GetHostname())
+		if err != nil {
+			return nil, err
+		}
+		if len(lse.GetMachines()) != 0 {
+			machineId = lse.GetMachines()[0]
+		}
+	} else if req.GetDeviceId() != "" {
+		// Query MachineLSE by Machine id
+		machineId = req.GetDeviceId()
+		machinelses, err := inventory.QueryMachineLSEByPropertyName(ctx, "machine_ids", machineId, false)
+		if err != nil {
+			return nil, err
+		}
+		if len(machinelses) == 0 {
+			return nil, grpcStatus.Error(codes.NotFound, fmt.Sprintf("device not found w/ asset id %s", machineId))
+		}
+		lse = machinelses[0]
+	}
+
+	// Get data based on device type
+	if lse.GetChromeosMachineLse() != nil {
+		// TODO (justinsuen): refactor GetChromeOSDeviceData to take LSE as input
+		device, err := controller.GetChromeOSDeviceData(ctx, machineId, req.GetHostname())
+		if err != nil {
+			return nil, err
+		}
+		return &ufsAPI.GetDeviceDataResponse{
+			Resource: &ufsAPI.GetDeviceDataResponse_ChromeOsDeviceData{
+				ChromeOsDeviceData: device,
+			},
+		}, nil
+	} else if lse.GetAttachedDeviceLse() != nil {
+		device, err := controller.GetAttachedDeviceData(ctx, lse)
+		if err != nil {
+			return nil, err
+		}
+		return &ufsAPI.GetDeviceDataResponse{
+			Resource: &ufsAPI.GetDeviceDataResponse_AttachedDeviceData{
+				AttachedDeviceData: device,
+			},
+		}, nil
+	}
+
+	return nil, grpcStatus.Error(codes.NotFound, "no valid device found")
+}
+
+func getSchedulingUnitDeviceDataIfExists(ctx context.Context, hostname string) (*ufsAPI.GetDeviceDataResponse, error) {
+	name := util.RemovePrefix(hostname)
+	su, err := controller.GetSchedulingUnit(ctx, name)
+	if err != nil {
+		return nil, err
+	}
+	if su != nil {
+		su.Name = util.AddPrefix(util.SchedulingUnitCollection, su.Name)
+		return &ufsAPI.GetDeviceDataResponse{
+			Resource: &ufsAPI.GetDeviceDataResponse_SchedulingUnit{
+				SchedulingUnit: su,
+			},
+		}, nil
+	}
 	return nil, nil
 }
