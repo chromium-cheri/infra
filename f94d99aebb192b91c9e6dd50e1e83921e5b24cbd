@@ -16,6 +16,46 @@
       "message": "Otabek, this CL implements an action \"servo_has_ccd_cr50\".\n\nI have tested this on a DUT.\n\nCan you kindly review this?",
       "revId": "f94d99aebb192b91c9e6dd50e1e83921e5b24cbd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b013b43_6d29920e",
+        "filename": "go/src/infra/cros/recovery/config_servo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-24T16:54:00Z",
+      "side": 1,
+      "message": "just learn that there is new component ccd_gcs is coming slowly and now autotest check that component has or not `ccd`. i think we can change out check to that direction also.",
+      "range": {
+        "startLine": 347,
+        "startChar": 2,
+        "endLine": 347,
+        "endChar": 20
+      },
+      "revId": "f94d99aebb192b91c9e6dd50e1e83921e5b24cbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2ef5795_a119930b",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_info_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-24T16:54:00Z",
+      "side": 1,
+      "message": "i think that exec can be split to \n1) ccd component is present\n2) ccd is main device\n\nservo_micro is always has priority over ccd so if we have dual setup ccd will not be main device and this exec will tell false even we have ccd.",
+      "revId": "f94d99aebb192b91c9e6dd50e1e83921e5b24cbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
