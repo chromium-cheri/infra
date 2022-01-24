@@ -67,8 +67,8 @@ const useStyles = makeStyles({
   },
 });
 
-export default function LandingStep({ checkExisting, setCheckExisting, userType, setUserType, category, setCategory }:
-  { checkExisting: boolean, setCheckExisting: Function, userType: string, setUserType: Function, category: string, setCategory: Function }) {
+export default function LandingStep({ checkExisting, setCheckExisting, userType, setUserType, category, setCategory, osName, browserName }:
+  { checkExisting: boolean, setCheckExisting: Function, userType: string, setUserType: Function, category: string, setCategory: Function, osName: string, browserName: string }) {
   const classes = useStyles();
 
   const handleCheckChange = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -77,7 +77,7 @@ export default function LandingStep({ checkExisting, setCheckExisting, userType,
 
   return (
     <>
-      <p className={classes.header}>Report an issue with Chromium</p>
+      <p className={classes.header}>Report an issue with lkjhsdfkljhaskljfshad</p>
       <p className={classes.subheader}>
         We want you to enter the best possible issue report so that the project team members
         can act on it effectively. The following steps will help route your issue to the correct
@@ -87,6 +87,14 @@ export default function LandingStep({ checkExisting, setCheckExisting, userType,
         Please select your following role: <span className={classes.red}>*</span>
       </p>
       <RadioDescription value={userType} setValue={setUserType} />
+
+      <p className={classes.subheader}>
+          Please confirm that the following version information is correct.
+          Operating system: {osName}
+          Browser: {browserName}
+      </p>
+
+
       <div className={classes.subheader}>
         Which of the following best describes the issue that you are reporting? <span className={classes.red}>*</span>
       </div>
