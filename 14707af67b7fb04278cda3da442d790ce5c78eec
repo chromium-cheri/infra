@@ -125,6 +125,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ac24dbd3_6af4e658",
+        "filename": "appengine/monorail/static_src/react/IssueWizard.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2022-01-24T23:01:53Z",
+      "side": 1,
+      "message": "this is surprising. maybe pass window as a variable?",
+      "parentUuid": "3f44728a_801dbf0a",
+      "revId": "14707af67b7fb04278cda3da442d790ce5c78eec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dc5c30f6_fb439811",
         "filename": "appengine/monorail/static_src/react/issue-wizard/LandingStep.tsx",
         "patchSetId": 6

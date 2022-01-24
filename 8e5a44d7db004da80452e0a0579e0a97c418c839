@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ce5b186_73223f84",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/DetailsStep.tsx",
+        "patchSetId": 13
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2022-01-24T23:01:53Z",
+      "side": 1,
+      "message": "let\u0027s refactor here a bit.\nwith the props list getting longer it will be hard to read.\n\ntype Props\u003d {\ntextValues: Object,\nsetTextValues: Function,\n...\n}\nexport default function DetailsStep(props: Props) {\n const {textValues, setTextValues, ...} \u003d props;\n ...\n}",
+      "revId": "8e5a44d7db004da80452e0a0579e0a97c418c839",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf1e7400_955faf6c",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/DetailsStep.tsx",
+        "patchSetId": 13
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2022-01-24T23:01:53Z",
+      "side": 1,
+      "message": "are u planning to do a follow up cl to make the OS and Browser part editable?",
+      "revId": "8e5a44d7db004da80452e0a0579e0a97c418c839",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e760467_72cbc0cd",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/LandingStep.tsx",
+        "patchSetId": 13
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2022-01-24T23:01:53Z",
+      "side": 1,
+      "message": "u can undo this change. I\u0027ve refactor this part in my cl. Afraid there will be some merge conflict",
+      "revId": "8e5a44d7db004da80452e0a0579e0a97c418c839",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
