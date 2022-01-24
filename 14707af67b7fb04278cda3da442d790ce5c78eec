@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfca4637_d57450f3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2022-01-24T17:57:24Z",
+      "side": 1,
+      "message": "great start for react work😊 ",
+      "revId": "14707af67b7fb04278cda3da442d790ce5c78eec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c331cd4_d3b13a74",
+        "filename": "appengine/monorail/static_src/react/IssueWizard.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2022-01-24T17:57:24Z",
+      "side": 1,
+      "message": "in react we usually use state like this:\n\nconst [osName, setOsName] \u003d React.useState(getOs());\nconst [browserName, setBrowserName] \u003d React.useState(getBrowser());\n\ninstead of directly set the value we use the set function.",
+      "revId": "14707af67b7fb04278cda3da442d790ce5c78eec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82e10782_cf15c273",
+        "filename": "appengine/monorail/static_src/react/IssueWizard.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2022-01-24T17:57:24Z",
+      "side": 1,
+      "message": "I think we may want to pass the setOsName and setBrowserName function downstream\nso user is able to update.",
+      "revId": "14707af67b7fb04278cda3da442d790ce5c78eec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79beb7e6_ef9b5a95",
+        "filename": "appengine/monorail/static_src/react/IssueWizard.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2022-01-24T17:57:24Z",
+      "side": 1,
+      "message": "Nit: consider move the following function to utils file since they are not strong related to this component.",
+      "revId": "14707af67b7fb04278cda3da442d790ce5c78eec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc5c30f6_fb439811",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/LandingStep.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2022-01-24T17:57:24Z",
+      "side": 1,
+      "message": "I feel we should add this part to the \u003cDetailSteps\u003e instead. \nfor the landing page we just ask for user group and issue type.\nsince not all the user group will allow to create issue",
+      "revId": "14707af67b7fb04278cda3da442d790ce5c78eec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
