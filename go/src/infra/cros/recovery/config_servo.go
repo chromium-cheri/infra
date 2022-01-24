@@ -344,12 +344,18 @@ const servoRepairPlanBody = `
 		],
 		"exec_name":"sample_fail"
 	},
+	"servo_has_ccd_cr50": {
+		"conditions": [
+			"servo_v4"
+		]
+	},
 	"servo_cr50_console": {
 		"docs": [
 			"Create new action to check that servotype has ccd_cr50, and set that as a condition for this action."
 		],
 		"conditions": [
-			"is_not_servo_v3"
+			"is_not_servo_v3",
+			"servo_has_ccd_cr50"
 		],
 		"dependencies": [
 			"init_dut_for_servo"

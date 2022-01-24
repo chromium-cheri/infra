@@ -59,8 +59,27 @@ func servoVerifyV4TypeCExec(ctx context.Context, args *execs.RunArgs, actionArgs
 	return nil
 }
 
+// servoHasCCDCr50Exec verifies whether the type of a V4 servo is
+// ccd_cr50.
+func servoHasCCDCr50Exec(ctx context.Context, args *execs.RunArgs, actionArgs []string) error {
+	sType, err := WrappedServoType(ctx, args)
+	if err != nil {
+		return errors.Annotate(err, "servo has ccd cr50").Err()
+	}
+	s, err := mainServoDeviceHelper(sType.String())
+	if err != nil {
+		return errors.Annotate(err, "servo has ccd cr50").Err()
+	}
+	ccdCr50 := "ccd_cr50"
+	if s != ccdCr50 {
+		return errors.Reason("servo has ccd cr50: servo typpe is %q does not match %q", s, ccdCr50).Err()
+	}
+	return nil
+}
+
 func init() {
 	execs.Register("servo_servod_port_present", servoVerifyPortNumberExec)
 	execs.Register("servo_v4", servoVerifyV4Exec)
 	execs.Register("servo_v4_type_c", servoVerifyV4TypeCExec)
+	execs.Register("servo_has_ccd_cr50", servoHasCCDCr50Exec)
 }
