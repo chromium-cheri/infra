@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b703747_12ea7739",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-25T22:11:40Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "9bc135b2f0ba347e77155cfe0fe954e2a679149c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "607254a7_a41b3ea8",
+        "filename": "go/src/infra/appengine/crosskylabadmin/gaev2/adminclient/cmds/common.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-25T22:11:40Z",
+      "side": 1,
+      "message": "should not be const just create when you need where you need.",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 1
+      },
+      "revId": "9bc135b2f0ba347e77155cfe0fe954e2a679149c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f69299b1_885b1c6a",
+        "filename": "go/src/infra/appengine/crosskylabadmin/gaev2/adminclient/cmds/getmachinelse.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-25T22:11:40Z",
+      "side": 1,
+      "message": "`res`?",
+      "range": {
+        "startLine": 71,
+        "startChar": 1,
+        "endLine": 71,
+        "endChar": 6
+      },
+      "revId": "9bc135b2f0ba347e77155cfe0fe954e2a679149c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
