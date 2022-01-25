@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "200138b3_5388da08",
+        "filename": "appengine/monorail/static_src/react/IssueWizard.tsx",
+        "patchSetId": 14
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1434285
+      },
+      "writtenOn": "2022-01-25T22:23:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5eefae16_df8fd28e",
+      "range": {
+        "startLine": 85,
+        "startChar": 2,
+        "endLine": 85,
+        "endChar": 5
+      },
+      "revId": "c03de2f6fbaaa9eae4ff4571b372b5cd5fedd929",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f940947d_c94d3234",
@@ -71,6 +95,30 @@
       "writtenOn": "2022-01-25T22:07:57Z",
       "side": 1,
       "message": "s/var/const",
+      "range": {
+        "startLine": 113,
+        "startChar": 2,
+        "endLine": 113,
+        "endChar": 5
+      },
+      "revId": "c03de2f6fbaaa9eae4ff4571b372b5cd5fedd929",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5cc24068_1b256eb6",
+        "filename": "appengine/monorail/static_src/react/IssueWizard.tsx",
+        "patchSetId": 14
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1434285
+      },
+      "writtenOn": "2022-01-25T22:23:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f940947d_c94d3234",
       "range": {
         "startLine": 113,
         "startChar": 2,
@@ -111,6 +159,24 @@
       "writtenOn": "2022-01-25T02:01:18Z",
       "side": 1,
       "message": "this seems issue when rebase on the master. please revert this change before merge",
+      "revId": "c03de2f6fbaaa9eae4ff4571b372b5cd5fedd929",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d96fbdee_7774cd6a",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/IssueWizardUtils.tsx",
+        "patchSetId": 14
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1434285
+      },
+      "writtenOn": "2022-01-25T22:23:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b0a37c6e_f5c36067",
       "revId": "c03de2f6fbaaa9eae4ff4571b372b5cd5fedd929",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
