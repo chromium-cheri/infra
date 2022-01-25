@@ -16,6 +16,29 @@
       "message": "Otabek, this CL is for verifying servo dual setup.\n\nCan you please review this? ",
       "revId": "8db46ea02d92404afa331a3469c794e978585645",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3559d4a6_bf0e23ba",
+        "filename": "go/src/infra/cros/recovery/internal/components/servo/servo_type.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-25T17:27:13Z",
+      "side": 1,
+      "message": "To check if setup initialized as dual setup the logic has to look like \n```\nreturn s.IsV4() \u0026\u0026 (s.IsMicro() || s.IsMicro(IsC2D2)) \u0026\u0026 s.IsCCD()\n```\n\nIf we try to check if setup need to be dual setup then we need check DUt.ExtraAttributes has `servo_setup_dual` value.\n\nplease adjust based on requirements.",
+      "range": {
+        "startLine": 51,
+        "startChar": 8,
+        "endLine": 51,
+        "endChar": 44
+      },
+      "revId": "8db46ea02d92404afa331a3469c794e978585645",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
