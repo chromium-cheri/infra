@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0693aa6_4e5f9f0e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-01-25T09:49:53Z",
+      "side": 1,
+      "message": "Otabek, this is still WIP because I need to chat with you about ccd_gcs.\n\nAbout the second review comment, I have attempted to use the check for dual setup (from the parent CL) for this. Can you kindly share your opinion if this is the right approach.",
+      "revId": "127e4f31a1352a414924351c7e872a160ee64264",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

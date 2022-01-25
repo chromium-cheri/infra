@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7b778a53_781fa176",
+        "filename": "go/src/infra/cros/recovery/config_servo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-01-25T09:49:53Z",
+      "side": 1,
+      "message": "I see. \n\nI think I will need to have a conversation with you about this logic. At this time, this comment is pending resolution.",
+      "parentUuid": "6b013b43_6d29920e",
+      "range": {
+        "startLine": 347,
+        "startChar": 2,
+        "endLine": 347,
+        "endChar": 20
+      },
+      "revId": "f94d99aebb192b91c9e6dd50e1e83921e5b24cbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b2ef5795_a119930b",
         "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_info_execs.go",
         "patchSetId": 1
@@ -54,6 +78,24 @@
       "writtenOn": "2022-01-24T16:54:00Z",
       "side": 1,
       "message": "i think that exec can be split to \n1) ccd component is present\n2) ccd is main device\n\nservo_micro is always has priority over ccd so if we have dual setup ccd will not be main device and this exec will tell false even we have ccd.",
+      "revId": "f94d99aebb192b91c9e6dd50e1e83921e5b24cbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb376cb8_a0c4e3b6",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_info_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-01-25T09:49:53Z",
+      "side": 1,
+      "message": "I see.\n\nDeriving from your suggestion above, I have attempted to solve this slightly differently. \n\nDo you think this is the right way to go about this?",
+      "parentUuid": "b2ef5795_a119930b",
       "revId": "f94d99aebb192b91c9e6dd50e1e83921e5b24cbd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
