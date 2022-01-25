@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5763a92b_818f3768",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-25T17:01:15Z",
+      "side": 1,
+      "message": "not fully imagine ho policy will work. let proceed and see in future where it will bring us.",
+      "revId": "dd931331ee60ced7ea4864b4b07818bb28b4a174",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da18ce82_9b436eea",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/createrepair.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-25T17:01:15Z",
+      "side": 1,
+      "message": "nit: please print error to the log.",
+      "range": {
+        "startLine": 134,
+        "startChar": 17,
+        "endLine": 134,
+        "endChar": 18
+      },
+      "revId": "dd931331ee60ced7ea4864b4b07818bb28b4a174",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa5146db_ae5f570f",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/createrepair.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-25T17:01:15Z",
+      "side": 1,
+      "message": "as we skip policy err we need default case to do `return legacy, noPools`",
+      "range": {
+        "startLine": 149,
+        "startChar": 2,
+        "endLine": 149,
+        "endChar": 3
+      },
+      "revId": "dd931331ee60ced7ea4864b4b07818bb28b4a174",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
