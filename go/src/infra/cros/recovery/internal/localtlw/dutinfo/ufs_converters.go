@@ -132,6 +132,18 @@ func convertBluetoothPeerState(s ufslab.PeripheralState) tlw.BluetoothPeerState 
 	return tlw.BluetoothPeerStateUnspecified
 }
 
+var routerStates = map[ufslab.PeripheralState]tlw.RouterState{
+	ufslab.PeripheralState_WORKING: tlw.RouterStateWorking,
+	ufslab.PeripheralState_BROKEN:  tlw.RouterStateBroken,
+}
+
+func convertRouterState(s ufslab.PeripheralState) tlw.RouterState {
+	if ns, ok := routerStates[s]; ok {
+		return ns
+	}
+	return tlw.RouterStateUnspecified
+}
+
 var rpmStates = map[ufslab.PeripheralState]tlw.RPMState{
 	ufslab.PeripheralState_WORKING:        tlw.RPMStateWorking,
 	ufslab.PeripheralState_MISSING_CONFIG: tlw.RPMStateMissingConfig,
