@@ -44,3 +44,31 @@ export type IssueCategory = {
   enabled: boolean,
   customQuestions?: CustomQuestion[],
 };
+
+export enum OperatingSystemList {
+  Unknown = 0,
+  MacOS = 1,
+  iOS = 2,
+  Windows = 3,
+  Android = 4,
+  Linux = 5
+}
+
+export const OPERATING_SYSTEM_DETAIL = Object.freeze({
+  [OperatingSystemList.Unknown]: {
+
+  }
+})
+
+export enum BrowserList {
+  Unknown = 0,
+  Firefox = 1,
+  Samsung = 2,
+  Opera = 3,
+  Explorer = 4,
+  Trident = 5,
+  EdgeLegacy = 6,
+  EdgeChromium = 7,
+  Chrome = 8,
+  Safari = 9
+}
