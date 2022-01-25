@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11514250_c51bb8a3",
+        "filename": "go/src/infra/appengine/weetbix/frontend/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-01-25T08:52:09Z",
+      "side": 1,
+      "message": "@vadimsh: Can you look over this PRPC configuration?\n\nThe desire is to expose Weetbix services so that they can be invoked from other contexts (e.g. MILO), and through the Weetbix UI itself.\n\nHowever, it is not desirable for another site (e.g. suppose the user is logged into NYTimes with their google account) to be able to take an action.\n\nI suspect this code may not currently achieve that aim, if only for the fact that pRPC don\u0027t seem to check the Origin header and it seems that pRPC requests could fall within the definition of a simple request (e.g. client could set Content-Type of text/plain, provide a json blob, I haven\u0027t seen where we validate for this yet?):\nhttps://developer.mozilla.org/en-US/docs/Web/HTTP/CORS#simple_requests\n\nI haven\u0027t seen yet how we deal with this in other services.",
+      "revId": "3e2b18e2afe0f50e750c37a515de5870210fe419",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
