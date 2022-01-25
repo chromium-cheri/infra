@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "64e3f2dd_ac300212",
+        "filename": "go/src/infra/cros/recovery/config_servo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 565,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-01-25T04:31:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0799b1e8_c8952998",
+      "range": {
+        "startLine": 565,
+        "startChar": 2,
+        "endLine": 565,
+        "endChar": 24
+      },
+      "revId": "277a3bda94bf5ea0913c592c56eba07e6bb8a7ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "941a04b9_23081972",
@@ -81,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d2baa7c_191faf9a",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_info_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-01-25T04:31:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "941a04b9_23081972",
+      "range": {
+        "startLine": 70,
+        "startChar": 1,
+        "endLine": 74,
+        "endChar": 11
+      },
+      "revId": "277a3bda94bf5ea0913c592c56eba07e6bb8a7ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "27991fcf_76912acf",
@@ -94,6 +142,30 @@
       "writtenOn": "2022-01-24T17:04:42Z",
       "side": 1,
       "message": "probably separate CL to move all of them to separate file servo_types_execs.go so it will be clear scope of them.",
+      "range": {
+        "startLine": 94,
+        "startChar": 1,
+        "endLine": 97,
+        "endChar": 60
+      },
+      "revId": "277a3bda94bf5ea0913c592c56eba07e6bb8a7ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32fd8bca_5f657386",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_info_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-01-25T04:31:45Z",
+      "side": 1,
+      "message": "Sure. I have created a bug to keep track of this, and I will make this change there.",
+      "parentUuid": "27991fcf_76912acf",
       "range": {
         "startLine": 94,
         "startChar": 1,
