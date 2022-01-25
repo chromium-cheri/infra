@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "787b9c97_1d496004",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/createrepair.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-01-25T17:37:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da18ce82_9b436eea",
+      "range": {
+        "startLine": 134,
+        "startChar": 17,
+        "endLine": 134,
+        "endChar": 18
+      },
+      "revId": "dd931331ee60ced7ea4864b4b07818bb28b4a174",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aa5146db_ae5f570f",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-01-25T17:01:15Z",
       "side": 1,
       "message": "as we skip policy err we need default case to do `return legacy, noPools`",
+      "range": {
+        "startLine": 149,
+        "startChar": 2,
+        "endLine": 149,
+        "endChar": 3
+      },
+      "revId": "dd931331ee60ced7ea4864b4b07818bb28b4a174",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c2165fd_1f022725",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/createrepair.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-01-25T17:37:47Z",
+      "side": 1,
+      "message": "If the policy is a malformed string, we use the \"fallback\" policy.",
+      "parentUuid": "aa5146db_ae5f570f",
       "range": {
         "startLine": 149,
         "startChar": 2,
