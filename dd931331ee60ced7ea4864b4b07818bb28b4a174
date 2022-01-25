@@ -134,6 +134,30 @@
       },
       "revId": "dd931331ee60ced7ea4864b4b07818bb28b4a174",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29e47d4e_26b2e8b4",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/createrepair.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-01-25T17:44:55Z",
+      "side": 1,
+      "message": "NormalizeErrorPolicy only converts a message string into a normalized form. `RouteLabstation...` ultimately makes the decision about how to handle an unrecognized error policy.",
+      "parentUuid": "04d535f8_17e7f6d2",
+      "range": {
+        "startLine": 149,
+        "startChar": 2,
+        "endLine": 149,
+        "endChar": 3
+      },
+      "revId": "dd931331ee60ced7ea4864b4b07818bb28b4a174",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
