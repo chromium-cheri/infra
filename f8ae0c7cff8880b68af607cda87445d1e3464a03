@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6950a050_5e4628ae",
+        "filename": "go/src/infra/appengine/gofindit/proto/gofindit.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-01-25T03:29:16Z",
+      "side": 1,
+      "message": "I expect it to be passed in during the recipe invocation.",
+      "parentUuid": "31284516_3c35b18d",
+      "revId": "f8ae0c7cff8880b68af607cda87445d1e3464a03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "029005a2_b1ff01ac",
@@ -48,6 +66,24 @@
       "writtenOn": "2022-01-20T04:22:45Z",
       "side": 1,
       "message": "swarming is deprecated, best not to name the field after it at this point.",
+      "revId": "f8ae0c7cff8880b68af607cda87445d1e3464a03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cec4aab_f3f85b1c",
+        "filename": "go/src/infra/appengine/gofindit/proto/gofindit.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-01-25T03:29:16Z",
+      "side": 1,
+      "message": "As swarming has not been migrated to RBE yet, I think I\u0027ll just rename it as \"task_id\".",
+      "parentUuid": "029005a2_b1ff01ac",
       "revId": "f8ae0c7cff8880b68af607cda87445d1e3464a03",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
