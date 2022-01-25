@@ -32,7 +32,7 @@ const (
 
 	// Enable more debug logs to triage issue.
 	// Will be set to false after stabilize work with container.
-	enableDebugLogging = false
+	enableDebugLogging = true
 )
 
 // Proxy wraps a Servo object and forwards connections to the servod instance
@@ -282,13 +282,16 @@ func runWithTimeout(ctx context.Context, timeout time.Duration, command string, 
 	}()
 	select {
 	case e := <-cw:
-		exitCode = 1
-		if exitError, ok := err.(*exec.ExitError); ok {
+		if e != nil {
+			exitCode = 1
+		}
+		if exitError, ok := e.(*exec.ExitError); ok {
 			exitCode = exitError.ExitCode()
 		}
 		err = errors.Annotate(e, "run with timeout %s", timeout).Err()
 		return
 	case <-ctx.Done():
+		exitCode = 1
 		err = errors.Reason("run with timeout %s: excited timeout", timeout).Err()
 		return
 	}
