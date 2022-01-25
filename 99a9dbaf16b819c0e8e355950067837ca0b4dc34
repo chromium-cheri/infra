@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6cc00f8_15af2cf8",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/createrepair.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-01-25T04:06:01Z",
+      "side": 1,
+      "message": "We need the lax policy. This way if we encounter another error calling out to UFS, we can still get data on the labstation repair path.",
+      "parentUuid": "502d1c44_cd6a113b",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 94
+      },
+      "revId": "99a9dbaf16b819c0e8e355950067837ca0b4dc34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e0f35f83_65635dbf",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-01-22T00:14:41Z",
       "side": 1,
       "message": "As we creating move value. can we name them like in protobuf \n\n{type-name}State -\u003e strict \u003d\u003e UFSErrorPolicyStrict\n\n\nIf all options is private probably should not be public?",
+      "range": {
+        "startLine": 64,
+        "startChar": 1,
+        "endLine": 64,
+        "endChar": 7
+      },
+      "revId": "99a9dbaf16b819c0e8e355950067837ca0b4dc34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a588cb80_aae74658",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/createrepair.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-01-25T04:06:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e0f35f83_65635dbf",
       "range": {
         "startLine": 64,
         "startChar": 1,
