@@ -521,10 +521,15 @@ const servoRepairPlanBody = `
 		"exec_name":"sample_pass"
 	},
 	"is_dual_setup": {
-		"exec_name":"sample_pass"
+		"docs":[
+			"Check whether the servo device has dual setup."
+		]
 	},
 	"is_not_dual_setup": {
-		"exec_name":"sample_pass"
+		"conditions":[
+			"is_dual_setup"
+		],
+		"exec_name":"sample_fail"
 	},
 	"servod_set_main_device": {
 		"conditions" : [
