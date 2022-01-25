@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "20804052_950cad51",
+        "filename": "go/src/infra/appengine/crosskylabadmin/gaev2/adminclient/cmds/common.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-01-25T22:32:20Z",
+      "side": 1,
+      "message": "We should keep it a constant and a var. The idea here is to make proto formatting consistent by defining it in one place using it in every command.\n\nAlso, defining jsonMarshaler here saves us the trouble of setting up marshalers inside functions. I think it\u0027s easier just to have a marshaler that\u0027s instantiated once and shared between the commands.",
+      "parentUuid": "607254a7_a41b3ea8",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 1
+      },
+      "revId": "9bc135b2f0ba347e77155cfe0fe954e2a679149c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f69299b1_885b1c6a",
         "filename": "go/src/infra/appengine/crosskylabadmin/gaev2/adminclient/cmds/getmachinelse.go",
         "patchSetId": 1
@@ -54,6 +78,30 @@
       "writtenOn": "2022-01-25T22:11:40Z",
       "side": 1,
       "message": "`res`?",
+      "range": {
+        "startLine": 71,
+        "startChar": 1,
+        "endLine": 71,
+        "endChar": 6
+      },
+      "revId": "9bc135b2f0ba347e77155cfe0fe954e2a679149c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "538d748c_d47bc099",
+        "filename": "go/src/infra/appengine/crosskylabadmin/gaev2/adminclient/cmds/getmachinelse.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-01-25T22:32:20Z",
+      "side": 1,
+      "message": "The thing that we get back from GetMachineLSE actually is a model. It isn\u0027t a machine LSE model wrapped inside some kind of response envelope.",
+      "parentUuid": "f69299b1_885b1c6a",
       "range": {
         "startLine": 71,
         "startChar": 1,
