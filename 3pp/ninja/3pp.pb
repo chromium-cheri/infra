@@ -1,13 +1,18 @@
 create {
   platform_re: ".*-386"
   unsupported: true
+  source {
+    cpe_base_address: "cpe:/a:ninka_project:ninka"
+  }
 }
 
 create {
-  source { git {
-    repo: "https://chromium.googlesource.com/external/github.com/ninja-build/ninja"
-    tag_pattern: "v%s"
-  }}
+  source {
+    git {
+      repo: "https://chromium.googlesource.com/external/github.com/ninja-build/ninja"
+      tag_pattern: "v%s"
+    }
+  }
 }
 
 create {
