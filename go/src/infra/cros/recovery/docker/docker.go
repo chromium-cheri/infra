@@ -98,6 +98,8 @@ func createDockerClient(ctx context.Context) (*client.Client, error) {
 
 // StartContainerRequest holds info to start container.
 type StartContainerRequest struct {
+	// Run container in detach mode.
+	// Detached container are not wait till the process will be finished.s
 	Detached     bool
 	ImageName    string
 	PublishPorts []string
@@ -109,9 +111,16 @@ type StartContainerRequest struct {
 	Exec         []string
 }
 
+// StartContainerResponse holds result data from starting the container.
+type StartContainerResponse struct {
+	ExitCode int
+	Stdout   string
+	Errout   string
+}
+
 // StartContainer pull and start container by request.
 // More details https://docs.docker.com/engine/reference/run/
-func (dc *DockerClient) StartContainer(ctx context.Context, req *StartContainerRequest, timeout time.Duration) (string, string, error) {
+func (dc *DockerClient) StartContainer(ctx context.Context, req *StartContainerRequest, timeout time.Duration) (*StartContainerResponse, error) {
 	// TODO: migrate to use docker SDK.
 	// TODO: move logic to separate method with tests.
 	args := []string{"run"}
@@ -153,7 +162,12 @@ func (dc *DockerClient) StartContainer(ctx context.Context, req *StartContainerR
 		log.Printf("Run docker image %q: errout: %v\n", dc.name, se)
 		log.Printf("Run docker image %q: err: %v\n", dc.name, err)
 	}
-	return so, se, errors.Annotate(err, "run docker image %q: %s", dc.name, se).Err()
+	res := &StartContainerResponse{
+		ExitCode: ec,
+		Stdout:   so,
+		Errout:   se,
+	}
+	return res, errors.Annotate(err, "run docker image %q: %s", dc.name, se).Err()
 }
 
 // StopContainer stops running container.
@@ -191,21 +205,23 @@ func (d *DockerClient) ExecContainer(ctx context.Context, timeout time.Duration,
 			ExitCode: -1,
 		}, errors.Reason("exec container: command is not provided").Err()
 	}
-	// The commands executed is not restricted by logic and it required to run them under sh without TTY.
-	args := []string{"exec", "-i", d.name, "sh", "-c"}
-	args = append(args, cmd...)
-	exitCode, so, eo, err := runWithTimeout(ctx, timeout, "docker", args...)
+	if up, err := d.ContainerIsUp(ctx); err != nil {
+		return &ExecContainerResponse{
+			ExitCode: -1,
+		}, errors.Annotate(err, "exec container").Err()
+	} else if !up {
+		return &ExecContainerResponse{
+			ExitCode: -1,
+		}, errors.Reason("exec container: container is down").Err()
+	}
+	res, err := d.exec(ctx, cmd...)
 	if enableDebugLogging {
-		log.Printf("Run docker exec %q: stdout: %s", d.name, so)
-		log.Printf("Run docker exec %q: errout: %s", d.name, eo)
-		log.Printf("Run docker exec %q: err: %s", d.name, err)
+		log.Printf("Run docker exec %q: exitCode: %v", d.name, res.ExitCode)
+		log.Printf("Run docker exec %q: stdout: %s", d.name, res.Stdout)
+		log.Printf("Run docker exec %q: errout: %s", d.name, res.Errout)
+		log.Printf("Run docker exec %q: err: %v", d.name, err)
 	}
-	res := &ExecContainerResponse{
-		ExitCode: exitCode,
-		Stdout:   so,
-		Errout:   eo,
-	}
-	return res, errors.Annotate(err, "run docker image %q: %v", d.name, eo).Err()
+	return res, errors.Annotate(err, "run docker image %q: %v", d.name, res.Errout).Err()
 }
 
 // Copy copies the file to the container.
