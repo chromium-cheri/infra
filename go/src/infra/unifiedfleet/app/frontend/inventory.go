@@ -750,6 +750,7 @@ func (fs *FleetServerImpl) GetDeviceData(ctx context.Context, req *ufsAPI.GetDev
 			Resource: &ufsAPI.GetDeviceDataResponse_ChromeOsDeviceData{
 				ChromeOsDeviceData: device,
 			},
+			ResourceType: ufsAPI.GetDeviceDataResponse_RESOURCE_TYPE_CHROME_OS_DEVICE_DATA,
 		}, nil
 	} else if lse.GetAttachedDeviceLse() != nil {
 		device, err := controller.GetAttachedDeviceData(ctx, lse)
@@ -760,6 +761,7 @@ func (fs *FleetServerImpl) GetDeviceData(ctx context.Context, req *ufsAPI.GetDev
 			Resource: &ufsAPI.GetDeviceDataResponse_AttachedDeviceData{
 				AttachedDeviceData: device,
 			},
+			ResourceType: ufsAPI.GetDeviceDataResponse_RESOURCE_TYPE_ATTACHED_DEVICE_DATA,
 		}, nil
 	}
 	return nil, grpcStatus.Error(codes.NotFound, "no valid device found")
@@ -775,6 +777,7 @@ func getSchedulingUnitDeviceDataIfExists(ctx context.Context, hostname string) (
 			Resource: &ufsAPI.GetDeviceDataResponse_SchedulingUnit{
 				SchedulingUnit: su,
 			},
+			ResourceType: ufsAPI.GetDeviceDataResponse_RESOURCE_TYPE_SCHEDULING_UNIT,
 		}, nil
 	}
 	return nil, grpcStatus.Errorf(codes.NotFound, "no scheduling unit found")
