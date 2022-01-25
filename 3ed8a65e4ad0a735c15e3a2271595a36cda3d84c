@@ -33,6 +33,23 @@
       "message": "Tricium changes LGTM",
       "revId": "3ed8a65e4ad0a735c15e3a2271595a36cda3d84c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21720aa8_c62ccc57",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-01-25T22:19:27Z",
+      "side": 1,
+      "message": "If I recall, that govet issue is non-trivial to resolve (and Tricium is in maintenance mode since it will be merged into CV later this year), if we could ignore that warning that would be good.",
+      "revId": "3ed8a65e4ad0a735c15e3a2271595a36cda3d84c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
