@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8403f659_6d42086b",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/dutinfo/dutinfo.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-01-25T22:14:27Z",
+      "side": 1,
+      "message": "Wifi was already there before peripheral updates. \nWifiRouters are in HEAD branch.",
+      "parentUuid": "8a170644_402c9847",
+      "range": {
+        "startLine": 178,
+        "startChar": 36,
+        "endLine": 178,
+        "endChar": 47
+      },
+      "revId": "c529afc6929a737e509f1907be65a848043d1ef9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d705ed8d_a479873d",
         "filename": "go/src/infra/cros/recovery/tlw/interface.go",
         "patchSetId": 2
@@ -54,6 +78,30 @@
       "writtenOn": "2022-01-25T21:58:43Z",
       "side": 1,
       "message": "can we call WifiRouterHost to have association with wifi?\n\nSorry as I did not applied for all types it.",
+      "range": {
+        "startLine": 423,
+        "startChar": 5,
+        "endLine": 423,
+        "endChar": 11
+      },
+      "revId": "c529afc6929a737e509f1907be65a848043d1ef9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5797164_594b24d7",
+        "filename": "go/src/infra/cros/recovery/tlw/interface.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-01-25T22:14:27Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d705ed8d_a479873d",
       "range": {
         "startLine": 423,
         "startChar": 5,
