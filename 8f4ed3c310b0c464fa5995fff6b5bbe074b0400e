@@ -112,6 +112,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "eeec51f8_4c0ed423",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-01-25T03:22:52Z",
+      "side": 1,
+      "message": "Oops, this comment should be marked \"nit/optional:\"\n\nI actually think most of the complexity is in the big loop below (it would be great to break this up and simplify it, or extract it into a seperate method).",
+      "parentUuid": "28dd3f66_386c401a",
+      "range": {
+        "startLine": 101,
+        "startChar": 1,
+        "endLine": 108,
+        "endChar": 2
+      },
+      "revId": "8f4ed3c310b0c464fa5995fff6b5bbe074b0400e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "37be5e29_772c6596",
         "filename": "go/src/infra/experimental/loganalysis/main.go",
         "patchSetId": 6
