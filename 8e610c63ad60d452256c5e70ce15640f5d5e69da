@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d41afecc_dd914d5e",
+        "filename": "appengine/cr-buildbucket/dispatch.yaml",
+        "patchSetId": 5
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-01-25T08:01:57Z",
+      "side": 1,
+      "message": "\"/api/config/*\" should be the correct url in Go, according to the https://chromium.googlesource.com/infra/luci/luci-go/+/6590dcc0852f43b9f882d5eaa85d0da2f71503bb/config/server/cfgmodule/handler.go#33",
+      "range": {
+        "startLine": 53,
+        "startChar": 12,
+        "endLine": 53,
+        "endChar": 23
+      },
+      "revId": "8e610c63ad60d452256c5e70ce15640f5d5e69da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
