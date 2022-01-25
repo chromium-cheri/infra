@@ -1,0 +1,251 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b4d86cc_74b0d846",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-01-25T00:28:32Z",
+      "side": 1,
+      "message": "generally it\u0027s good if you want to refactor later. But don\u0027t forget about the refactoring :)",
+      "revId": "f2a6717a0485bcb4131082cd3957e4985d4292b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69e22246_0ee4a621",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 1772,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-01-25T00:28:32Z",
+      "side": 1,
+      "message": "error msg is not user-friendly. It should be sth like \"no host found ...\". the word lse is only inside UFS.",
+      "range": {
+        "startLine": 1772,
+        "startChar": 26,
+        "endLine": 1772,
+        "endChar": 29
+      },
+      "revId": "f2a6717a0485bcb4131082cd3957e4985d4292b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f56a7712_da28ef37",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 1774,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-01-25T00:28:32Z",
+      "side": 1,
+      "message": "what if lse.machines \u003d nil?",
+      "range": {
+        "startLine": 1774,
+        "startChar": 1,
+        "endLine": 1774,
+        "endChar": 34
+      },
+      "revId": "f2a6717a0485bcb4131082cd3957e4985d4292b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5318db39_c8fbaf00",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/inventory.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 721,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-01-25T00:28:32Z",
+      "side": 1,
+      "message": "There should be a req.Validate() to filter if hostname/deviceID is empty or invalid parameters (a.k.a no invalid strings can be passed to further controller/datastore layer)",
+      "range": {
+        "startLine": 721,
+        "startChar": 1,
+        "endLine": 721,
+        "endChar": 9
+      },
+      "revId": "f2a6717a0485bcb4131082cd3957e4985d4292b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b78d445_2009cb1f",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/inventory.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 726,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-01-25T00:28:32Z",
+      "side": 1,
+      "message": "we should first call GetMachineLSE. If nothing found, we can call GetScheduling unit. Like what we currently do in internal-print-bot-info.go.\n\nMost requests are for host instead of scheduling units. It can largely save the calls to query datastore.",
+      "range": {
+        "startLine": 726,
+        "startChar": 2,
+        "endLine": 726,
+        "endChar": 70
+      },
+      "revId": "f2a6717a0485bcb4131082cd3957e4985d4292b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9de99d8a_acd24bcb",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/inventory.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 765,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-01-25T00:28:32Z",
+      "side": 1,
+      "message": "add annotation to indicate it\u0027s failing in get attached device data.",
+      "range": {
+        "startLine": 765,
+        "startChar": 15,
+        "endLine": 765,
+        "endChar": 18
+      },
+      "revId": "f2a6717a0485bcb4131082cd3957e4985d4292b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "adbeb8b7_d24792a9",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/inventory.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 779,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-01-25T00:28:32Z",
+      "side": 1,
+      "message": "util.RemovePrefix(hostname)",
+      "range": {
+        "startLine": 779,
+        "startChar": 46,
+        "endLine": 779,
+        "endChar": 50
+      },
+      "revId": "f2a6717a0485bcb4131082cd3957e4985d4292b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48475677_0704426c",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/inventory.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 784,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-01-25T00:28:32Z",
+      "side": 1,
+      "message": "I think no need to add prefix back as this RPC is not a standard API for objects.",
+      "range": {
+        "startLine": 784,
+        "startChar": 2,
+        "endLine": 784,
+        "endChar": 66
+      },
+      "revId": "f2a6717a0485bcb4131082cd3957e4985d4292b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2227ef1_ea426a44",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/inventory.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 791,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-01-25T00:28:32Z",
+      "side": 1,
+      "message": "you should return \"not found\" error?",
+      "range": {
+        "startLine": 791,
+        "startChar": 13,
+        "endLine": 791,
+        "endChar": 16
+      },
+      "revId": "f2a6717a0485bcb4131082cd3957e4985d4292b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c92f63e_9afd2bb0",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/inventory_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 1844,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-01-25T00:28:32Z",
+      "side": 1,
+      "message": "same as req?",
+      "range": {
+        "startLine": 1842,
+        "startChar": 3,
+        "endLine": 1844,
+        "endChar": 4
+      },
+      "revId": "f2a6717a0485bcb4131082cd3957e4985d4292b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fc5aa2e_ab47088a",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/inventory_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 1904,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-01-25T00:28:32Z",
+      "side": 1,
+      "message": "same to req",
+      "range": {
+        "startLine": 1902,
+        "startChar": 3,
+        "endLine": 1904,
+        "endChar": 4
+      },
+      "revId": "f2a6717a0485bcb4131082cd3957e4985d4292b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
