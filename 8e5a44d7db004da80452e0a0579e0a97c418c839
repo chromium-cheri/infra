@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7630a32_86628f68",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/DetailsStep.tsx",
+        "patchSetId": 13
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1434285
+      },
+      "writtenOn": "2022-01-25T01:39:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ce5b186_73223f84",
+      "revId": "8e5a44d7db004da80452e0a0579e0a97c418c839",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bf1e7400_955faf6c",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "075fd05c_b92d74e3",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/DetailsStep.tsx",
+        "patchSetId": 13
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1434285
+      },
+      "writtenOn": "2022-01-25T01:39:30Z",
+      "side": 1,
+      "message": "Yes, and I\u0027ll probably make yet another followup CL to find the specific version.",
+      "parentUuid": "bf1e7400_955faf6c",
+      "revId": "8e5a44d7db004da80452e0a0579e0a97c418c839",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7e760467_72cbc0cd",
@@ -48,6 +84,24 @@
       "writtenOn": "2022-01-24T23:01:53Z",
       "side": 1,
       "message": "u can undo this change. I\u0027ve refactor this part in my cl. Afraid there will be some merge conflict",
+      "revId": "8e5a44d7db004da80452e0a0579e0a97c418c839",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b97b227c_de8a8cad",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/LandingStep.tsx",
+        "patchSetId": 13
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1434285
+      },
+      "writtenOn": "2022-01-25T01:39:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e760467_72cbc0cd",
       "revId": "8e5a44d7db004da80452e0a0579e0a97c418c839",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
