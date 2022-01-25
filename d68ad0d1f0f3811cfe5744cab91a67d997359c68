@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "19cb5211_b1a31ec6",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/fleet.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 2247,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2022-01-25T21:36:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "865ea199_8cafa93d",
+      "range": {
+        "startLine": 2240,
+        "startChar": 0,
+        "endLine": 2247,
+        "endChar": 3
+      },
+      "revId": "d68ad0d1f0f3811cfe5744cab91a67d997359c68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ece8c8d1_a8457754",
@@ -117,6 +141,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "77f9d14c_d391a1ce",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1770,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2022-01-25T21:36:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a34d6f3a_2cfbb701",
+      "range": {
+        "startLine": 1770,
+        "startChar": 5,
+        "endLine": 1770,
+        "endChar": 26
+      },
+      "revId": "d68ad0d1f0f3811cfe5744cab91a67d997359c68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3c239239_8d7b3f0b",
@@ -130,6 +178,30 @@
       "writtenOn": "2022-01-21T22:15:47Z",
       "side": 1,
       "message": "namespace should be already embedded in ctx.",
+      "range": {
+        "startLine": 721,
+        "startChar": 1,
+        "endLine": 726,
+        "endChar": 2
+      },
+      "revId": "d68ad0d1f0f3811cfe5744cab91a67d997359c68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "882d9fb5_359d2ef8",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/inventory.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 726,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2022-01-25T21:36:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c239239_8d7b3f0b",
       "range": {
         "startLine": 721,
         "startChar": 1,
@@ -163,6 +235,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fd7c945_c131eab5",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/inventory.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 741,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2022-01-25T21:36:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf14f51f_542a7c34",
+      "range": {
+        "startLine": 733,
+        "startChar": 2,
+        "endLine": 741,
+        "endChar": 3
+      },
+      "revId": "d68ad0d1f0f3811cfe5744cab91a67d997359c68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "17c83223_6b4cf231",
@@ -176,6 +272,30 @@
       "writtenOn": "2022-01-21T22:15:47Z",
       "side": 1,
       "message": "what if there\u0027s error returned?",
+      "range": {
+        "startLine": 742,
+        "startChar": 7,
+        "endLine": 742,
+        "endChar": 8
+      },
+      "revId": "d68ad0d1f0f3811cfe5744cab91a67d997359c68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59f5ffe2_3b1ac5aa",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/inventory.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 742,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2022-01-25T21:36:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "17c83223_6b4cf231",
       "range": {
         "startLine": 742,
         "startChar": 7,
@@ -209,6 +329,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "89e52a1e_a73306c1",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/inventory.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 751,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2022-01-25T21:36:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2beba4f9_fc10f7a1",
+      "range": {
+        "startLine": 744,
+        "startChar": 2,
+        "endLine": 751,
+        "endChar": 22
+      },
+      "revId": "d68ad0d1f0f3811cfe5744cab91a67d997359c68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dec50fba_62b22250",
@@ -222,6 +366,30 @@
       "writtenOn": "2022-01-21T22:15:47Z",
       "side": 1,
       "message": "same question here, you already know lse, then you shouldn\u0027t check GetChromeOSDeviceData() here to re-fetch lse again. I think GetChromeOSDeviceData shouldn\u0027t be used here, you need to extract some bits of GetChromeOSDeviceData out to a helper function and call it here.\n\nSame for attached device.",
+      "range": {
+        "startLine": 756,
+        "startChar": 28,
+        "endLine": 756,
+        "endChar": 49
+      },
+      "revId": "d68ad0d1f0f3811cfe5744cab91a67d997359c68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d458e0fb_4acc3dc1",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/inventory.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 756,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2022-01-25T21:36:11Z",
+      "side": 1,
+      "message": "Ack. Fixed for AttachedDevice. Will refactor ChromeOSDeviceData later.",
+      "parentUuid": "dec50fba_62b22250",
       "range": {
         "startLine": 756,
         "startChar": 28,
