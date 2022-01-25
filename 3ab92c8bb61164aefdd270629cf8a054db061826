@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "214a1be2_d6b28215",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/DetailsStep.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2022-01-25T22:02:53Z",
+      "side": 1,
+      "message": "Should we broaden this if a user can upload \"screenshots/files\"? Or should we rephrase the label to specify screenshots?",
+      "range": {
+        "startLine": 65,
+        "startChar": 31,
+        "endLine": 65,
+        "endChar": 47
+      },
+      "revId": "3ab92c8bb61164aefdd270629cf8a054db061826",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
