@@ -16,6 +16,57 @@
       "message": "Thanks! ",
       "revId": "c03de2f6fbaaa9eae4ff4571b372b5cd5fedd929",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94147a59_2bf371f3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2022-01-25T02:01:18Z",
+      "side": 1,
+      "message": "over all LGTM. please resolve all the comments before merge",
+      "revId": "c03de2f6fbaaa9eae4ff4571b372b5cd5fedd929",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe1f0f5e_60b48c61",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/DetailsStep.tsx",
+        "patchSetId": 14
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2022-01-25T02:01:18Z",
+      "side": 1,
+      "message": "looks like the {setOsName: Function, and setBrowserName: Function} is missing here but pass down from root component",
+      "revId": "c03de2f6fbaaa9eae4ff4571b372b5cd5fedd929",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0a37c6e_f5c36067",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/IssueWizardUtils.tsx",
+        "patchSetId": 14
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2022-01-25T02:01:18Z",
+      "side": 1,
+      "message": "this seems issue when rebase on the master. please revert this change before merge",
+      "revId": "c03de2f6fbaaa9eae4ff4571b372b5cd5fedd929",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
