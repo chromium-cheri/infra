@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1a05afe_61067abe",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 630,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-25T01:20:35Z",
+      "side": 1,
+      "message": "please use them default value for exec with option to update by args",
+      "range": {
+        "startLine": 627,
+        "startChar": 1,
+        "endLine": 630,
+        "endChar": 32
+      },
+      "revId": "454e369a3c6ddef5762e329698df1a7f171d479a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d182c2d_053fc930",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 632,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-25T01:20:35Z",
+      "side": 1,
+      "message": "the formula to conver how long we wait to see the effect when we convert params to seconds and then +2 seconds to apply effect (reboot the device)",
+      "range": {
+        "startLine": 632,
+        "startChar": 1,
+        "endLine": 632,
+        "endChar": 96
+      },
+      "revId": "454e369a3c6ddef5762e329698df1a7f171d479a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "698a6f59_331e93b2",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 634,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-25T01:20:35Z",
+      "side": 1,
+      "message": "please create it as local const in the function with provide detail of it.",
+      "range": {
+        "startLine": 634,
+        "startChar": 1,
+        "endLine": 634,
+        "endChar": 54
+      },
+      "revId": "454e369a3c6ddef5762e329698df1a7f171d479a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42add7b9_ef700a3f",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 637,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-25T01:20:35Z",
+      "side": 1,
+      "message": "`tries`",
+      "range": {
+        "startLine": 637,
+        "startChar": 41,
+        "endLine": 637,
+        "endChar": 45
+      },
+      "revId": "454e369a3c6ddef5762e329698df1a7f171d479a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "156231d1_a90f2777",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 638,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-25T01:20:35Z",
+      "side": 1,
+      "message": "please apply b/204821374 as it universal control for v4 and v4p1",
+      "revId": "454e369a3c6ddef5762e329698df1a7f171d479a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
