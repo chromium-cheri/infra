@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6acaacb_b31ccff8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-01-25T01:54:02Z",
+      "side": 1,
+      "message": "LGTM the intent.  I won\u0027t bother trying to visually verify the logic since a unit test does a much better job than a human reader.",
+      "revId": "7de4e18b2cda0151964ef06d26c9b1a88e4547a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "091828f1_4ef2150a",
+        "filename": "go/src/infra/cros/cmd/k8s-management/app-roller/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-01-25T01:54:02Z",
+      "side": 1,
+      "message": "Needs a quick unit test, I can\u0027t tell whether the output is supposed to include \u0027---\u0027 or not.  The test will make that obvious (both the intent and the behavior).\n\ne.g., decode zero, one, two yamls",
+      "revId": "7de4e18b2cda0151964ef06d26c9b1a88e4547a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
