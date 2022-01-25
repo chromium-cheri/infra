@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e04aa01d_7ac4fb67",
+        "filename": "go/src/infra/cros/recovery/docker/docker.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-01-25T03:50:51Z",
+      "side": 1,
+      "message": "detach -\u003e detached.",
+      "revId": "373a1a38f990c25ae8bad38caadab36aecf04607",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a642e5b_f677df20",
+        "filename": "go/src/infra/cros/recovery/docker/docker.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-01-25T03:50:51Z",
+      "side": 1,
+      "message": "Please rename this field stderr.",
+      "revId": "373a1a38f990c25ae8bad38caadab36aecf04607",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54828a34_c022808c",
+        "filename": "go/src/infra/cros/recovery/docker/docker.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-01-25T03:50:51Z",
+      "side": 1,
+      "message": "errout -\u003e stderr",
+      "revId": "373a1a38f990c25ae8bad38caadab36aecf04607",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "663c47e4_211ce642",
+        "filename": "go/src/infra/cros/recovery/docker/exec.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-01-25T03:50:51Z",
+      "side": 1,
+      "message": "I think this function is too big. Please break up the work groups into helper functions.",
+      "revId": "373a1a38f990c25ae8bad38caadab36aecf04607",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0f8e96b_3b323238",
+        "filename": "go/src/infra/cros/recovery/docker/exec.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-01-25T03:50:51Z",
+      "side": 1,
+      "message": "Why are we setting an exit code of -2 here?",
+      "revId": "373a1a38f990c25ae8bad38caadab36aecf04607",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06a6accb_bae259e3",
+        "filename": "go/src/infra/cros/recovery/docker/exec.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-01-25T03:50:51Z",
+      "side": 1,
+      "message": "Please make the time a constant.",
+      "revId": "373a1a38f990c25ae8bad38caadab36aecf04607",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
