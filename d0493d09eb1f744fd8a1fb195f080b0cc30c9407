@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "925750b3_86b8127b",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-01-25T03:20:47Z",
+      "side": 0,
+      "message": "FYI for future: I believe you moved this file to collection.go.\nFor review purposes we usually prefer to have CLs moving files/methods and CLs modifying them uploaded separately, as it makes the diffs much cleaner and makes it easy to verify the change is correct.",
+      "revId": "d0493d09eb1f744fd8a1fb195f080b0cc30c9407",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

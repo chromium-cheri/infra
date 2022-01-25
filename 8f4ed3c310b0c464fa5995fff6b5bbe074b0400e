@@ -20,6 +20,259 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fa840588_06a557c7",
+        "filename": "go/src/infra/experimental/loganalysis/collection/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-01-25T03:20:47Z",
+      "side": 1,
+      "message": "nit: Unless there is a reason this must be public, make private.",
+      "range": {
+        "startLine": 119,
+        "startChar": 5,
+        "endLine": 119,
+        "endChar": 23
+      },
+      "revId": "8f4ed3c310b0c464fa5995fff6b5bbe074b0400e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c78f44e_b114e604",
+        "filename": "go/src/infra/experimental/loganalysis/collection/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-01-25T03:20:47Z",
+      "side": 1,
+      "message": "nit: Unless there is a reason this must be public, make private.",
+      "range": {
+        "startLine": 133,
+        "startChar": 5,
+        "endLine": 133,
+        "endChar": 23
+      },
+      "revId": "8f4ed3c310b0c464fa5995fff6b5bbe074b0400e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed87fb76_281b8d82",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-01-25T03:20:47Z",
+      "side": 1,
+      "message": "nit: In many places in this CL, you use the suffix \u0027Num\u0027 (for Number?), when I believe the suffix (if any) you want is \u0027Count\u0027.\n\nIt is a subtle difference, but in my mind \u0027Num\u0027 is saying nothing other than the datatype (and we don\u0027t like using hungarian notation in variable names).\n\nOn the other hand \u0027Count\u0027 adds some semantic value, in that it suggests you have counted the total of something.",
+      "range": {
+        "startLine": 52,
+        "startChar": 5,
+        "endLine": 52,
+        "endChar": 8
+      },
+      "revId": "8f4ed3c310b0c464fa5995fff6b5bbe074b0400e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28dd3f66_386c401a",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-01-25T03:20:47Z",
+      "side": 1,
+      "message": "Try to keep main as clean and understandable as possible. You can probably wrap this into a method.",
+      "range": {
+        "startLine": 101,
+        "startChar": 1,
+        "endLine": 108,
+        "endChar": 2
+      },
+      "revId": "8f4ed3c310b0c464fa5995fff6b5bbe074b0400e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37be5e29_772c6596",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-01-25T03:20:47Z",
+      "side": 1,
+      "message": "nit: Num again. Prefer to change to totalFailCount (or maybe just \u0027totalFails\u0027).",
+      "range": {
+        "startLine": 110,
+        "startChar": 14,
+        "endLine": 110,
+        "endChar": 17
+      },
+      "revId": "8f4ed3c310b0c464fa5995fff6b5bbe074b0400e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4d2935b_be5d53b8",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-01-25T03:20:47Z",
+      "side": 1,
+      "message": "Based on this name, I thought this method might only return a count. It now looks like it is in fact doing most of the analysis.\n\nupdateLineStatistics?",
+      "range": {
+        "startLine": 118,
+        "startChar": 28,
+        "endLine": 118,
+        "endChar": 48
+      },
+      "revId": "8f4ed3c310b0c464fa5995fff6b5bbe074b0400e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2d3cb58_be9513b8",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-01-25T03:20:47Z",
+      "side": 1,
+      "message": "nit: num again, prefer \u0027count\u0027",
+      "range": {
+        "startLine": 129,
+        "startChar": 7,
+        "endLine": 129,
+        "endChar": 10
+      },
+      "revId": "8f4ed3c310b0c464fa5995fff6b5bbe074b0400e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbcbbedb_76dc0333",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-01-25T03:20:47Z",
+      "side": 1,
+      "message": "nit: num again, prefer \u0027count\u0027",
+      "range": {
+        "startLine": 160,
+        "startChar": 34,
+        "endLine": 160,
+        "endChar": 37
+      },
+      "revId": "8f4ed3c310b0c464fa5995fff6b5bbe074b0400e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fae70478_726a25f0",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-01-25T03:20:47Z",
+      "side": 1,
+      "message": "nit: Methods in go should not start with Get... unless the underlying concept relates to GET (e.g. HTTP GET). \ngo/go-style/decisions#getters",
+      "range": {
+        "startLine": 253,
+        "startChar": 5,
+        "endLine": 253,
+        "endChar": 23
+      },
+      "revId": "8f4ed3c310b0c464fa5995fff6b5bbe074b0400e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ddeb0415_cd0070c0",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-01-25T03:20:47Z",
+      "side": 1,
+      "message": "nit: Unless there is a reason this must be public, make private.",
+      "range": {
+        "startLine": 253,
+        "startChar": 5,
+        "endLine": 253,
+        "endChar": 23
+      },
+      "revId": "8f4ed3c310b0c464fa5995fff6b5bbe074b0400e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2de56aa6_ec8906ea",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-01-25T03:20:47Z",
+      "side": 1,
+      "message": "nit: Unless there is a reason this must be public, make private.",
+      "range": {
+        "startLine": 264,
+        "startChar": 5,
+        "endLine": 264,
+        "endChar": 22
+      },
+      "revId": "8f4ed3c310b0c464fa5995fff6b5bbe074b0400e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c996bb4b_17800be0",
         "filename": "go/src/infra/go.sum",
         "patchSetId": 6
