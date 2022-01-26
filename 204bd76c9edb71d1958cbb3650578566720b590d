@@ -277,6 +277,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "75f8edce_a83f4f75",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-26T18:24:57Z",
+      "side": 1,
+      "message": "I will look to this question later . when basic servod connection and host will be done. i will move to clearing the logic and paris plans",
+      "parentUuid": "949809da_31330b8d",
+      "revId": "204bd76c9edb71d1958cbb3650578566720b590d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "22f808f2_b18ee066",
