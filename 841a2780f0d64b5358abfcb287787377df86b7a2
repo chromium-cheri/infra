@@ -1,0 +1,176 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95d382d0_ab86acbb",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_condition_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-26T21:49:45Z",
+      "side": 1,
+      "message": "i think we already have action to address it.",
+      "revId": "841a2780f0d64b5358abfcb287787377df86b7a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c5486ff_2e7e3843",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 630,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-26T21:49:45Z",
+      "side": 1,
+      "message": "servoFakeDisconnectDUTExec the function is unplug DUT from servo and the restore the connection.",
+      "range": {
+        "startLine": 630,
+        "startChar": 5,
+        "endLine": 630,
+        "endChar": 42
+      },
+      "revId": "841a2780f0d64b5358abfcb287787377df86b7a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be0df1b0_58018079",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 631,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-26T21:49:45Z",
+      "side": 1,
+      "message": "looking to the naming that is not fakeDisconnectMap. i think that is argsMap or actionsArgsMap",
+      "range": {
+        "startLine": 631,
+        "startChar": 1,
+        "endLine": 631,
+        "endChar": 18
+      },
+      "revId": "841a2780f0d64b5358abfcb287787377df86b7a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "378ba47c_d7eece74",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 633,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-26T21:49:45Z",
+      "side": 1,
+      "message": "`const delayMS \u003d `? as we in disconnect function",
+      "range": {
+        "startLine": 633,
+        "startChar": 1,
+        "endLine": 633,
+        "endChar": 23
+      },
+      "revId": "841a2780f0d64b5358abfcb287787377df86b7a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ece8b163_5689eaf8",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 635,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-26T21:49:45Z",
+      "side": 1,
+      "message": "`const timeoutMS \u003d `? as we in disconnect function",
+      "range": {
+        "startLine": 635,
+        "startChar": 1,
+        "endLine": 635,
+        "endChar": 25
+      },
+      "revId": "841a2780f0d64b5358abfcb287787377df86b7a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3398d483_5924806d",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 637,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-26T21:49:45Z",
+      "side": 1,
+      "message": "feel free to drop the const and use in place",
+      "range": {
+        "startLine": 637,
+        "startChar": 1,
+        "endLine": 637,
+        "endChar": 29
+      },
+      "revId": "841a2780f0d64b5358abfcb287787377df86b7a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "299bff3b_a7f37ff7",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 639,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-26T21:49:45Z",
+      "side": 1,
+      "message": "please add todo with bug to replace control names",
+      "revId": "841a2780f0d64b5358abfcb287787377df86b7a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cdabad07_bbe3a322",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 650,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-26T21:49:45Z",
+      "side": 1,
+      "message": "i think sometime names should not repeat the scope try use shorter names like `waitFinishExecutionTimeout`. please add detail that fakedisconnect is not waiting to finish execution and finished as soon the task provided to servo_v4 board, so we need wait till it will be applied.",
+      "range": {
+        "startLine": 650,
+        "startChar": 1,
+        "endLine": 650,
+        "endChar": 35
+      },
+      "revId": "841a2780f0d64b5358abfcb287787377df86b7a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
