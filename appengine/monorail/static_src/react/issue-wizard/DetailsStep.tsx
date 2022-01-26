@@ -7,6 +7,9 @@ import {createStyles, createTheme} from '@material-ui/core/styles';
 import {makeStyles} from '@material-ui/styles';
 import TextField from '@material-ui/core/TextField';
 import {red, grey} from '@material-ui/core/colors';
+import SelectMenu from './SelectMenu.tsx';
+import { OS_LIST } from "./IssueWizardTypes.tsx"
+import { BROWSER_LIST } from "./IssueWizardTypes.tsx"
 
 /**
  * The detail step is the second step on the dot
@@ -40,12 +43,14 @@ type Props = {
   setTextValues: Function
   category: string,
   osName: string,
-  browserName: string
+  setOsName: Function,
+  browserName: string,
+  setBrowserName: Function
 }
 
 export default function DetailsStep(props: Props) {
 
-  const {textValues, setTextValues, category, osName, browserName} = props
+  const {textValues, setTextValues, category, osName, setOsName, browserName, setBrowserName} = props
 
   const classes = useStyles();
 
@@ -71,10 +76,12 @@ export default function DetailsStep(props: Props) {
             <TextField multiline rows={3} id="outlined-basic-4" variant="outlined" onChange={handleChange('additionalComments')}/>
         </form>
         <h2 className={classes.grey}>
-          Please confirm that the following version information is correct.
+          Please confirm that the following version information is correct <span className={classes.red}>*</span>
         </h2>
-        <h3 className={classes.subheader}> Operating System: {osName} | Browser: {browserName} </h3>
-
+        <h3 className={classes.subheader}> Operating System: </h3>
+        <SelectMenu option={osName} setOption={setOsName} categories={OS_LIST} />
+        <h3 className={classes.subheader}> Browser: </h3>
+        <SelectMenu option={browserName} setOption={setBrowserName} categories={BROWSER_LIST} />
 
     </>
 

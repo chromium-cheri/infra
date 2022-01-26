@@ -24,54 +24,6 @@ func servoVerifyPortNumberExec(ctx context.Context, args *execs.RunArgs, actionA
 	return errors.Reason("servo verify port number: port number is not available").Err()
 }
 
-// servoVerifyV4Exec verifies whether the servo attached to the servo
-// host if of type V4.
-func servoVerifyV4Exec(ctx context.Context, args *execs.RunArgs, actionArgs []string) error {
-	sType, err := WrappedServoType(ctx, args)
-	if err != nil {
-		log.Debug(ctx, "Servo Verify V4: could not determine the servo type")
-		return errors.Annotate(err, "servo verify v4").Err()
-	}
-	if !sType.IsV4() {
-		log.Debug(ctx, "Servo Verify V4: servo type is neither V4, or V4P1.")
-		return errors.Reason("servo verify v4: servo type %q is not V4.", sType).Err()
-	}
-	return nil
-}
-
-// servoVerifyV3Exec verifies whether the servo attached to the servo
-// host if of type V3.
-func servoVerifyV3Exec(ctx context.Context, args *execs.RunArgs, actionArgs []string) error {
-	sType, err := WrappedServoType(ctx, args)
-	if err != nil {
-		log.Debug(ctx, "Servo Verify V3: could not determine the servo type")
-		return errors.Annotate(err, "servo verify v3").Err()
-	}
-	if sType.IsV3() {
-		return nil
-	}
-	log.Debug(ctx, "Servo Verify V3: servo type is not V3.")
-	return errors.Reason("servo verify v3: servo type %q is not V3.", sType).Err()
-}
-
-// servoVerifyServoMicroExec verifies whether the servo attached to
-// the servo host if of type servo micro.
-func servoVerifyServoMicroExec(ctx context.Context, args *execs.RunArgs, actionArgs []string) error {
-	sType, err := WrappedServoType(ctx, args)
-	if err != nil {
-		log.Debug(ctx, "Servo Verify Servo Micro: could not determine the servo type")
-		return errors.Annotate(err, "servo verify servo micro").Err()
-	}
-	if !sType.IsMicro() {
-		log.Debug(ctx, "Servo Verify servo micro: servo type is not servo micro.")
-		return errors.Reason("servo verify servo micro: servo type %q is not servo micro.", sType).Err()
-	}
-	return nil
-}
-
 func init() {
 	execs.Register("servo_servod_port_present", servoVerifyPortNumberExec)
-	execs.Register("is_servo_v4", servoVerifyV4Exec)
-	execs.Register("is_servo_v3", servoVerifyV3Exec)
-	execs.Register("is_servo_micro", servoVerifyServoMicroExec)
 }

@@ -6,16 +6,18 @@ import {ReactElement} from 'react';
 import * as React from 'react'
 import ReactDOM from 'react-dom';
 import styles from './IssueWizard.css';
+import DotMobileStepper from './issue-wizard/DotMobileStepper.tsx';
 import LandingStep from './issue-wizard/LandingStep.tsx';
 import DetailsStep from './issue-wizard/DetailsStep.tsx'
-import {IssueWizardPersona} from './issue-wizard/IssueWizardTypes.tsx';
+import { OperatingSystemList } from './issue-wizard/IssueWizardTypes';
 
 /**
  * Base component for the issue filing wizard, wrapper for other components.
  * @return Issue wizard JSX.
  */
 export function IssueWizard(): ReactElement {
-  const [userPersona, setUserPersona] = React.useState(IssueWizardPersona.EndUser);
+  const [checkExisting, setCheckExisting] = React.useState(false);
+  const [userType, setUserType] = React.useState('End User');
   const [activeStep, setActiveStep] = React.useState(0);
   const [category, setCategory] = React.useState('');
   const [textValues, setTextValues] = React.useState(
@@ -32,11 +34,14 @@ export function IssueWizard(): ReactElement {
   let page;
   if (activeStep === 0){
     page = <LandingStep
-        userPersona={userPersona}
-        setUserPersona={setUserPersona}
+        checkExisting={checkExisting}
+        setCheckExisting={setCheckExisting}
+        userType={userType}
+        setUserType={setUserType}
         category={category}
         setCategory={setCategory}
         />;
+    nextEnabled = checkExisting && userType && (category != '');
   } else if (activeStep === 1){
     page = <DetailsStep
       textValues={textValues}
@@ -57,6 +62,7 @@ export function IssueWizard(): ReactElement {
       <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Poppins"></link>
       <div className={styles.container}>
         {page}
+        <DotMobileStepper nextEnabled={nextEnabled} activeStep={activeStep} setActiveStep={setActiveStep}/>
       </div>
     </>
   );
@@ -76,8 +82,8 @@ export function renderWizard(mount: HTMLElement): void {
  * Detects the user's operating system.
  */
 function getOs() {
-  let os = 'Not known';
-  const userAgent = window.navigator.userAgent,
+  let os = 'Unknown/Other';
+  var userAgent = window.navigator.userAgent,
     platform = window.navigator.platform,
     macosPlatforms = ['Macintosh', 'MacIntel', 'MacPPC', 'Mac68K'],
     windowsPlatforms = ['Win32', 'Win64', 'Windows', 'WinCE'],
@@ -105,7 +111,7 @@ function getOs() {
  */
 function getBrowser() {
   let currentBrowser = 'Not known';
-  const userAgent = window.navigator.userAgent
+  var userAgent = window.navigator.userAgent
   if (userAgent.indexOf("Firefox") > -1) {
     currentBrowser = "Mozilla Firefox";
     // "Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:61.0) Gecko/20100101 Firefox/61.0"

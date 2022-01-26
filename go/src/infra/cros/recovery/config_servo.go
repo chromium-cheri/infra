@@ -284,7 +284,7 @@ const servoRepairPlanBody = `
 			"run command from xmlrpc"
 		],
 		"conditions": [
-			"is_servo_v4_type_c"
+			"servo_v4_type_c"
 		],
 		"dependencies": [
 			"servo_get_ppdut5_mv",
@@ -313,7 +313,7 @@ const servoRepairPlanBody = `
 	"servo_cr50_low_sbu": {
 		"conditions": [
 			"is_not_servo_v3",
-			"is_servo_v4_type_c",
+			"servo_v4_type_c",
 			"servo_is_sbu_voltage_issue"
 		],
 		"recovery_actions": [
@@ -339,7 +339,7 @@ const servoRepairPlanBody = `
 		],
 		"conditions": [
 			"is_not_servo_v3",
-			"is_servo_v4_type_c",
+			"servo_v4_type_c",
 			"servo_is_sbu_voltage_issue"
 		],
 		"recovery_actions": [
@@ -418,7 +418,7 @@ const servoRepairPlanBody = `
 	"servo_dut_detected": {
 		"conditions": [
 			"is_not_servo_v3",
-			"is_servo_v4_type_a"
+			"servo_v4_type_a"
 		],
 		"recovery_actions": [
 			"servo_host_servod_restart",
@@ -477,7 +477,7 @@ const servoRepairPlanBody = `
 	"servo_testlab_enabled": {
 		"conditions": [
 			"is_not_servo_v3",
-			"is_servo_v4_type_c"
+			"servo_v4_type_c"
 		],
 		"exec_name":"sample_pass"
 	},
@@ -496,19 +496,8 @@ const servoRepairPlanBody = `
 			"seconds":7300
 		}
 	},
-	"is_servo_v4": {
-		"docs": ["This action will detect whether or not the attached servo device is of type V4."]
-	},
-	"is_servo_v4_type_c": {
-		"docs": ["This action will detect whether or not the attached servo V4 device is connect to DUT using Type-C connection."],
-		"conditions": [
-			"is_servo_v4"
-		],
-		"exec_extra_args": [
-			"command:root.dut_connection_type",
-			"expected_string_value:type-c"
-		],
-		"exec_name":"servo_check_servod_control"
+	"servo_v4_type_c": {
+		"exec_name":"sample_pass"
 	},
 	"servo_lid_open": {
 		"recovery_actions": [
@@ -522,16 +511,8 @@ const servoRepairPlanBody = `
 		],
 		"exec_name":"sample_fail"
 	},
-	"is_servo_v4_type_a": {
-		"docs": ["This action will detect whether or not the attached servo V4 device is connect to DUT using Type-A connection."],
-		"conditions": [
-			"is_servo_v4"
-		],
-		"exec_extra_args": [
-			"command:root.dut_connection_type",
-			"expected_string_value:type-a"
-		],
-		"exec_name":"servo_check_servod_control"
+	"servo_v4_type_a": {
+		"exec_name":"sample_pass"
 	},
 	"is_dual_setup": {
 		"exec_name":"sample_pass"
@@ -572,50 +553,29 @@ const servoRepairPlanBody = `
 		],
 		"exec_name":"servo_check_servod_control"
 	},
-	"servo_warm_reset_pin_for_servo_v3": {
-		"conditions": [
-			"is_servo_v3",
-			"servo_warm_reset_supported"
-		],
-		"exec_extra_args": [
-			"command:warm_reset",
-			"expected_string_value:off"
-		],
-		"recovery_actions": [
-			"servo_host_servod_restart",
-			"servo_power_delivery_repair"
-		],
-		"exec_name":"servo_check_servod_control"
-	},
-	"servo_warm_reset_pin_for_servo_micro": {
-		"conditions": [
-			"is_servo_micro",
-			"servo_warm_reset_supported"
-		],
-		"exec_extra_args": [
-			"command:warm_reset",
-			"expected_string_value:off"
-		],
-		"recovery_actions": [
-			"servo_host_servod_restart",
-			"servo_power_delivery_repair"
-		],
-		"exec_name":"servo_check_servod_control"
-	},
 	"servo_warm_reset_pin": {
 		"docs": [
-			"We need to check for warm reset only for servo micro and V3."
+			"TODO: If the type C has warm reset, we can drop this condition."
 		],
-		"dependencies": [
-			"servo_warm_reset_pin_for_servo_v3",
-			"servo_warm_reset_pin_for_servo_micro"
+		"conditions": [
+			"is_servo_v3",
+			"servo_v4_type_a",
+			"servo_warm_reset_supported"
 		],
-		"exec_name":"sample_pass"
+		"exec_extra_args": [
+			"command:warm_reset",
+			"expected_string_value:off"
+		],
+		"recovery_actions": [
+			"servo_host_servod_restart",
+			"servo_power_delivery_repair"
+		],
+		"exec_name":"servo_check_servod_control"
 	},
 	"servo_cold_reset_pin": {
 		"conditions": [
 			"is_servo_v3",
-			"is_servo_v4_type_a"
+			"servo_v4_type_a"
 		],
 		"exec_extra_args": [
 			"command:cold_reset",

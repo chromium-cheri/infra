@@ -5,7 +5,7 @@
 import React from 'react';
 import { makeStyles } from '@material-ui/styles';
 import { RoleSelection } from './RoleSelection/RoleSelection.tsx';
-import {ISSUE_WIZARD_PERSONAS_DETAIL, IssueWizardPersona} from '../IssueWizardTypes.tsx';
+import {ISSUE_WIZARD_PERSONAS_DETAIL} from '../IssueWizardTypes.tsx';
 
 const useStyles = makeStyles({
   flex: {
@@ -15,16 +15,16 @@ const useStyles = makeStyles({
 });
 
 const getUserGroupSelectors = (
-  value: IssueWizardPersona,
+  value: string,
   onSelectorClick:
     (selector: string) =>
       (event: React.MouseEvent<HTMLElement>) => any) => {
   const selectors = new Array();
-  Object.entries(ISSUE_WIZARD_PERSONAS_DETAIL).forEach(([key, persona]) => {
+  Object.values(ISSUE_WIZARD_PERSONAS_DETAIL).forEach((persona) => {
     selectors.push(
         <RoleSelection
-          checked={IssueWizardPersona[value] === key}
-          handleOnClick={onSelectorClick(key)}
+          checked={value === persona.name}
+          handleOnClick={onSelectorClick(persona.name)}
           value={persona.name}
           description={persona.description}
           inputProps={{ 'aria-label': persona.name }}
@@ -39,19 +39,13 @@ const getUserGroupSelectors = (
  *
  * @returns React.ReactElement
  */
-type Props = {
-  selectedRadio: IssueWizardPersona,
-  onClickRadio: Function,
-}
-
-export const RadioDescription = (props: Props): React.ReactElement => {
-  const { selectedRadio, onClickRadio } = props;
+export const RadioDescription = ({ value, setValue }: { value: string, setValue: Function }): React.ReactElement => {
   const classes = useStyles();
 
   const handleRoleSelectionClick = (userGroup: string) =>
-     (event: React.MouseEvent<HTMLElement>) => onClickRadio(userGroup);
+     (event: React.MouseEvent<HTMLElement>) => setValue(userGroup);
 
-  const userGroupsSelectors = getUserGroupSelectors(selectedRadio, handleRoleSelectionClick);
+  const userGroupsSelectors = getUserGroupSelectors(value, handleRoleSelectionClick);
 
   return (
     <div className={classes.flex}>

@@ -22,14 +22,14 @@ func TLSProvision(ctx context.Context, conn *grpc.ClientConn, req *tlw.Provision
 	op, err := c.ProvisionDut(
 		ctx,
 		&tls.ProvisionDutRequest{
-			Name: req.GetResource(),
+			Name: req.Resource,
 			TargetBuild: &tls.ChromeOsImage{
 				PathOneof: &tls.ChromeOsImage_GsPathPrefix{
-					GsPathPrefix: req.GetSystemImagePath(),
+					GsPathPrefix: req.SystemImagePath,
 				},
 			},
 			ForceProvisionOs: true,
-			PreventReboot:    req.GetPreventReboot(),
+			PreventReboot:    req.PreventReboot,
 		},
 	)
 	if err != nil {

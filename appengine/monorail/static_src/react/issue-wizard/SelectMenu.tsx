@@ -8,6 +8,70 @@ import {makeStyles} from '@material-ui/styles';
 import MenuItem from '@material-ui/core/MenuItem';
 import TextField from '@material-ui/core/TextField';
 
+type ListItem = {
+  value: string,
+  label: string,
+}
+
+export const MENU_LIST = [
+  {
+    value: 'UI',
+    label: 'UI',
+  },
+  {
+    value: 'Accessibility',
+    label: 'Accessibility',
+  },
+  {
+    value: 'Network/Downloading',
+    label: 'Network/Downloading',
+  },
+  {
+    value: 'Audio/Video',
+    label: 'Audio/Video',
+  },
+  {
+    value: 'Content',
+    label: 'Content',
+  },
+  {
+    value: 'Apps',
+    label: 'Apps',
+  },
+  {
+    value: 'Extensions/Themes',
+    label: 'Extensions/Themes',
+  },
+  {
+    value: 'Webstore',
+    label: 'Webstore',
+  },
+  {
+    value: 'Sync',
+    label: 'Sync',
+  },
+  {
+    value: 'Enterprise',
+    label: 'Enterprise',
+  },
+  {
+    value: 'Installation',
+    label: 'Installation',
+  },
+  {
+    value: 'Crashes',
+    label: 'Crashes',
+  },
+  {
+    value: 'Security',
+    label: 'Security',
+  },
+  {
+    value: 'Other',
+    label: 'Other',
+  },
+];
+
 const theme: Theme = createTheme();
 
 const useStyles = makeStyles((theme: Theme) => ({
@@ -33,17 +97,8 @@ const useStyles = makeStyles((theme: Theme) => ({
  *
  * @return ReactElement.
  */
-type Props = {
-  optionsList: string[] | null,
-  selectedOption: string | null,
-  setOption: Function,
-};
-
-export default function SelectMenu(props: Props) {
+export default function SelectMenu({option, setOption, categories}: {option: string, setOption: Function, categories: ListItem[]}) {
   const classes = useStyles();
-
-  const {optionsList, selectedOption, setOption} = props;
-
   const handleChange = (event: React.ChangeEvent<{ value: unknown }>) => {
     setOption(event.target.value as string);
   };
@@ -55,7 +110,7 @@ export default function SelectMenu(props: Props) {
         select
         label=''
         className={classes.textField}
-        value={selectedOption}
+        value={option}
         onChange={handleChange}
         InputLabelProps={{shrink: false}}
         SelectProps={{
@@ -67,17 +122,16 @@ export default function SelectMenu(props: Props) {
         variant="outlined"
         fullWidth={true}
       >
-      {
-        optionsList?.map(option => (
-          <MenuItem
-            className={classes.menu}
-            key={option}
-            value={option}
-            data-testid="select-menu-item"
-          >
-             {option}
-          </MenuItem>))
-      }
+      {categories.map(option => (
+        <MenuItem
+          className={classes.menu}
+          key={option.value}
+          value={option.value}
+          data-testid="select-menu-item"
+        >
+           {option.label}
+        </MenuItem>
+       ))}
       </TextField>
     </form>
   );
