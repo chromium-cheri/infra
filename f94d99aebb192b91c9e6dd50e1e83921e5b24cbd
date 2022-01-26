@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e98dc6f3_bfa7e5c9",
+        "filename": "go/src/infra/cros/recovery/config_servo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-01-26T23:24:05Z",
+      "side": 1,
+      "message": "I thought about this a bit more.\n\nThe current CL is about determining whether a device has CCD_CR50, and setting this as a condition for the action \"servo_cr50_console\".\n\nI wanted to check with you if this will need to change because of CCD_GCS.\n\nIf not, will be okay to keep the current logic as it is, and address CCD_GCS in a different CL?",
+      "parentUuid": "7b778a53_781fa176",
+      "range": {
+        "startLine": 347,
+        "startChar": 2,
+        "endLine": 347,
+        "endChar": 20
+      },
+      "revId": "f94d99aebb192b91c9e6dd50e1e83921e5b24cbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b2ef5795_a119930b",
