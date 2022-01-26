@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f4d75b7_60485c63",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/dutinfo/dutinfo.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-01-26T02:17:17Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8ed4663a_0615d021",
+      "revId": "5fa1cf8a057ba59069db7b765640eeb1ffd7363e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "72471726_d5d21c04",
@@ -66,6 +84,24 @@
       "writtenOn": "2022-01-26T01:25:22Z",
       "side": 1,
       "message": "Please document this variable.",
+      "revId": "5fa1cf8a057ba59069db7b765640eeb1ffd7363e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07fe1911_c4b17851",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/dutinfo/ufs_converters.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-01-26T02:17:17Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "72471726_d5d21c04",
       "revId": "5fa1cf8a057ba59069db7b765640eeb1ffd7363e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -122,6 +158,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee5f535a_36d76c1a",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/dutinfo/ufs_converters.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-01-26T02:17:17Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ae3be606_9c8f5efc",
+      "revId": "5fa1cf8a057ba59069db7b765640eeb1ffd7363e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ddc227fb_8a0762e7",
@@ -135,6 +189,24 @@
       "writtenOn": "2022-01-26T01:25:22Z",
       "side": 1,
       "message": "Under what circumstances do we expect a nil router to be present?",
+      "revId": "5fa1cf8a057ba59069db7b765640eeb1ffd7363e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed04b8cc_9d1e570c",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-01-26T02:17:17Z",
+      "side": 1,
+      "message": "WifiRouterHosts are populated in dutinfo.go. WifiRouterHosts may be empty if there is no Wifi Routers associated with this DUT unit. WifiRouterHosts do not have any nil router.",
+      "parentUuid": "ddc227fb_8a0762e7",
       "revId": "5fa1cf8a057ba59069db7b765640eeb1ffd7363e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
