@@ -16,6 +16,24 @@
       "message": "Do I need two reviewers to auto-submit?",
       "revId": "5fa1cf8a057ba59069db7b765640eeb1ffd7363e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb72f996_1bc48167",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-26T01:21:17Z",
+      "side": 1,
+      "message": "auto-submit works when kyou set it before review. it will triggered if review passed without any comments and you approved by one or more owners.",
+      "parentUuid": "81250308_94192a1e",
+      "revId": "5fa1cf8a057ba59069db7b765640eeb1ffd7363e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
