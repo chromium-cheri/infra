@@ -39,6 +39,30 @@
       },
       "revId": "4c5014cb2f1b74359104d9e445c9d8f93f752d2e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c499af3b_713b69cd",
+        "filename": "go/src/infra/libs/skylab/buildbucket/bb.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-01-26T18:07:51Z",
+      "side": 1,
+      "message": "Added TODO explaining migration plan to NewClient2.",
+      "parentUuid": "3cee011a_537ab67d",
+      "range": {
+        "startLine": 55,
+        "startChar": 5,
+        "endLine": 55,
+        "endChar": 15
+      },
+      "revId": "4c5014cb2f1b74359104d9e445c9d8f93f752d2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
