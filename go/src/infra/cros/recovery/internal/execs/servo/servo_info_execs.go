@@ -94,6 +94,28 @@ func servoVerifyDualSetupExec(ctx context.Context, args *execs.RunArgs, actionAr
 	return nil
 }
 
+// servoHasCCDCr50Exec verifies whether the type of a V4 servo is
+// ccd_cr50.
+func servoHasCCDCr50Exec(ctx context.Context, args *execs.RunArgs, actionArgs []string) error {
+	sType, err := WrappedServoType(ctx, args)
+	if err != nil {
+		return errors.Annotate(err, "servo has ccd cr50").Err()
+	}
+	if sType.IsDualSetup() {
+		log.Debug(ctx, "Servo Has Ccd Cr50: servo has dual setup, thus, it also has CCD.")
+		return nil
+	}
+	s, err := mainServoDeviceHelper(sType.String())
+	if err != nil {
+		return errors.Annotate(err, "servo has ccd cr50").Err()
+	}
+	ccdCr50 := "ccd_cr50"
+	if s != ccdCr50 {
+		return errors.Reason("servo has ccd cr50: servo typpe is %q does not match %q", s, ccdCr50).Err()
+	}
+	return nil
+}
+
 func init() {
 	execs.Register("servo_servod_port_present", servoVerifyPortNumberExec)
 	execs.Register("is_servo_v4", servoVerifyV4Exec)
@@ -101,4 +123,5 @@ func init() {
 	execs.Register("is_servo_micro", servoVerifyServoMicroExec)
 	execs.Register("is_dual_setup_configured", servoIsDualSetupConfiguredExec)
 	execs.Register("is_dual_setup", servoVerifyDualSetupExec)
+	execs.Register("servo_has_ccd_cr50", servoHasCCDCr50Exec)
 }
