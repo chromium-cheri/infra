@@ -49,6 +49,12 @@ type Runner func(context.Context, string, ...string) (string, error)
 func (a *RunArgs) NewRunner(host string) Runner {
 	runner := func(ctx context.Context, cmd string, args ...string) (string, error) {
 		log.Debug(ctx, "Run command %q", cmd)
+		// For back compatibility if only command provide we assume
+		// that that is whole command in one line. We will run it in linux shell.
+		if strings.Contains(cmd, " ") && len(args) == 0 {
+			args = []string{"-c", cmd}
+			cmd = "sh"
+		}
 		r := a.Access.Run(ctx, &tlw.RunRequest{
 			Resource: host,
 			Command:  cmd,
