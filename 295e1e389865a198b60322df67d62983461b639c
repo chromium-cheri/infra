@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c948b039_ba2d09dd",
+        "filename": "go/src/infra/cros/recovery/docker/docker.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-26T18:54:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c7c9d67a_6c50a5e5",
+      "revId": "295e1e389865a198b60322df67d62983461b639c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7e16a135_68920594",
