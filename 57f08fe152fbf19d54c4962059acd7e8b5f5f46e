@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2495abf3_d741e926",
+        "filename": "go/src/infra/cros/recovery/internal/execs/execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-01-26T00:46:27Z",
+      "side": 1,
+      "message": "Ack. Can we use the resource name for now?",
+      "parentUuid": "aa5e6e81_7405f34c",
+      "range": {
+        "startLine": 100,
+        "startChar": 18,
+        "endLine": 100,
+        "endChar": 32
+      },
+      "revId": "57f08fe152fbf19d54c4962059acd7e8b5f5f46e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c1ac04d0_650615ae",
         "filename": "go/src/infra/cros/recovery/recovery.go",
         "patchSetId": 1
