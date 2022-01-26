@@ -1,0 +1,765 @@
+[
+  {
+    "cmd": [
+      "vpython",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]\\resources\\fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "ensure-directory",
+      "--mode",
+      "0777",
+      "[CACHE]\\Pkgs\\CIPDPkgs"
+    ],
+    "infra_step": true,
+    "name": "Ensure [CACHE]\\Pkgs\\CIPDPkgs"
+  },
+  {
+    "cmd": [
+      "vpython",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]\\resources\\fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "ensure-directory",
+      "--mode",
+      "0777",
+      "[CACHE]\\Pkgs\\GITPkgs"
+    ],
+    "infra_step": true,
+    "name": "Ensure [CACHE]\\Pkgs\\GITPkgs"
+  },
+  {
+    "cmd": [
+      "vpython",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]\\resources\\fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "ensure-directory",
+      "--mode",
+      "0777",
+      "[CACHE]\\Pkgs\\GCSPkgs"
+    ],
+    "infra_step": true,
+    "name": "Ensure [CACHE]\\Pkgs\\GCSPkgs"
+  },
+  {
+    "cmd": [
+      "vpython",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]\\resources\\fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "ensure-directory",
+      "--mode",
+      "0777",
+      "[CACHE]\\Pkgs\\GCSPkgs\\chrome-gce-images\\WIB-WIM"
+    ],
+    "infra_step": true,
+    "name": "Ensure [CACHE]\\Pkgs\\GCSPkgs\\chrome-gce-images\\WIB-WIM"
+  },
+  {
+    "cmd": [
+      "vpython",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]\\resources\\fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "ensure-directory",
+      "--mode",
+      "0777",
+      "[CLEANUP]\\configs"
+    ],
+    "infra_step": true,
+    "name": "Ensure [CLEANUP]\\configs"
+  },
+  {
+    "cmd": [],
+    "name": "Process the customizations in wpe_image"
+  },
+  {
+    "cmd": [],
+    "name": "Process the customizations in wpe_image.Pin resources from generic",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "RECIPE_MODULE[depot_tools::gitiles]\\resources\\gerrit_client.py",
+      "--json-file",
+      "/path/to/tmp/json",
+      "--url",
+      "chromium.dev/+log/HEAD/windows/artifacts/startnet.cmd",
+      "--format",
+      "json",
+      "--log-limit",
+      "0"
+    ],
+    "name": "Process the customizations in wpe_image.Pin resources from generic.gitiles log: HEAD/windows/artifacts/startnet.cmd",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@2@@@",
+      "@@@STEP_TEXT@<br />3 commits fetched@@@",
+      "@@@STEP_LOG_LINE@json.output@{@@@",
+      "@@@STEP_LOG_LINE@json.output@  \"log\": [@@@",
+      "@@@STEP_LOG_LINE@json.output@    {@@@",
+      "@@@STEP_LOG_LINE@json.output@      \"author\": {@@@",
+      "@@@STEP_LOG_LINE@json.output@        \"email\": \"fake_HEAD@fake_0.email.com\", @@@",
+      "@@@STEP_LOG_LINE@json.output@        \"name\": \"fake_HEAD\", @@@",
+      "@@@STEP_LOG_LINE@json.output@        \"time\": \"Mon Jan 01 00:00:00 2015\"@@@",
+      "@@@STEP_LOG_LINE@json.output@      }, @@@",
+      "@@@STEP_LOG_LINE@json.output@      \"commit\": \"ef70cb069518e6dc3ff24bfae7f195de5099c377\", @@@",
+      "@@@STEP_LOG_LINE@json.output@      \"committer\": {@@@",
+      "@@@STEP_LOG_LINE@json.output@        \"email\": \"fake_HEAD@fake_0.email.com\", @@@",
+      "@@@STEP_LOG_LINE@json.output@        \"name\": \"fake_HEAD\", @@@",
+      "@@@STEP_LOG_LINE@json.output@        \"time\": \"Mon Jan 01 00:00:00 2015\"@@@",
+      "@@@STEP_LOG_LINE@json.output@      }, @@@",
+      "@@@STEP_LOG_LINE@json.output@      \"message\": \"fake HEAD msg 0\", @@@",
+      "@@@STEP_LOG_LINE@json.output@      \"parents\": [@@@",
+      "@@@STEP_LOG_LINE@json.output@        \"3a19413ba702c51ea545b2332119fc70ce04fc31\"@@@",
+      "@@@STEP_LOG_LINE@json.output@      ], @@@",
+      "@@@STEP_LOG_LINE@json.output@      \"tree\": \"6f8e56bc2da2832c2842646f1c934b62bf7a4455\", @@@",
+      "@@@STEP_LOG_LINE@json.output@      \"tree_diff\": [@@@",
+      "@@@STEP_LOG_LINE@json.output@        {@@@",
+      "@@@STEP_LOG_LINE@json.output@          \"new_id\": \"d2e2c5e403b94bb2cc3926758bc013d44c87e0f7\", @@@",
+      "@@@STEP_LOG_LINE@json.output@          \"new_mode\": 33188, @@@",
+      "@@@STEP_LOG_LINE@json.output@          \"new_path\": \"a.py\", @@@",
+      "@@@STEP_LOG_LINE@json.output@          \"old_id\": \"0000000000000000000000000000000000000000\", @@@",
+      "@@@STEP_LOG_LINE@json.output@          \"old_mode\": 0, @@@",
+      "@@@STEP_LOG_LINE@json.output@          \"type\": \"add\"@@@",
+      "@@@STEP_LOG_LINE@json.output@        }@@@",
+      "@@@STEP_LOG_LINE@json.output@      ]@@@",
+      "@@@STEP_LOG_LINE@json.output@    }, @@@",
+      "@@@STEP_LOG_LINE@json.output@    {@@@",
+      "@@@STEP_LOG_LINE@json.output@      \"author\": {@@@",
+      "@@@STEP_LOG_LINE@json.output@        \"email\": \"fake_HEAD@fake_1.email.com\", @@@",
+      "@@@STEP_LOG_LINE@json.output@        \"name\": \"fake_HEAD\", @@@",
+      "@@@STEP_LOG_LINE@json.output@        \"time\": \"Mon Jan 01 00:00:00 2015\"@@@",
+      "@@@STEP_LOG_LINE@json.output@      }, @@@",
+      "@@@STEP_LOG_LINE@json.output@      \"commit\": \"cfeb6aa9cff926a75a9afcc651e9e4857d378db8\", @@@",
+      "@@@STEP_LOG_LINE@json.output@      \"committer\": {@@@",
+      "@@@STEP_LOG_LINE@json.output@        \"email\": \"fake_HEAD@fake_1.email.com\", @@@",
+      "@@@STEP_LOG_LINE@json.output@        \"name\": \"fake_HEAD\", @@@",
+      "@@@STEP_LOG_LINE@json.output@        \"time\": \"Mon Jan 01 00:00:00 2015\"@@@",
+      "@@@STEP_LOG_LINE@json.output@      }, @@@",
+      "@@@STEP_LOG_LINE@json.output@      \"message\": \"fake HEAD msg 1\", @@@",
+      "@@@STEP_LOG_LINE@json.output@      \"parents\": [@@@",
+      "@@@STEP_LOG_LINE@json.output@        \"9a5e076f2d84aac38715645214dad5dba6bda7e7\"@@@",
+      "@@@STEP_LOG_LINE@json.output@      ], @@@",
+      "@@@STEP_LOG_LINE@json.output@      \"tree\": \"408c7d029783405d4fce80117d6e3e0c0e2f6dc2\", @@@",
+      "@@@STEP_LOG_LINE@json.output@      \"tree_diff\": [@@@",
+      "@@@STEP_LOG_LINE@json.output@        {@@@",
+      "@@@STEP_LOG_LINE@json.output@          \"new_id\": \"c701ac6a56ba7c86a4d482719e8ff568a9233437\", @@@",
+      "@@@STEP_LOG_LINE@json.output@          \"new_mode\": 33188, @@@",
+      "@@@STEP_LOG_LINE@json.output@          \"new_path\": \"b.py\", @@@",
+      "@@@STEP_LOG_LINE@json.output@          \"old_id\": \"0000000000000000000000000000000000000000\", @@@",
+      "@@@STEP_LOG_LINE@json.output@          \"old_mode\": 0, @@@",
+      "@@@STEP_LOG_LINE@json.output@          \"type\": \"add\"@@@",
+      "@@@STEP_LOG_LINE@json.output@        }@@@",
+      "@@@STEP_LOG_LINE@json.output@      ]@@@",
+      "@@@STEP_LOG_LINE@json.output@    }, @@@",
+      "@@@STEP_LOG_LINE@json.output@    {@@@",
+      "@@@STEP_LOG_LINE@json.output@      \"author\": {@@@",
+      "@@@STEP_LOG_LINE@json.output@        \"email\": \"fake_HEAD@fake_2.email.com\", @@@",
+      "@@@STEP_LOG_LINE@json.output@        \"name\": \"fake_HEAD\", @@@",
+      "@@@STEP_LOG_LINE@json.output@        \"time\": \"Mon Jan 01 00:00:00 2015\"@@@",
+      "@@@STEP_LOG_LINE@json.output@      }, @@@",
+      "@@@STEP_LOG_LINE@json.output@      \"commit\": \"711ec6fe0c3dcdde2e03b7a50ecd2dd0836118ee\", @@@",
+      "@@@STEP_LOG_LINE@json.output@      \"committer\": {@@@",
+      "@@@STEP_LOG_LINE@json.output@        \"email\": \"fake_HEAD@fake_2.email.com\", @@@",
+      "@@@STEP_LOG_LINE@json.output@        \"name\": \"fake_HEAD\", @@@",
+      "@@@STEP_LOG_LINE@json.output@        \"time\": \"Mon Jan 01 00:00:00 2015\"@@@",
+      "@@@STEP_LOG_LINE@json.output@      }, @@@",
+      "@@@STEP_LOG_LINE@json.output@      \"message\": \"fake HEAD msg 2\", @@@",
+      "@@@STEP_LOG_LINE@json.output@      \"parents\": [@@@",
+      "@@@STEP_LOG_LINE@json.output@        \"4e7cd3662473db1e96a9d3ed603aa7029359c990\"@@@",
+      "@@@STEP_LOG_LINE@json.output@      ], @@@",
+      "@@@STEP_LOG_LINE@json.output@      \"tree\": \"7b9f8612f4303728c04d4ae0dd94c51ceda9ef08\", @@@",
+      "@@@STEP_LOG_LINE@json.output@      \"tree_diff\": [@@@",
+      "@@@STEP_LOG_LINE@json.output@        {@@@",
+      "@@@STEP_LOG_LINE@json.output@          \"new_id\": \"efafa334b60c589f1cdbdfbdec1347f7f40231cd\", @@@",
+      "@@@STEP_LOG_LINE@json.output@          \"new_mode\": 33188, @@@",
+      "@@@STEP_LOG_LINE@json.output@          \"new_path\": \"c.py\", @@@",
+      "@@@STEP_LOG_LINE@json.output@          \"old_id\": \"0000000000000000000000000000000000000000\", @@@",
+      "@@@STEP_LOG_LINE@json.output@          \"old_mode\": 0, @@@",
+      "@@@STEP_LOG_LINE@json.output@          \"type\": \"add\"@@@",
+      "@@@STEP_LOG_LINE@json.output@        }@@@",
+      "@@@STEP_LOG_LINE@json.output@      ]@@@",
+      "@@@STEP_LOG_LINE@json.output@    }@@@",
+      "@@@STEP_LOG_LINE@json.output@  ]@@@",
+      "@@@STEP_LOG_LINE@json.output@}@@@",
+      "@@@STEP_LOG_END@json.output@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "vpython",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]\\resources\\fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "copy",
+      "arch: ARCH_X86\ncustomizations {\n  offline_winpe_customization {\n    image_src {\n    }\n    offline_customization {\n      actions {\n        add_file {\n          src {\n            git_src {\n              repo: \"chromium.dev\"\n              ref: \"ef70cb069518e6dc3ff24bfae7f195de5099c377\"\n              src: \"windows/artifacts/startnet.cmd\"\n            }\n          }\n          dst: \"Windows\\\\System32\"\n        }\n      }\n    }\n  }\n}\n",
+      "[CLEANUP]\\configs\\wpe_image-generic.cfg"
+    ],
+    "infra_step": true,
+    "name": "Process the customizations in wpe_image.Write config [CLEANUP]\\configs\\wpe_image-generic.cfg",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@",
+      "@@@STEP_LOG_LINE@wpe_image-generic.cfg@arch: ARCH_X86@@@",
+      "@@@STEP_LOG_LINE@wpe_image-generic.cfg@customizations {@@@",
+      "@@@STEP_LOG_LINE@wpe_image-generic.cfg@  offline_winpe_customization {@@@",
+      "@@@STEP_LOG_LINE@wpe_image-generic.cfg@    image_src {@@@",
+      "@@@STEP_LOG_LINE@wpe_image-generic.cfg@    }@@@",
+      "@@@STEP_LOG_LINE@wpe_image-generic.cfg@    offline_customization {@@@",
+      "@@@STEP_LOG_LINE@wpe_image-generic.cfg@      actions {@@@",
+      "@@@STEP_LOG_LINE@wpe_image-generic.cfg@        add_file {@@@",
+      "@@@STEP_LOG_LINE@wpe_image-generic.cfg@          src {@@@",
+      "@@@STEP_LOG_LINE@wpe_image-generic.cfg@            git_src {@@@",
+      "@@@STEP_LOG_LINE@wpe_image-generic.cfg@              repo: \"chromium.dev\"@@@",
+      "@@@STEP_LOG_LINE@wpe_image-generic.cfg@              ref: \"ef70cb069518e6dc3ff24bfae7f195de5099c377\"@@@",
+      "@@@STEP_LOG_LINE@wpe_image-generic.cfg@              src: \"windows/artifacts/startnet.cmd\"@@@",
+      "@@@STEP_LOG_LINE@wpe_image-generic.cfg@            }@@@",
+      "@@@STEP_LOG_LINE@wpe_image-generic.cfg@          }@@@",
+      "@@@STEP_LOG_LINE@wpe_image-generic.cfg@          dst: \"Windows\\\\System32\"@@@",
+      "@@@STEP_LOG_LINE@wpe_image-generic.cfg@        }@@@",
+      "@@@STEP_LOG_LINE@wpe_image-generic.cfg@      }@@@",
+      "@@@STEP_LOG_LINE@wpe_image-generic.cfg@    }@@@",
+      "@@@STEP_LOG_LINE@wpe_image-generic.cfg@  }@@@",
+      "@@@STEP_LOG_LINE@wpe_image-generic.cfg@}@@@",
+      "@@@STEP_LOG_END@wpe_image-generic.cfg@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "vpython",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]\\resources\\fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "file_hash",
+      "[CLEANUP]\\configs\\wpe_image-generic.cfg"
+    ],
+    "infra_step": true,
+    "name": "Process the customizations in wpe_image.Compute file hash",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@",
+      "@@@STEP_TEXT@Hash calculated: 9055a3e678be47d58bb860d27b85adbea41fd2ef3e22c5b7cb3180edf358de90@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "vpython",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]\\resources\\fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "copy",
+      "[CLEANUP]\\configs\\wpe_image-generic.cfg",
+      "[CLEANUP]\\configs\\9055a3e678be47d58bb860d27b85adbea41fd2ef3e22c5b7cb3180edf358de90.cfg"
+    ],
+    "infra_step": true,
+    "name": "Process the customizations in wpe_image.Copy [CLEANUP]\\configs\\wpe_image-generic.cfg to [CLEANUP]\\configs\\9055a3e678be47d58bb860d27b85adbea41fd2ef3e22c5b7cb3180edf358de90.cfg",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "RECIPE_MODULE[depot_tools::gsutil]\\resources\\gsutil_smart_retry.py",
+      "--",
+      "RECIPE_REPO[depot_tools]\\gsutil.py",
+      "----",
+      "stat",
+      "gs://chrome-gce-images/WIB-WIM/9055a3e678be47d58bb860d27b85adbea41fd2ef3e22c5b7cb3180edf358de90.zip"
+    ],
+    "infra_step": true,
+    "name": "Process the customizations in wpe_image.gsutil stat gs://chrome-gce-images/WIB-WIM/9055a3e678be47d58bb860d27b85adbea41fd2ef3e22c5b7cb3180edf358de90.zip",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@"
+    ]
+  },
+  {
+    "cmd": [],
+    "name": "Download resources for generic"
+  },
+  {
+    "cmd": [],
+    "name": "Download resources for generic.Download chromium.dev/+/ef70cb069518e6dc3ff24bfae7f195de5099c377/windows/artifacts/startnet.cmd",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "RECIPE_MODULE[depot_tools::git]\\resources\\git_setup.py",
+      "--path",
+      "[CACHE]\\Pkgs\\GITPkgs\\ef70cb069518e6dc3ff24bfae7f195de5099c377",
+      "--url",
+      "chromium.dev"
+    ],
+    "name": "Download resources for generic.Download chromium.dev/+/ef70cb069518e6dc3ff24bfae7f195de5099c377/windows/artifacts/startnet.cmd.git setup (windows/artifacts/startnet.cmd)",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@2@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "git",
+      "fetch",
+      "origin",
+      "--progress"
+    ],
+    "cwd": "[CACHE]\\Pkgs\\GITPkgs\\ef70cb069518e6dc3ff24bfae7f195de5099c377",
+    "env": {
+      "PATH": "RECIPE_REPO[depot_tools];<PATH>"
+    },
+    "infra_step": true,
+    "name": "Download resources for generic.Download chromium.dev/+/ef70cb069518e6dc3ff24bfae7f195de5099c377/windows/artifacts/startnet.cmd.git fetch (windows/artifacts/startnet.cmd)",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@2@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "git",
+      "checkout",
+      "-f",
+      "ef70cb069518e6dc3ff24bfae7f195de5099c377",
+      "--",
+      "windows/artifacts/startnet.cmd"
+    ],
+    "cwd": "[CACHE]\\Pkgs\\GITPkgs\\ef70cb069518e6dc3ff24bfae7f195de5099c377",
+    "infra_step": true,
+    "name": "Download resources for generic.Download chromium.dev/+/ef70cb069518e6dc3ff24bfae7f195de5099c377/windows/artifacts/startnet.cmd.git checkout (windows/artifacts/startnet.cmd)",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@2@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "git",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "[CACHE]\\Pkgs\\GITPkgs\\ef70cb069518e6dc3ff24bfae7f195de5099c377",
+    "infra_step": true,
+    "name": "Download resources for generic.Download chromium.dev/+/ef70cb069518e6dc3ff24bfae7f195de5099c377/windows/artifacts/startnet.cmd.read revision",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@2@@@",
+      "@@@STEP_TEXT@<br/>checked out 'deadbeef'<br/>@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "git",
+      "clean",
+      "-f",
+      "-d",
+      "-x"
+    ],
+    "cwd": "[CACHE]\\Pkgs\\GITPkgs\\ef70cb069518e6dc3ff24bfae7f195de5099c377",
+    "infra_step": true,
+    "name": "Download resources for generic.Download chromium.dev/+/ef70cb069518e6dc3ff24bfae7f195de5099c377/windows/artifacts/startnet.cmd.git clean (windows/artifacts/startnet.cmd)",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@2@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "git",
+      "submodule",
+      "sync"
+    ],
+    "cwd": "[CACHE]\\Pkgs\\GITPkgs\\ef70cb069518e6dc3ff24bfae7f195de5099c377",
+    "infra_step": true,
+    "name": "Download resources for generic.Download chromium.dev/+/ef70cb069518e6dc3ff24bfae7f195de5099c377/windows/artifacts/startnet.cmd.submodule sync (windows/artifacts/startnet.cmd)",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@2@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "git",
+      "submodule",
+      "update",
+      "--init",
+      "--recursive"
+    ],
+    "cwd": "[CACHE]\\Pkgs\\GITPkgs\\ef70cb069518e6dc3ff24bfae7f195de5099c377",
+    "infra_step": true,
+    "name": "Download resources for generic.Download chromium.dev/+/ef70cb069518e6dc3ff24bfae7f195de5099c377/windows/artifacts/startnet.cmd.submodule update (windows/artifacts/startnet.cmd)",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@2@@@"
+    ]
+  },
+  {
+    "cmd": [],
+    "name": "ensure windows adk present"
+  },
+  {
+    "cmd": [
+      "cipd.bat",
+      "ensure",
+      "-root",
+      "[START_DIR]\\cipd\\3pp\\adk",
+      "-ensure-file",
+      "infra/3pp/tools/win_adk/windows-amd64 latest",
+      "-max-threads",
+      "0",
+      "-json-output",
+      "/path/to/tmp/json"
+    ],
+    "infra_step": true,
+    "name": "ensure windows adk present.ensure_installed",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@",
+      "@@@STEP_LOG_LINE@json.output@{@@@",
+      "@@@STEP_LOG_LINE@json.output@  \"result\": {@@@",
+      "@@@STEP_LOG_LINE@json.output@    \"\": [@@@",
+      "@@@STEP_LOG_LINE@json.output@      {@@@",
+      "@@@STEP_LOG_LINE@json.output@        \"instance_id\": \"resolved-instance_id-of-latest----------\", @@@",
+      "@@@STEP_LOG_LINE@json.output@        \"package\": \"infra/3pp/tools/win_adk/windows-amd64\"@@@",
+      "@@@STEP_LOG_LINE@json.output@      }@@@",
+      "@@@STEP_LOG_LINE@json.output@    ]@@@",
+      "@@@STEP_LOG_LINE@json.output@  }@@@",
+      "@@@STEP_LOG_LINE@json.output@}@@@",
+      "@@@STEP_LOG_END@json.output@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "RECIPE_MODULE[infra::powershell]\\resources\\psinvoke.py",
+      "--command",
+      "[START_DIR]\\cipd\\3pp\\adk\\raw_source_0.exe",
+      "--logs",
+      "[CLEANUP]\\logs\\adk",
+      "--",
+      "/q",
+      "/l",
+      "[CLEANUP]\\logs\\adk\\adk.log",
+      "/features",
+      "+"
+    ],
+    "infra_step": true,
+    "name": "ensure windows adk present.PowerShell> Install ADK",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@",
+      "@@@STEP_LOG_END@json.output (invalid)@@@",
+      "@@@STEP_LOG_LINE@json.output (exception)@No JSON object could be decoded@@@",
+      "@@@STEP_LOG_END@json.output (exception)@@@"
+    ]
+  },
+  {
+    "cmd": [],
+    "name": "ensure win-pe add-on present"
+  },
+  {
+    "cmd": [
+      "cipd.bat",
+      "ensure",
+      "-root",
+      "[START_DIR]\\cipd\\3pp\\winpe",
+      "-ensure-file",
+      "infra/3pp/tools/win_adk_winpe/windows-amd64 latest",
+      "-max-threads",
+      "0",
+      "-json-output",
+      "/path/to/tmp/json"
+    ],
+    "infra_step": true,
+    "name": "ensure win-pe add-on present.ensure_installed",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@",
+      "@@@STEP_LOG_LINE@json.output@{@@@",
+      "@@@STEP_LOG_LINE@json.output@  \"result\": {@@@",
+      "@@@STEP_LOG_LINE@json.output@    \"\": [@@@",
+      "@@@STEP_LOG_LINE@json.output@      {@@@",
+      "@@@STEP_LOG_LINE@json.output@        \"instance_id\": \"resolved-instance_id-of-latest----------\", @@@",
+      "@@@STEP_LOG_LINE@json.output@        \"package\": \"infra/3pp/tools/win_adk_winpe/windows-amd64\"@@@",
+      "@@@STEP_LOG_LINE@json.output@      }@@@",
+      "@@@STEP_LOG_LINE@json.output@    ]@@@",
+      "@@@STEP_LOG_LINE@json.output@  }@@@",
+      "@@@STEP_LOG_LINE@json.output@}@@@",
+      "@@@STEP_LOG_END@json.output@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "RECIPE_MODULE[infra::powershell]\\resources\\psinvoke.py",
+      "--command",
+      "[START_DIR]\\cipd\\3pp\\winpe\\raw_source_0.exe",
+      "--logs",
+      "[CLEANUP]\\logs\\winpe",
+      "--",
+      "/q",
+      "/l",
+      "[CLEANUP]\\logs\\winpe\\winpe.log",
+      "/features",
+      "+"
+    ],
+    "infra_step": true,
+    "name": "ensure win-pe add-on present.PowerShell> Install WinPE",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@",
+      "@@@STEP_LOG_END@json.output (invalid)@@@",
+      "@@@STEP_LOG_LINE@json.output (exception)@No JSON object could be decoded@@@",
+      "@@@STEP_LOG_END@json.output (exception)@@@"
+    ]
+  },
+  {
+    "cmd": [],
+    "name": "execute config wpe_image"
+  },
+  {
+    "cmd": [],
+    "name": "execute config wpe_image.offline winpe customization generic",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@"
+    ]
+  },
+  {
+    "cmd": [],
+    "name": "execute config wpe_image.offline winpe customization generic.Init WinPE image modification x86 in [CLEANUP]\\generic\\workdir",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@2@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "RECIPE_MODULE[infra::powershell]\\resources\\psinvoke.py",
+      "--command",
+      "RECIPE_MODULE[infra::windows_scripts_executor]\\resources\\WindowsPowerShell\\Scripts\\Copy-PE.ps1",
+      "--",
+      "-WinPeArch",
+      "x86",
+      "-Destination",
+      "[CLEANUP]\\generic\\workdir"
+    ],
+    "name": "execute config wpe_image.offline winpe customization generic.Init WinPE image modification x86 in [CLEANUP]\\generic\\workdir.PowerShell> Gen WinPE media for x86",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@3@@@",
+      "@@@STEP_LOG_LINE@json.output@{@@@",
+      "@@@STEP_LOG_LINE@json.output@  \"results\": {@@@",
+      "@@@STEP_LOG_LINE@json.output@    \"Success\": true@@@",
+      "@@@STEP_LOG_LINE@json.output@  }@@@",
+      "@@@STEP_LOG_LINE@json.output@}@@@",
+      "@@@STEP_LOG_END@json.output@@@",
+      "@@@STEP_LOG_LINE@results@Success@@@",
+      "@@@STEP_LOG_END@results@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "vpython",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]\\resources\\fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "ensure-directory",
+      "--mode",
+      "0777",
+      "[CLEANUP]\\generic\\workdir\\mount"
+    ],
+    "infra_step": true,
+    "name": "execute config wpe_image.offline winpe customization generic.Init WinPE image modification x86 in [CLEANUP]\\generic\\workdir.Ensure mount point",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@3@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "RECIPE_MODULE[infra::powershell]\\resources\\psinvoke.py",
+      "--command",
+      "Mount-WindowsImage",
+      "--logs",
+      "[CLEANUP]\\Mount-WindowsImage",
+      "--",
+      "-ImagePath \"[CLEANUP]\\generic\\workdir\\media\\sources\\boot.wim\"",
+      "-Index 1",
+      "-Path \"[CLEANUP]\\generic\\workdir\\mount\"",
+      "-LogPath \"[CLEANUP]\\Mount-WindowsImage\\mount.log\"",
+      "-LogLevel WarningsInfo"
+    ],
+    "name": "execute config wpe_image.offline winpe customization generic.Init WinPE image modification x86 in [CLEANUP]\\generic\\workdir.PowerShell> Mount wim to [CLEANUP]\\generic\\workdir\\mount",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@3@@@",
+      "@@@STEP_LOG_LINE@json.output@{@@@",
+      "@@@STEP_LOG_LINE@json.output@  \"results\": {@@@",
+      "@@@STEP_LOG_LINE@json.output@    \"Success\": true@@@",
+      "@@@STEP_LOG_LINE@json.output@  }@@@",
+      "@@@STEP_LOG_LINE@json.output@}@@@",
+      "@@@STEP_LOG_END@json.output@@@",
+      "@@@STEP_LOG_LINE@results@Success@@@",
+      "@@@STEP_LOG_END@results@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "RECIPE_MODULE[infra::powershell]\\resources\\psinvoke.py",
+      "--command",
+      "robocopy",
+      "--ret_codes",
+      "0",
+      "1",
+      "2",
+      "3",
+      "--",
+      "[CACHE]\\Pkgs\\GITPkgs\\ef70cb069518e6dc3ff24bfae7f195de5099c377\\windows\\artifacts",
+      "[CLEANUP]\\generic\\workdir\\mount\\Windows\\System32",
+      "startnet.cmd",
+      "/e"
+    ],
+    "name": "execute config wpe_image.offline winpe customization generic.PowerShell> Add file [CACHE]\\Pkgs\\GITPkgs\\ef70cb069518e6dc3ff24bfae7f195de5099c377\\windows\\artifacts\\startnet.cmd",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@2@@@",
+      "@@@STEP_LOG_LINE@json.output@{@@@",
+      "@@@STEP_LOG_LINE@json.output@  \"results\": {@@@",
+      "@@@STEP_LOG_LINE@json.output@    \"Success\": true@@@",
+      "@@@STEP_LOG_LINE@json.output@  }@@@",
+      "@@@STEP_LOG_LINE@json.output@}@@@",
+      "@@@STEP_LOG_END@json.output@@@",
+      "@@@STEP_LOG_LINE@results@Success@@@",
+      "@@@STEP_LOG_END@results@@@"
+    ]
+  },
+  {
+    "cmd": [],
+    "name": "execute config wpe_image.offline winpe customization generic.Deinit WinPE image modification",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@2@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "RECIPE_MODULE[infra::powershell]\\resources\\psinvoke.py",
+      "--command",
+      "robocopy",
+      "--ret_codes",
+      "0",
+      "1",
+      "--",
+      "[CLEANUP]\\configs",
+      "[CLEANUP]\\generic\\workdir\\mount",
+      "9055a3e678be47d58bb860d27b85adbea41fd2ef3e22c5b7cb3180edf358de90.cfg"
+    ],
+    "name": "execute config wpe_image.offline winpe customization generic.Deinit WinPE image modification.PowerShell> Add cfg [CLEANUP]\\configs\\9055a3e678be47d58bb860d27b85adbea41fd2ef3e22c5b7cb3180edf358de90.cfg",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@3@@@",
+      "@@@STEP_LOG_LINE@json.output@{@@@",
+      "@@@STEP_LOG_LINE@json.output@  \"results\": {@@@",
+      "@@@STEP_LOG_LINE@json.output@    \"Success\": true@@@",
+      "@@@STEP_LOG_LINE@json.output@  }@@@",
+      "@@@STEP_LOG_LINE@json.output@}@@@",
+      "@@@STEP_LOG_END@json.output@@@",
+      "@@@STEP_LOG_LINE@results@Success@@@",
+      "@@@STEP_LOG_END@results@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "RECIPE_MODULE[infra::powershell]\\resources\\psinvoke.py",
+      "--command",
+      "Dismount-WindowsImage",
+      "--logs",
+      "[CLEANUP]\\generic\\sp\\Dismount-WindowsImage",
+      "--",
+      "-Path \"[CLEANUP]\\generic\\workdir\\mount\"",
+      "-LogPath \"[CLEANUP]\\generic\\sp\\Dismount-WindowsImage\\unmount.log\"",
+      "-LogLevel WarningsInfo",
+      "-Save"
+    ],
+    "name": "execute config wpe_image.offline winpe customization generic.Deinit WinPE image modification.PowerShell> Unmount wim at [CLEANUP]\\generic\\workdir\\mount",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@3@@@",
+      "@@@STEP_LOG_LINE@json.output@{@@@",
+      "@@@STEP_LOG_LINE@json.output@  \"results\": {@@@",
+      "@@@STEP_LOG_LINE@json.output@    \"Success\": true@@@",
+      "@@@STEP_LOG_LINE@json.output@  }@@@",
+      "@@@STEP_LOG_LINE@json.output@}@@@",
+      "@@@STEP_LOG_END@json.output@@@",
+      "@@@STEP_LOG_LINE@results@Success@@@",
+      "@@@STEP_LOG_END@results@@@"
+    ]
+  },
+  {
+    "cmd": [],
+    "name": "execute config wpe_image.offline winpe customization generic.Deinit WinPE image modification.Upload the output of generic",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@3@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "vpython3",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::archive]\\resources\\archive.py"
+    ],
+    "name": "execute config wpe_image.offline winpe customization generic.Deinit WinPE image modification.Upload the output of generic.Package [CLEANUP]\\generic\\workdir for upload",
+    "stdin": "{\"archive_type\": \"zip\", \"entries\": [{\"path\": \"[CLEANUP]\\\\generic\\\\workdir\", \"type\": \"dir\"}], \"output\": \"[CLEANUP]\\\\generic\\\\workdir\\\\gcs.zip\", \"root\": \"[CLEANUP]\\\\generic\\\\workdir\"}",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@4@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "RECIPE_MODULE[depot_tools::gsutil]\\resources\\gsutil_smart_retry.py",
+      "--",
+      "RECIPE_REPO[depot_tools]\\gsutil.py",
+      "----",
+      "-h",
+      "x-goog-meta-orig:gs://chrome-gce-images/WIB-WIM/9055a3e678be47d58bb860d27b85adbea41fd2ef3e22c5b7cb3180edf358de90.zip",
+      "cp",
+      "[CLEANUP]\\generic\\workdir\\gcs.zip",
+      "gs://chrome-gce-images/WIB-WIM/9055a3e678be47d58bb860d27b85adbea41fd2ef3e22c5b7cb3180edf358de90.zip"
+    ],
+    "infra_step": true,
+    "name": "execute config wpe_image.offline winpe customization generic.Deinit WinPE image modification.Upload the output of generic.gsutil upload gs://chrome-gce-images/WIB-WIM/9055a3e678be47d58bb860d27b85adbea41fd2ef3e22c5b7cb3180edf358de90.zip",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@4@@@",
+      "@@@STEP_LINK@gsutil.upload@https://storage.cloud.google.com/chrome-gce-images/WIB-WIM/9055a3e678be47d58bb860d27b85adbea41fd2ef3e22c5b7cb3180edf358de90.zip@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "vpython",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]\\resources\\fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "remove",
+      "[CLEANUP]\\generic\\workdir\\gcs.zip"
+    ],
+    "infra_step": true,
+    "name": "execute config wpe_image.offline winpe customization generic.Deinit WinPE image modification.Upload the output of generic.Delete gcs.zip after upload",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@4@@@"
+    ]
+  },
+  {
+    "name": "$result"
+  }
+]

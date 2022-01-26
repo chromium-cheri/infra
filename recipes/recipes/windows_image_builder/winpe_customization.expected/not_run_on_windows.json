@@ -1,0 +1,21 @@
+[
+  {
+    "cmd": [],
+    "name": "RECIPE CRASH (Uncaught exception)",
+    "~followup_annotations": [
+      "@@@STEP_EXCEPTION@@@",
+      "The recipe has crashed at point 'Uncaught exception'!",
+      "",
+      "Traceback (most recent call last):",
+      "  File \"RECIPE_REPO[infra]/recipes/recipes/windows_image_builder/winpe_customization.py\", line 33, in RunSteps",
+      "    raise AssertionError('This recipe can only run on windows')",
+      "AssertionError('This recipe can only run on windows')"
+    ]
+  },
+  {
+    "failure": {
+      "humanReason": "Uncaught Exception: AssertionError('This recipe can only run on windows')"
+    },
+    "name": "$result"
+  }
+]
