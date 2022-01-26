@@ -71,17 +71,8 @@ const useStyles = makeStyles({
   },
 });
 
-type Props = {
-  userPersona: IssueWizardPersona,
-  setUserPersona: Function,
-  category: string,
-  setCategory: Function,
-  setActiveStep: Function,
-};
-
-export default function LandingStep(props: Props) {
-
-  const {userPersona, setUserPersona, category, setCategory, setActiveStep} = props;
+export default function LandingStep({ checkExisting, setCheckExisting, userType, setUserType, category, setCategory }:
+  { checkExisting: boolean, setCheckExisting: Function, userType: string, setUserType: Function, category: string, setCategory: Function }) {
   const classes = useStyles();
 
   const categoriesByPersonaMap = GetCategoriesByPersona(ISSUE_WIZARD_QUESTIONS);
@@ -128,8 +119,13 @@ export default function LandingStep(props: Props) {
       <p className={classes.subheader}>
         Please select your following role: <span className={classes.red}>*</span>
       </p>
-      <RadioDescription selectedRadio={userPersona} onClickRadio={onSelectUserPersona} />
-      { userPersona === IssueWizardPersona.Contributor ? contributorAlert() :
+      <RadioDescription value={userType} setValue={setUserType} />
+      <div className={classes.subheader}>
+        Which of the following best describes the issue that you are reporting? <span className={classes.red}>*</span>
+      </div>
+      <SelectMenu option={category} setOption={setCategory} />
+      <div className={classes.warningBox}>
+        <p className={classes.warningHeader}> Avoid duplicate issue reports:</p>
         <div>
           <div className={classes.subheader}>
             Which of the following best describes the issue that you are reporting? <span className={classes.red}>*</span>
