@@ -259,6 +259,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "949809da_31330b8d",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1528167
+      },
+      "writtenOn": "2022-01-26T18:21:33Z",
+      "side": 1,
+      "message": "If this code is temporary and we\u0027ll remove it, we should be fine. I was basically questioning whether waiting for a hard-coded 5 seconds is sufficient. Could there be an edge case where it takes longer than 5 seconds for the container to be fully initialized? In that case, one alternative could be to wait for a longer period of time (say 15 seconds) but periodically checking (say every second) to see whether the container is fully initialized.",
+      "parentUuid": "b2ddd1ae_6892f01d",
+      "revId": "204bd76c9edb71d1958cbb3650578566720b590d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "22f808f2_b18ee066",
