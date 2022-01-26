@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80070602_cf181790",
+        "filename": "go/src/infra/cros/recovery/docker/docker.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-01-26T17:30:22Z",
+      "side": 1,
+      "message": "Consider adding a field `OriginalExitCode` and document that the `ExitCode` is also used as a suggested exit code for the program as a whole.",
+      "revId": "295e1e389865a198b60322df67d62983461b639c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e16a135_68920594",
+        "filename": "go/src/infra/cros/recovery/docker/docker.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-01-26T17:30:22Z",
+      "side": 1,
+      "message": "\u003e \"exection\" is a possible misspelling of \"execution\".\n\nPlease fix.",
+      "parentUuid": "7d47d422_8aadf27d",
+      "range": {
+        "startLine": 274,
+        "startChar": 27,
+        "endLine": 274,
+        "endChar": 35
+      },
+      "revId": "295e1e389865a198b60322df67d62983461b639c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
