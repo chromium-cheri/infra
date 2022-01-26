@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "33945a06_f8fdfdcf",
+        "filename": "go/src/infra/cros/recovery/docker/docker.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-26T04:26:07Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e04aa01d_7ac4fb67",
+      "revId": "373a1a38f990c25ae8bad38caadab36aecf04607",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6a642e5b_f677df20",
@@ -48,6 +66,24 @@
       "writtenOn": "2022-01-25T03:50:51Z",
       "side": 1,
       "message": "Please rename this field stderr.",
+      "revId": "373a1a38f990c25ae8bad38caadab36aecf04607",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "268b23cf_1a074148",
+        "filename": "go/src/infra/cros/recovery/docker/docker.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-26T04:26:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a642e5b_f677df20",
       "revId": "373a1a38f990c25ae8bad38caadab36aecf04607",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "386a7e05_902a769a",
+        "filename": "go/src/infra/cros/recovery/docker/docker.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-26T04:26:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "54828a34_c022808c",
+      "revId": "373a1a38f990c25ae8bad38caadab36aecf04607",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "663c47e4_211ce642",
@@ -82,6 +136,24 @@
       "writtenOn": "2022-01-25T03:50:51Z",
       "side": 1,
       "message": "I think this function is too big. Please break up the work groups into helper functions.",
+      "revId": "373a1a38f990c25ae8bad38caadab36aecf04607",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ff6518e_e260b5d0",
+        "filename": "go/src/infra/cros/recovery/docker/exec.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-26T04:26:07Z",
+      "side": 1,
+      "message": "added todo to do it later.",
+      "parentUuid": "663c47e4_211ce642",
       "revId": "373a1a38f990c25ae8bad38caadab36aecf04607",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -103,6 +175,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "265c3f60_d5463a34",
+        "filename": "go/src/infra/cros/recovery/docker/exec.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-26T04:26:07Z",
+      "side": 1,
+      "message": "set -1 as that is internal error and not received from terminal",
+      "parentUuid": "a0f8e96b_3b323238",
+      "revId": "373a1a38f990c25ae8bad38caadab36aecf04607",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "06a6accb_bae259e3",
@@ -116,6 +206,24 @@
       "writtenOn": "2022-01-25T03:50:51Z",
       "side": 1,
       "message": "Please make the time a constant.",
+      "revId": "373a1a38f990c25ae8bad38caadab36aecf04607",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "881ad1f9_d1d0b18f",
+        "filename": "go/src/infra/cros/recovery/docker/exec.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-26T04:26:07Z",
+      "side": 1,
+      "message": "that is internal value for now. if we will use more options then i will extract it.",
+      "parentUuid": "06a6accb_bae259e3",
       "revId": "373a1a38f990c25ae8bad38caadab36aecf04607",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
