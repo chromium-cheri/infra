@@ -175,6 +175,24 @@
       "parentUuid": "35c06638_cb52f9e0",
       "revId": "c60881f0aa758f73a430367742fd0a4e8f3ac0da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55789680_ebee7d67",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/createrepair.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-26T02:21:21Z",
+      "side": 1,
+      "message": "ok, let postpone it for now.",
+      "parentUuid": "167c0cb4_cd680f32",
+      "revId": "c60881f0aa758f73a430367742fd0a4e8f3ac0da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
