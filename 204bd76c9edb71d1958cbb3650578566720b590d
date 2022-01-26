@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6474a8f_7e21f459",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-26T07:28:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "613e3891_704a29d9",
+      "range": {
+        "startLine": 126,
+        "startChar": 1,
+        "endLine": 132,
+        "endChar": 2
+      },
+      "revId": "204bd76c9edb71d1958cbb3650578566720b590d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fb232f30_24767519",
@@ -37,6 +61,24 @@
       "writtenOn": "2022-01-21T19:35:51Z",
       "side": 1,
       "message": "Please add a comment above this `if` explaining why this case is special and what we are doing.",
+      "revId": "204bd76c9edb71d1958cbb3650578566720b590d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7694bac9_a06c5897",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-26T07:28:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb232f30_24767519",
       "revId": "204bd76c9edb71d1958cbb3650578566720b590d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -58,6 +100,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ae5eb43_4f25dee2",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-26T07:28:51Z",
+      "side": 1,
+      "message": "moved to docker as it will be better for understand it.",
+      "parentUuid": "5d5cf0ce_9222d14f",
+      "revId": "204bd76c9edb71d1958cbb3650578566720b590d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6d05e3db_85d15916",
@@ -71,6 +131,24 @@
       "writtenOn": "2022-01-21T19:35:51Z",
       "side": 1,
       "message": "req.Resource -\u003e req.GetResource()",
+      "revId": "204bd76c9edb71d1958cbb3650578566720b590d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26e07383_4dd6923b",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-26T07:28:51Z",
+      "side": 1,
+      "message": "not in the proto yet :)",
+      "parentUuid": "6d05e3db_85d15916",
       "revId": "204bd76c9edb71d1958cbb3650578566720b590d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -92,6 +170,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "95d00091_12c05528",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-26T07:28:51Z",
+      "side": 1,
+      "message": "Good catch. forgot to change.",
+      "parentUuid": "21094869_ea191fbd",
+      "revId": "204bd76c9edb71d1958cbb3650578566720b590d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e81e21d2_98e2feb3",
@@ -109,6 +205,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "270f7277_df4c578c",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-26T07:28:51Z",
+      "side": 1,
+      "message": "let keep it here as extra const sometime confusing.\nAdded todo to move it to wrapper later.",
+      "parentUuid": "e81e21d2_98e2feb3",
+      "revId": "204bd76c9edb71d1958cbb3650578566720b590d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "22f808f2_b18ee066",
@@ -122,6 +236,24 @@
       "writtenOn": "2022-01-21T19:35:51Z",
       "side": 1,
       "message": "Please remove the else block and put the logic immediately after the if.",
+      "revId": "204bd76c9edb71d1958cbb3650578566720b590d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88e8c1be_d989e794",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-26T07:28:51Z",
+      "side": 1,
+      "message": "d is living in the scope of if block only. i try to make small scope to avoid shadowing.",
+      "parentUuid": "22f808f2_b18ee066",
       "revId": "204bd76c9edb71d1958cbb3650578566720b590d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
