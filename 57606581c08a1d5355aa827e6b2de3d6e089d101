@@ -33,6 +33,24 @@
       "message": "Can you please create a new file \"servo_types_execs.go\" and move this exec (as well as its registry call below) to this new file?\n\nWe are separating out all the servo-type related execs in this new file (to be done in a separate CL). For now we can move this function, and I will move the other functions after this is done, and will do some cleanup (being tracked through its own bug).",
       "revId": "57606581c08a1d5355aa827e6b2de3d6e089d101",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cba56c0_e0dec5cb",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_condition_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-01-26T18:30:29Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "53e0a812_4854c1d5",
+      "revId": "57606581c08a1d5355aa827e6b2de3d6e089d101",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
