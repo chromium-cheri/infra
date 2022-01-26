@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6108bc9c_9b104390",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-26T23:52:08Z",
+      "side": 1,
+      "message": "finished testing to start and execute command on container.\nNext Cls  will cover cases:\n1) connect to XMLRPC service \n2) run servo_updater.",
+      "revId": "ba2e1594cf19d73bb9d7ef4597f389c4e0111cd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
