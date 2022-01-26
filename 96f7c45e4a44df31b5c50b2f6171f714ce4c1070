@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcec210f_22127f0f",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/inventory.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 728,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2022-01-26T19:56:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "230d2c35_4c5b3cfc",
+      "range": {
+        "startLine": 728,
+        "startChar": 7,
+        "endLine": 728,
+        "endChar": 8
+      },
+      "revId": "96f7c45e4a44df31b5c50b2f6171f714ce4c1070",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "79025565_74667218",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-01-26T06:24:28Z",
       "side": 1,
       "message": "no need to return a grpc error for an internal error. Normal error type works.",
+      "range": {
+        "startLine": 780,
+        "startChar": 13,
+        "endLine": 780,
+        "endChar": 23
+      },
+      "revId": "96f7c45e4a44df31b5c50b2f6171f714ce4c1070",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5403e324_3828b158",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/inventory.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 780,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2022-01-26T19:56:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79025565_74667218",
       "range": {
         "startLine": 780,
         "startChar": 13,
