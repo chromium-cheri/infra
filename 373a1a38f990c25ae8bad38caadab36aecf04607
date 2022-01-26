@@ -195,6 +195,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d17861a5_d03ad517",
+        "filename": "go/src/infra/cros/recovery/docker/exec.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-01-26T04:34:24Z",
+      "side": 1,
+      "message": "I don\u0027t think using a magical value here is a good idea. If you want to indicate internal errors, I suggest adding some kind of \"internal error\" field to the ExecContainerResponse struct.\n\nI think negative values are sometimes used to indicate an unhandled signal by a process, but I don\u0027t know the exact details. Error values on unix-like systems are confusing enough in my opinion that it\u0027s worth treating them as just data without trying to analyze them ... and without marking off special values for internal use by a library.",
+      "parentUuid": "265c3f60_d5463a34",
+      "revId": "373a1a38f990c25ae8bad38caadab36aecf04607",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "06a6accb_bae259e3",
         "filename": "go/src/infra/cros/recovery/docker/exec.go",
         "patchSetId": 3
