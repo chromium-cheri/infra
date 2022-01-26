@@ -34,6 +34,91 @@
       "parentUuid": "81250308_94192a1e",
       "revId": "5fa1cf8a057ba59069db7b765640eeb1ffd7363e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ed4663a_0615d021",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/dutinfo/dutinfo.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-01-26T01:25:22Z",
+      "side": 1,
+      "message": "Please document this function.",
+      "revId": "5fa1cf8a057ba59069db7b765640eeb1ffd7363e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72471726_d5d21c04",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/dutinfo/ufs_converters.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-01-26T01:25:22Z",
+      "side": 1,
+      "message": "Please document this variable.",
+      "revId": "5fa1cf8a057ba59069db7b765640eeb1ffd7363e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79da1161_a3b1aaa1",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/dutinfo/ufs_converters.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-01-26T01:25:22Z",
+      "side": 1,
+      "message": "Consider adding an explicit mapping between the unknown states.",
+      "revId": "5fa1cf8a057ba59069db7b765640eeb1ffd7363e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae3be606_9c8f5efc",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/dutinfo/ufs_converters.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-01-26T01:25:22Z",
+      "side": 1,
+      "message": "Please document this function.",
+      "revId": "5fa1cf8a057ba59069db7b765640eeb1ffd7363e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ddc227fb_8a0762e7",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-01-26T01:25:22Z",
+      "side": 1,
+      "message": "Under what circumstances do we expect a nil router to be present?",
+      "revId": "5fa1cf8a057ba59069db7b765640eeb1ffd7363e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
