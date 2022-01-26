@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "df77ec03_f6c394ff",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/skylab_local_state/cmd/load.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2022-01-26T18:49:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a6a8e0c8_3c0fa01c",
+      "range": {
+        "startLine": 331,
+        "startChar": 13,
+        "endLine": 331,
+        "endChar": 41
+      },
+      "revId": "648c4ad9d4ba78c565cd525a787533071ee1f7d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8ca684b2_587fd6b5",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-01-26T18:37:32Z",
       "side": 1,
       "message": "Here too.",
+      "range": {
+        "startLine": 338,
+        "startChar": 14,
+        "endLine": 338,
+        "endChar": 28
+      },
+      "revId": "648c4ad9d4ba78c565cd525a787533071ee1f7d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9d7dd46_d0cbe6b0",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/skylab_local_state/cmd/load.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2022-01-26T18:49:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ca684b2_587fd6b5",
       "range": {
         "startLine": 338,
         "startChar": 14,
@@ -84,6 +132,30 @@
       "side": 1,
       "message": "After talking offline, I realized this is to guard against errors when this slice is used after being returned from this function, not errors in this function. Seems like using `make` is smart just to be safe.",
       "parentUuid": "f965b701_48f1d38c",
+      "range": {
+        "startLine": 373,
+        "startChar": 0,
+        "endLine": 373,
+        "endChar": 40
+      },
+      "revId": "648c4ad9d4ba78c565cd525a787533071ee1f7d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a5b8494_9a0884bb",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/skylab_local_state/cmd/load.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2022-01-26T18:49:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cce66c0b_d5c991c8",
       "range": {
         "startLine": 373,
         "startChar": 0,
