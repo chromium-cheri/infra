@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f6231f7_a29c96ec",
+        "filename": "go/src/infra/appengine/crosskylabadmin/gaev2/adminclient/cmds/common.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-01-26T00:22:50Z",
+      "side": 1,
+      "message": "Speculatively marking resolved.",
+      "parentUuid": "20804052_950cad51",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 1
+      },
+      "revId": "9bc135b2f0ba347e77155cfe0fe954e2a679149c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f69299b1_885b1c6a",
