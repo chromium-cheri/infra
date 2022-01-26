@@ -225,6 +225,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a11e9b1f_28f15173",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1528167
+      },
+      "writtenOn": "2022-01-26T18:04:12Z",
+      "side": 1,
+      "message": "Have we considered waiting inside a loop (with a timeout) until the container is fully initialized rather than a hard-coded sleep value? If waiting for 5 seconds guarantees the container to be fully initialized, it should be fine but otherwise we may be introducing flakiness.",
+      "parentUuid": "270f7277_df4c578c",
+      "revId": "204bd76c9edb71d1958cbb3650578566720b590d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "22f808f2_b18ee066",
         "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
         "patchSetId": 2
