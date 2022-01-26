@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6a8e0c8_3c0fa01c",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/skylab_local_state/cmd/load.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2022-01-26T18:37:32Z",
+      "side": 1,
+      "message": "Probably want a \"\\n\" at the end of this string.",
+      "range": {
+        "startLine": 331,
+        "startChar": 13,
+        "endLine": 331,
+        "endChar": 41
+      },
+      "revId": "648c4ad9d4ba78c565cd525a787533071ee1f7d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ca684b2_587fd6b5",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/skylab_local_state/cmd/load.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2022-01-26T18:37:32Z",
+      "side": 1,
+      "message": "Here too.",
+      "range": {
+        "startLine": 338,
+        "startChar": 14,
+        "endLine": 338,
+        "endChar": 28
+      },
+      "revId": "648c4ad9d4ba78c565cd525a787533071ee1f7d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f965b701_48f1d38c",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/skylab_local_state/cmd/load.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2022-01-26T18:37:32Z",
+      "side": 1,
+      "message": "this shouldn\u0027t need changing. `append` works on a nil array.",
+      "range": {
+        "startLine": 373,
+        "startChar": 0,
+        "endLine": 373,
+        "endChar": 40
+      },
+      "revId": "648c4ad9d4ba78c565cd525a787533071ee1f7d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
