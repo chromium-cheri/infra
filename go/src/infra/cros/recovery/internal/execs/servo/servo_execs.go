@@ -9,6 +9,7 @@ import (
 	"fmt"
 	"strconv"
 	"strings"
+	"time"
 
 	"go.chromium.org/luci/common/errors"
 
@@ -622,6 +623,35 @@ func servoUpdateServoFirmwareExec(ctx context.Context, args *execs.RunArgs, acti
 	return nil
 }
 
+// servoServodFakeDisconnectingServoExec tries to repair servod by mimic reconnection of servo.
+//
+// @params: actionArgs should be in the format of:
+// Ex: ["delay_in_ms:x", "timeout_in_ms:x"]
+func servoServodFakeDisconnectingServoExec(ctx context.Context, args *execs.RunArgs, actionArgs []string) error {
+	fakeDisconnectMap := execs.ParseActionArgs(ctx, actionArgs, execs.DefaultSplitter)
+	// Delay to disconnect in milliseconds. Default to be 100ms.
+	disconnectionDelayInMS := fakeDisconnectMap.AsInt(ctx, "delay_in_ms", 100)
+	// Timeout to wait to restore the connection. Default to be 2000ms.
+	disconnectionTimeoutInMS := fakeDisconnectMap.AsInt(ctx, "timeout_in_ms", 2000)
+	// fakeDisconnectingTemplateCmd is the template for creating the fake disconnecting cmd.
+	fakeDisconnectingTemplateCmd := `fakedisconnect %d %d`
+	disconnectCmd := fmt.Sprintf(fakeDisconnectingTemplateCmd, disconnectionDelayInMS, disconnectionTimeoutInMS)
+	servodUartCmd := "servo_v4_uart_cmd"
+	if _, err := ServodCallHas(ctx, args, servodUartCmd); err != nil {
+		log.Debug(ctx, "Servod control %q is not supported", servodUartCmd)
+		servodUartCmd = "servo_v4p1_uart_cmd"
+		log.Debug(ctx, "Using Servod control %q instead", servodUartCmd)
+	}
+	if _, err := ServodCallSet(ctx, args, servodUartCmd, disconnectCmd); err != nil {
+		return errors.Annotate(err, "servod fake disconnect servo").Err()
+	}
+	// Formula to cover how long we wait to see the effect
+	// when we convert params to seconds and then +2 seconds to apply effect (reboot the device).
+	executeFakeDisconnectionCmdTimeout := (disconnectionDelayInMS+disconnectionTimeoutInMS)/1000 + 2
+	time.Sleep(time.Duration(executeFakeDisconnectionCmdTimeout) * time.Second)
+	return nil
+}
+
 func init() {
 	execs.Register("servo_host_servod_init", servodInitActionExec)
 	execs.Register("servo_host_servod_stop", servodStopActionExec)
@@ -640,4 +670,5 @@ func init() {
 	execs.Register("servo_battery_charging", servoValidateBatteryChargingExec)
 	execs.Register("init_dut_for_servo", initDutForServoExec)
 	execs.Register("servo_update_servo_firmware", servoUpdateServoFirmwareExec)
+	execs.Register("servo_servod_fake_disconnecting_servo", servoServodFakeDisconnectingServoExec)
 }
