@@ -16,6 +16,24 @@
       "message": "PTAL",
       "revId": "b136aff7c867382d2d76752e2a57d57fbd088900",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c5f940d_d2af6e09",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-01-26T04:27:29Z",
+      "side": 1,
+      "message": "For additional context, I introduced a new function NewClient2 that takes an *http.Client directly rather than authcli.Flags. This new API is more flexible and can be used by both services and command line tools.\n\nMy plan is to replace calls to NewClient with calls to NewClient2 and then rename NewClient2 to NewClient once we\u0027re done.",
+      "parentUuid": "220a551a_fc657f36",
+      "revId": "b136aff7c867382d2d76752e2a57d57fbd088900",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
