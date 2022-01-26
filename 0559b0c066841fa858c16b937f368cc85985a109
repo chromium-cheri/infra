@@ -34,6 +34,24 @@
       "parentUuid": "5ca5d2a4_12b1ce47",
       "revId": "0559b0c066841fa858c16b937f368cc85985a109",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c949e7df_b24473bd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-01-26T22:52:32Z",
+      "side": 1,
+      "message": "\u003e It\u0027s a little hard to verify since the staging and production aren\u0027t in sync, so I can\u0027t really verify that the set of alerts are the same. But I can verify that the builders that alerts are being generated for match what I would expect.\n\u003e \n\nI would expect after you run the cron jobs, the staging would fetch the latest buildbucket data, so it would be in sync with prod (although some information may be missing, like bug linked, or grouping information). Isn\u0027t that the case?\n\n\u003e I don\u0027t have any instructions for how to set the sheriff rotation for a builder, but if you have a recommended place to put instructions, I can write them up.\n\nMaybe the readme file for SoM https://source.corp.google.com/chromium_infra/go/src/infra/appengine/sheriff-o-matic/README.md? Maybe there is a better place but let\u0027s start with this.",
+      "parentUuid": "81a8c113_acfd002d",
+      "revId": "0559b0c066841fa858c16b937f368cc85985a109",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
