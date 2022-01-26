@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6c5a73d_8bbdeb63",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 630,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-01-26T19:37:01Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d1a05afe_61067abe",
+      "range": {
+        "startLine": 627,
+        "startChar": 1,
+        "endLine": 630,
+        "endChar": 32
+      },
+      "revId": "454e369a3c6ddef5762e329698df1a7f171d479a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3d182c2d_053fc930",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-01-25T01:20:35Z",
       "side": 1,
       "message": "the formula to conver how long we wait to see the effect when we convert params to seconds and then +2 seconds to apply effect (reboot the device)",
+      "range": {
+        "startLine": 632,
+        "startChar": 1,
+        "endLine": 632,
+        "endChar": 96
+      },
+      "revId": "454e369a3c6ddef5762e329698df1a7f171d479a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df1ceb89_22f3a449",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 632,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-01-26T19:37:01Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3d182c2d_053fc930",
       "range": {
         "startLine": 632,
         "startChar": 1,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fcc20930_48e4489f",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 634,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-01-26T19:37:01Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "698a6f59_331e93b2",
+      "range": {
+        "startLine": 634,
+        "startChar": 1,
+        "endLine": 634,
+        "endChar": 54
+      },
+      "revId": "454e369a3c6ddef5762e329698df1a7f171d479a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "42add7b9_ef700a3f",
@@ -93,6 +165,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b163f32_f3cf8ccf",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 637,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-01-26T19:37:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "42add7b9_ef700a3f",
+      "range": {
+        "startLine": 637,
+        "startChar": 41,
+        "endLine": 637,
+        "endChar": 45
+      },
+      "revId": "454e369a3c6ddef5762e329698df1a7f171d479a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "156231d1_a90f2777",
@@ -106,6 +202,24 @@
       "writtenOn": "2022-01-25T01:20:35Z",
       "side": 1,
       "message": "please apply b/204821374 as it universal control for v4 and v4p1",
+      "revId": "454e369a3c6ddef5762e329698df1a7f171d479a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8df0f4b_d1307dce",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 638,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-01-26T19:37:01Z",
+      "side": 1,
+      "message": "As discussed in person and online, blocked by the b:/198638900.\n\nWill still apply the old python logic for now.",
+      "parentUuid": "156231d1_a90f2777",
       "revId": "454e369a3c6ddef5762e329698df1a7f171d479a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
