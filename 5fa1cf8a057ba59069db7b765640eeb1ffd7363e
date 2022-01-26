@@ -87,6 +87,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6068413_aaa5d6a5",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/dutinfo/ufs_converters.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-01-26T01:27:02Z",
+      "side": 1,
+      "message": "Actually, that isn\u0027t consistent with the rest of the file. Resolving comment.",
+      "parentUuid": "79da1161_a3b1aaa1",
+      "revId": "5fa1cf8a057ba59069db7b765640eeb1ffd7363e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ae3be606_9c8f5efc",
