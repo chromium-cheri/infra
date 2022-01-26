@@ -9,10 +9,7 @@ import FormControlLabel from '@material-ui/core/FormControlLabel';
 import Checkbox, { CheckboxProps } from '@material-ui/core/Checkbox';
 import SelectMenu from './SelectMenu.tsx';
 import { RadioDescription } from './RadioDescription/RadioDescription.tsx';
-import {GetCategoriesByPersona} from './IssueWizardUtils.tsx';
-import {ISSUE_WIZARD_QUESTIONS} from './IssueWizardConfig.ts';
-import DotMobileStepper from './DotMobileStepper.tsx';
-import {IssueWizardPersona} from './IssueWizardTypes.tsx';
+import { MENU_LIST } from './SelectMenu.tsx'
 
 const CustomCheckbox = withStyles({
   root: {
@@ -123,7 +120,7 @@ export default function LandingStep({ checkExisting, setCheckExisting, userType,
       <div className={classes.subheader}>
         Which of the following best describes the issue that you are reporting? <span className={classes.red}>*</span>
       </div>
-      <SelectMenu option={category} setOption={setCategory} />
+      <SelectMenu option={category} setOption={setCategory} categories={MENU_LIST} />
       <div className={classes.warningBox}>
         <p className={classes.warningHeader}> Avoid duplicate issue reports:</p>
         <div>

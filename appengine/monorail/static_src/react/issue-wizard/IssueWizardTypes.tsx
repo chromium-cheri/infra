@@ -44,3 +44,75 @@ export type IssueCategory = {
   enabled: boolean,
   customQuestions?: CustomQuestion[],
 };
+
+export enum OperatingSystemList {
+  Unknown = 0,
+  MacOS = 1,
+  iOS = 2,
+  Windows = 3,
+  Android = 4,
+  Linux = 5
+}
+
+export const OS_LIST = [
+  {
+    value: 'Unknown/Other',
+    label: 'Unknown/Other',
+  },
+  {
+    value: 'Mac OS',
+    label: 'Mac OS',
+  },
+  {
+    value: 'iOS',
+    label: 'iOS',
+  },
+  {
+    value: 'Windows',
+    label: 'Windows',
+  },
+  {
+    value: 'Android',
+    label: 'Android',
+  },
+  {
+    value: 'Linux',
+    label: 'Linux',
+  },
+
+]
+
+export const BROWSER_LIST = [
+  {
+    value: 'Mozilla Firefox',
+    label: 'Mozilla Firefox',
+  },
+  {
+    value: 'Samsung Internet',
+    label: 'Samsung Internet',
+  },
+  {
+    value: 'Opera',
+    label: 'Opera',
+  },
+  {
+    value: 'Microsoft Internet Explorer',
+    label: 'Microsoft Internet Explorer',
+  },
+  {
+    value: 'Microsoft Edge (Legacy)',
+    label: 'Microsoft Edge (Legacy)',
+  },
+  {
+    value: 'Microsoft Edge (Chromium)',
+    label: 'Microsoft Edge (Chromium)',
+  },
+  {
+    value: 'Google Chrome or Chromium',
+    label: 'Google Chrome or Chromium',
+  },
+  {
+    value: 'Apple Safari',
+    label: 'Apple Safari',
+  },
+]

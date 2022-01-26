@@ -8,7 +8,7 @@ import ReactDOM from 'react-dom';
 import styles from './IssueWizard.css';
 import LandingStep from './issue-wizard/LandingStep.tsx';
 import DetailsStep from './issue-wizard/DetailsStep.tsx'
-import {IssueWizardPersona} from './issue-wizard/IssueWizardTypes.tsx';
+import { OperatingSystemList } from './issue-wizard/IssueWizardTypes';
 
 /**
  * Base component for the issue filing wizard, wrapper for other components.
@@ -76,8 +76,8 @@ export function renderWizard(mount: HTMLElement): void {
  * Detects the user's operating system.
  */
 function getOs() {
-  let os = 'Not known';
-  const userAgent = window.navigator.userAgent,
+  let os = 'Unknown/Other';
+  var userAgent = window.navigator.userAgent,
     platform = window.navigator.platform,
     macosPlatforms = ['Macintosh', 'MacIntel', 'MacPPC', 'Mac68K'],
     windowsPlatforms = ['Win32', 'Win64', 'Windows', 'WinCE'],
@@ -105,7 +105,7 @@ function getOs() {
  */
 function getBrowser() {
   let currentBrowser = 'Not known';
-  const userAgent = window.navigator.userAgent
+  var userAgent = window.navigator.userAgent
   if (userAgent.indexOf("Firefox") > -1) {
     currentBrowser = "Mozilla Firefox";
     // "Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:61.0) Gecko/20100101 Firefox/61.0"
