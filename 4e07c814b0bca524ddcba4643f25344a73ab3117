@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4ac308e_489c9a5a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-01-27T22:24:00Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "4e07c814b0bca524ddcba4643f25344a73ab3117",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16db77d5_00058424",
+        "filename": "go/src/infra/cros/recovery/docker/docker.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-01-27T22:24:00Z",
+      "side": 1,
+      "message": "Please include in a comment an example command and output like\n\n```\n$ docker inspect \u0027--format\u003d{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}\u0027 some_container\n192.168.27.4\n```",
+      "revId": "4e07c814b0bca524ddcba4643f25344a73ab3117",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86b993ed_84b2e132",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-01-27T22:24:00Z",
+      "side": 1,
+      "message": "please explain why we would take this branch",
+      "revId": "4e07c814b0bca524ddcba4643f25344a73ab3117",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0016aa64_5e826dde",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-01-27T22:24:00Z",
+      "side": 1,
+      "message": "please explain why we would take this branch",
+      "revId": "4e07c814b0bca524ddcba4643f25344a73ab3117",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
