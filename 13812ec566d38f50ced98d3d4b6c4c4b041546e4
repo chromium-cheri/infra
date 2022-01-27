@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72f4b728_0d5ee4ee",
+        "filename": "go/src/infra/appengine/weetbix/rpc/rules.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-01-27T07:00:40Z",
+      "side": 0,
+      "message": "Parts of the implementation are copied from the existing rule endpoints, defined here (in particular, the parts interacting with Spanner):\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/infra/appengine/weetbix/frontend/handlers/rules.go\n\nError handling and construction of response objects is different.",
+      "revId": "13812ec566d38f50ced98d3d4b6c4c4b041546e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

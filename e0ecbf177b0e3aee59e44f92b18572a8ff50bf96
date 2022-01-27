@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67e15a67_ba1515bf",
+        "filename": "go/src/infra/appengine/weetbix/rpc/rules_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-01-27T07:00:40Z",
+      "side": 1,
+      "message": "Test cases re-use code/overlap substantially with those for our non-pRPC rule handlers:\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/infra/appengine/weetbix/frontend/handlers/rules_test.go\n\nThis CL also adds tests for the List method, which was previously not tested.",
+      "revId": "e0ecbf177b0e3aee59e44f92b18572a8ff50bf96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
