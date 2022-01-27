@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1de36ee_2f9d7855",
+        "filename": "go/src/infra/experimental/loganalysis/collection/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2022-01-27T02:31:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa840588_06a557c7",
+      "range": {
+        "startLine": 119,
+        "startChar": 5,
+        "endLine": 119,
+        "endChar": 23
+      },
+      "revId": "8f4ed3c310b0c464fa5995fff6b5bbe074b0400e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8c78f44e_b114e604",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee93da86_bde0f5c6",
+        "filename": "go/src/infra/experimental/loganalysis/collection/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2022-01-27T02:31:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c78f44e_b114e604",
+      "range": {
+        "startLine": 133,
+        "startChar": 5,
+        "endLine": 133,
+        "endChar": 23
+      },
+      "revId": "8f4ed3c310b0c464fa5995fff6b5bbe074b0400e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ed87fb76_281b8d82",
@@ -77,6 +125,30 @@
       "writtenOn": "2022-01-25T03:20:47Z",
       "side": 1,
       "message": "nit: In many places in this CL, you use the suffix \u0027Num\u0027 (for Number?), when I believe the suffix (if any) you want is \u0027Count\u0027.\n\nIt is a subtle difference, but in my mind \u0027Num\u0027 is saying nothing other than the datatype (and we don\u0027t like using hungarian notation in variable names).\n\nOn the other hand \u0027Count\u0027 adds some semantic value, in that it suggests you have counted the total of something.",
+      "range": {
+        "startLine": 52,
+        "startChar": 5,
+        "endLine": 52,
+        "endChar": 8
+      },
+      "revId": "8f4ed3c310b0c464fa5995fff6b5bbe074b0400e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36a04f67_3c4018d5",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2022-01-27T02:31:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed87fb76_281b8d82",
       "range": {
         "startLine": 52,
         "startChar": 5,
@@ -134,6 +206,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbde28c0_ca82a239",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2022-01-27T02:31:10Z",
+      "side": 1,
+      "message": "I broke the codes and put them into separate helper methods again.",
+      "parentUuid": "eeec51f8_4c0ed423",
+      "range": {
+        "startLine": 101,
+        "startChar": 1,
+        "endLine": 108,
+        "endChar": 2
+      },
+      "revId": "8f4ed3c310b0c464fa5995fff6b5bbe074b0400e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "37be5e29_772c6596",
@@ -147,6 +243,30 @@
       "writtenOn": "2022-01-25T03:20:47Z",
       "side": 1,
       "message": "nit: Num again. Prefer to change to totalFailCount (or maybe just \u0027totalFails\u0027).",
+      "range": {
+        "startLine": 110,
+        "startChar": 14,
+        "endLine": 110,
+        "endChar": 17
+      },
+      "revId": "8f4ed3c310b0c464fa5995fff6b5bbe074b0400e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7adb0c0_be8352a3",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2022-01-27T02:31:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "37be5e29_772c6596",
       "range": {
         "startLine": 110,
         "startChar": 14,
@@ -180,6 +300,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "447c446a_e24471e5",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2022-01-27T02:31:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b4d2935b_be5d53b8",
+      "range": {
+        "startLine": 118,
+        "startChar": 28,
+        "endLine": 118,
+        "endChar": 48
+      },
+      "revId": "8f4ed3c310b0c464fa5995fff6b5bbe074b0400e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a2d3cb58_be9513b8",
@@ -203,6 +347,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e202e87d_6fe7d99c",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2022-01-27T02:31:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a2d3cb58_be9513b8",
+      "range": {
+        "startLine": 129,
+        "startChar": 7,
+        "endLine": 129,
+        "endChar": 10
+      },
+      "revId": "8f4ed3c310b0c464fa5995fff6b5bbe074b0400e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cbcbbedb_76dc0333",
@@ -216,6 +384,30 @@
       "writtenOn": "2022-01-25T03:20:47Z",
       "side": 1,
       "message": "nit: num again, prefer \u0027count\u0027",
+      "range": {
+        "startLine": 160,
+        "startChar": 34,
+        "endLine": 160,
+        "endChar": 37
+      },
+      "revId": "8f4ed3c310b0c464fa5995fff6b5bbe074b0400e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ebf4aef_6a2e1c0b",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2022-01-27T02:31:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cbcbbedb_76dc0333",
       "range": {
         "startLine": 160,
         "startChar": 34,
@@ -272,6 +464,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "11bc23ae_c80e6ca1",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2022-01-27T02:31:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fae70478_726a25f0",
+      "range": {
+        "startLine": 253,
+        "startChar": 5,
+        "endLine": 253,
+        "endChar": 23
+      },
+      "revId": "8f4ed3c310b0c464fa5995fff6b5bbe074b0400e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a199df02_7506d605",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2022-01-27T02:31:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ddeb0415_cd0070c0",
+      "range": {
+        "startLine": 253,
+        "startChar": 5,
+        "endLine": 253,
+        "endChar": 23
+      },
+      "revId": "8f4ed3c310b0c464fa5995fff6b5bbe074b0400e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2de56aa6_ec8906ea",
@@ -295,6 +535,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b50cf31e_4507f48f",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2022-01-27T02:31:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2de56aa6_ec8906ea",
+      "range": {
+        "startLine": 264,
+        "startChar": 5,
+        "endLine": 264,
+        "endChar": 22
+      },
+      "revId": "8f4ed3c310b0c464fa5995fff6b5bbe074b0400e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c996bb4b_17800be0",
@@ -308,6 +572,24 @@
       "writtenOn": "2022-01-24T23:30:50Z",
       "side": 1,
       "message": "Your CL should not have to change this line, have you synced your repository?",
+      "revId": "8f4ed3c310b0c464fa5995fff6b5bbe074b0400e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbac3764_f7019dcd",
+        "filename": "go/src/infra/go.sum",
+        "patchSetId": 6
+      },
+      "lineNbr": 1775,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2022-01-27T02:31:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c996bb4b_17800be0",
       "revId": "8f4ed3c310b0c464fa5995fff6b5bbe074b0400e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
