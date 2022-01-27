@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5efe015_48404471",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 669,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-01-27T22:28:56Z",
+      "side": 1,
+      "message": "It seems there is only a single use of this const. Do you intend to reuse it at other locations in future? \n\nIf not, can you please in-line this next to its use below, and include the comment you have written here, next to its new location? \n\nRationale: If a variable has a single use, we don\u0027t need to expose it outside its function of use. So, we can just use the string as is, and include the comment right next to its use. \n\nIf a command is used more than once, but still, within a single function, we can create a variable local to that function, and place comments about it at the time of creation.",
+      "revId": "4302a6f172ce8c89151deb024e02819ea8863f61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
