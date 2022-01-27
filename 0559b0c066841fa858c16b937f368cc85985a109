@@ -52,6 +52,24 @@
       "parentUuid": "81a8c113_acfd002d",
       "revId": "0559b0c066841fa858c16b937f368cc85985a109",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "942a90ec_33b88ea5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2022-01-27T19:09:35Z",
+      "side": 1,
+      "message": "\u003e \u003e It\u0027s a little hard to verify since the staging and production aren\u0027t in sync, so I can\u0027t really verify that the set of alerts are the same. But I can verify that the builders that alerts are being generated for match what I would expect.\n\u003e \u003e \n\u003e \n\u003e I would expect after you run the cron jobs, the staging would fetch the latest buildbucket data, so it would be in sync with prod (although some information may be missing, like bug linked, or grouping information). Isn\u0027t that the case?\n\u003e \nMaybe? I don\u0027t actually use SoM, so I\u0027m not terribly well versed in it. As an example, the number of consistent failure alerts in staging for the Android tree (80) is wildly different from production (13), though a lot of them are for the same step on the same builder, so maybe that\u0027s just missing grouping? But there\u0027s also a \u0027Step \"build nonchannel\" failing on builder \"android-arm64\"\u0027 alert in staging that\u0027s not in production even though that builder would be put into the android tree based on the previous code.",
+      "parentUuid": "c949e7df_b24473bd",
+      "revId": "0559b0c066841fa858c16b937f368cc85985a109",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
