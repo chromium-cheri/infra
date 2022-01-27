@@ -16,6 +16,69 @@
       "message": "Otabek, this CL contains the cleanup of servo device-type related execs.\n\nExcept for servo V3, the execs have just been moved from servo_info_execs.go to servo_types_execs.go.\n\nFor servo V3, apart from moving the exec as mentioned above, there is also a slight change in the logic. \n\nAlso, in the config files, we were referring to the check for servo V4 by two names, \"is_servo_v3\" and \"servo_is_v3\". I have unified this too.\n\nCan you kindly review this? ",
       "revId": "efd5d2661f6697f4f9ee270781f1d39be9d4b448",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d11212f6_1e982128",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-27T22:22:39Z",
+      "side": 1,
+      "message": "that is good change. i am ok to merge and then address comment in separate cl to avoid conflict with changes.",
+      "revId": "efd5d2661f6697f4f9ee270781f1d39be9d4b448",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "362147e8_f8838216",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_types_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-27T22:22:39Z",
+      "side": 1,
+      "message": "as we check by host name the probabbly is good later rename it to is_servo_v3_host",
+      "range": {
+        "startLine": 113,
+        "startChar": 17,
+        "endLine": 113,
+        "endChar": 28
+      },
+      "revId": "efd5d2661f6697f4f9ee270781f1d39be9d4b448",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbba77d0_4fcaa1ca",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_types_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-27T22:22:39Z",
+      "side": 1,
+      "message": "i think better to call it is_servo_ccd as we chan agains the servo_type from servod and if we create verifier agains servo_type from inventory we can call it as is_servo_type_ccd/micro/v4/v4p1/v3",
+      "range": {
+        "startLine": 118,
+        "startChar": 17,
+        "endLine": 118,
+        "endChar": 34
+      },
+      "revId": "efd5d2661f6697f4f9ee270781f1d39be9d4b448",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
