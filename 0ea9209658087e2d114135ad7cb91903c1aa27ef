@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c1cf623_f4181998",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-27T01:40:41Z",
+      "side": 1,
+      "message": "LGTM % comment",
+      "revId": "0ea9209658087e2d114135ad7cb91903c1aa27ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80d2da46_dac14877",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 659,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-27T01:40:41Z",
+      "side": 1,
+      "message": "please drop it as confusing with out context what/why rebooting.",
+      "range": {
+        "startLine": 659,
+        "startChar": 74,
+        "endLine": 659,
+        "endChar": 93
+      },
+      "revId": "0ea9209658087e2d114135ad7cb91903c1aa27ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
