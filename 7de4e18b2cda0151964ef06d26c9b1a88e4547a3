@@ -33,6 +33,24 @@
       "message": "Needs a quick unit test, I can\u0027t tell whether the output is supposed to include \u0027---\u0027 or not.  The test will make that obvious (both the intent and the behavior).\n\ne.g., decode zero, one, two yamls",
       "revId": "7de4e18b2cda0151964ef06d26c9b1a88e4547a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "328bd45f_46bdb6df",
+        "filename": "go/src/infra/cros/cmd/k8s-management/app-roller/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-01-27T03:17:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "091828f1_4ef2150a",
+      "revId": "7de4e18b2cda0151964ef06d26c9b1a88e4547a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
