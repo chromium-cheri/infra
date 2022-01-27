@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3277bd49_3cb10ee0",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/CustomQuestionsStep.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2022-01-27T19:20:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aab1292c_470a3c3d",
+      "range": {
+        "startLine": 10,
+        "startChar": 6,
+        "endLine": 10,
+        "endChar": 16
+      },
+      "revId": "90d32362563491ff8c6d0cb14e49dd8cde5d0226",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "004ab3e2_2007ffd5",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-01-25T23:49:45Z",
       "side": 1,
       "message": "Nit: Space before the /\u003e",
+      "range": {
+        "startLine": 26,
+        "startChar": 88,
+        "endLine": 26,
+        "endChar": 90
+      },
+      "revId": "90d32362563491ff8c6d0cb14e49dd8cde5d0226",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52cb8697_e7404e05",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/CustomQuestionsStep.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2022-01-27T19:20:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "004ab3e2_2007ffd5",
       "range": {
         "startLine": 26,
         "startChar": 88,
