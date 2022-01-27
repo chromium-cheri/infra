@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "792d55e2_05ba2b25",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/DetailsStep.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-01-27T02:20:00Z",
+      "side": 1,
+      "message": "nit: try to make the types more specific if you can",
+      "revId": "f5585cb8fcb7d4574a2595ee97de3703d4700b27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
