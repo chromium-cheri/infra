@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5aa6dca4_68390362",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-01-27T21:47:27Z",
+      "side": 1,
+      "message": "lgtm % comments",
+      "revId": "f5276f81b810d6d28beacc78f22d491a4094707b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b4002c1_4e60b3e9",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-01-27T21:47:27Z",
+      "side": 1,
+      "message": "-\u003e backwards compatibility",
+      "range": {
+        "startLine": 142,
+        "startChar": 22,
+        "endLine": 142,
+        "endChar": 27
+      },
+      "revId": "f5276f81b810d6d28beacc78f22d491a4094707b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0c58390_0fb989d0",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-01-27T21:47:27Z",
+      "side": 1,
+      "message": "Please add a comment explaining that this only works because the go quoting rules and shell quoting rules are similar.",
+      "range": {
+        "startLine": 174,
+        "startChar": 3,
+        "endLine": 174,
+        "endChar": 10
+      },
+      "revId": "f5276f81b810d6d28beacc78f22d491a4094707b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efb6fbd3_ae5111a6",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 738,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-01-27T21:47:27Z",
+      "side": 1,
+      "message": "Please add a comment that we print the containers to test connectivity.",
+      "revId": "f5276f81b810d6d28beacc78f22d491a4094707b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
