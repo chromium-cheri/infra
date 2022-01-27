@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "90e0671f_9c63c011",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2022-01-27T19:07:38Z",
+      "side": 1,
+      "message": "wonder where should i upload the screenshot?",
+      "parentUuid": "4066d548_967b3a55",
+      "revId": "b56958b2c83063a3286bf8b284c5181d403f5776",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f4e5496c_4f5b6852",
@@ -31,6 +49,30 @@
       "writtenOn": "2022-01-25T23:47:01Z",
       "side": 1,
       "message": "Nit: Unintentional tab?",
+      "range": {
+        "startLine": 89,
+        "startChar": 18,
+        "endLine": 89,
+        "endChar": 19
+      },
+      "revId": "b56958b2c83063a3286bf8b284c5181d403f5776",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94eadfb2_7704cf76",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/IssueWizardConfig.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2022-01-27T19:07:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f4e5496c_4f5b6852",
       "range": {
         "startLine": 89,
         "startChar": 18,
@@ -60,6 +102,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "312b3c2f_93c66d89",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/IssueWizardUtils.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2022-01-27T19:07:38Z",
+      "side": 1,
+      "message": "the reason for this change is I want to reduce the unnecessary data send to every components. thinking about the custom questions being long.",
+      "parentUuid": "d7527883_b7ab0ebe",
+      "revId": "b56958b2c83063a3286bf8b284c5181d403f5776",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2b5120e7_47128c3a",
         "filename": "appengine/monorail/static_src/react/issue-wizard/SelectMenu.tsx",
         "patchSetId": 2
@@ -71,6 +131,30 @@
       "writtenOn": "2022-01-25T23:47:01Z",
       "side": 1,
       "message": "Nit: Indents on these two \u003cdiv\u003e\u0027s don\u0027t match.",
+      "range": {
+        "startLine": 82,
+        "startChar": 12,
+        "endLine": 85,
+        "endChar": 18
+      },
+      "revId": "b56958b2c83063a3286bf8b284c5181d403f5776",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65a99cc6_96f6a545",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/SelectMenu.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2022-01-27T19:07:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b5120e7_47128c3a",
       "range": {
         "startLine": 82,
         "startChar": 12,
