@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e7b6e24_76e27968",
+        "filename": "go/src/infra/cros/recovery/docker/docker.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-27T22:52:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "16db77d5_00058424",
+      "revId": "4e07c814b0bca524ddcba4643f25344a73ab3117",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "86b993ed_84b2e132",
@@ -52,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "839be5a7_1d708cb2",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-27T22:52:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "86b993ed_84b2e132",
+      "revId": "4e07c814b0bca524ddcba4643f25344a73ab3117",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0016aa64_5e826dde",
@@ -65,6 +101,24 @@
       "writtenOn": "2022-01-27T22:24:00Z",
       "side": 1,
       "message": "please explain why we would take this branch",
+      "revId": "4e07c814b0bca524ddcba4643f25344a73ab3117",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70f3f1ff_6cf64b29",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-27T22:52:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0016aa64_5e826dde",
       "revId": "4e07c814b0bca524ddcba4643f25344a73ab3117",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
