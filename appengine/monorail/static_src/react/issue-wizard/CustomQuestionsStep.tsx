@@ -6,6 +6,8 @@ import React from 'react'
 import {makeStyles} from '@material-ui/styles';
 import {grey} from '@material-ui/core/colors';
 import DotMobileStepper from './DotMobileStepper.tsx';
+import {CustomQuestion, CustomQuestionType} from './IssueWizardTypes';
+import InputTypeCustomQuestion from './CustomQuestions/InputTypeCustomQuestion';
 
 const userSytles = makeStyles({
   greyText: {
@@ -15,14 +17,39 @@ const userSytles = makeStyles({
 
 type Props = {
   setActiveStep: Function,
+  questionsList: CustomQuestion[],
 };
 
 export default function CustomQuestionsStep(props: Props): React.ReactElement {
-  const {setActiveStep} = props;
+
+  const {setActiveStep, questionsList} = props;
   const classes = userSytles();
+
+  const customQuestions = new Array();
+  const answers = Array(questionsList.length).fill('');
+
+  const updateAnswer = (answer: string, index: number) => {
+    answers[index] = answer;
+  }
+
+  questionsList.forEach((q, i) => {
+    switch(q.type) {
+      case CustomQuestionType.Input:
+        customQuestions.push(
+          <InputTypeCustomQuestion
+            question={q.question}
+            updateAnswers={(answer: string) => {updateAnswer(answer, i);}}
+          />
+        );
+        return;
+      default:
+        return;
+    }
+  });
   return (
     <>
       <h2 className={classes.greyText}>Extra Information about the Issue</h2>
+      <div>{customQuestions}</div>
       <DotMobileStepper nextEnabled={false} activeStep={2} setActiveStep={setActiveStep}/>
     </>
   );
