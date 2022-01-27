@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4bf83a68_bcd361ca",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/location.pb.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2022-01-27T22:16:15Z",
+      "side": 1,
+      "message": "Please call this SFO36",
+      "range": {
+        "startLine": 136,
+        "startChar": 11,
+        "endLine": 136,
+        "endChar": 15
+      },
+      "revId": "91685fc110a32b81cb257c86d78d655341a9e4bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf324cf6_e25c6ec9",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/location.pb.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2022-01-27T22:16:15Z",
+      "side": 1,
+      "message": "SFO36",
+      "range": {
+        "startLine": 166,
+        "startChar": 12,
+        "endLine": 166,
+        "endChar": 16
+      },
+      "revId": "91685fc110a32b81cb257c86d78d655341a9e4bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b17d2aa_4a13a7e5",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/location.pb.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2022-01-27T22:16:15Z",
+      "side": 1,
+      "message": "SFO36",
+      "range": {
+        "startLine": 193,
+        "startChar": 8,
+        "endLine": 193,
+        "endChar": 12
+      },
+      "revId": "91685fc110a32b81cb257c86d78d655341a9e4bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
