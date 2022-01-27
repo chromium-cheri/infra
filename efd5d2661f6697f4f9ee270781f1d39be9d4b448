@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42880e7d_452dd3a4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-01-27T19:09:42Z",
+      "side": 1,
+      "message": "Otabek, this CL contains the cleanup of servo device-type related execs.\n\nExcept for servo V3, the execs have just been moved from servo_info_execs.go to servo_types_execs.go.\n\nFor servo V3, apart from moving the exec as mentioned above, there is also a slight change in the logic. \n\nAlso, in the config files, we were referring to the check for servo V4 by two names, \"is_servo_v3\" and \"servo_is_v3\". I have unified this too.\n\nCan you kindly review this? ",
+      "revId": "efd5d2661f6697f4f9ee270781f1d39be9d4b448",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
