@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "50756e3b_d9b4a309",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-27T21:38:08Z",
+      "side": 1,
+      "message": "removed.",
+      "parentUuid": "b0537258_a75ec13e",
+      "revId": "f0970a7e78ed37d546c135f99ab9b383d1bcdec3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7dff715b_559518d8",
@@ -65,6 +83,24 @@
       "writtenOn": "2022-01-27T17:41:59Z",
       "side": 1,
       "message": "If we fail to stop a container, should we surface that in an error?",
+      "revId": "f0970a7e78ed37d546c135f99ab9b383d1bcdec3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a52ee65b_c9642c92",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-27T21:38:08Z",
+      "side": 1,
+      "message": "removed",
+      "parentUuid": "7dff715b_559518d8",
       "revId": "f0970a7e78ed37d546c135f99ab9b383d1bcdec3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +122,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7a4235f_059e49a8",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-27T21:38:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "84839abd_0a1e11c9",
+      "revId": "f0970a7e78ed37d546c135f99ab9b383d1bcdec3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "20077b26_0f66fdeb",
@@ -99,6 +153,24 @@
       "writtenOn": "2022-01-27T17:41:59Z",
       "side": 1,
       "message": "Please quote the shell arguments first.",
+      "revId": "f0970a7e78ed37d546c135f99ab9b383d1bcdec3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96d0f0e9_3924daee",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-27T21:38:08Z",
+      "side": 1,
+      "message": "that is just combination of it. we do not do shell wrapping here.",
+      "parentUuid": "20077b26_0f66fdeb",
       "revId": "f0970a7e78ed37d546c135f99ab9b383d1bcdec3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -120,6 +192,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3c26028_b3b05ad5",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-27T21:38:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4456e87_80340d75",
+      "revId": "f0970a7e78ed37d546c135f99ab9b383d1bcdec3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "14006423_a606b0bc",
@@ -133,6 +223,24 @@
       "writtenOn": "2022-01-27T17:41:59Z",
       "side": 1,
       "message": "-\u003e we need to use the docker client.",
+      "revId": "f0970a7e78ed37d546c135f99ab9b383d1bcdec3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6783e1eb_d3632256",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-27T21:38:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "14006423_a606b0bc",
       "revId": "f0970a7e78ed37d546c135f99ab9b383d1bcdec3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -154,6 +262,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8259e967_c432ec0e",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-27T21:38:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65453d8d_8fd93fcf",
+      "revId": "f0970a7e78ed37d546c135f99ab9b383d1bcdec3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "37fd92fa_9f06a95e",
@@ -167,6 +293,24 @@
       "writtenOn": "2022-01-27T17:41:59Z",
       "side": 1,
       "message": "Please document that we use `/bin/sh -c` at the top. We might need to change it later to be `bash -c` or something similar. `/bin/sh` is usually `bash` running in `sh` emulation mode, which disables certain bash features.\n\nHowever, if we are looking at an alpine-based container, then `sh` will be busybox.",
+      "revId": "f0970a7e78ed37d546c135f99ab9b383d1bcdec3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a0d3331_f4fee8ee",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-27T21:38:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "37fd92fa_9f06a95e",
       "revId": "f0970a7e78ed37d546c135f99ab9b383d1bcdec3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -188,6 +332,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7485dfb2_9cfc5ac4",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-27T21:38:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b4b3866e_40b756a2",
+      "revId": "f0970a7e78ed37d546c135f99ab9b383d1bcdec3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bdaa3bff_da8c72ac",
@@ -201,6 +363,24 @@
       "writtenOn": "2022-01-27T17:41:59Z",
       "side": 1,
       "message": "Please use `/bin/sh -c`.",
+      "revId": "f0970a7e78ed37d546c135f99ab9b383d1bcdec3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a51a103b_a78e0fbc",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-27T21:38:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bdaa3bff_da8c72ac",
       "revId": "f0970a7e78ed37d546c135f99ab9b383d1bcdec3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
