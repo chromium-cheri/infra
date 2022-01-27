@@ -34,6 +34,24 @@
       "parentUuid": "11514250_c51bb8a3",
       "revId": "3e2b18e2afe0f50e750c37a515de5870210fe419",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe2a7fba_de9b9985",
+        "filename": "go/src/infra/appengine/weetbix/frontend/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-01-27T04:39:33Z",
+      "side": 1,
+      "message": "Thanks Vadim. Your points about checking the OAuth client ID are quite reassuring.\n\nFollowing discussion with weiweilin@, we think the correct solution for obtaining the OAuth2 access tokens on the frontend is to abandon cookie authentication entirely and use Google OAuth APIs directly from the frontend (e.g. https://developers.google.com/identity/protocols/oauth2/javascript-implicit-flow).\n\nE.g. by using the following package:\nhttps://npmmirror.com/package/@chopsui/chops-signin",
+      "parentUuid": "79aedc8c_95b5409c",
+      "revId": "3e2b18e2afe0f50e750c37a515de5870210fe419",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
