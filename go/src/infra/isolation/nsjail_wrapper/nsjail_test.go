@@ -15,7 +15,9 @@
 package main
 
 import (
+	"context"
 	"fmt"
+	"log"
 	"os"
 	"os/exec"
 	"runtime"
@@ -24,6 +26,8 @@ import (
 
 	. "github.com/smartystreets/goconvey/convey"
 )
+
+const testNsjailLog = "nsjailLog"
 
 // TestHelperProcess isn't a real test
 // Inspired by: https://github.com/golang/go/blob/master/src/os/exec/exec_test.go#L758
@@ -57,15 +61,28 @@ func fakeExecCommand(command string, args ...string) *exec.Cmd {
 	return cmd
 }
 
+func testContext() context.Context {
+	ctx := context.Background()
+	f, err := os.CreateTemp("", testNsjailLog)
+	if err != nil {
+		log.Fatal(err)
+	}
+	return context.WithValue(ctx, nsjailLogKey, f)
+}
+
 func TestRunInNsjail(t *testing.T) {
 	if runtime.GOOS == "windows" {
 		t.Skip("Skipping on Windows because this will not be built or deployed for Windows.")
 	}
+
+	ctx := testContext()
 	Convey("basic command tries to run nsjail", t, func() {
-		err := RunInNsjail([]string{"cat", "hello world"})
+		err := RunInNsjail(ctx, []string{"cat", "hello world"})
 		// // override exec.Command
 		execCommand = fakeExecCommand
 		defer func() { execCommand = exec.Command }()
 		So(err.Error(), ShouldContainSubstring, "nsjail: no such file or directory")
 	})
+
+	defer os.Remove(testNsjailLog)
 }
