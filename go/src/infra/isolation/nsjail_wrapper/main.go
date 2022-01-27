@@ -14,8 +14,44 @@
 
 package main
 
-import "fmt"
+import (
+	"context"
+	"log"
+	"os"
+	"os/exec"
+	"path/filepath"
+	"strings"
+)
 
 func main() {
-	fmt.Println("hello world")
+	ctx := context.Background()
+	args := os.Args[1:]
+	ctx, err := SetupNsjailLog(ctx)
+	if err != nil {
+		log.Fatalf("setting up logstream for nsjail: %s", err.Error())
+	}
+	if filepath.IsAbs(args[0]) {
+		if err = RunInNsjail(ctx, args); err != nil {
+			log.Fatalf("running command: %s", err.Error())
+		}
+	} else if strings.Contains(args[0], "/") || strings.HasPrefix(args[0], "./") {
+		absCmd, err := filepath.Abs(args[0])
+		args[0] = absCmd
+		if err != nil {
+			log.Fatalf("obtaining absolute path: ")
+		}
+		if err = RunInNsjail(ctx, args); err != nil {
+			log.Fatalf("running command: %s", err.Error())
+		}
+	} else {
+		cmdPath, err := exec.LookPath(args[0])
+		if err != nil {
+			log.Fatalf("resolving command path: ")
+		}
+		args[0] = cmdPath
+		if err = RunInNsjail(ctx, args); err != nil {
+			log.Fatalf("running command: %s", err.Error())
+		}
+	}
+
 }
