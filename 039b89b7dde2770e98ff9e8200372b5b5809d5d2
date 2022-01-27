@@ -22,6 +22,30 @@
       },
       "revId": "039b89b7dde2770e98ff9e8200372b5b5809d5d2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ccba69ae_4c43ab20",
+        "filename": "go/src/infra/isolation/nsjail_wrapper/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-01-27T15:26:35Z",
+      "side": 1,
+      "message": "Actually, could you do this with switch instead. I think it could remove some copypasta and clutter.",
+      "parentUuid": "c46640cd_106b8689",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 3
+      },
+      "revId": "039b89b7dde2770e98ff9e8200372b5b5809d5d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
