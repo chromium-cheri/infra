@@ -15,6 +15,7 @@
 package main
 
 import (
+	"context"
 	"errors"
 	"fmt"
 	"os"
@@ -35,20 +36,24 @@ var execCommand = exec.Command
 // RunInNsjail takes in the command to be run as a []string
 // where command[0] is the executable to be run, and
 // command[1...] are the arguments to pass to the executable
-func RunInNsjail(command []string) error {
+func RunInNsjail(ctx context.Context, command []string) error {
 
-	if err := os.WriteFile(configName, Config, 0644); err != nil {
-		return fmt.Errorf("problem writing config: %s", err.Error())
+	nsjailFile, err := NsjailLogFile(ctx)
+	if err != nil {
+		return fmt.Errorf("problem retrieving nsjail log file: %s", err.Error())
 	}
+
+	logOpt := fmt.Sprintf("--log_fd %d", nsjailFile.Fd()+3)
 
 	dir, err := os.Getwd()
 	if err != nil {
 		return errors.New("could not obtain working directory")
 	}
 	nsjailPath := filepath.Join(dir, "nsjail")
-	cmdConfig := append([]string{"--config", configName}, command...)
+	cmdConfig := append([]string{"--config", configName, logOpt, "--seccomp_log"}, command...)
 	nsjailCmd := execCommand(nsjailPath, cmdConfig...)
 
+	// Configure stdin/stdout/stderr
 	nsjailCmd.Stdin = os.Stdin
 	nsjailCmd.Stdout = os.Stdout
 	nsjailCmd.Stderr = os.Stderr
