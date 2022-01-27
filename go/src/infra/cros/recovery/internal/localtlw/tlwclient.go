@@ -27,6 +27,7 @@ import (
 	"infra/cros/recovery/internal/localtlw/rpm"
 	"infra/cros/recovery/internal/localtlw/servod"
 	"infra/cros/recovery/internal/localtlw/ssh"
+	tlw_xmlrpc "infra/cros/recovery/internal/localtlw/xmlrpc"
 	"infra/cros/recovery/internal/log"
 	"infra/cros/recovery/tlw"
 	"infra/libs/sshpool"
@@ -106,11 +107,11 @@ func New(ufs UFSClient, csac CSAClient) (tlw.Access, error) {
 
 // Close closes all used resources.
 func (c *tlwClient) Close(ctx context.Context) error {
-	for name, dc := range c.containers {
-		if err := dc.StopContainer(ctx); err != nil {
-			log.Debug(ctx, "Fail to stop container %q!", name)
-		}
-	}
+	// for name, dc := range c.containers {
+	// 	if err := dc.StopContainer(ctx); err != nil {
+	// 		log.Debug(ctx, "Fail to stop container %q!", name)
+	// 	}
+	// }
 	if err := c.sshPool.Close(); err != nil {
 		return errors.Annotate(err, "tlw client").Err()
 	}
@@ -156,6 +157,7 @@ func (c *tlwClient) Run(ctx context.Context, req *tlw.RunRequest) *tlw.RunResult
 	// Servod-container does not have ssh access so to execute ay commands
 	// we need use docker client.
 	if c.isServoHost(req.GetResource()) && isServodContainer(dut) {
+		log.Info(ctx, "Container run...")
 		d, err := c.dockerClient(ctx, servoContainerName(dut))
 		if err != nil {
 			return &tlw.RunResult{
@@ -186,6 +188,7 @@ func (c *tlwClient) Run(ctx context.Context, req *tlw.RunRequest) *tlw.RunResult
 			}
 		}
 	}
+	log.Info(ctx, "Regular run... %s", req.GetResource())
 	return ssh.Run(ctx, c.sshPool, localproxy.BuildAddr(req.GetResource()), fullCmd)
 }
 
@@ -264,14 +267,12 @@ func (c *tlwClient) startServodContainer(ctx context.Context, dut *tlw.Dut) erro
 		}
 	}
 	res, err := d.StartContainer(ctx, &docker.StartContainerRequest{
-		Detached:    true,
-		ImageName:   dockerServodImageName(),
-		ExposePorts: []string{sp},
-		EnvVar:      envVar,
-		Volumes:     []string{"/dev:/dev"},
-		Network:     "host",
-		Privileged:  true,
-		Exec:        []string{"bash", "/start_servod.sh"},
+		Detached:   true,
+		ImageName:  dockerServodImageName(),
+		EnvVar:     envVar,
+		Volumes:    []string{"/dev:/dev"},
+		Privileged: true,
+		Exec:       []string{"bash", "/start_servod.sh"},
 	}, time.Hour)
 	if err != nil {
 		return errors.Annotate(err, "start servod container").Err()
@@ -341,19 +342,30 @@ func (c *tlwClient) CallServod(ctx context.Context, req *tlw.CallServodRequest) 
 	if dut.ServoHost == nil || dut.ServoHost.Name == "" {
 		return fail(errors.Reason("call servod %q: servo not found", req.Resource).Err())
 	}
+	var val *xmlrpc.Value
 	if isServodContainer(dut) {
-		return fail(errors.Reason("Running commands on servod container is not supported yet!").Err())
+		d, err := c.dockerClient(ctx, servoContainerName(dut))
+		if err != nil {
+			return fail(err)
+		}
+		var addr string
+		if addr, err = d.IPAddress(ctx); err != nil {
+			return fail(err)
+		}
+		rpc := tlw_xmlrpc.New(addr, dut.ServoHost.ServodPort)
+		val, err = servod.Call(ctx, rpc, req.Method, req.Args)
+	} else {
+		s, err := c.servodPool.Get(
+			localproxy.BuildAddr(dut.ServoHost.Name),
+			int32(dut.ServoHost.ServodPort),
+			func() ([]string, error) {
+				return dutinfo.GenerateServodParams(dut, req.Options)
+			})
+		if err != nil {
+			return fail(err)
+		}
+		val, err = s.Call(ctx, c.sshPool, req.Method, req.Args)
 	}
-	s, err := c.servodPool.Get(
-		localproxy.BuildAddr(dut.ServoHost.Name),
-		int32(dut.ServoHost.ServodPort),
-		func() ([]string, error) {
-			return dutinfo.GenerateServodParams(dut, req.Options)
-		})
-	if err != nil {
-		return fail(err)
-	}
-	val, err := s.Call(ctx, c.sshPool, req.Method, req.Args)
 	if err != nil {
 		return fail(err)
 	}
@@ -363,8 +375,7 @@ func (c *tlwClient) CallServod(ctx context.Context, req *tlw.CallServodRequest) 
 	}
 }
 
-// CallServod executes a command on servod related to resource name.
-// Commands will be run against servod on servo-host.
+// CallBluetoothPeer executes a command on bluetooth-peer service.
 func (c *tlwClient) CallBluetoothPeer(ctx context.Context, req *tlw.CallBluetoothPeerRequest) *tlw.CallBluetoothPeerResponse {
 	// Translator to convert error to response structure.
 	fail := func(err error) *tlw.CallBluetoothPeerResponse {

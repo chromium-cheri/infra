@@ -275,6 +275,28 @@ func (d *DockerClient) ContainerIsUp(ctx context.Context) (bool, error) {
 	return false, nil
 }
 
+// IPAddress reads assigned Ip address for container.
+func (d *DockerClient) IPAddress(ctx context.Context) (string, error) {
+	args := []string{"inspect", "--format='{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}'", d.name}
+	res, err := runWithTimeout(ctx, time.Minute, "docker", args...)
+	if enableDebugLogging {
+		log.Printf("Run docker exec %q: exitcode: %v", d.name, res.ExitCode)
+		log.Printf("Run docker exec %q: stdout: %v", d.name, res.Stdout)
+		log.Printf("Run docker exec %q: stderr: %v", d.name, res.Stderr)
+		log.Printf("Run docker exec %q: err: %v", d.name, err)
+	}
+	if err != nil {
+		return "", errors.Annotate(err, "ip address %q", d.name).Err()
+	} else if res.ExitCode != 0 {
+		return "", errors.Reason("ip address %q: fail with exit code %v", d.name, res.ExitCode).Err()
+	}
+	addr := strings.Trim(strings.TrimSpace(res.Stdout), "'")
+	if enableDebugLogging {
+		log.Printf("IPAddress %q: %v", d.name, addr)
+	}
+	return addr, nil
+}
+
 // runResult holds info of execution.
 type runResult struct {
 	ExitCode int
