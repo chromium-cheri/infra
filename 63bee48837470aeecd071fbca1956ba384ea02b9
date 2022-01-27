@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59a53c66_474ac4ca",
+        "filename": "appengine/monorail/static_src/react/IssueWizard.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2022-01-27T21:16:20Z",
+      "side": 1,
+      "message": "const?",
+      "range": {
+        "startLine": 80,
+        "startChar": 2,
+        "endLine": 80,
+        "endChar": 5
+      },
+      "revId": "63bee48837470aeecd071fbca1956ba384ea02b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a14f326e_37e32c80",
+        "filename": "appengine/monorail/static_src/react/IssueWizard.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2022-01-27T21:16:20Z",
+      "side": 1,
+      "message": "const?",
+      "range": {
+        "startLine": 108,
+        "startChar": 2,
+        "endLine": 108,
+        "endChar": 5
+      },
+      "revId": "63bee48837470aeecd071fbca1956ba384ea02b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c2ff33a_19c7c4e6",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/SelectMenu.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2022-01-27T21:16:20Z",
+      "side": 1,
+      "message": "Is this supposed to be option.value as well? It seems a little weird to me or maybe I\u0027ve misunderstood what the option entity is here?",
+      "range": {
+        "startLine": 131,
+        "startChar": 0,
+        "endLine": 131,
+        "endChar": 28
+      },
+      "revId": "63bee48837470aeecd071fbca1956ba384ea02b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
