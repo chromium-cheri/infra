@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "94897154_a305099a",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-27T22:02:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b4002c1_4e60b3e9",
+      "range": {
+        "startLine": 142,
+        "startChar": 22,
+        "endLine": 142,
+        "endChar": 27
+      },
+      "revId": "f5276f81b810d6d28beacc78f22d491a4094707b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a0c58390_0fb989d0",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4b43dd8_9b41a51a",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-27T22:02:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a0c58390_0fb989d0",
+      "range": {
+        "startLine": 174,
+        "startChar": 3,
+        "endLine": 174,
+        "endChar": 10
+      },
+      "revId": "f5276f81b810d6d28beacc78f22d491a4094707b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "efb6fbd3_ae5111a6",
@@ -77,6 +125,24 @@
       "writtenOn": "2022-01-27T21:47:27Z",
       "side": 1,
       "message": "Please add a comment that we print the containers to test connectivity.",
+      "revId": "f5276f81b810d6d28beacc78f22d491a4094707b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66aa53c8_74e317ee",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 738,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-27T22:02:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "efb6fbd3_ae5111a6",
       "revId": "f5276f81b810d6d28beacc78f22d491a4094707b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
