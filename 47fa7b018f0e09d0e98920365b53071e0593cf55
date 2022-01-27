@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a8501a6_7c456072",
+        "filename": "appengine/monorail/static_src/react/IssueWizard.tsx",
+        "patchSetId": 16
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-01-27T01:25:13Z",
+      "side": 1,
+      "message": "Are there any unit tests needed for these functions?",
+      "revId": "47fa7b018f0e09d0e98920365b53071e0593cf55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "986ec9d2_15c44b52",
+        "filename": "appengine/monorail/static_src/react/IssueWizard.tsx",
+        "patchSetId": 16
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-01-27T01:25:13Z",
+      "side": 1,
+      "message": "Agree with Yuxuan that these are better in a helper file than here.",
+      "revId": "47fa7b018f0e09d0e98920365b53071e0593cf55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6890e36a_eb4e70f8",
+        "filename": "appengine/monorail/static_src/react/IssueWizard.tsx",
+        "patchSetId": 16
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-01-27T01:25:13Z",
+      "side": 1,
+      "message": "nit: control flow may be a bit simpler if it returns immediately. (Would no longer need an `os` variable or the `!os` check under Linux.) Same for getBrowser().",
+      "revId": "47fa7b018f0e09d0e98920365b53071e0593cf55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6081744_d6e0fe71",
+        "filename": "appengine/monorail/static_src/react/IssueWizard.tsx",
+        "patchSetId": 16
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-01-27T01:25:13Z",
+      "side": 1,
+      "message": "nit: missing ;",
+      "revId": "47fa7b018f0e09d0e98920365b53071e0593cf55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8427a7a6_74c34fcc",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/DetailsStep.tsx",
+        "patchSetId": 16
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-01-27T01:25:13Z",
+      "side": 1,
+      "message": "Missing comma",
+      "revId": "47fa7b018f0e09d0e98920365b53071e0593cf55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9b9e534_9830b088",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/LandingStep.tsx",
+        "patchSetId": 16
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-01-27T01:25:13Z",
+      "side": 1,
+      "message": "Looks like this may be an issue with a rebase.",
+      "revId": "47fa7b018f0e09d0e98920365b53071e0593cf55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
