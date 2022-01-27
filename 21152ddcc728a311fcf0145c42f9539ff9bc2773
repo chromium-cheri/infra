@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b43a5c82_5fa5a2d6",
+        "filename": "go/src/infra/cros/cmd/k8s-management/app-roller/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-01-27T01:01:19Z",
+      "side": 1,
+      "message": "suggest metricsProject if it\u0027s only for metrics",
+      "range": {
+        "startLine": 70,
+        "startChar": 2,
+        "endLine": 70,
+        "endChar": 14
+      },
+      "revId": "21152ddcc728a311fcf0145c42f9539ff9bc2773",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98f9d790_ba516737",
+        "filename": "go/src/infra/cros/cmd/k8s-management/app-roller/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-01-27T01:01:19Z",
+      "side": 1,
+      "message": "The way this is threading a new side dependency all the way through multiple levels of functions is kind of bad from readability/code organization.\n\nAlso this file is really big.\n\nSuggest pulling out the logging to a helper package and attaching it to the context.\n\nExample only:\n\n main() {\n  ctx, uploadFunc \u003d changelog.WithBQUploader(ctx)\n  defer uploadFunc()\n  rolloutApp(ctx, ...)\n }\n \n applyToK8s(ctx, ...) {\n  c :\u003d apply(...)\n  changelog.LogChange(ctx, c)\n }\n \nThe context part can be bikeshed, but do recommend pulling out a separate package to help with namespacing, especially since the names aren\u0027t very good.",
+      "range": {
+        "startLine": 114,
+        "startChar": 44,
+        "endLine": 114,
+        "endChar": 46
+      },
+      "revId": "21152ddcc728a311fcf0145c42f9539ff9bc2773",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e35af6d_55999597",
+        "filename": "go/src/infra/cros/cmd/k8s-management/app-roller/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-01-27T01:01:19Z",
+      "side": 1,
+      "message": "s//changeRecord/\n\nAvoid plural type names.  Plural should mean slice of types (type foos []foo), and in that case should just use the slice type directly.",
+      "range": {
+        "startLine": 477,
+        "startChar": 5,
+        "endLine": 477,
+        "endChar": 12
+      },
+      "revId": "21152ddcc728a311fcf0145c42f9539ff9bc2773",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d18c300_3f23e4ed",
+        "filename": "go/src/infra/cros/cmd/k8s-management/app-roller/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 512,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-01-27T01:01:19Z",
+      "side": 1,
+      "message": "bad name",
+      "range": {
+        "startLine": 512,
+        "startChar": 5,
+        "endLine": 512,
+        "endChar": 9
+      },
+      "revId": "21152ddcc728a311fcf0145c42f9539ff9bc2773",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
