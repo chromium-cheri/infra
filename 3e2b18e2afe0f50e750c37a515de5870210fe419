@@ -52,6 +52,24 @@
       "parentUuid": "79aedc8c_95b5409c",
       "revId": "3e2b18e2afe0f50e750c37a515de5870210fe419",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0da9bd1e_64d6c942",
+        "filename": "go/src/infra/appengine/weetbix/frontend/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1003293
+      },
+      "writtenOn": "2022-01-27T23:31:06Z",
+      "side": 1,
+      "message": "This case is why `-frontend-client-id` is called like that :) \n\nIt will be needed on the frontend side to initiate OAuth2 login flow. If you want to serve HTML/JS code statically, you can actually fetch `-frontend-client-id` in Javascript URL Fetch by hitting /auth/api/v1/server/client_id, e.g. https://luci-change-verifier.appspot.com/auth/api/v1/server/client_id\n\nOtherwise you\u0027ll need to either hardcode it, or server HTML dynamically to be able to substitute client_id there.",
+      "parentUuid": "fe2a7fba_de9b9985",
+      "revId": "3e2b18e2afe0f50e750c37a515de5870210fe419",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
