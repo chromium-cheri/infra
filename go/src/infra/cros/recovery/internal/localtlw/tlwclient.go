@@ -699,7 +699,7 @@ func (c *tlwClient) isServoHost(host string) bool {
 
 // getStableVersion receives stable versions of device.
 func (c *tlwClient) getStableVersion(ctx context.Context, dut *tlw.Dut) (*tlw.StableVersion, error) {
-	req := &fleet.GetStableVersionRequest{Hostname: dut.Name}
+	req := &fleet.GetStableVersionRequest{Hostname: "chromeos6-row9-rack4-host5" /*dut.Name*/}
 	res, err := c.csaClient.GetStableVersion(ctx, req)
 	if err != nil {
 		if status.Code(err) == codes.NotFound {
@@ -773,10 +773,10 @@ func (c *tlwClient) dockerClient(ctx context.Context) (docker.Client, error) {
 	if err != nil {
 		return nil, errors.Annotate(err, "docker client").Err()
 	}
-	// Print the containers to test connectivity.
-	if err = d.PrintAll(ctx); err != nil {
-		return nil, errors.Annotate(err, "docker client").Err()
-	}
+	// // Print the containers to test connectivity.
+	// if err = d.PrintAll(ctx); err != nil {
+	// 	return nil, errors.Annotate(err, "docker client").Err()
+	// }
 	return d, nil
 }
 
