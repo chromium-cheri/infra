@@ -22,6 +22,30 @@
       },
       "revId": "559f3c4bb611ba72da7acac567dba1d71415efe1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96513d29_bfcd1ab8",
+        "filename": "recipes/recipe_modules/powershell/api.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-01-28T00:58:27Z",
+      "side": 1,
+      "message": "Hope this cleans it up a bit. It\u0027s basically checking if the dictionary entry for \u0027success\u0027 exists. Then it checks if the entry is a failure (false).",
+      "parentUuid": "868a63aa_2f9c5f1a",
+      "range": {
+        "startLine": 45,
+        "startChar": 6,
+        "endLine": 46,
+        "endChar": 64
+      },
+      "revId": "559f3c4bb611ba72da7acac567dba1d71415efe1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
