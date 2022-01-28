@@ -33,6 +33,24 @@
       "message": "Please document this field.",
       "revId": "46723cb41b3d12cf539a142e89c6fe98adb26c50",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc72fc0e_6185a93e",
+        "filename": "go/src/infra/cros/recovery/tlw/models.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-28T18:55:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "11d8e82c_381a5d51",
+      "revId": "46723cb41b3d12cf539a142e89c6fe98adb26c50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
