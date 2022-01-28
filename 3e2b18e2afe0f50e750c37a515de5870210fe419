@@ -70,6 +70,24 @@
       "parentUuid": "fe2a7fba_de9b9985",
       "revId": "3e2b18e2afe0f50e750c37a515de5870210fe419",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b29a5dd_e9c1161f",
+        "filename": "go/src/infra/appengine/weetbix/frontend/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-01-28T05:59:40Z",
+      "side": 1,
+      "message": "Following attempts to use the pure client-side OAuth solution and further discussion with Weiwei, I have gone back to the \"exchange Weetbix cookies for an OAuth token\" solution.\n\nI will add you on the CL that adds the relevant endpoint for this. Justification will be provided there.",
+      "parentUuid": "0da9bd1e_64d6c942",
+      "revId": "3e2b18e2afe0f50e750c37a515de5870210fe419",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
