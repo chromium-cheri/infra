@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13a42345_22a89af9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-01-28T06:34:10Z",
+      "side": 1,
+      "message": "TL;DR: We tried the pure client-side OAuth solution and found some limitations with respect to development workflow and testing. The easiest solution seems to be to stick with the cookies for the site primary authentication, then offer an endpoint to exchange the cookie for the OAuth token to make pRPC calls.",
+      "revId": "7ae232c2707283b994a0f2b4ed73884a0029e640",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
