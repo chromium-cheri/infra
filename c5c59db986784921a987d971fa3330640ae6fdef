@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4eba786_cf46b2cf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-01-28T21:50:24Z",
+      "side": 1,
+      "message": "Added peripheral_wifi_state and peripheral_features in schedulablelebles.peripherals.  They will be used to convert to swarming dimensions.\n\nAlso added wifi.features and router.features in UFS.  wifi.features will be used to convert to shedulablelabels,  router.features will be used in paris to for individual router features. \n\nfeature enum is inside peripherals to anticipate/share with other peripheral support such as bluetooth peers. Can move it under wifi message if you think it\u0027s better. \n\n",
+      "revId": "c5c59db986784921a987d971fa3330640ae6fdef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
