@@ -95,16 +95,26 @@ func (c *Client) DownloadFileFromGitiles(ctx context.Context, host, project, ref
 	if err != nil {
 		return "", err
 	}
-	req := &gitilespb.DownloadFileRequest{
-		Project:    project,
-		Path:       path,
-		Committish: ref,
-	}
-	contents, err := gc.DownloadFile(ctx, req)
+
+	ch := make(chan string, 1)
+	err = shared.DoWithRetry(ctx, shared.LongerOpts, func() error {
+		req := &gitilespb.DownloadFileRequest{
+			Project:    project,
+			Path:       path,
+			Committish: ref,
+		}
+		contents, err := gc.DownloadFile(ctx, req)
+		if err != nil {
+			return err
+		}
+		ch <- contents.Contents
+		return nil
+	})
 	if err != nil {
 		return "", err
 	}
-	return contents.Contents, err
+	contents := <-ch
+	return contents, nil
 }
 
 // DownloadFileFromGitilesToPath downloads a file from Gitiles to a specified path.
