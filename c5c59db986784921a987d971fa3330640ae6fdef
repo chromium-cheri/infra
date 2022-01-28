@@ -16,6 +16,46 @@
       "message": "Added peripheral_wifi_state and peripheral_features in schedulablelebles.peripherals.  They will be used to convert to swarming dimensions.\n\nAlso added wifi.features and router.features in UFS.  wifi.features will be used to convert to shedulablelabels,  router.features will be used in paris to for individual router features. \n\nfeature enum is inside peripherals to anticipate/share with other peripheral support such as bluetooth peers. Can move it under wifi message if you think it\u0027s better. \n\n",
       "revId": "c5c59db986784921a987d971fa3330640ae6fdef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b4c5cbc_1bdefb80",
+        "filename": "go/src/infra/libs/skylab/inventory/device.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-28T22:26:52Z",
+      "side": 1,
+      "message": "does all peripherals capabilities will be here? (like for btpeer and Chameleon)\n\nif not then please name it as wifi_router_features",
+      "range": {
+        "startLine": 478,
+        "startChar": 19,
+        "endLine": 478,
+        "endChar": 38
+      },
+      "revId": "c5c59db986784921a987d971fa3330640ae6fdef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "729074c1_e3216a6a",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/peripherals.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-28T22:26:52Z",
+      "side": 1,
+      "message": "extra empty line",
+      "revId": "c5c59db986784921a987d971fa3330640ae6fdef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
