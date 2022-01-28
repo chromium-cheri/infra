@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c07b1a6_d688a2b0",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/skylab_local_state/cmd/load.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2022-01-28T00:20:01Z",
+      "side": 1,
+      "message": "just cleaner syntax to initialize a map",
+      "range": {
+        "startLine": 369,
+        "startChar": 1,
+        "endLine": 369,
+        "endChar": 12
+      },
+      "revId": "c5716c78851370d07f8c280d149ce2a9b2f5b64c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
