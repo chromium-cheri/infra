@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b19b1fd_267b6789",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_types_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-01-28T21:32:59Z",
+      "side": 1,
+      "message": "Ack. I will merge this CL, and will make the suggested change in a different CL, otherwise rebasing will be a problem since other CLs might be getting merged.",
+      "parentUuid": "362147e8_f8838216",
+      "range": {
+        "startLine": 113,
+        "startChar": 17,
+        "endLine": 113,
+        "endChar": 28
+      },
+      "revId": "efd5d2661f6697f4f9ee270781f1d39be9d4b448",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cbba77d0_4fcaa1ca",
@@ -71,6 +95,30 @@
       "writtenOn": "2022-01-27T22:22:39Z",
       "side": 1,
       "message": "i think better to call it is_servo_ccd as we chan agains the servo_type from servod and if we create verifier agains servo_type from inventory we can call it as is_servo_type_ccd/micro/v4/v4p1/v3",
+      "range": {
+        "startLine": 118,
+        "startChar": 17,
+        "endLine": 118,
+        "endChar": 34
+      },
+      "revId": "efd5d2661f6697f4f9ee270781f1d39be9d4b448",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3a7b3d5_ea82d807",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_types_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-01-28T21:32:59Z",
+      "side": 1,
+      "message": "Same, will handle this in another CL.",
+      "parentUuid": "cbba77d0_4fcaa1ca",
       "range": {
         "startLine": 118,
         "startChar": 17,
