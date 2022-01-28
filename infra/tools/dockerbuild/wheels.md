@@ -3264,12 +3264,12 @@ wheel: <
 
 ## **infra_libs-py2**
 
-### 2.2.1
+### 2.3.0
 
 ```protobuf
 wheel: <
   name: "infra/python/wheels/infra_libs-py2"
-  version: "version:2.2.1"
+  version: "version:2.3.0"
 >
 ```
 
@@ -6868,6 +6868,20 @@ wheel: <
 wheel: <
   name: "infra/python/wheels/tensorflow/${vpython_platform}"
   version: "version:2.6.0"
+>
+```
+
+
+* *mac-x64-cp38*
+* *manylinux-x64-py3*
+* *windows-x64-py3*
+
+### 2.7.0
+
+```protobuf
+wheel: <
+  name: "infra/python/wheels/tensorflow/${vpython_platform}"
+  version: "version:2.7.0"
 >
 ```
 
