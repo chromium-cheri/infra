@@ -2679,6 +2679,18 @@ wheel: <
 
 ## **google-cloud-storage**
 
+### 1.41.1
+
+```protobuf
+wheel: <
+  name: "infra/python/wheels/google-cloud-storage-py2_py3"
+  version: "version:1.41.1"
+>
+```
+
+
+* *universal*
+
 ### 1.6.0
 
 ```protobuf
@@ -3264,12 +3276,12 @@ wheel: <
 
 ## **infra_libs-py2**
 
-### 2.2.1
+### 2.3.0
 
 ```protobuf
 wheel: <
   name: "infra/python/wheels/infra_libs-py2"
-  version: "version:2.2.1"
+  version: "version:2.3.0"
 >
 ```
 
