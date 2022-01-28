@@ -35,6 +35,42 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "94961695_b18fedf7",
+        "filename": "appengine/monorail/static_src/react/IssueWizard.tsx",
+        "patchSetId": 16
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1434285
+      },
+      "writtenOn": "2022-01-28T06:42:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "986ec9d2_15c44b52",
+      "revId": "47fa7b018f0e09d0e98920365b53071e0593cf55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59966436_c8b34a3e",
+        "filename": "appengine/monorail/static_src/react/IssueWizard.tsx",
+        "patchSetId": 16
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1434285
+      },
+      "writtenOn": "2022-01-28T06:42:56Z",
+      "side": 1,
+      "message": "I\u0027m not sure how I would write unit tests here, short of just mocking out window.navigator, which wouldn\u0027t really do much.",
+      "parentUuid": "4a8501a6_7c456072",
+      "revId": "47fa7b018f0e09d0e98920365b53071e0593cf55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6890e36a_eb4e70f8",
@@ -48,6 +84,24 @@
       "writtenOn": "2022-01-27T01:25:13Z",
       "side": 1,
       "message": "nit: control flow may be a bit simpler if it returns immediately. (Would no longer need an `os` variable or the `!os` check under Linux.) Same for getBrowser().",
+      "revId": "47fa7b018f0e09d0e98920365b53071e0593cf55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11b45b8f_22989d0e",
+        "filename": "appengine/monorail/static_src/react/IssueWizard.tsx",
+        "patchSetId": 16
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1434285
+      },
+      "writtenOn": "2022-01-28T06:42:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6890e36a_eb4e70f8",
       "revId": "47fa7b018f0e09d0e98920365b53071e0593cf55",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +123,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b73304ee_b5445754",
+        "filename": "appengine/monorail/static_src/react/IssueWizard.tsx",
+        "patchSetId": 16
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1434285
+      },
+      "writtenOn": "2022-01-28T06:42:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f6081744_d6e0fe71",
+      "revId": "47fa7b018f0e09d0e98920365b53071e0593cf55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8427a7a6_74c34fcc",
@@ -86,6 +158,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7937a2c_29caf7b3",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/DetailsStep.tsx",
+        "patchSetId": 16
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1434285
+      },
+      "writtenOn": "2022-01-28T06:42:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8427a7a6_74c34fcc",
+      "revId": "47fa7b018f0e09d0e98920365b53071e0593cf55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e9b9e534_9830b088",
@@ -99,6 +189,24 @@
       "writtenOn": "2022-01-27T01:25:13Z",
       "side": 1,
       "message": "Looks like this may be an issue with a rebase.",
+      "revId": "47fa7b018f0e09d0e98920365b53071e0593cf55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c820bd3_1b1e63b4",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/LandingStep.tsx",
+        "patchSetId": 16
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1434285
+      },
+      "writtenOn": "2022-01-28T06:42:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e9b9e534_9830b088",
       "revId": "47fa7b018f0e09d0e98920365b53071e0593cf55",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

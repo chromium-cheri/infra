@@ -146,6 +146,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "93701b69_26b6c9fe",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/DetailsStep.tsx",
+        "patchSetId": 14
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1434285
+      },
+      "writtenOn": "2022-01-28T06:42:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe1f0f5e_60b48c61",
+      "revId": "c03de2f6fbaaa9eae4ff4571b372b5cd5fedd929",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b0a37c6e_f5c36067",
