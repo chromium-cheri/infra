@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03721ee9_39e0da93",
+        "filename": "go/src/infra/appengine/weetbix/frontend/handlers/auth_state.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-01-28T06:42:44Z",
+      "side": 1,
+      "message": "MILO does not have this in its /authState implementation, but I thought it was safer to get some positive attestation this is not a cross-origin request before returning the token.\n\nhttps://cheatsheetseries.owasp.org/cheatsheets/XS_Leaks_Cheat_Sheet.html#fetch-metadata-sec-fetch-site\n\nI am hoping this will protect us against someone changing the CORS policy for Weetbix (e.g. by someone adding new response headers or responding to preflight requests), and whatever flavour of XSSI / Cross-site data leak vulnerability is currently in vogue.",
+      "revId": "9943e19a75c9d4721a17a4a5898e48e8fa2824c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbba113c_d68ed20c",
+        "filename": "go/src/infra/appengine/weetbix/frontend/handlers/auth_state.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-01-28T06:42:44Z",
+      "side": 1,
+      "message": "FYI @vadimsh when you originally discussed this in\nhttps://chromium-review.googlesource.com/c/infra/infra/+/3414790/comments/11514250_c51bb8a3\nyou mentioned passing this an XSRF token. I believe this is not necessary.\n\nI came to this conclusion after noticing MILO does not require its /authState endpoint to validate a XSRF token before it returns a result:\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/milo/frontend/get_auth_state.go?q\u003dgetAuthState\u0026type\u003dcs\n\nI believe makes sense from the point of view that XSRF Tokens only work because sites running on other origins cannot read value of the returned token. If this is the case, then those sites should not be able to see the value of authState either (although they can trigger a simple request to authState).\n\nAs noted above, rather than rely on the browser\u0027s default CORS policy, I have tried to positively assert the intended data recipient by verifying the Sec-Fetch-Site client header above.",
+      "revId": "9943e19a75c9d4721a17a4a5898e48e8fa2824c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
