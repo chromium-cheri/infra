@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "41ac3c7b_20f30834",
+        "filename": "go/src/infra/libs/skylab/inventory/device.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-28T23:45:16Z",
+      "side": 1,
+      "message": "then we should not put it in side wifi structure in ufs version, right?\n\nif the features one for all them ufs has to be present under peripherals (not wifi) structure",
+      "parentUuid": "c8c36152_210f0949",
+      "range": {
+        "startLine": 478,
+        "startChar": 19,
+        "endLine": 478,
+        "endChar": 38
+      },
+      "revId": "c5c59db986784921a987d971fa3330640ae6fdef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "729074c1_e3216a6a",
         "filename": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/peripherals.proto",
         "patchSetId": 1
