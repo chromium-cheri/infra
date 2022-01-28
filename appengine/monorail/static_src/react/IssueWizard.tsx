@@ -10,6 +10,7 @@ import LandingStep from './issue-wizard/LandingStep.tsx';
 import DetailsStep from './issue-wizard/DetailsStep.tsx'
 import {IssueWizardPersona} from './issue-wizard/IssueWizardTypes.tsx';
 import CustomQuestionsStep from './issue-wizard/CustomQuestionsStep.tsx';
+import {CustomQuestionType} from './issue-wizard/IssueWizardTypes';
 
 /**
  * Base component for the issue filing wizard, wrapper for other components.
