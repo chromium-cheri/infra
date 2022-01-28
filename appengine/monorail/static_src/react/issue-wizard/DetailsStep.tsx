@@ -41,12 +41,14 @@ type Props = {
   setTextValues: Function,
   category: string,
   setActiveStep: Function,
+  osName: string,
+  browserName: string
 };
 
 export default function DetailsStep(props: Props): React.ReactElement {
   const classes = useStyles();
 
-  const {textValues, setTextValues, category, setActiveStep} = props;
+  const {textValues, setTextValues, category, setActiveStep, osName, browserName} = props;
   const handleChange = (valueName: string) => (e: React.ChangeEvent<HTMLInputElement>) => {
     const textInput = e.target.value;
     setTextValues({...textValues, [valueName]: textInput});
@@ -77,7 +79,15 @@ export default function DetailsStep(props: Props): React.ReactElement {
             <input type="file" accept="image/*" multiple />
 
         </form>
+
+        <h3 className={classes.subheader}>
+          Please confirm that the following version information is correct. <span className={classes.red}>*</span>
+        </h3>
+        <h4 className={classes.subheader}> Operating System: {osName} | Browser: {browserName} </h4>
+
         <DotMobileStepper nextEnabled={nextEnabled} activeStep={1} setActiveStep={setActiveStep}/>
+
     </>
+
   );
 }
