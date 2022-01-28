@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "868c14f1_631953b2",
+        "filename": "appengine/monorail/static_src/react/IssueWizard.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2022-01-28T17:47:55Z",
+      "side": 1,
+      "message": "I recommend using a bug to track issues something like:\n// TODO(crbug.com/monorail/####): Foo",
+      "range": {
+        "startLine": 42,
+        "startChar": 7,
+        "endLine": 42,
+        "endChar": 23
+      },
+      "revId": "5de218a9a396c8d2f154b952740e343f6ee118d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8ec9658_d70889c5",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/CustomQuestions/InputTypeCustomQuestion.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2022-01-28T17:47:55Z",
+      "side": 1,
+      "message": "s/userSytles/userStyles/g",
+      "range": {
+        "startLine": 9,
+        "startChar": 6,
+        "endLine": 9,
+        "endChar": 16
+      },
+      "revId": "5de218a9a396c8d2f154b952740e343f6ee118d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79d92c41_b5475c64",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/CustomQuestions/InputTypeCustomQuestion.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2022-01-28T17:47:55Z",
+      "side": 1,
+      "message": "For my understanding, is returning empty angle brackets standard here?",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 6
+      },
+      "revId": "5de218a9a396c8d2f154b952740e343f6ee118d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
