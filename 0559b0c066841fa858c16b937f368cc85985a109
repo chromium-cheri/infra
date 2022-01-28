@@ -106,6 +106,24 @@
       "parentUuid": "d628f19d_32a34af6",
       "revId": "0559b0c066841fa858c16b937f368cc85985a109",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b9a6133_a8d182b7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2022-01-28T18:10:16Z",
+      "side": 1,
+      "message": "Oh, good catch, I\u0027ll update once I\u0027ve taken care of the property value.",
+      "parentUuid": "ae671867_ada5492b",
+      "revId": "0559b0c066841fa858c16b937f368cc85985a109",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
