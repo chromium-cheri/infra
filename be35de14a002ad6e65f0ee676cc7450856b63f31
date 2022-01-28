@@ -33,6 +33,23 @@
       "message": "LGTM. ",
       "revId": "be35de14a002ad6e65f0ee676cc7450856b63f31",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22fa904a_47f80b47",
+        "filename": "go/src/infra/cros/recovery/config_servo.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 931,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-28T17:58:53Z",
+      "side": 1,
+      "message": "please apply \"run_control\": 1,",
+      "revId": "be35de14a002ad6e65f0ee676cc7450856b63f31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
