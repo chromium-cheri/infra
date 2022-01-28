@@ -50,6 +50,24 @@ func provisionExec(ctx context.Context, args *execs.RunArgs, actionArgs []string
 	return errors.Annotate(err, "cros provision").Err()
 }
 
+func downloadImageToUSBExec(ctx context.Context, args *execs.RunArgs, actionArgs []string) error {
+	// https: //source.corp.google.com/chromeos_public/src/platform/dev/src/chromiumos/test/provision/cmd/provisionserver/bootstrap/services/crosservice/crosservice.go;l=195
+	// https: //source.corp.google.com/chromeos_public/src/platform/dev/src/chromiumos/test/provision/cmd/provisionserver/bootstrap/services/serviceadapterinterface.go;l=131
+
+	gsPath := fmt.Sprintf("%s/%s", gsCrOSImageBucket, args.DUT.StableVersion.CrosImage)
+	jobRepoURL, err := args.Access.GetCacheUrl(ctx, args.DUT.Name, gsPath)
+	if err != nil {
+		return errors.Annotate(err, "download image to usb-drive").Err()
+	}
+	image := fmt.Sprintf("%s/chromiumos_test_image.bin", jobRepoURL)
+	log.Info(ctx, "jobRepoURL = %v", image)
+	if err := args.NewServod().Set(ctx, "download_image_to_usb_dev", image); err != nil {
+		return errors.Annotate(err, "download image to usb-drive").Err()
+	}
+	return nil
+}
+
 func init() {
 	execs.Register("cros_provision", provisionExec)
+	execs.Register("servo_download_image_to_usb", downloadImageToUSBExec)
 }
