@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bdd322d8_efa9f547",
+        "filename": "go/src/infra/experimental/loganalysis/collection/gcs/gcs.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2022-01-28T04:50:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0461c041_cf843e4e",
+      "revId": "0b936b6455212fe222ef247155e2a1da093c8337",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "856d971d_1a406539",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-01-27T09:33:27Z",
       "side": 1,
       "message": "Do these need to be exported or can they be private?",
+      "revId": "0b936b6455212fe222ef247155e2a1da093c8337",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc423492_dcd52296",
+        "filename": "go/src/infra/experimental/loganalysis/collection/gcs/gcs.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2022-01-28T04:50:22Z",
+      "side": 1,
+      "message": "These need to be exported to the two main files (for both data collection and analysis).",
+      "parentUuid": "856d971d_1a406539",
       "revId": "0b936b6455212fe222ef247155e2a1da093c8337",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -58,6 +94,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "df63df86_af112a01",
+        "filename": "go/src/infra/experimental/loganalysis/collection/main.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2022-01-28T04:50:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f7a7e870_f36dddc3",
+      "range": {
+        "startLine": 114,
+        "startChar": 46,
+        "endLine": 114,
+        "endChar": 52
+      },
+      "revId": "0b936b6455212fe222ef247155e2a1da093c8337",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2c166874_e93e6df0",
@@ -71,6 +131,30 @@
       "writtenOn": "2022-01-27T09:33:27Z",
       "side": 1,
       "message": "This will download other boards passes only if there was enough fails?  I think this needs to be a separate if statement, not an else.",
+      "range": {
+        "startLine": 116,
+        "startChar": 7,
+        "endLine": 116,
+        "endChar": 8
+      },
+      "revId": "0b936b6455212fe222ef247155e2a1da093c8337",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5951d972_449b5947",
+        "filename": "go/src/infra/experimental/loganalysis/collection/main.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2022-01-28T04:50:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c166874_e93e6df0",
       "range": {
         "startLine": 116,
         "startChar": 7,
@@ -115,6 +199,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f89c8b4_163c6e88",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2022-01-28T04:50:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b8f7c16_6f906682",
+      "revId": "0b936b6455212fe222ef247155e2a1da093c8337",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0e5155e3_2a5985cf",
@@ -132,6 +234,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b34cf366_ed0fb05c",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2022-01-28T04:50:22Z",
+      "side": 1,
+      "message": "I leave the code changes related to target logs\u0027 download to a following CL.",
+      "parentUuid": "0e5155e3_2a5985cf",
+      "revId": "0b936b6455212fe222ef247155e2a1da093c8337",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1991f638_80feb96d",
@@ -145,6 +265,24 @@
       "writtenOn": "2022-01-27T09:33:27Z",
       "side": 1,
       "message": "again, why do we need to query?  shouldn\u0027t the file already be available locally?",
+      "revId": "0b936b6455212fe222ef247155e2a1da093c8337",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f85dc5af_d27cc015",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2022-01-28T04:50:22Z",
+      "side": 1,
+      "message": "I leave the code changes related to target logs\u0027 download to a following CL.",
+      "parentUuid": "1991f638_80feb96d",
       "revId": "0b936b6455212fe222ef247155e2a1da093c8337",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
