@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2711066a_3c3bb83e",
+        "filename": "go/src/infra/cros/karte/internal/frontend/datastore.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-28T23:48:59Z",
+      "side": 1,
+      "message": "`update action entity: entry sealed at %v`?",
+      "range": {
+        "startLine": 418,
+        "startChar": 29,
+        "endLine": 418,
+        "endChar": 58
+      },
+      "revId": "8313b02f2aa1a6fc5b683e5d8f7ce4ae134b3529",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
