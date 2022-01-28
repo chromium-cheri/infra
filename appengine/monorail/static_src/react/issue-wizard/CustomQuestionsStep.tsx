@@ -8,7 +8,8 @@ import {grey} from '@material-ui/core/colors';
 import DotMobileStepper from './DotMobileStepper.tsx';
 import {CustomQuestion, CustomQuestionType} from './IssueWizardTypes.tsx';
 import InputTypeCustomQuestion from './CustomQuestions/InputTypeCustomQuestion.tsx';
-import TextareaTypeCustomQuestion from './CustomQuestions/TextareaTypeCustomQuestion.tsx';
+import TextareaTypeCustomQuestion from './CustomQuestions/TextareaTypeCustomQuestion';
+import SelectorTypeCustomQuestion from './CustomQuestions/SelectorTypeCustomQuestion';
 
 const userStyles = makeStyles({
   greyText: {
@@ -54,6 +55,15 @@ export default function CustomQuestionsStep(props: Props): React.ReactElement {
             />
           );
           return;
+      case CustomQuestionType.Select:
+        customQuestions.push(
+          <SelectorTypeCustomQuestion
+            question={q.question}
+            options={q.options}
+            updateAnswers={(answer: string) => {updateAnswer(answer, i);}}
+          />
+        );
+        return;
       default:
         return;
     }

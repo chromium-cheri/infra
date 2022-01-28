@@ -7,6 +7,7 @@ import {createTheme, Theme} from '@material-ui/core/styles';
 import {makeStyles} from '@material-ui/styles';
 import MenuItem from '@material-ui/core/MenuItem';
 import TextField from '@material-ui/core/TextField';
+import {IssueWizardPersona} from './IssueWizardTypes.tsx';
 
 const theme: Theme = createTheme();
 
@@ -38,8 +39,8 @@ const useStyles = makeStyles((theme: Theme) => ({
  * @return ReactElement.
  */
 type Props = {
-  optionsList: string[] | null,
-  selectedOption: string | null,
+  optionsList: string[] | IssueWizardPersona[] |null,
+  selectedOption: string | IssueWizardPersona | null,
   setOption: Function,
 };
 

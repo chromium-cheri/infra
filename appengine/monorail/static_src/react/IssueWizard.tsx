@@ -10,6 +10,7 @@ import LandingStep from './issue-wizard/LandingStep.tsx';
 import DetailsStep from './issue-wizard/DetailsStep.tsx'
 import {IssueWizardPersona} from './issue-wizard/IssueWizardTypes.tsx';
 import CustomQuestionsStep from './issue-wizard/CustomQuestionsStep.tsx';
+import {CustomQuestionType} from './issue-wizard/IssueWizardTypes';
 
 /**
  * Base component for the issue filing wizard, wrapper for other components.
@@ -17,7 +18,7 @@ import CustomQuestionsStep from './issue-wizard/CustomQuestionsStep.tsx';
  */
 export function IssueWizard(): ReactElement {
   const [userPersona, setUserPersona] = React.useState(IssueWizardPersona.EndUser);
-  const [activeStep, setActiveStep] = React.useState(0);
+  const [activeStep, setActiveStep] = React.useState(2);
   const [category, setCategory] = React.useState('');
   const [textValues, setTextValues] = React.useState(
     {
@@ -40,7 +41,14 @@ export function IssueWizard(): ReactElement {
     page = <DetailsStep textValues={textValues} setTextValues={setTextValues} category={category} setActiveStep={setActiveStep}/>;
   } else if (activeStep === 2) {
     // TODO: (yuxuanch) get the customQuestions List
-    page = <CustomQuestionsStep setActiveStep={setActiveStep} questionsList={[]}/>;
+    const t = [
+      {
+        type: CustomQuestionType.Select,
+        question: "asdf",
+        options: ['a', 'b', 'c'],
+      }
+    ]
+    page = <CustomQuestionsStep setActiveStep={setActiveStep} questionsList={t}/>;
   }
 
   return (
