@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2cb8988_e3988663",
+        "filename": "appengine/monorail/static_src/react/IssueWizard.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2022-01-28T18:51:37Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "868c14f1_631953b2",
+      "range": {
+        "startLine": 42,
+        "startChar": 7,
+        "endLine": 42,
+        "endChar": 23
+      },
+      "revId": "5de218a9a396c8d2f154b952740e343f6ee118d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e8ec9658_d70889c5",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7200eeb6_c77450fc",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/CustomQuestions/InputTypeCustomQuestion.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2022-01-28T18:51:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e8ec9658_d70889c5",
+      "range": {
+        "startLine": 9,
+        "startChar": 6,
+        "endLine": 9,
+        "endChar": 16
+      },
+      "revId": "5de218a9a396c8d2f154b952740e343f6ee118d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "79d92c41_b5475c64",
@@ -60,6 +108,30 @@
       "writtenOn": "2022-01-28T17:47:55Z",
       "side": 1,
       "message": "For my understanding, is returning empty angle brackets standard here?",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 6
+      },
+      "revId": "5de218a9a396c8d2f154b952740e343f6ee118d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f12366f_2053502a",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/CustomQuestions/InputTypeCustomQuestion.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2022-01-28T18:51:37Z",
+      "side": 1,
+      "message": "yeah. this is a common pattern for a react component to return a list of child element. the same as \u003cReact.Fragments\u003e: https://reactjs.org/docs/fragments.html",
+      "parentUuid": "79d92c41_b5475c64",
       "range": {
         "startLine": 32,
         "startChar": 0,
