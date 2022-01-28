@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9758c160_37a16481",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-01-28T04:00:17Z",
+      "side": 1,
+      "message": "LGTM, with some suggestions. ",
+      "revId": "6b3ffca1449f3f8c14b1a894cf115a6bffb0268e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4487f35_32e15d5e",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 688,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-01-28T04:00:17Z",
+      "side": 1,
+      "message": "Tiny issue: can you please place this statement before the above statement that sets \"cc off\"? \n\nThis change will also make this analogous to how it is in lapback. \n\nReason: This log message indicates that you are about to turn off the configuration. So, it belongs before the GPIO command above is executed.",
+      "revId": "6b3ffca1449f3f8c14b1a894cf115a6bffb0268e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9cc80c50_0c76775b",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 694,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-01-28T04:00:17Z",
+      "side": 1,
+      "message": "This needs to be replaced with the actual command \"servo_dts_mode\". At this time this variable does not exist.",
+      "revId": "6b3ffca1449f3f8c14b1a894cf115a6bffb0268e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c154c4b9_ecf86028",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 694,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-01-28T04:00:17Z",
+      "side": 1,
+      "message": "I don\u0027t think this variable exists any more. Can you please replace this with the string \"servo_dts_mode\" used below?",
+      "range": {
+        "startLine": 694,
+        "startChar": 4,
+        "endLine": 694,
+        "endChar": 20
+      },
+      "revId": "6b3ffca1449f3f8c14b1a894cf115a6bffb0268e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32c9f68e_f1dbd999",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 699,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-01-28T04:00:17Z",
+      "side": 1,
+      "message": "Similar tiny issue: Can you please move this before turn-on the servo pd role to src?",
+      "revId": "6b3ffca1449f3f8c14b1a894cf115a6bffb0268e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
