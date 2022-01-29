@@ -92,6 +92,45 @@ func TestLuciEXEMain(t *testing.T) {
 				},
 			},
 		}
+		gotRevisions := &structpb.Struct{
+			Fields: map[string]*structpb.Value{
+				"got_angle_revision": {
+					Kind: &structpb.Value_StringValue{
+						StringValue: "701d51b101c8ce1a1a840a7b0dbe3f36dfc1eec9",
+					},
+				},
+				"got_revision": {
+					Kind: &structpb.Value_StringValue{
+						StringValue: "04d2ba64ba046c038f8995982ecde0a7f029da1e",
+					},
+				},
+				"got_revision_cp": {
+					Kind: &structpb.Value_StringValue{
+						StringValue: "refs/heads/main@{#964359}",
+					},
+				},
+			},
+		}
+		affectedFile := &structpb.Value_StringValue{
+			StringValue: "src/chrome/browser/extensions/extension_message_bubble_controller_unittest.cc"}
+		affectedFiles := &structpb.Struct{
+			Fields: map[string]*structpb.Value{
+				"first_100": {
+					Kind: &structpb.Value_ListValue{
+						ListValue: &structpb.ListValue{
+							Values: []*structpb.Value{
+								{Kind: affectedFile},
+							},
+						},
+					},
+				},
+				"total_count": {
+					Kind: &structpb.Value_NumberValue{
+						NumberValue: 1,
+					},
+				},
+			},
+		}
 
 		userArgs := []string{"-compilator-id", "12345", "-get-swarming-trigger-props"}
 
@@ -432,6 +471,12 @@ func TestLuciEXEMain(t *testing.T) {
 				}, map[string]*structpb.Value{
 					"swarming_trigger_properties": {
 						Kind: &structpb.Value_StructValue{StructValue: swarmingProps},
+					},
+					"got_revisions": {
+						Kind: &structpb.Value_StructValue{StructValue: gotRevisions},
+					},
+					"affected_files": {
+						Kind: &structpb.Value_StructValue{StructValue: affectedFiles},
 					},
 				}, buildbucket_pb.Status_SUCCESS)},
 			}
