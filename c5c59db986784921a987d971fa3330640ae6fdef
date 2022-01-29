@@ -173,6 +173,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9e473e15_96ea2102",
+        "filename": "go/src/infra/libs/skylab/inventory/device.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-01-29T02:12:36Z",
+      "side": 1,
+      "message": "Should this been inside of Wifi?\n\nWe have discussed this I think there may be some misunderstanding, so for have one single label is more of have one for a given peripheral, for example we don\u0027t want have \"label-wifi_componment\", \"label-wifi_protocal\", \"label-wifi_setup\" at same time and all of them can be consolidated into one label e.g. \"label-wifi_features\". But if we use it across different peripheral, one the values of such label will get super long, two it may be ambiguous for some values, e.g. \"OVER_THE_AIR\" can be used in multiple peripheral.",
+      "parentUuid": "2104893c_deb2fba6",
+      "range": {
+        "startLine": 478,
+        "startChar": 19,
+        "endLine": 478,
+        "endChar": 38
+      },
+      "revId": "c5c59db986784921a987d971fa3330640ae6fdef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "729074c1_e3216a6a",
         "filename": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/peripherals.proto",
         "patchSetId": 1
