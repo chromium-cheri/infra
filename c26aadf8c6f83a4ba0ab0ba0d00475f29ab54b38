@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da08acc1_6f7079ae",
+        "filename": "go/src/infra/cros/recovery/config_servo.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-01-29T00:12:19Z",
+      "side": 1,
+      "message": "These four repair actions are added to \"init_dut_for_servo\" which is the Python\u0027s \"servod_control\" in base_triggers as well as dut_triggers",
+      "range": {
+        "startLine": 419,
+        "startChar": 3,
+        "endLine": 422,
+        "endChar": 0
+      },
+      "revId": "c26aadf8c6f83a4ba0ab0ba0d00475f29ab54b38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
