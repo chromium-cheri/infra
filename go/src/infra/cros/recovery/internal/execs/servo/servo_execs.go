@@ -700,6 +700,25 @@ func servoServodCCToggleExec(ctx context.Context, args *execs.RunArgs, actionArg
 	return nil
 }
 
+// servoRebootDUTExec reboot DUT to recover some servo controls depending on EC console.
+//
+// Some servo controls, like lid_open, requires communicating with DUT through EC UART console.
+// Failure of this kinds of controls can be recovered by rebooting the DUT.
+func servoRebootDUTExec(ctx context.Context, args *execs.RunArgs, actionArgs []string) error {
+	if _, err := ServodCallSet(ctx, args, "power_state", "reset"); err != nil {
+		return errors.Annotate(err, "servo reboot dut").Err()
+	}
+	// Get the lid_open value which requires EC console.
+	lidOpen, err := servodGetString(ctx, args, "lid_open")
+	if err != nil {
+		return errors.Annotate(err, "servo reboot dut").Err()
+	}
+	if lidOpen != "yes" && lidOpen != "not_applicable" {
+		return errors.Reason("servo reboot dut: still fail to contact EC console after rebooting DUT").Err()
+	}
+	return nil
+}
+
 func init() {
 	execs.Register("servo_host_servod_init", servodInitActionExec)
 	execs.Register("servo_host_servod_stop", servodStopActionExec)
@@ -720,4 +739,5 @@ func init() {
 	execs.Register("servo_update_servo_firmware", servoUpdateServoFirmwareExec)
 	execs.Register("servo_fake_disconnect_dut", servoFakeDisconnectDUTExec)
 	execs.Register("servo_servod_cc_toggle", servoServodCCToggleExec)
+	execs.Register("servo_reboot_dut", servoRebootDUTExec)
 }
