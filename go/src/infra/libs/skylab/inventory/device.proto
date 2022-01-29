@@ -371,7 +371,7 @@ message HardwareCapabilities {
 //
 // Keep sorted by field names.
 //
-// NEXT TAG: 31
+// NEXT TAG: 33
 message Peripherals {
   optional bool audio_board = 6;
   // The DUT is housed in an audio box to record / replay audio for audio
@@ -445,6 +445,38 @@ message Peripherals {
   optional HardwareState wifi_state = 28;
   optional HardwareState bluetooth_state = 29;
   optional PeripheralState rpm_state = 25;
+
+
+  optional PeripheralState peripheral_wifi_state = 31;
+  // Feature enum copy from ufs peripherals.proto
+  // Next Tag: 12
+  enum Feature {
+    UNKNOWN = 0;
+    // Using Gale Router
+    LEGACY_ROUTER = 1;
+    // Using Gale Pcap
+    LEGACY_PCAP = 2;
+    // Using OpenWrt Router
+    OPENWRT_ROUTER = 3;
+    // Using OpenWrt Pcap
+    OPENWRT_PCAP = 4;
+    // Support WiFi 6
+    WIFI6 = 5;
+    // Support Wifi 6e
+    WIFI6E  = 6;
+    // Using direct ETH Cable connection between router and pcap
+    INTERCONNECT = 7;
+    // Over the air between router and pcap
+    OVER_THE_AIR = 8;
+    // Conductive setting
+    CONDUCTIVE = 9;
+    // Using Programmable Attenuator
+    ATTENUATOR = 10;
+    // Using Callbox
+    CALLBOX = 11;
+  }
+
+  repeated Feature peripheral_wifi_features = 32;
 }
 
 // Servo Firmware Channel describes the firmware expected to have on servos.

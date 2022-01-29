@@ -44,6 +44,34 @@ message Peripherals {
   // Indicate if the DUT's front camera supports region of interest
   // Deprecated.
   bool camera_roi_front = 15 [deprecated=true];
+
+  // Feature for peripherals.
+  // Next Tag: 12
+  enum Feature {
+    UNKNOWN = 0;
+    // Using Gale Router
+    LEGACY_ROUTER = 1;
+    // Using Gale Pcap
+    LEGACY_PCAP = 2;
+    // Using OpenWrt Router
+    OPENWRT_ROUTER = 3;
+    // Using OpenWrt Pcap
+    OPENWRT_PCAP = 4;
+    // Support WiFi 6
+    WIFI6 = 5;
+    // Support Wifi 6e
+    WIFI6E  = 6;
+    // Using direct ETH Cable connection between router and pcap
+    INTERCONNECT = 7;
+    // Over the air between router and pcap
+    OVER_THE_AIR = 8;
+    // Conductive setting
+    CONDUCTIVE = 9;
+    // Using Programmable Attenuator
+    ATTENUATOR = 10;
+    // Using Callbox
+    CALLBOX = 11;
+  }
 }
 
 // NOTE: RPM cannot be used as there's a same message in api/v1/models/peripherals.proto
@@ -101,7 +129,7 @@ message Audio {
   bool audio_cable = 3;
 }
 
-// Next Tag: 5
+// Next Tag: 6
 message Wifi {
   // Indicate if the device is inside a hermetic wifi cell.
   bool wificell = 1;
@@ -126,9 +154,12 @@ message Wifi {
   Router router = 3;
   // collections of routers used for wifi testing.
   repeated WifiRouter wifi_routers = 4;
+
+  repeated Peripherals.Feature features = 5;
 }
 
-// Next Tag: 6
+
+// Next Tag: 7
 message WifiRouter {
 
   string hostname = 1;
@@ -138,6 +169,9 @@ message WifiRouter {
 
   // RPM to perform remote power management. use OSRPM defined here.
   OSRPM rpm = 5;
+
+  // features that this router exhibits.
+  repeated Peripherals.Feature features = 6;
 }
 
 // Next Tag: 2
