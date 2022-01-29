@@ -18,6 +18,40 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb47e9fa_06dee59c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-29T02:12:25Z",
+      "side": 1,
+      "message": "LGTM % comment",
+      "revId": "c5c59db986784921a987d971fa3330640ae6fdef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47d8e474_7fbe1c78",
+        "filename": "go/src/infra/libs/skylab/inventory/device.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-29T02:12:25Z",
+      "side": 1,
+      "message": "please add description",
+      "revId": "c5c59db986784921a987d971fa3330640ae6fdef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7b4c5cbc_1bdefb80",
@@ -103,6 +137,30 @@
       "side": 1,
       "message": "We can have features inside each peripheral devices in UFS and one peripheral_features inside inventory. As we support more peripherals we can add the features that we want to expose to swarming to the schedulablelable.periperals.peripherals_features.  \n\nThe feature enum in UFS is defined under peripherals, other peripherals can use it. We can add a peripheral level feature array in UFS if it benefits our tools. But I don\u0027t know if tools will be using it other than SWARMING which uses inventory instead of UFS.",
       "parentUuid": "41ac3c7b_20f30834",
+      "range": {
+        "startLine": 478,
+        "startChar": 19,
+        "endLine": 478,
+        "endChar": 38
+      },
+      "revId": "c5c59db986784921a987d971fa3330640ae6fdef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c23f52e2_d5d66cf5",
+        "filename": "go/src/infra/libs/skylab/inventory/device.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-29T02:12:25Z",
+      "side": 1,
+      "message": "I see your point in that. Yes this file only for swarming and host-info-file.\n\nPlease description to the field to explain that fields is combination of all peripherals features.\n\nI thinkas it will be collection then they will go only from ufs to skylab but not back by this field as separate abilities will be more complicated.",
+      "parentUuid": "2104893c_deb2fba6",
       "range": {
         "startLine": 478,
         "startChar": 19,
