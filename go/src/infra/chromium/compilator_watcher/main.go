@@ -12,6 +12,7 @@ import (
 	"flag"
 	"fmt"
 	"strconv"
+	"strings"
 	"time"
 
 	"google.golang.org/grpc/codes"
@@ -31,6 +32,8 @@ import (
 // Set by the compilator.py recipe in tools/build
 const swarmingTriggerPropsStepName = "swarming trigger properties"
 const swarmingOutputPropKey = "swarming_trigger_properties"
+
+const affectedFilesOutputPropKey = "affected_files"
 
 const swarmingPhase = "getSwarmingTriggerProps"
 const localTestPhase = "getLocalTests"
@@ -57,10 +60,16 @@ func luciEXEMain(ctx context.Context, input *buildbucket_pb.Build, userArgs []st
 		return err
 	}
 
-	err = copySteps(ctx, input, parsedArgs, send)
+	bClient, err := bb.NewClient(ctx)
 	if err != nil {
 		return err
 	}
+
+	err = copySteps(ctx, input, parsedArgs, bClient, send)
+	if err != nil {
+		return err
+	}
+	err = outputOtherCompilatorProperties(ctx, input, parsedArgs, bClient, send)
 	send()
 	return nil
 }
@@ -232,16 +241,40 @@ func processErr(ctx context.Context, err error, luciBuild *buildbucket_pb.Build,
 	return err
 }
 
-func copySteps(ctx context.Context, luciBuild *buildbucket_pb.Build, parsedArgs cmdArgs, send exe.BuildSender) error {
-	// Poll the compilator build until it's complete or the swarming props
-	// are found, while copying over filtered steps depending on the given
-	// phase.
+func outputOtherCompilatorProperties(ctx context.Context, luciBuild *buildbucket_pb.Build, parsedArgs cmdArgs, bClient *bb.Client, send exe.BuildSender) error {
+	gotRevisions := map[string]interface{}{}
+	outputProps := map[string]interface{}{}
 
-	bClient, err := bb.NewClient(ctx)
+	compBuild, err := bClient.GetBuild(ctx, parsedArgs.compilatorID)
 	if err != nil {
 		return err
 	}
 
+	for key, value := range compBuild.GetOutput().GetProperties().GetFields() {
+		if strings.Contains(key, "revision") {
+			gotRevisions[key] = value
+		}
+		if key == affectedFilesOutputPropKey {
+			outputProps[key] = value
+		}
+	}
+	if len(gotRevisions) != 0 {
+		outputProps["got_revisions"] = gotRevisions
+	}
+	err = exe.WriteProperties(
+		luciBuild.Output.Properties,
+		outputProps)
+	if err != nil {
+		return err
+	}
+	send()
+	return nil
+}
+
+func copySteps(ctx context.Context, luciBuild *buildbucket_pb.Build, parsedArgs cmdArgs, bClient *bb.Client, send exe.BuildSender) error {
+	// Poll the compilator build until it's complete or the swarming props
+	// are found, while copying over filtered steps depending on the given
+	// phase.
 	cctx, cancel := clock.WithTimeout(ctx, parsedArgs.compPollingTimeoutSec)
 	defer cancel()
 
