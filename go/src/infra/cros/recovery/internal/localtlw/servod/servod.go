@@ -167,8 +167,10 @@ func Call(ctx context.Context, c *xmlrpc.XMLRpc, method string, args []*xmlrpc_v
 	}
 	call := xmlrpc.NewCall(method, iArgs...)
 	val := &xmlrpc_value.Value{}
+	log.Info(ctx, "Call %#v with %#v", call, val)
 	if err := c.Run(ctx, call, val); err != nil {
 		return nil, errors.Annotate(err, "call servod %q: %s", c.Addr(), method).Err()
 	}
+	log.Info(ctx, "Call %q with %#v")
 	return val, nil
 }

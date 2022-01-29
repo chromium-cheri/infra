@@ -32,7 +32,7 @@ const (
 	// Enable more debug logs to triage issue.
 	// Will be set to false after stabilize work with container.
 	// TODO(otabek): Set false after testing in the prod.
-	enableDebugLogging = true
+	enableDebugLogging = false
 )
 
 // Proxy wraps a Servo object and forwards connections to the servod instance

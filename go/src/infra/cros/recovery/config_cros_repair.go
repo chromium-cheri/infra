@@ -7,6 +7,7 @@ package recovery
 const crosRepairPlanBody = `
 "critical_actions": [
 	"dut_state_repair_failed",
+	"servo_download_image_to_usb",
 	"cros_ssh",
 	"internal_storage",
 	"last_provision_successful",
