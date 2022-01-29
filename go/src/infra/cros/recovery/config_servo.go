@@ -214,7 +214,8 @@ const servoRepairPlanBody = `
 			"servo_power_cycle_repair",
 			"servo_power_delivery_repair",
 			"servo_fake_disconnect_dut_repair",
-			"servo_servod_cc_toggle_repair"
+			"servo_servod_cc_toggle_repair",
+			"servo_reboot_dut"
 		],
 		"exec_name":"sample_pass"
 	},
@@ -310,7 +311,8 @@ const servoRepairPlanBody = `
 		"recovery_actions": [
 			"servo_power_delivery_repair",
 			"servo_fake_disconnect_dut_repair",
-			"servo_servod_cc_toggle_repair"
+			"servo_servod_cc_toggle_repair",
+			"servo_reboot_dut"
 		],
 		"exec_name":"servo_check_servod_control",
 		"allow_fail_after_recovery": true
@@ -336,7 +338,8 @@ const servoRepairPlanBody = `
 			"servo_power_cycle_repair",
 			"servo_power_delivery_repair",
 			"servo_fake_disconnect_dut_repair",
-			"servo_servod_cc_toggle_repair"
+			"servo_servod_cc_toggle_repair",
+			"servo_reboot_dut"
 		]
 	},
 	"servo_is_sbu_voltage_issue": {
@@ -348,7 +351,8 @@ const servoRepairPlanBody = `
 			"servo_power_cycle_repair",
 			"servo_power_delivery_repair",
 			"servo_fake_disconnect_dut_repair",
-			"servo_servod_cc_toggle_repair"
+			"servo_servod_cc_toggle_repair",
+			"servo_reboot_dut"
 		],
 		"exec_name":"servo_check_servod_control"
 	},
@@ -386,7 +390,8 @@ const servoRepairPlanBody = `
 			"servo_power_cycle_repair",
 			"servo_power_delivery_repair",
 			"servo_fake_disconnect_dut_repair",
-			"servo_servod_cc_toggle_repair"
+			"servo_servod_cc_toggle_repair",
+			"servo_reboot_dut"
 		],
 		"exec_name":"servod_can_read_all"
 	},
@@ -398,7 +403,8 @@ const servoRepairPlanBody = `
 		"recovery_actions": [
 			"servo_power_delivery_repair",
 			"servo_fake_disconnect_dut_repair",
-			"servo_servod_cc_toggle_repair"
+			"servo_servod_cc_toggle_repair",
+			"servo_reboot_dut"
 		],
 		"exec_name":"servo_check_servod_control"
 	},
@@ -408,6 +414,11 @@ const servoRepairPlanBody = `
 		],
 		"dependencies": [
 			"servod_set_main_device"
+		],
+		"recovery_actions": [
+			"servo_power_delivery_repair",
+			"servo_fake_disconnect_dut_repair",
+			"servo_servod_cc_toggle_repair"
 		]
 	},
 	"pwr_button_supported_models": {
@@ -449,7 +460,8 @@ const servoRepairPlanBody = `
 			"servo_host_servod_restart",
 			"servo_power_delivery_repair",
 			"servo_fake_disconnect_dut_repair",
-			"servo_servod_cc_toggle_repair"
+			"servo_servod_cc_toggle_repair",
+			"servo_reboot_dut"
 		],
 		"exec_name":"servo_low_ppdut5"
 	},
@@ -625,7 +637,8 @@ const servoRepairPlanBody = `
 			"servo_host_servod_restart",
 			"servo_power_delivery_repair",
 			"servo_fake_disconnect_dut_repair",
-			"servo_servod_cc_toggle_repair"
+			"servo_servod_cc_toggle_repair",
+			"servo_reboot_dut"
 		],
 		"exec_name":"servo_check_servod_control"
 	},
@@ -641,7 +654,8 @@ const servoRepairPlanBody = `
 		"recovery_actions": [
 			"servo_host_servod_restart",
 			"servo_power_delivery_repair",
-			"servo_servod_cc_toggle_repair"
+			"servo_servod_cc_toggle_repair",
+			"servo_reboot_dut"
 		],
 		"exec_name":"servo_check_servod_control"
 	},
@@ -668,7 +682,8 @@ const servoRepairPlanBody = `
 			"servo_host_servod_restart",
 			"servo_power_delivery_repair",
 			"servo_fake_disconnect_dut_repair",
-			"servo_servod_cc_toggle_repair"
+			"servo_servod_cc_toggle_repair",
+			"servo_reboot_dut"
 		],
 		"exec_name":"servo_check_servod_control"
 	},
@@ -681,7 +696,8 @@ const servoRepairPlanBody = `
 			"servo_host_servod_restart",
 			"servo_power_delivery_repair",
 			"servo_fake_disconnect_dut_repair",
-			"servo_servod_cc_toggle_repair"
+			"servo_servod_cc_toggle_repair",
+			"servo_reboot_dut"
 		]
 	},
 	"update_servo_type_label":{
@@ -698,7 +714,8 @@ const servoRepairPlanBody = `
 		"recovery_actions": [
 			"servo_power_delivery_repair",
 			"servo_fake_disconnect_dut_repair",
-			"servo_servod_cc_toggle_repair"
+			"servo_servod_cc_toggle_repair",
+			"servo_reboot_dut"
 		],
 		"exec_name":"servo_check_servod_control"
 	},
@@ -715,7 +732,8 @@ const servoRepairPlanBody = `
 		"recovery_actions": [
 			"servo_power_delivery_repair",
 			"servo_fake_disconnect_dut_repair",
-			"servo_servod_cc_toggle_repair"
+			"servo_servod_cc_toggle_repair",
+			"servo_reboot_dut"
 		],
 		"exec_name":"servo_check_servod_control"
 	},
@@ -935,6 +953,9 @@ const servoRepairPlanBody = `
 			"cc_off_timeout:10",
 			"cc_on_timeout:30"
 		],
+		"run_control": 1
+	},
+	"servo_reboot_dut"{
 		"run_control": 1
 	}
 }`
