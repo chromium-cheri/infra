@@ -33,6 +33,23 @@
       "message": "i think we need remove cros-dut dependency first.",
       "revId": "1576a933a80b5e9734401a9ccc89ff8bc67c19cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b550f9a8_fc162da3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2022-01-29T02:49:08Z",
+      "side": 1,
+      "message": "I think it should be fine send in empty inventory server name to DUT Server. I have checked the source code. DutServer only uses inventory server if the actual DUT name is not supplied. I will ask Jaques to remove it later, but I think we can go forward with this since we always pass in the actual DUT address. ",
+      "revId": "1576a933a80b5e9734401a9ccc89ff8bc67c19cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

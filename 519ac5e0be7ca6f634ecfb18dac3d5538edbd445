@@ -22,6 +22,30 @@
       },
       "revId": "519ac5e0be7ca6f634ecfb18dac3d5538edbd445",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3fed822f_d40d5d32",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/services/services.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2022-01-29T02:49:08Z",
+      "side": 0,
+      "message": "I have checked the source code. DutServer only uses inventory server if the actual DUT name is not supplied. We always supply actual DUT address for the DUT name.\n\nhttps://source.corp.google.com/chromeos_public/src/platform/dev/src/chromiumos/test/dut/cmd/cros-dut/dutserver.go;rcl\u003d413b1b14257740f790ffe32fe863a05e1086e9fc;l\u003d361\n\nTherefore, I think it should be fine. I will ask Jaques to remove it later, but I think we can go forward with this since we always pass in the actual DUT address.",
+      "parentUuid": "19ed90fb_a63e8d66",
+      "range": {
+        "startLine": 52,
+        "startChar": 3,
+        "endLine": 52,
+        "endChar": 47
+      },
+      "revId": "519ac5e0be7ca6f634ecfb18dac3d5538edbd445",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
