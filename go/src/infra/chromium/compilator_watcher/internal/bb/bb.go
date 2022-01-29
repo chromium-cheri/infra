@@ -99,7 +99,14 @@ type fakeBuildClient struct {
 }
 
 func (c *fakeBuildClient) GetBuild(ctx context.Context, in *buildbucket_pb.GetBuildRequest, opts ...grpc.CallOption) (*buildbucket_pb.Build, error) {
-	to_return := c.responses[c.callCount]
+	responsesLen := len(c.responses)
+	to_return := FakeGetBuildResponse{}
+	if c.callCount >= responsesLen {
+		// Default to returning the last fake response
+		to_return = c.responses[responsesLen-1]
+	} else {
+		to_return = c.responses[c.callCount]
+	}
 	c.callCount += 1
 	if to_return.Err != nil {
 		return nil, to_return.Err
