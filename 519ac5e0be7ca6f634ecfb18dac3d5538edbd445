@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19ed90fb_a63e8d66",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/services/services.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-29T02:05:00Z",
+      "side": 0,
+      "message": "the cros-dut still using it platform/dev/src/chromiumos/test/dut/cmd/cros-dut/main.go?l\u003d54",
+      "range": {
+        "startLine": 52,
+        "startChar": 3,
+        "endLine": 52,
+        "endChar": 47
+      },
+      "revId": "519ac5e0be7ca6f634ecfb18dac3d5538edbd445",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

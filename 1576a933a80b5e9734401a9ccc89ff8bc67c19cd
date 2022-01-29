@@ -16,6 +16,23 @@
       "message": "This CL remove reference to inventory server cros-tool-runner.",
       "revId": "1576a933a80b5e9734401a9ccc89ff8bc67c19cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c41f220_4008d26a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-29T02:05:00Z",
+      "side": 1,
+      "message": "i think we need remove cros-dut dependency first.",
+      "revId": "1576a933a80b5e9734401a9ccc89ff8bc67c19cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
