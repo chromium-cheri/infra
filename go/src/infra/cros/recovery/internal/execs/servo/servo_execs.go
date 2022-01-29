@@ -700,6 +700,24 @@ func servoServodCCToggleExec(ctx context.Context, args *execs.RunArgs, actionArg
 	return nil
 }
 
+// servoRebootEcOnDUTExec will reboot EC on DUT using servod command.
+// It reboots just the embedded controllers on the DUT.
+func servoRebootEcOnDUTExec(ctx context.Context, args *execs.RunArgs, actionArgs []string) error {
+	log.Info(ctx, `Setting servod command "ec_uart_flush" to "off" value.`)
+	if _, err := ServodCallSet(ctx, args, "ec_uart_flush", "off"); err != nil {
+		return errors.Annotate(err, "servod reboot ec on dut").Err()
+	}
+	log.Info(ctx, `Setting servod command "ec_uart_cmd" to "reboot" value.`)
+	if _, err := ServodCallSet(ctx, args, "ec_uart_cmd", "reboot"); err != nil {
+		return errors.Annotate(err, "servod reboot ec on dut").Err()
+	}
+	log.Info(ctx, `Setting servod command "ec_uart_flush" to "on" value.`)
+	if _, err := ServodCallSet(ctx, args, "ec_uart_flush", "on"); err != nil {
+		return errors.Annotate(err, "servod reboot ec on dut").Err()
+	}
+	return nil
+}
+
 func init() {
 	execs.Register("servo_host_servod_init", servodInitActionExec)
 	execs.Register("servo_host_servod_stop", servodStopActionExec)
@@ -720,4 +738,5 @@ func init() {
 	execs.Register("servo_update_servo_firmware", servoUpdateServoFirmwareExec)
 	execs.Register("servo_fake_disconnect_dut", servoFakeDisconnectDUTExec)
 	execs.Register("servo_servod_cc_toggle", servoServodCCToggleExec)
+	execs.Register("servo_reboot_ec_on_dut", servoRebootEcOnDUTExec)
 }
