@@ -197,6 +197,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ca9c05ff_d8efd4c9",
+        "filename": "go/src/infra/libs/skylab/inventory/device.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-29T02:15:35Z",
+      "side": 1,
+      "message": "+1, i though it was discussed 😞\n\nthen please call it as advices `wifi_router_features`",
+      "parentUuid": "9e473e15_96ea2102",
+      "range": {
+        "startLine": 478,
+        "startChar": 19,
+        "endLine": 478,
+        "endChar": 38
+      },
+      "revId": "c5c59db986784921a987d971fa3330640ae6fdef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "729074c1_e3216a6a",
         "filename": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/peripherals.proto",
         "patchSetId": 1
