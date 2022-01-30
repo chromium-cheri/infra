@@ -237,6 +237,7 @@ class Builder(object):
         with tempfile.TemporaryFile() as script_tmp:
           self._system.docker([
               'run',
+              '--pull',
               '--rm',
               dx.identifier,
           ],
