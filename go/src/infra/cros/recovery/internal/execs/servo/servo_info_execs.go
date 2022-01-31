@@ -24,6 +24,29 @@ func servoVerifyPortNumberExec(ctx context.Context, args *execs.RunArgs, actionA
 	return errors.Reason("servo verify port number: port number is not available").Err()
 }
 
+// servoHasCCDCr50Exec checks whether or not the servo device contains
+// CCD-CR50.
+func servoHasCCDCr50Exec(ctx context.Context, args *execs.RunArgs, actionArgs []string) error {
+	sType, err := WrappedServoType(ctx, args)
+	if err != nil {
+		return errors.Annotate(err, "servo has ccd cr50").Err()
+	}
+	if sType.IsDualSetup() {
+		log.Debug(ctx, "Servo Has CCD Cr50: servo has dual setup, thus, it also has CCD.")
+		return nil
+	}
+	s, err := mainServoDeviceHelper(sType.String())
+	if err != nil {
+		return errors.Annotate(err, "servo has ccd cr50").Err()
+	}
+	ccdCr50 := "ccd_cr50"
+	if s != ccdCr50 {
+		return errors.Reason("servo has ccd cr50: servo typpe is %q does not match %q", s, ccdCr50).Err()
+	}
+	return nil
+}
+
 func init() {
 	execs.Register("servo_servod_port_present", servoVerifyPortNumberExec)
+	execs.Register("servo_has_ccd_cr50", servoHasCCDCr50Exec)
 }
