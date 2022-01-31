@@ -16,6 +16,29 @@
       "message": "Otabek, this CL introduces a change to check whether the servo device has CCD_CR50, and sets that as condition for CR50 console verification.\n\nCan you kindly review this? ",
       "revId": "e2293f5b7e77e04fc140d8ccbf96a32c51e7c0e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76c19cdb_8c1359cc",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_info_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-31T05:31:11Z",
+      "side": 1,
+      "message": "for separate CL i think i missed that we should not provide args, just ServoHost.",
+      "range": {
+        "startLine": 100,
+        "startChar": 37,
+        "endLine": 100,
+        "endChar": 41
+      },
+      "revId": "e2293f5b7e77e04fc140d8ccbf96a32c51e7c0e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

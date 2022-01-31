@@ -16,6 +16,29 @@
       "message": "Otabek, after the previous review comments, this CL has changed a bit.\n\nCan you kindly review this again? ",
       "revId": "90b99dae55b0f86f5583fc1574c2d8a430d3586d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2dd178a_b965516d",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_info_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-31T05:31:11Z",
+      "side": 1,
+      "message": "Based on logic we try to address https://source.corp.google.com/chromeos_public/src/third_party/labpack/files/server/hosts/servo_repair.py;l\u003d532\n\nwe need to verify that the main device is ccd. If setup is dual the ccd is always secondary device.",
+      "range": {
+        "startLine": 34,
+        "startChar": 1,
+        "endLine": 45,
+        "endChar": 2
+      },
+      "revId": "90b99dae55b0f86f5583fc1574c2d8a430d3586d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

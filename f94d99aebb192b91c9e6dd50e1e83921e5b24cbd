@@ -91,6 +91,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3676e404_e50ac5c2",
+        "filename": "go/src/infra/cros/recovery/config_servo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-31T05:31:11Z",
+      "side": 1,
+      "message": "let\u0027s distinguish from we have ccd to ccd is main as in dual setup ccd always is not main\n\nmaybe is_servo_main_ccd?",
+      "parentUuid": "e98dc6f3_bfa7e5c9",
+      "range": {
+        "startLine": 347,
+        "startChar": 2,
+        "endLine": 347,
+        "endChar": 20
+      },
+      "revId": "f94d99aebb192b91c9e6dd50e1e83921e5b24cbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b2ef5795_a119930b",
         "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_info_execs.go",
         "patchSetId": 1
