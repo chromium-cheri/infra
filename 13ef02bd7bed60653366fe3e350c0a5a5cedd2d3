@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9c2686c_aad0043b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-01-31T22:37:58Z",
+      "side": 1,
+      "message": "LGTM. Thank you for working on this!",
+      "revId": "13ef02bd7bed60653366fe3e350c0a5a5cedd2d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5e395c9_e37e2e3f",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-01-31T22:37:58Z",
+      "side": 1,
+      "message": "Just to clarify, currently do we have any builder which belongs to more than one sheriff_rotations?",
+      "range": {
+        "startLine": 258,
+        "startChar": 25,
+        "endLine": 258,
+        "endChar": 39
+      },
+      "revId": "13ef02bd7bed60653366fe3e350c0a5a5cedd2d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
