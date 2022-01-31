@@ -3,6 +3,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "832c4204_f59c7936",
+        "filename": "go/src/infra/appengine/weetbix/rpc/rules.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-01-31T02:26:08Z",
+      "side": 1,
+      "message": "this is a little confusing in a get method.  Maybe createRulePB or something?",
+      "range": {
+        "startLine": 69,
+        "startChar": 8,
+        "endLine": 69,
+        "endChar": 18
+      },
+      "revId": "e0ecbf177b0e3aee59e44f92b18572a8ff50bf96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16d68dd6_9923494e",
+        "filename": "go/src/infra/appengine/weetbix/rpc/rules.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-01-31T02:26:08Z",
+      "side": 1,
+      "message": "likewise, createAssociatedBugPB, you are not actually creating a bug here.",
+      "range": {
+        "startLine": 303,
+        "startChar": 5,
+        "endLine": 303,
+        "endChar": 24
+      },
+      "revId": "e0ecbf177b0e3aee59e44f92b18572a8ff50bf96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "67e15a67_ba1515bf",
         "filename": "go/src/infra/appengine/weetbix/rpc/rules_test.go",
         "patchSetId": 2
