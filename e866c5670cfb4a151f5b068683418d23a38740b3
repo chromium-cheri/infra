@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2823cba0_f794c1fd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-01-31T02:38:45Z",
+      "side": 1,
+      "message": "Seems ok to submit now, although would be good to address some of Patrick\u0027s feedback.",
+      "revId": "e866c5670cfb4a151f5b068683418d23a38740b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "848c9123_971eecbc",
