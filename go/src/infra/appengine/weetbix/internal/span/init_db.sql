@@ -150,6 +150,14 @@ CREATE TABLE FailureAssociationRules (
   RuleId STRING(32) NOT NULL,
   -- The rule predicate, defining which failures are being associated.
   RuleDefinition STRING(4096) NOT NULL,
+	-- The time the rule was last updated in a way that caused the
+	-- matched failures to change, i.e. because of a change to RuleDefinition
+	-- or IsActive. (By contrast, updating BugID does NOT change
+	-- the matched failures, so does NOT update this field.)
+  -- When this value changes, it triggers re-clustering.
+  -- Compare with RulesVersion on ReclusteringRuns to identify
+  -- reclustering state.
+  PredicateLastUpdated TIMESTAMP OPTIONS (allow_commit_timestamp=true),
   -- The time the rule was created.
   CreationTime TIMESTAMP NOT NULL OPTIONS (allow_commit_timestamp=true),
   -- The user which created the rule. If this was auto-filed by Weetbix
