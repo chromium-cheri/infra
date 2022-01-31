@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd8b5753_dd039598",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1434285
+      },
+      "writtenOn": "2022-01-31T22:31:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bcef5ae8_ad510753",
+      "revId": "63e6dff78678ce0343f776ee06c53069ac4143bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ba3c4122_a7da7e2a",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-01-31T22:27:56Z",
       "side": 1,
       "message": "import {getOs, getBrowser} ....",
+      "revId": "63e6dff78678ce0343f776ee06c53069ac4143bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a7ffd30_d389f073",
+        "filename": "appengine/monorail/static_src/react/IssueWizard.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1434285
+      },
+      "writtenOn": "2022-01-31T22:31:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba3c4122_a7da7e2a",
       "revId": "63e6dff78678ce0343f776ee06c53069ac4143bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a417bf20_b35fd71d",
+        "filename": "appengine/monorail/static_src/react/IssueWizard.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1434285
+      },
+      "writtenOn": "2022-01-31T22:31:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "989d96cc_f50c0f46",
+      "revId": "63e6dff78678ce0343f776ee06c53069ac4143bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cdf6ad35_b48ef3b6",
@@ -65,6 +119,24 @@
       "writtenOn": "2022-01-31T22:27:56Z",
       "side": 1,
       "message": "here can be updated as: \nimport {OS_LIST, BROWSER_LIST} from \u0027./IssueWizardConfig.tsx\u0027",
+      "revId": "63e6dff78678ce0343f776ee06c53069ac4143bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc8733b6_fa20c4f8",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/DetailsStep.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1434285
+      },
+      "writtenOn": "2022-01-31T22:31:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cdf6ad35_b48ef3b6",
       "revId": "63e6dff78678ce0343f776ee06c53069ac4143bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
