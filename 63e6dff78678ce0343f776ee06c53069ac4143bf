@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bcef5ae8_ad510753",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2022-01-31T22:27:56Z",
+      "side": 1,
+      "message": "overall LGTM. Can u also include a screenshot for it 😊",
+      "revId": "63e6dff78678ce0343f776ee06c53069ac4143bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba3c4122_a7da7e2a",
+        "filename": "appengine/monorail/static_src/react/IssueWizard.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2022-01-31T22:27:56Z",
+      "side": 1,
+      "message": "import {getOs, getBrowser} ....",
+      "revId": "63e6dff78678ce0343f776ee06c53069ac4143bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "989d96cc_f50c0f46",
+        "filename": "appengine/monorail/static_src/react/IssueWizard.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2022-01-31T22:27:56Z",
+      "side": 1,
+      "message": "nit: add a space after )",
+      "revId": "63e6dff78678ce0343f776ee06c53069ac4143bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cdf6ad35_b48ef3b6",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/DetailsStep.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2022-01-31T22:27:56Z",
+      "side": 1,
+      "message": "here can be updated as: \nimport {OS_LIST, BROWSER_LIST} from \u0027./IssueWizardConfig.tsx\u0027",
+      "revId": "63e6dff78678ce0343f776ee06c53069ac4143bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
