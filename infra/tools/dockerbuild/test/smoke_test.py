@@ -18,6 +18,7 @@ class TestSmoke(unittest.TestCase):
   """
 
   def test_check_requests(self):
+    self.fail('testing')
     code, out = run_vpython(os.path.join(TESTDATA, 'check_requests.py'))
     if code:
       print out
