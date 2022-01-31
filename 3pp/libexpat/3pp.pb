@@ -1,11 +1,13 @@
  create {
    platform_re: "linux-.*|mac-.*"
-   source { git {
-     repo: "https://github.com/libexpat/libexpat"
-     # libexpat release tags look like "R_1_2_3"
-     tag_pattern: "R_%s"
-     version_join: "_"
+   source {
+     git {
+       repo: "https://github.com/libexpat/libexpat"
+       # libexpat release tags look like "R_1_2_3"
+       tag_pattern: "R_%s"
+       version_join: "_"
     }
+    patch_version: "chromium.1"
    }
    build {
     tool: "tools/autoconf"
