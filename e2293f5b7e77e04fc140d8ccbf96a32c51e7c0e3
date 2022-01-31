@@ -39,6 +39,30 @@
       },
       "revId": "e2293f5b7e77e04fc140d8ccbf96a32c51e7c0e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0923ea6_b70f1030",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_info_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-01-31T20:12:16Z",
+      "side": 1,
+      "message": "Sure, I will create a separate CL and make this change. I will create a separate but to capture this.",
+      "parentUuid": "76c19cdb_8c1359cc",
+      "range": {
+        "startLine": 100,
+        "startChar": 37,
+        "endLine": 100,
+        "endChar": 41
+      },
+      "revId": "e2293f5b7e77e04fc140d8ccbf96a32c51e7c0e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

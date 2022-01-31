@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46eab34b_0e258dc3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-01-31T20:12:16Z",
+      "side": 1,
+      "message": "Otabek, I have made the suggested changes and have removed the check for dual setup.\n\nI think I misunderstood an earlier review commend, and thought that I need to check for dual setup before I check for CCD_CR50 since for servo_micro_with_ccd_cr50, the main device will be \"servo_micro\", and we will fail to detect that we have \"ccd_cr50\" present here. \n\nSorry about that, and kindly suggest if any more changes are required.",
+      "revId": "3e4513989d0f9636500a8bf8446e3944a5899bac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
