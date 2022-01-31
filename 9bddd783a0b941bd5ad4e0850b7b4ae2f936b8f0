@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "137fa921_e8843623",
+        "filename": "go/src/infra/cros/recovery/config_wifirouter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-01-31T22:36:57Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "fc57e6b1_5eb7f514",
+      "range": {
+        "startLine": 10,
+        "startChar": 1,
+        "endLine": 10,
+        "endChar": 12
+      },
+      "revId": "9bddd783a0b941bd5ad4e0850b7b4ae2f936b8f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7e3b95f8_7cbf1129",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-01-31T20:16:11Z",
       "side": 1,
       "message": "can we call it `wifirouter_...` to match package and folder and avoid collisions  in future",
+      "range": {
+        "startLine": 37,
+        "startChar": 17,
+        "endLine": 37,
+        "endChar": 23
+      },
+      "revId": "9bddd783a0b941bd5ad4e0850b7b4ae2f936b8f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbb685f8_e32fdcf0",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/wifirouter_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-01-31T22:36:57Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7e3b95f8_7cbf1129",
       "range": {
         "startLine": 37,
         "startChar": 17,
