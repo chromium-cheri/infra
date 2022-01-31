@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5ad6875_9e9914a3",
+        "filename": "go/src/infra/appengine/weetbix/rpc/rules.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-01-31T04:50:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "832c4204_f59c7936",
+      "range": {
+        "startLine": 69,
+        "startChar": 8,
+        "endLine": 69,
+        "endChar": 18
+      },
+      "revId": "e0ecbf177b0e3aee59e44f92b18572a8ff50bf96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "16d68dd6_9923494e",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-01-31T02:26:08Z",
       "side": 1,
       "message": "likewise, createAssociatedBugPB, you are not actually creating a bug here.",
+      "range": {
+        "startLine": 303,
+        "startChar": 5,
+        "endLine": 303,
+        "endChar": 24
+      },
+      "revId": "e0ecbf177b0e3aee59e44f92b18572a8ff50bf96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbe0a071_9b6f9010",
+        "filename": "go/src/infra/appengine/weetbix/rpc/rules.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-01-31T04:50:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "16d68dd6_9923494e",
       "range": {
         "startLine": 303,
         "startChar": 5,
