@@ -16,6 +16,23 @@
       "message": "Is there a corresponding change to the recipe-side logic to display tasks by state?",
       "revId": "084007f3b7775614f93fa7e4a35b26bc617b55f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a1f57f8_1b9574fa",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/testrunner/service/client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1520537
+      },
+      "writtenOn": "2022-01-31T20:33:31Z",
+      "side": 1,
+      "message": "If there\u0027s no unit test change that results from this, that might indicate that we don\u0027t have enough unit testing around this code. I\u0027m OK not holding this up to add it now, but Jaques could you capture it as something to shore up down the road?",
+      "revId": "084007f3b7775614f93fa7e4a35b26bc617b55f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
