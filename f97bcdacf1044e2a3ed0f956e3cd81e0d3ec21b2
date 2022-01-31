@@ -16,6 +16,40 @@
       "message": "Otabek, can you kindly share your opinion about whether the newly created action is being called from all the actions that need to call it? ",
       "revId": "f97bcdacf1044e2a3ed0f956e3cd81e0d3ec21b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9eaa44e6_bd166bc6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-31T05:33:42Z",
+      "side": 1,
+      "message": "LGTM % comment",
+      "revId": "f97bcdacf1044e2a3ed0f956e3cd81e0d3ec21b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d037033_bf6bd578",
+        "filename": "go/src/infra/cros/recovery/config_servo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 959,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-31T05:33:42Z",
+      "side": 1,
+      "message": "please add doc to explain the recovery action details.",
+      "revId": "f97bcdacf1044e2a3ed0f956e3cd81e0d3ec21b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
