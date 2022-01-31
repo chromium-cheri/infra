@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d10b8eb4_c1043c2b",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/peripherals.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-01-31T16:49:48Z",
+      "side": 1,
+      "message": "ok I\u0027ll wait for Garry\u0027s input. I did put it under wifi initially but I realized different peripherals may share the same features and can follow peripheral state that have common and unique enum variables in it.",
+      "parentUuid": "91b41db7_c45b3cce",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 3
+      },
+      "revId": "882d5c05ebd8e76943670e5093f800cc8fb76ac3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a3047db3_370de3b9",
         "filename": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/peripherals.proto",
         "patchSetId": 2
