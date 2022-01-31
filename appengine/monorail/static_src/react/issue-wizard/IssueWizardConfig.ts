@@ -103,3 +103,66 @@ export const ISSUE_WIZARD_QUESTIONS: IssueCategory[] = [
     enabled: true,
   },
 ];
+
+export const OS_LIST = [
+  {
+    name: 'Unknown/Other',
+    description: '',
+  },
+  {
+    name: 'Mac OS',
+    description: '',
+  },
+  {
+    name: 'iOS',
+    description: '',
+  },
+  {
+    name: 'Windows',
+    description: '',
+  },
+  {
+    name: 'Android',
+    description: '',
+  },
+  {
+    name: 'Linux',
+    description: '',
+  },
+
+]
+
+export const BROWSER_LIST = [
+  {
+    name: 'Mozilla Firefox',
+    description: '',
+  },
+  {
+    name: 'Samsung Internet',
+    description: '',
+  },
+  {
+    name: 'Opera',
+    description: '',
+  },
+  {
+    name: 'Microsoft Internet Explorer',
+    description: '',
+  },
+  {
+    name: 'Microsoft Edge (Legacy)',
+    description: '',
+  },
+  {
+    name: 'Microsoft Edge (Chromium)',
+    description: '',
+  },
+  {
+    name: 'Google Chrome or Chromium',
+    description: '',
+  },
+  {
+    name: 'Apple Safari',
+    description: '',
+  },
+]
