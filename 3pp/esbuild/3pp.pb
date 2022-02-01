@@ -9,6 +9,7 @@ create {
       tag_pattern: "v%s"
     }
     patch_version: "chromium.2"
+    cpe_base_address: "cpe:/a:easybuild_project:easybuild"
   }
   build {
     tool: "tools/go"
