@@ -101,7 +101,7 @@ message Audio {
   bool audio_cable = 3;
 }
 
-// Next Tag: 5
+// Next Tag: 6
 message Wifi {
   // Indicate if the device is inside a hermetic wifi cell.
   bool wificell = 1;
@@ -126,9 +126,28 @@ message Wifi {
   Router router = 3;
   // collections of routers used for wifi testing.
   repeated WifiRouter wifi_routers = 4;
+
+  // Feature for Wifi.
+  // Next Tag: 6
+  enum Feature {
+    UNKNOWN = 0;
+    // Using direct ETH Cable connection between router and pcap
+    INTERCONNECT = 1;
+    // Over the air between router and pcap
+    OVER_THE_AIR = 2;
+    // Conductive setting
+    CONDUCTIVE = 3;
+    // Using Programmable Attenuator
+    ATTENUATOR = 4;
+    // Using Callbox
+    CALLBOX = 5;
+  }
+  // Features this wifi testbed has.
+  repeated Feature features = 5;
 }
 
-// Next Tag: 6
+
+// Next Tag: 7
 message WifiRouter {
 
   string hostname = 1;
@@ -138,6 +157,26 @@ message WifiRouter {
 
   // RPM to perform remote power management. use OSRPM defined here.
   OSRPM rpm = 5;
+
+  // Feature for Wifi.
+  // Next Tag: 7
+  enum Feature {
+    UNKNOWN = 0;
+    // Using Gale Router
+    LEGACY_ROUTER = 1;
+    // Using Gale Pcap
+    LEGACY_PCAP = 2;
+    // Using OpenWrt Router
+    OPENWRT_ROUTER = 3;
+    // Using OpenWrt Pcap
+    OPENWRT_PCAP = 4;
+    // Support WiFi 6
+    WIFI6 = 5;
+    // Support Wifi 6e
+    WIFI6E  = 6;
+  }
+  // Features this router exhibits.
+  repeated Feature features = 6;
 }
 
 // Next Tag: 2
