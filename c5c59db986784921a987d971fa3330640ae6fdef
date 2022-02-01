@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "61fe3a6c_abf387b6",
+        "filename": "go/src/infra/libs/skylab/inventory/device.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-02-01T00:33:56Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "47d8e474_7fbe1c78",
+      "revId": "c5c59db986784921a987d971fa3330640ae6fdef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7b4c5cbc_1bdefb80",

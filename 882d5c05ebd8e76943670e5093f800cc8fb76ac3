@@ -96,6 +96,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7cc722a_7911b14d",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/peripherals.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-02-01T00:33:56Z",
+      "side": 1,
+      "message": "Synced up with Garry offline. Will have separated features in UFS for peripherals. Also updated inventory device proto to use WifiFeature enum.",
+      "parentUuid": "d10b8eb4_c1043c2b",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 3
+      },
+      "revId": "882d5c05ebd8e76943670e5093f800cc8fb76ac3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a3047db3_370de3b9",
@@ -127,6 +151,24 @@
       "side": 1,
       "message": "will add to the next patchset",
       "parentUuid": "a3047db3_370de3b9",
+      "revId": "882d5c05ebd8e76943670e5093f800cc8fb76ac3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdcecdc3_4998cea8",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/peripherals.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-02-01T00:33:56Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8b91e8e9_e5aa7f80",
       "revId": "882d5c05ebd8e76943670e5093f800cc8fb76ac3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -168,6 +210,30 @@
       "side": 1,
       "message": "will update in the next patchset",
       "parentUuid": "b0d4f317_4329a066",
+      "range": {
+        "startLine": 173,
+        "startChar": 5,
+        "endLine": 173,
+        "endChar": 40
+      },
+      "revId": "882d5c05ebd8e76943670e5093f800cc8fb76ac3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86cce966_036a9b74",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/peripherals.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-02-01T00:33:56Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "330d6c25_7bd92866",
       "range": {
         "startLine": 173,
         "startChar": 5,
