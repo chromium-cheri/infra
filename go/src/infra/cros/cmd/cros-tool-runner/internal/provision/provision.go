@@ -29,7 +29,7 @@ type Result struct {
 }
 
 // Run runs provisioning software dependencies per DUT.
-func Run(ctx context.Context, device *api.CrosToolRunnerProvisionRequest_Device, inventoryServer *lab_api.IpEndpoint, crosDutContainer, crosProvisionContainer *build_api.ContainerImageInfo) *Result {
+func Run(ctx context.Context, device *api.CrosToolRunnerProvisionRequest_Device, inventoryServer *lab_api.IpEndpoint, crosDutContainer, crosProvisionContainer *build_api.ContainerImageInfo, token string) *Result {
 	res := &Result{
 		Out: &api.CrosProvisionResponse{
 			Id: device.GetDut().GetId(),
@@ -62,7 +62,7 @@ func Run(ctx context.Context, device *api.CrosToolRunnerProvisionRequest_Device,
 	log.Printf("--> Network was created for %q ...", dutName)
 
 	log.Printf("--> Starting cros-dut service for %q ...", dutName)
-	dutService, err := services.CreateDutService(ctx, crosDutContainer, dutName, networkName, inventoryServer)
+	dutService, err := services.CreateDutService(ctx, crosDutContainer, dutName, networkName, inventoryServer, token)
 	defer dutService.Remove(ctx)
 	if err != nil {
 		res.Err = errors.Annotate(err, "run provision").Err()
@@ -87,7 +87,7 @@ func Run(ctx context.Context, device *api.CrosToolRunnerProvisionRequest_Device,
 		},
 		InventoryServer: inventoryServer,
 	}
-	provisionService, err := services.RunProvisionCLI(ctx, crosProvisionContainer, networkName, provisionReq, dir)
+	provisionService, err := services.RunProvisionCLI(ctx, crosProvisionContainer, networkName, provisionReq, dir, token)
 	defer func() {
 		if provisionService != nil {
 			provisionService.Remove(ctx)
