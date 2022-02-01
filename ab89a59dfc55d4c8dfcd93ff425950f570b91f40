@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "610d4e05_8078e08c",
+        "filename": "go/src/infra/cros/karte/cmd/karteserver/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-02-01T21:47:36Z",
+      "side": 1,
+      "message": "This is unnecessary, RPC metrics are reported already by default *if tsmon is enabled in the process*:\nhttps://chromium.googlesource.com/infra/luci/luci-go/+/refs/heads/main/server/server.go#1100\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/grpc/grpcmon/server.go;l\u003d56?q\u003dUnaryServerInterceptor\u0026ss\u003dchromium\n\nIf tsmon is not enabled, custom metrics won\u0027t be reported either.\n\nTo enable tsmon you need to pass `-ts-mon-account app-engine-metric-publishers@prodx-mon-chrome-infra.google.com.iam.gserviceaccount.com` to the server binary in app.yaml or wherever it is configured. And tell me service accounts the servers are running as, so I can configure permissions to allow them to use app-engine-metric-publishers@.",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 54
+      },
+      "revId": "ab89a59dfc55d4c8dfcd93ff425950f570b91f40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
