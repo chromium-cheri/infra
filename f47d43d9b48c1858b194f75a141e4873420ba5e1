@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04e17c15_7a2af9da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-02-01T00:54:04Z",
+      "side": 1,
+      "message": "Otabek, I am wrapping-up miscellaneous tasks from servo verification. This is a part of that. \n\nThis CL consolidates the actions for CR50 Testbed verification. There were two different actions that existed in config servo, and needed to be combined into one. This change is based on the discussion you and I had about this. \n\nCan you kindly review this? ",
+      "revId": "f47d43d9b48c1858b194f75a141e4873420ba5e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
