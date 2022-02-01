@@ -145,6 +145,7 @@ func createTaskIfNeeded(ctx context.Context, e *control.Entry) {
 			PartitionTime:         proto.Clone(e.PresubmitResult.CreationTime).(*timestamppb.Timestamp),
 			PresubmitRunId:        proto.Clone(e.PresubmitResult.PresubmitRunId).(*pb.PresubmitRunId),
 			PresubmitRunSucceeded: e.PresubmitResult.PresubmitRunSucceeded,
+			PresubmitRunOwner:     e.PresubmitResult.Owner,
 		}
 	} else {
 		task = &taskspb.IngestTestResults{

@@ -99,6 +99,7 @@ func cvPubSubHandlerImpl(ctx context.Context, request *http.Request) (processed 
 			Id:     fmt.Sprintf("%s/%s", project, runID),
 		},
 		PresubmitRunSucceeded: run.Status == cvv0.Run_SUCCEEDED,
+		Owner:                 run.Owner,
 		CreationTime:          run.CreateTime,
 	}
 

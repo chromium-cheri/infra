@@ -46,6 +46,12 @@ type Options struct {
 	AutoExonerateBlockingFailures bool
 	// PresubmitRunID is the identity of the presubmit run (if any).
 	PresubmitRunID *pb.PresubmitRunId
+	// PresubmitRunOwner is the email address of the owner of the presubmit
+	// run (if any). The owner of a presubmit run is the owner of the CL
+	// that triggered the presubmit run (in the case of a presubmit run
+	// with multiple CLs, the owner is not defined other than it will be
+	// the owner of one of the CLs).
+	PresubmitRunOwner string
 }
 
 // ChunkStore is the interface for the blob store archiving chunks of test
