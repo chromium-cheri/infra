@@ -17,6 +17,7 @@ import { BeforeEnterObserver, Router, RouterLocation } from '@vaadin/router';
 
 import { getRulesService, ClusterId, CreateRuleRequest } from '../services/rules';
 import { readProjectConfig, ProjectConfig } from '../libs/config';
+import { linkToRule } from '../libs/links';
 
 /**
  * NewRulePage displays a page for creating a new rule in Weetbix.
@@ -136,8 +137,7 @@ export class NewRulePage extends LitElement implements BeforeEnterObserver {
         try {
             let rule = await service.create(request);
             this.validationMessage = JSON.stringify(rule);
-            let path = `/projects/${encodeURIComponent(rule.project)}/clusters/rules-v1/${encodeURIComponent(rule.ruleId)}`;
-            Router.go(path);
+            Router.go(linkToRule(rule.project, rule.ruleId));
         } catch (e) {
             let handled = false;
             if (e instanceof GrpcError) {

@@ -35,9 +35,16 @@ export class ClusterPage extends LitElement implements BeforeEnterObserver {
     ruleLastUpdated: string = '';
 
     onBeforeEnter(location: RouterLocation) {
+        console.log(location);
         // Take the first parameter value only.
         this.project = typeof location.params.project == 'string' ? location.params.project : location.params.project[0];
-        this.clusterAlgorithm = typeof location.params.algorithm == 'string' ? location.params.algorithm : location.params.algorithm[0];
+        if (location.params.algorithm !== undefined) {
+            // Via /p/:project/clusters/:algorithm/:id.
+            this.clusterAlgorithm = typeof location.params.algorithm == 'string' ? location.params.algorithm : location.params.algorithm[0];
+        } else {
+            // /p/:project/rules/:id.
+            this.clusterAlgorithm = 'rules-v1';
+        }
         this.clusterId = typeof location.params.id == 'string' ? location.params.id : location.params.id[0];
     }
 
@@ -157,7 +164,7 @@ export class ClusterPage extends LitElement implements BeforeEnterObserver {
         let sourceAlgParam = encodeURIComponent(this.clusterAlgorithm)
         let sourceIdParam = encodeURIComponent(this.clusterId)
 
-        let newRuleURL = `/projects/${projectParam}/rules/new?rule=${ruleParam}&sourceAlg=${sourceAlgParam}&sourceId=${sourceIdParam}`
+        let newRuleURL = `/p/${projectParam}/rules/new?rule=${ruleParam}&sourceAlg=${sourceAlgParam}&sourceId=${sourceIdParam}`
         Router.go(newRuleURL)
     }
 
