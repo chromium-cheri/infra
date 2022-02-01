@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e6c6f87_ba6f8797",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-02-01T05:10:08Z",
+      "side": 1,
+      "message": "Just a tiny comment about insecure connections.",
+      "revId": "164d431796b46c321427a41c604c38463b149cab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b94231ec_93643bfa",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/services/authorized_client.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-02-01T05:10:08Z",
+      "side": 1,
+      "message": "Should this fail if the protocol is http but the host is not `localhost`?",
+      "revId": "164d431796b46c321427a41c604c38463b149cab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
