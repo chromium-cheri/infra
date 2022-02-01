@@ -165,6 +165,7 @@ func (i *resultIngester) ingestTestResults(ctx context.Context, payload *taskspb
 	}
 	if payload.PresubmitRunId != nil {
 		opts.PresubmitRunID = payload.PresubmitRunId
+		opts.PresubmitRunOwner = payload.PresubmitRunOwner
 	}
 	clusterIngestion := i.clustering.Open(opts)
 

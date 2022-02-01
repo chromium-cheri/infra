@@ -43,6 +43,11 @@ message IngestTestResults {
   // Whether the presubmit run succeeded. This field should be ignored if
   // presubmit_run_id is not set.
   bool presubmit_run_succeeded = 5;
+
+  // The email address of the owner of the presubmit run (if any).
+  // This is the owner of the CL on which CQ+1/CQ+2 was clicked
+  // (even in case of presubmit run with multiple CLs).
+  string presubmit_run_owner = 6;
 }
 
 // ResultDB-specific information.

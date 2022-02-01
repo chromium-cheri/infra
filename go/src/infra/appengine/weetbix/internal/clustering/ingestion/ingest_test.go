@@ -55,6 +55,7 @@ func TestIngest(t *testing.T) {
 			Realm:                         "chromium:ci",
 			InvocationID:                  "build-123456790123456",
 			PresubmitRunID:                &pb.PresubmitRunId{System: "luci-cv", Id: "cq-run-123"},
+			PresubmitRunOwner:             "someone@google.com",
 			AutoExonerateBlockingFailures: false,
 		}
 		testIngestion := func(input []*rdbpb.TestVariant, expectedCFs []*bqpb.ClusteredFailureRow) {
@@ -496,6 +497,7 @@ func expectedClusteredFailure(uniqifier, testRunCount, testRunNum, resultsPerTes
 		Duration:                      durationpb.New(time.Second * 10),
 		IsExonerated:                  false,
 		PresubmitRunId:                &pb.PresubmitRunId{System: "luci-cv", Id: "cq-run-123"},
+		PresubmitRunOwner:             "someone@google.com",
 		IngestedInvocationId:          "build-123456790123456",
 		IngestedInvocationResultIndex: int64(testRunNum*resultsPerTestRun + resultNum),
 		IngestedInvocationResultCount: int64(testRunCount * resultsPerTestRun),

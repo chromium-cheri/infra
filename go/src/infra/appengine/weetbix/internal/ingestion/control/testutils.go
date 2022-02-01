@@ -44,6 +44,7 @@ func NewEntry(uniqifier int) *EntryBuilder {
 					Id:     fmt.Sprintf("%s/123123-%v", testProject, uniqifier),
 				},
 				PresubmitRunSucceeded: true,
+				Owner:                 "someone@google.com",
 				CreationTime:          timestamppb.New(time.Date(2026, time.December, 1, 1, 2, 3, uniqifier*1000, time.UTC)),
 			},
 			LastUpdated: time.Date(2020, time.December, 12, 1, 1, 1, 0, time.UTC),

@@ -99,6 +99,7 @@ func TestHandleBuild(t *testing.T) {
 					run := &cvv0.Run{
 						Id:         "projects/chromium/runs/123e4567-e89b-12d3-a456-426614174000",
 						Mode:       "FULL_RUN",
+						Owner:      "cl-owner@google.com",
 						CreateTime: timestamppb.New(partitionTime),
 						Tryjobs: []*cvv0.Tryjob{
 							tryjob(2),
@@ -136,6 +137,7 @@ func TestHandleBuild(t *testing.T) {
 							Id:     "chromium/123e4567-e89b-12d3-a456-426614174000",
 						},
 						PresubmitRunSucceeded: false,
+						PresubmitRunOwner:     "cl-owner@google.com",
 					})
 				})
 				Convey(`Without presubmit run processed previously`, func() {

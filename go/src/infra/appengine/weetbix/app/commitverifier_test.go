@@ -75,6 +75,7 @@ func TestHandleCVRun(t *testing.T) {
 					Id:         fID,
 					Mode:       "DRY_RUN",
 					CreateTime: timestamppb.New(clock.Now(ctx)),
+					Owner:      "cl-owner@google.com",
 					Tryjobs: []*cvv0.Tryjob{
 						tryjob(buildIDs[0]),
 						tryjob(buildIDs[1]),
@@ -97,6 +98,7 @@ func TestHandleCVRun(t *testing.T) {
 				Id:         fID,
 				Mode:       "FULL_RUN",
 				CreateTime: timestamppb.New(clock.Now(ctx)),
+				Owner:      "cl-owner@google.com",
 				Tryjobs: []*cvv0.Tryjob{
 					tryjob(buildIDs[0]),
 					tryjob(2),
@@ -136,6 +138,7 @@ func TestHandleCVRun(t *testing.T) {
 				Id:         fID,
 				Mode:       "FULL_RUN",
 				CreateTime: timestamppb.New(clock.Now(ctx)),
+				Owner:      "cl-owner@google.com",
 				Tryjobs: []*cvv0.Tryjob{
 					{
 						// Should be ignored.
@@ -201,6 +204,7 @@ func expectedTasks(run *cvv0.Run, buildIDs []int64) []*taskspb.IngestTestResults
 				Id:     chromiumProject + "/" + strings.Split(run.Id, "/")[3],
 			},
 			PresubmitRunSucceeded: run.Status == cvv0.Run_SUCCEEDED,
+			PresubmitRunOwner:     "cl-owner@google.com",
 		}
 		res = append(res, t)
 	}
