@@ -144,6 +144,54 @@
       },
       "revId": "d11a1396dd4431d38b6813b3fabb47ac03cb03f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91e69fd7_1184cb15",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/tasks/utils.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2022-02-01T20:52:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c17aacb_f0c2d8ee",
+      "range": {
+        "startLine": 65,
+        "startChar": 54,
+        "endLine": 65,
+        "endChar": 67
+      },
+      "revId": "d11a1396dd4431d38b6813b3fabb47ac03cb03f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "195cdaec_0e188450",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/tasks/utils.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2022-02-01T20:52:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e0a33cb9_cef6691f",
+      "range": {
+        "startLine": 65,
+        "startChar": 5,
+        "endLine": 65,
+        "endChar": 15
+      },
+      "revId": "d11a1396dd4431d38b6813b3fabb47ac03cb03f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
