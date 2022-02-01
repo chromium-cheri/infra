@@ -43,6 +43,13 @@ message IngestTestResults {
   // Whether the presubmit run succeeded. This field should be ignored if
   // presubmit_run_id is not set.
   bool presubmit_run_succeeded = 5;
+
+  // The email address of the owner of the presubmit run (if any).
+  // The owner of a presubmit run is the owner of the CL that triggered
+  // the presubmit run (in the case of a presubmit run with multiple CLs,
+  // the owner is not defined other than it will be the owner of one of
+  // the CLs).
+  string presubmit_run_owner = 6;
 }
 
 // ResultDB-specific information.

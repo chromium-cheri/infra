@@ -145,6 +145,7 @@ func failureFromResult(tv *rdbpb.TestVariant, tr *rdbpb.TestResult, opts Options
 		TestRunResultCount:            -1,    // To be populated by caller.
 		IsTestRunBlocked:              false, // To be populated by caller.
 		PresubmitRunId:                presubmitRunID,
+		PresubmitRunOwner:             opts.PresubmitRunOwner,
 	}
 }
 

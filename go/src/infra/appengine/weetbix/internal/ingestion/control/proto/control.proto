@@ -35,6 +35,13 @@ message PresubmitResult {
   // presubmit_run_id is not set.
   bool presubmit_run_succeeded = 2;
 
+  // The email address of the owner of the presubmit run (if any).
+  // The owner of a presubmit run is the owner of the CL that triggered
+  // the presubmit run (in the case of a presubmit run with multiple CLs,
+  // the owner is not defined other than it will be the owner of one of
+  // the CLs).
+  string owner = 4;
+
   // The time the presubmit was created.
   google.protobuf.Timestamp creation_time = 3;
 }

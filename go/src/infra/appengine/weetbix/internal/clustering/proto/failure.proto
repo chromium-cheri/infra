@@ -21,6 +21,7 @@ message Chunk {
 }
 
 // Weetbix internal representation of an unexpected test failure.
+// Next ID: 23.
 message Failure {
   // The identity of the test result, as defined by the source system.
   weetbix.v1.TestResultId test_result_id = 1;
@@ -82,6 +83,13 @@ message Failure {
   // If the test result was not collected as part of a presubmit run,
   // this is unset.
   weetbix.v1.PresubmitRunId presubmit_run_id = 13;
+
+  // The email address of the owner of the presubmit run (if any).
+  // The owner of a presubmit run is the owner of the CL that triggered
+  // the presubmit run (in the case of a presubmit run with multiple CLs,
+  // the owner is not defined other than it will be the owner of one of
+  // the CLs).
+  string presubmit_run_owner = 22;
 
   // The invocation from which this test result was ingested. This is
   // the top-level invocation that was ingested, an "invocation" being

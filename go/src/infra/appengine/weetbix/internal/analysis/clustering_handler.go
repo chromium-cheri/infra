@@ -149,6 +149,7 @@ func entryFromUpdate(project, chunkID string, cluster clustering.ClusterID, fail
 		IsExonerated:         failure.IsExonerated,
 
 		PresubmitRunId:                failure.PresubmitRunId,
+		PresubmitRunOwner:             failure.PresubmitRunOwner,
 		IngestedInvocationId:          failure.IngestedInvocationId,
 		IngestedInvocationResultIndex: failure.IngestedInvocationResultIndex,
 		IngestedInvocationResultCount: failure.IngestedInvocationResultCount,
