@@ -1,0 +1,228 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ad16f83_b17d1fa1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2022-02-01T01:17:59Z",
+      "side": 1,
+      "message": "Generally LGTM with mostly nits and a few comments that apply to other CLs as well, just because it was easier to leave them while looking at this CL. ",
+      "revId": "68a78fa31b85b441f1396e32846008c6f34c1ae3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b17b1dbc_49b55639",
+        "filename": "appengine/monorail/static_src/react/IssueWizard.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2022-02-01T01:17:59Z",
+      "side": 1,
+      "message": "Nit: There are two separate imports from \u0027./issue-wizard/IssueWizardTypes.tsx\u0027; here - we can combine them into one line",
+      "range": {
+        "startLine": 13,
+        "startChar": 34,
+        "endLine": 13,
+        "endChar": 65
+      },
+      "revId": "68a78fa31b85b441f1396e32846008c6f34c1ae3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73dc03c2_042a7c1c",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/CustomQuestions/SelectorTypeCustomQuestion.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2022-02-01T01:17:59Z",
+      "side": 1,
+      "message": "Nit: `userStyles`",
+      "range": {
+        "startLine": 24,
+        "startChar": 18,
+        "endLine": 24,
+        "endChar": 28
+      },
+      "revId": "68a78fa31b85b441f1396e32846008c6f34c1ae3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48584876_0fa8581a",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/CustomQuestionsStep.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2022-02-01T01:17:59Z",
+      "side": 1,
+      "message": "Nit: This seems like it should be `questions` rather than `questionsList` - because the fact that this is a List is obvious from `questions` being plural/type annotations.",
+      "range": {
+        "startLine": 30,
+        "startChar": 24,
+        "endLine": 30,
+        "endChar": 37
+      },
+      "revId": "68a78fa31b85b441f1396e32846008c6f34c1ae3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22a8c3d3_7c13e714",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/CustomQuestionsStep.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2022-02-01T01:17:59Z",
+      "side": 1,
+      "message": "This data flow doesn\u0027t seem right to me:\n\n1. It looks to me like `answers` is being recreated on each rerender of this element.\n2. How will the parent component gain access to answers to questions in this step?\n\nIt seems to me like \u003cCustomQuestionsStep /\u003e should be accepting `answers` and `updateAnswer()` from its parent, and its parent should probably be making these variables a React hook.",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 3
+      },
+      "revId": "68a78fa31b85b441f1396e32846008c6f34c1ae3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf187f89_7afad3c9",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/CustomQuestionsStep.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2022-02-01T01:17:59Z",
+      "side": 1,
+      "message": "Nit: `TypeCustomQuestion` is a rather long suffix for each of these custom element types. \n\nCould we consider using a a shorter naming convention? ie: \n\n```\n\u003cCustomSelect /\u003e\n\u003cCustomTextarea /\u003e\n\u003cCustomInput /\u003e\n// etc\n```",
+      "range": {
+        "startLine": 60,
+        "startChar": 11,
+        "endLine": 60,
+        "endChar": 37
+      },
+      "revId": "68a78fa31b85b441f1396e32846008c6f34c1ae3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d991411d_fdefe773",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/CustomQuestionsStep.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2022-02-01T01:17:59Z",
+      "side": 1,
+      "message": "Optional nit: I think this can be: \n\n```\nupdateAnswers\u003d{(answer: string) \u003d\u003e updateAnswer(answer, i)}\n```",
+      "range": {
+        "startLine": 63,
+        "startChar": 27,
+        "endLine": 63,
+        "endChar": 73
+      },
+      "revId": "68a78fa31b85b441f1396e32846008c6f34c1ae3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f42c30f_1db82d1b",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/IssueWizardUtils.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2022-02-01T01:17:59Z",
+      "side": 1,
+      "message": "Nit: This can be:\n\n```\nreturn optionsList.map((option) \u003d\u003e ({name: option}));\n```",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 30
+      },
+      "revId": "68a78fa31b85b441f1396e32846008c6f34c1ae3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b4ea86c_758e598f",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/SelectMenu.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2022-02-01T01:17:59Z",
+      "side": 1,
+      "message": "Nit: Inconsistent spacing around |.",
+      "range": {
+        "startLine": 42,
+        "startChar": 33,
+        "endLine": 42,
+        "endChar": 35
+      },
+      "revId": "68a78fa31b85b441f1396e32846008c6f34c1ae3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5813bc8_4ad7eaa8",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/SelectMenu.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2022-02-01T01:17:59Z",
+      "side": 1,
+      "message": "Nit: Prefer !\u003d\u003d over !\u003d per Google TS style",
+      "range": {
+        "startLine": 86,
+        "startChar": 35,
+        "endLine": 86,
+        "endChar": 37
+      },
+      "revId": "68a78fa31b85b441f1396e32846008c6f34c1ae3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
