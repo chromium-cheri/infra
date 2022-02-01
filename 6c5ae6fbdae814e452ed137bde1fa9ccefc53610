@@ -39,6 +39,30 @@
       },
       "revId": "6c5ae6fbdae814e452ed137bde1fa9ccefc53610",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dcbc8db6_daef78b2",
+        "filename": "go/src/infra/libs/skylab/inventory/device.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 453,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-02-01T04:03:27Z",
+      "side": 1,
+      "message": "WifiFeature is ok, having its own smaller set of enums for each peripherals are actually good.\n\nDo you already have logic of how to convert *ufspb.ChromeOSDeviceData to *inventory.DeviceUnderTest in your mind(I guess in exporting_adapter.go), if not you may want to only put a state holder enum here(e.g. only UNKOWN), and fill others while implement convert logic in exporting_adapter. The reason is you may end up find you don\u0027t map enum from UFS directly to enum here and then need to modify enum values in this message, but it\u0027s your call.",
+      "parentUuid": "71210681_d15f42e8",
+      "range": {
+        "startLine": 453,
+        "startChar": 7,
+        "endLine": 453,
+        "endChar": 18
+      },
+      "revId": "6c5ae6fbdae814e452ed137bde1fa9ccefc53610",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
