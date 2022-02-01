@@ -20,6 +20,75 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "06895aec_bea756d2",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/element/bugs_table.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-02-01T22:58:31Z",
+      "side": 1,
+      "message": "nit:\nprefer const over let\nit\u0027s not modified afterwards.\nSame elsewhere.",
+      "range": {
+        "startLine": 24,
+        "startChar": 8,
+        "endLine": 24,
+        "endChar": 11
+      },
+      "revId": "164d431796b46c321427a41c604c38463b149cab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0773201b_d08eff2b",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/element/new_rule_page.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-02-01T22:58:31Z",
+      "side": 1,
+      "message": "what\u0027s the advantage of using a flag over an early return?",
+      "range": {
+        "startLine": 145,
+        "startChar": 20,
+        "endLine": 145,
+        "endChar": 35
+      },
+      "revId": "164d431796b46c321427a41c604c38463b149cab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e06060cd_60322a2d",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/libs/auth_state.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-02-01T22:58:31Z",
+      "side": 1,
+      "message": "maybe add 5s here to avoid the token expiring on the fly.",
+      "range": {
+        "startLine": 10,
+        "startChar": 29,
+        "endLine": 10,
+        "endChar": 76
+      },
+      "revId": "164d431796b46c321427a41c604c38463b149cab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b94231ec_93643bfa",
         "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/services/authorized_client.ts",
         "patchSetId": 6
