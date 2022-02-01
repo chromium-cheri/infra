@@ -34,6 +34,8 @@ func main() {
 	server.Main(nil, modules, func(srv *server.Server) error {
 		logging.Infof(srv.Context, "Installing dependencies into context")
 		srv.Context = idstrategy.Use(srv.Context, idstrategy.NewDefault())
+		logging.Infof(srv.Context, "registering tsmon interceptor")
+		srv.RegisterUnaryServerInterceptor(tsmonInterceptor)
 		logging.Infof(srv.Context, "Starting server.")
 		logging.Infof(srv.Context, "Installing Services.")
 		frontend.InstallServices(srv.PRPC)
