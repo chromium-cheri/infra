@@ -7,8 +7,6 @@ import { GrpcError, RpcCode } from '@chopsui/prpc-client';
 import '@material/mwc-button';
 import '@material/mwc-dialog';
 import '@material/mwc-icon';
-import '@material/mwc-list';
-import '@material/mwc-list/mwc-list-item';
 import { Snackbar } from '@material/mwc-snackbar';
 import { TextArea } from '@material/mwc-textarea';
 import { BeforeEnterObserver, Router, RouterLocation } from '@vaadin/router';
