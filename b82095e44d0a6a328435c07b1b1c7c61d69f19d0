@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c304f51_d4f33899",
+        "filename": "go/src/infra/isolation/nsjail_wrapper/context.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1414197
+      },
+      "writtenOn": "2022-02-01T19:00:41Z",
+      "side": 1,
+      "message": "oh yes, it was for testability, and this is *so much simpler 😊* thanks",
+      "parentUuid": "7cea702c_c1bf8cf8",
+      "revId": "b82095e44d0a6a328435c07b1b1c7c61d69f19d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0185ded4_9a08dc64",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5817445_20cb3399",
+        "filename": "go/src/infra/isolation/nsjail_wrapper/context.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1414197
+      },
+      "writtenOn": "2022-02-01T19:00:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0185ded4_9a08dc64",
+      "revId": "b82095e44d0a6a328435c07b1b1c7c61d69f19d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f9923627_d8d7b0a5",
@@ -48,6 +84,30 @@
       "writtenOn": "2022-01-31T22:47:06Z",
       "side": 1,
       "message": "are you sure this form works? Typically these long-form argument either should be\n\n   \u0027--log_fd\u0027 \u002712\u0027\n\nOr\n\n   \u0027--log_fd\u003d12\u0027\n\nIt would be a really unusual CLI parser which allowed a \u0027 \u0027 instead of \u0027\u003d\u0027",
+      "range": {
+        "startLine": 46,
+        "startChar": 26,
+        "endLine": 46,
+        "endChar": 32
+      },
+      "revId": "b82095e44d0a6a328435c07b1b1c7c61d69f19d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bce7598d_e00c88d2",
+        "filename": "go/src/infra/isolation/nsjail_wrapper/nsjail.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1414197
+      },
+      "writtenOn": "2022-02-01T19:00:41Z",
+      "side": 1,
+      "message": "Heh good catch.",
+      "parentUuid": "f9923627_d8d7b0a5",
       "range": {
         "startLine": 46,
         "startChar": 26,
