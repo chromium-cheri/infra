@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fed537c8_1e452a0f",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/CustomQuestions/SelectorTypeCustomQuestion.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2022-02-01T00:42:38Z",
+      "side": 1,
+      "message": "not include the SelectorType here since there is no use case.",
+      "revId": "75f4d4f1aa1f74dba0365666df347353aa9ea90f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
