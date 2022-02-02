@@ -2220,3 +2220,37 @@ func (s *DecoratedFleet) GetDeviceData(ctx context.Context, req *GetDeviceDataRe
 	}
 	return
 }
+
+func (s *DecoratedFleet) GetPublicChromiumTestStatus(ctx context.Context, req *GetPublicChromiumTestStatusRequest) (rsp *GetPublicChromiumTestStatusResponse, err error) {
+	if s.Prelude != nil {
+		var newCtx context.Context
+		newCtx, err = s.Prelude(ctx, "GetPublicChromiumTestStatus", req)
+		if err == nil {
+			ctx = newCtx
+		}
+	}
+	if err == nil {
+		rsp, err = s.Service.GetPublicChromiumTestStatus(ctx, req)
+	}
+	if s.Postlude != nil {
+		err = s.Postlude(ctx, "GetPublicChromiumTestStatus", rsp, err)
+	}
+	return
+}
+
+func (s *DecoratedFleet) GetPublicChromiumTestValidity(ctx context.Context, req *GetPublicChromiumTestValidityRequest) (rsp *GetPublicChromiumTestValidityResponse, err error) {
+	if s.Prelude != nil {
+		var newCtx context.Context
+		newCtx, err = s.Prelude(ctx, "GetPublicChromiumTestValidity", req)
+		if err == nil {
+			ctx = newCtx
+		}
+	}
+	if err == nil {
+		rsp, err = s.Service.GetPublicChromiumTestValidity(ctx, req)
+	}
+	if s.Postlude != nil {
+		err = s.Postlude(ctx, "GetPublicChromiumTestValidity", rsp, err)
+	}
+	return
+}
