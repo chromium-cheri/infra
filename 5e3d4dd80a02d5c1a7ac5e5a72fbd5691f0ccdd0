@@ -16,6 +16,24 @@
       "message": "This looks like the wrong project",
       "revId": "5e3d4dd80a02d5c1a7ac5e5a72fbd5691f0ccdd0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ec08842_ee316bd4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2022-02-02T11:35:35Z",
+      "side": 1,
+      "message": "Couldn\u0027t find a valid cpe emtry.",
+      "parentUuid": "6fa703a2_9329850b",
+      "revId": "5e3d4dd80a02d5c1a7ac5e5a72fbd5691f0ccdd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
