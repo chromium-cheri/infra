@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e33def7b_786ddd3c",
+        "filename": "go/src/infra/cros/recovery/config_wifirouter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-02-02T19:27:39Z",
+      "side": 1,
+      "message": "will update in the next patch",
+      "parentUuid": "aee28dca_5d8f7ebe",
+      "revId": "c3b8e55bcbcd6d7b2d8d06f72e72431949506774",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "af3fc44f_2e69ce3d",
         "filename": "go/src/infra/cros/recovery/config_wifirouter.go",
         "patchSetId": 1
@@ -82,6 +100,30 @@
       "writtenOn": "2022-02-02T18:53:44Z",
       "side": 1,
       "message": "Not really sure how exactly are you using this.\n\nWe have a custom func: execs.ParseActionArgs inside action_args.go which will only allow the key of this map to be unique.\n\nIn your case, you have all these values for the same key: \"tool\".\n\nMaybe changing the key to be unique?",
+      "range": {
+        "startLine": 22,
+        "startChar": 3,
+        "endLine": 26,
+        "endChar": 15
+      },
+      "revId": "c3b8e55bcbcd6d7b2d8d06f72e72431949506774",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45467d2d_098ab6b6",
+        "filename": "go/src/infra/cros/recovery/config_wifirouter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-02-02T19:27:39Z",
+      "side": 1,
+      "message": "yeah looks like cros_is_tool_present can only check one tool. It only checks for the one with key:\"tool\" and in this case it will only check the last defined \"tool\" iperf. It will not check for other keys.  Should I make a function cros_are_tools_present?",
+      "parentUuid": "c956bf20_136285dd",
       "range": {
         "startLine": 22,
         "startChar": 3,
