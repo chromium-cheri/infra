@@ -33,6 +33,24 @@
       "message": "Is it valid to have two docs without the leading ---?",
       "revId": "8938afb32f1701834fdc872a3a82dab7bd2095ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9594652_a1c4d962",
+        "filename": "go/src/infra/cros/cmd/k8s-management/app-roller/main_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-02-02T18:25:21Z",
+      "side": 1,
+      "message": "Added a new case for it.",
+      "parentUuid": "78411d73_8114325e",
+      "revId": "8938afb32f1701834fdc872a3a82dab7bd2095ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
