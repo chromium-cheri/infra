@@ -116,6 +116,30 @@
       },
       "revId": "8d515b8e45625182483f4a1cddb1975d74aa44fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a8c57cf_7e9b88cf",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 720,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-02-02T20:11:32Z",
+      "side": 1,
+      "message": "Oh, I see. Makes sense. \n\nI can create a separate CL about that. I think we can make that corresponding change for all the servoGet* methods.",
+      "parentUuid": "da60611e_6f4c8dbb",
+      "range": {
+        "startLine": 720,
+        "startChar": 17,
+        "endLine": 720,
+        "endChar": 32
+      },
+      "revId": "8d515b8e45625182483f4a1cddb1975d74aa44fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
