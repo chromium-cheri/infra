@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8df352a_59932417",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-02-02T01:08:39Z",
+      "side": 1,
+      "message": "lgtm for a first poke anyway :)",
+      "revId": "5257fb783a83ebc0ac591aaf340a0c311c179987",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d58ef1b5_e3534c55",
+        "filename": "go/src/infra/isolation/nsjail_wrapper/nsjail.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-02-02T01:08:39Z",
+      "side": 1,
+      "message": "I\u0027d add a comment `// This function is replaced in tests`",
+      "revId": "5257fb783a83ebc0ac591aaf340a0c311c179987",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f9afe90_f507ad95",
+        "filename": "go/src/infra/isolation/nsjail_wrapper/nsjail.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-02-02T01:08:39Z",
+      "side": 1,
+      "message": "I\u0027m not sure, but I think (?) we should close the nsjail log here... unless exec is doing that for us?",
+      "revId": "5257fb783a83ebc0ac591aaf340a0c311c179987",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
