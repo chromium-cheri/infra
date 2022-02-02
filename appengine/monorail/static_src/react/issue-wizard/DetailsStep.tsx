@@ -62,16 +62,16 @@ export default function DetailsStep(props: Props): React.ReactElement {
         <h2 className={classes.grey}>Details for problems with {category}</h2>
         <form className={classes.root} noValidate autoComplete="off">
             <h3 className={classes.head}>Please enter a one line summary <span className={classes.red}>*</span></h3>
-            <TextField id="outlined-basic-1" variant="outlined" onChange={handleChange('oneLineSummary')}/>
+            <TextField id="outlined-basic-1" variant="outlined" inputProps={{maxLength: 100}} onChange={handleChange('oneLineSummary')}/>
 
             <h3 className={classes.head}>Steps to reproduce problem <span className={classes.red}>*</span></h3>
-            <TextField multiline rows={4} id="outlined-basic-2" variant="outlined" onChange={handleChange('stepsToReproduce')}/>
+            <TextField multiline rows={4} id="outlined-basic-2" inputProps={{maxLength: 1000}} variant="outlined" onChange={handleChange('stepsToReproduce')}/>
 
             <h3 className={classes.head}>Please describe the problem <span className={classes.red}>*</span></h3>
-            <TextField multiline rows={3} id="outlined-basic-3" variant="outlined" onChange={handleChange('describeProblem')}/>
+            <TextField multiline rows={3} id="outlined-basic-3" inputProps={{maxLength: 1000}} variant="outlined" onChange={handleChange('describeProblem')}/>
 
             <h3 className={classes.head}>Additional comments</h3>
-            <TextField multiline rows={3} id="outlined-basic-4" variant="outlined" onChange={handleChange('additionalComments')}/>
+            <TextField multiline rows={3} id="outlined-basic-4" inputProps={{maxLength: 1000}} variant="outlined" onChange={handleChange('additionalComments')}/>
 
             <h3 className={classes.head}>Upload any relevant screenshots</h3>
             <input type="file" accept="image/*" multiple />
