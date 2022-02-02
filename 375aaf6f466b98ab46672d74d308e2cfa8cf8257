@@ -68,6 +68,24 @@
       "parentUuid": "f94d3527_cbaad02e",
       "revId": "375aaf6f466b98ab46672d74d308e2cfa8cf8257",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16adbac7_d056697a",
+        "filename": "go/src/infra/libs/fleet/hoststate/hoststate.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-02T18:42:21Z",
+      "side": 1,
+      "message": "That is just match of all states devices can have. if browser is not using repair flow which can set this states then they will not see them.",
+      "parentUuid": "72fbef51_80bbc1bf",
+      "revId": "375aaf6f466b98ab46672d74d308e2cfa8cf8257",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
