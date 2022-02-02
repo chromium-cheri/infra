@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2ea594e_98c22b4a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-02-02T01:57:16Z",
+      "side": 1,
+      "message": "LGTM % nit",
+      "revId": "11c7e1ecbf6b958c422a7e857d1ae9abde6f57dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cac882b4_5d43b199",
+        "filename": "go/src/infra/cros/cmd/labservice/internal/ufs/ufs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-02-02T01:57:16Z",
+      "side": 1,
+      "message": "nit: s//getDutInfos/\n\nkind of awkward grammar, but easier to read as (DutInfo)s (plural of DutInfo)",
+      "revId": "11c7e1ecbf6b958c422a7e857d1ae9abde6f57dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
