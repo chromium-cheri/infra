@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d2ae19b_4783c623",
+        "filename": "go/src/infra/cros/recovery/config_servo.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-02T02:24:27Z",
+      "side": 1,
+      "message": "please drop it as if you fixed everything has to work",
+      "range": {
+        "startLine": 276,
+        "startChar": 2,
+        "endLine": 276,
+        "endChar": 35
+      },
+      "revId": "a342e34dd1995011c68ad3080dd6938c015aa95d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4fb7c728_96fb07d4",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_updater.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-02T02:24:27Z",
+      "side": 1,
+      "message": "what to do if we fail?",
+      "range": {
+        "startLine": 197,
+        "startChar": 1,
+        "endLine": 197,
+        "endChar": 46
+      },
+      "revId": "a342e34dd1995011c68ad3080dd6938c015aa95d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff37c612_19c5d028",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/topology/topology.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-02T02:24:27Z",
+      "side": 1,
+      "message": "please keep in local var and then set when it is not nil",
+      "range": {
+        "startLine": 127,
+        "startChar": 4,
+        "endLine": 127,
+        "endChar": 19
+      },
+      "revId": "a342e34dd1995011c68ad3080dd6938c015aa95d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7fba3d6f_32bd04fa",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/topology/topology.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-02T02:24:27Z",
+      "side": 1,
+      "message": "just idea \n```\nif fw, err :\u003d readServoFs(ctx, runner, servo.SysfsPath, configurationFileName); err !\u003d nil {\n\treturn errors.Annotate(err, \"update servo fw version\").Err()\n}else{\n     log. new version is bla bla\n    servo.FwVersion \u003d fw\n     return nil\n}\n```",
+      "range": {
+        "startLine": 126,
+        "startChar": 1,
+        "endLine": 130,
+        "endChar": 11
+      },
+      "revId": "a342e34dd1995011c68ad3080dd6938c015aa95d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
