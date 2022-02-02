@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+
+<style>
+    body {
+        padding: 60px;
+        font-size: 14px;
+    }
+    .warning {
+        border: solid 1px #f88;
+        background-color: #fdd;
+        padding: 10px;
+    }
+    .log-line {
+        font-family: 'Lucida Console', monospace;
+    }
+</style>
+
+<h1>{{.Title}}</h1>
+{{if .Warnings}}
+    <h3>Warnings:</h3>
+    {{range $w := .Warnings}}
+        <div class="warning">{{$w}}<br/></div>
+    {{end}}
+{{end}}
+<h3>Highlighted Results:</h3>
+<ul>
+    {{range .PrintLines}}
+        {{if .Highlight}}
+            <div class="log-line" style="color: #DC143C">{{.Content}}</div>
+        {{else}}
+            <div class="log-line" style="color: #778899">{{.Content}}</div>
+        {{end}}
+    {{end}}
+</ul>
+<h3>Remind:</h3>
+{{.Remind}}
