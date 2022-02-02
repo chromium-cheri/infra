@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "847a079b_c6e45a38",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/element/cluster_page.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-02-02T05:03:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a8ae5c3e_2c47908b",
+      "revId": "66363cd4f2f6bf943489eb7bf5fad14376c4c5e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3c0a5e49_cec05e7c",
@@ -49,6 +67,24 @@
       "writtenOn": "2022-02-02T03:41:57Z",
       "side": 1,
       "message": "do we also need to handle the empty algorithm string?",
+      "revId": "66363cd4f2f6bf943489eb7bf5fad14376c4c5e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a1574a0_c974eccb",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/element/cluster_page.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-02-02T05:03:49Z",
+      "side": 1,
+      "message": "I don\u0027t think so, the router does not route this route to us. But if it pleases, I changed this to `if (location.params.algorithm)`.",
+      "parentUuid": "3c0a5e49_cec05e7c",
       "revId": "66363cd4f2f6bf943489eb7bf5fad14376c4c5e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -70,6 +106,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d06dee2d_630bafcd",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/element/cluster_page.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-02-02T05:03:49Z",
+      "side": 1,
+      "message": "Params are defined as being either string | string[] by vaadin/router.\nI think it may be if the parameter is specified more than once somehow.",
+      "parentUuid": "1d5cc2d0_14828819",
+      "revId": "66363cd4f2f6bf943489eb7bf5fad14376c4c5e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "38251b46_c53dc080",
@@ -83,6 +137,24 @@
       "writtenOn": "2022-02-02T03:41:57Z",
       "side": 1,
       "message": "unless you intend to change these, please use `const`",
+      "revId": "66363cd4f2f6bf943489eb7bf5fad14376c4c5e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34f045c0_a31c0071",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/element/cluster_page.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-02-02T05:03:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "38251b46_c53dc080",
       "revId": "66363cd4f2f6bf943489eb7bf5fad14376c4c5e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -104,6 +176,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "27505773_b1cc5eed",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/element/cluster_table.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-02-02T05:03:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6fcc5284_de6c2e10",
+      "revId": "66363cd4f2f6bf943489eb7bf5fad14376c4c5e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d6c15dbc_92adeb77",
@@ -117,6 +207,24 @@
       "writtenOn": "2022-02-02T03:41:57Z",
       "side": 1,
       "message": "nit:\nSince we are calling several method, I would prefer if we move those method calls to variables/consts so that we can make this string more readable",
+      "revId": "66363cd4f2f6bf943489eb7bf5fad14376c4c5e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6f0a9ff_4e559a16",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/libs/links.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-02-02T05:03:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d6c15dbc_92adeb77",
       "revId": "66363cd4f2f6bf943489eb7bf5fad14376c4c5e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
