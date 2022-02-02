@@ -16,6 +16,23 @@
       "message": "we can add the header to the IssueWizard.tsx since it should stay the same for all the children components",
       "revId": "3d087a6320d3359773b3761eae111e221e54075c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9382ef94_c15f8e45",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/Header.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2022-02-02T18:30:37Z",
+      "side": 1,
+      "message": "just some suggestion: \nfeel like we can add the chromium icon to the header.\nwhat about change \"Issue Wizard\" to \"bug reporter\" ?\nI\u0027m open to discussion",
+      "revId": "3d087a6320d3359773b3761eae111e221e54075c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
