@@ -10,9 +10,11 @@ import (
 	"flag"
 	"fmt"
 	"hash/fnv"
+	"html/template"
 	"io/fs"
 	"io/ioutil"
 	"log"
+	"net/http"
 	"os"
 	"path/filepath"
 	"regexp"
@@ -31,9 +33,10 @@ import (
 
 const (
 	projectID = "google.com:stainless-prod"
+	port      = ":3000"
 
 	// All log lines with predictive power higher than the set threshold are highlighted in red.
-	predPowerThreshold = 0.98
+	predPowerThreshold = 0.995
 )
 
 // LogsInfo summarises all necessary information of a test result's logs.
@@ -58,6 +61,26 @@ type LogLine struct {
 	PassCount int
 }
 
+// Highlighter records the highlighter results that will demonstrate to users on the website.
+type Highlighter struct {
+	// Content is the original content of a log line.
+	Content string
+	// Highlight indicates whether a log line needs to be highlighted or not.
+	Highlight bool
+}
+
+// WebData lists all data that need to be shown in the website for users.
+type WebData struct {
+	// Title is the website title.
+	Title string
+	// Warnings are warnings related to smaller number of target reference tests that need to be shown to users.
+	Warnings []string
+	// PrintLines are analysis results of target log lines to print out.
+	PrintLines []Highlighter
+	// Remind is additional remind for users to use the system.
+	Remind string
+}
+
 var (
 	dateFlag    = flag.String("date", "", "test taken date (in the 'yyyymmdd' format)")
 	test        = flag.String("test", "", "name of the test that was run")
@@ -71,6 +94,8 @@ var (
 	removal    = regexp.MustCompile("[0-9\t\n]")
 
 	statuses = []string{"GOOD", "FAIL"}
+
+	tpl *template.Template
 )
 
 func main() {
@@ -101,13 +126,14 @@ func main() {
 	ctx := context.Background()
 	targetLog, err := downloadTargetLog(ctx, date, *test, *taskID)
 	if err != nil {
-		log.Fatalf("Error finding the target log information to download: %v", err)
+		log.Fatalf("Error in finding the target log information to download: %v", err)
 	}
 	logLines, err := saveLineStatistics(ctx, targetLog, *test, gcs.LogsName)
 	if err != nil {
-		log.Fatalf("Error saving log line statistics: %v", err)
+		log.Fatalf("Error in saving log line statistics: %v", err)
 	}
 
+	var warnings []string
 	var totalFails int
 	var totalPasses int
 	for _, status := range statuses {
@@ -116,18 +142,18 @@ func main() {
 			log.Fatalf("Error in finding any reference %v test results from all boards for analysis: %v", status, err)
 		}
 		var totalCount int
-		logLines, totalCount, err = analyzeTargetBoardLogs(path, targetLog.Board, status, logLines)
+		logLines, totalCount, warnings, err = analyzeTargetBoardLogs(path, targetLog.Board, status, logLines, warnings)
 		if err != nil {
 			log.Fatalf("Error in analyzing reference logs from the target board: %v", err)
 		}
 		if totalCount < *requiredNum {
-			logLines, totalCount, err = analyzeOtherBoardsLogs(path, targetLog.Board, status, logLines, totalCount, *requiredNum)
+			logLines, totalCount, warnings, err = analyzeOtherBoardsLogs(path, targetLog.Board, status, logLines, totalCount, *requiredNum, warnings)
 			if err != nil {
 				log.Fatalf("Error in analyzing reference logs from other boards: %v", err)
 			}
 		}
 		if totalCount < *requiredNum {
-			log.Println("Warning: not enough number of reference " + status + " test results overall, expected:" + strconv.Itoa(*requiredNum) + ", got:" + strconv.Itoa(totalCount))
+			warnings = append(warnings, "Not enough no. of reference "+status+" logs OVERALL, expected: "+strconv.Itoa(*requiredNum)+", got: "+strconv.Itoa(totalCount))
 		}
 		if status == "FAIL" {
 			totalFails = totalCount
@@ -135,50 +161,66 @@ func main() {
 			totalPasses = totalCount
 		}
 	}
-	highlightImportantLines(totalFails, totalPasses, logLines, predPowerThreshold)
+
+	tpl = template.Must(template.ParseFiles("demo.html"))
+	http.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
+		data := WebData{
+			Title:    "Highlighter of Failure Logs Analysis",
+			Warnings: warnings,
+			// TODO(sykq): colour the log lines in scale based on the predictive power values, or show the predictive power together with the line
+			PrintLines: highlightImportantLines(totalFails, totalPasses, logLines, predPowerThreshold),
+			Remind:     "Please delete the local storage of the downloaded logs in this analysis for result accuracy in the future!",
+		}
+		fmt.Println("Loading the highlighter website...")
+		err := tpl.Execute(w, data)
+		if err != nil {
+			log.Println("execute template: ", err)
+			http.Error(w, "Internal server error", http.StatusInternalServerError)
+		}
+	})
+	panic(http.ListenAndServe(port, nil))
 }
 
-// highlightImportantLines prints and highlights log lines with higher predictive power than the set threshold.
-func highlightImportantLines(totalFails, totalPasses int, logLines []LogLine, threshold float32) {
-	fmt.Println("Please delete the local storage of the downloaded logs in this analysis for result accuracy in the future!")
-	fmt.Println("Highlighted Results:")
+// highlightImportantLines highlights log lines with higher predictive power than the set threshold.
+func highlightImportantLines(totalFails int, totalPasses int, logLines []LogLine, threshold float32) []Highlighter {
+	var res []Highlighter
 	for _, line := range logLines {
 		if calculatePredictivePower(line.FailCount, line.PassCount, totalFails, totalPasses) > threshold {
-			fmt.Println(string("\033[31m"), line.Original)
+			res = append(res, Highlighter{line.Original, true})
 		} else {
-			fmt.Println(string("\033[0m"), line.Original)
+			res = append(res, Highlighter{line.Original, false})
 		}
 	}
+	return res
 }
 
 // analyzeOtherBoardsLogs updates saved statistics of target log lines referring to test logs from other boards when the number of stored test results from the target board is not enough.
-func analyzeOtherBoardsLogs(destDir, board, status string, logLines []LogLine, totalCount, requiredNum int) ([]LogLine, int, error) {
-	log.Println("Warning: not enough number of reference " + status + " test results from the target board, expected:" + strconv.Itoa(requiredNum) + ", got:" + strconv.Itoa(totalCount))
-	boardsDir, err := ioutil.ReadDir(destDir + "/")
+func analyzeOtherBoardsLogs(path, board, status string, logLines []LogLine, totalCount, requiredNum int, warnings []string) ([]LogLine, int, []string, error) {
+	warnings = append(warnings, "Not enough no. of reference "+status+" logs from the TARGET board, expected: "+strconv.Itoa(requiredNum)+", got: "+strconv.Itoa(totalCount))
+	boardsDir, err := ioutil.ReadDir(path + "/")
 	if err != nil {
-		return nil, 0, errors.Annotate(err, "read storage directory with the specified test name").Err()
+		return nil, 0, warnings, errors.Annotate(err, "read storage directory with the specified test name").Err()
 	}
 	boardNames := listOtherBoardNames(boardsDir, board)
 	var count int
 	for _, boardName := range boardNames {
-		logLines, count, err = updateLineStatistics(filepath.Join(destDir, boardName), status, logLines)
-		log.Println("Warning: get " + strconv.Itoa(count) + " reference " + status + " test results from board " + boardName + " for the analysis")
+		logLines, count, err = updateLineStatistics(filepath.Join(path, boardName), status, logLines)
 		totalCount += count
 	}
-	return logLines, totalCount, nil
+	return logLines, totalCount, warnings, nil
 }
 
 // analyzeTargetBoardLogs updates saved statistics of target log lines referring to test logs from the target board.
-func analyzeTargetBoardLogs(path, board, status string, logLines []LogLine) ([]LogLine, int, error) {
+func analyzeTargetBoardLogs(path, board, status string, logLines []LogLine, warnings []string) ([]LogLine, int, []string, error) {
 	if _, err := os.Stat(filepath.Join(path, board)); os.IsNotExist(err) {
-		log.Println("Warning: 0 reference " + status + " test result from the target board " + board + " for the analysis")
-		return logLines, 0, nil
+		warnings = append(warnings, "ZERO reference "+status+" log from the TARGET board "+board)
+		return logLines, 0, warnings, nil
 	}
 	logLines, count, err := updateLineStatistics(filepath.Join(path, board), status, logLines)
 	if err != nil {
-		return nil, 0, errors.Annotate(err, "update log lines to count matching numbers").Err()
+		return nil, 0, warnings, errors.Annotate(err, "update log lines to count matching numbers").Err()
 	}
-	return logLines, count, nil
+	return logLines, count, warnings, nil
 }
 
 // calculatePredictivePower calculates the predictive power of a log line in the target test.
