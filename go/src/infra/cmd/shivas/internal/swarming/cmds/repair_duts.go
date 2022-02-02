@@ -90,8 +90,12 @@ func (c *repairDuts) innerRun(a subcommands.Application, args []string, env subc
 		var err error
 		if c.paris && heuristics.LooksLikeLabstation(host) {
 			// Use PARIS.
-			fmt.Fprintf(a.GetErr(), "Using PARIS for labstation %q\n", host)
-			taskInfo, err = scheduleRepairBuilder(ctx, bc, e, host)
+			if c.onlyVerify {
+				taskInfo, err = creator.VerifyTask(ctx, e.SwarmingServiceAccount, host, c.expirationMins*60, cmd.Args(), cmd.LogDogAnnotationURL)
+			} else {
+				fmt.Fprintf(a.GetErr(), "Using PARIS for labstation %q\n", host)
+				taskInfo, err = scheduleRepairBuilder(ctx, bc, e, host)
+			}
 		} else {
 			// Legacy Flow, no PARIS.
 			if c.onlyVerify {
