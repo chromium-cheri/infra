@@ -9,6 +9,7 @@ import DotMobileStepper from './DotMobileStepper.tsx';
 import {CustomQuestion, CustomQuestionType} from './IssueWizardTypes.tsx';
 import InputTypeCustomQuestion from './CustomQuestions/InputTypeCustomQuestion.tsx';
 import TextareaTypeCustomQuestion from './CustomQuestions/TextareaTypeCustomQuestion.tsx';
+import Header from './Header.tsx'
 
 const userStyles = makeStyles({
   greyText: {
@@ -60,6 +61,7 @@ export default function CustomQuestionsStep(props: Props): React.ReactElement {
   });
   return (
     <>
+      <Header />
       <h2 className={classes.greyText}>Extra Information about the Issue</h2>
       <div className={classes.root}>{customQuestions}</div>
       <DotMobileStepper nextEnabled={false} activeStep={2} setActiveStep={setActiveStep}/>
