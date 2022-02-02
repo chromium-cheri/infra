@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8377852_9baf9a15",
+        "filename": "go/src/infra/isolation/nsjail_wrapper/nsjail.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1414197
+      },
+      "writtenOn": "2022-02-02T01:52:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d58ef1b5_e3534c55",
+      "revId": "5257fb783a83ebc0ac591aaf340a0c311c179987",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1f9afe90_f507ad95",
@@ -48,6 +66,24 @@
       "writtenOn": "2022-02-02T01:08:39Z",
       "side": 1,
       "message": "I\u0027m not sure, but I think (?) we should close the nsjail log here... unless exec is doing that for us?",
+      "revId": "5257fb783a83ebc0ac591aaf340a0c311c179987",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0988843f_4308f958",
+        "filename": "go/src/infra/isolation/nsjail_wrapper/nsjail.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1414197
+      },
+      "writtenOn": "2022-02-02T01:52:55Z",
+      "side": 1,
+      "message": "yep, you\u0027re right. also I never added it as extrafile \u003e.\u003c",
+      "parentUuid": "1f9afe90_f507ad95",
       "revId": "5257fb783a83ebc0ac591aaf340a0c311c179987",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
