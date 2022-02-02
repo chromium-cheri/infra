@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a90769f8_7b973d0a",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/element/bugs_table.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-02-02T00:16:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "06895aec_bea756d2",
+      "range": {
+        "startLine": 24,
+        "startChar": 8,
+        "endLine": 24,
+        "endChar": 11
+      },
+      "revId": "164d431796b46c321427a41c604c38463b149cab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0773201b_d08eff2b",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-02-01T22:58:31Z",
       "side": 1,
       "message": "what\u0027s the advantage of using a flag over an early return?",
+      "range": {
+        "startLine": 145,
+        "startChar": 20,
+        "endLine": 145,
+        "endChar": 35
+      },
+      "revId": "164d431796b46c321427a41c604c38463b149cab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2620e741_a8da5fbd",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/element/new_rule_page.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-02-02T00:16:33Z",
+      "side": 1,
+      "message": "Originally had the early return, but I was not a fan of it as I thought it made the control flow a little non-obvious (it is sometimes hard to spot a deeply nested return). This way the control flow proceeds linearly, so adding something to the bottom of the method will have the desired effect.",
+      "parentUuid": "0773201b_d08eff2b",
       "range": {
         "startLine": 145,
         "startChar": 20,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5c3b4f7_de1c5f39",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/libs/auth_state.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-02-02T00:16:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e06060cd_60322a2d",
+      "range": {
+        "startLine": 10,
+        "startChar": 29,
+        "endLine": 10,
+        "endChar": 76
+      },
+      "revId": "164d431796b46c321427a41c604c38463b149cab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b94231ec_93643bfa",
@@ -100,6 +172,24 @@
       "writtenOn": "2022-02-01T05:10:08Z",
       "side": 1,
       "message": "Should this fail if the protocol is http but the host is not `localhost`?",
+      "revId": "164d431796b46c321427a41c604c38463b149cab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2bc631dd_63a1c79f",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/services/authorized_client.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-02-02T00:16:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b94231ec_93643bfa",
       "revId": "164d431796b46c321427a41c604c38463b149cab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
