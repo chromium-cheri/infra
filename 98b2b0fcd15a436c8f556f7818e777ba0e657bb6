@@ -50,6 +50,24 @@
       "message": "please add details of the action.\n\nPlease note that action not need always match the exec name as action for human reading to explain what is the gaol of the action and exec is explanation what exactly is happening.\n\nExample:\n- exec: `servoPowerStateOffExec`\n- action `Turn off the device`",
       "revId": "98b2b0fcd15a436c8f556f7818e777ba0e657bb6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8c98bd7_08a37a12",
+        "filename": "go/src/infra/cros/recovery/config_servo.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 959,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-02-02T19:14:12Z",
+      "side": 1,
+      "message": "ACK, Will change it into the more Engligh name for the rest of the servo repair actions: \"servod_ccr50_reset\", \"cros_ec_reboot\", and \"servo_v3_reboot\".\n\nFor this one, I will keep as it is since it is symmetric naming to the \"servo_reboot_ec_on_dut\".",
+      "parentUuid": "ce4d345e_2c7a01d7",
+      "revId": "98b2b0fcd15a436c8f556f7818e777ba0e657bb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
