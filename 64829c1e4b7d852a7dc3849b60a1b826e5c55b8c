@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e4b9c3b_2b42c703",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/element/bug_picker.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-02-02T00:45:41Z",
+      "side": 1,
+      "message": "Ooops, it should not have a default value, and it should be set by the consumers of this component. Fixed.",
+      "parentUuid": "e220c606_fdc03256",
+      "range": {
+        "startLine": 44,
+        "startChar": 13,
+        "endLine": 44,
+        "endChar": 25
+      },
+      "revId": "64829c1e4b7d852a7dc3849b60a1b826e5c55b8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "46602011_f54e2950",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-02-01T23:14:55Z",
       "side": 1,
       "message": "would it be better to set the default value on L21 directly?",
+      "range": {
+        "startLine": 48,
+        "startChar": 8,
+        "endLine": 51,
+        "endChar": 9
+      },
+      "revId": "64829c1e4b7d852a7dc3849b60a1b826e5c55b8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9fb1ed5_382334ba",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/element/bug_picker.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-02-02T00:45:41Z",
+      "side": 1,
+      "message": "We cannot set the default value there, because it relies upon fetched data.",
+      "parentUuid": "46602011_f54e2950",
       "range": {
         "startLine": 48,
         "startChar": 8,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "79264664_95fdb8ff",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/element/rule_section.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-02-02T00:45:41Z",
+      "side": 1,
+      "message": "When the rule is not loaded yet, we exit on line 56.",
+      "parentUuid": "df477e0b_047a14db",
+      "range": {
+        "startLine": 91,
+        "startChar": 20,
+        "endLine": 91,
+        "endChar": 115
+      },
+      "revId": "64829c1e4b7d852a7dc3849b60a1b826e5c55b8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8ad8a543_6e7c0b3b",
@@ -100,6 +172,30 @@
       "writtenOn": "2022-02-01T23:14:55Z",
       "side": 1,
       "message": "why do we prefer this over an early return?",
+      "range": {
+        "startLine": 266,
+        "startChar": 8,
+        "endLine": 266,
+        "endChar": 28
+      },
+      "revId": "64829c1e4b7d852a7dc3849b60a1b826e5c55b8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cca2fc62_7d9c8ecf",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/element/rule_section.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-02-02T00:45:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ad8a543_6e7c0b3b",
       "range": {
         "startLine": 266,
         "startChar": 8,
