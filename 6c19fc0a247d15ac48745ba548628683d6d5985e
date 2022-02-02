@@ -16,6 +16,29 @@
       "message": "Moving the deadline calculation to time.Now() will effectively cause the timeout length to start on the child builder\u0027s create time.",
       "revId": "6c19fc0a247d15ac48745ba548628683d6d5985e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7af4eb7d_584cdcb4",
+        "filename": "go/src/infra/cmd/cros_test_platform/luciexe/execute/execute.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2022-02-02T23:40:02Z",
+      "side": 1,
+      "message": "is this true, or is it the CTP.GetStartTime() + MaxDuration? If CTP exceeds 6 hours, it will timeout even if the child test_runner build has not yet hit its timeout and subsequently kill test_runner anyways.",
+      "range": {
+        "startLine": 118,
+        "startChar": 15,
+        "endLine": 118,
+        "endChar": 51
+      },
+      "revId": "6c19fc0a247d15ac48745ba548628683d6d5985e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
