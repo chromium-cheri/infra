@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5f7d2ff2_33feecc2",
+        "filename": "bootstrap/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-02-02T22:32:22Z",
+      "side": 1,
+      "message": "s/depot_utils/depot_tools",
+      "range": {
+        "startLine": 190,
+        "startChar": 4,
+        "endLine": 190,
+        "endChar": 15
+      },
+      "revId": "5b34692971d423575621471d52e5e69c3d19a947",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e66f2681_08a2936a",
         "filename": "bootstrap/README.md",
         "patchSetId": 1
@@ -36,6 +59,29 @@
         "startChar": 10,
         "endLine": 220,
         "endChar": 11
+      },
+      "revId": "5b34692971d423575621471d52e5e69c3d19a947",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f343485_ecf80cb0",
+        "filename": "bootstrap/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-02-02T22:32:22Z",
+      "side": 1,
+      "message": "depot_tools",
+      "range": {
+        "startLine": 226,
+        "startChar": 1,
+        "endLine": 226,
+        "endChar": 12
       },
       "revId": "5b34692971d423575621471d52e5e69c3d19a947",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
