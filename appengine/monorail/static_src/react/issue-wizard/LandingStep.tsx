@@ -13,6 +13,7 @@ import {GetCategoriesByPersona} from './IssueWizardUtils.tsx';
 import {ISSUE_WIZARD_QUESTIONS} from './IssueWizardConfig.ts';
 import DotMobileStepper from './DotMobileStepper.tsx';
 import {IssueWizardPersona} from './IssueWizardTypes.tsx';
+import Header from './Header.tsx'
 
 const CustomCheckbox = withStyles({
   root: {
@@ -119,6 +120,7 @@ export default function LandingStep(props: Props) {
   const nextEnabled = (userPersona != IssueWizardPersona.Contributor) && checkExisting && (category != '');
   return (
     <>
+    <Header />
       <p className={classes.header}>Report an issue with Chromium</p>
       <p className={classes.subheader}>
         We want you to enter the best possible issue report so that the project team members

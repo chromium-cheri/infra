@@ -8,6 +8,7 @@ import {makeStyles} from '@material-ui/styles';
 import TextField from '@material-ui/core/TextField';
 import {red, grey} from '@material-ui/core/colors';
 import DotMobileStepper from './DotMobileStepper.tsx';
+import Header from './Header.tsx'
 
 /**
  * The detail step is the second step on the dot
@@ -59,6 +60,7 @@ export default function DetailsStep(props: Props): React.ReactElement {
 
   return (
     <>
+    <Header />
         <h2 className={classes.grey}>Details for problems with {category}</h2>
         <form className={classes.root} noValidate autoComplete="off">
             <h3 className={classes.head}>Please enter a one line summary <span className={classes.red}>*</span></h3>
