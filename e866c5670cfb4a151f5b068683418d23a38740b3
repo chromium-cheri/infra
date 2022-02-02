@@ -100,6 +100,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ad5dcab_899a149e",
+        "filename": "go/src/infra/experimental/loganalysis/collection/main.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2022-02-02T04:44:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "70c8f5e4_cae5112d",
+      "range": {
+        "startLine": 96,
+        "startChar": 3,
+        "endLine": 108,
+        "endChar": 4
+      },
+      "revId": "e866c5670cfb4a151f5b068683418d23a38740b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7c375e2c_4c98fb35",
@@ -414,6 +438,24 @@
       "side": 1,
       "message": "I used os.WriteFile inside the helper method, and before that I used os.MkdirAll to create the directory in case the specified folder does not exist.",
       "parentUuid": "2c5373d1_ffc0ff64",
+      "revId": "e866c5670cfb4a151f5b068683418d23a38740b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0483b65f_6a36d2b4",
+        "filename": "go/src/infra/experimental/loganalysis/collection/main.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2022-02-02T04:44:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b33d5c6f_a8340c27",
       "revId": "e866c5670cfb4a151f5b068683418d23a38740b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
