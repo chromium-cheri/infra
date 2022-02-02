@@ -50,6 +50,24 @@
       "message": "please add doc to explain the recovery action details.",
       "revId": "f97bcdacf1044e2a3ed0f956e3cd81e0d3ec21b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1dd2cc8_03a497f8",
+        "filename": "go/src/infra/cros/recovery/config_servo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 959,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-02-02T02:20:14Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8d037033_bf6bd578",
+      "revId": "f97bcdacf1044e2a3ed0f956e3cd81e0d3ec21b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
