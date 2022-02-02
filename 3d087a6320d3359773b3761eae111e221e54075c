@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "197f27a4_20342a08",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2022-02-02T18:26:19Z",
+      "side": 1,
+      "message": "we can add the header to the IssueWizard.tsx since it should stay the same for all the children components",
+      "revId": "3d087a6320d3359773b3761eae111e221e54075c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
