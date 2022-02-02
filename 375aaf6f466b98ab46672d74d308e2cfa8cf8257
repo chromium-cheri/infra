@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "88af66b0_6eb5d63f",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/cmds/bot/internal-print-bot-info.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-02-02T20:12:53Z",
+      "side": 1,
+      "message": "So assume browser have their own \"drone\" and have NAMESPACE env set on their \"drone\"?",
+      "revId": "375aaf6f466b98ab46672d74d308e2cfa8cf8257",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "83aaef24_f4a03951",
         "filename": "go/src/infra/go.sum",
         "patchSetId": 3
@@ -84,6 +101,24 @@
       "side": 1,
       "message": "That is just match of all states devices can have. if browser is not using repair flow which can set this states then they will not see them.",
       "parentUuid": "72fbef51_80bbc1bf",
+      "revId": "375aaf6f466b98ab46672d74d308e2cfa8cf8257",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "176f2465_8c1c3e89",
+        "filename": "go/src/infra/libs/fleet/hoststate/hoststate.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-02-02T20:12:53Z",
+      "side": 1,
+      "message": "+1, looks like the state here is a subset of what we have in dutstate, browser team can then only set state they need in their automation, and lab admin should only see states that they use(e.g. from a dashboard or swarming).",
+      "parentUuid": "16adbac7_d056697a",
       "revId": "375aaf6f466b98ab46672d74d308e2cfa8cf8257",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
