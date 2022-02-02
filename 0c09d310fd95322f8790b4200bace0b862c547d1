@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e28dc88_9c62eb90",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/DetailsStep.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-02-02T20:38:12Z",
+      "side": 1,
+      "message": "nit: indent",
+      "revId": "0c09d310fd95322f8790b4200bace0b862c547d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66112827_54ce1d39",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/DetailsStep.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-02-02T20:38:12Z",
+      "side": 1,
+      "message": "nit: The stepper should still be outside the form, no?",
+      "revId": "0c09d310fd95322f8790b4200bace0b862c547d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46c1dc87_e94fd3f5",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/IssueWizardConfig.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-02-02T20:38:12Z",
+      "side": 1,
+      "message": "nit: sort alphabetically",
+      "revId": "0c09d310fd95322f8790b4200bace0b862c547d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47c5ff53_6d3d5f9b",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/IssueWizardConfig.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-02-02T20:38:12Z",
+      "side": 1,
+      "message": "nit: sort alphabetically",
+      "revId": "0c09d310fd95322f8790b4200bace0b862c547d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
