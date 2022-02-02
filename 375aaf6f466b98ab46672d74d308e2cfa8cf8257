@@ -50,6 +50,24 @@
       "message": "what is difference from http://cs/chromium_infra/go/src/infra/cros/dutstate/dutstate.go ?",
       "revId": "375aaf6f466b98ab46672d74d308e2cfa8cf8257",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72fbef51_80bbc1bf",
+        "filename": "go/src/infra/libs/fleet/hoststate/hoststate.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-02-02T18:28:17Z",
+      "side": 1,
+      "message": "yep I\u0027m thinking to use dutstate.go for both browser and OS lab, so that it\u0027s streamlined for further utilizations. But I\u0027m afraid that browser lab doesn\u0027t need too many states and it will make browser lab admins confused. so separating it to this file. Any recommendations?",
+      "parentUuid": "f94d3527_cbaad02e",
+      "revId": "375aaf6f466b98ab46672d74d308e2cfa8cf8257",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
