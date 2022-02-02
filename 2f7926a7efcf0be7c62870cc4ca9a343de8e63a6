@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b18bca3c_3d260942",
+        "filename": "go/src/infra/appengine/gofindit/proto/gofindit.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-02-02T04:09:07Z",
+      "side": 1,
+      "message": "I separated in to GetAnalysis and QueryAnalysis, per go/chip-201.\n\nI still prefer to keep the name \"TriggerAnalysis\" though, because it does not always create the new resource. I think \"CreateAnalysis\" does not fit very well here.",
+      "parentUuid": "2588b19b_fb77a1c2",
+      "revId": "2f7926a7efcf0be7c62870cc4ca9a343de8e63a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cea37537_c3ebfe63",
@@ -31,6 +49,30 @@
       "writtenOn": "2022-01-28T19:22:52Z",
       "side": 1,
       "message": "I\u0027m not sure this is a good idea though. I mean QueryAnalysis should be a read only API, and this bug_info field makes it also do writes.\n\nI\u0027d suggest to add another API for this.",
+      "range": {
+        "startLine": 46,
+        "startChar": 1,
+        "endLine": 46,
+        "endChar": 32
+      },
+      "revId": "2f7926a7efcf0be7c62870cc4ca9a343de8e63a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "028379ac_b367a78a",
+        "filename": "go/src/infra/appengine/gofindit/proto/gofindit.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-02-02T04:09:07Z",
+      "side": 1,
+      "message": "Added a new API for this.",
+      "parentUuid": "cea37537_c3ebfe63",
       "range": {
         "startLine": 46,
         "startChar": 1,
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "95f9e947_0d6bae6a",
+        "filename": "go/src/infra/appengine/gofindit/proto/gofindit.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-02-02T04:09:07Z",
+      "side": 1,
+      "message": "Yes, it should return an analysis which is in-progress.",
+      "parentUuid": "492aeaeb_0d27c781",
+      "range": {
+        "startLine": 69,
+        "startChar": 19,
+        "endLine": 69,
+        "endChar": 32
+      },
+      "revId": "2f7926a7efcf0be7c62870cc4ca9a343de8e63a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "87e0a2d3_6f8793d8",
@@ -77,6 +143,30 @@
       "writtenOn": "2022-01-28T19:22:52Z",
       "side": 1,
       "message": "nit: trailing space.\n\nSame below",
+      "range": {
+        "startLine": 99,
+        "startChar": 33,
+        "endLine": 99,
+        "endChar": 35
+      },
+      "revId": "2f7926a7efcf0be7c62870cc4ca9a343de8e63a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e5202e9_4e5b458e",
+        "filename": "go/src/infra/appengine/gofindit/proto/gofindit.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-02-02T04:09:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "87e0a2d3_6f8793d8",
       "range": {
         "startLine": 99,
         "startChar": 33,
@@ -133,6 +223,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "58c39597_26d6b0ac",
+        "filename": "go/src/infra/appengine/gofindit/proto/gofindit.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-02-02T04:09:07Z",
+      "side": 1,
+      "message": "I don\u0027t see the reason to make it repeated. The analysis should return at most one culprit.\n\nDo you mean we should use repeated because of the possibility that different compile_targets may have different culprits? I don\u0027t think it is necessary in that case because GoFindit will operate on build/step level (although it will also make use of compile_target to speed up the nth-section process)",
+      "parentUuid": "d8fcbba4_da0b1c91",
+      "range": {
+        "startLine": 120,
+        "startChar": 2,
+        "endLine": 120,
+        "endChar": 10
+      },
+      "revId": "2f7926a7efcf0be7c62870cc4ca9a343de8e63a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5632350_f0b9b8e9",
+        "filename": "go/src/infra/appengine/gofindit/proto/gofindit.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-02-02T04:09:07Z",
+      "side": 1,
+      "message": "Updated to \"Revision\"",
+      "parentUuid": "dc979341_f9d72e08",
+      "range": {
+        "startLine": 120,
+        "startChar": 2,
+        "endLine": 120,
+        "endChar": 10
+      },
+      "revId": "2f7926a7efcf0be7c62870cc4ca9a343de8e63a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7471c047_f7480ae3",
@@ -150,6 +288,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "70be7138_e8d3951b",
+        "filename": "go/src/infra/appengine/gofindit/proto/gofindit.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-02-02T04:09:07Z",
+      "side": 1,
+      "message": "Added _UNSPECIFIED to all of the enums",
+      "parentUuid": "7471c047_f7480ae3",
+      "revId": "2f7926a7efcf0be7c62870cc4ca9a343de8e63a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "382690ed_57c93b9f",
@@ -163,6 +319,30 @@
       "writtenOn": "2022-01-28T19:22:52Z",
       "side": 1,
       "message": "Proto is hard to change. If you have plan to support other bugs in the future, I\u0027d suggest you to make it easy to extend now.",
+      "range": {
+        "startLine": 268,
+        "startChar": 21,
+        "endLine": 268,
+        "endChar": 57
+      },
+      "revId": "2f7926a7efcf0be7c62870cc4ca9a343de8e63a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "592294d2_f1748790",
+        "filename": "go/src/infra/appengine/gofindit/proto/gofindit.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-02-02T04:09:07Z",
+      "side": 1,
+      "message": "Make sense. I updated to add a message for Buganizer bugs.",
+      "parentUuid": "382690ed_57c93b9f",
       "range": {
         "startLine": 268,
         "startChar": 21,
