@@ -75,6 +75,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d730f362_b975e7bc",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 707,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-02-02T19:12:48Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "edbb9a5f_f91b3e6b",
+      "range": {
+        "startLine": 707,
+        "startChar": 5,
+        "endLine": 707,
+        "endChar": 23
+      },
+      "revId": "44ad7a17f688c2359a2910a9070366360af20c49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "495d5644_1957fcf7",
@@ -88,6 +112,24 @@
       "writtenOn": "2022-01-31T16:57:23Z",
       "side": 1,
       "message": "just idea maybe it is good to set timeout in 1 second after reset to allow EC to fully initialize.",
+      "revId": "44ad7a17f688c2359a2910a9070366360af20c49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c28d938_ae255927",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 711,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-02-02T19:12:48Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "495d5644_1957fcf7",
       "revId": "44ad7a17f688c2359a2910a9070366360af20c49",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
