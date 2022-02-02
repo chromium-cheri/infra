@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "10c79eca_58c11c11",
+        "filename": "go/src/infra/appengine/weetbix/internal/clustering/rules/span.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-02-02T02:57:36Z",
+      "side": 1,
+      "message": "updatePredicate?",
+      "range": {
+        "startLine": 327,
+        "startChar": 16,
+        "endLine": 327,
+        "endChar": 32
+      },
+      "revId": "507e8c32cc28907f69a91d3043c4abd8a2c09621",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a34aca3a_4388b9f3",
         "filename": "go/src/infra/appengine/weetbix/internal/clustering/rules/span_test.go",
         "patchSetId": 4
