@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d3e351b_6b40c3f3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-02-02T22:30:32Z",
+      "side": 1,
+      "message": "+iannucci@, and @bryner, fyi.",
+      "revId": "5b34692971d423575621471d52e5e69c3d19a947",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e66f2681_08a2936a",
+        "filename": "bootstrap/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-02-02T22:30:32Z",
+      "side": 1,
+      "message": "remove?",
+      "range": {
+        "startLine": 220,
+        "startChar": 10,
+        "endLine": 220,
+        "endChar": 11
+      },
+      "revId": "5b34692971d423575621471d52e5e69c3d19a947",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
