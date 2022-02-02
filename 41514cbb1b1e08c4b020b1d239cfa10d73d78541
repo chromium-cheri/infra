@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7a5775a_03c45e2c",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-02-02T23:26:51Z",
+      "side": 1,
+      "message": "I added tools and check if either tool or tools existed. \n\nIt will go through each toolName in \"tools\" and toolName in \"too\" if given.\n\nIf any of the toolName is empty it will return error\nIf any of the toolName not present will return error\nIt will return err as soon as it sees the first error\n\nOtherwise it will return nil.",
+      "revId": "41514cbb1b1e08c4b020b1d239cfa10d73d78541",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
