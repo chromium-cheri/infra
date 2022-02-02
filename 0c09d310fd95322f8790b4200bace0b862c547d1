@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4222cc7_a68d1cf4",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/DetailsStep.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1434285
+      },
+      "writtenOn": "2022-02-02T23:10:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e28dc88_9c62eb90",
+      "revId": "0c09d310fd95322f8790b4200bace0b862c547d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "66112827_54ce1d39",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-02-02T20:38:12Z",
       "side": 1,
       "message": "nit: The stepper should still be outside the form, no?",
+      "revId": "0c09d310fd95322f8790b4200bace0b862c547d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99394f3c_692cd909",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/DetailsStep.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1434285
+      },
+      "writtenOn": "2022-02-02T23:10:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "66112827_54ce1d39",
       "revId": "0c09d310fd95322f8790b4200bace0b862c547d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca8d895b_a5abde18",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/IssueWizardConfig.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1434285
+      },
+      "writtenOn": "2022-02-02T23:10:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "46c1dc87_e94fd3f5",
+      "revId": "0c09d310fd95322f8790b4200bace0b862c547d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "47c5ff53_6d3d5f9b",
@@ -65,6 +119,24 @@
       "writtenOn": "2022-02-02T20:38:12Z",
       "side": 1,
       "message": "nit: sort alphabetically",
+      "revId": "0c09d310fd95322f8790b4200bace0b862c547d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c9a3d13_672342ec",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/IssueWizardConfig.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1434285
+      },
+      "writtenOn": "2022-02-02T23:10:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "47c5ff53_6d3d5f9b",
       "revId": "0c09d310fd95322f8790b4200bace0b862c547d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
