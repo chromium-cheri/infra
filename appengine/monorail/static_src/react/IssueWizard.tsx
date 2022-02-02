@@ -10,6 +10,8 @@ import LandingStep from './issue-wizard/LandingStep.tsx';
 import DetailsStep from './issue-wizard/DetailsStep.tsx'
 import {IssueWizardPersona} from './issue-wizard/IssueWizardTypes.tsx';
 import CustomQuestionsStep from './issue-wizard/CustomQuestionsStep.tsx';
+import {GetQuestionsByCategory} from './issue-wizard/IssueWizardUtils.tsx';
+import {ISSUE_WIZARD_QUESTIONS} from './issue-wizard/IssueWizardConfig.ts';
 
 /**
  * Base component for the issue filing wizard, wrapper for other components.
@@ -27,6 +29,8 @@ export function IssueWizard(): ReactElement {
       additionalComments: ''
     });
 
+  const questionByCategory = GetQuestionsByCategory(ISSUE_WIZARD_QUESTIONS);
+
   let page;
   if (activeStep === 0) {
     page = <LandingStep
@@ -39,8 +43,8 @@ export function IssueWizard(): ReactElement {
   } else if (activeStep === 1) {
     page = <DetailsStep textValues={textValues} setTextValues={setTextValues} category={category} setActiveStep={setActiveStep}/>;
   } else if (activeStep === 2) {
-    // TODO: (crbug.com/monorail/10581) get the customQuestions List
-    page = <CustomQuestionsStep setActiveStep={setActiveStep} questions={[]}/>;
+
+    page = <CustomQuestionsStep setActiveStep={setActiveStep} questions={questionByCategory.get(category)}/>;
   }
 
   return (

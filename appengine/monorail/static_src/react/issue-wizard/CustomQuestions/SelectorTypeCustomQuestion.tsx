@@ -51,6 +51,7 @@ export default function SelectorTypeCustomQuestion(props: Props): React.ReactEle
 
   let renderSubQuestion = null;
 
+  console.log(subQuestion);
   if (subQuestion != null) {
     switch(subQuestion.type) {
       case CustomQuestionType.Input:
