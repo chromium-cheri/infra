@@ -1,0 +1,26 @@
+// Copyright 2022 The Chromium OS Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+syntax = "proto3";
+
+package chromeos.stableversion3;
+
+option go_package = "infra/experimental/stableversion3/api;stableversion3pb";
+
+// Entry is a single record for a stable version file.
+message Entry {
+  // The name of the record. It must be a key like "cros|eve|eve|pvt|...".
+  string name = 1;
+
+  // Value is the dictionary of values.
+  //
+  // Sample keys include:
+  //   "os": GS Path to OS Image.
+  //   "firmware": GS Path to firmware bundle.
+  //
+  map<string, string> value = 2;
+
+  // Metadata is storage for infomration like "user", "bug", &c
+  map<string, string> metadata = 3;
+};

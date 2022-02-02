@@ -1,0 +1,16 @@
+// Copyright 2022 The Chromium OS Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+syntax = "proto3";
+
+package chromeos.stableversion3;
+
+import "infra/experimental/stableversion3/api/entry.proto";
+
+option go_package = "infra/experimental/stableversion3/api;stableversion3pb";
+
+// Config is the entire configuration state for a local stable version file.
+message Config {
+  repeated Entry entry = 1;
+};
