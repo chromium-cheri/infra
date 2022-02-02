@@ -16,6 +16,40 @@
       "message": "Adding tool existence check for wifirouters",
       "revId": "c3b8e55bcbcd6d7b2d8d06f72e72431949506774",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af3fc44f_2e69ce3d",
+        "filename": "go/src/infra/cros/recovery/config_wifirouter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-02-02T18:48:43Z",
+      "side": 1,
+      "message": "not sure if I need to add dependencies  cros_ssh.",
+      "revId": "c3b8e55bcbcd6d7b2d8d06f72e72431949506774",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b75357cb_fbaf09a3",
+        "filename": "go/src/infra/cros/recovery/config_wifirouter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-02-02T18:48:43Z",
+      "side": 1,
+      "message": "will add recovery_actions when os image installation is ready or other tool recovery actions are defined and implemented.",
+      "revId": "c3b8e55bcbcd6d7b2d8d06f72e72431949506774",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
