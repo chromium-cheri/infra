@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a97fa7f7_61363dd7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2022-02-02T17:36:58Z",
+      "side": 1,
+      "message": "Should we change ",
+      "revId": "fce2a8eb57668c49c72475500530901deaefc0cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c828f935_a07a61c7",
+        "filename": "appengine/findit/handlers/code_coverage/export_gerrit_filter_coverage.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2022-02-02T17:36:58Z",
+      "side": 1,
+      "message": "Should we change \u0027@\u0027 to an accepted character instead of using substrings? I think people could register a chromium account with any email address so there could be same substring from different users with different @ addresses.",
+      "range": {
+        "startLine": 80,
+        "startChar": 15,
+        "endLine": 81,
+        "endChar": 42
+      },
+      "revId": "fce2a8eb57668c49c72475500530901deaefc0cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
