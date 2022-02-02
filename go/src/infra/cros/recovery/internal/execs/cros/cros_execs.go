@@ -282,17 +282,27 @@ const (
 func isToolPresentExec(ctx context.Context, args *execs.RunArgs, actionArgs []string) error {
 	toolMap := execs.ParseActionArgs(ctx, actionArgs, ":")
 	toolName, existed := toolMap["tool"]
-	if !existed {
-		return errors.Reason("tool present: missing tool information in the argument").Err()
+	_, toolsExisted := toolMap["tools"]
+	if !existed && !toolsExisted {
+		return errors.Reason("tool present: missing tool or tools information in the argument").Err()
 	}
-	toolName = strings.TrimSpace(toolName)
-	if toolName == "" {
+	toolNames := toolMap.AsStringSlice(ctx, "tools")
+	if existed {
+		toolNames = append(toolNames, strings.TrimSpace(toolName))
+	}
+	if len(toolNames) == 0 {
 		return errors.Reason("tool present: tool name given in the argument is empty").Err()
 	}
-	r := args.NewRunner(args.ResourceName)
-	_, err := r(ctx, time.Minute, fmt.Sprintf(toolPresentCmd, toolName))
-	if err != nil {
-		return errors.Annotate(err, "tool present").Err()
+	for _, toolName := range toolNames {
+		toolName = strings.TrimSpace(toolName)
+		if toolName == "" {
+			return errors.Reason("tool present: tool name given in the tool argument is empty").Err()
+		}
+		r := args.NewRunner(args.ResourceName)
+		_, err := r(ctx, time.Minute, fmt.Sprintf(toolPresentCmd, toolName))
+		if err != nil {
+			return errors.Annotate(err, "tool present").Err()
+		}
 	}
 	return nil
 }
