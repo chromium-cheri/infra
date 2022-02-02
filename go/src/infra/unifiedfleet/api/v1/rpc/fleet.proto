@@ -417,6 +417,12 @@ service Fleet {
 
   // UpdateConfigBundle updates the ConfigBundle
   rpc UpdateConfigBundle(UpdateConfigBundleRequest) returns (UpdateConfigBundleResponse);
+
+  // GetPublicChromiumTestStatus retrieves the information of whether a given test is a public chromium test
+  rpc GetPublicChromiumTestStatus(GetPublicChromiumTestStatusRequest) returns (GetPublicChromiumTestStatusResponse);
+
+  // GetPublicChromiumTestStatus retrieves the information of whether a given test is a valid public chromium test
+  rpc GetPublicChromiumTestValidity(GetPublicChromiumTestValidityRequest) returns (GetPublicChromiumTestValidityResponse);
 }
 
 message UpdateMachineLSEDeploymentRequest {
@@ -2227,4 +2233,34 @@ message UpdateConfigBundleResponse {
   // Proto path:
   // go.chromium.org/chromiumos/config/proto/chromiumos/config/payload/config_bundle.proto
   bytes config_bundle = 1;
+}
+
+message GetPublicChromiumTestStatusRequest {
+  // The request parameters are verified to see if the test is a public chromium test and validates the parameters in that case .
+  // Test parameters sent by crosfleet cli to validate.
+  repeated string test_names = 1;
+}
+
+message GetPublicChromiumTestStatusResponse {
+  // Return message for GetPublicChromiumTestStatus RPC. 
+  // Indicates whether the test parameters indicate that it is a public chromium test.
+  bool is_public_test = 1;
+}
+
+message GetPublicChromiumTestValidityRequest {
+  // The request parameters are verified to see if the test is a public chromium test and validates the parameters in that case .
+  // Test parameters sent by crosfleet cli to validate.
+  repeated string test_names = 1;
+  string board = 2;
+  repeated string models = 3;
+  string image = 4;
+  repeated string secondary_boards = 5;
+  repeated string secondary_models = 6;
+  repeated string secondary_images = 7;
+}
+
+message GetPublicChromiumTestValidityResponse {
+  // Return message for GetPublicChromiumTestStatus RPC. 
+  // Indicates whether the test parameters are valid for a public chromium test.
+  bool is_test_valid = 1;
 }
