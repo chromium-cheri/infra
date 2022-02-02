@@ -33,6 +33,24 @@
       "message": "nit: s//getDutInfos/\n\nkind of awkward grammar, but easier to read as (DutInfo)s (plural of DutInfo)",
       "revId": "11c7e1ecbf6b958c422a7e857d1ae9abde6f57dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7d769b1_54a3819f",
+        "filename": "go/src/infra/cros/cmd/labservice/internal/ufs/ufs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1449997
+      },
+      "writtenOn": "2022-02-02T17:56:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cac882b4_5d43b199",
+      "revId": "11c7e1ecbf6b958c422a7e857d1ae9abde6f57dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
