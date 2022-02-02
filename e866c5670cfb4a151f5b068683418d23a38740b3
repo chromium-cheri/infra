@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "16fd3a58_e7579215",
+        "filename": "go/src/infra/experimental/loganalysis/collection/main.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2022-02-02T04:12:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "848c9123_971eecbc",
+      "revId": "e866c5670cfb4a151f5b068683418d23a38740b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9d542824_e218be75",
@@ -48,6 +66,30 @@
       "writtenOn": "2022-01-30T22:52:02Z",
       "side": 1,
       "message": "suggestion:\nThe implementation creates significant coupling between the:\n- the identification of which logs to download\n- the downloading of those logs\n\nIn my view, this makes the implementation harder to understand and modify.\n\nI would suggest removing the download call out of this loop, and instead simply capturing the log files you would download as a slice of LogsInfo.\n\nOnce this is all done, it will be easy to extract this loop out into a new method, which returns the []LogsInfo to download given the search parameters.\n\nThe main method then becomes essentially:\n\nlogs :\u003d findLogs(ctx, search parameters )\ndownloadLogs(ctx, logs, destinationPath)",
+      "range": {
+        "startLine": 96,
+        "startChar": 3,
+        "endLine": 108,
+        "endChar": 4
+      },
+      "revId": "e866c5670cfb4a151f5b068683418d23a38740b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70c8f5e4_cae5112d",
+        "filename": "go/src/infra/experimental/loganalysis/collection/main.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2022-02-02T04:12:41Z",
+      "side": 1,
+      "message": "Yes. I will do it in a separate CL to combine the current data collection and analysis files.",
+      "parentUuid": "9d542824_e218be75",
       "range": {
         "startLine": 96,
         "startChar": 3,
@@ -94,6 +136,102 @@
       "writtenOn": "2022-01-30T22:52:02Z",
       "side": 1,
       "message": "see discussion about parameters below",
+      "range": {
+        "startLine": 133,
+        "startChar": 29,
+        "endLine": 133,
+        "endChar": 159
+      },
+      "revId": "e866c5670cfb4a151f5b068683418d23a38740b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "092ee180_338bbfe5",
+        "filename": "go/src/infra/experimental/loganalysis/collection/main.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2022-02-02T04:12:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7c375e2c_4c98fb35",
+      "range": {
+        "startLine": 133,
+        "startChar": 74,
+        "endLine": 133,
+        "endChar": 93
+      },
+      "revId": "e866c5670cfb4a151f5b068683418d23a38740b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a0d6738_b8c9508c",
+        "filename": "go/src/infra/experimental/loganalysis/collection/main.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2022-02-02T04:12:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b8d6d58_6208cfea",
+      "range": {
+        "startLine": 133,
+        "startChar": 29,
+        "endLine": 133,
+        "endChar": 159
+      },
+      "revId": "e866c5670cfb4a151f5b068683418d23a38740b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "621b282f_87f87703",
+        "filename": "go/src/infra/experimental/loganalysis/collection/main.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2022-02-02T04:12:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7c375e2c_4c98fb35",
+      "range": {
+        "startLine": 133,
+        "startChar": 74,
+        "endLine": 133,
+        "endChar": 93
+      },
+      "revId": "e866c5670cfb4a151f5b068683418d23a38740b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d872df7_8d278ed6",
+        "filename": "go/src/infra/experimental/loganalysis/collection/main.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2022-02-02T04:12:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b8d6d58_6208cfea",
       "range": {
         "startLine": 133,
         "startChar": 29,
@@ -173,6 +311,78 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6cd697fc_770ae1c8",
+        "filename": "go/src/infra/experimental/loganalysis/collection/main.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2022-02-02T04:12:41Z",
+      "side": 1,
+      "message": "I have fixed that for bucketID.\n\nBecause I have written something in another branch to change logsName as input as well, I left logsName to be parameter currently.",
+      "parentUuid": "3688266e_aeea5097",
+      "range": {
+        "startLine": 150,
+        "startChar": 46,
+        "endLine": 150,
+        "endChar": 62
+      },
+      "revId": "e866c5670cfb4a151f5b068683418d23a38740b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2dce3a2_12edbc91",
+        "filename": "go/src/infra/experimental/loganalysis/collection/main.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2022-02-02T04:12:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "92d4dcb8_447e5a35",
+      "range": {
+        "startLine": 150,
+        "startChar": 108,
+        "endLine": 150,
+        "endChar": 118
+      },
+      "revId": "e866c5670cfb4a151f5b068683418d23a38740b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "efe75faa_f52acc43",
+        "filename": "go/src/infra/experimental/loganalysis/collection/main.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2022-02-02T04:12:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7643f3d2_e6180c7d",
+      "range": {
+        "startLine": 150,
+        "startChar": 83,
+        "endLine": 150,
+        "endChar": 89
+      },
+      "revId": "e866c5670cfb4a151f5b068683418d23a38740b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2c5373d1_ffc0ff64",
@@ -192,6 +402,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b33d5c6f_a8340c27",
+        "filename": "go/src/infra/experimental/loganalysis/collection/main.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2022-02-02T04:12:41Z",
+      "side": 1,
+      "message": "I used os.WriteFile inside the helper method, and before that I used os.MkdirAll to create the directory in case the specified folder does not exist.",
+      "parentUuid": "2c5373d1_ffc0ff64",
+      "revId": "e866c5670cfb4a151f5b068683418d23a38740b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b83b4aa7_6137e02f",
         "filename": "go/src/infra/experimental/loganalysis/main.go",
         "patchSetId": 9
@@ -203,6 +431,30 @@
       "writtenOn": "2022-01-30T22:52:02Z",
       "side": 1,
       "message": "hashesMap uses hungarian notation (mentions the type of the variable in the name). Can you come up with a more meaningful name? Given this is a map from hash to file index, what about fileIndexByHash?\n\nAlternatively: if you change map[uint64][]int to map[uint64]int as suggested, this could be fileCountByHash?",
+      "range": {
+        "startLine": 208,
+        "startChar": 1,
+        "endLine": 208,
+        "endChar": 10
+      },
+      "revId": "e866c5670cfb4a151f5b068683418d23a38740b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce59adc3_274556ee",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2022-02-02T04:12:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b83b4aa7_6137e02f",
       "range": {
         "startLine": 208,
         "startChar": 1,
@@ -249,6 +501,54 @@
       "writtenOn": "2022-01-30T22:52:02Z",
       "side": 1,
       "message": "It seems you currently have no purpose for the slice of file indexes by hash, as you only end up using the count of files that matched.\n\nPerhaps change to map[uint64]int?",
+      "range": {
+        "startLine": 217,
+        "startChar": 66,
+        "endLine": 217,
+        "endChar": 82
+      },
+      "revId": "e866c5670cfb4a151f5b068683418d23a38740b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85891011_c9670756",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2022-02-02T04:12:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f18518e6_25348581",
+      "range": {
+        "startLine": 217,
+        "startChar": 41,
+        "endLine": 217,
+        "endChar": 49
+      },
+      "revId": "e866c5670cfb4a151f5b068683418d23a38740b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f0f3e75_25c7bd9a",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2022-02-02T04:12:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c90186a_29537ae1",
       "range": {
         "startLine": 217,
         "startChar": 66,

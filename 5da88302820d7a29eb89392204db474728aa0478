@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eed922ea_1acc525f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2022-02-02T04:12:41Z",
+      "side": 1,
+      "message": "I left some minor changes (that we discussed in the meeting) in the HTML template CL - e.g. delete unnecessary warning notifications.\n\nThe combination work for the two main methods of data collection and analysis will be done in a separate CL.",
+      "revId": "5da88302820d7a29eb89392204db474728aa0478",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
