@@ -230,6 +230,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "29edf819_16d4a9bc",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/CustomQuestionsStep.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2022-02-02T18:53:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "74550f90_9836ce22",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 3
+      },
+      "revId": "68a78fa31b85b441f1396e32846008c6f34c1ae3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cf187f89_7afad3c9",
@@ -291,6 +315,30 @@
       "side": 1,
       "message": "That\u0027s fine - I still think we can do better than `\u003cSelectorTypeCustomQuestion /\u003e`. If nothing else, you could use a naming convention like: \n\n* \u003cCustomQuestionSelect /\u003e\n\nAnother possible direction to consider: is there actually a strong reason why custom question versions of components need to be their own components? \n\nie: We could use the same \u003cInput /\u003e component for both built-in questions and non-built in questions if we generalize the interface. \n\nWe don\u0027t really want the built-in form fields to look different from the non-built in ones, and the built-in fields require a subset of the functionality of the custom fields, so we don\u0027t necessarily need to draw such a hard distinction between them at all. \n\nIn that direction we wouldn\u0027t need to name the components with any sort of CustomQuestion type prefix or suffix at all and could just name the components like regular components. \n\nSee also: http://go/longnamesarelong for principles on how to shorten names",
       "parentUuid": "59906729_ce4bb737",
+      "range": {
+        "startLine": 60,
+        "startChar": 11,
+        "endLine": 60,
+        "endChar": 37
+      },
+      "revId": "68a78fa31b85b441f1396e32846008c6f34c1ae3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "891bd6ea_1b3d0b2a",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/CustomQuestionsStep.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2022-02-02T18:53:35Z",
+      "side": 1,
+      "message": "good call.\nI\u0027m update the name and have another CL to update the detail step question area.",
+      "parentUuid": "35498862_7aa681a2",
       "range": {
         "startLine": 60,
         "startChar": 11,
