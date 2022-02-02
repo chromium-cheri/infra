@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7541fe34_f610b6a7",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/cypress/integration/bug_page.spec.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-02-02T06:58:37Z",
+      "side": 1,
+      "message": "you need a test for a non-existent bug as well?",
+      "revId": "10376710bf5edaec90db43c680d593166d8d944d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8dddb32_420d3072",
+        "filename": "go/src/infra/appengine/weetbix/proto/v1/rules.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-02-02T06:58:37Z",
+      "side": 1,
+      "message": "without knowledge?",
+      "range": {
+        "startLine": 38,
+        "startChar": 52,
+        "endLine": 38,
+        "endChar": 62
+      },
+      "revId": "10376710bf5edaec90db43c680d593166d8d944d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
