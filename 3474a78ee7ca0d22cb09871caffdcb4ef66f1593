@@ -16,6 +16,24 @@
       "message": "Definitely the wrong project",
       "revId": "3474a78ee7ca0d22cb09871caffdcb4ef66f1593",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "446c1b04_27167c50",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2022-02-02T11:31:11Z",
+      "side": 1,
+      "message": "There\u0027s no valid cpe available for this package.",
+      "parentUuid": "77e11b28_36a2aad7",
+      "revId": "3474a78ee7ca0d22cb09871caffdcb4ef66f1593",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
