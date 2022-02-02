@@ -92,6 +92,53 @@ func TestLuciEXEMain(t *testing.T) {
 				},
 			},
 		}
+		affectedFile := &structpb.Value_StringValue{
+			StringValue: "src/chrome/browser/extensions/extension_message_bubble_controller_unittest.cc"}
+		affectedFiles := &structpb.Struct{
+			Fields: map[string]*structpb.Value{
+				"first_100": {
+					Kind: &structpb.Value_ListValue{
+						ListValue: &structpb.ListValue{
+							Values: []*structpb.Value{
+								{Kind: affectedFile},
+							},
+						},
+					},
+				},
+				"total_count": {
+					Kind: &structpb.Value_NumberValue{
+						NumberValue: 1,
+					},
+				},
+			},
+		}
+
+		genericCompBuildOutputProps := &structpb.Struct{
+			Fields: map[string]*structpb.Value{
+				"got_angle_revision": {
+					Kind: &structpb.Value_StringValue{
+						StringValue: "701d51b101c8ce1a1a840a7b0dbe3f36dfc1eec9",
+					},
+				},
+				"got_revision": {
+					Kind: &structpb.Value_StringValue{
+						StringValue: "04d2ba64ba046c038f8995982ecde0a7f029da1e",
+					},
+				},
+				"got_revision_cp": {
+					Kind: &structpb.Value_StringValue{
+						StringValue: "refs/heads/main@{#964359}",
+					},
+				},
+				"affected_files": {
+					Kind: &structpb.Value_StructValue{StructValue: affectedFiles},
+				},
+			},
+		}
+		expectedSubBuildOutputProps := &structpb.Struct{Fields: map[string]*structpb.Value{}}
+		for k, v := range genericCompBuildOutputProps.GetFields() {
+			expectedSubBuildOutputProps.GetFields()[k] = v
+		}
 
 		userArgs := []string{"-compilator-id", "12345", "-get-swarming-trigger-props"}
 
@@ -161,22 +208,74 @@ func TestLuciEXEMain(t *testing.T) {
 
 		})
 
+		Convey("copies compilator output properties", func() {
+			Convey("during swarmingPhase", func() {
+				expectedSubBuildOutputProps.GetFields()["swarming_trigger_properties"] = &structpb.Value{
+					Kind: &structpb.Value_StructValue{StructValue: swarmingProps}}
+
+				genericCompBuildOutputProps.GetFields()["swarming_trigger_properties"] = &structpb.Value{
+
+					Kind: &structpb.Value_StructValue{StructValue: swarmingProps}}
+
+				compBuild := &buildbucket_pb.Build{
+					Status:          buildbucket_pb.Status_STARTED,
+					Id:              12345,
+					SummaryMarkdown: "",
+					Output: &buildbucket_pb.Build_Output{
+						Properties: genericCompBuildOutputProps,
+					},
+				}
+
+				ctx = context.WithValue(
+					ctx,
+					bb.FakeBuildsContextKey,
+					[]bb.FakeGetBuildResponse{{Build: compBuild}})
+				err := luciEXEMain(ctx, input, userArgs, sender)
+
+				So(err, ShouldBeNil)
+				So(input.GetOutput(), ShouldResembleProto, &buildbucket_pb.Build_Output{
+					Properties: expectedSubBuildOutputProps,
+				})
+			})
+			Convey("during localTestPhase", func() {
+				userArgs := []string{"-compilator-id", "12345", "-get-local-tests"}
+
+				delete(expectedSubBuildOutputProps.GetFields(), "affected_files")
+				delete(genericCompBuildOutputProps.GetFields(), "affected_files")
+
+				compBuild := &buildbucket_pb.Build{
+					Status:          buildbucket_pb.Status_SUCCESS,
+					Id:              12345,
+					SummaryMarkdown: "",
+					Output: &buildbucket_pb.Build_Output{
+						Properties: genericCompBuildOutputProps,
+					},
+				}
+
+				ctx = context.WithValue(
+					ctx,
+					bb.FakeBuildsContextKey,
+					[]bb.FakeGetBuildResponse{{Build: compBuild}})
+				err := luciEXEMain(ctx, input, userArgs, sender)
+
+				So(err, ShouldBeNil)
+				So(input.GetOutput(), ShouldResembleProto, &buildbucket_pb.Build_Output{
+					Properties: expectedSubBuildOutputProps,
+				})
+			})
+		})
+
 		Convey("sets input Status to SUCCESS when compilator build outputs swarming props but is still running", func() {
+			genericCompBuildOutputProps.GetFields()["swarming_trigger_properties"] = &structpb.Value{
+				Kind: &structpb.Value_StructValue{StructValue: swarmingProps}}
+			expectedSubBuildOutputProps.GetFields()["swarming_trigger_properties"] = &structpb.Value{
+				Kind: &structpb.Value_StructValue{StructValue: swarmingProps}}
+
 			compBuild := &buildbucket_pb.Build{
 				Status:          buildbucket_pb.Status_STARTED,
 				Id:              12345,
 				SummaryMarkdown: "",
-				Output: &buildbucket_pb.Build_Output{
-					Properties: &structpb.Struct{
-						Fields: map[string]*structpb.Value{
-							"swarming_trigger_properties": {
-								Kind: &structpb.Value_StructValue{
-									StructValue: swarmingProps,
-								},
-							},
-						},
-					},
-				},
+				Output:          &buildbucket_pb.Build_Output{Properties: genericCompBuildOutputProps},
 			}
 			ctx = context.WithValue(
 				ctx,
@@ -187,16 +286,7 @@ func TestLuciEXEMain(t *testing.T) {
 			So(err, ShouldBeNil)
 			So(input.Status, ShouldResemble, buildbucket_pb.Status_SUCCESS)
 			So(input.GetOutput(), ShouldResembleProto, &buildbucket_pb.Build_Output{
-				Properties: &structpb.Struct{
-					Fields: map[string]*structpb.Value{
-						"swarming_trigger_properties": {
-							Kind: &structpb.Value_StructValue{
-								StructValue: swarmingProps,
-							},
-						},
-					},
-				},
-			})
+				Properties: expectedSubBuildOutputProps})
 		})
 
 		Convey("exits after compilator build successfully ends with no swarming trigger properties", func() {
@@ -205,7 +295,7 @@ func TestLuciEXEMain(t *testing.T) {
 				Id:              12345,
 				SummaryMarkdown: "",
 				Output: &buildbucket_pb.Build_Output{
-					Properties: &structpb.Struct{},
+					Properties: genericCompBuildOutputProps,
 				},
 			}
 			ctx = context.WithValue(
@@ -218,7 +308,7 @@ func TestLuciEXEMain(t *testing.T) {
 			So(input.Status, ShouldResemble, buildbucket_pb.Status_SUCCESS)
 
 			So(input.GetOutput(), ShouldResembleProto, &buildbucket_pb.Build_Output{
-				Properties: &structpb.Struct{},
+				Properties: expectedSubBuildOutputProps,
 			})
 		})
 
@@ -233,7 +323,7 @@ func TestLuciEXEMain(t *testing.T) {
 						stepName: "analyze",
 						status:   buildbucket_pb.Status_STARTED,
 					},
-				}, map[string]*structpb.Value{}, buildbucket_pb.Status_STARTED)},
+				}, genericCompBuildOutputProps.GetFields(), buildbucket_pb.Status_STARTED)},
 				{Build: getBuildsWithSteps([]stepNameStatusPair{
 					{
 						stepName: "lookup GN args",
@@ -243,7 +333,7 @@ func TestLuciEXEMain(t *testing.T) {
 						stepName: "analyze",
 						status:   buildbucket_pb.Status_SUCCESS,
 					},
-				}, map[string]*structpb.Value{}, buildbucket_pb.Status_SUCCESS)},
+				}, genericCompBuildOutputProps.GetFields(), buildbucket_pb.Status_SUCCESS)},
 			}
 			ctx = context.WithValue(
 				ctx,
@@ -273,13 +363,13 @@ func TestLuciEXEMain(t *testing.T) {
 							stepName: "report builders",
 							status:   buildbucket_pb.Status_STARTED,
 						},
-					}, map[string]*structpb.Value{}, buildbucket_pb.Status_STARTED)},
+					}, genericCompBuildOutputProps.GetFields(), buildbucket_pb.Status_STARTED)},
 					{Build: getBuildsWithSteps([]stepNameStatusPair{
 						{
 							stepName: "report builders",
 							status:   buildbucket_pb.Status_FAILURE,
 						},
-					}, map[string]*structpb.Value{}, buildbucket_pb.Status_FAILURE)},
+					}, genericCompBuildOutputProps.GetFields(), buildbucket_pb.Status_FAILURE)},
 				}
 				ctx = context.WithValue(
 					ctx,
@@ -429,37 +519,17 @@ func TestLuciEXEMain(t *testing.T) {
 						stepName: "gerrit changes",
 						status:   buildbucket_pb.Status_SUCCESS,
 					},
-				}, map[string]*structpb.Value{
-					"swarming_trigger_properties": {
-						Kind: &structpb.Value_StructValue{StructValue: swarmingProps},
-					},
-				}, buildbucket_pb.Status_SUCCESS)},
+				}, genericCompBuildOutputProps.GetFields(), buildbucket_pb.Status_SUCCESS)},
 			}
 			ctx = context.WithValue(
 				ctx,
 				bb.FakeBuildsContextKey,
 				compBuilds)
 
-			expectedOutputFields := map[string]*structpb.Value{
-				"swarming_trigger_properties": {
-					Kind: &structpb.Value_StructValue{
-						StructValue: swarmingProps,
-					},
-				},
-			}
-
 			Convey("during swarmingPhase", func() {
 				userArgs := []string{"-compilator-id", "12345", "-get-swarming-trigger-props"}
 				err := luciEXEMain(ctx, input, userArgs, sender)
 				So(err, ShouldBeNil)
-
-				expectedOutputProps := &buildbucket_pb.Build_Output{
-					Properties: &structpb.Struct{
-						Fields: expectedOutputFields,
-					},
-				}
-
-				So(input.GetOutput(), ShouldResembleProto, expectedOutputProps)
 				So(input.Status, ShouldResemble, buildbucket_pb.Status_SUCCESS)
 
 				expectedSteps := getSteps([]stepNameStatusPair{
@@ -488,11 +558,6 @@ func TestLuciEXEMain(t *testing.T) {
 				So(err, ShouldBeNil)
 
 				So(input.GetStartTime(), ShouldResemble, timestamppb.New(now))
-
-				So(input.GetOutput(), ShouldResembleProto, &buildbucket_pb.Build_Output{
-					Properties: &structpb.Struct{},
-				})
-
 				So(input.Status, ShouldResemble, buildbucket_pb.Status_SUCCESS)
 
 				expectedSteps := getSteps([]stepNameStatusPair{

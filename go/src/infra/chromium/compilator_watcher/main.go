@@ -57,10 +57,16 @@ func luciEXEMain(ctx context.Context, input *buildbucket_pb.Build, userArgs []st
 		return err
 	}
 
-	err = copySteps(ctx, input, parsedArgs, send)
+	bClient, err := bb.NewClient(ctx)
 	if err != nil {
 		return err
 	}
+
+	err = copySteps(ctx, input, parsedArgs, bClient, send)
+	if err != nil {
+		return err
+	}
+	err = copyOutputProperties(ctx, input, parsedArgs, bClient, send)
 	send()
 	return nil
 }
@@ -232,16 +238,26 @@ func processErr(ctx context.Context, err error, luciBuild *buildbucket_pb.Build,
 	return err
 }
 
-func copySteps(ctx context.Context, luciBuild *buildbucket_pb.Build, parsedArgs cmdArgs, send exe.BuildSender) error {
-	// Poll the compilator build until it's complete or the swarming props
-	// are found, while copying over filtered steps depending on the given
-	// phase.
-
-	bClient, err := bb.NewClient(ctx)
+func copyOutputProperties(ctx context.Context, luciBuild *buildbucket_pb.Build, parsedArgs cmdArgs, bClient *bb.Client, send exe.BuildSender) error {
+	compBuild, err := bClient.GetBuild(ctx, parsedArgs.compilatorID)
+	if err != nil {
+		return err
+	}
+	err = exe.WriteProperties(
+		luciBuild.Output.Properties,
+		compBuild.GetOutput().GetProperties().AsMap())
 	if err != nil {
 		return err
 	}
 
+	send()
+	return nil
+}
+
+func copySteps(ctx context.Context, luciBuild *buildbucket_pb.Build, parsedArgs cmdArgs, bClient *bb.Client, send exe.BuildSender) error {
+	// Poll the compilator build until it's complete or the swarming props
+	// are found, while copying over filtered steps depending on the given
+	// phase.
 	cctx, cancel := clock.WithTimeout(ctx, parsedArgs.compPollingTimeoutSec)
 	defer cancel()
 
@@ -276,15 +292,7 @@ func copySteps(ctx context.Context, luciBuild *buildbucket_pb.Build, parsedArgs 
 		}
 
 		if parsedArgs.phase == swarmingPhase {
-			if swarmingProps, ok := compBuild.GetOutput().GetProperties().GetFields()[swarmingOutputPropKey]; ok {
-				err := exe.WriteProperties(
-					luciBuild.Output.Properties,
-					map[string]interface{}{
-						swarmingOutputPropKey: swarmingProps,
-					})
-				if err != nil {
-					return err
-				}
+			if _, ok := compBuild.GetOutput().GetProperties().GetFields()[swarmingOutputPropKey]; ok {
 				luciBuild.Status = buildbucket_pb.Status_SUCCESS
 				luciBuild.EndTime = timestamppb.New(clock.Now(ctx))
 				send()
