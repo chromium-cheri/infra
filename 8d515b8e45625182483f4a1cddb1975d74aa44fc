@@ -140,6 +140,30 @@
       },
       "revId": "8d515b8e45625182483f4a1cddb1975d74aa44fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d61c10f_02371213",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 720,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-02T20:17:47Z",
+      "side": 1,
+      "message": "ack. resolving to not the CL.",
+      "parentUuid": "8a8c57cf_7e9b88cf",
+      "range": {
+        "startLine": 720,
+        "startChar": 17,
+        "endLine": 720,
+        "endChar": 32
+      },
+      "revId": "8d515b8e45625182483f4a1cddb1975d74aa44fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
