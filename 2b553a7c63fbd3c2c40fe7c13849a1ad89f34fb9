@@ -16,6 +16,24 @@
       "message": "gsutil !\u003d psutil\n\nI\u0027d suggest that just \"edit distance\" or whatever the heuristic is here does not seem to be a good fit. In particular, I would never expect to see alpha (a-z) characters changed to different characters in the CPE address.\n",
       "revId": "2b553a7c63fbd3c2c40fe7c13849a1ad89f34fb9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3cc79485_5ec13474",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2022-02-02T11:43:51Z",
+      "side": 1,
+      "message": "Increased the confidence score from 75 -\u003e 90.\n\nThis should reduce much of noise. However strictly matching package name might now work as some cpe addresses tend to shorten a package name.\n\nNo match found for this package.",
+      "parentUuid": "1a880ac8_1d518c39",
+      "revId": "2b553a7c63fbd3c2c40fe7c13849a1ad89f34fb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
