@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4fca2f71_afd4cdf3",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/provision/provision.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-02T20:13:54Z",
+      "side": 1,
+      "message": "please replace with \n```\ndefer func(){\n\tdocker.RemoveNetwork(ctx, networkName)\n}()\n```",
+      "range": {
+        "startLine": 53,
+        "startChar": 1,
+        "endLine": 53,
+        "endChar": 45
+      },
+      "revId": "82ec81b0ac77a187dfde8cfda4eb61aa7c571778",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "163458ac_819f4f71",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/provision/provision.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-02T20:13:54Z",
+      "side": 1,
+      "message": "please replace with \n```\ndefer func(){\n\tdutService.Remove(ctx)\n}()\n```",
+      "range": {
+        "startLine": 62,
+        "startChar": 1,
+        "endLine": 62,
+        "endChar": 29
+      },
+      "revId": "82ec81b0ac77a187dfde8cfda4eb61aa7c571778",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "301ff214_0d43e80e",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/provision/provision.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-02T20:13:54Z",
+      "side": 1,
+      "message": "please replace with \n```\ndefer func(){os.RemoveAll(dir)}()\n```",
+      "range": {
+        "startLine": 74,
+        "startChar": 1,
+        "endLine": 74,
+        "endChar": 24
+      },
+      "revId": "82ec81b0ac77a187dfde8cfda4eb61aa7c571778",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
