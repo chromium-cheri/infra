@@ -70,6 +70,30 @@
       },
       "revId": "039b89b7dde2770e98ff9e8200372b5b5809d5d2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "621ab209_35711f1c",
+        "filename": "go/src/infra/isolation/nsjail_wrapper/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-02-02T17:28:32Z",
+      "side": 1,
+      "message": "😄",
+      "parentUuid": "c452d897_c8855776",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 3
+      },
+      "revId": "039b89b7dde2770e98ff9e8200372b5b5809d5d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
