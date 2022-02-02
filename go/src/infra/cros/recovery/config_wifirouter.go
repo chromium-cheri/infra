@@ -9,6 +9,22 @@ const wifiRouterRepairPlanBody = `
 	"wifirouter_state_broken",
 	"cros_ping",
 	"cros_ssh",
+	"is_wifirouter_tools_present",
 	"wifirouter_state_working"
-]
+],
+"actions": {
+	"is_wifirouter_tools_present": {
+		"docs": [
+			"check whether wifirouter critial tools present: tcpdump, hostapd, dnsmasq, netperf, iperf"
+		],
+		"exec_name":"cros_is_tool_present",
+		"exec_extra_args": [
+			"tool:tcpdump",
+			"tool:hostapd",
+			"tool:dnsmasq",
+			"tool:netperf",
+			"tool:iperf"
+		]
+	}
+}
 `
