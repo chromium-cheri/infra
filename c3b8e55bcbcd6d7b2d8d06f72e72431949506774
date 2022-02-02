@@ -18,6 +18,40 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8792bc1_232b8746",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-02-02T18:53:44Z",
+      "side": 1,
+      "message": "Hi Bryan,\n\nThe overall structure looks good % comments.\n\ndefer to Otabek\n\nBest,\nDavid",
+      "revId": "c3b8e55bcbcd6d7b2d8d06f72e72431949506774",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aee28dca_5d8f7ebe",
+        "filename": "go/src/infra/cros/recovery/config_wifirouter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-02-02T18:53:44Z",
+      "side": 1,
+      "message": "Hint: \n\nWhen the comments are long, we can do something like this:\n\n```\n\"docs\": [\n \"check whether wifirouter critial tools present: \",\n \"tcpdump, hostapd, dnsmasq, netperf, iperf\"\"\n]\n\n```",
+      "revId": "c3b8e55bcbcd6d7b2d8d06f72e72431949506774",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "af3fc44f_2e69ce3d",
@@ -31,6 +65,29 @@
       "writtenOn": "2022-02-02T18:48:43Z",
       "side": 1,
       "message": "not sure if I need to add dependencies  cros_ssh.",
+      "revId": "c3b8e55bcbcd6d7b2d8d06f72e72431949506774",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c956bf20_136285dd",
+        "filename": "go/src/infra/cros/recovery/config_wifirouter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-02-02T18:53:44Z",
+      "side": 1,
+      "message": "Not really sure how exactly are you using this.\n\nWe have a custom func: execs.ParseActionArgs inside action_args.go which will only allow the key of this map to be unique.\n\nIn your case, you have all these values for the same key: \"tool\".\n\nMaybe changing the key to be unique?",
+      "range": {
+        "startLine": 22,
+        "startChar": 3,
+        "endLine": 26,
+        "endChar": 15
+      },
       "revId": "c3b8e55bcbcd6d7b2d8d06f72e72431949506774",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
