@@ -194,6 +194,7 @@ func runUpdateServoDeviceFwAttempt(ctx context.Context, r execs.Runner, device *
 			}
 		}
 	}
+	topology.UpdateServoFwVersion(ctx, r, device)
 	if !req.IgnoreVersion && !needsUpdate(ctx, r, device, req.FirmwareChannel) {
 		log.Info(ctx, "Servo %q firmware updated successfully", device.Type)
 		return nil

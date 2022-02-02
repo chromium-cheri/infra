@@ -614,7 +614,11 @@ func servoUpdateServoFirmwareExec(ctx context.Context, args *execs.RunArgs, acti
 		ForceUpdate:             forceUpdate,
 		IgnoreVersion:           ignoreVersion,
 	}
-	failBoards := UpdateBoardsServoFw(ctx, run, req, topology.AllDevices(args.DUT.ServoHost.ServoTopology))
+	devices, err := topology.ListOfDevices(ctx, run, args.DUT.ServoHost.Servo.SerialNumber)
+	if err != nil {
+		return errors.Annotate(err, "servo update servo firmware").Err()
+	}
+	failBoards := UpdateBoardsServoFw(ctx, run, req, devices)
 	if len(failBoards) != 0 {
 		args.DUT.ServoHost.Servo.State = tlw.ServoStateNeedReplacement
 		return errors.Reason("servo update servo firmware: %d servo devices fails the update process", len(failBoards)).Err()

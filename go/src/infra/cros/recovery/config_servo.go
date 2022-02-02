@@ -607,7 +607,6 @@ const servoRepairPlanBody = `
 			"is_not_servo_v3"
 		],
 		"dependencies": [
-			"sample_fail",
 			"servo_host_servod_stop"
 		],
 		"exec_extra_args": [
