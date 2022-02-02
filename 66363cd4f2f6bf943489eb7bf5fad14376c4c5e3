@@ -16,6 +16,109 @@
       "message": "Delete",
       "revId": "66363cd4f2f6bf943489eb7bf5fad14376c4c5e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8ae5c3e_2c47908b",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/element/cluster_page.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-02-02T03:41:57Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "5d66df28_bd65dbc9",
+      "revId": "66363cd4f2f6bf943489eb7bf5fad14376c4c5e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c0a5e49_cec05e7c",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/element/cluster_page.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-02-02T03:41:57Z",
+      "side": 1,
+      "message": "do we also need to handle the empty algorithm string?",
+      "revId": "66363cd4f2f6bf943489eb7bf5fad14376c4c5e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d5cc2d0_14828819",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/element/cluster_page.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-02-02T03:41:57Z",
+      "side": 1,
+      "message": "that\u0027s an interesting part, why would the algorithm have multiple types?",
+      "revId": "66363cd4f2f6bf943489eb7bf5fad14376c4c5e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38251b46_c53dc080",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/element/cluster_page.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-02-02T03:41:57Z",
+      "side": 1,
+      "message": "unless you intend to change these, please use `const`",
+      "revId": "66363cd4f2f6bf943489eb7bf5fad14376c4c5e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fcc5284_de6c2e10",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/element/cluster_table.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-02-02T03:41:57Z",
+      "side": 1,
+      "message": "is `libs` more of a catch all package? if so can we please put the links in an appropriate directory, like for example `urlHandling/links`",
+      "revId": "66363cd4f2f6bf943489eb7bf5fad14376c4c5e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6c15dbc_92adeb77",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/libs/links.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-02-02T03:41:57Z",
+      "side": 1,
+      "message": "nit:\nSince we are calling several method, I would prefer if we move those method calls to variables/consts so that we can make this string more readable",
+      "revId": "66363cd4f2f6bf943489eb7bf5fad14376c4c5e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
