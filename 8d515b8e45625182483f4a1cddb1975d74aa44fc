@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "330d1cd2_37dd0f84",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 715,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-02T19:33:03Z",
+      "side": 1,
+      "message": "can I ask try to use `args.NewServod().Set(` here",
+      "range": {
+        "startLine": 715,
+        "startChar": 14,
+        "endLine": 715,
+        "endChar": 27
+      },
+      "revId": "8d515b8e45625182483f4a1cddb1975d74aa44fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ff51ff0_23611afc",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 718,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-02T19:33:03Z",
+      "side": 1,
+      "message": "just `time.Sleep(waitTimeout * time.Second)`",
+      "range": {
+        "startLine": 718,
+        "startChar": 1,
+        "endLine": 718,
+        "endChar": 53
+      },
+      "revId": "8d515b8e45625182483f4a1cddb1975d74aa44fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da81de76_755917eb",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 720,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-02T19:33:03Z",
+      "side": 1,
+      "message": "not related to CL: wonder is we can repoint to use new servod in that function. Any idea Vineet?",
+      "range": {
+        "startLine": 720,
+        "startChar": 17,
+        "endLine": 720,
+        "endChar": 32
+      },
+      "revId": "8d515b8e45625182483f4a1cddb1975d74aa44fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
