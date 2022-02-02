@@ -107,6 +107,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "207fb15e_7046db95",
+        "filename": "go/src/infra/cros/recovery/config_wifirouter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-02-02T20:02:11Z",
+      "side": 1,
+      "message": "Ok I\u0027ll add it in the next patch if it doesn\u0027t hurt now and can easily add more dependencies later",
+      "parentUuid": "0b631659_be779da5",
+      "revId": "c3b8e55bcbcd6d7b2d8d06f72e72431949506774",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c956bf20_136285dd",
         "filename": "go/src/infra/cros/recovery/config_wifirouter.go",
         "patchSetId": 1
@@ -166,6 +184,30 @@
       "side": 1,
       "message": "I think you need list and then you can read it and run check for all tools\n```\n\"exec_extra_args\": [\n\t\"tools:tcpdump,hostapd,dnsmasq,netperf,iperf\"\n]\n```",
       "parentUuid": "45467d2d_098ab6b6",
+      "range": {
+        "startLine": 22,
+        "startChar": 3,
+        "endLine": 26,
+        "endChar": 15
+      },
+      "revId": "c3b8e55bcbcd6d7b2d8d06f72e72431949506774",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7eb1aaa3_ad6a4303",
+        "filename": "go/src/infra/cros/recovery/config_wifirouter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-02-02T20:02:11Z",
+      "side": 1,
+      "message": "looks like it doesn\u0027t support \"tools\" yet.  and with \"tool\" it is treating the list as one single tool. \n```\nPlan \"wifi_router\" for chromeos15-row8-rack11-host1-pcap: failed with error: run actions: run action \"is_wifirouter_tools_present\": run action \"is_wifirouter_tools_present\" exec: run exec \"cros_is_tool_present\" with timeout 1m0s: tool present: missing tool information in the argument.\n```\n\n```\n Plan \"wifi_router\" for chromeos15-row8-rack11-host1-pcap: failed with error: run actions: run action \"is_wifirouter_tools_present\": run action \"is_wifirouter_tools_present\" exec: run exec \"cros_is_tool_present\" with timeout 1m0s: tool present: runner: command \"hash tcpdump,hostapd,dnsasq,netperf\" completed with exit code 1.\n```\n\n\nShould I update it to include \"tools\" in cros_is_tool_present?",
+      "parentUuid": "ecc83d49_93c33b11",
       "range": {
         "startLine": 22,
         "startChar": 3,
