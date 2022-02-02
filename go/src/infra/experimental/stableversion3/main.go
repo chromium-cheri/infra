@@ -6,9 +6,34 @@
 // not fall back to a central service.
 package main
 
-import "fmt"
+import (
+	"context"
+	"os"
+
+	"github.com/maruel/subcommands"
+	"go.chromium.org/luci/common/cli"
+	"go.chromium.org/luci/common/data/rand/mathrand"
+	"go.chromium.org/luci/common/logging/gologger"
+
+	"infra/experimental/stableversion3/cmds"
+)
 
 // Main is the main entrypoint for stableversion3.
 func main() {
-	fmt.Println("not yet implemented")
+	mathrand.SeedRandomly()
+	os.Exit(subcommands.Run(newApplication(), nil))
+}
+
+// NewApplication returns an application object for the stableversion3 command line tool.
+func newApplication() *cli.Application {
+	return &cli.Application{
+		Name:  "stableversion3",
+		Title: "stableversion3 prototype command line tool",
+		Context: func(ctx context.Context) context.Context {
+			return gologger.StdConfig.Use(ctx)
+		},
+		Commands: []*subcommands.Command{
+			cmds.List,
+		},
+	}
 }
