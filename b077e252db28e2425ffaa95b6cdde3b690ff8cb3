@@ -85,6 +85,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6f20a0c0_80ea8364",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/createrepair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-03T18:53:12Z",
+      "side": 1,
+      "message": "ask as the CL for generalize the logic and not only messages. please correct message as i see adjustment but they is not doing generalization of the logic only messages for now.",
+      "parentUuid": "8734615e_b2406830",
+      "revId": "b077e252db28e2425ffaa95b6cdde3b690ff8cb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f36ec708_a992a411",
         "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/createrepair.go",
         "patchSetId": 2
