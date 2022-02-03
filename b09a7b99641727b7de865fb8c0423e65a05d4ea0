@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ecb9c1a_3cbe8f16",
+        "filename": "appengine/findit/handlers/code_coverage/export_gerrit_filter_coverage.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2022-02-03T01:34:27Z",
+      "side": 0,
+      "message": "Would this not be a concern anymore?",
+      "range": {
+        "startLine": 62,
+        "startChar": 12,
+        "endLine": 62,
+        "endChar": 64
+      },
+      "revId": "b09a7b99641727b7de865fb8c0423e65a05d4ea0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
