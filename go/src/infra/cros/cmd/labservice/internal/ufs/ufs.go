@@ -16,11 +16,23 @@ import (
 	ufspb "infra/unifiedfleet/api/v1/models"
 	lab "infra/unifiedfleet/api/v1/models/chromeos/lab"
 	ufsapi "infra/unifiedfleet/api/v1/rpc"
+
+	"infra/cros/cmd/labservice/internal/ufs/cache"
 )
+
+func NewInventoryService() InventoryService {
+	return InventoryService{
+		cacheLocator: cache.NewCachingServiceLocator(),
+	}
+}
+
+type InventoryService struct {
+	cacheLocator *cache.CachingServiceLocator
+}
 
 // GetDutTopology returns a DutTopology constructed from UFS.
 // The returned error, if any, has gRPC status information.
-func GetDutTopology(ctx context.Context, c ufsapi.FleetClient, id string) (*labapi.DutTopology, error) {
+func (s InventoryService) GetDutTopology(ctx context.Context, c ufsapi.FleetClient, id string) (*labapi.DutTopology, error) {
 	dutInfos, err := getDutsInfos(ctx, c, id)
 	if err != nil {
 		return nil, err
@@ -29,7 +41,7 @@ func GetDutTopology(ctx context.Context, c ufsapi.FleetClient, id string) (*laba
 		Id: &labapi.DutTopology_Id{Value: id},
 	}
 	for _, dinfo := range dutInfos {
-		d, err := makeDutProto(dinfo)
+		d, err := s.makeDutProto(dinfo, c)
 		if err != nil {
 			return nil, status.Errorf(codes.FailedPrecondition, "ID %q: %s", id, err)
 		}
@@ -75,11 +87,15 @@ func getDutsInfos(ctx context.Context, c ufsapi.FleetClient, id string) ([]*dutI
 }
 
 // makeDutProto makes a DutTopology Dut protobuf.
-func makeDutProto(di *dutInfo) (*labapi.Dut, error) {
+func (s InventoryService) makeDutProto(di *dutInfo, c ufsapi.FleetClient) (*labapi.Dut, error) {
 	lse := di.mlse
 	hostname := lse.GetHostname()
 	if hostname == "" {
 		return nil, errors.New("make dut proto: empty hostname")
+	}
+	cs, err := s.cacheLocator.FindCacheServer(hostname, c)
+	if err != nil {
+		return nil, err
 	}
 	croslse := lse.GetChromeosMachineLse()
 	if croslse == nil {
@@ -115,6 +131,9 @@ func makeDutProto(di *dutInfo) (*labapi.Dut, error) {
 				Camerabox: getCamerabox(p),
 				Cables:    getCables(p),
 			},
+		},
+		CacheServer: &labapi.CacheServer{
+			Address: cs,
 		},
 	}, nil
 }

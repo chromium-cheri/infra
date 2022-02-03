@@ -1,0 +1,75 @@
+package cache
+
+import (
+	"fmt"
+	"hash/fnv"
+	"log"
+	"net"
+
+	"google.golang.org/grpc/codes"
+	"google.golang.org/grpc/status"
+
+	labapi "go.chromium.org/chromiumos/config/go/test/lab/api"
+
+	ufsapi "infra/unifiedfleet/api/v1/rpc"
+)
+
+func NewCachingServiceLocator() *CachingServiceLocator {
+	return &CachingServiceLocator{
+		subnets: newCachingSubnets(),
+	}
+}
+
+type CachingServiceLocator struct {
+	subnets *cachingSubnets
+}
+
+func (l *CachingServiceLocator) FindCacheServer(dutName string, client ufsapi.FleetClient) (*labapi.IpEndpoint, error) {
+	addr, err := lookupHost(dutName)
+	if err != nil {
+		return nil, status.Errorf(codes.NotFound, fmt.Sprintf("CacheForDut: lookup IP of %q: %s", dutName, err.Error()))
+	}
+	log.Printf("CacheForDut: the IP of %q is %q", dutName, addr)
+
+	subnets, err := l.subnets.GetSubnets(client)
+	if err != nil {
+		return nil, err
+	}
+
+	sn, err := findSubnet(addr, subnets)
+	if err != nil {
+		return nil, err
+	}
+
+	be := findBackend(sn, dutName)
+	return &labapi.IpEndpoint{
+		Address: be.ip,
+		Port:    be.port,
+	}, nil
+}
+
+func findSubnet(dutAddr string, subnets []Subnet) (Subnet, error) {
+	ip := net.ParseIP(dutAddr)
+	for _, s := range subnets {
+		if s.IPNet.Contains(ip) {
+			return s, nil
+		}
+	}
+	return Subnet{}, fmt.Errorf("%q is not in any cache subnets (all subnets: %v)", dutAddr, subnets)
+}
+
+// findBackend finds one healthy backend from the current subnet according to
+// the requested `hostname` using 'mod N' algorithm.
+func findBackend(s Subnet, hostname string) address {
+	return s.Backends[hash(hostname)%len(s.Backends)]
+}
+
+// hash returns integer hash value of the input string.
+// We use the hash value to map to a backend according to a specified algorithm.
+// We choose FNV hashing because we concern more on computation speed, not for
+// cryptography.
+func hash(s string) int {
+	h := fnv.New32a()
+	h.Write([]byte(s))
+	return int(h.Sum32())
+}
