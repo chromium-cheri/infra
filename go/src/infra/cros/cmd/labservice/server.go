@@ -18,6 +18,7 @@ type server struct {
 	// The client needs a context which is request specific, so the client
 	// needs to be created per incoming request.
 	ufsClientFactory ufs.ClientFactory
+	service          ufs.InventoryService
 }
 
 func newServer(c *serverConfig) *server {
@@ -26,6 +27,7 @@ func newServer(c *serverConfig) *server {
 			Service:            c.ufsService,
 			ServiceAccountPath: c.serviceAccountPath,
 		},
+		service: ufs.NewInventoryService(),
 	}
 }
 
@@ -45,7 +47,7 @@ func (s *server) GetDutTopology(req *labapi.GetDutTopologyRequest, stream labapi
 	if err != nil {
 		return status.Errorf(codes.Unknown, "%s", err)
 	}
-	dt, err := ufs.GetDutTopology(ctx, c, id)
+	dt, err := s.service.GetDutTopology(ctx, c, id)
 	if err != nil {
 		// GetDutTopology adds the gRPC status.
 		return err
