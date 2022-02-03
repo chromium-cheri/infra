@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a864c8b2_90959280",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-03T16:39:00Z",
+      "side": 1,
+      "message": "LGTM % comment",
+      "revId": "0b3effb30724e09c1e1ecaa2a669b4de9455f83a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "667660f7_5574ec2a",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/cmds/bot/internal-print-bot-info.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-03T16:39:00Z",
+      "side": 1,
+      "message": "question: cannot we use the same request to get browser info or browser support only GetDeviceData?\n\nI think we need to try to combine methods in future.",
+      "range": {
+        "startLine": 147,
+        "startChar": 8,
+        "endLine": 147,
+        "endChar": 40
+      },
+      "revId": "0b3effb30724e09c1e1ecaa2a669b4de9455f83a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4607f61_f610fb31",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/fleet.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 2247,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-03T16:39:00Z",
+      "side": 1,
+      "message": "nit: is 4 reserved or some plans and we skipped it? just question if missed.",
+      "range": {
+        "startLine": 2247,
+        "startChar": 44,
+        "endLine": 2247,
+        "endChar": 45
+      },
+      "revId": "0b3effb30724e09c1e1ecaa2a669b4de9455f83a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0279cc05_62260175",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/fleet.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 2271,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-03T16:39:00Z",
+      "side": 1,
+      "message": "please add empty line at the end.",
+      "revId": "0b3effb30724e09c1e1ecaa2a669b4de9455f83a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
