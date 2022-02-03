@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3355923d_9ed799f4",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/fleet.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 2269,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-02-03T20:28:52Z",
+      "side": 1,
+      "message": "Do you need a models.chromeos.lab.DutState in here like AttachedDeviceData or ChromeOSDeviceData? Or is it already part of MachineLSE?",
+      "revId": "8930d024f1e0179f9c562cd7400ab5c47eff2580",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
