@@ -33,6 +33,24 @@
       "message": "nit: Sorry, I accidentally put a space between \"\\n\" and \"stdin\".",
       "revId": "b73573d3a9388bdb4158b3f3b2c31387f06ba2f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f828f88f_d3de9309",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/docker/docker.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2022-02-03T15:24:24Z",
+      "side": 1,
+      "message": "and its stderr, not stdin, fixed both",
+      "parentUuid": "60f30153_442ecc57",
+      "revId": "b73573d3a9388bdb4158b3f3b2c31387f06ba2f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
