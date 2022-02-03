@@ -16,6 +16,46 @@
       "message": "Otabek, this the CL for enabling repair and verification from shivas. \n\nCan you please review this? ",
       "revId": "df0e1d32f8bfcf3c0adc3fdb55e3df3840239f8a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f451632_ea874e9e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-03T01:33:04Z",
+      "side": 1,
+      "message": "LGTM % comment",
+      "revId": "df0e1d32f8bfcf3c0adc3fdb55e3df3840239f8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60e26759_fef741b9",
+        "filename": "go/src/infra/cmd/shivas/internal/swarming/cmds/repair_duts.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-03T01:33:04Z",
+      "side": 1,
+      "message": "just drop like `Using PARIS for %q\\n`",
+      "range": {
+        "startLine": 92,
+        "startChar": 44,
+        "endLine": 92,
+        "endChar": 47
+      },
+      "revId": "df0e1d32f8bfcf3c0adc3fdb55e3df3840239f8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
