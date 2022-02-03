@@ -215,7 +215,8 @@ const servoRepairPlanBody = `
 			"servo_power_delivery_repair",
 			"servo_fake_disconnect_dut_repair",
 			"servo_servod_cc_toggle_repair",
-			"servo_reboot_ec_on_dut"
+			"servo_reboot_ec_on_dut",
+			"reflash_cr_50_fw_on_dut"
 		],
 		"exec_name":"sample_pass"
 	},
@@ -312,7 +313,8 @@ const servoRepairPlanBody = `
 			"servo_power_delivery_repair",
 			"servo_fake_disconnect_dut_repair",
 			"servo_servod_cc_toggle_repair",
-			"servo_reboot_ec_on_dut"
+			"servo_reboot_ec_on_dut",
+			"reflash_cr_50_fw_on_dut"
 		],
 		"exec_name":"servo_check_servod_control",
 		"allow_fail_after_recovery": true
@@ -339,7 +341,8 @@ const servoRepairPlanBody = `
 			"servo_power_delivery_repair",
 			"servo_fake_disconnect_dut_repair",
 			"servo_servod_cc_toggle_repair",
-			"servo_reboot_ec_on_dut"
+			"servo_reboot_ec_on_dut",
+			"reflash_cr_50_fw_on_dut"
 		]
 	},
 	"servo_is_sbu_voltage_issue": {
@@ -352,7 +355,8 @@ const servoRepairPlanBody = `
 			"servo_power_delivery_repair",
 			"servo_fake_disconnect_dut_repair",
 			"servo_servod_cc_toggle_repair",
-			"servo_reboot_ec_on_dut"
+			"servo_reboot_ec_on_dut",
+			"reflash_cr_50_fw_on_dut"
 		],
 		"exec_name":"servo_check_servod_control"
 	},
@@ -398,7 +402,8 @@ const servoRepairPlanBody = `
 			"servo_power_delivery_repair",
 			"servo_fake_disconnect_dut_repair",
 			"servo_servod_cc_toggle_repair",
-			"servo_reboot_ec_on_dut"
+			"servo_reboot_ec_on_dut",
+			"reflash_cr_50_fw_on_dut"
 		],
 		"exec_name":"servod_can_read_all"
 	},
@@ -415,7 +420,8 @@ const servoRepairPlanBody = `
 			"servo_power_delivery_repair",
 			"servo_fake_disconnect_dut_repair",
 			"servo_servod_cc_toggle_repair",
-			"servo_reboot_ec_on_dut"
+			"servo_reboot_ec_on_dut",
+			"reflash_cr_50_fw_on_dut"
 		],
 		"exec_name":"servo_check_servod_control"
 	},
@@ -430,7 +436,8 @@ const servoRepairPlanBody = `
 			"servo_power_delivery_repair",
 			"servo_fake_disconnect_dut_repair",
 			"servo_servod_cc_toggle_repair",
-			"servo_reboot_ec_on_dut"
+			"servo_reboot_ec_on_dut",
+			"reflash_cr_50_fw_on_dut"
 		]
 	},
 	"pwr_button_supported_models": {
@@ -473,7 +480,8 @@ const servoRepairPlanBody = `
 			"servo_power_delivery_repair",
 			"servo_fake_disconnect_dut_repair",
 			"servo_servod_cc_toggle_repair",
-			"servo_reboot_ec_on_dut"
+			"servo_reboot_ec_on_dut",
+			"reflash_cr_50_fw_on_dut"
 		],
 		"exec_name":"servo_low_ppdut5"
 	},
@@ -644,7 +652,8 @@ const servoRepairPlanBody = `
 			"servo_power_delivery_repair",
 			"servo_fake_disconnect_dut_repair",
 			"servo_servod_cc_toggle_repair",
-			"servo_reboot_ec_on_dut"
+			"servo_reboot_ec_on_dut",
+			"reflash_cr_50_fw_on_dut"
 		],
 		"exec_name":"servo_check_servod_control"
 	},
@@ -661,7 +670,8 @@ const servoRepairPlanBody = `
 			"servo_host_servod_restart",
 			"servo_power_delivery_repair",
 			"servo_servod_cc_toggle_repair",
-			"servo_reboot_ec_on_dut"
+			"servo_reboot_ec_on_dut",
+			"reflash_cr_50_fw_on_dut"
 		],
 		"exec_name":"servo_check_servod_control"
 	},
@@ -689,7 +699,8 @@ const servoRepairPlanBody = `
 			"servo_power_delivery_repair",
 			"servo_fake_disconnect_dut_repair",
 			"servo_servod_cc_toggle_repair",
-			"servo_reboot_ec_on_dut"
+			"servo_reboot_ec_on_dut",
+			"reflash_cr_50_fw_on_dut"
 		],
 		"exec_name":"servo_check_servod_control"
 	},
@@ -703,7 +714,8 @@ const servoRepairPlanBody = `
 			"servo_power_delivery_repair",
 			"servo_fake_disconnect_dut_repair",
 			"servo_servod_cc_toggle_repair",
-			"servo_reboot_ec_on_dut"
+			"servo_reboot_ec_on_dut",
+			"reflash_cr_50_fw_on_dut"
 		]
 	},
 	"update_servo_type_label":{
@@ -721,7 +733,8 @@ const servoRepairPlanBody = `
 			"servo_power_delivery_repair",
 			"servo_fake_disconnect_dut_repair",
 			"servo_servod_cc_toggle_repair",
-			"servo_reboot_ec_on_dut"
+			"servo_reboot_ec_on_dut",
+			"reflash_cr_50_fw_on_dut"
 		],
 		"exec_name":"servo_check_servod_control"
 	},
@@ -739,7 +752,8 @@ const servoRepairPlanBody = `
 			"servo_power_delivery_repair",
 			"servo_fake_disconnect_dut_repair",
 			"servo_servod_cc_toggle_repair",
-			"servo_reboot_ec_on_dut"
+			"servo_reboot_ec_on_dut",
+			"reflash_cr_50_fw_on_dut"
 		],
 		"exec_name":"servo_check_servod_control"
 	},
@@ -967,5 +981,48 @@ const servoRepairPlanBody = `
 			"It reboots just the embedded controllers on the DUT."
 		],
 		"run_control": 1
+	},
+	"reflash_cr_50_fw_on_dut":{
+		"docs":[
+			"Try to reflash cr50 firmware and reboot AP from DUT side to wake it up."
+		],
+		"conditions": [
+			"is_servo_type_ccd",
+			"is_time_to_reflash_fw"
+		],
+		"dependencies": [
+			"servo_reflash_cr_50_fw_on_dut",
+			"refresh_cr50_fw_update_run_time"
+		],
+		"exec_timeout": {
+			"seconds": 150
+		},
+		"run_control": 1,
+		"exec_name":"servo_host_servod_stop"
+	},
+	"servo_reflash_cr_50_fw_on_dut":{
+		"docs":[
+			"Try to reflash cr50 firmware and reboot AP from DUT side to wake it up."
+		],
+		"exec_extra_args": [
+			"flash_timeout:120",
+			"wait_timeout:30"
+		],
+		"run_control": 1
+	},
+	"is_time_to_reflash_fw":{
+		"docs":[
+			"Verify that it is time when we can try to re-flash fw on cr50 (H1).",
+			"Re-flashing limited to once per once per day to avoid over-flashing the device.",
+			"TODO: (@gregorynisbet): Add and register exec function for this servo condition action."
+		],
+		"exec_name":"sample_pass"
+	},
+	"refresh_cr50_fw_update_run_time":{
+		"docs":[
+			"Record cr50 fw update attempt along with time to Karte.",
+			"TODO: (@yunzhiyu & gregorynisbet): Add and register exec function for this action."
+		],
+		"exec_name":"sample_pass"
 	}
 }`
