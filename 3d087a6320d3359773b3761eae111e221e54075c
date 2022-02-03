@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7aa19fe5_e29e750f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1434285
+      },
+      "writtenOn": "2022-02-03T16:36:25Z",
+      "side": 1,
+      "message": "Thanks! ",
+      "revId": "3d087a6320d3359773b3761eae111e221e54075c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "80368fd4_69ac4f8e",
@@ -31,6 +48,24 @@
       "writtenOn": "2022-02-02T20:58:43Z",
       "side": 1,
       "message": "For the style: The text is a little too large for the space (we want the left margin to be aligned with the rest of the page and the text to be vertically centered in the space)\n\nWe might go with a white app bar to match the rest of the app, and because having the Chromium\u0027s blue logo on blue may be a little too close in color. Open to other color options though",
+      "revId": "3d087a6320d3359773b3761eae111e221e54075c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d5e55f0_c587a8ba",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/Header.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1434285
+      },
+      "writtenOn": "2022-02-03T16:36:25Z",
+      "side": 1,
+      "message": "https://screenshot.googleplex.com/C2J9LjQm9VxVnzy Here\u0027s what it looks like with a white app bar and black text",
+      "parentUuid": "80368fd4_69ac4f8e",
       "revId": "3d087a6320d3359773b3761eae111e221e54075c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -66,6 +101,24 @@
       "side": 1,
       "message": "Yeah, I think it\u0027d be the logo and name of the app. Issue Wizard is just one part of the overall app. Other pages in Monorail just say \"[chromium logo] bugs\"",
       "parentUuid": "9382ef94_c15f8e45",
+      "revId": "3d087a6320d3359773b3761eae111e221e54075c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e532c68_483baa4e",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/Header.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1434285
+      },
+      "writtenOn": "2022-02-03T16:36:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "59fc0753_58e8e996",
       "revId": "3d087a6320d3359773b3761eae111e221e54075c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
