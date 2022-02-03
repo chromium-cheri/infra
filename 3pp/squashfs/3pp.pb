@@ -12,6 +12,9 @@ create {
   }
   build {
     no_docker_env: true
+    build {
+      dep: "static_libs/libzstd"
+    }
   }
 }
 
