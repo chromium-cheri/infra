@@ -192,6 +192,24 @@
       "message": "please add empty line at the end.",
       "revId": "0b3effb30724e09c1e1ecaa2a669b4de9455f83a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f471257d_a7fbd477",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/fleet.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 2271,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-02-03T18:52:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0279cc05_62260175",
+      "revId": "0b3effb30724e09c1e1ecaa2a669b4de9455f83a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

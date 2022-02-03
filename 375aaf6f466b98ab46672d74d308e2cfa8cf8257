@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "84821917_bf6a4f00",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/cmds/bot/internal-print-bot-info.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-02-03T18:52:27Z",
+      "side": 1,
+      "message": "yep I need it before I merge https://chrome-internal-review.googlesource.com/c/infradata/config/+/4519309. thanks!",
+      "parentUuid": "3ce7b617_6fbf8acc",
+      "revId": "375aaf6f466b98ab46672d74d308e2cfa8cf8257",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "83aaef24_f4a03951",
         "filename": "go/src/infra/go.sum",
         "patchSetId": 3
