@@ -6,8 +6,6 @@
 
 const path = require('path');
 
-process.env.CHROME_BIN = require('puppeteer').executablePath();
-
 module.exports = function(config) {
   const isDebug = process.argv.some((arg) => arg === '--debug');
   const coverage = process.argv.some((arg) => arg === '--coverage');
