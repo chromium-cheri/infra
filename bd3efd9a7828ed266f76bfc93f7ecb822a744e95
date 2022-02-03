@@ -39,6 +39,30 @@
       },
       "revId": "bd3efd9a7828ed266f76bfc93f7ecb822a744e95",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a51c5205_5ef86347",
+        "filename": "go/src/infra/cros/karte/cli/listactions.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-02-03T18:05:26Z",
+      "side": 1,
+      "message": "Got it. Will do. Adding common flags in subsequent CL.\n\nOne thing that I want to do, though, is make prod the default for readonly commands, but dev the default for write commands. What do you think?",
+      "parentUuid": "f65bee2d_4bdb04d0",
+      "range": {
+        "startLine": 63,
+        "startChar": 39,
+        "endLine": 63,
+        "endChar": 69
+      },
+      "revId": "bd3efd9a7828ed266f76bfc93f7ecb822a744e95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
