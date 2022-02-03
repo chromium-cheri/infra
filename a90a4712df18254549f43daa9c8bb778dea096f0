@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b09db88_5137124c",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/DetailsStep.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1434285
+      },
+      "writtenOn": "2022-02-03T16:39:02Z",
+      "side": 1,
+      "message": "I think she meant that there shouldn\u0027t be any limit for the paragraph fields.",
+      "parentUuid": "53af718f_6a2b1c59",
+      "revId": "a90a4712df18254549f43daa9c8bb778dea096f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c749bae1_0d88117d",
@@ -53,6 +71,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e52cb8b8_4f2371e7",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/DetailsStep.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1434285
+      },
+      "writtenOn": "2022-02-03T16:39:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c749bae1_0d88117d",
+      "revId": "a90a4712df18254549f43daa9c8bb778dea096f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "40903bd4_f3b21b22",
@@ -66,6 +102,24 @@
       "writtenOn": "2022-02-02T16:00:25Z",
       "side": 1,
       "message": "this is a text area. not for oneline",
+      "revId": "a90a4712df18254549f43daa9c8bb778dea096f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c2ca6ec_a9d88315",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/DetailsStep.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1434285
+      },
+      "writtenOn": "2022-02-03T16:39:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "40903bd4_f3b21b22",
       "revId": "a90a4712df18254549f43daa9c8bb778dea096f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
