@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5425a34_1c5fe4aa",
+        "filename": "go/src/infra/appengine/weetbix/internal/clustering/rules/span.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-02-03T03:18:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "10c79eca_58c11c11",
+      "range": {
+        "startLine": 327,
+        "startChar": 16,
+        "endLine": 327,
+        "endChar": 32
+      },
+      "revId": "507e8c32cc28907f69a91d3043c4abd8a2c09621",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a34aca3a_4388b9f3",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "29bd4b4e_471e9fef",
+        "filename": "go/src/infra/appengine/weetbix/internal/clustering/rules/span_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-02-03T03:18:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a34aca3a_4388b9f3",
+      "range": {
+        "startLine": 284,
+        "startChar": 50,
+        "endLine": 284,
+        "endChar": 65
+      },
+      "revId": "507e8c32cc28907f69a91d3043c4abd8a2c09621",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "41f56b31_5a680f1d",
@@ -60,6 +108,30 @@
       "writtenOn": "2022-02-01T03:06:57Z",
       "side": 1,
       "message": "nit: spacing",
+      "range": {
+        "startLine": 167,
+        "startChar": 0,
+        "endLine": 167,
+        "endChar": 1
+      },
+      "revId": "507e8c32cc28907f69a91d3043c4abd8a2c09621",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e04cd28_9f71df4a",
+        "filename": "go/src/infra/appengine/weetbix/internal/span/init_db.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-02-03T03:18:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "41f56b31_5a680f1d",
       "range": {
         "startLine": 167,
         "startChar": 0,
