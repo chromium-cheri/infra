@@ -103,6 +103,30 @@
       },
       "revId": "9758d6bc3f7a9602dd97108a08ee0b2cffacc28b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "acdafc35_a747f671",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 734,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-03T18:54:12Z",
+      "side": 1,
+      "message": "that is generating of the name of the file to use by tool.",
+      "parentUuid": "27a9907c_ff72f1d7",
+      "range": {
+        "startLine": 734,
+        "startChar": 14,
+        "endLine": 734,
+        "endChar": 74
+      },
+      "revId": "9758d6bc3f7a9602dd97108a08ee0b2cffacc28b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
