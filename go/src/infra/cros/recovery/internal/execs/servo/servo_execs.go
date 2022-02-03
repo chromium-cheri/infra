@@ -720,6 +720,31 @@ func servoRebootEcOnDUTExec(ctx context.Context, args *execs.RunArgs, actionArgs
 	return nil
 }
 
+// servoReflashCr50FwExec reflashes CR50 firmware and reboot AP from DUT side to wake it up.
+//
+// @params: actionArgs should be in the format of:
+// Ex: ["flash_timeout:x", "wait_timeout:x"]
+func servoReflashCr50FwOnDUTExec(ctx context.Context, args *execs.RunArgs, actionArgs []string) error {
+	argsMap := execs.ParseActionArgs(ctx, actionArgs, execs.DefaultSplitter)
+	// Timeout for executing the cr 50 fw flash command on the DUT. Default to be 120s.
+	flashTimeout := argsMap.AsInt(ctx, "flash_timeout", 120)
+	// Delay to wait for the fw flash command to be efftive. Default to be 30s.
+	waitTimeout := argsMap.AsInt(ctx, "wait_timeout", 30)
+	// Command to update cr50 firmware with post-reset and reboot the DUT.
+	updateCmd := `gsctool -ap /opt/google/cr50/firmware/cr50.bin.%s ; reboot`
+	if args.DUT.Cr50Phase == tlw.Cr50PhasePREPVT {
+		updateCmd = fmt.Sprintf(updateCmd, "prepvt")
+	} else {
+		updateCmd = fmt.Sprintf(updateCmd, "prod")
+	}
+	run := args.NewRunner(args.DUT.Name)
+	if _, err := run(ctx, time.Duration(flashTimeout)*time.Second, updateCmd); err != nil {
+		return errors.Annotate(err, "servo reflash cr 50 fw on dut").Err()
+	}
+	time.Sleep(time.Duration(waitTimeout) * time.Second)
+	return nil
+}
+
 func init() {
 	execs.Register("servo_host_servod_init", servodInitActionExec)
 	execs.Register("servo_host_servod_stop", servodStopActionExec)
@@ -741,4 +766,5 @@ func init() {
 	execs.Register("servo_fake_disconnect_dut", servoFakeDisconnectDUTExec)
 	execs.Register("servo_servod_cc_toggle", servoServodCCToggleExec)
 	execs.Register("servo_reboot_ec_on_dut", servoRebootEcOnDUTExec)
+	execs.Register("servo_reflash_cr_50_fw_on_dut", servoReflashCr50FwOnDUTExec)
 }
