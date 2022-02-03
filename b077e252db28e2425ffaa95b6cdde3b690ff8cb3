@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d909407_a0bc77c0",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/createrepair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-02-03T18:19:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "616cbc9a_bcb09c30",
+      "range": {
+        "startLine": 54,
+        "startChar": 32,
+        "endLine": 54,
+        "endChar": 43
+      },
+      "revId": "b077e252db28e2425ffaa95b6cdde3b690ff8cb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6c7468d5_2fb208e3",
@@ -43,6 +67,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8734615e_b2406830",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/createrepair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-02-03T18:19:19Z",
+      "side": 1,
+      "message": "I think we should keep it this way for now. I am looking at ways to consolidate the rollout logic though.\n\nThat is not possible. In the config, we have different policies for labstations and DUTs, and different policies depending on what you\u0027re doing (repair vs audit vs ...).\n\nrouteRepairTaskImpl, right now, is the thing that makes this decision.\n\nI\u0027m thinking about ways to change it so that it returns a list of types of DUT-task combinations that are eligible (i.e. returns `DUTRepair, LabstationRepair ...` if those are the tasks that would be permitted to use the paris flow), but that change is outside the scope of this CL. That change also might introduce too much complexity to the code as a whole.",
+      "parentUuid": "6c7468d5_2fb208e3",
+      "revId": "b077e252db28e2425ffaa95b6cdde3b690ff8cb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f36ec708_a992a411",
         "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/createrepair.go",
         "patchSetId": 2
@@ -54,6 +96,30 @@
       "writtenOn": "2022-02-03T01:50:18Z",
       "side": 1,
       "message": "i think this fiedl whoul not be exist here as it involve creating condition in the function which we try to avoid by generic it.",
+      "range": {
+        "startLine": 159,
+        "startChar": 1,
+        "endLine": 159,
+        "endChar": 16
+      },
+      "revId": "b077e252db28e2425ffaa95b6cdde3b690ff8cb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff08ddaa_a02714fc",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/createrepair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-02-03T18:19:19Z",
+      "side": 1,
+      "message": "I\u0027m merging this discussion with discussion on the comment above this one.",
+      "parentUuid": "f36ec708_a992a411",
       "range": {
         "startLine": 159,
         "startChar": 1,
