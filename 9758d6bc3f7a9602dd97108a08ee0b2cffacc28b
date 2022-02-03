@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b32a109_3cb29f20",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-03T02:04:27Z",
+      "side": 1,
+      "message": "defer to Vineet. please let me know if you need my review",
+      "revId": "9758d6bc3f7a9602dd97108a08ee0b2cffacc28b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aea70722_18ccd183",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 723,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-03T02:04:27Z",
+      "side": 1,
+      "message": "please move to cr50_execs.go in cros package as that action is performed on the DUT only.",
+      "revId": "9758d6bc3f7a9602dd97108a08ee0b2cffacc28b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5df72c31_6f7f1513",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 727,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-03T02:04:27Z",
+      "side": 1,
+      "message": "reflashCr50FwOnExec when it will be in cros package",
+      "range": {
+        "startLine": 727,
+        "startChar": 5,
+        "endLine": 727,
+        "endChar": 32
+      },
+      "revId": "9758d6bc3f7a9602dd97108a08ee0b2cffacc28b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28a2d07e_edd3c8d2",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 734,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-03T02:04:27Z",
+      "side": 1,
+      "message": "`\"gsctool -ap /opt/google/cr50/firmware/cr50.bin.%s ; reboot\"`\nno need to use multiline simbols\n\nand please make it const inside function",
+      "range": {
+        "startLine": 734,
+        "startChar": 14,
+        "endLine": 734,
+        "endChar": 74
+      },
+      "revId": "9758d6bc3f7a9602dd97108a08ee0b2cffacc28b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
