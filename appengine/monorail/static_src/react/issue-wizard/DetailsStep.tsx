@@ -10,6 +10,7 @@ import {red, grey} from '@material-ui/core/colors';
 import DotMobileStepper from './DotMobileStepper.tsx';
 import SelectMenu from './SelectMenu.tsx';
 import {OS_LIST, BROWSER_LIST} from './IssueWizardConfig.ts'
+import Header from './Header.tsx'
 
 /**
  * The detail step is the second step on the dot
@@ -65,6 +66,7 @@ export default function DetailsStep(props: Props): React.ReactElement {
 
   return (
     <>
+    <Header />
         <h2 className={classes.grey}>Details for problems with {category}</h2>
         <form className={classes.root} noValidate autoComplete="off">
 
