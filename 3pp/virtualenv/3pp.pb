@@ -13,6 +13,7 @@ create {
   }
   build {
     dep: "build_support/pip_bootstrap"
+    no_docker_env: true
   }
 }
 
