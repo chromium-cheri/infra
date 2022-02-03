@@ -26,7 +26,7 @@ func TestScheduleRepairBuilder(t *testing.T) {
 
 	client := &fakeClient{}
 
-	taskInfo, err := scheduleRepairBuilder(ctx, client, site.Environment{}, "fake-labstation1")
+	taskInfo, err := scheduleRepairBuilder(ctx, client, site.Environment{}, "fake-labstation1", true)
 	if err != nil {
 		t.Errorf("unexpected error: %s", err)
 	}
@@ -51,7 +51,7 @@ func TestScheduleRepairBuilderRejectsDUT(t *testing.T) {
 
 	client := &fakeClient{}
 
-	_, err := scheduleRepairBuilder(ctx, client, site.Environment{}, "fake-dut1")
+	_, err := scheduleRepairBuilder(ctx, client, site.Environment{}, "fake-dut1", true)
 
 	if err == nil {
 		t.Errorf("scheduling repair on a non-labstation was unexpectedly successful")
