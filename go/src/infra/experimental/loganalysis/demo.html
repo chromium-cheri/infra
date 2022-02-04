@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+
+<style>
+    body {
+        padding: 60px;
+        font-size: 14px;
+    }
+    .warning {
+        border: solid 1px #f88;
+        background-color: #fdd;
+        padding: 10px;
+    }
+    .power {
+        font-family: 'Lucida Console', monospace;
+        color: #cccccc;
+        width: 4%;
+        float: left;
+    }
+    .log-line {
+        font-family: 'Lucida Console', monospace;
+        width: 96%;
+        float: left;
+    }
+</style>
+
+<h1>Highlighter of Failure Logs Analysis</h1>
+{{if .Warnings}}
+    <h3>Warnings:</h3>
+    {{range $w := .Warnings}}
+        <div class="warning">{{$w}}<br/></div>
+    {{end}}
+{{end}}
+<h3>Highlighted Results:</h3>
+<ul>
+    {{range .ResultLines}}
+        {{if ne .Content ""}}
+            {{if gt .Power 50.0}}
+                <div class="power">{{.Power}}</div>
+                <div class="log-line" style="color: hsl(350, {{.Saturation}}%, 50%)">{{.Content}}</div>
+            {{else}}
+                <div class="power">{{.Power}}</div>
+                <div class="log-line" style="color: hsl(120, {{.Saturation}}%, 25%)">{{.Content}}</div>
+            {{end}}
+        {{end}}
+    {{end}}
+</ul>
+<h3>Remind:</h3>
+<p>Please delete the local storage of the downloaded logs in this analysis for result accuracy in the future!</p>
