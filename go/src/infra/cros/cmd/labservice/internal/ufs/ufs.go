@@ -11,39 +11,20 @@ import (
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 
-	labapi "go.chromium.org/chromiumos/config/go/test/lab/api"
-
+	"infra/cros/cmd/labservice/internal/ufs/cache"
 	ufspb "infra/unifiedfleet/api/v1/models"
 	lab "infra/unifiedfleet/api/v1/models/chromeos/lab"
 	ufsapi "infra/unifiedfleet/api/v1/rpc"
+
+	labapi "go.chromium.org/chromiumos/config/go/test/lab/api"
 )
 
-// GetDutTopology returns a DutTopology constructed from UFS.
-// The returned error, if any, has gRPC status information.
-func GetDutTopology(ctx context.Context, c ufsapi.FleetClient, id string) (*labapi.DutTopology, error) {
-	dutInfos, err := getDutsInfos(ctx, c, id)
-	if err != nil {
-		return nil, err
-	}
-	dt := &labapi.DutTopology{
-		Id: &labapi.DutTopology_Id{Value: id},
-	}
-	for _, dinfo := range dutInfos {
-		d, err := makeDutProto(dinfo)
-		if err != nil {
-			return nil, status.Errorf(codes.FailedPrecondition, "ID %q: %s", id, err)
-		}
-		dt.Duts = append(dt.Duts, d)
-	}
-	return dt, nil
-}
-
 type dutInfo struct {
-	m    *ufspb.Machine
-	mlse *ufspb.MachineLSE
+	M    *ufspb.Machine
+	Mlse *ufspb.MachineLSE
 }
 
-func getDutsInfos(ctx context.Context, c ufsapi.FleetClient, id string) ([]*dutInfo, error) {
+func GetDutsInfos(ctx context.Context, c ufsapi.FleetClient, id string) ([]*dutInfo, error) {
 	resp, err := c.GetDeviceData(ctx, &ufsapi.GetDeviceDataRequest{Hostname: id})
 	if err != nil {
 		return nil, err
@@ -51,7 +32,7 @@ func getDutsInfos(ctx context.Context, c ufsapi.FleetClient, id string) ([]*dutI
 	if su := resp.GetSchedulingUnit(); su != nil {
 		infos := []*dutInfo{}
 		for _, name := range su.GetMachineLSEs() {
-			di, err := getDutsInfos(ctx, c, name)
+			di, err := GetDutsInfos(ctx, c, name)
 			if err != nil {
 				return nil, err
 			}
@@ -62,8 +43,8 @@ func getDutsInfos(ctx context.Context, c ufsapi.FleetClient, id string) ([]*dutI
 	if crdd := resp.GetChromeOsDeviceData(); crdd != nil {
 		return []*dutInfo{
 			{
-				m:    crdd.GetMachine(),
-				mlse: crdd.GetLabConfig(),
+				M:    crdd.GetMachine(),
+				Mlse: crdd.GetLabConfig(),
 			},
 		}, nil
 	}
@@ -75,11 +56,15 @@ func getDutsInfos(ctx context.Context, c ufsapi.FleetClient, id string) ([]*dutI
 }
 
 // makeDutProto makes a DutTopology Dut protobuf.
-func makeDutProto(di *dutInfo) (*labapi.Dut, error) {
-	lse := di.mlse
+func MakeDutProto(di *dutInfo, c ufsapi.FleetClient, cl *cache.CachingServiceLocator) (*labapi.Dut, error) {
+	lse := di.Mlse
 	hostname := lse.GetHostname()
 	if hostname == "" {
 		return nil, errors.New("make dut proto: empty hostname")
+	}
+	cs, err := cl.FindCacheServer(hostname, c)
+	if err != nil {
+		return nil, err
 	}
 	croslse := lse.GetChromeosMachineLse()
 	if croslse == nil {
@@ -106,7 +91,7 @@ func makeDutProto(di *dutInfo) (*labapi.Dut, error) {
 					Address: hostname,
 					Port:    22,
 				},
-				DutModel:  getDutModel(di.m),
+				DutModel:  getDutModel(di.M),
 				Servo:     getServo(p),
 				Chameleon: getChameleon(p),
 				Audio:     getAudio(p),
@@ -115,6 +100,9 @@ func makeDutProto(di *dutInfo) (*labapi.Dut, error) {
 				Camerabox: getCamerabox(p),
 				Cables:    getCables(p),
 			},
+		},
+		CacheServer: &labapi.CacheServer{
+			Address: cs,
 		},
 	}, nil
 }

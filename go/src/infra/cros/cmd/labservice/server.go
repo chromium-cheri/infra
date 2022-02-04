@@ -10,6 +10,7 @@ import (
 	"google.golang.org/grpc/status"
 
 	"infra/cros/cmd/labservice/internal/ufs"
+	"infra/cros/cmd/labservice/internal/ufs/cache"
 )
 
 // A server implements the lab service RPCs.
@@ -18,6 +19,7 @@ type server struct {
 	// The client needs a context which is request specific, so the client
 	// needs to be created per incoming request.
 	ufsClientFactory ufs.ClientFactory
+	cacheLocator     *cache.CachingServiceLocator
 }
 
 func newServer(c *serverConfig) *server {
@@ -26,6 +28,7 @@ func newServer(c *serverConfig) *server {
 			Service:            c.ufsService,
 			ServiceAccountPath: c.serviceAccountPath,
 		},
+		cacheLocator: cache.NewCachingServiceLocator(),
 	}
 }
 
@@ -45,7 +48,21 @@ func (s *server) GetDutTopology(req *labapi.GetDutTopologyRequest, stream labapi
 	if err != nil {
 		return status.Errorf(codes.Unknown, "%s", err)
 	}
-	dt, err := ufs.GetDutTopology(ctx, c, id)
+
+	dutInfos, err := ufs.GetDutsInfos(ctx, c, id)
+	if err != nil {
+		return err
+	}
+	dt := &labapi.DutTopology{
+		Id: &labapi.DutTopology_Id{Value: id},
+	}
+	for _, dinfo := range dutInfos {
+		d, err := ufs.MakeDutProto(dinfo, c, s.cacheLocator)
+		if err != nil {
+			return status.Errorf(codes.FailedPrecondition, "ID %q: %s", id, err)
+		}
+		dt.Duts = append(dt.Duts, d)
+	}
 	if err != nil {
 		// GetDutTopology adds the gRPC status.
 		return err
