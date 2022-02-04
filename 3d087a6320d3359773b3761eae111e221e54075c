@@ -90,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dc3848f7_6eb00654",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/Header.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-02-04T20:44:52Z",
+      "side": 1,
+      "message": "Colors look okay, could we make the logo a bit smaller and left align it with the \"Details for problems with Developer Tools\" header?",
+      "parentUuid": "7f13f8b7_82ba1b2f",
+      "revId": "3d087a6320d3359773b3761eae111e221e54075c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9382ef94_c15f8e45",
         "filename": "appengine/monorail/static_src/react/issue-wizard/Header.tsx",
         "patchSetId": 2
