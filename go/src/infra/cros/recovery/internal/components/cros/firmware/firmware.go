@@ -6,6 +6,7 @@ package firmware
 
 import (
 	"context"
+	"encoding/json"
 	"fmt"
 	"path/filepath"
 	"strings"
@@ -16,6 +17,237 @@ import (
 	"infra/cros/recovery/internal/components"
 	"infra/cros/recovery/logger"
 )
+
+const (
+	firmwareDownloadDirGlob = "/tmp/firmware_image/servod_%d"
+	createDirSafeGlob       = "mkdir -p %s"
+	removeDirGlob           = "rm -rf %s"
+	minRunTimeout           = 30 * time.Second
+)
+
+type ReadAPInfoRequest struct {
+	FilePath           string
+	ForceExtractAPFile bool
+	GBBFlags           bool
+	HWID               bool
+	Keys               bool
+}
+type ReadAPInfoResponse struct {
+	GBBFlagsRaw string
+	GBBFlags    int
+	HWID        string
+	Keys        []string
+}
+
+func ReadAPInfoByServo(ctx context.Context, req *ReadAPInfoRequest, run components.Runner, servod components.Servod, log logger.Logger) (*ReadAPInfoResponse, error) {
+	if run == nil || servod == nil || log == nil {
+		return nil, errors.Reason("read ap info: run, servod or logger is not provided").Err()
+	}
+	p, err := NewProgrammer(ctx, run, servod, log)
+	if err != nil {
+		return nil, errors.Annotate(err, "read ap info").Err()
+	}
+	if err := p.ExtractAP(ctx, req.FilePath, req.ForceExtractAPFile); err != nil {
+		return nil, errors.Annotate(err, "read ap info").Err()
+	}
+	res := &ReadAPInfoResponse{}
+	if req.GBBFlags {
+		cmd := fmt.Sprintf("gbb_utility --get --flags %s", req.FilePath)
+		if out, err := run(ctx, 30*time.Second, cmd); err != nil {
+			return nil, errors.Annotate(err, "read ap info: read flags").Err()
+		} else {
+			parts := strings.Split(out, ":")
+			if len(parts) < 2 {
+				return nil, errors.Annotate(err, "read ap info: gbb not found").Err()
+			} else if raw := strings.TrimSpace(parts[1]); raw == "" {
+				return nil, errors.Annotate(err, "read ap info: gbb not found").Err()
+			} else {
+				log.Info("Read GBB raw: %v", raw)
+				res.GBBFlagsRaw = raw
+			}
+		}
+		if gbb, err := gbbToInt(res.GBBFlagsRaw); err != nil {
+			return nil, errors.Annotate(err, "read ap info").Err()
+		} else {
+			log.Info("Read flags: %v", gbb)
+			res.GBBFlags = gbb
+		}
+	}
+	if req.Keys {
+		cmd := fmt.Sprintf("futility show %s |grep \"Key sha1sum:\" |awk '{print $3}'", req.FilePath)
+		if out, err := run(ctx, 30*time.Second, cmd); err != nil {
+			return nil, errors.Annotate(err, "read ap info: read flags").Err()
+		} else {
+			log.Info("Read Keys: %v", out)
+			res.Keys = strings.Split(out, "\n")
+		}
+	}
+	if req.HWID {
+		return nil, errors.Reason("read ap info: not implement to read hwid").Err()
+	}
+	return res, nil
+}
+
+type SetApInfoByServoRequest struct {
+	// Path to where AP used or will be extracted
+	FilePath           string
+	ForceExtractAPFile bool
+	UpdateGBBFlags     bool
+	// GBB flags value need to be set to system.
+	// Example: 0x18
+	GBBFlags string
+}
+
+func SetApInfoByServo(ctx context.Context, req *SetApInfoByServoRequest, run components.Runner, servod components.Servod, log logger.Logger) error {
+	if run == nil || servod == nil || log == nil {
+		return errors.Reason("set ap info: run, servod or logger is not provided").Err()
+	}
+	p, err := NewProgrammer(ctx, run, servod, log)
+	if err != nil {
+		return errors.Annotate(err, "set ap info").Err()
+	}
+	if err := p.ExtractAP(ctx, req.FilePath, req.ForceExtractAPFile); err != nil {
+		return errors.Annotate(err, "set ap info").Err()
+	}
+	log.Debug("Set AP info: starting flashing AP to the DUT")
+	if err := p.ProgramAP(ctx, req.FilePath, req.GBBFlags); err != nil {
+		return errors.Annotate(err, "set ap info: read flags").Err()
+	}
+	return nil
+}
+
+// UpdateFromRequest holds data for update firmware by servo.
+type UpdateFromRequest struct {
+	Board    string
+	Model    string
+	UpdateEC bool
+	UpdateAP bool
+}
+
+func UpdateFromUSBByServo(ctx context.Context, req *UpdateFromRequest, run components.Runner, servod components.Servod, log logger.Logger) error {
+	if req == nil {
+		return errors.Reason("update ec from usb by servo: request is not provided").Err()
+	}
+	if !(req.UpdateEC || req.UpdateAP) {
+		return errors.Reason("update ec from usb by servo: no firmware requested to be updated").Err()
+	}
+	fwDst := fmt.Sprintf(firmwareDownloadDirGlob, servod.Port())
+	run(ctx, minRunTimeout, fmt.Sprintf(removeDirGlob, fwDst))
+	run(ctx, minRunTimeout, fmt.Sprintf(createDirSafeGlob, fwDst))
+
+	var build map[string]interface{}
+	if manifestJson, err := extractFwManifestFromUSB(ctx, fwDst, run, servod, log); err != nil {
+		return errors.Annotate(err, "update ec from usb by servo").Err()
+	} else {
+		var manifest map[string]interface{}
+		if err := json.Unmarshal([]byte(manifestJson), &manifest); err != nil {
+			return errors.Annotate(err, "update ec from usb by servo").Err()
+		}
+		if b, ok := manifest[fmt.Sprintf("%s_signed", req.Model)]; ok && b != nil {
+			build = b.(map[string]interface{})
+		} else if b, ok := manifest[req.Model]; ok && b != nil {
+			build = b.(map[string]interface{})
+		} else {
+			return errors.Reason("update ec from usb by servo: manifest not found").Err()
+		}
+	}
+	// Extract deep value from maps.
+	extract := func(paths ...string) string {
+		var b interface{}
+		b = build
+		for _, k := range paths {
+			p := b.(map[string]interface{})
+			if v, ok := p[k]; ok {
+				b = v
+			} else {
+				return ""
+			}
+		}
+		switch b.(type) {
+		case string:
+			return b.(string)
+		default:
+			return ""
+		}
+	}
+	ecImage := extract("ec", "image")
+	apImage := extract("host", "image")
+	if ecImage == "" || apImage == "" {
+		return errors.Reason("update ec from usb by servo: images not found in manifest").Err()
+	}
+	p, err := NewProgrammer(ctx, run, servod, log)
+	if err != nil {
+		return errors.Annotate(err, "update ec from usb by servo").Err()
+	}
+	if req.UpdateEC {
+		if err := p.ProgramEC(ctx, ecImage); err != nil {
+			return errors.Annotate(err, "update ec from usb by servo").Err()
+		}
+	}
+	if req.UpdateAP {
+		if err := p.ProgramEC(ctx, ecImage); err != nil {
+			return errors.Annotate(err, "update ec from usb by servo").Err()
+		}
+	}
+	return errors.Reason("NOT IMPLEMENTED!").Err()
+}
+
+const (
+	usbMountPathGlob = "/media/servo_usb/port_%d"
+)
+
+// Extract firmware images from the usbkey on servo, this method assumes there is already a ChromeOS test image staged on servo.
+func extractFwManifestFromUSB(ctx context.Context, fwDst string, run components.Runner, servod components.Servod, log logger.Logger) (string, error) {
+	var usbPath string
+	if v, err := servod.Get(ctx, "image_usbkey_dev"); err != nil {
+		return "", errors.Annotate(err, "extract fw manifest from usb").Err()
+	} else {
+		usbPath = v.GetString_()
+	}
+	if usbPath == "" {
+		return "", errors.Reason("extract fw manifest from usb: usb-path is empty").Err()
+	}
+
+	// To copy files from usb we need mount partition 3 of ChromeOs image.
+	// In case if it was mounted before we try to unmount it first.
+	mountDst := fmt.Sprintf(usbMountPathGlob, servod.Port())
+	unmount := func() {
+		if err := unmountDrive(ctx, run, mountDst); err != nil {
+			log.Debug("extract fw manifest from usb (not critical): %s", err)
+		}
+	}
+	// Unmount if there is an existing stale mount.
+	unmount()
+	// ChromeOS root fs is in /dev/sdx3
+	mountSrc := usbPath + "3"
+	if err := mountDrive(ctx, run, mountDst, mountSrc); err != nil {
+		return "", errors.Annotate(err, "extract fw manifest from usb").Err()
+	}
+	defer unmount()
+	updaterBin := filepath.Join(mountDst, "usr/sbin/chromeos-firmwareupdate")
+	if _, err := run(ctx, minRunTimeout, fmt.Sprintf("%s --unpack %s", updaterBin, fwDst)); err != nil {
+		return "", errors.Annotate(err, "extract fw manifest from usb").Err()
+	}
+	out, err := run(ctx, minRunTimeout, fmt.Sprintf("%s --manifest", updaterBin))
+	return out, errors.Annotate(err, "extract fw manifest from usb").Err()
+}
+
+// Mount an external drive on servohost.
+func mountDrive(ctx context.Context, run components.Runner, mountPath, srcPath string) error {
+	if _, err := run(ctx, minRunTimeout, fmt.Sprintf(createDirSafeGlob, mountPath)); err != nil {
+		return errors.Annotate(err, "mount drive").Err()
+	}
+	if _, err := run(ctx, minRunTimeout, "mount", "-o", "ro", srcPath, mountPath); err != nil {
+		return errors.Annotate(err, "mount drive %q", srcPath).Err()
+	}
+	return nil
+}
+
+// Unmount a drive from servohost.
+func unmountDrive(ctx context.Context, run components.Runner, mountPath string) error {
+	_, err := run(ctx, minRunTimeout, "umount", mountPath)
+	return errors.Annotate(err, "unmount drive %q", mountPath).Err()
+}
 
 const (
 	extractFileTimeout = 300 * time.Second
@@ -68,7 +300,6 @@ func extractAPImage(ctx context.Context, tarballPath string, run components.Runn
 }
 
 const (
-	createDirSafeGlob         = "mkdir -p %s"
 	tarballListTheFileGlob    = "tar tf %s"
 	tarballExtractTheFileGlob = "tar xf %s -C %s %s"
 )
