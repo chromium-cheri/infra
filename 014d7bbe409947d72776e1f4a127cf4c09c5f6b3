@@ -52,6 +52,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bdd17c18_eb16f350",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-02-04T22:57:32Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "014d7bbe409947d72776e1f4a127cf4c09c5f6b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d7a47f1f_14fc241f",
@@ -99,6 +116,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "749c9661_7be6a379",
+        "filename": "go/src/infra/cros/recovery/internal/execs/rpm/rpm_audit_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-02-04T22:57:32Z",
+      "side": 1,
+      "message": "ok yeah I guess to extend it can be in a separate CL.",
+      "parentUuid": "176724f2_fcad4525",
+      "range": {
+        "startLine": 17,
+        "startChar": 5,
+        "endLine": 17,
+        "endChar": 17
+      },
+      "revId": "014d7bbe409947d72776e1f4a127cf4c09c5f6b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c48fea7a_858f50e4",
@@ -134,6 +175,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f3f1a23_b9931674",
+        "filename": "go/src/infra/cros/recovery/internal/execs/rpm/rpm_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-02-04T22:57:32Z",
+      "side": 1,
+      "message": "yeah maybe not given the resourceName but given the RPMOUTlet, I was thinking of resourceName because we normally apply the function on a given resource. I guess we can be more sepcific that we are checking the RPMInfo on givem RPMOutlet.",
+      "parentUuid": "106d1c21_855a00c9",
+      "revId": "014d7bbe409947d72776e1f4a127cf4c09c5f6b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "07743137_4a902c74",
@@ -165,6 +224,24 @@
       "side": 1,
       "message": "The audit will expect provide result of the audit which we do not receive from the RPM service.I think that will be separate request to the RPM server.",
       "parentUuid": "07743137_4a902c74",
+      "revId": "014d7bbe409947d72776e1f4a127cf4c09c5f6b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a9df1d7_95cdc5d9",
+        "filename": "go/src/infra/cros/recovery/tlw/models.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-02-04T22:57:32Z",
+      "side": 1,
+      "message": "got it. This one has nothing to do with the device connect to the outlet, just rpmoutlet itself.",
+      "parentUuid": "6e3de855_ec5a90bc",
       "revId": "014d7bbe409947d72776e1f4a127cf4c09c5f6b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
