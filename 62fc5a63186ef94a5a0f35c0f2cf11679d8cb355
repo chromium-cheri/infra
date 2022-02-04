@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f72a8ef_180ce41d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2022-02-04T18:30:56Z",
+      "side": 1,
+      "message": "good call. I can refactor it later",
+      "parentUuid": "11f642d7_5a99e313",
+      "revId": "62fc5a63186ef94a5a0f35c0f2cf11679d8cb355",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5aa94f3b_4523056c",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-02-03T22:49:51Z",
       "side": 1,
       "message": "nit: indent",
+      "revId": "62fc5a63186ef94a5a0f35c0f2cf11679d8cb355",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb51775c_32d77cce",
+        "filename": "appengine/monorail/static_src/react/IssueWizard.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2022-02-04T18:30:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5aa94f3b_4523056c",
       "revId": "62fc5a63186ef94a5a0f35c0f2cf11679d8cb355",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
