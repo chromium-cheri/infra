@@ -360,9 +360,9 @@ func (c *tlwClient) startServodContainer(ctx context.Context, dut *tlw.Dut) erro
 func defaultDockerNetwork() string {
 	network := os.Getenv("DOCKER_DEFAULT_NETWORK")
 	// TODO(b/217258787): Remove check and default value.
-	if network == "" {
-		network = "default_satlab"
-	}
+	// if network == "" {
+	// 	network = "default_satlab"
+	// }
 	return network
 }
 
@@ -751,7 +751,7 @@ func (c *tlwClient) isServoHost(host string) bool {
 
 // getStableVersion receives stable versions of device.
 func (c *tlwClient) getStableVersion(ctx context.Context, dut *tlw.Dut) (*tlw.StableVersion, error) {
-	req := &fleet.GetStableVersionRequest{Hostname: dut.Name}
+	req := &fleet.GetStableVersionRequest{Hostname: "chromeos6-row9-rack4-host5" /*dut.Name*/}
 	res, err := c.csaClient.GetStableVersion(ctx, req)
 	if err != nil {
 		if status.Code(err) == codes.NotFound {

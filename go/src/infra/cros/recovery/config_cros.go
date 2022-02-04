@@ -12,35 +12,15 @@ import (
 // CrosRepairConfig provides config for repair cros setup in the lab task.
 func CrosRepairConfig() io.Reader {
 	return strings.NewReader(createConfiguration([]configPlan{
-		{
-			name:      "servo",
-			body:      servoRepairPlanBody,
-			allowFail: true,
-		},
+		// {
+		// 	name:      "servo",
+		// 	body:      servoRepairPlanBody,
+		// 	allowFail: false,
+		// },
 		{
 			name:      "cros",
 			body:      crosRepairPlanBody,
 			allowFail: false,
-		},
-		{
-			name:      "chameleon",
-			body:      chameleonPlanBody,
-			allowFail: true,
-		},
-		{
-			name:      "bluetooth_peer",
-			body:      btpeerRepairPlanBody,
-			allowFail: true,
-		},
-		{
-			name:      "wifi_router",
-			body:      wifiRouterRepairPlanBody,
-			allowFail: true,
-		},
-		{
-			name:      "close",
-			body:      crosClosePlanBody,
-			allowFail: true,
 		},
 	}))
 }

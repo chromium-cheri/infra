@@ -1,0 +1,31 @@
+{
+	"plans":{
+		"servo_repair":{
+			"critical_actions": [
+				"cros_ssh"
+			],
+            "actions": {}
+		},
+		"chameleon_repair":{
+			"critical_actions": [
+				"cros_ssh"
+			],
+			"actions": {}
+		},
+		"bluetooth_peer_repair":{
+			"critical_actions": [
+				"btpeer_state_broken",
+				"cros_ssh",
+				"btpeer_state_working"
+			],
+			"actions": {}
+		},
+		"cros_repair":{
+			"critical_actions": [
+				"dut_state_repair_failed",
+				"cros_ssh"
+            ],
+            "actions": {}
+		}
+	}
+}
