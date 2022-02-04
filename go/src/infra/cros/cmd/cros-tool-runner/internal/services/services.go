@@ -60,7 +60,7 @@ func CreateDutService(ctx context.Context, image *build_api.ContainerImageInfo, 
 		Detach:      true,
 		Network:     networkName,
 	}
-	return startService(ctx, d)
+	return startService(ctx, d, false)
 }
 
 // RunProvisionCLI pulls and starts cros-provision as CLI.
@@ -100,7 +100,7 @@ func RunProvisionCLI(ctx context.Context, image *build_api.ContainerImageInfo, n
 		Detach:  false,
 		Network: networkName,
 	}
-	return startService(ctx, d)
+	return startService(ctx, d, true)
 }
 
 // RunTestCLI pulls and runs cros-test as CLI.
@@ -132,7 +132,7 @@ func RunTestCLI(ctx context.Context, image *build_api.ContainerImageInfo, networ
 		Detach:  false,
 		Network: networkName,
 	}
-	_, err = startService(ctx, d)
+	_, err = startService(ctx, d, true)
 	return err
 }
 
@@ -170,6 +170,6 @@ func RunTestFinderCLI(ctx context.Context, image *build_api.ContainerImageInfo, 
 		Detach:  false,
 		Network: networkName,
 	}
-	_, err = startService(ctx, d)
+	_, err = startService(ctx, d, true)
 	return err
 }

@@ -10,15 +10,11 @@ import (
 	"log"
 	"os/exec"
 	"time"
-
-	"go.chromium.org/luci/common/errors"
 )
 
 // RunWithTimeout runs command with timeout limit.
-func RunWithTimeout(ctx context.Context, cmd *exec.Cmd, timeout time.Duration) (stdout string, stderr string, err error) {
-	newCtx, cancel := context.WithTimeout(ctx, timeout)
-	defer cancel()
-	cw := make(chan error, 1)
+func RunWithTimeout(ctx context.Context, cmd *exec.Cmd, timeout time.Duration, block bool) (stdout string, stderr string, err error) {
+
 	var se, so bytes.Buffer
 	cmd.Stderr = &se
 	cmd.Stdout = &so
@@ -26,16 +22,16 @@ func RunWithTimeout(ctx context.Context, cmd *exec.Cmd, timeout time.Duration) (
 		stdout = so.String()
 		stderr = se.String()
 	}()
-	go func() {
-		log.Printf("Run cmd: %s", cmd)
-		cw <- cmd.Run()
-	}()
-	select {
-	case e := <-cw:
-		err = errors.Annotate(e, "run with timeout %s", timeout).Err()
-		return
-	case <-newCtx.Done():
-		err = errors.Reason("run with timeout %s: excited timeout", timeout).Err()
-		return
+
+	log.Printf("Run cmd: %s", cmd)
+	if block {
+		err = cmd.Run()
+	} else {
+		err = cmd.Start()
 	}
+
+	if err != nil {
+		log.Printf("Error found with cmd: %s :: %s", cmd, err)
+	}
+	return
 }

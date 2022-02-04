@@ -49,7 +49,7 @@ func Run(ctx context.Context, device *api.CrosToolRunnerProvisionRequest_Device,
 
 	// Create separate network to run docker independent.
 	log.Printf("--> Creating the network for %q ...", dutName)
-	networkName := dutName
+	networkName := dutName + "_network"
 	defer func() {
 		docker.RemoveNetwork(ctx, networkName)
 	}()
