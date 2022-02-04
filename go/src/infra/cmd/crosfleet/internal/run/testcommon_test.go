@@ -5,8 +5,10 @@
 package run
 
 import (
+	"context"
 	"flag"
 	"fmt"
+	"strings"
 	"testing"
 	"time"
 
@@ -16,6 +18,8 @@ import (
 	"github.com/google/go-cmp/cmp"
 	"go.chromium.org/chromiumos/infra/proto/go/chromiumos"
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform"
+	"go.chromium.org/luci/server/auth"
+	"go.chromium.org/luci/server/auth/authtest"
 )
 
 var testValidateArgsData = []struct {
@@ -537,6 +541,132 @@ func TestSecondaryDevices(t *testing.T) {
 			gotDeps := tt.testCommonFlags.secondaryDevices()
 			if diff := cmp.Diff(tt.wantDeps, gotDeps, common.CmpOpts); diff != "" {
 				t.Errorf("unexpected diff (%s)", diff)
+			}
+		})
+	}
+}
+
+var testValidatePublicChromiumOnChromeOsData = []struct {
+	testCommonFlags
+	args                    []string
+	wantValidationErrString string
+	testNames               []string
+	status                  bool
+	authState               authtest.FakeState
+}{
+	{ // Invalid Service Account
+		testCommonFlags{
+			board:    "eve",
+			models:   []string{"eve", "kevin"},
+			repeats:  7,
+			pool:     "",
+			image:    "sample-image",
+			release:  "sample-release",
+			priority: 256,
+		},
+		[]string{},
+		`service account not a member of the public chromium tests on chrome os auth group : `,
+		[]string{},
+		false,
+		authtest.FakeState{
+			Identity: "user:abc@def.com",
+		},
+	},
+	{ // Invalid test
+		testCommonFlags{
+			board:    "eve",
+			models:   []string{"eve", "kevin"},
+			repeats:  7,
+			pool:     "",
+			image:    "sample-image",
+			release:  "sample-release",
+			priority: 256,
+		},
+		[]string{},
+		`Test name not present in the allowlist for public chromium tests : `,
+		[]string{"fakeTest"},
+		false,
+		authtest.FakeState{
+			Identity:       "user:abc@def.com",
+			IdentityGroups: []string{"public-chromium-in-chromeos-builders"},
+		},
+	},
+	{ // Invalid Board
+		testCommonFlags{
+			board:    "dummy",
+			models:   []string{"eve", "kevin"},
+			repeats:  7,
+			pool:     "",
+			image:    "sample-image",
+			release:  "sample-release",
+			priority: 256,
+		},
+		[]string{},
+		`cannnot run public chromium tests on a private board : `,
+		[]string{"tast.lacros"},
+		false,
+		authtest.FakeState{
+			Identity:       "user:abc@def.com",
+			IdentityGroups: []string{"public-chromium-in-chromeos-builders"},
+		},
+	},
+	{ // Invalid Model
+		testCommonFlags{
+			board:    "eve",
+			models:   []string{"dummy"},
+			repeats:  7,
+			pool:     "",
+			image:    "sample-image",
+			release:  "sample-release",
+			priority: 256,
+		},
+		[]string{},
+		`cannnot run public chromium tests on a private model : `,
+		[]string{"tast.lacros"},
+		false,
+		authtest.FakeState{
+			Identity:       "user:abc@def.com",
+			IdentityGroups: []string{"public-chromium-in-chromeos-builders"},
+		},
+	},
+	{ // Everything valid
+		testCommonFlags{
+			board:    "eve",
+			models:   []string{"eve", "kevin"},
+			repeats:  7,
+			pool:     "",
+			image:    "sample-image",
+			release:  "sample-release",
+			priority: 256,
+		},
+		[]string{},
+		``,
+		[]string{},
+		true,
+		authtest.FakeState{
+			Identity:       "user:abc@def.com",
+			IdentityGroups: []string{"public-chromium-in-chromeos-builders"},
+		},
+	},
+}
+
+func TestValidatePublicChromiumTest(t *testing.T) {
+	t.Parallel()
+	for _, tt := range testValidatePublicChromiumOnChromeOsData {
+		tt := tt
+		t.Run(fmt.Sprintf("(%s)", tt.wantValidationErrString), func(t *testing.T) {
+			t.Parallel()
+			var flagSet flag.FlagSet
+			if err := flagSet.Parse(tt.args); err != nil {
+				t.Fatalf("unexpected error parsing command line args %v for test: %v", tt.args, err)
+			}
+			ctx := auth.WithState(context.Background(), &tt.authState)
+
+			gotValidationErr := tt.testCommonFlags.validatePublicChromiumTest(ctx, &flagSet, tt.testNames)
+
+			gotValidationErrString := common.ErrToString(gotValidationErr)
+			if !strings.HasPrefix(gotValidationErrString, tt.wantValidationErrString) {
+				t.Errorf("unexpected error: wanted '%s', got '%s'", tt.wantValidationErrString, gotValidationErrString)
 			}
 		})
 	}

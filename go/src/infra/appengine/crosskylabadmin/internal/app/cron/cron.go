@@ -86,6 +86,9 @@ func InstallHandlers(r *router.Router, mwBase router.MiddlewareChain) {
 
 	// dump information from stable version file to datastore
 	r.GET("/internal/cron/dump-stable-version-to-datastore", mwCron, logAndSetHTTPErr(dumpStableVersionToDatastoreHandler))
+
+	// dump information from public chromium tests allowlist file to datastore
+	r.GET("/internal/cron/dump-public-chromium-tests-allowlist-to-datastore", mwCron, logAndSetHTTPErr(dumpPublicChromiumTestsAllowlistToDatastoreHandler))
 }
 
 func importServiceConfig(c *router.Context) error {
@@ -311,6 +314,27 @@ func dumpStableVersionToDatastoreHandler(c *router.Context) error {
 		logging.Infof(c.Context, "end dumpStableVersionToDatastoreHandler with err (%s)", err)
 	} else {
 		logging.Infof(c.Context, "end dumpStableVersionToDatastoreHandler successfully")
+	}
+	return err
+}
+
+func dumpPublicChromiumTestsAllowlistToDatastoreHandler(c *router.Context) error {
+	logging.Infof(c.Context, "begin dumpPublicChromiumTestsAllowlistToDatastoreHandler")
+	cfg := config.Get(c.Context)
+	if cfg.RpcControl != nil && cfg.RpcControl.GetDisableDumpPublicChromiumTestsAllowlistConfigToDatastore() {
+		if cfg.RpcControl == nil {
+			logging.Infof(c.Context, "end dumpPublicChromiumTestsAllowlistToDatastoreHandler immediately because RpcControl is nil")
+		} else {
+			logging.Infof(c.Context, "end dumpPublicChromiumTestsAllowlistToDatastoreHandler immediately because task is disabled")
+		}
+		return nil
+	}
+	inv := createInventoryServer(c)
+	_, err := inv.DumpStableVersionToDatastore(c.Context, &fleet.DumpStableVersionToDatastoreRequest{})
+	if err != nil {
+		logging.Infof(c.Context, "end dumpPublicChromiumTestsAllowlistToDatastoreHandler with err (%s)", err)
+	} else {
+		logging.Infof(c.Context, "end dumpPublicChromiumTestsAllowlistToDatastoreHandler successfully")
 	}
 	return err
 }
