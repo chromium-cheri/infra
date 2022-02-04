@@ -331,6 +331,30 @@
       },
       "revId": "56d225489f70171fe6a010bfa6dee8678189b122",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75469efd_f30fa862",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/fleet.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 2282,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2022-02-04T22:45:24Z",
+      "side": 1,
+      "message": "Ok, removed the repeated testNames and models and all secondary resources. I will see if I can drop the private models and run the tests for public models when the test is public in crosfleet.",
+      "parentUuid": "895c0bbd_208cec87",
+      "range": {
+        "startLine": 2282,
+        "startChar": 2,
+        "endLine": 2282,
+        "endChar": 39
+      },
+      "revId": "56d225489f70171fe6a010bfa6dee8678189b122",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
