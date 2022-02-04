@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8b661c8_c1b3d189",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-02-04T23:22:02Z",
+      "side": 1,
+      "message": "You\u0027ll need add b: prefix on bug number since our bug in buganizer, use the number alone will direct it to monorail.\n\nBUG\u003db:214072485",
+      "revId": "f2b240a2a1b94d8eb42a74ea7150d13982863b47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d358536a_cf4b7f25",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-02-04T23:22:02Z",
+      "side": 1,
+      "message": "SGTM % comment",
+      "revId": "f2b240a2a1b94d8eb42a74ea7150d13982863b47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
