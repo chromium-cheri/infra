@@ -5,10 +5,14 @@
 package frontend
 
 import (
-	"infra/appengine/crosskylabadmin/internal/app/config"
+	"context"
+	"math"
+	"math/rand"
 	"testing"
 
 	"github.com/google/go-cmp/cmp"
+
+	"infra/appengine/crosskylabadmin/internal/app/config"
 )
 
 // TestIsDisjoint tests that isDisjoint(a, b) returns true if and only if
@@ -105,19 +109,31 @@ func TestRouteLabstationRepairTask(t *testing.T) {
 			in:        nil,
 			randFloat: 0.5,
 			pools:     nil,
-			out:       "",
+			out:       legacy,
 			reason:    parisNotEnabled,
 		},
 		{
-			name: "use labstation",
+			name: "do not use labstation",
 			in: &config.RolloutConfig{
 				Enable:       true,
 				OptinAllDuts: true,
 			},
 			randFloat: 0.5,
 			pools:     []string{"some pool"},
-			out:       "paris",
-			reason:    allLabstationsAreOptedIn,
+			out:       legacy,
+			reason:    scoreTooHigh,
+		},
+		{
+			name: "do use labstation",
+			in: &config.RolloutConfig{
+				Enable:          true,
+				OptinAllDuts:    true,
+				RolloutPermille: 1000,
+			},
+			randFloat: 0.5,
+			pools:     []string{"some pool"},
+			out:       paris,
+			reason:    scoreBelowThreshold,
 		},
 		{
 			name: "no pool means UFS error",
@@ -127,7 +143,7 @@ func TestRouteLabstationRepairTask(t *testing.T) {
 			},
 			pools:     nil,
 			randFloat: 1,
-			out:       "",
+			out:       legacy,
 			reason:    noPools,
 		},
 		{
@@ -138,11 +154,23 @@ func TestRouteLabstationRepairTask(t *testing.T) {
 			},
 			pools:     []string{"some-pool"},
 			randFloat: 0,
-			out:       "",
+			out:       legacy,
 			reason:    thresholdZero,
 		},
 		{
 			name: "all labstations are opted in",
+			in: &config.RolloutConfig{
+				Enable:          true,
+				RolloutPermille: 501,
+				OptinAllDuts:    true,
+			},
+			pools:     []string{"some-pool"},
+			randFloat: 0.5,
+			out:       paris,
+			reason:    scoreBelowThreshold,
+		},
+		{
+			name: "use permille even when all labstations are opted in",
 			in: &config.RolloutConfig{
 				Enable:          true,
 				RolloutPermille: 499,
@@ -150,31 +178,31 @@ func TestRouteLabstationRepairTask(t *testing.T) {
 			},
 			pools:     []string{"some-pool"},
 			randFloat: 0.5,
-			out:       "paris",
-			reason:    allLabstationsAreOptedIn,
+			out:       legacy,
+			reason:    scoreTooHigh,
 		},
 		{
 			name: "use labstation sometimes - good",
 			in: &config.RolloutConfig{
 				Enable:          true,
-				RolloutPermille: 499,
+				RolloutPermille: 501,
 				OptinAllDuts:    false,
 			},
 			pools:     []string{"some-pool"},
 			randFloat: 0.5,
-			out:       "paris",
-			reason:    scoreExceedsThreshold,
+			out:       paris,
+			reason:    scoreBelowThreshold,
 		},
 		{
 			name: "use labstation sometimes - near miss",
 			in: &config.RolloutConfig{
 				Enable:          true,
-				RolloutPermille: 501,
+				RolloutPermille: 499,
 			},
 			pools:     []string{"some-pool"},
 			randFloat: 0.5,
-			out:       "",
-			reason:    scoreTooLow,
+			out:       legacy,
+			reason:    scoreTooHigh,
 		},
 		{
 			name: "good pool",
@@ -186,8 +214,8 @@ func TestRouteLabstationRepairTask(t *testing.T) {
 			},
 			pools:     []string{"paris"},
 			randFloat: 0.5,
-			out:       "paris",
-			reason:    scoreExceedsThreshold,
+			out:       paris,
+			reason:    scoreBelowThreshold,
 		},
 		{
 			name: "bad pool",
@@ -199,8 +227,32 @@ func TestRouteLabstationRepairTask(t *testing.T) {
 			},
 			pools:     []string{"NOT PARIS"},
 			randFloat: 0.5,
-			out:       "",
+			out:       legacy,
 			reason:    wrongPool,
+		},
+		{
+			name: "ignore UFS error",
+			in: &config.RolloutConfig{
+				Enable:          true,
+				RolloutPermille: 500,
+				OptinAllDuts:    true,
+				UfsErrorPolicy:  "lax",
+			},
+			randFloat: 0.5,
+			out:       paris,
+			reason:    scoreBelowThreshold,
+		},
+		{
+			name: "don't ignore UFS error if we're above the threshold",
+			in: &config.RolloutConfig{
+				Enable:          true,
+				RolloutPermille: 498,
+				OptinAllDuts:    true,
+				UfsErrorPolicy:  "lax",
+			},
+			randFloat: 0.5,
+			out:       legacy,
+			reason:    scoreTooHigh,
 		},
 	}
 
@@ -208,12 +260,13 @@ func TestRouteLabstationRepairTask(t *testing.T) {
 		tt := tt
 		t.Run(tt.name, func(t *testing.T) {
 			t.Parallel()
+			ctx := context.Background()
 			expected := tt.out
 			expectedReason := reasonMessageMap[tt.reason]
 			if expectedReason == "" {
 				t.Errorf("expected reason should be valid reason")
 			}
-			actual, r := routeLabstationRepairTask(tt.in, tt.pools, tt.randFloat)
+			actual, r := routeLabstationRepairTask(ctx, tt.in, tt.pools, tt.randFloat)
 			actualReason := reasonMessageMap[r]
 			if diff := cmp.Diff(expected, actual); diff != "" {
 				t.Errorf("unexpected diff (-want +got) in subtest %d %q: %s", i, tt.name, diff)
@@ -225,6 +278,8 @@ func TestRouteLabstationRepairTask(t *testing.T) {
 	}
 }
 
+// TestRouteRepairTask tests the RouteRepairTask function, which delegates most of the decision logic to
+// routeLabstationRepairTask in a few simple cases.
 func TestRouteRepairTask(t *testing.T) {
 	t.Parallel()
 
@@ -244,22 +299,23 @@ func TestRouteRepairTask(t *testing.T) {
 			botID:         "foo-labstation1",
 			expectedState: "ready",
 			randFloat:     0.5,
-			out:           "",
+			out:           legacy,
 			hasErr:        false,
 		},
 		{
 			name: "paris labstation",
 			in: &config.Paris{
 				LabstationRepair: &config.RolloutConfig{
-					Enable:       true,
-					OptinAllDuts: true,
+					Enable:          true,
+					OptinAllDuts:    true,
+					RolloutPermille: 1000,
 				},
 			},
 			botID:         "foo-labstation1",
 			expectedState: "ready",
 			pools:         []string{"some-pool"},
 			randFloat:     1,
-			out:           "paris",
+			out:           paris,
 			hasErr:        false,
 		},
 		{
@@ -273,7 +329,7 @@ func TestRouteRepairTask(t *testing.T) {
 			expectedState: "ready",
 			pools:         nil,
 			randFloat:     1,
-			out:           "",
+			out:           legacy,
 			hasErr:        false,
 		},
 	}
@@ -301,5 +357,59 @@ func TestRouteRepairTask(t *testing.T) {
 				}
 			}
 		})
+	}
+}
+
+// TestRouteRepairTaskProbability tests that the probability that a labstation is sent to one path vs
+// another is reasonsable. See b:216499840 for details.
+func TestRouteRepairTaskProbability(t *testing.T) {
+	// t.Parallel -- This test is sensitive to the state of the random number generator.
+	//               Do not run it in parallel with anything else.
+
+	const samples = 1000 * 1000
+
+	// Make this test deterministic by configuring the RNG with a specific seed.
+	// Save a random number from before we set the seed so that we can re-seed the RNG
+	// when the test exits.
+	seedForLater := int64(rand.Uint64())
+	rand.Seed(1)
+	defer rand.Seed(seedForLater)
+
+	ctx := context.Background()
+
+	rolloutCfg := &config.RolloutConfig{
+		Enable:          true,
+		OptinAllDuts:    true,
+		RolloutPermille: 1,
+	}
+
+	tally := 0
+
+	for i := 0; i < samples; i++ {
+		dest, reason := routeLabstationRepairTask(ctx, rolloutCfg, []string{"pool1"}, rand.Float64())
+		switch reason {
+		case scoreBelowThreshold:
+			// do nothing
+		case scoreTooHigh:
+			// do nothing
+		default:
+			t.Errorf("unexpected reason: %q", reasonMessageMap[reason])
+		}
+		if dest == paris {
+			tally++
+		}
+	}
+
+	// The tolerance here is extremely wide compared to the standard deviation, which is sqrt{p(1-p)/n}, with n being
+	// the number of samples we are averaging together.
+	//
+	// However, this test is mostly interested in the case where the interpretation of rolloutPermille is backwards,
+	// so a wide tolerance is acceptable.
+	expected := 0.001 * samples
+	tol := 3 * expected
+	dist := math.Abs(float64(tally) - expected)
+
+	if dist > tol {
+		t.Errorf("difference %f is too high", dist)
 	}
 }

@@ -56,24 +56,12 @@ type Access interface {
 	// Provision triggers provisioning of the device.
 	Provision(ctx context.Context, req *ProvisionRequest) error
 	// Close closes all used resources.
-	Close() error
-}
-
-// ProvisionRequest provides data to perform provisioning of the device.
-type ProvisionRequest struct {
-	// Resource name
-	Resource string
-	// Path to system image.
-	// Path to the GS file.
-	// Example: gs://bucket/file_name
-	SystemImagePath string
-	// Prevent reboot during provision OS.
-	PreventReboot bool
+	Close(ctx context.Context) error
 }
 
 // RunResult represents result of executed command.
 type RunResult struct {
-	// Command executed on the resource.
+	// Full command executed on the resource.
 	Command string
 	// Exit code return.
 	// Eg: 0 - everything is good
@@ -283,6 +271,8 @@ type Dut struct {
 	ChameleonHost *ChameleonHost
 	// BluetoothPeer info of DUT setup.
 	BluetoothPeerHosts []*BluetoothPeerHost
+	// Array of Wifi Router peripheral devices
+	WifiRouterHosts []*WifiRouterHost
 	// RPMOutlet of the DUT setup.
 	RPMOutlet *RPMOutlet
 
@@ -416,6 +406,31 @@ type BluetoothPeerHost struct {
 	Name string
 	// State of the device.
 	State BluetoothPeerState
+}
+
+// RouterState describes the state of bluetooth peer device.
+type WifiRouterState string
+
+const (
+	WifiRouterStateUnspecified WifiRouterState = "UNSPECIFIED"
+	// Device and software on it is working as expected.
+	WifiRouterStateWorking WifiRouterState = "WORKING"
+	// Device is broken or not working as expected.
+	WifiRouterStateBroken WifiRouterState = "BROKEN"
+)
+
+// Router devices
+type WifiRouterHost struct {
+	// Name is the resource name.
+	Name string
+	// State of the device.
+	State WifiRouterState
+	// Model
+	Model string
+	// Board
+	Board string
+	// RPM
+	RPMOutlet *RPMOutlet
 }
 
 // RPMState describes the state of RPM outlet.
@@ -569,17 +584,4 @@ type Servo struct {
 	// Self representation of servo-setup by servod.
 	// Example: servo_v4_with_servo_micro, servo_v4_with_ccd_cr50.
 	Type string
-}
-
-// CallBluetoothPeerRequest represents data to run command on bluetooth peer.
-type CallBluetoothPeerRequest struct {
-	Resource string
-	Method   string
-	Args     []*xmlrpc.Value
-}
-
-// CallBluetoothPeerResponse represents result data from running command on bluetooth peer.
-type CallBluetoothPeerResponse struct {
-	Value *xmlrpc.Value
-	Fault bool
 }

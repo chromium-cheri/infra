@@ -141,7 +141,7 @@ const crosRepairPlanBody = `
 	},
 	"is_not_servo_v3": {
 		"conditions":[
-			"servo_is_v3"
+			"is_servo_v3"
 		],
 		"exec_name":"sample_fail"
 	},
@@ -167,7 +167,7 @@ const crosRepairPlanBody = `
 		],
 		"exec_name":"cros_is_tool_present",
 		"exec_extra_args":[
-			"tool:dfu-programmer"
+			"tools:dfu-programmer"
 		]
 	},
 	"lufa_keyboard_found":{

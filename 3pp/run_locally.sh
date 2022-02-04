@@ -33,6 +33,9 @@ Options:
         prefixed with the upload.pkg_prefix, such as "tools/cpython".
       * 'platform="linux-amd64"' - Allows you to select which CIPD platform
         you're targeting.
+    Note: You need both 'to_build' and 'platform'. Like:
+    ./run_locally.sh 'platform=linux-amd64' 'to_build=["tools/squashfs"]'
+    Only use 1 argument will result error.
 
 Tips:
   * When stuff goes wrong, it's very helpful to inspect the state of the
@@ -101,7 +104,7 @@ echo Using upload prefix: experimental/$CIPD_EMAIL
 rm -rf $WORKDIR/3pp
 
 set -x
-$REPO/recipes/recipes.py run --workdir $WORKDIR \
+RECIPES_USE_PY3=true $REPO/recipes/recipes.py run --workdir $WORKDIR \
   3pp \
   'package_locations=[{"repo": "file://'"$REPO"'", "ref": "HEAD", "subdir": "3pp"}]' \
   '$recipe_engine/runtime={"is_experimental": true}' \

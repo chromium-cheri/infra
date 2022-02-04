@@ -21,6 +21,8 @@ DEPS = [
     'recipe_engine/raw_io'
 ]
 
+PYTHON_VERSION_COMPATIBILITY = 'PY3'
+
 PROPERTIES = wib.Image
 
 key = '82db41f183c1addbd1b7a2f9ec5a5e2cac46744a5a68f153dbf7ee76327cc491'
@@ -30,10 +32,9 @@ customization = 'offline_winpe_2013_x64'
 
 def RunSteps(api, config):
   api.windows_scripts_executor.init(config)
-  api.windows_scripts_executor.pin_available_sources()
-  api.windows_scripts_executor.gen_canonical_configs(config)
-  api.windows_scripts_executor.download_available_packages()
-  api.windows_scripts_executor.execute_config(config)
+  custs = api.windows_scripts_executor.process_customizations()
+  api.windows_scripts_executor.download_all_packages(custs)
+  api.windows_scripts_executor.execute_customizations(custs)
 
 
 def GenTests(api):

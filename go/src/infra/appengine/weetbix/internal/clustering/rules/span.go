@@ -23,8 +23,12 @@ import (
 	spanutil "infra/appengine/weetbix/internal/span"
 )
 
+// RuleIDRe is the regular expression pattern that matches validly
+// formed rule IDs.
+const RuleIDRePattern = `[0-9a-f]{32}`
+
 // RuleIDRe matches validly formed rule IDs.
-var RuleIDRe = regexp.MustCompile(`^[0-9a-f]{32}$`)
+var RuleIDRe = regexp.MustCompile(`^` + RuleIDRePattern + `$`)
 
 // UserRe matches valid users. These are email addresses or the special
 // value "weetbix".
@@ -34,11 +38,18 @@ var UserRe = regexp.MustCompile(`^weetbix|([a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA
 // Weetbix system itself in audit fields.
 const WeetbixSystem = "weetbix"
 
-// StartingEpoch is the rule version used for projects that have no rules
-// (even inactive rules). It is deliberately different from the timestamp
-// zero value to be discernible from "timestamp not populated" programming
-// errors.
+// StartingEpoch is the rule last updated time used for projects that have
+// no rules (active or otherwise). It is deliberately different from the
+// timestamp zero value to be discernible from "timestamp not populated"
+// programming errors.
 var StartingEpoch = time.Date(1900, time.January, 1, 0, 0, 0, 0, time.UTC)
+
+// StartingEpoch is the rule version used for projects that have
+// no rules (active or otherwise).
+var StartingVersion = Version{
+	Predicates: StartingEpoch,
+	Total:      StartingEpoch,
+}
 
 // NotExistsErr is returned by Read methods for a single failure
 // association rule, if no matching rule exists.
@@ -64,6 +75,15 @@ type FailureAssociationRule struct {
 	LastUpdated time.Time `json:"lastUpdated"`
 	// The user which last updated the rule. Output only.
 	LastUpdatedUser string `json:"lastUpdatedUser"`
+	// The time the rule was last updated in a way that caused the
+	// matched failures to change, i.e. because of a change to RuleDefinition
+	// or IsActive. (By contrast, updating BugID does NOT change
+	// the matched failures, so does NOT update this field.)
+	// When this value changes, it triggers re-clustering.
+	// Compare with RulesVersion on ReclusteringRuns to identify
+	// reclustering state.
+	// Output only.
+	PredicateLastUpdated time.Time `json:"predicateLastUpdated"`
 	// BugID is the identifier of the bug that the failures are
 	// associated with.
 	BugID bugs.BugID `json:"bugId"`
@@ -184,7 +204,7 @@ func ReadMany(ctx context.Context, project string, ids []string) ([]*FailureAsso
 func readWhere(ctx context.Context, whereClause string, params map[string]interface{}) ([]*FailureAssociationRule, error) {
 	stmt := spanner.NewStatement(`
 		SELECT Project, RuleId, RuleDefinition, BugSystem, BugId,
-		  CreationTime, LastUpdated,
+		  CreationTime, LastUpdated, PredicateLastUpdated,
 		  CreationUser, LastUpdatedUser,
 		  IsActive,
 		  SourceClusterAlgorithm, SourceClusterId
@@ -199,12 +219,13 @@ func readWhere(ctx context.Context, whereClause string, params map[string]interf
 	err := it.Do(func(r *spanner.Row) error {
 		var project, ruleID, ruleDefinition, bugSystem, bugID string
 		var creationTime, lastUpdated time.Time
+		var predicateLastUpdated spanner.NullTime
 		var creationUser, lastUpdatedUser string
 		var isActive spanner.NullBool
 		var sourceClusterAlgorithm, sourceClusterID string
 		err := r.Columns(
 			&project, &ruleID, &ruleDefinition, &bugSystem, &bugID,
-			&creationTime, &lastUpdated,
+			&creationTime, &lastUpdated, &predicateLastUpdated,
 			&creationUser, &lastUpdatedUser,
 			&isActive,
 			&sourceClusterAlgorithm, &sourceClusterID,
@@ -228,15 +249,33 @@ func readWhere(ctx context.Context, whereClause string, params map[string]interf
 				ID:        sourceClusterID,
 			},
 		}
+		if predicateLastUpdated.Valid {
+			rule.PredicateLastUpdated = predicateLastUpdated.Time
+		} else {
+			rule.PredicateLastUpdated = StartingEpoch
+		}
 		rs = append(rs, rule)
 		return nil
 	})
 	return rs, err
 }
 
-// ReadLastUpdated reads the last timestamp a rule in the given project was
-// updated. This is used to version the set of rules retrieved by ReadActive
-// and is typically called in the same transaction.
+// Version captures version information about a project's rules.
+type Version struct {
+	// Predicates is the last time any rule changed its
+	// rule predicate (RuleDefinition or IsActive).
+	// Also known as "Rules Version" in clustering contexts.
+	Predicates time.Time
+	// Total is the last time any rule was updated in any way.
+	// Pass to ReadDelta when seeking to read changed rules.
+	Total time.Time
+}
+
+// ReadVersion reads information about when rules in the given project
+// were last updated. This is used to version the set of rules retrieved
+// by ReadActive and is typically called in the same transaction.
+// It is also used to implement change detection on rule predicates
+// for the purpose of triggering re-clustering.
 //
 // Simply reading the last LastUpdated time of the rules read by ReadActive
 // is not sufficient to version the set of rules read, as the most recent
@@ -245,32 +284,42 @@ func readWhere(ctx context.Context, whereClause string, params map[string]interf
 //
 // If the project has no failure association rules, the timestamp
 // StartingEpoch is returned.
-func ReadLastUpdated(ctx context.Context, projectID string) (time.Time, error) {
+func ReadVersion(ctx context.Context, projectID string) (Version, error) {
 	stmt := spanner.NewStatement(`
-		SELECT MAX(LastUpdated) as LastUpdated
+		SELECT
+		  Max(PredicateLastUpdated) as PredicateLastUpdated,
+		  MAX(LastUpdated) as LastUpdated
 		FROM FailureAssociationRules
 		WHERE Project = @projectID
 	`)
 	stmt.Params = map[string]interface{}{
 		"projectID": projectID,
 	}
-	var lastUpdated spanner.NullTime
+	var predicateLastUpdated, lastUpdated spanner.NullTime
 	it := span.Query(ctx, stmt)
 	err := it.Do(func(r *spanner.Row) error {
-		err := r.Columns(&lastUpdated)
+		err := r.Columns(&predicateLastUpdated, &lastUpdated)
 		if err != nil {
 			return errors.Annotate(err, "read last updated row").Err()
 		}
 		return nil
 	})
 	if err != nil {
-		return time.Time{}, errors.Annotate(err, "query last updated").Err()
+		return Version{}, errors.Annotate(err, "query last updated").Err()
 	}
-	// No failure association rules.
-	if !lastUpdated.Valid {
-		return StartingEpoch, nil
+	result := Version{
+		Predicates: StartingEpoch,
+		Total:      StartingEpoch,
 	}
-	return lastUpdated.Time, nil
+	// predicateLastUpdated / lastUpdated are only invalid if there
+	// are no failure association rules.
+	if predicateLastUpdated.Valid {
+		result.Predicates = predicateLastUpdated.Time
+	}
+	if lastUpdated.Valid {
+		result.Total = lastUpdated.Time
+	}
+	return result, nil
 }
 
 // Create inserts a new failure association rule with the specified details.
@@ -282,15 +331,16 @@ func Create(ctx context.Context, r *FailureAssociationRule, user string) error {
 		return err
 	}
 	ms := spanutil.InsertMap("FailureAssociationRules", map[string]interface{}{
-		"Project":         r.Project,
-		"RuleId":          r.RuleID,
-		"RuleDefinition":  r.RuleDefinition,
-		"CreationTime":    spanner.CommitTimestamp,
-		"CreationUser":    user,
-		"LastUpdated":     spanner.CommitTimestamp,
-		"LastUpdatedUser": user,
-		"BugSystem":       r.BugID.System,
-		"BugId":           r.BugID.ID,
+		"Project":              r.Project,
+		"RuleId":               r.RuleID,
+		"RuleDefinition":       r.RuleDefinition,
+		"PredicateLastUpdated": spanner.CommitTimestamp,
+		"CreationTime":         spanner.CommitTimestamp,
+		"CreationUser":         user,
+		"LastUpdated":          spanner.CommitTimestamp,
+		"LastUpdatedUser":      user,
+		"BugSystem":            r.BugID.System,
+		"BugId":                r.BugID.ID,
 		// IsActive uses the value 'NULL' to indicate false, and true to indicate true.
 		"IsActive":               spanner.NullBool{Bool: r.IsActive, Valid: r.IsActive},
 		"SourceClusterAlgorithm": r.SourceCluster.Algorithm,
@@ -301,27 +351,32 @@ func Create(ctx context.Context, r *FailureAssociationRule, user string) error {
 }
 
 // Update updates an existing failure association rule to have the specified
-// details.
-func Update(ctx context.Context, r *FailureAssociationRule, user string) error {
+// details. Set updatePredicate to true if you changed RuleDefinition
+// or IsActive.
+func Update(ctx context.Context, r *FailureAssociationRule, updatePredicate bool, user string) error {
 	if err := validateRule(r); err != nil {
 		return err
 	}
 	if err := validateUser(user); err != nil {
 		return err
 	}
-	ms := spanutil.UpdateMap("FailureAssociationRules", map[string]interface{}{
-		"Project":         r.Project,
-		"RuleId":          r.RuleID,
-		"RuleDefinition":  r.RuleDefinition,
-		"LastUpdated":     spanner.CommitTimestamp,
-		"LastUpdatedUser": user,
-		"BugSystem":       r.BugID.System,
-		"BugId":           r.BugID.ID,
-		// IsActive uses the value 'NULL' to indicate false, and true to indicate true.
-		"IsActive":               spanner.NullBool{Bool: r.IsActive, Valid: r.IsActive},
+	update := map[string]interface{}{
+		"Project":                r.Project,
+		"RuleId":                 r.RuleID,
+		"LastUpdated":            spanner.CommitTimestamp,
+		"LastUpdatedUser":        user,
+		"BugSystem":              r.BugID.System,
+		"BugId":                  r.BugID.ID,
 		"SourceClusterAlgorithm": r.SourceCluster.Algorithm,
 		"SourceClusterId":        r.SourceCluster.ID,
-	})
+	}
+	if updatePredicate {
+		update["RuleDefinition"] = r.RuleDefinition
+		// IsActive uses the value 'NULL' to indicate false, and true to indicate true.
+		update["IsActive"] = spanner.NullBool{Bool: r.IsActive, Valid: r.IsActive}
+		update["PredicateLastUpdated"] = spanner.CommitTimestamp
+	}
+	ms := spanutil.UpdateMap("FailureAssociationRules", update)
 	span.BufferWrite(ctx, ms)
 	return nil
 }

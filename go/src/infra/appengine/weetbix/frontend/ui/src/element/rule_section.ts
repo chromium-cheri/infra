@@ -4,6 +4,7 @@
 
 import { LitElement, html, customElement, property, css, state, TemplateResult } from 'lit-element';
 import { DateTime } from 'luxon';
+import { GrpcError, RpcCode } from '@chopsui/prpc-client';
 import '@material/mwc-button';
 import '@material/mwc-dialog';
 import '@material/mwc-textfield';
@@ -12,10 +13,16 @@ import { TextArea } from '@material/mwc-textarea';
 import '@material/mwc-textfield';
 import '@material/mwc-snackbar';
 import { Snackbar } from '@material/mwc-snackbar';
-import { obtainXSRFToken } from '../libs/xsrf';
+import '@material/mwc-icon';
+import { BugPicker } from './bug_picker';
+import './bug_picker';
+
+import { getRulesService, Rule, UpdateRuleRequest } from '../services/rules';
+import { linkToCluster } from '../urlHandling/links';
 
 /**
  * RuleSection displays a rule tracked by Weetbix.
+ * @fires rulechanged
  */
 @customElement('rule-section')
 export class RuleSection extends LitElement {
@@ -28,10 +35,11 @@ export class RuleSection extends LitElement {
     @state()
     rule: Rule | null = null;
 
-    etag: string | null = null;
+    @state()
+    editingRule = false;
 
     @state()
-    editing = false;
+    editingBug = false;
 
     @state()
     validationMessage = '';
@@ -41,11 +49,6 @@ export class RuleSection extends LitElement {
 
     connectedCallback() {
         super.connectedCallback();
-
-        this.editing = false;
-        this.validationMessage = "";
-        this.snackbarError = "";
-
         this.fetch();
     }
 
@@ -58,7 +61,7 @@ export class RuleSection extends LitElement {
             let t = DateTime.fromISO(time);
             let d = DateTime.now().diff(t);
             if (d.as('seconds') < 60) {
-                return "just now";
+                return 'just now';
             }
             if (d.as('hours') < 24) {
                 return t.toRelative()?.toLocaleLowerCase() || '';
@@ -86,7 +89,7 @@ export class RuleSection extends LitElement {
             <div class="definition-box-container">
                 <pre class="definition-box" data-cy="rule-definition">${r.ruleDefinition}</pre>
                 <div class="definition-edit-button">
-                    <mwc-button outlined @click="${this.edit}" data-cy="rule-definition-edit">Edit</mwc-button>
+                    <mwc-button outlined @click="${this.editRule}" data-cy="rule-definition-edit">Edit</mwc-button>
                 </div>
             </div>
             <table>
@@ -97,43 +100,56 @@ export class RuleSection extends LitElement {
                     </tr>
                     <tr>
                         <th>Associated Bug</th>
-                        <td><a href="${r.bugLink.url}">${r.bugLink.name}</a></td>
+                        <td data-cy="bug">
+                            <a href="${r.bug.url}">${r.bug.linkText}</a>
+                            <div class="inline-button">
+                                <mwc-button outlined dense @click="${this.editBug}" data-cy="bug-edit">Edit</mwc-button>
+                            </div>
+                        </td>
                     </tr>
                     <tr>
-                        <th>Enabled</th>
+                        <th>Enabled <mwc-icon class="inline-icon" title="Enabled failure association rules are used to match failures. If a rule is no longer needed, it should be disabled.">help_outline</mwc-icon></th>
                         <td data-cy="rule-enabled">
                             ${r.isActive ? "Yes" : "No"}
-                            <mwc-icon class="inline-icon" title="Enabled failure association rules are used to match failures. If a rule is no longer needed, it should be disabled.">help_outline</mwc-icon>
                             <div class="inline-button">
                                 <mwc-button outlined dense @click="${this.toggleActive}" data-cy="rule-enabled-toggle">${r.isActive ? "Disable" : "Enable"}</mwc-button>
                             </div>
                         </td>
                     </tr>
                     <tr>
-                        <th>Source Cluster</th>
+                        <th>Source Cluster <mwc-icon class="inline-icon" title="The cluster this rule was originally created from.">help_outline</mwc-icon></th>
                         <td>
-                            <a href="/projects/${this.project}/clusters/${r.sourceCluster.algorithm}/${r.sourceCluster.id}">${r.sourceCluster.algorithm}/${r.sourceCluster.id}</a>
-                            <mwc-icon class="inline-icon" title="The cluster this bug cluster was originally created from.">help_outline</mwc-icon>
+                            ${r.sourceCluster.algorithm && r.sourceCluster.id ?
+                                html`<a href="${linkToCluster(this.project, r.sourceCluster)}">${r.sourceCluster.algorithm}/${r.sourceCluster.id}</a>` :
+                                html`None`
+                            }
                         </td>
                     </tr>
                 </tbody>
             </table>
             <div class="audit">
-                ${(r.lastUpdated != r.creationTime) ?
-                html`Last updated by <span class="user">${formatUser(r.lastUpdatedUser)}</span> <span class="time" title="${formatTooltipTime(r.lastUpdated)}">${formatTime(r.lastUpdated)}</span>.` : html``}
-                Created by <span class="user">${formatUser(r.creationUser)}</span> <span class="time" title="${formatTooltipTime(r.creationTime)}">${formatTime(r.creationTime)}</span>.
+                ${(r.lastUpdateTime != r.createTime) ?
+                html`Last updated by <span class="user">${formatUser(r.lastUpdateUser)}</span> <span class="time" title="${formatTooltipTime(r.lastUpdateTime)}">${formatTime(r.lastUpdateTime)}</span>.` : html``}
+                Created by <span class="user">${formatUser(r.createUser)}</span> <span class="time" title="${formatTooltipTime(r.createTime)}">${formatTime(r.createTime)}</span>.
             </div>
         </div>
-        <mwc-dialog class="rule-edit-dialog" ?open="${this.editing}" @closed="${this.editClosed}">
+        <mwc-dialog class="rule-edit-dialog" .open="${this.editingRule}" @closed="${this.editRuleClosed}">
             <div class="edit-title">Edit Rule Definition <mwc-icon class="inline-icon" title="Weetbix rule definitions describe the failures associated with a bug. Rules follow a subset of BigQuery Standard SQL's boolean expression syntax.">help_outline</mwc-icon></div>
+            <div class="validation-error" data-cy="rule-definition-validation-error">${this.validationMessage}</div>
             <mwc-textarea id="rule-definition" label="Rule Definition" maxLength="4096" required data-cy="rule-definition-textbox"></mwc-textarea>
             <div>
                 Supported is AND, OR, =, <>, NOT, IN, LIKE, parentheses and <a href="https://cloud.google.com/bigquery/docs/reference/standard-sql/functions-and-operators#regexp_contains">REGEXP_CONTAINS</a>.
                 Valid identifiers are <em>test</em> and <em>reason</em>.
             </div>
-            <div class="validation-error" data-cy="rule-definition-validation-error">${this.validationMessage}</div>
-            <mwc-button slot="primaryAction" @click="${this.save}" data-cy="rule-definition-save">Save</mwc-button>
+            <mwc-button slot="primaryAction" @click="${this.saveRule}" data-cy="rule-definition-save">Save</mwc-button>
             <mwc-button slot="secondaryAction" dialogAction="close" data-cy="rule-definition-cancel">Cancel</mwc-button>
+        </mwc-dialog>
+        <mwc-dialog class="bug-edit-dialog" .open="${this.editingBug}" @closed="${this.editBugClosed}">
+            <div class="edit-title">Edit Associated Bug</div>
+            <div class="validation-error" data-cy="bug-validation-error">${this.validationMessage}</div>
+            <bug-picker id="bug" project="${this.project}" material832Workaround></bug-picker>
+            <mwc-button slot="primaryAction" @click="${this.saveBug}" data-cy="bug-save">Save</mwc-button>
+            <mwc-button slot="secondaryAction" dialogAction="close" data-cy="bug-cancel">Cancel</mwc-button>
         </mwc-dialog>
         <mwc-snackbar id="error-snackbar" labelText="${this.snackbarError}"></mwc-snackbar>
         `;
@@ -143,85 +159,134 @@ export class RuleSection extends LitElement {
         if (!this.ruleId) {
             throw new Error('rule-section element ruleID property is required');
         }
-        const r = await fetch(`/api/projects/${encodeURIComponent(this.project)}/rules/${encodeURIComponent(this.ruleId)}`);
-        const rule = await r.json();
+        const service = getRulesService();
+        const rule = await service.get({
+            name: `projects/${this.project}/rules/${this.ruleId}`
+        })
 
-        this.etag = r.headers.get("ETag");
         this.rule = rule || null;
         this.fireRuleChanged();
-
-        // Ensures a XSRF token is cached, minimising latency if
-        // the user decides to perform an action.
-        await obtainXSRFToken()
     }
 
-    edit() {
+    editRule() {
         if (!this.rule) {
-            throw new Error('invariant violated: edit cannot be called before rule is loaded');
+            throw new Error('invariant violated: editRule cannot be called before rule is loaded');
         }
         const ruleDefinition = this.shadowRoot!.getElementById("rule-definition") as TextArea;
         ruleDefinition.value = this.rule.ruleDefinition;
 
-        this.editing = true;
+        this.editingRule = true;
         this.validationMessage = "";
     }
 
-    editClosed() {
-        this.editing = false;
+    editBug() {
+        if (!this.rule) {
+            throw new Error('invariant violated: editBug cannot be called before rule is loaded');
+        }
+        const picker = this.shadowRoot!.getElementById("bug") as BugPicker;
+        picker.bugSystem = this.rule.bug.system;
+        picker.bugId = this.rule.bug.id;
+
+        this.editingBug = true;
+        this.validationMessage = '';
     }
 
-    async save() {
+    editRuleClosed() {
+        this.editingRule = false;
+    }
+
+    editBugClosed() {
+        this.editingBug = false;
+    }
+
+    async saveRule() {
         if (!this.rule) {
-            throw new Error('invariant violated: save cannot be called before rule is loaded');
+            throw new Error('invariant violated: saveRule cannot be called before rule is loaded');
         }
-        const ruleDefinition = this.shadowRoot!.getElementById("rule-definition") as TextArea;
+        const ruleDefinition = this.shadowRoot!.getElementById('rule-definition') as TextArea;
         if (ruleDefinition.value == this.rule.ruleDefinition) {
-            this.editing = false;
+            this.editingRule = false;
             return;
         }
 
-        this.validationMessage = "";
+        this.validationMessage = '';
+
+        const request: UpdateRuleRequest = {
+            rule: {
+                name: this.rule.name,
+                ruleDefinition: ruleDefinition.value,
+            },
+            updateMask: 'ruleDefinition',
+            etag: this.rule.etag,
+        }
 
         try {
-            const request: RuleUpdateRequest = {
-                rule: {
-                    ruleDefinition: ruleDefinition.value,
-                },
-                updateMask: {
-                    paths: ["ruleDefinition"],
-                },
-                xsrfToken: await obtainXSRFToken(),
-            }
-
-            const validationError = await this.applyUpdate(request);
-            if (validationError != null) {
-                this.validationMessage = validationError;
-            }
-        } catch (err) {
-            this.showSnackbar(err as string);
+            await this.applyUpdate(request);
+            this.editingRule = false;
+        } catch (e) {
+            this.routeUpdateError(e);
         }
+    }
+
+    async saveBug() {
+        if (!this.rule) {
+            throw new Error('invariant violated: saveBug cannot be called before rule is loaded');
+        }
+        const picker = this.shadowRoot!.getElementById("bug") as BugPicker;
+        if (picker.bugSystem === this.rule.bug.system && picker.bugId === this.rule.bug.id) {
+            this.editingBug = false;
+            return;
+        }
+
+        this.validationMessage = '';
+
+        const request: UpdateRuleRequest = {
+            rule: {
+                name: this.rule.name,
+                bug: {
+                    system: picker.bugSystem,
+                    id: picker.bugId,
+                },
+            },
+            updateMask: "bug",
+            etag: this.rule.etag,
+        }
+
+        try {
+            await this.applyUpdate(request);
+            this.editingBug = false;
+        } catch (e) {
+            this.routeUpdateError(e);
+        }
+    }
+
+    // routeUpdateError is used to handle update errors that occur in the
+    // context of a model dialog, where a validation err message can be
+    // displayed.
+    routeUpdateError(e: any) {
+        if (e instanceof GrpcError) {
+            if (e.code === RpcCode.INVALID_ARGUMENT) {
+                this.validationMessage = 'Validation error: ' + e.description.trim() + '.';
+                return;
+            }
+        }
+        this.showSnackbar(e as string);
     }
 
     async toggleActive() {
         if (!this.rule) {
             throw new Error('invariant violated: toggleActive cannot be called before rule is loaded');
         }
-
+        const request: UpdateRuleRequest = {
+            rule: {
+                name: this.rule.name,
+                isActive: !this.rule.isActive,
+            },
+            updateMask: "isActive",
+            etag: this.rule.etag,
+        }
         try {
-            const request: RuleUpdateRequest = {
-                rule: {
-                    isActive: !this.rule.isActive,
-                },
-                updateMask: {
-                    paths: ["isActive"],
-                },
-                xsrfToken: await obtainXSRFToken(),
-            }
-
-            const validationError = await this.applyUpdate(request);
-            if (validationError != null) {
-                throw validationError;
-            }
+            await this.applyUpdate(request);
         } catch (err) {
             this.showSnackbar(err as string);
         }
@@ -230,31 +295,11 @@ export class RuleSection extends LitElement {
     // applyUpdate tries to apply the given update to the rule. If the
     // update succeeds, this method returns nil. If a validation error
     // occurs, the validation message is returned.
-    async applyUpdate(request: RuleUpdateRequest): Promise<string | null> {
-        if (!this.etag) {
-            throw new Error('invariant violated: applyUpdate cannot be called if etag is not set (should be set during rule fetch)');
-        }
-        const response = await fetch(`/api/projects/${encodeURIComponent(this.project)}/rules/${encodeURIComponent(this.ruleId)}`, {
-            method: "PATCH",
-            headers: { "If-Match": this.etag },
-            body: JSON.stringify(request),
-        });
-        if (response.ok) {
-            const rule = await response.json();
-            this.rule = rule;
-            this.etag = response.headers.get("ETag");
-            this.editing = false;
-            this.fireRuleChanged();
-            return null;
-        } else {
-            const err = await response.text();
-            // 400 = Bad request.
-            if (response.status == 400) {
-                return err;
-            } else {
-                throw err;
-            }
-        }
+    async applyUpdate(request: UpdateRuleRequest) : Promise<void> {
+        const service = getRulesService();
+        const rule = await service.update(request)
+        this.rule = rule;
+        this.fireRuleChanged();
     }
 
     showSnackbar(error: string) {
@@ -271,7 +316,7 @@ export class RuleSection extends LitElement {
         }
         const event = new CustomEvent<RuleChangedEvent>('rulechanged', {
             detail: {
-                lastUpdated: this.rule.lastUpdated
+                predicateLastUpdated: this.rule.predicateLastUpdatedTime,
             },
         });
         this.dispatchEvent(event);
@@ -296,7 +341,8 @@ export class RuleSection extends LitElement {
             color: var(--mdc-theme-error, #b00020);
         }
         #rule-definition {
-            width:100%
+            width: 100%;
+            height: 160px;
         }
         .definition-box-container {
             display: flex;
@@ -328,7 +374,7 @@ export class RuleSection extends LitElement {
             padding: 4px;
             max-width: 80%;
         }
-        mwc-textarea, mwc-textfield {
+        mwc-textarea, bug-picker {
             margin: 5px 0px;
         }
         .audit {
@@ -339,53 +385,5 @@ export class RuleSection extends LitElement {
 }
 
 export interface RuleChangedEvent {
-    lastUpdated: string; // RFC 3339 encoded date/time.
-}
-
-// RuleUpdateRequest is the data expected the server in a PATCH request
-// to update a rule.
-interface RuleUpdateRequest {
-    rule: RuleToUpdate;
-    updateMask: FieldMask;
-    xsrfToken: string;
-}
-
-interface FieldMask {
-    paths: string[];
-}
-
-interface RuleToUpdate {
-    ruleDefinition?: string;
-    bugId?: BugId;
-    isActive?: boolean;
-}
-
-// Rule is the failure association rule information sent by the server.
-interface Rule {
-    project: string;
-    ruleId: string;
-    ruleDefinition: string;
-    creationTime: string; // RFC 3339 encoded date/time.
-    creationUser: string;
-    lastUpdated: string; // RFC 3339 encoded date/time.
-    lastUpdatedUser: string;
-    bugId: BugId;
-    bugLink: BugLink;
-    isActive: boolean;
-    sourceCluster: ClusterId;
-}
-
-interface BugLink {
-    name: string;
-    url: string;
-}
-
-interface BugId {
-    system: string;
-    id: string;
-}
-
-interface ClusterId {
-    algorithm: string;
-    id: string;
+    predicateLastUpdated: string; // RFC 3339 encoded date/time.
 }

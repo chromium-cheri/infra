@@ -8,6 +8,9 @@ package localtlw
 import (
 	"context"
 	"fmt"
+	"os"
+	"strings"
+	"time"
 
 	"go.chromium.org/chromiumos/config/go/api/test/xmlrpc"
 	"go.chromium.org/luci/common/errors"
@@ -16,16 +19,17 @@ import (
 	"google.golang.org/grpc/status"
 
 	fleet "infra/appengine/crosskylabadmin/api/fleet/v1"
-	"infra/cros/recovery/internal/localtlw/dutinfo"
-
 	"infra/cros/dutstate"
+	"infra/cros/recovery/docker"
+	"infra/cros/recovery/internal/localtlw/dutinfo"
 	tlwio "infra/cros/recovery/internal/localtlw/io"
 	"infra/cros/recovery/internal/localtlw/localinfo"
 	"infra/cros/recovery/internal/localtlw/localproxy"
-	"infra/cros/recovery/internal/localtlw/rpm"
 	"infra/cros/recovery/internal/localtlw/servod"
 	"infra/cros/recovery/internal/localtlw/ssh"
+	tlw_xmlrpc "infra/cros/recovery/internal/localtlw/xmlrpc"
 	"infra/cros/recovery/internal/log"
+	"infra/cros/recovery/internal/rpm"
 	"infra/cros/recovery/tlw"
 	"infra/libs/sshpool"
 	ufspb "infra/unifiedfleet/api/v1/models"
@@ -66,6 +70,7 @@ const (
 	hostTypeCros      hostType = "cros-host"
 	hostTypeServo     hostType = "servo-host"
 	hostTypeBtPeer    hostType = "bluetooth-peer-host"
+	hostTypeRouter    hostType = "router-host"
 	hostTypeChameleon hostType = "chameleon-host"
 
 	deafultBluetoothPeerServerPort = 9992
@@ -99,7 +104,7 @@ func New(ufs UFSClient, csac CSAClient) (tlw.Access, error) {
 }
 
 // Close closes all used resources.
-func (c *tlwClient) Close() error {
+func (c *tlwClient) Close(ctx context.Context) error {
 	if err := c.sshPool.Close(); err != nil {
 		return errors.Annotate(err, "tlw client").Err()
 	}
@@ -107,28 +112,138 @@ func (c *tlwClient) Close() error {
 }
 
 // Ping performs ping by resource name.
+//
+// For containers it checks if it is up.
 func (c *tlwClient) Ping(ctx context.Context, resourceName string, count int) error {
-	return ping(resourceName, count)
+	dut, err := c.getDevice(ctx, resourceName)
+	if err != nil {
+		return errors.Annotate(err, "ping").Err()
+	}
+	if c.isServoHost(resourceName) && isServodContainer(dut) {
+		log.Info(ctx, "Ping: servod container %s starting...", resourceName)
+		d, err := c.dockerClient(ctx)
+		if err != nil {
+			return errors.Annotate(err, "ping").Err()
+		}
+		containerName := servoContainerName(dut)
+		if up, err := d.IsUp(ctx, containerName); err != nil {
+			return errors.Annotate(err, "ping").Err()
+		} else if up {
+			log.Info(ctx, "Ping: servod container %s is up!", containerName)
+			return nil
+		}
+		return errors.Reason("ping: container %q is down", containerName).Err()
+	} else {
+		err = ping(resourceName, count)
+		return errors.Annotate(err, "ping").Err()
+	}
 }
 
 // Run executes command on device by SSH related to resource name.
+//
+// Foc containers: For backwards compatibility if command provided without arguments
+// we assume the whole command in one string and run it in linux shell (/bin/sh -c).
 func (c *tlwClient) Run(ctx context.Context, req *tlw.RunRequest) *tlw.RunResult {
+	fullCmd := strings.Join(append([]string{req.GetCommand()}, req.GetArgs()...), " ")
 	dut, err := c.getDevice(ctx, req.GetResource())
 	if err != nil {
 		return &tlw.RunResult{
-			Command:  req.GetCommand(),
+			Command:  fullCmd,
 			ExitCode: -1,
-			Stderr:   err.Error(),
+			Stderr:   fmt.Sprintf("run: %s", err),
 		}
 	}
+	// For backward compatibility we set max limit 1 hour for any request.
+	// 1 hours as some provisioning or download can take longer.
+	timeout := time.Hour
+	if req.GetTimeout().IsValid() {
+		timeout = req.GetTimeout().AsDuration()
+	}
+	// Servod-container does not have ssh access so to execute any commands
+	// we need to use the docker client.
 	if c.isServoHost(req.GetResource()) && isServodContainer(dut) {
-		return &tlw.RunResult{
-			Command:  req.GetCommand(),
-			ExitCode: -1,
-			Stderr:   "Running commands on servod container is not supported yet!",
+		d, err := c.dockerClient(ctx)
+		if err != nil {
+			return &tlw.RunResult{
+				Command:  fullCmd,
+				ExitCode: -1,
+				Stderr:   fmt.Sprintf("run: %s", err),
+			}
+		}
+		eReq := &docker.ExecRequest{
+			Timeout: timeout,
+			Cmd:     append([]string{req.GetCommand()}, req.GetArgs()...),
+		}
+		containerName := servoContainerName(dut)
+		// For backwards compatibility if only command provide we assume
+		// that that is whole command in one line. We will run it in linux shell.
+		if strings.Contains(req.GetCommand(), " ") && len(req.GetArgs()) == 0 {
+			eReq.Cmd = []string{"/bin/sh", "-c", req.GetCommand()}
+			// Quoting is only works because the string created for user
+			// representation and logs, not for use for execution.
+			fullCmd = fmt.Sprintf("/bin/sh -c %q", req.GetCommand())
+		}
+		containerIsUp, err := d.IsUp(ctx, containerName)
+		if err != nil {
+			return &tlw.RunResult{
+				Command:  fullCmd,
+				ExitCode: -1,
+				Stderr:   fmt.Sprintf("run: %s", err),
+			}
+		} else if containerIsUp {
+			// As container is created and running we can execute the commands.
+			if res, err := d.Exec(ctx, containerName, eReq); err != nil {
+				return &tlw.RunResult{
+					Command:  fullCmd,
+					ExitCode: -1,
+					Stderr:   fmt.Sprintf("run: %s", err),
+				}
+			} else {
+				return &tlw.RunResult{
+					Command:  fullCmd,
+					ExitCode: res.ExitCode,
+					Stdout:   res.Stdout,
+					Stderr:   res.Stderr,
+				}
+			}
+		} else {
+			// If container is down we will run all command directly by container.
+			// TODO(otabek): Simplify running a container when move outside.
+			containerArgs := createServodContainerArgs(false, nil, eReq.Cmd)
+			res, err := d.Start(ctx, containerName, containerArgs, eReq.Timeout)
+			if err != nil {
+				return &tlw.RunResult{
+					Command:  fullCmd,
+					ExitCode: -1,
+					Stderr:   fmt.Sprintf("run: %s", err),
+				}
+			}
+			return &tlw.RunResult{
+				Command:  fullCmd,
+				ExitCode: res.ExitCode,
+				Stdout:   res.Stdout,
+				Stderr:   res.Stderr,
+			}
+		}
+	} else {
+		ctx, cancel := context.WithTimeout(ctx, timeout)
+		defer cancel()
+		cr := make(chan *tlw.RunResult, 1)
+		go func() {
+			cr <- ssh.Run(ctx, c.sshPool, localproxy.BuildAddr(req.GetResource()), fullCmd)
+		}()
+		select {
+		case r := <-cr:
+			return r
+		case <-ctx.Done():
+			// If we reached timeout first.
+			return &tlw.RunResult{
+				Command:  fullCmd,
+				ExitCode: 124,
+				Stderr:   fmt.Sprintf("run: excited timeout %s", timeout),
+			}
 		}
 	}
-	return ssh.Run(ctx, c.sshPool, localproxy.BuildAddr(req.GetResource()), req.GetCommand())
 }
 
 // InitServod initiates servod daemon on servo-host.
@@ -141,7 +256,8 @@ func (c *tlwClient) InitServod(ctx context.Context, req *tlw.InitServodRequest) 
 		return errors.Reason("init servod %q: servo is not found", req.Resource).Err()
 	}
 	if isServodContainer(dut) {
-		return errors.Reason("Running commands on servod container is not supported yet").Err()
+		err := c.startServodContainer(ctx, dut)
+		return errors.Annotate(err, "init servod %q", req.Resource).Err()
 	}
 	s, err := c.servodPool.Get(
 		localproxy.BuildAddr(dut.ServoHost.Name),
@@ -158,6 +274,98 @@ func (c *tlwClient) InitServod(ctx context.Context, req *tlw.InitServodRequest) 
 	return nil
 }
 
+// dockerServodImageName provides image for servod when use container.
+func dockerServodImageName() string {
+	// TODO(otabek): Value has to come here from somewhere.
+	return "us-docker.pkg.dev/chromeos-partner-moblab/common-core/servod:release"
+}
+
+// createServodContainerArgs creates default args for servodContainer.
+func createServodContainerArgs(detached bool, envVar, cmd []string) *docker.ContainerArgs {
+	return &docker.ContainerArgs{
+		Detached:   detached,
+		EnvVar:     envVar,
+		ImageName:  dockerServodImageName(),
+		Network:    defaultDockerNetwork(),
+		Volumes:    []string{"/dev:/dev"},
+		Privileged: true,
+		Exec:       cmd,
+	}
+}
+
+// startServodContainer start servod container if required.
+func (c *tlwClient) startServodContainer(ctx context.Context, dut *tlw.Dut) error {
+	containerName := servoContainerName(dut)
+	d, err := c.dockerClient(ctx)
+	if err != nil {
+		return errors.Annotate(err, "start servod container").Err()
+	}
+	if up, err := d.IsUp(ctx, containerName); err != nil {
+		return errors.Annotate(err, "start servod container").Err()
+	} else if up {
+		log.Debug(ctx, "Servod container %s is already up!", containerName)
+		return nil
+	}
+	// TODO: Receive timeout from request.
+	sp := fmt.Sprintf("%d", dut.ServoHost.ServodPort)
+	// TODO(otabek): move servod param preparation to separate method.
+	envVar := []string{
+		fmt.Sprintf("PORT=%s", sp),
+		fmt.Sprintf("BOARD=%s", dut.Board),
+		fmt.Sprintf("MODEL=%s", dut.Model),
+		"REC_MODE=1",
+	}
+	if sn := dut.ServoHost.Servo.SerialNumber; sn != "" {
+		envVar = append(envVar, fmt.Sprintf("SERIAL=%s", sn))
+	}
+	if vs, ok := dut.ExtraAttributes[dutinfo.ExtraAttributesServoSetup]; ok {
+		for _, v := range vs {
+			if v == dutinfo.ExtraAttributesServoSetupDual {
+				envVar = append(envVar, "DUAL_V4=1")
+				break
+			}
+		}
+	}
+	if pools, ok := dut.ExtraAttributes[dutinfo.ExtraAttributesPools]; ok {
+		for _, p := range pools {
+			if strings.Contains(p, "faft-cr50") {
+				envVar = append(envVar, "CONFIG=cr50.xml")
+				break
+			}
+		}
+	}
+	containerArgs := createServodContainerArgs(true, envVar, []string{"bash", "/start_servod.sh"})
+	res, err := d.Start(ctx, containerName, containerArgs, time.Hour)
+	if err != nil {
+		return errors.Annotate(err, "start servod container").Err()
+	}
+	log.Debug(ctx, "Container started with id:%s\n with errout: %s", res.Stdout, res.Stderr)
+	// Wait 3 seconds as sometimes container is not fully initialized and fail
+	// when start ing working with servod or tooling.
+	// TODO(otabek): Move to servod-container wrapper.
+	time.Sleep(3 * time.Second)
+	// Waiting to finish servod initialization.
+	eReq := &docker.ExecRequest{
+		Timeout: 2 * time.Minute,
+		Cmd:     []string{"servodtool", "instance", "wait-for-active", "-p", sp},
+	}
+	if _, err := d.Exec(ctx, containerName, eReq); err != nil {
+		return errors.Annotate(err, "start servod container").Err()
+	}
+	log.Debug(ctx, "Servod container %s started and up!", containerName)
+	return nil
+}
+
+// defaultDockerNetwork provides network in which docker need to run.
+func defaultDockerNetwork() string {
+	network := os.Getenv("DOCKER_DEFAULT_NETWORK")
+	// TODO(b/217258787): Remove check and default value.
+	if network == "" {
+		network = "default_satlab"
+	}
+	return network
+}
+
 // StopServod stops servod daemon on servo-host.
 func (c *tlwClient) StopServod(ctx context.Context, resourceName string) error {
 	dut, err := c.getDevice(ctx, resourceName)
@@ -168,12 +376,19 @@ func (c *tlwClient) StopServod(ctx context.Context, resourceName string) error {
 		return errors.Reason("stop servod %q: servo is not found", resourceName).Err()
 	}
 	if isServodContainer(dut) {
-		return errors.Reason("Running commands on servod container is not supported yet!").Err()
+		if d, err := c.dockerClient(ctx); err != nil {
+			return errors.Annotate(err, "stop servod %q", resourceName).Err()
+		} else {
+			err := d.Remove(ctx, servoContainerName(dut), true)
+			return errors.Annotate(err, "stop servod %q", resourceName).Err()
+		}
 	}
 	s, err := c.servodPool.Get(
 		localproxy.BuildAddr(dut.ServoHost.Name),
 		int32(dut.ServoHost.ServodPort),
-		nil)
+		func() ([]string, error) {
+			return dutinfo.GenerateServodParams(dut, nil)
+		})
 	if err != nil {
 		return errors.Annotate(err, "stop servod %q", resourceName).Err()
 	}
@@ -204,55 +419,73 @@ func (c *tlwClient) CallServod(ctx context.Context, req *tlw.CallServodRequest) 
 	if dut.ServoHost == nil || dut.ServoHost.Name == "" {
 		return fail(errors.Reason("call servod %q: servo not found", req.Resource).Err())
 	}
+	// For container connect to the container as it running on the same host.
 	if isServodContainer(dut) {
-		return fail(errors.Reason("Running commands on servod container is not supported yet!").Err())
-	}
-	s, err := c.servodPool.Get(
-		localproxy.BuildAddr(dut.ServoHost.Name),
-		int32(dut.ServoHost.ServodPort),
-		func() ([]string, error) {
-			return dutinfo.GenerateServodParams(dut, req.Options)
-		})
-	if err != nil {
-		return fail(err)
-	}
-	val, err := s.Call(ctx, c.sshPool, req.Method, req.Args)
-	if err != nil {
-		return fail(err)
-	}
-	return &tlw.CallServodResponse{
-		Value: val,
-		Fault: false,
+		d, err := c.dockerClient(ctx)
+		if err != nil {
+			return fail(err)
+		}
+		addr, err := d.IPAddress(ctx, servoContainerName(dut))
+		if err != nil {
+			return fail(err)
+		}
+		rpc := tlw_xmlrpc.New(addr, dut.ServoHost.ServodPort)
+		if val, err := servod.Call(ctx, rpc, req.Method, req.Args); err != nil {
+			return fail(err)
+		} else {
+			return &tlw.CallServodResponse{
+				Value: val,
+				Fault: false,
+			}
+		}
+	} else {
+		// For labstation using port forward by ssh.
+		s, err := c.servodPool.Get(
+			localproxy.BuildAddr(dut.ServoHost.Name),
+			int32(dut.ServoHost.ServodPort),
+			func() ([]string, error) {
+				return dutinfo.GenerateServodParams(dut, req.Options)
+			})
+		if err != nil {
+			return fail(err)
+		}
+		if val, err := s.Call(ctx, c.sshPool, req.Method, req.Args); err != nil {
+			return fail(err)
+		} else {
+			return &tlw.CallServodResponse{
+				Value: val,
+				Fault: false,
+			}
+		}
 	}
 }
 
-// CallServod executes a command on servod related to resource name.
-// Commands will be run against servod on servo-host.
+// CallBluetoothPeer executes a command on bluetooth-peer service.
 func (c *tlwClient) CallBluetoothPeer(ctx context.Context, req *tlw.CallBluetoothPeerRequest) *tlw.CallBluetoothPeerResponse {
 	// Translator to convert error to response structure.
 	fail := func(err error) *tlw.CallBluetoothPeerResponse {
 		return &tlw.CallBluetoothPeerResponse{
 			Value: &xmlrpc.Value{
 				ScalarOneof: &xmlrpc.Value_String_{
-					String_: fmt.Sprintf("call servod %q: %s", req.Resource, err),
+					String_: fmt.Sprintf("call servod %q: %s", req.GetResource(), err),
 				},
 			},
 			Fault: true,
 		}
 	}
 	// Check if the name was detected by loaded device.
-	_, err := c.getDevice(ctx, req.Resource)
+	_, err := c.getDevice(ctx, req.GetResource())
 	if err != nil {
 		return fail(err)
 	}
 	s, err := c.servodPool.Get(
-		localproxy.BuildAddr(req.Resource),
+		localproxy.BuildAddr(req.GetResource()),
 		int32(deafultBluetoothPeerServerPort),
 		func() ([]string, error) { return nil, nil })
 	if err != nil {
 		return fail(err)
 	}
-	val, err := s.Call(ctx, c.sshPool, req.Method, req.Args)
+	val, err := s.Call(ctx, c.sshPool, req.GetMethod(), req.GetArgs())
 	if err != nil {
 		return fail(err)
 	}
@@ -470,6 +703,12 @@ func (c *tlwClient) cacheDevice(dut *tlw.Dut) {
 			c.hostToParents[bt.Name] = name
 		}
 	}
+	for _, router := range dut.WifiRouterHosts {
+		if router != nil && router.Name != "" {
+			c.hostTypes[router.Name] = hostTypeRouter
+			c.hostToParents[router.Name] = name
+		}
+	}
 	if dut.ChameleonHost != nil && dut.ChameleonHost.Name != "" {
 		c.hostTypes[dut.ChameleonHost.Name] = hostTypeChameleon
 		c.hostToParents[dut.ChameleonHost.Name] = name
@@ -563,10 +802,10 @@ func (c *tlwClient) Provision(ctx context.Context, req *tlw.ProvisionRequest) er
 	if req == nil {
 		return errors.Reason("provision: request is empty").Err()
 	}
-	if req.Resource == "" {
+	if req.GetResource() == "" {
 		return errors.Reason("provision: resource is not specified").Err()
 	}
-	if req.SystemImagePath == "" {
+	if req.GetSystemImagePath() == "" {
 		return errors.Reason("provision: system image path is not specified").Err()
 	}
 	log.Debug(ctx, "Started provisioning by TLS: %s", req)
@@ -580,9 +819,23 @@ func (c *tlwClient) Provision(ctx context.Context, req *tlw.ProvisionRequest) er
 	return errors.Annotate(err, "provision").Err()
 }
 
+// dockerClient provides docker client for target container by expected name of container.
+func (c *tlwClient) dockerClient(ctx context.Context) (docker.Client, error) {
+	d, err := docker.NewClient(ctx)
+	return d, errors.Annotate(err, "docker client").Err()
+}
+
 // isServodContainer checks if DUT using servod-container.
 // For now just simple check if servod container is provided.
 // Later need distinguish when container running on the same host or remove one.
 func isServodContainer(d *tlw.Dut) bool {
-	return d != nil && d.ServoHost != nil && d.ServoHost.ContainerName != ""
+	return servoContainerName(d) != ""
+}
+
+// servoContainerName returns container name specified for servo-host.
+func servoContainerName(d *tlw.Dut) string {
+	if d == nil || d.ServoHost == nil {
+		return ""
+	}
+	return d.ServoHost.ContainerName
 }

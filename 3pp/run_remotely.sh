@@ -32,6 +32,9 @@ Options:
         you're targeting. This will also affect the os dimension selected for
         the led task. By default this will use Windows as the target os (since
         most of our devs have easy local access to Linux/Mac).
+    Note: You need both 'to_build' and 'platform'. Like:
+    ./run_remotely.sh 'platform=linux-amd64' 'to_build=["tools/squashfs"]'
+    Only use 1 argument will result error.
 
 Tips:
   * If you end up uploading a bad package to your experimental prefix. You'll
@@ -68,7 +71,7 @@ Notes:
     For googlers, you can delete package following
     http://go/luci-cipd#deletepackage
     For non-googlers or you don't have permission to delete, please file crbug
-    with component Infra>Platform>Admin.
+    with component Infra>LUCI>Admin.
   * You will need to be a member of flex-internal-try-led-users.
 EOF
 
@@ -129,6 +132,8 @@ led get-builder -canary 'luci.infra-internal.try:infra-internal-presubmit' | \
   led edit -p repo_name= -p runhooks | \
   # This is always experimental
   led edit -p '$recipe_engine/runtime={"is_experimental": true}' | \
+  # 3pp is py3-only
+  led edit -experiment luci.recipes.use_python3=true |
   # Add our isolated recipes
   led edit-recipe-bundle | \
   # Add 3pp properties

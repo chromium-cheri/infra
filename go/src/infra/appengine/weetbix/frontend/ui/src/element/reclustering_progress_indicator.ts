@@ -23,9 +23,10 @@ export class ReclusteringProgressIndicator extends LitElement {
     hasRule: boolean | undefined;
 
     @property()
-    // The last updated time of the rule which defines the cluster (if any).
+    // The last updated time of the rule predicate which defines the
+    // cluster (if any).
     // This should be set if hasRule is true.
-    ruleLastUpdated: string | undefined;
+    rulePredicateLastUpdated: string | undefined;
 
     @state()
     progress: ReclusteringProgress | undefined;
@@ -41,7 +42,7 @@ export class ReclusteringProgressIndicator extends LitElement {
     show = false;
 
     // The last progress shown on the UI.
-    progressPerMille = 0;
+    progressPerMille = 1000;
 
     // The ID returned by window.setInterval. Used to manage the timer
     // used to periodically poll for status updates.
@@ -69,17 +70,17 @@ export class ReclusteringProgressIndicator extends LitElement {
     // tickerTick is called periodically. Its purpose is to obtain the
     // latest re-clustering progress if progress is not complete.
     timerTick() {
-        // Only fetch updates if the page is being shown. This avoids
+        // Only fetch updates if the indicator is being shown. This avoids
         // creating server load for no appreciable UX improvement.
-        if (document.visibilityState == 'visible' && this.progressPerMille < 1000) {
+        if (document.visibilityState == 'visible' &&
+            this.progressPerMille < 1000) {
             this.fetch();
         }
     }
 
     render() {
         if (this.progress === undefined ||
-            this.hasRule === undefined ||
-            (this.hasRule && !this.ruleLastUpdated)) {
+            (this.hasRule && !this.rulePredicateLastUpdated)) {
             // Still loading.
             return html``;
         }
@@ -93,8 +94,8 @@ export class ReclusteringProgressIndicator extends LitElement {
             progressPerMille = configProgress;
         }
 
-        if (this.hasRule && this.ruleLastUpdated) {
-            const ruleProgress = this.progressToRulesVersion(this.progress, this.ruleLastUpdated);
+        if (this.hasRule && this.rulePredicateLastUpdated) {
+            const ruleProgress = this.progressToRulesVersion(this.progress, this.rulePredicateLastUpdated);
             if (ruleProgress < progressPerMille) {
                 reclusteringTarget = "the latest rule definition";
                 progressPerMille = ruleProgress;

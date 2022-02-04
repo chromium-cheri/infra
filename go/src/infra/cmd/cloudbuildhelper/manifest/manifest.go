@@ -155,6 +155,12 @@ type Manifest struct {
 	// controlled via "-infra" command line flag (defaults to "dev").
 	Infra map[string]Infra `yaml:"infra"`
 
+	// CloudBuild specifies what Cloud Build configuration to use.
+	//
+	// All available configurations are defined in `cloudbuild` section of `infra`
+	// section. This field allows to pick the active one of this target.
+	CloudBuild CloudBuildConfig `yaml:"cloudbuild,omitempty"`
+
 	// Build defines a series of local build steps.
 	//
 	// Each step may add more files to the context directory. The actual
@@ -185,13 +191,14 @@ type Infra struct {
 
 	// Registry is a Cloud Registry to push images to e.g. "gcr.io/something".
 	//
-	// If empty, images will be built and then just discarded (will not be pushed
-	// anywhere). Useful to verify Dockerfile is working without accumulating
-	// cruft.
+	// Required when using Cloud Build.
 	Registry string `yaml:"registry"`
 
-	// CloudBuild contains configuration of Cloud Build infrastructure.
-	CloudBuild CloudBuildConfig `yaml:"cloudbuild"`
+	// CloudBuild contains configuration presets of Cloud Build infrastructure.
+	//
+	// Each entry defines a named Cloud Build configuration that can be referenced
+	// in individual manifests via `builder` field of `cloudbuild` section.
+	CloudBuild map[string]CloudBuildBuilder `yaml:"cloudbuild"`
 
 	// Notify indicates what downstream services to notify once the image is
 	// built.
@@ -240,22 +247,129 @@ func (n *NotifyConfig) DestinationID() string {
 func (i *Infra) rebaseOnTop(b Infra) {
 	setIfEmpty(&i.Storage, b.Storage)
 	setIfEmpty(&i.Registry, b.Registry)
-	i.CloudBuild.rebaseOnTop(b.CloudBuild)
+
+	// We support only adding CloudBuild configs, not overriding existing ones.
+	// Copy all entries in 'b' that are not in 'i'.
+	for k, v := range b.CloudBuild {
+		if _, ok := i.CloudBuild[k]; !ok {
+			if i.CloudBuild == nil {
+				i.CloudBuild = make(map[string]CloudBuildBuilder, 1)
+			}
+			i.CloudBuild[k] = v
+		}
+	}
+
 	if len(b.Notify) != 0 {
 		i.Notify = append([]NotifyConfig(nil), b.Notify...)
 	}
 }
 
-// CloudBuildConfig contains configuration of Cloud Build infrastructure.
+// CloudBuildBuilder contains a configuration of Cloud Build infrastructure.
+//
+// It has a name. Individual targets can specify what configuration they want
+// to use via `builder` field of `cloudbuild` section.
+type CloudBuildBuilder struct {
+	// Project is Google Cloud Project name that hosts the Cloud Build instance.
+	Project string `yaml:"project"`
+
+	// Pool is a private worker pool to run builds on (if any).
+	Pool *WorkerPool `yaml:"pool,omitempty"`
+
+	// Executable is a name of the container to execute as Cloud Build step.
+	//
+	// May include ":<tag>" suffix. Its working directory will be "/workspace" and
+	// it will be populated with files from the context directory, as prepared by
+	// the cloudbuildhelper.
+	Executable string `yaml:"executable"`
+
+	// Args is command line arguments to pass to the executable.
+	//
+	// Following tokens will be substituted by the cloudbuildhelper before passing
+	// the command to Cloud Build:
+	//   * ${CBH_DOCKER_IMAGE}: the full image name (including the registry prefix
+	//     and ":<tag>" suffix) that the Cloud Build step should build.
+	//   * ${CBH_DOCKER_LABELS}: list of ["--label", "k=v", "--label", "k=v", ...]
+	//     pairs with all labels to pass to `docker build`. Can be passed directly
+	//     to `docker build`.
+	Args []string `yaml:"args"`
+
+	// PushesExplicitly, if true, indicates the step pushes the final image to
+	// the registry itself, instead of relying on Cloud Build to do the push.
+	//
+	// Note that PushesExplicitly == true somewhat reduces security properties of
+	// the build, since the pushed image can theoretically be replaced with
+	// something else between the moment it was pushed by the builder and
+	// cloudbuildhelper resolves its tag into a SHA256 digest. When pushing via
+	// Cloud Build (i.e. PushesExplicitly == false) Cloud Build reports the image
+	// SHA256 digest directly (based on its local docker cache) and the tag is
+	// not used at all.
+	PushesExplicitly bool `yaml:"pushes_explicitly"`
+
+	// Timeout is how long the Cloud Build build is allowed to run.
+	//
+	// Default timeout is ten minutes. Specified as a duration in seconds,
+	// terminated by 's'. Example: "3.5s".
+	Timeout string `yaml:"timeout"`
+}
+
+// WorkerPool is an ID of a worker pool within a project.
+type WorkerPool struct {
+	// Region is a Cloud Region that hosts this pool.
+	Region string `yaml:"region"`
+	// ID is the short pool ID.
+	ID string `yaml:"id"`
+}
+
+// CloudBuildConfig contains target-specific Cloud Build configuration.
+//
+// It is used to select/tweak a named configuration preset specified in
+// `cloudbuild` field of `infra` section.
 type CloudBuildConfig struct {
-	Project string `yaml:"project"` // name of Cloud Project to use for builds
-	Docker  string `yaml:"docker"`  // version of "docker" tool to use for builds
+	Builder string `yaml:"builder"` // what named configuration to use
 }
 
 // rebaseOnTop implements "extends" logic.
 func (c *CloudBuildConfig) rebaseOnTop(b CloudBuildConfig) {
-	setIfEmpty(&c.Project, b.Project)
-	setIfEmpty(&c.Docker, b.Docker)
+	setIfEmpty(&c.Builder, b.Builder)
+}
+
+// ResolveCloudBuildConfig combines CloudBuildConfig specified in the target
+// manifest with the corresponding CloudBuildBuilder in this infra section
+// and returns the resolved validated configuration to use when calling
+// Cloud Build.
+func (i *Infra) ResolveCloudBuildConfig(cfg CloudBuildConfig) (*CloudBuildBuilder, error) {
+	if cfg.Builder == "" {
+		return nil, errors.Reason("cloudbuild.builder is required when using Cloud Build").Err()
+	}
+	builder, ok := i.CloudBuild[cfg.Builder]
+	if !ok {
+		return nil, errors.Reason("cloudbuild.builder references unknown Cloud Build builder %q", cfg.Builder).Err()
+	}
+
+	if builder.Project == "" {
+		return nil, errors.Reason("infra[...].cloudbuild[...].project is required when using Cloud Build").Err()
+	}
+
+	// By default do regular "docker build" calls.
+	if builder.Executable == "" {
+		builder.Executable = "gcr.io/cloud-builders/docker:latest"
+	}
+	if len(builder.Args) == 0 {
+		builder.Args = []string{
+			"build",
+			".",
+			"--network", "cloudbuild", // this is what "gcloud build submit" uses, it is documented
+			"--no-cache", // state of the cache on Cloud Build workers is not well defined
+			"--tag", "${CBH_DOCKER_IMAGE}",
+			"${CBH_DOCKER_LABELS}",
+		}
+	}
+
+	if builder.Timeout == "" {
+		builder.Timeout = "600s"
+	}
+
+	return &builder, nil
 }
 
 // BuildStep is one local build operation.
@@ -632,6 +746,8 @@ func (m *Manifest) rebaseOnTop(b *Manifest) {
 			m.Infra[k] = v
 		}
 	}
+
+	m.CloudBuild.rebaseOnTop(b.CloudBuild)
 
 	// Steps are just joined (base ones first).
 	m.Build = append(b.Build, m.Build...)

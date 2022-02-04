@@ -2,10 +2,10 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-import { LitElement, html, customElement, property, css, state } from 'lit-element';
-import { BeforeEnterObserver, RouterLocation } from '@vaadin/router';
-import { RuleChangedEvent } from './rule_section';
+import { LitElement, html, customElement, property, css, state, TemplateResult } from 'lit-element';
+import { BeforeEnterObserver, RouterLocation, Router } from '@vaadin/router';
 
+import { RuleChangedEvent } from './rule_section';
 import "./failure_table.ts";
 import './reclustering_progress_indicator.ts';
 import './rule_section.ts';
@@ -29,35 +29,33 @@ export class ClusterPage extends LitElement implements BeforeEnterObserver {
     cluster: Cluster | undefined;
 
     @state()
-    // When the displayed rule (if any) was last updated. This is provided to
-    // the reclustering progress indicator to show the correct re-clustering
-    // status.
-    ruleLastUpdated: string = '';
+    // When the displayed rule's predicate (if any) was last updated.
+    // This is provided to the reclustering progress indicator to show
+    // the correct re-clustering status.
+    rulePredicateLastUpdated: string = '';
 
     onBeforeEnter(location: RouterLocation) {
         // Take the first parameter value only.
         this.project = typeof location.params.project == 'string' ? location.params.project : location.params.project[0];
-        this.clusterAlgorithm = typeof location.params.algorithm == 'string' ? location.params.algorithm : location.params.algorithm[0];
+        if (location.params.algorithm) {
+            // Via /p/:project/clusters/:algorithm/:id.
+            this.clusterAlgorithm = typeof location.params.algorithm == 'string' ? location.params.algorithm : location.params.algorithm[0];
+        } else {
+            // /p/:project/rules/:id.
+            this.clusterAlgorithm = 'rules-v1';
+        }
         this.clusterId = typeof location.params.id == 'string' ? location.params.id : location.params.id[0];
     }
 
     connectedCallback() {
         super.connectedCallback();
 
-        this.ruleLastUpdated = "";
+        this.rulePredicateLastUpdated = "";
         this.refreshAnalysis();
     }
 
     render() {
         const c = this.cluster;
-        const clusterCriteriaValue = (cluster: Cluster): string => {
-            if (cluster.clusterId.algorithm.startsWith("testname-")) {
-                return cluster.exampleTestId;
-            } else if (cluster.clusterId.algorithm.startsWith("failurereason-")) {
-                return cluster.exampleFailureReason;
-            }
-            return `${cluster.clusterId.algorithm}/${cluster.clusterId.id}`;
-        }
         const metric = (counts: Counts): number => {
             return counts.nominal;
         }
@@ -68,22 +66,26 @@ export class ClusterPage extends LitElement implements BeforeEnterObserver {
                 <rule-section
                     project=${this.project}
                     ruleId=${this.clusterId}
-                    @rulechanged=${this.ruleChanged}>
+                    @rulechanged=${this.onRuleChanged}>
                 </rule-section>
             `;
         } else if (c !== undefined) {
             var criteriaName = ""
             if (this.clusterAlgorithm.startsWith("testname-")) {
                 criteriaName = "Test name-based clustering";
-            } else if (this.clusterAlgorithm.startsWith("failurereason-")) {
+            } else if (this.clusterAlgorithm.startsWith("reason-")) {
                 criteriaName = "Failure reason-based clustering";
+            }
+            let newRuleButton : TemplateResult = html``
+            if (c.failureAssociationRule) {
+                newRuleButton = html`<mwc-button class="new-rule-button" raised @click=${this.newRuleClicked}>New Rule from Cluster</mwc-button>`;
             }
 
             definitionSection = html`
             <div class="definition-box-container">
-                <pre class="definition-box">${clusterCriteriaValue(c)}</pre>
+                <pre class="definition-box">${c.title}</pre>
             </div>
-            <table>
+            <table class="definition-table">
                 <tbody>
                     <tr>
                         <th>Type</th>
@@ -95,6 +97,7 @@ export class ClusterPage extends LitElement implements BeforeEnterObserver {
                     </tr>
                 </tbody>
             </table>
+            ${newRuleButton}
             `
         }
 
@@ -137,7 +140,7 @@ export class ClusterPage extends LitElement implements BeforeEnterObserver {
         <reclustering-progress-indicator
             project=${this.project}
             ?hasrule=${this.clusterAlgorithm.startsWith("rules-")}
-            ruleLastUpdated=${this.ruleLastUpdated}
+            rulePredicateLastUpdated=${this.rulePredicateLastUpdated}
             @refreshanalysis=${this.refreshAnalysis}>
         </reclustering-progress-indicator>
         <div id="container">
@@ -151,10 +154,23 @@ export class ClusterPage extends LitElement implements BeforeEnterObserver {
         `;
     }
 
+    newRuleClicked() {
+        if (!this.cluster) {
+            throw new Error('invariant violated: newRuleClicked cannot be called before cluster is loaded');
+        }
+        const projectEncoded = encodeURIComponent(this.project);
+        const ruleEncoded = encodeURIComponent(this.cluster.failureAssociationRule);
+        const sourceAlgEncoded = encodeURIComponent(this.clusterAlgorithm);
+        const sourceIdEncoded = encodeURIComponent(this.clusterId);
+
+        const newRuleURL = `/p/${projectEncoded}/rules/new?rule=${ruleEncoded}&sourceAlg=${sourceAlgEncoded}&sourceId=${sourceIdEncoded}`;
+        Router.go(newRuleURL);
+    }
+
     // Called when the rule displayed in the rule section is loaded
     // for the first time, or updated.
-    ruleChanged(e: CustomEvent<RuleChangedEvent>) {
-        this.ruleLastUpdated = e.detail.lastUpdated;
+    onRuleChanged(e: CustomEvent<RuleChangedEvent>) {
+        this.rulePredicateLastUpdated = e.detail.predicateLastUpdated;
     }
 
     // (Re-)loads cluster impact analysis. Called on page load or
@@ -201,6 +217,9 @@ export class ClusterPage extends LitElement implements BeforeEnterObserver {
             white-space: pre-wrap;
             overflow-wrap: anywhere;
         }
+        .new-rule-button {
+            margin-top: 10px;
+        }
         table {
             border-collapse: collapse;
             max-width: 100%;
@@ -226,6 +245,8 @@ export class ClusterPage extends LitElement implements BeforeEnterObserver {
 // Cluster is the cluster information sent by the server.
 interface Cluster {
     clusterId: ClusterId;
+    title: string;
+    failureAssociationRule: string;
     presubmitRejects1d: Counts;
     presubmitRejects3d: Counts;
     presubmitRejects7d: Counts;
@@ -235,11 +256,6 @@ interface Cluster {
     failures1d: Counts;
     failures3d: Counts;
     failures7d: Counts;
-    affectedTests1d: SubCluster[] | null;
-    affectedTests3d: SubCluster[] | null;
-    affectedTests7d: SubCluster[] | null;
-    exampleFailureReason: string;
-    exampleTestId: string;
 }
 
 interface Counts {
@@ -252,9 +268,4 @@ interface Counts {
 interface ClusterId {
     algorithm: string;
     id: string;
-}
-
-interface SubCluster {
-    value: string;
-    numFails: number;
 }

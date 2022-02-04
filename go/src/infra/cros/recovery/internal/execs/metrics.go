@@ -10,6 +10,8 @@ import (
 
 	"infra/cros/recovery/internal/log"
 	"infra/cros/recovery/logger/metrics"
+
+	"go.chromium.org/luci/common/errors"
 )
 
 // CloserFunc is a function that updates an action and is NOT safe to use in a defer block WITHOUT CHECKING FOR NIL.
@@ -31,18 +33,26 @@ import (
 //
 type CloserFunc = func(context.Context, error)
 
-// NewMetric creates a new metric. Neither the action nor the closer function that NewMetrics returns will
-// ever be nil.
-// TODO(gregorynisbet): Consider adding a time parameter.
-func (a *RunArgs) NewMetric(ctx context.Context, kind string) (*metrics.Action, CloserFunc) {
+// NewMetric creates a new metric.
+func (a *RunArgs) NewMetric(ctx context.Context, kind string) (*metrics.Action, CloserFunc, error) {
+	// Keep this function up to date with the call to args.Metrics.Create in recovery.go
+	if a == nil {
+		return nil, nil, errors.Reason("new metrics: run args cannot be nil").Err()
+	}
+	dutName := ""
+	if a.DUT != nil {
+		dutName = a.DUT.Name
+	}
 	startTime := time.Now()
 	action := &metrics.Action{
 		ActionKind:     kind,
 		StartTime:      startTime,
 		SwarmingTaskID: a.SwarmingTaskID,
 		BuildbucketID:  a.BuildbucketID,
+		Hostname:       dutName,
 	}
-	return createMetric(ctx, a.Metrics, action)
+	m, c := createMetric(ctx, a.Metrics, action)
+	return m, c, nil
 }
 
 // CreateMetric creates a metric with an actionKind, and a startTime.
@@ -72,9 +82,11 @@ func createMetric(ctx context.Context, m metrics.Metrics, action *metrics.Action
 	}
 	closer := func(ctx context.Context, e error) {
 		if m == nil {
+			log.Debug(ctx, "forgivable error while creating metric, nil metrics")
 			return
 		}
 		if a == nil {
+			log.Debug(ctx, "forgivable error while creating metric, nil action")
 			return
 		}
 		a.Status = metrics.ActionStatusUnspecified

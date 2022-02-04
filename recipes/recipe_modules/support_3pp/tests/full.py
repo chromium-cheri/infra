@@ -7,7 +7,7 @@ from recipe_engine.recipe_api import Property
 
 from RECIPE_MODULES.infra.support_3pp.resolved_spec import PACKAGE_EPOCH
 
-PYTHON_VERSION_COMPATIBILITY = "PY2+3"
+PYTHON_VERSION_COMPATIBILITY = "PY3"
 
 DEPS = [
   'recipe_engine/buildbucket',
@@ -61,8 +61,8 @@ def RunSteps(api, GOOS, GOARCH, experimental, load_dupe, package_prefix,
       api.support_3pp.load_packages_from_path(
         builder.join('dup_repo'))
 
-    _, unsupported = api.support_3pp.ensure_uploaded(
-      pkgs, '%s-%s' % (GOOS, GOARCH))
+    cipd_platform = '%s-%s' % (GOOS, GOARCH)
+    _, unsupported = api.support_3pp.ensure_uploaded(pkgs, cipd_platform)
 
     excluded = set()
     if 'unsupported' in pkgs:
@@ -71,11 +71,13 @@ def RunSteps(api, GOOS, GOARCH, experimental, load_dupe, package_prefix,
       excluded.add('unsupported_no_method')
     if api.platform.is_win and 'tools/posix_tool' in pkgs:
       excluded.add('tools/posix_tool')
+    if GOOS != 'linux':
+      excluded.add('tools/fetch_and_package')
     assert unsupported == excluded, (
         'Expected: %r. Got: %r' %(excluded, unsupported))
 
     # doing it again should hit caches
-    api.support_3pp.ensure_uploaded(pkgs, '%s-%s' % (GOOS, GOARCH))
+    api.support_3pp.ensure_uploaded(pkgs, cipd_platform)
 
 
 def GenTests(api):
@@ -457,9 +459,12 @@ def GenTests(api):
         'find archives to unpack',
       ), api.file.glob_paths(['archive.tgz']))
     else:
-      test += api.step_data(mk_name(
-          'building tools/windows_experiment', 'fetch.py latest',
-      ), stdout=api.raw_io.output('2.0.0.windows.1'))
+      test += api.step_data(
+          mk_name(
+              'building tools/windows_experiment',
+              'fetch.py latest',
+          ),
+          stdout=api.raw_io.output_text('2.0.0.windows.1'))
 
     for pkg_path, spec in pkgs:
       pkg_spec_dir = pkg_repo_path % sep.join(pkg_path.split('/'))
@@ -733,8 +738,8 @@ def GenTests(api):
   upload { pkg_prefix: "tools" }
   '''
   yield (api.test('cross-compile-self-dep') + api.platform('linux', 64) +
-         api.properties(GOOS='linux', GOARCH='arm64')
-         + api.properties(key_path=KEY_PATH) + api.step_data(
+         api.properties(GOOS='linux', GOARCH='arm64') +
+         api.properties(key_path=KEY_PATH, py3_scripts=True) + api.step_data(
              'find package specs',
              api.file.glob_paths(['dir_build_tools/self_dependency/3pp.pb'])) +
          api.step_data(

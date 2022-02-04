@@ -23,16 +23,22 @@ pins:
   digest: sha256:0f71fa8d4d2d4292c3c617fda2b36f6dabe5c8b6e34c3dc5b0d17d4e704bd39c
 - image: docker.io/library/ubuntu
   tag: "18.04"
-  digest: sha256:37b7471c1945a2a12e5a57488ee4e3e216a8369d0b9ee1ec2e41db9c2c1e3d22
+  digest: sha256:c2aa13782650aa7ade424b12008128b60034c795f25456e8eb552d0a0f447cad
 - image: docker.io/library/ubuntu
   tag: "20.04"
-  digest: sha256:b5a61709a9a44284d88fb12e5c48db0409cfad5b69d4ff8224077c57302df9cf
+  digest: sha256:669e010b58baf5beb2836b253c1fd5768333f0d1dbcb834f7c07a4dc93f474be
 - image: docker.io/library/ubuntu
   tag: focal
-  digest: sha256:b5a61709a9a44284d88fb12e5c48db0409cfad5b69d4ff8224077c57302df9cf
+  digest: sha256:669e010b58baf5beb2836b253c1fd5768333f0d1dbcb834f7c07a4dc93f474be
 - image: docker.io/library/ubuntu
   tag: xenial
   digest: sha256:0f71fa8d4d2d4292c3c617fda2b36f6dabe5c8b6e34c3dc5b0d17d4e704bd39c
 - image: gcr.io/distroless/static
   tag: latest
   digest: sha256:8ad6f3ec70dad966479b9fb48da991138c72ba969859098ec689d1450c2e6c97
+- image: mcr.microsoft.com/windows/nanoserver
+  tag: "1809"
+  digest: sha256:a608d7e96462ad9de894c98de74ac5c08c4624a40c6332d78d3a38c1939e1f62
+- image: mcr.microsoft.com/windows/servercore
+  tag: ltsc2019
+  digest: sha256:ab693245cc2f6c018a5718b9ded9eac109629e207907df81991f449d138cd85c

@@ -110,8 +110,10 @@ var defaultGitRetryRegexpSource = []string{
 	`fatal: expected flush after ref listing`,
 	`fatal: expected response end packet after ref listing`,
 	`error: .* did not send all necessary objects`,
-	`fatal: .*: OpenSSL SSL_read: SSL_ERROR_SYSCALL, errno`,
+	`fatal: .*: OpenSSL SSL_\w+: SSL_ERROR_SYSCALL`,
+	`fatal: .*: SSL_\w+ returned SYSCALL`,
 	`fatal: .*: Empty reply from server`,
+	`fatal: early EOF`,
 
 	// fxbug.dev/91419
 	`fatal: .* trying to write ref .* with nonexistent object`,

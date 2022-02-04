@@ -29,7 +29,7 @@ type Result struct {
 }
 
 // Run runs provisioning software dependencies per DUT.
-func Run(ctx context.Context, device *api.CrosToolRunnerProvisionRequest_Device, inventoryServer *lab_api.IpEndpoint, crosDutContainer, crosProvisionContainer *build_api.ContainerImageInfo) *Result {
+func Run(ctx context.Context, device *api.CrosToolRunnerProvisionRequest_Device, crosDutContainer, crosProvisionContainer *build_api.ContainerImageInfo, token string) *Result {
 	res := &Result{
 		Out: &api.CrosProvisionResponse{
 			Id: device.GetDut().GetId(),
@@ -44,17 +44,16 @@ func Run(ctx context.Context, device *api.CrosToolRunnerProvisionRequest_Device,
 		res.Err = errors.Reason("run provision: DUT input is empty").Err()
 		return res
 	}
-	if inventoryServer == nil {
-		res.Err = errors.Reason("run provision: local address is not provided").Err()
-		return res
-	}
 	dutName := res.Out.Id.GetValue()
 	log.Printf("Preparing for provisioning of %q, with: %s", dutName, device.GetProvisionState())
 
 	// Create separate network to run docker independent.
 	log.Printf("--> Creating the network for %q ...", dutName)
 	networkName := dutName
-	defer docker.RemoveNetwork(ctx, networkName)
+	defer func() {
+		docker.RemoveNetwork(ctx, networkName)
+	}()
+
 	if err := docker.CreateNetwork(ctx, networkName); err != nil {
 		res.Err = errors.Annotate(err, "run provision").Err()
 		return res
@@ -62,8 +61,10 @@ func Run(ctx context.Context, device *api.CrosToolRunnerProvisionRequest_Device,
 	log.Printf("--> Network was created for %q ...", dutName)
 
 	log.Printf("--> Starting cros-dut service for %q ...", dutName)
-	dutService, err := services.CreateDutService(ctx, crosDutContainer, dutName, networkName, inventoryServer)
-	defer dutService.Remove(ctx)
+	dutService, err := services.CreateDutService(ctx, crosDutContainer, dutName, networkName, token)
+	defer func() {
+		dutService.Remove(ctx)
+	}()
 	if err != nil {
 		res.Err = errors.Annotate(err, "run provision").Err()
 		return res
@@ -75,7 +76,7 @@ func Run(ctx context.Context, device *api.CrosToolRunnerProvisionRequest_Device,
 		res.Err = errors.Annotate(err, "run provision: create temp dir").Err()
 		return res
 	}
-	defer os.RemoveAll(dir)
+	defer func() { os.RemoveAll(dir) }()
 
 	log.Printf("--> Starting cros-provision service for %q ...", dutName)
 	provisionReq := &api.CrosProvisionRequest{
@@ -85,9 +86,8 @@ func Run(ctx context.Context, device *api.CrosToolRunnerProvisionRequest_Device,
 			Address: dutService.Name,
 			Port:    int32(dutService.ServicePort),
 		},
-		InventoryServer: inventoryServer,
 	}
-	provisionService, err := services.RunProvisionCLI(ctx, crosProvisionContainer, networkName, provisionReq, dir)
+	provisionService, err := services.RunProvisionCLI(ctx, crosProvisionContainer, networkName, provisionReq, dir, token)
 	defer func() {
 		if provisionService != nil {
 			provisionService.Remove(ctx)

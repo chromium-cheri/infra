@@ -77,6 +77,7 @@ func Run(ctx context.Context, args *RunArgs) (rErr error) {
 				status = metrics.ActionStatusSuccess
 				failReason = rErr.Error()
 			}
+			// Keep this call up to date with NewMetric in execs.go.
 			_, err := args.Metrics.Create(
 				ctx,
 				&metrics.Action{
@@ -85,6 +86,7 @@ func Run(ctx context.Context, args *RunArgs) (rErr error) {
 					StopTime:       stop,
 					SwarmingTaskID: args.SwarmingTaskID,
 					BuildbucketID:  args.BuildbucketID,
+					Hostname:       args.UnitName,
 					// TODO(gregorynisbet): add status and FailReason.
 					Status:     status,
 					FailReason: failReason,
@@ -334,6 +336,9 @@ func runDUTPlans(ctx context.Context, dut *tlw.Dut, config *planpb.Configuration
 		for _, planName := range planNames {
 			resources := collectResourcesForPlan(planName, execArgs.DUT)
 			for _, resource := range resources {
+				if sh := execArgs.DUT.ServoHost; sh != nil && sh.Name == resource && sh.ContainerName != "" {
+					continue
+				}
 				if err := localproxy.RegHost(ctx, resource); err != nil {
 					return errors.Annotate(err, "run plans: create proxy for %q", resource).Err()
 				}
@@ -412,7 +417,7 @@ func runDUTPlanPerResource(ctx context.Context, resource, planName string, plan 
 }
 
 // collectResourcesForPlan collect resource names for supported plan.
-// Mostly we have one resource per plan by in some cases we can have more
+// Mostly we have one resource per plan but in some cases we can have more
 // resources and then we will run the same plan for each resource.
 func collectResourcesForPlan(planName string, dut *tlw.Dut) []string {
 	switch planName {
@@ -434,6 +439,12 @@ func collectResourcesForPlan(planName string, dut *tlw.Dut) []string {
 		if dut.ChameleonHost != nil {
 			return []string{dut.ChameleonHost.Name}
 		}
+	case PlanWifiRouter:
+		var resources []string
+		for _, router := range dut.WifiRouterHosts {
+			resources = append(resources, router.Name)
+		}
+		return resources
 	}
 	return nil
 }
@@ -483,6 +494,7 @@ const (
 	PlanServo         = "servo"
 	PlanChameleon     = "chameleon"
 	PlanBluetoothPeer = "bluetooth_peer"
+	PlanWifiRouter    = "wifi_router"
 	// That is final plan which will run always if present in configuration.
 	// The goal is execution final step to clean up stages if something left
 	// over in the devices.

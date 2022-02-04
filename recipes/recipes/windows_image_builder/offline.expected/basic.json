@@ -5,7 +5,7 @@
   },
   {
     "cmd": [
-      "python",
+      "python3",
       "-u",
       "RECIPE_MODULE[depot_tools::bot_update]\\resources\\bot_update.py",
       "--spec-path",
@@ -78,7 +78,7 @@
   },
   {
     "cmd": [
-      "python",
+      "python3",
       "-u",
       "RECIPE_REPO[depot_tools]\\gclient.py",
       "runhooks"
@@ -192,7 +192,7 @@
   },
   {
     "cmd": [],
-    "name": "Pin all the required artifacts"
+    "name": "Process the customizations in test_config"
   },
   {
     "cmd": [],
@@ -330,15 +330,7 @@
   },
   {
     "cmd": [],
-    "name": "Download all available packages"
-  },
-  {
-    "cmd": [],
     "name": "execute config test_config"
-  },
-  {
-    "cmd": [],
-    "name": "Upload all available packages"
   },
   {
     "name": "$result"

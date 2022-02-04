@@ -7,6 +7,7 @@ package tasks
 import (
 	"context"
 	"os"
+	"os/signal"
 
 	"github.com/maruel/subcommands"
 	"go.chromium.org/luci/auth/client/authcli"
@@ -89,6 +90,22 @@ func (c *localRecoveryRun) innerRun(a subcommands.Application, args []string, en
 		ctx = logging.SetLevel(ctx, logging.Debug)
 	}
 
+	// React to user cancel.
+	ctx, cancel := context.WithCancel(ctx)
+	cs := make(chan os.Signal, 1)
+	signal.Notify(cs, os.Interrupt)
+	defer func() {
+		signal.Stop(cs)
+		cancel()
+	}()
+	go func() {
+		select {
+		case <-cs:
+			cancel()
+		case <-ctx.Done():
+		}
+	}()
+
 	tn := tasknames.Recovery
 	if c.deployTask {
 		tn = tasknames.Deploy
@@ -117,7 +134,7 @@ func (c *localRecoveryRun) innerRun(a subcommands.Application, args []string, en
 	if err != nil {
 		return errors.Annotate(err, "local recovery: create tlw access").Err()
 	}
-	defer access.Close()
+	defer access.Close(ctx)
 	in := &recovery.RunArgs{
 		UnitName:              unit,
 		Access:                access,

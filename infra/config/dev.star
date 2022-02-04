@@ -11,7 +11,7 @@ This is also enforced by PRESUBMIT.py script.
 
 load("//lib/infra.star", "infra")
 
-lucicfg.check_version("1.30.1", "Please update depot_tools")
+lucicfg.check_version("1.30.9", "Please update depot_tools")
 
 # Global recipe defaults
 luci.recipe.defaults.cipd_version.set("refs/heads/main")
@@ -90,7 +90,6 @@ luci.bucket(name = "ci")
 
 luci.builder.defaults.experiments.set({
     "luci.buildbucket.bbagent_getbuild": 100,
-    "luci.use_realms": 100,
 })
 luci.builder.defaults.execution_timeout.set(30 * time.minute)
 

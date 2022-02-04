@@ -19,14 +19,14 @@ deps = {
 
   # Used to initiate bootstrapping.
   #
-  # This commit resolves to tag "15.1.0".
+  # This commit resolves to tag "16.7.12".
   "infra/bootstrap/virtualenv-ext":
      "{external_github}/pypa/virtualenv@" +
-     "2db288fe1f8b6755f8df53b8a8a0667a0f71b1cf",
+     "fdfec65ff031997503fb409f365ee3aeb4c2c89f",
 
   "infra/luci":
      "{chromium_git}/infra/luci/luci-py@" +
-     "2ff15b5aad5a1c9ba770912d2af9fc6c53fa2261",
+     "f635747d07e8f448917f88a26a10c4d4be6795cd",
 
   # This unpinned dependency is present because it is used by the trybots for
   # the recipes-py repo; They check out infra with this at HEAD, and then apply
@@ -39,15 +39,15 @@ deps = {
 
   "infra/go/src/go.chromium.org/luci":
      "{chromium_git}/infra/luci/luci-go@" +
-     "91f77907dd973287f172d8f53ded3521e0e09a7e",
+     "f485818c297594771783fdebe7021eabc8ac6b22",
 
   "infra/go/src/go.chromium.org/chromiumos/config":
      "{chromium_git}/chromiumos/config@" +
-     "df3b378e334cd468adfaaaf3e8dfdc381467c183",
+     "86cfa5da1e78e2d229504ec6bb8faa3f876aa42b",
 
   "infra/go/src/go.chromium.org/chromiumos/infra/proto":
      "{chromium_git}/chromiumos/infra/proto@" +
-     "302692f78fca5d80ddc8fa0ac25d286a5a728877",
+     "fafc403c5ccc1c5d876c1335cf5c0c95959fed3b",
 
   # Appengine third_party DEPS
   "infra/appengine/third_party/bootstrap":
@@ -59,8 +59,8 @@ deps = {
      "76162a98044f2a481e2ef34d32b7e8196e534b78",
 
   "infra/appengine/third_party/six":
-     "{chromium_git}/external/bitbucket.org/gutworth/six.git@" +
-     "06daa9c7a4b43c49bf2a3d588c52672e1c5e3a2c",
+     "{external_github}/benjaminp/six.git@" +
+     "65486e4383f9f411da95937451205d3c7b61b9e1",
 
   "infra/appengine/third_party/oauth2client":
      "{external_github}/google/oauth2client.git@" +

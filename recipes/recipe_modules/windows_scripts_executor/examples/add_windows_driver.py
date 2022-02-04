@@ -21,6 +21,8 @@ DEPS = [
     'windows_scripts_executor'
 ]
 
+PYTHON_VERSION_COMPATIBILITY = 'PY3'
+
 PROPERTIES = wib.Image
 
 key = '4587561855fcc569fc485e4f74b693870fd0d61eea5f40e9cef2ec9821d240a7'
@@ -30,10 +32,9 @@ customization = 'add_windows_driver'
 
 def RunSteps(api, config):
   api.windows_scripts_executor.init(config)
-  api.windows_scripts_executor.pin_available_sources()
-  api.windows_scripts_executor.gen_canonical_configs(config)
-  api.windows_scripts_executor.download_available_packages()
-  api.windows_scripts_executor.execute_config(config)
+  custs = api.windows_scripts_executor.process_customizations()
+  api.windows_scripts_executor.download_all_packages(custs)
+  api.windows_scripts_executor.execute_customizations(custs)
 
 
 def GenTests(api):

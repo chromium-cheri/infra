@@ -22,6 +22,8 @@ DEPS = [
     'recipe_engine/raw_io',
 ]
 
+PYTHON_VERSION_COMPATIBILITY = 'PY3'
+
 PROPERTIES = wib.Image
 
 image = 'git_src_test'
@@ -32,10 +34,9 @@ arch = 'x86'
 
 def RunSteps(api, config):
   api.windows_scripts_executor.init(config)
-  api.windows_scripts_executor.pin_available_sources()
-  api.windows_scripts_executor.gen_canonical_configs(config)
-  api.windows_scripts_executor.download_available_packages()
-  api.windows_scripts_executor.execute_config(config)
+  custs = api.windows_scripts_executor.process_customizations()
+  api.windows_scripts_executor.download_all_packages(custs)
+  api.windows_scripts_executor.execute_customizations(custs)
 
 
 def GenTests(api):
@@ -51,6 +52,9 @@ def GenTests(api):
           dst='Windows\\System32',
       ))
 
+  STARTNET_URL = 'chromium.dev/+/ef70cb069518e6dc3ff24bfae7f195de5099c377/' +\
+                 'windows/artifacts/startnet.cmd'
+
   ACTION_ADD_DISKPART = actions.Action(
       add_file=actions.AddFile(
           name='add_diskpart_file',
@@ -62,6 +66,9 @@ def GenTests(api):
           dst='Windows\\System32',
       ))
 
+  DISKPART_URL = 'chromium.dev/+/ef70cb069518e6dc3ff24bfae7f195de5099c377/' +\
+                 'windows/artifacts/diskpart.txt'
+
   yield (api.test('Add git src in action', api.platform('win', 64)) +
          # run a config for adding startnet file to wim
          api.properties(
@@ -70,11 +77,10 @@ def GenTests(api):
          # mock all the init and deinit steps
          t.MOCK_WPE_INIT_DEINIT_SUCCESS(api, key, arch, image, customization) +
          # mock pin of the git src
-         t.GIT_PIN_FILE(api, 'HEAD', 'windows/artifacts/startnet.cmd', 'HEAD') +
+         t.GIT_PIN_FILE(api, image, customization, 'HEAD',
+                        'windows/artifacts/startnet.cmd', 'HEAD') +
          # mock adding the file to wim
-         t.ADD_GIT_FILE(api, image, customization,
-                        'ef70cb069518e6dc3ff24bfae7f195de5099c377',
-                        'windows\\artifacts\\startnet.cmd') +
+         t.ADD_FILE(api, image, customization, STARTNET_URL) +
          api.post_process(StatusSuccess) +  # recipe should pass
          api.post_process(DropExpectation))
 
@@ -89,15 +95,12 @@ def GenTests(api):
       # mock all the init and deinit steps
       t.MOCK_WPE_INIT_DEINIT_SUCCESS(api, key, arch, image, customization) +
       # mock pin of the git src, should only happen once
-      t.GIT_PIN_FILE(api, 'HEAD', 'windows/artifacts/startnet.cmd', 'HEAD') +
+      t.GIT_PIN_FILE(api, image, customization, 'HEAD',
+                     'windows/artifacts/startnet.cmd', 'HEAD') +
       # mock adding the file to wim
-      t.ADD_GIT_FILE(api, image, customization,
-                     'ef70cb069518e6dc3ff24bfae7f195de5099c377',
-                     'windows\\artifacts\\startnet.cmd') +
+      t.ADD_FILE(api, image, customization, STARTNET_URL) +
       # mock adding the file to wim
-      t.ADD_GIT_FILE(api, image, customization,
-                     'ef70cb069518e6dc3ff24bfae7f195de5099c377',
-                     'windows\\artifacts\\startnet.cmd (2)') +
+      t.ADD_FILE(api, image, customization, STARTNET_URL + ' (2)') +
       api.post_process(StatusSuccess) +  # recipe should pass
       api.post_process(DropExpectation))
 
@@ -109,16 +112,14 @@ def GenTests(api):
          # mock all the init and deinit steps
          t.MOCK_WPE_INIT_DEINIT_SUCCESS(api, key, arch, image, customization) +
          # mock pin of the git src
-         t.GIT_PIN_FILE(api, 'HEAD', 'windows/artifacts/startnet.cmd', 'HEAD') +
+         t.GIT_PIN_FILE(api, image, customization, 'HEAD',
+                        'windows/artifacts/startnet.cmd', 'HEAD') +
          # mock pin of the git src
-         t.GIT_PIN_FILE(api, 'HEAD', 'windows/artifacts/diskpart.txt', 'HEAD') +
+         t.GIT_PIN_FILE(api, image, customization, 'HEAD',
+                        'windows/artifacts/diskpart.txt', 'HEAD') +
          # mock adding the file to wim
-         t.ADD_GIT_FILE(api, image, customization,
-                        'ef70cb069518e6dc3ff24bfae7f195de5099c377',
-                        'windows\\artifacts\\startnet.cmd') +
+         t.ADD_FILE(api, image, customization, STARTNET_URL) +
          # mock adding the file to wim
-         t.ADD_GIT_FILE(api, image, customization,
-                        'ef70cb069518e6dc3ff24bfae7f195de5099c377',
-                        'windows\\artifacts\\diskpart.txt') +
+         t.ADD_FILE(api, image, customization, DISKPART_URL) +
          api.post_process(StatusSuccess) +  # recipe should pass
          api.post_process(DropExpectation))

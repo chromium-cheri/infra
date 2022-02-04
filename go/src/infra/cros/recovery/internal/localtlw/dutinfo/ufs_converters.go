@@ -132,6 +132,21 @@ func convertBluetoothPeerState(s ufslab.PeripheralState) tlw.BluetoothPeerState 
 	return tlw.BluetoothPeerStateUnspecified
 }
 
+// WifiRouterStates maps the router UFS state to TLW  state
+// it is used to in convertWifiRouterState to convert ufs periperal state to tlw router state
+var wifiRouterStates = map[ufslab.PeripheralState]tlw.WifiRouterState{
+	ufslab.PeripheralState_WORKING: tlw.WifiRouterStateWorking,
+	ufslab.PeripheralState_BROKEN:  tlw.WifiRouterStateBroken,
+}
+
+// converts WifiRouter UFS state to TLW state
+func convertWifiRouterState(s ufslab.PeripheralState) tlw.WifiRouterState {
+	if ns, ok := wifiRouterStates[s]; ok {
+		return ns
+	}
+	return tlw.WifiRouterStateUnspecified
+}
+
 var rpmStates = map[ufslab.PeripheralState]tlw.RPMState{
 	ufslab.PeripheralState_WORKING:        tlw.RPMStateWorking,
 	ufslab.PeripheralState_MISSING_CONFIG: tlw.RPMStateMissingConfig,

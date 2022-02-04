@@ -12,9 +12,11 @@ import (
 
 	"go.chromium.org/luci/common/errors"
 
+	"infra/cros/recovery/internal/components/servo"
 	"infra/cros/recovery/internal/execs"
 	"infra/cros/recovery/internal/localtlw/servod"
 	"infra/cros/recovery/internal/log"
+	"infra/cros/recovery/tlw"
 )
 
 const (
@@ -32,16 +34,16 @@ func GetUSBDrivePathOnDut(ctx context.Context, args *execs.RunArgs) (string, err
 	run := args.NewRunner(args.DUT.Name)
 	// A detection delay is required when attaching this USB drive to DUT
 	time.Sleep(usbDetectionDelay * time.Second)
-	if out, err := run(ctx, "ls /dev/sd[a-z]"); err != nil {
+	if out, err := run(ctx, time.Minute, "ls /dev/sd[a-z]"); err != nil {
 		return "", errors.Annotate(err, "get usb drive path on dut").Err()
 	} else {
 		for _, p := range strings.Split(out, "\n") {
-			dtOut, dtErr := run(ctx, fmt.Sprintf(". /usr/share/misc/chromeos-common.sh; get_device_type %s", p))
+			dtOut, dtErr := run(ctx, time.Minute, fmt.Sprintf(". /usr/share/misc/chromeos-common.sh; get_device_type %s", p))
 			if dtErr != nil {
 				return "", errors.Annotate(dtErr, "get usb drive path on dut: could not check %q", p).Err()
 			}
 			if dtOut == "USB" {
-				if _, fErr := run(ctx, fmt.Sprintf("fdisk -l %s", p)); fErr == nil {
+				if _, fErr := run(ctx, time.Minute, fmt.Sprintf("fdisk -l %s", p)); fErr == nil {
 					return p, nil
 				} else {
 					log.Debug(ctx, "Get USB-drive path on dut: checked candidate usb drive path %q and found it incorrect.", p)
@@ -110,11 +112,28 @@ func mainServoDeviceHelper(servoType string) (string, error) {
 }
 
 // IsContainerizedServoHost checks if the servohost is using servod container.
-func IsContainerizedServoHost(ctx context.Context, args *execs.RunArgs) bool {
-	servodContainerName := args.DUT.ServoHost.ContainerName
-	if servodContainerName == "" {
+func IsContainerizedServoHost(ctx context.Context, servoHost *tlw.ServoHost) bool {
+	if servoHost == nil || servoHost.ContainerName == "" {
 		return false
 	}
-	log.Debug(ctx, "Servo uses servod container with the name: %s", servodContainerName)
+	log.Debug(ctx, "Servo uses servod container with the name: %s", servoHost.ContainerName)
 	return true
+}
+
+// WrappedServoType returns the type of servo device.
+//
+// This function first looks up the servo type using the servod
+// control. If that does not work, it looks up the dut information for
+// the servo host.
+func WrappedServoType(ctx context.Context, args *execs.RunArgs) (*servo.ServoType, error) {
+	servoType, err := GetServoType(ctx, args)
+	if err != nil {
+		log.Debug(ctx, "Wrapped Servo Type: Could not read the servo type from servod.")
+		if args.DUT != nil && args.DUT.ServoHost != nil && args.DUT.ServoHost.Servo != nil && args.DUT.ServoHost.Servo.Type != "" {
+			servoType = args.DUT.ServoHost.Servo.Type
+		} else {
+			return nil, errors.Reason("wrapped servo type: could not determine the servo type from servod control as well DUT Info.").Err()
+		}
+	}
+	return servo.NewServoType(servoType), nil
 }

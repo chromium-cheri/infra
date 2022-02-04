@@ -30,6 +30,9 @@ type Algorithm interface {
 	// FailureAssociationRule returns a failure association rule that
 	// captures the definition of the cluster containing the given example.
 	FailureAssociationRule(config *compiledcfg.ProjectConfig, example *clustering.Failure) string
+	// ClusterTitle returns a title for the cluster containing the given
+	// example, to display on the cluster page or cluster listing.
+	ClusterTitle(config *compiledcfg.ProjectConfig, example *clustering.Failure) string
 	// ClusterDescription returns a description of the cluster, for use when
 	// filing bugs, with the help of the given example failure.
 	ClusterDescription(config *compiledcfg.ProjectConfig, example *clustering.Failure) *clustering.ClusterDescription
@@ -170,7 +173,7 @@ func Cluster(config *compiledcfg.ProjectConfig, ruleset *cache.Ruleset, existing
 			}
 		}
 
-		if ruleset.RulesVersion.After(existingRulesVersion) {
+		if ruleset.Version.Predicates.After(existingRulesVersion) {
 			// Match against the (incremental) set of rules.
 			rulesAlgorithm.Cluster(ruleset, existingRulesVersion, ruleIDs, f)
 		}
@@ -192,7 +195,9 @@ func Cluster(config *compiledcfg.ProjectConfig, ruleset *cache.Ruleset, existing
 		result[i] = newIDs
 	}
 
-	newRulesVersion := ruleset.RulesVersion
+	// Base re-clustering on rule predicate changes,
+	// as only the rule predicate matters for clustering.
+	newRulesVersion := ruleset.Version.Predicates
 	if existingRulesVersion.After(newRulesVersion) {
 		// If the existing rule-matching is more current than our current
 		// ruleset allows, we will have kept its results, and should keep
