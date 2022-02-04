@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dacd8900_934ace84",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2022-02-04T03:18:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de55b5fc_816a5898",
+      "range": {
+        "startLine": 65,
+        "startChar": 5,
+        "endLine": 65,
+        "endChar": 16
+      },
+      "revId": "4660f43a5060d9ed8a6661b50e9bd0bd374eb32e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "30f7a3f2_ce06f811",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-02-03T06:45:31Z",
       "side": 1,
       "message": "nit: LogLines ?",
+      "range": {
+        "startLine": 79,
+        "startChar": 1,
+        "endLine": 79,
+        "endChar": 11
+      },
+      "revId": "4660f43a5060d9ed8a6661b50e9bd0bd374eb32e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "558138af_c0328f09",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2022-02-04T03:18:55Z",
+      "side": 1,
+      "message": "I changed the name to ResultLines to distinguish from the LogLine struct and LogLines in the AnalysisStat struct.",
+      "parentUuid": "30f7a3f2_ce06f811",
       "range": {
         "startLine": 79,
         "startChar": 1,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f6bc4d4_cf207de9",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2022-02-04T03:18:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d8e1c3eb_875304c1",
+      "range": {
+        "startLine": 150,
+        "startChar": 3,
+        "endLine": 150,
+        "endChar": 33
+      },
+      "revId": "4660f43a5060d9ed8a6661b50e9bd0bd374eb32e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4d161664_8e7fe74a",
@@ -100,6 +172,30 @@
       "writtenOn": "2022-02-03T06:45:31Z",
       "side": 1,
       "message": "nit/grammer:\nNot enough passing/failing logs overall, got: , want: ?\n\nThat said, I think we may be going over the top with warnings here. What action do you want the user to take based on them? If there is no action, why show them?\n\nIf we do want to still show something, I think it would be good to condense it down into one line, e.g.:\n\"Analysis is not possible, there are no passing logs.\" -\u003e \n\"Analysis may be inaccurate, insufficient (passing and/or failing) examples.\"",
+      "range": {
+        "startLine": 156,
+        "startChar": 32,
+        "endLine": 156,
+        "endChar": 158
+      },
+      "revId": "4660f43a5060d9ed8a6661b50e9bd0bd374eb32e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf0af6bc_5668b40a",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2022-02-04T03:18:55Z",
+      "side": 1,
+      "message": "I have adjusted the warnings and there are at most three warnings currently:\n(1)(2) for insufficient references from the target board for a specific status:\ni.e. Analysis may be inaccurate, insufficient FAIL(GOOD) references from the target board (required:, got: ).\n(3) for insufficient references overall for any status: \ni.e. Analysis might be inaccurate, insufficient (passing and/or failing) references overall.\n\nFor (3), even if the total number is insufficient for any status, the results might still be accurate if all references come from the target board, which seems worthy mentioning but not very important.\n\nFor (1)(2), I think it could lead to some problems if the required number and the achieved number differs a lot, but it does not matter if they are almost the same, thus, I choose to list the corresponding numbers to let users judge whether the result is trustworthy.",
+      "parentUuid": "4d161664_8e7fe74a",
       "range": {
         "startLine": 156,
         "startChar": 32,
@@ -133,6 +229,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b649c3b3_cf9b31b5",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2022-02-04T03:18:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0571f890_94ceba60",
+      "range": {
+        "startLine": 168,
+        "startChar": 3,
+        "endLine": 168,
+        "endChar": 8
+      },
+      "revId": "4660f43a5060d9ed8a6661b50e9bd0bd374eb32e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "95157c8d_dcc064c0",
@@ -156,6 +276,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "24e24b2a_a44eee21",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2022-02-04T03:18:55Z",
+      "side": 1,
+      "message": "Done, though this remind will be removed once data collection and analysis stages are combined together.",
+      "parentUuid": "95157c8d_dcc064c0",
+      "range": {
+        "startLine": 172,
+        "startChar": 3,
+        "endLine": 172,
+        "endChar": 124
+      },
+      "revId": "4660f43a5060d9ed8a6661b50e9bd0bd374eb32e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "145980ec_03bacf64",
@@ -169,6 +313,24 @@
       "writtenOn": "2022-02-03T06:45:31Z",
       "side": 1,
       "message": "See comment above re: warnings.\n\nIf you only want this for debugging, consider logging this only.",
+      "revId": "4660f43a5060d9ed8a6661b50e9bd0bd374eb32e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a66e3116_fc50c9ee",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2022-02-04T03:18:55Z",
+      "side": 1,
+      "message": "I deleted this one and combined it with the \"insufficient references from the target board\" warning.",
+      "parentUuid": "145980ec_03bacf64",
       "revId": "4660f43a5060d9ed8a6661b50e9bd0bd374eb32e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
