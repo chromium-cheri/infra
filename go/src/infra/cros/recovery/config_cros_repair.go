@@ -6,24 +6,41 @@ package recovery
 
 const crosRepairPlanBody = `
 "critical_actions": [
-	"dut_state_repair_failed",
+	"cros_remove_default_ap_file_servo_host",
+	"cros_read_gbb_by_servo",
+	"cros_ap_is_dev_signed_by_servo",
 	"cros_ssh",
-	"internal_storage",
-	"last_provision_successful",
-	"device_system_info",
-	"has_python",
-	"device_enrollment",
-	"power_info",
-	"tpm_info",
-	"tools_checks",
-	"hardware_audit",
-	"firmware_check",
-	"rw_vpd",
-	"servo_keyboard",
-	"servo_mac_address",
-	"device_labels"
+	"cros_flash_fw_by_servo"
 ],
 "actions": {
+	"cros_flash_fw_by_servo":{
+		"exec_timeout": {
+			"seconds":7300
+		},
+		"recovery_actions":[
+			"cros_set_gbb_by_servo"
+		]
+	},
+	"cros_read_gbb_by_servo":{
+		"exec_timeout": {
+			"seconds":7300
+		},
+		"exec_extra_args":[
+			"in_dev_mode:true",
+			"usb_boot_enabled:true"
+		],
+		"recovery_actions":[
+			"cros_set_gbb_by_servo"
+		]
+	},
+	"cros_set_gbb_by_servo":{
+		"exec_timeout": {
+			"seconds":2000
+		},
+		"exec_extra_args":[
+			"remove_file:true"
+		]
+	},
 	"cros_ssh":{
 		"dependencies":[
 			"dut_has_name",

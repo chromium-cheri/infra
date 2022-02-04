@@ -183,15 +183,48 @@ func (c *tlwClient) Run(ctx context.Context, req *tlw.RunRequest) *tlw.RunResult
 			// representation and logs, not for use for execution.
 			fullCmd = fmt.Sprintf("/bin/sh -c %q", req.GetCommand())
 		}
-		// As container is created and running we can execute the commands.
-		// TODO: Receive timeout from request.
-		if res, err := d.Exec(ctx, containerName, eReq); err != nil {
+		containerIsUp, err := d.IsUp(ctx, containerName)
+		if err != nil {
 			return &tlw.RunResult{
 				Command:  fullCmd,
 				ExitCode: -1,
 				Stderr:   fmt.Sprintf("run: %s", err),
 			}
+		} else if containerIsUp {
+			// As container is created and running we can execute the commands.
+			// TODO: Receive timeout from request.
+			if res, err := d.Exec(ctx, containerName, eReq); err != nil {
+				return &tlw.RunResult{
+					Command:  fullCmd,
+					ExitCode: -1,
+					Stderr:   fmt.Sprintf("run: %s", err),
+				}
+			} else {
+				return &tlw.RunResult{
+					Command:  fullCmd,
+					ExitCode: res.ExitCode,
+					Stdout:   res.Stdout,
+					Stderr:   res.Stderr,
+				}
+			}
 		} else {
+			// If container is down we will run all command directly by container.
+			// TODO(otabek): Simplify running a container.
+			res, err := d.Start(ctx, containerName, &docker.ContainerArgs{
+				Detached:   false,
+				ImageName:  dockerServodImageName(),
+				Network:    defaultDockerNetwork(),
+				Volumes:    []string{"/dev:/dev"},
+				Privileged: true,
+				Exec:       eReq.Cmd,
+			}, timeout)
+			if err != nil {
+				return &tlw.RunResult{
+					Command:  fullCmd,
+					ExitCode: -1,
+					Stderr:   fmt.Sprintf("run: %s", err),
+				}
+			}
 			return &tlw.RunResult{
 				Command:  fullCmd,
 				ExitCode: res.ExitCode,
@@ -328,9 +361,9 @@ func (c *tlwClient) startServodContainer(ctx context.Context, dut *tlw.Dut) erro
 func defaultDockerNetwork() string {
 	network := os.Getenv("DOCKER_DEFAULT_NETWORK")
 	// TODO(b/217258787): Remove check and default value.
-	if network == "" {
-		network = "default_satlab"
-	}
+	// if network == "" {
+	// 	network = "default_satlab"
+	// }
 	return network
 }
 
@@ -719,7 +752,7 @@ func (c *tlwClient) isServoHost(host string) bool {
 
 // getStableVersion receives stable versions of device.
 func (c *tlwClient) getStableVersion(ctx context.Context, dut *tlw.Dut) (*tlw.StableVersion, error) {
-	req := &fleet.GetStableVersionRequest{Hostname: dut.Name}
+	req := &fleet.GetStableVersionRequest{Hostname: "chromeos6-row9-rack4-host5" /*dut.Name*/}
 	res, err := c.csaClient.GetStableVersion(ctx, req)
 	if err != nil {
 		if status.Code(err) == codes.NotFound {
