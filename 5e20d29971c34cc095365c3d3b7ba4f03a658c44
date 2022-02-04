@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "681d0e24_3b092b49",
+        "filename": "go/src/infra/chromium/compilator_watcher/internal/bb/bb.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2022-02-04T22:51:29Z",
+      "side": 1,
+      "message": "How about instead change callCount to index and only increment index in the case that it\u0027s not going to exceed len(c.responses)?\n\n```\nto_return :\u003d c.response[c.index]\nif c.index \u003c len(c.responses) - 1 {\n  c.index +\u003d 1\n}\n```",
+      "range": {
+        "startLine": 102,
+        "startChar": 0,
+        "endLine": 110,
+        "endChar": 17
+      },
+      "revId": "5e20d29971c34cc095365c3d3b7ba4f03a658c44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b89a6cbf_f243d3ac",
+        "filename": "go/src/infra/chromium/compilator_watcher/main.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2022-02-04T22:51:29Z",
+      "side": 1,
+      "message": "Rather than pass the client to copySteps and copyOutputProperties, could it instead just fetch the build once and pass that to both functions?",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 63,
+        "endChar": 2
+      },
+      "revId": "5e20d29971c34cc095365c3d3b7ba4f03a658c44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
