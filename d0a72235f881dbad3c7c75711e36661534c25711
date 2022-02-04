@@ -16,6 +16,24 @@
       "message": "Seems it won\u0027t uploading the package but I\u0027m not sure. Can you point me which part of the code do the actual uploading? Thanks.",
       "revId": "d0a72235f881dbad3c7c75711e36661534c25711",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9cbe292e_78d374c8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-02-04T03:23:50Z",
+      "side": 1,
+      "message": "I plan to pass force_build\u003dtrue in the builder configuration, which disables uploads at https://source.chromium.org/chromium/infra/infra/+/main:recipes/recipe_modules/support_3pp/create.py;l\u003d149;drc\u003da72c131a129b510a2d0df71c392568e0847cc557\n\nHowever, I also realized it would be good to set experimental mode to true, so in case there is a bug that tries to upload a package, it will go to the experimental prefix. See the latest patch set.",
+      "parentUuid": "98796d88_45a60afe",
+      "revId": "d0a72235f881dbad3c7c75711e36661534c25711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
