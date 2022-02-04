@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2beaa0fe_54500ff2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-04T18:42:53Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "d12ece1352193ac68269b988bf794af4d4bb7c1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44d286c9_c44e8d80",
+        "filename": "go/src/infra/cros/recovery/logger/metrics/metrics_impl.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-04T18:42:53Z",
+      "side": 1,
+      "message": "nit: i think you can apply the same logic.",
+      "revId": "d12ece1352193ac68269b988bf794af4d4bb7c1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
