@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf9afdd2_660135e7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2022-02-04T23:14:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ce35b070_33b9c181",
+      "revId": "d4ea60edca835e2b69536a70dfcace078b030d32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b0c23b04_7a864a1a",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "79211d99_b10165e7",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/skylab_local_state/cmd/load.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2022-02-04T23:14:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b0c23b04_7a864a1a",
+      "revId": "d4ea60edca835e2b69536a70dfcace078b030d32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b1966dc1_a1041f9d",
@@ -48,6 +84,24 @@
       "writtenOn": "2022-02-04T02:35:11Z",
       "side": 1,
       "message": "In test harness we use \"board\" to represent build_target, so build_target to board for consistency.",
+      "revId": "d4ea60edca835e2b69536a70dfcace078b030d32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab19fae5_23fda781",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/skylab_local_state/cmd/load.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 488,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2022-02-04T23:14:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b1966dc1_a1041f9d",
       "revId": "d4ea60edca835e2b69536a70dfcace078b030d32",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -82,6 +136,30 @@
       "writtenOn": "2022-02-04T02:35:11Z",
       "side": 1,
       "message": "In test harness we use \"board\" to represent build_target, so build_target to board for consistency.",
+      "range": {
+        "startLine": 38,
+        "startChar": 27,
+        "endLine": 38,
+        "endChar": 39
+      },
+      "revId": "d4ea60edca835e2b69536a70dfcace078b030d32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a87c0a0d_506e2e02",
+        "filename": "go/src/infra/libs/skylab/inventory/autotest/attached_device/convert.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2022-02-04T23:14:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b2e58438_fd27b862",
       "range": {
         "startLine": 38,
         "startChar": 27,
