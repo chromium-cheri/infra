@@ -119,6 +119,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e5189ab_57fcc5bb",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/createrepair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-04T18:51:02Z",
+      "side": 1,
+      "message": "ok. let me agrees as i think you will have more cls to make the function more general.",
+      "parentUuid": "35757bca_559052ff",
+      "revId": "b077e252db28e2425ffaa95b6cdde3b690ff8cb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f36ec708_a992a411",
