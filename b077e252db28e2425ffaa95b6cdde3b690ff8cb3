@@ -103,6 +103,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "35757bca_559052ff",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/createrepair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-02-04T18:48:11Z",
+      "side": 1,
+      "message": "We did generalize the logic a little bit. `RouteRepairTask` now unconditionally calls `routeRepairTaskImpl` instead of only calling it when we determine that the thing is a labstation. It\u0027s a small change, but it is a generalization.",
+      "parentUuid": "6f20a0c0_80ea8364",
+      "revId": "b077e252db28e2425ffaa95b6cdde3b690ff8cb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f36ec708_a992a411",
         "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/createrepair.go",
         "patchSetId": 2
