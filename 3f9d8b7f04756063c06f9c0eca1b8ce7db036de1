@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ed6bef1c_27394d5d",
+        "filename": "go/src/infra/cros/cmd/labservice/internal/ufs/cache/cache.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-02-04T02:27:00Z",
+      "side": 1,
+      "message": "Extra empty line.",
+      "revId": "3f9d8b7f04756063c06f9c0eca1b8ce7db036de1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "441ea0c5_2c4e99c4",
         "filename": "go/src/infra/cros/cmd/labservice/internal/ufs/cache/cache.go",
         "patchSetId": 2
@@ -36,6 +53,52 @@
         "startChar": 5,
         "endLine": 17,
         "endChar": 29
+      },
+      "revId": "3f9d8b7f04756063c06f9c0eca1b8ce7db036de1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "445af27f_85f288b7",
+        "filename": "go/src/infra/cros/cmd/labservice/internal/ufs/cache/cache.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-02-04T02:27:00Z",
+      "side": 1,
+      "message": "IPEndpoint. http://go/go-style/decisions#initialisms",
+      "range": {
+        "startLine": 27,
+        "startChar": 100,
+        "endLine": 27,
+        "endChar": 110
+      },
+      "revId": "3f9d8b7f04756063c06f9c0eca1b8ce7db036de1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75d3fa16_4d9e4bec",
+        "filename": "go/src/infra/cros/cmd/labservice/internal/ufs/cache/cache.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-02-04T02:27:00Z",
+      "side": 1,
+      "message": "Change to the new name.",
+      "range": {
+        "startLine": 30,
+        "startChar": 57,
+        "endLine": 30,
+        "endChar": 68
       },
       "revId": "3f9d8b7f04756063c06f9c0eca1b8ce7db036de1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
