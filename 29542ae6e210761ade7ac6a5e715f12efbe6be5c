@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0dd87e38_2c9b6284",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-02-04T06:03:21Z",
+      "side": 1,
+      "message": "I think this should instead go in the next \"create\" message, the one that\u0027s not an \"unsupported\" message. It won\u0027t make a difference if nothing is acting on this, but it is just kind of confusing this way.\n",
+      "revId": "29542ae6e210761ade7ac6a5e715f12efbe6be5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
