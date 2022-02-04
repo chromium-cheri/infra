@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ada5415f_ce33de90",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-02-04T02:00:53Z",
+      "side": 1,
+      "message": "Initial comments",
+      "revId": "3f9d8b7f04756063c06f9c0eca1b8ce7db036de1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "441ea0c5_2c4e99c4",
+        "filename": "go/src/infra/cros/cmd/labservice/internal/ufs/cache/cache.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-02-04T02:00:53Z",
+      "side": 1,
+      "message": "naming style: always consider exported names with the package attached:\n\n cache.NewCachingServiceLocator\n \nIt\u0027s a little redundant, e.g.\n\n cache.NewServiceLocator",
+      "range": {
+        "startLine": 17,
+        "startChar": 5,
+        "endLine": 17,
+        "endChar": 29
+      },
+      "revId": "3f9d8b7f04756063c06f9c0eca1b8ce7db036de1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e239ca6_f4aeaea9",
+        "filename": "go/src/infra/cros/cmd/labservice/internal/ufs/ufs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-02-04T02:00:53Z",
+      "side": 1,
+      "message": "I think you can merge this into the server type",
+      "revId": "3f9d8b7f04756063c06f9c0eca1b8ce7db036de1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfa04b0a_9d8f4722",
+        "filename": "go/src/infra/cros/cmd/labservice/internal/ufs/ufs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-02-04T02:00:53Z",
+      "side": 1,
+      "message": "The way the code is factored here is getting messy.  The rule of thumb I\u0027m using is that a method should generally not have extra dependencies as args.\n\n func !!(s InventoryService)!! GetDutTopology(ctx context.Context, !!c ufsapi.FleetClient!!, id string)\n \nI would suggest merging this method back into the GetDutTopology method on the server type and taking a fresh look at what arguments/variables are passed where.",
+      "revId": "3f9d8b7f04756063c06f9c0eca1b8ce7db036de1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
