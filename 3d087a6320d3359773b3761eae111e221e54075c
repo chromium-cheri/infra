@@ -72,6 +72,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7f13f8b7_82ba1b2f",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/Header.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2022-02-04T19:54:06Z",
+      "side": 1,
+      "message": "this looks good to me",
+      "parentUuid": "7d5e55f0_c587a8ba",
+      "revId": "3d087a6320d3359773b3761eae111e221e54075c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9382ef94_c15f8e45",
         "filename": "appengine/monorail/static_src/react/issue-wizard/Header.tsx",
         "patchSetId": 2
