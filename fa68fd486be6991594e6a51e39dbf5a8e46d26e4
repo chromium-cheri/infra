@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "66a4e7a0_e02ca518",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/fleet.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 2271,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2022-02-04T00:32:47Z",
+      "side": 1,
+      "message": "My thoughts were to have one light weight RPC which checks if the test is a public test and another RPC to validate the test but we can manage both in one RPC too..removed the extra RPC and renamed per your suggestion.",
+      "parentUuid": "38b952c9_8b4d0fce",
+      "range": {
+        "startLine": 2271,
+        "startChar": 8,
+        "endLine": 2271,
+        "endChar": 42
+      },
+      "revId": "fa68fd486be6991594e6a51e39dbf5a8e46d26e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "571fe575_35bdb47d",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-02-03T08:41:27Z",
       "side": 1,
       "message": "no need to mention that the RPC\u0027s users.",
+      "range": {
+        "startLine": 2273,
+        "startChar": 3,
+        "endLine": 2273,
+        "endChar": 55
+      },
+      "revId": "fa68fd486be6991594e6a51e39dbf5a8e46d26e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a036b2f7_40623562",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/fleet.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 2273,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2022-02-04T00:32:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "571fe575_35bdb47d",
       "range": {
         "startLine": 2273,
         "startChar": 3,
