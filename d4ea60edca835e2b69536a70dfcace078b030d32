@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce35b070_33b9c181",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-02-04T02:35:11Z",
+      "side": 1,
+      "message": "Missing TEST section in commit message.\n\nIn this case it could be: TEST\u003dunittest",
+      "revId": "d4ea60edca835e2b69536a70dfcace078b030d32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0c23b04_7a864a1a",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/skylab_local_state/cmd/load.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-02-04T02:35:11Z",
+      "side": 1,
+      "message": "This is get cached bot state on the drone not dut_state from UFS, so you might want reword the comment to something like \"getDeviceState returns a lab_platform.DutState object that with state cached on drone.\"",
+      "revId": "d4ea60edca835e2b69536a70dfcace078b030d32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1966dc1_a1041f9d",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/skylab_local_state/cmd/load.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 488,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-02-04T02:35:11Z",
+      "side": 1,
+      "message": "In test harness we use \"board\" to represent build_target, so build_target to board for consistency.",
+      "revId": "d4ea60edca835e2b69536a70dfcace078b030d32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "669f6734_d57e1917",
+        "filename": "go/src/infra/libs/skylab/inventory/autotest/attached_device/convert.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-02-04T02:35:11Z",
+      "side": 1,
+      "message": "nit: split the convert part as a separate CL.",
+      "revId": "d4ea60edca835e2b69536a70dfcace078b030d32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2e58438_fd27b862",
+        "filename": "go/src/infra/libs/skylab/inventory/autotest/attached_device/convert.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-02-04T02:35:11Z",
+      "side": 1,
+      "message": "In test harness we use \"board\" to represent build_target, so build_target to board for consistency.",
+      "range": {
+        "startLine": 38,
+        "startChar": 27,
+        "endLine": 38,
+        "endChar": 39
+      },
+      "revId": "d4ea60edca835e2b69536a70dfcace078b030d32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
