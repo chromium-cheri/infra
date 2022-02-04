@@ -52,6 +52,24 @@
       "parentUuid": "ca9de123_767aec67",
       "revId": "273ed77a1658407afc3cd4dc568b0e7f9674038d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3b05c1a_afbc9f36",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2022-02-04T05:47:00Z",
+      "side": 1,
+      "message": "Automation does not support deleting CLs, maybe we\u0027d be able to make it more sophisticated if we can invest some time.\n\nIn this case, I guess we can abandon the change, and I have tuned it to confidence score \u003e 90, hopefully it will have better results in future. I am really sorry about the spam and hopefully we can get that under control soon! Thanks for your patience and cooperation 😊",
+      "parentUuid": "8304a68a_a3794ebd",
+      "revId": "273ed77a1658407afc3cd4dc568b0e7f9674038d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
