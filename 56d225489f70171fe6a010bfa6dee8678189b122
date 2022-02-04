@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5849002d_5603e1c6",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/fleet.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 2276,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2022-02-04T21:38:30Z",
+      "side": 1,
+      "message": "When I ran the command in Crosfleet CLI which is internally calling this UFS RPC, I was able to see that the account being passed to UFS is the account that was used to login to crosfleet(my account). So if the user is calling through a CLI and the CLI has authentication, the auth credentials will be passed to UFS I think.",
+      "parentUuid": "4b7f2de0_363e5af0",
+      "range": {
+        "startLine": 2276,
+        "startChar": 8,
+        "endLine": 2276,
+        "endChar": 36
+      },
+      "revId": "56d225489f70171fe6a010bfa6dee8678189b122",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b361c176_1f2399f2",
@@ -227,6 +251,30 @@
       "side": 1,
       "message": "could we add all of them later if needed? (repeated model, test, secondary). The RPC is not dedicated to crosfleet CLI tool. so we can keep it as simple as \u003cboard, model, test\u003e \u003d\u003e bool.\n\nOtherwise you need to return a dictionary to describe whether it\u0027s valid or not for each test, which makes this RPC complicated",
       "parentUuid": "4e96f1d4_fe0129ca",
+      "range": {
+        "startLine": 2282,
+        "startChar": 2,
+        "endLine": 2282,
+        "endChar": 39
+      },
+      "revId": "56d225489f70171fe6a010bfa6dee8678189b122",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06dc4db6_c9a88956",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/fleet.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 2282,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2022-02-04T21:38:30Z",
+      "side": 1,
+      "message": "Won\u0027t that create a gap in the security check? Should we then call the UFS RPC multiple times from Crosfleet, for each board, model, test combination? I am not sure if we can match them that way.",
+      "parentUuid": "75e3c536_486518bf",
       "range": {
         "startLine": 2282,
         "startChar": 2,
