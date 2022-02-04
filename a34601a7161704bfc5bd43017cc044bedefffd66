@@ -16,6 +16,24 @@
       "message": "Do these changes have test coverage?",
       "revId": "a34601a7161704bfc5bd43017cc044bedefffd66",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c692ea2_65d56468",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2022-02-04T18:47:58Z",
+      "side": 1,
+      "message": "I\u0027m planning to add the test in the last cl. since I\u0027m still modify the way of rendering.",
+      "parentUuid": "90c69e4c_6e5b2a51",
+      "revId": "a34601a7161704bfc5bd43017cc044bedefffd66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
