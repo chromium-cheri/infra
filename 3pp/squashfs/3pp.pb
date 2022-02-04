@@ -12,6 +12,8 @@ create {
   }
   build {
     no_docker_env: true
+    dep: "static_libs/libzstd"
+    tool: "tools/sed"
   }
 }
 
