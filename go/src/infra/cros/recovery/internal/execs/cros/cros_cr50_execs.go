@@ -6,8 +6,10 @@ package cros
 
 import (
 	"context"
+	"fmt"
 	"strconv"
 	"strings"
+	"time"
 
 	"go.chromium.org/luci/common/errors"
 
@@ -80,7 +82,33 @@ func updateCr50KeyIdLabelExec(ctx context.Context, args *execs.RunArgs, actionAr
 	return nil
 }
 
+// reflashCr50FwExec reflashes CR50 firmware and reboot AP from DUT side to wake it up.
+//
+// @params: actionArgs should be in the format of:
+// Ex: ["flash_timeout:x", "wait_timeout:x"]
+func reflashCr50FwExec(ctx context.Context, args *execs.RunArgs, actionArgs []string) error {
+	argsMap := execs.ParseActionArgs(ctx, actionArgs, execs.DefaultSplitter)
+	// Timeout for executing the cr 50 fw flash command on the DUT. Default to be 120s.
+	flashTimeout := argsMap.AsInt(ctx, "flash_timeout", 120)
+	// Delay to wait for the fw flash command to be efftive. Default to be 30s.
+	waitTimeout := argsMap.AsInt(ctx, "wait_timeout", 30)
+	// Command to update cr50 firmware with post-reset and reboot the DUT.
+	updateCmd := `gsctool -ap /opt/google/cr50/firmware/cr50.bin.%s ; reboot`
+	if args.DUT.Cr50Phase == tlw.Cr50PhasePREPVT {
+		updateCmd = fmt.Sprintf(updateCmd, "prepvt")
+	} else {
+		updateCmd = fmt.Sprintf(updateCmd, "prod")
+	}
+	run := args.NewRunner(args.DUT.Name)
+	if _, err := run(ctx, time.Duration(flashTimeout)*time.Second, updateCmd); err != nil {
+		return errors.Annotate(err, "reflash cr 50 fw").Err()
+	}
+	time.Sleep(time.Duration(waitTimeout) * time.Second)
+	return nil
+}
+
 func init() {
 	execs.Register("cros_update_cr50_label", updateCr50LabelExec)
 	execs.Register("cros_update_cr50_key_id_label", updateCr50KeyIdLabelExec)
+	execs.Register("reflash_cr_50_fw", reflashCr50FwExec)
 }
