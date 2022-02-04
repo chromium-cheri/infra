@@ -3,6 +3,74 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1d541a19_42711064",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/cypress/integration/rule_section.spec.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-02-04T06:06:12Z",
+      "side": 1,
+      "message": "nit: Adda line between each test case to make this file more readable.",
+      "revId": "35d6611839fe0667b01ef2ab2b0879827d5dcd78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25f5a59b_0b19ec42",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/element/rule_section.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-02-04T06:06:12Z",
+      "side": 1,
+      "message": "maybe move this `if` to before the outer `if` so that we return early",
+      "revId": "35d6611839fe0667b01ef2ab2b0879827d5dcd78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3dfc46f_a9ede21d",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/element/rule_section.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-02-04T06:06:12Z",
+      "side": 1,
+      "message": "remove this",
+      "revId": "35d6611839fe0667b01ef2ab2b0879827d5dcd78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "313810ae_a281ed76",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/libs/auth_state.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-02-04T06:06:12Z",
+      "side": 1,
+      "message": "So the JavaScript documentation usually uses block quotes `\\*...*\\` to indicate a function\u0027s doc, have a look here https://engdoc.corp.google.com/eng/doc/devguide/js/styleguide.md?cl\u003dhead#formatting-comments",
+      "revId": "35d6611839fe0667b01ef2ab2b0879827d5dcd78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "664d71f4_6af8ca8f",
         "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/services/monorail.ts",
         "patchSetId": 3
