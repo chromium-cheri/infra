@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a364b909_b19ef853",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/fleet.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 2276,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-02-04T20:45:32Z",
+      "side": 1,
+      "message": "should you add user also?",
+      "range": {
+        "startLine": 2276,
+        "startChar": 8,
+        "endLine": 2276,
+        "endChar": 36
+      },
+      "revId": "56d225489f70171fe6a010bfa6dee8678189b122",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b361c176_1f2399f2",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/fleet.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 2278,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-02-04T20:45:32Z",
+      "side": 1,
+      "message": "why it\u0027s repeated?",
+      "range": {
+        "startLine": 2278,
+        "startChar": 2,
+        "endLine": 2278,
+        "endChar": 10
+      },
+      "revId": "56d225489f70171fe6a010bfa6dee8678189b122",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2b78868_f5a4e93d",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/fleet.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 2280,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-02-04T20:45:32Z",
+      "side": 1,
+      "message": "why it\u0027s repeated?",
+      "range": {
+        "startLine": 2280,
+        "startChar": 2,
+        "endLine": 2280,
+        "endChar": 10
+      },
+      "revId": "56d225489f70171fe6a010bfa6dee8678189b122",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8a65d72_f12600e0",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/fleet.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 2282,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-02-04T20:45:32Z",
+      "side": 1,
+      "message": "what\u0027s secondary_XXX?",
+      "range": {
+        "startLine": 2282,
+        "startChar": 2,
+        "endLine": 2282,
+        "endChar": 39
+      },
+      "revId": "56d225489f70171fe6a010bfa6dee8678189b122",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
