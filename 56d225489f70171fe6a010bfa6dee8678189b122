@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9ba6a51_95822f92",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/fleet.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 2276,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2022-02-04T20:55:50Z",
+      "side": 1,
+      "message": "User details come through Authentication and we don\u0027t need to specifically add them to the request.",
+      "parentUuid": "a364b909_b19ef853",
+      "range": {
+        "startLine": 2276,
+        "startChar": 8,
+        "endLine": 2276,
+        "endChar": 36
+      },
+      "revId": "56d225489f70171fe6a010bfa6dee8678189b122",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b361c176_1f2399f2",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-02-04T20:45:32Z",
       "side": 1,
       "message": "why it\u0027s repeated?",
+      "range": {
+        "startLine": 2278,
+        "startChar": 2,
+        "endLine": 2278,
+        "endChar": 10
+      },
+      "revId": "56d225489f70171fe6a010bfa6dee8678189b122",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cc5b19f_ff0ae5c4",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/fleet.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 2278,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2022-02-04T20:55:50Z",
+      "side": 1,
+      "message": "In the crosfleet cli more than one testname can be specified so to be sure all of them are checked and validated I added a repeated field.",
+      "parentUuid": "b361c176_1f2399f2",
       "range": {
         "startLine": 2278,
         "startChar": 2,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f91267aa_ca91ec39",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/fleet.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 2280,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2022-02-04T20:55:50Z",
+      "side": 1,
+      "message": "More than one model can be specified in crosfleet CLI per test request.",
+      "parentUuid": "a2b78868_f5a4e93d",
+      "range": {
+        "startLine": 2280,
+        "startChar": 2,
+        "endLine": 2280,
+        "endChar": 10
+      },
+      "revId": "56d225489f70171fe6a010bfa6dee8678189b122",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f8a65d72_f12600e0",
@@ -83,6 +155,30 @@
       "writtenOn": "2022-02-04T20:45:32Z",
       "side": 1,
       "message": "what\u0027s secondary_XXX?",
+      "range": {
+        "startLine": 2282,
+        "startChar": 2,
+        "endLine": 2282,
+        "endChar": 39
+      },
+      "revId": "56d225489f70171fe6a010bfa6dee8678189b122",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e96f1d4_fe0129ca",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/fleet.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 2282,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2022-02-04T20:55:50Z",
+      "side": 1,
+      "message": "From crosfleet CLI it seems secondary boards and models can also be passed while running the test, so added the fields to verify those also.",
+      "parentUuid": "f8a65d72_f12600e0",
       "range": {
         "startLine": 2282,
         "startChar": 2,
