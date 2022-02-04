@@ -16,6 +16,23 @@
       "message": "Well this is quite a bit simpler than I was afraid it might be. Were you able to test it locally?\n",
       "revId": "b81f67bb926d17f7376bd125c6f99bba69a8f122",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1189da43_c0ea5028",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1144530
+      },
+      "writtenOn": "2022-02-04T07:01:26Z",
+      "side": 1,
+      "message": "Yes,\n\nI tested using run_locally.sh\nI uploaded\nhttps://chrome-infra-packages.appspot.com/p/experimental/olivierrobin_at_google.com/tools2/swift-format3/mac-amd64/+/\n(I had to rename it because even with force_build, it was not reuploading it).\nI cannot test with run_remotely as I don\u0027t have permission.",
+      "revId": "b81f67bb926d17f7376bd125c6f99bba69a8f122",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
