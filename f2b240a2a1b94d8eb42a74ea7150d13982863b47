@@ -33,6 +33,23 @@
       "message": "SGTM % comment",
       "revId": "f2b240a2a1b94d8eb42a74ea7150d13982863b47",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8ecc0d8_bb83a9f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-02-04T23:33:51Z",
+      "side": 1,
+      "message": "Add xixuan as infra owner. Seems the CL adding myself as owner haven\u0027t take effect yet.",
+      "revId": "f2b240a2a1b94d8eb42a74ea7150d13982863b47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
