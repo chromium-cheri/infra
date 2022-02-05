@@ -1,0 +1,245 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4710da80_3ca5943e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-02-05T07:56:33Z",
+      "side": 1,
+      "message": "need to check https://source.corp.google.com/chromium_infra/go/src/infra/unifiedfleet/app/frontend/frontend.go;l\u003d46?q\u003dreadonly\u0026ss\u003dpiper%2FGoogle%2Fchromium_infra:go%2Fsrc%2Finfra%2Funifiedfleet%2F to allow everyone to call this RPC. \n\nThis is pretty tricky as after your change, for every test, crosfleet will go through this check, and if there\u0027s permission error to block other users, it\u0027s not good...",
+      "revId": "5ffaead137fa0045bd4f88b60b606f68c6bf79c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7e32260_1d6e42b1",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/fleet.pb.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 10614,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-02-05T07:56:33Z",
+      "side": 1,
+      "message": "separate `make gen` diffs to a separate CL?",
+      "revId": "5ffaead137fa0045bd4f88b60b606f68c6bf79c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b231e911_3ccdcdb8",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/validation.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 1369,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-02-05T07:56:33Z",
+      "side": 1,
+      "message": "not array anymore?",
+      "range": {
+        "startLine": 1369,
+        "startChar": 4,
+        "endLine": 1369,
+        "endChar": 7
+      },
+      "revId": "5ffaead137fa0045bd4f88b60b606f68c6bf79c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7409864e_535331e4",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/validation.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 1375,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-02-05T07:56:33Z",
+      "side": 1,
+      "message": "not array anymore?",
+      "range": {
+        "startLine": 1375,
+        "startChar": 4,
+        "endLine": 1375,
+        "endChar": 7
+      },
+      "revId": "5ffaead137fa0045bd4f88b60b606f68c6bf79c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "557a9ec2_90a818b2",
+        "filename": "go/src/infra/unifiedfleet/app/controller/fleet_tests_policy.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-02-05T07:56:33Z",
+      "side": 1,
+      "message": "publicUsersToChromeOSAuthGroupGroup? PublicChromiumTest is ambiguous. Especially chromium implies public.",
+      "range": {
+        "startLine": 20,
+        "startChar": 1,
+        "endLine": 20,
+        "endChar": 29
+      },
+      "revId": "5ffaead137fa0045bd4f88b60b606f68c6bf79c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d915755_e72361d9",
+        "filename": "go/src/infra/unifiedfleet/app/controller/fleet_tests_policy.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-02-05T07:56:33Z",
+      "side": 1,
+      "message": "it\u0027s a little bit ambiguous. sounds like it\u0027s a \"test\" not a user triggers the test.\n\nMaybe IsPublicUser(), a helper function which will be used in the IsValidChromiumTest().",
+      "range": {
+        "startLine": 23,
+        "startChar": 5,
+        "endLine": 23,
+        "endChar": 25
+      },
+      "revId": "5ffaead137fa0045bd4f88b60b606f68c6bf79c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac8ea80e_4286db36",
+        "filename": "go/src/infra/unifiedfleet/app/controller/fleet_tests_policy.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-02-05T07:56:33Z",
+      "side": 1,
+      "message": "request to check",
+      "range": {
+        "startLine": 24,
+        "startChar": 22,
+        "endLine": 24,
+        "endChar": 44
+      },
+      "revId": "5ffaead137fa0045bd4f88b60b606f68c6bf79c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ef2f762_e7b24108",
+        "filename": "go/src/infra/unifiedfleet/app/controller/fleet_tests_policy.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-02-05T07:56:33Z",
+      "side": 1,
+      "message": "is triggered by public users?",
+      "range": {
+        "startLine": 28,
+        "startChar": 86,
+        "endLine": 28,
+        "endChar": 111
+      },
+      "revId": "5ffaead137fa0045bd4f88b60b606f68c6bf79c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a607e56a_19fd8cfe",
+        "filename": "go/src/infra/unifiedfleet/app/controller/fleet_tests_policy.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-02-05T07:56:33Z",
+      "side": 1,
+      "message": "%q",
+      "range": {
+        "startLine": 28,
+        "startChar": 35,
+        "endLine": 28,
+        "endChar": 39
+      },
+      "revId": "5ffaead137fa0045bd4f88b60b606f68c6bf79c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32f0dd15_c87f1e95",
+        "filename": "go/src/infra/unifiedfleet/app/controller/fleet_tests_policy.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-02-05T07:56:33Z",
+      "side": 1,
+      "message": "overall I don\u0027t exactly get the difference between the two functions. Should we change it to sth like:\n\nfunc IsValidChromiumTest() {\n   if !isPublicUser() {\n       skip checking everything else, return true\n   }\n   \n   // for public users\n   check_board\n   check_model\n   check_test\n   check_image\n}",
+      "range": {
+        "startLine": 43,
+        "startChar": 5,
+        "endLine": 43,
+        "endChar": 30
+      },
+      "revId": "5ffaead137fa0045bd4f88b60b606f68c6bf79c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86cbda87_7725e3f6",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/fleet_tests_policy.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-02-05T07:56:33Z",
+      "side": 1,
+      "message": "the two IsXXX functions are pretty similar to me. It should be merged?",
+      "range": {
+        "startLine": 28,
+        "startChar": 1,
+        "endLine": 35,
+        "endChar": 53
+      },
+      "revId": "5ffaead137fa0045bd4f88b60b606f68c6bf79c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
