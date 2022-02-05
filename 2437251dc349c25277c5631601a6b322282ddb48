@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f50b753_c1803902",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-02-05T08:28:53Z",
+      "side": 1,
+      "message": "Generally LGTM",
+      "revId": "2437251dc349c25277c5631601a6b322282ddb48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e8e0e1c_31e80d37",
+        "filename": "go/src/infra/cros/cmd/labservice/internal/ufs/ufs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-02-05T08:28:53Z",
+      "side": 1,
+      "message": "ChromeOSDevice",
+      "range": {
+        "startLine": 24,
+        "startChar": 1,
+        "endLine": 24,
+        "endChar": 15
+      },
+      "revId": "2437251dc349c25277c5631601a6b322282ddb48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4007ed9e_b3e0d2d4",
+        "filename": "go/src/infra/cros/cmd/labservice/internal/ufs/ufs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-02-05T08:28:53Z",
+      "side": 1,
+      "message": "use inline variable \u0026ufsapi.GetDeviceDataRequest {...} directly?",
+      "range": {
+        "startLine": 87,
+        "startChar": 40,
+        "endLine": 87,
+        "endChar": 43
+      },
+      "revId": "2437251dc349c25277c5631601a6b322282ddb48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "443e89ad_39d49725",
+        "filename": "go/src/infra/cros/cmd/labservice/internal/ufs/ufs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-02-05T08:28:53Z",
+      "side": 1,
+      "message": "if it\u0027s only for error msg, it could be annotated in the caller function?",
+      "range": {
+        "startLine": 112,
+        "startChar": 73,
+        "endLine": 112,
+        "endChar": 81
+      },
+      "revId": "2437251dc349c25277c5631601a6b322282ddb48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19083915_f8f9c709",
+        "filename": "go/src/infra/cros/cmd/labservice/internal/ufs/ufs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-02-05T08:28:53Z",
+      "side": 1,
+      "message": "to make it informative, probably need to list what\u0027s supported device type.",
+      "range": {
+        "startLine": 112,
+        "startChar": 45,
+        "endLine": 112,
+        "endChar": 68
+      },
+      "revId": "2437251dc349c25277c5631601a6b322282ddb48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ccfe376a_9dd257ef",
+        "filename": "go/src/infra/cros/cmd/labservice/internal/ufs/ufs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-02-05T08:28:53Z",
+      "side": 1,
+      "message": "ChromeOS",
+      "range": {
+        "startLine": 126,
+        "startChar": 56,
+        "endLine": 126,
+        "endChar": 64
+      },
+      "revId": "2437251dc349c25277c5631601a6b322282ddb48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
