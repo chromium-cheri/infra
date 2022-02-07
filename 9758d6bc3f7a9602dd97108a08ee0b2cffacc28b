@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6d794ad_cc372ea4",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 723,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-02-07T23:59:00Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "aea70722_18ccd183",
+      "revId": "9758d6bc3f7a9602dd97108a08ee0b2cffacc28b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5df72c31_6f7f1513",
@@ -48,6 +66,30 @@
       "writtenOn": "2022-02-03T02:04:27Z",
       "side": 1,
       "message": "reflashCr50FwOnExec when it will be in cros package",
+      "range": {
+        "startLine": 727,
+        "startChar": 5,
+        "endLine": 727,
+        "endChar": 32
+      },
+      "revId": "9758d6bc3f7a9602dd97108a08ee0b2cffacc28b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "164af560_7e40b88e",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 727,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-02-07T23:59:00Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5df72c31_6f7f1513",
       "range": {
         "startLine": 727,
         "startChar": 5,
@@ -119,6 +161,30 @@
       "side": 1,
       "message": "that is generating of the name of the file to use by tool.",
       "parentUuid": "27a9907c_ff72f1d7",
+      "range": {
+        "startLine": 734,
+        "startChar": 14,
+        "endLine": 734,
+        "endChar": 74
+      },
+      "revId": "9758d6bc3f7a9602dd97108a08ee0b2cffacc28b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "881c3d70_7533cf98",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 734,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-02-07T23:59:00Z",
+      "side": 1,
+      "message": "It should just be %s, as it is the name for either of the file: cr50.bin.prepvt and cr50.bin.prod",
+      "parentUuid": "acdafc35_a747f671",
       "range": {
         "startLine": 734,
         "startChar": 14,
