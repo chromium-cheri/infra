@@ -7,6 +7,8 @@ import {assert} from 'chai';
 import {render} from '@testing-library/react';
 import CustomQuestionsStep from 'react/issue-wizard/CustomQuestionsStep.tsx';
 import {CustomQuestionType} from 'react/issue-wizard/IssueWizardTypes.tsx';
+import userEvent from '@testing-library/user-event';
+import {screen} from '@testing-library/dom';
 
 describe('IssueWizard CustomQuestionsStep', () => {
   it('renders', async () => {
@@ -34,5 +36,30 @@ describe('IssueWizard CustomQuestionsStep', () => {
     const {container} = render(<CustomQuestionsStep questions={questionList}/>);
     const input = container.querySelector('textarea');
     assert.isNotNull(input);
+  })
+
+  it('render Selector Question', async () => {
+    const questionList = [{
+      type: CustomQuestionType.Select,
+      question: "this is a test",
+      options:['op1', 'op2'],
+      subQuestions: null,
+    }];
+    const {container} = render(<CustomQuestionsStep questions={questionList}/>);
+
+    const form = container.querySelector('form');
+    assert.isNotNull(form);
+
+    const options = document.getElementById('outlined-select-category');
+
+    if (!options) {
+      throw new Error('Options is undefined');
+    }
+
+    userEvent.click(options)
+
+    const count = screen.getAllByTestId('select-menu-item').length;
+
+    assert.equal(count, 2);
   })
 });
