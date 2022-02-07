@@ -34,6 +34,24 @@
       "parentUuid": "905edbca_288d69d3",
       "revId": "691be99faf01e80903f6f810099bccffec90ad0d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d3d7062_f055b09c",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/CustomQuestions/CustomQuestionInput.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2022-02-07T19:55:57Z",
+      "side": 1,
+      "message": "it will be tricky to do in that way. we need to figure out how to parse a string with link from configure.",
+      "parentUuid": "b3aa9562_4590bd7d",
+      "revId": "691be99faf01e80903f6f810099bccffec90ad0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
