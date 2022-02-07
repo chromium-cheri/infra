@@ -57,6 +57,10 @@ var (
 	FilterFormat                   string = "Filter format Egs:\n" + "'machine=mac-1'\n" + "'machine=mac-1,mac-2'\n" + "'machine=mac-1 & nic=nic-1'\n" + "'machine=mac-1 & nic=nic-1 & kvm=kvm-1,kvm-2'"
 	InvalidFilterFormat            string = fmt.Sprintf("%s%s", "Invalid input - ", FilterFormat)
 	EmptyRequest                   string = "Empty Request"
+	EmptyBoard                     string = "Invalid input - Board cannot be empty."
+	EmptyModel                     string = "Invalid input - Model cannot be empty."
+	EmptyImage                     string = "Invalid input - Image cannot be empty."
+	EmptyTestName                  string = "Invalid input - Test name is required."
 )
 
 var (
@@ -1357,6 +1361,24 @@ func (r *UpdateConfigBundleRequest) Validate() error {
 	if cb.GetDesignList()[0].GetId().GetValue() == "" {
 		return status.Errorf(codes.InvalidArgument, "cannot update a ConfigBundle with empty design id")
 	}
+	return nil
+}
+
+// Validate validates input requests of CheckFleetTestsPolicyRequest.
+func (r *CheckFleetTestsPolicyRequest) Validate() error {
+	if r.TestName == "" {
+		return status.Errorf(codes.InvalidArgument, EmptyTestName)
+	}
+	if r.Board == "" {
+		return status.Errorf(codes.InvalidArgument, EmptyBoard)
+	}
+	if r.Model == "" {
+		return status.Errorf(codes.InvalidArgument, EmptyModel)
+	}
+	if r.Image == "" {
+		return status.Errorf(codes.InvalidArgument, EmptyImage)
+	}
+
 	return nil
 }
 
