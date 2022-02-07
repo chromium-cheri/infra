@@ -8,6 +8,7 @@ package execs
 import (
 	"context"
 	"fmt"
+	"time"
 
 	"go.chromium.org/luci/common/errors"
 
@@ -59,11 +60,12 @@ type RunArgs struct {
 }
 
 // Run runs exec function provided by this package by name.
-func Run(ctx context.Context, name string, args *RunArgs, actionArgs []string) error {
+func Run(ctx context.Context, name string, args *RunArgs, actionArgs []string, actionTimeout time.Duration) error {
 	e, ok := knownExecMap[name]
 	if !ok {
 		return errors.Reason("exec %q: not found", name).Err()
 	}
+	// TODO: Pass actionTimeout as new argument.
 	return e(ctx, args, actionArgs)
 }
 

@@ -7,6 +7,7 @@ package execs
 import (
 	"context"
 	"testing"
+	"time"
 )
 
 func TestRunExec(t *testing.T) {
@@ -19,7 +20,7 @@ func TestRunExec(t *testing.T) {
 	actionArgs := []string{"action", "args"}
 	t.Run("Incorrect name", func(t *testing.T) {
 		t.Parallel()
-		err := Run(ctx, actionExecWrong, args, actionArgs)
+		err := Run(ctx, actionExecWrong, args, actionArgs, time.Minute)
 		if err == nil {
 			t.Errorf("Expected to fail")
 		}
@@ -29,19 +30,19 @@ func TestRunExec(t *testing.T) {
 	})
 	t.Run("Good sample", func(t *testing.T) {
 		t.Parallel()
-		if err := Run(ctx, actionExecGood, args, actionArgs); err != nil {
+		if err := Run(ctx, actionExecGood, args, actionArgs, time.Minute); err != nil {
 			t.Errorf("Expected to pass")
 		}
 	})
 	t.Run("Bad sample", func(t *testing.T) {
 		t.Parallel()
-		if err := Run(ctx, actionExecBad, args, actionArgs); err == nil {
+		if err := Run(ctx, actionExecBad, args, actionArgs, time.Minute); err == nil {
 			t.Errorf("Expected to have status Fail")
 		}
 	})
 	t.Run("Send metrics action", func(t *testing.T) {
 		t.Parallel()
-		if err := Run(ctx, actionExecMetricsAction, args, actionArgs); err != nil {
+		if err := Run(ctx, actionExecMetricsAction, args, actionArgs, time.Minute); err != nil {
 			t.Errorf("Expected to pass")
 		}
 	})
