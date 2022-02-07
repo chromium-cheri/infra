@@ -24,6 +24,9 @@ var (
 	// 124: linux command line error of command timeout.
 	SSHErrorLinuxTimeout = errors.BoolTag{Key: errors.NewTagKey("linux_timeout")}
 
+	// gsctool's 1 exit code:
+	GsctoolRequireRebootError = errors.BoolTag{Key: errors.NewTagKey("gsctool_require_reboot_error")}
+
 	// other linux error tag.
 	GeneralError = errors.BoolTag{Key: errors.NewTagKey("general_error")}
 
@@ -76,6 +79,8 @@ func (a *RunArgs) NewRunner(host string) Runner {
 				errAnnotator.Tag(SSHErrorLinuxTimeout)
 			} else if exitCode == 127 {
 				errAnnotator.Tag(SSHErrorCLINotFound)
+			} else if exitCode == 1 && strings.HasPrefix(cmd, "gsctool") {
+				errAnnotator.Tag(GsctoolRequireRebootError)
 			} else {
 				errAnnotator.Tag(GeneralError)
 			}
