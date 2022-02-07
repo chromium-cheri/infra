@@ -144,12 +144,18 @@ const labstationRepairPlanBody = `
 	"cros_ping":{
 		"recovery_actions":[
 			"rpm_power_cycle"
-		]
+		],
+		"exec_timeout": {
+			"seconds": 300
+		}
 	},
 	"cros_ssh":{
 		"recovery_actions":[
 			"rpm_power_cycle"
-		]
+		],
+		"exec_timeout": {
+			"seconds": 300
+		}
 	},
 	"labstation_reboot":{
 		"docs":[
