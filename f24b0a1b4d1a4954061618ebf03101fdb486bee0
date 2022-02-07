@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "93ff0c16_624eeb79",
+        "filename": "go/src/infra/cros/recovery/config_servo.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 973,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-02-07T23:59:17Z",
+      "side": 1,
+      "message": "Could you be more specific on \"how often\", this repair action is the same as \"servo_reboot_ec_on_dut\", it will be triggered by any of the \"dut_trigger\" as in the python code.",
+      "parentUuid": "d12b74bd_879c9962",
+      "revId": "f24b0a1b4d1a4954061618ebf03101fdb486bee0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3d3667fe_1944d03f",
         "filename": "go/src/infra/cros/recovery/config_servo.go",
         "patchSetId": 3
@@ -31,6 +49,30 @@
       "writtenOn": "2022-02-03T02:07:43Z",
       "side": 1,
       "message": "you do not need it as stop servod happening in less than minute",
+      "range": {
+        "startLine": 983,
+        "startChar": 2,
+        "endLine": 985,
+        "endChar": 4
+      },
+      "revId": "f24b0a1b4d1a4954061618ebf03101fdb486bee0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8654fa8d_6eac7206",
+        "filename": "go/src/infra/cros/recovery/config_servo.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 985,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-02-07T23:59:17Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3d3667fe_1944d03f",
       "range": {
         "startLine": 983,
         "startChar": 2,
@@ -58,6 +100,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f05532a_fceb548b",
+        "filename": "go/src/infra/cros/recovery/config_servo.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 989,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-02-07T23:59:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5506588d_965064cb",
+      "revId": "f24b0a1b4d1a4954061618ebf03101fdb486bee0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "64ee66e2_70f68b4b",
@@ -71,6 +131,30 @@
       "writtenOn": "2022-02-03T02:07:43Z",
       "side": 1,
       "message": "is_time_to_reflash_cr50_fw?",
+      "range": {
+        "startLine": 999,
+        "startChar": 2,
+        "endLine": 999,
+        "endChar": 23
+      },
+      "revId": "f24b0a1b4d1a4954061618ebf03101fdb486bee0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0af914e2_86bb2fc4",
+        "filename": "go/src/infra/cros/recovery/config_servo.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 999,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-02-07T23:59:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "64ee66e2_70f68b4b",
       "range": {
         "startLine": 999,
         "startChar": 2,
