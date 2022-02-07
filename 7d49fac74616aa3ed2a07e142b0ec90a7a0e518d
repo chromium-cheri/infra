@@ -16,6 +16,24 @@
       "message": "why this is needed?",
       "revId": "7d49fac74616aa3ed2a07e142b0ec90a7a0e518d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "998228b4_c5b98542",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-02-07T22:46:17Z",
+      "side": 1,
+      "message": "The OWNERS file in src/cros/ doesn\u0027t cover repo like \"skylab_swarming_worker\", \"crosfleet\", \"shivas\", \"mallet\" that I need to make change/review for project like Multi-DUTs and Android support.",
+      "parentUuid": "16d46500_4a7564cf",
+      "revId": "7d49fac74616aa3ed2a07e142b0ec90a7a0e518d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
