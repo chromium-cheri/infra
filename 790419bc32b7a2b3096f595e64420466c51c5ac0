@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "67fa6d1f_54a35830",
+        "filename": "go/src/infra/appengine/weetbix/internal/bugs/monorail/definition.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-02-07T23:04:05Z",
+      "side": 1,
+      "message": "It is something we can experiment with.\n\nI think a precursor to people being realistically able to modify failure association rules is:\n- for broadening: some view of failures by test-variant (i.e. to allow discovery of other failures that may be part of the same cluster).\n- for narrowing: an easier way to see failure reasons for examples than to click through to MILO for every result.\n\nAnd perhaps some sort of way to preview the failures captured by a proposed new rule.",
+      "parentUuid": "fe1994ff_53157a21",
+      "revId": "790419bc32b7a2b3096f595e64420466c51c5ac0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c94e4f34_5ea45019",
@@ -31,6 +49,30 @@
       "writtenOn": "2022-02-07T06:53:10Z",
       "side": 1,
       "message": "given the distance to the template in this file is it better to user strings.Replacer?\n\n    comment \u003d strings.NewReplacer(\n        \"{bugLink}\", bugLink,\n        \"{ruleLink}\", ruleLink,\n        ).Replace(LinkTemplate)",
+      "range": {
+        "startLine": 135,
+        "startChar": 24,
+        "endLine": 135,
+        "endChar": 36
+      },
+      "revId": "790419bc32b7a2b3096f595e64420466c51c5ac0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d400e822_518a0f8c",
+        "filename": "go/src/infra/appengine/weetbix/internal/bugs/monorail/definition.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-02-07T23:04:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c94e4f34_5ea45019",
       "range": {
         "startLine": 135,
         "startChar": 24,
