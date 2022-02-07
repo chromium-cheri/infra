@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d60bad23_eeea4deb",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/cypress/integration/bug_page.spec.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-02-07T02:24:14Z",
+      "side": 1,
+      "message": "I am not sure which page is shown to login from, but can we track something more descriptive than the `button`? I mean it could make test a bit flakey if there are more `button` in the page.",
+      "revId": "15a5bc71bbcdc37c9a6a9cb2b7b38b3d33cb1d3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
