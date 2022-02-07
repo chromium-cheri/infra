@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe1994ff_53157a21",
+        "filename": "go/src/infra/appengine/weetbix/internal/bugs/monorail/definition.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-02-07T06:53:10Z",
+      "side": 1,
+      "message": "not for this CL:\n\nShould we put the failure association rule in this comment, and post another comment whenever it changes?  It would give useful context for priority changes, and could possibly be used to restore rules if bugs are un-duplicated.",
+      "revId": "790419bc32b7a2b3096f595e64420466c51c5ac0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c94e4f34_5ea45019",
+        "filename": "go/src/infra/appengine/weetbix/internal/bugs/monorail/definition.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-02-07T06:53:10Z",
+      "side": 1,
+      "message": "given the distance to the template in this file is it better to user strings.Replacer?\n\n    comment \u003d strings.NewReplacer(\n        \"{bugLink}\", bugLink,\n        \"{ruleLink}\", ruleLink,\n        ).Replace(LinkTemplate)",
+      "range": {
+        "startLine": 135,
+        "startChar": 24,
+        "endLine": 135,
+        "endChar": 36
+      },
+      "revId": "790419bc32b7a2b3096f595e64420466c51c5ac0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
