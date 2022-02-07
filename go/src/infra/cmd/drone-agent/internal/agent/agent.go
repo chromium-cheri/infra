@@ -287,9 +287,17 @@ type hook struct {
 	uuid string
 }
 
+// dutSuffixLength determines the number of trailing bytes of a DUT name to use
+// in the temporary directory that is created for the swarming bot that manages a DUT.
+//
+// A non-positive DUT suffix directs drone agent to take the entire DUT name as the suffix.
+// See b:218349208 for details.
+const dutSuffixLength = -1
+
 // StartBot implements state.ControllerHook.
 func (h hook) StartBot(dutID string) (bot.Bot, error) {
-	dir, err := ioutil.TempDir(h.a.WorkingDir, dutID+".")
+	truncatedDUTID := getSuffix(dutID, dutSuffixLength)
+	dir, err := ioutil.TempDir(h.a.WorkingDir, truncatedDUTID+".")
 	if err != nil {
 		return nil, errors.Annotate(err, "start bot %v", dutID).Err()
 	}
@@ -327,6 +335,19 @@ func (h hook) ReleaseDUT(dutID string) {
 	//
 	// TODO(ayatane): Log or track errors?
 	_, _ = h.a.Client.ReleaseDuts(ctx, &req)
+}
+
+// getSuffix returns a suffix of a string of length at most n.
+// getSuffix returns the entire string if given a non-positive value for n.
+func getSuffix(str string, n int) string {
+	if n <= 0 {
+		return str
+	}
+	start := len(str)
+	if n < start {
+		start = n
+	}
+	return str[len(str)-start:]
 }
 
 // fatalError indicates that the agent should terminate its current

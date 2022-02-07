@@ -468,6 +468,61 @@ func TestAgent_block_new_duts_when_draining(t *testing.T) {
 	testAgentExits(t, done)
 }
 
+// TestGetSuffix tests that the helper function getSuffix returns a suffix of length at most n
+// when n is positive.
+func TestGetSuffix(t *testing.T) {
+	t.Parallel()
+	cases := []struct {
+		name string
+		in   string
+		n    int
+		out  string
+	}{
+		{
+			name: "empty string",
+			in:   "",
+			n:    4,
+			out:  "",
+		},
+		{
+			name: "non-positive n",
+			in:   "aaa",
+			n:    0,
+			out:  "aaa",
+		},
+		{
+			name: "strictly negative n",
+			in:   "aaa",
+			n:    -1,
+			out:  "aaa",
+		},
+		{
+			name: "n longer than string",
+			in:   "aaa",
+			n:    7000,
+			out:  "aaa",
+		},
+		{
+			name: "happy path",
+			in:   "abcdef",
+			n:    2,
+			out:  "ef",
+		},
+	}
+
+	for _, tt := range cases {
+		tt := tt
+		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
+			expected := tt.out
+			actual := getSuffix(tt.in, tt.n)
+			if diff := cmp.Diff(expected, actual); diff != "" {
+				t.Errorf("unexpected diff in subtest %q: %s", tt.name, diff)
+			}
+		})
+	}
+}
+
 // newTestAgent makes a new agent for tests with common values.  Tests
 // MUST NOT depend on the exact values here.  If something is
 // important to a test, the test should explicitly set the value.
