@@ -37,7 +37,7 @@ message ProvisionRequest {
 
 // CallBluetoothPeerRequest represents data to run command on bluetooth peer.
 message CallBluetoothPeerRequest {
-  string Resource = 1;
+  string resource = 1;
   string method = 2;
   repeated chromiumos.config.api.test.xmlrpc.Value args = 3;
 }
@@ -52,7 +52,7 @@ message CallBluetoothPeerResponse {
 // RunRPMActionRequest represents data to perform action on RPM outlet.
 message RunRPMActionRequest {
   // Hostname of the DUT.
-	string hostname = 1;
+  string hostname = 1;
   // Hostname of the RPM power unit, e.g. "chromeos6-row13_14-rack15-rpm2".
   string rpm_hostname = 2;
   // Name to locate a specific outlet from a RPM power unit, e.g. ".A7".
@@ -92,4 +92,34 @@ message RPMOutlet {
   }
   // State of the component.
   State state = 3;
+}
+
+message StableVersionRequest {
+  // Hostname of the DUT.
+  string hostname = 1;
+  // version of API used to request stable version.
+  // int api_version = 2;
+  reserved 2;
+  // DeviceType represents type of devices reuested the stable version.
+  enum DeviceType {
+    UNSPECIFIED = 0;
+    // ChromeOS devices.
+    CROS = 1;
+    // AP/PCAP peripharal devices.
+    WIFI_ROUTER = 2;
+  }
+  // Devices type requesting the stable version.
+  DeviceType device_type = 3;
+  repeated string keys = 4;
+}
+
+// StableVersionResponse represents stable version values received from service.
+message StableVersionResponse {
+  // Specified main stable image.
+  // In motly cases represented as OS image for requested device-type.
+  string image = 1;
+  // Specified firmware stable image.
+  string fw_image = 2;
+  // Specified firmware stable version.
+  string fw_version = 3;
 }
