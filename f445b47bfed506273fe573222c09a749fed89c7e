@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5166569_c5d0570c",
+        "filename": "go/src/infra/cros/cmd/k8s-management/app-roller/internal/changelog/changelog.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-02-07T23:52:56Z",
+      "side": 1,
+      "message": "LGTM this file",
+      "revId": "f445b47bfed506273fe573222c09a749fed89c7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d3174de_a30a7904",
+        "filename": "go/src/infra/cros/cmd/k8s-management/app-roller/main.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-02-07T23:52:56Z",
+      "side": 1,
+      "message": "kind of verbose unfortunately, but suggest prefix/clarifying these flags\n\nlogging-dataset/log-dataset\nlogging-table/log-table",
+      "range": {
+        "startLine": 72,
+        "startChar": 36,
+        "endLine": 72,
+        "endChar": 43
+      },
+      "revId": "f445b47bfed506273fe573222c09a749fed89c7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a70b60d1_35ab7d73",
+        "filename": "go/src/infra/cros/cmd/k8s-management/app-roller/main.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-02-07T23:52:56Z",
+      "side": 1,
+      "message": "might be better to put the cluster name in WithBQUploader?",
+      "revId": "f445b47bfed506273fe573222c09a749fed89c7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "075bb6ca_7cb8b41f",
+        "filename": "go/src/infra/cros/cmd/k8s-management/app-roller/main.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-02-07T23:52:56Z",
+      "side": 1,
+      "message": "Suggest using a caching get function for the cluster name, think it fits better for \"global\" value like this.\n\n var getClusterNameOnce sync.Once\n func getClusterName() string {\n  getClusterNameOnce.Do(func() {\n   // get and set cachedName\n  })\n  return cachedName\n }\n \nIdeally attaching values to context to cross package API boundaries, if it\u0027s in the same package better to pass as a normal arg.  But since cluster is a \"global\" having a top level getter func might be easier to keep function args small.",
+      "revId": "f445b47bfed506273fe573222c09a749fed89c7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
