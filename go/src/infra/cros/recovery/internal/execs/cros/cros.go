@@ -194,7 +194,7 @@ func pathHasEnoughValue(ctx context.Context, args *execs.RunArgs, dutName string
 		log.Error(ctx, err.Error())
 		return errors.Annotate(err, "path has enough value: %s", typeOfSpace).Err()
 	}
-	if typeOfSpace == "diskspace" {
+	if typeOfSpace == "disk space" {
 		mbPerGB := math.Pow(10, 3)
 		free = float64(free) / mbPerGB
 	}
