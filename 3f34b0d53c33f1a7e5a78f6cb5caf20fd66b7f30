@@ -22,6 +22,30 @@
       },
       "revId": "3f34b0d53c33f1a7e5a78f6cb5caf20fd66b7f30",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5dcda04_0e8ddce7",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/skylab_local_state/cmd/load.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 444,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2022-02-07T18:37:41Z",
+      "side": 0,
+      "message": "With recent builds in test_runner_dev, I noticed that old hostinfofile did not have this info(https://logs.chromium.org/logs/chromeos/buildbucket/cr-buildbucket/8822956648348023393/+/u/execution_steps/original_test/Phosphorus:_load_skylab_local_state/call__phosphorus_/load/stderr?format\u003draw). That\u0027s why took this out. Currently inv service does not pass any wifi details info. When/If more wifi info is added, will add this back based on what old hostinfo produces and if tests need that information.",
+      "parentUuid": "5b0a0aa9_bd652c63",
+      "range": {
+        "startLine": 444,
+        "startChar": 0,
+        "endLine": 444,
+        "endChar": 22
+      },
+      "revId": "3f34b0d53c33f1a7e5a78f6cb5caf20fd66b7f30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

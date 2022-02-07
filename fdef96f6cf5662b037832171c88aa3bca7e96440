@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "169d3f8b_d4c59460",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/skylab_local_state/cmd/load.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2022-02-07T18:37:41Z",
+      "side": 1,
+      "message": "I was trying to make the proto depth levels more clear with this(Board, model is inside DutModel). Clearly I have failed. Updated them.",
+      "parentUuid": "5ea0bbe4_1a2c654c",
+      "range": {
+        "startLine": 415,
+        "startChar": 5,
+        "endLine": 415,
+        "endChar": 6
+      },
+      "revId": "fdef96f6cf5662b037832171c88aa3bca7e96440",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f06d436e_313f664f",
@@ -49,6 +73,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "9086005e_b200e474",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/skylab_local_state/cmd/load.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2022-02-07T18:37:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f06d436e_313f664f",
+      "range": {
+        "startLine": 441,
+        "startChar": 9,
+        "endLine": 441,
+        "endChar": 34
+      },
+      "revId": "fdef96f6cf5662b037832171c88aa3bca7e96440",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "79587458_363a811d",
         "filename": "go/src/infra/cros/cmd/phosphorus/internal/skylab_local_state/cmd/load.go",
         "patchSetId": 1
@@ -60,6 +108,30 @@
       "writtenOn": "2022-02-07T18:18:46Z",
       "side": 1,
       "message": "Do you expect to use this when more attributes become available from the DUT?",
+      "range": {
+        "startLine": 476,
+        "startChar": 25,
+        "endLine": 476,
+        "endChar": 32
+      },
+      "revId": "fdef96f6cf5662b037832171c88aa3bca7e96440",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4327fb1a_083cdd40",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/skylab_local_state/cmd/load.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 476,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2022-02-07T18:37:41Z",
+      "side": 1,
+      "message": "Yes and No. Sergey has been working on adding changes for Android device for old duttopology. He has been nice enough to add the same info for the new one. So added this as placeholder so that he can add new info here if needed. Will take this out at the end of the experiment if we end up not using this at all.",
+      "parentUuid": "79587458_363a811d",
       "range": {
         "startLine": 476,
         "startChar": 25,
