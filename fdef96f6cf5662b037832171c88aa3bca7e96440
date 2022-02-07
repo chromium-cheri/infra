@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ea0bbe4_1a2c654c",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/skylab_local_state/cmd/load.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2022-02-07T18:18:46Z",
+      "side": 1,
+      "message": "mega ultra nit: is there a reason some of these are double and others are single?",
+      "range": {
+        "startLine": 415,
+        "startChar": 5,
+        "endLine": 415,
+        "endChar": 6
+      },
+      "revId": "fdef96f6cf5662b037832171c88aa3bca7e96440",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f06d436e_313f664f",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/skylab_local_state/cmd/load.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2022-02-07T18:18:46Z",
+      "side": 1,
+      "message": "nit: slightly faster to avoid calling GetPeripherals() twice? e.g.\n```\nif chamelonPeriphs :\u003d chamelon.GetPeripherals(); len(chamelonPeriphs) \u003e 0 {\n...\n}\n```",
+      "range": {
+        "startLine": 441,
+        "startChar": 9,
+        "endLine": 441,
+        "endChar": 34
+      },
+      "revId": "fdef96f6cf5662b037832171c88aa3bca7e96440",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79587458_363a811d",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/skylab_local_state/cmd/load.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 476,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2022-02-07T18:18:46Z",
+      "side": 1,
+      "message": "Do you expect to use this when more attributes become available from the DUT?",
+      "range": {
+        "startLine": 476,
+        "startChar": 25,
+        "endLine": 476,
+        "endChar": 32
+      },
+      "revId": "fdef96f6cf5662b037832171c88aa3bca7e96440",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

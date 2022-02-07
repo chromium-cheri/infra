@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b0a0aa9_bd652c63",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/skylab_local_state/cmd/load.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 444,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2022-02-07T18:18:46Z",
+      "side": 0,
+      "message": "just so I understand, why are we taking this out?",
+      "range": {
+        "startLine": 444,
+        "startChar": 0,
+        "endLine": 444,
+        "endChar": 22
+      },
+      "revId": "3f34b0d53c33f1a7e5a78f6cb5caf20fd66b7f30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
