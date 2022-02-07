@@ -52,6 +52,24 @@
       "parentUuid": "b3aa9562_4590bd7d",
       "revId": "691be99faf01e80903f6f810099bccffec90ad0d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb2478cd_921e1765",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/CustomQuestions/CustomQuestionInput.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-02-07T20:22:25Z",
+      "side": 1,
+      "message": "What if we treat it as a TSX object (instead of a JSON object) and implicitly use the built in TSX parser to handle it?",
+      "parentUuid": "8d3d7062_f055b09c",
+      "revId": "691be99faf01e80903f6f810099bccffec90ad0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
