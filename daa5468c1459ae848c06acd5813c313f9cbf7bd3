@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbe773e9_616e1ae8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2022-02-07T22:59:47Z",
+      "side": 1,
+      "message": "I have a few comments in response to Otabek\u0027s comments. Please take a look. Thanks.",
+      "revId": "daa5468c1459ae848c06acd5813c313f9cbf7bd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9598ef35_3500bbb6",
@@ -31,6 +48,24 @@
       "writtenOn": "2022-02-07T22:45:08Z",
       "side": 1,
       "message": "Wonder that we do not use time-limit to avoid cases when some command stack in execution for long time.",
+      "revId": "daa5468c1459ae848c06acd5813c313f9cbf7bd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34bac789_8e06b0f5",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/common/common.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2022-02-07T22:59:47Z",
+      "side": 1,
+      "message": "We will do it later. I don\u0027t know how to do it yet. We just do it for now so that we can unblock Azizur\u0027s integration work.",
+      "parentUuid": "9598ef35_3500bbb6",
       "revId": "daa5468c1459ae848c06acd5813c313f9cbf7bd3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -60,6 +95,47 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0a5b1bb1_667ae6c3",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/docker/docker.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2022-02-07T22:59:47Z",
+      "side": 1,
+      "message": "Probably not.",
+      "parentUuid": "8825622e_3488a2a5",
+      "range": {
+        "startLine": 60,
+        "startChar": 48,
+        "endLine": 60,
+        "endChar": 58
+      },
+      "revId": "daa5468c1459ae848c06acd5813c313f9cbf7bd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d8e1793_b46e6e6e",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/docker/docker.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2022-02-07T22:59:47Z",
+      "side": 1,
+      "message": "I just saw Otabek\u0027s comment. This should always be true.\n\n```\n\tstdout, stderr, err :\u003d common.RunWithTimeout(ctx, cmd, 2*time.Minute, true)\n```\nWe don\u0027t need he parameter block here.",
+      "revId": "daa5468c1459ae848c06acd5813c313f9cbf7bd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "34925ac5_f80e1118",
         "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/docker/docker.go",
         "patchSetId": 3
@@ -71,6 +147,30 @@
       "writtenOn": "2022-02-07T22:45:08Z",
       "side": 1,
       "message": "just simplify to \n```\nreturn so, errors.Annotate(err, \"run docker image %q: %s\", d.Name, se).Err()\n```",
+      "range": {
+        "startLine": 182,
+        "startChar": 1,
+        "endLine": 185,
+        "endChar": 15
+      },
+      "revId": "daa5468c1459ae848c06acd5813c313f9cbf7bd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bcf6200c_bb95d063",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/docker/docker.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2022-02-07T22:59:47Z",
+      "side": 1,
+      "message": "Hi Otabek:\n\nHow does errors.Annotate work?\n\nWhat would happen err is nil?\n\nThanks.\n\nSeewai",
+      "parentUuid": "34925ac5_f80e1118",
       "range": {
         "startLine": 182,
         "startChar": 1,
@@ -129,6 +229,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "41ec2be9_d4aaf47d",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/services/services.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2022-02-07T22:59:47Z",
+      "side": 1,
+      "message": "It is only temporary to unblock Azizur. We can get the information from DUT*.",
+      "parentUuid": "8be6e3ee_030c1db5",
+      "range": {
+        "startLine": 57,
+        "startChar": 21,
+        "endLine": 57,
+        "endChar": 38
+      },
+      "revId": "daa5468c1459ae848c06acd5813c313f9cbf7bd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2e3fa909_1202a350",
         "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/services/services.go",
         "patchSetId": 3
@@ -140,6 +264,30 @@
       "writtenOn": "2022-02-07T22:45:08Z",
       "side": 1,
       "message": "why we do. not run in blocking mode? asking as we block till  container started only",
+      "range": {
+        "startLine": 64,
+        "startChar": 29,
+        "endLine": 64,
+        "endChar": 34
+      },
+      "revId": "daa5468c1459ae848c06acd5813c313f9cbf7bd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ae222b6_5e0ed97a",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/services/services.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2022-02-07T22:59:47Z",
+      "side": 1,
+      "message": "It is because cros_dut does NOT exit by itself. It always stay up. Therefore, this function will not return because cros_dut never exits.",
+      "parentUuid": "2e3fa909_1202a350",
       "range": {
         "startLine": 64,
         "startChar": 29,
