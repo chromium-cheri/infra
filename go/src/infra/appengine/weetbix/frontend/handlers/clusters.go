@@ -14,6 +14,7 @@ import (
 	"go.chromium.org/luci/server/router"
 	"go.chromium.org/luci/server/span"
 
+	"infra/appengine/weetbix/frontend/handlers/filter"
 	"infra/appengine/weetbix/internal/analysis"
 	"infra/appengine/weetbix/internal/clustering"
 	"infra/appengine/weetbix/internal/clustering/algorithms"
@@ -25,16 +26,11 @@ import (
 // ClusterCommon captures common cluster fields used in ClusterSummary
 // and Cluster.
 type ClusterCommon struct {
-	ClusterID          clustering.ClusterID `json:"clusterId"`
-	PresubmitRejects1d analysis.Counts      `json:"presubmitRejects1d"`
-	PresubmitRejects3d analysis.Counts      `json:"presubmitRejects3d"`
-	PresubmitRejects7d analysis.Counts      `json:"presubmitRejects7d"`
-	TestRunFails1d     analysis.Counts      `json:"testRunFailures1d"`
-	TestRunFails3d     analysis.Counts      `json:"testRunFailures3d"`
-	TestRunFails7d     analysis.Counts      `json:"testRunFailures7d"`
-	Failures1d         analysis.Counts      `json:"failures1d"`
-	Failures3d         analysis.Counts      `json:"failures3d"`
-	Failures7d         analysis.Counts      `json:"failures7d"`
+	ClusterID               clustering.ClusterID `json:"clusterId"`
+	PresubmitRejects        int64                `json:"presubmitRejects"`
+	IngestedInvocationFails int64                `json:"ingestedInvocationFailures"`
+	TestRunFails            int64                `json:"testRunFailures"`
+	Failures                int64                `json:"failures"`
 }
 
 // ClusterSummary provides a summary of a Weetbix cluster.
@@ -54,7 +50,17 @@ func (h *Handlers) ListClusters(ctx *router.Context) {
 	if !ok {
 		return
 	}
-	cs, err := h.listClustersInternal(ctx.Context, projectID, projectCfg)
+	opts := analysis.DefaultClusterQueryOptions()
+	// TODO(mwarton): better filter parsing
+	var err error
+	opts.Filter, err = filter.Parse(ctx.Request.URL.Query().Get("filter"))
+	if err != nil {
+		http.Error(ctx.Writer, fmt.Sprintf("400: error parsing filter string: %s", err), http.StatusBadRequest)
+		return
+	}
+	opts.SortBy = ctx.Request.URL.Query().Get("sortBy")
+	opts.SortAscending = ctx.Request.URL.Query().Get("sortAscending") != ""
+	cs, err := h.listClustersInternal(ctx.Context, projectID, projectCfg, opts)
 	if err != nil {
 		logging.Errorf(ctx.Context, "Listing Clusters: %s", err)
 		http.Error(ctx.Writer, "Internal server error.", http.StatusInternalServerError)
@@ -63,7 +69,7 @@ func (h *Handlers) ListClusters(ctx *router.Context) {
 	respondWithJSON(ctx, cs)
 }
 
-func (h *Handlers) listClustersInternal(ctx context.Context, projectID string, projectCfg *compiledcfg.ProjectConfig) ([]*ClusterSummary, error) {
+func (h *Handlers) listClustersInternal(ctx context.Context, projectID string, projectCfg *compiledcfg.ProjectConfig, opts *analysis.ClusterQueryOptions) ([]*ClusterSummary, error) {
 	ac, err := analysis.NewClient(ctx, h.cloudProject)
 	if err != nil {
 		return nil, err
@@ -73,11 +79,7 @@ func (h *Handlers) listClustersInternal(ctx context.Context, projectID string, p
 			logging.Warningf(ctx, "Closing analysis client: %v", err)
 		}
 	}()
-	opts := analysis.ImpactfulClusterReadOptions{
-		Project:    projectID,
-		Thresholds: projectCfg.Config.BugFilingThreshold,
-	}
-	clusters, err := ac.ReadImpactfulClusters(ctx, opts)
+	clusters, err := ac.QueryClusters(ctx, projectID, opts)
 	if err != nil {
 		return nil, errors.Annotate(err, "read impactful clusters").Err()
 	}
@@ -93,7 +95,7 @@ func (h *Handlers) listClustersInternal(ctx context.Context, projectID string, p
 	}
 	var ruleIndex int
 
-	var result []*ClusterSummary
+	result := []*ClusterSummary{}
 	for _, c := range clusters {
 		cs := &ClusterSummary{}
 		cs.ClusterCommon = newClusterCommon(c)
@@ -112,22 +114,17 @@ func (h *Handlers) listClustersInternal(ctx context.Context, projectID string, p
 	return result, nil
 }
 
-func newClusterCommon(cs *analysis.ClusterSummary) ClusterCommon {
+func newClusterCommon(cs *analysis.ClusterMetrics) ClusterCommon {
 	return ClusterCommon{
-		ClusterID:          cs.ClusterID,
-		PresubmitRejects1d: cs.PresubmitRejects1d,
-		PresubmitRejects3d: cs.PresubmitRejects3d,
-		PresubmitRejects7d: cs.PresubmitRejects7d,
-		TestRunFails1d:     cs.TestRunFails1d,
-		TestRunFails3d:     cs.TestRunFails3d,
-		TestRunFails7d:     cs.TestRunFails7d,
-		Failures1d:         cs.Failures1d,
-		Failures3d:         cs.Failures3d,
-		Failures7d:         cs.Failures7d,
+		ClusterID:               cs.ClusterID,
+		PresubmitRejects:        cs.PresubmitRejects,
+		IngestedInvocationFails: cs.IngestedInvocationFails,
+		TestRunFails:            cs.TestRunFails,
+		Failures:                cs.Failures,
 	}
 }
 
-func suggestedClusterTitle(cs *analysis.ClusterSummary, cfg *compiledcfg.ProjectConfig) string {
+func suggestedClusterTitle(cs *analysis.ClusterMetrics, cfg *compiledcfg.ProjectConfig) string {
 	var title string
 
 	// Ignore error, it is only returned if algorithm cannot be found.
@@ -166,19 +163,19 @@ type Cluster struct {
 	FailureAssociationRule string `json:"failureAssociationRule"`
 }
 
-func newCluster(cs *analysis.ClusterSummary, cfg *compiledcfg.ProjectConfig) *Cluster {
+func newCluster(cm *analysis.ClusterMetrics, cfg *compiledcfg.ProjectConfig) *Cluster {
 	result := &Cluster{}
-	result.ClusterCommon = newClusterCommon(cs)
-	if !cs.ClusterID.IsBugCluster() {
-		result.Title = suggestedClusterTitle(cs, cfg)
+	result.ClusterCommon = newClusterCommon(cm)
+	if !cm.ClusterID.IsBugCluster() {
+		result.Title = suggestedClusterTitle(cm, cfg)
 
 		// Ignore error, it is only returned if algorithm cannot be found.
-		alg, _ := algorithms.SuggestingAlgorithm(cs.ClusterID.Algorithm)
+		alg, _ := algorithms.SuggestingAlgorithm(cm.ClusterID.Algorithm)
 		if alg != nil {
 			example := &clustering.Failure{
-				TestID: cs.ExampleTestID,
+				TestID: cm.ExampleTestID,
 				Reason: &weetbixpb.FailureReason{
-					PrimaryErrorMessage: cs.ExampleFailureReason.StringVal,
+					PrimaryErrorMessage: cm.ExampleFailureReason.StringVal,
 				},
 			}
 			result.FailureAssociationRule = alg.FailureAssociationRule(cfg, example)
@@ -223,7 +220,7 @@ func (h *Handlers) GetCluster(ctx *router.Context) {
 		}
 	}()
 
-	cs, err := ac.ReadCluster(ctx.Context, projectID, clusterID)
+	cm, err := ac.ReadCluster(ctx.Context, projectID, clusterID)
 	if err != nil && err != analysis.NotExistsErr {
 		logging.Errorf(ctx.Context, "Reading Cluster from BigQuery: %s", err)
 		http.Error(ctx.Writer, "Internal server error.", http.StatusInternalServerError)
@@ -231,7 +228,7 @@ func (h *Handlers) GetCluster(ctx *router.Context) {
 	}
 	var response *Cluster
 	if err != analysis.NotExistsErr {
-		response = newCluster(cs, projectCfg)
+		response = newCluster(cm, projectCfg)
 	} else {
 		// Return a placeholder cluster with zero impact.
 		response = newEmptyCluster(clusterID)

@@ -9,6 +9,7 @@ import '@material/mwc-formfield';
 import "@material/mwc-icon/mwc-icon";
 import "@material/mwc-list/mwc-list-item";
 import '@material/mwc-select';
+import {TextField} from '@material/mwc-textfield';
 
 // ClusterTable lists the clusters tracked by Weetbix.
 @customElement('cluster-table')
@@ -26,83 +27,105 @@ export class ClusterTable extends LitElement {
     residual: boolean = true;
 
     @property()
-    sortMetric: MetricName = 'presubmitRejects';
+    sortBy: MetricName = 'presubmitRejects';
+
+    @property()
+    filter: string = '';
 
     @property({ type: Boolean })
-    ascending: boolean = false;
+    sortAscending: boolean = false;
 
     @state()
     clusters: Cluster[] | undefined;
 
+    @state()
+    filterHelpExpanded = false;
+
     connectedCallback() {
         super.connectedCallback()
-        fetch(`/api/projects/${encodeURIComponent(this.project)}/clusters`).then(r => r.json()).then(clusters => this.clusters = clusters);
+        this.fetch();
     }
 
-    onDaysChanged() {
-        const item = this.shadowRoot!.querySelector('#days [selected]');
-        if (item) {
-            this.days = parseInt(item.getAttribute('value') || '1');
+    fetch() {
+        this.clusters = undefined;
+        let query = `sortBy=${encodeURIComponent(this.sortBy)}`
+        if (this.sortAscending) {
+            query += '&sortAscending=true'
         }
+        if (this.filter) {
+            query += `&filter=${encodeURIComponent(this.filter)}`;
+        }
+        // TODO(mwarton): Set page query string with current parameters to fetch.
+        fetch(`/api/projects/${encodeURIComponent(this.project)}/clusters?${query}`)
+        .then(r => r.json())
+        .then(clusters =>
+            this.clusters = clusters);
     }
 
     sort(metric: MetricName) {
-        if (metric === this.sortMetric) {
-            this.ascending = !this.ascending;
+        if (metric === this.sortBy) {
+            this.sortAscending = !this.sortAscending;
         } else {
-            this.sortMetric = metric;
-            this.ascending = false;
+            this.sortBy = metric;
+            this.sortAscending = false;
+        }
+        this.fetch();
+    }
+
+    filterSubmitted() {
+        const filterEl: TextField | null | undefined = this.shadowRoot?.querySelector('.filter');    
+        if (!filterEl) {
+            return;
+        }
+        if (filterEl.value != this.filter) {
+            this.filter = filterEl.value;
+            this.fetch();
         }
     }
 
-    render() {
-        if (this.clusters === undefined) {
-            return html`Loading...`;
-        }
+    filterHelp() {
+        return html`
+        <div class="help-container">
+            <div class="help">
+                <p>Searching supports a subset of <a href="https://google.aip.dev/160">AIP-160 filtering</a>.<p>
+                <p>A bare value is searched for in the columns test_id and failure_reason.  Values are case-sensitive. E.g. <b>ninja</b> or <b>"test failed"</b></p>
+                <p>You can use AND, OR and NOT (case sensitive) logical operators, along with grouping. '-' is equivalent to NOT. Multiple bare values are considered to be AND separated.  These are equivalent: <b>hello world</b> and <b>hello AND world</b>.
+                More examples: <b>a OR b</b> or <b>a AND NOT(b or -c)</b></p>
+                <p>You can search particular columns with '=', '!=' and ':' (has) operators. The right hand side of the operator must be a simple value. E.g. <b>test_id:telemetry</b>, <b>-failure_reason:Timeout</b> or <b>ingested_invocation_id="build-8822963500388678513"</b></p>
+                <p>Supported columns to search on:
+                <ul>
+                <li>test_id</li>
+                <li>failure_reason</li>
+                <li>realm</li>
+                <li>>ingested_invocation_id</li>
+                <li>cluster_algorithm</li>
+                <li>cluster_id</li>
+                <li>variant_hash</li>
+                <li>test_run_id</li>
+                </ul>
+                </p>
+            </div>
+        </div>
+        `;
+    }
+    render() {        
         const clusterLink = (cluster: Cluster): string => {
             return `/projects/${encodeURIComponent(this.project)}/clusters/${encodeURIComponent(cluster.clusterId.algorithm)}/${encodeURIComponent(cluster.clusterId.id)}`;
         }
-        const metric = (c: Cluster, metric: MetricName): number => {
-            let counts: Counts;
-            switch (metric) {
-                case 'presubmitRejects':
-                    counts = this.days === 1 ? c.presubmitRejects1d : (this.days === 3 ? c.presubmitRejects3d : c.presubmitRejects7d);
-                    break;
-                case 'failures':
-                    counts = this.days === 1 ? c.failures1d : (this.days === 3 ? c.failures3d : c.failures7d);
-                    break;
-                case 'testRunFailures':
-                    counts = this.days === 1 ? c.testRunFailures1d : (this.days === 3 ? c.testRunFailures3d : c.testRunFailures7d);
-                    break;
-                default:
-                    throw new Error('no such metric: ' + metric);
-            }
-            if (this.residual) {
-                return this.preexoneration ? counts.residualPreExoneration : counts.residual;
-            } else {
-                return this.preexoneration ? counts.preExoneration : counts.nominal;
-            }
-        }
-        const sortedClusters = [...this.clusters];
-        sortedClusters.sort((c1, c2) => {
-            const m1 = metric(c1, this.sortMetric);
-            const m2 = metric(c2, this.sortMetric);
-            return this.ascending ? m1 - m2 : m2 - m1;
-        });
         return html`
         <div id="container">
-            <h1>Clusters in project ${this.project}</h1>
-            <mwc-select id="days" outlined label="Time Scale" @change=${() => this.onDaysChanged()}>
-                <mwc-list-item selected value="1">1 Day</mwc-list-item>
-                <mwc-list-item value="3">3 Days</mwc-list-item>
-                <mwc-list-item value="7">7 Days</mwc-list-item>
-            </mwc-select>
-            <mwc-formfield label="Pre-Exoneration">
-                <mwc-checkbox class="child" @change=${() => this.preexoneration = !this.preexoneration} ?checked=${this.preexoneration}></mwc-checkbox>
-            </mwc-formfield>
-            <mwc-formfield label="Residual">
-                <mwc-checkbox checked class="child" @change=${() => this.residual = !this.residual} ?checked=${this.residual}></mwc-checkbox>
-            </mwc-formfield>
+            <h1>Bug clusters in project ${this.project} in last 24 hours</h1>
+            <div class="search-area">
+                <mwc-textfield label="Search" outlined class="filter" icon="search" @keypress=${(e: KeyboardEvent) => {
+                    if (e.key == 'Enter') {
+                        this.filterSubmitted();
+                    }
+                }}></mwc-textfield>
+                <div>
+                    <mwc-button ?outlined=${!this.filterHelpExpanded} ?raised=${this.filterHelpExpanded} icon="help_outline" label="Help" @click=${() => this.filterHelpExpanded = !this.filterHelpExpanded}></mwc-button>
+                    ${this.filterHelpExpanded ? this.filterHelp() : ''}
+                </div>
+            </div>
             <table>
                 <thead>
                     <tr>
@@ -110,20 +133,24 @@ export class ClusterTable extends LitElement {
                         <th>Cluster</th>
                         <th class="sortable" @click=${() => this.sort('presubmitRejects')}>
                             Presubmit Runs Failed
-                            ${this.sortMetric === 'presubmitRejects' ? html`<mwc-icon>${this.ascending ? 'expand_less' : 'expand_more'}</mwc-icon>` : null}
+                            ${this.sortBy === 'presubmitRejects' ? html`<mwc-icon>${this.sortAscending ? 'expand_less' : 'expand_more'}</mwc-icon>` : null}
+                        </th>
+                        <th class="sortable" @click=${() => this.sort('ingestedInvocationFailures')}>
+                            Invocations Failed
+                            ${this.sortBy === 'ingestedInvocationFailures' ? html`<mwc-icon>${this.sortAscending ? 'expand_less' : 'expand_more'}</mwc-icon>` : null}
                         </th>
                         <th class="sortable" @click=${() => this.sort('testRunFailures')}>
                             Test Runs Failed
-                            ${this.sortMetric === 'testRunFailures' ? html`<mwc-icon>${this.ascending ? 'expand_less' : 'expand_more'}</mwc-icon>` : null}
+                            ${this.sortBy === 'testRunFailures' ? html`<mwc-icon>${this.sortAscending ? 'expand_less' : 'expand_more'}</mwc-icon>` : null}
                         </th>
                         <th class="sortable" @click=${() => this.sort('failures')}>
                             Unexpected Failures
-                            ${this.sortMetric === 'failures' ? html`<mwc-icon>${this.ascending ? 'expand_less' : 'expand_more'}</mwc-icon>` : null}
+                            ${this.sortBy === 'failures' ? html`<mwc-icon>${this.sortAscending ? 'expand_less' : 'expand_more'}</mwc-icon>` : null}
                         </th>
                     </tr>
                 </thead>
                 <tbody>
-                    ${sortedClusters.map(c => html`
+                    ${this.clusters !== undefined && this.clusters.map(c => html`
                     <tr>
                         <td class="bug">
                             ${c.bugLink ? html`<a href="${c.bugLink.url}">${c.bugLink.name}</a>` : null}
@@ -135,22 +162,28 @@ export class ClusterTable extends LitElement {
                         </td>
                         <td class="number">
                             <a class="cluster-link" href=${clusterLink(c)}>
-                                ${metric(c, 'presubmitRejects')}
+                                ${c.presubmitRejects}
                             </a>
                         </td>
                         <td class="number">
                             <a class="cluster-link" href=${clusterLink(c)}>
-                                ${metric(c, 'testRunFailures')}
+                                ${c.ingestedInvocationFailures}
                             </a>
                         </td>
                         <td class="number">
                             <a class="cluster-link" href=${clusterLink(c)}>
-                                ${metric(c, 'failures')}
+                                ${c.testRunFailures}
+                            </a>
+                        </td>
+                        <td class="number">
+                            <a class="cluster-link" href=${clusterLink(c)}>
+                                ${c.failures}
                             </a>
                         </td>
                     </tr>`)}
                 </tbody>
             </table>
+            ${this.clusters === undefined ? 'Loading...' : null}
         </div>`;
     }
     static styles = [css`
@@ -160,6 +193,31 @@ export class ClusterTable extends LitElement {
         h1 {
             font-size: 18px;
             font-weight: normal;
+        }
+        .search-area {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        mwc-button[raised] {
+            color: #fff;
+        }
+        .filter {
+            width: 100%;
+            --mdc-shape-small: 28px;
+        }      
+        .help-container {
+            position: relative;
+            max-width: 600px;
+            margin: 0 0 20px auto;
+        }  
+        .help {
+            border: solid 1px var(--divider-color);
+            background-color: var(--block-background-color);
+            padding: 20px;
+            width: 600px;
+            position: absolute;
+            right: 0;
         }
         table {
             border-collapse: collapse;
@@ -205,22 +263,17 @@ export class ClusterTable extends LitElement {
         `];
 }
 
-type MetricName = 'presubmitRejects' | 'testRunFailures' | 'failures';
+type MetricName = 'presubmitRejects' | 'ingestedInvocationFailures' | 'testRunFailures' | 'failures';
 
 // Cluster is the cluster information sent by the server.
 interface Cluster {
     clusterId: ClusterId;
     title: string;
     bugLink: BugLink;
-    presubmitRejects1d: Counts;
-    presubmitRejects3d: Counts;
-    presubmitRejects7d: Counts;
-    testRunFailures1d: Counts;
-    testRunFailures3d: Counts;
-    testRunFailures7d: Counts;
-    failures1d: Counts;
-    failures3d: Counts;
-    failures7d: Counts;
+    presubmitRejects: number;
+    ingestedInvocationFailures: number;
+    testRunFailures: number;
+    failures: number;
 }
 
 interface BugLink {
@@ -231,11 +284,4 @@ interface BugLink {
 interface ClusterId {
     algorithm: string;
     id: string;
-}
-
-interface Counts {
-    nominal: number;
-    preExoneration: number;
-    residual: number;
-    residualPreExoneration: number;
 }

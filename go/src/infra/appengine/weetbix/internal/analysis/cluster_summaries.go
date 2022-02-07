@@ -6,7 +6,10 @@ package analysis
 
 import (
 	"context"
+	"fmt"
+	"log"
 	"math"
+	"strings"
 	"time"
 
 	"cloud.google.com/go/bigquery"
@@ -14,6 +17,8 @@ import (
 
 	"go.chromium.org/luci/common/errors"
 
+	"infra/appengine/weetbix/frontend/handlers/filter"
+	"infra/appengine/weetbix/internal/analysis/bqfilter"
 	"infra/appengine/weetbix/internal/bqutil"
 	"infra/appengine/weetbix/internal/clustering"
 	configpb "infra/appengine/weetbix/internal/config/proto"
@@ -50,6 +55,18 @@ type ClusterSummary struct {
 	Failures7d           Counts               `json:"failures7d"`
 	ExampleFailureReason bigquery.NullString  `json:"exampleFailureReason"`
 	ExampleTestID        string               `json:"exampleTestId"`
+}
+
+// ClusterMetrics represents a cluster's failures and their impact for
+// a particular query.
+type ClusterMetrics struct {
+	ClusterID               clustering.ClusterID `json:"clusterId"`
+	PresubmitRejects        int64                `json:"presubmitRejects"`
+	IngestedInvocationFails int64                `json:"ingestedInvocationFailures"`
+	TestRunFails            int64                `json:"testRunFailures"`
+	Failures                int64                `json:"failures"`
+	ExampleFailureReason    bigquery.NullString  `json:"exampleFailureReason"`
+	ExampleTestID           string               `json:"exampleTestId"`
 }
 
 // Counts captures the values of an integer-valued metric in different
@@ -263,12 +280,13 @@ func whereThresholdsExceeded(sqlPrefix string, threshold *configpb.MetricThresho
 }
 
 // ReadCluster reads information about a single cluster.
-func (c *Client) ReadCluster(ctx context.Context, luciProject string, clusterID clustering.ClusterID) (*ClusterSummary, error) {
+func (c *Client) ReadCluster(ctx context.Context, luciProject string, clusterID clustering.ClusterID) (*ClusterMetrics, error) {
 	dataset, err := bqutil.DatasetForProject(luciProject)
 	if err != nil {
 		return nil, errors.Annotate(err, "getting dataset").Err()
 	}
 
+	// TODO(mwarton): This is broken.  Need to adjust for correct fields of ClusterMetrics.
 	q := c.client.Query(`
 		SELECT
 			STRUCT(cluster_algorithm AS Algorithm, cluster_id as ID) as ClusterID,` +
@@ -299,9 +317,9 @@ func (c *Client) ReadCluster(ctx context.Context, luciProject string, clusterID 
 	if err != nil {
 		return nil, errors.Annotate(err, "obtain result iterator").Err()
 	}
-	clusters := []*ClusterSummary{}
+	clusters := []*ClusterMetrics{}
 	for {
-		row := &ClusterSummary{}
+		row := &ClusterMetrics{}
 		err := it.Next(row)
 		if err == iterator.Done {
 			break
@@ -315,6 +333,179 @@ func (c *Client) ReadCluster(ctx context.Context, luciProject string, clusterID 
 		return nil, NotExistsErr
 	}
 	return clusters[0], nil
+}
+
+// TODO(mwarton): Add date range, test id filter, variant filter.
+type ClusterQueryOptions struct {
+	Filter        *filter.Filter
+	SortBy        string
+	SortAscending bool
+}
+
+func DefaultClusterQueryOptions() *ClusterQueryOptions {
+	return &ClusterQueryOptions{
+		SortBy:        "PresubmitRejects",
+		SortAscending: false,
+	}
+}
+
+func (c *Client) QueryClusters(ctx context.Context, luciProject string, options *ClusterQueryOptions) ([]*ClusterMetrics, error) {
+	dataset, err := bqutil.DatasetForProject(luciProject)
+	if err != nil {
+		return nil, errors.Annotate(err, "getting dataset").Err()
+	}
+
+	sortString, err := queryClustersSortString(options)
+	if err != nil {
+		return nil, err
+	}
+
+	bqf := bqfilter.New("innerWhere").
+		WithColumn("test_id", "test_id", true).
+		WithColumn("failure_reason", "failure_reason.primary_error_message", true).
+		WithColumn("realm", "realm", false).
+		WithColumn("ingested_invocation_id", "ingested_invocation_id", false).
+		WithColumn("cluster_algorithm", "cluster_algorithm", false).
+		WithColumn("cluster_id", "cluster_id", false).
+		WithColumn("variant_hash", "variant_hash", false).
+		WithColumn("test_run_id", "test_run_id", false)
+
+	whereClause, parameters, err := bqf.WhereClause(options.Filter)
+
+	if whereClause != "" {
+		whereClause = "AND ( " + whereClause + " )"
+	}
+
+	sql := `
+	SELECT
+		STRUCT(cluster_algorithm AS Algorithm,
+			cluster_id AS ID) AS ClusterID,
+		ANY_VALUE(r_failure_reason.primary_error_message) AS ExampleFailureReason,
+		ANY_VALUE(r_test_id) AS ExampleTestID,
+		APPROX_COUNT_DISTINCT(blocked_presubmit_run_id) AS PresubmitRejects,
+		APPROX_COUNT_DISTINCT(blocked_ingested_invocation_id) AS IngestedInvocationFails,
+		APPROX_COUNT_DISTINCT(blocked_test_run_id) AS TestRunFails,
+		COUNT(1) AS Failures,
+		FROM (
+		SELECT
+			cluster_algorithm,
+			cluster_id,
+			r.test_id AS r_test_id,
+			r.failure_reason AS r_failure_reason,
+		IF
+			(r.is_ingested_invocation_blocked
+			AND r.is_test_run_blocked,
+			r.presubmit_run_id.ID,
+			NULL) AS blocked_presubmit_run_id,
+		IF
+			(r.is_ingested_invocation_blocked
+			AND r.is_test_run_blocked,
+			r.ingested_invocation_id,
+			NULL) AS blocked_ingested_invocation_id,
+		IF
+			(r.is_test_run_blocked,
+			r.test_run_id,
+			NULL) AS blocked_test_run_id,
+		FROM (
+			SELECT
+			cluster_algorithm,
+			cluster_id,
+			test_result_system,
+			test_result_id,
+			ARRAY_AGG(cf
+			ORDER BY
+				cf.last_updated DESC
+			LIMIT
+				1)[
+			OFFSET
+			(0)] AS r
+			FROM
+			` + dataset + `.clustered_failures cf
+			WHERE
+			cf.partition_time >= TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 1 DAY)
+			` + whereClause + `
+			GROUP BY
+			cluster_algorithm,
+			cluster_id,
+			test_result_system,
+			test_result_id )
+			-- Only return failures which are still included in the cluster.
+		WHERE
+			r.is_included
+			AND NOT r.is_exonerated)
+		GROUP BY
+		cluster_algorithm,
+		cluster_id
+		ORDER BY
+		` + sortString + `
+		LIMIT
+		1000
+	`
+	fmt.Println(sql)
+	q := c.client.Query(sql)
+	q.Parameters = parameters
+
+	start := time.Now()
+	job, err := q.Run(ctx)
+	if err != nil {
+		return nil, errors.Annotate(err, "querying cluster metrics").Err()
+	}
+	it, err := job.Read(ctx)
+	if err != nil {
+		return nil, errors.Annotate(err, "obtain result iterator").Err()
+	}
+	clusters := []*ClusterMetrics{}
+	for {
+		row := &ClusterMetrics{}
+		err := it.Next(row)
+		if err == iterator.Done {
+			break
+		}
+		if err != nil {
+			return nil, errors.Annotate(err, "obtain next cluster metric row").Err()
+		}
+		clusters = append(clusters, row)
+	}
+	log.Printf("QueryClusters executed in %v.\n", time.Now().Sub(start))
+	return clusters, nil
+}
+
+func queryClustersSortString(options *ClusterQueryOptions) (string, error) {
+	asc := "DESC"
+	if options.SortAscending {
+		asc = "ASC"
+	}
+
+	var sortOrder []string
+	lower := strings.ToLower(options.SortBy)
+	// Explicitly rewrite strings to avoid any SQL injection.
+	if lower == "presubmitrejects" {
+		sortOrder = []string{"PresubmitRejects " + asc}
+	} else if lower == "ingestedinvocationfailures" {
+		sortOrder = []string{"IngestedInvocationFails " + asc}
+	} else if lower == "testrunfailures" {
+		sortOrder = []string{"TestRunFails " + asc}
+	} else if lower == "failures" {
+		sortOrder = []string{"Failures " + asc}
+	} else {
+		return "", fmt.Errorf("error querying clusters: invalid SortBy option %q, expected one of presubmitRejects, ingestedInvocationFailures, testRunFailures or failures", options.SortBy)
+	}
+
+	for _, field := range []string{"IngestedInvocationFails", "TestRunFails", "Failures"} {
+		present := false
+		for _, v := range sortOrder {
+			if strings.HasPrefix(v, field) {
+				present = true
+				break
+			}
+		}
+		if !present {
+			sortOrder = append(sortOrder, field+" "+asc)
+		}
+	}
+
+	sortString := strings.Join(sortOrder, ",")
+	return sortString, nil
 }
 
 type ClusterFailure struct {
