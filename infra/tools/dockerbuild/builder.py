@@ -144,6 +144,7 @@ class Builder(object):
             wheel_plat=self._arch_map.get(plat.name, plat.wheel_plat),
         ),)
     return wheel._replace(
+        plat=plat_wheel.plat,
         filename=plat_wheel.default_filename(),
     )
 
