@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b55624a5_6c54ff55",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/docker/network.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2022-02-07T22:32:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "93b7664d_92ef1d83",
+      "revId": "ee2f79b38be1fe11742b7f344433b54a4ecbe064",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "19e037ef_d2e54bd1",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-02-07T21:47:50Z",
       "side": 1,
       "message": "This defer should happen AFTER docker.CreateNetwork(ctx, networkName) is successful.",
+      "revId": "ee2f79b38be1fe11742b7f344433b54a4ecbe064",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a40a2be8_21a4b5a9",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/provision/provision.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2022-02-07T22:32:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "19e037ef_d2e54bd1",
       "revId": "ee2f79b38be1fe11742b7f344433b54a4ecbe064",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9bd954e_26904fe9",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/provision/provision.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2022-02-07T22:32:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ea813af1_ad34daa1",
+      "revId": "ee2f79b38be1fe11742b7f344433b54a4ecbe064",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5395cf50_2ab3c219",
@@ -65,6 +119,24 @@
       "writtenOn": "2022-02-07T21:47:50Z",
       "side": 1,
       "message": "This defer should happen after the error checking is done.",
+      "revId": "ee2f79b38be1fe11742b7f344433b54a4ecbe064",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "460a0e4b_f48c8f21",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/provision/provision.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2022-02-07T22:32:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5395cf50_2ab3c219",
       "revId": "ee2f79b38be1fe11742b7f344433b54a4ecbe064",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
