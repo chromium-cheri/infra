@@ -16,6 +16,138 @@
       "message": "LGTM",
       "revId": "daa5468c1459ae848c06acd5813c313f9cbf7bd3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9598ef35_3500bbb6",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/common/common.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-07T22:45:08Z",
+      "side": 1,
+      "message": "Wonder that we do not use time-limit to avoid cases when some command stack in execution for long time.",
+      "revId": "daa5468c1459ae848c06acd5813c313f9cbf7bd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8825622e_3488a2a5",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/docker/docker.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-07T22:45:08Z",
+      "side": 1,
+      "message": "do we expect run it in not-blocking mode?",
+      "range": {
+        "startLine": 60,
+        "startChar": 48,
+        "endLine": 60,
+        "endChar": 58
+      },
+      "revId": "daa5468c1459ae848c06acd5813c313f9cbf7bd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34925ac5_f80e1118",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/docker/docker.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-07T22:45:08Z",
+      "side": 1,
+      "message": "just simplify to \n```\nreturn so, errors.Annotate(err, \"run docker image %q: %s\", d.Name, se).Err()\n```",
+      "range": {
+        "startLine": 182,
+        "startChar": 1,
+        "endLine": 185,
+        "endChar": 15
+      },
+      "revId": "daa5468c1459ae848c06acd5813c313f9cbf7bd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42f91886_f54234ab",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/services/services.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-07T22:45:08Z",
+      "side": 1,
+      "message": "extract to const and please add todo to avoid it here as has to be take care by service or received from some where.",
+      "range": {
+        "startLine": 56,
+        "startChar": 29,
+        "endLine": 56,
+        "endChar": 34
+      },
+      "revId": "daa5468c1459ae848c06acd5813c313f9cbf7bd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8be6e3ee_030c1db5",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/services/services.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-07T22:45:08Z",
+      "side": 1,
+      "message": "need to be server from dut-topology. probably part of DUT info? Seewai could you look to it",
+      "range": {
+        "startLine": 57,
+        "startChar": 21,
+        "endLine": 57,
+        "endChar": 38
+      },
+      "revId": "daa5468c1459ae848c06acd5813c313f9cbf7bd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e3fa909_1202a350",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/services/services.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-07T22:45:08Z",
+      "side": 1,
+      "message": "why we do. not run in blocking mode? asking as we block till  container started only",
+      "range": {
+        "startLine": 64,
+        "startChar": 29,
+        "endLine": 64,
+        "endChar": 34
+      },
+      "revId": "daa5468c1459ae848c06acd5813c313f9cbf7bd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
