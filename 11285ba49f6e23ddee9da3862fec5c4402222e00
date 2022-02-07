@@ -1,0 +1,313 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c4cd2e3_202aaa2c",
+        "filename": "go/src/infra/experimental/loganalysis/demo.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-02-07T06:26:08Z",
+      "side": 1,
+      "message": "optional super nit: the CSS style guide says that the properties should be alphabetically ordered...",
+      "revId": "11285ba49f6e23ddee9da3862fec5c4402222e00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "deb15e62_2b07a21d",
+        "filename": "go/src/infra/experimental/loganalysis/demo.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-02-07T06:26:08Z",
+      "side": 1,
+      "message": "This is #ccc.  Either condense this one or expand the others to be consistent.",
+      "range": {
+        "startLine": 15,
+        "startChar": 16,
+        "endLine": 15,
+        "endChar": 22
+      },
+      "revId": "11285ba49f6e23ddee9da3862fec5c4402222e00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3a27390_dfc3bd4b",
+        "filename": "go/src/infra/experimental/loganalysis/demo.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-02-07T06:26:08Z",
+      "side": 1,
+      "message": "you are better off to use a fixed width for this and css flexbox, css grid or a html table for the parent.",
+      "revId": "11285ba49f6e23ddee9da3862fec5c4402222e00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04875e74_694f33a9",
+        "filename": "go/src/infra/experimental/loganalysis/demo.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-02-07T06:26:08Z",
+      "side": 1,
+      "message": "Why not just {{range .Warnings}}?",
+      "range": {
+        "startLine": 29,
+        "startChar": 7,
+        "endLine": 29,
+        "endChar": 27
+      },
+      "revId": "11285ba49f6e23ddee9da3862fec5c4402222e00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15ae9b92_6d177448",
+        "filename": "go/src/infra/experimental/loganalysis/demo.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-02-07T06:26:08Z",
+      "side": 1,
+      "message": "shouldn\u0027t we still show blank lines?",
+      "revId": "11285ba49f6e23ddee9da3862fec5c4402222e00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1996531_fe48aa38",
+        "filename": "go/src/infra/experimental/loganalysis/demo.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-02-07T06:26:08Z",
+      "side": 1,
+      "message": "This is an odd thing to have in the HTML.  It feels like a log from the CLI would be more appropriate.",
+      "revId": "11285ba49f6e23ddee9da3862fec5c4402222e00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83474d38_c3091f93",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-02-07T06:26:08Z",
+      "side": 1,
+      "message": "optional: This is usually a flag.  Not everyone has the same ports free.",
+      "revId": "11285ba49f6e23ddee9da3862fec5c4402222e00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a2cbd88_f7d291be",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-02-07T06:26:08Z",
+      "side": 1,
+      "message": "nit: these words are redundant.\n\nLoglines for the target analysis test.\n\nmeans the same thing.",
+      "range": {
+        "startLine": 64,
+        "startChar": 13,
+        "endLine": 64,
+        "endChar": 37
+      },
+      "revId": "11285ba49f6e23ddee9da3862fec5c4402222e00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "050faccc_e362ebf4",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-02-07T06:26:08Z",
+      "side": 1,
+      "message": "Warnings that should be displayed to the user.",
+      "range": {
+        "startLine": 68,
+        "startChar": 4,
+        "endLine": 68,
+        "endChar": 74
+      },
+      "revId": "11285ba49f6e23ddee9da3862fec5c4402222e00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fefa826f_d85463c9",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-02-07T06:26:08Z",
+      "side": 1,
+      "message": "is a single line that will be displayed to the user.",
+      "range": {
+        "startLine": 72,
+        "startChar": 19,
+        "endLine": 72,
+        "endChar": 97
+      },
+      "revId": "11285ba49f6e23ddee9da3862fec5c4402222e00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d124f461_3508e6fc",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-02-07T06:26:08Z",
+      "side": 1,
+      "message": "nit: no need to say it is calculated",
+      "range": {
+        "startLine": 76,
+        "startChar": 17,
+        "endLine": 76,
+        "endChar": 27
+      },
+      "revId": "11285ba49f6e23ddee9da3862fec5c4402222e00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3353148_fc936046",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-02-07T06:26:08Z",
+      "side": 1,
+      "message": "You probably want to comment on why this is here, since it is trivially derivable from the predictive power. e.g.\n\nThis is included because multiplications are not possible in the HTML template.",
+      "range": {
+        "startLine": 78,
+        "startChar": 98,
+        "endLine": 78,
+        "endChar": 104
+      },
+      "revId": "11285ba49f6e23ddee9da3862fec5c4402222e00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96801834_c5a16f64",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-02-07T06:26:08Z",
+      "side": 1,
+      "message": "HighlightedLines?  Or otherwise change the type to []ResultLine?",
+      "range": {
+        "startLine": 87,
+        "startChar": 1,
+        "endLine": 87,
+        "endChar": 12
+      },
+      "revId": "11285ba49f6e23ddee9da3862fec5c4402222e00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de56c6ec_8a88aeca",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-02-07T06:26:08Z",
+      "side": 1,
+      "message": "optional nit: this reads better to me without the \"in\".  Same for the others.",
+      "range": {
+        "startLine": 135,
+        "startChar": 20,
+        "endLine": 135,
+        "endChar": 22
+      },
+      "revId": "11285ba49f6e23ddee9da3862fec5c4402222e00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2883050_3a13f05a",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-02-07T06:26:08Z",
+      "side": 1,
+      "message": "you probably should explain why it is being done on absolute distance from 50%, rather than a straight scale from 0-100.",
+      "revId": "11285ba49f6e23ddee9da3862fec5c4402222e00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
