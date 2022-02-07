@@ -51,6 +51,24 @@
       "parentUuid": "0d0a2476_a1b00102",
       "revId": "82a9e9078a567cf84c3f1805c80324c7cbb7b632",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36136823_45e6e309",
+        "filename": "go/src/infra/cros/recovery/internal/execs/execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-07T22:52:12Z",
+      "side": 1,
+      "message": "Then i think i will create it before and pass whole set inside and then adjust to what we need.\nWill update CL.",
+      "parentUuid": "1d4daac4_2e3d1c65",
+      "revId": "82a9e9078a567cf84c3f1805c80324c7cbb7b632",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
