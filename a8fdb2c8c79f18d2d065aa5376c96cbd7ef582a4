@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d266786_c98d6d98",
+        "filename": "go/src/infra/cros/recovery/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-02-07T06:30:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf92ceb6_0128820e",
+      "range": {
+        "startLine": 88,
+        "startChar": 2,
+        "endLine": 90,
+        "endChar": 4
+      },
+      "revId": "a8fdb2c8c79f18d2d065aa5376c96cbd7ef582a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d6479357_01e10301",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-02-07T06:01:21Z",
       "side": 1,
       "message": "i think the timeout of 5 minutes to get ssh access. as we split it to ping and then ssh we can split time like 4-5 minutes to load network driving to be able to ping and then less time to get ssh after the device booted. I think 2 minutes for ssh is enough. let keep 5 for ping.\n\nPlease add details to the actions.",
+      "range": {
+        "startLine": 157,
+        "startChar": 14,
+        "endLine": 157,
+        "endChar": 17
+      },
+      "revId": "a8fdb2c8c79f18d2d065aa5376c96cbd7ef582a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93687f47_e720f4e7",
+        "filename": "go/src/infra/cros/recovery/config_labstation.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-02-07T06:30:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d6479357_01e10301",
       "range": {
         "startLine": 157,
         "startChar": 14,
