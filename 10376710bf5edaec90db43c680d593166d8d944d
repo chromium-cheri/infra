@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3714275a_f34d5e0b",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/cypress/integration/bug_page.spec.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-02-07T00:55:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7541fe34_f610b6a7",
+      "revId": "10376710bf5edaec90db43c680d593166d8d944d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a8dddb32_420d3072",
@@ -31,6 +49,30 @@
       "writtenOn": "2022-02-02T06:58:37Z",
       "side": 1,
       "message": "without knowledge?",
+      "range": {
+        "startLine": 38,
+        "startChar": 52,
+        "endLine": 38,
+        "endChar": 62
+      },
+      "revId": "10376710bf5edaec90db43c680d593166d8d944d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e14cfe3_5ace7b73",
+        "filename": "go/src/infra/appengine/weetbix/proto/v1/rules.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-02-07T00:55:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a8dddb32_420d3072",
       "range": {
         "startLine": 38,
         "startChar": 52,
