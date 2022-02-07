@@ -16,6 +16,52 @@
       "message": "LGTM",
       "revId": "4cb1c66ffd87acb85672846ea55fcb5d9bc783d2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "401eb264_5da52b30",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-07T23:04:29Z",
+      "side": 1,
+      "message": "please create separate type \"SpaceType\" and then create two values of them and use in the esxac.",
+      "range": {
+        "startLine": 172,
+        "startChar": 0,
+        "endLine": 176,
+        "endChar": 1
+      },
+      "revId": "4cb1c66ffd87acb85672846ea55fcb5d9bc783d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45c9ea6f_6ea3f9c7",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-07T23:04:29Z",
+      "side": 1,
+      "message": "please make it public.",
+      "range": {
+        "startLine": 179,
+        "startChar": 5,
+        "endLine": 179,
+        "endChar": 23
+      },
+      "revId": "4cb1c66ffd87acb85672846ea55fcb5d9bc783d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
