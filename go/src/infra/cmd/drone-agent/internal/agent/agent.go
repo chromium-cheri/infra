@@ -13,6 +13,8 @@ import (
 	"log"
 	"math"
 	"os"
+	"regexp"
+	"strings"
 	"sync"
 	"time"
 
@@ -287,9 +289,17 @@ type hook struct {
 	uuid string
 }
 
+// dutSuffixLength determines the number of trailing bytes of a dash-abbreviated DUT name to use
+// as a suffix.
+//
+// A non-positive DUT suffix directs drone agent to take the entire DUT name as the suffix.
+// See b:218349208 for details.
+const dutSuffixLength = 20
+
 // StartBot implements state.ControllerHook.
 func (h hook) StartBot(dutID string) (bot.Bot, error) {
-	dir, err := ioutil.TempDir(h.a.WorkingDir, dutID+".")
+	truncatedDUTID := dashAbbrev(dutID, dutSuffixLength)
+	dir, err := ioutil.TempDir(h.a.WorkingDir, truncatedDUTID+".")
 	if err != nil {
 		return nil, errors.Annotate(err, "start bot %v", dutID).Err()
 	}
@@ -327,6 +337,57 @@ func (h hook) ReleaseDUT(dutID string) {
 	//
 	// TODO(ayatane): Log or track errors?
 	_, _ = h.a.Client.ReleaseDuts(ctx, &req)
+}
+
+// getSuffix returns a suffix of a string of length at most n.
+// getSuffix returns the entire string if given a non-positive value for n.
+func getPrefix(str string, n int) string {
+	if n <= 0 {
+		return str
+	}
+	stop := len(str)
+	if n < stop {
+		stop = n
+	}
+	return str[:stop]
+}
+
+// NumericalSuffixes include numbers like 12 and pseudo-numbers like 14a.
+var numericalSuffix = regexp.MustCompile(`[0-9]+[a-z]?\z`)
+
+// abbreviateWord takes a word and unconditionally takes the first character and takes any
+// numeric suffix.
+//
+// E.g. "chromeos4478" --> "c4478"
+func abbreviateWord(word string) string {
+	if len(word) == 0 {
+		return ""
+	}
+	first := word[0]
+	suffix := numericalSuffix.FindString(word)
+	// The suffix and first character might overlap.
+	if len(suffix) == len(word) {
+		return word
+	}
+	return string(first) + suffix
+}
+
+// dashAbbrev takes a hostname that is dash-delimited and abbreviates each dash-delimited word.
+// If the hostname contains no dashes at all, we abbreviate the raw hostname.
+// dashAbbrev will never return a string longer than n.
+//
+// E.g. dashAbbrev("abc123-def456", ...) === "a123-d456"
+//      dashAbbrev("aaaaaaaa", ...) === "aaaaaaaa"
+func dashAbbrev(str string, n int) string {
+	if !strings.Contains(str, "-") {
+		return getPrefix(str, n)
+	}
+	words := strings.Split(str, "-")
+	for i, _ := range words {
+		words[i] = abbreviateWord(words[i])
+	}
+	out := strings.Join(words, "-")
+	return getPrefix(out, n)
 }
 
 // fatalError indicates that the agent should terminate its current
