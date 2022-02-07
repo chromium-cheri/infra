@@ -265,8 +265,7 @@ func (g *Generator) preparePriorityUpdate(issue *mpb.Issue, update *mpb.IssueDel
 		},
 	}
 	update.UpdateMask.Paths = append(update.UpdateMask.Paths, "field_values")
-	return fmt.Sprintf("The impact of this bug's test failures has changed. "+
-		"Weetbix has adjusted the bug priority from %v to %v.", g.IssuePriority(issue), g.clusterPriority())
+	return g.priorityUpdateDescription(g.IssuePriority(issue))
 }
 
 // hasManuallySetPriority returns whether the the given issue has a manually
@@ -384,11 +383,13 @@ func (g *Generator) isCompatibleWithVerified(verified bool) bool {
 	if verified {
 		// The issue is verified. Only reopen if there is enough impact
 		// to exceed the threshold with hysteresis.
-		return !g.impact.MeetsInflatedThreshold(lowestPriority.Threshold, hysteresisPerc)
+		inflatedThreshold := bugs.InflateThreshold(lowestPriority.Threshold, hysteresisPerc)
+		return !g.impact.MeetsThreshold(inflatedThreshold)
 	} else {
 		// The issue is not verified. Only close if the impact falls
 		// below the threshold with hysteresis.
-		return g.impact.MeetsInflatedThreshold(lowestPriority.Threshold, -hysteresisPerc)
+		deflatedThreshold := bugs.InflateThreshold(lowestPriority.Threshold, -hysteresisPerc)
+		return g.impact.MeetsThreshold(deflatedThreshold)
 	}
 }
 
@@ -402,36 +403,117 @@ func (g *Generator) isCompatibleWithPriority(issuePriority string) bool {
 		// one of the configured priorities.
 		return false
 	}
-
-	p := g.monorailCfg.Priorities[index]
-	var nextP *configpb.MonorailPriority
-	if (index - 1) >= 0 {
-		nextP = g.monorailCfg.Priorities[index-1]
-	}
 	hysteresisPerc := g.monorailCfg.PriorityHysteresisPercent
-	// The cluster does not satisfy its current priority if it falls below
-	// the current priority's thresholds, even after deflating them by
-	// the hystersis margin.
-	if !g.impact.MeetsInflatedThreshold(p.Threshold, -hysteresisPerc) {
+	deflatedPriority := g.clusterPriorityWithInflatedThresholds(hysteresisPerc)
+	if g.indexOfPriority(deflatedPriority) < index {
+		// Cluster meets higher priority even with inflated thresholds.
 		return false
 	}
-	// It also does not satisfy its current priority if it meets the
-	// the next priority's priority's thresholds, after inflating them by
-	// the hystersis margin. (Assuming there exists a higher priority.)
-	if nextP != nil && g.impact.MeetsInflatedThreshold(nextP.Threshold, hysteresisPerc) {
+
+	inflatedPriority := g.clusterPriorityWithInflatedThresholds(-hysteresisPerc)
+	if g.indexOfPriority(inflatedPriority) > index {
+		// Cluster only meets lower priority despite deflated thresholds.
 		return false
 	}
 	return true
 }
 
+func (g *Generator) priorityUpdateDescription(oldPriority string) string {
+	newPriority := g.clusterPriority()
+	if newPriority == oldPriority {
+		// The priority has not changed.
+		return ""
+	}
+	newPriorityIndex := g.indexOfPriority(newPriority)
+	oldPriorityIndex := g.indexOfPriority(oldPriority)
+
+	hysteresisPerc := g.monorailCfg.PriorityHysteresisPercent
+	if newPriorityIndex > oldPriorityIndex {
+		// Priority decreased.
+		// To justify the decrease, it is sufficient to explain why we could no
+		// longer meet the criteria for the next-higher priority.
+
+		// The priority above that we failed to meet.
+		failedToMeetThreshold := g.monorailCfg.Priorities[newPriorityIndex-1].Threshold
+		if newPriorityIndex == oldPriorityIndex+1 {
+			// We only dropped one priority level. That means we failed to meet the
+			// old threshold even after applying hysteresis.
+			failedToMeetThreshold = bugs.InflateThreshold(failedToMeetThreshold, -hysteresisPerc)
+		}
+
+		var message strings.Builder
+		message.WriteString("The impact of this bug has reduced. ")
+		message.WriteString(fmt.Sprintf("Weetbix has reduced the bug priority from %v to %v, because:\n", oldPriority, newPriority))
+		explanation := g.impact.ExplainThresholdNotMet(failedToMeetThreshold)
+
+		// As there may be multiple ways in which we could have met the
+		// threshold for the next-higher priority (due to the OR-
+		// disjunction of different metric thresholds), we must show we
+		// did not meet any of them.
+		for i, exp := range explanation {
+			message.WriteString(fmt.Sprintf("- %s (%v-day) < %v", exp.Metric, exp.TimescaleDays, exp.Threshold))
+			if i < (len(explanation) - 1) {
+				message.WriteString(", and")
+			}
+			message.WriteString("\n")
+		}
+		return message.String()
+	} else {
+		// Priority increased.
+		// To justify the increase, we must show that we met the criteria for
+		// each higher priority level.
+
+		// Visit priorities in increasing priority order.
+		var explanations []bugs.ThresholdExplanation
+		for i := oldPriorityIndex - 1; i >= newPriorityIndex; i-- {
+			metThreshold := g.monorailCfg.Priorities[i].Threshold
+			if i == oldPriorityIndex-1 {
+				// For the first priority step up, we must have also exceeded
+				// hysteresis.
+				metThreshold = bugs.InflateThreshold(metThreshold, hysteresisPerc)
+			}
+
+			// There may be multiple ways in which we could have met the
+			// threshold for the next-higher priority (due to the OR-
+			// disjunction of different metric thresholds). This obtains
+			// just one of the ways in which we met it.
+			explanations = append(explanations, g.impact.ExplainThresholdMet(metThreshold))
+		}
+
+		var message strings.Builder
+		message.WriteString("The impact of this bug has increased. ")
+		message.WriteString(fmt.Sprintf("Weetbix has increased the bug priority from %v to %v, because:\n", oldPriority, newPriority))
+
+		// Remove redundant explanations.
+		// E.g. "Presubmit Runs Failed (1d) >= 15"
+		// and "Presubmit Runs Failed (1d) >= 30" can be merged to just
+		// "Presubmit Runs Failed (1d) >= 30".
+		explanations = bugs.MergeThresholdMetExplanations(explanations)
+
+		for i, exp := range explanations {
+			message.WriteString(fmt.Sprintf("- %s (%v-day) >= %v", exp.Metric, exp.TimescaleDays, exp.Threshold))
+			if i < (len(explanations) - 1) {
+				message.WriteString(", and")
+			}
+			message.WriteString("\n")
+		}
+		return message.String()
+	}
+}
+
 // clusterPriority returns the desired priority of the bug, if no hysteresis
 // is applied.
 func (g *Generator) clusterPriority() string {
+	return g.clusterPriorityWithInflatedThresholds(0)
+}
+
+func (g *Generator) clusterPriorityWithInflatedThresholds(inflationPercent int64) string {
 	// Default to using the lowest priority.
 	priority := g.monorailCfg.Priorities[len(g.monorailCfg.Priorities)-1]
 	for i := len(g.monorailCfg.Priorities) - 2; i >= 0; i-- {
 		p := g.monorailCfg.Priorities[i]
-		if !g.impact.MeetsThreshold(p.Threshold) {
+		adjustedThreshold := bugs.InflateThreshold(p.Threshold, inflationPercent)
+		if !g.impact.MeetsThreshold(adjustedThreshold) {
 			// A cluster cannot reach a higher priority unless it has
 			// met the thresholds for all lower priorities.
 			break

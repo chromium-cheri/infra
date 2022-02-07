@@ -5,7 +5,6 @@
 package bugs
 
 import (
-	"math"
 	"testing"
 
 	. "github.com/smartystreets/goconvey/convey"
@@ -86,45 +85,18 @@ func TestThresholding(t *testing.T) {
 			// 100 / 1.15 = 86.
 			t.TestResultsFailed = &configpb.MetricThreshold{OneDay: proto.Int64(100)}
 			cl.TestResultsFailed.OneDay = 86
-			So(cl.MeetsInflatedThreshold(t, -15), ShouldBeTrue)
+			So(cl.MeetsThreshold(InflateThreshold(t, -15)), ShouldBeTrue)
 			cl.TestResultsFailed.OneDay = 85
-			So(cl.MeetsInflatedThreshold(t, -15), ShouldBeFalse)
+			So(cl.MeetsThreshold(InflateThreshold(t, -15)), ShouldBeFalse)
 		})
 		Convey("Threshold with inflation", func() {
 			// With 15% hysteresis, leads to effective threshold of
 			// 100 * 1.15 = 115.
 			t.TestResultsFailed = &configpb.MetricThreshold{OneDay: proto.Int64(100)}
 			cl.TestResultsFailed.OneDay = 115
-			So(cl.MeetsInflatedThreshold(t, 15), ShouldBeTrue)
+			So(cl.MeetsThreshold(InflateThreshold(t, 15)), ShouldBeTrue)
 			cl.TestResultsFailed.OneDay = 114
-			So(cl.MeetsInflatedThreshold(t, 15), ShouldBeFalse)
-		})
-		Convey("Thresholding of values near overflow", func() {
-			t.TestResultsFailed = &configpb.MetricThreshold{OneDay: proto.Int64(math.MaxInt64)}
-			cl.TestResultsFailed.OneDay = math.MaxInt64
-			So(cl.MeetsThreshold(t), ShouldBeTrue)
-			// Thresholding has loss of precision towards the max value of
-			// an int64, so make sure observed number of failures noticibily less.
-			cl.TestResultsFailed.OneDay = math.MaxInt64 - 10000
-			So(cl.MeetsThreshold(t), ShouldBeFalse)
-		})
-		Convey("Thresholding with inflation near overflow", func() {
-			t.TestResultsFailed = &configpb.MetricThreshold{OneDay: proto.Int64(math.MaxInt64)}
-			cl.TestResultsFailed.OneDay = math.MaxInt64 / 11
-			So(cl.MeetsInflatedThreshold(t, -1000), ShouldBeTrue)
-			// Thresholding has loss of precision towards the max value of
-			// an int64, so make sure observed number of failures noticibily less.
-			cl.TestResultsFailed.OneDay = math.MaxInt64/11 - 10000
-			So(cl.MeetsInflatedThreshold(t, -1000), ShouldBeFalse)
-		})
-		Convey("Thresholding with deflation near overflow", func() {
-			t.TestResultsFailed = &configpb.MetricThreshold{OneDay: proto.Int64(math.MaxInt64 / 11)}
-			cl.TestResultsFailed.OneDay = math.MaxInt64
-			So(cl.MeetsInflatedThreshold(t, 1000), ShouldBeTrue)
-			// Thresholding has loss of precision towards the max value of
-			// an int64, so make sure observed number of failures noticibily less.
-			cl.TestResultsFailed.OneDay = math.MaxInt64 - 10000
-			So(cl.MeetsInflatedThreshold(t, 1000), ShouldBeFalse)
+			So(cl.MeetsThreshold(InflateThreshold(t, 15)), ShouldBeFalse)
 		})
 	})
 }
