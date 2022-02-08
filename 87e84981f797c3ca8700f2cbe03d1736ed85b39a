@@ -75,6 +75,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "60de9c18_7539c194",
+        "filename": "go/src/infra/cmd/drone-agent/internal/agent/agent.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-02-08T21:27:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "adc51848_ee4d8fd5",
+      "range": {
+        "startLine": 292,
+        "startChar": 3,
+        "endLine": 292,
+        "endChar": 18
+      },
+      "revId": "87e84981f797c3ca8700f2cbe03d1736ed85b39a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aea07578_fe7fdbf5",
@@ -88,6 +112,24 @@
       "writtenOn": "2022-02-08T21:14:44Z",
       "side": 1,
       "message": "about the length justification, would be better like \"the limitation is UNIX_SOCKET_MAX_PATH which is 256 in default Linux builds. The path to the socket looks like /blah/workdir/blah/blah.socket, so conservatively, we expect the dir name to be at most N chars, so we use M for the prefix (temp function adds N chars suffix).",
+      "revId": "87e84981f797c3ca8700f2cbe03d1736ed85b39a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "782cfee3_45c39550",
+        "filename": "go/src/infra/cmd/drone-agent/internal/agent/agent.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-02-08T21:27:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aea07578_fe7fdbf5",
       "revId": "87e84981f797c3ca8700f2cbe03d1736ed85b39a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
