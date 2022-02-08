@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48a187f8_83082c08",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/firmware_by_servo_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-02-08T03:36:29Z",
+      "side": 1,
+      "message": "Ah.. sorry didn\u0027t make it clear at first review, what I meant is we don\u0027t need \"-r\"  since it refer to \"remove directories and their contents recursively\" while we only need to remove a single file here.\n\nSo we actually need \"-f\" here, same to below \"rm\" runs.",
+      "range": {
+        "startLine": 51,
+        "startChar": 48,
+        "endLine": 51,
+        "endChar": 49
+      },
+      "revId": "322e0c6cec6f56d34587842071affd2f2d282df8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
