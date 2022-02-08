@@ -60,7 +60,7 @@
       "-u",
       "RECIPE_MODULE[depot_tools::bot_update]/resources/bot_update.py",
       "--spec-path",
-      "cache_dir = '[CACHE]/git'\nsolutions = [{'deps_file': '.DEPS.git', 'managed': True, 'name': 'gerrit', 'url': 'https://gerrit.googlesource.com/gerrit.git'}, {'deps_file': '.DEPS.git', 'managed': True, 'name': 'gerrit_plugins_chromium_binary_size', 'url': 'https://chromium.googlesource.com/infra/gerrit-plugins/chromium-binary-size.git'}]",
+      "cache_dir = '[CACHE]/git'\nsolutions = [{'deps_file': 'DEPS', 'managed': True, 'name': 'gerrit', 'url': 'https://gerrit.googlesource.com/gerrit.git'}, {'deps_file': 'DEPS', 'managed': True, 'name': 'gerrit_plugins_chromium_binary_size', 'url': 'https://chromium.googlesource.com/infra/gerrit-plugins/chromium-binary-size.git'}]",
       "--patch_root",
       "infra/gerrit-plugins/chromium-binary-size",
       "--revision_mapping_file",
