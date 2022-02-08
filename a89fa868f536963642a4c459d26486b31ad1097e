@@ -42,6 +42,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9de42ff7_47ed20c9",
+        "filename": "go/src/infra/cros/cmd/cros-test-libs/cmd/lib_reg.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1002858
+      },
+      "writtenOn": "2022-02-08T23:14:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "59820e83_6b50971b",
+      "range": {
+        "startLine": 13,
+        "startChar": 10,
+        "endLine": 13,
+        "endChar": 21
+      },
+      "revId": "a89fa868f536963642a4c459d26486b31ad1097e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c83a0e68_e89ccfef",
@@ -55,6 +79,24 @@
       "writtenOn": "2022-02-08T22:32:20Z",
       "side": 1,
       "message": "nit: I would add a bug number or your ldap here to assign the fix.\nE.g.:\nTODO (b/1234) ...\nTODO (kathrelkeld) ...",
+      "revId": "a89fa868f536963642a4c459d26486b31ad1097e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "391422e9_d2f04ace",
+        "filename": "go/src/infra/cros/cmd/cros-test-libs/cmd/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1002858
+      },
+      "writtenOn": "2022-02-08T23:14:57Z",
+      "side": 1,
+      "message": "This file is only for local debugging now that we\u0027re calling it directly, so I\u0027ll just remove the TODO",
+      "parentUuid": "c83a0e68_e89ccfef",
       "revId": "a89fa868f536963642a4c459d26486b31ad1097e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
