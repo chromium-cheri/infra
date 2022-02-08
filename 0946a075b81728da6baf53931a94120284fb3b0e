@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a995472_02088d84",
+        "filename": "go/src/infra/go.sum",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-02-08T18:31:11Z",
+      "side": 1,
+      "message": "It\u0027s weird that this CL contains a go.sum change. Can you make sure your checkout (both luci-go and infra) is up-to-date and re-run `go mode tidy`",
+      "revId": "0946a075b81728da6baf53931a94120284fb3b0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
