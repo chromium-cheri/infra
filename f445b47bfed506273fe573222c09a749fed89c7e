@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "018671ad_baad8558",
+        "filename": "go/src/infra/cros/cmd/k8s-management/app-roller/main.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-02-08T02:00:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d3174de_a30a7904",
+      "range": {
+        "startLine": 72,
+        "startChar": 36,
+        "endLine": 72,
+        "endChar": 43
+      },
+      "revId": "f445b47bfed506273fe573222c09a749fed89c7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a70b60d1_35ab7d73",
@@ -60,6 +84,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5eec48f4_c13cc358",
+        "filename": "go/src/infra/cros/cmd/k8s-management/app-roller/main.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-02-08T02:00:19Z",
+      "side": 1,
+      "message": "Use a global var to workaround this.",
+      "parentUuid": "a70b60d1_35ab7d73",
+      "revId": "f445b47bfed506273fe573222c09a749fed89c7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "075bb6ca_7cb8b41f",
         "filename": "go/src/infra/cros/cmd/k8s-management/app-roller/main.go",
         "patchSetId": 14
@@ -71,6 +113,24 @@
       "writtenOn": "2022-02-07T23:52:56Z",
       "side": 1,
       "message": "Suggest using a caching get function for the cluster name, think it fits better for \"global\" value like this.\n\n var getClusterNameOnce sync.Once\n func getClusterName() string {\n  getClusterNameOnce.Do(func() {\n   // get and set cachedName\n  })\n  return cachedName\n }\n \nIdeally attaching values to context to cross package API boundaries, if it\u0027s in the same package better to pass as a normal arg.  But since cluster is a \"global\" having a top level getter func might be easier to keep function args small.",
+      "revId": "f445b47bfed506273fe573222c09a749fed89c7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ace1de3_cfd4e635",
+        "filename": "go/src/infra/cros/cmd/k8s-management/app-roller/main.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-02-08T02:00:19Z",
+      "side": 1,
+      "message": "Because our case here is very simple (no concurrency, just call getClusterName() in sequence two times), using sync.Once might be overkill. Additionally, besides the instance of sync.Once, we still need a global var to store the cached cluster name (or we use a closure but it will be even more complex).\n\nWhy not just use a global var to store cluster name. We just initial it in the first call and then use it after?",
+      "parentUuid": "075bb6ca_7cb8b41f",
       "revId": "f445b47bfed506273fe573222c09a749fed89c7e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
