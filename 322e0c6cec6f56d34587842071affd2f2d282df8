@@ -22,6 +22,30 @@
       },
       "revId": "322e0c6cec6f56d34587842071affd2f2d282df8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5a8bf2d_9c2f6f89",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/firmware_by_servo_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1391724
+      },
+      "writtenOn": "2022-02-08T17:16:59Z",
+      "side": 1,
+      "message": "oh, probably was tired and missed it. i should to fix in proper way :)",
+      "parentUuid": "48a187f8_83082c08",
+      "range": {
+        "startLine": 51,
+        "startChar": 48,
+        "endLine": 51,
+        "endChar": 49
+      },
+      "revId": "322e0c6cec6f56d34587842071affd2f2d282df8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
