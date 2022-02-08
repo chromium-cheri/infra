@@ -103,6 +103,23 @@
       "message": "Oops, looks like xixuan and I comment and edit at the same time.",
       "revId": "7d49fac74616aa3ed2a07e142b0ec90a7a0e518d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6753f9da_b2cc5733",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-02-08T21:46:51Z",
+      "side": 1,
+      "message": "You should modify the OWNERS files as closely as you can to the files which you own, even if this means making multiple OWNERS files or per-file directives.\n\nThe OWNERS files in this repo are currently overly broad; I wouldn\u0027t recommend adding yourself as a root owner, unless you truly want to receive CL reviews for everything in the repo",
+      "revId": "7d49fac74616aa3ed2a07e142b0ec90a7a0e518d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
