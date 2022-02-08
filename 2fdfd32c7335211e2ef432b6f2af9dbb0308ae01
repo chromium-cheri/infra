@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "826767ca_999ec592",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2022-02-08T23:35:08Z",
+      "side": 1,
+      "message": "This version works the same as the last version, besides no daily BigQuery limit and the target test will not be included in the references.",
+      "revId": "2fdfd32c7335211e2ef432b6f2af9dbb0308ae01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
