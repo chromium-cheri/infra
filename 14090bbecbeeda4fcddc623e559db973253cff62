@@ -16,6 +16,154 @@
       "message": "I will leave review to guocb since I don\u0027t want to be the sole reviewer for labservice CLs.",
       "revId": "14090bbecbeeda4fcddc623e559db973253cff62",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13165c38_8fcd74a1",
+        "filename": "go/src/infra/cros/cmd/labservice/internal/ufs/cache/cache.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-02-08T20:29:23Z",
+      "side": 1,
+      "message": "Some general comments\n1. Please document all exported functions/structs, etc.\n2. For all new files/packages, please ensure they have license and package comments.\n3. when return an error (except in a GRPC function), please add context, e.g.\n\n   func foo(){\n     //...\n     return fmt.Errorf(\"foo: %s\", err)\n   }",
+      "revId": "14090bbecbeeda4fcddc623e559db973253cff62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aae2ed9d_087cefda",
+        "filename": "go/src/infra/cros/cmd/labservice/internal/ufs/cache/cache.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-02-08T20:29:23Z",
+      "side": 1,
+      "message": "License and package comment please.",
+      "revId": "14090bbecbeeda4fcddc623e559db973253cff62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3ce586b_7d920a1f",
+        "filename": "go/src/infra/cros/cmd/labservice/internal/ufs/cache/cache.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-02-08T20:29:23Z",
+      "side": 1,
+      "message": "It\u0027s weird that an exported struct has no exported fields.",
+      "revId": "14090bbecbeeda4fcddc623e559db973253cff62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e578cec_0081dfcc",
+        "filename": "go/src/infra/cros/cmd/labservice/internal/ufs/ufs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-02-08T20:29:23Z",
+      "side": 1,
+      "message": "document exported fields.",
+      "revId": "14090bbecbeeda4fcddc623e559db973253cff62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0087fac_5ae6d406",
+        "filename": "go/src/infra/cros/cmd/labservice/internal/ufs/ufs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-02-08T20:29:23Z",
+      "side": 1,
+      "message": "If the function is exported, all types it returns should be also exported?",
+      "range": {
+        "startLine": 27,
+        "startChar": 76,
+        "endLine": 27,
+        "endChar": 83
+      },
+      "revId": "14090bbecbeeda4fcddc623e559db973253cff62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d426adad_7612bac4",
+        "filename": "go/src/infra/cros/cmd/labservice/internal/ufs/ufs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-02-08T20:29:23Z",
+      "side": 1,
+      "message": "Document exported functions.",
+      "revId": "14090bbecbeeda4fcddc623e559db973253cff62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa1f561a_1a610832",
+        "filename": "go/src/infra/cros/cmd/labservice/internal/ufs/ufs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-02-08T20:29:23Z",
+      "side": 1,
+      "message": "update comment.",
+      "range": {
+        "startLine": 58,
+        "startChar": 3,
+        "endLine": 58,
+        "endChar": 15
+      },
+      "revId": "14090bbecbeeda4fcddc623e559db973253cff62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9ccd9fd_8964db7a",
+        "filename": "go/src/infra/cros/cmd/labservice/internal/ufs/ufs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-02-08T20:29:23Z",
+      "side": 1,
+      "message": "return nil, fmt.Errorf(\"make DUT proto: %s\", err)",
+      "revId": "14090bbecbeeda4fcddc623e559db973253cff62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
