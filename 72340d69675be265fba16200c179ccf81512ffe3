@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59b9b820_30f54ca2",
+        "filename": "go/src/infra/appengine/weetbix/internal/bugs/thresholding.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-02-08T22:32:54Z",
+      "side": 0,
+      "message": "Handling of values near overflow no longer required because of validation of thresholds in config/validate.go",
+      "revId": "72340d69675be265fba16200c179ccf81512ffe3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
