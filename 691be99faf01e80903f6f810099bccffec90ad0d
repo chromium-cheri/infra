@@ -124,6 +124,24 @@
       "parentUuid": "ba1daf15_613220c9",
       "revId": "691be99faf01e80903f6f810099bccffec90ad0d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb98322c_93306145",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/CustomQuestions/CustomQuestionInput.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2022-02-08T21:29:02Z",
+      "side": 1,
+      "message": "I\u0027m not sure I understand how using TSX overcomplicates the config file - it\u0027s pretty similar to the existing HTML strings being used and doesn\u0027t require any imports. \n\nCould you explain further what you mean by \"overcomplicates\"?",
+      "parentUuid": "7ace4795_f0786948",
+      "revId": "691be99faf01e80903f6f810099bccffec90ad0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
