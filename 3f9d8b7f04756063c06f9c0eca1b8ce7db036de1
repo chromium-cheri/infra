@@ -171,6 +171,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1bd8afc_8d4ba932",
+        "filename": "go/src/infra/cros/cmd/labservice/internal/ufs/cache/cache.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-02-08T19:39:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa4e2287_09a3ca30",
+      "range": {
+        "startLine": 27,
+        "startChar": 100,
+        "endLine": 27,
+        "endChar": 110
+      },
+      "revId": "3f9d8b7f04756063c06f9c0eca1b8ce7db036de1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "75d3fa16_4d9e4bec",
@@ -218,6 +242,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "75a2a288_40b18767",
+        "filename": "go/src/infra/cros/cmd/labservice/internal/ufs/cache/cache.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-02-08T19:39:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ca63627_8b79e005",
+      "range": {
+        "startLine": 30,
+        "startChar": 57,
+        "endLine": 30,
+        "endChar": 68
+      },
+      "revId": "3f9d8b7f04756063c06f9c0eca1b8ce7db036de1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6e239ca6_f4aeaea9",
@@ -231,6 +279,24 @@
       "writtenOn": "2022-02-04T02:00:53Z",
       "side": 1,
       "message": "I think you can merge this into the server type",
+      "revId": "3f9d8b7f04756063c06f9c0eca1b8ce7db036de1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b5f10c1_fa40e80e",
+        "filename": "go/src/infra/cros/cmd/labservice/internal/ufs/ufs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-02-08T19:39:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e239ca6_f4aeaea9",
       "revId": "3f9d8b7f04756063c06f9c0eca1b8ce7db036de1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -266,6 +332,24 @@
       "side": 1,
       "message": "I\u0027m not sure what you mean by \"extra\". Struct holds the locator object and fleet client is here to get the info.\nThe question is whether it\u0027s a hidden or explicit dependency (contract vs implementation detail).\n\n\nFor each dut we need to find caching subnet and I see two options:\n1. ensure cache is up to date before calling GetDutTopology. - This means we need pushing ufs.cache to server/Inventory level.\n2. pass in all dependencies at call time.\n\n\nI prefer server to be high level, dealing with grpc nature of the call, handling lognrunning operation stuff and creating per call dependencies.\n\nMerging two together is not going to make code less messy IMO. Also merging them makes testing harder.\n\nBut you going to maintain the code so let me try. \n\n(Although I\u0027ll agree having `InventoryService` struct in ufs.go is not ideal 😜)",
       "parentUuid": "dfa04b0a_9d8f4722",
+      "revId": "3f9d8b7f04756063c06f9c0eca1b8ce7db036de1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd51cbfc_d7fd8b99",
+        "filename": "go/src/infra/cros/cmd/labservice/internal/ufs/ufs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-02-08T19:39:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "454fc6f1_156ad591",
       "revId": "3f9d8b7f04756063c06f9c0eca1b8ce7db036de1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
