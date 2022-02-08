@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b60b1993_ccdc68ed",
+        "filename": "go/src/infra/cros/recovery/config_cros_deploy.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-08T03:05:43Z",
+      "side": 1,
+      "message": "I did not established the plan for now. that is first step to just make the device booted in dev mode. Plan to avoid attempt to flash anything from servo if possible.",
+      "parentUuid": "99704e05_be71d935",
+      "revId": "aa2d0f46af651d1dfb6237c709f1502f6d51c7e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bcb6d507_8b97ea58",
         "filename": "go/src/infra/cros/recovery/internal/components/cros/firmware/firmware.go",
         "patchSetId": 2
@@ -31,6 +49,30 @@
       "writtenOn": "2022-02-04T23:11:16Z",
       "side": 1,
       "message": "Seems indent too much unnecessarily, suggest use separated if block for error handling, so you get:\n\n```\nout, err :\u003d run(ctx, 30*time.Second, cmd)\nif err !\u003d nil {\n    return nil, errors.Annotate(err, \"read ap info: read flags\").Err()\n}\n.... logic from else ....\n```",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 3
+      },
+      "revId": "aa2d0f46af651d1dfb6237c709f1502f6d51c7e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "961e9736_c2b50c73",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/firmware/firmware.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-08T03:05:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bcb6d507_8b97ea58",
       "range": {
         "startLine": 53,
         "startChar": 0,
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d99b3d1a_a38404d5",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/firmware/firmware.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-08T03:05:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "48addb64_f2f951ef",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 2
+      },
+      "revId": "aa2d0f46af651d1dfb6237c709f1502f6d51c7e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ca4ab310_0acfabac",
@@ -77,6 +143,30 @@
       "writtenOn": "2022-02-04T23:11:16Z",
       "side": 1,
       "message": "the message is a bit confusing here, let say the file path \"/tmp/image.bin\" then the message will looks like \"file /tmp/image.bin exist: file does not exist\", which the first half of sentence are conflict with second half in some degree.\n\nSuggest to have something like: \"is file exist: file /tmp/image.bin does not exist\"",
+      "range": {
+        "startLine": 168,
+        "startChar": 29,
+        "endLine": 168,
+        "endChar": 65
+      },
+      "revId": "aa2d0f46af651d1dfb6237c709f1502f6d51c7e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "805b8472_25e75c76",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/firmware/v3_programmer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-08T03:05:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca4ab310_0acfabac",
       "range": {
         "startLine": 168,
         "startChar": 29,
@@ -104,6 +194,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "607e883d_afbf1a81",
+        "filename": "go/src/infra/cros/recovery/internal/components/servo/servo_type.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-08T03:05:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "391eb634_4e64864d",
+      "revId": "aa2d0f46af651d1dfb6237c709f1502f6d51c7e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "91c099b3_f9696645",
@@ -117,6 +225,30 @@
       "writtenOn": "2022-02-04T23:11:16Z",
       "side": 1,
       "message": "forced",
+      "range": {
+        "startLine": 36,
+        "startChar": 55,
+        "endLine": 36,
+        "endChar": 60
+      },
+      "revId": "aa2d0f46af651d1dfb6237c709f1502f6d51c7e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "afe39721_17361f1f",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/firmware_by_servo_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-08T03:05:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "91c099b3_f9696645",
       "range": {
         "startLine": 36,
         "startChar": 55,
@@ -150,6 +282,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "14a08fc8_e247770b",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/firmware_by_servo_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-08T03:05:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c2bef8b8_63174d7b",
+      "range": {
+        "startLine": 44,
+        "startChar": 62,
+        "endLine": 44,
+        "endChar": 68
+      },
+      "revId": "aa2d0f46af651d1dfb6237c709f1502f6d51c7e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9583515b_98644795",
@@ -163,6 +319,30 @@
       "writtenOn": "2022-02-04T23:11:16Z",
       "side": 1,
       "message": "nit: \"-f\" should be sufficient here since you only remove a binary file?",
+      "range": {
+        "startLine": 51,
+        "startChar": 47,
+        "endLine": 51,
+        "endChar": 50
+      },
+      "revId": "aa2d0f46af651d1dfb6237c709f1502f6d51c7e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4c38b33_a22dd44b",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/firmware_by_servo_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-08T03:05:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9583515b_98644795",
       "range": {
         "startLine": 51,
         "startChar": 47,
@@ -196,6 +376,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f69e1cf_eb584d0d",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/firmware_by_servo_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-08T03:05:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc1b3bff_956ed1fb",
+      "range": {
+        "startLine": 71,
+        "startChar": 29,
+        "endLine": 71,
+        "endChar": 33
+      },
+      "revId": "aa2d0f46af651d1dfb6237c709f1502f6d51c7e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fb78ba79_42b96aa8",
@@ -209,6 +413,30 @@
       "writtenOn": "2022-02-04T23:11:16Z",
       "side": 1,
       "message": "Same here, \"-f\" should be sufficient.",
+      "range": {
+        "startLine": 83,
+        "startChar": 46,
+        "endLine": 83,
+        "endChar": 49
+      },
+      "revId": "aa2d0f46af651d1dfb6237c709f1502f6d51c7e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6dbd407_2465d488",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/firmware_by_servo_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-08T03:05:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb78ba79_42b96aa8",
       "range": {
         "startLine": 83,
         "startChar": 46,
