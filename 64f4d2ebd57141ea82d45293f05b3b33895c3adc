@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f892b484_38602506",
+        "filename": "go/src/infra/unifiedfleet/app/controller/fleet_tests_policy.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-02-08T08:42:10Z",
+      "side": 1,
+      "message": "you\u0027re re-using isPublicGroupMember for both variables and function names. Better to differentiate.",
+      "range": {
+        "startLine": 25,
+        "startChar": 1,
+        "endLine": 25,
+        "endChar": 20
+      },
+      "revId": "64f4d2ebd57141ea82d45293f05b3b33895c3adc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c41feab_b38fdb58",
+        "filename": "go/src/infra/unifiedfleet/app/controller/fleet_tests_policy.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-02-08T08:42:10Z",
+      "side": 1,
+      "message": "I don\u0027t get the logic here. As long as isPublicGroupMember is false, you can return and claim the test is valid as internal group can trigger whatever test they want.\n\nIf isPublicGroupMember\u003d\u003dtrue, you need to check board, model, test.\n\nWhy checking isPublicTest here?",
+      "range": {
+        "startLine": 30,
+        "startChar": 1,
+        "endLine": 34,
+        "endChar": 2
+      },
+      "revId": "64f4d2ebd57141ea82d45293f05b3b33895c3adc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8972d0fc_2025c4c1",
+        "filename": "go/src/infra/unifiedfleet/app/controller/fleet_tests_policy.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-02-08T08:42:10Z",
+      "side": 1,
+      "message": "no need to check again?",
+      "range": {
+        "startLine": 44,
+        "startChar": 1,
+        "endLine": 47,
+        "endChar": 2
+      },
+      "revId": "64f4d2ebd57141ea82d45293f05b3b33895c3adc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "353956ff_0a9e42de",
+        "filename": "go/src/infra/unifiedfleet/app/controller/fleet_tests_policy.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-02-08T08:42:10Z",
+      "side": 1,
+      "message": "I think this only needs to be checked once here.",
+      "range": {
+        "startLine": 50,
+        "startChar": 5,
+        "endLine": 50,
+        "endChar": 17
+      },
+      "revId": "64f4d2ebd57141ea82d45293f05b3b33895c3adc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30de5683_78a5d437",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/fleet_tests_policy.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-02-08T08:42:10Z",
+      "side": 1,
+      "message": "Will the request always pass the validation? e.g. I only pass board to trigger test, no models. Seems this\u0027s a common case.\n\nI suggest to relax the requirements or just skip the validation. All check here will be further verified in your HasValidTestParameters() function.",
+      "range": {
+        "startLine": 19,
+        "startChar": 1,
+        "endLine": 22,
+        "endChar": 0
+      },
+      "revId": "64f4d2ebd57141ea82d45293f05b3b33895c3adc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
