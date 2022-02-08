@@ -49,6 +49,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "347c3757_b40361f8",
+        "filename": "go/src/infra/unifiedfleet/app/controller/fleet_tests_policy.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2022-02-08T18:53:35Z",
+      "side": 1,
+      "message": "I am considering either the testName  presence in the allowlist for tests and public group membership as an indication that the test is public. Reason is what if we don\u0027t add someone in the public group but they still run a known public test ? Don\u0027t we need to apply whatever restrictions we are applying here(like public board, model etc)?",
+      "parentUuid": "9c41feab_b38fdb58",
+      "range": {
+        "startLine": 30,
+        "startChar": 1,
+        "endLine": 34,
+        "endChar": 2
+      },
+      "revId": "64f4d2ebd57141ea82d45293f05b3b33895c3adc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8972d0fc_2025c4c1",
         "filename": "go/src/infra/unifiedfleet/app/controller/fleet_tests_policy.go",
         "patchSetId": 8
@@ -106,6 +130,30 @@
       "writtenOn": "2022-02-08T08:42:10Z",
       "side": 1,
       "message": "Will the request always pass the validation? e.g. I only pass board to trigger test, no models. Seems this\u0027s a common case.\n\nI suggest to relax the requirements or just skip the validation. All check here will be further verified in your HasValidTestParameters() function.",
+      "range": {
+        "startLine": 19,
+        "startChar": 1,
+        "endLine": 22,
+        "endChar": 0
+      },
+      "revId": "64f4d2ebd57141ea82d45293f05b3b33895c3adc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eaff8624_c77dfa38",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/fleet_tests_policy.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2022-02-08T18:53:35Z",
+      "side": 1,
+      "message": "I understand that it is common to only specify board. But is it okay if only a public board is specified, do we not need a model also to be specified for these public tests?",
+      "parentUuid": "30de5683_78a5d437",
       "range": {
         "startLine": 19,
         "startChar": 1,
