@@ -243,6 +243,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4b169a2d_a72025f7",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/docker/docker.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-08T01:33:48Z",
+      "side": 1,
+      "message": "in short: if err \u003d\u003d nil then return nil.",
+      "parentUuid": "bcf6200c_bb95d063",
+      "range": {
+        "startLine": 182,
+        "startChar": 1,
+        "endLine": 185,
+        "endChar": 15
+      },
+      "revId": "daa5468c1459ae848c06acd5813c313f9cbf7bd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "42f91886_f54234ab",
         "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/services/services.go",
         "patchSetId": 3
@@ -396,6 +420,30 @@
       "side": 1,
       "message": "It is because cros_dut does NOT exit by itself. It always stay up. Therefore, this function will not return because cros_dut never exits.",
       "parentUuid": "2e3fa909_1202a350",
+      "range": {
+        "startLine": 64,
+        "startChar": 29,
+        "endLine": 64,
+        "endChar": 34
+      },
+      "revId": "daa5468c1459ae848c06acd5813c313f9cbf7bd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80a45e70_dc64ee6c",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/services/services.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-08T01:33:48Z",
+      "side": 1,
+      "message": "docker is exit as it finishing execution. subcommand is unrelated here as we expected response from docker.",
+      "parentUuid": "4ae222b6_5e0ed97a",
       "range": {
         "startLine": 64,
         "startChar": 29,
