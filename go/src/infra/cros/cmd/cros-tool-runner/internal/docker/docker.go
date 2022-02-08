@@ -80,7 +80,10 @@ func (d *Docker) PullImage(ctx context.Context) (err error) {
 // docker-cli has to have permission to download images from required repos.
 func pullImage(ctx context.Context, image string) error {
 	cmd := exec.Command("sudo", "docker", "pull", image)
-	if stdout, stderr, err := common.RunWithTimeout(ctx, cmd, 2*time.Minute); err != nil {
+	stdout, stderr, err := common.RunWithTimeout(ctx, cmd, 2*time.Minute, true)
+	log.Printf("Pull image %q command execution.", image)
+	log.Printf("stdout: %s \nstderr: %s", stdout, stderr)
+	if err != nil {
 		log.Printf("Pull image %q: failed with error %s\nstdout: %s \nstderr %s\n", image, err, stdout, stderr)
 
 		return errors.Annotate(err, "pull image").Err()
@@ -110,11 +113,13 @@ func (d *Docker) Auth(ctx context.Context) (err error) {
 func auth(ctx context.Context, registry string, token string) error {
 	cmd := exec.Command("sudo", "docker", "login", "-u", "oauth2accesstoken",
 		"-p", token, registry)
-	stdout, stderr, err := common.RunWithTimeout(ctx, cmd, 1*time.Minute)
+	stdout, stderr, err := common.RunWithTimeout(ctx, cmd, 1*time.Minute, true)
+	log.Printf("Login command execution.")
+	log.Printf("stdout: %s \nstderr: %s", stdout, stderr)
 	if err != nil {
 		return errors.Annotate(err, "failed running 'docker login'").Err()
 	}
-	log.Printf("Login completed\nstdout: %s \n stderr %s\n", stdout, stderr)
+	log.Printf("Login completed!")
 	return nil
 }
 
@@ -125,19 +130,22 @@ func (d *Docker) Remove(ctx context.Context) error {
 	}
 	// Use force to avoid any un-related issues.
 	cmd := exec.Command("sudo", "docker", "rm", "--force", d.Name)
-	out, _, err := common.RunWithTimeout(ctx, cmd, time.Minute)
+	stdout, stderr, err := common.RunWithTimeout(ctx, cmd, time.Minute, true)
+	log.Printf("Remove container %q command execution.", d.Name)
+	log.Printf("stdout: %s \nstderr: %s", stdout, stderr)
 	if err != nil {
 		log.Printf("Remote container %q: failed with %s", d.Name, err)
 		return errors.Annotate(err, "remove container %q", d.Name).Err()
 	}
-	log.Printf("Remote container %q: done. Result: %s", d.Name, out)
+	log.Printf("Remove container %q: done.", d.Name)
+
 	return nil
 }
 
 // Run docker image.
 // The step will create container and start server inside or execution CLI.
-func (d *Docker) Run(ctx context.Context) error {
-	out, err := d.runDockerImage(ctx)
+func (d *Docker) Run(ctx context.Context, block bool) error {
+	out, err := d.runDockerImage(ctx, block)
 	if err != nil {
 		return errors.Annotate(err, "run docker %q", d.Name).Err()
 	}
@@ -150,7 +158,7 @@ func (d *Docker) Run(ctx context.Context) error {
 	return nil
 }
 
-func (d *Docker) runDockerImage(ctx context.Context) (string, error) {
+func (d *Docker) runDockerImage(ctx context.Context, block bool) (string, error) {
 	args := []string{"run"}
 	if d.Detach {
 		args = append(args, "-d")
@@ -167,9 +175,17 @@ func (d *Docker) runDockerImage(ctx context.Context) (string, error) {
 	if len(d.ExecCommand) > 0 {
 		args = append(args, d.ExecCommand...)
 	}
+	// TODO: Remove this after testing.
+	cmd1 := exec.Command("sudo", append([]string{"docker", "network", "ls"})...)
+	so1, se1, _ := common.RunWithTimeout(ctx, cmd1, time.Hour, true)
+	log.Printf("Network ls execution")
+	log.Printf("stdout: %s \nstderr: %s", so1, se1)
+
+	// TODO: Ends
 	cmd := exec.Command("sudo", append([]string{"docker"}, args...)...)
-	so, se, err := common.RunWithTimeout(ctx, cmd, time.Hour)
-	log.Printf("Run docker image %q: output: %s", d.Name, so)
+	so, se, err := common.RunWithTimeout(ctx, cmd, time.Hour, block)
+	log.Printf("Run docker image %q command execution.", d.Name)
+	log.Printf("stdout: %s \nstderr: %s", so, se)
 	if err != nil {
 		return so, errors.Annotate(err, "run docker image %q: %s", d.Name, se).Err()
 	}

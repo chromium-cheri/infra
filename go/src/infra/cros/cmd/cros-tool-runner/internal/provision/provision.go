@@ -49,26 +49,26 @@ func Run(ctx context.Context, device *api.CrosToolRunnerProvisionRequest_Device,
 
 	// Create separate network to run docker independent.
 	log.Printf("--> Creating the network for %q ...", dutName)
-	networkName := dutName
-	defer func() {
-		docker.RemoveNetwork(ctx, networkName)
-	}()
+	networkName := dutName + "_network"
 
 	if err := docker.CreateNetwork(ctx, networkName); err != nil {
 		res.Err = errors.Annotate(err, "run provision").Err()
 		return res
 	}
+	defer func() {
+		docker.RemoveNetwork(ctx, networkName)
+	}()
 	log.Printf("--> Network was created for %q ...", dutName)
 
 	log.Printf("--> Starting cros-dut service for %q ...", dutName)
 	dutService, err := services.CreateDutService(ctx, crosDutContainer, dutName, networkName, token)
-	defer func() {
-		dutService.Remove(ctx)
-	}()
 	if err != nil {
 		res.Err = errors.Annotate(err, "run provision").Err()
 		return res
 	}
+	defer func() {
+		dutService.Remove(ctx)
+	}()
 	log.Printf("--> Container of cros-dut was started for %q", dutName)
 
 	dir, err := ioutil.TempDir("", "provision-result")
@@ -88,15 +88,15 @@ func Run(ctx context.Context, device *api.CrosToolRunnerProvisionRequest_Device,
 		},
 	}
 	provisionService, err := services.RunProvisionCLI(ctx, crosProvisionContainer, networkName, provisionReq, dir, token)
+	if err != nil {
+		res.Err = errors.Annotate(err, "run provision").Err()
+		return res
+	}
 	defer func() {
 		if provisionService != nil {
 			provisionService.Remove(ctx)
 		}
 	}()
-	if err != nil {
-		res.Err = errors.Annotate(err, "run provision").Err()
-		return res
-	}
 	log.Printf("--> Started cros-provision service for %q", dutName)
 
 	resultFileName := path.Join(dir, services.OutputFileName)

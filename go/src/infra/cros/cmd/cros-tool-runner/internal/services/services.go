@@ -32,6 +32,10 @@ const (
 	// File names used to interact with cros-provision CLI.
 	InputFileName  = "in.json"
 	OutputFileName = "out.json"
+
+	// TODO: Only for testing. Remove these and get the values from proper source.
+	CacheAddress   = "100.115.220.100"
+	DutAddressPort = "22"
 )
 
 // CreateDutService pulls and starts cros-dut service.
@@ -53,14 +57,15 @@ func CreateDutService(ctx context.Context, image *build_api.ContainerImageInfo, 
 		FallbackImageName: "gcr.io/chromeos-bot/cros-dut:fallback",
 		ExecCommand: []string{
 			"cros-dut",
-			"-dut_name", dutName,
+			"-dut_address", dutName + ":" + DutAddressPort,
+			"-cache_address", CacheAddress,
 			"-port", "80",
 		},
 		ServicePort: 80,
 		Detach:      true,
 		Network:     networkName,
 	}
-	return startService(ctx, d)
+	return startService(ctx, d, false)
 }
 
 // RunProvisionCLI pulls and starts cros-provision as CLI.
@@ -100,7 +105,7 @@ func RunProvisionCLI(ctx context.Context, image *build_api.ContainerImageInfo, n
 		Detach:  false,
 		Network: networkName,
 	}
-	return startService(ctx, d)
+	return startService(ctx, d, true)
 }
 
 // RunTestCLI pulls and runs cros-test as CLI.
@@ -132,7 +137,7 @@ func RunTestCLI(ctx context.Context, image *build_api.ContainerImageInfo, networ
 		Detach:  false,
 		Network: networkName,
 	}
-	_, err = startService(ctx, d)
+	_, err = startService(ctx, d, true)
 	return err
 }
 
@@ -170,6 +175,6 @@ func RunTestFinderCLI(ctx context.Context, image *build_api.ContainerImageInfo, 
 		Detach:  false,
 		Network: networkName,
 	}
-	_, err = startService(ctx, d)
+	_, err = startService(ctx, d, true)
 	return err
 }
