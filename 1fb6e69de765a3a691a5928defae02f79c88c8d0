@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "626ce12f_38f8ddea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-08T01:25:10Z",
+      "side": 1,
+      "message": "LGTM % comments.\n\nPlease wait Allen",
+      "revId": "1fb6e69de765a3a691a5928defae02f79c88c8d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3d7ad2ee_7b2d5aa9",
@@ -59,6 +76,52 @@
         "startChar": 3,
         "endLine": 342,
         "endChar": 12
+      },
+      "revId": "1fb6e69de765a3a691a5928defae02f79c88c8d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "386df771_0b53d4d1",
+        "filename": "go/src/infra/cmd/drone-agent/internal/agent/agent.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-08T01:25:10Z",
+      "side": 1,
+      "message": "move close to usage",
+      "range": {
+        "startLine": 360,
+        "startChar": 1,
+        "endLine": 360,
+        "endChar": 15
+      },
+      "revId": "1fb6e69de765a3a691a5928defae02f79c88c8d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb332262_8592ce8c",
+        "filename": "go/src/infra/cmd/drone-agent/internal/agent/agent.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-08T01:25:10Z",
+      "side": 1,
+      "message": "why do you collect number in revers and then revers the slice, can we just collect in direct way?\n\nI think at the end we need check if runes[0] is digit then we return only out if not then your logic.",
+      "range": {
+        "startLine": 364,
+        "startChar": 1,
+        "endLine": 376,
+        "endChar": 48
       },
       "revId": "1fb6e69de765a3a691a5928defae02f79c88c8d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
