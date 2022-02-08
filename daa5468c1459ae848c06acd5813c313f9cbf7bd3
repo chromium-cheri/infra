@@ -70,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d993501d_b79ac631",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/common/common.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2022-02-08T01:26:16Z",
+      "side": 1,
+      "message": "Added a todo.",
+      "parentUuid": "34bac789_8e06b0f5",
+      "revId": "daa5468c1459ae848c06acd5813c313f9cbf7bd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8825622e_3488a2a5",
@@ -117,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8599696c_e0bab8b3",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/docker/docker.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2022-02-08T01:26:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0a5b1bb1_667ae6c3",
+      "range": {
+        "startLine": 60,
+        "startChar": 48,
+        "endLine": 60,
+        "endChar": 58
+      },
+      "revId": "daa5468c1459ae848c06acd5813c313f9cbf7bd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9d8e1793_b46e6e6e",
@@ -130,6 +172,24 @@
       "writtenOn": "2022-02-07T22:59:47Z",
       "side": 1,
       "message": "I just saw Otabek\u0027s comment. This should always be true.\n\n```\n\tstdout, stderr, err :\u003d common.RunWithTimeout(ctx, cmd, 2*time.Minute, true)\n```\nWe don\u0027t need he parameter block here.",
+      "revId": "daa5468c1459ae848c06acd5813c313f9cbf7bd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2569c88_1ec48a30",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/docker/docker.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2022-02-08T01:26:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d8e1793_b46e6e6e",
       "revId": "daa5468c1459ae848c06acd5813c313f9cbf7bd3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -204,6 +264,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2adcb51b_5594aed4",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/services/services.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2022-02-08T01:26:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "42f91886_f54234ab",
+      "range": {
+        "startLine": 56,
+        "startChar": 29,
+        "endLine": 56,
+        "endChar": 34
+      },
+      "revId": "daa5468c1459ae848c06acd5813c313f9cbf7bd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8be6e3ee_030c1db5",
@@ -241,6 +325,30 @@
       "side": 1,
       "message": "It is only temporary to unblock Azizur. We can get the information from DUT*.",
       "parentUuid": "8be6e3ee_030c1db5",
+      "range": {
+        "startLine": 57,
+        "startChar": 21,
+        "endLine": 57,
+        "endChar": 38
+      },
+      "revId": "daa5468c1459ae848c06acd5813c313f9cbf7bd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "409a047f_f3cdc647",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/services/services.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2022-02-08T01:26:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "41ec2be9_d4aaf47d",
       "range": {
         "startLine": 57,
         "startChar": 21,
