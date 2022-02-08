@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "676c9653_5120fba9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2022-02-08T07:38:29Z",
+      "side": 1,
+      "message": "Sorry, I just uploaded the latest patchset... \nI have messed the branches again and submitted it to a new CL.",
+      "parentUuid": "1759ba9d_7c88af6e",
+      "revId": "11285ba49f6e23ddee9da3862fec5c4402222e00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1c4cd2e3_202aaa2c",
@@ -196,6 +214,30 @@
       "side": 1,
       "message": "I think this will work, but I am not sure:\n\n{{range .Warnings}}\n \u003cdiv class\u003d\"warning\"\u003e{{.}}\u003cbr/\u003e\u003c/div\u003e\n{{end}}\n\nIn any case it doesn\u0027t really matter.  Don\u0027t let this stop you from submitting the CL.",
       "parentUuid": "95f1baf5_1b42560d",
+      "range": {
+        "startLine": 29,
+        "startChar": 7,
+        "endLine": 29,
+        "endChar": 27
+      },
+      "revId": "11285ba49f6e23ddee9da3862fec5c4402222e00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed223689_03bb5973",
+        "filename": "go/src/infra/experimental/loganalysis/demo.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2022-02-08T07:38:29Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "b6c919f1_08710e0b",
       "range": {
         "startLine": 29,
         "startChar": 7,
