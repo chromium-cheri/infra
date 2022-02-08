@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10601218_e302310b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-08T01:40:11Z",
+      "side": 1,
+      "message": "i thi",
+      "revId": "666ece81de3148d0a930ead19999acee9d869f87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb919382_fae4ce4a",
+        "filename": "go/src/infra/cros/recovery/config_servo.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 993,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-08T01:40:11Z",
+      "side": 1,
+      "message": "i think dependency need to set to\n```\nreflash_cr_50_fw (with update time)\ndut_reboot\n```",
+      "revId": "666ece81de3148d0a930ead19999acee9d869f87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5fb9a90_43655721",
+        "filename": "go/src/infra/cros/recovery/config_servo.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 995,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-08T01:40:11Z",
+      "side": 1,
+      "message": "That is internal command for reflash_cr_50_fw action",
+      "range": {
+        "startLine": 995,
+        "startChar": 4,
+        "endLine": 995,
+        "endChar": 35
+      },
+      "revId": "666ece81de3148d0a930ead19999acee9d869f87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be68828e_444be022",
+        "filename": "go/src/infra/cros/recovery/config_servo.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 1000,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-08T01:40:11Z",
+      "side": 1,
+      "message": "convert to just to dut_reboot",
+      "range": {
+        "startLine": 1000,
+        "startChar": 2,
+        "endLine": 1000,
+        "endChar": 29
+      },
+      "revId": "666ece81de3148d0a930ead19999acee9d869f87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5e60d8f_048704e4",
+        "filename": "go/src/infra/cros/recovery/config_servo.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 1012,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-08T01:40:11Z",
+      "side": 1,
+      "message": "i think last time we talk the idea was just set it inside, are we going by this way?",
+      "range": {
+        "startLine": 1012,
+        "startChar": 2,
+        "endLine": 1012,
+        "endChar": 27
+      },
+      "revId": "666ece81de3148d0a930ead19999acee9d869f87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
