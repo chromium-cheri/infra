@@ -4,4 +4,4 @@
 
 package dirmdpb
 
-//go:generate cproto
+//go:generate cproto -go-module go.chromium.org/chromiumos/config
