@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "588437ab_8a1504e3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-08T20:38:46Z",
+      "side": 1,
+      "message": "sorry , somehow some comments did not made in fires review",
+      "revId": "7dc143e09704b936313149c53d11e2987267f764",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1b487d1d_be3ac3e6",
@@ -36,6 +53,109 @@
         "startChar": 12,
         "endLine": 17,
         "endChar": 20
+      },
+      "revId": "7dc143e09704b936313149c53d11e2987267f764",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2102972c_40aec547",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 687,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-08T20:38:46Z",
+      "side": 1,
+      "message": "same",
+      "revId": "7dc143e09704b936313149c53d11e2987267f764",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "482ba75f_998d744e",
+        "filename": "go/src/infra/cros/recovery/recovery.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-08T20:38:46Z",
+      "side": 1,
+      "message": "please use GetName for any reading from protos types",
+      "range": {
+        "startLine": 445,
+        "startChar": 40,
+        "endLine": 445,
+        "endChar": 48
+      },
+      "revId": "7dc143e09704b936313149c53d11e2987267f764",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f54adff_d4ab935c",
+        "filename": "go/src/infra/cros/recovery/tlw/models.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-08T20:38:46Z",
+      "side": 1,
+      "message": "please format the file",
+      "revId": "7dc143e09704b936313149c53d11e2987267f764",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38ea7402_a4769245",
+        "filename": "go/src/infra/cros/recovery/tlw/models.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-08T20:38:46Z",
+      "side": 1,
+      "message": "please use name instead",
+      "range": {
+        "startLine": 101,
+        "startChar": 8,
+        "endLine": 101,
+        "endChar": 16
+      },
+      "revId": "7dc143e09704b936313149c53d11e2987267f764",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d658659_613f15f1",
+        "filename": "go/src/infra/cros/recovery/tlw/models.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-08T20:38:46Z",
+      "side": 1,
+      "message": "previous board why change name?",
+      "range": {
+        "startLine": 113,
+        "startChar": 9,
+        "endLine": 113,
+        "endChar": 21
       },
       "revId": "7dc143e09704b936313149c53d11e2987267f764",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
