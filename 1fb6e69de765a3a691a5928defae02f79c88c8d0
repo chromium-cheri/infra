@@ -309,6 +309,30 @@
       },
       "revId": "1fb6e69de765a3a691a5928defae02f79c88c8d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f502ba47_ab12c132",
+        "filename": "go/src/infra/cmd/drone-agent/internal/agent/agent.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-02-08T04:53:17Z",
+      "side": 1,
+      "message": "I think it makes sense to keep the limit external. Right now, we\u0027re passing in a constant to abbreviate right at the moment it\u0027s used, with rationale in a comment right above the comment. Speculatively marking resolved.",
+      "parentUuid": "c6efc48b_3d7e36f6",
+      "range": {
+        "startLine": 385,
+        "startChar": 28,
+        "endLine": 385,
+        "endChar": 33
+      },
+      "revId": "1fb6e69de765a3a691a5928defae02f79c88c8d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
