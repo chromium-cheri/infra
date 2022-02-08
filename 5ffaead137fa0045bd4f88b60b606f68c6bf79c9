@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6d9ebbf6_80c52812",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2022-02-08T00:24:52Z",
+      "side": 1,
+      "message": "I changed it to allow everyone for this rpc. Let me know if this looks ok.",
+      "parentUuid": "4710da80_3ca5943e",
+      "revId": "5ffaead137fa0045bd4f88b60b606f68c6bf79c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c7e32260_1d6e42b1",
         "filename": "go/src/infra/unifiedfleet/api/v1/rpc/fleet.pb.go",
         "patchSetId": 5
@@ -31,6 +49,24 @@
       "writtenOn": "2022-02-05T07:56:33Z",
       "side": 1,
       "message": "separate `make gen` diffs to a separate CL?",
+      "revId": "5ffaead137fa0045bd4f88b60b606f68c6bf79c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3c070c6_a10dfe7d",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/fleet.pb.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 10614,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2022-02-08T00:24:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c7e32260_1d6e42b1",
       "revId": "5ffaead137fa0045bd4f88b60b606f68c6bf79c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -48,6 +84,30 @@
       "writtenOn": "2022-02-05T07:56:33Z",
       "side": 1,
       "message": "not array anymore?",
+      "range": {
+        "startLine": 1369,
+        "startChar": 4,
+        "endLine": 1369,
+        "endChar": 7
+      },
+      "revId": "5ffaead137fa0045bd4f88b60b606f68c6bf79c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f09d5e91_93d9b38d",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/validation.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 1369,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2022-02-08T00:24:52Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "b231e911_3ccdcdb8",
       "range": {
         "startLine": 1369,
         "startChar": 4,
@@ -81,6 +141,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e33888b8_d522d2cc",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/validation.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 1375,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2022-02-08T00:24:52Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "7409864e_535331e4",
+      "range": {
+        "startLine": 1375,
+        "startChar": 4,
+        "endLine": 1375,
+        "endChar": 7
+      },
+      "revId": "5ffaead137fa0045bd4f88b60b606f68c6bf79c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "557a9ec2_90a818b2",
@@ -94,6 +178,30 @@
       "writtenOn": "2022-02-05T07:56:33Z",
       "side": 1,
       "message": "publicUsersToChromeOSAuthGroupGroup? PublicChromiumTest is ambiguous. Especially chromium implies public.",
+      "range": {
+        "startLine": 20,
+        "startChar": 1,
+        "endLine": 20,
+        "endChar": 29
+      },
+      "revId": "5ffaead137fa0045bd4f88b60b606f68c6bf79c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26c6f2d2_a53526c9",
+        "filename": "go/src/infra/unifiedfleet/app/controller/fleet_tests_policy.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2022-02-08T00:24:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "557a9ec2_90a818b2",
       "range": {
         "startLine": 20,
         "startChar": 1,
@@ -127,6 +235,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d14602ad_63fdd772",
+        "filename": "go/src/infra/unifiedfleet/app/controller/fleet_tests_policy.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2022-02-08T00:24:52Z",
+      "side": 1,
+      "message": "Removed this and renamed the other function.",
+      "parentUuid": "9d915755_e72361d9",
+      "range": {
+        "startLine": 23,
+        "startChar": 5,
+        "endLine": 23,
+        "endChar": 25
+      },
+      "revId": "5ffaead137fa0045bd4f88b60b606f68c6bf79c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ac8ea80e_4286db36",
@@ -140,6 +272,30 @@
       "writtenOn": "2022-02-05T07:56:33Z",
       "side": 1,
       "message": "request to check",
+      "range": {
+        "startLine": 24,
+        "startChar": 22,
+        "endLine": 24,
+        "endChar": 44
+      },
+      "revId": "5ffaead137fa0045bd4f88b60b606f68c6bf79c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fbc134e_227ee759",
+        "filename": "go/src/infra/unifiedfleet/app/controller/fleet_tests_policy.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2022-02-08T00:24:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac8ea80e_4286db36",
       "range": {
         "startLine": 24,
         "startChar": 22,
@@ -196,6 +352,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8125aaa9_9472b6e5",
+        "filename": "go/src/infra/unifiedfleet/app/controller/fleet_tests_policy.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2022-02-08T00:24:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a607e56a_19fd8cfe",
+      "range": {
+        "startLine": 28,
+        "startChar": 35,
+        "endLine": 28,
+        "endChar": 39
+      },
+      "revId": "5ffaead137fa0045bd4f88b60b606f68c6bf79c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e18f682_92fc4d76",
+        "filename": "go/src/infra/unifiedfleet/app/controller/fleet_tests_policy.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2022-02-08T00:24:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5ef2f762_e7b24108",
+      "range": {
+        "startLine": 28,
+        "startChar": 86,
+        "endLine": 28,
+        "endChar": 111
+      },
+      "revId": "5ffaead137fa0045bd4f88b60b606f68c6bf79c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "32f0dd15_c87f1e95",
@@ -219,6 +423,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fd1ec47_ac32784e",
+        "filename": "go/src/infra/unifiedfleet/app/controller/fleet_tests_policy.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2022-02-08T00:24:52Z",
+      "side": 1,
+      "message": "I refactored and combined the two functions.",
+      "parentUuid": "32f0dd15_c87f1e95",
+      "range": {
+        "startLine": 43,
+        "startChar": 5,
+        "endLine": 43,
+        "endChar": 30
+      },
+      "revId": "5ffaead137fa0045bd4f88b60b606f68c6bf79c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "86cbda87_7725e3f6",
@@ -232,6 +460,30 @@
       "writtenOn": "2022-02-05T07:56:33Z",
       "side": 1,
       "message": "the two IsXXX functions are pretty similar to me. It should be merged?",
+      "range": {
+        "startLine": 28,
+        "startChar": 1,
+        "endLine": 35,
+        "endChar": 53
+      },
+      "revId": "5ffaead137fa0045bd4f88b60b606f68c6bf79c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e180ada_4ea0f1e4",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/fleet_tests_policy.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2022-02-08T00:24:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "86cbda87_7725e3f6",
       "range": {
         "startLine": 28,
         "startChar": 1,
