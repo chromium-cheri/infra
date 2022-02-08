@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "85798d85_fd2e3ff2",
+        "filename": "go/src/infra/experimental/loganalysis/demo.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2022-02-08T01:54:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c4cd2e3_202aaa2c",
+      "revId": "11285ba49f6e23ddee9da3862fec5c4402222e00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "deb15e62_2b07a21d",
@@ -41,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "31398271_9e87df7b",
+        "filename": "go/src/infra/experimental/loganalysis/demo.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2022-02-08T01:54:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "deb15e62_2b07a21d",
+      "range": {
+        "startLine": 15,
+        "startChar": 16,
+        "endLine": 15,
+        "endChar": 22
+      },
+      "revId": "11285ba49f6e23ddee9da3862fec5c4402222e00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c3a27390_dfc3bd4b",
@@ -54,6 +96,24 @@
       "writtenOn": "2022-02-07T06:26:08Z",
       "side": 1,
       "message": "you are better off to use a fixed width for this and css flexbox, css grid or a html table for the parent.",
+      "revId": "11285ba49f6e23ddee9da3862fec5c4402222e00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cdb90349_0ac50a69",
+        "filename": "go/src/infra/experimental/loganalysis/demo.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2022-02-08T01:54:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3a27390_dfc3bd4b",
       "revId": "11285ba49f6e23ddee9da3862fec5c4402222e00",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -83,6 +143,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "95f1baf5_1b42560d",
+        "filename": "go/src/infra/experimental/loganalysis/demo.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2022-02-08T01:54:30Z",
+      "side": 1,
+      "message": "I do this because I want to print each warning in a separate line. If we print .Warnings directly, all the warnings will be printed out together in a slice format.\n\nPlease tell me if I ignore something here...",
+      "parentUuid": "04875e74_694f33a9",
+      "range": {
+        "startLine": 29,
+        "startChar": 7,
+        "endLine": 29,
+        "endChar": 27
+      },
+      "revId": "11285ba49f6e23ddee9da3862fec5c4402222e00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "15ae9b92_6d177448",
         "filename": "go/src/infra/experimental/loganalysis/demo.html",
         "patchSetId": 2
@@ -94,6 +178,24 @@
       "writtenOn": "2022-02-07T06:26:08Z",
       "side": 1,
       "message": "shouldn\u0027t we still show blank lines?",
+      "revId": "11285ba49f6e23ddee9da3862fec5c4402222e00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "159cab8a_9b9fb29b",
+        "filename": "go/src/infra/experimental/loganalysis/demo.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2022-02-08T01:54:30Z",
+      "side": 1,
+      "message": "I have deleted this line to show the original blank lines as well.\nGiven our analysis process, all these blank lines will have predictive power 0.",
+      "parentUuid": "15ae9b92_6d177448",
       "revId": "11285ba49f6e23ddee9da3862fec5c4402222e00",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -115,6 +217,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "caa4a015_d641d394",
+        "filename": "go/src/infra/experimental/loganalysis/demo.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2022-02-08T01:54:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b1996531_fe48aa38",
+      "revId": "11285ba49f6e23ddee9da3862fec5c4402222e00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "83474d38_c3091f93",
@@ -132,6 +252,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b5d034c_afb6424a",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2022-02-08T01:54:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "83474d38_c3091f93",
+      "revId": "11285ba49f6e23ddee9da3862fec5c4402222e00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2a2cbd88_f7d291be",
@@ -145,6 +283,30 @@
       "writtenOn": "2022-02-07T06:26:08Z",
       "side": 1,
       "message": "nit: these words are redundant.\n\nLoglines for the target analysis test.\n\nmeans the same thing.",
+      "range": {
+        "startLine": 64,
+        "startChar": 13,
+        "endLine": 64,
+        "endChar": 37
+      },
+      "revId": "11285ba49f6e23ddee9da3862fec5c4402222e00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07599fe8_fe7bf600",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2022-02-08T01:54:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a2cbd88_f7d291be",
       "range": {
         "startLine": 64,
         "startChar": 13,
@@ -178,6 +340,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4812cedc_d1eacc6f",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2022-02-08T01:54:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "050faccc_e362ebf4",
+      "range": {
+        "startLine": 68,
+        "startChar": 4,
+        "endLine": 68,
+        "endChar": 74
+      },
+      "revId": "11285ba49f6e23ddee9da3862fec5c4402222e00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fefa826f_d85463c9",
@@ -191,6 +377,30 @@
       "writtenOn": "2022-02-07T06:26:08Z",
       "side": 1,
       "message": "is a single line that will be displayed to the user.",
+      "range": {
+        "startLine": 72,
+        "startChar": 19,
+        "endLine": 72,
+        "endChar": 97
+      },
+      "revId": "11285ba49f6e23ddee9da3862fec5c4402222e00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b666bcf_51ae3379",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2022-02-08T01:54:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fefa826f_d85463c9",
       "range": {
         "startLine": 72,
         "startChar": 19,
@@ -224,6 +434,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7416b42d_22548b58",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2022-02-08T01:54:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d124f461_3508e6fc",
+      "range": {
+        "startLine": 76,
+        "startChar": 17,
+        "endLine": 76,
+        "endChar": 27
+      },
+      "revId": "11285ba49f6e23ddee9da3862fec5c4402222e00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f3353148_fc936046",
@@ -237,6 +471,30 @@
       "writtenOn": "2022-02-07T06:26:08Z",
       "side": 1,
       "message": "You probably want to comment on why this is here, since it is trivially derivable from the predictive power. e.g.\n\nThis is included because multiplications are not possible in the HTML template.",
+      "range": {
+        "startLine": 78,
+        "startChar": 98,
+        "endLine": 78,
+        "endChar": 104
+      },
+      "revId": "11285ba49f6e23ddee9da3862fec5c4402222e00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc469f2b_246ff9ce",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2022-02-08T01:54:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f3353148_fc936046",
       "range": {
         "startLine": 78,
         "startChar": 98,
@@ -270,6 +528,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3576c2a7_1d0df0dc",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2022-02-08T01:54:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "96801834_c5a16f64",
+      "range": {
+        "startLine": 87,
+        "startChar": 1,
+        "endLine": 87,
+        "endChar": 12
+      },
+      "revId": "11285ba49f6e23ddee9da3862fec5c4402222e00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "de56c6ec_8a88aeca",
@@ -293,6 +575,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f32dd81_caa7dcb6",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2022-02-08T01:54:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de56c6ec_8a88aeca",
+      "range": {
+        "startLine": 135,
+        "startChar": 20,
+        "endLine": 135,
+        "endChar": 22
+      },
+      "revId": "11285ba49f6e23ddee9da3862fec5c4402222e00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e2883050_3a13f05a",
@@ -306,6 +612,24 @@
       "writtenOn": "2022-02-07T06:26:08Z",
       "side": 1,
       "message": "you probably should explain why it is being done on absolute distance from 50%, rather than a straight scale from 0-100.",
+      "revId": "11285ba49f6e23ddee9da3862fec5c4402222e00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e52aa362_10a57afe",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2022-02-08T01:54:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2883050_3a13f05a",
       "revId": "11285ba49f6e23ddee9da3862fec5c4402222e00",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
