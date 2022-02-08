@@ -33,6 +33,63 @@
       "message": "friendly ping",
       "revId": "87e84981f797c3ca8700f2cbe03d1736ed85b39a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "483f5970_80f54e71",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-02-08T21:14:44Z",
+      "side": 1,
+      "message": "LGTM % comment",
+      "revId": "87e84981f797c3ca8700f2cbe03d1736ed85b39a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "adc51848_ee4d8fd5",
+        "filename": "go/src/infra/cmd/drone-agent/internal/agent/agent.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-02-08T21:14:44Z",
+      "side": 1,
+      "message": "fix suffix\n\nRecommend just grepping \"suffix\" here",
+      "range": {
+        "startLine": 292,
+        "startChar": 3,
+        "endLine": 292,
+        "endChar": 18
+      },
+      "revId": "87e84981f797c3ca8700f2cbe03d1736ed85b39a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aea07578_fe7fdbf5",
+        "filename": "go/src/infra/cmd/drone-agent/internal/agent/agent.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-02-08T21:14:44Z",
+      "side": 1,
+      "message": "about the length justification, would be better like \"the limitation is UNIX_SOCKET_MAX_PATH which is 256 in default Linux builds. The path to the socket looks like /blah/workdir/blah/blah.socket, so conservatively, we expect the dir name to be at most N chars, so we use M for the prefix (temp function adds N chars suffix).",
+      "revId": "87e84981f797c3ca8700f2cbe03d1736ed85b39a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
