@@ -69,6 +69,23 @@
       "message": "+ robbie for his opinion",
       "revId": "7d49fac74616aa3ed2a07e142b0ec90a7a0e518d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2e0aa46_d20f317a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-02-08T00:18:16Z",
+      "side": 1,
+      "message": "Hi Robbie, I chatted with xixuan offline and she\u0027s not familiar with boundary of this infra OWNERS file and suggest to ask your opinion, let me know if adding in each sub-project is a better option. Thanks!",
+      "revId": "7d49fac74616aa3ed2a07e142b0ec90a7a0e518d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
