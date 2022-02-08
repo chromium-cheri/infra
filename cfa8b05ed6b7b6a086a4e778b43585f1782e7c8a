@@ -39,6 +39,30 @@
       },
       "revId": "cfa8b05ed6b7b6a086a4e778b43585f1782e7c8a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46df4a60_b0c0cc66",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-02-08T21:45:33Z",
+      "side": 1,
+      "message": "* and log it / report an error code using os.Exit(), as appropriate.",
+      "parentUuid": "3dbb2498_39ba6bb2",
+      "range": {
+        "startLine": 187,
+        "startChar": 1,
+        "endLine": 187,
+        "endChar": 6
+      },
+      "revId": "cfa8b05ed6b7b6a086a4e778b43585f1782e7c8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
