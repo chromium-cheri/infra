@@ -25,6 +25,7 @@ require (
 	github.com/containerd/containerd v1.5.5 // indirect
 	github.com/danjacques/gofslock v0.0.0-20220131014315-6e321f4509c8
 	github.com/docker/docker v20.10.8+incompatible
+	github.com/docker/go-connections v0.4.0
 	github.com/dustin/go-humanize v1.0.0
 	github.com/go-logr/logr v1.1.0 // indirect
 	github.com/go-sql-driver/mysql v1.6.0
