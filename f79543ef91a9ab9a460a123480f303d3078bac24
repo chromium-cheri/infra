@@ -52,6 +52,24 @@
       "parentUuid": "8963eccd_c4745685",
       "revId": "f79543ef91a9ab9a460a123480f303d3078bac24",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36e02174_a784e1f6",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1522409
+      },
+      "writtenOn": "2022-02-08T06:05:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f3160aba_d05ae7a8",
+      "revId": "f79543ef91a9ab9a460a123480f303d3078bac24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
