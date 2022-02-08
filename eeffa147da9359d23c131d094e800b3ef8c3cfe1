@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f7775e4_2aa81ba5",
+        "filename": "go/src/infra/cros/recovery/internal/execs/runner.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-08T01:04:13Z",
+      "side": 1,
+      "message": "Here is example what you need\n```\nfunc main() {\n\ttag :\u003d errors.NewTagKey(\"error_code\")\n\ttagV :\u003d errors.TagValue{Key: tag, Value: 34}\n\te :\u003d errors.Reason(\"bad\").Tag(tagV).Err()\n\tfmt.Println(\"Hello, 世界\", e)\n\tif v, ok :\u003d errors.TagValueIn(tag, e); ok {\n\t\tfmt.Println(\"Value - \", v)\n\t}\n}\n```",
+      "revId": "eeffa147da9359d23c131d094e800b3ef8c3cfe1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
