@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d7ad2ee_7b2d5aa9",
+        "filename": "go/src/infra/cmd/drone-agent/internal/agent/agent.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-02-08T01:25:00Z",
+      "side": 1,
+      "message": "Suggest attaching bug reference also to the shortening function\n\nBut please also include the rationale for the length.  Otherwise it is a magic number that no one knows how to tweak.",
+      "revId": "1fb6e69de765a3a691a5928defae02f79c88c8d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1dcb055d_33d60117",
+        "filename": "go/src/infra/cmd/drone-agent/internal/agent/agent.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-02-08T01:25:00Z",
+      "side": 1,
+      "message": "suggest s//workingDirPrefix/ to indicate intent vs derivation details",
+      "range": {
+        "startLine": 301,
+        "startChar": 1,
+        "endLine": 301,
+        "endChar": 15
+      },
+      "revId": "1fb6e69de765a3a691a5928defae02f79c88c8d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efb5f54b_2c1dea4a",
+        "filename": "go/src/infra/cmd/drone-agent/internal/agent/agent.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-02-08T01:25:00Z",
+      "side": 1,
+      "message": "Fix various references to suffix (including above).\n\nSuggest name \"truncate\" since that is what it\u0027s doing (prefix suggests variable length, at least more than truncate).",
+      "range": {
+        "startLine": 342,
+        "startChar": 3,
+        "endLine": 342,
+        "endChar": 12
+      },
+      "revId": "1fb6e69de765a3a691a5928defae02f79c88c8d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6efc48b_3d7e36f6",
+        "filename": "go/src/infra/cmd/drone-agent/internal/agent/agent.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-02-08T01:25:00Z",
+      "side": 1,
+      "message": "I\u0027d suggest hard coding the length rather than passing in an arg.\n\nOr I guess you can combine with my previous comment and do:\n\n func makeWorkingDirPrefix(str string) string{\n  return dashAbbrev(str, prefixLength)\n }\n \nSo you can keep the dashAbbrev unit tests.",
+      "range": {
+        "startLine": 385,
+        "startChar": 28,
+        "endLine": 385,
+        "endChar": 33
+      },
+      "revId": "1fb6e69de765a3a691a5928defae02f79c88c8d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59335565_7c1a0364",
+        "filename": "go/src/infra/cmd/drone-agent/internal/agent/agent.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-02-08T01:25:00Z",
+      "side": 1,
+      "message": "naming suggestion: In the interest of this feature being:\n\n- we need to shorten the dir names\n- the exact impl may change\n\nSuggest s//makeWorkingDirPrefix/\n\nLikewise, in docstring, explain the intent (shorten to address linked bug), and then brief rationale (e.g., make a name that conveys sufficient info and looks reasonably pretty for anyone debugging).\n\nNote that this is public repo, so may also want to explain bug briefly.",
+      "range": {
+        "startLine": 385,
+        "startChar": 5,
+        "endLine": 385,
+        "endChar": 15
+      },
+      "revId": "1fb6e69de765a3a691a5928defae02f79c88c8d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
