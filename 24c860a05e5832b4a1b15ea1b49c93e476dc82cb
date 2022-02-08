@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4c105c6_34ee38c8",
+        "filename": "go/src/infra/tools/migrator/internal/plugsupport/rebase.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-02-08T23:56:38Z",
+      "side": 1,
+      "message": "maybe do the fetch after the check for clean?",
+      "revId": "24c860a05e5832b4a1b15ea1b49c93e476dc82cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12d05b2d_dc4722d9",
+        "filename": "go/src/infra/tools/migrator/internal/plugsupport/rebase.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-02-08T23:56:38Z",
+      "side": 1,
+      "message": "maybe \"... Must be on branch %q\"? Possibly also mention this req in the subcommand doc.",
+      "revId": "24c860a05e5832b4a1b15ea1b49c93e476dc82cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
