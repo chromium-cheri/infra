@@ -63,6 +63,30 @@
       },
       "revId": "cfa8b05ed6b7b6a086a4e778b43585f1782e7c8a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8bd6e217_db8bb6d2",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2022-02-08T22:24:33Z",
+      "side": 1,
+      "message": "I changed it to \"log.Fatal\" and the update is in the new (data collection \u0026 analysis) combination version.",
+      "parentUuid": "46df4a60_b0c0cc66",
+      "range": {
+        "startLine": 187,
+        "startChar": 1,
+        "endLine": 187,
+        "endChar": 6
+      },
+      "revId": "cfa8b05ed6b7b6a086a4e778b43585f1782e7c8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
