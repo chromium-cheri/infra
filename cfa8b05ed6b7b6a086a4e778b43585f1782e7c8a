@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "302d1a76_2eae5f4b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-02-08T21:44:49Z",
+      "side": 1,
+      "message": "LGTM % nit",
+      "revId": "cfa8b05ed6b7b6a086a4e778b43585f1782e7c8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3dbb2498_39ba6bb2",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-02-08T21:44:49Z",
+      "side": 1,
+      "message": "This should not panic. Instead, store the error in a variable and log it if it is not nil.\n\nhttps://github.com/golang/go/wiki/CodeReviewComments#dont-panic\ngo/go-style/decisions#dont-panic",
+      "range": {
+        "startLine": 187,
+        "startChar": 1,
+        "endLine": 187,
+        "endChar": 6
+      },
+      "revId": "cfa8b05ed6b7b6a086a4e778b43585f1782e7c8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
