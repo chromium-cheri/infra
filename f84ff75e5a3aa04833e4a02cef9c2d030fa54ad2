@@ -16,6 +16,57 @@
       "message": "PTAL what do you  think. that is just interface and implementation is not ready",
       "revId": "f84ff75e5a3aa04833e4a02cef9c2d030fa54ad2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3dfb626f_9c9015f0",
+        "filename": "go/src/infra/cros/recovery/tlw/models.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-02-08T21:03:30Z",
+      "side": 1,
+      "message": "I think we should avoid giving the stable version the hostname.\n\nLet\u0027s give it the board, model, pool, \u0026c instead.\n\nOnce the new stable version API has the ability to look up information about DUTs by their hostname, it will be responsible for looking up that information forever. I want to push that obligation onto the caller (so they have to reach out to the inventory).",
+      "revId": "f84ff75e5a3aa04833e4a02cef9c2d030fa54ad2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a043e1e_db14c289",
+        "filename": "go/src/infra/cros/recovery/tlw/models.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-02-08T21:03:30Z",
+      "side": 1,
+      "message": "Please reserve the name `api_version` as well.",
+      "revId": "f84ff75e5a3aa04833e4a02cef9c2d030fa54ad2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d01ac9e2_07669318",
+        "filename": "go/src/infra/cros/recovery/tlw/models.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-02-08T21:03:30Z",
+      "side": 1,
+      "message": "Please include an example.",
+      "revId": "f84ff75e5a3aa04833e4a02cef9c2d030fa54ad2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
