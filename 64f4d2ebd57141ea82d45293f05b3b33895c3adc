@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e0954e4_5d7f043c",
+        "filename": "go/src/infra/unifiedfleet/app/controller/fleet_tests_policy.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2022-02-08T23:20:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f892b484_38602506",
+      "range": {
+        "startLine": 25,
+        "startChar": 1,
+        "endLine": 25,
+        "endChar": 20
+      },
+      "revId": "64f4d2ebd57141ea82d45293f05b3b33895c3adc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9c41feab_b38fdb58",
@@ -95,6 +119,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6eb00b32_0a13cc20",
+        "filename": "go/src/infra/unifiedfleet/app/controller/fleet_tests_policy.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2022-02-08T23:20:16Z",
+      "side": 1,
+      "message": "Updated validation to only consider public group membership as the indicator for public tests.",
+      "parentUuid": "46082def_1d882cac",
+      "range": {
+        "startLine": 30,
+        "startChar": 1,
+        "endLine": 34,
+        "endChar": 2
+      },
+      "revId": "64f4d2ebd57141ea82d45293f05b3b33895c3adc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8972d0fc_2025c4c1",
@@ -118,6 +166,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "80df22a0_4f11ea5b",
+        "filename": "go/src/infra/unifiedfleet/app/controller/fleet_tests_policy.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2022-02-08T23:20:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8972d0fc_2025c4c1",
+      "range": {
+        "startLine": 44,
+        "startChar": 1,
+        "endLine": 47,
+        "endChar": 2
+      },
+      "revId": "64f4d2ebd57141ea82d45293f05b3b33895c3adc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "353956ff_0a9e42de",
@@ -131,6 +203,30 @@
       "writtenOn": "2022-02-08T08:42:10Z",
       "side": 1,
       "message": "I think this only needs to be checked once here.",
+      "range": {
+        "startLine": 50,
+        "startChar": 5,
+        "endLine": 50,
+        "endChar": 17
+      },
+      "revId": "64f4d2ebd57141ea82d45293f05b3b33895c3adc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f2259b5_1b6ba386",
+        "filename": "go/src/infra/unifiedfleet/app/controller/fleet_tests_policy.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2022-02-08T23:20:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "353956ff_0a9e42de",
       "range": {
         "startLine": 50,
         "startChar": 5,
@@ -202,6 +298,30 @@
       "side": 1,
       "message": "for public tests, it shouldn\u0027t. But you will check this RPC for every crosfleet user, restricting no models \u003d\u003e failure will cause problems.",
       "parentUuid": "eaff8624_c77dfa38",
+      "range": {
+        "startLine": 19,
+        "startChar": 1,
+        "endLine": 22,
+        "endChar": 0
+      },
+      "revId": "64f4d2ebd57141ea82d45293f05b3b33895c3adc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00bf2b7e_d0ad8858",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/fleet_tests_policy.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2022-02-08T23:20:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a3ed7fdc_70650b09",
       "range": {
         "startLine": 19,
         "startChar": 1,
