@@ -285,11 +285,11 @@ func createWifiRouterHosts(wifi *ufslab.Wifi) []*tlw.WifiRouterHost {
 			tlwRpm.Outlet = rpm.GetPowerunitOutlet()
 		}
 		routers = append(routers, &tlw.WifiRouterHost{
-			Name:      ufsRouter.GetHostname(),
-			State:     convertWifiRouterState(ufsRouter.GetState()),
-			Model:     ufsRouter.GetModel(),
-			Board:     ufsRouter.GetBuildTarget(),
-			RPMOutlet: &tlwRpm,
+			Hostname:    ufsRouter.GetHostname(),
+			State:       convertWifiRouterState(ufsRouter.GetState()),
+			Model:       ufsRouter.GetModel(),
+			BuildTarget: ufsRouter.GetBuildTarget(),
+			RPMOutlet:   &tlwRpm,
 		})
 	}
 	return routers

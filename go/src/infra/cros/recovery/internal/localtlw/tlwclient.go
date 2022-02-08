@@ -684,9 +684,9 @@ func (c *tlwClient) cacheDevice(dut *tlw.Dut) {
 		}
 	}
 	for _, router := range dut.WifiRouterHosts {
-		if router != nil && router.Name != "" {
-			c.hostTypes[router.Name] = hostTypeRouter
-			c.hostToParents[router.Name] = name
+		if router != nil && router.Hostname != "" {
+			c.hostTypes[router.Hostname] = hostTypeRouter
+			c.hostToParents[router.Hostname] = name
 		}
 	}
 	if dut.ChameleonHost != nil && dut.ChameleonHost.Name != "" {
