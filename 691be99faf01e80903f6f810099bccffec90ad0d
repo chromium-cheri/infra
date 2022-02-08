@@ -142,6 +142,24 @@
       "parentUuid": "7ace4795_f0786948",
       "revId": "691be99faf01e80903f6f810099bccffec90ad0d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "beb76794_f49e9713",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/CustomQuestions/CustomQuestionInput.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2022-02-08T21:30:53Z",
+      "side": 1,
+      "message": "Correction - it would require one import: an import of `React.Fragment` for type annotations and renaming the config file to \".tsx\".",
+      "parentUuid": "eb98322c_93306145",
+      "revId": "691be99faf01e80903f6f810099bccffec90ad0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
