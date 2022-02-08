@@ -3,6 +3,7 @@
 # found in the LICENSE file.
 
 from . import build_platform
+from . import concurrency
 from . import source
 from . import util
 
@@ -180,14 +181,20 @@ class MultiWheel(Builder):
 
   def build_fn(self, system, wheel):
     sub_wheels = []
-    for w in self._wheels:
+
+    def _build_subwheel(w):
       subwheel_plat = (
           build_platform.ALL[build_platform.UNIVERSAL[0]]
           if w.spec.universal else wheel.plat)
       sub_wheel = w.wheel(system, subwheel_plat)
       util.LOGGER.info('Building sub-wheel: %s', sub_wheel)
       # Any time the MultiWheel is built, rebuild all the subwheels.
-      sub_wheels += w.build_wheel(sub_wheel, system, rebuild=True)
+      sub_wheels.extend(w.build_wheel(sub_wheel, system, rebuild=True))
+
+    pool = concurrency.Pool(cpus=2)
+    for w in self._wheels:
+      pool.apply(_build_subwheel, [w])
+    pool.run_all()
     return sub_wheels
 
 
