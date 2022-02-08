@@ -7,8 +7,13 @@ set -e
 set -x
 set -o pipefail
 
-(cd squashfs-tools && make -j $(nproc))
+PREFIX="$1"
+DEPS_PREFIX=$2
+
+
+# Support zstd compression.
+sed -i 's/#ZSTD_SUPPORT = 1/ZSTD_SUPPORT = 1/g' squashfs-tools/Makefile
+PATH="$DEPS_PREFIX/programs":$PATH (cd squashfs-tools && make -j $(nproc))
 
 PREFIX="$1"
-
 cp -R * "$PREFIX"
