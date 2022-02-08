@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "11d39011_de7e2ac0",
+        "filename": "go/src/infra/cmd/drone-agent/internal/agent/agent.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-02-08T01:55:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d7ad2ee_7b2d5aa9",
+      "revId": "1fb6e69de765a3a691a5928defae02f79c88c8d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1dcb055d_33d60117",
@@ -48,6 +66,30 @@
       "writtenOn": "2022-02-08T01:25:00Z",
       "side": 1,
       "message": "suggest s//workingDirPrefix/ to indicate intent vs derivation details",
+      "range": {
+        "startLine": 301,
+        "startChar": 1,
+        "endLine": 301,
+        "endChar": 15
+      },
+      "revId": "1fb6e69de765a3a691a5928defae02f79c88c8d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3d48577_abcbe420",
+        "filename": "go/src/infra/cmd/drone-agent/internal/agent/agent.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-02-08T01:55:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1dcb055d_33d60117",
       "range": {
         "startLine": 301,
         "startChar": 1,
@@ -81,6 +123,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "97b70695_6a9c2ffd",
+        "filename": "go/src/infra/cmd/drone-agent/internal/agent/agent.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-02-08T01:55:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "efb5f54b_2c1dea4a",
+      "range": {
+        "startLine": 342,
+        "startChar": 3,
+        "endLine": 342,
+        "endChar": 12
+      },
+      "revId": "1fb6e69de765a3a691a5928defae02f79c88c8d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "386df771_0b53d4d1",
@@ -104,6 +170,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "847f4f10_4aa1b592",
+        "filename": "go/src/infra/cmd/drone-agent/internal/agent/agent.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-02-08T01:55:04Z",
+      "side": 1,
+      "message": "I deleted the rune thing.",
+      "parentUuid": "386df771_0b53d4d1",
+      "range": {
+        "startLine": 360,
+        "startChar": 1,
+        "endLine": 360,
+        "endChar": 15
+      },
+      "revId": "1fb6e69de765a3a691a5928defae02f79c88c8d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fb332262_8592ce8c",
@@ -117,6 +207,30 @@
       "writtenOn": "2022-02-08T01:25:10Z",
       "side": 1,
       "message": "why do you collect number in revers and then revers the slice, can we just collect in direct way?\n\nI think at the end we need check if runes[0] is digit then we return only out if not then your logic.",
+      "range": {
+        "startLine": 364,
+        "startChar": 1,
+        "endLine": 376,
+        "endChar": 48
+      },
+      "revId": "1fb6e69de765a3a691a5928defae02f79c88c8d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "368b9e40_a009090c",
+        "filename": "go/src/infra/cmd/drone-agent/internal/agent/agent.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-02-08T01:55:04Z",
+      "side": 1,
+      "message": "Good catch. I added the `\u003e 0` check though as the end condition so they never overlap. I also removed this and made it a regex instead.",
+      "parentUuid": "fb332262_8592ce8c",
       "range": {
         "startLine": 364,
         "startChar": 1,
@@ -163,6 +277,30 @@
       "writtenOn": "2022-02-08T01:25:00Z",
       "side": 1,
       "message": "naming suggestion: In the interest of this feature being:\n\n- we need to shorten the dir names\n- the exact impl may change\n\nSuggest s//makeWorkingDirPrefix/\n\nLikewise, in docstring, explain the intent (shorten to address linked bug), and then brief rationale (e.g., make a name that conveys sufficient info and looks reasonably pretty for anyone debugging).\n\nNote that this is public repo, so may also want to explain bug briefly.",
+      "range": {
+        "startLine": 385,
+        "startChar": 5,
+        "endLine": 385,
+        "endChar": 15
+      },
+      "revId": "1fb6e69de765a3a691a5928defae02f79c88c8d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6c3e0e9_d5b93bb1",
+        "filename": "go/src/infra/cmd/drone-agent/internal/agent/agent.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-02-08T01:55:04Z",
+      "side": 1,
+      "message": "I renamed it to abbreviate.",
+      "parentUuid": "59335565_7c1a0364",
       "range": {
         "startLine": 385,
         "startChar": 5,
