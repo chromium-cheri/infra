@@ -73,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "46082def_1d882cac",
+        "filename": "go/src/infra/unifiedfleet/app/controller/fleet_tests_policy.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-02-08T19:00:41Z",
+      "side": 1,
+      "message": "if a person is not in public group, he/she can trigger everything based on my understanding (assuming the person gets crosfleet tool validly). If he/she is external developers, they will be blocked by swarming/CTP scheduling group later.",
+      "parentUuid": "347c3757_b40361f8",
+      "range": {
+        "startLine": 30,
+        "startChar": 1,
+        "endLine": 34,
+        "endChar": 2
+      },
+      "revId": "64f4d2ebd57141ea82d45293f05b3b33895c3adc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8972d0fc_2025c4c1",
         "filename": "go/src/infra/unifiedfleet/app/controller/fleet_tests_policy.go",
         "patchSetId": 8
@@ -154,6 +178,30 @@
       "side": 1,
       "message": "I understand that it is common to only specify board. But is it okay if only a public board is specified, do we not need a model also to be specified for these public tests?",
       "parentUuid": "30de5683_78a5d437",
+      "range": {
+        "startLine": 19,
+        "startChar": 1,
+        "endLine": 22,
+        "endChar": 0
+      },
+      "revId": "64f4d2ebd57141ea82d45293f05b3b33895c3adc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3ed7fdc_70650b09",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/fleet_tests_policy.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-02-08T19:00:41Z",
+      "side": 1,
+      "message": "for public tests, it shouldn\u0027t. But you will check this RPC for every crosfleet user, restricting no models \u003d\u003e failure will cause problems.",
+      "parentUuid": "eaff8624_c77dfa38",
       "range": {
         "startLine": 19,
         "startChar": 1,
