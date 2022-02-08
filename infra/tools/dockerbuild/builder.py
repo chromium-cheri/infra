@@ -539,16 +539,23 @@ def PrepareBuildDependenciesCmd(system, wheel, build_dir, deps_dir, deps):
     }[wheel.plat.wheel_abi[:4]])
   else:
     host_plat = wheel.plat
-  for dep in deps.local:
+
+  def _build_subwheel(dep):
     dep_wheel = dep.wheel(system, host_plat)
     # build_wheel may return sub wheels different from the original wheel.
     # e.g. the result of a MultiWheel's build is a list of all included wheels.
+    util.LOGGER.info('Building dependency: %s', dep_wheel)
     subs = dep.build_wheel(dep_wheel, system, rebuild=True)
     for sub in subs:
       sub_path = sub.path(system)
       sub_path = util.copy_to(sub_path, deps_dir)
       sub_rel = os.path.relpath(sub_path, build_dir)
       local_wheels.append('{}@{}'.format(sub.spec.name, sub_rel))
+
+  pool = concurrency.Pool(cpus=2)
+  for dep in deps.local:
+    pool.apply(_build_subwheel, [dep])
+  pool.run_all()
 
   # Generate pyproject.toml to control build dependencies
   cmd = ['generate_pyproject.py']
