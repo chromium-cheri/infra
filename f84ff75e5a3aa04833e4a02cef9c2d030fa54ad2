@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "79b92d00_99e9a54c",
+        "filename": "go/src/infra/cros/recovery/tlw/models.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-09T03:31:50Z",
+      "side": 1,
+      "message": "right. i will add example with next patch",
+      "parentUuid": "1917b60b_7e325c92",
+      "revId": "f84ff75e5a3aa04833e4a02cef9c2d030fa54ad2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6a043e1e_db14c289",
         "filename": "go/src/infra/cros/recovery/tlw/models.proto",
         "patchSetId": 1
@@ -118,6 +136,24 @@
       "writtenOn": "2022-02-09T02:49:50Z",
       "side": 1,
       "message": "are we making keys string or enums?  Do we want to have constrains on keys allowed? or we will do post processing like trimming tolower and/or verifying the keys?",
+      "revId": "f84ff75e5a3aa04833e4a02cef9c2d030fa54ad2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89a4f377_9660e16e",
+        "filename": "go/src/infra/cros/recovery/tlw/models.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-09T03:31:50Z",
+      "side": 1,
+      "message": "Please read the deign for stable version to see how they will be combine and all values is strings in lower case.",
+      "parentUuid": "e57866b5_69ed5efc",
       "revId": "f84ff75e5a3aa04833e4a02cef9c2d030fa54ad2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
