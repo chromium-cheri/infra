@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d1b0b35_8b9067c3",
+        "filename": "appengine/monorail/static_src/react/tests/CustomQuestionsSelector.test.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2022-02-09T19:22:19Z",
+      "side": 1,
+      "message": "Maybe this should be: ```\nawait userEvent.click(options)\n```\n\nThis might be needed for the other clicks as well",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 28
+      },
+      "revId": "d4d433270a26dcc3a2480cd158b9f5e3db8583df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
