@@ -32,7 +32,7 @@ type ProjectConfig struct {
 	sizeCache     protoimpl.SizeCache
 	unknownFields protoimpl.UnknownFields
 
-	// The project data (eg. display name)
+	// The project data (eg. display name).
 	Project *v1.Project `protobuf:"bytes,6,opt,name=project,proto3" json:"project,omitempty"`
 	// The monorail configuration to use when filing bugs.
 	Monorail *MonorailProject `protobuf:"bytes,1,opt,name=monorail,proto3" json:"monorail,omitempty"`

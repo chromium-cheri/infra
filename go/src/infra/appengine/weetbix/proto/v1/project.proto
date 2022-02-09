@@ -15,4 +15,9 @@ message Project {
     // The display name to be used in the project selection page of Weetbix.
     // If not provided, the Title case of the project's Luci project ID will be used.
     string display_name = 1 [(google.api.field_behavior) = OUTPUT_ONLY];
+
+    // The LUCI project id, this value is always derived from LUCI's config map.
+    // Setting this value in the project config has no effect on the value 
+    // that will be used by Weetbix.
+    string key = 2 [(google.api.field_behavior) = OUTPUT_ONLY];
 }
