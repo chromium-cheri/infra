@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b01519e_b419e9c0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1425877
+      },
+      "writtenOn": "2022-02-09T11:16:21Z",
+      "side": 1,
+      "message": "My plan was to submit this CL and try it out with led.",
+      "parentUuid": "2cfa429e_10f464c0",
+      "revId": "e434f3635f508a5e23e37a6a2e28f43dd0b5f8cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a1a25ef8_1ac312cf",
@@ -41,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "29d5df59_542b30f5",
+        "filename": "go/src/infra/tools/result_adapter/cmd_gtest_json.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1425877
+      },
+      "writtenOn": "2022-02-09T11:16:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a1a25ef8_1ac312cf",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "e434f3635f508a5e23e37a6a2e28f43dd0b5f8cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b17c641d_bfa38474",
@@ -54,6 +96,30 @@
       "writtenOn": "2022-02-09T02:30:07Z",
       "side": 1,
       "message": "I wonder if we need a little more explanation here, for example mentioning \"gtest test results in json format\" or something. So users don\u0027t confuse this with the `gtest` command.",
+      "range": {
+        "startLine": 24,
+        "startChar": 71,
+        "endLine": 25,
+        "endChar": 15
+      },
+      "revId": "e434f3635f508a5e23e37a6a2e28f43dd0b5f8cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81a323c2_657c9665",
+        "filename": "go/src/infra/tools/result_adapter/cmd_gtest_json.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1425877
+      },
+      "writtenOn": "2022-02-09T11:16:21Z",
+      "side": 1,
+      "message": "Thanks for pointing this out, think it was a copy paste I forgot to change.",
+      "parentUuid": "b17c641d_bfa38474",
       "range": {
         "startLine": 24,
         "startChar": 71,
@@ -89,6 +155,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f4577f06_87731047",
+        "filename": "go/src/infra/tools/result_adapter/gtest_json.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1425877
+      },
+      "writtenOn": "2022-02-09T11:16:21Z",
+      "side": 1,
+      "message": "This case shouldn\u0027t happen so I think it\u0027s fine if ResultDB rejects it isn\u0027t it ?",
+      "parentUuid": "1c54dbf2_34ff1e30",
+      "range": {
+        "startLine": 101,
+        "startChar": 8,
+        "endLine": 101,
+        "endChar": 40
+      },
+      "revId": "e434f3635f508a5e23e37a6a2e28f43dd0b5f8cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c34cdf5e_6e426b64",
         "filename": "go/src/infra/tools/result_adapter/gtest_json.go",
         "patchSetId": 1
@@ -100,6 +190,24 @@
       "writtenOn": "2022-02-09T02:30:07Z",
       "side": 1,
       "message": "Based on go/result-sink#test-result-json-object, summaryHtml is also a required field for a better UI.",
+      "revId": "e434f3635f508a5e23e37a6a2e28f43dd0b5f8cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72a3c645_79d0e7a8",
+        "filename": "go/src/infra/tools/result_adapter/gtest_json.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1425877
+      },
+      "writtenOn": "2022-02-09T11:16:21Z",
+      "side": 1,
+      "message": "I added a summaryHtml for the tests that are failing, not sure what to write for successful tests. Could you point to where this summary html is displayed ?",
+      "parentUuid": "c34cdf5e_6e426b64",
       "revId": "e434f3635f508a5e23e37a6a2e28f43dd0b5f8cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
