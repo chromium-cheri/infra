@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b1465cd_01492415",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_cr50_execs.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-09T22:58:18Z",
+      "side": 1,
+      "message": "`fail to flash new cr50.prod?? version`",
+      "range": {
+        "startLine": 125,
+        "startChar": 48,
+        "endLine": 125,
+        "endChar": 49
+      },
+      "revId": "61239cd417cd6c548dbbd4529a383eebd8baee53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71bce42d_64a8fdd5",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_cr50_execs.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-09T22:58:18Z",
+      "side": 1,
+      "message": "```\nif out, err :\u003d run(ctx, 30*tine.Second, \"reboot \u0026\u0026 exit\") ; err !\u003d nil {\n\t// Client closed connected as rebooting.\n\tlog.Debug(ctx, \"Client exit as device rebooted: %s\", err)\n} else{\n        log.Debug(ctx, \"Stdout: %s\", out)\n}\n//waiting to dut to initialize connection after reboot to re-initialize servod. \ntime.Sleep(time.Duration(waitTimeout) * time.Second)\n```",
+      "range": {
+        "startLine": 130,
+        "startChar": 1,
+        "endLine": 147,
+        "endChar": 53
+      },
+      "revId": "61239cd417cd6c548dbbd4529a383eebd8baee53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
