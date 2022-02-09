@@ -16,6 +16,24 @@
       "message": "I\u0027m not a huge fan of reusing app code, but I saw that is what people do.\nShould I have a copy of the constants in labservices?\n\nIdeally these are exported as part of API.",
       "revId": "e1bebe37251da93d2827930f64695cf4e556867c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f4ab02a_d7f3223f",
+        "filename": "go/src/infra/cros/cmd/labservice/internal/ufs/ufs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-02-09T18:10:56Z",
+      "side": 1,
+      "message": "I am fine either way. Copy might be better because this is a very simple constant string (and should be very stable).",
+      "parentUuid": "d7ef7bdb_6801cfda",
+      "revId": "e1bebe37251da93d2827930f64695cf4e556867c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
