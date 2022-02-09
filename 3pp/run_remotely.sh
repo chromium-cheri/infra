@@ -140,7 +140,9 @@ led get-builder -canary 'luci.infra-internal.try:infra-internal-presubmit' | \
   led edit \
     -r 3pp \
     -p package_prefix=\"$CIPD_EMAIL\" \
-    "${EXTRA_PROPERTIES[@]}" \
+    "${EXTRA_PROPERTIES[@]}" \ |
+  # No 'led' support for setting execution timeut.
+  sed -e 's?(.*)"execution_timeout": .*?\1"execution_timeout": "3h"'
   > $TMPFILE
 set +x
 
@@ -160,7 +162,8 @@ set -x
 led edit \
   -p 'package_locations=[{"repo": "'"$REPO"'", "ref": "'"$REF"'", "subdir": "3pp"}]' \
   < $TMPFILE | \
-led launch
+  echo
+#led launch
 set +x
 
 rm $TMPFILE
