@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2cfa429e_10f464c0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-02-09T02:30:07Z",
+      "side": 1,
+      "message": "Overall LGTM.\n\nHave you tried this result_adapter locally? If not I\u0027d suggest you to try it out. LMK if you need help on that.",
+      "revId": "e434f3635f508a5e23e37a6a2e28f43dd0b5f8cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1a25ef8_1ac312cf",
+        "filename": "go/src/infra/tools/result_adapter/cmd_gtest_json.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-02-09T02:30:07Z",
+      "side": 1,
+      "message": "nit: 2022\n\nSame for the other new files",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "e434f3635f508a5e23e37a6a2e28f43dd0b5f8cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b17c641d_bfa38474",
+        "filename": "go/src/infra/tools/result_adapter/cmd_gtest_json.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-02-09T02:30:07Z",
+      "side": 1,
+      "message": "I wonder if we need a little more explanation here, for example mentioning \"gtest test results in json format\" or something. So users don\u0027t confuse this with the `gtest` command.",
+      "range": {
+        "startLine": 24,
+        "startChar": 71,
+        "endLine": 25,
+        "endChar": 15
+      },
+      "revId": "e434f3635f508a5e23e37a6a2e28f43dd0b5f8cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c54dbf2_34ff1e30",
+        "filename": "go/src/infra/tools/result_adapter/gtest_json.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-02-09T02:30:07Z",
+      "side": 1,
+      "message": "ResultDB rejects test results with such status: https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/resultdb/pbutil/test_result.go;l\u003d136;drc\u003d910bdba5763842c67a81741b7cb26e7f7d2793fc",
+      "range": {
+        "startLine": 101,
+        "startChar": 8,
+        "endLine": 101,
+        "endChar": 40
+      },
+      "revId": "e434f3635f508a5e23e37a6a2e28f43dd0b5f8cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c34cdf5e_6e426b64",
+        "filename": "go/src/infra/tools/result_adapter/gtest_json.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-02-09T02:30:07Z",
+      "side": 1,
+      "message": "Based on go/result-sink#test-result-json-object, summaryHtml is also a required field for a better UI.",
+      "revId": "e434f3635f508a5e23e37a6a2e28f43dd0b5f8cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
