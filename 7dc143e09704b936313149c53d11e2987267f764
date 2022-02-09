@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9771454b_79d03124",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/wifirouter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-02-09T20:21:10Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1b487d1d_be3ac3e6",
+      "range": {
+        "startLine": 17,
+        "startChar": 12,
+        "endLine": 17,
+        "endChar": 20
+      },
+      "revId": "7dc143e09704b936313149c53d11e2987267f764",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2102972c_40aec547",
@@ -71,6 +95,24 @@
       "writtenOn": "2022-02-08T20:38:46Z",
       "side": 1,
       "message": "same",
+      "revId": "7dc143e09704b936313149c53d11e2987267f764",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c94de67_794c2800",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 687,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-02-09T20:21:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2102972c_40aec547",
       "revId": "7dc143e09704b936313149c53d11e2987267f764",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -98,6 +140,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9221584b_f181b0fb",
+        "filename": "go/src/infra/cros/recovery/recovery.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-02-09T20:21:10Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "482ba75f_998d744e",
+      "range": {
+        "startLine": 445,
+        "startChar": 40,
+        "endLine": 445,
+        "endChar": 48
+      },
+      "revId": "7dc143e09704b936313149c53d11e2987267f764",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9f54adff_d4ab935c",
@@ -111,6 +177,24 @@
       "writtenOn": "2022-02-08T20:38:46Z",
       "side": 1,
       "message": "please format the file",
+      "revId": "7dc143e09704b936313149c53d11e2987267f764",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4307d2a7_b8d93c44",
+        "filename": "go/src/infra/cros/recovery/tlw/models.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-02-09T20:21:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f54adff_d4ab935c",
       "revId": "7dc143e09704b936313149c53d11e2987267f764",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -186,6 +270,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d239684_522c28d8",
+        "filename": "go/src/infra/cros/recovery/tlw/models.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-02-09T20:21:10Z",
+      "side": 1,
+      "message": "I changed it to name.  But it is confusing to have hostname and name in models proto. And looks like resourceName is assigned explicitly in recovery.go?",
+      "parentUuid": "c5e3d6b7_0e527740",
+      "range": {
+        "startLine": 101,
+        "startChar": 8,
+        "endLine": 101,
+        "endChar": 16
+      },
+      "revId": "7dc143e09704b936313149c53d11e2987267f764",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6d658659_613f15f1",
@@ -247,6 +355,30 @@
       "side": 1,
       "message": "I think f20 use build target as they have board and variants and to make it more broad they called it build_target when in our case that information about what the board of the devices.",
       "parentUuid": "a44f3dcc_a4103109",
+      "range": {
+        "startLine": 113,
+        "startChar": 9,
+        "endLine": 113,
+        "endChar": 21
+      },
+      "revId": "7dc143e09704b936313149c53d11e2987267f764",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0b10ccc_b0e40fcb",
+        "filename": "go/src/infra/cros/recovery/tlw/models.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-02-09T20:21:10Z",
+      "side": 1,
+      "message": "i changed it back to be in consistent with PARIS",
+      "parentUuid": "b0867ba6_56164813",
       "range": {
         "startLine": 113,
         "startChar": 9,
