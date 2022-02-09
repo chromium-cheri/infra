@@ -30,7 +30,6 @@ describe('SelectMenu', () => {
 
     userEvent.click(input)
 
-    // 14 is the current number of options in the select menu
     const count = screen.getAllByTestId('select-menu-item').length;
 
     assert.equal(count, 2);
