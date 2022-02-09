@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "287c5bcc_aa01c3bb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-02-09T22:23:32Z",
+      "side": 1,
+      "message": "might want to attach the namespace at a higher level in case other UFS calls need it too. otherwise LGTM",
+      "revId": "99bf61bf7890b87c6ca3ac8541923a2bbfcbebff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
