@@ -188,6 +188,11 @@ func (b *BugUpdater) Run(ctx context.Context, progress *runs.ReclusteringProgres
 			impact = &bugs.ClusterImpact{}
 		}
 
+		// Only update the bug if it is managed by this rule.
+		if !r.IsBugManaged {
+			continue
+		}
+
 		// Only update the bug if re-clustering and analysis ran on the latest
 		// version of this failure association rule. This avoids bugs getting
 		// erroneous priority changes while impact information is incomplete.
@@ -282,6 +287,7 @@ func (b *BugUpdater) createBug(ctx context.Context, cs *analysis.ClusterSummary)
 		RuleDefinition: rule,
 		BugID:          bugs.BugID{System: system, ID: name},
 		IsActive:       true,
+		IsBugManaged:   true,
 		SourceCluster:  cs.ClusterID,
 	}
 	create := func(ctx context.Context) error {

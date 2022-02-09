@@ -54,6 +54,7 @@ export interface Rule {
     ruleDefinition: string;
     bug: AssociatedBug;
     isActive: boolean;
+    isBugManaged: boolean;
     sourceCluster: ClusterId;
     createTime: string; // RFC 3339 encoded date/time.
     createUser: string;
@@ -94,6 +95,7 @@ export interface RuleToCreate {
     ruleDefinition: string;
     bug: AssociatedBugToUpdate;
     isActive?: boolean;
+    isBugManaged?: boolean;
     sourceCluster?: ClusterId;
 }
 
@@ -115,6 +117,7 @@ export interface RuleToUpdate {
     ruleDefinition?: string;
     bug?: AssociatedBugToUpdate;
     isActive?: boolean;
+    isBugManaged?: boolean;
     sourceCluster?: ClusterId;
 }
 
