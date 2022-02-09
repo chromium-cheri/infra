@@ -100,6 +100,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "52ae8b64_ac6600dd",
+        "filename": "go/src/infra/cros/cmd/k8s-management/app-roller/main.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-02-09T01:10:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5eec48f4_c13cc358",
+      "revId": "f445b47bfed506273fe573222c09a749fed89c7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "075bb6ca_7cb8b41f",
@@ -149,6 +167,24 @@
       "side": 1,
       "message": "Not a big problem, but wrapping global var with getter/init prevents mistakes",
       "parentUuid": "8ace1de3_cfd4e635",
+      "revId": "f445b47bfed506273fe573222c09a749fed89c7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc36cbc7_9b5f7919",
+        "filename": "go/src/infra/cros/cmd/k8s-management/app-roller/main.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-02-09T01:10:12Z",
+      "side": 1,
+      "message": "Thanks. Changed to use init with a must function.",
+      "parentUuid": "36897c0b_8c1c81d8",
       "revId": "f445b47bfed506273fe573222c09a749fed89c7e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

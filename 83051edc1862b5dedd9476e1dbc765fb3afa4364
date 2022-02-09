@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7a936b8_b7802738",
+        "filename": "go/src/infra/cros/cmd/k8s-management/app-roller/main.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-02-09T01:10:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1cd2e461_267dbcfc",
+      "revId": "83051edc1862b5dedd9476e1dbc765fb3afa4364",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6d3fdbb9_044f2e0a",
@@ -48,6 +66,24 @@
       "writtenOn": "2022-02-09T00:50:17Z",
       "side": 1,
       "message": "I think this is wrong? current patchset needs to access via global var",
+      "revId": "83051edc1862b5dedd9476e1dbc765fb3afa4364",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3038b67_7036d5d4",
+        "filename": "go/src/infra/cros/cmd/k8s-management/app-roller/main.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-02-09T01:10:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d3fdbb9_044f2e0a",
       "revId": "83051edc1862b5dedd9476e1dbc765fb3afa4364",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
