@@ -60,6 +60,9 @@ Gets the machine and prints the output in the user-specified format.`,
 		c.Flags.Var(flag.StringSlice(&c.models), "model", "Name(s) of a model to filter by. Can be specified multiple times.")
 		c.Flags.Var(flag.StringSlice(&c.buildTargets), "target", "Name(s) of a build target to filter by. Can be specified multiple times.")
 		c.Flags.Var(flag.StringSlice(&c.phases), "phase", "Name(s) of a phase to filter by. Can be specified multiple times.")
+
+		// Attached device specific filter
+		c.Flags.Var(flag.StringSlice(&c.manufacturers), "manufacturer", "Name(s) of a manufacturer to filter by. Can be specified multiple times.")
 		return c
 	},
 }
@@ -72,17 +75,18 @@ type getMachine struct {
 	outputFlags site.OutputFlags
 
 	// Filters
-	zones        []string
-	racks        []string
-	kvms         []string
-	kvmPorts     []string
-	platforms    []string
-	tags         []string
-	states       []string
-	devicetypes  []string
-	models       []string
-	buildTargets []string
-	phases       []string
+	zones         []string
+	racks         []string
+	kvms          []string
+	kvmPorts      []string
+	platforms     []string
+	tags          []string
+	states        []string
+	devicetypes   []string
+	models        []string
+	buildTargets  []string
+	phases        []string
+	manufacturers []string
 
 	pageSize int
 	keysOnly bool
@@ -150,6 +154,7 @@ func (c *getMachine) formatFilters() []string {
 	filters = utils.JoinFilters(filters, utils.PrefixFilters(ufsUtil.ModelFilterName, c.models)...)
 	filters = utils.JoinFilters(filters, utils.PrefixFilters(ufsUtil.BuildTargetFilterName, c.buildTargets)...)
 	filters = utils.JoinFilters(filters, utils.PrefixFilters(ufsUtil.PhaseFilterName, c.phases)...)
+	filters = utils.JoinFilters(filters, utils.PrefixFilters(ufsUtil.ManufacturerFilterName, c.manufacturers)...)
 	return filters
 }
 
@@ -170,6 +175,8 @@ func printMachineNormal(entities []proto.Message, tsv, keysOnly bool) error {
 		utils.PrintTableTitle(utils.BrowserMachineTitle, tsv, keysOnly)
 	} else if machine.GetChromeosMachine() != nil {
 		utils.PrintTableTitle(utils.OSMachineTitle, tsv, keysOnly)
+	} else if machine.GetAttachedDevice() != nil {
+		utils.PrintTableTitle(utils.AttachedDeviceMachineTitle, tsv, keysOnly)
 	}
 	utils.PrintMachines(entities, keysOnly)
 	return nil
