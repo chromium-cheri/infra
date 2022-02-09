@@ -187,6 +187,24 @@
       "parentUuid": "36897c0b_8c1c81d8",
       "revId": "f445b47bfed506273fe573222c09a749fed89c7e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7baf0388_3b8b3ad8",
+        "filename": "go/src/infra/cros/cmd/k8s-management/app-roller/main.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-02-09T01:21:35Z",
+      "side": 1,
+      "message": "Seems init + must function doesn\u0027t work because it breaks tests. Reverted back to global var.",
+      "parentUuid": "fc36cbc7_9b5f7919",
+      "revId": "f445b47bfed506273fe573222c09a749fed89c7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
