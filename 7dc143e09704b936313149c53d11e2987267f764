@@ -140,6 +140,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "07ce36ea_d9390bd4",
+        "filename": "go/src/infra/cros/recovery/tlw/models.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-02-09T02:09:01Z",
+      "side": 1,
+      "message": "I was following the hostname in RPMOutlet.",
+      "parentUuid": "38ea7402_a4769245",
+      "range": {
+        "startLine": 101,
+        "startChar": 8,
+        "endLine": 101,
+        "endChar": 16
+      },
+      "revId": "7dc143e09704b936313149c53d11e2987267f764",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6d658659_613f15f1",
         "filename": "go/src/infra/cros/recovery/tlw/models.proto",
         "patchSetId": 1
@@ -151,6 +175,30 @@
       "writtenOn": "2022-02-08T20:38:46Z",
       "side": 1,
       "message": "previous board why change name?",
+      "range": {
+        "startLine": 113,
+        "startChar": 9,
+        "endLine": 113,
+        "endChar": 21
+      },
+      "revId": "7dc143e09704b936313149c53d11e2987267f764",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a44f3dcc_a4103109",
+        "filename": "go/src/infra/cros/recovery/tlw/models.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-02-09T02:09:01Z",
+      "side": 1,
+      "message": "previously I thought tlw.wifirouters are only used internal to recovery so I followed what other devices are doing.  but now it is in models.proto I thought it would be good to follow the new f20 term.",
+      "parentUuid": "6d658659_613f15f1",
       "range": {
         "startLine": 113,
         "startChar": 9,
