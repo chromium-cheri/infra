@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "690a4405_6e82a494",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-02-09T20:16:35Z",
+      "side": 1,
+      "message": "Yeah that should work.\n\nAlternatively, you could try download the output of a swarming task and run the result_adapter. \n\n- find a swarming task, like https://chromium-swarm.appspot.com/task?d\u003dtrue\u0026id\u003d58b8139ffc484e10\n- download the output of this swarming task:\n\n./bar/cas download -cas-instance projects/chromium-swarm/instances/default_instance - digest 8dc6275689fd2cc2f736000b900f0678fa34c38245ab84f74590c0b5d11a6020/6148 -dir foo\n- compile result_adapter locally, and run it with `rdb stream new` (note that I don\u0027t see a public realm in webrtc so I used chromium:public in the sample command, not sure if it will work or not).\n\nrdb stream -new -realm chromium:public -var builder:Perf Linux Trusty -var os:Ubuntu-14.04 -var test_suite:webrtc_perf_tests -tag step_name:webrtc_perf_tests on Ubuntu-14.04 -coerce-negative-duration -location-tags-file ../../testing/location_tags.json -exonerate-unexpected-pass -- ./result_adapter gtest_json -artifact-directory -artifact-directory foo -result-file foo/\u003cresult_file\u003e -- echo 1",
+      "parentUuid": "8b01519e_b419e9c0",
+      "revId": "e434f3635f508a5e23e37a6a2e28f43dd0b5f8cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a1a25ef8_1ac312cf",
         "filename": "go/src/infra/tools/result_adapter/cmd_gtest_json.go",
         "patchSetId": 1
@@ -179,6 +197,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "70e6c231_e696961e",
+        "filename": "go/src/infra/tools/result_adapter/gtest_json.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-02-09T20:16:35Z",
+      "side": 1,
+      "message": "ResultSink will not just reject this test result, instead it will reject everything [1].\n\nMy suggestion is that in result_adapter layer you should filter such test results out (probably with a log).\n\n[1] https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/resultdb/sink/sink_server.go;l\u003d176;drc\u003d3aee2f1ca6662ca6d5df85df2ba47dea3f30977f",
+      "parentUuid": "f4577f06_87731047",
+      "range": {
+        "startLine": 101,
+        "startChar": 8,
+        "endLine": 101,
+        "endChar": 40
+      },
+      "revId": "e434f3635f508a5e23e37a6a2e28f43dd0b5f8cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c34cdf5e_6e426b64",
         "filename": "go/src/infra/tools/result_adapter/gtest_json.go",
         "patchSetId": 1
@@ -208,6 +250,24 @@
       "side": 1,
       "message": "I added a summaryHtml for the tests that are failing, not sure what to write for successful tests. Could you point to where this summary html is displayed ?",
       "parentUuid": "c34cdf5e_6e426b64",
+      "revId": "e434f3635f508a5e23e37a6a2e28f43dd0b5f8cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40f50cfc_ed08592f",
+        "filename": "go/src/infra/tools/result_adapter/gtest_json.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-02-09T20:16:35Z",
+      "side": 1,
+      "message": "That should be enough.\n\nYou could take a look at this screenshot(https://screenshot.googleplex.com/4xSaACdmjDMtGHH). Note that the summaryHtml for that test result has embedded \u003ctext-artifact\u003e tag, the original summaryHtml is much shorter.\n\nBTW, how long will the failureMessage be? summaryHtml has a size limit of 4KiB. For longer message, you should also upload the content as an artifact instead, then embed the artifact content in summaryHtml using \u003ctext-artifact\u003e tag.",
+      "parentUuid": "72a3c645_79d0e7a8",
       "revId": "e434f3635f508a5e23e37a6a2e28f43dd0b5f8cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
