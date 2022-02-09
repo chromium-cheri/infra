@@ -16,6 +16,24 @@
       "message": "These scripts should not be installing any system packages, all the more so because this one builds with no_docker_env. The build system is meant to be stateless and hermetic.\n\nThe supported way to do this would be to add a 3pp package for libzstd, add it as a dependency in squashfs/3pp.pb, then if necessary update squashfs/install.sh to make sure it can find the libzstd headers/libraries under DEPS_PREFIX (which is $2 passed to the script; see other install.sh scripts for examples of how it can be used).",
       "revId": "04bd8a2de5772cdae26a81138397926574988eb4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f702fef5_392b137f",
+        "filename": "3pp/squashfs/install.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1326772
+      },
+      "writtenOn": "2022-02-09T22:19:23Z",
+      "side": 1,
+      "message": "Done. Thanks for the detailed suggestions.",
+      "parentUuid": "8311ec77_831dd48f",
+      "revId": "04bd8a2de5772cdae26a81138397926574988eb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
