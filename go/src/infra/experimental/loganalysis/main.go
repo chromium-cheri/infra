@@ -45,6 +45,8 @@ type LogsInfo struct {
 	Board string
 	// Status is the status of test for the downloaded logs (usually FAIL/GOOD).
 	Status string
+	// Reason is the failure reason of a failing test (or null for a passing test).
+	Reason string
 }
 
 // LogLine records all necessary information of a log line in the target test result for analysis and comparisons.
@@ -100,8 +102,10 @@ var (
 	testRE   = regexp.MustCompile(`tast.(\w+).(\w+)(.(\w+))?$`)
 	portRE   = regexp.MustCompile(`:[0-9]+`)
 
-	removalHex = regexp.MustCompile("( )?[+]?0[xX]([0-9a-fA-F]+)(,)?")
-	removal    = regexp.MustCompile("[0-9\t\n]")
+	removal        = regexp.MustCompile(`[0-9\t\n]`)
+	removalHex     = regexp.MustCompile(`( )?[+]?0[xX]([0-9a-fA-F]+)(,)?`)
+	removalBracket = regexp.MustCompile(`(\[(.+)\])|(\{(.+)\})|(\((.+)\))|(\<(.+)\>)`)
+	shortenSign    = regexp.MustCompile(`[%]+`)
 
 	statuses = []string{"GOOD", "FAIL"}
 
@@ -141,15 +145,19 @@ func main() {
 	if err != nil {
 		log.Fatalf("Error finding the target log information to download: %v", err)
 	}
+	reasonFormat := cleanReasonForFormat(targetLog.Reason)
 	logLines, err := saveLineStatistics(ctx, targetLog, *test, logsName)
 	if err != nil {
 		log.Fatalf("Error saving log line statistics: %v", err)
 	}
-	referenceURLs, err := findReferenceLogURLs(ctx, date, *test, targetLog.Board, *taskID, *requiredNum, searchDaysBound)
+	referenceURLs, err := findReferenceLogURLs(ctx, date, *test, targetLog.Board, *taskID, reasonFormat, *requiredNum, searchDaysBound)
 	if err != nil {
 		log.Fatalf("Error finding log urls of all reference logs: %v", err)
 	}
 	logLines, totalFails, totalPasses, warnings := analyzeAllLogs(ctx, logLines, referenceURLs, statuses, *test, logsName, *requiredNum)
+	if totalFails == 0 || totalPasses == 0 {
+		log.Fatalf("Error due to zero (failing and/or passing) reference tests: got %v failing and %v passing references", totalFails, totalPasses)
+	}
 
 	log.Println("Loading the highlighter web...")
 	tpl = template.Must(template.ParseFiles("demo.html"))
@@ -166,6 +174,14 @@ func main() {
 		}
 	})
 	log.Fatal(http.ListenAndServe(*port, nil))
+}
+
+// cleanReasonForFormat gets the failure reason format of the target test by cleaning useless data.
+func cleanReasonForFormat(reason string) string {
+	reason = removal.ReplaceAllString(reason, "%")
+	reason = removalBracket.ReplaceAllString(reason, "%")
+	reason = shortenSign.ReplaceAllString(reason, "%")
+	return reason
 }
 
 // highlightLines highlights log lines with different colours and saturations based on their predictive powers.
@@ -282,11 +298,11 @@ func saveLineStatistics(ctx context.Context, info LogsInfo, test, logsName strin
 
 // cleanLogLine cleans each log line by removing hexadecimals, numbers, tabs and test time prefixes.
 func cleanLogLine(line string) string {
-	l := removalHex.ReplaceAllString(line, "")
-	l = removal.ReplaceAllString(l, "")
-	l = strings.TrimPrefix(l, "--T::.Z [::.] ")
-	l = strings.TrimPrefix(l, "--T::.Z ")
-	return l
+	line = removalHex.ReplaceAllString(line, "")
+	line = removal.ReplaceAllString(line, "")
+	line = strings.TrimPrefix(line, "--T::.Z [::.] ")
+	line = strings.TrimPrefix(line, "--T::.Z ")
+	return line
 }
 
 // hashLine transforms a string to a hash code.
@@ -297,7 +313,7 @@ func hashLine(line string) uint64 {
 }
 
 // findReferenceLogURLs finds the log URLs of all reference logs.
-func findReferenceLogURLs(ctx context.Context, date time.Time, test, board, targetTaskID string, requiredNum, searchDaysBound int) (ReferenceURLs, error) {
+func findReferenceLogURLs(ctx context.Context, date time.Time, test, board, targetTaskID, reasonFormat string, requiredNum, searchDaysBound int) (ReferenceURLs, error) {
 	var failTargetURLs []string
 	var passTargetURLs []string
 	var failOtherURLs []string
@@ -308,7 +324,7 @@ func findReferenceLogURLs(ctx context.Context, date time.Time, test, board, targ
 	// Terminates log downloads if the number of files for the specified board reaches expectations or if the test searching date is more than the required bound;
 	// otherwise, queries test results with the specific test name from different boards day by day.
 	for (remainingFails > 0 || remainingPasses > 0) && currentDate.After(time.Now().AddDate(0, 0, -searchDaysBound)) {
-		logs, err := findDailyLogsToDownload(ctx, currentDate, date, test, targetTaskID, remainingFails > 0, remainingPasses > 0)
+		logs, err := findDailyLogsToDownload(ctx, currentDate, date, test, targetTaskID, reasonFormat, remainingFails > 0, remainingPasses > 0)
 		if err != nil {
 			return ReferenceURLs{nil, nil, nil, nil}, errors.Annotate(err, "find daily reference logs to download").Err()
 		}
@@ -338,7 +354,7 @@ func findReferenceLogURLs(ctx context.Context, date time.Time, test, board, targ
 }
 
 // findDailyLogsToDownload finds daily reference logs satisfying specific requirements using BigQuery.
-func findDailyLogsToDownload(ctx context.Context, currentDate, targetDate time.Time, test, targetTaskID string, requireFailTest, requirePassTest bool) ([]LogsInfo, error) {
+func findDailyLogsToDownload(ctx context.Context, currentDate, targetDate time.Time, test, targetTaskID, reasonFormat string, requireFailTest, requirePassTest bool) ([]LogsInfo, error) {
 	client, err := bigquery.NewClient(ctx, projectID)
 	if err != nil {
 		return nil, errors.Annotate(err, "create client").Err()
@@ -351,7 +367,7 @@ func findDailyLogsToDownload(ctx context.Context, currentDate, targetDate time.T
 			FROM ` + "`google.com:stainless-prod.stainless.tests*`" + `
 			WHERE
 				_TABLE_SUFFIX = @currentDate
-				AND ((@requireFailTest AND status = "FAIL")
+				AND ((@requireFailTest AND status = "FAIL" AND reason LIKE @reasonFormat)
 					OR (@requirePassTest AND status = "GOOD"))
 				AND logs_url LIKE '/browse/chromeos-test-logs/%'
 				AND test = @test
@@ -364,6 +380,7 @@ func findDailyLogsToDownload(ctx context.Context, currentDate, targetDate time.T
 		{Name: "test", Value: test},
 		{Name: "targetDate", Value: targetDate.Format("20060102")},
 		{Name: "targetTaskID", Value: targetTaskID},
+		{Name: "reasonFormat", Value: reasonFormat},
 	}
 	logsIterator, err := q.Read(ctx)
 	if err != nil {
@@ -395,7 +412,8 @@ func loadTargetLog(ctx context.Context, date time.Time, test, taskID string) (Lo
 			SELECT
 				logs_url AS LogsURL,
 				board AS Board,
-				status AS Status
+				status AS Status,
+				reason AS Reason
 			FROM ` + "`google.com:stainless-prod.stainless.tests*`" + `
 			WHERE
 				_TABLE_SUFFIX = @date
