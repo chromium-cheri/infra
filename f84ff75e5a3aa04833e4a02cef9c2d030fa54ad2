@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9061dcfe_368705e9",
+        "filename": "go/src/infra/cros/recovery/tlw/models.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-09T01:02:03Z",
+      "side": 1,
+      "message": "the hostname is just to track under which setup request was generated",
+      "parentUuid": "3dfb626f_9c9015f0",
+      "revId": "f84ff75e5a3aa04833e4a02cef9c2d030fa54ad2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6a043e1e_db14c289",
         "filename": "go/src/infra/cros/recovery/tlw/models.proto",
         "patchSetId": 1
