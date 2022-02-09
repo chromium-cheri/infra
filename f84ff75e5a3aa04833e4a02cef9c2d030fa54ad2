@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2d57585_d30bc239",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-02-09T22:17:31Z",
+      "side": 1,
+      "message": "I think we can put this on hold until the design is finalized. I don\u0027t think wifirouter os stable version is gated by this. ",
+      "revId": "f84ff75e5a3aa04833e4a02cef9c2d030fa54ad2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3dfb626f_9c9015f0",
@@ -91,6 +108,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d22ecbb9_ba420621",
+        "filename": "go/src/infra/cros/recovery/tlw/models.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-02-09T22:17:31Z",
+      "side": 1,
+      "message": "looks like host in design doc is used as key value. Do we need to have separate hostname here?",
+      "parentUuid": "79b92d00_99e9a54c",
+      "revId": "f84ff75e5a3aa04833e4a02cef9c2d030fa54ad2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6a043e1e_db14c289",
         "filename": "go/src/infra/cros/recovery/tlw/models.proto",
         "patchSetId": 1
@@ -154,6 +189,42 @@
       "side": 1,
       "message": "Please read the deign for stable version to see how they will be combine and all values is strings in lower case.",
       "parentUuid": "e57866b5_69ed5efc",
+      "revId": "f84ff75e5a3aa04833e4a02cef9c2d030fa54ad2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b868475_7ca5656c",
+        "filename": "go/src/infra/cros/recovery/tlw/models.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-02-09T22:17:31Z",
+      "side": 1,
+      "message": "I think we can wait ti",
+      "parentUuid": "89a4f377_9660e16e",
+      "revId": "f84ff75e5a3aa04833e4a02cef9c2d030fa54ad2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e3a3154_ef7b12b9",
+        "filename": "go/src/infra/cros/recovery/tlw/models.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-02-09T22:17:31Z",
+      "side": 1,
+      "message": "I think we can put this on hold until stable version is finalized.",
+      "parentUuid": "89a4f377_9660e16e",
       "revId": "f84ff75e5a3aa04833e4a02cef9c2d030fa54ad2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
