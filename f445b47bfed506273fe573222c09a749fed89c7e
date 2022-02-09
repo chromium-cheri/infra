@@ -133,6 +133,24 @@
       "parentUuid": "075bb6ca_7cb8b41f",
       "revId": "f445b47bfed506273fe573222c09a749fed89c7e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36897c0b_8c1c81d8",
+        "filename": "go/src/infra/cros/cmd/k8s-management/app-roller/main.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-02-09T00:50:17Z",
+      "side": 1,
+      "message": "Not a big problem, but wrapping global var with getter/init prevents mistakes",
+      "parentUuid": "8ace1de3_cfd4e635",
+      "revId": "f445b47bfed506273fe573222c09a749fed89c7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

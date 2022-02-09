@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94c30222_94a4bab7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-02-09T00:50:17Z",
+      "side": 1,
+      "message": "LGTM although still suggest a getter wrapping the global.\n\nIf not then add init info to var comment\n\nFYI sync.Once is very lightweight, it atomically checks a bool and returns if already called.",
+      "revId": "83051edc1862b5dedd9476e1dbc765fb3afa4364",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1cd2e461_267dbcfc",
+        "filename": "go/src/infra/cros/cmd/k8s-management/app-roller/main.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-02-09T00:50:17Z",
+      "side": 1,
+      "message": "if you do this way, mention how this variable is initialized here.",
+      "revId": "83051edc1862b5dedd9476e1dbc765fb3afa4364",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d3fdbb9_044f2e0a",
+        "filename": "go/src/infra/cros/cmd/k8s-management/app-roller/main.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-02-09T00:50:17Z",
+      "side": 1,
+      "message": "I think this is wrong? current patchset needs to access via global var",
+      "revId": "83051edc1862b5dedd9476e1dbc765fb3afa4364",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
