@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a1a4a14_790d0568",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-02-10T20:15:02Z",
+      "side": 1,
+      "message": "LGTM, with a minor suggestion about reworking one comment. ",
+      "revId": "8bb26fe3ada1713f4005b9cd1dcc135a277ea69a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "889bfe44_ece39030",
+        "filename": "go/src/infra/cros/recovery/internal/components/components.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-02-10T20:15:02Z",
+      "side": 1,
+      "message": "Very minor: perhaps a slight rewording might make it even more clear:\n--\nError is returned if the control is not listed in the doc. \n--",
+      "revId": "8bb26fe3ada1713f4005b9cd1dcc135a277ea69a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
