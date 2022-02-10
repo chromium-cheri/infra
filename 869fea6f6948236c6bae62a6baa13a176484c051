@@ -16,6 +16,29 @@
       "message": "Please take a look at this cl.\n\nThanks,\nDavid",
       "revId": "869fea6f6948236c6bae62a6baa13a176484c051",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14ddf049_079c81da",
+        "filename": "go/src/infra/cros/recovery/config_servo.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 1019,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-10T20:36:45Z",
+      "side": 1,
+      "message": "please include it as part of the reflash_cr_50_fw probably by separate CL. for now just add todo to make it.\n\nPlease sign with Gregory how to generate metrics or look to examples",
+      "range": {
+        "startLine": 1019,
+        "startChar": 4,
+        "endLine": 1019,
+        "endChar": 35
+      },
+      "revId": "869fea6f6948236c6bae62a6baa13a176484c051",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
