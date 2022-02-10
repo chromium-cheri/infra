@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2cf73e7_18a125b7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1425877
+      },
+      "writtenOn": "2022-02-10T13:58:10Z",
+      "side": 1,
+      "message": "Thanks a lot for the tip.\nAfter fixing small issues all over the code I get this invocation which seems fine to me:\nhttps://luci-milo.appspot.com/ui/inv/u-jleconte-2022-02-10-13-40-00-666c199633b419ee/test-results",
+      "parentUuid": "690a4405_6e82a494",
+      "revId": "e434f3635f508a5e23e37a6a2e28f43dd0b5f8cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a1a25ef8_1ac312cf",
@@ -219,6 +237,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0baf795f_67e1e6d1",
+        "filename": "go/src/infra/tools/result_adapter/gtest_json.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1425877
+      },
+      "writtenOn": "2022-02-10T13:58:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "70e6c231_e696961e",
+      "range": {
+        "startLine": 101,
+        "startChar": 8,
+        "endLine": 101,
+        "endChar": 40
+      },
+      "revId": "e434f3635f508a5e23e37a6a2e28f43dd0b5f8cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c34cdf5e_6e426b64",
@@ -268,6 +310,24 @@
       "side": 1,
       "message": "That should be enough.\n\nYou could take a look at this screenshot(https://screenshot.googleplex.com/4xSaACdmjDMtGHH). Note that the summaryHtml for that test result has embedded \u003ctext-artifact\u003e tag, the original summaryHtml is much shorter.\n\nBTW, how long will the failureMessage be? summaryHtml has a size limit of 4KiB. For longer message, you should also upload the content as an artifact instead, then embed the artifact content in summaryHtml using \u003ctext-artifact\u003e tag.",
       "parentUuid": "72a3c645_79d0e7a8",
+      "revId": "e434f3635f508a5e23e37a6a2e28f43dd0b5f8cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "209ce104_7e58320e",
+        "filename": "go/src/infra/tools/result_adapter/gtest_json.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1425877
+      },
+      "writtenOn": "2022-02-10T13:58:10Z",
+      "side": 1,
+      "message": "The failure messages provided by gtest are fairly small. The size limit of 4KiB shouldn\u0027t be an issue.",
+      "parentUuid": "40f50cfc_ed08592f",
       "revId": "e434f3635f508a5e23e37a6a2e28f43dd0b5f8cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
