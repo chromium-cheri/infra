@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "73aed8d5_d5b6a4ba",
+        "filename": "go/src/infra/cros/cmd/labservice/internal/ufs/cache/cache.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1449997
+      },
+      "writtenOn": "2022-02-10T00:24:12Z",
+      "side": 1,
+      "message": "Nice, thank you! Will address.",
+      "parentUuid": "13165c38_8fcd74a1",
+      "revId": "14090bbecbeeda4fcddc623e559db973253cff62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "aae2ed9d_087cefda",
         "filename": "go/src/infra/cros/cmd/labservice/internal/ufs/cache/cache.go",
         "patchSetId": 3
@@ -71,6 +89,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8412fc46_bf6d458c",
+        "filename": "go/src/infra/cros/cmd/labservice/internal/ufs/cache/cache.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1449997
+      },
+      "writtenOn": "2022-02-10T00:24:12Z",
+      "side": 1,
+      "message": "It has an exported method that provides main functionality and a private state, which is a local cache. Do you still think it\u0027s weird?",
+      "parentUuid": "d3ce586b_7d920a1f",
+      "revId": "14090bbecbeeda4fcddc623e559db973253cff62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9e578cec_0081dfcc",
         "filename": "go/src/infra/cros/cmd/labservice/internal/ufs/ufs.go",
         "patchSetId": 3
@@ -82,6 +118,24 @@
       "writtenOn": "2022-02-08T20:29:23Z",
       "side": 1,
       "message": "document exported fields.",
+      "revId": "14090bbecbeeda4fcddc623e559db973253cff62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c837699_fd8003fa",
+        "filename": "go/src/infra/cros/cmd/labservice/internal/ufs/ufs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1449997
+      },
+      "writtenOn": "2022-02-10T00:24:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e578cec_0081dfcc",
       "revId": "14090bbecbeeda4fcddc623e559db973253cff62",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -122,6 +176,48 @@
       "writtenOn": "2022-02-08T20:29:23Z",
       "side": 1,
       "message": "Document exported functions.",
+      "revId": "14090bbecbeeda4fcddc623e559db973253cff62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81f10229_3bd1c2d7",
+        "filename": "go/src/infra/cros/cmd/labservice/internal/ufs/ufs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1449997
+      },
+      "writtenOn": "2022-02-10T00:24:12Z",
+      "side": 1,
+      "message": "good point!",
+      "parentUuid": "c0087fac_5ae6d406",
+      "range": {
+        "startLine": 27,
+        "startChar": 76,
+        "endLine": 27,
+        "endChar": 83
+      },
+      "revId": "14090bbecbeeda4fcddc623e559db973253cff62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55f068ce_3812f87c",
+        "filename": "go/src/infra/cros/cmd/labservice/internal/ufs/ufs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1449997
+      },
+      "writtenOn": "2022-02-10T00:24:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d426adad_7612bac4",
       "revId": "14090bbecbeeda4fcddc623e559db973253cff62",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

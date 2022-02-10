@@ -71,6 +71,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad3754ec_028c4bfa",
+        "filename": "go/src/infra/cros/cmd/labservice/internal/ufs/cache/cache.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1449997
+      },
+      "writtenOn": "2022-02-10T00:24:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a4c488ea_7a0f4075",
+      "revId": "3f9d8b7f04756063c06f9c0eca1b8ce7db036de1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "441ea0c5_2c4e99c4",
@@ -142,6 +160,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "658c073c_99cc5d1a",
+        "filename": "go/src/infra/cros/cmd/labservice/internal/ufs/cache/cache.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1449997
+      },
+      "writtenOn": "2022-02-10T00:24:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9127209e_c3c4917c",
+      "range": {
+        "startLine": 17,
+        "startChar": 5,
+        "endLine": 17,
+        "endChar": 29
+      },
+      "revId": "3f9d8b7f04756063c06f9c0eca1b8ce7db036de1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "445af27f_85f288b7",
@@ -200,6 +242,30 @@
         "id": 1161844
       },
       "writtenOn": "2022-02-08T19:39:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa4e2287_09a3ca30",
+      "range": {
+        "startLine": 27,
+        "startChar": 100,
+        "endLine": 27,
+        "endChar": 110
+      },
+      "revId": "3f9d8b7f04756063c06f9c0eca1b8ce7db036de1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ec51f37_156ed5a4",
+        "filename": "go/src/infra/cros/cmd/labservice/internal/ufs/cache/cache.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1449997
+      },
+      "writtenOn": "2022-02-10T00:24:12Z",
       "side": 1,
       "message": "Done",
       "parentUuid": "fa4e2287_09a3ca30",
