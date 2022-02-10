@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c861f781_8a0f99d3",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_cr50_execs.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-10T20:32:27Z",
+      "side": 1,
+      "message": "good to print to debug that we waiting x time",
+      "revId": "5e909cf9d6588560abc375009e96357f374a9bde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
