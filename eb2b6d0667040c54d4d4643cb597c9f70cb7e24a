@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "631391e9_bbdd3821",
+        "filename": "go/src/infra/appengine/gofindit/compilefailureanalysis/compile_failure_analysis_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-02-10T04:04:00Z",
+      "side": 1,
+      "message": "Thank you. I didn\u0027t know it was deprecated. Done",
+      "parentUuid": "2c2b445f_abf2babd",
+      "range": {
+        "startLine": 20,
+        "startChar": 6,
+        "endLine": 20,
+        "endChar": 16
+      },
+      "revId": "eb2b6d0667040c54d4d4643cb597c9f70cb7e24a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "455e5dfe_6e900100",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9a64a3e_2b0e321f",
+        "filename": "go/src/infra/appengine/gofindit/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-02-10T04:04:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "455e5dfe_6e900100",
+      "range": {
+        "startLine": 53,
+        "startChar": 3,
+        "endLine": 53,
+        "endChar": 41
+      },
+      "revId": "eb2b6d0667040c54d4d4643cb597c9f70cb7e24a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6664b688_9acedcc9",
@@ -60,6 +108,30 @@
       "writtenOn": "2022-02-10T00:10:01Z",
       "side": 1,
       "message": "Ditto",
+      "range": {
+        "startLine": 61,
+        "startChar": 3,
+        "endLine": 61,
+        "endChar": 43
+      },
+      "revId": "eb2b6d0667040c54d4d4643cb597c9f70cb7e24a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01288bec_e31571b4",
+        "filename": "go/src/infra/appengine/gofindit/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-02-10T04:04:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6664b688_9acedcc9",
       "range": {
         "startLine": 61,
         "startChar": 3,
