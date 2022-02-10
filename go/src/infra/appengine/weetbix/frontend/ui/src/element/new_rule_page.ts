@@ -98,6 +98,7 @@ export class NewRulePage extends LitElement implements BeforeEnterObserver {
                 },
                 ruleDefinition: ruleDefinition.value,
                 isActive: true,
+                isBugManaged: true,
                 sourceCluster: this.sourceCluster,
             },
         }
