@@ -28,8 +28,9 @@ export function setupTestRule() {
                         id: 'chromium/920867',
                     },
                     isActive: true,
+                    isBugManaged: true,
                 },
-                updateMask: 'ruleDefinition,bug,isActive'
+                updateMask: 'ruleDefinition,bug,isActive,isBugManaged'
             },
             headers: {
                 Authorization: 'Bearer ' + accessToken,
