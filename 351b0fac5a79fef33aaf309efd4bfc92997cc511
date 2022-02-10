@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "beddbfc6_d228039b",
+        "filename": "3pp/libzstd/3pp.pb",
+        "patchSetId": 16
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-02-10T01:53:51Z",
+      "side": 1,
+      "message": "Is there a specific reason this can\u0027t build in the docker container?",
+      "revId": "351b0fac5a79fef33aaf309efd4bfc92997cc511",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc04d87c_f3cd5ee6",
+        "filename": "3pp/libzstd/install.sh",
+        "patchSetId": 16
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-02-10T01:53:51Z",
+      "side": 1,
+      "message": "I think this will copy a lot of extra files, and will also not create the right layout in the CIPD package.\n\nI would change it to:\nmake install prefix\u003d\"${PREFIX}\"",
+      "revId": "351b0fac5a79fef33aaf309efd4bfc92997cc511",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b10e590_ce4c480d",
+        "filename": "3pp/squashfs/3pp.pb",
+        "patchSetId": 16
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-02-10T01:53:51Z",
+      "side": 1,
+      "message": "Can you also remind me for this package why we need no_docker_env?",
+      "revId": "351b0fac5a79fef33aaf309efd4bfc92997cc511",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
