@@ -33,6 +33,24 @@
       "message": "Hm, wheel builder still looks unhappy about urllib despite the fix landing a while ago.",
       "revId": "00994ae75fbf3769a7081aab31371e5fd3e9685a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "563d22cb_d0ef82cf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-02-10T23:30:42Z",
+      "side": 1,
+      "message": "The patch set needed rebased, I think. I\u0027m not sure if that\u0027s WAI, or if it\u0027s something we have misconfigured in the try job.",
+      "parentUuid": "e6b99dd4_00a6a1d5",
+      "revId": "00994ae75fbf3769a7081aab31371e5fd3e9685a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
