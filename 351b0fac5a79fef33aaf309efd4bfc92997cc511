@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a11f5c0c_3b02cde8",
+        "filename": "3pp/libzstd/install.sh",
+        "patchSetId": 16
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-02-10T22:55:33Z",
+      "side": 1,
+      "message": "You need a build {} message in 3pp.pb. An empty one is fine, since it defaults to running install.sh. See https://source.chromium.org/chromium/infra/infra/+/main:recipes/recipe_modules/support_3pp/spec.proto;l\u003d271;drc\u003d2123cd5c40d4c32ef2acb8d400bb1a4f3f03d9dc for the full documentation, or numerous examples under infra/3pp/ of specs that just put an empty \"build {}\" to execute the install.sh.",
+      "parentUuid": "e92305fd_e62241df",
+      "revId": "351b0fac5a79fef33aaf309efd4bfc92997cc511",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3b10e590_ce4c480d",
         "filename": "3pp/squashfs/3pp.pb",
         "patchSetId": 16
