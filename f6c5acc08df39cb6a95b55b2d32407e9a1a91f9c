@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d143dde_0d9319aa",
+        "filename": "go/src/infra/libs/skylab/buildbucket/bb.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-02-10T21:04:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e57ca59b_b7a47e4e",
+      "range": {
+        "startLine": 119,
+        "startChar": 1,
+        "endLine": 121,
+        "endChar": 2
+      },
+      "revId": "f6c5acc08df39cb6a95b55b2d32407e9a1a91f9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5b7510d1_8bf8f585",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-02-10T20:45:10Z",
       "side": 1,
       "message": "ExpectedDUTState as we creating more state and to alling with doc.",
+      "range": {
+        "startLine": 37,
+        "startChar": 1,
+        "endLine": 37,
+        "endChar": 14
+      },
+      "revId": "f6c5acc08df39cb6a95b55b2d32407e9a1a91f9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b102963b_2f56ab4a",
+        "filename": "go/src/infra/libs/skylab/buildbucket/labpack/labpack.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-02-10T21:04:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b7510d1_8bf8f585",
       "range": {
         "startLine": 37,
         "startChar": 1,
