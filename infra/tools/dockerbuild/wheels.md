@@ -7447,12 +7447,12 @@ wheel: <
 
 ## **websocket_client**
 
-### 0.40.0
+### 1.2.3
 
 ```protobuf
 wheel: <
   name: "infra/python/wheels/websocket_client-py2_py3"
-  version: "version:0.40.0"
+  version: "version:1.2.3"
 >
 ```
 
