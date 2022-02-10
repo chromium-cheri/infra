@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36ee4801_b5a24ddb",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-02-10T21:55:45Z",
+      "side": 1,
+      "message": "I believe this is turning the failure reason into a LIKE expression that should match similar failure reasons.\n\nWhen doing so, you should really escape any characters in the original reason that were \"%\"s or \"_\"s to avoid them being interpreted as LIKE syntax. Also, \"\\\" should be escaped to avoid it being interpreted as the escape character.\n\nAs you are late in your internship, maybe just add a \u0027TODO\u0027 here.\n\nAlthough this is an injection issue, I don\u0027t think the failure to escape leads to a security issue here, but it does lead to the matching probably not behaving as intended (especially in case of \"\\\").\n\nSee https://cloud.google.com/bigquery/docs/reference/standard-sql/operators#comparison_operators.",
+      "range": {
+        "startLine": 180,
+        "startChar": 0,
+        "endLine": 184,
+        "endChar": 14
+      },
+      "revId": "aaf98746406276c89423ca1701bb11a97ac03e1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
