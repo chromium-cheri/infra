@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "00994ae75fbf3769a7081aab31371e5fd3e9685a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6b99dd4_00a6a1d5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1163549
+      },
+      "writtenOn": "2022-02-10T18:55:51Z",
+      "side": 1,
+      "message": "Hm, wheel builder still looks unhappy about urllib despite the fix landing a while ago.",
+      "revId": "00994ae75fbf3769a7081aab31371e5fd3e9685a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
