@@ -296,6 +296,28 @@ func isToolPresentExec(ctx context.Context, info *execs.ExecInfo) error {
 	return nil
 }
 
+// resetEcExec resets EC from DUT side to wake CR50 up.
+//
+// @params: actionArgs should be in the format of:
+// Ex: ["wait_timeout:x"]
+func resetEcExec(ctx context.Context, info *execs.ExecInfo) error {
+	argsMap := info.GetActionArgs(ctx)
+	// Delay to wait for the ec reset command to be efftive. Default to be 30s.
+	waitTimeout := argsMap.AsInt(ctx, "wait_timeout", 30)
+	// Command to reset EC from DUT side.
+	const ecResetCmd = "ectool reboot_ec cold && exit"
+	run := info.NewRunner(info.RunArgs.DUT.Name)
+	if out, err := run(ctx, 30*time.Second, ecResetCmd); err != nil {
+		// Client closed connected as rebooting.
+		log.Debug(ctx, "Client exit as device rebooted: %s", err)
+	} else {
+		log.Debug(ctx, "Stdout: %s", out)
+	}
+	log.Debug(ctx, "waiting for %d seconds to let ec reset be effective.", waitTimeout)
+	time.Sleep(time.Duration(waitTimeout) * time.Second)
+	return nil
+}
+
 func init() {
 	execs.Register("cros_ping", pingExec)
 	execs.Register("cros_ssh", sshExec)
@@ -313,4 +335,5 @@ func init() {
 	execs.Register("cros_wait_for_system", waitForSystemExec)
 	execs.Register("cros_is_gsc_tool_present", isGscToolPresentExec)
 	execs.Register("cros_is_tool_present", isToolPresentExec)
+	execs.Register("cros_reset_ec", resetEcExec)
 }
