@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "775a2587_ed6408db",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-02-10T21:48:17Z",
+      "side": 1,
+      "message": "nit/terminology: reference test results (note the addition of \u0027result\u0027?).\n\nMaybe also add a brief explanation of what a reference test results are, i.e.  reference test results are other runs of the same test, used for analysis.",
+      "range": {
+        "startLine": 62,
+        "startChar": 41,
+        "endLine": 62,
+        "endChar": 56
+      },
+      "revId": "2fdfd32c7335211e2ef432b6f2af9dbb0308ae01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dc7af263_b4514636",
         "filename": "go/src/infra/experimental/loganalysis/main.go",
         "patchSetId": 1
@@ -31,6 +54,29 @@
       "writtenOn": "2022-02-10T06:47:35Z",
       "side": 1,
       "message": "This is a lot of return values, defining a struct for these might be more appropriate.",
+      "revId": "2fdfd32c7335211e2ef432b6f2af9dbb0308ae01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ab315d8_e5cc9bef",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-02-10T21:48:17Z",
+      "side": 1,
+      "message": "nit: Start log messages with a capital letter.",
+      "range": {
+        "startLine": 164,
+        "startChar": 16,
+        "endLine": 164,
+        "endChar": 17
+      },
       "revId": "2fdfd32c7335211e2ef432b6f2af9dbb0308ae01",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -77,6 +123,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ea76e5ad_255b67ac",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-02-10T21:48:17Z",
+      "side": 1,
+      "message": "there are an incredible number of parameters here, perhaps some of them can be wrapped into a struct to improve readability?\n\nIf there are so many parameters, it is difficult to see which value is passed to which parameter.",
+      "range": {
+        "startLine": 208,
+        "startChar": 46,
+        "endLine": 208,
+        "endChar": 155
+      },
+      "revId": "2fdfd32c7335211e2ef432b6f2af9dbb0308ae01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1f76b6c4_72db4898",
         "filename": "go/src/infra/experimental/loganalysis/main.go",
         "patchSetId": 1
@@ -93,6 +162,29 @@
         "startChar": 110,
         "endLine": 237,
         "endChar": 125
+      },
+      "revId": "2fdfd32c7335211e2ef432b6f2af9dbb0308ae01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90dfb928_611291c8",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-02-10T21:48:17Z",
+      "side": 1,
+      "message": "There are a lot of parameters here. It seems like the purpose of this method is to update count and fileCountByHash.\n\nIf so, why not wrap those into an object and make this an instance method?\n\ne.g. \n```\n// Comment ...\ntype logAnalysis struct {\n    // Comment ...\n    fileCountByHash map[uint64]int\n    // Comment ...\n    logsAnalyzed int\n    ... other fields if you please (test, logsName?)\n}\n\nfunc newLogAnalysis(...) *logAnalysis {\n   return \u0026logAnalysis{ ... }\n}\n\nfunc (a *logAnalysis) addAnalysis(ctx context.Context, ... ) {\n\n}\n```",
+      "range": {
+        "startLine": 237,
+        "startChar": 86,
+        "endLine": 237,
+        "endChar": 164
       },
       "revId": "2fdfd32c7335211e2ef432b6f2af9dbb0308ae01",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
@@ -139,6 +231,29 @@
         "startChar": 5,
         "endLine": 271,
         "endChar": 23
+      },
+      "revId": "2fdfd32c7335211e2ef432b6f2af9dbb0308ae01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd108f84_ff819399",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-02-10T21:48:17Z",
+      "side": 1,
+      "message": "lots of parameters here, maybe some or all of these can be wrapped into a struct. \n\ne.g. \n```\ntype logSearchOptions struct {\n   Date time.Time\n   Test string\n   Board string\n   TargetTaskID string\n   ...\n}\n```",
+      "range": {
+        "startLine": 300,
+        "startChar": 47,
+        "endLine": 300,
+        "endChar": 129
       },
       "revId": "2fdfd32c7335211e2ef432b6f2af9dbb0308ae01",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
