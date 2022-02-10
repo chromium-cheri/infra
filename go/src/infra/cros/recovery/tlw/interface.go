@@ -192,6 +192,8 @@ type Dut struct {
 	Board string
 	// Model name of the DUT.
 	Model string
+	// Hardware phase of the device.
+	Phase string
 	// Hardware identifier.
 	Hwid string
 	// Hardware phase.

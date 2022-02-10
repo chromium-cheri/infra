@@ -6,6 +6,7 @@ package firmware
 
 import (
 	"context"
+	"encoding/json"
 	"fmt"
 	"path/filepath"
 	"strings"
@@ -14,6 +15,7 @@ import (
 	"go.chromium.org/luci/common/errors"
 
 	"infra/cros/recovery/internal/components"
+	"infra/cros/recovery/internal/components/servo"
 	"infra/cros/recovery/logger"
 )
 
@@ -117,6 +119,144 @@ func SetApInfoByServo(ctx context.Context, req *SetApInfoByServoRequest, run com
 }
 
 const (
+	firmwareDownloadDirGlob = "/tmp/firmware_image/servod_%d"
+	createDirSafeGlob       = "mkdir -p %s"
+	removeDirGlob           = "rm -rf %s"
+	minRunTimeout           = 30 * time.Second
+)
+
+// UpdateFromRequest holds data for update firmware by servo.
+type UpdateFromRequest struct {
+	Board    string
+	Model    string
+	Phase    string
+	UpdateEC bool
+	UpdateAP bool
+}
+
+func UpdateFromUSBByServo(ctx context.Context, req *UpdateFromRequest, run components.Runner, servod components.Servod, log logger.Logger) error {
+	if req == nil {
+		return errors.Reason("update ec from usb by servo: request is not provided").Err()
+	}
+	if !(req.UpdateEC || req.UpdateAP) {
+		return errors.Reason("update ec from usb by servo: no firmware requested to be updated").Err()
+	}
+	//https://source.corp.google.com/chromeos_public/src/third_party/labpack/files/server/hosts/servo_host.py;l=435
+	// Extract required images to the servo-host.
+	fwDst := fmt.Sprintf(firmwareDownloadDirGlob, servod.Port())
+	run(ctx, minRunTimeout, "rm", "-rf", fwDst)
+	run(ctx, minRunTimeout, "mkdir", "-p", fwDst)
+
+	ecImage, apImage, err := extractFwImageNamesFromUSB(ctx, fwDst, req.Model, run, servod, log)
+	if err != nil {
+		return errors.Annotate(err, "update ec from usb by servo").Err()
+	}
+	p, err := NewProgrammer(ctx, run, servod, log)
+	if err != nil {
+		return errors.Annotate(err, "update ec from usb by servo").Err()
+	}
+https: //source.corp.google.com/chromeos_public/src/third_party/labpack/files/server/hosts/cros_firmware.py;l=207
+	phase := req.Phase
+	if req.UpdateEC {
+		if err := p.ProgramEC(ctx, ecImage); err != nil {
+			return errors.Annotate(err, "update ec from usb by servo").Err()
+		}
+	}
+	if req.UpdateAP {
+		if err := p.ProgramEC(ctx, apImage); err != nil {
+			return errors.Annotate(err, "update ec from usb by servo").Err()
+		}
+	}
+	return errors.Reason("NOT IMPLEMENTED!").Err()
+}
+
+const (
+	usbMountPathGlob = "/media/servo_usb/port_%d"
+)
+
+// Extract firmware images from the usbkey on servo, this method assumes there is already a ChromeOS test image staged on servo.
+func extractFwImageNamesFromUSB(ctx context.Context, fwDst, dutModel string, run components.Runner, servod components.Servod, log logger.Logger) (string, string, error) {
+	var build map[string]interface{}
+	if manifestJson, err := extractFwManifestFromUSB(ctx, fwDst, run, servod, log); err != nil {
+		return "", "", errors.Annotate(err, "update ec from usb by servo").Err()
+	} else {
+		var manifest map[string]interface{}
+		if err := json.Unmarshal([]byte(manifestJson), &manifest); err != nil {
+			return "", "", errors.Annotate(err, "update ec from usb by servo").Err()
+		}
+		if b, ok := manifest[fmt.Sprintf("%s_signed", dutModel)]; ok && b != nil {
+			build = b.(map[string]interface{})
+		} else if b, ok := manifest[dutModel]; ok && b != nil {
+			build = b.(map[string]interface{})
+		} else {
+			return "", "", errors.Reason("update ec from usb by servo: manifest not found").Err()
+		}
+	}
+	// Extract deep value from maps.
+	extract := func(paths ...string) string {
+		var b interface{}
+		b = build
+		for _, k := range paths {
+			p := b.(map[string]interface{})
+			if v, ok := p[k]; ok {
+				b = v
+			} else {
+				return ""
+			}
+		}
+		switch b.(type) {
+		case string:
+			return b.(string)
+		default:
+			return ""
+		}
+	}
+	ecImage := extract("ec", "image")
+	apImage := extract("host", "image")
+	if ecImage == "" || apImage == "" {
+		return "", "", errors.Reason("update ec from usb by servo: images not found in manifest").Err()
+	}
+	return ecImage, apImage, nil
+}
+
+// Extract firmware images from the usbkey on servo, this method assumes there is already a ChromeOS test image staged on servo.
+func extractFwManifestFromUSB(ctx context.Context, fwDst string, run components.Runner, servod components.Servod, log logger.Logger) (string, error) {
+	var usbPath string
+	if v, err := servod.Get(ctx, "image_usbkey_dev"); err != nil {
+		return "", errors.Annotate(err, "extract fw manifest from usb").Err()
+	} else {
+		usbPath = v.GetString_()
+	}
+	if usbPath == "" {
+		return "", errors.Reason("extract fw manifest from usb: usb-path is empty").Err()
+	}
+
+	// To copy files from usb we need mount partition 3 of ChromeOs image.
+	// In case if it was mounted before we try to unmount it first.
+	mountDst := fmt.Sprintf(usbMountPathGlob, servod.Port())
+	unmount := func() {
+		if err := servo.UnmountDrive(ctx, run, mountDst); err != nil {
+			log.Debug("extract fw manifest from usb (not critical): %s", err)
+		}
+	}
+	// Unmount if there is an existing stale mount.
+	unmount()
+	// Set defer to unmount the device in any case to left lace clean.
+	defer unmount()
+	// ChromeOS root fs is in /dev/sdx3
+	mountSrc := usbPath + "3"
+	if err := servo.MountDrive(ctx, run, mountDst, mountSrc); err != nil {
+		return "", errors.Annotate(err, "extract fw manifest from usb").Err()
+	}
+	updaterBin := fmt.Sprintf("%s/usr/sbin/chromeos-firmwareupdate", mountDst)
+	if _, err := run(ctx, minRunTimeout, updaterBin, "--unpack", fwDst); err != nil {
+		return "", errors.Annotate(err, "extract fw manifest from usb").Err()
+	}
+	out, err := run(ctx, minRunTimeout, updaterBin, "--manifest")
+	return out, errors.Annotate(err, "extract fw manifest from usb").Err()
+}
+
+const (
 	extractFileTimeout = 300 * time.Second
 	ecMonitorFileName  = "npcx_monitor.bin"
 )
@@ -167,7 +307,6 @@ func extractAPImage(ctx context.Context, tarballPath string, run components.Runn
 }
 
 const (
-	createDirSafeGlob         = "mkdir -p %s"
 	tarballListTheFileGlob    = "tar tf %s"
 	tarballExtractTheFileGlob = "tar xf %s -C %s %s"
 )

@@ -11,6 +11,8 @@ import (
 
 	"go.chromium.org/luci/common/errors"
 
+	"infra/cros/recovery/internal/components/cros/firmware"
+	"infra/cros/recovery/internal/components/servo"
 	"infra/cros/recovery/internal/execs"
 )
 
@@ -74,8 +76,23 @@ func isRWFirmwareStableVersionAvailableExec(ctx context.Context, args *execs.Run
 	return nil
 }
 
+func flashFirmwareByServoExec(ctx context.Context, args *execs.RunArgs, actionArgs []string) error {
+	run := args.NewRunner(args.DUT.ServoHost.Name)
+	servod := args.NewServod()
+	req := &firmware.UpdateFromRequest{
+		Board:    args.DUT.Board,
+		Model:    args.DUT.Model,
+		UpdateEC: true,
+		UpdateAP: true,
+	}
+	err := firmware.UpdateFromUSBByServo(ctx, req, run, servod, args.Logger)
+
+	return errors.Annotate(err, "flash firmware by servo").Err()
+}
+
 func init() {
 	execs.Register("cros_is_firmware_in_good_state", isFirmwareInGoodState)
 	execs.Register("cros_is_on_rw_firmware_stable_verion", isOnRWFirmwareStableVersionExec)
 	execs.Register("cros_is_rw_firmware_stable_version_available", isRWFirmwareStableVersionAvailableExec)
+	execs.Register("cros_flash_fw_by_servo", flashFirmwareByServoExec)
 }

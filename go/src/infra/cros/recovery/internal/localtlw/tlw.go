@@ -21,7 +21,7 @@ func CacheForDut(ctx context.Context, conn *grpc.ClientConn, filePath, dutName s
 	c := tls.NewWiringClient(conn)
 	resOperation, err := c.CacheForDut(ctx, &tls.CacheForDutRequest{
 		Url:     filePath,
-		DutName: dutName,
+		DutName: "chromeos6-row9-rack2-host9", //dutName, sa dsd
 	})
 	if err != nil {
 		return "", err

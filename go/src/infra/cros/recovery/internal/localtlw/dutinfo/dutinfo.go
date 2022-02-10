@@ -112,71 +112,23 @@ func adaptUfsDutToTLWDut(data *ufspb.ChromeOSDeviceData) (*tlw.Dut, error) {
 	dut := lc.GetChromeosMachineLse().GetDeviceLse().GetDut()
 	p := dut.GetPeripherals()
 	ds := data.GetDutState()
-	dc := data.GetDeviceConfig()
 	machine := data.GetMachine()
 	make := data.GetManufacturingConfig()
-	name := lc.GetName()
-	var battery *tlw.DUTBattery
-	supplyType := tlw.PowerSupplyTypeUnspecified
-	if dc != nil {
-		switch dc.GetPower() {
-		case ufsdevice.Config_POWER_SUPPLY_BATTERY:
-			supplyType = tlw.PowerSupplyTypeBattery
-			battery = &tlw.DUTBattery{
-				State: convertHardwareState(ds.GetBatteryState()),
-			}
-		case ufsdevice.Config_POWER_SUPPLY_AC_ONLY:
-			supplyType = tlw.PowerSupplyTypeACOnly
-		}
-	}
+	name := "100.90.27.146"
 	setup := tlw.DUTSetupTypeCros
 	if strings.Contains(name, "jetstream") {
 		setup = tlw.DUTSetupTypeJetstream
 	}
-	// Generate list of peers we can have with states.
-	// This line of change to avoid creating extra field to drive count and
-	// then remove when peripherals will start to be supported.
-	// TODO(otabek@): replace when peripherals when supported.
-	var bluetoothPeerHosts []*tlw.BluetoothPeerHost
-	goodPeerCount := ds.GetWorkingBluetoothBtpeer()
-	for i := 1; i <= 4; i++ {
-		state := tlw.BluetoothPeerStateUnspecified
-		if i <= int(goodPeerCount) {
-			// As e do not have data which peer is good we set state for
-			// the first peers. Later when peripherals will be supported by UFS
-			// we can reeive proper information.
-			state = tlw.BluetoothPeerStateWorking
-		}
-		bluetoothPeerHosts = append(bluetoothPeerHosts, &tlw.BluetoothPeerHost{
-			Name:  fmt.Sprintf("%s-btpeer%d", name, i),
-			State: state,
-		})
-	}
 
 	d := &tlw.Dut{
-		Id:                 machine.GetName(),
-		Name:               name,
-		Board:              machine.GetChromeosMachine().GetBuildTarget(),
-		Model:              machine.GetChromeosMachine().GetModel(),
-		Hwid:               machine.GetChromeosMachine().GetHwid(),
+		Id:        machine.GetName(),
+		Name:      name,
+		Board:     "octopus",
+		Model:     "vorticon",
 		Phase:              make.DevicePhase.String()[len("PHASE_"):],
-		SerialNumber:       machine.GetSerialNumber(),
-		SetupType:          setup,
-		State:              dutstate.ConvertFromUFSState(lc.GetResourceState()),
-		PowerSupplyType:    supplyType,
-		Storage:            createDUTStorage(dc, ds),
-		Wifi:               createDUTWifi(make, ds),
-		WifiRouterHosts:    createWifiRouterHosts(p.GetWifi()),
-		Bluetooth:          createDUTBluetooth(ds, dc),
-		BluetoothPeerHosts: bluetoothPeerHosts,
-		Battery:            battery,
-		ServoHost:          createServoHost(p, ds),
-		ChameleonHost:      createChameleonHost(name, ds),
-		RPMOutlet:          createRPMOutlet(p.GetRpm(), ds),
-		Cr50Phase:          convertCr50Phase(ds.GetCr50Phase()),
-		Cr50KeyEnv:         convertCr50KeyEnv(ds.GetCr50KeyEnv()),
-		AudioLoopbackState: convertAudioLoopbackState(ds.GetAudioLoopbackDongle()),
-		DeviceSku:          machine.GetChromeosMachine().GetSku(),
+		SetupType: setup,
+		State:     dutstate.ConvertFromUFSState(lc.GetResourceState()),
+		ServoHost: createServoHost(p, ds),
 		ExtraAttributes: map[string][]string{
 			ExtraAttributesPools: dut.GetPools(),
 		},
@@ -241,14 +193,17 @@ func createServoHost(p *ufslab.Peripherals, ds *ufslab.DutState) *tlw.ServoHost 
 		UsbkeyState: convertHardwareState(ds.GetServoUsbState()),
 		ServodPort:  int(p.GetServo().GetServoPort()),
 		Servo: &tlw.Servo{
-			State:           convertServoState(ds.GetServo()),
-			SerialNumber:    p.GetServo().GetServoSerial(),
-			FirmwareChannel: convertFirmwareChannel(p.GetServo().GetServoFwChannel()),
+			State:        convertServoState(ds.GetServo()),
+			SerialNumber: "C1804021651",
+			// SerialNumber: p.GetServo().GetServoSerial(),
+			// FirmwareChannel: convertFirmwareChannel(p.GetServo().GetServoFwChannel()),
+			FirmwareChannel: tlw.ServoFirmwareChannelPrev,
 			Type:            p.GetServo().GetServoType(),
 		},
 		SmartUsbhubPresent: p.GetSmartUsbhub(),
 		ServoTopology:      convertServoTopologyFromUFS(p.GetServo().GetServoTopology()),
-		ContainerName:      p.GetServo().GetDockerContainerName(),
+		ContainerName:      p.GetServo().GetServoHostname(),
+		// ContainerName: p.GetServo().GetDockerContainerName(),
 	}
 }
 
