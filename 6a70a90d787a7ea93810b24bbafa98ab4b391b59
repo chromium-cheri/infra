@@ -16,6 +16,24 @@
       "message": "Hardcoding the Bazel version is fragile. Maybe consider using `bazelisk`.",
       "revId": "6a70a90d787a7ea93810b24bbafa98ab4b391b59",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99166463_5891d4e4",
+        "filename": "recipes/recipes/gerrit_plugins.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2022-02-10T21:34:22Z",
+      "side": 1,
+      "message": "Thanks, created: https://crbug.com/1296321",
+      "parentUuid": "2e02c574_71066d2a",
+      "revId": "6a70a90d787a7ea93810b24bbafa98ab4b391b59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
