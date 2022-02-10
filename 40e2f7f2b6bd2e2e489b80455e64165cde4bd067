@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2cac7255_8670eb05",
+        "filename": "go/src/infra/tools/result_adapter/gtest_json.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-02-10T19:14:09Z",
+      "side": 1,
+      "message": "nit: resultdb",
+      "range": {
+        "startLine": 104,
+        "startChar": 83,
+        "endLine": 104,
+        "endChar": 92
+      },
+      "revId": "40e2f7f2b6bd2e2e489b80455e64165cde4bd067",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7b1d2a14_f80f7411",
         "filename": "go/src/infra/tools/result_adapter/gtest_json.go",
         "patchSetId": 3
@@ -14,6 +37,30 @@
       "writtenOn": "2022-02-10T14:11:25Z",
       "side": 1,
       "message": "Was wondering if I should add more tags here, like \u0027test_name\u0027 and \u0027orig_format\u0027.\nCould you clarify what these tags are used for ?",
+      "range": {
+        "startLine": 127,
+        "startChar": 2,
+        "endLine": 127,
+        "endChar": 9
+      },
+      "revId": "40e2f7f2b6bd2e2e489b80455e64165cde4bd067",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f59c7b4c_4d594501",
+        "filename": "go/src/infra/tools/result_adapter/gtest_json.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-02-10T19:14:09Z",
+      "side": 1,
+      "message": "tags are metadata for a test result, they are arbitrary string pairs, so there\u0027s no guideline on what tags are necessary. The typical usage of tags is to filter/aggregate data when doing data analysis. For example, dashboards can filter test results by tags.",
+      "parentUuid": "7b1d2a14_f80f7411",
       "range": {
         "startLine": 127,
         "startChar": 2,
