@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fca5e2f2_963ca12f",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/cmds/operations/add.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-02-10T23:39:00Z",
+      "side": 1,
+      "message": "Same as below. Add comment",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 30
+      },
+      "revId": "83bd5a651256fb5ef889cd64c9cf923fa7fac128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83da71ad_e8837596",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/cmds/operations/add.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-02-10T23:39:00Z",
+      "side": 1,
+      "message": "I\u0027m glad this works. Add comment to say that it\u0027s an alias",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 34
+      },
+      "revId": "83bd5a651256fb5ef889cd64c9cf923fa7fac128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
