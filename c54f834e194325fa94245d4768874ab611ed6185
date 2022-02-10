@@ -50,6 +50,23 @@
       "message": "It looks like this module might not actually be capable of serving via websockets, only connecting to existing servers. Might need to set up a separate wheel instead.",
       "revId": "c54f834e194325fa94245d4768874ab611ed6185",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa5c51d7_e5a57dce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-02-10T02:07:15Z",
+      "side": 1,
+      "message": "This is a strange failure, let me dig in a bit more.",
+      "revId": "c54f834e194325fa94245d4768874ab611ed6185",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
