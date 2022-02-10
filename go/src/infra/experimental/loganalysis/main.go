@@ -31,7 +31,6 @@ import (
 const (
 	projectID = "google.com:stainless-prod"
 	bucketID  = "chromeos-test-logs"
-	logsName  = "log.txt"
 
 	// All downloaded logs from history must be within the bound.
 	searchDaysBound = 30
@@ -97,10 +96,12 @@ var (
 	taskID      = flag.String("id", "", "task id of the test that was run")
 	requiredNum = flag.Int("number", 20, "total required number of reference test results in each test status (FAIL/GOOD)")
 	port        = flag.String("port", ":3000", "port number of web server (in the ':number' format)")
+	logsName    = flag.String("log", "log.txt", "name of the logs file (log.txt/messages in the current version)")
 
-	taskIDRE = regexp.MustCompile(`[a-z0-9]+`)
-	testRE   = regexp.MustCompile(`tast.(\w+).(\w+)(.(\w+))?$`)
-	portRE   = regexp.MustCompile(`:[0-9]+`)
+	taskIDRE   = regexp.MustCompile(`[a-z0-9]+`)
+	testRE     = regexp.MustCompile(`tast.(\w+).(\w+)(.(\w+))?$`)
+	portRE     = regexp.MustCompile(`^:[0-9]+`)
+	logsNameRE = regexp.MustCompile(`[a-z]+(.txt)?`)
 
 	removal        = regexp.MustCompile(`[0-9\t\n]`)
 	removalHex     = regexp.MustCompile(`( )?[+]?0[xX]([0-9a-fA-F]+)(,)?`)
@@ -139,6 +140,9 @@ func main() {
 	if !portRE.MatchString(*port) {
 		log.Fatalf("Cannot parse --port: expected a :number format string, got: %v", *port)
 	}
+	if !logsNameRE.MatchString(*logsName) {
+		log.Fatalf("Cannot parse --logsName: expected a string as the log file's name, got: %v", *logsName)
+	}
 
 	ctx := context.Background()
 	targetLog, err := loadTargetLog(ctx, date, *test, *taskID)
@@ -146,7 +150,7 @@ func main() {
 		log.Fatalf("Error finding the target log information to download: %v", err)
 	}
 	reasonFormat := cleanReasonForFormat(targetLog.Reason)
-	logLines, err := saveLineStatistics(ctx, targetLog, *test, logsName)
+	logLines, err := saveLineStatistics(ctx, targetLog, *test, *logsName)
 	if err != nil {
 		log.Fatalf("Error saving log line statistics: %v", err)
 	}
@@ -154,7 +158,7 @@ func main() {
 	if err != nil {
 		log.Fatalf("Error finding log urls of all reference logs: %v", err)
 	}
-	logLines, totalFails, totalPasses, warnings := analyzeAllLogs(ctx, logLines, referenceURLs, statuses, *test, logsName, *requiredNum)
+	logLines, totalFails, totalPasses, warnings := analyzeAllLogs(ctx, logLines, referenceURLs, statuses, *test, *logsName, *requiredNum)
 	if totalFails == 0 || totalPasses == 0 {
 		log.Fatalf("Error due to zero (failing and/or passing) reference tests: got %v failing and %v passing references", totalFails, totalPasses)
 	}
