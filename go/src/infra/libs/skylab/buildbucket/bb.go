@@ -25,7 +25,8 @@ const defaultTaskPriority = 24
 // Client provides helper methods to interact with buildbucket builds.
 type Client interface {
 	// ScheduleLabpackTask schedules a labpack task.
-	ScheduleLabpackTask(ctx context.Context, unit string, props *structbuilder.Struct) (int64, error)
+	// Unit should always be nonempty. ExpectedState may be empty if we do not insist on scheduling against a specific state.
+	ScheduleLabpackTask(ctx context.Context, unit string, expectedState string, props *structbuilder.Struct) (int64, error)
 	// BuildURL constructs the URL to a build with the given ID.
 	BuildURL(buildID int64) string
 }
@@ -88,9 +89,12 @@ func NewHTTPClient(ctx context.Context, f *authcli.Flags) (*http.Client, error) 
 }
 
 // ScheduleLabpackTask creates new task in build bucket with labpack.
-func (c *clientImpl) ScheduleLabpackTask(ctx context.Context, unit string, props *structbuilder.Struct) (int64, error) {
+func (c *clientImpl) ScheduleLabpackTask(ctx context.Context, unit string, expectedState string, props *structbuilder.Struct) (int64, error) {
 	dims := make(map[string]string)
 	dims["id"] = "crossk-" + unit
+	if expectedState != "" {
+		dims["dut_state"] = expectedState
+	}
 
 	tags := []string{
 		fmt.Sprintf("dut-name:%s", unit),
