@@ -24,6 +24,7 @@ import (
 	buildbucketpb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/common/errors"
 	luciflag "go.chromium.org/luci/common/flag"
+	"go.chromium.org/luci/auth"
 	"google.golang.org/protobuf/types/known/durationpb"
 )
 
@@ -48,6 +49,8 @@ const (
 	// Maximum number of CTP builds that can be run from one "crosfleet run ..."
 	// command.
 	maxCTPRunsPerCmd = 12
+	// LUCI Auth group which is used to verify if a service account has permissions to run public Chromium tests in ChromeOS lab
+	PublicChromiumTestsAuthGroup = "public-chromium-in-chromeos-builders"
 )
 
 // testCommonFlags contains parameters common to the "run
@@ -177,6 +180,94 @@ func (c *testCommonFlags) validateArgs(f *flag.FlagSet, mainArgType string) erro
 	if len(errors) > 0 {
 		return cmdlib.NewUsageError(*f, strings.Join(errors, "\n"))
 	}
+	return nil
+}
+
+func isPublicChromiumTest(ctx context.Context, f *flag.FlagSet, testNames []string) (bool, error) {
+	var errors []string
+	// Check the service account, if service account is present in the auth group then the tests are public tests
+	// // isInAuthGroup, err := auth.IsMember(ctx, PublicChromiumTestsAuthGroup)
+	// // if isInAuthGroup {
+	// // 	return true, nil
+	// // }
+	// if err != nil {
+	// 	errors = append(errors, err.Error())
+	// }
+
+	// Check the test names, if the test is in the allowed Public Chromium tests then return true
+	for _, name := range testNames {
+		if contains(validTestNamesForPublicChromiumTests(), name) {
+			return true, nil
+		}
+	}
+
+	if len(errors) > 0 {
+		return false, cmdlib.NewUsageError(*f, strings.Join(errors, "\n"))
+	}
+	return false, nil
+}
+
+func (c *testCommonFlags) validatePublicChromiumTest(ctx context.Context, f *flag.FlagSet, testNames []string, authFlags authcli.Flags, printer common.CLIPrinter) error {
+	// Validate if the primary and secondary boards are public boards
+	if !contains(validBoardNamesForPublicChromiumTests(), c.board) {
+		return fmt.Errorf("cannnot run public chromium tests on a private board : %s", c.board)
+	}
+	for _, board := range c.secondaryBoards {
+		if !contains(validBoardNamesForPublicChromiumTests(), board) {
+			return fmt.Errorf("cannnot run public chromium tests on a private board : %s", c.board)
+		}
+	}
+
+	// Validate public models
+	if len(c.models) == 0 {
+		return fmt.Errorf("need to specify a public model for public board : %s", c.board)
+	}
+	for _, model := range c.secondaryModels {
+		if !contains(validModelsForPublicChromiumTests(), model) {
+			return fmt.Errorf("cannnot run public chromium tests on a private model : %s", model)
+		}
+	}
+	for _, model := range c.models {
+		if !contains(validModelsForPublicChromiumTests(), model) {
+			return fmt.Errorf("cannnot run public chromium tests on a private model : %s", model)
+		}
+	}
+
+	email, err := common.GetUserEmail(ctx, &authFlags)
+	if err == nil {
+		printer.WriteTextStderr("Auth CLI Flags %s ", email)
+	}
+
+	opts, err := authFlags.Options()
+	// if err != nil {
+	// 	return "", nil
+	// }
+	authenticator := auth.NewAuthenticator(ctx, auth.SilentLogin, opts)
+	// email, err := common.GetUserEmail(ctx, &authFlags)
+	if email, err :=authenticator.GetEmail();err != nil {
+		printer.WriteTextStderr("Auth CLI Flags %s ", email)
+	}
+
+	// identity := auth.CurrentIdentity(ctx)
+	// printer.WriteTextStderr("Auth Identity %s ", identity)
+	// // Validate Service account
+	// isInAuthGroup, err := auth.IsMember(ctx, PublicChromiumTestsAuthGroup)
+	// printer.WriteTextStderr("Auth Member %s for board %s", isInAuthGroup, err)
+	// printer.WriteTextStderr("Auth State : %v", auth.GetState(ctx))
+	// if !isInAuthGroup {
+	// 	return fmt.Errorf("service account not a member of the public chromium tests on chrome os auth group : %s", auth.GetState(ctx).User().Identity.Value())
+	// }
+	// if err != nil {
+	// 	return fmt.Errorf("error checking the authorization of the service account : %s", auth.CurrentUser(ctx).Name)
+	// }
+
+	// Validate Test Names
+	for _, name := range testNames {
+		if !contains(validTestNamesForPublicChromiumTests(), name) {
+			return fmt.Errorf("Test name not present in the allowlist for public chromium tests : %s", name)
+		}
+	}
+
 	return nil
 }
 
@@ -613,4 +704,26 @@ func (c *testCommonFlags) secondaryDevices() []*test_platform.Request_Params_Sec
 		secondary_devices = append(secondary_devices, sd)
 	}
 	return secondary_devices
+}
+
+func validTestNamesForPublicChromiumTests() []string {
+	return []string{"tast.lacros"}
+}
+
+func validBoardNamesForPublicChromiumTests() []string {
+	return []string{"eve", "kevin"}
+}
+
+func validModelsForPublicChromiumTests() []string {
+	return []string{"eve", "kevin"}
+}
+
+func contains(paramArr []string, param string) bool {
+	for _, val := range paramArr {
+		if val == param {
+			return true
+		}
+	}
+
+	return false
 }

@@ -70,6 +70,10 @@ type TrackerFactory func() fleet.TrackerServer
 // for the stable version information
 type StableVersionGitClientFactory func(c context.Context) (git.ClientInterface, error)
 
+// AllowedPublicChromiumTestsGitClientFactory is a constructor for a git client pointed at the source of truth
+// for the list of allowed public chromium tests
+type AllowedPublicChromiumTestsGitClientFactory func(c context.Context) (git.ClientInterface, error)
+
 // ServerImpl implements the fleet.InventoryServer interface.
 type ServerImpl struct {
 	// GerritFactory is an optional factory function for creating gerrit client.
@@ -95,6 +99,9 @@ type ServerImpl struct {
 
 	// StableVersionGitClientFactory
 	StableVersionGitClientFactory StableVersionGitClientFactory
+
+	// AllowedPublicChromiumTestsGitClientFactory
+	AllowedPublicChromiumTestsGitClientFactory AllowedPublicChromiumTestsGitClientFactory
 
 	// updateLimiter rate limits UpdateDutLabels.
 	updateLimiter     rateLimiter
@@ -183,6 +190,17 @@ func (is *ServerImpl) newStableVersionGitClient(ctx context.Context) (git.Client
 	hc, err := getAuthenticatedHTTPClient(ctx)
 	if err != nil {
 		return nil, errors.Annotate(err, "newStableVersionGitClient").Err()
+	}
+	return getStableVersionGitClient(ctx, hc)
+}
+
+func (is *ServerImpl) newAllowedPublicChromiumTestsGitClient(ctx context.Context) (git.ClientInterface, error) {
+	if is.AllowedPublicChromiumTestsGitClientFactory != nil {
+		return is.AllowedPublicChromiumTestsGitClientFactory(ctx)
+	}
+	hc, err := getAuthenticatedHTTPClient(ctx)
+	if err != nil {
+		return nil, errors.Annotate(err, "newAllowedPublicChromiumTestsGitClient").Err()
 	}
 	return getStableVersionGitClient(ctx, hc)
 }
@@ -577,6 +595,19 @@ func getAuthenticatedHTTPClient(ctx context.Context) (*http.Client, error) {
 }
 
 func getStableVersionGitClient(ctx context.Context, hc *http.Client) (git.ClientInterface, error) {
+	cfg := config.Get(ctx)
+	s := cfg.StableVersionConfig
+	if s == nil {
+		return nil, fmt.Errorf("DumpStableVersionToDatastore: app config does not have StableVersionConfig")
+	}
+	client, err := git.NewClient(ctx, hc, s.GerritHost, s.GitilesHost, s.Project, s.Branch)
+	if err != nil {
+		return nil, errors.Annotate(err, "get git client").Err()
+	}
+	return client, nil
+}
+
+func getAllowedPublicChromiumTestsGitClient(ctx context.Context, hc *http.Client) (git.ClientInterface, error) {
 	cfg := config.Get(ctx)
 	s := cfg.StableVersionConfig
 	if s == nil {

@@ -135,3 +135,4 @@ func dutInfoAsBashVariables(info *dutinfopb.DUTInfo) string {
 
 	return strings.Join(bashVars, "\n")
 }
+

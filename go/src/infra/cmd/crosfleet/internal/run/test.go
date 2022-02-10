@@ -5,6 +5,7 @@
 package run
 
 import (
+	"context"
 	"fmt"
 
 	"infra/cmd/crosfleet/internal/buildbucket"
@@ -12,10 +13,13 @@ import (
 	"infra/cmd/crosfleet/internal/site"
 	"infra/cmdsupport/cmdlib"
 
+	ufsapi "infra/unifiedfleet/api/v1/rpc"
+
 	"github.com/maruel/subcommands"
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform"
 	"go.chromium.org/luci/auth/client/authcli"
 	"go.chromium.org/luci/common/cli"
+	"go.chromium.org/luci/grpc/prpc"
 )
 
 // testCmdName is the name of the `crosfleet run test` command.
@@ -61,6 +65,7 @@ func (c *testRun) Run(a subcommands.Application, args []string, env subcommands.
 }
 
 func (c *testRun) innerRun(a subcommands.Application, args []string, env subcommands.Env) error {
+	c.printer.WriteTextStderr("UFSService : %s", c.envFlags.Env().UFSService)
 	bbService := c.envFlags.Env().BuildbucketService
 	ctx := cli.GetContext(a, c, env)
 	if err := c.validateAndAutocompleteFlags(ctx, &c.Flags, testCmdName, bbService, c.authFlags, c.printer); err != nil {
@@ -69,6 +74,35 @@ func (c *testRun) innerRun(a subcommands.Application, args []string, env subcomm
 	ctpBBClient, err := buildbucket.NewClient(ctx, c.envFlags.Env().CTPBuilder, bbService, c.authFlags)
 	if err != nil {
 		return err
+	}
+
+	c.printer.WriteTextStderr("UFSService : %s", c.envFlags.Env().UFSService)
+	ufsClient, err := newUFSClient(ctx, c.envFlags.Env().UFSService, &c.authFlags)
+	if err != nil {
+		return err
+	}
+
+	isPublicTestResponse, err := ufsClient.CheckFleetTestsPolicy(ctx, &ufsapi.CheckFleetTestsPolicyRequest{
+		TestName: args[0],
+	})
+
+	if isPublicTestResponse != nil && isPublicTestResponse.IsPublicTest {
+		c.printer.WriteTextStderr("Public Test : %b", isPublicTestResponse.IsPublicTest)
+
+		validTestResponse, err := ufsClient.GetPublicChromiumTestValidity(ctx, &ufsapi.GetPublicChromiumTestValidityRequest{
+			TestNames:       args,
+			Board:           c.testCommonFlags.board,
+			Models:          c.testCommonFlags.models,
+			Image:           c.testCommonFlags.image,
+			SecondaryBoards: c.testCommonFlags.secondaryBoards,
+			SecondaryModels: c.testCommonFlags.secondaryModels,
+		})
+		if validTestResponse != nil {
+			c.printer.WriteTextStderr("Valid Public Chromium Test %s - %b ", args, validTestResponse.IsTestValid)
+		}
+		if err != nil {
+			return err
+		}
 	}
 
 	testLauncher := ctpRunLauncher{
@@ -104,4 +138,17 @@ func testPlanForTests(testArgs string, testNames []string) *test_platform.Reques
 		testPlan.Test = append(testPlan.Test, testRequest)
 	}
 	return testPlan
+}
+
+// newUFSClient returns a new client to interact with the Unified Fleet System.
+func newUFSClient(ctx context.Context, ufsService string, authFlags *authcli.Flags) (ufsapi.FleetClient, error) {
+	httpClient, err := cmdlib.NewHTTPClient(ctx, authFlags)
+	if err != nil {
+		return nil, err
+	}
+	return ufsapi.NewFleetPRPCClient(&prpc.Client{
+		C:       httpClient,
+		Host:    ufsService,
+		Options: site.DefaultPRPCOptions,
+	}), nil
 }
