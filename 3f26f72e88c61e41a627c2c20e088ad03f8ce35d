@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e9873bbf_3674b5c4",
+        "filename": "go/src/infra/libs/skylab/buildbucket/bb.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-10T18:51:06Z",
+      "side": 1,
+      "message": "I have read the comment above. This is common point which used in shivas and other places. Shibvas previous generate set of tags and target host (as dim) but CSA can need more dims but less tags. That is my reason to ask to create maps to reduce changes in future when we want to add any new tag.",
+      "parentUuid": "fe6bb4f4_344c7bd8",
+      "range": {
+        "startLine": 29,
+        "startChar": 1,
+        "endLine": 29,
+        "endChar": 20
+      },
+      "revId": "3f26f72e88c61e41a627c2c20e088ad03f8ce35d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1ffaa1ef_76ae89d5",
         "filename": "go/src/infra/libs/skylab/buildbucket/labpack/labpack.go",
         "patchSetId": 1
