@@ -66,6 +66,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fd002231_f1b43e73",
+        "filename": "go/src/infra/appengine/weetbix/proto/v1/project.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-02-10T03:50:34Z",
+      "side": 1,
+      "message": "As discussed in chat, https://google.aip.dev/203 is the resource for when to set field behaviour definitions.",
+      "parentUuid": "41127335_66bb9920",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 63
+      },
+      "revId": "0eedfa715ffd9751567639c0969f22234dcec3a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5f6f35b1_fff6e715",
         "filename": "go/src/infra/appengine/weetbix/rpc/projects.go",
         "patchSetId": 1
