@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "c54f834e194325fa94245d4768874ab611ed6185",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca857135_4c464fd7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1163549
+      },
+      "writtenOn": "2022-02-10T01:26:59Z",
+      "side": 1,
+      "message": "Looks like there might be a Python 3 issue with the build system https://logs.chromium.org/logs/infra-internal/buildbucket/cr-buildbucket/8822656546064645681/+/u/dockerbuild/stdout",
+      "revId": "c54f834e194325fa94245d4768874ab611ed6185",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
