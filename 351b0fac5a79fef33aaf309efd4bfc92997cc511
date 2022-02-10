@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e92305fd_e62241df",
+        "filename": "3pp/libzstd/install.sh",
+        "patchSetId": 16
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1326772
+      },
+      "writtenOn": "2022-02-10T22:37:23Z",
+      "side": 1,
+      "message": "I tried but this doesn\u0027t work. See patch21: https://chromium-review.googlesource.com/c/infra/infra/+/3421946/21\nIt still copies from the source folder. Not the installed folder.\nhttps://chrome-infra-packages.appspot.com/p/experimental/svenzheng_at_google.com/static_libs3/libzstd/linux-amd64/+/lYwdxRhucqzGBj9HXd9iGbIz23waIs2_Uyz85eoquBYC",
+      "parentUuid": "fc04d87c_f3cd5ee6",
+      "revId": "351b0fac5a79fef33aaf309efd4bfc92997cc511",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3b10e590_ce4c480d",
         "filename": "3pp/squashfs/3pp.pb",
         "patchSetId": 16
