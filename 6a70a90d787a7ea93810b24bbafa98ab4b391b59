@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e02c574_71066d2a",
+        "filename": "recipes/recipes/gerrit_plugins.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1318738
+      },
+      "writtenOn": "2022-02-10T20:54:26Z",
+      "side": 1,
+      "message": "Hardcoding the Bazel version is fragile. Maybe consider using `bazelisk`.",
+      "revId": "6a70a90d787a7ea93810b24bbafa98ab4b391b59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
