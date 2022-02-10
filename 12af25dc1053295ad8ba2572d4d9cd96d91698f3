@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc2b0446_b5548fec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-02-10T22:57:35Z",
+      "side": 1,
+      "message": "Also we now have an experimental Linux 3pp trybot up and running. If you upload a patch you can do a CQ dry run, then on the CL in Gerritt, go to the Checks tab and make sure \"additional results\" is enabled.\n\nThe packages are not uploaded anywhere from the try job, but you can inspect the log to verify that it is doing what you want.\n",
+      "revId": "12af25dc1053295ad8ba2572d4d9cd96d91698f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2012e828_d1b88391",
