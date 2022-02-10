@@ -49,26 +49,42 @@ func Run(ctx context.Context, device *api.CrosToolRunnerProvisionRequest_Device,
 
 	// Create separate network to run docker independent.
 	log.Printf("--> Creating the network for %q ...", dutName)
-	networkName := dutName
-	defer func() {
-		docker.RemoveNetwork(ctx, networkName)
-	}()
+	networkName := dutName + "_network"
+
+	// Remove if network already exists
+	if err := docker.RemoveNetwork(ctx, networkName); err != nil {
+		log.Printf("Network %s removal failed: %s", networkName, err)
+	}
 
 	if err := docker.CreateNetwork(ctx, networkName); err != nil {
 		res.Err = errors.Annotate(err, "run provision").Err()
 		return res
 	}
+	defer func() {
+		docker.RemoveNetwork(ctx, networkName)
+	}()
 	log.Printf("--> Network was created for %q ...", dutName)
 
-	log.Printf("--> Starting cros-dut service for %q ...", dutName)
-	dutService, err := services.CreateDutService(ctx, crosDutContainer, dutName, networkName, token)
-	defer func() {
-		dutService.Remove(ctx)
-	}()
+	log.Printf("--> Starting cacheserver for %q ...", dutName)
+	cacheserver, err := services.Createcacheserver(ctx, crosDutContainer, dutName, networkName, token)
 	if err != nil {
 		res.Err = errors.Annotate(err, "run provision").Err()
 		return res
 	}
+	defer func() {
+		cacheserver.Remove(ctx)
+	}()
+	log.Printf("--> Container of cacheserver was started for %q", dutName)
+
+	log.Printf("--> Starting cros-dut service for %q ...", dutName)
+	dutService, err := services.CreateDutService(ctx, crosDutContainer, dutName, networkName, token)
+	if err != nil {
+		res.Err = errors.Annotate(err, "run provision").Err()
+		return res
+	}
+	defer func() {
+		dutService.Remove(ctx)
+	}()
 	log.Printf("--> Container of cros-dut was started for %q", dutName)
 
 	dir, err := ioutil.TempDir("", "provision-result")
@@ -88,15 +104,45 @@ func Run(ctx context.Context, device *api.CrosToolRunnerProvisionRequest_Device,
 		},
 	}
 	provisionService, err := services.RunProvisionCLI(ctx, crosProvisionContainer, networkName, provisionReq, dir, token)
+	// TODO: Remove this.
+	//time.Sleep(10 * time.Second)
+	if err != nil {
+		res.Err = errors.Annotate(err, "run provision").Err()
+		// TODO: Remove this later
+		// Read all log file info
+		files, err := ioutil.ReadDir(dir)
+		if err != nil {
+			log.Printf("ReadDir failed!")
+		} else {
+			for _, f := range files {
+				filePath := path.Join(dir, f.Name())
+				fileContents, err := ioutil.ReadFile(filePath)
+				if err != nil {
+					log.Printf("Provision log file info at '%s' not found.", filePath)
+				} else {
+					log.Printf("Provision log file info at %s: %s", filePath, string(fileContents))
+				}
+			}
+		}
+
+		resultFileName := path.Join(dir, services.OutputFileName)
+		if _, err := os.Stat(resultFileName); os.IsNotExist(err) {
+			res.Err = errors.Reason("run provision: result not found").Err()
+			return res
+		}
+		out, err := readProvisionOutput(resultFileName)
+		if err != nil {
+			res.Err = errors.Annotate(err, "run provision").Err()
+			return res
+		}
+		log.Printf("Result file %s: found. %s", dutName, out)
+		return res
+	}
 	defer func() {
 		if provisionService != nil {
 			provisionService.Remove(ctx)
 		}
 	}()
-	if err != nil {
-		res.Err = errors.Annotate(err, "run provision").Err()
-		return res
-	}
 	log.Printf("--> Started cros-provision service for %q", dutName)
 
 	resultFileName := path.Join(dir, services.OutputFileName)
@@ -132,5 +178,7 @@ func readProvisionOutput(filePath string) (*api.CrosProvisionResponse, error) {
 	}
 	out := &api.CrosProvisionResponse{}
 	err = jsonpb.Unmarshal(r, out)
+	// TODO: Remove log.
+	log.Printf("cros-provision response:" + out.String())
 	return out, errors.Annotate(err, "read output").Err()
 }

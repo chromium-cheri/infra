@@ -17,11 +17,13 @@ import (
 
 // CreateNetwork created network for docker.
 func CreateNetwork(ctx context.Context, name string) error {
-	cmd := exec.Command("docker", "network", "create", name)
-	out, e, err := common.RunWithTimeout(ctx, cmd, time.Minute)
+	cmd := exec.Command("sudo", "--non-interactive", "docker", "network", "create", name)
+	out, e, err := common.RunWithTimeout(ctx, cmd, time.Minute, true)
+	log.Printf("Create network %q command execution.", name)
+	log.Printf("stdout: %s \nstderr: %s", out, e)
 	if err != nil {
 		log.Printf("Create network %q: %s", name, e)
-		return errors.Annotate(err, "create network %q", name).Err()
+		return errors.Annotate(err, "Create network %q", name).Err()
 	}
 	log.Printf("Create network %q: done. Result: %s", name, out)
 	return nil
@@ -29,8 +31,10 @@ func CreateNetwork(ctx context.Context, name string) error {
 
 // RemoveNetwork removes network from docker.
 func RemoveNetwork(ctx context.Context, name string) error {
-	cmd := exec.Command("docker", "network", "rm", name)
-	out, e, err := common.RunWithTimeout(ctx, cmd, time.Minute)
+	cmd := exec.Command("sudo", "--non-interactive", "docker", "network", "rm", name)
+	out, e, err := common.RunWithTimeout(ctx, cmd, time.Minute, true)
+	log.Printf("Remove network %q command execution.", name)
+	log.Printf("stdout: %s \nstderr: %s", out, e)
 	if err != nil {
 		log.Printf("Remove network %q: %s", name, e)
 		return errors.Annotate(err, "remove network %q", name).Err()
