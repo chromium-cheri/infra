@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed5ae5d4_32f74ebd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-02-10T23:44:49Z",
+      "side": 1,
+      "message": "could you add the outputs of the two commands to commit msg?",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 52
+      },
+      "revId": "17dc3c3013b31fd0537b088b89a7c541c1ef5849",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8333c21f_4eb6481b",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/attacheddevicemachine/get_attached_device_machine.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-02-10T23:44:49Z",
+      "side": 1,
+      "message": "you need to validate devicetype at the very beginning of this cmd? invalid string is not acceptable.\n\nstate can be valid also I think.",
+      "range": {
+        "startLine": 55,
+        "startChar": 48,
+        "endLine": 55,
+        "endChar": 58
+      },
+      "revId": "17dc3c3013b31fd0537b088b89a7c541c1ef5849",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7ec9a76_a43bd0ac",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/attacheddevicemachine/get_attached_device_machine.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-02-10T23:44:49Z",
+      "side": 1,
+      "message": "build-target",
+      "range": {
+        "startLine": 57,
+        "startChar": 49,
+        "endLine": 57,
+        "endChar": 55
+      },
+      "revId": "17dc3c3013b31fd0537b088b89a7c541c1ef5849",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4356719_516f7eb2",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/machine/get_machine.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-02-10T23:44:49Z",
+      "side": 1,
+      "message": "when is it added? could we change it to build-target?",
+      "range": {
+        "startLine": 60,
+        "startChar": 50,
+        "endLine": 60,
+        "endChar": 56
+      },
+      "revId": "17dc3c3013b31fd0537b088b89a7c541c1ef5849",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
