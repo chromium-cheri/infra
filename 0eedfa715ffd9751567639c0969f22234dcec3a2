@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1149512b_83e0279c",
+        "filename": "go/src/infra/appengine/weetbix/internal/config/dummy_projectconfig_creator.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-02-10T04:11:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ae384e5_134ff6b3",
+      "range": {
+        "startLine": 14,
+        "startChar": 13,
+        "endLine": 14,
+        "endChar": 18
+      },
+      "revId": "0eedfa715ffd9751567639c0969f22234dcec3a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "167d9eca_01733adf",
@@ -37,6 +61,24 @@
       "writtenOn": "2022-02-10T01:39:10Z",
       "side": 1,
       "message": "nit: these imports should probably be in a separate group",
+      "revId": "0eedfa715ffd9751567639c0969f22234dcec3a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ef2631d_7db6e889",
+        "filename": "go/src/infra/appengine/weetbix/internal/config/project_config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-02-10T04:11:51Z",
+      "side": 1,
+      "message": "Discussed IRL: we agreed to use a tool to group the imports together and use that as the standard for our imports.",
+      "parentUuid": "167d9eca_01733adf",
       "revId": "0eedfa715ffd9751567639c0969f22234dcec3a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -88,6 +130,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8c96191_8ca9aed3",
+        "filename": "go/src/infra/appengine/weetbix/proto/v1/project.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-02-10T04:11:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "41127335_66bb9920",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 63
+      },
+      "revId": "0eedfa715ffd9751567639c0969f22234dcec3a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5f6f35b1_fff6e715",
@@ -101,6 +167,30 @@
       "writtenOn": "2022-02-10T01:01:43Z",
       "side": 1,
       "message": "nit: projectsServer (using same package as other servers, not every server can be named \u0027server\u0027)",
+      "range": {
+        "startLine": 14,
+        "startChar": 5,
+        "endLine": 14,
+        "endChar": 11
+      },
+      "revId": "0eedfa715ffd9751567639c0969f22234dcec3a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3e0f042_d2c6bdd7",
+        "filename": "go/src/infra/appengine/weetbix/rpc/projects.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-02-10T04:11:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f6f35b1_fff6e715",
       "range": {
         "startLine": 14,
         "startChar": 5,
@@ -134,6 +224,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "63063d37_4a21d9ba",
+        "filename": "go/src/infra/appengine/weetbix/rpc/projects.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-02-10T04:11:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "33529bd4_31aee592",
+      "range": {
+        "startLine": 28,
+        "startChar": 5,
+        "endLine": 28,
+        "endChar": 20
+      },
+      "revId": "0eedfa715ffd9751567639c0969f22234dcec3a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9e0ea5c9_d3ce1f22",
@@ -157,6 +271,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6b5ba5b_80f7fc14",
+        "filename": "go/src/infra/appengine/weetbix/rpc/projects_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-02-10T04:11:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e0ea5c9_d3ce1f22",
+      "range": {
+        "startLine": 26,
+        "startChar": 29,
+        "endLine": 26,
+        "endChar": 44
+      },
+      "revId": "0eedfa715ffd9751567639c0969f22234dcec3a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "41e11fe1_5ec80175",
@@ -170,6 +308,30 @@
       "writtenOn": "2022-02-10T01:01:43Z",
       "side": 1,
       "message": "nit: Comments should start with a capital letter, prefer:\n// Setup.\nor\n// Setup\n\nDitto for below.",
+      "range": {
+        "startLine": 38,
+        "startChar": 3,
+        "endLine": 38,
+        "endChar": 10
+      },
+      "revId": "0eedfa715ffd9751567639c0969f22234dcec3a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c86d867_eb11776f",
+        "filename": "go/src/infra/appengine/weetbix/rpc/projects_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-02-10T04:11:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "41e11fe1_5ec80175",
       "range": {
         "startLine": 38,
         "startChar": 3,
@@ -226,6 +388,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d144863f_91104e27",
+        "filename": "go/src/infra/appengine/weetbix/rpc/projects_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-02-10T04:11:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ced28f24_f4a958aa",
+      "range": {
+        "startLine": 50,
+        "startChar": 3,
+        "endLine": 50,
+        "endChar": 64
+      },
+      "revId": "0eedfa715ffd9751567639c0969f22234dcec3a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9631c8eb_6f913152",
@@ -239,6 +425,30 @@
       "writtenOn": "2022-02-10T01:01:43Z",
       "side": 1,
       "message": "This should occur earlier than sorting of projectsResponse.Projects, as projectsResponse will be nil if the service returns an error.",
+      "range": {
+        "startLine": 70,
+        "startChar": 3,
+        "endLine": 70,
+        "endChar": 23
+      },
+      "revId": "0eedfa715ffd9751567639c0969f22234dcec3a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8eb6c61_36546909",
+        "filename": "go/src/infra/appengine/weetbix/rpc/projects_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-02-10T04:11:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9631c8eb_6f913152",
       "range": {
         "startLine": 70,
         "startChar": 3,
