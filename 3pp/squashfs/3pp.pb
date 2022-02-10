@@ -11,8 +11,9 @@ create {
     patch_version: "chromium.1"
   }
   build {
-    no_docker_env: true
+    dep: "static_libs4/libzstd"
+    tool: "tools/sed"
   }
 }
 
-upload { pkg_prefix: "tools" }
+upload { pkg_prefix: "tools4" }
