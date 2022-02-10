@@ -16,6 +16,132 @@
       "message": "This version works the same as the last version, besides no daily BigQuery limit and the target test will not be included in the references.",
       "revId": "2fdfd32c7335211e2ef432b6f2af9dbb0308ae01",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc7af263_b4514636",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-02-10T06:47:35Z",
+      "side": 1,
+      "message": "This is a lot of return values, defining a struct for these might be more appropriate.",
+      "revId": "2fdfd32c7335211e2ef432b6f2af9dbb0308ae01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f227d0fc_325a32db",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-02-10T06:47:35Z",
+      "side": 1,
+      "message": "probably better to be explicit that there are only two, FAIL and GOOD.  I think this means you don\u0027t really need a loop either.\n\nThere are other statuses like ABORT, WARN, etc that we wouldn\u0027t want placed into the passing results, so better to be explicit about what statuses are being accepted.",
+      "revId": "2fdfd32c7335211e2ef432b6f2af9dbb0308ae01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35f044b8_fa01f1d7",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-02-10T06:47:35Z",
+      "side": 1,
+      "message": "This was a little confusingly named, perhaps analyzeLogsForStatus?",
+      "range": {
+        "startLine": 208,
+        "startChar": 5,
+        "endLine": 208,
+        "endChar": 25
+      },
+      "revId": "2fdfd32c7335211e2ef432b6f2af9dbb0308ae01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f76b6c4_72db4898",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-02-10T06:47:35Z",
+      "side": 1,
+      "message": "hashFileCounts is probably better here.  Try to keep the key before the value when naming maps.",
+      "range": {
+        "startLine": 237,
+        "startChar": 110,
+        "endLine": 237,
+        "endChar": 125
+      },
+      "revId": "2fdfd32c7335211e2ef432b6f2af9dbb0308ae01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "441962e8_7bccab1c",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-02-10T06:47:35Z",
+      "side": 1,
+      "message": "maps are passed by reference, so you will be updating the map passed into this function already, there is no need to return it.\n\nNot for this CL, but a lot of this code could probably be cleaned up by using a struct to hold the map(s) of hashes, and making several of the functions here methods on the struct.\n\ne.g. \n\na :\u003d NewHighlighter(targetLogContents)\na.AddReferenceLog(status, referenceLogContents)\n...\nhighlightedLines :\u003d a.HighlightedLines()",
+      "range": {
+        "startLine": 254,
+        "startChar": 75,
+        "endLine": 254,
+        "endChar": 89
+      },
+      "revId": "2fdfd32c7335211e2ef432b6f2af9dbb0308ae01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f1d926a_ae7acc1e",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-02-10T06:47:35Z",
+      "side": 1,
+      "message": "this doesn\u0027t save anything?  readLogLines might be a better name?",
+      "range": {
+        "startLine": 271,
+        "startChar": 5,
+        "endLine": 271,
+        "endChar": 23
+      },
+      "revId": "2fdfd32c7335211e2ef432b6f2af9dbb0308ae01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
