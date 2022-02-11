@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f35bbb08_b5230ab0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-11T00:46:53Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "75722d1790a86b7b6548ad831406db4a14a4bb02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4bc7e798_967ecd64",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-11T00:46:53Z",
+      "side": 1,
+      "message": "please move to cros_ectool_execs.go",
+      "revId": "75722d1790a86b7b6548ad831406db4a14a4bb02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ff67c81_c666b84b",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-11T00:46:53Z",
+      "side": 1,
+      "message": "please add todo to find out why we need exits.",
+      "revId": "75722d1790a86b7b6548ad831406db4a14a4bb02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
