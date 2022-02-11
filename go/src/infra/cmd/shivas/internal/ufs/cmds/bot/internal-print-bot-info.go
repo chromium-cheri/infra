@@ -136,11 +136,17 @@ func handleBrowserBot(ctx context.Context, c ufsAPI.FleetClient, id string, r sw
 		}
 		return nil, err
 	}
+	var state string
+	if res.GetBrowserDeviceData().GetHost() != nil {
+		state = dutstate.ConvertFromUFSState(res.GetBrowserDeviceData().GetHost().GetResourceState()).String()
+	} else {
+		state = dutstate.ConvertFromUFSState(res.GetBrowserDeviceData().GetVm().GetResourceState()).String()
+	}
 	return &botInfo{
 		Dimensions: map[string][]string{
-			"ufs_state": {dutstate.ConvertFromUFSState(res.GetBrowserDeviceData().GetHost().GetResourceState()).String()},
+			"ufs_state": {state},
 			// Duplicate state to dut_state to reuse analytics logic built for ChromeOS lab
-			"dut_state": {dutstate.ConvertFromUFSState(res.GetBrowserDeviceData().GetHost().GetResourceState()).String()},
+			"dut_state": {state},
 		},
 	}, nil
 }
