@@ -33,6 +33,24 @@
       "message": "You should also specify tag_pattern, or it will just build the project at ToT, which is not reproducible.",
       "revId": "12af25dc1053295ad8ba2572d4d9cd96d91698f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a81f404_fd7f6b9b",
+        "filename": "3pp/libzstd/3pp.pb",
+        "patchSetId": 21
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1326772
+      },
+      "writtenOn": "2022-02-11T00:08:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2012e828_d1b88391",
+      "revId": "12af25dc1053295ad8ba2572d4d9cd96d91698f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

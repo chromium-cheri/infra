@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9eb60fd_b7ab5e26",
+        "filename": "3pp/libzstd/3pp.pb",
+        "patchSetId": 16
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1326772
+      },
+      "writtenOn": "2022-02-11T00:08:16Z",
+      "side": 1,
+      "message": "Changed.",
+      "parentUuid": "beddbfc6_d228039b",
+      "revId": "351b0fac5a79fef33aaf309efd4bfc92997cc511",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fc04d87c_f3cd5ee6",
@@ -71,6 +89,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b7ad633_8d500426",
+        "filename": "3pp/libzstd/install.sh",
+        "patchSetId": 16
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1326772
+      },
+      "writtenOn": "2022-02-11T00:08:16Z",
+      "side": 1,
+      "message": "I see. Thanks.",
+      "parentUuid": "a11f5c0c_3b02cde8",
+      "revId": "351b0fac5a79fef33aaf309efd4bfc92997cc511",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3b10e590_ce4c480d",
@@ -84,6 +120,24 @@
       "writtenOn": "2022-02-10T01:53:51Z",
       "side": 1,
       "message": "Can you also remind me for this package why we need no_docker_env?",
+      "revId": "351b0fac5a79fef33aaf309efd4bfc92997cc511",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ae2af01_4ee516a5",
+        "filename": "3pp/squashfs/3pp.pb",
+        "patchSetId": 16
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1326772
+      },
+      "writtenOn": "2022-02-11T00:08:16Z",
+      "side": 1,
+      "message": "I remember the docker have some too old lib, and building squashfs requires a newer lib. Can I change this in another cl? I\u0027ll update to version 4.5, and remove the patch.",
+      "parentUuid": "3b10e590_ce4c480d",
       "revId": "351b0fac5a79fef33aaf309efd4bfc92997cc511",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
