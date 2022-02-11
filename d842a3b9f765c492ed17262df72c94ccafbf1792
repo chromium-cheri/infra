@@ -16,6 +16,63 @@
       "message": "Hey otabek,\n\nPlease take a look at this cl after the \"cros_ssh_dut\" merged.\n\nThanks,\nDavid",
       "revId": "d842a3b9f765c492ed17262df72c94ccafbf1792",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03cb29cf_96021ea5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-11T19:07:15Z",
+      "side": 1,
+      "message": "LGTM % comment",
+      "revId": "d842a3b9f765c492ed17262df72c94ccafbf1792",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f8e84a3_f7582334",
+        "filename": "go/src/infra/cros/recovery/config_servo.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 1056,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-11T19:07:15Z",
+      "side": 1,
+      "message": "please add cros_ssh_dut here too.",
+      "revId": "d842a3b9f765c492ed17262df72c94ccafbf1792",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54013b49_b5b69639",
+        "filename": "go/src/infra/cros/recovery/config_servo.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 1089,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-11T19:07:15Z",
+      "side": 1,
+      "message": "docs in the reset_ec_on_dut is right. \nHere is probably the exec is to wake up the device as it will trigger recover ec and cr50 and other fw.",
+      "range": {
+        "startLine": 1089,
+        "startChar": 41,
+        "endLine": 1089,
+        "endChar": 49
+      },
+      "revId": "d842a3b9f765c492ed17262df72c94ccafbf1792",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
