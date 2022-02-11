@@ -16,6 +16,24 @@
       "message": "let add dependency to check if we can ssh to the DUT probably the same we need to cr50 flash or they will hang with timeout",
       "revId": "24f9998cae48421e2f27cbb0797477c9c30a7dd6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a665c17_bea5102d",
+        "filename": "go/src/infra/cros/recovery/config_servo.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1087,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-02-11T18:48:34Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "700cba05_766f68c8",
+      "revId": "24f9998cae48421e2f27cbb0797477c9c30a7dd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
