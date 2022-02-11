@@ -16,6 +16,24 @@
       "message": "Should we move this into getBrowserVMDataIfExists, or we keep the logic RemovePrefix here but delete it from getSchedulingUnitDeviceDataIfExists?",
       "revId": "3f6a9015fee44adbadbb24855b5e04ec2920dccf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55724163_6c888a55",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/inventory.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 725,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-02-11T23:26:15Z",
+      "side": 1,
+      "message": "removed the one in getSchedulingUnitDeviceDataIfExists. Wanna make sure this RPC works for hostnames with or without prefix.",
+      "parentUuid": "08ab529e_cf706073",
+      "revId": "3f6a9015fee44adbadbb24855b5e04ec2920dccf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
