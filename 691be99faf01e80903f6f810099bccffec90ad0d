@@ -160,6 +160,24 @@
       "parentUuid": "eb98322c_93306145",
       "revId": "691be99faf01e80903f6f810099bccffec90ad0d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c502f82a_51cc5663",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/CustomQuestions/CustomQuestionInput.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2022-02-11T18:29:18Z",
+      "side": 1,
+      "message": "we will need to extract the actual question when submit the issue. \neg. \u003cdiv\u003e this is a question \u003ca\u003e...\u003c/a\u003e \u003c/div\u003e \u003d\u003e this is a question....\nif use the React.Fragment the parse function seems complicated.",
+      "parentUuid": "beb76794_f49e9713",
+      "revId": "691be99faf01e80903f6f810099bccffec90ad0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
