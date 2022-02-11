@@ -20,7 +20,7 @@ import (
 	"infra/cros/cmd/cros-tool-runner/internal/docker"
 )
 
-func startService(ctx context.Context, d *docker.Docker) (*docker.Docker, error) {
+func startService(ctx context.Context, d *docker.Docker, block bool) (*docker.Docker, error) {
 	if err := d.Remove(ctx); err != nil {
 		log.Printf("Fail to clean up container %q. Error: %s", d.Name, err)
 	}
@@ -30,7 +30,7 @@ func startService(ctx context.Context, d *docker.Docker) (*docker.Docker, error)
 	if err := d.PullImage(ctx); err != nil {
 		return d, errors.Annotate(err, "start service").Err()
 	}
-	if err := d.Run(ctx); err != nil {
+	if err := d.Run(ctx, block); err != nil {
 		return d, errors.Annotate(err, "start service").Err()
 	}
 	return d, nil
@@ -97,6 +97,8 @@ func createProvisionInput(state *api.CrosProvisionRequest, dir string) error {
 	if err := marshaler.Marshal(f, state); err != nil {
 		return errors.Annotate(err, "create input").Err()
 	}
+	log.Printf("cros-provision request:" + state.String())
+
 	err = f.Close()
 	return errors.Annotate(err, "create input").Err()
 }
