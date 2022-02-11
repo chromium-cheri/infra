@@ -33,6 +33,24 @@
       "message": "i think there is some reduntent code but we can clean it later.",
       "revId": "b4e3994a7b892239795acd7db07c50a825f044db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbd003f6_146ec72e",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/createrepair.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-02-11T21:42:13Z",
+      "side": 1,
+      "message": "Ack.",
+      "parentUuid": "fb2d584e_97ed6d3e",
+      "revId": "b4e3994a7b892239795acd7db07c50a825f044db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
