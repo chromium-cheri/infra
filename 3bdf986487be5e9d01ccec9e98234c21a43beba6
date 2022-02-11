@@ -22,6 +22,30 @@
       },
       "revId": "3bdf986487be5e9d01ccec9e98234c21a43beba6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83392301_fbfe4298",
+        "filename": "go/src/infra/appengine/weetbix/internal/span/init_db.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-02-11T00:51:21Z",
+      "side": 1,
+      "message": "IsManagingBug?  IsBugManaged sounds like a field on the Bug table.  I don\u0027t feel strongly on this though, it is up to you.",
+      "parentUuid": "a96735ee_8e95123f",
+      "range": {
+        "startLine": 194,
+        "startChar": 2,
+        "endLine": 194,
+        "endChar": 14
+      },
+      "revId": "3bdf986487be5e9d01ccec9e98234c21a43beba6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
