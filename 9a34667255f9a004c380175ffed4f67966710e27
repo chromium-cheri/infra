@@ -16,6 +16,63 @@
       "message": "Hi, is there anything to do apart of copying the library?\nDo we have to add some license or anything?",
       "revId": "9a34667255f9a004c380175ffed4f67966710e27",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bd6f35f_d8b17789",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-02-11T01:43:40Z",
+      "side": 1,
+      "message": "You\u0027ll need to bump the patch_version in 3pp.pb in order for the builder to create a new package.",
+      "revId": "9a34667255f9a004c380175ffed4f67966710e27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db7e7262_fd634406",
+        "filename": "3pp/swift-format/install.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-02-11T01:43:40Z",
+      "side": 1,
+      "message": "github",
+      "range": {
+        "startLine": 16,
+        "startChar": 8,
+        "endLine": 16,
+        "endChar": 14
+      },
+      "revId": "9a34667255f9a004c380175ffed4f67966710e27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "190952ab_770330e6",
+        "filename": "3pp/swift-format/install.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-02-11T01:43:40Z",
+      "side": 1,
+      "message": "It\u0027s interesting that this is sufficient to allow it to find the library at runtime. I don\u0027t know much about how library searching works on Mac, so I\u0027ll take it at face value that this works.",
+      "revId": "9a34667255f9a004c380175ffed4f67966710e27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
