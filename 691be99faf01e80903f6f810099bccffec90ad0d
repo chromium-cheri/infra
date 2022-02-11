@@ -178,6 +178,24 @@
       "parentUuid": "beb76794_f49e9713",
       "revId": "691be99faf01e80903f6f810099bccffec90ad0d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78c7fcd0_b811d158",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/CustomQuestions/CustomQuestionInput.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2022-02-11T19:32:21Z",
+      "side": 1,
+      "message": "Thank you for explaining - that\u0027s a reasonable reason to me. \n\nWe don\u0027t need to do it right now because I think Markdown support in Monorail isn\u0027t ready for this yet - but hearing that makes me wonder if long-term, the right solution here is to have the questions/tips in Markdown rather than HTML - Monorail can support preserving the links that way, and the question renderer could use Markdown.",
+      "parentUuid": "c502f82a_51cc5663",
+      "revId": "691be99faf01e80903f6f810099bccffec90ad0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
