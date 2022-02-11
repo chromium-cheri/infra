@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9802d39_9d5b5c4b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-02-11T21:06:25Z",
+      "side": 1,
+      "message": "Missing TEST section here.\n\nSince this is a CL, you can build the binary and make sure outputs from `internal-print-bot-info` are expected. Some of examples are:\n\nRegular DUT:\n`./shivas internal-print-bot-info --by-hostname chromeos6-row5-rack24-host11`\n\n\nScheduling Unit:\n`./shivas internal-print-bot-info --by-hostname chromeos15-row3-metro1-unit1`\n\nFor Browser machines:\n`export SHIVAS_NAMESPACE\u003dbrowser; ./shivas internal-print-bot-info --by-hostname build11-m1`\n\nWe don\u0027t have Android device in the UFS yet so I\u0027m not sure how can we test it.(It also doesn\u0027t hurt since we don\u0027t have any).",
+      "revId": "f0bc75176bd1a5e75c1cb030bf3d86c231624b9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cf1f2fa_4419c588",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-02-11T21:06:25Z",
+      "side": 1,
+      "message": "SGTM % comment",
+      "revId": "f0bc75176bd1a5e75c1cb030bf3d86c231624b9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
