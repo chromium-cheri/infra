@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0723ad9_bd0ea7a1",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/common/common.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2022-02-11T23:02:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "812fc2a3_175a2f70",
+      "revId": "8a98167c76098e620c059ae4f8897a0658c39326",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1561ab8a_639ad750",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "20b2fc7c_14f58f15",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/common/common.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2022-02-11T23:02:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1561ab8a_639ad750",
+      "revId": "8a98167c76098e620c059ae4f8897a0658c39326",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "48546375_0e15d947",
@@ -48,6 +84,24 @@
       "writtenOn": "2022-02-11T22:31:48Z",
       "side": 1,
       "message": "nit: documentation with golang starts with the method name. E.g.:\n// PrintToLog prints cmd...",
+      "revId": "8a98167c76098e620c059ae4f8897a0658c39326",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82ec174e_c1ba5ce3",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/common/common.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2022-02-11T23:02:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "48546375_0e15d947",
       "revId": "8a98167c76098e620c059ae4f8897a0658c39326",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -75,6 +129,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "96fdf56a_047f112c",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/common/common.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2022-02-11T23:02:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "63f332a1_1707d94f",
+      "range": {
+        "startLine": 75,
+        "startChar": 39,
+        "endLine": 75,
+        "endChar": 43
+      },
+      "revId": "8a98167c76098e620c059ae4f8897a0658c39326",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "180cd83f_0389e011",
@@ -88,6 +166,24 @@
       "writtenOn": "2022-02-11T22:31:48Z",
       "side": 1,
       "message": "nit: prefer format vs concat (i.e.: sprintf) since may cause issues",
+      "revId": "8a98167c76098e620c059ae4f8897a0658c39326",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3e8ae8e_e4a0f14d",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/provision/provision.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2022-02-11T23:02:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "180cd83f_0389e011",
       "revId": "8a98167c76098e620c059ae4f8897a0658c39326",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
