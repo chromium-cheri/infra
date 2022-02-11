@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "463e0ce3_9d660593",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/cmds/bot/internal-print-bot-info.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2022-02-11T20:09:02Z",
+      "side": 1,
+      "message": "It won\u0027t help too much. StdErr has to be passed anyway to output the errors. The function simply wraps it. So I will keep it as is.",
+      "parentUuid": "d2078bc6_12b2aaf7",
+      "range": {
+        "startLine": 91,
+        "startChar": 1,
+        "endLine": 91,
+        "endChar": 77
+      },
+      "revId": "317ddc0eb6f037cb9ca89ecc8873c7682096ffdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1b5b8f6b_72d85430",
         "filename": "go/src/infra/cmd/shivas/internal/ufs/cmds/bot/internal-print-bot-info.go",
         "patchSetId": 3
@@ -54,6 +78,30 @@
       "writtenOn": "2022-02-11T17:35:36Z",
       "side": 1,
       "message": "nit: fill that is the same value and conversation for both states. maybe convert once?\n\nplease ignore if not applicable.",
+      "range": {
+        "startLine": 133,
+        "startChar": 17,
+        "endLine": 133,
+        "endChar": 112
+      },
+      "revId": "317ddc0eb6f037cb9ca89ecc8873c7682096ffdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b294b0ea_fda0b98c",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/cmds/bot/internal-print-bot-info.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2022-02-11T20:09:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1b5b8f6b_72d85430",
       "range": {
         "startLine": 133,
         "startChar": 17,
