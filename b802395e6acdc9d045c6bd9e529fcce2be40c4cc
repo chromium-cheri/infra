@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee6ced33_62b09c91",
+        "filename": "go/src/infra/cros/recovery/config_servo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1044,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-11T01:18:05Z",
+      "side": 1,
+      "message": "is it going to check access to the servo-host, right?",
+      "revId": "b802395e6acdc9d045c6bd9e529fcce2be40c4cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
