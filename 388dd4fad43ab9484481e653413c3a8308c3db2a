@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "be1e2075_40f1c230",
+        "filename": "go/src/infra/cros/cmd/labservice/internal/ufs/cache/cache.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1449997
+      },
+      "writtenOn": "2022-02-11T20:49:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df725033_1b7b43e5",
+      "revId": "388dd4fad43ab9484481e653413c3a8308c3db2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b6e7cd66_e5f1554e",
@@ -43,6 +61,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1795ac56_c0070b50",
+        "filename": "go/src/infra/cros/cmd/labservice/internal/ufs/cache/cache.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1449997
+      },
+      "writtenOn": "2022-02-11T20:49:28Z",
+      "side": 1,
+      "message": "It would just map to the same backend.\nWe only trying to distribute load here.",
+      "parentUuid": "b6e7cd66_e5f1554e",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 50
+      },
+      "revId": "388dd4fad43ab9484481e653413c3a8308c3db2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "db2a5c69_1b419402",
         "filename": "go/src/infra/cros/cmd/labservice/internal/ufs/cache/subnets.go",
         "patchSetId": 7
@@ -54,6 +96,24 @@
       "writtenOn": "2022-02-11T00:34:21Z",
       "side": 1,
       "message": "Unit test?",
+      "revId": "388dd4fad43ab9484481e653413c3a8308c3db2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6497d96b_361085fd",
+        "filename": "go/src/infra/cros/cmd/labservice/internal/ufs/cache/subnets.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1449997
+      },
+      "writtenOn": "2022-02-11T20:49:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db2a5c69_1b419402",
       "revId": "388dd4fad43ab9484481e653413c3a8308c3db2a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
