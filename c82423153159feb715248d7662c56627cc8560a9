@@ -16,6 +16,29 @@
       "message": "Could you add test cases in commit msgs? This seems a big change so I want to see what\u0027s the output for all types of devices.",
       "revId": "c82423153159feb715248d7662c56627cc8560a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f00d024_6c30bc36",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/cmds/bot/internal-print-bot-info.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-02-11T03:09:28Z",
+      "side": 1,
+      "message": "nit: getOSBotInfo so it align with getBrowserBotInfo.",
+      "range": {
+        "startLine": 140,
+        "startChar": 5,
+        "endLine": 140,
+        "endChar": 21
+      },
+      "revId": "c82423153159feb715248d7662c56627cc8560a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
