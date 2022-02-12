@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "934e8b31_c8777d71",
+        "filename": "go/src/infra/cros/recovery/internal/components/linux/drives.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-12T00:36:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf81d9f2_07b5f66e",
+      "range": {
+        "startLine": 21,
+        "startChar": 30,
+        "endLine": 21,
+        "endChar": 39
+      },
+      "revId": "abb07f3c7a3da198a9086bbd99c3f2437096220b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a7d6ec58_33dd8398",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "da67b5f8_c6a229de",
+        "filename": "go/src/infra/cros/recovery/internal/components/linux/drives.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-12T00:36:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a7d6ec58_33dd8398",
+      "range": {
+        "startLine": 32,
+        "startChar": 24,
+        "endLine": 32,
+        "endChar": 33
+      },
+      "revId": "abb07f3c7a3da198a9086bbd99c3f2437096220b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "04c405ca_0b7f3e0d",
@@ -77,6 +125,30 @@
       "writtenOn": "2022-02-11T22:37:35Z",
       "side": 1,
       "message": "nit:releaseInfoPath",
+      "range": {
+        "startLine": 78,
+        "startChar": 1,
+        "endLine": 78,
+        "endChar": 9
+      },
+      "revId": "abb07f3c7a3da198a9086bbd99c3f2437096220b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c74187b1_96d9d4a9",
+        "filename": "go/src/infra/cros/recovery/internal/components/servo/servo_usbkey.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-12T00:36:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "04c405ca_0b7f3e0d",
       "range": {
         "startLine": 78,
         "startChar": 1,
