@@ -38,6 +38,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "aefeaf96_3fe1f62d",
+        "filename": "go/src/infra/cros/cmd/labservice/internal/ufs/cache/cache.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-02-12T01:04:51Z",
+      "side": 1,
+      "message": "It should match with the function name.",
+      "range": {
+        "startLine": 41,
+        "startChar": 26,
+        "endLine": 41,
+        "endChar": 37
+      },
+      "revId": "388dd4fad43ab9484481e653413c3a8308c3db2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b6e7cd66_e5f1554e",
         "filename": "go/src/infra/cros/cmd/labservice/internal/ufs/cache/cache.go",
         "patchSetId": 7
@@ -114,6 +137,23 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "db2a5c69_1b419402",
+      "revId": "388dd4fad43ab9484481e653413c3a8308c3db2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c92c283d_a584582f",
+        "filename": "go/src/infra/cros/cmd/labservice/internal/ufs/ufs.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-02-12T01:04:51Z",
+      "side": 1,
+      "message": "For better readability, suggest\n\n  var dt DeviceType\n  switch t:\u003d resp.GetResourceType(); t{\n  case ...:\n    dt \u003d ChromeOSDevice\n  case ...:\n    dt \u003d AndroidDevice,\n  default:\n    return nil, fmt.Errorf(\"... invalid device type (%s)\", t)\n  }\n  return append(..., \u0026deviceInfo{\n    deviceType: t,\n    ...\n  }), nil",
       "revId": "388dd4fad43ab9484481e653413c3a8308c3db2a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dd0a6bce_c9dfc5a8",
+        "filename": "go/src/infra/cros/cmd/labservice/internal/ufs/cache/cache.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-02-12T01:04:51Z",
+      "side": 1,
+      "message": "One more on comment: comment should be a complete sentence and has length limitation. So please end them with period and wrap if too long.\n\nhttps://g3doc.corp.google.com/go/g3doc/style/decisions.md?cl\u003dhead#comment-sentences",
+      "parentUuid": "73aed8d5_d5b6a4ba",
+      "revId": "14090bbecbeeda4fcddc623e559db973253cff62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "aae2ed9d_087cefda",
         "filename": "go/src/infra/cros/cmd/labservice/internal/ufs/cache/cache.go",
         "patchSetId": 3
@@ -101,6 +119,24 @@
       "side": 1,
       "message": "It has an exported method that provides main functionality and a private state, which is a local cache. Do you still think it\u0027s weird?",
       "parentUuid": "d3ce586b_7d920a1f",
+      "revId": "14090bbecbeeda4fcddc623e559db973253cff62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37c7187f_43307f45",
+        "filename": "go/src/infra/cros/cmd/labservice/internal/ufs/cache/cache.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-02-12T01:04:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8412fc46_bf6d458c",
       "revId": "14090bbecbeeda4fcddc623e559db973253cff62",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -235,6 +271,30 @@
       "writtenOn": "2022-02-08T20:29:23Z",
       "side": 1,
       "message": "update comment.",
+      "range": {
+        "startLine": 58,
+        "startChar": 3,
+        "endLine": 58,
+        "endChar": 15
+      },
+      "revId": "14090bbecbeeda4fcddc623e559db973253cff62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a7e6728_886122ad",
+        "filename": "go/src/infra/cros/cmd/labservice/internal/ufs/ufs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-02-12T01:04:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa1f561a_1a610832",
       "range": {
         "startLine": 58,
         "startChar": 3,
