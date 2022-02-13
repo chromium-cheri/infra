@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0936af9_2a744eb9",
+        "filename": "3pp/squashfs/3pp.pb",
+        "patchSetId": 27
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-02-13T23:07:02Z",
+      "side": 1,
+      "message": "You need to increment patch_version here or the official builder will not create a new package.",
+      "revId": "bbcb55183ba82f6e1ab3434677163ff62809ec51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
