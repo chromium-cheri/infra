@@ -6,8 +6,8 @@ import { LitElement, html, customElement, property, css, state } from 'lit-eleme
 import { RouterLocation, Router } from '@vaadin/router';
 import { GrpcError, RpcCode } from '@chopsui/prpc-client';
 
-import { LookupBugRequest, getRulesService, parseRuleName } from '../services/rules';
-import { linkToRule } from '../urlHandling/links';
+import { LookupBugRequest, getRulesService, parseRuleName } from '../../../services/rules';
+import { linkToRule } from '../../../tools/urlHandling/links';
 
 // BugPage handles the bug endpoint:
 // /b/<bugtracker>/<bugid>
