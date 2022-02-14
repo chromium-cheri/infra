@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c1303d3_9d4d9ceb",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/stableversion/get_stable_version.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2022-02-14T21:23:38Z",
+      "side": 1,
+      "message": "Nit: This can confused with host/hostname, can we use as server or something else?",
+      "range": {
+        "startLine": 73,
+        "startChar": 1,
+        "endLine": 73,
+        "endChar": 5
+      },
+      "revId": "afd23df3fd187812493823973e41ac65fcb7e3ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
