@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b372db7_0fa98b95",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/IssueWizardConfig.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2022-02-14T20:52:54Z",
+      "side": 0,
+      "message": "this data is never sent in old wizard.",
+      "revId": "3f4ffaf3aef547a122435e7acfba5e0c5869daf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
