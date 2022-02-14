@@ -77,9 +77,9 @@ class TestPython(unittest.TestCase):
         fd.close()
 
   def test_version(self):
-    output = subprocess.check_output(
-        [self.python, '--version'],
-        stderr=subprocess.STDOUT)
+    output = subprocess.check_output([self.python, '--version'],
+                                     stderr=subprocess.STDOUT,
+                                     text=True)
     self.assertTrue(output.startswith('Python '))
 
     expected_version = os.environ['_3PP_VERSION']
@@ -112,8 +112,12 @@ class TestPython(unittest.TestCase):
     script = (
         'import sqlite3; '
         'print ".".join(str(x) for x in sqlite3.sqlite_version_info)')
+    # TODO: Remove once a py3-aware pylint is in use.
+    # pylint: disable=unexpected-keyword-arg
     proc = subprocess.Popen([self.python, '-c', script],
-        stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+                            stdout=subprocess.PIPE,
+                            stderr=subprocess.STDOUT,
+                            text=True)
     stdout, _ = proc.communicate()
     self.assertEqual(proc.returncode, 0)
     self.assertEqual(stdout.strip(), '3.19.3') # Matches sqlite3 CIPD package.
@@ -159,8 +163,14 @@ class TestPython(unittest.TestCase):
         '-c',
         script,
     ]
+    # TODO: Remove once a py3-aware pylint is in use.
+    # pylint: disable=unexpected-keyword-arg
     proc = subprocess.Popen(
-        cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, env=self.env)
+        cmd,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.STDOUT,
+        env=self.env,
+        text=True)
     stdout, _ = proc.communicate()
     self.assertEqual(
         proc.returncode, 0,
@@ -176,9 +186,12 @@ class TestPython(unittest.TestCase):
               '  if isinstance(v, str):\n'
               '    assert "version-script" not in v, (\n'
               '      "Found unexpected version-script in %s: %s" % (k, v))')
+    # TODO: Remove once a py3-aware pylint is in use.
+    # pylint: disable=unexpected-keyword-arg
     proc = subprocess.Popen([self.python, '-c', script],
                             stdout=subprocess.PIPE,
-                            stderr=subprocess.STDOUT)
+                            stderr=subprocess.STDOUT,
+                            text=True)
     stdout, _ = proc.communicate()
     self.assertEqual(proc.returncode, 0, stdout)
 
