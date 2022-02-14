@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f73c9516_e9a13dbd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-02-14T17:49:42Z",
+      "side": 1,
+      "message": "Hey Otabek and Vineet,\n\nSince the reboot of the device will cause our local testing environment\u0027s ssh proxy to lose access, but according to Otabek, the drone\u0027s environment shouldn\u0027t lose ssh proxy access after the reboot. So, will test it fully on the drone once it is merged. \n\nBest,\nDavid",
+      "revId": "4896f03614b82d47e04b9f3ab0406e242fe1ce15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
