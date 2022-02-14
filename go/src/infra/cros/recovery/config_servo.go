@@ -29,6 +29,7 @@ const servoRepairPlanBody = `
 	"servo_fw_need_update",
 	"set_state_servod_issue",
 	"servo_host_servod_start",
+	"servo_reset_servo",
 	"set_state_servo_host_issue",
 	"servod_get_serialname",
 	"set_state_servod_proxy_issue",
@@ -1097,6 +1098,22 @@ const servoRepairPlanBody = `
 		"exec_extra_args": [
 			"wait_timeout:30"
 		],
+		"run_control": 1
+	},
+	"servo_reset_servo":{
+		"docs":[
+			"Try to reset(power-cycle) the servo via smart usbhub."
+		],
+		"conditions": [
+			"servo_host_is_labstation"
+		],
+		"exec_extra_args": [
+			"reset_timeout:30"
+			"wait_timeout:20"
+		],
+		"exec_timeout": {
+			"seconds": 60
+		},
 		"run_control": 1
 	}
 }`
