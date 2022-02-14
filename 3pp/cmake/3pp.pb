@@ -1,9 +1,6 @@
 create {
   platform_re: ".*-386"
   unsupported: true
-  source {
-    cpe_base_address: "cpe:/a:cmake_project:cmake"
-  }
 }
 
 create {
@@ -17,10 +14,18 @@ create {
       # a prereleased one.
       tag_filter_re: "v[0-9.]*$"
     }
+    cpe_base_address: "cpe:/a:cmake_project:cmake"
   }
 
   build {
-    tool: "build_support/cmake_bootstrap"
+    tool: "tools/ninja"
+  }
+}
+
+create {
+  platform_re: "linux-arm.*|linux-mips.*"
+  build {
+    tool: "tools/cmake"  # Depend on the bootstrap version when cross-compiling.
     tool: "tools/ninja"
   }
 }
