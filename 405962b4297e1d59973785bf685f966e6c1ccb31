@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c666b98_c594e023",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-02-14T23:54:35Z",
+      "side": 1,
+      "message": "This isn\u0027t a failing state, so I don\u0027t think we need to update any dashboards. Also, this just affects browser bots for now, right?",
+      "revId": "405962b4297e1d59973785bf685f966e6c1ccb31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
