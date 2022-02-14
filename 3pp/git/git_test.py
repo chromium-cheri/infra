@@ -54,7 +54,11 @@ class TestGit(unittest.TestCase):
     if cls._old_GIT_SSL_CAINFO is not None:
       os.putenv('GIT_SSL_CAINFO', cls._old_GIT_SSL_CAINFO)
     else:
-      os.unsetenv('GIT_SSL_CAINFO')
+      # Python 3.8 does not implement unsetenv on Windows.
+      if hasattr(os, 'unsetenv'):
+        os.unsetenv('GIT_SSL_CAINFO')
+      else:
+        os.putenv('GIT_SSL_CAINFO', '')
     # If we fail to delete, that's fine since we're within the workdir, which
     # gets purged with each build.
     shutil.rmtree(cls.tdir, ignore_errors=True)
