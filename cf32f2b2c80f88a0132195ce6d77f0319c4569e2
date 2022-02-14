@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "21bf8a59_3c1374d4",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/internal/datastore/stableversion/satlab/satlab_stable_version.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-02-14T21:01:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77b8af7b_61be7971",
+      "range": {
+        "startLine": 1,
+        "startChar": 16,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "cf32f2b2c80f88a0132195ce6d77f0319c4569e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6f1e255a_a1dde109",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-02-14T20:25:37Z",
       "side": 1,
       "message": "i though we need only hostname for that? do we expect that hostname can be deployed with different board/models and the same hostname will be reused - that will be messy data?",
+      "range": {
+        "startLine": 24,
+        "startChar": 6,
+        "endLine": 24,
+        "endChar": 26
+      },
+      "revId": "cf32f2b2c80f88a0132195ce6d77f0319c4569e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65032cdd_6811e1ac",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/internal/datastore/stableversion/satlab/satlab_stable_version.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-02-14T21:01:13Z",
+      "side": 1,
+      "message": "Yes, I want to guard against reusing a hostname with a different device. We will be reading the model and board information from UFS when a new request comes in, so even though repair only provides the hostname, we can look up the information that we need.",
+      "parentUuid": "6f1e255a_a1dde109",
       "range": {
         "startLine": 24,
         "startChar": 6,
