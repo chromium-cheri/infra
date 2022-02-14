@@ -16,6 +16,24 @@
       "message": "not ready for 1.17.x ?",
       "revId": "48e69f3375d66c2f4434e482b1001fb905db9e7d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c587b7f7_5f7fdc05",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2022-02-14T01:24:34Z",
+      "side": 1,
+      "message": "Yes https://crbug.com/1241301",
+      "parentUuid": "ee94d102_50f5ea62",
+      "revId": "48e69f3375d66c2f4434e482b1001fb905db9e7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
