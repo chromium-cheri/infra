@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8340f89_3ed18779",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/IssueWizardUtils.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2022-02-14T16:47:57Z",
+      "side": 1,
+      "message": "Do we have any test coverage for this function or file?",
+      "range": {
+        "startLine": 116,
+        "startChar": 0,
+        "endLine": 116,
+        "endChar": 138
+      },
+      "revId": "92c694cf4ea8057e017f08a0d74cec47f240bd69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
