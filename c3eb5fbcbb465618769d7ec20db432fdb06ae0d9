@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "efd82ec6_1c2241f5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 29
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-02-14T23:41:19Z",
+      "side": 1,
+      "message": "This caused failures on linux ARM builders:\n\nhttps://ci.chromium.org/ui/p/infra-internal/builders/prod/3pp%20linux-arm64/7375/overview\n\nhttps://ci.chromium.org/ui/p/infra-internal/builders/prod/3pp%20linux-armv6l/4160/overview\n\nI believe zlib needs to be explicitly listed as a dependency, otherwise we are getting whatever version is in the docker image (or in these cases, none).",
+      "revId": "c3eb5fbcbb465618769d7ec20db432fdb06ae0d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
