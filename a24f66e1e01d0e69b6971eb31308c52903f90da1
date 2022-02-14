@@ -16,6 +16,24 @@
       "message": "We don\u0027t need to unset (or set) the GIT_SSL_CAINFO on windows if it\u0027s only used for centos if I understand correctly?",
       "revId": "a24f66e1e01d0e69b6971eb31308c52903f90da1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "466e3f59_485abb1b",
+        "filename": "3pp/git/git_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2022-02-14T05:20:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b8f552da_862ee881",
+      "revId": "a24f66e1e01d0e69b6971eb31308c52903f90da1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
