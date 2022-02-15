@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6369d08_edf67f82",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/fleet.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 2299,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-02-15T04:48:00Z",
+      "side": 1,
+      "message": "Could you wrap code and message together like grpc?\n\ne.g. \n\nStatus status {\n    Code \u003cyour enum\u003e\n    Message string\n}\n\nSeems your status_message \u0026 status are highly correlated.\n\nAlso if you change the response, is_test_valid is actually an OK status. you could merge them together.\n\nPrivate_user is not a valid code? it\u0027s not an error code. As long as code\u003dok, user doesn\u0027t care whether it\u0027s private user or not?",
+      "range": {
+        "startLine": 2288,
+        "startChar": 0,
+        "endLine": 2299,
+        "endChar": 28
+      },
+      "revId": "87aafd7a34c97b30a81673a62022bbbab023ac18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
