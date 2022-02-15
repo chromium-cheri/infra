@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bed27018_490204df",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/inventory/readonly.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-02-15T01:24:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd13957c_1cd17089",
+      "range": {
+        "startLine": 277,
+        "startChar": 2,
+        "endLine": 278,
+        "endChar": 24
+      },
+      "revId": "c8fbfd6e49b997e318ffa324f722a3421f7cc27f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e52393c4_f8dbafd7",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed66aec7_8836bdc3",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/inventory/readonly.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-02-15T01:24:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e52393c4_f8dbafd7",
+      "range": {
+        "startLine": 279,
+        "startChar": 30,
+        "endLine": 279,
+        "endChar": 54
+      },
+      "revId": "c8fbfd6e49b997e318ffa324f722a3421f7cc27f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bfe96d7b_dc54c67f",
@@ -77,6 +125,30 @@
       "writtenOn": "2022-02-14T21:37:42Z",
       "side": 1,
       "message": "you can combine them\n```\nif err \u003d\u003d nil  \u0026\u0026 out.Reason \u003d\u003d \"\" {\n```",
+      "range": {
+        "startLine": 288,
+        "startChar": 1,
+        "endLine": 289,
+        "endChar": 22
+      },
+      "revId": "c8fbfd6e49b997e318ffa324f722a3421f7cc27f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0497d28_d6cf045b",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/inventory/readonly.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-02-15T01:24:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bfe96d7b_dc54c67f",
       "range": {
         "startLine": 288,
         "startChar": 1,
