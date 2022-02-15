@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac4b8080_1fb8d526",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2022-02-15T00:33:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "786080d5_5ee4dbc8",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 7
+      },
+      "revId": "83bd5a651256fb5ef889cd64c9cf923fa7fac128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d4f6a200_7d4615d7",
@@ -37,6 +61,54 @@
       "writtenOn": "2022-02-10T23:50:24Z",
       "side": 1,
       "message": "Add that this cmd requires user to set NAMESPACE in env. Otherwise it will be treated as attached device in browser lab namespace.\n\nSimilar for the previous CL.",
+      "range": {
+        "startLine": 1897,
+        "startChar": 0,
+        "endLine": 1897,
+        "endChar": 123
+      },
+      "revId": "83bd5a651256fb5ef889cd64c9cf923fa7fac128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0fc9333_6f8d235e",
+        "filename": "go/src/infra/cmd/shivas/cmdhelp/description.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1897,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2022-02-15T00:33:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d4f6a200_7d4615d7",
+      "range": {
+        "startLine": 1897,
+        "startChar": 0,
+        "endLine": 1897,
+        "endChar": 123
+      },
+      "revId": "83bd5a651256fb5ef889cd64c9cf923fa7fac128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2859ad89_26745605",
+        "filename": "go/src/infra/cmd/shivas/cmdhelp/description.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1897,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2022-02-15T00:33:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d4f6a200_7d4615d7",
       "range": {
         "startLine": 1897,
         "startChar": 0,
@@ -70,6 +142,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c90ee4b3_9e903460",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/cmds/operations/add.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2022-02-15T00:33:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fca5e2f2_963ca12f",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 30
+      },
+      "revId": "83bd5a651256fb5ef889cd64c9cf923fa7fac128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed4e2e86_cc32e0cf",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/cmds/operations/add.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2022-02-15T00:33:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fca5e2f2_963ca12f",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 30
+      },
+      "revId": "83bd5a651256fb5ef889cd64c9cf923fa7fac128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "83da71ad_e8837596",
@@ -93,6 +213,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "99a3e36a_06afaf24",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/cmds/operations/add.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2022-02-15T00:33:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "83da71ad_e8837596",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 34
+      },
+      "revId": "83bd5a651256fb5ef889cd64c9cf923fa7fac128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cbfbfde_caf5b6f3",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/cmds/operations/add.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2022-02-15T00:33:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "83da71ad_e8837596",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 34
+      },
+      "revId": "83bd5a651256fb5ef889cd64c9cf923fa7fac128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1e72b3a0_fcaa7392",
@@ -106,6 +274,30 @@
       "writtenOn": "2022-02-10T23:50:24Z",
       "side": 1,
       "message": "build-target?",
+      "range": {
+        "startLine": 55,
+        "startChar": 36,
+        "endLine": 55,
+        "endChar": 42
+      },
+      "revId": "83bd5a651256fb5ef889cd64c9cf923fa7fac128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ecbb608c_c323eb1d",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/attacheddevicemachine/add_attached_device_machine.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2022-02-15T00:33:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e72b3a0_fcaa7392",
       "range": {
         "startLine": 55,
         "startChar": 36,
