@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5b64ba9_2eac84db",
+        "filename": "go/src/infra/cros/recovery/config_servo.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-15T03:50:15Z",
+      "side": 1,
+      "message": "nit:  think we need swap them. feel free as separate CL",
+      "range": {
+        "startLine": 17,
+        "startChar": 1,
+        "endLine": 18,
+        "endChar": 13
+      },
+      "revId": "cfdd35d7607098b91758e6f761efa7dca6d69399",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd7906c6_72faf85f",
+        "filename": "go/src/infra/cros/recovery/config_servo.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-15T03:50:15Z",
+      "side": 1,
+      "message": "please move after servo_v3_uptime",
+      "range": {
+        "startLine": 32,
+        "startChar": 1,
+        "endLine": 32,
+        "endChar": 21
+      },
+      "revId": "cfdd35d7607098b91758e6f761efa7dca6d69399",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "baa8792f_5057e4e8",
+        "filename": "go/src/infra/cros/recovery/config_servo.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 1103,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-15T03:50:15Z",
+      "side": 1,
+      "message": "please set allowed to fail after recovery",
+      "revId": "cfdd35d7607098b91758e6f761efa7dca6d69399",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1dbc7d94_2626e414",
+        "filename": "go/src/infra/cros/recovery/config_servo.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 1117,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-15T03:50:15Z",
+      "side": 1,
+      "message": "that action is allowed only once, please set 2",
+      "range": {
+        "startLine": 1117,
+        "startChar": 2,
+        "endLine": 1117,
+        "endChar": 18
+      },
+      "revId": "cfdd35d7607098b91758e6f761efa7dca6d69399",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
