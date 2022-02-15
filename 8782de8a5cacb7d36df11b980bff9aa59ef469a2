@@ -63,6 +63,30 @@
       },
       "revId": "8782de8a5cacb7d36df11b980bff9aa59ef469a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96d7d09e_d5e8f305",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/internal/datastore/stableversion/satlab/satlab_stable_version.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-15T03:46:13Z",
+      "side": 1,
+      "message": "Ack. just wanted to be sure that we will not create duplicates if user will can the same command a few times.",
+      "parentUuid": "907972df_834c0058",
+      "range": {
+        "startLine": 30,
+        "startChar": 1,
+        "endLine": 30,
+        "endChar": 10
+      },
+      "revId": "8782de8a5cacb7d36df11b980bff9aa59ef469a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
