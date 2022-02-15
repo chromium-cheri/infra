@@ -30,7 +30,7 @@ import (
 const (
 	// Flag to enable create proxy for when running agains device in test
 	// network from workstation. Keep always false when merge it.
-	useProxyForSSHAccess = false
+	useProxyForSSHAccess = true
 )
 
 // Run runs the recovery tasks against the provided unit.

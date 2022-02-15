@@ -53,13 +53,15 @@ func Run(ctx context.Context, pool *sshpool.Pool, addr string, cmd string) (resu
 		result.Stderr = fmt.Sprintf("run SSH %q: cmd is empty", addr)
 		return
 	}
-	sc, err := pool.GetContext(ctx, addr)
+	conn, err := ssh.Dial("tcp", addr, SSHConfig())
+	// sc, err := pool.GetContext(ctx, addr)
 	if err != nil {
 		result.Stderr = fmt.Sprintf("run SSH %q: fail to get client from pool; %s", addr, err)
 		return
 	}
-	defer func() { pool.Put(addr, sc) }()
-	result = internalRunSSH(cmd, sc)
+	defer conn.Close()
+	// defer func() { pool.Put(addr, sc) }()
+	result = internalRunSSH(cmd, conn)
 	log.Debug(ctx, "run SSH %q: Cmd: %q; ExitCode: %d; Stdout: %q;  Stderr: %q", addr, result.Command, result.ExitCode, result.Stdout, result.Stderr)
 	return
 }

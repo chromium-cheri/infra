@@ -6,60 +6,14 @@ package recovery
 
 const servoRepairPlanBody = `
 "critical_actions": [
-	"set_state_missing_config",
-	"servo_host_info",
-	"servo_servod_port_present",
-	"servod_info",
-	"set_state_wrong_config",
-	"servo_has_serial",
-	"init_docker_host",
-	"set_state_no_ssh",
-	"cros_ssh",
-	"cros_ping",
-	"servo_v3_uptime",
-	"set_state_servo_host_issue",
-	"lock_labstation",
-	"set_state_broken",
-	"has_enough_disk_space",
-	"set_state_not_connected",
-	"servo_root_check",
-	"set_state_topology_issue",
-	"servo_topology",
-	"set_state_servo_updater_issue",
-	"servo_fw_need_update",
-	"set_state_servod_issue",
-	"servo_host_servod_start",
-	"set_state_servo_host_issue",
-	"servod_get_serialname",
-	"set_state_servod_proxy_issue",
-	"servo_servod_echo_host",
-	"set_state_cold_reset_pin_issue",
-	"servo_cold_reset_pin",
-	"set_state_warm_reset_pin_issue",
-	"servo_warm_reset_pin",
-	"set_state_dut_not_connected",
-	"servo_dut_detected",
-	"set_state_servod_issue",
-	"servod_servo_pd",
-	"set_state_cr50_not_enumerated",
-	"servo_cr50_checks",
-	"set_state_servod_dut_controller_missing",
-	"dut_controller_missing_fault_off",
-	"set_state_cr50_console_missing",
-	"servo_cr50_console",
-	"set_state_ec_broken",
-	"servo_ec_check",
-	"set_state_servod_issue",
-	"servod_set_main_device",
-	"init_dut_for_servo",
-	"set_state_ccd_testlab_issue",
-	"cr50_testlab",
-	"set_state_broken",
-	"servo_detect_usbkey",
-	"update_servo_type_label",
-	"set_state_working"
+	"servo_servo_v3_reboot"
 ],
 "actions": {
+	"servo_servo_v3_reboot":{
+		"exec_timeout": {
+			"seconds": 12000
+		}
+	},
 	"servo_host_servod_start": {
 		"conditions":[
 			"is_not_container"
