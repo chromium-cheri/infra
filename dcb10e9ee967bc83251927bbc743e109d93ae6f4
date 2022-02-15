@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a131bc9_2eed2ffb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-02-15T20:00:12Z",
+      "side": 1,
+      "message": "Assuming this adding both machine and machinelse for attached devices?\n\nI added a device chromeos15-row3-metro2-phone1, but got below error when I try to update it to a scheduling unit:\n```\nupdate: rpc error: code \u003d FailedPrecondition desc \u003d failed to update SchedulingUnit chromeos15-row3-metro2-unit4 in datastore: rpc error: code \u003d FailedPrecondition desc \u003d There is no MachineLSE with MachineLSEID chromeos15-row3-metro2-phone1 in the system.\n```",
+      "revId": "dcb10e9ee967bc83251927bbc743e109d93ae6f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
