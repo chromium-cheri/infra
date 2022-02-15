@@ -11,6 +11,7 @@ import (
 
 	"go.chromium.org/luci/common/errors"
 
+	"infra/cros/recovery/internal/components/cros/firmware"
 	"infra/cros/recovery/internal/execs"
 )
 
@@ -74,8 +75,34 @@ func isRWFirmwareStableVersionAvailableExec(ctx context.Context, info *execs.Exe
 	return nil
 }
 
+// runFirmwareUpdaterExec run firmware process on the host to flash firmware from installed OS.
+//
+// Default mode used is autoupdate.
+func runFirmwareUpdaterExec(ctx context.Context, info *execs.ExecInfo) error {
+	run := info.NewRunner(info.RunArgs.DUT.Name)
+	am := info.GetActionArgs(ctx)
+	// Options for the mode are: autoupdate, recovery, factory.
+	mode := am.AsString(ctx, "mode", "autoupdate")
+	info.NewLogger().Debug("Run firmware update: request to run with %q mode.", mode)
+	useForce := am.AsBool(ctx, "force", false)
+	err := firmware.RunFirmwareUpdater(ctx, mode, useForce, run, info.NewLogger())
+	return errors.Annotate(err, "run firmware update").Err()
+}
+
+func hasDevSignedFirmwareExec(ctx context.Context, info *execs.ExecInfo) error {
+	run := info.NewRunner(info.RunArgs.DUT.Name)
+	if keys, err := firmware.ReadFirmwareKeysFromHost(ctx, run, info.NewLogger()); err != nil {
+		return errors.Annotate(err, "has dev signed firmware").Err()
+	} else if firmware.IsDevKeys(keys, info.NewLogger()) {
+		return nil
+	}
+	return errors.Reason("has dev signed firmware: dev signed key not found").Err()
+}
+
 func init() {
 	execs.Register("cros_is_firmware_in_good_state", isFirmwareInGoodState)
 	execs.Register("cros_is_on_rw_firmware_stable_verion", isOnRWFirmwareStableVersionExec)
 	execs.Register("cros_is_rw_firmware_stable_version_available", isRWFirmwareStableVersionAvailableExec)
+	execs.Register("cros_has_dev_signed_firmware", hasDevSignedFirmwareExec)
+	execs.Register("cros_run_firmware_update", runFirmwareUpdaterExec)
 }

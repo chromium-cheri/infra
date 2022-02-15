@@ -16,7 +16,7 @@ var crosDeployPlanCriticalActionList = []string{
 }
 
 // List of actions configs for deployment of the ChromeOS.
-const crosDeployPlanActions = `
+var crosDeployPlanActions = `
 "DUT is in dev-mode and allowed to boot from USB-key":{
 	"docs":[
 		"Verify that device is set to boot in DEV mode and enabled to boot from USB-drive."
@@ -53,18 +53,35 @@ const crosDeployPlanActions = `
 		"TODO: Need implement",
 		"Need verify that FW on the DUT has dev keys."
 	],
-	"dependencies":[
+	"conditions":[
+		"cros_has_dev_signed_firmware"
 	],
-	"exec_name":"sample_fail"
+	"dependencies":[
+		"cros_ssh"
+	],
+	"exec_name":"cros_run_firmware_update",
+	"exec_extra_args":[
+		"mode:factory",
+		"force:true"
+	]
+},
+"cros_has_dev_signed_firmware":{
+	"docs":[
+		"Extract AP on the host and check if firmware has dev signed keys."
+	],
+	"dependencies":[
+		"cros_ssh"
+	],
+	"exec_timeout": {
+		"seconds":2000
+	},
 },
 "DUT verify":{
 	"docs":[
-		"Run all repair critcal actions.",
-		"TODO: Need add all critical actions"
+		"Run all repair critcal actions."
 	],
-	"dependencies":[
-	],
-	"exec_name":"sample_fail"
+	"dependencies":[` + joinCriticalList(crosRepairPlanCriticalActionList) + `],
+	"exec_name":"sample_pass"
 },
 "has_test_cros_image":{
 	"docs":[
