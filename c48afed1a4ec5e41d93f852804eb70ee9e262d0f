@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "313051ce_2bbf876a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-15T18:03:35Z",
+      "side": 1,
+      "message": "LGTM % comment",
+      "revId": "c48afed1a4ec5e41d93f852804eb70ee9e262d0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0209afc_7545d2a3",
+        "filename": "go/src/infra/libs/skylab/common/heuristics/heuristics.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-15T18:03:35Z",
+      "side": 1,
+      "message": "please use HasPrefix as that is name convention for satlab and i think we do not want to react if somebody will call host as satlab.",
+      "range": {
+        "startLine": 15,
+        "startChar": 16,
+        "endLine": 15,
+        "endChar": 24
+      },
+      "revId": "c48afed1a4ec5e41d93f852804eb70ee9e262d0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
