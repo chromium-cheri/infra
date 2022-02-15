@@ -22,6 +22,30 @@
       },
       "revId": "8d58faf2708f9838f847206e8cc2fce526ac44c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "409df73b_d63d9488",
+        "filename": "go/src/infra/cros/cmd/labservice/internal/ufs/cache/subnets.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1449997
+      },
+      "writtenOn": "2022-02-15T19:20:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "66ab5586_ab7cc11c",
+      "range": {
+        "startLine": 31,
+        "startChar": 5,
+        "endLine": 31,
+        "endChar": 19
+      },
+      "revId": "8d58faf2708f9838f847206e8cc2fce526ac44c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

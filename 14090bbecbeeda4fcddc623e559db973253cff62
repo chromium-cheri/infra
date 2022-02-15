@@ -71,6 +71,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "447d959f_b9104e06",
+        "filename": "go/src/infra/cros/cmd/labservice/internal/ufs/cache/cache.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1449997
+      },
+      "writtenOn": "2022-02-15T19:20:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd0a6bce_c9dfc5a8",
+      "revId": "14090bbecbeeda4fcddc623e559db973253cff62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aae2ed9d_087cefda",
@@ -84,6 +102,24 @@
       "writtenOn": "2022-02-08T20:29:23Z",
       "side": 1,
       "message": "License and package comment please.",
+      "revId": "14090bbecbeeda4fcddc623e559db973253cff62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfab434d_ec316cfc",
+        "filename": "go/src/infra/cros/cmd/labservice/internal/ufs/cache/cache.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1449997
+      },
+      "writtenOn": "2022-02-15T19:20:59Z",
+      "side": 1,
+      "message": "Thanks",
+      "parentUuid": "aae2ed9d_087cefda",
       "revId": "14090bbecbeeda4fcddc623e559db973253cff62",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -318,6 +354,24 @@
       "writtenOn": "2022-02-08T20:29:23Z",
       "side": 1,
       "message": "return nil, fmt.Errorf(\"make DUT proto: %s\", err)",
+      "revId": "14090bbecbeeda4fcddc623e559db973253cff62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b7609f4_4fb0c2ee",
+        "filename": "go/src/infra/cros/cmd/labservice/internal/ufs/ufs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1449997
+      },
+      "writtenOn": "2022-02-15T19:20:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9ccd9fd_8964db7a",
       "revId": "14090bbecbeeda4fcddc623e559db973253cff62",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
