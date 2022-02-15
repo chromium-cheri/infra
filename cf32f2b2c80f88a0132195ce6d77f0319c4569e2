@@ -134,6 +134,30 @@
       },
       "revId": "cf32f2b2c80f88a0132195ce6d77f0319c4569e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93d42dd2_6264e7b8",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/internal/datastore/stableversion/satlab/satlab_stable_version.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-02-15T00:54:59Z",
+      "side": 1,
+      "message": "Done. Let\u0027s use `hostname` as an alternative to `board|model`. Note that we\u0027re doing this so that the repair job does not need to be changed to support Satlab ... not because it is simpler per se.",
+      "parentUuid": "db5683db_054af33e",
+      "range": {
+        "startLine": 24,
+        "startChar": 6,
+        "endLine": 24,
+        "endChar": 26
+      },
+      "revId": "cf32f2b2c80f88a0132195ce6d77f0319c4569e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
