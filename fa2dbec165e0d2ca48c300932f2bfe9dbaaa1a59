@@ -16,6 +16,63 @@
       "message": "Migrated is_boot_from_external_device function",
       "revId": "fa2dbec165e0d2ca48c300932f2bfe9dbaaa1a59",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6dca2771_f37a2900",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-02-15T19:09:13Z",
+      "side": 1,
+      "message": "LGTM, with some very minor suggestions. ",
+      "revId": "fa2dbec165e0d2ca48c300932f2bfe9dbaaa1a59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef5485b0_02871ad1",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/usb_drive.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-02-15T19:09:13Z",
+      "side": 1,
+      "message": "Nit: Does \"verify that device has been booted from external storage\" seem clearer than \"verify that devices is boot from external storage\"?",
+      "range": {
+        "startLine": 17,
+        "startChar": 31,
+        "endLine": 17,
+        "endChar": 80
+      },
+      "revId": "fa2dbec165e0d2ca48c300932f2bfe9dbaaa1a59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3352913_d0eac0d6",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_boot_exec.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-02-15T19:09:13Z",
+      "side": 1,
+      "message": "Nit: will be possible to add go-doc for this?",
+      "revId": "fa2dbec165e0d2ca48c300932f2bfe9dbaaa1a59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
