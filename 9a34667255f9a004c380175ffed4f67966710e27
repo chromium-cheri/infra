@@ -91,6 +91,42 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bca1ffe7_b5c2e345",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-02-15T03:36:03Z",
+      "side": 1,
+      "message": "iannucci@ friendly ping on this question",
+      "parentUuid": "86e4bb57_0b2b2e47",
+      "revId": "9a34667255f9a004c380175ffed4f67966710e27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2cdf9122_2a87aa2f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-02-15T03:36:03Z",
+      "side": 1,
+      "message": "Yes, patch_version is separate from tag_pattern. Add a new field that\u0027s set to a value like \"chromium.1\", similar to https://source.chromium.org/chromium/infra/infra/+/main:3pp/libexpat/3pp.pb;l\u003d10;drc\u003dc3ab1dff1f94e270b719fe668574406361d00784",
+      "parentUuid": "47b9383c_fc21e60c",
+      "revId": "9a34667255f9a004c380175ffed4f67966710e27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "db7e7262_fd634406",
         "filename": "3pp/swift-format/install.sh",
         "patchSetId": 1
