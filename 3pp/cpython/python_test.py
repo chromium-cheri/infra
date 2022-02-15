@@ -139,8 +139,9 @@ class TestPython(unittest.TestCase):
 
   def test_cryptography_import(self):
     self.env.update({
-      # Cause abort() on heap error.
-      'MALLOC_CHECK_': '2',
+        # Cause abort() on heap error.
+        'MALLOC_CHECK_': '2',
+        'VPYTHON_LOG_TRACE': '1',
     })
 
     # This sequence of events can cause Python to freeze or break if linking is
@@ -159,6 +160,7 @@ class TestPython(unittest.TestCase):
         os.path.join(self.test_tdir, 'vpython'),
         '-c',
         script,
+        '-vvvvv',
     ]
     proc = subprocess.Popen(
         cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, env=self.env)
