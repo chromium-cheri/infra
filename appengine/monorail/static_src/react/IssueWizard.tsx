@@ -60,7 +60,8 @@ export function IssueWizard(): ReactElement {
    } else if (activeStep === 2) {
     const onSubmitIssue = (comments: string, customQuestionsAnswers: Array<string>,) => {
       const summary = textValues.oneLineSummary;
-      // TODO: (Issue 10627) add the extra detail from custom questions.
+      const componentPath = 'projects/chromium/componentDefs/' +
+        category.replace(' / ', '>').replace(' ', '>');
       const description = buildIssueDescription(textValues.stepsToReproduce, textValues.describeProblem, comments, osName, browserName);
       const labels = buildIssueLables(category, osName);
       if (isRegression) {
@@ -80,7 +81,7 @@ export function IssueWizard(): ReactElement {
             status: 'Untriaged',
           },
           components: [{
-            component: 'projects/chromium/componentDefs/'+category.replace(/ \/ /g, '>')
+            component: componentPath
           }],
           labels: expandLabels,
         },
