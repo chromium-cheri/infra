@@ -16,6 +16,23 @@
       "message": "Hi Brian,\nplease take a look. I think I also tested my previous cl and it passed. Not sure what happens.",
       "revId": "b7084b60acf5228ed4e47395b60f30585442c1b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87060f42_29ee296a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1326772
+      },
+      "writtenOn": "2022-02-15T00:43:33Z",
+      "side": 1,
+      "message": "I just rebased my test cl to HEAD https://chromium-review.googlesource.com/c/infra/infra/+/3428221 and run with force_build again. It passed. https://ci.chromium.org/raw/build/logs.chromium.org/infra-internal/led/svenzheng_google.com/205122fe4136d2b4a53da74dd27285676f5dcf7c299d90335963da7001484fbf/+/build.proto?server\u003dchrome-swarming.appspot.com\nThat\u0027s meaning this cl passing run_remotely doesn\u0027t mean it can fix the issue. I think there\u0027s some discrepancy between run_remotely and actual builder env. What do you think?",
+      "revId": "b7084b60acf5228ed4e47395b60f30585442c1b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
