@@ -139,8 +139,10 @@ class TestPython(unittest.TestCase):
 
   def test_cryptography_import(self):
     self.env.update({
-      # Cause abort() on heap error.
-      'MALLOC_CHECK_': '2',
+        # Cause abort() on heap error.
+        'MALLOC_CHECK_': '2',
+        'VPYTHON_LOG_TRACE': '1',
+        'PYTHONVERBOSE': '2',
     })
 
     # This sequence of events can cause Python to freeze or break if linking is
