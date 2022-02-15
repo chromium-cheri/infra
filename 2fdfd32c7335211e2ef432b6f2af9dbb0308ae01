@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1dc83b4_c98387c5",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2022-02-15T02:20:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "775a2587_ed6408db",
+      "range": {
+        "startLine": 62,
+        "startChar": 41,
+        "endLine": 62,
+        "endChar": 56
+      },
+      "revId": "2fdfd32c7335211e2ef432b6f2af9dbb0308ae01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dc7af263_b4514636",
@@ -54,6 +78,24 @@
       "writtenOn": "2022-02-10T06:47:35Z",
       "side": 1,
       "message": "This is a lot of return values, defining a struct for these might be more appropriate.",
+      "revId": "2fdfd32c7335211e2ef432b6f2af9dbb0308ae01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00a937d3_cf1fd77f",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2022-02-15T02:20:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc7af263_b4514636",
       "revId": "2fdfd32c7335211e2ef432b6f2af9dbb0308ae01",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -81,6 +123,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1510fc5_79126e8a",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2022-02-15T02:20:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ab315d8_e5cc9bef",
+      "range": {
+        "startLine": 164,
+        "startChar": 16,
+        "endLine": 164,
+        "endChar": 17
+      },
+      "revId": "2fdfd32c7335211e2ef432b6f2af9dbb0308ae01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f227d0fc_325a32db",
@@ -94,6 +160,24 @@
       "writtenOn": "2022-02-10T06:47:35Z",
       "side": 1,
       "message": "probably better to be explicit that there are only two, FAIL and GOOD.  I think this means you don\u0027t really need a loop either.\n\nThere are other statuses like ABORT, WARN, etc that we wouldn\u0027t want placed into the passing results, so better to be explicit about what statuses are being accepted.",
+      "revId": "2fdfd32c7335211e2ef432b6f2af9dbb0308ae01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69d74d66_f3992f0f",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2022-02-15T02:20:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f227d0fc_325a32db",
       "revId": "2fdfd32c7335211e2ef432b6f2af9dbb0308ae01",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -134,6 +218,54 @@
       "writtenOn": "2022-02-10T21:48:17Z",
       "side": 1,
       "message": "there are an incredible number of parameters here, perhaps some of them can be wrapped into a struct to improve readability?\n\nIf there are so many parameters, it is difficult to see which value is passed to which parameter.",
+      "range": {
+        "startLine": 208,
+        "startChar": 46,
+        "endLine": 208,
+        "endChar": 155
+      },
+      "revId": "2fdfd32c7335211e2ef432b6f2af9dbb0308ae01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21371432_b0c56a39",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2022-02-15T02:20:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "35f044b8_fa01f1d7",
+      "range": {
+        "startLine": 208,
+        "startChar": 5,
+        "endLine": 208,
+        "endChar": 25
+      },
+      "revId": "2fdfd32c7335211e2ef432b6f2af9dbb0308ae01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "508a438f_658b8dd3",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2022-02-15T02:20:32Z",
+      "side": 1,
+      "message": "I grouped test, logsName and requiredNum together as analysisOptions struct, and the struct is used in the logAnalysis struct and both analyzeAllLogs and analyzeLogsForStatus methods.",
+      "parentUuid": "ea76e5ad_255b67ac",
       "range": {
         "startLine": 208,
         "startChar": 46,
@@ -190,6 +322,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a8fbb20_4af7cbc1",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2022-02-15T02:20:32Z",
+      "side": 1,
+      "message": "I wrote a newLogAnalysis method and changed the transformLogsToHashes method to an instance method.",
+      "parentUuid": "90dfb928_611291c8",
+      "range": {
+        "startLine": 237,
+        "startChar": 86,
+        "endLine": 237,
+        "endChar": 164
+      },
+      "revId": "2fdfd32c7335211e2ef432b6f2af9dbb0308ae01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a65a59b8_1cd7984f",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2022-02-15T02:20:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f76b6c4_72db4898",
+      "range": {
+        "startLine": 237,
+        "startChar": 110,
+        "endLine": 237,
+        "endChar": 125
+      },
+      "revId": "2fdfd32c7335211e2ef432b6f2af9dbb0308ae01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "441962e8_7bccab1c",
@@ -203,6 +383,30 @@
       "writtenOn": "2022-02-10T06:47:35Z",
       "side": 1,
       "message": "maps are passed by reference, so you will be updating the map passed into this function already, there is no need to return it.\n\nNot for this CL, but a lot of this code could probably be cleaned up by using a struct to hold the map(s) of hashes, and making several of the functions here methods on the struct.\n\ne.g. \n\na :\u003d NewHighlighter(targetLogContents)\na.AddReferenceLog(status, referenceLogContents)\n...\nhighlightedLines :\u003d a.HighlightedLines()",
+      "range": {
+        "startLine": 254,
+        "startChar": 75,
+        "endLine": 254,
+        "endChar": 89
+      },
+      "revId": "2fdfd32c7335211e2ef432b6f2af9dbb0308ae01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b40b37bd_3edc71df",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2022-02-15T02:20:32Z",
+      "side": 1,
+      "message": "For the methods on the struct, I just realized about it - if time permitted, I will try to fix some of them.",
+      "parentUuid": "441962e8_7bccab1c",
       "range": {
         "startLine": 254,
         "startChar": 75,
@@ -236,6 +440,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "21d89793_a1613fdc",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2022-02-15T02:20:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f1d926a_ae7acc1e",
+      "range": {
+        "startLine": 271,
+        "startChar": 5,
+        "endLine": 271,
+        "endChar": 23
+      },
+      "revId": "2fdfd32c7335211e2ef432b6f2af9dbb0308ae01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cd108f84_ff819399",
@@ -249,6 +477,30 @@
       "writtenOn": "2022-02-10T21:48:17Z",
       "side": 1,
       "message": "lots of parameters here, maybe some or all of these can be wrapped into a struct. \n\ne.g. \n```\ntype logSearchOptions struct {\n   Date time.Time\n   Test string\n   Board string\n   TargetTaskID string\n   ...\n}\n```",
+      "range": {
+        "startLine": 300,
+        "startChar": 47,
+        "endLine": 300,
+        "endChar": 129
+      },
+      "revId": "2fdfd32c7335211e2ef432b6f2af9dbb0308ae01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1950b16_5621fc80",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2022-02-15T02:20:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd108f84_ff819399",
       "range": {
         "startLine": 300,
         "startChar": 47,
