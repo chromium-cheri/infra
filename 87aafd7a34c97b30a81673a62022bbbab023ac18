@@ -22,6 +22,30 @@
       },
       "revId": "87aafd7a34c97b30a81673a62022bbbab023ac18",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0a05c7c_17c54884",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/fleet.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 2299,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2022-02-15T08:42:16Z",
+      "side": 1,
+      "message": "I removed Private_User from the code and deprecated Is_test_valid. I added a new TestMessage proto message to encapsulate status code and message. I am not calling it Status as that is a generic name and these status codes are very specific to this use case.",
+      "parentUuid": "e6369d08_edf67f82",
+      "range": {
+        "startLine": 2288,
+        "startChar": 0,
+        "endLine": 2299,
+        "endChar": 28
+      },
+      "revId": "87aafd7a34c97b30a81673a62022bbbab023ac18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
