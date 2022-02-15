@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbd22bc7_c880583f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275796
+      },
+      "writtenOn": "2022-02-15T04:58:11Z",
+      "side": 1,
+      "message": "Hey Weiwei,\n\nThe way this is implemented right now with overwriting the innerHTML feels like a massive hack, but I don\u0027t know enough about this framework to think of a better way. Is there some way I can set multiple possible ways it can be rendered from within the html file and switch between them by setting a variable or something? Any suggestions for a better way of doing this are welcome.",
+      "revId": "0d2842cf84e2f5a34659674c27abd78d69d88dd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
