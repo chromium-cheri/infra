@@ -51,6 +51,24 @@
       "parentUuid": "87060f42_29ee296a",
       "revId": "b7084b60acf5228ed4e47395b60f30585442c1b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "989931de_18817afe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1326772
+      },
+      "writtenOn": "2022-02-15T01:05:55Z",
+      "side": 1,
+      "message": "Ah sorry I missed the arm part. Actually we don\u0027t use the binary on arm device. So maybe not building on arm to save some resources. Created a cl for that.",
+      "parentUuid": "f40934ab_3199bd75",
+      "revId": "b7084b60acf5228ed4e47395b60f30585442c1b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
