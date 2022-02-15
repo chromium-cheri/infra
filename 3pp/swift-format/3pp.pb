@@ -5,6 +5,7 @@ create {
       repo: "https://github.com/apple/swift-format.git"
       tag_pattern: "0.%s00.0"
     }
+    patch_version: "chromium.1"
   }
   build {}
 }
