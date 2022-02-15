@@ -33,6 +33,42 @@
       "message": "LGTM\n\nWonder why not use need_deploy or the device is in middle and is it waiting to finish some deployment process which executed parallel by some external tasks.",
       "revId": "405962b4297e1d59973785bf685f966e6c1ccb31",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af214b82_ede82765",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-02-15T00:37:11Z",
+      "side": 1,
+      "message": "browser lab admins deploy bots manually, so they mark the bots they already did sth to as deploying to remind. Needs_deploy means zero deployment effort is done to them.",
+      "parentUuid": "e2e22cff_de8a0547",
+      "revId": "405962b4297e1d59973785bf685f966e6c1ccb31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a4fbab6_13f742b5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-02-15T00:37:11Z",
+      "side": 1,
+      "message": "yes, I don\u0027t think any os bots have this status.",
+      "parentUuid": "9c666b98_c594e023",
+      "revId": "405962b4297e1d59973785bf685f966e6c1ccb31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
