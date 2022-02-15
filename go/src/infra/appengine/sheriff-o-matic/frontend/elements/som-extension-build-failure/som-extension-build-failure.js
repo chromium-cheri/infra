@@ -24,6 +24,7 @@ class SomExtensionBuildFailure extends Polymer.mixinBehaviors(
         computed: '_computeSuspectedCls(extension)',
       },
       tree: String,
+      bugs: Array,
       _culprits: {
         type: Array,
         computed: '_computeCulprits(extension)',
@@ -253,12 +254,30 @@ class SomExtensionBuildFailure extends Polymer.mixinBehaviors(
 
   _handleCopyDisableCommandToClipboard(evt) {
     const testName = evt.model.test.test_name;
-    const command = "tools/disable_tests/disable '" + testName + "'";
+    let command = "tools/disable_tests/disable '" + testName + "'";
+    if (this.bugs.length === 1) {
+      // Add the bug ID if present. Only do it if there's exactly one. If there
+      // are more than one we don't know which one to use.
+      command += " -b " + this.bugs[0].id;
+    }
 
     navigator.clipboard.writeText(command).then(function() {},
         function(err) {
           console.log(err);
         });
+
+    // If the user happened to click on the icon or on the <sup>BETA</sup>, then
+    // that will be the target, and replacing the innerHTML won't replace the
+    // entire contents of the button. Handle such cases and traverse to the
+    // parent.
+    let target = evt.target;
+    while (target.tagName !== "BUTTON") {
+      target = target.parentElement;
+    }
+
+    // Change the contents of the button to give feedback to the user that the
+    // copy happened successfully.
+    target.innerHTML = `<iron-icon class="copy-disable-command-successful-icon" icon="check"></iron-icon>Copied!`;
   }
 
   _linkForCL(cl) {
