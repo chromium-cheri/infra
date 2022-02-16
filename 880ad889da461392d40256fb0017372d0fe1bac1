@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7c5fe1a_1af6c749",
+        "filename": "go/src/infra/cros/recovery/config_cros_repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-02-16T03:17:40Z",
+      "side": 1,
+      "message": "Gotcha, thanks for the explanation",
+      "parentUuid": "718ca011_6732de03",
+      "revId": "880ad889da461392d40256fb0017372d0fe1bac1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "91344058_bed42800",
