@@ -313,7 +313,7 @@ SPECS.update({
             pyversions=['py2', 'py3'],
             # patch_version is incremented to force a rebuild when fixes are
             # made to the build environment.
-            patch_version='chromium.6',
+            patch_version='chromium.7',
         ),
         SourceOrPrebuilt(
             'coverage',
