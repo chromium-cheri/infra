@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f5b3c08_7731ebde",
+        "filename": "go/src/infra/cros/recovery/config_servo.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-02-16T20:17:56Z",
+      "side": 1,
+      "message": "Ack. CL: https://chromium-review.googlesource.com/c/infra/infra/+/3469377",
+      "parentUuid": "d5b64ba9_2eac84db",
+      "range": {
+        "startLine": 17,
+        "startChar": 1,
+        "endLine": 18,
+        "endChar": 13
+      },
+      "revId": "cfdd35d7607098b91758e6f761efa7dca6d69399",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cd7906c6_72faf85f",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-02-15T03:50:15Z",
       "side": 1,
       "message": "please move after servo_v3_uptime",
+      "range": {
+        "startLine": 32,
+        "startChar": 1,
+        "endLine": 32,
+        "endChar": 21
+      },
+      "revId": "cfdd35d7607098b91758e6f761efa7dca6d69399",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4e407a7_3f366528",
+        "filename": "go/src/infra/cros/recovery/config_servo.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-02-16T20:17:56Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "cd7906c6_72faf85f",
       "range": {
         "startLine": 32,
         "startChar": 1,
@@ -64,6 +112,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "41964602_79afe5f7",
+        "filename": "go/src/infra/cros/recovery/config_servo.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 1103,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-02-16T20:17:56Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "baa8792f_5057e4e8",
+      "revId": "cfdd35d7607098b91758e6f761efa7dca6d69399",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1dbc7d94_2626e414",
@@ -77,6 +143,30 @@
       "writtenOn": "2022-02-15T03:50:15Z",
       "side": 1,
       "message": "that action is allowed only once, please set 2",
+      "range": {
+        "startLine": 1117,
+        "startChar": 2,
+        "endLine": 1117,
+        "endChar": 18
+      },
+      "revId": "cfdd35d7607098b91758e6f761efa7dca6d69399",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8755074_51527081",
+        "filename": "go/src/infra/cros/recovery/config_servo.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 1117,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-02-16T20:17:56Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1dbc7d94_2626e414",
       "range": {
         "startLine": 1117,
         "startChar": 2,
