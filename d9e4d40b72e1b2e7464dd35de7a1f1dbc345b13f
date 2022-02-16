@@ -158,6 +158,24 @@
       "message": "please add case with board and model with wrong values like ` model `. the same we can apply to the hostname also.\n\nOne more ask to verify that we always lower case the values for IDs",
       "revId": "d9e4d40b72e1b2e7464dd35de7a1f1dbc345b13f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f359d214_a3e3264d",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/internal/datastore/stableversion/satlab/satlab_stable_version_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-02-16T19:21:45Z",
+      "side": 1,
+      "message": "Partially done. I added a new test.\n\nI don\u0027t think that this is the right place to validate that the entry is in lowercase. I will do that in the body of the request.",
+      "parentUuid": "9698b6f8_62afe3f3",
+      "revId": "d9e4d40b72e1b2e7464dd35de7a1f1dbc345b13f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
