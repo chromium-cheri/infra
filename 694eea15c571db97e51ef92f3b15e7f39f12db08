@@ -16,6 +16,23 @@
       "message": "Merged with previous \"collection \u0026 analysis combination\" CL with newly fix on the reasonFormat escape problems.",
       "revId": "694eea15c571db97e51ef92f3b15e7f39f12db08",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1586bbf3_d9f9ed31",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2022-02-16T04:54:29Z",
+      "side": 1,
+      "message": "I will merge this CL first. \nAnd if the \"cleanReasonForFormat\" method needs further adjustment according to the feedback on considering characters escape for \"LIKE\" in BigQuery, I can fix it in the following CL.",
+      "revId": "694eea15c571db97e51ef92f3b15e7f39f12db08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
