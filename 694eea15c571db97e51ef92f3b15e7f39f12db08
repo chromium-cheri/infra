@@ -33,7 +33,121 @@
       "message": "I will merge this CL first. \nAnd if the \"cleanReasonForFormat\" method needs further adjustment according to the feedback on considering characters escape for \"LIKE\" in BigQuery, I can fix it in the following CL.",
       "revId": "694eea15c571db97e51ef92f3b15e7f39f12db08",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48aad10c_b62ee9ed",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-02-16T05:06:14Z",
+      "side": 1,
+      "message": "optional: What about:\nreasonFormat is format of failure reason to look for, expressed as a LIKE expression, e.g. \"could not connect to %.%.%.%\".",
+      "range": {
+        "startLine": 86,
+        "startChar": 24,
+        "endLine": 86,
+        "endChar": 97
+      },
+      "revId": "694eea15c571db97e51ef92f3b15e7f39f12db08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "664e02a2_8937404e",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-02-16T05:06:14Z",
+      "side": 1,
+      "message": "nit/grammar: stay",
+      "range": {
+        "startLine": 86,
+        "startChar": 64,
+        "endLine": 86,
+        "endChar": 68
+      },
+      "revId": "694eea15c571db97e51ef92f3b15e7f39f12db08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f2f329a_9c9dbbd8",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-02-16T05:06:14Z",
+      "side": 1,
+      "message": "nit/naming: extractReasonFormat ?\n\nand in the method description, maybe explicitly mention the method returns a LIKE expression matching similar failure reasons.",
+      "range": {
+        "startLine": 226,
+        "startChar": 5,
+        "endLine": 226,
+        "endChar": 25
+      },
+      "revId": "694eea15c571db97e51ef92f3b15e7f39f12db08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83772316_f704a675",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-02-16T05:06:14Z",
+      "side": 1,
+      "message": "you may prefer to express strings with backticks (`) as that is probably clearer. Dealing with escaping in the string literals you are using to do escaping can be confusing :)\n\nhttps://go.dev/ref/spec#String_literals",
+      "range": {
+        "startLine": 227,
+        "startChar": 37,
+        "endLine": 227,
+        "endChar": 41
+      },
+      "revId": "694eea15c571db97e51ef92f3b15e7f39f12db08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d22deb67_f38612e6",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-02-16T05:06:14Z",
+      "side": 1,
+      "message": "If you delete backslashes in the original reason, then cleaned reason may no longer match the original reason. The correct substitution is probably \"\\\\\\\\\", i.e. an escaped backslash.",
+      "range": {
+        "startLine": 227,
+        "startChar": 43,
+        "endLine": 227,
+        "endChar": 45
+      },
+      "revId": "694eea15c571db97e51ef92f3b15e7f39f12db08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
-  ],
-  "submitRequirementResults": []
+  ]
 }
