@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "718ca011_6732de03",
+        "filename": "go/src/infra/cros/recovery/config_cros_repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-16T03:14:21Z",
+      "side": 1,
+      "message": "That is revers action so if condition passed then action `servo_state_is_not_working` is not true, if it passed then it will be removed from parent as not applicable (passed).",
+      "parentUuid": "226311a8_a8a365a1",
+      "revId": "880ad889da461392d40256fb0017372d0fe1bac1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "91344058_bed42800",
         "filename": "go/src/infra/cros/recovery/internal/components/cros/firmware/firmware.go",
         "patchSetId": 2
@@ -31,6 +49,30 @@
       "writtenOn": "2022-02-15T20:35:15Z",
       "side": 1,
       "message": "nit: filePath",
+      "range": {
+        "startLine": 100,
+        "startChar": 45,
+        "endLine": 100,
+        "endChar": 46
+      },
+      "revId": "880ad889da461392d40256fb0017372d0fe1bac1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "417cc2d7_c9638ccc",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/firmware/firmware.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-16T03:14:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "91344058_bed42800",
       "range": {
         "startLine": 100,
         "startChar": 45,
@@ -54,6 +96,24 @@
       "writtenOn": "2022-02-15T20:35:15Z",
       "side": 1,
       "message": "nit: Consider pack all args in a struct, as we may need other args later.(e.g. --wp, --host_only).",
+      "revId": "880ad889da461392d40256fb0017372d0fe1bac1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba46d7f5_6ea931dc",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/firmware/firmware_updater.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-16T03:14:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b92d5093_9b2fbe94",
       "revId": "880ad889da461392d40256fb0017372d0fe1bac1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
