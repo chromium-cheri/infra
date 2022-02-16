@@ -447,6 +447,28 @@ const crosRepairPlanActions = `
 	"exec_timeout": {
 		"seconds":3000
 	}
+},
+"cros_match_cros_version_to_inventory":{
+	"docs":[
+			"Verify that cros-version match version on the host."
+	],
+	"dependencies":[
+		"cros_ssh"
+	 ],
+	"recovery_actions": [
+		"cros_update_provision_os_version"
+	]
+},
+"cros_match_job_repo_url_version_to_inventory":{
+	"docs":[
+		"Verify that job_repo_url matches the version on the host."
+	],
+	"dependencies":[
+		"cros_ssh"
+	 ],
+	"recovery_actions": [
+		"cros_update_job_repo_url"
+	]
 }
 `
 
