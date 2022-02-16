@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0537691f_4dd3cfd7",
+        "filename": "go/src/infra/cros/cmd/labservice/internal/ufs/cache/cache.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1449997
+      },
+      "writtenOn": "2022-02-16T22:31:41Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "7dbfde47_bcc477e3",
+      "range": {
+        "startLine": 28,
+        "startChar": 70,
+        "endLine": 28,
+        "endChar": 71
+      },
+      "revId": "fa493384c8b21d76efa27aa69e0486f58d67c002",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9f19272e_e7263fce",
@@ -71,6 +95,30 @@
       "writtenOn": "2022-02-16T20:35:44Z",
       "side": 1,
       "message": "Does this have to be an exported name? Seems it only used in the package.",
+      "range": {
+        "startLine": 50,
+        "startChar": 24,
+        "endLine": 50,
+        "endChar": 34
+      },
+      "revId": "fa493384c8b21d76efa27aa69e0486f58d67c002",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8028147b_e0c93fbd",
+        "filename": "go/src/infra/cros/cmd/labservice/internal/ufs/cache/subnets.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1449997
+      },
+      "writtenOn": "2022-02-16T22:31:41Z",
+      "side": 1,
+      "message": "Good point, Done!",
+      "parentUuid": "9f19272e_e7263fce",
       "range": {
         "startLine": 50,
         "startChar": 24,
