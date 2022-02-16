@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05bb4d69_59b14c16",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-02-16T23:23:51Z",
+      "side": 1,
+      "message": "Otabek, this is the config change for the provision repair. \n\nI also completed the changes in the repair execs for this, but then discovered that it was already implemented in provision.go. \n\nHence, only the config change is required to attach the repair with the verification. \n\nCan you kindly review this? ",
+      "revId": "7ad3ecbe2ae0413f30764a2dc520fec213041fd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
