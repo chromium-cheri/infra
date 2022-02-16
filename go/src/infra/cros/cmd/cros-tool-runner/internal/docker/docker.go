@@ -60,13 +60,13 @@ type Docker struct {
 func (d *Docker) PullImage(ctx context.Context) (err error) {
 	if d.RequestedImageName != "" {
 		d.pulledImage = d.RequestedImageName
-		if err = pullImage(ctx, d.pulledImage); err == nil {
+		if err = PullImage(ctx, d.pulledImage); err == nil {
 			return nil
 		}
 	}
 	if d.FallbackImageName != "" {
 		d.pulledImage = d.FallbackImageName
-		if err = pullImage(ctx, d.pulledImage); err == nil {
+		if err = PullImage(ctx, d.pulledImage); err == nil {
 			return nil
 		}
 	}
@@ -76,9 +76,9 @@ func (d *Docker) PullImage(ctx context.Context) (err error) {
 	return errors.Reason("pull image: failed").Err()
 }
 
-// pullImage pulls image by docker-cli.
+// PullImage pulls image by docker-cli.
 // docker-cli has to have permission to download images from required repos.
-func pullImage(ctx context.Context, image string) error {
+func PullImage(ctx context.Context, image string) error {
 	cmd := exec.Command("docker", "pull", image)
 	stdout, stderr, err := common.RunWithTimeout(ctx, cmd, 2*time.Minute, true)
 	common.PrintToLog(fmt.Sprintf("Pull image %q", image), stdout, stderr)
