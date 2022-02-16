@@ -22,6 +22,30 @@
       },
       "revId": "9e145de00287565e2f2d3da14f7d9bf04bef05e4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5329c52b_8042e57a",
+        "filename": "go/src/infra/appengine/crosskylabadmin/api/fleet/v1/inventory.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 771,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-02-16T17:49:11Z",
+      "side": 1,
+      "message": "I think we should not do that. I\u0027m trying to minimize the differences between satlab and the main lab.\n\nFor the production path, right now, we do not need satlabs to identify themselves as satlabs. I think we should keep it this way.\n\nFor diagnostic purposes though, satlab and the mainlab are very different. I think we should allow fields that are specifically designed to support a diagnostic use case, as long as they are clearly documented. What do you think?",
+      "parentUuid": "a188e1a4_f75df9a7",
+      "range": {
+        "startLine": 771,
+        "startChar": 9,
+        "endLine": 771,
+        "endChar": 33
+      },
+      "revId": "9e145de00287565e2f2d3da14f7d9bf04bef05e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
