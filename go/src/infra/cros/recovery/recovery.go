@@ -31,6 +31,11 @@ const (
 	// Flag to enable create proxy for when running agains device in test
 	// network from workstation. Keep always false when merge it.
 	useProxyForSSHAccess = false
+	// Default DUT used for the middle proxy between local workstation and
+	// labstation in the Lab.
+	// Since the connection between local and lab is usually unstable after the
+	// device in lab reboot, need a middle DUT for middle proxy bridge.
+	defaultMiddleDUTResourceName = "chromeos4-row9-rack13-host1"
 )
 
 // Run runs the recovery tasks against the provided unit.
@@ -341,7 +346,7 @@ func runDUTPlans(ctx context.Context, dut *tlw.Dut, config *planpb.Configuration
 				if sh := execArgs.DUT.ServoHost; sh != nil && sh.Name == resource && sh.ContainerName != "" {
 					continue
 				}
-				if err := localproxy.RegHost(ctx, resource); err != nil {
+				if err := localproxy.RegHost(ctx, resource, defaultMiddleDUTResourceName); err != nil {
 					return errors.Annotate(err, "run plans: create proxy for %q", resource).Err()
 				}
 			}

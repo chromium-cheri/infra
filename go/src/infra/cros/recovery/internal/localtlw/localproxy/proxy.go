@@ -18,6 +18,8 @@ import (
 var (
 	// Pool all proxies used in app.
 	proxyPool = make(map[string]*proxy)
+	// Port for connection to the default middle DUT.
+	defaultPortToDUT = 9998
 )
 
 // Proxy holds info for active running ssh proxy for requested host.
@@ -28,14 +30,17 @@ type proxy struct {
 }
 
 // newProxy creates if not exist or returns existing proxy from pool.
-func newProxy(ctx context.Context, host string, port int) *proxy {
+func newProxy(ctx context.Context, host string, port int, defaultMiddleDUTResourceName string) *proxy {
 	p, ok := proxyPool[host]
 	if !ok {
 		p = &proxy{
 			requestHost: host,
 			port:        port,
 		}
-		p.cmd = exec.CommandContext(ctx, "ssh", "-f", "-N", "-L", fmt.Sprintf("%d:127.0.0.1:22", p.port), fmt.Sprintf("root@%s", p.requestHost))
+		p.cmd = exec.CommandContext(ctx, "ssh", "-f", "-N",
+			"-L", fmt.Sprintf("%d:127.0.0.1:22", defaultPortToDUT),
+			"-L", fmt.Sprintf("%d:%s:22", p.port, p.requestHost),
+			fmt.Sprintf("root@%s", defaultMiddleDUTResourceName))
 		initSystemProcAttr(p)
 		stderr, err := p.cmd.StderrPipe()
 		if err != nil {

@@ -20,9 +20,9 @@ var (
 
 // RegHost registers the hostname for proxy connections map.
 // If hostname i snot known then new proxy will be created and register to map.
-func RegHost(ctx context.Context, hostname string) error {
+func RegHost(ctx context.Context, hostname string, defaultMiddleDUTResourceName string) error {
 	if _, ok := hostProxyPortMap[hostname]; !ok {
-		p := newProxy(ctx, hostname, lastUsedProxyPort)
+		p := newProxy(ctx, hostname, lastUsedProxyPort, defaultMiddleDUTResourceName)
 		if p.Port() == lastUsedProxyPort {
 			lastUsedProxyPort++
 		}
