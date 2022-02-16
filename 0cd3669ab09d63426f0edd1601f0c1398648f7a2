@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afd4ec60_d204d95b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2022-02-16T19:34:04Z",
+      "side": 1,
+      "message": "Do we have a test that verifies the success and failure callbacks?",
+      "revId": "0cd3669ab09d63426f0edd1601f0c1398648f7a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac3e4751_6348af60",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/CustomQuestionsStep.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2022-02-16T19:34:04Z",
+      "side": 1,
+      "message": "Do we need this query parameter?",
+      "range": {
+        "startLine": 84,
+        "startChar": 65,
+        "endLine": 84,
+        "endChar": 71
+      },
+      "revId": "0cd3669ab09d63426f0edd1601f0c1398648f7a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
