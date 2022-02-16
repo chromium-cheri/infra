@@ -15,7 +15,7 @@ import (
 	"infra/libs/skylab/autotest/hostinfo"
 
 	"infra/cmd/skylab_swarming_worker/internal/swmbot"
-	h_hostinfo "infra/cmd/skylab_swarming_worker/internal/swmbot/harness/hostinfo"
+	harnessHostinfo "infra/cmd/skylab_swarming_worker/internal/swmbot/harness/hostinfo"
 	"infra/cmd/skylab_swarming_worker/internal/swmbot/harness/labelupdater"
 	"infra/cmd/skylab_swarming_worker/internal/swmbot/harness/localdutinfo"
 	"infra/cmd/skylab_swarming_worker/internal/swmbot/harness/resultsdir"
@@ -51,9 +51,20 @@ func (dh *DUTHarness) Close(ctx context.Context) error {
 	return nil
 }
 
-func makeDUTHarness(b *swmbot.Info) *DUTHarness {
+func makeDUTHarnessWithId(b *swmbot.Info) *DUTHarness {
 	return &DUTHarness{
 		BotInfo: b,
+		DUTID:   b.BotDUTID,
+		labelUpdater: &labelupdater.LabelUpdater{
+			BotInfo: b,
+		},
+	}
+}
+
+func makeDUTHarnessWithHostname(b *swmbot.Info, hostname string) *DUTHarness {
+	return &DUTHarness{
+		BotInfo:     b,
+		DUTHostname: hostname,
 		labelUpdater: &labelupdater.LabelUpdater{
 			BotInfo: b,
 		},
@@ -89,7 +100,7 @@ func (dh *DUTHarness) loadUFSDUTInfo(ctx context.Context) (*inventory.DeviceUnde
 	} else {
 		dh.err = errors.Reason("Both DUTID and DUTHostname field is empty.").Err()
 	}
-	if dh.err != nil {
+	if s == nil || dh.err != nil {
 		return nil, nil
 	}
 	// We overwrite both DUTHostname and DUTID based on UFS data because in
@@ -105,7 +116,7 @@ func (dh *DUTHarness) makeHostInfo(d *inventory.DeviceUnderTest, stableVersion m
 	if dh.err != nil {
 		return nil
 	}
-	hip := h_hostinfo.FromDUT(d, stableVersion)
+	hip := harnessHostinfo.FromDUT(d, stableVersion)
 	dh.closers = append(dh.closers, hip)
 	return hip.HostInfo
 }
@@ -114,7 +125,7 @@ func (dh *DUTHarness) addLocalStateToHostInfo(hi *hostinfo.HostInfo) {
 	if dh.err != nil {
 		return
 	}
-	hib := h_hostinfo.BorrowLocalDUTState(hi, dh.LocalState)
+	hib := harnessHostinfo.BorrowLocalDUTState(hi, dh.LocalState)
 	dh.closers = append(dh.closers, hib)
 }
 
@@ -135,7 +146,7 @@ func (dh *DUTHarness) exposeHostInfo(hi *hostinfo.HostInfo) {
 	if dh.err != nil {
 		return
 	}
-	hif, err := h_hostinfo.Expose(hi, dh.ResultsDir, dh.DUTHostname)
+	hif, err := harnessHostinfo.Expose(hi, dh.ResultsDir, dh.DUTHostname)
 	if err != nil {
 		dh.err = err
 		return
