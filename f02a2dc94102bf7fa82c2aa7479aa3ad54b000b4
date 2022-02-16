@@ -26,6 +26,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2b49e10f_f8452932",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/IssueWizardDescriptionsUtils.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-02-16T22:31:38Z",
+      "side": 1,
+      "message": "Similar thoughts as previous CLs as to whether we should do components as a separate function, and whether we can configure more of it in ISSUE_WIZARD_QUESTIONS so that future changes only affect one place.",
+      "revId": "f02a2dc94102bf7fa82c2aa7479aa3ad54b000b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "105abedd_8b3c6d42",
         "filename": "appengine/monorail/static_src/react/issue-wizard/IssueWizardUtils.tsx",
         "patchSetId": 2
