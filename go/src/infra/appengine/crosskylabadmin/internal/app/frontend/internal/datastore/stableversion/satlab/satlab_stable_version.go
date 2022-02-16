@@ -24,6 +24,10 @@ import (
 	"go.chromium.org/luci/gae/service/datastore"
 
 	"infra/appengine/crosskylabadmin/api/fleet/v1"
+
+	// See https://bugs.chromium.org/p/chromium/issues/detail?id=1242998 for details.
+	// TODO(gregorynisbet): Remove this once new behavior is default.
+	_ "go.chromium.org/luci/gae/service/datastore/crbug1242998safeget"
 )
 
 const SatlabStableVersionKind = "satlab_stable_version"
@@ -89,4 +93,13 @@ func PutSatlabStableVersionEntry(ctx context.Context, entry *SatlabStableVersion
 		return errors.Annotate(err, "put satlab stable version entry").Err()
 	}
 	return nil
+}
+
+// GetSatlabStableVersionEntryByID uses the ID to look up a satlab stable entry.
+func GetSatlabStableVersionEntryByID(ctx context.Context, id string) (*SatlabStableVersionEntry, error) {
+	entry := &SatlabStableVersionEntry{ID: id}
+	if err := datastore.Get(ctx, entry); err != nil {
+		return nil, errors.Annotate(err, "get satlab stable version entry").Err()
+	}
+	return entry, nil
 }
