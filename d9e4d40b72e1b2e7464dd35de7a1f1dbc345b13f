@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5e52565_7bc733a7",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/internal/datastore/stableversion/satlab/satlab_stable_version.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-02-16T19:17:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d5882ce7_04a31b9a",
+      "range": {
+        "startLine": 59,
+        "startChar": 14,
+        "endLine": 59,
+        "endChar": 48
+      },
+      "revId": "d9e4d40b72e1b2e7464dd35de7a1f1dbc345b13f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "70ab6cac_95ce2cb8",
@@ -85,6 +109,30 @@
       "writtenOn": "2022-02-16T06:26:40Z",
       "side": 1,
       "message": "simplify to\n\nreturn \u0026SatlabStableVersionEntry{\n    ID: helperfunction(stratgy, board, model, hostname)\n    os: ...\n    Base64..: bytes,\n    ...\n}, nil?",
+      "range": {
+        "startLine": 68,
+        "startChar": 1,
+        "endLine": 71,
+        "endChar": 20
+      },
+      "revId": "d9e4d40b72e1b2e7464dd35de7a1f1dbc345b13f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "701baa40_31b7d1d4",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/internal/datastore/stableversion/satlab/satlab_stable_version.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-02-16T19:17:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "70ab6cac_95ce2cb8",
       "range": {
         "startLine": 68,
         "startChar": 1,
