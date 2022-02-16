@@ -45,76 +45,32 @@ type LogsInfo struct {
 	Board string
 	// Status is the status of test for the downloaded logs (usually FAIL/GOOD).
 	Status string
+	// Reason is the failure reason of a failing test (or null for a passing test).
+	Reason string
 }
 
-// logLine records all necessary information of a log line in the target test result for analysis and comparisons.
-type logLine struct {
-	// original is the original record of a log line.
-	original string
-	// hash is the hash code of the cleaned log line.
-	hash uint64
-	// failCount is the count that the log line matches a failing log among all reference failed test results.
-	failCount int
-	// passCount is the count that the log line matches a passing log among all reference good test results.
-	passCount int
+// LogLine records all necessary information of a log line in the target test result for analysis and comparisons.
+type LogLine struct {
+	// Original is the original record of a log line.
+	Original string
+	// Hash is the hash code of the cleaned log line.
+	Hash uint64
+	// FailCount is the count that the log line matches a failing log among all reference failed test results.
+	FailCount int
+	// PassCount is the count that the log line matches a passing log among all reference good test results.
+	PassCount int
 }
 
-// referenceURLs records all log URLs of reference test results (i.e. logs from other runs of the same test, used for analysis).
-type referenceURLs struct {
-	// failTarget is for failing logs with the same board as the target test.
-	failTarget []string
-	// passTarget is for passing logs with the same board as the target test.
-	passTarget []string
-	// failOther is for failing logs with different boards from the target test.
-	failOther []string
-	// passOther is for passing logs with different boards from the target test.
-	passOther []string
-}
-
-// logSearchOptions lists all the parameters required to find the logs' URLs of all reference tests.
-type logSearchOptions struct {
-	// date is the beginning searching date, which should be the most recent searching date.
-	date time.Time
-	// test name required for the reference tests (i.e. test name of the target test).
-	test string
-	// board of the target test, which should be preferred the same in search.
-	board string
-	// targetTaskID is the task ID of the target test.
-	targetTaskID string
-	// requiredNum is the required number of reference tests in either test status.
-	requiredNum int
-	// searchDaysBound for all reference tests from history.
-	searchDaysBound int
-}
-
-// analysisOptions lists the parameters inserted by the user and required for analysis.
-type analysisOptions struct {
-	// test name of the target and reference tests.
-	test string
-	// logsName of the test for analysis.
-	logsName string
-	// requiredNum is the required number of reference tests in either test status.
-	requiredNum int
-}
-
-// analysisResults that will be used to calculate the predictive powers and finally demostrate to users.
-type analysisResults struct {
-	// logLines for the target analysis test.
-	logLines []logLine
-	// totalFails is the total number of failing reference logs in the analysis.
-	totalFails int
-	// totalPasses is the total number of passing reference logs in the analysis.
-	totalPasses int
-	// Warnings that should be displayed to the user.
-	warnings []string
-}
-
-// logAnalysis records the log line analysis statistics.
-type logAnalysis struct {
-	// hashFileCounts records each log line hash with its corresponding number of occurrence among reference files.
-	hashFileCounts map[uint64]int
-	// logsAnalyzed is the number of logs that have been analyzed.
-	logsAnalyzed int
+// ReferenceURLs records all log URLs of reference tests.
+type ReferenceURLs struct {
+	// FailTarget is for failing logs with the same board as the target test.
+	FailTarget []string
+	// PassTarget is for passing logs with the same board as the target test.
+	PassTarget []string
+	// FailOther is for failing logs with different boards from the target test.
+	FailOther []string
+	// PassOther is for passing logs with different boards from the target test.
+	PassOther []string
 }
 
 // HighlightedLine is a single line that will be displayed to the user.
@@ -146,8 +102,12 @@ var (
 	testRE   = regexp.MustCompile(`tast.(\w+).(\w+)(.(\w+))?$`)
 	portRE   = regexp.MustCompile(`:[0-9]+`)
 
-	removalHex = regexp.MustCompile("( )?[+]?0[xX]([0-9a-fA-F]+)(,)?")
-	removal    = regexp.MustCompile("[0-9\t\n]")
+	removal        = regexp.MustCompile(`[0-9\t\n]`)
+	removalHex     = regexp.MustCompile(`( )?[+]?0[xX]([0-9a-fA-F]+)(,)?`)
+	removalBracket = regexp.MustCompile(`(\[(.+)\])|(\{(.+)\})|(\((.+)\))|(\<(.+)\>)`)
+	shortenSign    = regexp.MustCompile(`[%]+`)
+
+	statuses = []string{"GOOD", "FAIL"}
 
 	tpl *template.Template
 )
@@ -185,42 +145,57 @@ func main() {
 	if err != nil {
 		log.Fatalf("Error finding the target log information to download: %v", err)
 	}
-	logLines, err := readTargetLogLines(ctx, targetLog, *test, logsName)
+	reasonFormat := cleanReasonForFormat(targetLog.Reason)
+	logLines, err := saveLineStatistics(ctx, targetLog, *test, logsName)
 	if err != nil {
 		log.Fatalf("Error saving log line statistics: %v", err)
 	}
-	referenceURLs, err := findReferenceLogURLs(ctx, logSearchOptions{date, *test, targetLog.Board, *taskID, *requiredNum, searchDaysBound})
+	referenceURLs, err := findReferenceLogURLs(ctx, date, *test, targetLog.Board, *taskID, reasonFormat, *requiredNum, searchDaysBound)
 	if err != nil {
 		log.Fatalf("Error finding log urls of all reference logs: %v", err)
 	}
-	analysisResults := analyzeAllLogs(ctx, logLines, referenceURLs, analysisOptions{*test, logsName, *requiredNum})
+	logLines, totalFails, totalPasses, warnings := analyzeAllLogs(ctx, logLines, referenceURLs, statuses, *test, logsName, *requiredNum)
+	if totalFails == 0 || totalPasses == 0 {
+		log.Fatalf("Error due to zero (failing and/or passing) reference tests: got %v failing and %v passing references", totalFails, totalPasses)
+	}
 
 	log.Println("Loading the highlighter web...")
 	tpl = template.Must(template.ParseFiles("demo.html"))
 	http.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
 		data := WebData{
-			Warnings:         analysisResults.warnings,
-			HighlightedLines: highlightLines(analysisResults.totalFails, analysisResults.totalPasses, analysisResults.logLines),
+			Warnings:         warnings,
+			HighlightedLines: highlightLines(totalFails, totalPasses, logLines),
 		}
 		log.Println("Refresh the web page")
 		err := tpl.Execute(w, data)
 		if err != nil {
-			log.Println("Error executing template: ", err)
+			log.Println("execute template: ", err)
 			http.Error(w, "Internal server error", http.StatusInternalServerError)
 		}
 	})
 	log.Fatal(http.ListenAndServe(*port, nil))
 }
 
+// cleanReasonForFormat gets the failure reason format of the target test by cleaning useless data.
+func cleanReasonForFormat(reason string) string {
+	reason = strings.ReplaceAll(reason, "\\", "")
+	reason = strings.ReplaceAll(reason, "%", "\\%")
+	reason = strings.ReplaceAll(reason, "_", "\\_")
+	reason = removal.ReplaceAllString(reason, "%")
+	reason = removalBracket.ReplaceAllString(reason, "%")
+	reason = shortenSign.ReplaceAllString(reason, "%")
+	return reason
+}
+
 // highlightLines highlights log lines with different colours and saturations based on their predictive powers.
-func highlightLines(totalFails int, totalPasses int, logLines []logLine) []HighlightedLine {
+func highlightLines(totalFails int, totalPasses int, logLines []LogLine) []HighlightedLine {
 	var res []HighlightedLine
 	for _, line := range logLines {
-		predPower := calculatePredictivePower(line.failCount, line.passCount, totalFails, totalPasses)
+		predPower := calculatePredictivePower(line.FailCount, line.PassCount, totalFails, totalPasses)
 		// Saturation is calculated to make S in HSL colour change steadily from deep red (power=1.0) to lighter red to grey (power=0.5) to lighter green to deep green (power=0) when the predictive power decreases.
 		saturation := int(math.Floor(math.Abs(predPower-0.5) * 200))
 		// Predictive power is multiplied by 100 and rounded as an integer to show users.
-		res = append(res, HighlightedLine{line.original, math.Round(predPower * 100), saturation})
+		res = append(res, HighlightedLine{line.Original, math.Round(predPower * 100), saturation})
 	}
 	return res
 }
@@ -231,53 +206,71 @@ func calculatePredictivePower(failCount, passCount, totalFails, totalPasses int)
 }
 
 // analyzeAllLogs updates saved statistics of target log lines referring to all reference logs.
-func analyzeAllLogs(ctx context.Context, logLines []logLine, urls referenceURLs, analysisOptions analysisOptions) analysisResults {
+func analyzeAllLogs(ctx context.Context, logLines []LogLine, urls ReferenceURLs, statuses []string, test, logsName string, requiredNum int) ([]LogLine, int, int, []string) {
 	var totalFails int
 	var totalPasses int
 	var warnings []string
-	logLines, totalFails, warnings = analyzeLogsForStatus(ctx, "FAIL", logLines, warnings, urls.failTarget, urls.failOther, analysisOptions)
-	logLines, totalPasses, warnings = analyzeLogsForStatus(ctx, "GOOD", logLines, warnings, urls.passTarget, urls.passOther, analysisOptions)
-	if totalFails < analysisOptions.requiredNum || totalPasses < analysisOptions.requiredNum {
+	for _, status := range statuses {
+		if status == "FAIL" {
+			logLines, totalFails, warnings = analyzeOneStatusLogs(ctx, logLines, warnings, urls.FailTarget, urls.FailOther, status, test, logsName, requiredNum)
+		} else {
+			logLines, totalPasses, warnings = analyzeOneStatusLogs(ctx, logLines, warnings, urls.PassTarget, urls.PassOther, status, test, logsName, requiredNum)
+		}
+	}
+	if totalFails < requiredNum || totalPasses < requiredNum {
 		warnings = append(warnings, "Analysis might be inaccurate, insufficient (passing and/or failing) references overall.")
 	}
-	return analysisResults{logLines, totalFails, totalPasses, warnings}
+	return logLines, totalFails, totalPasses, warnings
 }
 
-// analyzeLogsForStatus updates saved statistics of target log lines referring to reference logs from a specific test status.
-func analyzeLogsForStatus(ctx context.Context, status string, logLines []logLine, warnings, targetURLs, otherURLs []string, analysisOptions analysisOptions) ([]logLine, int, []string) {
-	logAnalysis := newLogAnalysis()
-	logAnalysis.transformLogsToHashes(ctx, targetURLs, analysisOptions)
-	if logAnalysis.logsAnalyzed < analysisOptions.requiredNum {
-		warnings = append(warnings, "Analysis may be inaccurate, insufficient "+status+" references from the target board (required:"+strconv.Itoa(analysisOptions.requiredNum)+", got:"+strconv.Itoa(logAnalysis.logsAnalyzed)+").")
+// analyzeOneStatusLogs updates saved statistics of target log lines referring to reference logs from a specific test status.
+func analyzeOneStatusLogs(ctx context.Context, logLines []LogLine, warnings, targetURLs, otherURLs []string, status, test, logsName string, requiredNum int) ([]LogLine, int, []string) {
+	var count int
+	fileCountByHash := make(map[uint64]int)
+	fileCountByHash, count = transformLogsToHashes(ctx, targetURLs, test, logsName, count, requiredNum, fileCountByHash)
+	if count < requiredNum {
+		warnings = append(warnings, "Analysis may be inaccurate, insufficient "+status+" references from the target board (required:"+strconv.Itoa(requiredNum)+", got:"+strconv.Itoa(count)+").")
 	}
-	logAnalysis.transformLogsToHashes(ctx, otherURLs, analysisOptions)
-	logLines = compareLogLines(logLines, status == "FAIL", logAnalysis.hashFileCounts)
-	return logLines, logAnalysis.logsAnalyzed, warnings
+	fileCountByHash, count = transformLogsToHashes(ctx, otherURLs, test, logsName, count, requiredNum, fileCountByHash)
+	logLines = compareLogLines(logLines, status == "FAIL", fileCountByHash)
+	return logLines, count, warnings
 }
 
-// newLogAnalysis creates the initial logAnalysis struct.
-func newLogAnalysis() *logAnalysis {
-	return &logAnalysis{hashFileCounts: make(map[uint64]int), logsAnalyzed: 0}
+// compareLogLines compares log hashes of the target test with the recorded hashes information of reference tests under a specified test status (FAIL/GOOD).
+func compareLogLines(logLines []LogLine, testFailed bool, fileCountByHash map[uint64]int) []LogLine {
+	var res []LogLine
+	for _, line := range logLines {
+		if count, exist := fileCountByHash[line.Hash]; exist {
+			if testFailed {
+				line.FailCount += count
+			} else {
+				line.PassCount += count
+			}
+		}
+		res = append(res, line)
+	}
+	return res
 }
 
-// transformLogsToHashes transforms all reference test logs to hashes record given a group of log URLs.
-func (a *logAnalysis) transformLogsToHashes(ctx context.Context, urls []string, analysisOptions analysisOptions) {
+// transformLogsToHashes transforms all reference test logs to hashes given a group of log URLs.
+func transformLogsToHashes(ctx context.Context, urls []string, test, logsName string, count, requiredNum int, fileCountByHash map[uint64]int) (map[uint64]int, int) {
 	for _, url := range urls {
-		if a.logsAnalyzed >= analysisOptions.requiredNum {
+		if count >= requiredNum {
 			break
 		}
-		contents, err := readFileContents(ctx, url, analysisOptions.logsName, analysisOptions.test)
+		contents, err := readFileContents(ctx, url, logsName, test)
 		if err != nil {
 			log.Println("Warning: cannot read contents of a test log with logsURL: " + url)
 			continue
 		}
-		addSingleLogToHashes(contents, a.hashFileCounts)
-		a.logsAnalyzed += 1
+		fileCountByHash = addSingleLogToHashes(contents, fileCountByHash)
+		count += 1
 	}
+	return fileCountByHash, count
 }
 
 // addSingleLogToHashes adds a reference log content to a map with the log line hash as key and its count in all same-status reference logs as value.
-func addSingleLogToHashes(contents []byte, hashFileCounts map[uint64]int) {
+func addSingleLogToHashes(contents []byte, fileCountByHash map[uint64]int) map[uint64]int {
 	hashesRecord := make(map[uint64]bool)
 	for _, l := range strings.Split(string(contents), "\n") {
 		l = cleanLogLine(l)
@@ -287,47 +280,32 @@ func addSingleLogToHashes(contents []byte, hashFileCounts map[uint64]int) {
 		hash := hashLine(l)
 		if _, exist := hashesRecord[hash]; !exist {
 			hashesRecord[hash] = true
-			hashFileCounts[hash] += 1
+			fileCountByHash[hash] += 1
 		}
 	}
+	return fileCountByHash
 }
 
-// compareLogLines compares log hashes of the target test with the recorded hashes information of reference tests under a specified test status (FAIL/GOOD).
-func compareLogLines(logLines []logLine, testFailed bool, hashFileCounts map[uint64]int) []logLine {
-	var res []logLine
-	for _, line := range logLines {
-		if count, exist := hashFileCounts[line.hash]; exist {
-			if testFailed {
-				line.failCount += count
-			} else {
-				line.passCount += count
-			}
-		}
-		res = append(res, line)
-	}
-	return res
-}
-
-// readTargetLogLines saves log line statistics for all lines of the target log with the original contents and the corresponding hash codes.
-func readTargetLogLines(ctx context.Context, info LogsInfo, test, logsName string) ([]logLine, error) {
+// saveLineStatistics saves log line statistics for all lines of the target log with the original contents and the corresponding hash codes.
+func saveLineStatistics(ctx context.Context, info LogsInfo, test, logsName string) ([]LogLine, error) {
 	contents, err := readFileContents(ctx, info.LogsURL, logsName, test)
 	if err != nil {
 		return nil, errors.Annotate(err, "download log contents").Err()
 	}
-	var logLines []logLine
+	var logLines []LogLine
 	for _, line := range strings.Split(string(contents), "\n") {
-		logLines = append(logLines, logLine{line, hashLine(cleanLogLine(line)), 0, 0})
+		logLines = append(logLines, LogLine{line, hashLine(cleanLogLine(line)), 0, 0})
 	}
 	return logLines, nil
 }
 
 // cleanLogLine cleans each log line by removing hexadecimals, numbers, tabs and test time prefixes.
 func cleanLogLine(line string) string {
-	l := removalHex.ReplaceAllString(line, "")
-	l = removal.ReplaceAllString(l, "")
-	l = strings.TrimPrefix(l, "--T::.Z [::.] ")
-	l = strings.TrimPrefix(l, "--T::.Z ")
-	return l
+	line = removalHex.ReplaceAllString(line, "")
+	line = removal.ReplaceAllString(line, "")
+	line = strings.TrimPrefix(line, "--T::.Z [::.] ")
+	line = strings.TrimPrefix(line, "--T::.Z ")
+	return line
 }
 
 // hashLine transforms a string to a hash code.
@@ -338,27 +316,27 @@ func hashLine(line string) uint64 {
 }
 
 // findReferenceLogURLs finds the log URLs of all reference logs.
-func findReferenceLogURLs(ctx context.Context, searchOptions logSearchOptions) (referenceURLs, error) {
+func findReferenceLogURLs(ctx context.Context, date time.Time, test, board, targetTaskID, reasonFormat string, requiredNum, searchDaysBound int) (ReferenceURLs, error) {
 	var failTargetURLs []string
 	var passTargetURLs []string
 	var failOtherURLs []string
 	var passOtherURLs []string
-	remainingFails := searchOptions.requiredNum
-	remainingPasses := searchOptions.requiredNum
-	currentDate := searchOptions.date
+	remainingFails := requiredNum
+	remainingPasses := requiredNum
+	currentDate := date
 	// Terminates log downloads if the number of files for the specified board reaches expectations or if the test searching date is more than the required bound;
 	// otherwise, queries test results with the specific test name from different boards day by day.
-	for (remainingFails > 0 || remainingPasses > 0) && currentDate.After(time.Now().AddDate(0, 0, -searchOptions.searchDaysBound)) {
-		logs, err := findDailyLogsToDownload(ctx, currentDate, searchOptions.date, searchOptions.test, searchOptions.targetTaskID, remainingFails > 0, remainingPasses > 0)
+	for (remainingFails > 0 || remainingPasses > 0) && currentDate.After(time.Now().AddDate(0, 0, -searchDaysBound)) {
+		logs, err := findDailyLogsToDownload(ctx, currentDate, date, test, targetTaskID, reasonFormat, remainingFails > 0, remainingPasses > 0)
 		if err != nil {
-			return referenceURLs{}, errors.Annotate(err, "find daily reference logs to download").Err()
+			return ReferenceURLs{nil, nil, nil, nil}, errors.Annotate(err, "find daily reference logs to download").Err()
 		}
 		currentDate = currentDate.AddDate(0, 0, -1)
 		for _, info := range logs {
 			if info.Status != "FAIL" && info.Status != "GOOD" {
 				continue
 			}
-			if info.Board == searchOptions.board {
+			if info.Board == board {
 				if info.Status == "FAIL" {
 					failTargetURLs = append(failTargetURLs, info.LogsURL)
 					remainingFails -= 1
@@ -375,11 +353,11 @@ func findReferenceLogURLs(ctx context.Context, searchOptions logSearchOptions) (
 			}
 		}
 	}
-	return referenceURLs{failTargetURLs, passTargetURLs, failOtherURLs, passOtherURLs}, nil
+	return ReferenceURLs{failTargetURLs, passTargetURLs, failOtherURLs, passOtherURLs}, nil
 }
 
 // findDailyLogsToDownload finds daily reference logs satisfying specific requirements using BigQuery.
-func findDailyLogsToDownload(ctx context.Context, currentDate, targetDate time.Time, test, targetTaskID string, requireFailTest, requirePassTest bool) ([]LogsInfo, error) {
+func findDailyLogsToDownload(ctx context.Context, currentDate, targetDate time.Time, test, targetTaskID, reasonFormat string, requireFailTest, requirePassTest bool) ([]LogsInfo, error) {
 	client, err := bigquery.NewClient(ctx, projectID)
 	if err != nil {
 		return nil, errors.Annotate(err, "create client").Err()
@@ -392,7 +370,7 @@ func findDailyLogsToDownload(ctx context.Context, currentDate, targetDate time.T
 			FROM ` + "`google.com:stainless-prod.stainless.tests*`" + `
 			WHERE
 				_TABLE_SUFFIX = @currentDate
-				AND ((@requireFailTest AND status = "FAIL")
+				AND ((@requireFailTest AND status = "FAIL" AND reason LIKE @reasonFormat)
 					OR (@requirePassTest AND status = "GOOD"))
 				AND logs_url LIKE '/browse/chromeos-test-logs/%'
 				AND test = @test
@@ -405,6 +383,7 @@ func findDailyLogsToDownload(ctx context.Context, currentDate, targetDate time.T
 		{Name: "test", Value: test},
 		{Name: "targetDate", Value: targetDate.Format("20060102")},
 		{Name: "targetTaskID", Value: targetTaskID},
+		{Name: "reasonFormat", Value: reasonFormat},
 	}
 	logsIterator, err := q.Read(ctx)
 	if err != nil {
@@ -427,15 +406,17 @@ func findDailyLogsToDownload(ctx context.Context, currentDate, targetDate time.T
 
 // loadTargetLog loads the target log for analysis.
 func loadTargetLog(ctx context.Context, date time.Time, test, taskID string) (LogsInfo, error) {
+	nilInfo := LogsInfo{}
 	client, err := bigquery.NewClient(ctx, projectID)
 	if err != nil {
-		return LogsInfo{}, errors.Annotate(err, "create client").Err()
+		return nilInfo, errors.Annotate(err, "create client").Err()
 	}
 	q := client.Query(`
 			SELECT
 				logs_url AS LogsURL,
 				board AS Board,
-				status AS Status
+				status AS Status,
+				reason AS Reason
 			FROM ` + "`google.com:stainless-prod.stainless.tests*`" + `
 			WHERE
 				_TABLE_SUFFIX = @date
@@ -449,7 +430,7 @@ func loadTargetLog(ctx context.Context, date time.Time, test, taskID string) (Lo
 	}
 	logsIterator, err := q.Read(ctx)
 	if err != nil {
-		return LogsInfo{}, errors.Annotate(err, "read logs information with bigquery").Err()
+		return nilInfo, errors.Annotate(err, "read logs information with bigquery").Err()
 	}
 	var logs []LogsInfo
 	for {
@@ -459,15 +440,15 @@ func loadTargetLog(ctx context.Context, date time.Time, test, taskID string) (Lo
 			break
 		}
 		if err != nil {
-			return LogsInfo{}, errors.Annotate(err, "iterate logs").Err()
+			return nilInfo, errors.Annotate(err, "iterate logs").Err()
 		}
 		logs = append(logs, info)
 	}
 	if len(logs) != 1 {
-		return LogsInfo{}, fmt.Errorf("error number of target logs to download: expected a single test result, got: %v", len(logs))
+		return nilInfo, fmt.Errorf("error number of target logs to download: expected a single test result, got: %v", len(logs))
 	}
 	if logs[0].Status != "FAIL" {
-		return LogsInfo{}, fmt.Errorf("error test status: expected a FAIL test, got: %v", logs[0].Status)
+		return nilInfo, fmt.Errorf("error test status: expected a FAIL test, got: %v", logs[0].Status)
 	}
 	return logs[0], nil
 }
