@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f4bdab41_12202875",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 752,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-02-16T20:17:50Z",
+      "side": 1,
+      "message": "Yes, we can do it like this, So you want to make it something like this instead:\n\n```\nwaitTimeout :\u003d time.Duration(argsMap.AsInt(ctx, \"wait_timeout\", 20))\n\n...\n\ntime.Sleep(time.Duration(waitTimeout) * time.Second)\n```\n\nThis is the same level of code complexity than before, right?",
+      "parentUuid": "d54f014e_df4396d0",
+      "range": {
+        "startLine": 752,
+        "startChar": 16,
+        "endLine": 752,
+        "endChar": 54
+      },
+      "revId": "545e163e52282e2fb6fd991a78306a4b8acbc82e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "38fe29ad_45da93a1",
         "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
         "patchSetId": 4
@@ -37,6 +61,30 @@
       "writtenOn": "2022-02-15T04:00:36Z",
       "side": 1,
       "message": "please do like \n```\nrun(ctx, time.Duration(resetTimeout)*time.Second, \"servodtool\", \"device\", \"-s\", servoSerial, \"power-cycle\");\n```\n\nthen not need the const",
+      "range": {
+        "startLine": 763,
+        "startChar": 14,
+        "endLine": 763,
+        "endChar": 105
+      },
+      "revId": "545e163e52282e2fb6fd991a78306a4b8acbc82e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38438120_e495a41c",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 763,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-02-16T20:17:50Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "38fe29ad_45da93a1",
       "range": {
         "startLine": 763,
         "startChar": 14,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "334dddd8_68f5ece5",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 765,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-02-16T20:17:50Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "af5e51be_eb428234",
+      "range": {
+        "startLine": 765,
+        "startChar": 43,
+        "endLine": 765,
+        "endChar": 44
+      },
+      "revId": "545e163e52282e2fb6fd991a78306a4b8acbc82e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b89e31fa_b7a8d5e7",
@@ -83,6 +155,24 @@
       "writtenOn": "2022-02-15T04:00:36Z",
       "side": 1,
       "message": "We need update SmartUsbhubPresent field and then it will be pass back to UFS.",
+      "revId": "545e163e52282e2fb6fd991a78306a4b8acbc82e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "583c9a5d_e2e807a0",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 781,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-02-16T20:17:50Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b89e31fa_b7a8d5e7",
       "revId": "545e163e52282e2fb6fd991a78306a4b8acbc82e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
