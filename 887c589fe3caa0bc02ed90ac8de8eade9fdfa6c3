@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbfc9ec5_f190053d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2022-02-16T18:06:36Z",
+      "side": 1,
+      "message": "Please see my comments to the feedbacks. Thanks.",
+      "revId": "887c589fe3caa0bc02ed90ac8de8eade9fdfa6c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2240d9ab_ceff2e43",
@@ -37,6 +54,30 @@
       "writtenOn": "2022-02-16T18:00:40Z",
       "side": 1,
       "message": "are we try to map the port to the host? if yes why not map to the random available port?",
+      "range": {
+        "startLine": 125,
+        "startChar": 5,
+        "endLine": 125,
+        "endChar": 33
+      },
+      "revId": "887c589fe3caa0bc02ed90ac8de8eade9fdfa6c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d69837af_84b19247",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/services/services.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2022-02-16T18:06:36Z",
+      "side": 1,
+      "message": "\u003e are we try to map the port to the host?\nYes\n\n\u003e if yes why not map to the random available port?\ncros-dut does not have option to map to random port.",
+      "parentUuid": "7953248d_e3ceea4f",
       "range": {
         "startLine": 125,
         "startChar": 5,
@@ -106,6 +147,30 @@
       "writtenOn": "2022-02-16T18:00:40Z",
       "side": 1,
       "message": "move it before err check as result can contains partially list of container which started before one of then fail.",
+      "range": {
+        "startLine": 74,
+        "startChar": 1,
+        "endLine": 78,
+        "endChar": 4
+      },
+      "revId": "887c589fe3caa0bc02ed90ac8de8eade9fdfa6c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98ed7ee4_fc9bab7f",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/testexec/testexec.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2022-02-16T18:06:36Z",
+      "side": 1,
+      "message": "CreateDutServicesForHostNetwork will always return dutServices as nil if there is an error. Therefore, it should not have a partial list. If it does, it is a bug in CreateDutServicesForHostNetwork.",
+      "parentUuid": "f6e955ec_8c276a65",
       "range": {
         "startLine": 74,
         "startChar": 1,
