@@ -32,7 +32,7 @@ def add_logging_options(parser):
 
   parser = parser.add_argument_group('Logging Options')
   g = parser.add_mutually_exclusive_group()
-  g.set_defaults(log_level=logging.INFO)
+  g.set_defaults(log_level=logging.DEBUG)
   g.add_argument('--logs-quiet', '--quiet',
                  action='store_const', const=logging.ERROR,
                  dest='log_level', help='Make the output quieter (ERROR).')
