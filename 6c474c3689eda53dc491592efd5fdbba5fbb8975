@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5ee27fe_160c41f9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2022-02-16T17:40:19Z",
+      "side": 1,
+      "message": "Please review this CL which will start DUT server for each DUT in a test request before running cros-test.\n\nFull testing cannot be done until the following two CLs are landed.\n\nhttps://chromium-review.googlesource.com/c/chromiumos/platform/dev-util/+/3467237\nhttps://chromium-review.googlesource.com/c/chromiumos/platform/tast/+/3465184\n\nThanks.\n",
+      "revId": "6c474c3689eda53dc491592efd5fdbba5fbb8975",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
