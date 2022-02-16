@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d820210f_92617dc2",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/internal/datastore/stableversion/satlab/satlab_stable_version.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-16T17:24:08Z",
+      "side": 1,
+      "message": "I think for different id there are different request structure. do you mean to update entity by strategy to separate function, if yes, I then this function that help function? \n\nBut i think we need validate data first before create the ID and trim the data.",
+      "parentUuid": "426f4440_6a48b919",
+      "range": {
+        "startLine": 59,
+        "startChar": 14,
+        "endLine": 59,
+        "endChar": 48
+      },
+      "revId": "d9e4d40b72e1b2e7464dd35de7a1f1dbc345b13f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "70ab6cac_95ce2cb8",
         "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/internal/datastore/stableversion/satlab/satlab_stable_version.go",
         "patchSetId": 1
@@ -43,6 +67,23 @@
         "endLine": 71,
         "endChar": 20
       },
+      "revId": "d9e4d40b72e1b2e7464dd35de7a1f1dbc345b13f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9698b6f8_62afe3f3",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/internal/datastore/stableversion/satlab/satlab_stable_version_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-16T17:24:08Z",
+      "side": 1,
+      "message": "please add case with board and model with wrong values like ` model `. the same we can apply to the hostname also.\n\nOne more ask to verify that we always lower case the values for IDs",
       "revId": "d9e4d40b72e1b2e7464dd35de7a1f1dbc345b13f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
