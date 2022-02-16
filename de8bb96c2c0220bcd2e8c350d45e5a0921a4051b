@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "87bf2bcc_81295612",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/tasks/testfinder.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2022-02-16T21:46:47Z",
+      "side": 1,
+      "message": "Addressed in https://chromium-review.googlesource.com/c/infra/infra/+/3469375",
+      "parentUuid": "fdeface0_a80a994f",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 1
+      },
+      "revId": "de8bb96c2c0220bcd2e8c350d45e5a0921a4051b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b3d353f9_029e2be9",
         "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/tasks/testfinder.go",
         "patchSetId": 4
@@ -54,6 +78,30 @@
       "writtenOn": "2021-12-24T06:01:25Z",
       "side": 1,
       "message": "same",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 1
+      },
+      "revId": "de8bb96c2c0220bcd2e8c350d45e5a0921a4051b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aca316db_3a0e05cd",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/tasks/testfinder.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2022-02-16T21:46:47Z",
+      "side": 1,
+      "message": "Addressed in https://chromium-review.googlesource.com/c/infra/infra/+/3469375",
+      "parentUuid": "b3d353f9_029e2be9",
       "range": {
         "startLine": 38,
         "startChar": 0,
