@@ -16,6 +16,24 @@
       "message": "Hey Weiwei,\n\nThe way this is implemented right now with overwriting the innerHTML feels like a massive hack, but I don\u0027t know enough about this framework to think of a better way. Is there some way I can set multiple possible ways it can be rendered from within the html file and switch between them by setting a variable or something? Any suggestions for a better way of doing this are welcome.",
       "revId": "0d2842cf84e2f5a34659674c27abd78d69d88dd2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5de9b6d_3648fe86",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-02-16T22:23:04Z",
+      "side": 1,
+      "message": "I think a better way is to make a dedicated copy button component.\nIn that component, you can have a flag \"justCopied\", render a copy button if it\u0027s false, and render a check if it\u0027s false.\n\nSet justCopied to true when the button is clicked, and use setTimeout to set justCopied back to false after a while (maybe after 1s).\n\nIf you don\u0027t think having a separate component is an overkill, since we will migrate SOM to something else in the future, you can just embed that logic in the current component.\n\nhaving a flag like \"disableCommandJustCopied\", and do conditional rendering in the HTML template.",
+      "parentUuid": "cbd22bc7_c880583f",
+      "revId": "0d2842cf84e2f5a34659674c27abd78d69d88dd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
