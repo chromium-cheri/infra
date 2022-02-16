@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2240d9ab_ceff2e43",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/services/services.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2022-02-16T18:06:22Z",
+      "side": 1,
+      "message": "Please update these with the new functions you wrote: dutAddress, endPointToString.",
+      "range": {
+        "startLine": 69,
+        "startChar": 3,
+        "endLine": 70,
+        "endChar": 110
+      },
+      "revId": "887c589fe3caa0bc02ed90ac8de8eade9fdfa6c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7953248d_e3ceea4f",
         "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/services/services.go",
         "patchSetId": 5
@@ -26,6 +49,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "382f4142_6fdf2b6e",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/services/services.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2022-02-16T18:06:22Z",
+      "side": 1,
+      "message": "nit: empty statement",
+      "range": {
+        "startLine": 150,
+        "startChar": 0,
+        "endLine": 152,
+        "endChar": 2
+      },
+      "revId": "887c589fe3caa0bc02ed90ac8de8eade9fdfa6c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e34109cd_07faced9",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/services/services.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2022-02-16T18:06:22Z",
+      "side": 1,
+      "message": "Is sudo necessary here? We removed all other sudo as cros-tool-runner is being called with \u0027sudo\u0027 and that works for provisioning.",
+      "range": {
+        "startLine": 216,
+        "startChar": 3,
+        "endLine": 216,
+        "endChar": 26
+      },
+      "revId": "887c589fe3caa0bc02ed90ac8de8eade9fdfa6c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f6e955ec_8c276a65",
         "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/testexec/testexec.go",
         "patchSetId": 5
@@ -42,6 +111,52 @@
         "startChar": 1,
         "endLine": 78,
         "endChar": 4
+      },
+      "revId": "887c589fe3caa0bc02ed90ac8de8eade9fdfa6c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b59ce24a_791333f1",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/testexec/testexec.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2022-02-16T18:06:22Z",
+      "side": 1,
+      "message": "Is this going to be localhost for tests running inside lab?",
+      "range": {
+        "startLine": 80,
+        "startChar": 46,
+        "endLine": 80,
+        "endChar": 55
+      },
+      "revId": "887c589fe3caa0bc02ed90ac8de8eade9fdfa6c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12baf0a5_c7661aae",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/testexec/testexec.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2022-02-16T18:06:22Z",
+      "side": 1,
+      "message": "Seems like we have similar functions in different places. Let\u0027s move this to common so that everyone can use these.",
+      "range": {
+        "startLine": 110,
+        "startChar": 0,
+        "endLine": 126,
+        "endChar": 71
       },
       "revId": "887c589fe3caa0bc02ed90ac8de8eade9fdfa6c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
