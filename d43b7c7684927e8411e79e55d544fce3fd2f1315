@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3bad84d3_29ec188d",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/usb_drive.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-02-16T04:13:01Z",
+      "side": 1,
+      "message": "You may also want to mention the pre-condition: `dev_boot_usb` from `crossystem` is enabled.",
+      "revId": "d43b7c7684927e8411e79e55d544fce3fd2f1315",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95e9479b_b738c759",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/usb_drive.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-02-16T04:13:01Z",
+      "side": 1,
+      "message": "We probably should only ping once per retry? I\u0027m a little worried that ping 3 times may miss the dev mode white screen window in some cases.",
+      "revId": "d43b7c7684927e8411e79e55d544fce3fd2f1315",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "075034d2_443981d2",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/usb_drive.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-02-16T04:13:01Z",
+      "side": 1,
+      "message": "Checking sshable seems necessary here, as if the DUT become pingable it means the DUT already boot into OS. Retrying `ctrl+u` then meaningless if the DUT is still not sshable(likely means DUT still boot from disk).\n\nYou can break the retry once the DUT is pingable, and do a one time check to see if the DUT is sshable.",
+      "revId": "d43b7c7684927e8411e79e55d544fce3fd2f1315",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9df0ccd2_e63646f8",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_install_exec.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-02-16T04:13:01Z",
+      "side": 1,
+      "message": "We don\u0027t have anything to do with gbb flags here right?",
+      "range": {
+        "startLine": 26,
+        "startChar": 30,
+        "endLine": 26,
+        "endChar": 43
+      },
+      "revId": "d43b7c7684927e8411e79e55d544fce3fd2f1315",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99c11b13_544b437b",
+        "filename": "go/src/infra/cros/recovery/internal/execs/pinger.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-02-16T04:13:01Z",
+      "side": 1,
+      "message": "Extra space here, is it intended?",
+      "range": {
+        "startLine": 22,
+        "startChar": 31,
+        "endLine": 22,
+        "endChar": 32
+      },
+      "revId": "d43b7c7684927e8411e79e55d544fce3fd2f1315",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
