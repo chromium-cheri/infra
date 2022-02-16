@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7601ccbb_3748b9f9",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/services/services.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-16T18:33:04Z",
+      "side": 1,
+      "message": "not really understand the different between then and when se use it?",
+      "range": {
+        "startLine": 29,
+        "startChar": 1,
+        "endLine": 29,
+        "endChar": 62
+      },
+      "revId": "887c589fe3caa0bc02ed90ac8de8eade9fdfa6c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2240d9ab_ceff2e43",
         "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/services/services.go",
         "patchSetId": 5
@@ -78,6 +101,30 @@
       "side": 1,
       "message": "\u003e are we try to map the port to the host?\nYes\n\n\u003e if yes why not map to the random available port?\ncros-dut does not have option to map to random port.",
       "parentUuid": "7953248d_e3ceea4f",
+      "range": {
+        "startLine": 125,
+        "startChar": 5,
+        "endLine": 125,
+        "endChar": 33
+      },
+      "revId": "887c589fe3caa0bc02ed90ac8de8eade9fdfa6c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5cc6e830_113945fc",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/services/services.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-16T18:33:04Z",
+      "side": 1,
+      "message": "You can use `--expose` to expose the port if the service to the first available port on the host",
+      "parentUuid": "d69837af_84b19247",
       "range": {
         "startLine": 125,
         "startChar": 5,
