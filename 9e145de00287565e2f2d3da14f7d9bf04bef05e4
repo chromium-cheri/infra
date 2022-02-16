@@ -94,6 +94,30 @@
       },
       "revId": "9e145de00287565e2f2d3da14f7d9bf04bef05e4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc79f6aa_8cdca9c3",
+        "filename": "go/src/infra/appengine/crosskylabadmin/api/fleet/v1/inventory.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 771,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-16T19:45:50Z",
+      "side": 1,
+      "message": "chat offlline, leaving for Gregory decision",
+      "parentUuid": "71355033_a95e7169",
+      "range": {
+        "startLine": 771,
+        "startChar": 9,
+        "endLine": 771,
+        "endChar": 33
+      },
+      "revId": "9e145de00287565e2f2d3da14f7d9bf04bef05e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
