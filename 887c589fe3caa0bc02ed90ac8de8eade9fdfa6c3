@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e460b369_f62566a9",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/services/services.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2022-02-16T18:44:49Z",
+      "side": 1,
+      "message": "Actually, I forgot to remove it. I just removed it. Thanks.",
+      "parentUuid": "7601ccbb_3748b9f9",
+      "range": {
+        "startLine": 29,
+        "startChar": 1,
+        "endLine": 29,
+        "endChar": 62
+      },
+      "revId": "887c589fe3caa0bc02ed90ac8de8eade9fdfa6c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2240d9ab_ceff2e43",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-02-16T18:06:22Z",
       "side": 1,
       "message": "Please update these with the new functions you wrote: dutAddress, endPointToString.",
+      "range": {
+        "startLine": 69,
+        "startChar": 3,
+        "endLine": 70,
+        "endChar": 110
+      },
+      "revId": "887c589fe3caa0bc02ed90ac8de8eade9fdfa6c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c63c580_db9f5c26",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/services/services.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2022-02-16T18:44:49Z",
+      "side": 1,
+      "message": "Done. Please test it for me in the drone with cros-provision. Thanks.",
+      "parentUuid": "2240d9ab_ceff2e43",
       "range": {
         "startLine": 69,
         "startChar": 3,
@@ -135,6 +183,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "234a2316_8ada5f99",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/services/services.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2022-02-16T18:44:49Z",
+      "side": 1,
+      "message": "Sorry, I was not clear. The program cros-dut does not allow port\u003d0 as input.",
+      "parentUuid": "5cc6e830_113945fc",
+      "range": {
+        "startLine": 125,
+        "startChar": 5,
+        "endLine": 125,
+        "endChar": 33
+      },
+      "revId": "887c589fe3caa0bc02ed90ac8de8eade9fdfa6c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "382f4142_6fdf2b6e",
@@ -158,6 +230,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "efce4da8_81599ce3",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/services/services.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2022-02-16T18:44:49Z",
+      "side": 1,
+      "message": "Oops! Thanks for catching it.",
+      "parentUuid": "382f4142_6fdf2b6e",
+      "range": {
+        "startLine": 150,
+        "startChar": 0,
+        "endLine": 152,
+        "endChar": 2
+      },
+      "revId": "887c589fe3caa0bc02ed90ac8de8eade9fdfa6c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e34109cd_07faced9",
@@ -171,6 +267,30 @@
       "writtenOn": "2022-02-16T18:06:22Z",
       "side": 1,
       "message": "Is sudo necessary here? We removed all other sudo as cros-tool-runner is being called with \u0027sudo\u0027 and that works for provisioning.",
+      "range": {
+        "startLine": 216,
+        "startChar": 3,
+        "endLine": 216,
+        "endChar": 26
+      },
+      "revId": "887c589fe3caa0bc02ed90ac8de8eade9fdfa6c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81bcf173_5f6fc6ea",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/services/services.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2022-02-16T18:44:49Z",
+      "side": 1,
+      "message": "The sudo is for execution INSIDE the docker. It is not for execution in the drone. I have add additional comments explain it. Please take a look. Thanks.",
+      "parentUuid": "e34109cd_07faced9",
       "range": {
         "startLine": 216,
         "startChar": 3,
@@ -251,6 +371,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d533a2c_ce2fb7d2",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/testexec/testexec.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2022-02-16T18:44:49Z",
+      "side": 1,
+      "message": "Yes, we are using host network instead of private network for test execution. In this case, we can support DUT address like 127.0.0.1:2222, and we can have one single way to handle both lab test environment and local test environment. I am open to suggestion. Please let me know. Thanks.",
+      "parentUuid": "b59ce24a_791333f1",
+      "range": {
+        "startLine": 80,
+        "startChar": 46,
+        "endLine": 80,
+        "endChar": 55
+      },
+      "revId": "887c589fe3caa0bc02ed90ac8de8eade9fdfa6c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "12baf0a5_c7661aae",
@@ -264,6 +408,30 @@
       "writtenOn": "2022-02-16T18:06:22Z",
       "side": 1,
       "message": "Seems like we have similar functions in different places. Let\u0027s move this to common so that everyone can use these.",
+      "range": {
+        "startLine": 110,
+        "startChar": 0,
+        "endLine": 126,
+        "endChar": 71
+      },
+      "revId": "887c589fe3caa0bc02ed90ac8de8eade9fdfa6c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36d7f910_6ab1b0de",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/testexec/testexec.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2022-02-16T18:44:49Z",
+      "side": 1,
+      "message": "Thanks for catching this. I forgot to remove this when I moved code around. I just removed it.",
+      "parentUuid": "12baf0a5_c7661aae",
       "range": {
         "startLine": 110,
         "startChar": 0,
