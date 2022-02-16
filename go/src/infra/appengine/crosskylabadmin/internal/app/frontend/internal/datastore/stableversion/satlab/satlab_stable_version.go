@@ -14,6 +14,18 @@
 
 package satlab
 
+import (
+	"context"
+	"encoding/base64"
+	"fmt"
+
+	"github.com/golang/protobuf/proto"
+	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/gae/service/datastore"
+
+	"infra/appengine/crosskylabadmin/api/fleet/v1"
+)
+
 const SatlabStableVersionKind = "satlab_stable_version"
 
 // SatlabStableVersionEntry is a stable version entry.
@@ -31,4 +43,38 @@ type SatlabStableVersionEntry struct {
 	OS        string `gae:"os"`
 	FW        string `gae:"fw"`
 	FWImage   string `gae:"fw_image"`
+}
+
+// MakeSatlabStableVersionEntry creates a stable version entry from a stable version request.
+func MakeSatlabStableVersionEntry(req *fleet.SetSatlabStableVersionRequest) (*SatlabStableVersionEntry, error) {
+	if req == nil {
+		return nil, errors.Reason("make satlab stable version: request cannot be nil").Err()
+	}
+	var entity SatlabStableVersionEntry
+	switch v := req.GetStrategy().(type) {
+	case *fleet.SetSatlabStableVersionRequest_SatlabBoardAndModelStrategy:
+		s := v.SatlabBoardAndModelStrategy
+		board := s.GetBoard()
+		model := s.GetModel()
+		entity.ID = fmt.Sprintf("%s|%s", board, model)
+	case *fleet.SetSatlabStableVersionRequest_SatlabHostnameStrategy:
+		s := v.SatlabHostnameStrategy
+		entity.ID = fmt.Sprintf("%s", s.GetHostname())
+	}
+	bytes, err := proto.Marshal(req)
+	if err == nil {
+		entity.Base64Req = base64.StdEncoding.EncodeToString(bytes)
+	}
+	entity.OS = req.GetCrosVersion()
+	entity.FW = req.GetFirmwareVersion()
+	entity.FWImage = req.GetFirmwareImage()
+	return &entity, nil
+}
+
+// PutSatlabStableVersionEntry puts a single SatlabStableVersionEntry in datastore.
+func PutSatlabStableVersionEntry(ctx context.Context, entry *SatlabStableVersionEntry) error {
+	if err := datastore.Put(ctx, entry); err != nil {
+		return errors.Annotate(err, "put satlab stable version entry").Err()
+	}
+	return nil
 }
