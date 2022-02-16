@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b548e01_647365ca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-16T20:16:18Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "8df509c6a5a9bbcea5ff42deafa99b876f7878a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8b1f8f3_a172dee6",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/stableversion/set_stable_version.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-16T20:16:18Z",
+      "side": 1,
+      "message": "please add long description the usage for the tool",
+      "revId": "8df509c6a5a9bbcea5ff42deafa99b876f7878a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d57966d3_85652500",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/stableversion/set_stable_version.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-16T20:16:18Z",
+      "side": 1,
+      "message": "`the DUT board or build target used in couple with model`",
+      "range": {
+        "startLine": 29,
+        "startChar": 44,
+        "endLine": 29,
+        "endChar": 69
+      },
+      "revId": "8df509c6a5a9bbcea5ff42deafa99b876f7878a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c0f7f10_065f20ae",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/stableversion/set_stable_version.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-16T20:16:18Z",
+      "side": 1,
+      "message": "`the DUT model used in couple with board`",
+      "range": {
+        "startLine": 30,
+        "startChar": 44,
+        "endLine": 30,
+        "endChar": 53
+      },
+      "revId": "8df509c6a5a9bbcea5ff42deafa99b876f7878a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1cc43122_865a8a2d",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/stableversion/set_stable_version.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-16T20:16:18Z",
+      "side": 1,
+      "message": "`the DUT hostname, ignore board and model data`",
+      "range": {
+        "startLine": 31,
+        "startChar": 50,
+        "endLine": 31,
+        "endChar": 62
+      },
+      "revId": "8df509c6a5a9bbcea5ff42deafa99b876f7878a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
