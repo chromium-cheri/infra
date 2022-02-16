@@ -22,6 +22,30 @@
       },
       "revId": "aaf98746406276c89423ca1701bb11a97ac03e1d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b016ea56_e369f8ae",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2022-02-16T01:50:06Z",
+      "side": 1,
+      "message": "I currently escaped \u0027%\u0027 and \"_\" as \"\\\\%\" and \"\\\\_\", respectively.\nBecause \"\\\" will not occur individually (?) in a string, I currently deleted all backslash (represented as \"\\\\\") in the original string as well.\nIf it is not what expected to do here, please tell me, and I can further fix that.",
+      "parentUuid": "36ee4801_b5a24ddb",
+      "range": {
+        "startLine": 180,
+        "startChar": 0,
+        "endLine": 184,
+        "endChar": 14
+      },
+      "revId": "aaf98746406276c89423ca1701bb11a97ac03e1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
