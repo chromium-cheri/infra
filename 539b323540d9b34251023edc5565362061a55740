@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b393f93c_bf885047",
+        "filename": "3pp/ed/install.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-02-16T00:00:04Z",
+      "side": 1,
+      "message": "Typically we use \"make -j $(nproc)\" for performance reasons.",
+      "revId": "539b323540d9b34251023edc5565362061a55740",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
