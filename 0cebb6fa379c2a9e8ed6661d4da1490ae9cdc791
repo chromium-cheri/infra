@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6023a93_c12d881d",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 742,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-02-17T23:38:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b1d80a43_c7dcebb3",
+      "range": {
+        "startLine": 742,
+        "startChar": 5,
+        "endLine": 742,
+        "endChar": 24
+      },
+      "revId": "0cebb6fa379c2a9e8ed6661d4da1490ae9cdc791",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2dee18d6_af853296",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-02-17T03:28:07Z",
       "side": 1,
       "message": "`...:find the servo`",
+      "range": {
+        "startLine": 755,
+        "startChar": 50,
+        "endLine": 755,
+        "endChar": 62
+      },
+      "revId": "0cebb6fa379c2a9e8ed6661d4da1490ae9cdc791",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2957fd82_f43b0200",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 755,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-02-17T23:38:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2dee18d6_af853296",
       "range": {
         "startLine": 755,
         "startChar": 50,

@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ae39b50_c61aa2fa",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 752,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-02-17T23:38:02Z",
+      "side": 1,
+      "message": "Added the AsDuration Method in the parent cl.",
+      "parentUuid": "2e10823d_ea45f2b6",
+      "range": {
+        "startLine": 752,
+        "startChar": 16,
+        "endLine": 752,
+        "endChar": 54
+      },
+      "revId": "545e163e52282e2fb6fd991a78306a4b8acbc82e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "38fe29ad_45da93a1",
