@@ -278,6 +278,9 @@ const crosRepairPlanActions = `
 	"dependencies":[
 		"cros_storage_writing"
 	],
+	"recovery_actions": [
+		"cros_reboot_repair"
+	],
 	"exec_name":"cros_is_not_in_dev_mode"
 },
 "cros_hwid_info":{
@@ -307,6 +310,9 @@ const crosRepairPlanActions = `
 "cros_storage_writing":{
 	"dependencies":[
 		"cros_ssh"
+	],
+	"recovery_actions": [
+		"cros_reboot_repair"
 	],
 	"exec_name":"cros_is_file_system_writable"
 },
@@ -447,6 +453,17 @@ const crosRepairPlanActions = `
 	"exec_timeout": {
 		"seconds":3000
 	}
+},
+"cros_reboot_repair":{
+	"docs":[
+		"This repair action sets the GBB flags, disables booting into dev-mode, and then reboots the DUT."
+	],
+	"dependencies":[
+		"cros_set_gbb_flags",
+		"cros_switch_to_secure_mode",
+		"cros_dut_reboot"
+	],
+	"exec_name":"sample_pass"
 }
 `
 
