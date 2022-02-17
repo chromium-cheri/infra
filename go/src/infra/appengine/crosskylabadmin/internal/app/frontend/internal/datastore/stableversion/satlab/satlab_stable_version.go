@@ -72,7 +72,7 @@ func MakeSatlabStableVersionEntry(req *fleet.SetSatlabStableVersionRequest) (*Sa
 	}
 	base64Req = base64.StdEncoding.EncodeToString(bytes)
 	return &SatlabStableVersionEntry{
-		ID:        makeSatlabStableVersionID(hostname, board, model),
+		ID:        MakeSatlabStableVersionID(hostname, board, model),
 		Base64Req: base64Req,
 		OS:        req.GetCrosVersion(),
 		FW:        req.GetFirmwareVersion(),
@@ -93,16 +93,21 @@ func GetSatlabStableVersionEntryByID(ctx context.Context, req *fleet.GetStableVe
 	if req == nil {
 		return nil, errors.Reason("get satlab stable version entry by id: request cannot be nil").Err()
 	}
-	id := makeSatlabStableVersionID(req.GetHostname(), req.GetBuildTarget(), req.GetModel())
+	id := MakeSatlabStableVersionID(req.GetHostname(), req.GetBuildTarget(), req.GetModel())
+	return GetSatlabStableVersionEntryByRawID(ctx, id)
+}
+
+// GetSatlabStableVersionEntryByRawID uses the ID to look up a satlab stable entry.
+func GetSatlabStableVersionEntryByRawID(ctx context.Context, id string) (*SatlabStableVersionEntry, error) {
 	entry := &SatlabStableVersionEntry{ID: id}
 	if err := datastore.Get(ctx, entry); err != nil {
-		return nil, errors.Annotate(err, "get satlab stable version entry").Err()
+		return nil, errors.Annotate(err, "delete satlab stable version entry").Err()
 	}
 	return entry, nil
 }
 
 // MakeSatlabStableVersionID takes a hostname, board, and model and combines them into an ID.
-func makeSatlabStableVersionID(hostname string, board string, model string) string {
+func MakeSatlabStableVersionID(hostname string, board string, model string) string {
 	if hostname != "" {
 		return hostname
 	}
