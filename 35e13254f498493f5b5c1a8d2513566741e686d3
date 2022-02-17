@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cff61048_1adf8d18",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/internal/datastore/stableversion/satlab/satlab_stable_version.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-02-17T04:18:22Z",
+      "side": 1,
+      "message": "fixing in https://chromium-review.googlesource.com/c/infra/infra/+/3471056",
+      "parentUuid": "f9274da7_85ed1b0c",
+      "range": {
+        "startLine": 61,
+        "startChar": 1,
+        "endLine": 63,
+        "endChar": 12
+      },
+      "revId": "35e13254f498493f5b5c1a8d2513566741e686d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f5bcf705_6276179c",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-02-17T04:06:22Z",
       "side": 1,
       "message": "var *** string",
+      "range": {
+        "startLine": 72,
+        "startChar": 1,
+        "endLine": 72,
+        "endChar": 16
+      },
+      "revId": "35e13254f498493f5b5c1a8d2513566741e686d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "040ad5c7_df37aaa2",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/internal/datastore/stableversion/satlab/satlab_stable_version.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-02-17T04:18:22Z",
+      "side": 1,
+      "message": "fixing in https://chromium-review.googlesource.com/c/infra/infra/+/3471056",
+      "parentUuid": "f5bcf705_6276179c",
       "range": {
         "startLine": 72,
         "startChar": 1,
@@ -84,6 +132,30 @@
       "side": 1,
       "message": "No. I\u0027m trying to save the original request used to create a specific entry. However, if I can\u0027t marshal the proto for some reason, I\u0027m not willing to fail the request.\n\nDo you think we should fail the request?",
       "parentUuid": "f6de8cfb_5e90a7fb",
+      "range": {
+        "startLine": 73,
+        "startChar": 1,
+        "endLine": 76,
+        "endChar": 2
+      },
+      "revId": "35e13254f498493f5b5c1a8d2513566741e686d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50917a31_6f315ae7",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/internal/datastore/stableversion/satlab/satlab_stable_version.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-02-17T04:18:22Z",
+      "side": 1,
+      "message": "I will address this issue in https://chromium-review.googlesource.com/c/infra/infra/+/3471056.",
+      "parentUuid": "4490a117_8f24fadc",
       "range": {
         "startLine": 73,
         "startChar": 1,
