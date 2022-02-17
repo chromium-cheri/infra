@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "adc44ff7_a654a33e",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/internal/datastore/stableversion/satlab/satlab_stable_version.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-17T16:55:16Z",
+      "side": 1,
+      "message": "i think we need make it more smart and safely, like \n1) lower the values\n2) trim the values",
+      "revId": "f6bc20d341b57d3a8eca243b036dccbefb42428f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1548d1a_8091bf27",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/inventory/stable_version_writer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-17T16:55:16Z",
+      "side": 1,
+      "message": "do we verify incoming data and put then to lower case?",
+      "revId": "f6bc20d341b57d3a8eca243b036dccbefb42428f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a99cc906_ebd26c16",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/inventory/stable_version_writer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-17T16:55:16Z",
+      "side": 1,
+      "message": "maybe just id and make it inside switch?",
+      "range": {
+        "startLine": 58,
+        "startChar": 1,
+        "endLine": 60,
+        "endChar": 17
+      },
+      "revId": "f6bc20d341b57d3a8eca243b036dccbefb42428f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd72794c_1a95edc8",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/inventory/stable_version_writer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-17T16:55:16Z",
+      "side": 1,
+      "message": "please check if id is not empty",
+      "revId": "f6bc20d341b57d3a8eca243b036dccbefb42428f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
