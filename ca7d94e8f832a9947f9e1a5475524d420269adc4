@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1a6b86fe_32e7ec7f",
+        "filename": "go/src/infra/cros/recovery/config_cros_repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-17T01:18:31Z",
+      "side": 1,
+      "message": "I thikn we missed when finished dut verifiers",
+      "parentUuid": "5eee7762_fe495f7c",
+      "revId": "ca7d94e8f832a9947f9e1a5475524d420269adc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ebb00f65_9747eb66",
         "filename": "go/src/infra/cros/recovery/config_cros_repair.go",
         "patchSetId": 2
