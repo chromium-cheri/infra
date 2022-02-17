@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3ecea9b_9a44a1e7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-17T21:40:43Z",
+      "side": 1,
+      "message": "LGTM % comment",
+      "revId": "a8921677aab4d870efe9a891cc67f9665d2f9ee2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3bdde6cd_54009775",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/internal/datastore/stableversion/satlab/satlab_stable_version.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-17T21:40:43Z",
+      "side": 1,
+      "message": "nit: can we do it always by default, without param ?",
+      "range": {
+        "startLine": 127,
+        "startChar": 75,
+        "endLine": 127,
+        "endChar": 94
+      },
+      "revId": "a8921677aab4d870efe9a891cc67f9665d2f9ee2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
