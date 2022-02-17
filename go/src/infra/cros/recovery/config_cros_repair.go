@@ -278,6 +278,9 @@ const crosRepairPlanActions = `
 	"dependencies":[
 		"cros_storage_writing"
 	],
+	"recovery_actions": [
+		"cros_reboot_repair"
+	],
 	"exec_name":"cros_is_not_in_dev_mode"
 },
 "cros_hwid_info":{
@@ -307,6 +310,9 @@ const crosRepairPlanActions = `
 "cros_storage_writing":{
 	"dependencies":[
 		"cros_ssh"
+	],
+	"recovery_actions": [
+		"cros_reboot_repair"
 	],
 	"exec_name":"cros_is_file_system_writable"
 },

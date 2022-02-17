@@ -301,6 +301,28 @@ func isToolPresentExec(ctx context.Context, info *execs.ExecInfo) error {
 	return nil
 }
 
+// crosRebootRepairExec repairs a DUT by clearing the dev mode and then
+// rebooting it.
+func crosRebootRepairExec(ctx context.Context, info *execs.ExecInfo) error {
+	// first, clear the dev mode on the DUT
+	defaultTimeout := 60 * time.Minute
+	run := info.NewRunner(info.RunArgs.DUT.Name)
+	_, err := run(ctx, defaultTimeout, "/usr/share/vboot/bin/set_gbb_flags.sh 0")
+	if execs.NoExitStatusErrorInternal.In(err) {
+		log.Debug(ctx, "Client exit as device rebooted while executing %q: %s", "set_gbb_flags.sh", err)
+	}
+	_, err = run(ctx, defaultTimeout, "crossystem disable_dev_request=1")
+	if execs.NoExitStatusErrorInternal.In(err) {
+		log.Debug(ctx, "Client exit as device rebooted: while setting %q: %s", "crossystem disable_dev_request", err)
+	}
+	// then, reboot the DUT.
+	_, err = run(ctx, defaultTimeout, "reboot -f")
+	if execs.NoExitStatusErrorInternal.In(err) {
+		log.Debug(ctx, "Client exit as device rebooted: while rebooting %s", err)
+	}
+	return nil
+}
+
 func init() {
 	execs.Register("cros_ping", pingExec)
 	execs.Register("cros_ssh", sshExec)
@@ -319,4 +341,5 @@ func init() {
 	execs.Register("cros_wait_for_system", waitForSystemExec)
 	execs.Register("cros_is_gsc_tool_present", isGscToolPresentExec)
 	execs.Register("cros_is_tool_present", isToolPresentExec)
+	execs.Register("cros_reboot_repair", crosRebootRepairExec)
 }
