@@ -94,6 +94,11 @@ func GetSatlabStableVersionEntryByID(ctx context.Context, req *fleet.GetStableVe
 		return nil, errors.Reason("get satlab stable version entry by id: request cannot be nil").Err()
 	}
 	id := makeSatlabStableVersionID(req.GetHostname(), req.GetBuildTarget(), req.GetModel())
+	return GetSatlabStableVersionEntryByRawID(ctx, id)
+}
+
+// GetSatlabStableVersionEntryByRawID uses the ID to look up a satlab stable entry.
+func GetSatlabStableVersionEntryByRawID(ctx context.Context, id string) (*SatlabStableVersionEntry, error) {
 	entry := &SatlabStableVersionEntry{ID: id}
 	if err := datastore.Get(ctx, entry); err != nil {
 		return nil, errors.Annotate(err, "get satlab stable version entry").Err()

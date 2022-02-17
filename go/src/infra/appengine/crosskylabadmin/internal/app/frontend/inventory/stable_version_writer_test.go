@@ -3,9 +3,11 @@ package inventory
 import (
 	"testing"
 
-	fleet "infra/appengine/crosskylabadmin/api/fleet/v1"
-
 	"github.com/google/go-cmp/cmp"
+	"github.com/google/go-cmp/cmp/cmpopts"
+
+	fleet "infra/appengine/crosskylabadmin/api/fleet/v1"
+	"infra/appengine/crosskylabadmin/internal/app/frontend/internal/datastore/stableversion/satlab"
 )
 
 // TestSetSatlabStableVersion tests that SetSatlabStableVersion returns a not-yet-implemented response.
@@ -16,21 +18,30 @@ func TestSetSatlabStableVersion(t *testing.T) {
 	tf, validate := newTestFixtureWithContext(ctx, t)
 	defer validate()
 
-	expected := "rpc error: code = Unimplemented desc = SetSatlabStableVersion not yet implemented"
 	_, err := tf.Inventory.SetSatlabStableVersion(ctx, &fleet.SetSatlabStableVersionRequest{
 		Strategy: &fleet.SetSatlabStableVersionRequest_SatlabHostnameStrategy{
 			SatlabHostnameStrategy: &fleet.SatlabHostnameStrategy{
 				Hostname: "satlab-host1",
 			},
 		},
+		CrosVersion: "the-os",
 	})
-
-	actual := ""
 	if err != nil {
-		actual = err.Error()
+		t.Errorf("unexpected error when inserting record: %s", err)
 	}
 
-	if diff := cmp.Diff(expected, actual); diff != "" {
+	entry, err := satlab.GetSatlabStableVersionEntryByRawID(ctx, "satlab-host1")
+	if err != nil {
+		t.Errorf("unexpected error during record retrieval: %s", err)
+	}
+
+	expected := &satlab.SatlabStableVersionEntry{
+		ID:        "satlab-host1",
+		OS:        "the-os",
+		Base64Req: "GgZ0aGUtb3MSDhIMc2F0bGFiLWhvc3Qx",
+	}
+	actual := entry
+	if diff := cmp.Diff(expected, actual, cmpopts.IgnoreUnexported(satlab.SatlabStableVersionEntry{})); diff != "" {
 		t.Errorf("unexpected diff (-want +got): %s", diff)
 	}
 }
