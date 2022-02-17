@@ -16,6 +16,138 @@
       "message": "Instead of creating a new exec for reboot, I have updated this CL to use the existing reboot exec.\n\nCan you kindly review this? ",
       "revId": "5bd54bc0ab5fab4a7a3074f3f4796721b0fbd508",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19887bd5_9a67e7f3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-17T21:46:57Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "5bd54bc0ab5fab4a7a3074f3f4796721b0fbd508",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0daa99b4_af981459",
+        "filename": "go/src/infra/cros/recovery/config_cros_repair.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-17T21:46:57Z",
+      "side": 1,
+      "message": "`Switch to secure mode and reboot`? as that is not just reboot",
+      "range": {
+        "startLine": 491,
+        "startChar": 1,
+        "endLine": 491,
+        "endChar": 19
+      },
+      "revId": "5bd54bc0ab5fab4a7a3074f3f4796721b0fbd508",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0b6f07c_e8e0c0e9",
+        "filename": "go/src/infra/cros/recovery/config_cros_repair.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 497,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-17T21:46:57Z",
+      "side": 1,
+      "message": "i think you need create action for each of them to set that they can fail",
+      "range": {
+        "startLine": 496,
+        "startChar": 2,
+        "endLine": 497,
+        "endChar": 31
+      },
+      "revId": "5bd54bc0ab5fab4a7a3074f3f4796721b0fbd508",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ccd5be0f_080361bb",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-17T21:46:57Z",
+      "side": 1,
+      "message": "please use `info.ActionTimeout`",
+      "range": {
+        "startLine": 308,
+        "startChar": 23,
+        "endLine": 308,
+        "endChar": 37
+      },
+      "revId": "5bd54bc0ab5fab4a7a3074f3f4796721b0fbd508",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e54d416_535d2984",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-17T21:46:57Z",
+      "side": 1,
+      "message": "please as argument\n```\nrun(ctx, info.ActionTimeout, \"crossystem\", \"disable_dev_request\u003d1\")\n```",
+      "range": {
+        "startLine": 319,
+        "startChar": 39,
+        "endLine": 319,
+        "endChar": 73
+      },
+      "revId": "5bd54bc0ab5fab4a7a3074f3f4796721b0fbd508",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30cddab3_9f6a76e6",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-17T21:46:57Z",
+      "side": 1,
+      "message": "please use `info.ActionTimeout`",
+      "range": {
+        "startLine": 319,
+        "startChar": 23,
+        "endLine": 319,
+        "endChar": 37
+      },
+      "revId": "5bd54bc0ab5fab4a7a3074f3f4796721b0fbd508",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
