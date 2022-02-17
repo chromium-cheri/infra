@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "96d7ef63_415cf035",
+        "filename": "appengine/monorail/static_src/react/IssueWizard.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2022-02-17T00:18:04Z",
+      "side": 1,
+      "message": "this part is refactored in later diff",
+      "parentUuid": "c6ff1ffa_4c0dc5bc",
+      "revId": "eedbc9d34314a6672d486435737c542153c545af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "034e1d75_5ca986cf",
@@ -48,6 +66,24 @@
       "writtenOn": "2022-02-16T21:33:48Z",
       "side": 1,
       "message": "nit: buildIssueLabels",
+      "revId": "eedbc9d34314a6672d486435737c542153c545af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d582b6b9_9bbeec13",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/IssueWizardUtils.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2022-02-17T00:18:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "034e1d75_5ca986cf",
       "revId": "eedbc9d34314a6672d486435737c542153c545af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
