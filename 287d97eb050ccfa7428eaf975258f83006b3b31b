@@ -33,6 +33,47 @@
       "message": "This is really nice, but could we make it a g3doc instead? That would be more searcheable too",
       "revId": "287d97eb050ccfa7428eaf975258f83006b3b31b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f10252b_608404df",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2022-02-17T19:45:20Z",
+      "side": 1,
+      "message": "+1. Adding screenshots will be easier as well.",
+      "parentUuid": "53f14dfc_62a378af",
+      "revId": "287d97eb050ccfa7428eaf975258f83006b3b31b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "daa86cab_257c95ab",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/doc/cros-tool-runner-local-run.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2022-02-17T19:45:20Z",
+      "side": 1,
+      "message": "It will be nice to have steps lined out for this one also. May be not in this doc but in another.",
+      "range": {
+        "startLine": 47,
+        "startChar": 39,
+        "endLine": 47,
+        "endChar": 69
+      },
+      "revId": "287d97eb050ccfa7428eaf975258f83006b3b31b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
