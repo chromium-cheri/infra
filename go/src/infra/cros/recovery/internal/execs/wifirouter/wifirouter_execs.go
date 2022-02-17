@@ -6,7 +6,7 @@ package wifirouter
 
 import (
 	"context"
-
+	"fmt"
 	"go.chromium.org/luci/common/errors"
 
 	"infra/cros/recovery/internal/execs"
@@ -33,7 +33,22 @@ func setStateWorkingExec(ctx context.Context, info *execs.ExecInfo) error {
 	return nil
 }
 
+func hasWifirouterStableVersionExec(ctx context.Context, info *execs.ExecInfo) error {
+	//TODO this is local hardcode for wifi stable version. update needed when the new stable version is ready
+	for _, routerHost := range info.RunArgs.DUT.WifiRouterHosts {
+		if routerHost != nil && routerHost.GetName() == info.RunArgs.ResourceName {
+			if routerHost.GetBoard() == "gale" && routerHost.GetModel() == "gale" {
+				return nil
+			} else {
+				return errors.Reason(fmt.Sprintf("No Stable version for " + info.RunArgs.ResourceName + " board: " + routerHost.GetBoard() + ", model: " + routerHost.GetModel())).Err()
+			}
+		}
+	}
+	return errors.Reason(fmt.Sprintf("No Stable version for " + info.RunArgs.ResourceName)).Err()
+}
+
 func init() {
 	execs.Register("wifirouter_state_broken", setStateBrokenExec)
 	execs.Register("wifirouter_state_working", setStateWorkingExec)
+	execs.Register("has_wifirouter_stable_version", hasWifirouterStableVersionExec)
 }
