@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e886a735_f435d587",
+        "filename": "go/src/infra/cros/recovery/config_cros_repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-17T01:17:53Z",
+      "side": 1,
+      "message": "When we fail on any of this actions we need run both repair actions on them as data is linked. \nplease create one repair action with depends to the cros_update_provision_os_version and cros_update_job_repo_url and then apply for both actions",
+      "revId": "ca7d94e8f832a9947f9e1a5475524d420269adc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5eee7762_fe495f7c",
+        "filename": "go/src/infra/cros/recovery/config_cros_repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-17T01:17:53Z",
+      "side": 1,
+      "message": "I do not see how this action will be picked by repair as not link to the critical actions or to any action from that list",
+      "revId": "ca7d94e8f832a9947f9e1a5475524d420269adc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebb00f65_9747eb66",
+        "filename": "go/src/infra/cros/recovery/config_cros_repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 453,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-17T01:17:53Z",
+      "side": 1,
+      "message": "nit: fix format",
+      "range": {
+        "startLine": 453,
+        "startChar": 2,
+        "endLine": 453,
+        "endChar": 3
+      },
+      "revId": "ca7d94e8f832a9947f9e1a5475524d420269adc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
