@@ -630,9 +630,9 @@ const (
 func servoFakeDisconnectDUTExec(ctx context.Context, info *execs.ExecInfo) error {
 	argsMap := info.GetActionArgs(ctx)
 	// Delay to disconnect in milliseconds. Default to be 100ms.
-	delayMS := argsMap.AsInt(ctx, "delay_in_ms", 100)
+	delayMS := argsMap.AsDuration(ctx, "delay_in_ms", 100, time.Millisecond)
 	// Timeout to wait to restore the connection. Default to be 2000ms.
-	timeoutMS := argsMap.AsInt(ctx, "timeout_in_ms", 2000)
+	timeoutMS := argsMap.AsDuration(ctx, "timeout_in_ms", 2000, time.Millisecond)
 	disconnectCmd := fmt.Sprintf(`fakedisconnect %d %d`, delayMS, timeoutMS)
 	uartCmd := servodUartV4Cmd
 	// TODO: (yunzhiyu@): change logic to use unified servod cmd: "root.servo_uart_cmd"
@@ -647,8 +647,8 @@ func servoFakeDisconnectDUTExec(ctx context.Context, info *execs.ExecInfo) error
 	}
 	// Formula to cover how long we wait to see the effect
 	// when we convert params to seconds and then +2 seconds to apply effect.
-	waitFinishExecutionTimeout := (delayMS+timeoutMS)/1000 + 2
-	time.Sleep(time.Duration(waitFinishExecutionTimeout) * time.Second)
+	waitFinishExecutionTimeout := delayMS + timeoutMS + 2*time.Second
+	time.Sleep(waitFinishExecutionTimeout)
 	return nil
 }
 
@@ -721,12 +721,12 @@ func servoRebootEcOnDUTExec(ctx context.Context, info *execs.ExecInfo) error {
 func servoPowerStateResetExec(ctx context.Context, info *execs.ExecInfo) error {
 	argsMap := info.GetActionArgs(ctx)
 	// Timeout to wait for resetting the power state. Default to be 1s.
-	waitTimeout := argsMap.AsInt(ctx, "wait_timeout", 1)
+	waitTimeout := argsMap.AsDuration(ctx, "wait_timeout", 1, time.Second)
 	servod := info.NewServod()
 	if err := servod.Set(ctx, "power_state", "reset"); err != nil {
 		return errors.Annotate(err, "servo power state reset").Err()
 	}
-	time.Sleep(time.Duration(waitTimeout) * time.Second)
+	time.Sleep(waitTimeout)
 	// Get the lid_open value which requires EC console.
 	lidOpen, err := servodGetString(ctx, info.NewServod(), "lid_open")
 	if err != nil {
