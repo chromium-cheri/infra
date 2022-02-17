@@ -89,8 +89,14 @@
                         on-tap="_handleCopyDisableCommandToClipboard"
                         alt="Disable this test"
                         title="Copy a command to run from the root of a chromium/src checkout to disable this test.">
-                  <iron-icon class="copy-disable-command-icon" icon="content-copy"></iron-icon>
-                  Disable<sup style="color:#ff0000">BETA</sup>
+                  <template is="dom-if" if="[[!_wasPressed(test.test_name)]]">
+                    <iron-icon class="copy-disable-command-icon" icon="content-copy"></iron-icon>
+                    Disable<sup style="color:#ff0000">BETA</sup>
+                  </template>
+                  <template is="dom-if" if="[[_wasPressed(test.test_name)]]">
+                    <iron-icon class="copy-disable-command-successful-icon" icon="check"></iron-icon>
+                    Copied!
+                  </template>
                 </button>
                 <a target="_blank" href$="[[_linkForTest(extension.reason, test.test_name)]]">
                   [[test.test_name]]

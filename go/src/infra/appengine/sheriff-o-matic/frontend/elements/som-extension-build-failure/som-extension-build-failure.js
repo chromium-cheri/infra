@@ -24,6 +24,11 @@ class SomExtensionBuildFailure extends Polymer.mixinBehaviors(
         computed: '_computeSuspectedCls(extension)',
       },
       tree: String,
+      bugs: Array,
+      _testButtonPressed: {
+        type: Object,
+        value: function() { return {}; },
+      },
       _culprits: {
         type: Array,
         computed: '_computeCulprits(extension)',
@@ -253,12 +258,29 @@ class SomExtensionBuildFailure extends Polymer.mixinBehaviors(
 
   _handleCopyDisableCommandToClipboard(evt) {
     const testName = evt.model.test.test_name;
-    const command = "tools/disable_tests/disable '" + testName + "'";
+    let command = "tools/disable_tests/disable '" + testName + "'";
+    if (this.bugs.length === 1) {
+      // Add the bug ID if present. Only do it if there's exactly one. If there
+      // are more than one we don't know which one to use.
+      command += " -b " + this.bugs[0].id;
+    }
 
     navigator.clipboard.writeText(command).then(function() {},
         function(err) {
           console.log(err);
         });
+
+    this._testButtonPressed[testName] = true;
+    this._testButtonPressed = Object.assign({}, this._testButtonPressed);
+
+    setTimeout(function() {
+      this._testButtonPressed[testName] = false;
+      this._testButtonPressed = Object.assign({}, this._testButtonPressed);
+    }, 2000);
+  }
+
+  _wasPressed(testName) {
+    return !!this._testButtonPressed[testName];
   }
 
   _linkForCL(cl) {
