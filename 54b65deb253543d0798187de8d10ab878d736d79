@@ -16,6 +16,24 @@
       "message": "Generally SGTM, but you\u0027ll also need to skip execution on Non-ChromeOSDevice in:\nhttps://chromium.googlesource.com/infra/infra//+/HEAD/go/src/infra/cmd/skylab_swarming_worker/main.go#195\nand https://chromium.googlesource.com/infra/infra//+/HEAD/go/src/infra/cmd/skylab_swarming_worker/main.go#164",
       "revId": "54b65deb253543d0798187de8d10ab878d736d79",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "324730e3_606952f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-02-17T00:31:24Z",
+      "side": 1,
+      "message": "I\u0027ll also try to setup a local test with change once you updated it.",
+      "parentUuid": "b9365942_f40fd0e9",
+      "revId": "54b65deb253543d0798187de8d10ab878d736d79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
