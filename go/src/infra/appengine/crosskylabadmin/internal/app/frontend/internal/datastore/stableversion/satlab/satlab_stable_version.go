@@ -106,6 +106,15 @@ func GetSatlabStableVersionEntryByRawID(ctx context.Context, id string) (*Satlab
 	return entry, nil
 }
 
+// DeleteSatlabStableVersionEntryByRawID takes an ID and deletes the associated entry.
+func DeleteSatlabStableVersionEntryByRawID(ctx context.Context, id string) error {
+	entry := &SatlabStableVersionEntry{ID: id}
+	if err := datastore.Delete(ctx, entry); err != nil {
+		return errors.Annotate(err, "delete satlab stable version entry").Err()
+	}
+	return nil
+}
+
 // MakeSatlabStableVersionID takes a hostname, board, and model and combines them into an ID.
 func MakeSatlabStableVersionID(hostname string, board string, model string) string {
 	if hostname != "" {
