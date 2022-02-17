@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "333670ad_28ea6d6a",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/stableversion/set_stable_version.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2022-02-17T22:11:54Z",
+      "side": 1,
+      "message": "by the defination of produceStrategy,  looks like error is always nil?",
+      "range": {
+        "startLine": 101,
+        "startChar": 10,
+        "endLine": 101,
+        "endChar": 14
+      },
+      "revId": "cb16e22cfc2fa02f6f48423d9f34a5481653d845",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6af72b3f_4af8feb8",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/stableversion/set_stable_version.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2022-02-17T22:11:54Z",
+      "side": 1,
+      "message": "Can we move this part to getStableVersionRequest() or add this to produceStrategy change method name?",
+      "range": {
+        "startLine": 111,
+        "startChar": 0,
+        "endLine": 132,
+        "endChar": 30
+      },
+      "revId": "cb16e22cfc2fa02f6f48423d9f34a5481653d845",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
