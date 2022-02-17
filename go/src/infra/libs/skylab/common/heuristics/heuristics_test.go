@@ -131,3 +131,111 @@ func TestLooksLikeValidPool(t *testing.T) {
 		})
 	}
 }
+
+// TestLooksLikeSatlabStableVersionIDFragment tests valid and invalid ID fragments.
+func TestLooksLikeSatlabStableVersionIDFragment(t *testing.T) {
+	t.Parallel()
+
+	cases := []struct {
+		name string
+		in   string
+		out  bool
+	}{
+		{
+			name: "empty string",
+			in:   "",
+			out:  false,
+		},
+		{
+			name: "good fragment",
+			in:   "a",
+			out:  true,
+		},
+		{
+			name: "good fragment with dash",
+			in:   "a-b",
+			out:  true,
+		},
+		{
+			name: "bad fragment",
+			in:   "A",
+			out:  false,
+		},
+		{
+			name: "bad fragment with pipe",
+			in:   "a|b",
+			out:  false,
+		},
+		{
+			name: "whitespace is bad",
+			in:   " ",
+			out:  false,
+		},
+	}
+
+	for _, tt := range cases {
+		tt := tt
+		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
+			expected := tt.out
+			actual := LooksLikeSatlabStableVersionIDFragment(tt.in)
+			if diff := cmp.Diff(expected, actual); diff != "" {
+				t.Errorf("unexpected diff (-want +got): %s", diff)
+			}
+		})
+	}
+}
+
+// TestLooksLikeSatlabStableVersionID tests valid and invalid complete IDs.
+func TestLooksLikeSatlabStableVersionID(t *testing.T) {
+	t.Parallel()
+
+	cases := []struct {
+		name string
+		in   string
+		out  bool
+	}{
+		{
+			name: "empty string",
+			in:   "",
+			out:  false,
+		},
+		{
+			name: "good fragment",
+			in:   "a",
+			out:  true,
+		},
+		{
+			name: "good fragment with dash",
+			in:   "a-b",
+			out:  true,
+		},
+		{
+			name: "bad fragment",
+			in:   "A",
+			out:  false,
+		},
+		{
+			name: "good multi-fragment ID with pipe",
+			in:   "a|b",
+			out:  true,
+		},
+		{
+			name: "adjacent pipes are bad",
+			in:   "a||b",
+			out:  false,
+		},
+	}
+
+	for _, tt := range cases {
+		tt := tt
+		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
+			expected := tt.out
+			actual := LooksLikeSatlabStableVersionID(tt.in)
+			if diff := cmp.Diff(expected, actual); diff != "" {
+				t.Errorf("unexpected diff (-want +got): %s", diff)
+			}
+		})
+	}
+}
