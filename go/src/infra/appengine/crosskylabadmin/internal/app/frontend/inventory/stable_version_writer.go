@@ -10,8 +10,6 @@ import (
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/gae/service/datastore"
 	"go.chromium.org/luci/grpc/grpcutil"
-	"google.golang.org/grpc/codes"
-	"google.golang.org/grpc/status"
 
 	fleet "infra/appengine/crosskylabadmin/api/fleet/v1"
 	"infra/appengine/crosskylabadmin/internal/app/frontend/internal/datastore/stableversion/satlab"
@@ -51,10 +49,27 @@ func (is *ServerImpl) SetSatlabStableVersion(ctx context.Context, req *fleet.Set
 	return &fleet.SetSatlabStableVersionResponse{}, nil
 }
 
-// SetSatlabStableVersion is not yet implemented, but will delete the stable version entry for satlab devices.
+// DeleteSatlabStableVersion deletes a satlab stable version entry.
 func (is *ServerImpl) DeleteSatlabStableVersion(ctx context.Context, req *fleet.DeleteSatlabStableVersionRequest) (_ *fleet.DeleteSatlabStableVersionResponse, err error) {
 	defer func() {
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
 	}()
-	return nil, status.Error(codes.Unimplemented, "DeleteSatlabStableVersion not yet implemented")
+
+	var hostname string
+	var board string
+	var model string
+	switch v := req.GetStrategy().(type) {
+	case *fleet.DeleteSatlabStableVersionRequest_SatlabHostnameDeletionCriterion:
+		hostname = v.SatlabHostnameDeletionCriterion.GetHostname()
+	case *fleet.DeleteSatlabStableVersionRequest_SatlabBoardModelDeletionCriterion:
+		model = v.SatlabBoardModelDeletionCriterion.GetModel()
+		board = v.SatlabBoardModelDeletionCriterion.GetBoard()
+	}
+
+	id := satlab.MakeSatlabStableVersionID(hostname, board, model)
+
+	if err := satlab.DeleteSatlabStableVersionEntryByRawID(ctx, id); err != nil {
+		return nil, errors.Annotate(err, "delete satlab stable version").Err()
+	}
+	return &fleet.DeleteSatlabStableVersionResponse{}, nil
 }
