@@ -22,6 +22,30 @@
       },
       "revId": "bf2b8dd0a75049c07a7f1795f80d89b87f1582d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cde9d9c5_ef2545f5",
+        "filename": "go/src/infra/cros/cmd/labservice/internal/ufs/cache/subnets_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1449997
+      },
+      "writtenOn": "2022-02-17T01:29:56Z",
+      "side": 1,
+      "message": "Those are sorted in application code: https://chromium-review.googlesource.com/c/infra/infra/+/3470794/2/go/src/infra/cros/cmd/labservice/internal/ufs/cache/subnets.go#104",
+      "parentUuid": "f947c0ce_2a559b70",
+      "range": {
+        "startLine": 61,
+        "startChar": 12,
+        "endLine": 61,
+        "endChar": 15
+      },
+      "revId": "bf2b8dd0a75049c07a7f1795f80d89b87f1582d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
