@@ -68,6 +68,30 @@
       },
       "revId": "35e13254f498493f5b5c1a8d2513566741e686d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4490a117_8f24fadc",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/internal/datastore/stableversion/satlab/satlab_stable_version.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-02-17T04:15:05Z",
+      "side": 1,
+      "message": "No. I\u0027m trying to save the original request used to create a specific entry. However, if I can\u0027t marshal the proto for some reason, I\u0027m not willing to fail the request.\n\nDo you think we should fail the request?",
+      "parentUuid": "f6de8cfb_5e90a7fb",
+      "range": {
+        "startLine": 73,
+        "startChar": 1,
+        "endLine": 76,
+        "endChar": 2
+      },
+      "revId": "35e13254f498493f5b5c1a8d2513566741e686d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
