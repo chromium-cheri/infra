@@ -58,9 +58,9 @@ func MakeSatlabStableVersionEntry(req *fleet.SetSatlabStableVersionRequest) (*Sa
 	if req == nil {
 		return nil, errors.Reason("make satlab stable version: request cannot be nil").Err()
 	}
-	hostname := ""
-	board := ""
-	model := ""
+	var hostname string
+	var board string
+	var model string
 	switch v := req.GetStrategy().(type) {
 	case *fleet.SetSatlabStableVersionRequest_SatlabBoardAndModelStrategy:
 		s := v.SatlabBoardAndModelStrategy
@@ -69,8 +69,9 @@ func MakeSatlabStableVersionEntry(req *fleet.SetSatlabStableVersionRequest) (*Sa
 	case *fleet.SetSatlabStableVersionRequest_SatlabHostnameStrategy:
 		hostname = v.SatlabHostnameStrategy.GetHostname()
 	}
-	base64Req := ""
+	var base64Req string
 	bytes, err := proto.Marshal(req)
+	// If marshalling the request somehow fails, keep going without saving the original request.
 	if err == nil {
 		base64Req = base64.StdEncoding.EncodeToString(bytes)
 	}
