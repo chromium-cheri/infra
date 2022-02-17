@@ -16,6 +16,24 @@
       "message": "Missed updating the doc comment. Wish we had a linter on presubmit that would help catch this stuff for us.",
       "revId": "96ee3fea99f353bb9183917fcb9bdcdf816b7a6a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b668c2d8_dcf744ed",
+        "filename": "go/src/infra/cros/recovery/tlw/interface.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-02-17T18:19:41Z",
+      "side": 1,
+      "message": "Thanks for catching it Ashish. WifiRouterState is moved outside interface.go to models.proto. The comment was magically addressed there.",
+      "parentUuid": "361eb343_ff07e718",
+      "revId": "96ee3fea99f353bb9183917fcb9bdcdf816b7a6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
