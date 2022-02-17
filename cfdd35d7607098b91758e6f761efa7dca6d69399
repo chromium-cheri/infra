@@ -95,6 +95,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc9bdfdf_7d71193e",
+        "filename": "go/src/infra/cros/recovery/config_servo.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-17T03:15:31Z",
+      "side": 1,
+      "message": "wonder if it will fail with docker. let test it after we merge it.",
+      "parentUuid": "c4e407a7_3f366528",
+      "range": {
+        "startLine": 32,
+        "startChar": 1,
+        "endLine": 32,
+        "endChar": 21
+      },
+      "revId": "cfdd35d7607098b91758e6f761efa7dca6d69399",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "baa8792f_5057e4e8",
