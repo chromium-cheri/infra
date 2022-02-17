@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "62855d0f_c5f05949",
+        "filename": "appengine/monorail/static_src/react/IssueWizard.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2022-02-17T20:21:28Z",
+      "side": 1,
+      "message": "we have backend test for the API itself.",
+      "parentUuid": "caf6bb0f_5c9ac1f6",
+      "range": {
+        "startLine": 76,
+        "startChar": 23,
+        "endLine": 76,
+        "endChar": 38
+      },
+      "revId": "6cdab993002dea493eb98e7c6f8bee495ef007cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5dd3e2ca_b92c7946",
@@ -37,6 +61,24 @@
       "writtenOn": "2022-02-16T21:51:57Z",
       "side": 1,
       "message": "Same question as parent CL about maintaining this in sync with ISSUE_WIZARD_QUESTIONS\nhttps://chromium-review.googlesource.com/c/infra/infra/+/3462030/comments/c4071698_55fa54f0",
+      "revId": "6cdab993002dea493eb98e7c6f8bee495ef007cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8570c8d6_09743e0b",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/IssueWizardDescriptionsUtils.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2022-02-17T20:21:28Z",
+      "side": 1,
+      "message": "do it in later CL",
+      "parentUuid": "5dd3e2ca_b92c7946",
       "revId": "6cdab993002dea493eb98e7c6f8bee495ef007cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
