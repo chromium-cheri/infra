@@ -94,6 +94,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6982526d_e0daa768",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/inventory/stable_version_writer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-02-17T19:38:20Z",
+      "side": 1,
+      "message": "That is not possible. I need to declare these variables outside the switch in order to always pass all of them to the ID function.",
+      "parentUuid": "a99cc906_ebd26c16",
+      "range": {
+        "startLine": 58,
+        "startChar": 1,
+        "endLine": 60,
+        "endChar": 17
+      },
+      "revId": "f6bc20d341b57d3a8eca243b036dccbefb42428f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cd72794c_1a95edc8",
