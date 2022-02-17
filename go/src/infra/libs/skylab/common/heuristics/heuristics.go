@@ -63,3 +63,8 @@ func LooksLikeSatlabStableVersionID(id string) bool {
 	}
 	return true
 }
+
+// NormalizeTextualData lowercases data and removes leading and trailing whitespace.
+func NormalizeTextualData(data string) string {
+	return strings.ToLower(strings.TrimSpace(data))
+}
