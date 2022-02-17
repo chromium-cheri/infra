@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b2987bf_be4160ff",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/usb_drive.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-17T23:26:48Z",
+      "side": 1,
+      "message": "That is not true, as it can be managed by GBB flags which override crossystem.",
+      "parentUuid": "3bad84d3_29ec188d",
+      "revId": "d43b7c7684927e8411e79e55d544fce3fd2f1315",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "95e9479b_b738c759",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "72993638_a5aa0b71",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/usb_drive.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-17T23:26:48Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "95e9479b_b738c759",
+      "revId": "d43b7c7684927e8411e79e55d544fce3fd2f1315",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "075034d2_443981d2",
@@ -48,6 +84,24 @@
       "writtenOn": "2022-02-16T04:13:01Z",
       "side": 1,
       "message": "Checking sshable seems necessary here, as if the DUT become pingable it means the DUT already boot into OS. Retrying `ctrl+u` then meaningless if the DUT is still not sshable(likely means DUT still boot from disk).\n\nYou can break the retry once the DUT is pingable, and do a one time check to see if the DUT is sshable.",
+      "revId": "d43b7c7684927e8411e79e55d544fce3fd2f1315",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8e74505_0f1a2c3c",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/usb_drive.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-17T23:26:48Z",
+      "side": 1,
+      "message": "Good catch! IN some cases ssha takes a little bit longer so i will set 1 minutes in any case.",
+      "parentUuid": "075034d2_443981d2",
       "revId": "d43b7c7684927e8411e79e55d544fce3fd2f1315",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -75,6 +129,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c9aa453_730f0158",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_install_exec.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-17T23:26:48Z",
+      "side": 1,
+      "message": "Good catch! fixed.",
+      "parentUuid": "9df0ccd2_e63646f8",
+      "range": {
+        "startLine": 26,
+        "startChar": 30,
+        "endLine": 26,
+        "endChar": 43
+      },
+      "revId": "d43b7c7684927e8411e79e55d544fce3fd2f1315",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "99c11b13_544b437b",
@@ -88,6 +166,30 @@
       "writtenOn": "2022-02-16T04:13:01Z",
       "side": 1,
       "message": "Extra space here, is it intended?",
+      "range": {
+        "startLine": 22,
+        "startChar": 31,
+        "endLine": 22,
+        "endChar": 32
+      },
+      "revId": "d43b7c7684927e8411e79e55d544fce3fd2f1315",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14b5cbdb_a2fc538e",
+        "filename": "go/src/infra/cros/recovery/internal/execs/pinger.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-17T23:26:48Z",
+      "side": 1,
+      "message": "no, Done.",
+      "parentUuid": "99c11b13_544b437b",
       "range": {
         "startLine": 22,
         "startChar": 31,
