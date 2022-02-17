@@ -53,6 +53,42 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e834df3_98069ea4",
+        "filename": "go/src/infra/cros/recovery/config_cros_repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-02-17T09:16:46Z",
+      "side": 1,
+      "message": "Yes, I saw that. \n\nI was thinking that we will need to revisit all the actions (and their order) in the critical section for DUTs just like it was done for servo, and that should be in a separate CL. \n\nDo you think that will be appropriate?",
+      "parentUuid": "1a6b86fe_32e7ec7f",
+      "revId": "ca7d94e8f832a9947f9e1a5475524d420269adc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a700c988_fbfd8949",
+        "filename": "go/src/infra/cros/recovery/config_cros_repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-02-17T09:16:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e886a735_f435d587",
+      "revId": "ca7d94e8f832a9947f9e1a5475524d420269adc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ebb00f65_9747eb66",
@@ -66,6 +102,30 @@
       "writtenOn": "2022-02-17T01:17:53Z",
       "side": 1,
       "message": "nit: fix format",
+      "range": {
+        "startLine": 453,
+        "startChar": 2,
+        "endLine": 453,
+        "endChar": 3
+      },
+      "revId": "ca7d94e8f832a9947f9e1a5475524d420269adc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "744c1e16_35270c97",
+        "filename": "go/src/infra/cros/recovery/config_cros_repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 453,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-02-17T09:16:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ebb00f65_9747eb66",
       "range": {
         "startLine": 453,
         "startChar": 2,
