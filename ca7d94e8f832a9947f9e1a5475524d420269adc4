@@ -91,6 +91,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3e49be48_b6494373",
+        "filename": "go/src/infra/cros/recovery/config_cros_repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-17T16:42:26Z",
+      "side": 1,
+      "message": "Yes, we can review them for now you can just add the verifiers at the end of the list before we collect labels.",
+      "parentUuid": "4e834df3_98069ea4",
+      "revId": "ca7d94e8f832a9947f9e1a5475524d420269adc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ebb00f65_9747eb66",
         "filename": "go/src/infra/cros/recovery/config_cros_repair.go",
         "patchSetId": 2
