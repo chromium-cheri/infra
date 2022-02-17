@@ -16,6 +16,115 @@
       "message": "Otabek, this is the migration of CrosRebootRepair from labpack.\n\nCan you kindly review this? ",
       "revId": "dfd1f07c83525e190548e8d5f7a06aa151688b69",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a334887_c06f5a65",
+        "filename": "go/src/infra/cros/recovery/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-17T01:13:49Z",
+      "side": 1,
+      "message": "reboot name is just old name in python. but it does switch to secure mode and reboot devices",
+      "range": {
+        "startLine": 315,
+        "startChar": 3,
+        "endLine": 315,
+        "endChar": 21
+      },
+      "revId": "dfd1f07c83525e190548e8d5f7a06aa151688b69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4154ef8d_b37a429c",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-17T01:13:49Z",
+      "side": 1,
+      "message": "please split to 3 execs\n1) set gbb flags\n2) disable boot in dev mode\n3) forceReboot\n\nso we can specify them separate and it will be printed clean for us.",
+      "revId": "dfd1f07c83525e190548e8d5f7a06aa151688b69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d7bb74f_ab3e6956",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-17T01:13:49Z",
+      "side": 1,
+      "message": "i think if we have any error we just print them? here and below. if they will be separate exec we can just allow them to fail.",
+      "range": {
+        "startLine": 311,
+        "startChar": 4,
+        "endLine": 311,
+        "endChar": 43
+      },
+      "revId": "dfd1f07c83525e190548e8d5f7a06aa151688b69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fc43847_c7641a21",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-17T01:13:49Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 315,
+        "startChar": 4,
+        "endLine": 315,
+        "endChar": 43
+      },
+      "revId": "dfd1f07c83525e190548e8d5f7a06aa151688b69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "006e5e63_fcebf298",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-17T01:13:49Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 320,
+        "startChar": 4,
+        "endLine": 320,
+        "endChar": 43
+      },
+      "revId": "dfd1f07c83525e190548e8d5f7a06aa151688b69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
