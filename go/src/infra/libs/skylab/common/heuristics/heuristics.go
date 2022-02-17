@@ -47,3 +47,19 @@ func NormalizeBotNameToDeviceName(name string) string {
 // A heuristically valid pool name contains only a-z, A-Z, 0-9, -, and _ .
 // A pool name cannot begin with - and 0-9 .
 var LooksLikeValidPool = regexp.MustCompile(`\A[A-Za-z_][-A-Za-z0-9_]*\z`).MatchString
+
+// LooksLikeSatlabStableVersionIDFragment detects whether a string looks like a valid fragment of a satlab
+// stable version identifier.
+var LooksLikeSatlabStableVersionIDFragment = regexp.MustCompile(`\A[a-z][a-z0-9-_]*\z`).MatchString
+
+// LooksLikeSatlabStableVersionID detects whether a string consists of |-delimited stable version ID fragments.
+func LooksLikeSatlabStableVersionID(id string) bool {
+	words := strings.Split(id, "|")
+	for _, word := range words {
+		if LooksLikeSatlabStableVersionIDFragment(word) {
+			continue
+		}
+		return false
+	}
+	return true
+}
