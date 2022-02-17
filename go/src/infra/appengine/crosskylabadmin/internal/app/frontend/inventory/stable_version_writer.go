@@ -49,7 +49,7 @@ func (is *ServerImpl) DeleteSatlabStableVersion(ctx context.Context, req *fleet.
 		board = v.SatlabBoardModelDeletionCriterion.GetBoard()
 	}
 
-	id := satlab.MakeSatlabStableVersionID(hostname, board, model)
+	id := satlab.MakeSatlabStableVersionID(hostname, board, model, true)
 
 	if err := satlab.DeleteSatlabStableVersionEntryByRawID(ctx, id); err != nil {
 		return nil, errors.Annotate(err, "delete satlab stable version").Err()

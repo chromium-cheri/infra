@@ -80,7 +80,7 @@ func MakeSatlabStableVersionEntry(req *fleet.SetSatlabStableVersionRequest, norm
 	}
 	base64Req = base64.StdEncoding.EncodeToString(bytes)
 	return &SatlabStableVersionEntry{
-		ID:        MakeSatlabStableVersionID(hostname, board, model),
+		ID:        MakeSatlabStableVersionID(hostname, board, model, true),
 		Base64Req: base64Req,
 		OS:        req.GetCrosVersion(),
 		FW:        req.GetFirmwareVersion(),
@@ -101,7 +101,7 @@ func GetSatlabStableVersionEntryByID(ctx context.Context, req *fleet.GetStableVe
 	if req == nil {
 		return nil, errors.Reason("get satlab stable version entry by id: request cannot be nil").Err()
 	}
-	id := MakeSatlabStableVersionID(req.GetHostname(), req.GetBuildTarget(), req.GetModel())
+	id := MakeSatlabStableVersionID(req.GetHostname(), req.GetBuildTarget(), req.GetModel(), true)
 	return GetSatlabStableVersionEntryByRawID(ctx, id)
 }
 
@@ -124,11 +124,18 @@ func DeleteSatlabStableVersionEntryByRawID(ctx context.Context, id string) error
 }
 
 // MakeSatlabStableVersionID takes a hostname, board, and model and combines them into an ID.
-func MakeSatlabStableVersionID(hostname string, board string, model string) string {
+func MakeSatlabStableVersionID(hostname string, board string, model string, normalizeCase bool) string {
 	if hostname != "" {
+		if normalizeCase {
+			hostname = strings.ToLower(hostname)
+		}
 		return hostname
 	}
 	if model != "" && board != "" {
+		if normalizeCase {
+			board = strings.ToLower(board)
+			model = strings.ToLower(model)
+		}
 		return fmt.Sprintf("%s|%s", board, model)
 	}
 	return ""
