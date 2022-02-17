@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "af548d1d_92e5f492",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/stableversion/set_stable_version.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-02-17T23:00:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf9ed104_ddcc272a",
+      "range": {
+        "startLine": 79,
+        "startChar": 131,
+        "endLine": 79,
+        "endChar": 142
+      },
+      "revId": "cb16e22cfc2fa02f6f48423d9f34a5481653d845",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "97dc323c_286b9afa",
@@ -54,6 +78,24 @@
       "writtenOn": "2022-02-17T22:12:23Z",
       "side": 1,
       "message": "nit: can we keep error as last step for easy reading?",
+      "revId": "cb16e22cfc2fa02f6f48423d9f34a5481653d845",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e311940_7e01c563",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/stableversion/set_stable_version.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-02-17T23:00:26Z",
+      "side": 1,
+      "message": "I refactored the CL ... now we produce an error inside a function block if we have no data at all.",
+      "parentUuid": "97dc323c_286b9afa",
       "revId": "cb16e22cfc2fa02f6f48423d9f34a5481653d845",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -81,6 +123,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2720796c_8b0db289",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/stableversion/set_stable_version.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-02-17T23:00:26Z",
+      "side": 1,
+      "message": "It is not nil if we have, for example, `-hostname \u0027\u0027 -model \u0027\u0027 -board \u0027\u0027`. I refactored the CL, hopefully it is more clear now.",
+      "parentUuid": "333670ad_28ea6d6a",
+      "range": {
+        "startLine": 101,
+        "startChar": 10,
+        "endLine": 101,
+        "endChar": 14
+      },
+      "revId": "cb16e22cfc2fa02f6f48423d9f34a5481653d845",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "56d34391_99015be8",
@@ -94,6 +160,30 @@
       "writtenOn": "2022-02-17T22:12:23Z",
       "side": 1,
       "message": "move close to ussage",
+      "range": {
+        "startLine": 111,
+        "startChar": 1,
+        "endLine": 117,
+        "endChar": 2
+      },
+      "revId": "cb16e22cfc2fa02f6f48423d9f34a5481653d845",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b027212_ec325b5d",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/stableversion/set_stable_version.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-02-17T23:00:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56d34391_99015be8",
       "range": {
         "startLine": 111,
         "startChar": 1,
@@ -143,6 +233,54 @@
       "range": {
         "startLine": 130,
         "startChar": 1,
+        "endLine": 132,
+        "endChar": 30
+      },
+      "revId": "cb16e22cfc2fa02f6f48423d9f34a5481653d845",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "496e84fb_6ad90667",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/stableversion/set_stable_version.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-02-17T23:00:26Z",
+      "side": 1,
+      "message": "I added a comment. We have validation on the server side. I\u0027ll add validation to to the command line tool in a subsequent CL.",
+      "parentUuid": "26d434a9_ef329851",
+      "range": {
+        "startLine": 130,
+        "startChar": 1,
+        "endLine": 132,
+        "endChar": 30
+      },
+      "revId": "cb16e22cfc2fa02f6f48423d9f34a5481653d845",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6aa7fe8e_e0c393ea",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/stableversion/set_stable_version.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-02-17T23:00:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6af72b3f_4af8feb8",
+      "range": {
+        "startLine": 111,
+        "startChar": 0,
         "endLine": 132,
         "endChar": 30
       },
