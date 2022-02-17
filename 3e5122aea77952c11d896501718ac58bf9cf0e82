@@ -16,6 +16,24 @@
       "message": "I wonder if it might have better separation if we do all the label computation in buildIssueLabels instead.",
       "revId": "3e5122aea77952c11d896501718ac58bf9cf0e82",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "625edee7_c2881c8c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2022-02-17T19:29:45Z",
+      "side": 1,
+      "message": "buildIssueLabels, and buildDescription is the same that only take care of some fixed data. \nsome of the label computation need to happened here since it related to answer of customer questions",
+      "parentUuid": "fff388b9_f8d35a3c",
+      "revId": "3e5122aea77952c11d896501718ac58bf9cf0e82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
