@@ -16,6 +16,98 @@
       "message": "intermittent solution for ap/pcap os update until new stableversion is ready ",
       "revId": "5dbe0f78ebc4046295c52974d0f95e2f3e226a47",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd9341f7_eed346bc",
+        "filename": "go/src/infra/cros/recovery/config_wifirouter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-17T18:53:02Z",
+      "side": 1,
+      "message": "recommend just create empty action with sample pass and todo to create it when needed",
+      "range": {
+        "startLine": 51,
+        "startChar": 4,
+        "endLine": 51,
+        "endChar": 33
+      },
+      "revId": "5dbe0f78ebc4046295c52974d0f95e2f3e226a47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "842df671_42545f5f",
+        "filename": "go/src/infra/cros/recovery/config_wifirouter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-17T18:53:02Z",
+      "side": 1,
+      "message": "please extract as const and apply when needed as it will be used for more than one action.",
+      "range": {
+        "startLine": 55,
+        "startChar": 4,
+        "endLine": 55,
+        "endChar": 55
+      },
+      "revId": "5dbe0f78ebc4046295c52974d0f95e2f3e226a47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3cb0f67_57e9496d",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/wifirouter_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-17T18:53:02Z",
+      "side": 1,
+      "message": "i do not think you need it right now as it does not not do anything",
+      "range": {
+        "startLine": 36,
+        "startChar": 5,
+        "endLine": 36,
+        "endChar": 35
+      },
+      "revId": "5dbe0f78ebc4046295c52974d0f95e2f3e226a47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfe84604_da097068",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/wifirouter_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-17T18:53:02Z",
+      "side": 1,
+      "message": "just use direct and error always in lower cases.\n```\nerrors.Reason(\"wifirouter %q has stable version: not found\",info.RunArgs.ResourceName).Err()\n```",
+      "range": {
+        "startLine": 47,
+        "startChar": 8,
+        "endLine": 47,
+        "endChar": 88
+      },
+      "revId": "5dbe0f78ebc4046295c52974d0f95e2f3e226a47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
