@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4029ab14_7dacda10",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-17T21:39:16Z",
+      "side": 1,
+      "message": "LGTM % comment",
+      "revId": "803dc2374b68f3f8f0e82bd79768f5b61984dee3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9161147f_76994a8a",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/internal/datastore/stableversion/satlab/satlab_stable_version.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-17T21:39:16Z",
+      "side": 1,
+      "message": "nit: you can inline it\n```\nerr :\u003d datastore.Delete(ctx, entry)\nreturn errors.Annotate(err, \"delete satlab stable version entry\").Err()\n```",
+      "range": {
+        "startLine": 120,
+        "startChar": 1,
+        "endLine": 123,
+        "endChar": 11
+      },
+      "revId": "803dc2374b68f3f8f0e82bd79768f5b61984dee3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9b0462d_6478d1e9",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/inventory/stable_version_writer.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-17T21:39:16Z",
+      "side": 1,
+      "message": "do we need normilize here or in MakeSatlabStableVersionID of this cl or separate?",
+      "revId": "803dc2374b68f3f8f0e82bd79768f5b61984dee3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c8cf77e_016c1ed4",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/inventory/stable_version_writer.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-17T21:39:16Z",
+      "side": 1,
+      "message": "please use GetSatlabHostnameDeletionCriterion()",
+      "range": {
+        "startLine": 46,
+        "startChar": 15,
+        "endLine": 46,
+        "endChar": 46
+      },
+      "revId": "803dc2374b68f3f8f0e82bd79768f5b61984dee3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
