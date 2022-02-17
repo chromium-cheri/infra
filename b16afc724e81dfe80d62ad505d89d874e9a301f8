@@ -16,6 +16,46 @@
       "message": "Hi Otabek and Vineet,\n\nSlight change of cl because of the introduction of the parent cl.\n\nBest,\nDavid",
       "revId": "b16afc724e81dfe80d62ad505d89d874e9a301f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d92cbf4_35eb68f5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-17T19:33:48Z",
+      "side": 1,
+      "message": "LGTM % comment",
+      "revId": "b16afc724e81dfe80d62ad505d89d874e9a301f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d0b0bef_4fe70b4e",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-17T19:33:48Z",
+      "side": 1,
+      "message": "nit: can we move it to components/cros/cros_boot.go",
+      "range": {
+        "startLine": 331,
+        "startChar": 0,
+        "endLine": 350,
+        "endChar": 1
+      },
+      "revId": "b16afc724e81dfe80d62ad505d89d874e9a301f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
