@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2e10823d_ea45f2b6",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 752,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-17T03:28:07Z",
+      "side": 1,
+      "message": "right . first idea was to add new function for map like AsDuration so it will be more common used. so complicity will be moved out and common.\n\nbtw, it will looks a little bit diff, thank for pointer to seconds\n```\nwaitTimeout :\u003d time.Duration(argsMap.AsInt(ctx, \"wait_timeout\", 20)) * time.Second\n...\n...\ntime.Sleep(waitTimeout)\n```",
+      "parentUuid": "f4bdab41_12202875",
+      "range": {
+        "startLine": 752,
+        "startChar": 16,
+        "endLine": 752,
+        "endChar": 54
+      },
+      "revId": "545e163e52282e2fb6fd991a78306a4b8acbc82e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "38fe29ad_45da93a1",
         "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
         "patchSetId": 4
