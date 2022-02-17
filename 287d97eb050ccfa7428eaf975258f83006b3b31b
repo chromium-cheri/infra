@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77057a99_cac232a5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2022-02-17T19:27:02Z",
+      "side": 1,
+      "message": "I just created an instruction on how to run \"cros-tool-runner test\" locally. I think it may help testing in future. Please review. Thanks.",
+      "revId": "287d97eb050ccfa7428eaf975258f83006b3b31b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
