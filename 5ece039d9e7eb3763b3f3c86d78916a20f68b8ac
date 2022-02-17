@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "165a3227_d3eb39a5",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/inventory/stable_version_writer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-17T16:51:44Z",
+      "side": 1,
+      "message": "are we verify the incoming data and make them lower before create entity?",
+      "revId": "5ece039d9e7eb3763b3f3c86d78916a20f68b8ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f222728_34f617f7",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/inventory/stable_version_writer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-17T16:51:44Z",
+      "side": 1,
+      "message": "why do we care about it if we can always just replace the record?",
+      "range": {
+        "startLine": 31,
+        "startChar": 1,
+        "endLine": 36,
+        "endChar": 2
+      },
+      "revId": "5ece039d9e7eb3763b3f3c86d78916a20f68b8ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b6c0483_fab7dde7",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/inventory/stable_version_writer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-17T16:51:44Z",
+      "side": 1,
+      "message": "i think that is good as we doing set not update.",
+      "range": {
+        "startLine": 46,
+        "startChar": 1,
+        "endLine": 47,
+        "endChar": 75
+      },
+      "revId": "5ece039d9e7eb3763b3f3c86d78916a20f68b8ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
