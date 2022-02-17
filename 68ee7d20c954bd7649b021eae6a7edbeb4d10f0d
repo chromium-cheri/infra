@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7cd43b0_563c7cf7",
+        "filename": "recipes/recipe_modules/virtualbox/resources/cert_workaround.ps1",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1306133
+      },
+      "writtenOn": "2022-02-17T00:00:34Z",
+      "side": 1,
+      "message": "$bin_cert\n\nall local vars should be lowercase and _ separated\n\nPlease apply through the script",
+      "range": {
+        "startLine": 24,
+        "startChar": 2,
+        "endLine": 24,
+        "endChar": 10
+      },
+      "revId": "68ee7d20c954bd7649b021eae6a7edbeb4d10f0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4b150e3_410957b3",
+        "filename": "recipes/recipe_modules/virtualbox/resources/cert_workaround.ps1",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1306133
+      },
+      "writtenOn": "2022-02-17T00:00:34Z",
+      "side": 1,
+      "message": "evaluate prior to use on this line\n\n$x \u003d $bin_cert.SignerCertificate.Thumbprint\n\"path\\to\\thing\\$x\"",
+      "range": {
+        "startLine": 27,
+        "startChar": 64,
+        "endLine": 27,
+        "endChar": 104
+      },
+      "revId": "68ee7d20c954bd7649b021eae6a7edbeb4d10f0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02301752_8abafbbf",
+        "filename": "recipes/recipe_modules/virtualbox/resources/cert_workaround.ps1",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1306133
+      },
+      "writtenOn": "2022-02-17T00:00:34Z",
+      "side": 1,
+      "message": "strings should be surrounded by \u0027\u0027, evaluated strings like this should be surrounded by \"\"\n\nplease apply through the script",
+      "range": {
+        "startLine": 27,
+        "startChar": 28,
+        "endLine": 27,
+        "endChar": 63
+      },
+      "revId": "68ee7d20c954bd7649b021eae6a7edbeb4d10f0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e573bacf_cae1ced5",
+        "filename": "recipes/recipe_modules/virtualbox/resources/cert_workaround.ps1",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1306133
+      },
+      "writtenOn": "2022-02-17T00:00:34Z",
+      "side": 1,
+      "message": "remove unused var",
+      "range": {
+        "startLine": 27,
+        "startChar": 2,
+        "endLine": 27,
+        "endChar": 13
+      },
+      "revId": "68ee7d20c954bd7649b021eae6a7edbeb4d10f0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95a23aca_187e90cc",
+        "filename": "recipes/recipe_modules/virtualbox/resources/cert_workaround.ps1",
+        "patchSetId": 5
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1306133
+      },
+      "writtenOn": "2022-02-17T00:00:34Z",
+      "side": 1,
+      "message": "this location is used in multiple places. Please make it a default param on the script",
+      "range": {
+        "startLine": 32,
+        "startChar": 24,
+        "endLine": 32,
+        "endChar": 59
+      },
+      "revId": "68ee7d20c954bd7649b021eae6a7edbeb4d10f0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fed959f0_5dfc0a8d",
+        "filename": "recipes/recipe_modules/virtualbox/resources/cert_workaround.ps1",
+        "patchSetId": 5
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1306133
+      },
+      "writtenOn": "2022-02-17T00:00:34Z",
+      "side": 1,
+      "message": "please create and save prior to use\n\n$open_flags \u003d [System.Security.Cryptography.X509Certificates.OpenFlags]::ReadWrite\n$cert_store.Open($open_flags)",
+      "range": {
+        "startLine": 33,
+        "startChar": 18,
+        "endLine": 33,
+        "endChar": 86
+      },
+      "revId": "68ee7d20c954bd7649b021eae6a7edbeb4d10f0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
