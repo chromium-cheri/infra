@@ -16,6 +16,24 @@
       "message": "do we need normilize and trim values?",
       "revId": "ba34488843313724141a6cc677cd21d2e9bc9320",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "799c0ae7_ed04bec4",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/inventory/stable_version_writer.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-02-17T22:21:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4be64616_16fdcc6f",
+      "revId": "ba34488843313724141a6cc677cd21d2e9bc9320",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

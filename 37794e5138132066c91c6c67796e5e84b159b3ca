@@ -123,6 +123,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7faae015_de47dc8c",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/inventory/stable_version_writer.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-02-17T22:21:04Z",
+      "side": 1,
+      "message": "That method doesn\u0027t exist. It\u0027s a weird detail about how oneOf types work.",
+      "parentUuid": "a44d6a99_66a3a267",
+      "range": {
+        "startLine": 56,
+        "startChar": 9,
+        "endLine": 56,
+        "endChar": 36
+      },
+      "revId": "37794e5138132066c91c6c67796e5e84b159b3ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "47796d04_8e23d76f",
@@ -136,6 +160,30 @@
       "writtenOn": "2022-02-17T21:36:28Z",
       "side": 1,
       "message": "do you think we need normalize here?",
+      "range": {
+        "startLine": 57,
+        "startChar": 2,
+        "endLine": 58,
+        "endChar": 22
+      },
+      "revId": "37794e5138132066c91c6c67796e5e84b159b3ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ae87b5a_e3665677",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/inventory/stable_version_writer.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-02-17T22:21:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "47796d04_8e23d76f",
       "range": {
         "startLine": 57,
         "startChar": 2,
@@ -169,6 +217,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f74e28ce_3c3e9d3d",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/inventory/stable_version_writer.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-02-17T22:21:04Z",
+      "side": 1,
+      "message": "GetSatlabHostnameStrategy does not exist.",
+      "parentUuid": "2c36d7be_65cecf50",
+      "range": {
+        "startLine": 60,
+        "startChar": 13,
+        "endLine": 60,
+        "endChar": 37
+      },
+      "revId": "37794e5138132066c91c6c67796e5e84b159b3ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "265244f0_5d9707a1",
@@ -182,6 +254,30 @@
       "writtenOn": "2022-02-17T21:36:28Z",
       "side": 1,
       "message": "nit: os and fw and then fw-version or os-image abd fw-image and fw-verstion",
+      "range": {
+        "startLine": 67,
+        "startChar": 1,
+        "endLine": 69,
+        "endChar": 34
+      },
+      "revId": "37794e5138132066c91c6c67796e5e84b159b3ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7e87177_cd88bdbf",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/inventory/stable_version_writer.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-02-17T22:21:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "265244f0_5d9707a1",
       "range": {
         "startLine": 67,
         "startChar": 1,
