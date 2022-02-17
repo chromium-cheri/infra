@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59519a36_f1235538",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/internal/datastore/stableversion/satlab/satlab_stable_version.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-17T21:36:28Z",
+      "side": 1,
+      "message": "`get`",
+      "range": {
+        "startLine": 112,
+        "startChar": 36,
+        "endLine": 112,
+        "endChar": 42
+      },
+      "revId": "37794e5138132066c91c6c67796e5e84b159b3ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a689a0a4_c204ad6a",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/inventory/stable_version_writer.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-17T21:36:28Z",
+      "side": 1,
+      "message": "i do not see usage of it",
+      "revId": "37794e5138132066c91c6c67796e5e84b159b3ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a44d6a99_66a3a267",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/inventory/stable_version_writer.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-17T21:36:28Z",
+      "side": 1,
+      "message": "please use GetSatlabBoardAndModelStrategy()",
+      "range": {
+        "startLine": 56,
+        "startChar": 9,
+        "endLine": 56,
+        "endChar": 36
+      },
+      "revId": "37794e5138132066c91c6c67796e5e84b159b3ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47796d04_8e23d76f",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/inventory/stable_version_writer.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-17T21:36:28Z",
+      "side": 1,
+      "message": "do you think we need normalize here?",
+      "range": {
+        "startLine": 57,
+        "startChar": 2,
+        "endLine": 58,
+        "endChar": 22
+      },
+      "revId": "37794e5138132066c91c6c67796e5e84b159b3ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c36d7be_65cecf50",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/inventory/stable_version_writer.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-17T21:36:28Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 60,
+        "startChar": 13,
+        "endLine": 60,
+        "endChar": 37
+      },
+      "revId": "37794e5138132066c91c6c67796e5e84b159b3ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "265244f0_5d9707a1",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/inventory/stable_version_writer.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-17T21:36:28Z",
+      "side": 1,
+      "message": "nit: os and fw and then fw-version or os-image abd fw-image and fw-verstion",
+      "range": {
+        "startLine": 67,
+        "startChar": 1,
+        "endLine": 69,
+        "endChar": 34
+      },
+      "revId": "37794e5138132066c91c6c67796e5e84b159b3ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4be64616_16fdcc6f",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/inventory/stable_version_writer.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-17T21:36:28Z",
+      "side": 1,
+      "message": "do we need normilize and trim values?",
+      "revId": "ba34488843313724141a6cc677cd21d2e9bc9320",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
