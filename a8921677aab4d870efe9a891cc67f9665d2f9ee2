@@ -39,6 +39,30 @@
       },
       "revId": "a8921677aab4d870efe9a891cc67f9665d2f9ee2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad8c145f_06cdd05b",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/internal/datastore/stableversion/satlab/satlab_stable_version.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-02-18T22:35:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3bdde6cd_54009775",
+      "range": {
+        "startLine": 127,
+        "startChar": 75,
+        "endLine": 127,
+        "endChar": 94
+      },
+      "revId": "a8921677aab4d870efe9a891cc67f9665d2f9ee2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
