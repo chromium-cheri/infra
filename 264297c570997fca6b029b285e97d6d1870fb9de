@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c88782b6_74b4f658",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-02-18T06:43:57Z",
+      "side": 1,
+      "message": "Format:\n\nBug:...\nTest\u003d..., e.g. go build; ./crosfleet lease ...\na snippet of output",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 15
+      },
+      "revId": "264297c570997fca6b029b285e97d6d1870fb9de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
