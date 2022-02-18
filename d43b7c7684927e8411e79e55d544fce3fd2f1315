@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fcd5a513_25d28113",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/usb_drive.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-02-18T00:46:39Z",
+      "side": 1,
+      "message": "That\u0027s true, what I meant is to let user of this function knows it needs `dev_boot_usb` enabled, though you can mentioned it can be enabled by either `crossystem` or override GBB flags.",
+      "parentUuid": "3b2987bf_be4160ff",
+      "revId": "d43b7c7684927e8411e79e55d544fce3fd2f1315",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "95e9479b_b738c759",
         "filename": "go/src/infra/cros/recovery/internal/components/cros/usb_drive.go",
         "patchSetId": 4
