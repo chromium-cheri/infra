@@ -168,7 +168,8 @@ const servoRepairPlanBody = `
 		],
 		"recovery_actions": [
 			"servo_servod_and_labstation_disk_cleanup",
-			"cros_create_reboot_request"
+			"cros_create_reboot_request",
+			"servo_host_v3_reboot"
 		]
 	},
 	"servo_servod_and_labstation_disk_cleanup":{
@@ -268,6 +269,9 @@ const servoRepairPlanBody = `
 		"conditions": [
 			"is_servo_v3"
 		],
+		"recovery_actions": [
+			"servo_host_v3_reboot"
+		],
 		"exec_name":"sample_pass"
 	},
 	"servo_v4_root_present": {
@@ -329,6 +333,7 @@ const servoRepairPlanBody = `
 			"servo_reboot_ec_on_dut",
 			"reboot_dut_by_power_state:reset",
 			"cros_create_reboot_request",
+			"servo_host_v3_reboot",
 			"reflash_cr_50_fw_on_dut"
 		],
 		"exec_name":"servo_check_servod_control",
@@ -1098,5 +1103,20 @@ const servoRepairPlanBody = `
 			"wait_timeout:30"
 		],
 		"run_control": 1
+	},
+	"servo_host_v3_reboot":{
+		"docs":[
+			"Try to reboot servo host v3."
+		],
+		"conditions": [
+			"is_servo_v3"
+		],
+		"exec_timeout": {
+			"seconds": 250
+		},
+		"exec_extra_args": [
+			"reboot_timeout:10"
+		],
+		"run_control": 2
 	}
 }`
