@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c675bb1_fdd40de7",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/IssueWizardDescriptionsUtils.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2022-02-18T01:11:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aec8b6c2_ed29cdf4",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 24
+      },
+      "revId": "f02a2dc94102bf7fa82c2aa7479aa3ad54b000b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2b49e10f_f8452932",
@@ -41,6 +65,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4bede9d6_23c3232a",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/IssueWizardDescriptionsUtils.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2022-02-18T01:11:01Z",
+      "side": 1,
+      "message": "this will be more complicate refactor to combine with any diff here. prefer to have it in new cl.\ni can see there may be some improvement can be done for make the description. but for labels and compVal. it is strong related to customer answer. which i don\u0027t see any more improvement can be happened.",
+      "parentUuid": "2b49e10f_f8452932",
+      "revId": "f02a2dc94102bf7fa82c2aa7479aa3ad54b000b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "105abedd_8b3c6d42",
@@ -54,6 +96,30 @@
       "writtenOn": "2022-02-16T19:30:20Z",
       "side": 1,
       "message": "Should these be in the JSDoc style of comment blocks? go/tsstyle#jsdoc-vs-comments\n```\n/* Get component values for each issue category, used to make an issue. */\n```",
+      "range": {
+        "startLine": 116,
+        "startChar": 0,
+        "endLine": 117,
+        "endChar": 22
+      },
+      "revId": "f02a2dc94102bf7fa82c2aa7479aa3ad54b000b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d041b75d_2fa601aa",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/IssueWizardUtils.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2022-02-18T01:11:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "105abedd_8b3c6d42",
       "range": {
         "startLine": 116,
         "startChar": 0,
