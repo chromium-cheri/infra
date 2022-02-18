@@ -294,8 +294,50 @@ Some Recommendations (see below for specifics):
   [Common Specification](#common-specification) (`.vpython`) at the root
   of your script collection.
 
+In all cases except *Script-Specific Specification With Symbol Link*,
+specification will be probed based on the `realpath` of the file.
+
 If you are uncertain about which option is best for your script or project,
 please [contact Chrome Operations](#Contact).
+
+#### Script-Specific Specification With Symbol Link
+
+A specification protobuf can be dropped alongside a Symbol Link to the Python
+script to implicitly pair `vpython` with the script.
+
+For a script named `foo.py` with a symbol link `bar`, a `vpython` specification
+would appear in the same directory alongside it and be named `bar.vpython`.
+
+* bar.vpython
+  ```protobuf
+  python_version: "2.7"
+  wheel: <
+    name: "infra/python/wheels/coverage/${vpython_platform}"
+    version: "version:4.3.4"
+  >
+  ```
+* bar -> foo.py
+  ```python
+  #!/usr/bin/env vpython
+
+  """This is my cool script. It does a lot of stuff. It needs "coverage" though.
+
+  It runs in a VirtualEnv specified by "bar.vpython".
+  """
+
+  import os
+  import coverage
+
+  print coverage.__version__
+  ```
+
+When this script is invoked by `vpython`, its specification will be identified
+in the filesystem and automatically loaded.
+
+```bash
+vpython bar
+4.3.4
+```
 
 #### Script-Specific Specification
 
