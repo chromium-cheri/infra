@@ -16,6 +16,24 @@
       "message": "can be once?\n\nor we\u0027ll modify yamlSchema during server running?",
       "revId": "14f95df95269a24637b01e55a3493026d0d9afd9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72e9687a_a028a5f2",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/avro.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2022-02-18T07:55:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0aa63faa_91e8e641",
+      "revId": "14f95df95269a24637b01e55a3493026d0d9afd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
