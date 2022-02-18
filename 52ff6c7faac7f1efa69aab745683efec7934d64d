@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e3984a5_a31e1532",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-18T17:17:28Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "52ff6c7faac7f1efa69aab745683efec7934d64d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1dc1bef5_fb8da88a",
+        "filename": "go/src/infra/cros/recovery/config_servo.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-18T17:17:28Z",
+      "side": 1,
+      "message": "please move cros_create_reboot_request under servo_v4_root_present",
+      "range": {
+        "startLine": 207,
+        "startChar": 4,
+        "endLine": 207,
+        "endChar": 30
+      },
+      "revId": "52ff6c7faac7f1efa69aab745683efec7934d64d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8857d33_2082e461",
+        "filename": "go/src/infra/cros/recovery/config_servo.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-18T17:17:28Z",
+      "side": 1,
+      "message": "not applicable as v3 doe snot provide power",
+      "range": {
+        "startLine": 336,
+        "startChar": 3,
+        "endLine": 336,
+        "endChar": 26
+      },
+      "revId": "52ff6c7faac7f1efa69aab745683efec7934d64d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af6d427e_a8dc305c",
+        "filename": "go/src/infra/cros/recovery/config_servo.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1115,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-18T17:17:28Z",
+      "side": 1,
+      "message": "where did you got the value. let round up to 5 minutes - 300 just in-case.",
+      "range": {
+        "startLine": 1115,
+        "startChar": 14,
+        "endLine": 1115,
+        "endChar": 17
+      },
+      "revId": "52ff6c7faac7f1efa69aab745683efec7934d64d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
