@@ -22,6 +22,30 @@
       },
       "revId": "b16d2d7a47c52d9912cae4a9d91a4a91dacd4fa5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21672f56_e9c03040",
+        "filename": "go/src/infra/appengine/weetbix/internal/analysis/cluster_summaries.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-02-18T08:36:13Z",
+      "side": 1,
+      "message": "The field is an array, so does have an ordering. In the previous CL we actually ensure the elements are sorted so that for multi-CL presubmit runs, we will always pick the same CL.",
+      "parentUuid": "18a962f0_c0edea62",
+      "range": {
+        "startLine": 404,
+        "startChar": 6,
+        "endLine": 404,
+        "endChar": 23
+      },
+      "revId": "b16d2d7a47c52d9912cae4a9d91a4a91dacd4fa5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
