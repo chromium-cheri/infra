@@ -13,11 +13,10 @@ import CustomQuestionsStep from './issue-wizard/CustomQuestionsStep.tsx';
 import {getOs, getBrowser, buildIssueDescription} from './issue-wizard/IssueWizardUtils.tsx'
 import Header from './issue-wizard/Header.tsx'
 
-import {GetQuestionsByCategory, buildIssueLabels} from './issue-wizard/IssueWizardUtils.tsx';
+import {GetQuestionsByCategory, buildIssueLabels, getCompValByCategory} from './issue-wizard/IssueWizardUtils.tsx';
 import {ISSUE_WIZARD_QUESTIONS} from './issue-wizard/IssueWizardConfig.ts';
 import {prpcClient} from 'prpc-client-instance.js';
 import {expandDescriptions} from './issue-wizard/IssueWizardDescriptionsUtils.tsx';
-import {getCompValByCategory} from './issue-wizard/IssueWizardUtils';
 /**
  * Base component for the issue filing wizard, wrapper for other components.
  * @return Issue wizard JSX.

@@ -15,6 +15,6 @@ describe('IssueWizardDescriptionsUtils', () => {
       [],
     )
     assert.equal(expandLabels.length, 0);
-    expect(expandDescription).to.contain("Example URL: ");
+    expect(expandDescription).to.contain("test url");
   });
 });
