@@ -56,6 +56,30 @@
       },
       "revId": "b16afc724e81dfe80d62ad505d89d874e9a301f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f619354_291738fc",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-02-18T03:09:56Z",
+      "side": 1,
+      "message": "Will resolved once the cros helper function is all moved into the components package.",
+      "parentUuid": "1d0b0bef_4fe70b4e",
+      "range": {
+        "startLine": 331,
+        "startChar": 0,
+        "endLine": 350,
+        "endChar": 1
+      },
+      "revId": "b16afc724e81dfe80d62ad505d89d874e9a301f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
