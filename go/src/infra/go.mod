@@ -44,6 +44,7 @@ require (
 	github.com/klauspost/compress v1.13.5
 	github.com/kr/pretty v0.3.0
 	github.com/kylelemons/godebug v1.1.0
+	github.com/linkedin/goavro/v2 v2.11.0 // indirect
 	github.com/maruel/subcommands v1.1.1
 	github.com/mattes/migrate v3.0.1+incompatible
 	github.com/mitchellh/go-homedir v1.1.0
