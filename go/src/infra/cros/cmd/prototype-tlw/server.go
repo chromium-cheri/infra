@@ -7,13 +7,16 @@ package main
 import (
 	"context"
 	"fmt"
+	"io/ioutil"
 	"net"
 	"net/url"
+	"os/user"
 
 	"infra/libs/lro"
 
 	"go.chromium.org/chromiumos/config/go/api/test/tls"
 	"go.chromium.org/chromiumos/config/go/api/test/tls/dependencies/longrunning"
+	"golang.org/x/crypto/ssh"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/reflection"
@@ -23,6 +26,7 @@ import (
 type server struct {
 	tls.UnimplementedWiringServer
 	lroMgr *lro.Manager
+	cacheLocalAddr net.Addr
 }
 
 func (s server) Serve(l net.Listener) error {
@@ -32,6 +36,29 @@ func (s server) Serve(l net.Listener) error {
 	tls.RegisterWiringServer(server, &s)
 	s.lroMgr = lro.New()
 	longrunning.RegisterOperationsServer(server, s.lroMgr)
+
+
+	// Dial into caching server.
+	u, _ := user.Current()
+	b, err := ioutil.ReadFile(u.HomeDir + "/.ssh/devserver")
+	if err != nil {
+		return err
+	}
+	key, err := ssh.ParsePrivateKey(b)
+	if err != nil {
+		return err
+	}
+	cacheConn, err := ssh.Dial("tcp", "100.115.220.100:22", &ssh.ClientConfig{
+		User: "chromeos-test",
+		Auth: []ssh.AuthMethod{
+			ssh.PublicKeys(key),
+		},
+	})
+	if err != nil {
+		return err
+	}
+	s.cacheLocalAddr = cacheConn.LocalAddr()
+
 	return server.Serve(l)
 }
 

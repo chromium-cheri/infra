@@ -8,6 +8,7 @@ import (
 	"context"
 	"log"
 	"net/url"
+	"path"
 
 	"go.chromium.org/chromiumos/config/go/api/test/tls"
 )
@@ -18,7 +19,7 @@ func (s *server) cache(ctx context.Context, parsedURL *url.URL, dutName, opName 
 	// GS cache URL to be used.
 	// In the "real" CacheForDut implementation, GS cache should be resolved here.
 	// TODO(guocb): Use chromeos6-cache2 instead of IP.
-	const baseURL = "http://100.115.220.100:8888/download/"
+	baseURL := path.Join("http://", s.cacheLocalAddr.String(), "/download/")
 	if err := s.lroMgr.SetResult(opName, &tls.CacheForDutResponse{
 		Url: baseURL + parsedURL.Host + parsedURL.Path,
 	}); err != nil {

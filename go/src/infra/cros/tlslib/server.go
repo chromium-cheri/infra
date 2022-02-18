@@ -283,6 +283,9 @@ func (s *Server) getSSHAddr(ctx context.Context, name string) (string, error) {
 		}
 		port = int32(p64)
 	}
+	//if name == "localhost" {
+	//	return "localhost:2200", nil
+	//}
 
 	resp, err := c.OpenDutPort(ctx, &tls.OpenDutPortRequest{
 		Name: name,
