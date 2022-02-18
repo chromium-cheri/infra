@@ -16,6 +16,46 @@
       "message": "I tested the patch on a local environment with single DUT bot and multi-DUTs bot.(without Android devices since we don\u0027t have any in UFS yet).",
       "revId": "1d88763f95bde95331274a1ea2ac80cb26814e65",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a007bc3a_fa62898a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-02-18T08:12:54Z",
+      "side": 1,
+      "message": "this CL contains too many changes, it\u0027s better to have small but self-contained CLs. Could we split to \n\n1) refactor of loadFromUFS\n2) refactor of loadDUTHarness \u0026 loadSUHarness\n3) add Device type\n4) other general refactors",
+      "revId": "1d88763f95bde95331274a1ea2ac80cb26814e65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9efabba_7663e26d",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/ufsdutinfo/ufsdutinfo.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-02-18T08:12:54Z",
+      "side": 1,
+      "message": "Is it reusable in dutharness.go?",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 21
+      },
+      "revId": "1d88763f95bde95331274a1ea2ac80cb26814e65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
