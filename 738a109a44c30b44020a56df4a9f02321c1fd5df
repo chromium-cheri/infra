@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07ee70cd_d28157cf",
+        "filename": "go/src/infra/cmd/shivas/cmdhelp/description.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1967,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-02-18T00:40:17Z",
+      "side": 1,
+      "message": "attached device?",
+      "range": {
+        "startLine": 1967,
+        "startChar": 9,
+        "endLine": 1967,
+        "endChar": 12
+      },
+      "revId": "738a109a44c30b44020a56df4a9f02321c1fd5df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d12af82_816a8ce6",
+        "filename": "go/src/infra/cmd/shivas/cmdhelp/description.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1987,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-02-18T00:40:17Z",
+      "side": 1,
+      "message": "attached device?",
+      "range": {
+        "startLine": 1987,
+        "startChar": 9,
+        "endLine": 1987,
+        "endChar": 12
+      },
+      "revId": "738a109a44c30b44020a56df4a9f02321c1fd5df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd1838a0_4b43cb12",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/attacheddevicemachine/update_attached_device_machine.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-02-18T00:40:17Z",
+      "side": 1,
+      "message": "2022",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "738a109a44c30b44020a56df4a9f02321c1fd5df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b205e33_648289c1",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/attacheddevicemachine/update_attached_device_machine.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-02-18T00:40:17Z",
+      "side": 1,
+      "message": "no matter what you need to initialize an AttachedDevice as this command is dedicated for attached devices?",
+      "range": {
+        "startLine": 184,
+        "startChar": 2,
+        "endLine": 186,
+        "endChar": 3
+      },
+      "revId": "738a109a44c30b44020a56df4a9f02321c1fd5df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f59dd93_77b82e40",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-02-18T00:40:17Z",
+      "side": 1,
+      "message": "add unittest",
+      "revId": "738a109a44c30b44020a56df4a9f02321c1fd5df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
