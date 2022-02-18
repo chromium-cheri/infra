@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eefd9997_e55311eb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2022-02-18T08:23:31Z",
+      "side": 1,
+      "message": "I wrongly have Test in suffix of test function and found the issue like\nhttps://stackoverflow.com/questions/40737122/convert-yaml-to-json-without-struct\n\nSo changed implementation, PTAL again.",
+      "revId": "3aa4ab2782060c68ea4657b31f0dee909d5c1edc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
