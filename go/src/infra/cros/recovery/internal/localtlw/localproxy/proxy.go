@@ -28,14 +28,19 @@ type proxy struct {
 }
 
 // newProxy creates if not exist or returns existing proxy from pool.
-func newProxy(ctx context.Context, host string, port int) *proxy {
+func newProxy(ctx context.Context, host string, hostPort int, jumpHost string, jumpHostPort int) *proxy {
 	p, ok := proxyPool[host]
 	if !ok {
 		p = &proxy{
 			requestHost: host,
-			port:        port,
+			port:        hostPort,
 		}
-		p.cmd = exec.CommandContext(ctx, "ssh", "-f", "-N", "-L", fmt.Sprintf("%d:127.0.0.1:22", p.port), fmt.Sprintf("root@%s", p.requestHost))
+		// Ex.: the proxy create command will look something like this:
+		// "ssh -f -N -L xxxx:127.0.0.1:22 -L xxxx:host:22 root@jumpHost"
+		p.cmd = exec.CommandContext(ctx, "ssh", "-f", "-N",
+			"-L", fmt.Sprintf("%d:127.0.0.1:22", jumpHostPort),
+			"-L", fmt.Sprintf("%d:%s:22", hostPort, host),
+			fmt.Sprintf("root@%s", jumpHost))
 		initSystemProcAttr(p)
 		stderr, err := p.cmd.StderrPipe()
 		if err != nil {
