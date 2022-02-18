@@ -26,6 +26,14 @@ func devModeBootFromServoUSBDriveExec(ctx context.Context, info *execs.ExecInfo)
 	return errors.Annotate(err, "dev-mode boot from servo usb-drive").Err()
 }
 
+// Install ChromeOS from servo USB drive when booted from it.
+func installOSFromServoUSBDriveExec(ctx context.Context, info *execs.ExecInfo) error {
+	run := info.DefaultRunner()
+	err := cros.InstallOSFromServoUSBDrive(ctx, info.GetTimeout(), run, info.NewLogger())
+	return errors.Annotate(err, "install os from servo usb-drive").Err()
+}
+
 func init() {
 	execs.Register("cros_dev_mode_boot_from_servo_usb_drive", devModeBootFromServoUSBDriveExec)
+	execs.Register("cros_install_os_from_servo_usb_drive", installOSFromServoUSBDriveExec)
 }

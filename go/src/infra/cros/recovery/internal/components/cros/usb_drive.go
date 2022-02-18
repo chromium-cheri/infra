@@ -80,3 +80,10 @@ func BootFromServoUSBDriveInDevMode(ctx context.Context, waitBootTimeout, waitBo
 	}
 	return nil
 }
+
+// InstallOSFromServoUSBDrive installs ChromeOS from USB-drive.
+func InstallOSFromServoUSBDrive(ctx context.Context, timeout time.Duration, run components.Runner, log logger.Logger) error {
+	out, err := run(ctx, time.Minute, "chromeos-install", "--yes")
+	log.Debug("Install OS:\n%s", out)
+	return errors.Annotate(err, "install OS").Err()
+}
