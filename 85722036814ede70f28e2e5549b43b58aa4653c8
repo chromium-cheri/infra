@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b89d4705_06104298",
+        "filename": "go/src/infra/cros/recovery/config_wifirouter.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-02-18T02:03:24Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c0f31da2_6984817c",
+      "revId": "85722036814ede70f28e2e5549b43b58aa4653c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2017f2cc_00a6ac9e",
@@ -48,6 +66,30 @@
       "writtenOn": "2022-02-18T00:59:19Z",
       "side": 1,
       "message": "please use separate field for board and model",
+      "range": {
+        "startLine": 56,
+        "startChar": 3,
+        "endLine": 56,
+        "endChar": 31
+      },
+      "revId": "85722036814ede70f28e2e5549b43b58aa4653c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aee2b647_11e19991",
+        "filename": "go/src/infra/cros/recovery/config_wifirouter.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-02-18T02:03:24Z",
+      "side": 1,
+      "message": "I\"m targeting board-model specification. User has to specify both board and model together. Multiple board-model can be specified. User can use \"*\" character to indicate any type of board or model. \n\nExample: board-model-list:gale-gale,brya-*,*-tomato\"\n\nThis accepts: \n1) board\u003dgale,model\u003dgale\n2) board\u003dbrya,any models\n3) any board, model\u003dtomato\n\n\nI can separate board and model if that is still required, but it will require the same number of entries for board and model.",
+      "parentUuid": "2017f2cc_00a6ac9e",
       "range": {
         "startLine": 56,
         "startChar": 3,
@@ -75,6 +117,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9eca9aaa_2222bb2c",
+        "filename": "go/src/infra/cros/recovery/config_wifirouter.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-02-18T02:03:24Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e7d57d34_237c0baa",
+      "revId": "85722036814ede70f28e2e5549b43b58aa4653c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "93044195_25417b5a",
@@ -88,6 +148,24 @@
       "writtenOn": "2022-02-18T00:59:19Z",
       "side": 1,
       "message": "import order is \n```\ngroup of golang default packages\n\ngroup extrenal packages\n\ngrroup of local packages\n```\n\nplease fix the order",
+      "revId": "85722036814ede70f28e2e5549b43b58aa4653c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6813ee81_23bab110",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/wifirouter_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-02-18T02:03:24Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "93044195_25417b5a",
       "revId": "85722036814ede70f28e2e5549b43b58aa4653c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -115,6 +193,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d41593ec_e8c62cd6",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/wifirouter_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-02-18T02:03:24Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5477c84e_edb0fecf",
+      "range": {
+        "startLine": 35,
+        "startChar": 5,
+        "endLine": 35,
+        "endChar": 39
+      },
+      "revId": "85722036814ede70f28e2e5549b43b58aa4653c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d10272df_2b8e5e62",
@@ -128,6 +230,24 @@
       "writtenOn": "2022-02-18T00:59:19Z",
       "side": 1,
       "message": "please use activeHost(info.RunArgs) and then read each action arg separate\n\nplease consider case when model or board can be not passed then you do not match it , but at least one has to be passed.",
+      "revId": "85722036814ede70f28e2e5549b43b58aa4653c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c69e23ca_d254b2b2",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/wifirouter_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-02-18T02:03:24Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d10272df_2b8e5e62",
       "revId": "85722036814ede70f28e2e5549b43b58aa4653c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
