@@ -284,6 +284,11 @@ func (s *Server) getSSHAddr(ctx context.Context, name string) (string, error) {
 		port = int32(p64)
 	}
 
+	// Temporary workaround with ssh tunnel to DUT.
+	if name == "uselocalhostport2222" {
+		return "localhost:2222", nil
+	}
+
 	resp, err := c.OpenDutPort(ctx, &tls.OpenDutPortRequest{
 		Name: name,
 		Port: port,
