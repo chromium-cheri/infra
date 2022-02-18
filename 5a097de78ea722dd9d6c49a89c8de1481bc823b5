@@ -1,0 +1,130 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c47356e_6439202a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-18T17:08:24Z",
+      "side": 1,
+      "message": "LGTM \u0026 comments",
+      "revId": "5a097de78ea722dd9d6c49a89c8de1481bc823b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b99ac9ec_28ac89d3",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/localproxy/local.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-18T17:08:24Z",
+      "side": 1,
+      "message": "we do not need track jumphost port and you do not use it.",
+      "range": {
+        "startLine": 19,
+        "startChar": 1,
+        "endLine": 22,
+        "endChar": 29
+      },
+      "revId": "5a097de78ea722dd9d6c49a89c8de1481bc823b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4f02b68_69fd9e09",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/localproxy/local.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-18T17:08:24Z",
+      "side": 1,
+      "message": "please use lastUsedProxyPort for both ports\n```\nfunc RegHost(ctx context.Context, hostname string, jumpHostname string) error {\n\tif _, ok :\u003d hostProxyPortMap[hostname]; !ok {\n\t\tp :\u003d newProxy(ctx, hostname, lastUsedProxyPort, jumpHostname, lastUsedProxyPort+1)\n\t\tif p.Port() \u003d\u003d lastUsedProxyPort {\n\t\t\tlastUsedProxyPort+\u003d2\n\t\t}\n\t\thostProxyPortMap[hostname] \u003d p.Port()\n\t}\n\treturn nil\n}\n```",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 1
+      },
+      "revId": "5a097de78ea722dd9d6c49a89c8de1481bc823b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4addc9d_fd82547f",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/localproxy/proxy.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-18T17:08:24Z",
+      "side": 1,
+      "message": "please add jumpHost and jumpHostPort to proxy",
+      "revId": "5a097de78ea722dd9d6c49a89c8de1481bc823b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2cfcf67e_764e9083",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/localproxy/proxy.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-18T17:08:24Z",
+      "side": 1,
+      "message": "`{hostPort}`",
+      "range": {
+        "startLine": 39,
+        "startChar": 40,
+        "endLine": 39,
+        "endChar": 44
+      },
+      "revId": "5a097de78ea722dd9d6c49a89c8de1481bc823b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ce58083_624a79c1",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/localproxy/proxy.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-18T17:08:24Z",
+      "side": 1,
+      "message": "`{jumpHostPort}`",
+      "range": {
+        "startLine": 39,
+        "startChar": 19,
+        "endLine": 39,
+        "endChar": 23
+      },
+      "revId": "5a097de78ea722dd9d6c49a89c8de1481bc823b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
