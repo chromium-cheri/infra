@@ -82,6 +82,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a251e50_0ffec79e",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/inventory/stable_version_writer.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-02-19T00:18:45Z",
+      "side": 1,
+      "message": "I\u0027ll defer normalization to a separate CL.",
+      "parentUuid": "a9b0462d_6478d1e9",
+      "revId": "803dc2374b68f3f8f0e82bd79768f5b61984dee3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0c8cf77e_016c1ed4",
