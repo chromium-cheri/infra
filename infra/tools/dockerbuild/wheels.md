@@ -2800,6 +2800,18 @@ wheel: <
 
 * *universal*
 
+### 1.3.0
+
+```protobuf
+wheel: <
+  name: "infra/python/wheels/google-resumable-media-py2_py3"
+  version: "version:1.3.0"
+>
+```
+
+
+* *universal*
+
 ## **google_compute_engine**
 
 ### 2.6.2

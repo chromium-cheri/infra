@@ -1435,6 +1435,7 @@ SPECS.update({
         Universal('google-pasta', '0.2.0', pyversions=['py3']),
         Universal('google-resumable-media', '0.3.1'),
         Universal('google-resumable-media', '1.2.0'),
+        Universal('google-resumable-media', '1.3.0'),
         Universal('googleapis-common-protos', '1.52.0'),
         Universal('html5lib', '1.0.1'),
         Universal('httplib2', '0.19.1', pyversions=['py3']),
