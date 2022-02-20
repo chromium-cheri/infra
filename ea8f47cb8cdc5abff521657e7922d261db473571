@@ -22,6 +22,29 @@
       },
       "revId": "ea8f47cb8cdc5abff521657e7922d261db473571",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87a4a9ed_33fa752c",
+        "filename": "doc/users/vpython.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-02-20T23:57:34Z",
+      "side": 1,
+      "message": "I think instead of adding a whole new section which is mostly copy and paste, you could just add a sentence here like: \"If the script is a symbolic link, vpython will first check for a spec with the same name as the link (in the same directory as the link), then look for a spec with the same name as the link target (in the same directory as the link target).",
+      "range": {
+        "startLine": 348,
+        "startChar": 52,
+        "endLine": 348,
+        "endChar": 53
+      },
+      "revId": "ea8f47cb8cdc5abff521657e7922d261db473571",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
