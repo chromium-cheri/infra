@@ -93,6 +93,30 @@
       },
       "revId": "ea8f47cb8cdc5abff521657e7922d261db473571",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8584817f_127a2efb",
+        "filename": "doc/users/vpython.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-02-21T03:06:25Z",
+      "side": 1,
+      "message": "Yes, this is very clear, thanks. We could perhaps talk about what happens when there are multiple levels of links, but to me that makes the documentation more complicated for a situation we haven\u0027t actually seen in practice.",
+      "parentUuid": "eed208e5_988f3dbe",
+      "range": {
+        "startLine": 348,
+        "startChar": 52,
+        "endLine": 348,
+        "endChar": 53
+      },
+      "revId": "ea8f47cb8cdc5abff521657e7922d261db473571",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
