@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "adab3e00_eb5a7bc9",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/ninjalog.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2022-02-21T02:44:39Z",
+      "side": 1,
+      "message": "maybe, we can just skip if strings.HasPrefix(arg, \"-\"), before seeing \"--\" ?",
+      "revId": "b38659e8fb35f45fc93b85f5812bb75761a82cc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
