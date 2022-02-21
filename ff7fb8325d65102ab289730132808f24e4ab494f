@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fb47471e_406d0766",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/bigquery.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2022-02-21T02:06:54Z",
+      "side": 1,
+      "message": "I think it\u0027s possible, but can I leave TODO now?",
+      "parentUuid": "72327c0a_2cee3ace",
+      "revId": "ff7fb8325d65102ab289730132808f24e4ab494f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "46beddd6_75c78315",
         "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/bigquery.go",
         "patchSetId": 8
@@ -31,6 +49,24 @@
       "writtenOn": "2022-02-21T00:57:24Z",
       "side": 1,
       "message": "defer client.Close()\n?",
+      "revId": "ff7fb8325d65102ab289730132808f24e4ab494f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96dadea5_f7a6cc30",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/bigquery.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2022-02-21T02:06:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "46beddd6_75c78315",
       "revId": "ff7fb8325d65102ab289730132808f24e4ab494f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -54,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f13fcf5a_e026c056",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/bigquery_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2022-02-21T02:06:54Z",
+      "side": 1,
+      "message": "I won\u0027t use this other than for test table. And skip flag is only to prevent test running on CQ/CI.\n\nI\u0027ll have separate CLI to control prod table instead.",
+      "parentUuid": "cd2c598a_8e57fc1e",
+      "revId": "ff7fb8325d65102ab289730132808f24e4ab494f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "11961118_e529014c",
         "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/bigquery_test.go",
         "patchSetId": 8
@@ -65,6 +119,24 @@
       "writtenOn": "2022-02-21T00:57:24Z",
       "side": 1,
       "message": "if it requires such comment on exported API, better to have separate funcs?\n\ne.g.\nfunc CreateBQTable(ctx context.Context, projectID, table string) error {\n  return updateBQTable(ctx, projectID, table, true)\n}\n\nfunc UpdateBQTable(ctx context.Context, projectID, table string) error {\n  return updateBQTable(ctx, projectID, table, false)\n}\n\n?",
+      "revId": "ff7fb8325d65102ab289730132808f24e4ab494f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "916edb8f_9cecd983",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/bigquery_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2022-02-21T02:06:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "11961118_e529014c",
       "revId": "ff7fb8325d65102ab289730132808f24e4ab494f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
