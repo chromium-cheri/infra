@@ -16,6 +16,24 @@
       "message": "update not using slave in all test cases?",
       "revId": "1ab8d8a005e4ac0f74f708379a58dd6a259866a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d13c1d67_8818003a",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/ninjalog_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2022-02-21T06:36:06Z",
+      "side": 1,
+      "message": "Let me do that in separate CL.",
+      "parentUuid": "ca5c887d_8dffaa64",
+      "revId": "1ab8d8a005e4ac0f74f708379a58dd6a259866a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
