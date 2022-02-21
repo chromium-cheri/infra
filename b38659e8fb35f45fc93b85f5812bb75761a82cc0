@@ -16,6 +16,24 @@
       "message": "maybe, we can just skip if strings.HasPrefix(arg, \"-\"), before seeing \"--\" ?",
       "revId": "b38659e8fb35f45fc93b85f5812bb75761a82cc0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b09dcf59_29ee8292",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/ninjalog.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2022-02-21T02:47:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "adab3e00_eb5a7bc9",
+      "revId": "b38659e8fb35f45fc93b85f5812bb75761a82cc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
