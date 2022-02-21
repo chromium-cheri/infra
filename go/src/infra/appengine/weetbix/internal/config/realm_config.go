@@ -6,18 +6,25 @@ package config
 
 import (
 	"context"
-	"fmt"
+
+	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/server/auth/realms"
 
 	configpb "infra/appengine/weetbix/internal/config/proto"
-
-	"go.chromium.org/luci/server/auth/realms"
 )
 
+var RealmNotExistsErr = errors.New("no config found for realm")
+
 // Realm returns the configurations of the requested realm.
+// If no configuration can be found for the realm, returns
+// RealmNotExistsErr.
 func Realm(ctx context.Context, global string) (*configpb.RealmConfig, error) {
 	project, realm := realms.Split(global)
 	pc, err := Project(ctx, project)
 	if err != nil {
+		if err == NotExistsErr {
+			return nil, RealmNotExistsErr
+		}
 		return nil, err
 	}
 	for _, rc := range pc.GetRealms() {
@@ -25,5 +32,5 @@ func Realm(ctx context.Context, global string) (*configpb.RealmConfig, error) {
 			return rc, nil
 		}
 	}
-	return nil, fmt.Errorf("no config found for realm %s", global)
+	return nil, RealmNotExistsErr
 }
