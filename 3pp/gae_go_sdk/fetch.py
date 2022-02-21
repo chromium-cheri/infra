@@ -12,7 +12,6 @@ import sys
 import urllib
 
 from pkg_resources import parse_version
-from six.moves import urllib
 
 
 def _gae_platform():
