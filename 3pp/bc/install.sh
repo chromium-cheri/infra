@@ -9,6 +9,9 @@ set -o pipefail
 
 PREFIX="$1"
 
-./configure --prefix="${PREFIX}"
+. $(dirname $0)/cross_util.sh
+
+export HOSTCC=$(3pp_toggle_host; echo $CC)
+./configure --prefix="${PREFIX}" --host="${CROSS_TRIPLE}"
 make -j $(nproc)
 make install
