@@ -9,6 +9,6 @@ set -o pipefail
 
 PREFIX="$1"
 
-./configure --prefix="${PREFIX}"
+./configure --prefix="${PREFIX}" --host="${CROSS_TRIPLE}"
 make -j $(nproc)
 make install
