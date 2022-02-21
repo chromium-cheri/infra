@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1502a67e_43acf319",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/ninjalog.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2022-02-21T03:17:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5452e208_e419498c",
+      "revId": "403792497c0f32a3b345cb648286c75d93e5c7da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "322f2412_09dcf746",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-02-21T02:54:20Z",
       "side": 1,
       "message": "ninja uses getopt_long, so it will treat args starting \u0027-\u0027 as targets if it appeared after \u0027--\u0027 ?",
+      "revId": "403792497c0f32a3b345cb648286c75d93e5c7da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f4e24a7_a84b5d63",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/ninjalog.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2022-02-21T03:17:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "322f2412_09dcf746",
       "revId": "403792497c0f32a3b345cb648286c75d93e5c7da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
