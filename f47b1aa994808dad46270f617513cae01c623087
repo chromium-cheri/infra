@@ -34,6 +34,24 @@
       "parentUuid": "7e885d57_987467e8",
       "revId": "f47b1aa994808dad46270f617513cae01c623087",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fac91ae_91847996",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275796
+      },
+      "writtenOn": "2022-02-21T23:30:44Z",
+      "side": 1,
+      "message": "Argh, thanks, that was it! Seems to be working now.",
+      "parentUuid": "1d1601b4_6756a37b",
+      "revId": "f47b1aa994808dad46270f617513cae01c623087",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
