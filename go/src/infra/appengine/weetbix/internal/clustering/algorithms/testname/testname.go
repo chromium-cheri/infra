@@ -79,20 +79,20 @@ const bugDescriptionTemplateExact = `This bug is for all test failures with the 
 
 // ClusterDescription returns a description of the cluster, for use when
 // filing bugs, with the help of the given example failure.
-func (a *Algorithm) ClusterDescription(config *compiledcfg.ProjectConfig, example *clustering.Failure) *clustering.ClusterDescription {
+func (a *Algorithm) ClusterDescription(config *compiledcfg.ProjectConfig, summary *clustering.ClusterSummary) (*clustering.ClusterDescription, error) {
 	// Get the like expression that defines the cluster.
-	like, ok := clusterLike(config, example)
+	like, ok := clusterLike(config, &summary.Example)
 	if ok {
 		return &clustering.ClusterDescription{
-			Title:       like,
-			Description: fmt.Sprintf(bugDescriptionTemplateLike, like),
-		}
+			Title:       escape(like),
+			Description: fmt.Sprintf(bugDescriptionTemplateLike, escape(like)),
+		}, nil
 	} else {
 		// No matching clustering rule. Fall back to the exact test name.
 		return &clustering.ClusterDescription{
-			Title:       example.TestID,
-			Description: fmt.Sprintf(bugDescriptionTemplateExact, example.TestID),
-		}
+			Title:       escape(summary.Example.TestID),
+			Description: fmt.Sprintf(bugDescriptionTemplateExact, escape(summary.Example.TestID)),
+		}, nil
 	}
 }
 
@@ -101,9 +101,9 @@ func (a *Algorithm) ClusterDescription(config *compiledcfg.ProjectConfig, exampl
 func (a *Algorithm) ClusterTitle(config *compiledcfg.ProjectConfig, example *clustering.Failure) string {
 	like, ok := clusterLike(config, example)
 	if ok {
-		return like
+		return escape(like)
 	} else {
-		return example.TestID
+		return escape(example.TestID)
 	}
 }
 
@@ -116,4 +116,11 @@ func (a *Algorithm) FailureAssociationRule(config *compiledcfg.ProjectConfig, ex
 	} else {
 		return fmt.Sprintf("test = %s", strconv.QuoteToGraphic(example.TestID))
 	}
+}
+
+// escape escapes the input so that it only contains graphic unicode characters.
+func escape(value string) string {
+	quotedEscaped := strconv.QuoteToGraphic(value)
+	// Remove starting end ending double-quotes.
+	return quotedEscaped[1 : len(quotedEscaped)-1]
 }
