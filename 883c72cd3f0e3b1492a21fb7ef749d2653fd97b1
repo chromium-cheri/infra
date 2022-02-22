@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fb50432_c3b65928",
+        "filename": "go/src/infra/appengine/chromium_build_stats/cmd/bqsetup.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2022-02-22T02:16:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "691140a9_ff8f48e1",
+      "revId": "883c72cd3f0e3b1492a21fb7ef749d2653fd97b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "282d71ec_a1103ee3",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-02-22T01:56:56Z",
       "side": 1,
       "message": "doc comment?\n// Binary bqsetup is a tool that ..\n// \n// Usage:\n//  $ ..\npackage main",
+      "revId": "883c72cd3f0e3b1492a21fb7ef749d2653fd97b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae33868a_9638cd5a",
+        "filename": "go/src/infra/appengine/chromium_build_stats/cmd/bqsetup.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2022-02-22T02:16:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "282d71ec_a1103ee3",
       "revId": "883c72cd3f0e3b1492a21fb7ef749d2653fd97b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ef3e65c_2ed45129",
+        "filename": "go/src/infra/appengine/chromium_build_stats/cmd/bqsetup.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2022-02-22T02:16:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db96f8ca_06ccb9d2",
+      "revId": "883c72cd3f0e3b1492a21fb7ef749d2653fd97b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "da9f85a2_3f81e435",
@@ -65,6 +119,24 @@
       "writtenOn": "2022-02-22T01:56:56Z",
       "side": 1,
       "message": "use %q instead of `%s` ?",
+      "revId": "883c72cd3f0e3b1492a21fb7ef749d2653fd97b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79ee8317_a08c7be2",
+        "filename": "go/src/infra/appengine/chromium_build_stats/cmd/bqsetup.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2022-02-22T02:16:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da9f85a2_3f81e435",
       "revId": "883c72cd3f0e3b1492a21fb7ef749d2653fd97b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
