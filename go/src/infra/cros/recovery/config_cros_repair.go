@@ -77,7 +77,26 @@ const crosRepairPlanActions = `
 	"dependencies":[
 		"cros_storage_writing"
 	],
+	"recovery_actions": [
+		"cros_enrollment_cleanup"
+	],
 	"exec_name":"cros_is_enrollment_in_clean_state"
+},
+"cros_enrollment_cleanup":{
+	"docs":[
+		"Cleanup the enrollment state."
+	],
+	"dependencies":[
+		"cros_ssh"
+	 ],
+	"exec_extra_args": [
+		"tpm_timeout:150",
+		"reboot_timeout:10"
+	],
+	"exec_timeout": {
+		"seconds":3600
+	},
+	"exec_name":"cros_enrollment_cleanup"
 },
 "power_info":{
 	"docs": [

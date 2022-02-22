@@ -8,6 +8,7 @@ import (
 	"context"
 	"fmt"
 	"path/filepath"
+	"strconv"
 	"strings"
 	"time"
 
@@ -18,16 +19,6 @@ import (
 )
 
 const (
-	// Default reboot command for ChromeOS devices.
-	// Each command set sleep 1 second to wait for reaction of the command from left part.
-	rebootCommand = "(echo begin 1; sync; echo end 1 \"$?\")& sleep 1;" +
-		"(echo begin 2; reboot; echo end 2 \"$?\")& sleep 1;" +
-		// Force reboot is not calling shutdown.
-		"(echo begin 3; reboot -f; echo end 3 \"$?\")& sleep 1;" +
-		// Force reboot without sync.
-		"(echo begin 4; reboot -nf; echo end 4 \"$?\")& sleep 1;" +
-		// telinit 6 sets run level for process initialized, which is equivalent to reboot.
-		"(echo begin 5; telinit 6; echo end 5 \"$?\")"
 	// PROVISION_FAILED - A flag file to indicate provision failures.  The
 	// file is created at the start of any AU procedure (see
 	// `ChromiumOSProvisioner._prepare_host()`).  The file's location in
@@ -57,16 +48,9 @@ func sshDUTExec(ctx context.Context, info *execs.ExecInfo) error {
 
 // rebootExec reboots the cros DUT.
 func rebootExec(ctx context.Context, info *execs.ExecInfo) error {
-	log.Debug(ctx, "Run: %s", rebootCommand)
-	run := info.NewRunner(info.RunArgs.DUT.Name)
-	out, err := run(ctx, 2*time.Minute, rebootCommand)
-	if execs.NoExitStatusErrorInternal.In(err) {
-		// Client closed connected as rebooting.
-		log.Debug(ctx, "Client exit as device rebooted: %s", err)
-	} else if err != nil {
+	if err := rebootHelper(ctx, info.NewRunner(info.RunArgs.DUT.Name), 2*time.Minute); err != nil {
 		return errors.Annotate(err, "cros reboot").Err()
 	}
-	log.Debug(ctx, "Stdout: %s", out)
 	return nil
 }
 
@@ -301,6 +285,74 @@ func isToolPresentExec(ctx context.Context, info *execs.ExecInfo) error {
 	return nil
 }
 
+// enrollmentCleanupExec cleans up the enrollment state on the
+// ChromeOS device.
+func enrollmentCleanupExec(ctx context.Context, info *execs.ExecInfo) error {
+	argsMap := info.GetActionArgs(ctx)
+	tpmTimeoutString, existed := argsMap["tpm_timeout"]
+	if !existed {
+		return errors.Reason("enrollment cleanup: tpm timeout is required, and was missing in the arguments").Err()
+	}
+	tpmTimeoutValue, err := strconv.ParseInt(tpmTimeoutString, 10, 64)
+	if err != nil {
+		return errors.Annotate(err, "enrollment cleanup").Err()
+	}
+	tpmTimeout := time.Duration(tpmTimeoutValue) * time.Second
+	rebootTimeoutString, existed := argsMap["reboot_timeout"]
+	if !existed {
+		return errors.Reason("enrollment cleanup: reboot timeout is required, and was missing in the arguments").Err()
+	}
+	rebootTimeoutValue, err := strconv.ParseInt(rebootTimeoutString, 10, 64)
+	if err != nil {
+		return errors.Annotate(err, "enrollment cleanup").Err()
+	}
+	rebootTimeout := time.Duration(rebootTimeoutValue) * time.Second
+	run := info.NewRunner(info.RunArgs.DUT.Name)
+	// 1. Reset VPD enrollment state
+	run(ctx, info.ActionTimeout, "/usr/sbin/update_rw_vpd check_enrollment", "0")
+	// 2. clear tpm owner state
+	if _, err := run(ctx, info.ActionTimeout, "crossystem", "clear_tpm_owner_request=1"); err != nil {
+		log.Debug(ctx, "enrollment cleanup: unable to clear TPM.")
+		return errors.Annotate(err, "enrollment cleanup").Err()
+	}
+	filesToRemove := []string{
+		"/home/chronos/.oobe_completed",
+		"/home/chronos/Local\\ State",
+		"/var/cache/shill/default.profile",
+	}
+	deviceSettingsDir := "/var/cache/shill/default.profile"
+	dirsToRemove := []string{
+		"/home/.shadow/*",
+		filepath.Join(deviceSettingsDir, "*"),
+		"/var/lib/whitelist/*", // nocheck
+		"/var/cache/app_pack",
+		"/var/lib/tpm",
+	}
+	// We do not care about any errors that might be returned by the
+	// following two command executions.
+	run(ctx, info.ActionTimeout, "sudo", "rm", "-rf", strings.Join(filesToRemove, " "), strings.Join(dirsToRemove, " "))
+	run(ctx, info.ActionTimeout, "sync")
+	rebootHelper(ctx, run, rebootTimeout)
+	endTime := time.Now().Add(tpmTimeout)
+	var tpmStatus *TpmStatus
+	for time.Now().Before(endTime) {
+		tpmStatus = NewTpmStatus(ctx, run, info.ActionTimeout)
+		if tpmStatus.hasSuccess() {
+			break
+		}
+		time.Sleep(time.Second)
+	}
+	if tpmStatus == nil {
+		return errors.Reason("enrollment cleanup: failed to obtain TPM status, perhaps TPM timeout is too low?").Err()
+	}
+	if tpmStatus != nil {
+		if tpmStatus.isOwned() {
+			return errors.Reason("enrollment cleanup: failed to clear TPM,").Err()
+		}
+	}
+	return nil
+}
+
 func init() {
 	execs.Register("cros_ping", pingExec)
 	execs.Register("cros_ssh", sshExec)
@@ -319,4 +371,5 @@ func init() {
 	execs.Register("cros_wait_for_system", waitForSystemExec)
 	execs.Register("cros_is_gsc_tool_present", isGscToolPresentExec)
 	execs.Register("cros_is_tool_present", isToolPresentExec)
+	execs.Register("cros_enrollment_cleanup", enrollmentCleanupExec)
 }
