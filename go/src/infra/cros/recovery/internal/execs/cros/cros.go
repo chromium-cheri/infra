@@ -311,3 +311,85 @@ func ServoNICMacAddress(ctx context.Context, r execs.Runner, nicPath string) (st
 	log.Info(ctx, "Servo NIC MAC address visible from DUT: %s", macAddress)
 	return macAddress, nil
 }
+
+const (
+	// Default reboot command for ChromeOS devices.
+	// Each command set sleep 1 second to wait for reaction of the command from left part.
+	rebootCommand = "(echo begin 1; sync; echo end 1 \"$?\")& sleep 1;" +
+		"(echo begin 2; reboot; echo end 2 \"$?\")& sleep 1;" +
+		// Force reboot is not calling shutdown.
+		"(echo begin 3; reboot -f; echo end 3 \"$?\")& sleep 1;" +
+		// Force reboot without sync.
+		"(echo begin 4; reboot -nf; echo end 4 \"$?\")& sleep 1;" +
+		// telinit 6 sets run level for process initialized, which is equivalent to reboot.
+		"(echo begin 5; telinit 6; echo end 5 \"$?\")"
+)
+
+// rebootHelper executes the reboot command using a command runner for a DUT.
+func rebootHelper(ctx context.Context, run execs.Runner, timeout time.Duration) error {
+	log.Debug(ctx, "Reboot Helper : %s", rebootCommand)
+	out, err := run(ctx, timeout, rebootCommand)
+	if execs.NoExitStatusErrorInternal.In(err) {
+		// Client closed connected as rebooting.
+		log.Debug(ctx, "Client exit as device rebooted: %s", err)
+	} else if err != nil {
+		return errors.Annotate(err, "reboot helper").Err()
+	}
+	log.Debug(ctx, "Stdout: %s", out)
+	return nil
+}
+
+// TpmStatus is a data structure to represent the parse-version of the
+// TPM Status.
+type TpmStatus struct {
+	statusMap map[string]string
+	success   bool
+}
+
+// NewTpmStatus retrieves the TPM status for the DUT and returns the
+// status values as a map.
+func NewTpmStatus(ctx context.Context, run execs.Runner, timeout time.Duration) *TpmStatus {
+	status, _ := run(ctx, timeout, "tpm_manager_client", "status", "--nonsensitive")
+	log.Debug(ctx, "New Tpm Status :%q", status)
+	var ts = &TpmStatus{}
+	statusItems := strings.Split(status, "\n")
+	// The uppercase on this string is deliberate.
+	successStatus := "STATUS_SUCCESS"
+	ts.success = strings.Contains(strings.ToUpper(status), successStatus)
+	// Following the logic in Labpack, if the TPM status string
+	// contains 2 lines or fewer, we will return an empty map for the
+	// TPM status values.
+	if len(statusItems) > 2 {
+		statusItems = statusItems[1 : len(statusItems)-1]
+		for _, statusLine := range statusItems {
+			item := strings.Split(statusLine, ":")[:]
+			if item[0] == "" {
+				continue
+			}
+			if len(item) == 1 {
+				item = append(item, "")
+			}
+			for i := range item {
+				item[i] = strings.TrimSpace(item[i])
+			}
+			ts.statusMap[item[0]] = item[1]
+			// The labpack (Python) implementation checks whether the
+			// string item[1] contains true of false in the string
+			// form, and then explicitly converts that boolean
+			// values. We do not attempt that here since the key and
+			// value types for maps are strongly typed in Go-lang.
+		}
+	}
+	return ts
+}
+
+// hasSuccess checks whether the TpmStatus includes success indicator
+// or not.
+func (tpmStatus *TpmStatus) hasSuccess() bool {
+	return tpmStatus.success
+}
+
+// isOwned checks whether TPM has been cleared or not.
+func (tpmStatus *TpmStatus) isOwned() bool {
+	return (*tpmStatus).statusMap["is_owned"] != ""
+}
