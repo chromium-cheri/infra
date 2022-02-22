@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "691140a9_ff8f48e1",
+        "filename": "go/src/infra/appengine/chromium_build_stats/cmd/bqsetup.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2022-02-22T01:56:56Z",
+      "side": 1,
+      "message": "cmd/bqsetup/bqsetup.go?\n\ncmd/bqsetup.go will create cmd go binary?\n\nif it is expected to run with `go run`, better to set build tag not building this by default (e.g. `+build ignore` or so)",
+      "revId": "883c72cd3f0e3b1492a21fb7ef749d2653fd97b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "282d71ec_a1103ee3",
+        "filename": "go/src/infra/appengine/chromium_build_stats/cmd/bqsetup.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2022-02-22T01:56:56Z",
+      "side": 1,
+      "message": "doc comment?\n// Binary bqsetup is a tool that ..\n// \n// Usage:\n//  $ ..\npackage main",
+      "revId": "883c72cd3f0e3b1492a21fb7ef749d2653fd97b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db96f8ca_06ccb9d2",
+        "filename": "go/src/infra/appengine/chromium_build_stats/cmd/bqsetup.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2022-02-22T01:56:56Z",
+      "side": 1,
+      "message": "error if project or table is empty?",
+      "revId": "883c72cd3f0e3b1492a21fb7ef749d2653fd97b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da9f85a2_3f81e435",
+        "filename": "go/src/infra/appengine/chromium_build_stats/cmd/bqsetup.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2022-02-22T01:56:56Z",
+      "side": 1,
+      "message": "use %q instead of `%s` ?",
+      "revId": "883c72cd3f0e3b1492a21fb7ef749d2653fd97b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
