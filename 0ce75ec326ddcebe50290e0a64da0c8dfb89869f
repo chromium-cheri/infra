@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "83eb8f13_6ac744b2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2022-02-22T22:15:00Z",
+      "side": 1,
+      "message": "Doesn\u0027t need to be 1000, but reboots happen during provisions so connections need to be established again.",
+      "parentUuid": "a935cc53_f1ef68fb",
+      "range": {
+        "startLine": 14,
+        "startChar": 9,
+        "endLine": 14,
+        "endChar": 18
+      },
+      "revId": "0ce75ec326ddcebe50290e0a64da0c8dfb89869f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "a2c35820_9167bef2",
@@ -54,6 +78,24 @@
       "writtenOn": "2022-02-22T22:07:19Z",
       "side": 1,
       "message": "Please add more details why we need this tunnel (due to ssh-corp-helper?). You could add the details to the bug and add the bug number here.",
+      "revId": "0ce75ec326ddcebe50290e0a64da0c8dfb89869f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b91a99a6_a5098f9c",
+        "filename": "go/src/infra/cros/tlslib/server.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2022-02-22T22:15:00Z",
+      "side": 1,
+      "message": "Yup that\u0027s correct, but I\u0027m planning on following a cleaner implementation which doesn\u0027t require users to setup a ssh tunnel.\n\nSo will push future PS for those changes.",
+      "parentUuid": "4d7475a4_94349957",
       "revId": "0ce75ec326ddcebe50290e0a64da0c8dfb89869f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
