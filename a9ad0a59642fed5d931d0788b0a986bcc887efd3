@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70207811_9fdc2943",
+        "filename": "go/src/infra/go.mod",
+        "patchSetId": 4
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-02-22T20:44:13Z",
+      "side": 1,
+      "message": "this broke deployments of go111 infra GAE apps:\n\n```\nError Response: [9] Cloud build d3a0a361-85aa-4728-af6c-1d4be555d97d status: FAILURE\n# google.golang.org/grpc/credentials\n/layers/google.go.appengine_gopath/gopath/src/google.golang.org/grpc/credentials/tls.go:233:2: undefined: tls.TLS_AES_128_GCM_SHA256\n/layers/google.go.appengine_gopath/gopath/src/google.golang.org/grpc/credentials/tls.go:234:2: undefined: tls.TLS_AES_256_GCM_SHA384\n/layers/google.go.appengine_gopath/gopath/src/google.golang.org/grpc/credentials/tls.go:235:2: undefined: tls.TLS_CHACHA20_POLY1305_SHA256\n# google.golang.org/grpc/status\n/layers/google.go.appengine_gopath/gopath/src/google.golang.org/grpc/status/status.go:128:5: undefined: errors.Is\n/layers/google.go.appengine_gopath/gopath/src/google.golang.org/grpc/status/status.go:131:5: undefined: errors.Is\n```\n\nWas this pin bump necessary?",
+      "range": {
+        "startLine": 84,
+        "startChar": 24,
+        "endLine": 84,
+        "endChar": 31
+      },
+      "revId": "a9ad0a59642fed5d931d0788b0a986bcc887efd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
