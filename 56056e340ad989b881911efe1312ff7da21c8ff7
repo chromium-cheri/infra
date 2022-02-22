@@ -16,6 +16,24 @@
       "message": "so, who will receive the notification?",
       "revId": "56056e340ad989b881911efe1312ff7da21c8ff7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2594589_9f6354ca",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/bigquery.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2022-02-22T00:37:38Z",
+      "side": 1,
+      "message": "Currently me. I may configure automatic forwarding if necesasry.\nhttps://cloud.google.com/bigquery-transfer/docs/transfer-run-notifications#email_notifications",
+      "parentUuid": "93d4a5cf_05a2abde",
+      "revId": "56056e340ad989b881911efe1312ff7da21c8ff7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
