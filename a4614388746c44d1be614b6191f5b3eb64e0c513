@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc89ca79_415821b6",
+        "filename": "go/src/infra/appengine/weetbix/internal/bugs/updater/updater.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-02-23T06:50:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "634165d1_8afc3ff4",
+      "revId": "a4614388746c44d1be614b6191f5b3eb64e0c513",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d91877eb_aefbc770",
@@ -41,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "07b569a2_801e1d2a",
+        "filename": "go/src/infra/appengine/weetbix/internal/clustering/algorithms/failurereason/failurereason.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-02-23T06:50:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d91877eb_aefbc770",
+      "range": {
+        "startLine": 44,
+        "startChar": 61,
+        "endLine": 44,
+        "endChar": 62
+      },
+      "revId": "a4614388746c44d1be614b6191f5b3eb64e0c513",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c472c490_81ce9a79",
@@ -54,6 +96,24 @@
       "writtenOn": "2022-02-23T02:26:01Z",
       "side": 1,
       "message": "minor nit: should this be in a shared location?",
+      "revId": "a4614388746c44d1be614b6191f5b3eb64e0c513",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1a8657a_19e68a24",
+        "filename": "go/src/infra/appengine/weetbix/internal/clustering/algorithms/testname/testname.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-02-23T06:50:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c472c490_81ce9a79",
       "revId": "a4614388746c44d1be614b6191f5b3eb64e0c513",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
