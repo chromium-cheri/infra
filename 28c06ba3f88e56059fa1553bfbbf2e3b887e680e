@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "71f9cfd2_61ba2d50",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/inventory/readonly.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-02-23T23:26:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d76cfeff_737f9bd2",
+      "range": {
+        "startLine": 277,
+        "startChar": 2,
+        "endLine": 281,
+        "endChar": 3
+      },
+      "revId": "28c06ba3f88e56059fa1553bfbbf2e3b887e680e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9d016567_4105c0bd",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-02-23T22:22:40Z",
       "side": 1,
       "message": "I think we need distinguish between not-found and fail to do something  and then if did not found then fall to the old flow, is it?",
+      "range": {
+        "startLine": 298,
+        "startChar": 2,
+        "endLine": 298,
+        "endChar": 17
+      },
+      "revId": "28c06ba3f88e56059fa1553bfbbf2e3b887e680e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3dee8ddd_60bc9029",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/inventory/readonly.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-02-23T23:26:42Z",
+      "side": 1,
+      "message": "Done. GREAT CATCH! I added two test cases to make sure that we fall back in the expected way.",
+      "parentUuid": "9d016567_4105c0bd",
       "range": {
         "startLine": 298,
         "startChar": 2,
