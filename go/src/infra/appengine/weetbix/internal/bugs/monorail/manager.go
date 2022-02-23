@@ -9,13 +9,13 @@ import (
 	"fmt"
 	"regexp"
 
-	"infra/appengine/weetbix/internal/bugs"
-	configpb "infra/appengine/weetbix/internal/config/proto"
-	mpb "infra/monorailv2/api/v3/api_proto"
-
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"google.golang.org/protobuf/encoding/prototext"
+
+	"infra/appengine/weetbix/internal/bugs"
+	configpb "infra/appengine/weetbix/internal/config/proto"
+	mpb "infra/monorailv2/api/v3/api_proto"
 )
 
 // monorailRe matches monorail issue names, like
@@ -101,6 +101,7 @@ func (m *BugManager) Create(ctx context.Context, request *bugs.CreateRequest) (s
 	if err := m.client.ModifyIssues(ctx, modifyReq); err != nil {
 		return "", errors.Annotate(err, "update issue").Err()
 	}
+	bugs.BugsCreatedCounter.Add(ctx, 1, m.project, "monorail")
 	return bugName, nil
 }
 
@@ -133,6 +134,7 @@ func (m *BugManager) Update(ctx context.Context, bugsToUpdate []*bugs.BugToUpdat
 				if err := m.client.ModifyIssues(ctx, req); err != nil {
 					return errors.Annotate(err, "failed to update to issue %s", ci.issue.Name).Err()
 				}
+				bugs.BugsUpdatedCounter.Add(ctx, 1, m.project, "monorail")
 			}
 		}
 	}
