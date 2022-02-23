@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "634165d1_8afc3ff4",
+        "filename": "go/src/infra/appengine/weetbix/internal/bugs/updater/updater.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-02-23T02:26:01Z",
+      "side": 1,
+      "message": "Maybe comment that we are including these for searchability in bug tools.",
+      "revId": "a4614388746c44d1be614b6191f5b3eb64e0c513",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d91877eb_aefbc770",
+        "filename": "go/src/infra/appengine/weetbix/internal/clustering/algorithms/failurereason/failurereason.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-02-23T02:26:01Z",
+      "side": 1,
+      "message": "\" at this time \"?",
+      "range": {
+        "startLine": 44,
+        "startChar": 61,
+        "endLine": 44,
+        "endChar": 62
+      },
+      "revId": "a4614388746c44d1be614b6191f5b3eb64e0c513",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c472c490_81ce9a79",
+        "filename": "go/src/infra/appengine/weetbix/internal/clustering/algorithms/testname/testname.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-02-23T02:26:01Z",
+      "side": 1,
+      "message": "minor nit: should this be in a shared location?",
+      "revId": "a4614388746c44d1be614b6191f5b3eb64e0c513",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
