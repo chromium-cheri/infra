@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a89bca3_521ef5f1",
+        "filename": "go/src/infra/appengine/crosskylabadmin/gaev2/adminclient/cmds/deletestableversion.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-02-23T23:45:53Z",
+      "side": 1,
+      "message": "It is the server host. \"Host\" consistently means CrOSSkylabAdmin here because this thing is supposed to be a tool for manipulating CrOSSkylabAdmin specifically.",
+      "parentUuid": "364c6163_6c545cc3",
+      "range": {
+        "startLine": 65,
+        "startChar": 16,
+        "endLine": 65,
+        "endChar": 23
+      },
+      "revId": "c50e967c50a59e31e78742f537a6ed2955cdd3a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3cb80ec0_1d2314af",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-02-23T22:26:10Z",
       "side": 1,
       "message": "nit: ii see it in each tool probably that is good to just call single method for that in all controls.",
+      "range": {
+        "startLine": 60,
+        "startChar": 1,
+        "endLine": 73,
+        "endChar": 2
+      },
+      "revId": "c50e967c50a59e31e78742f537a6ed2955cdd3a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f75612c_abe960ba",
+        "filename": "go/src/infra/appengine/crosskylabadmin/gaev2/adminclient/cmds/deletestableversion.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-02-23T23:45:53Z",
+      "side": 1,
+      "message": "I don\u0027t think moving this into a helper function will reduce the complexity of the project.\n\nRight now, it is reasonably clear that we\u0027re creating a client, getting the name of the service that we\u0027re talking to, and getting some PRPC-related options.\n\nI think putting it in a helper function would make the code more difficult to follow.",
+      "parentUuid": "3cb80ec0_1d2314af",
       "range": {
         "startLine": 60,
         "startChar": 1,
