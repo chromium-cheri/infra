@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "563f21b2_86cc5800",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/AttachmentUploader.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2022-02-23T22:44:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b3fd268_1572ddb2",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 1
+      },
+      "revId": "b7f4cfc4d777644475d407e4d4ae9065d445fd6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f57ca414_8c9232a7",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a2eb25a_9e6df175",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/AttachmentUploader.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2022-02-23T22:44:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f57ca414_8c9232a7",
+      "range": {
+        "startLine": 78,
+        "startChar": 8,
+        "endLine": 78,
+        "endChar": 17
+      },
+      "revId": "b7f4cfc4d777644475d407e4d4ae9065d445fd6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e5257744_55198617",
@@ -60,6 +108,30 @@
       "writtenOn": "2022-02-23T18:58:35Z",
       "side": 1,
       "message": "Can we also add a test to verify that when we remove a file that the remaining files are still present?",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 8
+      },
+      "revId": "b7f4cfc4d777644475d407e4d4ae9065d445fd6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8a8243d_28c3afc2",
+        "filename": "appengine/monorail/static_src/react/tests/AttachmentUploader.test.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2022-02-23T22:44:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e5257744_55198617",
       "range": {
         "startLine": 10,
         "startChar": 0,
