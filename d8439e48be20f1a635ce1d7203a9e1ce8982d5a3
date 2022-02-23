@@ -33,6 +33,259 @@
       "message": "I forgot to assign the reviewer in the last message, doing that now. \n\nOtabek, can you kindly review this? ",
       "revId": "d8439e48be20f1a635ce1d7203a9e1ce8982d5a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49d5a0ba_3eb212ae",
+        "filename": "go/src/infra/cros/recovery/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-23T18:02:45Z",
+      "side": 1,
+      "message": "just idea `\"TPM enrollment cleanup and reboot\"` so no overlap with exec name",
+      "range": {
+        "startLine": 85,
+        "startChar": 1,
+        "endLine": 85,
+        "endChar": 24
+      },
+      "revId": "d8439e48be20f1a635ce1d7203a9e1ce8982d5a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b96045a_8cbfa7ab",
+        "filename": "go/src/infra/cros/recovery/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-23T18:02:45Z",
+      "side": 1,
+      "message": "why do you need 1 hour for that?",
+      "range": {
+        "startLine": 97,
+        "startChar": 2,
+        "endLine": 97,
+        "endChar": 16
+      },
+      "revId": "d8439e48be20f1a635ce1d7203a9e1ce8982d5a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "395c23c0_00cf5798",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-23T18:02:45Z",
+      "side": 1,
+      "message": "can i ask to move it to components/cros package",
+      "range": {
+        "startLine": 380,
+        "startChar": 0,
+        "endLine": 405,
+        "endChar": 1
+      },
+      "revId": "d8439e48be20f1a635ce1d7203a9e1ce8982d5a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "973f4dec_696c9bef",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-23T18:02:45Z",
+      "side": 1,
+      "message": "please use `argsMap.AsDuration()` it will simplify all data and set some default value",
+      "range": {
+        "startLine": 292,
+        "startChar": 30,
+        "endLine": 292,
+        "endChar": 52
+      },
+      "revId": "d8439e48be20f1a635ce1d7203a9e1ce8982d5a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33922b7d_833293d0",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-23T18:02:45Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 301,
+        "startChar": 33,
+        "endLine": 301,
+        "endChar": 58
+      },
+      "revId": "d8439e48be20f1a635ce1d7203a9e1ce8982d5a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd2f99a9_1742664f",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-23T18:02:45Z",
+      "side": 1,
+      "message": "please set 1 minute",
+      "range": {
+        "startLine": 314,
+        "startChar": 23,
+        "endLine": 314,
+        "endChar": 41
+      },
+      "revId": "d8439e48be20f1a635ce1d7203a9e1ce8982d5a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea63afc5_92611ab1",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-23T18:02:45Z",
+      "side": 1,
+      "message": "please combine to the array as it will not usage spearate",
+      "range": {
+        "startLine": 323,
+        "startChar": 1,
+        "endLine": 323,
+        "endChar": 56
+      },
+      "revId": "d8439e48be20f1a635ce1d7203a9e1ce8982d5a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfae12b0_ae2f733d",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-23T18:02:45Z",
+      "side": 1,
+      "message": "please set 2 minutes as i think it should be enough or add action-arg with  default  2-minutes.",
+      "range": {
+        "startLine": 333,
+        "startChar": 10,
+        "endLine": 333,
+        "endChar": 28
+      },
+      "revId": "d8439e48be20f1a635ce1d7203a9e1ce8982d5a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a21a7a5_373c1cdc",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-23T18:02:45Z",
+      "side": 1,
+      "message": "reboot in python is reboot with check that devices is up and sshable. the example of it is WaitForRestart where it check that devices went for reboot and comeback to be available if it return error then action should fail.",
+      "range": {
+        "startLine": 335,
+        "startChar": 0,
+        "endLine": 335,
+        "endChar": 38
+      },
+      "revId": "d8439e48be20f1a635ce1d7203a9e1ce8982d5a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42af2e95_ca71443a",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-23T18:02:45Z",
+      "side": 1,
+      "message": "can we use retry with timeout here for simplicity?",
+      "range": {
+        "startLine": 336,
+        "startChar": 1,
+        "endLine": 345,
+        "endChar": 0
+      },
+      "revId": "d8439e48be20f1a635ce1d7203a9e1ce8982d5a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25b20f10_f3aab9d3",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-23T18:02:45Z",
+      "side": 1,
+      "message": "nit: probably remove levels will be easier to read\n```\nif tpmStatus !\u003d nil  \u0026\u0026 tpmStatus.isOwned() {\n\treturn errors.Reason(\"enrollment cleanup: failed to clear TPM,\").Err()\n}\n```",
+      "range": {
+        "startLine": 348,
+        "startChar": 1,
+        "endLine": 352,
+        "endChar": 2
+      },
+      "revId": "d8439e48be20f1a635ce1d7203a9e1ce8982d5a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
