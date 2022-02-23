@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c042b423_8fbe0638",
+        "filename": "go/src/infra/isolation/nsjail_wrapper/nsjail.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-02-23T21:32:25Z",
+      "side": 1,
+      "message": "nsjail*",
+      "range": {
+        "startLine": 68,
+        "startChar": 31,
+        "endLine": 68,
+        "endChar": 37
+      },
+      "revId": "756f9aa8522683da5c7ac7e55aaec95b6569308d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
