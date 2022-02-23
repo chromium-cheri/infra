@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5478028_11b31ef5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-23T22:11:42Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "50932032d2af001688b09e90692d0bd7f371235f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26566b4f_3552f914",
+        "filename": "go/src/infra/appengine/crosskylabadmin/gaev2/adminclient/cmds/setstableversion.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-23T22:11:42Z",
+      "side": 1,
+      "message": "nit: for keeping the scope\n```\nif out, err :\u003d protojson.Marshal(req); err !\u003d nil {\n\treturn errors.Annotate(err, \"set stable version\").Err()\n} else {\n\t// The request is diagnostic info, write to stderr.\n\tfmt.Fprintf(a.GetErr(), \"%s\\n\", out)\n}\n```",
+      "range": {
+        "startLine": 107,
+        "startChar": 1,
+        "endLine": 112,
+        "endChar": 37
+      },
+      "revId": "50932032d2af001688b09e90692d0bd7f371235f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ada0891b_f144035a",
+        "filename": "go/src/infra/appengine/crosskylabadmin/gaev2/adminclient/cmds/setstableversion.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-23T22:11:42Z",
+      "side": 1,
+      "message": "same nit",
+      "range": {
+        "startLine": 118,
+        "startChar": 1,
+        "endLine": 122,
+        "endChar": 37
+      },
+      "revId": "50932032d2af001688b09e90692d0bd7f371235f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
