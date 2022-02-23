@@ -22,6 +22,30 @@
       },
       "revId": "72bd71c5562b6c721c74f116ab16397b08fc2f1b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c34608ed_d5e1a6ef",
+        "filename": "go/src/infra/appengine/crosskylabadmin/gaev2/adminclient/cmds/getstableversion.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-02-23T22:24:28Z",
+      "side": 1,
+      "message": "I find marshaled JSON easier to read. Also, this way it is guaranteed that we will never print a pointer value instead of something legible. I would prefer it if we keep it this way.",
+      "parentUuid": "3606ca2d_fb8bdbd9",
+      "range": {
+        "startLine": 97,
+        "startChar": 26,
+        "endLine": 97,
+        "endChar": 31
+      },
+      "revId": "72bd71c5562b6c721c74f116ab16397b08fc2f1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
