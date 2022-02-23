@@ -36,6 +36,7 @@ import (
 	"infra/appengine/crosskylabadmin/internal/app/frontend/internal/datastore/freeduts"
 	dsinventory "infra/appengine/crosskylabadmin/internal/app/frontend/internal/datastore/inventory"
 	dssv "infra/appengine/crosskylabadmin/internal/app/frontend/internal/datastore/stableversion"
+	"infra/appengine/crosskylabadmin/internal/app/frontend/internal/datastore/stableversion/satlab"
 	"infra/appengine/crosskylabadmin/internal/app/gitstore"
 	"infra/libs/skylab/common/heuristics"
 	"infra/libs/skylab/inventory"
@@ -115,7 +116,7 @@ func (is *ServerImpl) GetStableVersion(ctx context.Context, req *fleet.GetStable
 		logging.Infof(ctx, "Fall back to legacy flow")
 		ic = nil
 	}
-	return getStableVersionImpl(ctx, ic, req.BuildTarget, req.Model, req.Hostname)
+	return getStableVersionImpl(ctx, ic, req.GetBuildTarget(), req.GetModel(), req.GetHostname(), req.GetSatlabInformationalQuery())
 }
 
 // ReportInventory reports metrics of duts in inventory.
@@ -269,8 +270,33 @@ func freeDUTInfo(d *inventory.DeviceUnderTest) freeduts.DUT {
 // getStableVersionImpl returns all the stable versions associated with a given buildTarget and model
 // NOTE: hostname is explicitly allowed to be "". If hostname is "", then no hostname was provided in the GetStableVersion RPC call
 // ALSO NOTE: If the hostname is "", then we assume that the device is not a satlab device and therefore we should not fall back to satlab.
-func getStableVersionImpl(ctx context.Context, ic inventoryClient, buildTarget string, model string, hostname string) (*fleet.GetStableVersionResponse, error) {
+func getStableVersionImpl(ctx context.Context, ic inventoryClient, buildTarget string, model string, hostname string, satlabInformationalQuery bool) (*fleet.GetStableVersionResponse, error) {
 	logging.Infof(ctx, "getting stable version for buildTarget: %s and model: %s", buildTarget, model)
+
+	if heuristics.LooksLikeSatlabDevice(hostname) || satlabInformationalQuery {
+		if hostname != "" {
+			logging.Infof(ctx, "detected satlab hostname %q")
+		} else {
+			logging.Infof(ctx, "performing satlab informational query")
+		}
+
+		id := satlab.MakeSatlabStableVersionID(hostname, buildTarget, model)
+
+		entry, err := satlab.GetSatlabStableVersionEntryByRawID(ctx, id)
+		if err == nil {
+			reason := fmt.Sprintf("looked up satlab device using id %q", id)
+
+			resp := &fleet.GetStableVersionResponse{
+				CrosVersion:     entry.OS,
+				FirmwareVersion: entry.FW,
+				FaftVersion:     entry.FWImage,
+				Reason:          reason,
+			}
+
+			return resp, nil
+		}
+		return nil, err
+	}
 
 	if hostname == "" {
 		if buildTarget == "" || model == "" {
@@ -285,17 +311,6 @@ func getStableVersionImpl(ctx context.Context, ic inventoryClient, buildTarget s
 		return out, err
 	}
 
-	if heuristics.LooksLikeSatlabDevice(hostname) {
-		logging.Infof(ctx, "detected satlab hostname %q, ignoring user-provided buildTarget %q and model %q", hostname, buildTarget, model)
-		// TODO(gregorynisbet): Replace the rest of this block with logic for handling a satlab device, instead of
-		//                      treating it identically to a non-satlab device (except for the reason).
-		out, err := getStableVersionImplWithHostname(ctx, ic, hostname)
-		if err == nil {
-			maybeSetReason(out, fmt.Sprintf("looked up satlab device hostname %q", hostname))
-			return out, nil
-		}
-		return out, err
-	}
 	// Default case, not a satlab device.
 	logging.Infof(ctx, "hostname (%s) provided, ignoring user-provided buildTarget (%s) and model (%s)", hostname, buildTarget, model)
 	out, err := getStableVersionImplWithHostname(ctx, ic, hostname)
