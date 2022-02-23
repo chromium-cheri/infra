@@ -16,6 +16,23 @@
       "message": "LGTM but please sync with Jared about the merge plan.",
       "revId": "41ffec62a1adc61bf51c3a0762803df6c32c77a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfa13ba1_7b64c025",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2022-02-23T21:58:40Z",
+      "side": 1,
+      "message": "LGTM; downloaded the change and confirmed it\u0027s no longer broken.",
+      "revId": "41ffec62a1adc61bf51c3a0762803df6c32c77a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
