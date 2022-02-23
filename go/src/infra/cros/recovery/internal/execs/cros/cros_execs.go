@@ -262,6 +262,24 @@ func waitForSystemExec(ctx context.Context, info *execs.ExecInfo) error {
 	return nil
 }
 
+// stopSartUIExec checks the command "stop ui" won't crash the DUT.
+//
+// We run 'stop ui' in AU and provision. We found some bad images broke
+// this command and then broke all the provision of all following test. We add
+// this verifier to ensure it works and will trigger reimaging to a good
+// version if it fails.
+func stopSartUIExec(ctx context.Context, info *execs.ExecInfo) error {
+	run := info.NewRunner(info.RunArgs.DUT.Name)
+	out, err := run(ctx, info.ActionTimeout, "stop ui && start ui")
+	if execs.SSHErrorLinuxTimeout.In(err) {
+		// Timeout Running the command.
+		log.Debug(ctx, "Got timeout when stop ui/start ui. DUT might crash.")
+		return errors.Annotate(err, "stop start ui").Err()
+	}
+	log.Debug(ctx, "Stdout: %s", out)
+	return nil
+}
+
 // isGscToolPresentExec confirms that GSC tool is functional.
 //
 // If board/model expected to have GSC tool but it does not have it then need
@@ -337,6 +355,7 @@ func init() {
 	execs.Register("cros_is_last_provision_successful", isLastProvisionSuccessfulExec)
 	execs.Register("cros_is_not_virtual_machine", isNotVirtualMachineExec)
 	execs.Register("cros_wait_for_system", waitForSystemExec)
+	execs.Register("cros_stop_start_ui", stopSartUIExec)
 	execs.Register("cros_is_gsc_tool_present", isGscToolPresentExec)
 	execs.Register("cros_is_tool_present", isToolPresentExec)
 	execs.Register("cros_set_gbb_flags", crosSetGbbFlagsExec)
