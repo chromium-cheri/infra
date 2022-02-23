@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c460df1_8c9d4148",
+        "filename": "go/src/infra/appengine/crosskylabadmin/gaev2/adminclient/cmds/setstableversion.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-02-23T22:22:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "26566b4f_3552f914",
+      "range": {
+        "startLine": 107,
+        "startChar": 1,
+        "endLine": 112,
+        "endChar": 37
+      },
+      "revId": "50932032d2af001688b09e90692d0bd7f371235f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ada0891b_f144035a",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-02-23T22:11:42Z",
       "side": 1,
       "message": "same nit",
+      "range": {
+        "startLine": 118,
+        "startChar": 1,
+        "endLine": 122,
+        "endChar": 37
+      },
+      "revId": "50932032d2af001688b09e90692d0bd7f371235f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2006bba5_9f764261",
+        "filename": "go/src/infra/appengine/crosskylabadmin/gaev2/adminclient/cmds/setstableversion.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-02-23T22:22:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ada0891b_f144035a",
       "range": {
         "startLine": 118,
         "startChar": 1,
