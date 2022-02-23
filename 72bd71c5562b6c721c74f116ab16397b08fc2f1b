@@ -46,6 +46,30 @@
       },
       "revId": "72bd71c5562b6c721c74f116ab16397b08fc2f1b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4a0492c_197104ce",
+        "filename": "go/src/infra/appengine/crosskylabadmin/gaev2/adminclient/cmds/getstableversion.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-02-23T23:35:44Z",
+      "side": 1,
+      "message": "We discussed this in person. Marshaling stuff to JSON will avoid printing `0xAAA...` values in structs that contain pointers, so I think we should use it. Speculatively marking resolved.",
+      "parentUuid": "c34608ed_d5e1a6ef",
+      "range": {
+        "startLine": 97,
+        "startChar": 26,
+        "endLine": 97,
+        "endChar": 31
+      },
+      "revId": "72bd71c5562b6c721c74f116ab16397b08fc2f1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
