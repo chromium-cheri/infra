@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "364c6163_6c545cc3",
+        "filename": "go/src/infra/appengine/crosskylabadmin/gaev2/adminclient/cmds/deletestableversion.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-23T22:26:10Z",
+      "side": 1,
+      "message": "q: is it server host or device host?",
+      "range": {
+        "startLine": 65,
+        "startChar": 16,
+        "endLine": 65,
+        "endChar": 23
+      },
+      "revId": "c50e967c50a59e31e78742f537a6ed2955cdd3a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3cb80ec0_1d2314af",
+        "filename": "go/src/infra/appengine/crosskylabadmin/gaev2/adminclient/cmds/deletestableversion.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-23T22:26:10Z",
+      "side": 1,
+      "message": "nit: ii see it in each tool probably that is good to just call single method for that in all controls.",
+      "range": {
+        "startLine": 60,
+        "startChar": 1,
+        "endLine": 73,
+        "endChar": 2
+      },
+      "revId": "c50e967c50a59e31e78742f537a6ed2955cdd3a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b17b095_6f3be6c5",
+        "filename": "go/src/infra/appengine/crosskylabadmin/gaev2/adminclient/cmds/deletestableversion.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-23T22:26:10Z",
+      "side": 1,
+      "message": "the same print mentioned in another cl",
+      "range": {
+        "startLine": 105,
+        "startChar": 25,
+        "endLine": 105,
+        "endChar": 33
+      },
+      "revId": "c50e967c50a59e31e78742f537a6ed2955cdd3a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b0ec2a1_65f7231b",
+        "filename": "go/src/infra/appengine/crosskylabadmin/gaev2/adminclient/cmds/deletestableversion.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-23T22:26:10Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 115,
+        "startChar": 18,
+        "endLine": 115,
+        "endChar": 37
+      },
+      "revId": "c50e967c50a59e31e78742f537a6ed2955cdd3a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
