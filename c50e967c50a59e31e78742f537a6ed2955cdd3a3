@@ -118,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b78949ea_8bd4a533",
+        "filename": "go/src/infra/appengine/crosskylabadmin/gaev2/adminclient/cmds/deletestableversion.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-02-23T23:48:01Z",
+      "side": 1,
+      "message": "As discussed in the other CL, I want to make sure nested fields are printed correctly.",
+      "parentUuid": "8b17b095_6f3be6c5",
+      "range": {
+        "startLine": 105,
+        "startChar": 25,
+        "endLine": 105,
+        "endChar": 33
+      },
+      "revId": "c50e967c50a59e31e78742f537a6ed2955cdd3a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0b0ec2a1_65f7231b",
@@ -131,6 +155,30 @@
       "writtenOn": "2022-02-23T22:26:10Z",
       "side": 1,
       "message": "same",
+      "range": {
+        "startLine": 115,
+        "startChar": 18,
+        "endLine": 115,
+        "endChar": 37
+      },
+      "revId": "c50e967c50a59e31e78742f537a6ed2955cdd3a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c750cb3_81f30645",
+        "filename": "go/src/infra/appengine/crosskylabadmin/gaev2/adminclient/cmds/deletestableversion.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-02-23T23:48:01Z",
+      "side": 1,
+      "message": "As discussed in the other CL, I want to make sure that nested fields are printed correctly.",
+      "parentUuid": "0b0ec2a1_65f7231b",
       "range": {
         "startLine": 115,
         "startChar": 18,
