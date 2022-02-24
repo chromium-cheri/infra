@@ -23,6 +23,7 @@ var crosRepairPlanCriticalActionList = []string{
 	"tools_checks",
 	"hardware_audit",
 	"firmware_check",
+	"cros_stop_start_ui",
 	"rw_vpd",
 	"servo_keyboard",
 	"servo_mac_address",
@@ -123,6 +124,14 @@ const crosRepairPlanActions = `
 		"cros_rw_firmware_stable_verion"
 	],
 	"exec_name":"sample_pass"
+},
+"cros_stop_start_ui":{
+	"docs": [
+		"Check the command 'stop ui' won't crash the DUT."
+	],
+	"exec_timeout": {
+		"seconds": 45
+	},
 },
 "rw_vpd":{
 	"docs":[
