@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d917f024_2eb64be9",
+        "filename": "go/src/infra/appengine/crosskylabadmin/gaev2/adminclient/adminclient.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-02-24T02:09:19Z",
+      "side": 1,
+      "message": "This will eventually contain all of the RPCs. I will add a comment explaining this.",
+      "parentUuid": "d1000c88_3f0b4194",
+      "range": {
+        "startLine": 37,
+        "startChar": 24,
+        "endLine": 37,
+        "endChar": 31
+      },
+      "revId": "fd85f097537706467bbbb79fb479e95ca833d0f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cb5298ef_ef27cf11",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-02-24T02:02:26Z",
       "side": 1,
       "message": "for satlab only? please specify",
+      "range": {
+        "startLine": 27,
+        "startChar": 23,
+        "endLine": 27,
+        "endChar": 38
+      },
+      "revId": "fd85f097537706467bbbb79fb479e95ca833d0f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "beb4293a_6188459b",
+        "filename": "go/src/infra/appengine/crosskylabadmin/gaev2/adminclient/cmds/deletestableversion.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-02-24T02:09:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb5298ef_ef27cf11",
       "range": {
         "startLine": 27,
         "startChar": 23,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4d60473_d18f790b",
+        "filename": "go/src/infra/appengine/crosskylabadmin/gaev2/adminclient/cmds/deletestableversion.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-02-24T02:09:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e980adf_913b433e",
+      "range": {
+        "startLine": 105,
+        "startChar": 9,
+        "endLine": 105,
+        "endChar": 26
+      },
+      "revId": "fd85f097537706467bbbb79fb479e95ca833d0f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f22b7b41_6adc6364",
@@ -100,6 +172,30 @@
       "writtenOn": "2022-02-24T02:02:26Z",
       "side": 1,
       "message": "please add name for data",
+      "range": {
+        "startLine": 115,
+        "startChar": 26,
+        "endLine": 115,
+        "endChar": 27
+      },
+      "revId": "fd85f097537706467bbbb79fb479e95ca833d0f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fc9604e_b9beb140",
+        "filename": "go/src/infra/appengine/crosskylabadmin/gaev2/adminclient/cmds/deletestableversion.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-02-24T02:09:19Z",
+      "side": 1,
+      "message": "We should not do that. That will break scripts that attempt to parse the output of `adminclient`. Right now we can do `adminclient delete-stable-version ... | jq SOMETHING` and it will work. It always returns an empty dictionary, so it\u0027s not very interesting, but I don\u0027t want to break the parseability of the output.",
+      "parentUuid": "f22b7b41_6adc6364",
       "range": {
         "startLine": 115,
         "startChar": 26,
