@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9c694b8_fb7cd9fa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-24T01:58:11Z",
+      "side": 1,
+      "message": "GTM % comment",
+      "revId": "37f44ab5eb4ba7120e219c373a4c5edc3e4325b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c546d9f_c2618584",
+        "filename": "go/src/infra/appengine/crosskylabadmin/gaev2/adminclient/cmds/getstableversion.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-24T01:58:11Z",
+      "side": 1,
+      "message": "please add name for the log like `Request to the service: %s` \n\nplease use log.Printf(\"Request to the service: %s\", out) so you do not need specify new line always",
+      "range": {
+        "startLine": 97,
+        "startChar": 25,
+        "endLine": 97,
+        "endChar": 26
+      },
+      "revId": "37f44ab5eb4ba7120e219c373a4c5edc3e4325b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b0313c9_aa3b65f7",
+        "filename": "go/src/infra/appengine/crosskylabadmin/gaev2/adminclient/cmds/getstableversion.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-24T01:58:11Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 107,
+        "startChar": 21,
+        "endLine": 107,
+        "endChar": 35
+      },
+      "revId": "37f44ab5eb4ba7120e219c373a4c5edc3e4325b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
