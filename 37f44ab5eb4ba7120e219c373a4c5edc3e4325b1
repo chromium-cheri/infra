@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1db38932_35fa6f66",
+        "filename": "go/src/infra/appengine/crosskylabadmin/gaev2/adminclient/cmds/getstableversion.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-02-24T02:02:57Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "0c546d9f_c2618584",
+      "range": {
+        "startLine": 97,
+        "startChar": 25,
+        "endLine": 97,
+        "endChar": 26
+      },
+      "revId": "37f44ab5eb4ba7120e219c373a4c5edc3e4325b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1b0313c9_aa3b65f7",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-02-24T01:58:11Z",
       "side": 1,
       "message": "same",
+      "range": {
+        "startLine": 107,
+        "startChar": 21,
+        "endLine": 107,
+        "endChar": 35
+      },
+      "revId": "37f44ab5eb4ba7120e219c373a4c5edc3e4325b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba63cc43_bc02496e",
+        "filename": "go/src/infra/appengine/crosskylabadmin/gaev2/adminclient/cmds/getstableversion.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-02-24T02:02:57Z",
+      "side": 1,
+      "message": "This response is data. We should write it to stdout without changes, that way people can parse it in scripts.",
+      "parentUuid": "1b0313c9_aa3b65f7",
       "range": {
         "startLine": 107,
         "startChar": 21,
