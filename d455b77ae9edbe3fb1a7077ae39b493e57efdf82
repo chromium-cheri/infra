@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d68fccd_2a4a17bd",
+        "filename": "go/src/infra/appengine/weetbix/configs/projects/chromium/chops-weetbix-dev-template.cfg",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-02-24T00:16:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c77ef74_ed17411e",
+      "revId": "d455b77ae9edbe3fb1a7077ae39b493e57efdf82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "893a76ff_d19c6ea5",
@@ -48,6 +66,30 @@
       "writtenOn": "2022-02-04T06:52:38Z",
       "side": 1,
       "message": "nit: trailing whitespace. Also, while not mandatory (sentence fragment), I\u0027d put a full stop.",
+      "range": {
+        "startLine": 20,
+        "startChar": 40,
+        "endLine": 20,
+        "endChar": 41
+      },
+      "revId": "d455b77ae9edbe3fb1a7077ae39b493e57efdf82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16292008_39264294",
+        "filename": "go/src/infra/appengine/weetbix/internal/config/proto/project_config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-02-24T00:16:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "893a76ff_d19c6ea5",
       "range": {
         "startLine": 20,
         "startChar": 40,
@@ -75,6 +117,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb2b8a0f_7aa26401",
+        "filename": "go/src/infra/appengine/weetbix/proto/v1/gen.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-02-24T00:16:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "29baf0f5_595e660f",
+      "revId": "d455b77ae9edbe3fb1a7077ae39b493e57efdf82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4386bf87_f7d9d3b8",
@@ -88,6 +148,30 @@
       "writtenOn": "2022-02-04T06:52:38Z",
       "side": 1,
       "message": "terminology: LUCI Project ID",
+      "range": {
+        "startLine": 16,
+        "startChar": 46,
+        "endLine": 16,
+        "endChar": 71
+      },
+      "revId": "d455b77ae9edbe3fb1a7077ae39b493e57efdf82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7af3eea_3bbb56a0",
+        "filename": "go/src/infra/appengine/weetbix/proto/v1/project.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-02-24T00:16:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4386bf87_f7d9d3b8",
       "range": {
         "startLine": 16,
         "startChar": 46,
@@ -144,6 +228,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8c119ec_bd0359ec",
+        "filename": "go/src/infra/appengine/weetbix/proto/v1/project.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-02-24T00:16:15Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "792ed6d2_7c38d989",
+      "range": {
+        "startLine": 19,
+        "startChar": 7,
+        "endLine": 19,
+        "endChar": 77
+      },
+      "revId": "d455b77ae9edbe3fb1a7077ae39b493e57efdf82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ce684c3_68ca721f",
+        "filename": "go/src/infra/appengine/weetbix/proto/v1/project.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-02-24T00:16:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f35477eb_62ec00f6",
+      "range": {
+        "startLine": 19,
+        "startChar": 30,
+        "endLine": 19,
+        "endChar": 31
+      },
+      "revId": "d455b77ae9edbe3fb1a7077ae39b493e57efdf82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "df5eb20d_87a92e65",
@@ -157,6 +289,30 @@
       "writtenOn": "2022-02-04T06:52:38Z",
       "side": 1,
       "message": "nit: trailing whitespace",
+      "range": {
+        "startLine": 21,
+        "startChar": 1,
+        "endLine": 21,
+        "endChar": 2
+      },
+      "revId": "d455b77ae9edbe3fb1a7077ae39b493e57efdf82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7acd578_d60dcba1",
+        "filename": "go/src/infra/appengine/weetbix/proto/v1/project.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-02-24T00:16:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df5eb20d_87a92e65",
       "range": {
         "startLine": 21,
         "startChar": 1,
@@ -190,6 +346,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a15b308f_5214866a",
+        "filename": "go/src/infra/appengine/weetbix/proto/v1/projects.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-02-24T00:16:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f293aeb1_280d0648",
+      "range": {
+        "startLine": 14,
+        "startChar": 65,
+        "endLine": 14,
+        "endChar": 66
+      },
+      "revId": "d455b77ae9edbe3fb1a7077ae39b493e57efdf82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b8ef20e3_18e7686c",
@@ -203,6 +383,30 @@
       "writtenOn": "2022-02-04T06:52:38Z",
       "side": 1,
       "message": "nit: full stop",
+      "range": {
+        "startLine": 26,
+        "startChar": 12,
+        "endLine": 26,
+        "endChar": 13
+      },
+      "revId": "d455b77ae9edbe3fb1a7077ae39b493e57efdf82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d641361_f8376d6f",
+        "filename": "go/src/infra/appengine/weetbix/proto/v1/projects.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-02-24T00:16:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b8ef20e3_18e7686c",
       "range": {
         "startLine": 26,
         "startChar": 12,
@@ -236,6 +440,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b4ddeaf_0a4da02e",
+        "filename": "go/src/infra/appengine/weetbix/proto/v1/projects.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-02-24T00:16:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "81e907ca_bc881c95",
+      "range": {
+        "startLine": 29,
+        "startChar": 72,
+        "endLine": 29,
+        "endChar": 73
+      },
+      "revId": "d455b77ae9edbe3fb1a7077ae39b493e57efdf82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "228682f7_f0cd19e1",
@@ -249,6 +477,30 @@
       "writtenOn": "2022-02-04T06:52:38Z",
       "side": 1,
       "message": "nit: full stop.",
+      "range": {
+        "startLine": 32,
+        "startChar": 40,
+        "endLine": 32,
+        "endChar": 41
+      },
+      "revId": "d455b77ae9edbe3fb1a7077ae39b493e57efdf82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "044b2a76_d96b63c8",
+        "filename": "go/src/infra/appengine/weetbix/proto/v1/projects.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-02-24T00:16:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "228682f7_f0cd19e1",
       "range": {
         "startLine": 32,
         "startChar": 40,
