@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "124fc819_c3f07fe9",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/inventory/readonly.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 487,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-24T17:54:32Z",
+      "side": 1,
+      "message": "can we create type for `getDUT` and pass it down to function which used it. as creating var and set it is not good for testing as when any test will run parallel it will wedge.",
+      "range": {
+        "startLine": 487,
+        "startChar": 5,
+        "endLine": 487,
+        "endChar": 11
+      },
+      "revId": "1f66cc65451d4a550ba1fac7ebfde281d80172be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
