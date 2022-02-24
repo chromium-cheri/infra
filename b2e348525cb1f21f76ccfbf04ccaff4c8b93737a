@@ -16,6 +16,172 @@
       "message": "Otabek, I have made the suggested changes. Can you kindly review this? \n\nOne thing I wanted to bring to your attention: The new function SimpleReboot should ideally belong in cros_reboot.go in components/cros package. But this results in cycles in imports because SimpleReboot also uses WaitForReboot from cros package, and importing cros from componets/cros causes the cycle. \n\nHence I have place this function SimpleReboot in the package cros, and I am open to suggestions if this deserves to be improved. ",
       "revId": "b2e348525cb1f21f76ccfbf04ccaff4c8b93737a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c94b9917_14611df7",
+        "filename": "go/src/infra/cros/recovery/config_cros_repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-24T17:42:28Z",
+      "side": 1,
+      "message": "nit: extra space",
+      "range": {
+        "startLine": 91,
+        "startChar": 1,
+        "endLine": 91,
+        "endChar": 3
+      },
+      "revId": "b2e348525cb1f21f76ccfbf04ccaff4c8b93737a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2bfef9b_d542a2c8",
+        "filename": "go/src/infra/cros/recovery/config_cros_repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-24T17:42:28Z",
+      "side": 1,
+      "message": "bases on arguments timeout you need exec_timeout fro action.",
+      "revId": "b2e348525cb1f21f76ccfbf04ccaff4c8b93737a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f2c800d_f6f7b258",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/cros_reboot.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-24T17:42:28Z",
+      "side": 1,
+      "message": "thank you for extracting it. can i ask to rename method to `Reboot`?",
+      "revId": "b2e348525cb1f21f76ccfbf04ccaff4c8b93737a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa1c0b54_4a40d666",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-24T17:42:28Z",
+      "side": 1,
+      "message": "based on timeouts\n1) clean up 2 minutes\n2) reboot 3 minutes\n3) verify clean up 2.5 minutes\n\ni think the total action can be set to 10 minutes by default for now.",
+      "revId": "b2e348525cb1f21f76ccfbf04ccaff4c8b93737a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f309f6b_4f930596",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-24T17:42:28Z",
+      "side": 1,
+      "message": "I have tested on the DUT and it took only 10 seconds to finish. I think 2-minutes is enough for that.\n\n\n10 minutes was default just because we did not specified special time for action and it was given with reboot timeout time.",
+      "range": {
+        "startLine": 317,
+        "startChar": 60,
+        "endLine": 317,
+        "endChar": 63
+      },
+      "revId": "b2e348525cb1f21f76ccfbf04ccaff4c8b93737a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c66589a1_0214eb4b",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-24T17:42:28Z",
+      "side": 1,
+      "message": "that is reboot_exec_timeout and we need another one for reboot_timeout which will set time how long we need wait for device come back after reboot.",
+      "range": {
+        "startLine": 344,
+        "startChar": 43,
+        "endLine": 344,
+        "endChar": 57
+      },
+      "revId": "b2e348525cb1f21f76ccfbf04ccaff4c8b93737a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34bfb48c_215578c1",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-24T17:42:28Z",
+      "side": 1,
+      "message": "if reboot fail we need stop action. in typed it will just raise error which will stop execution",
+      "range": {
+        "startLine": 346,
+        "startChar": 1,
+        "endLine": 346,
+        "endChar": 3
+      },
+      "revId": "b2e348525cb1f21f76ccfbf04ccaff4c8b93737a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54fcf62f_7a12f83d",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-24T17:42:28Z",
+      "side": 1,
+      "message": "nit: maybe isOwned to explain response?",
+      "range": {
+        "startLine": 359,
+        "startChar": 1,
+        "endLine": 359,
+        "endChar": 4
+      },
+      "revId": "b2e348525cb1f21f76ccfbf04ccaff4c8b93737a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
