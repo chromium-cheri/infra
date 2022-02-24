@@ -22,6 +22,30 @@
       },
       "revId": "a9ad0a59642fed5d931d0788b0a986bcc887efd3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca0f3c99_2f691bf4",
+        "filename": "go/src/infra/go.mod",
+        "patchSetId": 4
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2022-02-24T01:15:21Z",
+      "side": 1,
+      "message": "Probably no.",
+      "parentUuid": "70207811_9fdc2943",
+      "range": {
+        "startLine": 84,
+        "startChar": 24,
+        "endLine": 84,
+        "endChar": 31
+      },
+      "revId": "a9ad0a59642fed5d931d0788b0a986bcc887efd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
