@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9c599a5_2951e5db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-24T02:02:26Z",
+      "side": 1,
+      "message": "LGTN % comments",
+      "revId": "fd85f097537706467bbbb79fb479e95ca833d0f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1000c88_3f0b4194",
+        "filename": "go/src/infra/appengine/crosskylabadmin/gaev2/adminclient/adminclient.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-24T02:02:26Z",
+      "side": 1,
+      "message": "idea `Stable version RPCs`",
+      "range": {
+        "startLine": 37,
+        "startChar": 24,
+        "endLine": 37,
+        "endChar": 31
+      },
+      "revId": "fd85f097537706467bbbb79fb479e95ca833d0f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb5298ef_ef27cf11",
+        "filename": "go/src/infra/appengine/crosskylabadmin/gaev2/adminclient/cmds/deletestableversion.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-24T02:02:26Z",
+      "side": 1,
+      "message": "for satlab only? please specify",
+      "range": {
+        "startLine": 27,
+        "startChar": 23,
+        "endLine": 27,
+        "endChar": 38
+      },
+      "revId": "fd85f097537706467bbbb79fb479e95ca833d0f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e980adf_913b433e",
+        "filename": "go/src/infra/appengine/crosskylabadmin/gaev2/adminclient/cmds/deletestableversion.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-24T02:02:26Z",
+      "side": 1,
+      "message": "same as in other cl",
+      "range": {
+        "startLine": 105,
+        "startChar": 9,
+        "endLine": 105,
+        "endChar": 26
+      },
+      "revId": "fd85f097537706467bbbb79fb479e95ca833d0f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f22b7b41_6adc6364",
+        "filename": "go/src/infra/appengine/crosskylabadmin/gaev2/adminclient/cmds/deletestableversion.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-24T02:02:26Z",
+      "side": 1,
+      "message": "please add name for data",
+      "range": {
+        "startLine": 115,
+        "startChar": 26,
+        "endLine": 115,
+        "endChar": 27
+      },
+      "revId": "fd85f097537706467bbbb79fb479e95ca833d0f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
