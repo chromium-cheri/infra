@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da03bcb4_3ee1e048",
+        "filename": "go/src/infra/cros/recovery/config_cros_repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-24T01:45:57Z",
+      "side": 1,
+      "message": "please create the action with details of the action for user.\n\nBased on history the time limit is 45 seconds (not a minute)\n\nhttps://source.corp.google.com/chromeos_public/src/third_party/labpack/files/server/hosts/cros_repair.py;l\u003d890",
+      "range": {
+        "startLine": 26,
+        "startChar": 2,
+        "endLine": 26,
+        "endChar": 20
+      },
+      "revId": "a2c804ec149e032c7d55232e0516f83f3da67b44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51b5a150_30715a36",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-24T01:45:57Z",
+      "side": 1,
+      "message": "please log error in other cases as not critical.",
+      "range": {
+        "startLine": 280,
+        "startChar": 1,
+        "endLine": 280,
+        "endChar": 2
+      },
+      "revId": "a2c804ec149e032c7d55232e0516f83f3da67b44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "134377ee_9a406c98",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-24T01:45:57Z",
+      "side": 1,
+      "message": "move to cros_ui_execs.go as file became too big",
+      "range": {
+        "startLine": 360,
+        "startChar": 1,
+        "endLine": 360,
+        "endChar": 53
+      },
+      "revId": "a2c804ec149e032c7d55232e0516f83f3da67b44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
