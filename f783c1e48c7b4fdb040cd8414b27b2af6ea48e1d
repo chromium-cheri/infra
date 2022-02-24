@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd79c2d1_39c42ee2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-24T02:05:09Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "f783c1e48c7b4fdb040cd8414b27b2af6ea48e1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51194abd_8c42bbb1",
+        "filename": "go/src/infra/appengine/crosskylabadmin/gaev2/adminclient/cmds/getstableversion.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-24T02:05:09Z",
+      "side": 1,
+      "message": "not ned to set new line as log is doing for you",
+      "range": {
+        "startLine": 98,
+        "startChar": 29,
+        "endLine": 98,
+        "endChar": 31
+      },
+      "revId": "f783c1e48c7b4fdb040cd8414b27b2af6ea48e1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8349b536_938093da",
+        "filename": "go/src/infra/appengine/crosskylabadmin/gaev2/adminclient/cmds/getstableversion.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-24T02:05:09Z",
+      "side": 1,
+      "message": "please set the name of the log like `Response: %s\\n`",
+      "range": {
+        "startLine": 108,
+        "startChar": 25,
+        "endLine": 108,
+        "endChar": 27
+      },
+      "revId": "f783c1e48c7b4fdb040cd8414b27b2af6ea48e1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
