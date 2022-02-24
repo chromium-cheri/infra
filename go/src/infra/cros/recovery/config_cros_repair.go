@@ -40,6 +40,9 @@ const crosRepairPlanActions = `
 		"dut_has_board_name",
 		"dut_has_model_name",
 		"cros_ping"
+	],
+	"recovery_actions": [
+		"cros_servo_power_reset_repair"
 	]
 },
 "internal_storage":{
@@ -93,7 +96,8 @@ const crosRepairPlanActions = `
 		"battery_is_good"
 	],
 	"recovery_actions": [
-		"rpm_power_cycle"
+		"rpm_power_cycle",
+		"cros_servo_power_reset_repair"
 	],
 	"exec_name":"sample_pass"
 },
@@ -124,6 +128,14 @@ const crosRepairPlanActions = `
 		"cros_rw_firmware_stable_verion"
 	],
 	"exec_name":"sample_pass"
+},
+"cros_stop_start_ui":{
+	"docs": [
+		"Check the command 'stop ui' won't crash the DUT."
+	],
+	"recovery_actions": [
+		"cros_servo_power_reset_repair"
+	]
 },
 "rw_vpd":{
 	"docs":[
@@ -519,6 +531,28 @@ const crosRepairPlanActions = `
 		"seconds":3600
 	},
 	"allow_fail_after_recovery": true
+},
+"cros_servo_power_reset_repair":{
+    "docs":[
+        "This repair action will use servod command to reset power_state on the DUT."
+    ],
+    "exec_timeout": {
+        "seconds":200
+    },
+    "conditions":[
+        "servo_host_servod_init"
+    ],
+    "dependencies":[
+        "servo_power_state_reset",
+        "cros_ssh_with_reboot_timeout"
+    ],
+    "exec_name":"sample_pass"
+},
+"cros_ssh_with_reboot_timeout":{
+    "exec_timeout": {
+        "seconds":120
+    },
+    "exec_name":"cros_ssh"
 }
 `
 
