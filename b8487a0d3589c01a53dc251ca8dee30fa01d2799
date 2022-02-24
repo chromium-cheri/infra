@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f49e90fe_64a45526",
+        "filename": "go/src/infra/cros/recovery/config_cros_repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 538,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-24T01:52:41Z",
+      "side": 1,
+      "message": "please fix format",
+      "range": {
+        "startLine": 538,
+        "startChar": 0,
+        "endLine": 538,
+        "endChar": 2
+      },
+      "revId": "b8487a0d3589c01a53dc251ca8dee30fa01d2799",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "798c6c6c_7fbb3668",
+        "filename": "go/src/infra/cros/recovery/config_cros_repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 544,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-24T01:52:41Z",
+      "side": 1,
+      "message": "i think you check if servo is running, probably we need create separate action for that as even the servo is not good we still can try it.\n\nI thinking about servod_is_up with dependency servo_host_name",
+      "range": {
+        "startLine": 544,
+        "startChar": 9,
+        "endLine": 544,
+        "endChar": 31
+      },
+      "revId": "b8487a0d3589c01a53dc251ca8dee30fa01d2799",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "668348dd_31ca946d",
+        "filename": "go/src/infra/cros/recovery/config_cros_repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 548,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-24T01:52:41Z",
+      "side": 1,
+      "message": "you need one more action to collect logs if device is up whicch is not critical. probably with todo for now",
+      "revId": "b8487a0d3589c01a53dc251ca8dee30fa01d2799",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "009fa6fd_b41a96fc",
+        "filename": "go/src/infra/cros/recovery/config_cros_repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 552,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-24T01:52:41Z",
+      "side": 1,
+      "message": "please add doc with details what it is doing.\n\nbased on config that is only ssh. \n\ndo you mean `wait device to boot after reset`?",
+      "revId": "b8487a0d3589c01a53dc251ca8dee30fa01d2799",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b20f1b57_a1bc8877",
+        "filename": "go/src/infra/cros/recovery/config_cros_repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 554,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-24T01:52:41Z",
+      "side": 1,
+      "message": "why 120 seconds, could you ping where you got it?",
+      "range": {
+        "startLine": 554,
+        "startChar": 18,
+        "endLine": 554,
+        "endChar": 21
+      },
+      "revId": "b8487a0d3589c01a53dc251ca8dee30fa01d2799",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
