@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd51d89d_2ff7250a",
+        "filename": "recipes/recipes/infra_repo_trybot.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-02-24T19:56:50Z",
+      "side": 1,
+      "message": "add env\u003d{} here",
+      "revId": "40350dee9185790e7552dbc40ab0d1a1eee0ef2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44ee988b_8b2c2fb9",
+        "filename": "recipes/recipes/infra_repo_trybot.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-02-24T19:56:50Z",
+      "side": 1,
+      "message": "Might be \u0027vpython3\u0027, \u0027-m\u0027, \u0027pytest\u0027",
+      "revId": "40350dee9185790e7552dbc40ab0d1a1eee0ef2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
