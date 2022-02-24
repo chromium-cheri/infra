@@ -23,6 +23,7 @@ var crosRepairPlanCriticalActionList = []string{
 	"tools_checks",
 	"hardware_audit",
 	"firmware_check",
+	"cros_stop_start_ui",
 	"rw_vpd",
 	"servo_keyboard",
 	"servo_mac_address",
