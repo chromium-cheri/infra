@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a2a4ce4_6742a4d6",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/inventory/readonly.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-02-24T05:19:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b423345_35bd5e08",
+      "range": {
+        "startLine": 270,
+        "startChar": 154,
+        "endLine": 270,
+        "endChar": 158
+      },
+      "revId": "f2167a69fcaacd3a8878a766b4cf4581b7414a34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "085f1ea7_15221a55",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-02-24T02:31:43Z",
       "side": 1,
       "message": "`Get satlab: request for search by host:%q board:%q model:%q`?",
+      "range": {
+        "startLine": 271,
+        "startChar": 39,
+        "endLine": 271,
+        "endChar": 47
+      },
+      "revId": "f2167a69fcaacd3a8878a766b4cf4581b7414a34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0f8b515_9403986b",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/inventory/readonly.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-02-24T05:19:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "085f1ea7_15221a55",
       "range": {
         "startLine": 271,
         "startChar": 39,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7b660ae_0667978e",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/inventory/readonly.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-02-24T05:19:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f125e545_a686f4e5",
+      "range": {
+        "startLine": 273,
+        "startChar": 1,
+        "endLine": 274,
+        "endChar": 22
+      },
+      "revId": "f2167a69fcaacd3a8878a766b4cf4581b7414a34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9e2b8909_f46e3ff8",
@@ -87,6 +159,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0c1da0a_f3d9ec09",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/inventory/readonly.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-02-24T05:19:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e2b8909_f46e3ff8",
+      "revId": "f2167a69fcaacd3a8878a766b4cf4581b7414a34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a86e4cd6_e2b1349c",
@@ -100,6 +190,30 @@
       "writtenOn": "2022-02-24T02:31:43Z",
       "side": 1,
       "message": "`// Do nothing as version per host is not specified, will try by board/model.`",
+      "range": {
+        "startLine": 288,
+        "startChar": 3,
+        "endLine": 288,
+        "endChar": 17
+      },
+      "revId": "f2167a69fcaacd3a8878a766b4cf4581b7414a34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fcb956f3_babea220",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/inventory/readonly.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-02-24T05:19:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a86e4cd6_e2b1349c",
       "range": {
         "startLine": 288,
         "startChar": 3,
@@ -133,6 +247,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "54df8b6d_a863aac8",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/inventory/readonly.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-02-24T05:19:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "76abad51_151ae8a3",
+      "range": {
+        "startLine": 294,
+        "startChar": 4,
+        "endLine": 294,
+        "endChar": 36
+      },
+      "revId": "f2167a69fcaacd3a8878a766b4cf4581b7414a34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "03b72f0e_3634095d",
@@ -146,6 +284,30 @@
       "writtenOn": "2022-02-24T02:31:43Z",
       "side": 1,
       "message": "`Get satlab: looking up inventory info for DUT board:%q model:%q data is not full, will look in UFS `?",
+      "range": {
+        "startLine": 295,
+        "startChar": 56,
+        "endLine": 295,
+        "endChar": 70
+      },
+      "revId": "f2167a69fcaacd3a8878a766b4cf4581b7414a34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a646459e_0002a94c",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/inventory/readonly.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-02-24T05:19:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03b72f0e_3634095d",
       "range": {
         "startLine": 295,
         "startChar": 56,
@@ -179,6 +341,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "07a8ec48_a059c5ec",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/inventory/readonly.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-02-24T05:19:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dcd1bd16_32d8b139",
+      "range": {
+        "startLine": 298,
+        "startChar": 44,
+        "endLine": 298,
+        "endChar": 64
+      },
+      "revId": "f2167a69fcaacd3a8878a766b4cf4581b7414a34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "922bc42e_c6801c66",
@@ -202,6 +388,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce1c20e5_3698084f",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/inventory/readonly.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-02-24T05:19:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "922bc42e_c6801c66",
+      "range": {
+        "startLine": 306,
+        "startChar": 1,
+        "endLine": 306,
+        "endChar": 24
+      },
+      "revId": "f2167a69fcaacd3a8878a766b4cf4581b7414a34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e26d5d4e_01d89adf",
@@ -215,6 +425,30 @@
       "writtenOn": "2022-02-24T02:31:43Z",
       "side": 1,
       "message": "let calculate it once\n```\nwantSatlab :\u003d heuristics.LooksLikeSatlabDevice(hostname) || satlabInformationalQuery\n```\n\nthen all condition will be only with `if wantSatlab {`",
+      "range": {
+        "startLine": 336,
+        "startChar": 1,
+        "endLine": 336,
+        "endChar": 20
+      },
+      "revId": "f2167a69fcaacd3a8878a766b4cf4581b7414a34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85d4fd85_76f41bf6",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/inventory/readonly.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-02-24T05:19:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e26d5d4e_01d89adf",
       "range": {
         "startLine": 336,
         "startChar": 1,
