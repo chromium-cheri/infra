@@ -9,18 +9,26 @@ set -o pipefail
 
 PREFIX="$1"
 
-# Use the cmake in path to bootstrap cmak'ing cmake!
-cmake \
-  -GNinja \
+if [[ $_3PP_TOOL_PLATFORM == $_3PP_PLATFORM ]]; then
+  MAKE=ninja ./bootstrap --parallel=$(nproc) -- \
   -DCMAKE_BUILD_TYPE=Release \
   -DCMAKE_INSTALL_PREFIX="$PREFIX" \
-  -DCMAKE_USE_OPENSSL=OFF
-# Our dockcross environment should automatically set the CMAKE toolchain to
-# enable cross-compilation.
+  -DCMAKE_USE_OPENSSL=OFF \
+  "$EXTRA_CONFIGURE_ARGS"
+  HOST_CMAKE="./cmake"
+else
+  # Use the cmake in path to bootstrap cmak'ing cmake!
+  cmake \
+    -GNinja \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DCMAKE_INSTALL_PREFIX="$PREFIX" \
+    -DCMAKE_USE_OPENSSL=OFF
+  # Our dockcross environment should automatically set the CMAKE toolchain to
+  # enable cross-compilation.
+  HOST_CMAKE=cmake
+fi
 
 # Build all the stuffs.
 ninja -j "$(nproc)" all
 
-# Use the system cmake to actually do the install. Otherwise it will use the
-# cmake binary we just built and fail when we're cross compiling.
-cmake -P cmake_install.cmake
+$HOST_CMAKE -P cmake_install.cmake
