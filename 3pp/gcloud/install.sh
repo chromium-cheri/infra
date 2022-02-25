@@ -10,9 +10,9 @@ shopt -s dotglob
 
 PREFIX="$1"
 
-# cheap hack to tell if `python` is a vpython virtualenv. If this works, then
-# python is vpython in disguise.
-if python -c 'import sys; sys.real_prefix' ; then
+# cheap hack to tell if `python3` is a vpython virtualenv. If this works, then
+# python3 is vpython3 in disguise.
+if python3 -c 'import sys; sys.real_prefix' ; then
   VIRTUAL_ENV=1
   export VIRTUAL_ENV
 fi
