@@ -273,6 +273,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "222c542d_d8f95cae",
+        "filename": "go/src/infra/appengine/weetbix/proto/v1/init_data.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-02-25T06:42:41Z",
+      "side": 1,
+      "message": "This is not AIP-131 compliant, as your Request and Response do not contain a resource name.\n\nI would model the method after an AIP-136 (Custom method) and change the name away from Get to avoid any confusion:\nhttps://google.aip.dev/136",
+      "range": {
+        "startLine": 9,
+        "startChar": 26,
+        "endLine": 9,
+        "endChar": 55
+      },
+      "revId": "cf2f7f02abd3c19a251f70b510408bd7fad2b384",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5fcbcdcb_249c8b07",
         "filename": "go/src/infra/appengine/weetbix/proto/v1/init_data.proto",
         "patchSetId": 1
