@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b353a3f3_5b3422fe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-02-25T22:45:28Z",
+      "side": 1,
+      "message": "I wouldn\u0027t recommend doing this. This would solve a lot of issues, sure. But if you really want to enforce lowercase for all new rack registrations. I\u0027d recommend letting the enduser know that is the case (https://source.chromium.org/chromium/infra/infra/+/main:go/src/infra/unifiedfleet/api/v1/rpc/validation.go;l\u003d71), instead of doing the conversion ourselves. \n\nBesides, we\u0027d still need a way to rename/merge racks to handle the existing racks that are duplicated. So, if we do have a way to correct the mistakes, why have enforcement in the first place. It would make a lot more sense to just have rename tool and let the end users police the rack names. This would allow us to name racks however we want (with foresight on SFO36 naming conventions). Also this would solve the issue of case and misspelled racks. Granted the implementation would be slightly complicated. But in the long run, we could be much more free to deal with badly named racks.",
+      "revId": "cad1aad54733a99a8f01770714e302f352df1e18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
