@@ -266,6 +266,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e0b8b674_09331f5f",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-25T19:08:38Z",
+      "side": 1,
+      "message": "You are right. Just in that case you doing `sync` and then simple reboot which is fast and do not hang. Plus the timeout provided for SimpleReboot is only to run command but not for waiting when device is back.\n\nSo we need one which for waiting the device to comeback after reboot and then pass it down (probably separate CL)",
+      "parentUuid": "0a85af6f_db112237",
+      "range": {
+        "startLine": 344,
+        "startChar": 43,
+        "endLine": 344,
+        "endChar": 57
+      },
+      "revId": "b2e348525cb1f21f76ccfbf04ccaff4c8b93737a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "34bfb48c_215578c1",
         "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
         "patchSetId": 2
