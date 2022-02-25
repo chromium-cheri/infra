@@ -97,7 +97,7 @@ func createPlaceholderRealmsWithKey(key string) []*configpb.RealmConfig {
 }
 
 // Creates a project config with the specified key.
-func CreatePlaceholderConfigWithKey(key string) *configpb.ProjectConfig {
+func CreatePlaceholderProjectConfigWithKey(key string) *configpb.ProjectConfig {
 	return &configpb.ProjectConfig{
 		ProjectMetadata:    createPlaceholderProjectWithKey(key),
 		Monorail:           createPlaceholderMonorailProjectWithKey(key),
@@ -108,7 +108,7 @@ func CreatePlaceholderConfigWithKey(key string) *configpb.ProjectConfig {
 }
 
 // Creates a placeholder project config with key "chromium".
-func CreatePlaceholderConfig() *configpb.ProjectConfig {
+func CreatePlaceholderProjectConfig() *configpb.ProjectConfig {
 	defaulyKey := "chromium"
 	return &configpb.ProjectConfig{
 		ProjectMetadata:    createPlaceholderProjectWithKey(defaulyKey),
