@@ -1,0 +1,481 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "195f3635_6aeb0b39",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/services/project.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-02-25T06:37:22Z",
+      "side": 1,
+      "message": "nit: delete trailing whitespace",
+      "range": {
+        "startLine": 30,
+        "startChar": 45,
+        "endLine": 30,
+        "endChar": 46
+      },
+      "revId": "cf2f7f02abd3c19a251f70b510408bd7fad2b384",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25fbd8dc_44ff127a",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/services/project.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-02-25T06:37:22Z",
+      "side": 1,
+      "message": "nit: \u0027projects/{project_id}\u0027",
+      "range": {
+        "startLine": 30,
+        "startChar": 32,
+        "endLine": 30,
+        "endChar": 44
+      },
+      "revId": "cf2f7f02abd3c19a251f70b510408bd7fad2b384",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66145af2_9d38ea87",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/services/project.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-02-25T06:37:22Z",
+      "side": 1,
+      "message": "update to projectId (to be consistent with the renamed field in the service)",
+      "range": {
+        "startLine": 33,
+        "startChar": 4,
+        "endLine": 33,
+        "endChar": 10
+      },
+      "revId": "cf2f7f02abd3c19a251f70b510408bd7fad2b384",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32d748a4_f8072042",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/services/project.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-02-25T06:37:22Z",
+      "side": 1,
+      "message": "nit: I believe you need (| null) here... if the list of projects is empty, I suspect the service will return null.",
+      "range": {
+        "startLine": 37,
+        "startChar": 14,
+        "endLine": 37,
+        "endChar": 23
+      },
+      "revId": "cf2f7f02abd3c19a251f70b510408bd7fad2b384",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1979ece5_7e54ec33",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/views/base/base.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-02-25T06:37:22Z",
+      "side": 1,
+      "message": "Missing copyright header.",
+      "revId": "cf2f7f02abd3c19a251f70b510408bd7fad2b384",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8eb528a_532edcf7",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/views/home/elements/project_card.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-02-25T06:37:22Z",
+      "side": 1,
+      "message": "2022",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "cf2f7f02abd3c19a251f70b510408bd7fad2b384",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d6a935a_b1c4b406",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/views/home/home_page.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-02-25T06:37:22Z",
+      "side": 1,
+      "message": "2022",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "cf2f7f02abd3c19a251f70b510408bd7fad2b384",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3bf2aa50_5d9cd288",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/styles/style.scss",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-02-25T06:37:22Z",
+      "side": 1,
+      "message": "nit: delete extra space?",
+      "range": {
+        "startLine": 16,
+        "startChar": 1,
+        "endLine": 16,
+        "endChar": 2
+      },
+      "revId": "cf2f7f02abd3c19a251f70b510408bd7fad2b384",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "405712ee_095bf7ce",
+        "filename": "go/src/infra/appengine/weetbix/internal/config/config_placeholder.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-02-25T06:37:22Z",
+      "side": 1,
+      "message": "2022",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "cf2f7f02abd3c19a251f70b510408bd7fad2b384",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf059294_e0bc0177",
+        "filename": "go/src/infra/appengine/weetbix/internal/config/config_placeholder.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-02-25T06:37:22Z",
+      "side": 1,
+      "message": "CreatePlaceholderConfig?",
+      "range": {
+        "startLine": 21,
+        "startChar": 3,
+        "endLine": 21,
+        "endChar": 15
+      },
+      "revId": "cf2f7f02abd3c19a251f70b510408bd7fad2b384",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e416c0d_97b9b473",
+        "filename": "go/src/infra/appengine/weetbix/internal/config/placeholder_projectconfig_creator.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-02-25T06:37:22Z",
+      "side": 1,
+      "message": "small nit: method docs in go always start with the method name.",
+      "range": {
+        "startLine": 99,
+        "startChar": 3,
+        "endLine": 99,
+        "endChar": 10
+      },
+      "revId": "cf2f7f02abd3c19a251f70b510408bd7fad2b384",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42faf738_9fd8f56d",
+        "filename": "go/src/infra/appengine/weetbix/internal/config/placeholder_projectconfig_creator.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-02-25T06:37:22Z",
+      "side": 1,
+      "message": "small nit: method docs in go always start with the method name, in this case CreatePlaceholderProjectConfig.",
+      "range": {
+        "startLine": 110,
+        "startChar": 3,
+        "endLine": 110,
+        "endChar": 10
+      },
+      "revId": "cf2f7f02abd3c19a251f70b510408bd7fad2b384",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fcbcdcb_249c8b07",
+        "filename": "go/src/infra/appengine/weetbix/proto/v1/init_data.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-02-25T06:37:22Z",
+      "side": 1,
+      "message": "nit: protobuf field names should use lower_snake_case. Ditto for fields below.",
+      "range": {
+        "startLine": 16,
+        "startChar": 11,
+        "endLine": 16,
+        "endChar": 22
+      },
+      "revId": "cf2f7f02abd3c19a251f70b510408bd7fad2b384",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6609ce7c_a6bf0b99",
+        "filename": "go/src/infra/appengine/weetbix/proto/v1/init_data.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-02-25T06:37:22Z",
+      "side": 1,
+      "message": "nit: InitData ?",
+      "range": {
+        "startLine": 21,
+        "startChar": 8,
+        "endLine": 21,
+        "endChar": 23
+      },
+      "revId": "cf2f7f02abd3c19a251f70b510408bd7fad2b384",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a93e6365_cefa0394",
+        "filename": "go/src/infra/appengine/weetbix/proto/v1/init_data.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-02-25T06:37:22Z",
+      "side": 1,
+      "message": "nit: Hostnames? See below.",
+      "range": {
+        "startLine": 28,
+        "startChar": 8,
+        "endLine": 28,
+        "endChar": 17
+      },
+      "revId": "cf2f7f02abd3c19a251f70b510408bd7fad2b384",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6f87717_49344a5e",
+        "filename": "go/src/infra/appengine/weetbix/proto/v1/init_data.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-02-25T06:37:22Z",
+      "side": 1,
+      "message": "Maybe include an example, currently this comment is just a repeat of the field name.\nThis will also help clarify if the protocol (http/https) and port is included or not. And if there are trailing slashes or not.",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 29
+      },
+      "revId": "cf2f7f02abd3c19a251f70b510408bd7fad2b384",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b95ff7f_55985ae9",
+        "filename": "go/src/infra/appengine/weetbix/proto/v1/init_data.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-02-25T06:37:22Z",
+      "side": 1,
+      "message": "I believe \u0027monorailHostname\u0027 would more correct, as a protocol and port number is not included by your current implementation.",
+      "range": {
+        "startLine": 31,
+        "startChar": 11,
+        "endLine": 31,
+        "endChar": 26
+      },
+      "revId": "cf2f7f02abd3c19a251f70b510408bd7fad2b384",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1cfa68e8_a2003b8d",
+        "filename": "go/src/infra/appengine/weetbix/proto/v1/init_data.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-02-25T06:37:22Z",
+      "side": 1,
+      "message": "nit: \"user\u0027s email address\"",
+      "range": {
+        "startLine": 37,
+        "startChar": 11,
+        "endLine": 37,
+        "endChar": 22
+      },
+      "revId": "cf2f7f02abd3c19a251f70b510408bd7fad2b384",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbad3bc6_4c8aac68",
+        "filename": "go/src/infra/appengine/weetbix/proto/v1/project.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-02-25T06:37:22Z",
+      "side": 1,
+      "message": "update to {project_id} for consistency with the field defined below.",
+      "range": {
+        "startLine": 14,
+        "startChar": 25,
+        "endLine": 14,
+        "endChar": 32
+      },
+      "revId": "cf2f7f02abd3c19a251f70b510408bd7fad2b384",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5955200_12a2bda1",
+        "filename": "go/src/infra/appengine/weetbix/proto/v1/project.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-02-25T06:37:22Z",
+      "side": 1,
+      "message": "small nit: capitalise LUCI in the comment",
+      "range": {
+        "startLine": 22,
+        "startChar": 11,
+        "endLine": 22,
+        "endChar": 15
+      },
+      "revId": "cf2f7f02abd3c19a251f70b510408bd7fad2b384",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f88a9f00_363ac99f",
+        "filename": "go/src/infra/appengine/weetbix/proto/v1/project.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-02-25T06:37:22Z",
+      "side": 1,
+      "message": "update to project_id (for consistency with the rest of the codebase)",
+      "range": {
+        "startLine": 23,
+        "startChar": 11,
+        "endLine": 23,
+        "endChar": 18
+      },
+      "revId": "cf2f7f02abd3c19a251f70b510408bd7fad2b384",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
