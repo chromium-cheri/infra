@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8baa24bc_a89c34d0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-02-25T18:28:02Z",
+      "side": 1,
+      "message": "LGTM with a minor comment. ",
+      "revId": "37135bdb6259d4dc1f05c9a8dba11842dc87f818",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "342c289e_45790de7",
+        "filename": "go/src/infra/cros/recovery/internal/execs/dut/dut_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-02-25T18:28:02Z",
+      "side": 1,
+      "message": "Perhaps we should say \"DUT Board %s\" instead of \"DUT Model %s\" here?",
+      "range": {
+        "startLine": 109,
+        "startChar": 27,
+        "endLine": 109,
+        "endChar": 32
+      },
+      "revId": "37135bdb6259d4dc1f05c9a8dba11842dc87f818",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
