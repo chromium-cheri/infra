@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4cb791fb_40750971",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-02-25T17:40:58Z",
+      "side": 1,
+      "message": "LGTM, except for the comment about servo name. ",
+      "revId": "08e502750ffe3ff31d3935c5a0b9ef726fe5b937",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d26e665a_1efd5146",
+        "filename": "go/src/infra/cros/recovery/internal/execs/dut/dut_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-02-25T17:40:58Z",
+      "side": 1,
+      "message": "Is this specific to servo V3 only? Or does it apply to other servo versions also?\n\nIf this is generic, it might make sense to remove \"V3\" from the name. \n\nIn the config action \"servo_mac_address\", the dependencies check that version is not V3, so it seems this will check for non-V3 servo also.",
+      "revId": "08e502750ffe3ff31d3935c5a0b9ef726fe5b937",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
