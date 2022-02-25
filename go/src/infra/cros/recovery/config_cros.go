@@ -15,7 +15,7 @@ func CrosRepairConfig() io.Reader {
 		{
 			name:      "servo",
 			body:      servoRepairPlanBody,
-			allowFail: true,
+			allowFail: false,
 		},
 		{
 			name:      "cros",
