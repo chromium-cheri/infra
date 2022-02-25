@@ -25,6 +25,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "739e481c_d8662db9",
+        "filename": "go/src/infra/appengine/weetbix/app/join.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-02-25T02:02:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e9d18225_cda5d6d1",
+      "range": {
+        "startLine": 24,
+        "startChar": 25,
+        "endLine": 24,
+        "endChar": 36
+      },
+      "revId": "c9709a8b4f6e8aa34f5f839831dd523c7393a5a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "75ca20bb_1fe310e1",
@@ -38,6 +62,30 @@
       "writtenOn": "2022-02-24T01:06:44Z",
       "side": 1,
       "message": "Should this be wrapped in an if buildsOutput \u003e 0 or does it not matter?",
+      "range": {
+        "startLine": 187,
+        "startChar": 1,
+        "endLine": 187,
+        "endChar": 28
+      },
+      "revId": "c9709a8b4f6e8aa34f5f839831dd523c7393a5a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28e0402f_20c24d0c",
+        "filename": "go/src/infra/appengine/weetbix/app/join.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-02-25T02:02:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "75ca20bb_1fe310e1",
       "range": {
         "startLine": 187,
         "startChar": 1,
@@ -71,6 +119,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "923fa8d7_3cbab1cd",
+        "filename": "go/src/infra/appengine/weetbix/internal/bugs/metrics.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-02-25T02:02:10Z",
+      "side": 1,
+      "message": "Ooops, good spot :)",
+      "parentUuid": "f678eaef_3d2515de",
+      "range": {
+        "startLine": 24,
+        "startChar": 1,
+        "endLine": 24,
+        "endChar": 19
+      },
+      "revId": "c9709a8b4f6e8aa34f5f839831dd523c7393a5a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c305c3d5_e9e9ab9f",
@@ -85,6 +157,30 @@
       "side": 1,
       "message": "\u003e \"Guage\" is a possible misspelling of \"Gauge\".\n\nPlease fix.",
       "parentUuid": "5f8e1e47_1702bac1",
+      "range": {
+        "startLine": 62,
+        "startChar": 10,
+        "endLine": 62,
+        "endChar": 15
+      },
+      "revId": "c9709a8b4f6e8aa34f5f839831dd523c7393a5a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17656962_f6706bc4",
+        "filename": "go/src/infra/appengine/weetbix/internal/clustering/reclustering/orchestrator/orchestrator.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-02-25T02:02:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c305c3d5_e9e9ab9f",
       "range": {
         "startLine": 62,
         "startChar": 10,
