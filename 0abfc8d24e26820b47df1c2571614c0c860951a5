@@ -22,6 +22,30 @@
       },
       "revId": "0abfc8d24e26820b47df1c2571614c0c860951a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "edfcb50a_ac2f752f",
+        "filename": "appengine/monorail/static_src/react/IssueWizard.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-02-25T08:07:05Z",
+      "side": 1,
+      "message": "The function is defined inside the IssueWizard function, so it\u0027s already private based on the scope in which it\u0027s declared. I\u0027m not sure if the style guide would talk about it, since this case would be more of a React idiom than a TypeScript idiom.",
+      "parentUuid": "30bc2069_e27f3280",
+      "range": {
+        "startLine": 52,
+        "startChar": 2,
+        "endLine": 59,
+        "endChar": 3
+      },
+      "revId": "0abfc8d24e26820b47df1c2571614c0c860951a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
