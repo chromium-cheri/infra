@@ -631,6 +631,28 @@ const crosRepairPlanActions = `
         "seconds":150
     },
     "exec_name":"cros_ssh"
+},
+"cros_servo_cr50_reboot_repair":{
+	"docs":[
+		"Repair a Chrome Device by resetting cr50 by servo.",
+		"Then, using servo to initialize dut again."
+	],
+	"conditions":[
+		"servod_echo"
+	],
+	"dependencies":[
+		"servo_power_state_cr50_reset",
+		"init_dut_for_servo"
+	],
+	"exec_name": "sample_pass"
+},
+"servo_power_state_cr50_reset":{
+	"docs":[
+		"Repair a Chrome Device by resetting cr50 by servo."
+	],
+	"exec_extra_args": [
+		"wait_timeout:1"
+	]
 }
 `
 
