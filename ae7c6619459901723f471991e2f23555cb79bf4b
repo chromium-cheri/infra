@@ -33,6 +33,24 @@
       "message": "can we prove that this doesn\u0027t accomplish anything?",
       "revId": "ae7c6619459901723f471991e2f23555cb79bf4b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ec44e78_e6daec12",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2022-02-25T21:48:03Z",
+      "side": 1,
+      "message": "I led launched a firmware build with this change patched in, and it still worked. Given that we push the result of this to a different branch, the source branch we\u0027re on shouldn\u0027t matter.\n\n(going to verify this on branch_util, the only other invoker of this code).",
+      "parentUuid": "197b9c02_c1af87e3",
+      "revId": "ae7c6619459901723f471991e2f23555cb79bf4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
