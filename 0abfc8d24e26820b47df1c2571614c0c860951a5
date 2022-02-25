@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30bc2069_e27f3280",
+        "filename": "appengine/monorail/static_src/react/IssueWizard.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2022-02-25T00:45:04Z",
+      "side": 1,
+      "message": "How should we organize these helper functions?\n\nI noticed that we have several of these arrow functions declared but it wasn\u0027t clear to me if there was a specific way that these should be organized. For instance, it doesn\u0027t look like reset is used anywhere else and I wondered if it would matter if we marked it as a private function or not and then I wondered if there were other functions here that would be similarly private?\n\nI couldn\u0027t find an easy answer in go/tsstyle or maybe I missed it. This comment doesn\u0027t really block the CL, but it would be nice to understand or for us to make a decision on.",
+      "range": {
+        "startLine": 52,
+        "startChar": 2,
+        "endLine": 59,
+        "endChar": 3
+      },
+      "revId": "0abfc8d24e26820b47df1c2571614c0c860951a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
