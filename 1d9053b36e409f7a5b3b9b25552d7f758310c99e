@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f41b5c93_5233d514",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-25T19:15:09Z",
+      "side": 1,
+      "message": "LGTM % comment",
+      "revId": "1d9053b36e409f7a5b3b9b25552d7f758310c99e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6ae2c49_b0d0cc99",
+        "filename": "go/src/infra/appengine/crosskylabadmin/gaev2/crosadm/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-25T19:15:09Z",
+      "side": 1,
+      "message": "please add note that inventory is holding stable version data. hwen inventory is not longer in use.",
+      "revId": "1d9053b36e409f7a5b3b9b25552d7f758310c99e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
