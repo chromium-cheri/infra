@@ -100,6 +100,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b76d54a_f23a6a22",
+        "filename": "go/src/infra/cros/recovery/config_wifirouter.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-02-25T01:09:40Z",
+      "side": 1,
+      "message": "we moved the model board selection dumber and make it a clear name in config file `is_wifirouter_gale_gale`. future update if needed can add targeted model, board explicitly in config file until we remove it",
+      "parentUuid": "aee2b647_11e19991",
+      "range": {
+        "startLine": 56,
+        "startChar": 3,
+        "endLine": 56,
+        "endChar": 31
+      },
+      "revId": "85722036814ede70f28e2e5549b43b58aa4653c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e7d57d34_237c0baa",
