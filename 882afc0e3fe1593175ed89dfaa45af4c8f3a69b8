@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd4007e9_6ef5e30c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-02-25T19:00:13Z",
+      "side": 1,
+      "message": "Upload new code. also include \"Device is pingable\"",
+      "revId": "882afc0e3fe1593175ed89dfaa45af4c8f3a69b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3bd68345_04661ec7",
@@ -18,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c52b8b67_f9bd8cd3",
+        "filename": "go/src/infra/cros/recovery/config_wifirouter.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-02-25T19:00:13Z",
+      "side": 1,
+      "message": "great catch. Make it even more clearererer",
+      "parentUuid": "3bd68345_04661ec7",
+      "revId": "882afc0e3fe1593175ed89dfaa45af4c8f3a69b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "46a827be_e92514ed",
@@ -31,6 +66,30 @@
       "writtenOn": "2022-02-25T17:56:20Z",
       "side": 1,
       "message": "please remove empty lines",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 0
+      },
+      "revId": "882afc0e3fe1593175ed89dfaa45af4c8f3a69b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71c1a89e_841a646c",
+        "filename": "go/src/infra/cros/recovery/config_wifirouter.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-02-25T19:00:13Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "46a827be_e92514ed",
       "range": {
         "startLine": 50,
         "startChar": 0,
