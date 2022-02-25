@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3bd68345_04661ec7",
+        "filename": "go/src/infra/cros/recovery/config_wifirouter.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-25T17:56:20Z",
+      "side": 1,
+      "message": "let make improvement here.\n\nplease add `\"exec_name\":\"cros_is_on_stable_version\"` and rename the action to \"Device is running on stable-version\"\n\nwhat do you think?",
+      "revId": "882afc0e3fe1593175ed89dfaa45af4c8f3a69b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46a827be_e92514ed",
+        "filename": "go/src/infra/cros/recovery/config_wifirouter.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-25T17:56:20Z",
+      "side": 1,
+      "message": "please remove empty lines",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 0
+      },
+      "revId": "882afc0e3fe1593175ed89dfaa45af4c8f3a69b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
