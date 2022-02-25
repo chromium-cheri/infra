@@ -741,6 +741,22 @@ func servoPowerStateResetExec(ctx context.Context, info *execs.ExecInfo) error {
 	return nil
 }
 
+// servoPowerStateCr50ResetExec using servod command to cr50_reset power state.
+//
+// @params: actionArgs should be in the format of:
+// Ex: ["wait_timeout:x"]
+func servoPowerStateCr50ResetExec(ctx context.Context, info *execs.ExecInfo) error {
+	argsMap := info.GetActionArgs(ctx)
+	// Timeout to wait for cr50 resetting the power state. Default to be 1s.
+	waitTimeout := argsMap.AsDuration(ctx, "wait_timeout", 1, time.Second)
+	servod := info.NewServod()
+	if err := servod.Set(ctx, "power_state", "cr50_reset"); err != nil {
+		return errors.Annotate(err, "servo power state cr50 reset").Err()
+	}
+	time.Sleep(waitTimeout)
+	return nil
+}
+
 // servoPowerCycleRootServoExec resets(power-cycle) the servo via smart usbhub.
 func servoPowerCycleRootServoExec(ctx context.Context, info *execs.ExecInfo) error {
 	argsMap := info.GetActionArgs(ctx)
@@ -857,6 +873,7 @@ func init() {
 	execs.Register("servo_servod_cc_toggle", servoServodCCToggleExec)
 	execs.Register("servo_reboot_ec_on_dut", servoRebootEcOnDUTExec)
 	execs.Register("servo_power_state_reset", servoPowerStateResetExec)
+	execs.Register("servo_power_state_cr50_reset", servoPowerStateCr50ResetExec)
 	execs.Register("servo_power_cycle_root_servo", servoPowerCycleRootServoExec)
 	execs.Register("servo_host_v3_reboot", servoHostV3RebootExec)
 }
