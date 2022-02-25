@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9b60903e_0b53b91a",
+        "filename": "go/src/infra/cros/recovery/internal/execs/dut/dut_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-02-25T17:52:49Z",
+      "side": 1,
+      "message": "Very small nit: Perhaps also mention the name of the function in the go-doc comments about it?",
+      "revId": "08e502750ffe3ff31d3935c5a0b9ef726fe5b937",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d26e665a_1efd5146",
         "filename": "go/src/infra/cros/recovery/internal/execs/dut/dut_execs.go",
         "patchSetId": 1
