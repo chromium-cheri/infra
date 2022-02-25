@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f588f9df_f6af7967",
+        "filename": "go/src/infra/cros/recovery/config_cros_repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-02-25T00:03:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c94b9917_14611df7",
+      "range": {
+        "startLine": 91,
+        "startChar": 1,
+        "endLine": 91,
+        "endChar": 3
+      },
+      "revId": "b2e348525cb1f21f76ccfbf04ccaff4c8b93737a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c2bfef9b_d542a2c8",
@@ -54,6 +78,24 @@
       "writtenOn": "2022-02-24T17:42:28Z",
       "side": 1,
       "message": "bases on arguments timeout you need exec_timeout fro action.",
+      "revId": "b2e348525cb1f21f76ccfbf04ccaff4c8b93737a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3197ebf1_cfe6e04e",
+        "filename": "go/src/infra/cros/recovery/config_cros_repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-02-25T00:03:29Z",
+      "side": 1,
+      "message": "I see. In response to this as well as another comment below (which suggests the total exec time to be 10 mins), I have added the exec_timeout clause to the config.",
+      "parentUuid": "c2bfef9b_d542a2c8",
       "revId": "b2e348525cb1f21f76ccfbf04ccaff4c8b93737a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -75,6 +117,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1f8e269_78aa7d99",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/cros_reboot.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-02-25T00:03:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f2c800d_f6f7b258",
+      "revId": "b2e348525cb1f21f76ccfbf04ccaff4c8b93737a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aa1c0b54_4a40d666",
@@ -92,6 +152,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c37e470_ce55e863",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-02-25T00:03:29Z",
+      "side": 1,
+      "message": "I see. I have added a clause in the config, setting the exec timeout to 600 seconds.",
+      "parentUuid": "aa1c0b54_4a40d666",
+      "revId": "b2e348525cb1f21f76ccfbf04ccaff4c8b93737a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5f309f6b_4f930596",
@@ -105,6 +183,30 @@
       "writtenOn": "2022-02-24T17:42:28Z",
       "side": 1,
       "message": "I have tested on the DUT and it took only 10 seconds to finish. I think 2-minutes is enough for that.\n\n\n10 minutes was default just because we did not specified special time for action and it was given with reboot timeout time.",
+      "range": {
+        "startLine": 317,
+        "startChar": 60,
+        "endLine": 317,
+        "endChar": 63
+      },
+      "revId": "b2e348525cb1f21f76ccfbf04ccaff4c8b93737a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a528511_07a9f5bf",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-02-25T00:03:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f309f6b_4f930596",
       "range": {
         "startLine": 317,
         "startChar": 60,
@@ -140,6 +242,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0a85af6f_db112237",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-02-25T00:03:29Z",
+      "side": 1,
+      "message": "I see. \n\nReferring to http://cs/chromium_infra/go/src/infra/cros/recovery/internal/execs/cros/cros.go;l\u003d368;rcl\u003d3bbcd4946d8eedd53ecd50ca3dcac2ac701b595e\n\nThe time to wait for device to come back after is composed of:\n1. Time to wait for device to be down, and\n2. Time to wait for device to be back up. \n\nBoth of these are fixed at this time. \n\nIs your suggestion to make these are parameters that can be passed to WaitForRestart when it is called from SimpleReboot?",
+      "parentUuid": "c66589a1_0214eb4b",
+      "range": {
+        "startLine": 344,
+        "startChar": 43,
+        "endLine": 344,
+        "endChar": 57
+      },
+      "revId": "b2e348525cb1f21f76ccfbf04ccaff4c8b93737a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "34bfb48c_215578c1",
         "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
         "patchSetId": 2
@@ -151,6 +277,30 @@
       "writtenOn": "2022-02-24T17:42:28Z",
       "side": 1,
       "message": "if reboot fail we need stop action. in typed it will just raise error which will stop execution",
+      "range": {
+        "startLine": 346,
+        "startChar": 1,
+        "endLine": 346,
+        "endChar": 3
+      },
+      "revId": "b2e348525cb1f21f76ccfbf04ccaff4c8b93737a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49593234_3313fe57",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-02-25T00:03:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "34bfb48c_215578c1",
       "range": {
         "startLine": 346,
         "startChar": 1,
@@ -174,6 +324,30 @@
       "writtenOn": "2022-02-24T17:42:28Z",
       "side": 1,
       "message": "nit: maybe isOwned to explain response?",
+      "range": {
+        "startLine": 359,
+        "startChar": 1,
+        "endLine": 359,
+        "endChar": 4
+      },
+      "revId": "b2e348525cb1f21f76ccfbf04ccaff4c8b93737a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d12b6154_c2468cd6",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-02-25T00:03:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "54fcf62f_7a12f83d",
       "range": {
         "startLine": 359,
         "startChar": 1,
