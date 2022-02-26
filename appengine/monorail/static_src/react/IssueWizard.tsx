@@ -17,6 +17,8 @@ import {GetQuestionsByCategory, buildIssueLabels, getCompValByCategory} from './
 import {ISSUE_WIZARD_QUESTIONS} from './issue-wizard/IssueWizardConfig.ts';
 import {prpcClient} from 'prpc-client-instance.js';
 import {expandDescriptions} from './issue-wizard/IssueWizardDescriptionsUtils.tsx';
+import SubmitSuccessStep from './issue-wizard/SubmitSuccessStep.tsx';
+
 /**
  * Base component for the issue filing wizard, wrapper for other components.
  * @return Issue wizard JSX.
@@ -121,8 +123,7 @@ export function IssueWizard(props: Props): ReactElement {
         setNewIssueLink={setNewIssueLink}
       />;
   } else if (activeStep === 3) {
-    // TODO: load the confirmation page
-    page = (<div>{newIssueLink}</div>);
+    page = <SubmitSuccessStep link={newIssueLink}/>;
   }
 
   return (
