@@ -16,6 +16,24 @@
       "message": "I wouldn\u0027t recommend doing this. This would solve a lot of issues, sure. But if you really want to enforce lowercase for all new rack registrations. I\u0027d recommend letting the enduser know that is the case (https://source.chromium.org/chromium/infra/infra/+/main:go/src/infra/unifiedfleet/api/v1/rpc/validation.go;l\u003d71), instead of doing the conversion ourselves. \n\nBesides, we\u0027d still need a way to rename/merge racks to handle the existing racks that are duplicated. So, if we do have a way to correct the mistakes, why have enforcement in the first place. It would make a lot more sense to just have rename tool and let the end users police the rack names. This would allow us to name racks however we want (with foresight on SFO36 naming conventions). Also this would solve the issue of case and misspelled racks. Granted the implementation would be slightly complicated. But in the long run, we could be much more free to deal with badly named racks.",
       "revId": "cad1aad54733a99a8f01770714e302f352df1e18",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d45dd251_72f78929",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-02-26T00:19:00Z",
+      "side": 1,
+      "message": "There\u0027re two things.\n\nrename/merge racks \u003d\u003e to fix the existing issue and handle further rack rename request (may be not due to the cases)\n\nforce rack name to be smaller case \u003d\u003e a validation to made like what we do for hosts. We lowercase host name also as it refers to DHCP configs. We could choose \n1) alert users when they use non-smaller case name and reject the request.\n2) auto-convert the rack name to smaller case.\n\nUsers could choose 1) or 2). I prefer 2) as a general guideline for lab rack. suholm@, friedman@ could comment on it.",
+      "parentUuid": "b353a3f3_5b3422fe",
+      "revId": "cad1aad54733a99a8f01770714e302f352df1e18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
