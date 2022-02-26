@@ -1,0 +1,141 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a013a31_a079754b",
+        "filename": "go/src/infra/cros/recovery/config_cros_repair.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 644,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-26T19:01:11Z",
+      "side": 1,
+      "message": "please add dut_servo_host_present to the list",
+      "revId": "e4eff9a423dc960052d54639ce718f11cf8da8fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9841cd07_32cd1d33",
+        "filename": "go/src/infra/cros/recovery/config_cros_repair.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 651,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-26T19:01:11Z",
+      "side": 1,
+      "message": "please add wait for reboot here.",
+      "revId": "e4eff9a423dc960052d54639ce718f11cf8da8fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50ea0652_5978e174",
+        "filename": "go/src/infra/cros/recovery/config_cros_repair.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 655,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-26T19:01:11Z",
+      "side": 1,
+      "message": "please add the doc with details.",
+      "revId": "e4eff9a423dc960052d54639ce718f11cf8da8fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2fb6de6a_8c4cbf90",
+        "filename": "go/src/infra/cros/recovery/config_cros_repair.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 663,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-26T19:01:11Z",
+      "side": 1,
+      "message": "ChromeOS as Chrome is just browser.",
+      "range": {
+        "startLine": 663,
+        "startChar": 12,
+        "endLine": 663,
+        "endChar": 18
+      },
+      "revId": "e4eff9a423dc960052d54639ce718f11cf8da8fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a90abcb6_61999031",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 755,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-26T19:01:11Z",
+      "side": 1,
+      "message": "i think we have `servo_set` which you can use for that.",
+      "range": {
+        "startLine": 752,
+        "startChar": 1,
+        "endLine": 755,
+        "endChar": 2
+      },
+      "revId": "e4eff9a423dc960052d54639ce718f11cf8da8fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac96ae0c_2089d378",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 756,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-26T19:01:11Z",
+      "side": 1,
+      "message": "i think we do not need it.\n\nLet create `sampleSleepExec` where you can specify any timeouts, probably separate CL",
+      "range": {
+        "startLine": 756,
+        "startChar": 1,
+        "endLine": 756,
+        "endChar": 24
+      },
+      "revId": "e4eff9a423dc960052d54639ce718f11cf8da8fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1194af25_9b6b70a4",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 876,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-26T19:01:11Z",
+      "side": 1,
+      "message": "let move it out to servo_cr50_execs.go",
+      "revId": "e4eff9a423dc960052d54639ce718f11cf8da8fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
