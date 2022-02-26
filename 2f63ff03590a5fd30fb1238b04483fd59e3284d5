@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6dc12639_60f64f73",
+        "filename": "go/src/infra/cros/recovery/config_cros.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-26T18:40:57Z",
+      "side": 1,
+      "message": "sorry we talk about deploy plan that time not repair.",
+      "range": {
+        "startLine": 18,
+        "startChar": 14,
+        "endLine": 18,
+        "endChar": 19
+      },
+      "revId": "2f63ff03590a5fd30fb1238b04483fd59e3284d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
