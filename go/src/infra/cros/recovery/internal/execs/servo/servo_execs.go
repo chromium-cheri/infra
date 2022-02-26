@@ -856,7 +856,7 @@ func servoSendSystemRequestExec(ctx context.Context, info *execs.ExecInfo) error
 		if err := servod.Set(ctx, "sysrq_x", "tab"); err != nil {
 			return errors.Annotate(err, "servo send system request").Err()
 		}
-		log.Debug(ctx, "Wait %ss after servod sending system request.")
+		log.Debug(ctx, "Wait %v after servod sending system request.", waitTimeout)
 		time.Sleep(waitTimeout)
 	}
 	log.Debug(ctx, "Rest the DUT via keyboard 'Alt+VolUp+X' successfully.")
