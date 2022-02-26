@@ -836,6 +836,33 @@ func servoHostV3RebootExec(ctx context.Context, info *execs.ExecInfo) error {
 	return nil
 }
 
+// servoSendSystemRequestExec repairs a Chrome device by sending a system request to the kernel.
+// By default, it sends 3 times the Alt+VolUp+x key combination (aka sysrq-x)
+// will ask the kernel to panic itself and reboot while conserving
+// the kernel logs in console ramoops.
+//
+// @params: actionArgs should be in the format of:
+// Ex: ["count:x", "wait_timeout:x"]
+func servoSendSystemRequestExec(ctx context.Context, info *execs.ExecInfo) error {
+	argsMap := info.GetActionArgs(ctx)
+	// Number of times to send the system request by pressing "Alt+VolUp+X"
+	requestCount := argsMap.AsInt(ctx, "count", 3)
+	// Timeout to for executing the sending request through servod command.
+	waitTimeout := argsMap.AsDuration(ctx, "wait_timeout", 2, time.Second)
+	servod := info.NewServod()
+	for i := 0; i < requestCount; i++ {
+		// Simulate Alt VolumeUp X simulataneous press.
+		// This key combination is the kernel system request (sysrq) X.
+		if err := servod.Set(ctx, "sysrq_x", "tab"); err != nil {
+			return errors.Annotate(err, "servo send system request").Err()
+		}
+		log.Debug(ctx, "Wait %ss after servod sending system request.")
+		time.Sleep(waitTimeout)
+	}
+	log.Debug(ctx, "Rest the DUT via keyboard 'Alt+VolUp+X' successfully.")
+	return nil
+}
+
 func init() {
 	execs.Register("servo_host_servod_init", servodInitActionExec)
 	execs.Register("servo_host_servod_stop", servodStopActionExec)
@@ -859,4 +886,5 @@ func init() {
 	execs.Register("servo_power_state_reset", servoPowerStateResetExec)
 	execs.Register("servo_power_cycle_root_servo", servoPowerCycleRootServoExec)
 	execs.Register("servo_host_v3_reboot", servoHostV3RebootExec)
+	execs.Register("servo_send_system_request", servoSendSystemRequestExec)
 }
