@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08c6ba90_d15a9627",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 839,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-26T18:49:03Z",
+      "side": 1,
+      "message": "Please move it out of this file. possible servo_kernel_execs.go",
+      "revId": "4c45911645d42f483ccf5380a1f7394e44435efc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3338fb69_ddcd6b90",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 842,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-26T18:49:03Z",
+      "side": 1,
+      "message": "just interesting is it the word? as did not find it.",
+      "range": {
+        "startLine": 842,
+        "startChar": 30,
+        "endLine": 842,
+        "endChar": 37
+      },
+      "revId": "4c45911645d42f483ccf5380a1f7394e44435efc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7efce8ba_778c4a7c",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 846,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-26T18:49:03Z",
+      "side": 1,
+      "message": "sounds like trigger-kernel-reset? Maybe call it something like servoTriggerKernelPanic or something like that.",
+      "range": {
+        "startLine": 846,
+        "startChar": 5,
+        "endLine": 846,
+        "endChar": 31
+      },
+      "revId": "4c45911645d42f483ccf5380a1f7394e44435efc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2243225e_9870cc7c",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 849,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-02-26T18:49:03Z",
+      "side": 1,
+      "message": "That is nice. Good catch",
+      "revId": "4c45911645d42f483ccf5380a1f7394e44435efc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
