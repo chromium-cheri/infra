@@ -16,6 +16,24 @@
       "message": "let me hold on it as i am not quite understand the purpose.\n\nIf you need place for tool just add it to the mallet as we can use for now. if the goal is different then I am not quite understand it for now.",
       "revId": "bfa8348e4f315a763e95bd8bc9915c67305907eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bab1c202_fbba1daa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-02-27T02:04:17Z",
+      "side": 1,
+      "message": "This is the most straightforward way to add the functionality to Paris. The plan is to build this out first and then move the common features into a library that is used by both Paris and this tool.",
+      "parentUuid": "bdb6aee8_04c5451e",
+      "revId": "bfa8348e4f315a763e95bd8bc9915c67305907eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
