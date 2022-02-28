@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "006c01ae_6fff9db6",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 839,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-02-28T23:15:53Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "08c6ba90_d15a9627",
+      "revId": "4c45911645d42f483ccf5380a1f7394e44435efc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3338fb69_ddcd6b90",
@@ -43,6 +61,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "07a2be25_3f6e1e03",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 842,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-02-28T23:15:53Z",
+      "side": 1,
+      "message": "These comments come from the python code.\n\nThis is the meaning I searched from Google. \n\n```\nRamoops is an oops/panic logger that writes its logs to RAM before the system crashes. It works by logging oopses and panics in a circular buffer. Ramoops needs a system with persistent RAM so that the content of that area can survive after a restart.\n```",
+      "parentUuid": "3338fb69_ddcd6b90",
+      "range": {
+        "startLine": 842,
+        "startChar": 30,
+        "endLine": 842,
+        "endChar": 37
+      },
+      "revId": "4c45911645d42f483ccf5380a1f7394e44435efc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7efce8ba_778c4a7c",
         "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
         "patchSetId": 4
@@ -54,6 +96,30 @@
       "writtenOn": "2022-02-26T18:49:03Z",
       "side": 1,
       "message": "sounds like trigger-kernel-reset? Maybe call it something like servoTriggerKernelPanic or something like that.",
+      "range": {
+        "startLine": 846,
+        "startChar": 5,
+        "endLine": 846,
+        "endChar": 31
+      },
+      "revId": "4c45911645d42f483ccf5380a1f7394e44435efc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3f2dcaf_8bd96e71",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 846,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-02-28T23:15:53Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7efce8ba_778c4a7c",
       "range": {
         "startLine": 846,
         "startChar": 5,
