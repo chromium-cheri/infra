@@ -33,6 +33,24 @@
       "message": "Let me know whet you think, if changes will be separate then this CL is good to go.",
       "revId": "8836ad77e4f7b613b2e766cb467dfe1b94a1692e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a948f11d_34f4887c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-02-28T09:29:16Z",
+      "side": 1,
+      "message": "Yes Otabek, let me address that in a separate CL.\n\nIf you are fine with this CL, can you please +1 the code review so that I can merge this?",
+      "parentUuid": "3c0cf695_becc0fc7",
+      "revId": "8836ad77e4f7b613b2e766cb467dfe1b94a1692e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
