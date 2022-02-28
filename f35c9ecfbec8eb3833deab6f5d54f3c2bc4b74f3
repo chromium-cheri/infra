@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3b73abd_56cf1737",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/ufsdutinfo/ufsdutinfo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-02-28T22:41:33Z",
+      "side": 1,
+      "message": "I think there\u0027s something weird with your import format tooling.",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 47
+      },
+      "revId": "f35c9ecfbec8eb3833deab6f5d54f3c2bc4b74f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ab235bc_8efe237d",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/ufsdutinfo/ufsdutinfo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-02-28T22:41:33Z",
+      "side": 1,
+      "message": "For ease of review, recommend breaking self contained refactor changes like variable rename into separate CLs",
+      "range": {
+        "startLine": 52,
+        "startChar": 1,
+        "endLine": 52,
+        "endChar": 7
+      },
+      "revId": "f35c9ecfbec8eb3833deab6f5d54f3c2bc4b74f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "510036e6_9c5351b3",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/ufsdutinfo/ufsdutinfo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-02-28T22:41:33Z",
+      "side": 1,
+      "message": "This isn\u0027t going to be used outside this package?  It should be private in that case",
+      "range": {
+        "startLine": 91,
+        "startChar": 5,
+        "endLine": 91,
+        "endChar": 18
+      },
+      "revId": "f35c9ecfbec8eb3833deab6f5d54f3c2bc4b74f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
