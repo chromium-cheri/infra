@@ -1,0 +1,182 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be805102_17dbe5f5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-02-28T04:27:22Z",
+      "side": 1,
+      "message": "LGTM % nits",
+      "revId": "934ccfe0e5488ba1847d658107c249d1633349ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f05be073_bf225899",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/cypress/integration/home_page.spec.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-02-28T04:27:22Z",
+      "side": 1,
+      "message": "nit: 2022?",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "934ccfe0e5488ba1847d658107c249d1633349ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20f0fc6c_701d2c41",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/services/project.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-02-28T04:27:22Z",
+      "side": 1,
+      "message": "nit: full stop.\n\noptional: A gRPC service for obtaining information about projects in Weetbix.",
+      "range": {
+        "startLine": 12,
+        "startChar": 52,
+        "endLine": 12,
+        "endChar": 53
+      },
+      "revId": "934ccfe0e5488ba1847d658107c249d1633349ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "879ea53a_036f2322",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/services/project.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-02-28T04:27:22Z",
+      "side": 1,
+      "message": "nit: now the field is named project, this should probably be project (not project_id) too.",
+      "range": {
+        "startLine": 30,
+        "startChar": 33,
+        "endLine": 30,
+        "endChar": 43
+      },
+      "revId": "934ccfe0e5488ba1847d658107c249d1633349ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "755e9a82_1d15ffd8",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/views/home/elements/project_card.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-02-28T04:27:22Z",
+      "side": 1,
+      "message": "nit: 2022",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "934ccfe0e5488ba1847d658107c249d1633349ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b4480d4_ac0593c2",
+        "filename": "go/src/infra/appengine/weetbix/proto/v1/init_data.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-02-28T04:27:22Z",
+      "side": 1,
+      "message": "Now you have renamed the method, you should also rename the request and response messages.\n\nFrom https://google.aip.dev/136:\n\u003e Custom methods should usually take a request message matching the RPC name, with a -Request suffix.\n\u003e Custom methods should usually return a response message matching the RPC name, with a -Response suffix.",
+      "range": {
+        "startLine": 11,
+        "startChar": 23,
+        "endLine": 11,
+        "endChar": 41
+      },
+      "revId": "934ccfe0e5488ba1847d658107c249d1633349ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0d29a71_33d54ac2",
+        "filename": "go/src/infra/appengine/weetbix/proto/v1/init_data.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-02-28T04:27:22Z",
+      "side": 1,
+      "message": "nit: service hostnames (as discussed before, these are not uniform resource locators).",
+      "range": {
+        "startLine": 34,
+        "startChar": 16,
+        "endLine": 34,
+        "endChar": 30
+      },
+      "revId": "934ccfe0e5488ba1847d658107c249d1633349ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "545d6f03_c5dcff70",
+        "filename": "go/src/infra/appengine/weetbix/proto/v1/project.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-02-28T04:27:22Z",
+      "side": 1,
+      "message": "nit: now the field is named project, this should probably be project (not project_id) too.",
+      "range": {
+        "startLine": 14,
+        "startChar": 25,
+        "endLine": 14,
+        "endChar": 35
+      },
+      "revId": "934ccfe0e5488ba1847d658107c249d1633349ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
