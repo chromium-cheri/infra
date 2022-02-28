@@ -33,6 +33,24 @@
       "message": "LGTM % comments",
       "revId": "7c901c269a1384a0ebe2c22ae19a789168976678",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4611bbc2_4e77858c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-02-28T22:42:20Z",
+      "side": 1,
+      "message": "I vaguely remember that\u0027s a legacy thing left from inventory_v1/v2 migration, where we added getDutInfoFromV2, and later other methods was removed as we fully migrated to V2, and then getDutInfoFromV2 eventually become getDutInfoFromUFS in https://chromium-review.googlesource.com/c/infra/infra/+/2657839.",
+      "parentUuid": "73da42c9_8ea0b028",
+      "revId": "7c901c269a1384a0ebe2c22ae19a789168976678",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
