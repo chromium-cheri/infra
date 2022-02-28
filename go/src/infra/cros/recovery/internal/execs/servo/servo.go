@@ -16,6 +16,8 @@ import (
 	"infra/cros/recovery/internal/components"
 	"infra/cros/recovery/internal/components/servo"
 	"infra/cros/recovery/internal/execs"
+	"infra/cros/recovery/internal/execs/cros"
+	"infra/cros/recovery/internal/execs/cros/power"
 	"infra/cros/recovery/internal/execs/servo/topology"
 	"infra/cros/recovery/internal/localtlw/servod"
 	"infra/cros/recovery/internal/log"
@@ -30,9 +32,8 @@ const (
 
 // GetUSBDrivePathOnDut finds and returns the path of USB drive on a DUT.
 func GetUSBDrivePathOnDut(ctx context.Context, run components.Runner, s components.Servod) (string, error) {
-	// switch USB on servo multiplexer to the DUT-side
-	if err := s.Set(ctx, servod.ImageUsbkeyDirection, servod.ImageUsbkeyTowardsDUT); err != nil {
-		return "", errors.Annotate(err, "get usb drive path on dut: could not switch USB to DUT").Err()
+	if err := switchUSBToDutSide(ctx, run, s); err != nil {
+		return "", errors.Annotate(err, "get usb drive path on dut").Err()
 	}
 	// A detection delay is required when attaching this USB drive to DUT
 	time.Sleep(usbDetectionDelay * time.Second)
@@ -179,4 +180,61 @@ func ResetUsbkeyAuthorized(ctx context.Context, run execs.Runner, servoSerial st
 	time.Sleep(time.Second)
 	log.Info(ctx, "Attempt to reset %q succeed", authorizedFlagName)
 	return nil
+}
+
+func requireSinkModeInRecovery(ctx context.Context, run execs.Runner, info *execs.ExecInfo, servod components.Servod) (bool, error) {
+	hasBattery := true
+	if p, err := power.ReadPowerInfo(ctx, run); err == nil {
+		hasBattery, _ = p.HasBattery()
+	} else if err := cros.IsPingable(ctx, info, info.RunArgs.ResourceName, 1); err == nil {
+		hasBattery = (info.RunArgs.DUT.Battery != nil)
+	}
+	if !hasBattery {
+		return false, nil
+	}
+	var batteryChargePercentCmd = "battery_charge_percent"
+	if pdControlSupported, err := servoSupportsBuiltInPDControl(ctx, run, servod); err != nil {
+		return false, errors.Annotate(err, "require sink mode in recovery").Err()
+	} else if !pdControlSupported {
+		log.Debug(ctx, "Require Sink Mode in Recovery: power delivery is no tsupported on this servo, snk mode is not needed for recovery.")
+		return false, nil
+	}
+	if err := servod.Has(ctx, batteryChargePercentCmd); err != nil {
+		log.Debug(ctx, "Require Sink Mode in Recovery: power delivery is not supported on this servo, sink mode is not needed for recovery.")
+		return false, nil
+	}
+	if batteryLevel, err := servodGetInt(ctx, servod, servodPdRoleCmd); err != nil {
+		return false, errors.Reason("require sink mode in recovery: could to read the battery level using the sevod control %q", servodPdRoleCmd).Err()
+	} else if batteryLevel < cros.MinimumBatteryLevel {
+		log.Debug(ctx, "require sink mode in recovery: battery level %d is less than the thresold %d. We will attempt to boot host in recovery mode without changing servo to snk mode. Please note that the host may not be able to see usb drive in recovery mode later due to servo not in snk mode.", batteryLevel, cros.MinimumBatteryLevel)
+	}
+	return true, nil
+}
+
+// switchUSBToDutSide switches USB on servo multiplexer to the DUT-side
+func switchUSBToDutSide(ctx context.Context, run components.Runner, s components.Servod) error {
+	if err := s.Set(ctx, servod.ImageUsbkeyDirection, servod.ImageUsbkeyTowardsDUT); err != nil {
+		return errors.Annotate(err, "switch USB to dut side").Err()
+	}
+	return nil
+}
+
+func servoSupportsBuiltInPDControl(ctx context.Context, run components.Runner, servod components.Servod) (bool, error) {
+	if connectionType, err := servodGetString(ctx, servod, "root.dut_connection_type"); err != nil {
+		return false, errors.Annotate(err, "servo supports built-in PD control").Err()
+	} else if connectionType != "type-c" {
+		log.Debug(ctx, "Servo Supports Built-In PD Control: connection type %q does not match %q", connectionType, "type-c")
+		return false, nil
+	}
+	// The minimum expected voltage on the charger port on servo V4.
+	chargerPortMinVoltage := 4400.0
+	if chgPortMv, err := servodGetDouble(ctx, servod, "ppchg5_mv"); err != nil {
+		return false, errors.Annotate(err, "servo supports built in PD control").Err()
+	} else if chgPortMv < chargerPortMinVoltage {
+		log.Debug(ctx, "Servo Supports Built in PD Control: charger not plugged into servo V4, charger port voltage %f is less than the thresohld %f", chgPortMv, chargerPortMinVoltage)
+		return false, nil
+	} else {
+		log.Debug(ctx, "Servo Supports Built in PD Control: Charger port voltage %f is at least equal to the thresohld %f", chgPortMv, chargerPortMinVoltage)
+	}
+	return true, nil
 }
