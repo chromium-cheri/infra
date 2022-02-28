@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bbbe5e2_726816a1",
+        "filename": "appengine/monorail/static_src/react/IssueWizard.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2022-02-28T23:29:23Z",
+      "side": 1,
+      "message": "1. yeah. the confirmation page is only show after success submit. this is do here: https://chromium-review.googlesource.com/c/infra/infra/+/3489728\n\n2. I\u0027ve add the error bar here: https://chromium-review.googlesource.com/c/infra/infra/+/3465239",
+      "parentUuid": "9a09a5bd_e3e5896f",
+      "range": {
+        "startLine": 125,
+        "startChar": 0,
+        "endLine": 127,
+        "endChar": 3
+      },
+      "revId": "db9841cf41d0c9d4f311d99c5b9c9a7ea35719ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a0ba90c9_1a4c7243",
