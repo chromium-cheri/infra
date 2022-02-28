@@ -312,8 +312,10 @@ CREATE TABLE IngestionControl (
   IsPresubmit BOOL NOT NULL,
   -- The presubmit result.
   PresubmitResult BYTES(MAX),
-  -- The Spanner commit timestamp of when the row was last updated.
+  -- The Spanner commit time the row was last updated.
   LastUpdated TIMESTAMP NOT NULL OPTIONS (allow_commit_timestamp=true),
+  -- The Spanner commit time the rule was created.
+  CreationTime TIMESTAMP OPTIONS (allow_commit_timestamp=true),
 ) PRIMARY KEY (Project, BuildId)
 -- 90 days retention, plus some margin (10 days) to ensure ingestion records
 -- are always retained longer than the ingested results (acknowledging
