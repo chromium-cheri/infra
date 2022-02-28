@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e19ad61_babf5296",
+        "filename": "appengine_module/gae_ts_mon/handlers.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-02-28T19:38:32Z",
+      "side": 1,
+      "message": "https://cloud.google.com/appengine/docs/standard/python/refdocs/google.appengine.api.runtime.runtime shows that the apiruntime module has been deprecated, and I cannot find an alternative for python 3.\n\nI\u0027m LGTMing so that the error can be stopped. That said, I\u0027d recommend removing this for Python 3. If we want to do a proper memory profiling, then I\u0027d use cloud profiling. I don\u0027t see the value of this debug log.",
+      "range": {
+        "startLine": 276,
+        "startChar": 49,
+        "endLine": 276,
+        "endChar": 56
+      },
+      "revId": "9d83a15f9b548f2b0699371872e270e789b17cce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
