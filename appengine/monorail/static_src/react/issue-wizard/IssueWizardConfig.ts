@@ -334,13 +334,6 @@ export const ISSUE_WIZARD_QUESTIONS: IssueCategory[] = [
       },
       {
         type: CustomQuestionType.Select,
-        question: "Do you have a reduced test case?",
-        answerPrefix: "reduced attachment: ",
-        options: [" Yes - Please attach the file here", "No - I realize that it is harder to resolve problems that lack test cases"],
-        subQuestions: null,
-      },
-      {
-        type: CustomQuestionType.Select,
         question: "Does this feature work correctly in other browsers?",
         answerPrefix: "Does this work in other browsers? ",
         tip: "Tip: Use <a href='https://www.browserstack.com/' target='_blank'>browserstack.com</a> to compare behavior on different browser versions.",
