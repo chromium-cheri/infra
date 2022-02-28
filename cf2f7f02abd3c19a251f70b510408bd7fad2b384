@@ -96,6 +96,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8d8b3e53_cca6798e",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/services/project.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-02-28T02:03:18Z",
+      "side": 1,
+      "message": "See other comment",
+      "parentUuid": "9be3b0ef_c00b8e1b",
+      "range": {
+        "startLine": 33,
+        "startChar": 4,
+        "endLine": 33,
+        "endChar": 10
+      },
+      "revId": "cf2f7f02abd3c19a251f70b510408bd7fad2b384",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "32d748a4_f8072042",
         "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/services/project.ts",
         "patchSetId": 1
@@ -131,6 +155,30 @@
       "side": 1,
       "message": "it won\u0027t return an empty list?",
       "parentUuid": "32d748a4_f8072042",
+      "range": {
+        "startLine": 37,
+        "startChar": 14,
+        "endLine": 37,
+        "endChar": 23
+      },
+      "revId": "cf2f7f02abd3c19a251f70b510408bd7fad2b384",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61e5bb9d_c72f73c3",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/services/project.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-02-28T02:03:18Z",
+      "side": 1,
+      "message": "Actually: \"Project[] | undefined\".\n\nAn empty slice in go is either \u0027nil\u0027 or a zero slice. In either case, the json serialization behaviour specified in the generated .pb.go I believe will be `json:\"projects,omitempty\"`\n\nFrom https://pkg.go.dev/encoding/json:\n\u003e The \"omitempty\" option specifies that the field should be omitted from the encoding if the field has an empty value, defined as false, 0, a nil pointer, a nil interface value, and any empty array, slice, map, or string.",
+      "parentUuid": "fccd8397_e013c263",
       "range": {
         "startLine": 37,
         "startChar": 14,
@@ -414,6 +462,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f7847871_5c57e887",
+        "filename": "go/src/infra/appengine/weetbix/proto/v1/init_data.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-02-28T02:03:18Z",
+      "side": 1,
+      "message": "optional: WDYT about naming the service Init and the message InitData?",
+      "parentUuid": "3a97995c_d7f5aa33",
+      "range": {
+        "startLine": 21,
+        "startChar": 8,
+        "endLine": 21,
+        "endChar": 23
+      },
+      "revId": "cf2f7f02abd3c19a251f70b510408bd7fad2b384",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a93e6365_cefa0394",
         "filename": "go/src/infra/appengine/weetbix/proto/v1/init_data.proto",
         "patchSetId": 1
@@ -635,6 +707,30 @@
       "side": 1,
       "message": "is the project id? or is this the Luci project id?",
       "parentUuid": "f88a9f00_363ac99f",
+      "range": {
+        "startLine": 23,
+        "startChar": 11,
+        "endLine": 23,
+        "endChar": 18
+      },
+      "revId": "cf2f7f02abd3c19a251f70b510408bd7fad2b384",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b256fd4_e66463f5",
+        "filename": "go/src/infra/appengine/weetbix/proto/v1/project.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-02-28T02:03:18Z",
+      "side": 1,
+      "message": "In rules.proto, line 53, we call this value \"project\". The same applies for all of the Weetbix DB schema (the column is always called \"Project\").\n\n(At risk of overemphasising the point, this service is also called \"ProjectService\", not \"LUCIProjectsService\"...)\n\nTherefore, I think this should just be \"project\", but if you wish to append _id to it to indicate it is a resource ID (see https://google.aip.dev/122) then that is fine too.",
+      "parentUuid": "c4ac864b_3d231c83",
       "range": {
         "startLine": 23,
         "startChar": 11,
