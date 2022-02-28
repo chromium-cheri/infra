@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96cde5b4_2aada2ac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2022-02-28T18:08:16Z",
+      "side": 1,
+      "message": "LGTM with some comments",
+      "revId": "db9841cf41d0c9d4f311d99c5b9c9a7ea35719ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a09a5bd_e3e5896f",
+        "filename": "appengine/monorail/static_src/react/IssueWizard.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2022-02-28T18:08:16Z",
+      "side": 1,
+      "message": "I\u0027m guessing this will be work for a future CL, but a few areas we\u0027ll want to make sure to address: \n\n1. We\u0027ll want to make sure this new page isn\u0027t actually shown to the user until Monorail\u0027s backend actually returns a response that issue filing finished/succeeded. \n\nOtherwise, the user could see the success page, think the issue filing finished, close the tab, but it turns out the issue never finished filing.\n\n2. We\u0027ll need to handle the case when issue filing fails - we don\u0027t want to show the success page in that case. The backend should return a reasonably user-readable error message if it fails. \n\nThe most standard UI pattern in Material Design for showing such an error is a butterbar: https://mui.com/components/snackbars/",
+      "range": {
+        "startLine": 125,
+        "startChar": 0,
+        "endLine": 127,
+        "endChar": 3
+      },
+      "revId": "db9841cf41d0c9d4f311d99c5b9c9a7ea35719ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0ba90c9_1a4c7243",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/SubmitSuccessStep.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2022-02-28T18:08:16Z",
+      "side": 1,
+      "message": "Rather than having this component take in a full issue link, it would make more sense to have this component accept a localId and a projectName. \n\nThe URL template for issue links in Monorail is: \n\n/p/\u003cprojectName\u003e/issues/detail?id\u003d\u003clocalId\u003e, so this component could definitely generate a link with that information.",
+      "revId": "db9841cf41d0c9d4f311d99c5b9c9a7ea35719ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c088fbe2_721b5f26",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/SubmitSuccessStep.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2022-02-28T18:08:16Z",
+      "side": 1,
+      "message": "This is a mistake from Olivia\u0027s mock, I think - it\u0027s important to say \"Chromium\" rather than \"Chrome\" because Chromium is used by browsers other than Chrome, like Edge or Vivaldi.",
+      "range": {
+        "startLine": 25,
+        "startChar": 97,
+        "endLine": 25,
+        "endChar": 103
+      },
+      "revId": "db9841cf41d0c9d4f311d99c5b9c9a7ea35719ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "779e91ae_bc416cba",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/SubmitSuccessStep.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2022-02-28T18:08:16Z",
+      "side": 1,
+      "message": "Nit: Indent one level",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 39
+      },
+      "revId": "db9841cf41d0c9d4f311d99c5b9c9a7ea35719ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
