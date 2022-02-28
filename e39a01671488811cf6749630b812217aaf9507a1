@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee66cc13_bcfff836",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/CustomQuestionsStep.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2022-02-28T23:31:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "84b36516_b3d1bb16",
+      "revId": "e39a01671488811cf6749630b812217aaf9507a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3307f30e_4d5cd206",
@@ -49,6 +67,24 @@
       "side": 1,
       "message": "i feel it will show when user have the attachments. for the issue without attachments user are not likely see this middle status",
       "parentUuid": "3307f30e_4d5cd206",
+      "revId": "e39a01671488811cf6749630b812217aaf9507a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f461eab_36545bea",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/CustomQuestionsStep.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2022-02-28T23:31:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6201b71f_83cef3cc",
       "revId": "e39a01671488811cf6749630b812217aaf9507a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
