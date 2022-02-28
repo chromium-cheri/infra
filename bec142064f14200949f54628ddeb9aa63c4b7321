@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b45b07f0_2c31c688",
+        "filename": "go/src/infra/appengine/gofindit/compilefailureanalysis/compile_failure_analysis_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1275796
+      },
+      "writtenOn": "2022-02-28T23:22:06Z",
+      "side": 1,
+      "message": "I\u0027d suggest wrapping this into a function exposed by the gitiles package, so the test writer doesn\u0027t need to know the details of how the gitiles client is set up.",
+      "range": {
+        "startLine": 35,
+        "startChar": 5,
+        "endLine": 35,
+        "endChar": 89
+      },
+      "revId": "bec142064f14200949f54628ddeb9aa63c4b7321",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99854879_7aae0b91",
+        "filename": "go/src/infra/appengine/gofindit/compilefailureanalysis/heuristic/heuristic_analysis.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1275796
+      },
+      "writtenOn": "2022-02-28T23:22:06Z",
+      "side": 1,
+      "message": "I\u0027d rephrase to mention the expected state: something like \"must be the same, but aren\u0027t\" instead of \"are different\".",
+      "range": {
+        "startLine": 48,
+        "startChar": 73,
+        "endLine": 48,
+        "endChar": 86
+      },
+      "revId": "bec142064f14200949f54628ddeb9aa63c4b7321",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a83769b8_488f8ffb",
+        "filename": "go/src/infra/appengine/gofindit/internal/gitiles/gitiles.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1275796
+      },
+      "writtenOn": "2022-02-28T23:22:06Z",
+      "side": 1,
+      "message": "Should this not go in the model package too?",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 1
+      },
+      "revId": "bec142064f14200949f54628ddeb9aa63c4b7321",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0de996c_b0b9181d",
+        "filename": "go/src/infra/appengine/gofindit/internal/gitiles/gitiles.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1275796
+      },
+      "writtenOn": "2022-02-28T23:22:06Z",
+      "side": 1,
+      "message": "This can done slightly more simply with `strings.TrimPrefix`.",
+      "range": {
+        "startLine": 52,
+        "startChar": 2,
+        "endLine": 54,
+        "endChar": 3
+      },
+      "revId": "bec142064f14200949f54628ddeb9aa63c4b7321",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
