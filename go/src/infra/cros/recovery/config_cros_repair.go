@@ -510,6 +510,24 @@ const crosRepairPlanActions = `
 	},
 	"allow_fail_after_recovery": true
 },
+"install_os_using_servo":{
+	"docs":[
+		"This action installs the test image on DUT utilizing the ",
+		"features of servo. This is a part of the recovery based on",
+		" OS install."
+	],
+	"dependencies":[
+		"Servo has USB-key with require image",
+		"cros_update_provision_os_version"
+	],
+	"exec_extra_args":[
+		"halt_timeout:120"
+	],
+	"exec_timeout": {
+		"seconds":3600
+	},
+	"exec_name":"servo_os_install_repair"
+},
 "cros_switch_to_secure_mode":{
 	"docs":[
 		"This action disables booting into dev-mode."
