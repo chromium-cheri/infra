@@ -72,6 +72,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9be3b0ef_c00b8e1b",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/services/project.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-02-28T01:08:41Z",
+      "side": 1,
+      "message": "The service uses LuciId as well, as this is the project\u0027s luci-id.",
+      "parentUuid": "66145af2_9d38ea87",
+      "range": {
+        "startLine": 33,
+        "startChar": 4,
+        "endLine": 33,
+        "endChar": 10
+      },
+      "revId": "cf2f7f02abd3c19a251f70b510408bd7fad2b384",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "32d748a4_f8072042",
         "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/services/project.ts",
         "patchSetId": 1
@@ -83,6 +107,30 @@
       "writtenOn": "2022-02-25T06:37:22Z",
       "side": 1,
       "message": "nit: I believe you need (| null) here... if the list of projects is empty, I suspect the service will return null.",
+      "range": {
+        "startLine": 37,
+        "startChar": 14,
+        "endLine": 37,
+        "endChar": 23
+      },
+      "revId": "cf2f7f02abd3c19a251f70b510408bd7fad2b384",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fccd8397_e013c263",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/services/project.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-02-28T01:08:41Z",
+      "side": 1,
+      "message": "it won\u0027t return an empty list?",
+      "parentUuid": "32d748a4_f8072042",
       "range": {
         "startLine": 37,
         "startChar": 14,
@@ -342,6 +390,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3a97995c_d7f5aa33",
+        "filename": "go/src/infra/appengine/weetbix/proto/v1/init_data.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-02-28T01:08:41Z",
+      "side": 1,
+      "message": "InitData is the service name, so I am not using it here.",
+      "parentUuid": "6609ce7c_a6bf0b99",
+      "range": {
+        "startLine": 21,
+        "startChar": 8,
+        "endLine": 21,
+        "endChar": 23
+      },
+      "revId": "cf2f7f02abd3c19a251f70b510408bd7fad2b384",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a93e6365_cefa0394",
         "filename": "go/src/infra/appengine/weetbix/proto/v1/init_data.proto",
         "patchSetId": 1
@@ -388,6 +460,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "60a328e9_19d28b0e",
+        "filename": "go/src/infra/appengine/weetbix/proto/v1/init_data.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-02-28T01:08:41Z",
+      "side": 1,
+      "message": "Makes sense, but the port part might not be needed to be defined here, because it can change and the consumer shouldn\u0027t have to worry about that I believe.",
+      "parentUuid": "b6f87717_49344a5e",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 29
+      },
+      "revId": "cf2f7f02abd3c19a251f70b510408bd7fad2b384",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9b95ff7f_55985ae9",
         "filename": "go/src/infra/appengine/weetbix/proto/v1/init_data.proto",
         "patchSetId": 1
@@ -399,6 +495,30 @@
       "writtenOn": "2022-02-25T06:37:22Z",
       "side": 1,
       "message": "I believe \u0027monorailHostname\u0027 would more correct, as a protocol and port number is not included by your current implementation.",
+      "range": {
+        "startLine": 31,
+        "startChar": 11,
+        "endLine": 31,
+        "endChar": 26
+      },
+      "revId": "cf2f7f02abd3c19a251f70b510408bd7fad2b384",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36d954cc_bfcf2578",
+        "filename": "go/src/infra/appengine/weetbix/proto/v1/init_data.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-02-28T01:08:41Z",
+      "side": 1,
+      "message": "hmm, I didn\u0027t know that they were not included",
+      "parentUuid": "9b95ff7f_55985ae9",
       "range": {
         "startLine": 31,
         "startChar": 11,
@@ -491,6 +611,30 @@
       "writtenOn": "2022-02-25T06:37:22Z",
       "side": 1,
       "message": "update to project_id (for consistency with the rest of the codebase)",
+      "range": {
+        "startLine": 23,
+        "startChar": 11,
+        "endLine": 23,
+        "endChar": 18
+      },
+      "revId": "cf2f7f02abd3c19a251f70b510408bd7fad2b384",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4ac864b_3d231c83",
+        "filename": "go/src/infra/appengine/weetbix/proto/v1/project.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-02-28T01:08:41Z",
+      "side": 1,
+      "message": "is the project id? or is this the Luci project id?",
+      "parentUuid": "f88a9f00_363ac99f",
       "range": {
         "startLine": 23,
         "startChar": 11,
