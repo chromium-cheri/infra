@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2dc8617a_8d71994c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-01T17:06:40Z",
+      "side": 1,
+      "message": "LGTM % comment",
+      "revId": "2f93e5a2dc892590a83b76b09a86d10ff4345fa4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd5bb762_e7a2bf36",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_kernel_execs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-01T17:06:40Z",
+      "side": 1,
+      "message": "I think that is interval timeout per retry, wonder what name can set for that.\n\nMaybe the name can be like `retry_interval`?",
+      "range": {
+        "startLine": 28,
+        "startChar": 1,
+        "endLine": 29,
+        "endChar": 71
+      },
+      "revId": "2f93e5a2dc892590a83b76b09a86d10ff4345fa4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

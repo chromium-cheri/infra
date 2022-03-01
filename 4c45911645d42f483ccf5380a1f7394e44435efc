@@ -85,6 +85,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2165f993_97d05bba",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 842,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-01T17:06:40Z",
+      "side": 1,
+      "message": "ack. do you think is it good to add it here?",
+      "parentUuid": "07a2be25_3f6e1e03",
+      "range": {
+        "startLine": 842,
+        "startChar": 30,
+        "endLine": 842,
+        "endChar": 37
+      },
+      "revId": "4c45911645d42f483ccf5380a1f7394e44435efc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7efce8ba_778c4a7c",
         "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
         "patchSetId": 4
