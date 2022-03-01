@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94746b53_f71870bf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-01T17:02:11Z",
+      "side": 1,
+      "message": "LGTM % comment",
+      "revId": "b4dfeb731db5b371f6dc02a9e17173ca1b8d110d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6935798c_0dd607a5",
+        "filename": "go/src/infra/cros/recovery/config_cros_repair.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 653,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-01T17:02:11Z",
+      "side": 1,
+      "message": "probably we need changes the order to \n```\n\"servo_power_state_cr50_reset\",\n\"sleep_1_second\",\n\"init_dut_for_servo\",\n\"wait_device_to_boot_after_reset\"\n```",
+      "range": {
+        "startLine": 652,
+        "startChar": 2,
+        "endLine": 653,
+        "endChar": 22
+      },
+      "revId": "b4dfeb731db5b371f6dc02a9e17173ca1b8d110d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3cda794_e80dc248",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-01T17:02:11Z",
+      "side": 1,
+      "message": "good catch!",
+      "range": {
+        "startLine": 319,
+        "startChar": 30,
+        "endLine": 319,
+        "endChar": 33
+      },
+      "revId": "b4dfeb731db5b371f6dc02a9e17173ca1b8d110d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
