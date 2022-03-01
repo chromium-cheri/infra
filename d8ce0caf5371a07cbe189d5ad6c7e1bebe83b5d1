@@ -22,6 +22,30 @@
       },
       "revId": "d8ce0caf5371a07cbe189d5ad6c7e1bebe83b5d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8eb1be1_c1e534cd",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/harness.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2022-03-01T03:50:52Z",
+      "side": 1,
+      "message": "A similar logic existed even before: loadDUTHarnesses -\u003e getSchedulingUnitFromUFS\nAck. I added doc comments for better readability.",
+      "parentUuid": "92969e5b_d7d65c7e",
+      "range": {
+        "startLine": 125,
+        "startChar": 15,
+        "endLine": 125,
+        "endChar": 30
+      },
+      "revId": "d8ce0caf5371a07cbe189d5ad6c7e1bebe83b5d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
