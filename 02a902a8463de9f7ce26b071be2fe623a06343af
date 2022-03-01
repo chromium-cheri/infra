@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b903d3b_63e1c5b2",
+        "filename": "go/src/infra/cros/recovery/internal/execs/sample_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-03-01T23:24:15Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6a9a8e97_57ef74c8",
+      "range": {
+        "startLine": 35,
+        "startChar": 41,
+        "endLine": 35,
+        "endChar": 53
+      },
+      "revId": "02a902a8463de9f7ce26b071be2fe623a06343af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7ef7a462_fa0a9e52",
@@ -54,6 +78,48 @@
       "writtenOn": "2022-03-01T03:40:44Z",
       "side": 1,
       "message": "`Sample sleep: planning to sleep %v.`",
+      "range": {
+        "startLine": 36,
+        "startChar": 17,
+        "endLine": 36,
+        "endChar": 53
+      },
+      "revId": "02a902a8463de9f7ce26b071be2fe623a06343af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c7a71e1_45caf02b",
+        "filename": "go/src/infra/cros/recovery/internal/execs/sample_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-03-01T23:24:15Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7ef7a462_fa0a9e52",
+      "revId": "02a902a8463de9f7ce26b071be2fe623a06343af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9a44678_aea5ffed",
+        "filename": "go/src/infra/cros/recovery/internal/execs/sample_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-03-01T23:24:15Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9a2d1923_0e7b84d7",
       "range": {
         "startLine": 36,
         "startChar": 17,
