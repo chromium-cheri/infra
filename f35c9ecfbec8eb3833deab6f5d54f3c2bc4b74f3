@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "91db652a_3ee58c2e",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/ufsdutinfo/ufsdutinfo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2022-03-01T01:41:45Z",
+      "side": 1,
+      "message": "Good catch, thanks! Fixed.",
+      "parentUuid": "b3b73abd_56cf1737",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 47
+      },
+      "revId": "f35c9ecfbec8eb3833deab6f5d54f3c2bc4b74f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0ab235bc_8efe237d",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "19466ccf_01950efe",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/ufsdutinfo/ufsdutinfo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2022-03-01T01:41:45Z",
+      "side": 1,
+      "message": "Ack. A reason to rename this variable is to avoid collision with built-in new() function.",
+      "parentUuid": "0ab235bc_8efe237d",
+      "range": {
+        "startLine": 52,
+        "startChar": 1,
+        "endLine": 52,
+        "endChar": 7
+      },
+      "revId": "f35c9ecfbec8eb3833deab6f5d54f3c2bc4b74f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "510036e6_9c5351b3",
@@ -60,6 +108,30 @@
       "writtenOn": "2022-02-28T22:41:33Z",
       "side": 1,
       "message": "This isn\u0027t going to be used outside this package?  It should be private in that case",
+      "range": {
+        "startLine": 91,
+        "startChar": 5,
+        "endLine": 91,
+        "endChar": 18
+      },
+      "revId": "f35c9ecfbec8eb3833deab6f5d54f3c2bc4b74f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f347792_1a114ed0",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/ufsdutinfo/ufsdutinfo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2022-03-01T01:41:45Z",
+      "side": 1,
+      "message": "GetDeviceData() should be exported. It is called from harness package:\nhttps://chromium-review.googlesource.com/c/infra/infra/+/3491770/3/go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/harness.go#129",
+      "parentUuid": "510036e6_9c5351b3",
       "range": {
         "startLine": 91,
         "startChar": 5,
