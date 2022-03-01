@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "58fee0fd_2e21a003",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/dutharness.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2022-03-01T03:27:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aebc885c_b7124dd8",
+      "range": {
+        "startLine": 27,
+        "startChar": 16,
+        "endLine": 27,
+        "endChar": 25
+      },
+      "revId": "8386968e2f6b1e7c43bbdeabd3aa529820c82cc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dd67b1b5_70280dec",
@@ -37,6 +61,24 @@
       "writtenOn": "2022-03-01T00:50:38Z",
       "side": 1,
       "message": "You don\u0027t need to set this explicitly since it defaults to zero value",
+      "revId": "8386968e2f6b1e7c43bbdeabd3aa529820c82cc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "add25332_e68eb915",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/dutharness.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2022-03-01T03:27:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd67b1b5_70280dec",
       "revId": "8386968e2f6b1e7c43bbdeabd3aa529820c82cc1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b57fa9b_96c2971d",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/harness.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2022-03-01T03:27:00Z",
+      "side": 1,
+      "message": "It populates a list of DUTs from scheduling unit.",
+      "parentUuid": "03d5f6c8_c960dc34",
+      "range": {
+        "startLine": 128,
+        "startChar": 4,
+        "endLine": 128,
+        "endChar": 51
+      },
+      "revId": "8386968e2f6b1e7c43bbdeabd3aa529820c82cc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "81a4e890_df922387",
@@ -77,6 +143,30 @@
       "writtenOn": "2022-03-01T01:18:35Z",
       "side": 1,
       "message": "this is not needed anymore?",
+      "range": {
+        "startLine": 129,
+        "startChar": 2,
+        "endLine": 131,
+        "endChar": 26
+      },
+      "revId": "8386968e2f6b1e7c43bbdeabd3aa529820c82cc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "125f98bc_d1b74aed",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/harness.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2022-03-01T03:27:00Z",
+      "side": 1,
+      "message": "Good point. I removed it.",
+      "parentUuid": "81a4e890_df922387",
       "range": {
         "startLine": 129,
         "startChar": 2,
