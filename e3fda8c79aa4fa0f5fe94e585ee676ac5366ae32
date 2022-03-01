@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7211e637_0c0c776a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-01T02:57:59Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "e3fda8c79aa4fa0f5fe94e585ee676ac5366ae32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d44f592d_5e100a6b",
+        "filename": "go/src/infra/cros/recovery/upload/upload.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-01T02:57:59Z",
+      "side": 1,
+      "message": "please add description",
+      "revId": "e3fda8c79aa4fa0f5fe94e585ee676ac5366ae32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5781b3b2_874468e1",
+        "filename": "go/src/infra/cros/recovery/upload/upload.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-01T02:57:59Z",
+      "side": 1,
+      "message": "let drop it for now.",
+      "range": {
+        "startLine": 18,
+        "startChar": 1,
+        "endLine": 21,
+        "endChar": 28
+      },
+      "revId": "e3fda8c79aa4fa0f5fe94e585ee676ac5366ae32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9a3b69e_89a309d6",
+        "filename": "go/src/infra/cros/recovery/upload/upload.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-01T02:57:59Z",
+      "side": 1,
+      "message": "let drop it for now.",
+      "range": {
+        "startLine": 24,
+        "startChar": 1,
+        "endLine": 25,
+        "endChar": 12
+      },
+      "revId": "e3fda8c79aa4fa0f5fe94e585ee676ac5366ae32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
