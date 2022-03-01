@@ -87,6 +87,24 @@
       "parentUuid": "74f48415_f8ebd854",
       "revId": "cad1aad54733a99a8f01770714e302f352df1e18",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf233b84_c4c55f3a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1309389
+      },
+      "writtenOn": "2022-03-01T21:31:40Z",
+      "side": 1,
+      "message": "And model numbers...  model numbers may be upper cased or mixed case.\n\nR740\nMacmini7,1\nDKX3-464\n\nThese should be represented as is from the manufacturer, but should also be resistant to duplicates due to upper/lower case changes.",
+      "parentUuid": "45df77dd_a2f8c9ce",
+      "revId": "cad1aad54733a99a8f01770714e302f352df1e18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
