@@ -69,6 +69,24 @@
       "parentUuid": "09e14e0a_4e4e8c29",
       "revId": "cad1aad54733a99a8f01770714e302f352df1e18",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45df77dd_a2f8c9ce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1309389
+      },
+      "writtenOn": "2022-03-01T21:26:23Z",
+      "side": 1,
+      "message": "The real issue is that the names of most resources should be case insensitive. This very much matters for DNS. For other resource types, it is simply common convention inside and outside Google to lowercase them in databases.\n\nRACK1 and rack1 should be the same thing assuming they are the same resource type. There should never be \"RACK1\" and \"rack1\" as separate rack entities.\n\nMost serial numbers should actually be upppercase. Off the top of my head, I cannot think of an example where they are not. There might be some out there, but most of the serials I encounter are all uppercase. And serial number accuracy is important. We see this with Macs enrolling MDM. If someone uses lowercase characters in a serial number for a Mac, UFS will not associate it properly with a host when MDM sends an update to the host-deployment record.\n\nIn Google prod DCs, the vast majority of names of entities are lower cased. I think grid coordinates and serial numbers are the only things I can think of that are uppercased.",
+      "parentUuid": "74f48415_f8ebd854",
+      "revId": "cad1aad54733a99a8f01770714e302f352df1e18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
