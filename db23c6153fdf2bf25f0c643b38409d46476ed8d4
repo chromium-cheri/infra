@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a0e7614_fd402f0d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-01T03:12:20Z",
+      "side": 1,
+      "message": "Please rebase.",
+      "revId": "db23c6153fdf2bf25f0c643b38409d46476ed8d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ba7e6e4_117c129e",
+        "filename": "go/src/infra/cros/recovery/upload/upload.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-01T03:12:20Z",
+      "side": 1,
+      "message": "please make it as part of Params, if not provide then fail.",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 31
+      },
+      "revId": "db23c6153fdf2bf25f0c643b38409d46476ed8d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fce4de1_f106749e",
+        "filename": "go/src/infra/cros/recovery/upload/upload.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-01T03:12:20Z",
+      "side": 1,
+      "message": "please add method description.",
+      "revId": "db23c6153fdf2bf25f0c643b38409d46476ed8d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
