@@ -12,7 +12,6 @@ import (
 	"github.com/golang/protobuf/jsonpb"
 	"go.chromium.org/luci/appengine/gaetesting"
 	"go.chromium.org/luci/auth/identity"
-	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/logging/gologger"
 	"go.chromium.org/luci/gae/service/datastore"
 	"go.chromium.org/luci/server/auth"
@@ -30,7 +29,7 @@ const (
 func testingContext() context.Context {
 	c := gaetesting.TestingContextWithAppID("dev~infra-unified-fleet-system")
 	c = gologger.StdConfig.Use(c)
-	c = logging.SetLevel(c, logging.Debug)
+	// c = logging.SetLevel(c, logging.Debug)
 	c = config.Use(c, &config.Config{})
 	datastore.GetTestable(c).Consistent(true)
 	return c
