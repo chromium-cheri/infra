@@ -16,6 +16,24 @@
       "message": "Are those machines sufficient for platform2 compilation? We can always give it a try. Also, I think we can use led to test this too; to avoid patching this continuously.",
       "revId": "05c963d4aa7cadf705e40ddb67f76ea4d9cb4971",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12c3bfc4_5e85f2e4",
+        "filename": "infra/config/generated/cr-buildbucket.cfg",
+        "patchSetId": 2
+      },
+      "lineNbr": 760,
+      "author": {
+        "id": 1367998
+      },
+      "writtenOn": "2022-03-01T18:18:23Z",
+      "side": 1,
+      "message": "I hope so, but yeah I\u0027ll be using led to test.",
+      "parentUuid": "94548333_138edcc6",
+      "revId": "05c963d4aa7cadf705e40ddb67f76ea4d9cb4971",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
