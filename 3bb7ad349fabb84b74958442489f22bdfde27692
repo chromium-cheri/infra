@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "77354afd_e981b774",
+        "filename": "appengine/monorail/static_src/react/IssueWizard.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2022-03-01T17:25:44Z",
+      "side": 1,
+      "message": "this is just an id. it is updated in the following CL https://chromium-review.googlesource.com/c/infra/infra/+/3491771/2",
+      "parentUuid": "d01c3cfd_16553dd4",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 61
+      },
+      "revId": "3bb7ad349fabb84b74958442489f22bdfde27692",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4b2a464a_fc8c9631",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-03-01T17:14:44Z",
       "side": 1,
       "message": "Do we still redirect to the issue here? Or does this link get used by appengine/monorail/static_src/react/IssueWizard.tsx?",
+      "range": {
+        "startLine": 129,
+        "startChar": 0,
+        "endLine": 129,
+        "endChar": 23
+      },
+      "revId": "3bb7ad349fabb84b74958442489f22bdfde27692",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4eb904a9_3ee756e9",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/CustomQuestionsStep.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2022-03-01T17:25:44Z",
+      "side": 1,
+      "message": "this is updated in the following diff: https://chromium-review.googlesource.com/c/infra/infra/+/3491771/2",
+      "parentUuid": "4b2a464a_fc8c9631",
       "range": {
         "startLine": 129,
         "startChar": 0,
