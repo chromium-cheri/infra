@@ -68,6 +68,23 @@
       "message": "LGTM % last comments will be addressed as separate CL",
       "revId": "8836ad77e4f7b613b2e766cb467dfe1b94a1692e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0ecac15_eb238f49",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-03-01T23:32:50Z",
+      "side": 1,
+      "message": "The bug http://b/222152909 will track the task for adding individual timeouts for device to be down and then back up. \n\nI will merge this CL now. ",
+      "revId": "8836ad77e4f7b613b2e766cb467dfe1b94a1692e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
