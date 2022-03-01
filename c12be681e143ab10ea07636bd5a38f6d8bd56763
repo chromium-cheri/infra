@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84fa46cb_bd846133",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/main.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-03-01T01:23:15Z",
+      "side": 1,
+      "message": "should your logging include DUT hostname?",
+      "range": {
+        "startLine": 199,
+        "startChar": 3,
+        "endLine": 199,
+        "endChar": 43
+      },
+      "revId": "c12be681e143ab10ea07636bd5a38f6d8bd56763",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
