@@ -94,6 +94,30 @@
       },
       "revId": "1f66cc65451d4a550ba1fac7ebfde281d80172be",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aec02f6b_76e291fc",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/inventory/readonly.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 487,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-01T21:41:04Z",
+      "side": 1,
+      "message": "please create a bug to address it and add todo here.",
+      "parentUuid": "ba3f1aed_195f131e",
+      "range": {
+        "startLine": 487,
+        "startChar": 5,
+        "endLine": 487,
+        "endChar": 11
+      },
+      "revId": "1f66cc65451d4a550ba1fac7ebfde281d80172be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
