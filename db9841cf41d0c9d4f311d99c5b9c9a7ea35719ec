@@ -82,6 +82,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a14720b2_2a898f95",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/SubmitSuccessStep.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2022-03-01T00:20:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a0ba90c9_1a4c7243",
+      "revId": "db9841cf41d0c9d4f311d99c5b9c9a7ea35719ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c088fbe2_721b5f26",
@@ -105,6 +123,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0606380_aca4e2c5",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/SubmitSuccessStep.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2022-03-01T00:20:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c088fbe2_721b5f26",
+      "range": {
+        "startLine": 25,
+        "startChar": 97,
+        "endLine": 25,
+        "endChar": 103
+      },
+      "revId": "db9841cf41d0c9d4f311d99c5b9c9a7ea35719ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "779e91ae_bc416cba",
@@ -118,6 +160,30 @@
       "writtenOn": "2022-02-28T18:08:16Z",
       "side": 1,
       "message": "Nit: Indent one level",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 39
+      },
+      "revId": "db9841cf41d0c9d4f311d99c5b9c9a7ea35719ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a007c1c2_17d20fab",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/SubmitSuccessStep.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2022-03-01T00:20:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "779e91ae_bc416cba",
       "range": {
         "startLine": 23,
         "startChar": 0,
