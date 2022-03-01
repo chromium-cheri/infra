@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e74a4df9_78455d1c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-01T17:09:07Z",
+      "side": 1,
+      "message": "LGTM % comment",
+      "revId": "2bc5cfb5b8f6d6de59982238b4bcd518626ca43a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "980bf54f_ea7d7a33",
+        "filename": "go/src/infra/cros/recovery/config_cros_repair.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 640,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-01T17:09:07Z",
+      "side": 1,
+      "message": "please fix the format, look to the format in gerrit, not in you local as settings of editor is different",
+      "range": {
+        "startLine": 637,
+        "startChar": 0,
+        "endLine": 640,
+        "endChar": 6
+      },
+      "revId": "2bc5cfb5b8f6d6de59982238b4bcd518626ca43a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33954268_fa8dd333",
+        "filename": "go/src/infra/cros/recovery/config_cros_repair.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 643,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-01T17:09:07Z",
+      "side": 1,
+      "message": "why do you need timeout if the exec is sample_pass?",
+      "range": {
+        "startLine": 641,
+        "startChar": 4,
+        "endLine": 643,
+        "endChar": 6
+      },
+      "revId": "2bc5cfb5b8f6d6de59982238b4bcd518626ca43a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bffdec0a_722a3798",
+        "filename": "go/src/infra/cros/recovery/config_cros_repair.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 655,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-01T17:09:07Z",
+      "side": 1,
+      "message": "please fix the format, look to the format in gerrit, not in you local as settings of editor is different",
+      "range": {
+        "startLine": 654,
+        "startChar": 0,
+        "endLine": 655,
+        "endChar": 2
+      },
+      "revId": "2bc5cfb5b8f6d6de59982238b4bcd518626ca43a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d520260_feed5964",
+        "filename": "go/src/infra/cros/recovery/config_cros_repair.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 662,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-01T17:09:07Z",
+      "side": 1,
+      "message": "update based on changes in base CL",
+      "range": {
+        "startLine": 662,
+        "startChar": 3,
+        "endLine": 662,
+        "endChar": 15
+      },
+      "revId": "2bc5cfb5b8f6d6de59982238b4bcd518626ca43a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
