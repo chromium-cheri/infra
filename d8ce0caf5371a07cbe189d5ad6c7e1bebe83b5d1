@@ -46,6 +46,30 @@
       },
       "revId": "d8ce0caf5371a07cbe189d5ad6c7e1bebe83b5d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "174b4001_2513e0d0",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/harness.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-03-01T19:27:31Z",
+      "side": 1,
+      "message": "getSchedulingUnitFromUFS is not a method and it is not named loadSomething, so there is no parallel expectation.",
+      "parentUuid": "a8eb1be1_c1e534cd",
+      "range": {
+        "startLine": 125,
+        "startChar": 15,
+        "endLine": 125,
+        "endChar": 30
+      },
+      "revId": "d8ce0caf5371a07cbe189d5ad6c7e1bebe83b5d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
