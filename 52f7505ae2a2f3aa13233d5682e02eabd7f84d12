@@ -1,0 +1,290 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0708e92_3c4ef67e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-01T03:36:17Z",
+      "side": 1,
+      "message": "did not finished. All componenet moved parts can be separate CLs. for simplicity ",
+      "revId": "52f7505ae2a2f3aa13233d5682e02eabd7f84d12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01e07ec5_f863c546",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-01T03:36:17Z",
+      "side": 1,
+      "message": "move to components/cros - IsRecoveryBootRequiresPDOff(ctx,...) (bool, error)",
+      "revId": "52f7505ae2a2f3aa13233d5682e02eabd7f84d12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83b81c20_c0bbaa6a",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-01T03:36:17Z",
+      "side": 1,
+      "message": "good to make it as components/servo HasBattery() and BatteryLevel() methods",
+      "range": {
+        "startLine": 204,
+        "startChar": 1,
+        "endLine": 207,
+        "endChar": 2
+      },
+      "revId": "52f7505ae2a2f3aa13233d5682e02eabd7f84d12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a1ae178_212609a1",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-01T03:36:17Z",
+      "side": 1,
+      "message": "wrong const, i think need to use batteryChargePercentCmd",
+      "range": {
+        "startLine": 208,
+        "startChar": 51,
+        "endLine": 208,
+        "endChar": 66
+      },
+      "revId": "52f7505ae2a2f3aa13233d5682e02eabd7f84d12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69599d42_ea4a9640",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-01T03:36:17Z",
+      "side": 1,
+      "message": "please use UpdateUSBVisibility",
+      "range": {
+        "startLine": 215,
+        "startChar": 0,
+        "endLine": 222,
+        "endChar": 1
+      },
+      "revId": "52f7505ae2a2f3aa13233d5682e02eabd7f84d12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2371bd6b_724c1f62",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-01T03:36:17Z",
+      "side": 1,
+      "message": "probably not used.",
+      "range": {
+        "startLine": 228,
+        "startChar": 55,
+        "endLine": 228,
+        "endChar": 77
+      },
+      "revId": "52f7505ae2a2f3aa13233d5682e02eabd7f84d12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97462a6f_b6cf9cfa",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-01T03:36:17Z",
+      "side": 1,
+      "message": "please convert to components/servo IsServoWithTypeC() (bool, error)",
+      "range": {
+        "startLine": 229,
+        "startChar": 1,
+        "endLine": 234,
+        "endChar": 2
+      },
+      "revId": "52f7505ae2a2f3aa13233d5682e02eabd7f84d12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31cb3527_b19e29f5",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-01T03:36:17Z",
+      "side": 1,
+      "message": "please extract as components/servo ChargedConnected(ctx,...) (bool, error)",
+      "range": {
+        "startLine": 236,
+        "startChar": 1,
+        "endLine": 245,
+        "endChar": 17
+      },
+      "revId": "52f7505ae2a2f3aa13233d5682e02eabd7f84d12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f79d1c0_e6eb4b21",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 844,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-01T03:36:17Z",
+      "side": 1,
+      "message": "nit: if possible let move all logic as help function in components/cros InstallOSForRecoveryMode(...)",
+      "revId": "52f7505ae2a2f3aa13233d5682e02eabd7f84d12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42fc6241_3c33764f",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 873,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-01T03:36:17Z",
+      "side": 1,
+      "message": "just idea in some cases included condition is more clear that revert\n```\nif sType.IsV4() {\n    if err :\u003d servoServodCheckAndSetPdRoleToSink(ctx, servod); err !\u003d nil {\n\t\treturn errors.Annotate(err, \"servo OS install repair\").Err()\n    }\n} else {\n   log.\n}\n```",
+      "range": {
+        "startLine": 869,
+        "startChar": 1,
+        "endLine": 873,
+        "endChar": 2
+      },
+      "revId": "52f7505ae2a2f3aa13233d5682e02eabd7f84d12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2a3c657_7d528501",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 899,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-01T03:36:17Z",
+      "side": 1,
+      "message": "chat off-line to create background run runner",
+      "range": {
+        "startLine": 896,
+        "startChar": 1,
+        "endLine": 899,
+        "endChar": 2
+      },
+      "revId": "52f7505ae2a2f3aa13233d5682e02eabd7f84d12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3fec3d3c_af5ef22a",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_power.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-01T03:36:17Z",
+      "side": 1,
+      "message": "please move to components/servo and call it as SetPowerDeliveryOff(ctx, servod)",
+      "revId": "52f7505ae2a2f3aa13233d5682e02eabd7f84d12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81fa73bc_46d01d51",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_power.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-01T03:36:17Z",
+      "side": 1,
+      "message": "please move to components/servo and call it as SetPowerDeliveryOn(ctx, servod)",
+      "revId": "52f7505ae2a2f3aa13233d5682e02eabd7f84d12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0f09528_b1d566e4",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_power.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-01T03:36:17Z",
+      "side": 1,
+      "message": "please move to components/servo created functions for\n1) IsPDSupported(ctx, servod)\n2) RestorePD(ctx, servod)\n\nCheck is not supported need to be where it was used.",
+      "revId": "52f7505ae2a2f3aa13233d5682e02eabd7f84d12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
