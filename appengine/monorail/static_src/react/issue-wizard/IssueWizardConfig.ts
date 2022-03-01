@@ -219,7 +219,8 @@ export const ISSUE_WIZARD_QUESTIONS: IssueCategory[] = [
           },
           null],
       },
-    ]
+    ],
+    labels: ['Stability-Crash'],
   },
   {
     name: 'Security',
@@ -228,7 +229,8 @@ export const ISSUE_WIZARD_QUESTIONS: IssueCategory[] = [
     enabled: true,
     tip: 'Please follow the instructions for <a href="https://www.chromium.org/Home/chromium-security/reporting-security-bugs" target="_blank">how to report security issues</a>.',
     component: 'Cr-Type-Bug-Security',
-    customQuestions: []
+    customQuestions: [],
+    labels: ['Restrict-View-SecurityTeam'],
   },
   {
     name: 'Other',
@@ -330,13 +332,6 @@ export const ISSUE_WIZARD_QUESTIONS: IssueCategory[] = [
           "Blink>Workers",
           "Blink>XML",
         ],
-        subQuestions: null,
-      },
-      {
-        type: CustomQuestionType.Select,
-        question: "Do you have a reduced test case?",
-        answerPrefix: "reduced attachment: ",
-        options: [" Yes - Please attach the file here", "No - I realize that it is harder to resolve problems that lack test cases"],
         subQuestions: null,
       },
       {

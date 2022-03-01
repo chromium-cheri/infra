@@ -38,6 +38,7 @@ export type CustomQuestion = {
   tip?: string,
   options?: string[],
   subQuestions?: CustomQuestion[] | null,
+
 };
 
 export type IssueCategory = {
@@ -48,6 +49,7 @@ export type IssueCategory = {
   tip?: string,
   component?: string,
   customQuestions?: CustomQuestion[],
+  labels?: Array<string>,
 };
 
 export type SelectMenuOption = {
