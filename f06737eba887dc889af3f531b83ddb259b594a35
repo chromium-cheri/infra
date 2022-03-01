@@ -16,6 +16,24 @@
       "message": "nit: Add a logging here for skipped device.",
       "revId": "f06737eba887dc889af3f531b83ddb259b594a35",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67d17951_b235f84c",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/main.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-03-01T01:00:42Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "0f9c07df_53a3bd49",
+      "revId": "f06737eba887dc889af3f531b83ddb259b594a35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
