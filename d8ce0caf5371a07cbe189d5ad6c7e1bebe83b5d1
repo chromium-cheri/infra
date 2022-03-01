@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92969e5b_d7d65c7e",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/harness.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-03-01T00:59:32Z",
+      "side": 1,
+      "message": "The way you have refactored the code now, it\u0027s confusing because we now have two methods loadDUTHarnesses and loadSUHarnesses which sound like they should do similar things but they don\u0027t.\n\nAt the very least they should have doc comments describing what they do, and better to rename them so they don\u0027t sound like parallel methods.",
+      "range": {
+        "startLine": 125,
+        "startChar": 15,
+        "endLine": 125,
+        "endChar": 30
+      },
+      "revId": "d8ce0caf5371a07cbe189d5ad6c7e1bebe83b5d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
