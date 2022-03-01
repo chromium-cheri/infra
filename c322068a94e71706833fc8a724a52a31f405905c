@@ -58,6 +58,48 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8d3855f_bca8f23f",
+        "filename": "go/src/infra/chromium/bootstrapper/gob/gob.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2022-03-01T18:04:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a45bb71_091a56de",
+      "revId": "c322068a94e71706833fc8a724a52a31f405905c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07916799_e8d6f6e1",
+        "filename": "go/src/infra/chromium/bootstrapper/gob/gob.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2022-03-01T18:04:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "44450997_ed83fed5",
+      "range": {
+        "startLine": 58,
+        "startChar": 35,
+        "endLine": 58,
+        "endChar": 46
+      },
+      "revId": "c322068a94e71706833fc8a724a52a31f405905c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f3323cb0_4775d9fc",
@@ -71,6 +113,30 @@
       "writtenOn": "2022-02-28T23:50:55Z",
       "side": 1,
       "message": "Del. This doesn\u0027t end up being used in `TestRetry`?",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 1
+      },
+      "revId": "c322068a94e71706833fc8a724a52a31f405905c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a980d07_1f850731",
+        "filename": "go/src/infra/chromium/bootstrapper/gob/gob_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2022-03-01T18:04:45Z",
+      "side": 1,
+      "message": "Yup, switched to just using the client in the test functions since I wanted to check the count in one of them, forgot to remove this.",
+      "parentUuid": "f3323cb0_4775d9fc",
       "range": {
         "startLine": 32,
         "startChar": 0,
