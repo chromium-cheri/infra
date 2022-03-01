@@ -22,6 +22,30 @@
       },
       "revId": "394ff26217d1e5369bb921a271074c59327a4c8f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc6948c6_30e6df6e",
+        "filename": "go/src/infra/libs/skylab/common/heuristics/heuristics.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-03-01T21:58:06Z",
+      "side": 1,
+      "message": "I mentioned this in the comment. `errors.Is` is too recent. It will break CSA which is currently on an old version of Go.",
+      "parentUuid": "9ca655f8_a896fa0a",
+      "range": {
+        "startLine": 24,
+        "startChar": 2,
+        "endLine": 24,
+        "endChar": 63
+      },
+      "revId": "394ff26217d1e5369bb921a271074c59327a4c8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
