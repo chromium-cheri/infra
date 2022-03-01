@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f74b804_76a1d33f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-03-01T01:53:23Z",
+      "side": 1,
+      "message": "Please also roll it into infra_internal.git afterwards e.g. https://chrome-internal.googlesource.com/infra/infra_internal/+/61c7d138f0662f8bc63ad3b37123d6e5168253b2",
+      "revId": "7f1f72b7777243f2264d37d4ea4fc8f1a3e184b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
