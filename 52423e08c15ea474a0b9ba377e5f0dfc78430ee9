@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc8fd8cf_3dfc40c5",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/IssueWizardUtils.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2022-03-01T17:22:27Z",
+      "side": 1,
+      "message": "It would be helpful to extract this into a constant and add a test verifying the behavior we expect with this regular expression",
+      "range": {
+        "startLine": 123,
+        "startChar": 31,
+        "endLine": 123,
+        "endChar": 50
+      },
+      "revId": "52423e08c15ea474a0b9ba377e5f0dfc78430ee9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
