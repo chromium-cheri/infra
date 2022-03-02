@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57b90543_d5940266",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-02T22:31:44Z",
+      "side": 1,
+      "message": "LGTM % commnets\n\nplease add todo to long which we plan to remove ",
+      "revId": "c89a631b4f5eb4bc70995ab388e82d805e896614",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab157856_b6ee29f0",
+        "filename": "go/src/infra/cros/cmd/labpack/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-02T22:31:44Z",
+      "side": 1,
+      "message": "can we do later before we start to deploy?",
+      "revId": "c89a631b4f5eb4bc70995ab388e82d805e896614",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef1e656e_78b66e0b",
+        "filename": "go/src/infra/cros/cmd/labpack/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-02T22:31:44Z",
+      "side": 1,
+      "message": "nit: please add detail why ASSelf is expected to work.",
+      "range": {
+        "startLine": 76,
+        "startChar": 58,
+        "endLine": 76,
+        "endChar": 64
+      },
+      "revId": "c89a631b4f5eb4bc70995ab388e82d805e896614",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db8950a6_2aa46fbf",
+        "filename": "go/src/infra/cros/cmd/labpack/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-02T22:31:44Z",
+      "side": 1,
+      "message": "please add todo to remove",
+      "revId": "c89a631b4f5eb4bc70995ab388e82d805e896614",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
