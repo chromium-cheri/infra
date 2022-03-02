@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64360125_3d6b8fef",
+        "filename": "go/src/infra/appengine/weetbix/internal/clustering/rules/span.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-03-02T19:32:24Z",
+      "side": 1,
+      "message": "Should this read the config to make sure that we report 0 for any defined projects with no rules?",
+      "revId": "7bd497d00456ceb8800060a9247fd68f0ad3fe92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9cc6dbd_685edc3d",
+        "filename": "go/src/infra/appengine/weetbix/internal/ingestion/control/span.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-03-02T19:32:24Z",
+      "side": 1,
+      "message": "Is this query using an index or is it a full scan?  If it is a full scan, what happens if we start getting large numbers of entries in the table?",
+      "revId": "7bd497d00456ceb8800060a9247fd68f0ad3fe92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "076351fa_d444528b",
+        "filename": "go/src/infra/appengine/weetbix/internal/ingestion/control/span.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-03-02T19:32:24Z",
+      "side": 1,
+      "message": "Should we just be reading all records?  It would be good to know if it is filling up with non-presubmit records too as that would indicate an error somewhere.\n\nnevermind, I see that code later.  Would it be good to add a comment somewhere in here?",
+      "range": {
+        "startLine": 213,
+        "startChar": 8,
+        "endLine": 213,
+        "endChar": 19
+      },
+      "revId": "7bd497d00456ceb8800060a9247fd68f0ad3fe92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
