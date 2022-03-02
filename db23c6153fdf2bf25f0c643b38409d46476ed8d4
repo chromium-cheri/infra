@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e42a667a_e63808c9",
+        "filename": "go/src/infra/cros/recovery/upload/upload.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-03-02T19:25:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ba7e6e4_117c129e",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 31
+      },
+      "revId": "db23c6153fdf2bf25f0c643b38409d46476ed8d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9fce4de1_f106749e",
@@ -54,6 +78,24 @@
       "writtenOn": "2022-03-01T03:12:20Z",
       "side": 1,
       "message": "please add method description.",
+      "revId": "db23c6153fdf2bf25f0c643b38409d46476ed8d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a6ccd83_cf4afa34",
+        "filename": "go/src/infra/cros/recovery/upload/upload.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-03-02T19:25:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9fce4de1_f106749e",
       "revId": "db23c6153fdf2bf25f0c643b38409d46476ed8d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
