@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a3f42aa_24a69786",
+        "filename": "go/src/infra/cros/recovery/upload/upload.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-03-02T20:31:23Z",
+      "side": 1,
+      "message": "I changed it to `SourceDir` ... it really is a source not a destination. Done.",
+      "parentUuid": "4474a126_172e405f",
+      "range": {
+        "startLine": 21,
+        "startChar": 1,
+        "endLine": 21,
+        "endChar": 4
+      },
+      "revId": "441a7e8aa5e5ab33b477abc52856e307b7932edf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c4a5e1a6_6813d5dc",
