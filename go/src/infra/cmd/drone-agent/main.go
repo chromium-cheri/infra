@@ -14,6 +14,7 @@ import (
 	"log"
 	"os"
 	"path/filepath"
+	"regexp"
 	"strconv"
 	"sync"
 	"time"
@@ -49,7 +50,7 @@ var (
 	workingDirPath = filepath.Join(os.Getenv("HOME"), "skylab_bots")
 	// hive value of the drone agent.  This is used for DUT/drone affinity.
 	// A drone is assigned DUTs with same hive value.
-	hive = os.Getenv("DRONE_AGENT_HIVE")
+	hive = getHive()
 )
 
 func main() {
@@ -141,4 +142,22 @@ func getIntEnv(key string, defaultValue int) int {
 		return defaultValue
 	}
 	return n
+}
+
+// dcLabRegex is the regular expression to identify the Drone server is in a
+// data center like lab, e.g. SFO36, in which the server name is like
+// 'cr<SITE>-xxx'.
+var dcLabRegex = regexp.MustCompile(`^cr[^-]+`)
+
+// getHive returns the hive for the agent.
+// Hive can be set via an environment variable, or guess from the hostname of
+// the drone.
+func getHive() string {
+	if h := os.Getenv("DRONE_AGENT_HIVE"); h != "" {
+		return h
+	}
+	if h := dcLabRegex.FindString(os.Getenv("DOCKER_DRONE_SERVER_NAME")); h != "" {
+		return h
+	}
+	return ""
 }
