@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b7b29e2_39c53814",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-02T19:38:07Z",
+      "side": 1,
+      "message": "LGTM % commnets.\n\nSorry that i did not see them before. and it required more changes",
+      "revId": "441a7e8aa5e5ab33b477abc52856e307b7932edf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4474a126_172e405f",
+        "filename": "go/src/infra/cros/recovery/upload/upload.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-02T19:38:07Z",
+      "side": 1,
+      "message": "`TargetDir` or `PrimaryDir` to understand what for. sorry for late notice it.",
+      "range": {
+        "startLine": 21,
+        "startChar": 1,
+        "endLine": 21,
+        "endChar": 4
+      },
+      "revId": "441a7e8aa5e5ab33b477abc52856e307b7932edf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4a5e1a6_6813d5dc",
+        "filename": "go/src/infra/cros/recovery/upload/upload.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-02T19:38:07Z",
+      "side": 1,
+      "message": "`MaxConcurrentJobs` to better explain or the name required to read the description to understand.",
+      "range": {
+        "startLine": 25,
+        "startChar": 1,
+        "endLine": 25,
+        "endChar": 8
+      },
+      "revId": "441a7e8aa5e5ab33b477abc52856e307b7932edf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18e669c6_aa0154cc",
+        "filename": "go/src/infra/cros/recovery/upload/upload.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-02T19:38:07Z",
+      "side": 1,
+      "message": "do we expect more than one error? if not then why do we need `var merr errors.MultiError`?",
+      "range": {
+        "startLine": 47,
+        "startChar": 2,
+        "endLine": 47,
+        "endChar": 16
+      },
+      "revId": "441a7e8aa5e5ab33b477abc52856e307b7932edf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
