@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d2e946a_a33dd726",
+        "filename": "go/src/infra/appengine/gofindit/compilefailureanalysis/compile_failure_analysis_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-03-02T00:29:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b45b07f0_2c31c688",
+      "range": {
+        "startLine": 35,
+        "startChar": 5,
+        "endLine": 35,
+        "endChar": 89
+      },
+      "revId": "bec142064f14200949f54628ddeb9aa63c4b7321",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "99854879_7aae0b91",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-02-28T23:22:06Z",
       "side": 1,
       "message": "I\u0027d rephrase to mention the expected state: something like \"must be the same, but aren\u0027t\" instead of \"are different\".",
+      "range": {
+        "startLine": 48,
+        "startChar": 73,
+        "endLine": 48,
+        "endChar": 86
+      },
+      "revId": "bec142064f14200949f54628ddeb9aa63c4b7321",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "168ebd50_e8e34079",
+        "filename": "go/src/infra/appengine/gofindit/compilefailureanalysis/heuristic/heuristic_analysis.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-03-02T00:29:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "99854879_7aae0b91",
       "range": {
         "startLine": 48,
         "startChar": 73,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bd8a3ce_719bc952",
+        "filename": "go/src/infra/appengine/gofindit/internal/gitiles/gitiles.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-03-02T00:29:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a83769b8_488f8ffb",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 1
+      },
+      "revId": "bec142064f14200949f54628ddeb9aa63c4b7321",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c0de996c_b0b9181d",
@@ -83,6 +155,30 @@
       "writtenOn": "2022-02-28T23:22:06Z",
       "side": 1,
       "message": "This can done slightly more simply with `strings.TrimPrefix`.",
+      "range": {
+        "startLine": 52,
+        "startChar": 2,
+        "endLine": 54,
+        "endChar": 3
+      },
+      "revId": "bec142064f14200949f54628ddeb9aa63c4b7321",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d1c0c9a_1e46d64b",
+        "filename": "go/src/infra/appengine/gofindit/internal/gitiles/gitiles.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-03-02T00:29:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c0de996c_b0b9181d",
       "range": {
         "startLine": 52,
         "startChar": 2,
