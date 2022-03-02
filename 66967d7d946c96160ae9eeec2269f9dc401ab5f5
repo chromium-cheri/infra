@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fca6052_81b3770e",
+        "filename": "infra/config/subprojects/luci-go.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-03-02T22:12:10Z",
+      "side": 1,
+      "message": "All other builders in luci-go.star file have switched to Py3 and works well. So It\u0027s okay to set the default value to True, which will also work for \u0027luci_go\u0027 recipe builders.",
+      "range": {
+        "startLine": 18,
+        "startChar": 66,
+        "endLine": 18,
+        "endChar": 84
+      },
+      "revId": "66967d7d946c96160ae9eeec2269f9dc401ab5f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
