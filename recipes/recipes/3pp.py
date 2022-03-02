@@ -18,6 +18,7 @@ DEPS = [
     'recipe_engine/file',
     'recipe_engine/path',
     'recipe_engine/properties',
+    'recipe_engine/raw_io',
     'recipe_engine/step',
     'depot_tools/git',
     'depot_tools/tryserver',
@@ -74,6 +75,61 @@ PROPERTIES = {
 }
 
 
+def _ComputeReverseDependencies(reverse_deps, pkg, affected_packages):
+  if pkg in affected_packages:
+    # All reverse deps are already added.
+    return
+  if pkg in reverse_deps:
+    for dep in reverse_deps[pkg]:
+      _ComputeReverseDependencies(reverse_deps, dep, affected_packages)
+  affected_packages.add(pkg)
+
+
+def _ComputeTransitiveDependencies(api, package_root_dirs):
+  affected_files = api.git(
+      '-c',
+      'core.quotePath=false',
+      'diff',
+      '--name-only',
+      'HEAD~',
+      name='git diff to find changed files',
+      stdout=api.raw_io.output_text()).stdout.split()
+  assert (affected_files != [])
+
+  reverse_deps = {}  # cipd_pkg_name -> Set[cipd_pkg_name]
+  for cipd_pkg_name, dir_spec in api.support_3pp._loaded_specs.items():
+    for create in dir_spec[1].create:
+      for dep in create.build.dep:
+        reverse_deps.setdefault(dep, set()).add(cipd_pkg_name)
+      for dep in create.build.tool:
+        reverse_deps.setdefault(dep, set()).add(cipd_pkg_name)
+
+  affected_packages = set()
+  for f in affected_files:
+    abs_path = api.path['checkout'].join(*f.split('/'))
+
+    # Map each affected file to a package. If there are files under the
+    # 3pp root that cannot be mapped to a package, conservatively rebuild
+    # everything.
+    found_pkg = False
+    for pkg_dir, pkg_name in api.support_3pp._pkg_dir_to_pkg_name.items():
+      if pkg_dir.is_parent_of(abs_path):
+        _ComputeReverseDependencies(reverse_deps, pkg_name, affected_packages)
+        found_pkg = True
+        break
+    if not found_pkg:
+      # The package paths are relative to 'cache', so transform the affected
+      # file paths to have the same root.
+      cache_rel_path = api.path['cache'].join(
+          *api.path.relpath(abs_path, api.path['cache']).split(api.path.sep))
+      if any(dir.is_parent_of(cache_rel_path) for dir in package_root_dirs):
+        # The file is under a package root, but not corresponding to a
+        # particular package.
+        return []
+
+  return list(sorted(affected_packages))
+
+
 def RunSteps(api, package_locations, to_build, platform, force_build,
              package_prefix, source_cache_prefix):
   if api.tryserver.is_tryserver:
@@ -110,6 +166,7 @@ def RunSteps(api, package_locations, to_build, platform, force_build,
     api.support_3pp.set_source_cache_prefix(source_cache_prefix)
 
     actual_repos = set()
+    package_dirs = []
     with api.step.nest('load packages from desired repos'):
       for pl in package_locations:
         repo = pl['repo']
@@ -126,7 +183,11 @@ def RunSteps(api, package_locations, to_build, platform, force_build,
 
         if subdir:
           checkout_path = checkout_path.join(*subdir.split('/'))
+        package_dirs.append(checkout_path)
         api.support_3pp.load_packages_from_path(checkout_path)
+
+    if api.tryserver.is_tryserver:
+      to_build = _ComputeTransitiveDependencies(api, package_dirs)
 
     with api.step.nest('remove unused repos'):
       leftovers = current_repos - actual_repos
@@ -139,7 +200,7 @@ def RunSteps(api, package_locations, to_build, platform, force_build,
 
     if unsupported:
       api.step.empty(
-          '%d packges unsupported for %r' % (len(unsupported), platform),
+          '%d packages unsupported for %r' % (len(unsupported), platform),
           step_text='<br/>' + '<br/>'.join(sorted(unsupported)))
 
 
@@ -179,8 +240,62 @@ def GenTests(api):
       api.file.read_text(spec))
   yield test
 
+  pkgs = sorted(
+      dict(
+          a='''
+    upload { pkg_prefix: "prefix/deps" }
+    ''',
+          b='''
+    create { build { tool: 'prefix/deps/a' } }
+    create { build { dep: 'prefix/deps/c' } }
+    upload { pkg_prefix: "prefix/deps" }
+    ''',
+          c='''
+    create { build { dep: 'prefix/deps/a' } }
+    upload { pkg_prefix: "prefix/deps" }
+    ''',
+          unaffected='''
+    upload { pkg_prefix: "prefix/deps" }
+    ''',
+      ).items())
   test = (
       api.test('basic-tryjob') + defaults() +
       api.buildbucket.try_build('infra') +
-      api.tryserver.gerrit_change_target_ref('refs/branch-heads/foo'))
+      api.tryserver.gerrit_change_target_ref('refs/branch-heads/foo') +
+      api.step_data('load packages from desired repos.find package specs',
+                    api.file.glob_paths([n + '/3pp.pb' for n, _ in pkgs])))
+  for pkg, spec in pkgs:
+    test += api.step_data(
+        "load packages from desired repos."
+        "load package specs.read '%s/3pp.pb'" % pkg, api.file.read_text(spec))
+  test += api.override_step_data(
+      'git diff to find changed files',
+      stdout=api.raw_io.output_text('support_3pp/a/3pp.pb'))
+  # The test expectation is that the 3 affected packages (a, b, c)
+  # are listed as "unsupported" (since we have not configured a platform).
+  # "unaffected" is not included.
+  yield test
+
+  pkgs = sorted(
+      dict(
+          a='''
+    upload { pkg_prefix: "prefix/deps" }
+    ''',
+          b='''
+    upload { pkg_prefix: "prefix/deps" }
+    ''',
+      ).items())
+  test = (
+      api.test('tryjob-fullrebuild') + defaults() +
+      api.buildbucket.try_build('infra') +
+      api.tryserver.gerrit_change_target_ref('refs/branch-heads/foo') +
+      api.step_data('load packages from desired repos.find package specs',
+                    api.file.glob_paths([n + '/3pp.pb' for n, _ in pkgs])))
+  for pkg, spec in pkgs:
+    test += api.step_data(
+        "load packages from desired repos."
+        "load package specs.read '%s/3pp.pb'" % pkg, api.file.read_text(spec))
+  test += api.override_step_data(
+      'git diff to find changed files',
+      stdout=api.raw_io.output_text('support_3pp/file_outside_package'))
   yield test

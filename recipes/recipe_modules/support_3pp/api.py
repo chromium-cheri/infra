@@ -385,6 +385,8 @@ class Support3ppApi(recipe_api.RecipeApi):
     super(Support3ppApi, self).__init__(**kwargs)
     # map of <cipd package name> -> (pkg_dir, Spec)
     self._loaded_specs = {}
+    # map of <package directory> -> <cipd package name>
+    self._pkg_dir_to_pkg_name = {}
     # map of (name, platform) -> ResolvedSpec
     self._resolved_packages = {}
     # map of (name, version, platform) -> CIPDSpec
@@ -638,6 +640,8 @@ class Support3ppApi(recipe_api.RecipeApi):
                                        [pkg_dir], self.m.path['start_dir'],
                                        'deadbeef').encode('utf-8'))
           self._loaded_specs[cipd_pkg_name] = (pkg_dir, pkg_spec)
+          self._pkg_dir_to_pkg_name[self.m.path.dirname(
+              spec_path)] = cipd_pkg_name
 
         discovered.add(cipd_pkg_name)
 
