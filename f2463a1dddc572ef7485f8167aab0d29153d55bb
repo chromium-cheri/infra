@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df516bd0_8c705168",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-02T00:45:35Z",
+      "side": 1,
+      "message": "LGTM % comment",
+      "revId": "f2463a1dddc572ef7485f8167aab0d29153d55bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4da53a8_16577149",
+        "filename": "go/src/infra/cros/recovery/internal/execs/sample_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-02T00:45:35Z",
+      "side": 1,
+      "message": "i think you can just specify it in the message as `0s` and remove as param",
+      "range": {
+        "startLine": 37,
+        "startChar": 108,
+        "endLine": 37,
+        "endChar": 121
+      },
+      "revId": "f2463a1dddc572ef7485f8167aab0d29153d55bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
