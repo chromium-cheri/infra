@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10f3b110_9e995d4d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-03-02T23:48:05Z",
+      "side": 1,
+      "message": "LTGM, with a suggestion about an action name. ",
+      "revId": "640b4a8ed620371847aafa1f493613af2be01f4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4962316_fba92701",
+        "filename": "go/src/infra/cros/recovery/config_cros_repair.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 754,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-03-02T23:48:05Z",
+      "side": 1,
+      "message": "Will it be clearer if we instead name this something like \"Read GBB flags by Servo\", or even \"Read BIOS from DUT by servo\"? Because read BIOS by BIOS seems circular. \n\nHowever, this is not a strong suggestion: If the current name is the right way to go about this, it is perfectly fine.",
+      "range": {
+        "startLine": 754,
+        "startChar": 1,
+        "endLine": 754,
+        "endChar": 27
+      },
+      "revId": "640b4a8ed620371847aafa1f493613af2be01f4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
