@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "259c1033_dcfc92e8",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 889,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-03-02T04:39:49Z",
+      "side": 1,
+      "message": "ShouldEqual? as they\u0027re either int or string.",
+      "range": {
+        "startLine": 889,
+        "startChar": 48,
+        "endLine": 889,
+        "endChar": 62
+      },
+      "revId": "3b1c567025cbbc0913312bb6687ea7dd0d984818",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b7ab782_39319022",
+        "filename": "go/src/infra/unifiedfleet/app/controller/testing.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-03-02T04:39:49Z",
+      "side": 1,
+      "message": "no need?",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 42
+      },
+      "revId": "3b1c567025cbbc0913312bb6687ea7dd0d984818",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
