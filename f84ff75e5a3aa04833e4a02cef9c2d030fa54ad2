@@ -142,6 +142,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2daa32dd_7d54d2d7",
+        "filename": "go/src/infra/cros/recovery/tlw/models.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-02T18:31:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f07dfa65_385d0859",
+      "revId": "f84ff75e5a3aa04833e4a02cef9c2d030fa54ad2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6a043e1e_db14c289",
@@ -155,6 +173,24 @@
       "writtenOn": "2022-02-08T21:03:30Z",
       "side": 1,
       "message": "Please reserve the name `api_version` as well.",
+      "revId": "f84ff75e5a3aa04833e4a02cef9c2d030fa54ad2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5052e5d_464f5bcd",
+        "filename": "go/src/infra/cros/recovery/tlw/models.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-02T18:31:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a043e1e_db14c289",
       "revId": "f84ff75e5a3aa04833e4a02cef9c2d030fa54ad2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -243,6 +279,42 @@
       "side": 1,
       "message": "I think we can put this on hold until stable version is finalized.",
       "parentUuid": "89a4f377_9660e16e",
+      "revId": "f84ff75e5a3aa04833e4a02cef9c2d030fa54ad2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b376c146_535b2fe0",
+        "filename": "go/src/infra/cros/recovery/tlw/models.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-02T18:31:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d01ac9e2_07669318",
+      "revId": "f84ff75e5a3aa04833e4a02cef9c2d030fa54ad2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8adadcc_87f31f35",
+        "filename": "go/src/infra/cros/recovery/tlw/models.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-02T18:31:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8b868475_7ca5656c",
       "revId": "f84ff75e5a3aa04833e4a02cef9c2d030fa54ad2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
