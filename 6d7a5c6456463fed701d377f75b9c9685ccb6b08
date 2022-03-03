@@ -47,6 +47,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2b27da9_b9c71f2a",
+        "filename": "go/src/infra/cros/cmd/labpack/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-03-03T20:57:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20ee4daa_ab724a56",
+      "range": {
+        "startLine": 265,
+        "startChar": 27,
+        "endLine": 265,
+        "endChar": 33
+      },
+      "revId": "6d7a5c6456463fed701d377f75b9c9685ccb6b08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84e66223_70c52e46",
+        "filename": "go/src/infra/cros/cmd/labpack/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-03-03T20:57:11Z",
+      "side": 1,
+      "message": "I changed the name to `getBestLogRoot`.",
+      "parentUuid": "b8949445_e604b546",
+      "range": {
+        "startLine": 265,
+        "startChar": 5,
+        "endLine": 265,
+        "endChar": 24
+      },
+      "revId": "6d7a5c6456463fed701d377f75b9c9685ccb6b08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fb9b7dd4_0c631154",
@@ -60,6 +108,30 @@
       "writtenOn": "2022-03-03T20:42:05Z",
       "side": 1,
       "message": "logRoot as if no error then we need rerun the path?",
+      "range": {
+        "startLine": 277,
+        "startChar": 8,
+        "endLine": 277,
+        "endChar": 10
+      },
+      "revId": "6d7a5c6456463fed701d377f75b9c9685ccb6b08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33a4efad_f08fd506",
+        "filename": "go/src/infra/cros/cmd/labpack/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-03-03T20:57:11Z",
+      "side": 1,
+      "message": "I do not expect there to be an error. If we can\u0027t get the current directory, that\u0027s a very serious problem. However, it is not technically impossible.\n\nI changed the API of this function to return an error instead of an empty string on failure.",
+      "parentUuid": "fb9b7dd4_0c631154",
       "range": {
         "startLine": 277,
         "startChar": 8,
