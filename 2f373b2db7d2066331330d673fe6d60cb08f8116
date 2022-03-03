@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64e4a8c1_42f50f85",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-03T21:04:05Z",
+      "side": 1,
+      "message": "LGTM % comment",
+      "revId": "2f373b2db7d2066331330d673fe6d60cb08f8116",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74c16dcb_2bf09a38",
+        "filename": "go/src/infra/cros/cmd/labpack/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-03T21:04:05Z",
+      "side": 1,
+      "message": "please has else to print the error to the logs.",
+      "range": {
+        "startLine": 274,
+        "startChar": 1,
+        "endLine": 274,
+        "endChar": 2
+      },
+      "revId": "2f373b2db7d2066331330d673fe6d60cb08f8116",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "519722df_0e50e07d",
+        "filename": "go/src/infra/cros/cmd/labpack/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-03T21:04:05Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 279,
+        "startChar": 1,
+        "endLine": 279,
+        "endChar": 2
+      },
+      "revId": "2f373b2db7d2066331330d673fe6d60cb08f8116",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
