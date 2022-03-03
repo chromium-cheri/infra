@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05514dbc_5cb9ac1a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-03T20:58:50Z",
+      "side": 1,
+      "message": "LGTM % comment",
+      "revId": "47ac1dff82beab0ce04a5e54ddc80f62a8b346fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24437d14_750275bf",
+        "filename": "go/src/infra/cros/cmd/labpack/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-03T20:58:50Z",
+      "side": 1,
+      "message": "I think that need to be moved to the block when swarming is not empty, before start upload",
+      "range": {
+        "startLine": 95,
+        "startChar": 4,
+        "endLine": 115,
+        "endChar": 5
+      },
+      "revId": "47ac1dff82beab0ce04a5e54ddc80f62a8b346fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "626c822c_e46068fc",
+        "filename": "go/src/infra/cros/cmd/labpack/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-03T20:58:50Z",
+      "side": 1,
+      "message": "do you think we need specify it from outside or be able to override if required?\nif yes please add todo.",
+      "range": {
+        "startLine": 138,
+        "startChar": 24,
+        "endLine": 138,
+        "endChar": 42
+      },
+      "revId": "47ac1dff82beab0ce04a5e54ddc80f62a8b346fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
