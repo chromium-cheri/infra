@@ -28,7 +28,7 @@ const (
 	// previous attempt to update.
 	provisionFailed = "/var/tmp/provision_failed"
 	// The percentage of the battery that is considered to be not enough.
-	minimumBatteryLevel = 80
+	MinimumBatteryLevel = 80
 	verify_gsc_cmd      = "gsctool -a -f"
 )
 
