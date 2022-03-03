@@ -7,6 +7,7 @@ package cros
 import (
 	"context"
 	"fmt"
+	"io/ioutil"
 	"path/filepath"
 	"strings"
 	"time"
@@ -176,6 +177,27 @@ func hasPythonInterpreterExec(ctx context.Context, info *execs.ExecInfo) error {
 		fallthrough
 	default:
 		return errors.Annotate(err, "has python interpreter: interpreter is broken").Err()
+	}
+}
+
+// dmesgExec grabs dmesg and persists the file into the log directory.
+// dmesgExec fails if and only if the dmesg executable doesn't exist or returns nonzero.
+func dmesgExec(ctx context.Context, info *execs.ExecInfo) error {
+	run := info.DefaultRunner()
+	output, err := run(ctx, time.Minute, `dmesg`)
+	switch {
+	case err == nil && output != "":
+		// Output is non-empty and dmesg ran successfully. This exec is successful
+		logRoot := info.RunArgs.LogRoot
+		// TODO(gregorynisbet): Pick a better path to write to.
+		// TODO(gregorynisbet): Don't ignore the error from writing the file locally.
+		//                      However, failing to write the file locally should not cause the exec to fail.
+		ioutil.WriteFile(fmt.Sprintf("%s/%s", logRoot, "dmesg.txt"), output, 0b110_110_110)
+		return nil
+	case err == nil:
+		return errors.Reason("dmesg exec: output should not be empty").Err()
+	default:
+		return errors.Annotate(err, "dmesg exec").Err()
 	}
 }
 
@@ -381,6 +403,7 @@ func init() {
 	execs.Register("cros_run_shell_command", runShellCommandExec)
 	execs.Register("cros_is_file_system_writable", isFileSystemWritableExec)
 	execs.Register("cros_has_python_interpreter_working", hasPythonInterpreterExec)
+	execs.Register("cros_dmesg", dmesgExec)
 	execs.Register("cros_has_critical_kernel_error", hasCriticalKernelErrorExec)
 	execs.Register("cros_is_last_provision_successful", isLastProvisionSuccessfulExec)
 	execs.Register("cros_is_not_virtual_machine", isNotVirtualMachineExec)

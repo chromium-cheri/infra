@@ -97,6 +97,17 @@ const crosRepairPlanActions = `
 		"install_stable_os"
 	]
 },
+"dmesg": {
+	"docs":[
+		"Run dmesg and collect output."
+	],
+	"conditions": [],
+	"depenencies": [],
+	"exec_name": "cros_dmesg",
+	"recovery_actions": [
+		"cros_dmesg"
+	]
+},
 "last_provision_successful":{
 	"dependencies":[
 		"cros_storage_writing"
