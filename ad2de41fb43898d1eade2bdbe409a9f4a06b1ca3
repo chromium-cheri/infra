@@ -16,6 +16,24 @@
       "message": "This is definitely wrong. What is the difference between the thing named by `exec_name` (which can do nontrivial work) and the recovery actions?",
       "revId": "ad2de41fb43898d1eade2bdbe409a9f4a06b1ca3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "018d9529_831d5cea",
+        "filename": "go/src/infra/cros/recovery/config_cros_repair.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-03T23:12:57Z",
+      "side": 1,
+      "message": "1) collection dmesg we need for servohost as part of servo plan a and for labstation plans\n2) i think we do not need recovery action for that as that is only collection logs which can fail\n```\n\"Collect dmesg from the host\":{\n\t\"docs\":[\n\t\t\"Collect dmesg logs from the host.\"\n\t],\n\t\"exec_name\": \"cros_dmesg\",\n\t\"allow_fail_after_recovery\": true\n},\n```\n\nAnd then you need add it to critical actions at the end.",
+      "parentUuid": "0a5c933f_bceb486d",
+      "revId": "ad2de41fb43898d1eade2bdbe409a9f4a06b1ca3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

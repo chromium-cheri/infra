@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74cbbb69_0e6e63bf",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-03T23:12:57Z",
+      "side": 1,
+      "message": "nit: even the output empty we need create empty file.",
+      "range": {
+        "startLine": 189,
+        "startChar": 20,
+        "endLine": 189,
+        "endChar": 32
+      },
+      "revId": "f8a9038474eb50dc82fc7f1781a9fa6427b93fe0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19ebcb35_aa7eeb3b",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-03T23:12:57Z",
+      "side": 1,
+      "message": "I think you just right 0666, is it not 0777?",
+      "range": {
+        "startLine": 195,
+        "startChar": 71,
+        "endLine": 195,
+        "endChar": 84
+      },
+      "revId": "f8a9038474eb50dc82fc7f1781a9fa6427b93fe0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c757883e_b702a847",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-03T23:12:57Z",
+      "side": 1,
+      "message": "q: does it always true?",
+      "range": {
+        "startLine": 197,
+        "startChar": 1,
+        "endLine": 198,
+        "endChar": 70
+      },
+      "revId": "f8a9038474eb50dc82fc7f1781a9fa6427b93fe0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e09cf18_c86e6780",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-03T23:12:57Z",
+      "side": 1,
+      "message": "please create separate file cros_logs_execs.go?",
+      "revId": "f8a9038474eb50dc82fc7f1781a9fa6427b93fe0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
