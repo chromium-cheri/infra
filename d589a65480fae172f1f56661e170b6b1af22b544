@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de9b32c4_85c018b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-03-03T09:20:59Z",
+      "side": 1,
+      "message": "LGTM, with a minor comment about a TODO in the docs for an action. ",
+      "revId": "d589a65480fae172f1f56661e170b6b1af22b544",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf3d3e62_d3e83f25",
+        "filename": "go/src/infra/cros/recovery/config_cros_deploy.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-03-03T09:20:59Z",
+      "side": 1,
+      "message": "The exec name here is not sample_pass, or sample_fail. Is this still a TODO, or is that pending deletion?",
+      "revId": "d589a65480fae172f1f56661e170b6b1af22b544",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
