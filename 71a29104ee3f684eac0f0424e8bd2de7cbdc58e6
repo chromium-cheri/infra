@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2590a0c6_248447dd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-03-03T22:13:30Z",
+      "side": 1,
+      "message": "Otabek, this commit introduces the helper functions related to setting servo power deliver role to sink and source. These will be used from the main exec for OS install repair. \n\nCan you please review this? ",
+      "revId": "71a29104ee3f684eac0f0424e8bd2de7cbdc58e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
