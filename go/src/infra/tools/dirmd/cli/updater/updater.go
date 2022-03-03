@@ -8,7 +8,9 @@ import (
 	"context"
 	"io/ioutil"
 	"path/filepath"
+	"time"
 
+	"cloud.google.com/go/bigquery"
 	"cloud.google.com/go/storage"
 	"google.golang.org/protobuf/encoding/protojson"
 
@@ -47,6 +49,8 @@ var includedSubRepos = []string{
 	"v8",
 }
 
+const partitionExpirationTime = 540 * 24 * time.Hour // ~1.5y
+
 // Updater computed metadata from a Chromium checkout and uploads it to GCS.
 type Updater struct {
 	// ChromiumCheckout is a path to chromium/src.git checkout.
@@ -60,6 +64,9 @@ type Updater struct {
 
 	// OutDir is a path to the directory where to write output files.
 	OutDir string
+
+	// BqTable is the destination BigQuery table to export metadata rows.
+	BqTable *bigquery.Table
 }
 
 // Run updates the metadata stored in GCS.
@@ -89,6 +96,11 @@ func (u *Updater) run(ctx context.Context) error {
 		// Write in new format.
 		work <- func() error {
 			return u.writeMapping(ctx, "metadata_computed.json", mapping, true)
+		}
+
+		// Write to BigQuery.
+		work <- func() error {
+			return u.bqExport(ctx, mapping)
 		}
 	})
 	if err != nil {
@@ -145,7 +157,6 @@ func (u *Updater) writeMapping(ctx context.Context, name string, mapping *dirmd.
 			return errors.Annotate(err, "failed to upload to GCS").Err()
 		}
 	}
-
 	return nil
 }
 
