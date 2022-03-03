@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a5c933f_bceb486d",
+        "filename": "go/src/infra/cros/recovery/config_cros_repair.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-03-03T22:32:10Z",
+      "side": 1,
+      "message": "This is definitely wrong. What is the difference between the thing named by `exec_name` (which can do nontrivial work) and the recovery actions?",
+      "revId": "ad2de41fb43898d1eade2bdbe409a9f4a06b1ca3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
