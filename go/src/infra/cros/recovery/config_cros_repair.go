@@ -29,6 +29,7 @@ var crosRepairPlanCriticalActionList = []string{
 	"servo_mac_address",
 	"cros_match_job_repo_url_version_to_inventory",
 	"cros_provisioning_labels_repair",
+	"cros_gsc_check",
 	"device_labels",
 }
 
@@ -55,7 +56,8 @@ const crosRepairPlanActions = `
 	"recovery_actions": [
 		"cros_servo_power_reset_repair",
 		"Trigger kernel panic to reset the whole board and try ssh to DUT",
-		"cros_servo_cr50_reboot_repair"
+		"cros_servo_cr50_reboot_repair",
+		"install_os_using_servo"
 	]
 },
 "internal_storage":{
@@ -94,12 +96,16 @@ const crosRepairPlanActions = `
 	],
 	"exec_name":"cros_has_python_interpreter_working",
 	"recovery_actions": [
-		"install_stable_os"
+		"install_stable_os",
+		"install_os_using_servo"
 	]
 },
 "last_provision_successful":{
 	"dependencies":[
 		"cros_storage_writing"
+	],
+	"recovery_actions": [
+		"install_os_using_servo"
 	],
 	"exec_name":"cros_is_last_provision_successful"
 },
@@ -147,7 +153,8 @@ const crosRepairPlanActions = `
 	"recovery_actions": [
 		"Power cycle DUT by RPM and wait",
 		"cros_servo_power_reset_repair",
-		"cros_servo_cr50_reboot_repair"
+		"cros_servo_cr50_reboot_repair",
+		"install_os_using_servo"
 	],
 	"exec_name":"sample_pass"
 },
@@ -157,7 +164,10 @@ const crosRepairPlanActions = `
 		"cros_is_not_virtual_machine",
 		"cros_is_tpm_present"
 	],
-	"exec_name":"cros_is_tpm_in_good_status"
+	"exec_name":"cros_is_tpm_in_good_status",
+	"recovery_actions": [
+		"install_os_using_servo"
+	]
 },
 "tools_checks":{
 	"dependencies":[
@@ -181,6 +191,9 @@ const crosRepairPlanActions = `
 		"cros_is_firmware_in_good_state",
 		"cros_rw_firmware_stable_verion"
 	],
+	"recovery_actions": [
+		"install_os_using_servo"
+	],
 	"exec_name":"sample_pass"
 },
 "stop_start_ui":{
@@ -192,7 +205,8 @@ const crosRepairPlanActions = `
 	},
 	"recovery_actions": [
 		"cros_servo_power_reset_repair",
-		"cros_servo_cr50_reboot_repair"
+		"cros_servo_cr50_reboot_repair",
+		"install_os_using_servo"
 	],
 	"exec_name":"cros_stop_start_ui"
 },
@@ -204,6 +218,9 @@ const crosRepairPlanActions = `
 		"is_not_flex_board"
 	],
 	"exec_name":"cros_are_required_rw_vpd_keys_present",
+	"recovery_actions": [
+		"install_os_using_servo"
+	],
 	"allow_fail_after_recovery": true
 },
 "servo_keyboard":{
@@ -351,6 +368,9 @@ const crosRepairPlanActions = `
 	"conditions":[
 		"is_not_flex_board"
 	],
+	"recovery_actions": [
+		"install_os_using_servo"
+	],
 	"exec_name":"cros_match_dev_tpm_firmware_version"
 },
 "cros_tpm_kernver_match":{
@@ -360,6 +380,9 @@ const crosRepairPlanActions = `
 	"conditions":[
 		"is_not_flex_board"
 	],
+	"recovery_actions": [
+		"install_os_using_servo"
+	],
 	"exec_name":"cros_match_dev_tpm_kernel_version"
 },
 "cros_default_boot":{
@@ -368,6 +391,9 @@ const crosRepairPlanActions = `
 	],
 	"conditions":[
 		"is_not_flex_board"
+	],
+	"recovery_actions": [
+		"install_os_using_servo"
 	],
 	"exec_name":"cros_is_default_boot_from_disk"
 },
@@ -414,13 +440,17 @@ const crosRepairPlanActions = `
 		"cros_ssh"
 	],
 	"recovery_actions": [
-		"cros_switch_to_secure_mode_and_reboot"
+		"cros_switch_to_secure_mode_and_reboot",
+		"install_os_using_servo"
 	],
 	"exec_name":"cros_is_file_system_writable"
 },
 "cros_storage_file_system":{
 	"dependencies":[
 		"cros_ssh"
+	],
+	"recovery_actions": [
+		"install_os_using_servo"
 	],
 	"exec_name":"cros_has_critical_kernel_error"
 },
@@ -676,6 +706,9 @@ const crosRepairPlanActions = `
 	"exec_timeout": {
 		"seconds":150
 	},
+	"recovery_actions": [
+		"install_os_using_servo"
+	],
 	"exec_name":"cros_ping"
 },
 "Trigger kernel panic to reset the whole board and try ssh to DUT":{
@@ -818,6 +851,35 @@ const crosRepairPlanActions = `
 	],
 	"exec_name":"rpm_power_cycle",
 	"run_control": 1
+},
+"cros_gsc_check":{
+	"docs":[
+		"Confirm that the GSC tool is function. .",
+		"This action has been created so that it can be used to attach",
+		" a recovery action if the GSC tool is not functional on the DUT."
+	],
+	"recovery_actions": [
+		"install_os_using_servo"
+	],
+	"exec_name":"cros_is_gsc_tool_present"
+},
+"install_os_using_servo":{
+	"docs":[
+		"This action installs the test image on DUT utilizing the ",
+		"features of servo. This is a part of the recovery based on",
+		" OS install."
+	],
+	"dependencies":[
+		"Servo has USB-key with require image",
+		"cros_update_provision_os_version"
+	],
+	"exec_extra_args":[
+		"halt_timeout:120"
+	],
+	"exec_timeout": {
+		"seconds":3600
+	},
+	"exec_name":"servo_os_install_repair"
 }
 `
 
