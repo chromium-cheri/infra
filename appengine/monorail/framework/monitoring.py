@@ -4,6 +4,7 @@
 
 """Monitoring ts_mon custom to monorail."""
 
+import logging
 from infra_libs import ts_mon
 from framework import framework_helpers
 
@@ -39,6 +40,16 @@ def IncrementAPIRequestsCount(version, client_id, client_email=None):
       'version': version
   }
   API_REQUESTS_COUNT.increment_by(1, fields)
+
+  logging_client = logging.Client()
+  logger = logging_client.logger("request_log")
+  logger.log_struct(
+    {
+      "service_account_name": client_email,
+      "requests_count": API_REQUESTS_COUNT
+    }
+  )
+  # bookmark
 
 
 # 90% of durations are in the range 11-1873ms.  Growth factor 10^0.06 puts that
