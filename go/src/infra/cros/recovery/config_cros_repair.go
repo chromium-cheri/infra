@@ -30,6 +30,7 @@ var crosRepairPlanCriticalActionList = []string{
 	"cros_match_job_repo_url_version_to_inventory",
 	"cros_provisioning_labels_repair",
 	"device_labels",
+	"cros_dmesg",
 }
 
 // List of actions configs for repair of the ChromeOS.
@@ -96,6 +97,15 @@ const crosRepairPlanActions = `
 	"recovery_actions": [
 		"install_stable_os"
 	]
+},
+"dmesg": {
+	"docs":[
+		"Run dmesg and collect output."
+	],
+	"conditions": [],
+	"depenencies": [],
+	"exec_name": "cros_dmesg",
+	"recovery_actions": []
 },
 "last_provision_successful":{
 	"dependencies":[

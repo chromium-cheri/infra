@@ -381,6 +381,7 @@ func init() {
 	execs.Register("cros_run_shell_command", runShellCommandExec)
 	execs.Register("cros_is_file_system_writable", isFileSystemWritableExec)
 	execs.Register("cros_has_python_interpreter_working", hasPythonInterpreterExec)
+	execs.Register("cros_dmesg", dmesgExec)
 	execs.Register("cros_has_critical_kernel_error", hasCriticalKernelErrorExec)
 	execs.Register("cros_is_last_provision_successful", isLastProvisionSuccessfulExec)
 	execs.Register("cros_is_not_virtual_machine", isNotVirtualMachineExec)
