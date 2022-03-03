@@ -818,6 +818,16 @@ const crosRepairPlanActions = `
 	],
 	"exec_name":"rpm_power_cycle",
 	"run_control": 1
+},
+"Collect dmesg logs from DUT": {
+	"docs": [
+		"Collect the entire output of dmesg"
+	],
+	"conditions": [],
+	"dependencies": [],
+	"exec_name": "cros_dmesg",
+	"recovery_actions": [],
+	"allow_fail_after_recovery": true
 }
 `
 
