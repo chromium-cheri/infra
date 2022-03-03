@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89a09390_2b61ab43",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2022-03-03T23:19:16Z",
+      "side": 1,
+      "message": "Could we deploy this to monorail-dev to try out a little bit?",
+      "revId": "d7c9406223ff064f5e9026529c94a884aa28890e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1eaca143_7ceff8be",
+        "filename": "appengine/monorail/framework/monitoring.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2022-03-03T23:19:16Z",
+      "side": 1,
+      "message": "Is there a way we can provide a constant string to this log entry so that it would be easier to aggregate or search for these types of logs in Pantheon?",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 20
+      },
+      "revId": "d7c9406223ff064f5e9026529c94a884aa28890e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e33b6f40_0ccecf10",
+        "filename": "appengine/monorail/framework/monitoring.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2022-03-03T23:19:16Z",
+      "side": 1,
+      "message": "I think we may also want to include the client_id? it can be a separate entry in the struct",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 43
+      },
+      "revId": "d7c9406223ff064f5e9026529c94a884aa28890e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fecb7e21_ceb752fc",
+        "filename": "appengine/monorail/framework/monitoring.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2022-03-03T23:19:16Z",
+      "side": 1,
+      "message": "Will we also be including a string for the endpoint in this CL or will that be a followup CL?",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 42
+      },
+      "revId": "d7c9406223ff064f5e9026529c94a884aa28890e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "518ca273_d8c71e02",
+        "filename": "appengine/monorail/framework/monitoring.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2022-03-03T23:19:16Z",
+      "side": 1,
+      "message": "What is this comment for?",
+      "range": {
+        "startLine": 52,
+        "startChar": 4,
+        "endLine": 52,
+        "endChar": 12
+      },
+      "revId": "d7c9406223ff064f5e9026529c94a884aa28890e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
