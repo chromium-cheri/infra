@@ -50,8 +50,8 @@ func AverageSbuValue(ctx context.Context, servod components.Servod, sbuControl s
 // MaximalAvgSbuValue determines the larger of the average SBU
 // voltages for the controls 'servo_dut_sbu1_mv' and
 // 'servo_dut_sbu2_mv'.
-func MaximalAvgSbuValue(ctx context.Context, args *execs.RunArgs, checkCount int) (float64, error) {
-	s := args.NewServod()
+func MaximalAvgSbuValue(ctx context.Context, info *execs.ExecInfo, checkCount int) (float64, error) {
+	s := info.NewServod()
 	if err := s.Has(ctx, servoDutSbu1Cmd); err != nil {
 		log.Debug(ctx, "Maximal Average Sbu Value: control %q is not supported, returning -1", servoDutSbu1Cmd)
 		return -1, errors.Annotate(err, "maximal avg sbu value").Err()
