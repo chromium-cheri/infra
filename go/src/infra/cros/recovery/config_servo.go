@@ -436,7 +436,7 @@ const servoRepairPlanBody = `
 	"cr50_testlab": {
 		"conditions": [
 			"is_not_servo_v3",
-			"is_servo_v4_type_c"
+			"is_servo_main_ccd_cr50"
 		],
 		"exec_extra_args": [
 			"command:cr50_testlab",
@@ -570,6 +570,9 @@ const servoRepairPlanBody = `
 			"Will detect the path to USB Drive on servo-host.",
 			"Verify that usb-key is responsive"
 		],
+		"exec_timeout": {
+			"seconds":120
+		},
 		"allow_fail_after_recovery": true
 	},
 	"servo_audit_usbkey": {
@@ -709,7 +712,8 @@ const servoRepairPlanBody = `
 			"reflash_cr_50_fw_on_dut",
 			"reset_ec_on_dut"
 		],
-		"exec_name":"servo_check_servod_control"
+		"exec_name":"servo_check_servod_control",
+		"allow_fail_after_recovery": true
 	},
 	"servo_warm_reset_pin": {
 		"docs": [

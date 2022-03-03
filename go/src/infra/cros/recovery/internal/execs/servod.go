@@ -8,6 +8,7 @@ import (
 	"context"
 	"fmt"
 	"reflect"
+	"time"
 
 	"go.chromium.org/chromiumos/config/go/api/test/xmlrpc"
 	"go.chromium.org/luci/common/errors"
@@ -19,20 +20,22 @@ import (
 
 // Local implementation of components.Servod.
 type iServod struct {
-	dut *tlw.Dut
-	a   tlw.Access
+	dut     *tlw.Dut
+	a       tlw.Access
+	timeout time.Duration
 }
 
 // DefaultRunner returns runner for current resource name specified per plan.
 func (ei *ExecInfo) NewServod() components.Servod {
-	return ei.RunArgs.NewServod()
+	return ei.RunArgs.NewServod(ei.ActionTimeout)
 }
 
 // NewServod() returns a struct of type components.Servod that allowes communication with servod service.
-func (a *RunArgs) NewServod() components.Servod {
+func (a *RunArgs) NewServod(timeout time.Duration) components.Servod {
 	return &iServod{
-		dut: a.DUT,
-		a:   a.Access,
+		dut:     a.DUT,
+		a:       a.Access,
+		timeout: timeout,
 	}
 }
 
@@ -43,6 +46,7 @@ func (s *iServod) Call(ctx context.Context, method string, args ...interface{}) 
 		Method:   method,
 		Args:     packToXMLRPCValues(args...),
 		Options:  &tlw.ServodOptions{RecoveryMode: true},
+		Timeout:  s.timeout,
 	})
 	if res.Fault {
 		return nil, errors.Reason("call %q", method).Err()
