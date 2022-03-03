@@ -55,6 +55,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "763d0261_34b756b7",
+        "filename": "go/src/infra/appengine/weetbix/internal/ingestion/control/span.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-03-03T04:15:42Z",
+      "side": 1,
+      "message": "Responded to this in the internal chat as the response contained some detailed scale numbers that may be confidential.\n\nTL;DR: Propose to add index on IsPresubmit with some stored calculated columns, continue to query only IsPresubmit \u003d true. This cuts down the data to be scanned by over 10x.",
+      "parentUuid": "a9cc6dbd_685edc3d",
+      "revId": "7bd497d00456ceb8800060a9247fd68f0ad3fe92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "076351fa_d444528b",
         "filename": "go/src/infra/appengine/weetbix/internal/ingestion/control/span.go",
         "patchSetId": 4
@@ -90,6 +108,30 @@
       "side": 1,
       "message": "modified wrong comment sorry,restating original:\n\nShould we just be reading all records?  It would be good to know if it is filling up with non-presubmit records too as that would indicate an error somewhere.",
       "parentUuid": "076351fa_d444528b",
+      "range": {
+        "startLine": 213,
+        "startChar": 8,
+        "endLine": 213,
+        "endChar": 19
+      },
+      "revId": "7bd497d00456ceb8800060a9247fd68f0ad3fe92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39749ada_6e564607",
+        "filename": "go/src/infra/appengine/weetbix/internal/ingestion/control/span.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-03-03T04:15:42Z",
+      "side": 1,
+      "message": "Such a metric does not seem to have added value over the existing\n\"weetbix/ingestion/join/ci_builds_output\" counter. And it prohibits the optimisation above. Therefore, I do not propose to add it.\n\n(For joins, we had a similar \nweetbix/ingestion/join/cv_presubmit_builds_input\nweetbix/ingestion/join/bb_presubmit_builds_input\nweetbix/ingestion/join/presubmit_builds_output\nflow metrics, but these were a little bit unsatisfactory, as it is difficult to calculate the proportion of unjoined builds in a given time interval, only the net change.)",
+      "parentUuid": "390e2884_eb6c9700",
       "range": {
         "startLine": 213,
         "startChar": 8,
