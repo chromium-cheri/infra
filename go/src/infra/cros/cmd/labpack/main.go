@@ -83,13 +83,21 @@ func main() {
 				// for the process as a whole. This will also indirectly influence lg.
 				log.SetOutput(os.Stderr)
 
+				logRoot := maybeGetBestLogRoot()
+
 				// TODO(gregorynisbet): Remove canary.
 				// Write a labpack canary file with contents that are unique.
-				err := ioutil.WriteFile("./_labpack_canary", []byte("46182c32-2c9d-4abd-a029-54a71c90261e"), 0b110_110_110)
-				if err == nil {
-					lg.Info("successfully wrote canary file")
-				} else {
-					lg.Error("failed to write canary file: %s", err)
+				if logRoot != "" {
+					err := ioutil.WriteFile(
+						fmt.Sprintf("%s/%s", logRoot, "_labpack_canary"),
+						[]byte("46182c32-2c9d-4abd-a029-54a71c90261e"),
+						0b110_110_110,
+					)
+					if err == nil {
+						lg.Info("successfully wrote canary file")
+					} else {
+						lg.Error("failed to write canary file: %s", err)
+					}
 				}
 
 				// Construct the client that we will need to push the logs first.
@@ -115,7 +123,7 @@ func main() {
 				}
 
 				res := &steps.LabpackResponse{Success: true}
-				err = internalRun(ctx, input, state, lg)
+				err = internalRun(ctx, input, state, lg, logRoot)
 				if err != nil {
 					res.Success = false
 					res.FailReason = err.Error()
@@ -133,8 +141,7 @@ func main() {
 					ctx, cancel := context.WithTimeout(ctx, 30*time.Second)
 					defer cancel()
 					if err := upload.Upload(ctx, client, &upload.Params{
-						// TODO(gregorynisbet): Change this to the log root.
-						SourceDir:         ".",
+						SourceDir:         logRoot,
 						GSURL:             fmt.Sprintf("gs://chromeos-autotest-results/swarming-%s", swarmingTaskID),
 						MaxConcurrentJobs: 10,
 					}); err != nil {
@@ -151,7 +158,7 @@ func main() {
 }
 
 // internalRun main entry point to execution received request.
-func internalRun(ctx context.Context, in *steps.LabpackInput, state *build.State, lg logger.Logger) (err error) {
+func internalRun(ctx context.Context, in *steps.LabpackInput, state *build.State, lg logger.Logger, logRoot string) (err error) {
 	// Catching the panic here as luciexe just set a step as fail and but not exit execution.
 	defer func() {
 		if r := recover(); r != nil {
@@ -187,13 +194,6 @@ func internalRun(ctx context.Context, in *steps.LabpackInput, state *build.State
 	cr, err := getConfiguration(in.GetConfiguration(), lg)
 	if err != nil {
 		return errors.Annotate(err, "internal run").Err()
-	}
-
-	// TODO(gregorynisbet): Consider falling back to a temporary directory
-	//                      if we for some reason cannot get our working directory.
-	logRoot, err := os.Getwd()
-	if err != nil {
-		fmt.Fprintf(os.Stderr, "cannot get working dir: %s\n", logRoot)
 	}
 
 	runArgs := &recovery.RunArgs{
@@ -258,4 +258,21 @@ func describeEnvironment(stderr io.Writer) error {
 	command.Stdout = stderr
 	err := command.Run()
 	return errors.Annotate(err, "describe environment").Err()
+}
+
+// maybeGetBestLogRoot gets the current working directory as an absolute path or
+// falls back to a temporary directory if this is impossible.
+func maybeGetBestLogRoot() string {
+	logRoot, err := os.Getwd()
+	if err == nil {
+		fmt.Fprintf(os.Stderr, "using current working directory\n")
+		return logRoot
+	}
+	logRoot, err = ioutil.TempDir("", "_labpack-*")
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "falling back to temporary directory\n")
+		return logRoot
+	}
+	fmt.Fprintf(os.Stderr, "no valid log root\n")
+	return ""
 }
