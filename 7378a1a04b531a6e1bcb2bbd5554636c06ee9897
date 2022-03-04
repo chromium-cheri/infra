@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1cbb3c2_b6061667",
+        "filename": "go/src/infra/cros/recovery/tlw/models.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-04T18:25:30Z",
+      "side": 1,
+      "message": "Yes we do. but for now we do request to CSA by hostname only and other logic what to use will be hidden under function to get version for particular type of device. This request will be extended for more when we will be ready for that.",
+      "parentUuid": "af16ccb4_6ffb4e36",
+      "revId": "7378a1a04b531a6e1bcb2bbd5554636c06ee9897",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d0457db5_2c3543d3",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8c1b427_16580ead",
+        "filename": "go/src/infra/cros/recovery/tlw/models.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-04T18:25:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d0457db5_2c3543d3",
+      "revId": "7378a1a04b531a6e1bcb2bbd5554636c06ee9897",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a5e2efe7_73208ed9",
@@ -48,6 +84,24 @@
       "writtenOn": "2022-03-02T19:34:14Z",
       "side": 1,
       "message": "VersionType",
+      "revId": "7378a1a04b531a6e1bcb2bbd5554636c06ee9897",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0581a73f_85b49f0d",
+        "filename": "go/src/infra/cros/recovery/tlw/models.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-04T18:25:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5e2efe7_73208ed9",
       "revId": "7378a1a04b531a6e1bcb2bbd5554636c06ee9897",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
