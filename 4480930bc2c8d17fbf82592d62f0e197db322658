@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97066351_03aa94d2",
+        "filename": "go/src/infra/cmd/drone-agent/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-03-04T20:25:44Z",
+      "side": 1,
+      "message": "Add logging for which path is taken/what value.  Will be a pain later to debug if needed.",
+      "revId": "4480930bc2c8d17fbf82592d62f0e197db322658",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
