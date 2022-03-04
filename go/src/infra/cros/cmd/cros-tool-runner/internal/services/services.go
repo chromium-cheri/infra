@@ -108,6 +108,10 @@ func CreateDutServicesForHostNetwork(ctx context.Context, image *build_api.Conta
 		if dut.CacheServer == nil {
 			return nil, errors.Annotate(err, "create dut services for host network: cache server must be specified in DUT").Err()
 		}
+
+		dutAddr := dutAddress(dut)
+		dutAddrWPort := fmt.Sprintf("%s:%v", dutAddr, DefaultDutAddressPort)
+
 		success := false
 		for port := currentPort; port < DutServerPortRangeEnd; port++ {
 			d := &docker.Docker{
@@ -117,7 +121,7 @@ func CreateDutServicesForHostNetwork(ctx context.Context, image *build_api.Conta
 				Token:              t,
 				ExecCommand: []string{
 					"cros-dut",
-					"-dut_name", dutAddress(dut),
+					"-dut_name", dutAddrWPort,
 					"-cache_address", endPointToString(dut.CacheServer.GetAddress()),
 					"-port", strconv.Itoa(port),
 				},
