@@ -50,6 +50,24 @@
       "message": "please add TODO to address it. if you have bug please link the bug.",
       "revId": "29241ea17f1ca361b337edecb8f13f10f145ab11",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "faaa99c5_2715368b",
+        "filename": "go/src/infra/cros/recovery/internal/execs/runner.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-03-04T19:14:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7733d012_67994988",
+      "revId": "29241ea17f1ca361b337edecb8f13f10f145ab11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
