@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ad7f1c4_8b7981e6",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_cr50.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-04T17:42:22Z",
+      "side": 1,
+      "message": "please just pass Servod",
+      "range": {
+        "startLine": 53,
+        "startChar": 45,
+        "endLine": 53,
+        "endChar": 65
+      },
+      "revId": "4e01a8adda782aef6a38efb656c9330bcd6a40ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04a5f1fd_263444cf",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servod.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-04T17:42:22Z",
+      "side": 1,
+      "message": "please remove it as not used anymore.\nmode the logic to `(ei *ExecInfo) NewServod()`",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 1
+      },
+      "revId": "4e01a8adda782aef6a38efb656c9330bcd6a40ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "083f5343_f16096c1",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/servod/servod.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-04T17:42:22Z",
+      "side": 1,
+      "message": "please make it param after pool, so we will not split method and arguments",
+      "range": {
+        "startLine": 131,
+        "startChar": 78,
+        "endLine": 131,
+        "endChar": 99
+      },
+      "revId": "4e01a8adda782aef6a38efb656c9330bcd6a40ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
