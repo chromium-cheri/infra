@@ -1,0 +1,153 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7f16f2c_75f95b19",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-04T17:11:04Z",
+      "side": 1,
+      "message": "sorry for many comments, just you logging is going to be example for other actions ",
+      "revId": "1e222207af4ccdfd8474e6d64883b86844a0924c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac5fe843_ecf8aacb",
+        "filename": "go/src/infra/cros/recovery/config_cros_repair.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-04T17:11:04Z",
+      "side": 1,
+      "message": "that need to match to the action name in the version that is `dmesg`.\n\nIn other comment recommended to call it `Collecting dmesg from the host`",
+      "range": {
+        "startLine": 33,
+        "startChar": 2,
+        "endLine": 33,
+        "endChar": 12
+      },
+      "revId": "1e222207af4ccdfd8474e6d64883b86844a0924c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3a99f14_9eaf61b3",
+        "filename": "go/src/infra/cros/recovery/config_cros_repair.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-04T17:11:04Z",
+      "side": 1,
+      "message": "Please set human readable name for the action as it will show in the UI.\nlike \u0027Collecting dmesg from the host\u0027 or something else.",
+      "range": {
+        "startLine": 101,
+        "startChar": 1,
+        "endLine": 101,
+        "endChar": 6
+      },
+      "revId": "1e222207af4ccdfd8474e6d64883b86844a0924c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc0e3c03_684de5c8",
+        "filename": "go/src/infra/cros/recovery/config_cros_repair.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-04T17:11:04Z",
+      "side": 1,
+      "message": "nit: you do not need provide empty params, please keep if that is intentional.",
+      "range": {
+        "startLine": 105,
+        "startChar": 1,
+        "endLine": 106,
+        "endChar": 19
+      },
+      "revId": "1e222207af4ccdfd8474e6d64883b86844a0924c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "413d0cb5_28b4f66d",
+        "filename": "go/src/infra/cros/recovery/config_cros_repair.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-04T17:11:04Z",
+      "side": 1,
+      "message": "missing `\"allow_fail_after_recovery\": true`",
+      "revId": "1e222207af4ccdfd8474e6d64883b86844a0924c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24fad05f_eaaddef8",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_logs_execs.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-04T17:11:04Z",
+      "side": 1,
+      "message": "please use `filepath.Join()`",
+      "range": {
+        "startLine": 29,
+        "startChar": 19,
+        "endLine": 29,
+        "endChar": 31
+      },
+      "revId": "1e222207af4ccdfd8474e6d64883b86844a0924c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f9be2d3_8354b79c",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_logs_execs.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-04T17:11:04Z",
+      "side": 1,
+      "message": "let extract it as const as all logs execc will use it. please add description what is is translated to human readable level. for quick understanding.",
+      "range": {
+        "startLine": 29,
+        "startChar": 79,
+        "endLine": 29,
+        "endChar": 92
+      },
+      "revId": "1e222207af4ccdfd8474e6d64883b86844a0924c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
