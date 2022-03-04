@@ -1,0 +1,251 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28015f63_3015c347",
+        "filename": "go/src/infra/cros/recovery/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-04T17:36:00Z",
+      "side": 1,
+      "message": "i think `cros_gsctool` action  is placeholder for that.",
+      "range": {
+        "startLine": 32,
+        "startChar": 2,
+        "endLine": 32,
+        "endChar": 16
+      },
+      "revId": "7c5a490dedda1a1c14c7769df6e7a5380ed5ac14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7e21365_aebec4e4",
+        "filename": "go/src/infra/cros/recovery/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 866,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-04T17:36:00Z",
+      "side": 1,
+      "message": "we will have one more recovery in future to install it in dev mode so let specify that is recovery mode\n\n`Install OS in Recovery mode by booting from servo USB-drive` please change the name for better one as that is just idea.",
+      "range": {
+        "startLine": 866,
+        "startChar": 1,
+        "endLine": 866,
+        "endChar": 23
+      },
+      "revId": "7c5a490dedda1a1c14c7769df6e7a5380ed5ac14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6e51629_9c225bba",
+        "filename": "go/src/infra/cros/recovery/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 870,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-04T17:36:00Z",
+      "side": 1,
+      "message": "`DUT will be booted in recovery mode. In some cases RO FW is not allowed to boot in recovery mode with active PD, so we will snk it if required`?",
+      "range": {
+        "startLine": 869,
+        "startChar": 22,
+        "endLine": 870,
+        "endChar": 15
+      },
+      "revId": "7c5a490dedda1a1c14c7769df6e7a5380ed5ac14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca48ddb6_476d86b3",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 841,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-04T17:36:00Z",
+      "side": 1,
+      "message": "please move to cros as that is ChromeOS specific logic how to install OS.",
+      "revId": "7c5a490dedda1a1c14c7769df6e7a5380ed5ac14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ebe58c2_4032371a",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 859,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-04T17:36:00Z",
+      "side": 1,
+      "message": "please use `components.servo.UpdateUSBVisibility` to have single point",
+      "range": {
+        "startLine": 859,
+        "startChar": 11,
+        "endLine": 859,
+        "endChar": 29
+      },
+      "revId": "7c5a490dedda1a1c14c7769df6e7a5380ed5ac14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "394ece49_0ff48824",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 869,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-04T17:36:00Z",
+      "side": 1,
+      "message": "I think we need to check agains `needSink` as below. i think `needSink` already contains all logic to check the servo.",
+      "range": {
+        "startLine": 869,
+        "startChar": 4,
+        "endLine": 869,
+        "endChar": 17
+      },
+      "revId": "7c5a490dedda1a1c14c7769df6e7a5380ed5ac14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc896d2b_32161af0",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 877,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-04T17:36:00Z",
+      "side": 1,
+      "message": "can we extract as separate help function like `servo.BootInRecoveryMode(ctx, servod, run, needSink, wiatToBootTimout, verifyBoot)`\n\n1) sign PD\n2) start on or reset\n3) wait to boot the DUT\n4) check that device booted from USB-drive",
+      "range": {
+        "startLine": 869,
+        "startChar": 1,
+        "endLine": 877,
+        "endChar": 2
+      },
+      "revId": "7c5a490dedda1a1c14c7769df6e7a5380ed5ac14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b38b850b_313791f2",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 886,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-04T17:36:00Z",
+      "side": 1,
+      "message": "you can call components.cros.RunInstallOSCommand  function, later we can apply analysis error inside it.",
+      "range": {
+        "startLine": 883,
+        "startChar": 1,
+        "endLine": 886,
+        "endChar": 2
+      },
+      "revId": "7c5a490dedda1a1c14c7769df6e7a5380ed5ac14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2cb30089_1bc2029c",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 889,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-04T17:36:00Z",
+      "side": 1,
+      "message": "please move it on-top.",
+      "range": {
+        "startLine": 889,
+        "startChar": 1,
+        "endLine": 889,
+        "endChar": 35
+      },
+      "revId": "7c5a490dedda1a1c14c7769df6e7a5380ed5ac14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6d08c92_596888b6",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 899,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-04T17:36:00Z",
+      "side": 1,
+      "message": "i think you can wrap to help functio to cros.halt(ctx, run, waitTimeout) and inside left todo that background run is not ready and use `halt \u0026\u0026 exit` so it will not hand and will be quick and then you can set sleep for timeout.",
+      "range": {
+        "startLine": 890,
+        "startChar": 1,
+        "endLine": 899,
+        "endChar": 2
+      },
+      "revId": "7c5a490dedda1a1c14c7769df6e7a5380ed5ac14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11bd27f1_1ccb3a86",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 905,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-04T17:36:00Z",
+      "side": 1,
+      "message": "please use  `components.servo.UpdateUSBVisibility`  to have single point",
+      "range": {
+        "startLine": 903,
+        "startChar": 1,
+        "endLine": 905,
+        "endChar": 2
+      },
+      "revId": "7c5a490dedda1a1c14c7769df6e7a5380ed5ac14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
