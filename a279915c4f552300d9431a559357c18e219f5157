@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a1d2ae6_6b3906a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-03-04T22:15:42Z",
+      "side": 1,
+      "message": "I have addressed the review comments except the one that suggests that we move this new function to components/servo. \n\nCan you kindly have a look at this now? ",
+      "revId": "a279915c4f552300d9431a559357c18e219f5157",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

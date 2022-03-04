@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "96f3fb08_1f8f32f1",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_power.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-03-04T22:15:42Z",
+      "side": 1,
+      "message": "This is causing import cycles. \n\n- The components/servo package is imported in internal/execs/servo.\n\n- the current file needs to import internal/execs/servo to make use of the constants and functions such as servodGetString. \n\nThis is causing an import cycle. \n\nI will keep this review comment unresolved for now, so that we can discuss this in our conversation.",
+      "parentUuid": "7ef048ae_6e80fc4b",
+      "revId": "71a29104ee3f684eac0f0424e8bd2de7cbdc58e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8f40f4e6_8fc0cee7",
         "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_power.go",
         "patchSetId": 3
@@ -98,6 +116,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e284e4ee_8ccb2e9f",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_power.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-03-04T22:15:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f40f4e6_8fc0cee7",
+      "range": {
+        "startLine": 42,
+        "startChar": 81,
+        "endLine": 42,
+        "endChar": 92
+      },
+      "revId": "71a29104ee3f684eac0f0424e8bd2de7cbdc58e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d0762b0_f87abafb",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_power.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-03-04T22:15:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "23568f0a_ec99e936",
+      "range": {
+        "startLine": 42,
+        "startChar": 5,
+        "endLine": 42,
+        "endChar": 33
+      },
+      "revId": "71a29104ee3f684eac0f0424e8bd2de7cbdc58e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "126c05e7_6fbe7812",
@@ -111,6 +177,30 @@
       "writtenOn": "2022-03-04T00:43:26Z",
       "side": 1,
       "message": "iplese specify the target role as part of message `Set PD role %q:...`",
+      "range": {
+        "startLine": 44,
+        "startChar": 17,
+        "endLine": 44,
+        "endChar": 52
+      },
+      "revId": "71a29104ee3f684eac0f0424e8bd2de7cbdc58e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df3c4e40_a2252991",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_power.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-03-04T22:15:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "126c05e7_6fbe7812",
       "range": {
         "startLine": 44,
         "startChar": 17,
