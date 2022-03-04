@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aac13866_1d052225",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-03-04T02:05:30Z",
+      "side": 1,
+      "message": "LGTM, but you should probably also be aware of \nhttps://chromium.googlesource.com/infra/luci/luci-go/+/refs/heads/main/build/GO_VERSION\n\nand \n\nhttps://chrome-internal.googlesource.com/infra/infra_internal/+/refs/heads/main/infra/config/subprojects/gae.star#10\n\nThese values are important for builders that doesn\u0027t use infra.git env.py wrapper (in particular luci-go GAE tarball builders).",
+      "revId": "f09a62c866206a970585d8da2ec2ad832d53ec25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
