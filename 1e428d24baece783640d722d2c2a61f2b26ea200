@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2f32602_0b359e5d",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/IssueWizardConfig.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2022-03-04T20:02:28Z",
+      "side": 1,
+      "message": "We should probably add a comment that the order of this list matters",
+      "range": {
+        "startLine": 402,
+        "startChar": 0,
+        "endLine": 402,
+        "endChar": 32
+      },
+      "revId": "1e428d24baece783640d722d2c2a61f2b26ea200",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
