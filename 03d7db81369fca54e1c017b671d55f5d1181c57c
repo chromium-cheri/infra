@@ -16,6 +16,161 @@
       "message": "Otabek, this CL includes the intermediate changes that will eventually be used from the main exec for OS install repair. \n\nCan you please review this? ",
       "revId": "03d7db81369fca54e1c017b671d55f5d1181c57c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae88520a_ec18f34c",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-04T02:47:49Z",
+      "side": 1,
+      "message": "We will use it for more execs. let move to components.cros and call cros.RecoveryModeRequiredPDOff(ctx, run, servod, DUT)\n\nplease do not pass ExecInfo to helpers.\n\ni think the original name is require_snk_mode_in_recovery\n\ncopied the original code here for easy comparing\n```\nhas_battery \u003d True\n        # Determine if the host has battery based on host_info first.\n        power_info \u003d self.host_info_store.get().get_label_value(\u0027power\u0027)\n        if power_info:\n            has_battery \u003d power_info \u003d\u003d \u0027battery\u0027\n        elif self.is_up_fast():\n            # when running local tests host_info is not available, so we\n            # need to determine whether the host has battery by checking\n            # from host side.\n            logging.debug(\u0027Label `power` is not found in host_info, checking\u0027\n                          \u0027 if the host has battery from host side.\u0027)\n            has_battery \u003d self.has_battery()\n\n        if not has_battery:\n            logging.info(\n                    \u0027%s does not has battery, snk mode is not needed\u0027\n                    \u0027 for recovery.\u0027, self.hostname)\n            return False\n\n        if not self.servo.supports_built_in_pd_control():\n            logging.info(\u0027Power delivery is not supported on this servo, snk\u0027\n                         \u0027 mode is not needed for recovery.\u0027)\n            return False\n        try:\n            battery_percent \u003d self.servo.get(\u0027battery_charge_percent\u0027)\n            if battery_percent \u003c cros_constants.MIN_BATTERY_LEVEL:\n                logging.info(\n                        \u0027Current battery level %s%% below %s%% threshold, we\u0027\n                        \u0027 will attempt to boot host in recovery mode without\u0027\n                        \u0027 changing servo to snk mode. Please note the host may\u0027\n                        \u0027 not able to see usb drive in recovery mode later due\u0027\n                        \u0027 to servo not in snk mode.\u0027, battery_percent,\n                        cros_constants.MIN_BATTERY_LEVEL)\n                return False\n        except Exception as e:\n            logging.info(\n                    \u0027Unexpected error occurred when getting\u0027\n                    \u0027 battery_charge_percent from servo; %s\u0027, str(e))\n            return False\n        return True     \n```",
+      "revId": "03d7db81369fca54e1c017b671d55f5d1181c57c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb9d5c9f_55aa55d5",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-04T02:47:49Z",
+      "side": 1,
+      "message": "i think that is check 2.",
+      "range": {
+        "startLine": 190,
+        "startChar": 2,
+        "endLine": 190,
+        "endChar": 32
+      },
+      "revId": "03d7db81369fca54e1c017b671d55f5d1181c57c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fef3977_c1eb56fb",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-04T02:47:49Z",
+      "side": 1,
+      "message": "i think that is check 1.",
+      "range": {
+        "startLine": 192,
+        "startChar": 15,
+        "endLine": 192,
+        "endChar": 48
+      },
+      "revId": "03d7db81369fca54e1c017b671d55f5d1181c57c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4425e89_fc3a9251",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-04T02:47:49Z",
+      "side": 1,
+      "message": "that is extra, please drop it. not need to check present of control as it extra time the get will check it for you.",
+      "range": {
+        "startLine": 204,
+        "startChar": 1,
+        "endLine": 207,
+        "endChar": 2
+      },
+      "revId": "03d7db81369fca54e1c017b671d55f5d1181c57c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f0d1f3b_71b827c4",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-04T02:47:49Z",
+      "side": 1,
+      "message": "can we use components.servo.UpdateUSBVisibility instead this method?",
+      "range": {
+        "startLine": 217,
+        "startChar": 5,
+        "endLine": 217,
+        "endChar": 23
+      },
+      "revId": "03d7db81369fca54e1c017b671d55f5d1181c57c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9129b47c_939973fb",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-04T02:47:49Z",
+      "side": 1,
+      "message": "please move to components.servo.SupportsBuiltInPDControl(...)",
+      "range": {
+        "startLine": 228,
+        "startChar": 5,
+        "endLine": 228,
+        "endChar": 34
+      },
+      "revId": "03d7db81369fca54e1c017b671d55f5d1181c57c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39b57686_11cf31e5",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-04T02:47:49Z",
+      "side": 1,
+      "message": "nit: you can inline this to the message",
+      "range": {
+        "startLine": 232,
+        "startChar": 110,
+        "endLine": 232,
+        "endChar": 117
+      },
+      "revId": "03d7db81369fca54e1c017b671d55f5d1181c57c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
