@@ -6,8 +6,11 @@ package cli
 
 import (
 	"context"
+	"regexp"
 
+	"cloud.google.com/go/bigquery"
 	"cloud.google.com/go/storage"
+	"golang.org/x/oauth2"
 	"google.golang.org/api/option"
 
 	"github.com/maruel/subcommands"
@@ -17,6 +20,8 @@ import (
 
 	"infra/tools/dirmd/cli/updater"
 )
+
+var bqTableRe = regexp.MustCompile(`^([^.]+)\.([^.]+)\.([^.]+)$`)
 
 func cmdChromiumUpdate(p *Params) *subcommands.Command {
 	return &subcommands.Command{
@@ -29,6 +34,7 @@ func cmdChromiumUpdate(p *Params) *subcommands.Command {
 			r.Flags.StringVar(&r.OutDir, "out-dir", "", "Path to a directory where to write output files")
 			r.Flags.StringVar(&r.bucket, "bucket", "", "Name of the bucket where to upload metadata")
 			r.Flags.StringVar(&r.bucketLegacy, "bucket-legacy", "", "Name of the bucket where to upload metadata in legacy format")
+			r.Flags.StringVar(&r.bqTable, "bigquery-table", "", `Name of the bigquery table (in the format of "<project>.<dataset>.<table>") where to upload metadata`)
 			return r
 		},
 	}
@@ -40,6 +46,7 @@ type chromiumUpdateRun struct {
 	updater.Updater
 	bucket       string
 	bucketLegacy string
+	bqTable      string
 }
 
 func (r *chromiumUpdateRun) Run(a subcommands.Application, args []string, env subcommands.Env) int {
@@ -48,12 +55,24 @@ func (r *chromiumUpdateRun) Run(a subcommands.Application, args []string, env su
 	if r.ChromiumCheckout == "" {
 		return r.done(ctx, errors.Reason("-chromium-checkout is required").Err())
 	}
-	if r.OutDir == "" && r.bucket == "" && r.bucketLegacy == "" {
-		return r.done(ctx, errors.Reason("at least one of -out-dir, -bucket or -bucket-legacy is required").Err())
+	if r.OutDir == "" && r.bucket == "" && r.bucketLegacy == "" && r.bqTable == "" {
+		return r.done(ctx, errors.Reason("at least one of -out-dir, -bucket, -bucket-legacy, or -bigquery-table is required").Err())
+	}
+	if r.bqTable != "" && !bqTableRe.MatchString(r.bqTable) {
+		return r.done(ctx, errors.Reason("-bigquery-table does not match <project>.<dataset>.<table>").Err())
+	}
+
+	if r.bucket == "" && r.bucketLegacy == "" && r.bqTable == "" {
+		return r.done(ctx, r.Updater.Run(ctx))
+	}
+
+	ts, err := r.newTokenSource(ctx)
+	if err != nil {
+		return r.done(ctx, errors.Annotate(err, "failed to create a token source").Err())
 	}
 
 	if r.bucket != "" || r.bucketLegacy != "" {
-		gcs, err := r.newGCSClient(ctx)
+		gcs, err := storage.NewClient(ctx, option.WithTokenSource(ts))
 		if err != nil {
 			return r.done(ctx, errors.Annotate(err, "failed to create a GCS client").Err())
 		}
@@ -65,14 +84,22 @@ func (r *chromiumUpdateRun) Run(a subcommands.Application, args []string, env su
 		}
 	}
 
+	if r.bqTable != "" {
+		m := bqTableRe.FindStringSubmatch(r.bqTable)
+		if m == nil || len(m) != 3 {
+			return r.done(ctx, errors.Reason("-bigquery-table does not match <project>.<dataset>.<table>").Err())
+		}
+		bc, err := bigquery.NewClient(ctx, m[0], option.WithTokenSource(ts))
+		if err != nil {
+			r.done(ctx, errors.Annotate(err, "failed to create a bigquery client").Err())
+		}
+		r.BqTable = bc.Dataset(m[1]).Table(m[2])
+	}
+
 	return r.done(ctx, r.Updater.Run(ctx))
 }
 
-func (r *chromiumUpdateRun) newGCSClient(ctx context.Context) (*storage.Client, error) {
+func (r *chromiumUpdateRun) newTokenSource(ctx context.Context) (oauth2.TokenSource, error) {
 	authenticator := auth.NewAuthenticator(ctx, auth.SilentLogin, r.params.Auth)
-	ts, err := authenticator.TokenSource()
-	if err != nil {
-		return nil, err
-	}
-	return storage.NewClient(ctx, option.WithTokenSource(ts))
+	return authenticator.TokenSource()
 }
