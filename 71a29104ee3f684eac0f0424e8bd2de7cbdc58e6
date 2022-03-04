@@ -16,6 +16,109 @@
       "message": "Otabek, this commit introduces the helper functions related to setting servo power deliver role to sink and source. These will be used from the main exec for OS install repair. \n\nCan you please review this? ",
       "revId": "71a29104ee3f684eac0f0424e8bd2de7cbdc58e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43b174e3_1b9b7746",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-04T00:43:26Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "71a29104ee3f684eac0f0424e8bd2de7cbdc58e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ef048ae_6e80fc4b",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_power.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-04T00:43:26Z",
+      "side": 1,
+      "message": "Can e move it to components/servo?",
+      "revId": "71a29104ee3f684eac0f0424e8bd2de7cbdc58e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f40f4e6_8fc0cee7",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_power.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-04T00:43:26Z",
+      "side": 1,
+      "message": "please make it type with values like PD_OFF/PD_ON and pass it down.",
+      "range": {
+        "startLine": 42,
+        "startChar": 81,
+        "endLine": 42,
+        "endChar": 92
+      },
+      "revId": "71a29104ee3f684eac0f0424e8bd2de7cbdc58e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23568f0a_ec99e936",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_power.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-04T00:43:26Z",
+      "side": 1,
+      "message": "AS that is part of Servo you do not need to call it servo, maybe `SetPDRole(ctx, servo, role, check\u003dtrue)` so whe  you use it will just `servo.SetPDRole(ctx, servo, PD_ON, true)`\n\nif we will have this method then you do not need to create two others.",
+      "range": {
+        "startLine": 42,
+        "startChar": 5,
+        "endLine": 42,
+        "endChar": 33
+      },
+      "revId": "71a29104ee3f684eac0f0424e8bd2de7cbdc58e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "126c05e7_6fbe7812",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_power.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-04T00:43:26Z",
+      "side": 1,
+      "message": "iplese specify the target role as part of message `Set PD role %q:...`",
+      "range": {
+        "startLine": 44,
+        "startChar": 17,
+        "endLine": 44,
+        "endChar": 52
+      },
+      "revId": "71a29104ee3f684eac0f0424e8bd2de7cbdc58e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
