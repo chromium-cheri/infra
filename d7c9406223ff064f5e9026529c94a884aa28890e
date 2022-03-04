@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bba34bc_2536d6b5",
+        "filename": "appengine/monorail/framework/monitoring.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1434285
+      },
+      "writtenOn": "2022-03-04T00:54:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1eaca143_7ceff8be",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 20
+      },
+      "revId": "d7c9406223ff064f5e9026529c94a884aa28890e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e33b6f40_0ccecf10",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-03-03T23:19:16Z",
       "side": 1,
       "message": "I think we may also want to include the client_id? it can be a separate entry in the struct",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 43
+      },
+      "revId": "d7c9406223ff064f5e9026529c94a884aa28890e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "412efe92_ef351195",
+        "filename": "appengine/monorail/framework/monitoring.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1434285
+      },
+      "writtenOn": "2022-03-04T00:54:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e33b6f40_0ccecf10",
       "range": {
         "startLine": 48,
         "startChar": 0,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "668296c9_3869e304",
+        "filename": "appengine/monorail/framework/monitoring.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1434285
+      },
+      "writtenOn": "2022-03-04T00:54:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fecb7e21_ceb752fc",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 42
+      },
+      "revId": "d7c9406223ff064f5e9026529c94a884aa28890e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "518ca273_d8c71e02",
@@ -100,6 +172,30 @@
       "writtenOn": "2022-03-03T23:19:16Z",
       "side": 1,
       "message": "What is this comment for?",
+      "range": {
+        "startLine": 52,
+        "startChar": 4,
+        "endLine": 52,
+        "endChar": 12
+      },
+      "revId": "d7c9406223ff064f5e9026529c94a884aa28890e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ae2d65f_a3628424",
+        "filename": "appengine/monorail/framework/monitoring.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1434285
+      },
+      "writtenOn": "2022-03-04T00:54:56Z",
+      "side": 1,
+      "message": "That was just so I would know where the code pointer is. It\u0027s been removed now.",
+      "parentUuid": "518ca273_d8c71e02",
       "range": {
         "startLine": 52,
         "startChar": 4,
