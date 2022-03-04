@@ -20,7 +20,7 @@ class Conductor:
     self.cros_sdk = CrosSdk(self.setup)
     self.cache_provider = cache_provider
 
-  def Prepare(self, package_names: List[str], *, with_build: bool = False):
+  def Prepare(self, package_names: List[str], *, with_build: bool = False, with_setup: bool = False):
     """
     Does:
       * List packages:
@@ -29,6 +29,9 @@ class Conductor:
       * If |with_build|:
         * Build packages.
     """
+    if with_setup:
+      CrosSdk.SetupBoard('amd64-generic', 'amd64-generic')
+      print('wow this worked!')
 
     assert os.path.isdir(
         self.setup.board_dir), f"Board is not set up: {self.setup.board}"
