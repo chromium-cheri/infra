@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "28e09e02_9452f77e",
+        "filename": "go/src/infra/cmd/drone-agent/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-03-04T20:29:22Z",
+      "side": 1,
+      "message": "sorry, one other thing.  Previously, all envvars used can be easily seen in this var block.  Now it\u0027s harder to tell an envvar is used in getHive.  Some ideas:\n\nadding comment that hive uses an envvar.  Main con is keeping comment updated\n\nkeeping the hive \u003d getenv() here and adding an init() function that sets a hostname derived value if hive is still empty.  Move the init() function right after the var block, again to keep all the envvar access together and easy to see.",
+      "revId": "4480930bc2c8d17fbf82592d62f0e197db322658",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "97066351_03aa94d2",
         "filename": "go/src/infra/cmd/drone-agent/main.go",
         "patchSetId": 3
