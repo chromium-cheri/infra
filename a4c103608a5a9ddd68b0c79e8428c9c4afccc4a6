@@ -16,6 +16,40 @@
       "message": "Congbin, WDYT of this setup for retrying?\n\nI saw that curl had `--retry-all-errors`, but requires not using a pipe. (which is somewhat a dealbreaker)",
       "revId": "a4c103608a5a9ddd68b0c79e8428c9c4afccc4a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34d1b888_0283ef00",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-03-04T00:57:25Z",
+      "side": 1,
+      "message": "LGTM with a minor comment.",
+      "revId": "a4c103608a5a9ddd68b0c79e8428c9c4afccc4a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3151cea7_71f7e4fd",
+        "filename": "go/src/infra/cros/tlslib/provision.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-03-04T00:57:25Z",
+      "side": 1,
+      "message": "Shall we add a few seconds interval here?",
+      "revId": "a4c103608a5a9ddd68b0c79e8428c9c4afccc4a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
