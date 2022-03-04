@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c02e8a4_acc4dc3e",
+        "filename": "go/src/infra/cmd/gaedeploy/gcloud/gcloud.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-03-04T20:11:26Z",
+      "side": 1,
+      "message": "nit; Could be shortened a bit.\n\n```\nWraps `gcloud app versions list` command.\n\nIf no matching module is found, returns nil.\nIf empty `module` is given, returns all modules.\n```",
+      "range": {
+        "startLine": 36,
+        "startChar": 45,
+        "endLine": 38,
+        "endChar": 65
+      },
+      "revId": "a33df42b91b4221804e9aade6cb38488cebe9cbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
