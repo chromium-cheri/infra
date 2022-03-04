@@ -1,6 +1,7 @@
 import os
 from typing import List
 
+from chromite.lib import chroot_util
 from chromite.lib import cros_build_lib
 from chromite.lib import git
 from chromite.lib import path_util
@@ -145,6 +146,15 @@ class CrosSdk:
         self.setup.board
     ] + package_names)
     CrosSdk._Exec(cmd)
+
+  def SetupBoard(self, board) -> None:
+    """
+    Sets up sysroot for board.
+
+    Raises:
+      * cros_build_lib.CommandResult if command failed.
+    """
+    chroot_util.SetupBoard('amd64-generic', update_chroot=False, update_host_packages=False)
 
   def GenerateCompileCommands(self, chroot_build_dir: str) -> str:
     """
