@@ -445,18 +445,35 @@ func runLabMachineAutoReboot(c *ssh.Client) {
 var reBuilderPath = regexp.MustCompile(`CHROMEOS_RELEASE_BUILDER_PATH=(.*)`)
 
 func getBuilderPath(c *ssh.Client) (string, error) {
-	// Read the /etc/lsb-release file.
-	lsbRelease, err := runCmdOutput(c, "cat /etc/lsb-release")
+	lsbRelease, err := readLsbRelease(c)
 	if err != nil {
-		return "", fmt.Errorf("get builder path: %s", err)
+		return "", fmt.Errorf("get builder path: failed to read lsb-release")
 	}
 
-	// Find the os version within the /etc/lsb-release file.
 	match := reBuilderPath.FindStringSubmatch(lsbRelease)
 	if match == nil {
 		return "", errors.New("get builder path: no builder path found in lsb-release")
 	}
 	return match[1], nil
+}
+
+var reBoard = regexp.MustCompile(`CHROMEOS_RELEASE_BOARD=(.*)`)
+
+func getBoard(c *ssh.Client) (string, error) {
+	lsbRelease, err := readLsbRelease(c)
+	if err != nil {
+		return "", fmt.Errorf("get board: failed to read lsb-release")
+	}
+
+	match := reBoard.FindStringSubmatch(lsbRelease)
+	if match == nil {
+		return "", errors.New("get board: no board found in lsb-release")
+	}
+	return match[1], nil
+}
+
+func readLsbRelease(c *ssh.Client) (string, error) {
+	return runCmdOutput(c, "cat /etc/lsb-release")
 }
 
 func isStatefulCorrupt(c *ssh.Client) bool {
