@@ -50,6 +50,24 @@
       "message": "Shall we add a few seconds interval here?",
       "revId": "a4c103608a5a9ddd68b0c79e8428c9c4afccc4a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c061875_8c107395",
+        "filename": "go/src/infra/cros/tlslib/provision.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2022-03-04T01:58:06Z",
+      "side": 1,
+      "message": "SG, let me add a static delay here",
+      "parentUuid": "3151cea7_71f7e4fd",
+      "revId": "a4c103608a5a9ddd68b0c79e8428c9c4afccc4a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
