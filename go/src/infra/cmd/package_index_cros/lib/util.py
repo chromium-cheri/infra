@@ -146,6 +146,19 @@ class CrosSdk:
     ] + package_names)
     CrosSdk._Exec(cmd)
 
+  def SetupBoard(self) -> None:
+    """
+    Builds given packages and preserves build artifcats.
+
+    Raises:
+      * cros_build_lib.CommandResult if command failed.
+    """
+    cmd = ' '.join([
+        'sudo', 'FEATURES=noclean', 'parallel_emerge', '--board',
+        self.setup.board
+    ] + package_names)
+    CrosSdk._Exec(cmd)
+
   def GenerateCompileCommands(self, chroot_build_dir: str) -> str:
     """
     Calls ninja and returns compile commands as a string.
