@@ -81,6 +81,14 @@ def _BuildParser():
     and want to regenerate, you may
     skip this option."""))
 
+  parser.add_argument('--with-setup',
+                      '--with_setup',
+                      action='store_true',
+                      default=False,
+                      dest='with_setup',
+                      help=textwrap.dedent("""\
+    Set up the board."""))
+
   parser.add_argument('--board',
                       '-b',
                       type=str,
@@ -178,7 +186,7 @@ def main():
 
   cache_provider.package_cache = None
   conductor = Conductor(setup=setup, cache_provider=cache_provider)
-  conductor.Prepare(package_names=args.packages, with_build=args.with_build)
+  conductor.Prepare(package_names=args.packages, with_build=args.with_build, with_setup=args.with_setup)
   conductor.DoMagic(cdb_output_file=args.compile_commands_file,
                     targets_output_file=args.gn_targets_file,
                     build_output_dir=args.build_dir)
