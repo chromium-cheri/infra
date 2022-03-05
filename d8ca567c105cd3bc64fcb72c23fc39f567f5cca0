@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31a6c81f_621585a6",
+        "filename": "go/src/infra/cros/recovery/logger/logger.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2022-03-05T01:21:52Z",
+      "side": 1,
+      "message": "I might be reading this wrong but leveled logging seems to broken altogether.\n\n1. These all seem to always print — there is no way to set the log level and no way nothing in the code checks for it.\n2. There is nothing to indicate what log level something was printed at.",
+      "revId": "d8ca567c105cd3bc64fcb72c23fc39f567f5cca0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d20a26b3_ecbd19c3",
+        "filename": "go/src/infra/cros/recovery/logger/logger.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2022-03-05T01:21:52Z",
+      "side": 1,
+      "message": "This make the logging not concurrency safe which is a big problem.",
+      "revId": "d8ca567c105cd3bc64fcb72c23fc39f567f5cca0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56bf5ac9_a3bba875",
+        "filename": "go/src/infra/cros/recovery/logger/logger.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2022-03-05T01:21:52Z",
+      "side": 1,
+      "message": "This make the logging not concurrency safe which is a big problem.",
+      "revId": "d8ca567c105cd3bc64fcb72c23fc39f567f5cca0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16c1eb24_2a2d9528",
+        "filename": "go/src/infra/cros/recovery/logger/logger.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2022-03-05T01:21:52Z",
+      "side": 1,
+      "message": "This is of limited usefulness in the world of multi-concurrency. You can\u0027t rely on indentation because multiple Goroutines could be logging at the same time.",
+      "revId": "d8ca567c105cd3bc64fcb72c23fc39f567f5cca0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
