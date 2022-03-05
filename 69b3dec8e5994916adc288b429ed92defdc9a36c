@@ -16,6 +16,23 @@
       "message": "This is a feature/function request from Bryan. The related bug is : https://b.corp.google.com/issues/221959806\n\nThanks,\nDavid",
       "revId": "69b3dec8e5994916adc288b429ed92defdc9a36c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7994d158_49ddc17b",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-05T04:20:35Z",
+      "side": 1,
+      "message": "can we move it to components.linux? as it will work for other devcies also\n\n+ please add test for that function",
+      "revId": "69b3dec8e5994916adc288b429ed92defdc9a36c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
