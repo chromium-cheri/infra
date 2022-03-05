@@ -22,6 +22,30 @@
       },
       "revId": "3d6de240deaafadba600d26033d668f23d2dcef4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5a8ade0_6b0d500c",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/IssueWizardConfig.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2022-03-05T00:29:31Z",
+      "side": 0,
+      "message": "this value is never send to backend in the old issue wizard",
+      "parentUuid": "d0e0a919_0df7a052",
+      "range": {
+        "startLine": 337,
+        "startChar": 0,
+        "endLine": 344,
+        "endChar": 0
+      },
+      "revId": "3d6de240deaafadba600d26033d668f23d2dcef4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
