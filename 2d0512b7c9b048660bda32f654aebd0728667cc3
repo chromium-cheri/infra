@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea4703e3_e5c5558e",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/dutinfo/dutinfo.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2022-03-05T20:05:54Z",
+      "side": 1,
+      "message": "Tracking in b/222863687.\n\nMarking this as resolved since the logging code will be removed post release in 2-4 weeks anyway.",
+      "parentUuid": "85d6d188_ec040bb3",
+      "range": {
+        "startLine": 15,
+        "startChar": 1,
+        "endLine": 15,
+        "endChar": 38
+      },
+      "revId": "2d0512b7c9b048660bda32f654aebd0728667cc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bbe274cc_aa2951ea",
