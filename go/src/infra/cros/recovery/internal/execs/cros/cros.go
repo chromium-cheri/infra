@@ -234,6 +234,29 @@ func PathHasEnoughValue(ctx context.Context, r execs.Runner, dutName string, pat
 	return nil
 }
 
+// PathOccupiedSpacePercentage will find the percentage indicating the occupied space under the specified path.
+func PathOccupiedSpacePercentage(ctx context.Context, r execs.Runner, path string) (float64, error) {
+	if err := IsPathExist(ctx, r, path); err != nil {
+		return -1, errors.Annotate(err, "path occupied space percentage: path: %q not exist", path).Err()
+	}
+	var cmd string
+	cmd = fmt.Sprintf(`df %s | tail -1`, path)
+	output, err := r(ctx, time.Minute, cmd)
+	if err != nil {
+		return -1, errors.Annotate(err, "path occupied space percentage").Err()
+	}
+	// The 5th element is the percentage value of the free disk space for this path.
+	outputList := strings.Fields(output)
+	percentageString := strings.TrimRight(outputList[4], "%")
+	occupied, err := strconv.ParseFloat(percentageString, 64)
+	if err != nil {
+		log.Error(ctx, err.Error())
+		return -1, errors.Annotate(err, "path occupied space percentage").Err()
+	}
+	log.Info(ctx, "Found %v%% occupied space under %s", occupied, path)
+	return occupied, nil
+}
+
 // hasOnlySingleLine determines if the given string is only one single line.
 func hasOnlySingleLine(ctx context.Context, s string) bool {
 	if s == "" {
