@@ -85,6 +85,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "13c80a7a_bab8b730",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/dutinfo/dutinfo.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2022-03-05T06:46:13Z",
+      "side": 1,
+      "message": "Would you like me to extra this out into a function now that it has grown?",
+      "parentUuid": "08789fea_75def051",
+      "revId": "2d0512b7c9b048660bda32f654aebd0728667cc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "975fdb3c_8d5a8b53",
         "filename": "go/src/infra/cros/recovery/internal/localtlw/dutinfo/dutinfo.go",
         "patchSetId": 2
