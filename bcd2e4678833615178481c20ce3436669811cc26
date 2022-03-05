@@ -16,6 +16,24 @@
       "message": "Please add a comment saying that this mechanism does not support recursion.",
       "revId": "bcd2e4678833615178481c20ce3436669811cc26",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fc21b93_ed09b285",
+        "filename": "go/src/infra/cros/recovery/internal/retry/retry.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-05T04:25:17Z",
+      "side": 1,
+      "message": "applied remove the tag before stop to avoid the issue.",
+      "parentUuid": "3243043a_fba1c05e",
+      "revId": "bcd2e4678833615178481c20ce3436669811cc26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
