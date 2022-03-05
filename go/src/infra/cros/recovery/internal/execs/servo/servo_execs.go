@@ -834,6 +834,7 @@ func servoHostV3RebootExec(ctx context.Context, info *execs.ExecInfo) error {
 	}
 	log.Debug(ctx, "Servo Host V3 Reboot: reboot is successful")
 	return nil
+	// hahaha
 }
 
 func init() {
