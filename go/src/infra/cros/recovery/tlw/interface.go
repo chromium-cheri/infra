@@ -7,6 +7,7 @@ package tlw
 
 import (
 	"context"
+	"fmt"
 
 	"go.chromium.org/chromiumos/config/go/api/test/xmlrpc"
 
@@ -369,6 +370,10 @@ type BluetoothPeerHost struct {
 	Name string
 	// State of the device.
 	State BluetoothPeerState
+}
+
+func (btp *BluetoothPeerHost) String() string {
+	return fmt.Sprintf("BluetoothPeerHost(Name: %s, State: %s)", btp.Name, btp.State)
 }
 
 // ServoHost holds info about host to manage servod services and verify connected servo devices.
