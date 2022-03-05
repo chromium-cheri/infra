@@ -125,6 +125,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc3114f7_073a1a6a",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/dutinfo/dutinfo.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2022-03-05T20:06:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13c80a7a_bab8b730",
+      "revId": "2d0512b7c9b048660bda32f654aebd0728667cc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "975fdb3c_8d5a8b53",
