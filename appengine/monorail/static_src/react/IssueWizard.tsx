@@ -98,7 +98,7 @@ export function IssueWizard(props: Props): ReactElement {
         textValues.stepsToReproduce,
         textValues.describeProblem,
         comments, textValues.osName,
-        textValues.chromeVersion
+        textValues.chromeVersion,
         textValues.channel);
       const labels = buildIssueLabels(category, textValues.osName, textValues.chromeVersion, labelsByCategory.get(category));
 
