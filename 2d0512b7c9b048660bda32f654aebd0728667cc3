@@ -1,0 +1,130 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f03c6b2d_4bee4945",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/dutinfo/dutinfo.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-05T04:18:18Z",
+      "side": 1,
+      "message": "please \"infra/cros/recovery/internal/log\" so it will use logger shared in recovery or pass logger directly to dut convertion for logging data.",
+      "range": {
+        "startLine": 15,
+        "startChar": 1,
+        "endLine": 15,
+        "endChar": 38
+      },
+      "revId": "2d0512b7c9b048660bda32f654aebd0728667cc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbe274cc_aa2951ea",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/dutinfo/dutinfo.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-05T04:18:18Z",
+      "side": 1,
+      "message": "can we extra that converted as in-depended function?",
+      "revId": "2d0512b7c9b048660bda32f654aebd0728667cc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "975fdb3c_8d5a8b53",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/dutinfo/dutinfo.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-05T04:18:18Z",
+      "side": 1,
+      "message": "please extract it to state converter function in ufs_converters.go",
+      "range": {
+        "startLine": 150,
+        "startChar": 3,
+        "endLine": 159,
+        "endChar": 4
+      },
+      "revId": "2d0512b7c9b048660bda32f654aebd0728667cc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fad539a_bde668d7",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/dutinfo/dutinfo.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-05T04:18:18Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 168,
+        "startChar": 9,
+        "endLine": 168,
+        "endChar": 14
+      },
+      "revId": "2d0512b7c9b048660bda32f654aebd0728667cc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1c1eaa0_349547d7",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/dutinfo/dutinfo.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-05T04:18:18Z",
+      "side": 1,
+      "message": "why bluetooth loop is not part of it as e have two values right now the count of devices of the GetBluetoothPeers collection in UFS. probably we need mix them to have single function to produce data.",
+      "revId": "2d0512b7c9b048660bda32f654aebd0728667cc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "535464fb_33eb22b7",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/dutinfo/dutinfo.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-05T04:18:18Z",
+      "side": 1,
+      "message": "please Debug info if that is not critical info.",
+      "range": {
+        "startLine": 185,
+        "startChar": 9,
+        "endLine": 185,
+        "endChar": 14
+      },
+      "revId": "2d0512b7c9b048660bda32f654aebd0728667cc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
