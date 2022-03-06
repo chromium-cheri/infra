@@ -16,6 +16,57 @@
       "message": "I will test more later agains device in the lab after merge it.",
       "revId": "9c4dc47087541b333348bdce94635f39a5c850e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb0be5ab_e56caa17",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-03-06T22:38:59Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "9c4dc47087541b333348bdce94635f39a5c850e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f360db1f_4e6bd4d1",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_battery_exec.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-03-06T22:38:59Z",
+      "side": 1,
+      "message": "Just wanted to check, we are not using the logger from package internal/log here. Is this different on-purpose from other logging calls?",
+      "revId": "9c4dc47087541b333348bdce94635f39a5c850e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d98a9d18_6628cfce",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_battery_exec.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-03-06T22:38:59Z",
+      "side": 1,
+      "message": "For future, should we also create a argsMap.AsFloat64 method? \n\nIf so, we can do that in a separate CL, and leave a TODO (perhaps in my name) to make such a change and then comeback and change it here too.",
+      "revId": "9c4dc47087541b333348bdce94635f39a5c850e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
