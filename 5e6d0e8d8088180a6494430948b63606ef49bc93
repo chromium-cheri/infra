@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9dbbbf46_44484be4",
+        "filename": "go/src/infra/appengine/gofindit/compilefailureanalysis/heuristic/heuristic_analysis.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-03-06T19:43:26Z",
+      "side": 1,
+      "message": "Optional: How long do these requests take?  should they be done in parallel with each other and with the changelog request?\n\nIf you decide this is useful, some of the standard LUCI functions can help, eg. https://pkg.go.dev/go.chromium.org/luci@v0.0.0-20220305021829-6fe1639270fc/common/sync/parallel",
+      "revId": "5e6d0e8d8088180a6494430948b63606ef49bc93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fb5a62a_1b0cf142",
+        "filename": "go/src/infra/appengine/gofindit/util/network.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-03-06T19:43:26Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this use auth.AsProject?",
+      "range": {
+        "startLine": 22,
+        "startChar": 48,
+        "endLine": 22,
+        "endChar": 54
+      },
+      "revId": "5e6d0e8d8088180a6494430948b63606ef49bc93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
