@@ -70,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "baa27fa3_ae54231f",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_power.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-03-06T19:32:38Z",
+      "side": 1,
+      "message": "Per our discussion, I have also moved the constants and functions used by servo_power.go to components/servo. \n\nA bug to track the migration of all other functions from internals/execs/servo to internal/components/servo has been created and mentioned in the TODO comments.",
+      "parentUuid": "96f3fb08_1f8f32f1",
+      "revId": "71a29104ee3f684eac0f0424e8bd2de7cbdc58e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8f40f4e6_8fc0cee7",
