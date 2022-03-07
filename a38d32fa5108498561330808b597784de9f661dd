@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a11771b_6da74676",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/dutinfo/dutinfo.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-07T18:08:49Z",
+      "side": 1,
+      "message": "please set `continue` to avoid creating hosts without hostname or states.",
+      "range": {
+        "startLine": 193,
+        "startChar": 3,
+        "endLine": 193,
+        "endChar": 65
+      },
+      "revId": "a38d32fa5108498561330808b597784de9f661dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "affb7d99_9218cb60",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/dutinfo/dutinfo.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-07T18:08:49Z",
+      "side": 1,
+      "message": "please add reason why we removing the data we converted before to avoid confusion when somebody will read the code.",
+      "range": {
+        "startLine": 202,
+        "startChar": 1,
+        "endLine": 202,
+        "endChar": 44
+      },
+      "revId": "a38d32fa5108498561330808b597784de9f661dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
