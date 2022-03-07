@@ -15,13 +15,14 @@ import (
 	b64 "encoding/base64"
 	"fmt"
 	"io"
+	"io/ioutil"
 	"log"
 	"os"
 	"os/exec"
 	"path/filepath"
 
 	"github.com/golang/protobuf/jsonpb"
-	"go.chromium.org/luci/auth"
+	luciauth "go.chromium.org/luci/auth"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/luciexe/build"
 
@@ -62,6 +63,7 @@ func main() {
 	} else {
 		build.Main(input, &writeOutputProps, &mergeOutputProps,
 			func(ctx context.Context, args []string, state *build.State) error {
+
 				// TODO(otabek@): Add custom logger.
 				lg := logger.NewLogger()
 
@@ -78,14 +80,53 @@ func main() {
 				// for the process as a whole. This will also indirectly influence lg.
 				log.SetOutput(os.Stderr)
 
+				// TODO(gregorynisbet): Remove canary.
+				// Write a labpack canary file with contents that are unique.
+				err := ioutil.WriteFile("./_labpack_canary", []byte("46182c32-2c9d-4abd-a029-54a71c90261e"), 0b110_110_110)
+				if err == nil {
+					lg.Info("successfully wrote canary file")
+				} else {
+					lg.Error("failed to write canary file: %s", err)
+				}
+
 				res := &steps.LabpackResponse{Success: true}
-				err := internalRun(ctx, input, state, lg)
+				err = internalRun(ctx, input, state, lg)
 				if err != nil {
 					res.Success = false
 					res.FailReason = err.Error()
 					lg.Debug("Finished with err: %s", err)
 				}
 				writeOutputProps(res)
+
+				// Actually persist the logs
+				swarmingTaskID := state.Infra().GetSwarming().GetTaskId()
+				if swarmingTaskID == "" {
+					// Failed to get the swarming task, log and move on.
+					lg.Error("Swarming task is empty!")
+				} else {
+					// upload.Upload can potentially loop for a long time. Set a timeout of 30s.
+					//
+					// Also, protect ourselves from this task by running it as a subprocess.
+					// See b:223230183 for details.
+
+					exec.Cmd{
+						Path: "/usr/bin/timeout",
+						Args: []string{
+							"30s",
+							"paris-uploader",
+							"upload",
+							"-local",
+							".",
+							"-gs",
+							// TODO(gregorynisbet): Allow this parameter to be overridden from outside.
+							fmt.Sprintf("gs://chromeos-autotest-results/swarming-%s", swarmingTaskID),
+						},
+						// Forward both this things streams to our stderr.
+						Stdout: os.Stderr,
+						Stderr: os.Stderr,
+					}.Run()
+				}
+
 				// if err is nil then will marked as SUCCESS
 				return err
 			},
@@ -120,7 +161,7 @@ func internalRun(ctx context.Context, in *steps.LabpackInput, state *build.State
 	var metrics metrics.Metrics
 	if !in.GetNoMetrics() {
 		var err error
-		metrics, err = karte.NewMetrics(ctx, kclient.ProdConfig(auth.Options{}))
+		metrics, err = karte.NewMetrics(ctx, kclient.ProdConfig(luciauth.Options{}))
 		if err == nil {
 			lg.Info("internal run: metrics client successfully created.")
 		} else {
