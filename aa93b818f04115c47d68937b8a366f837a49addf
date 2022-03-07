@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dcc11ada_b5e62a48",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 639,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-07T18:24:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d0b180f_459e8654",
+      "revId": "aa93b818f04115c47d68937b8a366f837a49addf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5d27b413_8d5dc096",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-03-07T17:12:06Z",
       "side": 1,
       "message": "What is the better logic other than the current versionMap? Maybe mention briefly",
+      "revId": "aa93b818f04115c47d68937b8a366f837a49addf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c5711cc_e5eaaaef",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 645,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-07T18:24:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5d27b413_8d5dc096",
       "revId": "aa93b818f04115c47d68937b8a366f837a49addf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
