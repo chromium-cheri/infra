@@ -9,6 +9,7 @@ import (
 	"io/ioutil"
 	"path/filepath"
 
+	"cloud.google.com/go/bigquery"
 	"cloud.google.com/go/storage"
 	"google.golang.org/protobuf/encoding/protojson"
 
@@ -60,6 +61,9 @@ type Updater struct {
 
 	// OutDir is a path to the directory where to write output files.
 	OutDir string
+
+	// BqTable is the destination BigQuery table to export metadata rows.
+	BqTable *bigquery.Table
 }
 
 // Run updates the metadata stored in GCS.
@@ -89,6 +93,11 @@ func (u *Updater) run(ctx context.Context) error {
 		// Write in new format.
 		work <- func() error {
 			return u.writeMapping(ctx, "metadata_computed.json", mapping, true)
+		}
+
+		// Write to BigQuery.
+		work <- func() error {
+			return u.bqExport(ctx, mapping)
 		}
 	})
 	if err != nil {
