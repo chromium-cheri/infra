@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e80f8fef_016b422e",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/services/services.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2022-03-07T20:23:47Z",
+      "side": 1,
+      "message": "It should be \n\"-dut_address\", dutAddress(dut)",
+      "revId": "b07643cb2a7ad5451e602b5b07a21beadea435ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
