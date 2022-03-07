@@ -1,0 +1,50 @@
+// Copyright 2022 The Chromium Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+syntax = "proto3";
+
+package chrome.dir_metadata;
+
+option go_package = "infra/tools/dirmd/proto;dirmdpb";
+
+import "google/protobuf/timestamp.proto";
+import "infra/tools/dirmd/proto/chromeos/chromeos.proto";
+import "infra/tools/dirmd/proto/dir_metadata.proto";
+
+// DirBQRow describes a row in BigQuery table for dir metadata.
+message DirBQRow {
+  // Git project of the directories.
+  // E.g. chromium/src.
+  string project = 1;
+
+  // Directory name, relative to the root.
+  string dir = 2;
+
+  // Monorail metadata. Its component field should always map to the same
+  // team_email field (see below) for every directory that it is listed in.
+  Monorail monorail = 3;
+
+  // The team responsible for the directory. Only a single email is allowed.
+  // For example, “team-email@chromium.org”.
+  string team_email = 4;
+
+  // The code in this directory is specific to this OS.
+  OS os = 5;
+
+  // WPT-specific metadata.
+  WPT wpt = 6;
+
+  // Private buganizer metadata.
+  Buganizer buganizer = 7;
+
+  // Public buganizer metadata.
+  Buganizer buganizer_public = 8;
+
+  // ChromeOS specific metadata.
+  chrome.dir_metadata.chromeos.ChromeOS chromeos = 9;
+
+  // Partition_time is used to partition the table.
+  // It is the time dirmd starts the BigQuery export process.
+  google.protobuf.Timestamp partition_time = 10;
+}
