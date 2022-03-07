@@ -39,6 +39,30 @@
       },
       "revId": "5e89480888901a05b8925197c3e374507f408181",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1dc8551_046591dd",
+        "filename": "recipes/recipe_modules/snoopy/api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2022-03-07T22:51:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e99e1085_ad2c49a5",
+      "range": {
+        "startLine": 54,
+        "startChar": 70,
+        "endLine": 55,
+        "endChar": 14
+      },
+      "revId": "5e89480888901a05b8925197c3e374507f408181",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
