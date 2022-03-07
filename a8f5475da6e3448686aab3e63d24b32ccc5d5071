@@ -126,6 +126,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "792535c6_5382006d",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/dutinfo/dutinfo.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2022-03-07T21:58:21Z",
+      "side": 1,
+      "message": "Interesting, seems like not just `vet` but also the compiler complains for impossible type switches (did it always?).\n\nhttps://go.dev/play/p/xb9t-l0Cje6",
+      "parentUuid": "33ded563_2b8bf1da",
+      "revId": "a8f5475da6e3448686aab3e63d24b32ccc5d5071",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "17f367c8_c8167234",
