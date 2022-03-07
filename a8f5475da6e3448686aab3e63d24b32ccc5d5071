@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "05d27b6a_06a164cc",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/dutinfo/dutinfo.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2022-03-07T20:42:47Z",
+      "side": 1,
+      "message": "Sync\u0027d offline: The error was not on compiling as Otabek was thinking. Like mentioned in the previous comment, it was a linter warning.",
+      "parentUuid": "bb2c0a60_22c66cef",
+      "revId": "a8f5475da6e3448686aab3e63d24b32ccc5d5071",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "17f367c8_c8167234",
         "filename": "go/src/infra/cros/recovery/internal/localtlw/dutinfo/dutinfo.go",
         "patchSetId": 7
@@ -150,6 +168,30 @@
       "side": 1,
       "message": "there is methods https://source.corp.google.com/chromium_infra/go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/peripherals.pb.go;l\u003d1223",
       "parentUuid": "fddfc9e0_7d9f3a3b",
+      "range": {
+        "startLine": 190,
+        "startChar": 16,
+        "endLine": 190,
+        "endChar": 27
+      },
+      "revId": "a8f5475da6e3448686aab3e63d24b32ccc5d5071",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f09c4bf_fa90d670",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/dutinfo/dutinfo.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2022-03-07T20:42:47Z",
+      "side": 1,
+      "message": "That is not correct. What you are linking to is on the type `*BluetoothPeer`. Here `d` as the type `*BluetoothPeer_RaspberryPi`.",
+      "parentUuid": "59163662_f099b90b",
       "range": {
         "startLine": 190,
         "startChar": 16,
