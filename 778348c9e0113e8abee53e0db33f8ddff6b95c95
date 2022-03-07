@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f68bc04c_1c70e7f1",
+        "filename": "recipes/recipe_modules/snoopy/api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-03-07T19:22:19Z",
+      "side": 1,
+      "message": "what does this comment mean?",
+      "range": {
+        "startLine": 19,
+        "startChar": 17,
+        "endLine": 19,
+        "endChar": 61
+      },
+      "revId": "778348c9e0113e8abee53e0db33f8ddff6b95c95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "690edd21_382bf991",
+        "filename": "recipes/recipe_modules/snoopy/api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-03-07T19:22:19Z",
+      "side": 1,
+      "message": "Should we just retrieve that in this module itself. Recipe name can be accessed via `self.m.properties[\u0027recipes\u0027]`. I think if we are asking user to provide it, they will likely do the same thing. Therefore, why not just fetch the recipe name inside this function to prevent users supplying the wrong data or not supplying at all.",
+      "revId": "778348c9e0113e8abee53e0db33f8ddff6b95c95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "370ee8c7_92c691f5",
+        "filename": "recipes/recipe_modules/snoopy/api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-03-07T19:22:19Z",
+      "side": 1,
+      "message": "If this is documented, I think we should explicitly check in this function that `(recipe and stage \u003d\u003d \u0027start\u0027) \u003d\u003d true`",
+      "range": {
+        "startLine": 55,
+        "startChar": 19,
+        "endLine": 55,
+        "endChar": 70
+      },
+      "revId": "778348c9e0113e8abee53e0db33f8ddff6b95c95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "065105c8_177f586d",
+        "filename": "recipes/recipe_modules/snoopy/api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-03-07T19:22:19Z",
+      "side": 1,
+      "message": "The default value has been specified in the snoopy_broker tool already: https://chrome-internal.googlesource.com/infra/infra_internal/+/HEAD/go/src/infra_internal/tools/snoopy/broker/cmd/snoopy_broker/main.go#78\n\nTherefore, I wouldn\u0027t provide any default value here but simply rely on the tool to use its own default value. This way, if we happen to change the default endpoint, we don\u0027t need to change it to two places.\n\ntl;dr: I\u0027d change the kwarg to `snoopy_url\u003dNone` and only add `-backend-url` flag when snoopy_url is provided.",
+      "range": {
+        "startLine": 56,
+        "startChar": 60,
+        "endLine": 57,
+        "endChar": 45
+      },
+      "revId": "778348c9e0113e8abee53e0db33f8ddff6b95c95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9126f4ba_c264a5b6",
+        "filename": "recipes/recipe_modules/snoopy/examples/usage.expected/simple.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-03-07T19:22:19Z",
+      "side": 1,
+      "message": "nit: I think we should just omit this flag when recipe is not provided.",
+      "range": {
+        "startLine": 49,
+        "startChar": 1,
+        "endLine": 50,
+        "endChar": 9
+      },
+      "revId": "778348c9e0113e8abee53e0db33f8ddff6b95c95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
