@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d0b180f_459e8654",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 639,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-03-07T17:12:06Z",
+      "side": 1,
+      "message": "repeated requested?",
+      "revId": "aa93b818f04115c47d68937b8a366f837a49addf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d27b413_8d5dc096",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 645,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-03-07T17:12:06Z",
+      "side": 1,
+      "message": "What is the better logic other than the current versionMap? Maybe mention briefly",
+      "revId": "aa93b818f04115c47d68937b8a366f837a49addf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f03a6ea_0427aa66",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 649,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-03-07T17:12:06Z",
+      "side": 1,
+      "message": "does getDevice work on peripheral devices?",
+      "range": {
+        "startLine": 649,
+        "startChar": 15,
+        "endLine": 649,
+        "endChar": 24
+      },
+      "revId": "aa93b818f04115c47d68937b8a366f837a49addf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3736796_89060150",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 666,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-03-07T17:12:06Z",
+      "side": 1,
+      "message": "This looks like with different devices we need to add more cases for paris. My impression was we want to use stableversion to abstract out handling the type of devices in paris.",
+      "revId": "aa93b818f04115c47d68937b8a366f837a49addf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
