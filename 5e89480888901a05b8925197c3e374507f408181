@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88e93840_71fc8f86",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-03-07T22:48:52Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "5e89480888901a05b8925197c3e374507f408181",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e99e1085_ad2c49a5",
+        "filename": "recipes/recipe_modules/snoopy/api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-03-07T22:48:52Z",
+      "side": 1,
+      "message": "you mean snoopy_broker tool?",
+      "range": {
+        "startLine": 54,
+        "startChar": 70,
+        "endLine": 55,
+        "endChar": 14
+      },
+      "revId": "5e89480888901a05b8925197c3e374507f408181",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
