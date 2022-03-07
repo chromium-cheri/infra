@@ -33,6 +33,24 @@
       "message": "Should we attach a go-doc string with this function?",
       "revId": "c7b7be5631d7ab6aad8ae185f20ea5336816e0c5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf3e9c7e_5cde97e7",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/power/power_info.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-07T18:26:35Z",
+      "side": 1,
+      "message": "That is private method. The docs mostly is optional as all public methods has it.",
+      "parentUuid": "a07d3864_bc37eae3",
+      "revId": "c7b7be5631d7ab6aad8ae185f20ea5336816e0c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
