@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "97df4b91_7ac55fce",
+        "filename": "go/src/infra/cros/recovery/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 826,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-03-07T22:03:22Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "81413e4a_6c388347",
+      "range": {
+        "startLine": 826,
+        "startChar": 1,
+        "endLine": 826,
+        "endChar": 30
+      },
+      "revId": "658f11909569ade856c1a0aac9bd2fc7bbbb29b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a42383ae_34ca90f4",
@@ -41,6 +65,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f309f59e_05549081",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 842,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-03-07T22:03:22Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a42383ae_34ca90f4",
+      "revId": "658f11909569ade856c1a0aac9bd2fc7bbbb29b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1d0bb794_095425ec",
@@ -54,6 +96,24 @@
       "writtenOn": "2022-03-05T04:11:03Z",
       "side": 1,
       "message": "we need sleep for 1 sec after each action.",
+      "revId": "658f11909569ade856c1a0aac9bd2fc7bbbb29b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72202f1d_3e8446ec",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 872,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-03-07T22:03:22Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1d0bb794_095425ec",
       "revId": "658f11909569ade856c1a0aac9bd2fc7bbbb29b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
