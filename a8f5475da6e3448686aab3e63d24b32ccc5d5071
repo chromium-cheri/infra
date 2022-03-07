@@ -92,6 +92,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b1f20acd_cf9b95eb",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/dutinfo/dutinfo.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-07T21:40:04Z",
+      "side": 1,
+      "message": "I have tested patch 4 in local and what did i got.\n```\n[ otabek@otabek 13:33:53:~/cr/infra/go/src/infra/cros/recovery] \n$go test ./...\n# infra/cros/recovery/internal/localtlw/dutinfo\ninternal/localtlw/dutinfo/dutinfo.go:189:3: impossible type switch case: btp.GetDevice() (type \"infra/unifiedfleet/api/v1/models/chromeos/lab\".isBluetoothPeer_Device) cannot have dynamic type *\"infra/unifiedfleet/api/v1/models/chromeos/lab\".RaspberryPi (missing \"infra/unifiedfleet/api/v1/models/chromeos/lab\".isBluetoothPeer_Device method)\n```\n\nThe goal of comment just to ask to do pre-review testing.",
+      "parentUuid": "62606bc9_02536f4f",
+      "revId": "a8f5475da6e3448686aab3e63d24b32ccc5d5071",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "17f367c8_c8167234",
         "filename": "go/src/infra/cros/recovery/internal/localtlw/dutinfo/dutinfo.go",
         "patchSetId": 7
@@ -234,6 +252,30 @@
       "side": 1,
       "message": "To save everyone time on this, here\u0027s output followed by the code showing there are 0 methods on that type.\n\n```\nNumber of methods for type *ufspb.BluetoothPeer_RaspberryPi: 0\n```\n\n```\npackage main\n\nimport (\n\t\"fmt\"\n\tufslab \"infra/unifiedfleet/api/v1/models/chromeos/lab\"\n\t\"reflect\"\n)\n\nfunc main() {\n\tvar d *ufslab.BluetoothPeer_RaspberryPi\n\tt :\u003d reflect.TypeOf(d)\n\tfmt.Printf(\"Number of methods for type %T: %d\\n\", d, t.NumMethod())\n}\n```",
       "parentUuid": "7f09c4bf_fa90d670",
+      "range": {
+        "startLine": 190,
+        "startChar": 16,
+        "endLine": 190,
+        "endChar": 27
+      },
+      "revId": "a8f5475da6e3448686aab3e63d24b32ccc5d5071",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d77a4aa5_a5334e9b",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/dutinfo/dutinfo.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-07T21:40:04Z",
+      "side": 1,
+      "message": "ok as i see.\nswaitch based on the type `switch d :\u003d btp.GetDevice().(type)` but it is still set value to the `d` and it does not have method.\n\nI have miss-read that. \nWhat i mean is to use  `btp.GetRaspberryPi().GetHostname()` as type was something new for me.",
+      "parentUuid": "c2bd2158_a4cf54e5",
       "range": {
         "startLine": 190,
         "startChar": 16,
