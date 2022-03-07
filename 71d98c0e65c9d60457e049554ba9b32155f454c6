@@ -1,0 +1,170 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce31d8d4_3ad137bd",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/cros.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-07T18:49:25Z",
+      "side": 1,
+      "message": "i am a little bit confuse here in sequence of actions.\n1) the power.ReadPowerInfo is use ssh if it fail then we check if device is ssh-able and if yes then read data from DUT info. Why ping is important to read data from DUT info?\n2) original logic is try to read from DUT info and if fail then try to read from the DUT.\n```\npower_info \u003d self.host_info_store.get().get_label_value(\u0027power\u0027)\n if power_info:\n      has_battery \u003d power_info \u003d\u003d \u0027battery\u0027\n   elif self.is_up_fast():\n            # when running local tests host_info is not available, so we\n            # need to determine whether the host has battery by checking\n            # from host side.\n            logging.debug(\u0027Label `power` is not found in host_info, checking\u0027\n                          \u0027 if the host has battery from host side.\u0027)\n            has_battery \u003d self.has_battery()\n```\n\nI think reading data from DUT is more stable way to say if we have a battery but i think the logic is not finished and required some case coverage like \n1) if DUT is not expected by DUT info then stop \n2) if we can read info from DUT and battery is not present then stop\n3) otherwise we have a battery.",
+      "range": {
+        "startLine": 29,
+        "startChar": 1,
+        "endLine": 33,
+        "endChar": 2
+      },
+      "revId": "71d98c0e65c9d60457e049554ba9b32155f454c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c36d09b3_4708a0c0",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/power/power_info.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-07T18:49:25Z",
+      "side": 1,
+      "message": "Sorry i was not sure you moving it fully as part of the CLs. and it cause some duplication fro you with my CL.\n\nProbably just set note in original file will avoid to create more duplication.",
+      "revId": "71d98c0e65c9d60457e049554ba9b32155f454c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebd60287_c957325e",
+        "filename": "go/src/infra/cros/recovery/internal/components/servo/servo.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-07T18:49:25Z",
+      "side": 1,
+      "message": "that is duplicate of UpdateUSBVisibility method",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 1
+      },
+      "revId": "71d98c0e65c9d60457e049554ba9b32155f454c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8683623_8a6c0d34",
+        "filename": "go/src/infra/cros/recovery/internal/components/servo/servo_power.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-07T18:49:25Z",
+      "side": 1,
+      "message": "why are they public?",
+      "range": {
+        "startLine": 23,
+        "startChar": 1,
+        "endLine": 23,
+        "endChar": 16
+      },
+      "revId": "71d98c0e65c9d60457e049554ba9b32155f454c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f66eb49_4db3cef0",
+        "filename": "go/src/infra/cros/recovery/internal/components/servo/servod.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-07T18:49:25Z",
+      "side": 1,
+      "message": "that is very cool.",
+      "revId": "71d98c0e65c9d60457e049554ba9b32155f454c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87378f59_ed136870",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-07T18:49:25Z",
+      "side": 1,
+      "message": "nit: i think todo for const need to stay over the const.",
+      "range": {
+        "startLine": 32,
+        "startChar": 1,
+        "endLine": 35,
+        "endChar": 35
+      },
+      "revId": "71d98c0e65c9d60457e049554ba9b32155f454c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc25fab7_98244aa2",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-07T18:49:25Z",
+      "side": 1,
+      "message": "the logic in function does not match what it is doing here.",
+      "revId": "71d98c0e65c9d60457e049554ba9b32155f454c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e85b545_526cc4b6",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-07T18:49:25Z",
+      "side": 1,
+      "message": "please use `UpdateUSBVisibility(ctx, USBVisibleDUT servod)`  for switch the path",
+      "range": {
+        "startLine": 32,
+        "startChar": 17,
+        "endLine": 32,
+        "endChar": 35
+      },
+      "revId": "71d98c0e65c9d60457e049554ba9b32155f454c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
