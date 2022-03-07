@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bb2c0a60_22c66cef",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/dutinfo/dutinfo.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-07T20:38:43Z",
+      "side": 1,
+      "message": "if there is no test you can created them to test the logic as minimum check on building as what happening in CQ.\n\nalst option to run dry-run in CQ",
+      "parentUuid": "6f36efe7_cbecc420",
+      "revId": "a8f5475da6e3448686aab3e63d24b32ccc5d5071",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "17f367c8_c8167234",
         "filename": "go/src/infra/cros/recovery/internal/localtlw/dutinfo/dutinfo.go",
         "patchSetId": 7
@@ -108,6 +126,30 @@
       "side": 1,
       "message": "There are no getters to get the concrete `oneof` type like here. Other fields already do use getters.\n\nFeel free to reopen if this is incorrect.",
       "parentUuid": "9599bd73_460cfd02",
+      "range": {
+        "startLine": 190,
+        "startChar": 16,
+        "endLine": 190,
+        "endChar": 27
+      },
+      "revId": "a8f5475da6e3448686aab3e63d24b32ccc5d5071",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59163662_f099b90b",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/dutinfo/dutinfo.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-07T20:38:43Z",
+      "side": 1,
+      "message": "there is methods https://source.corp.google.com/chromium_infra/go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/peripherals.pb.go;l\u003d1223",
+      "parentUuid": "fddfc9e0_7d9f3a3b",
       "range": {
         "startLine": 190,
         "startChar": 16,
