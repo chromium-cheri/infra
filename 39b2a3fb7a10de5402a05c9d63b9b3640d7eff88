@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86098b29_ed18c1de",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-07T18:51:58Z",
+      "side": 1,
+      "message": "% comment",
+      "revId": "39b2a3fb7a10de5402a05c9d63b9b3640d7eff88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b574419_c4605927",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/dutinfo/dutinfo.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-07T18:51:58Z",
+      "side": 1,
+      "message": "i am not agree to use different logger here as it will fix more complicated when we will address logging in library. but i think we can keep it as the logic will be mostly changes in short time.",
+      "range": {
+        "startLine": 201,
+        "startChar": 1,
+        "endLine": 201,
+        "endChar": 117
+      },
+      "revId": "39b2a3fb7a10de5402a05c9d63b9b3640d7eff88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
