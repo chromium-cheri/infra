@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "89d2eb22_aa8fc465",
+        "filename": "go/src/infra/tools/dirmd/proto/bq.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-03-07T22:22:18Z",
+      "side": 1,
+      "message": "Good point. Added. The value will be hardcoded for now though, since the export will be invoked by `dirmd chromium-updatate` (https://chromium-review.googlesource.com/c/infra/infra/+/3501354).",
+      "parentUuid": "03cdc08c_61477397",
+      "revId": "a7c95eea71872e29b99f911f4a8d95004cb66aa4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "edce18e6_7bbf8805",
@@ -48,6 +66,24 @@
       "writtenOn": "2022-03-07T21:39:35Z",
       "side": 1,
       "message": "Do we need all versions? Should we limit to only one version; or have some retention policy?",
+      "revId": "a7c95eea71872e29b99f911f4a8d95004cb66aa4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a98ce3c4_3b342653",
+        "filename": "go/src/infra/tools/dirmd/proto/bq.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-03-07T22:22:18Z",
+      "side": 1,
+      "message": "I thought about this as well. But it was brought up that there may be use cases to track the history. For example to track the dir_metadata adoption over time. But we could definitely set a shorter partition expiration time for the table.\n\nRelated discussion: https://docs.google.com/document/d/16Osgku3ASuHJW-jyThsPlmCCIjkPHIQtH_LiuhPNsV8/edit?resourcekey\u003d0-sZ4vOyCO0aZBpRi0AjxPVA\u0026disco\u003dAAAAUGrgYNw",
+      "parentUuid": "edce18e6_7bbf8805",
       "revId": "a7c95eea71872e29b99f911f4a8d95004cb66aa4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
