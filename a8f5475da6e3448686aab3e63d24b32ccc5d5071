@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6f36efe7_cbecc420",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/dutinfo/dutinfo.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2022-03-07T20:32:19Z",
+      "side": 1,
+      "message": "I did not see any instructions on how local testing works — did not see any unit tests either.\n\nIf you are talking about pre-submit things like `vet` then I did run them. I initially thought the heuristic check was faulty because it depended on a private method. The change from that point is trivial — it only adds an indirection to accesses the wrapper type first, no change in logic.",
+      "parentUuid": "1fcd7d6d_4045f1e3",
+      "revId": "a8f5475da6e3448686aab3e63d24b32ccc5d5071",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "17f367c8_c8167234",
         "filename": "go/src/infra/cros/recovery/internal/localtlw/dutinfo/dutinfo.go",
         "patchSetId": 7
@@ -31,6 +49,24 @@
       "writtenOn": "2022-03-07T20:07:20Z",
       "side": 1,
       "message": "I notice that chnages came before merge. did you test the CL before provide for review?",
+      "revId": "a8f5475da6e3448686aab3e63d24b32ccc5d5071",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45bf1e82_b5ae19b1",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/dutinfo/dutinfo.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2022-03-07T20:32:19Z",
+      "side": 1,
+      "message": "Same as https://chromium-review.googlesource.com/c/infra/infra/+/3504331/comment/1fcd7d6d_4045f1e3/.",
+      "parentUuid": "17f367c8_c8167234",
       "revId": "a8f5475da6e3448686aab3e63d24b32ccc5d5071",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -48,6 +84,30 @@
       "writtenOn": "2022-03-07T20:07:20Z",
       "side": 1,
       "message": "when use proto please use Get method to access to the data.",
+      "range": {
+        "startLine": 190,
+        "startChar": 16,
+        "endLine": 190,
+        "endChar": 27
+      },
+      "revId": "a8f5475da6e3448686aab3e63d24b32ccc5d5071",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fddfc9e0_7d9f3a3b",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/dutinfo/dutinfo.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2022-03-07T20:32:19Z",
+      "side": 1,
+      "message": "There are no getters to get the concrete `oneof` type like here. Other fields already do use getters.\n\nFeel free to reopen if this is incorrect.",
+      "parentUuid": "9599bd73_460cfd02",
       "range": {
         "startLine": 190,
         "startChar": 16,
