@@ -6,6 +6,7 @@ package servo
 
 import (
 	"context"
+	"time"
 
 	"go.chromium.org/luci/common/errors"
 
@@ -30,5 +31,7 @@ func SetEcUartCmd(ctx context.Context, servod components.Servod, value string) e
 	if err := servod.Set(ctx, ecUartFlush, "on"); err != nil {
 		return errors.Annotate(err, "set ec uart cmd").Err()
 	}
+	log.Debug(ctx, "Set Ec Uart Cmd: Waiting 1s after setting of %q.", ecUartCmd)
+	time.Sleep(time.Second)
 	return nil
 }
