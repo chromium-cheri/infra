@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a10dceb5_56555bcd",
+        "filename": "recipes/recipe_modules/snoopy/api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2022-03-07T22:42:24Z",
+      "side": 1,
+      "message": "It means this may not include changes to the broker binary, but not rolled here.",
+      "parentUuid": "f68bc04c_1c70e7f1",
+      "range": {
+        "startLine": 19,
+        "startChar": 17,
+        "endLine": 19,
+        "endChar": 61
+      },
+      "revId": "778348c9e0113e8abee53e0db33f8ddff6b95c95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "690edd21_382bf991",
@@ -41,6 +65,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "39a2b2a5_e865be89",
+        "filename": "recipes/recipe_modules/snoopy/api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2022-03-07T22:42:24Z",
+      "side": 1,
+      "message": "Done. Great idea!",
+      "parentUuid": "690edd21_382bf991",
+      "revId": "778348c9e0113e8abee53e0db33f8ddff6b95c95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "370ee8c7_92c691f5",
@@ -54,6 +96,30 @@
       "writtenOn": "2022-03-07T19:22:19Z",
       "side": 1,
       "message": "If this is documented, I think we should explicitly check in this function that `(recipe and stage \u003d\u003d \u0027start\u0027) \u003d\u003d true`",
+      "range": {
+        "startLine": 55,
+        "startChar": 19,
+        "endLine": 55,
+        "endChar": 70
+      },
+      "revId": "778348c9e0113e8abee53e0db33f8ddff6b95c95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae5f7352_650e947d",
+        "filename": "recipes/recipe_modules/snoopy/api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2022-03-07T22:42:24Z",
+      "side": 1,
+      "message": "Removed. This is now handled internally.",
+      "parentUuid": "370ee8c7_92c691f5",
       "range": {
         "startLine": 55,
         "startChar": 19,
@@ -87,6 +153,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "df898dd6_d0104a5c",
+        "filename": "recipes/recipe_modules/snoopy/api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2022-03-07T22:42:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "065105c8_177f586d",
+      "range": {
+        "startLine": 56,
+        "startChar": 60,
+        "endLine": 57,
+        "endChar": 45
+      },
+      "revId": "778348c9e0113e8abee53e0db33f8ddff6b95c95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9126f4ba_c264a5b6",
@@ -100,6 +190,30 @@
       "writtenOn": "2022-03-07T19:22:19Z",
       "side": 1,
       "message": "nit: I think we should just omit this flag when recipe is not provided.",
+      "range": {
+        "startLine": 49,
+        "startChar": 1,
+        "endLine": 50,
+        "endChar": 9
+      },
+      "revId": "778348c9e0113e8abee53e0db33f8ddff6b95c95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7faa6665_cb8d5d1b",
+        "filename": "recipes/recipe_modules/snoopy/examples/usage.expected/simple.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2022-03-07T22:42:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9126f4ba_c264a5b6",
       "range": {
         "startLine": 49,
         "startChar": 1,
