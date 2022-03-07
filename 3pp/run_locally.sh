@@ -5,6 +5,7 @@
 
 set -e
 set -o pipefail
+# test test
 
 case $1 in
   help|-h|--help)
