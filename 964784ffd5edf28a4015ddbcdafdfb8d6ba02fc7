@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78a18b89_bd5dde46",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2022-03-07T16:39:28Z",
+      "side": 1,
+      "message": "LGTM with one comment",
+      "revId": "964784ffd5edf28a4015ddbcdafdfb8d6ba02fc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1285d1e6_581c7612",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/CustomQuestionsStep.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2022-03-07T16:39:28Z",
+      "side": 1,
+      "message": "Nice! I like this wording :)",
+      "revId": "964784ffd5edf28a4015ddbcdafdfb8d6ba02fc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac8408b4_f4ca04e8",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/LandingStep.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2022-03-07T16:39:28Z",
+      "side": 1,
+      "message": "Nit: We should add `target\u003d\"_blank\"`, so that this page opens in a new tab and doesn\u0027t disrupt the user\u0027s current issue filing when they open it. \n\n(This probably applies to any links we add in the middle of issue wizard filing)",
+      "range": {
+        "startLine": 151,
+        "startChar": 86,
+        "endLine": 151,
+        "endChar": 120
+      },
+      "revId": "964784ffd5edf28a4015ddbcdafdfb8d6ba02fc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
