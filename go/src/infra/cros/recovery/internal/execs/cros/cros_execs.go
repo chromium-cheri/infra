@@ -28,8 +28,12 @@ const (
 	// previous attempt to update.
 	provisionFailed = "/var/tmp/provision_failed"
 	// The percentage of the battery that is considered to be not enough.
-	minimumBatteryLevel = 80
-	verify_gsc_cmd      = "gsctool -a -f"
+	MinimumBatteryLevel = 80
+	// TODO (vkjoshi@): Migrate the constants (such as
+	// MinimumBatteryLevel) and helper functions from
+	// internal/execs/cros package to internal/components/cros. Bug
+	// b/223061820 captures this task.
+	verify_gsc_cmd = "gsctool -a -f"
 )
 
 // pingExec verifies the DUT is pingable.

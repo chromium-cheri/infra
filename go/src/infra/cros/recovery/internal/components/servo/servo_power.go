@@ -20,13 +20,13 @@ import (
 // b/222941834 will track this.
 const (
 	// servodPdRoleCmd is the servod command for
-	servodPdRoleCmd = "servo_pd_role"
+	ServodPdRoleCmd = "servo_pd_role"
 	// servodPdRoleValueSnk is the one of the two values for servodPdRoleCmd
 	// snk is the state that servo in normal mode and not passes power to DUT.
-	servodPdRoleValueSnk = "snk"
+	ServodPdRoleValueSnk = "snk"
 	// servodPdRoleValueSrc is the one of the two values for servodPdRoleCmd
 	// src is the state that servo in power delivery mode and passes power to the DUT.
-	servodPdRoleValueSrc = "src"
+	ServodPdRoleValueSrc = "src"
 )
 
 type PDRole struct {
@@ -34,15 +34,15 @@ type PDRole struct {
 }
 
 var (
-	PD_ON  = PDRole{servodPdRoleValueSrc}
-	PD_OFF = PDRole{servodPdRoleValueSnk}
+	PD_ON  = PDRole{ServodPdRoleValueSrc}
+	PD_OFF = PDRole{ServodPdRoleValueSnk}
 )
 
 // SetPDRole sets the power-delivery role for servo to the passed
 // role-value if the power-delivery control is supported by servod.
 func SetPDRole(ctx context.Context, servod components.Servod, role PDRole, pd_required bool) error {
-	if err := servod.Has(ctx, servodPdRoleCmd); err != nil {
-		msg := fmt.Sprintf("control %q is not supported, cannot set target role %q", servodPdRoleCmd, role)
+	if err := servod.Has(ctx, ServodPdRoleCmd); err != nil {
+		msg := fmt.Sprintf("control %q is not supported, cannot set target role %q", ServodPdRoleCmd, role)
 		log.Info(ctx, "Set PD Role: %q", msg)
 		if pd_required {
 			log.Debug(ctx, "Set PD Role: PD is not supported by this servo, but is required.")
@@ -50,7 +50,7 @@ func SetPDRole(ctx context.Context, servod components.Servod, role PDRole, pd_re
 		}
 		return nil
 	}
-	currentRole, err := ServodGetString(ctx, servod, servodPdRoleCmd)
+	currentRole, err := GetString(ctx, servod, ServodPdRoleCmd)
 	if err != nil {
 		log.Debug(ctx, "Set PD Role: could not determine current PD role")
 		errors.Annotate(err, "set PD role").Err()
@@ -60,7 +60,7 @@ func SetPDRole(ctx context.Context, servod components.Servod, role PDRole, pd_re
 		log.Debug(ctx, "Set PD Role: PD role is already %q", role)
 		return nil
 	}
-	if err := servod.Set(ctx, servodPdRoleCmd, role.role); err != nil {
+	if err := servod.Set(ctx, ServodPdRoleCmd, role.role); err != nil {
 		log.Debug(ctx, "Set PD Role: %q", err.Error())
 		return errors.Annotate(err, "set PD role").Err()
 	}
