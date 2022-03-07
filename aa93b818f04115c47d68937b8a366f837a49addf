@@ -60,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f564c73e_a5adbafc",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 649,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-07T17:41:57Z",
+      "side": 1,
+      "message": "getDevice return DUT info.\nif data is not in the cache the need provide dut name if data is in cache then you can provide any hostname and it will find DUT info for that.",
+      "parentUuid": "4f03a6ea_0427aa66",
+      "range": {
+        "startLine": 649,
+        "startChar": 15,
+        "endLine": 649,
+        "endChar": 24
+      },
+      "revId": "aa93b818f04115c47d68937b8a366f837a49addf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c3736796_89060150",
         "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
         "patchSetId": 1
@@ -71,6 +95,24 @@
       "writtenOn": "2022-03-07T17:12:06Z",
       "side": 1,
       "message": "This looks like with different devices we need to add more cases for paris. My impression was we want to use stableversion to abstract out handling the type of devices in paris.",
+      "revId": "aa93b818f04115c47d68937b8a366f837a49addf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f4450f9_7e1c073e",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 666,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-07T17:41:57Z",
+      "side": 1,
+      "message": "Yes we want to avoid it in pARIS but as we donot have it for now in stable version service I keep it here for consolidate logic in one place.",
+      "parentUuid": "c3736796_89060150",
       "revId": "aa93b818f04115c47d68937b8a366f837a49addf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
