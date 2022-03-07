@@ -16,6 +16,40 @@
       "message": "PTAL",
       "revId": "a7c95eea71872e29b99f911f4a8d95004cb66aa4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03cdc08c_61477397",
+        "filename": "go/src/infra/tools/dirmd/proto/bq.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2022-03-07T21:39:35Z",
+      "side": 1,
+      "message": "Should we add information about project too? I suppose this will be used for chromium/src right away, but it may be useful for chromiumos in the future.",
+      "revId": "a7c95eea71872e29b99f911f4a8d95004cb66aa4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "edce18e6_7bbf8805",
+        "filename": "go/src/infra/tools/dirmd/proto/bq.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2022-03-07T21:39:35Z",
+      "side": 1,
+      "message": "Do we need all versions? Should we limit to only one version; or have some retention policy?",
+      "revId": "a7c95eea71872e29b99f911f4a8d95004cb66aa4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
