@@ -1,6 +1,46 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c322c1d_165ee977",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-03-07T09:17:13Z",
+      "side": 1,
+      "message": "LGTM % nits",
+      "revId": "91429c2fc16bfb4b4bff154ba1a830f4c2f0ac89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e25fd0f1_33bfda10",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/index.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-03-07T09:17:13Z",
+      "side": 1,
+      "message": "2022",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "91429c2fc16bfb4b4bff154ba1a830f4c2f0ac89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3de73485_f389f627",
@@ -26,6 +66,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "36e4ea20_91085d18",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/views/bug/bug_page/bug_page.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-03-07T09:17:13Z",
+      "side": 1,
+      "message": "clar: Why do we need this call in both connectedCallback() and willUpdate()? Surely it only needs to be set in one place?",
+      "revId": "91429c2fc16bfb4b4bff154ba1a830f4c2f0ac89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d263f333_f30f2615",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/views/cluster/cluster_page/cluster_page.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-03-07T09:17:13Z",
+      "side": 1,
+      "message": "nit: Delete extra line?",
+      "revId": "91429c2fc16bfb4b4bff154ba1a830f4c2f0ac89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9a6299ad_2cd5a983",
         "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/views/cluster/cluster_page/cluster_page_wrapper.tsx",
         "patchSetId": 2
@@ -43,6 +117,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fc04dfa5_9a304fa3",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/views/errors/not_found_page.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-03-07T09:17:13Z",
+      "side": 1,
+      "message": "2022",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "91429c2fc16bfb4b4bff154ba1a830f4c2f0ac89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dace28f8_572cd895",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/views/home/home_page_wrapper.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-03-07T09:17:13Z",
+      "side": 1,
+      "message": "nit: trailing whitespace",
+      "range": {
+        "startLine": 10,
+        "startChar": 37,
+        "endLine": 10,
+        "endChar": 41
+      },
+      "revId": "91429c2fc16bfb4b4bff154ba1a830f4c2f0ac89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "88a05010_54bf57bc",
         "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/views/new_rule/new_rule_page.ts",
         "patchSetId": 2
@@ -54,6 +174,23 @@
       "writtenOn": "2022-03-07T07:04:15Z",
       "side": 1,
       "message": "delete or reenable?",
+      "revId": "91429c2fc16bfb4b4bff154ba1a830f4c2f0ac89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5374f8bb_71f33f69",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/web_component_types.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-03-07T09:17:13Z",
+      "side": 1,
+      "message": "nit: Missing copyright header.",
       "revId": "91429c2fc16bfb4b4bff154ba1a830f4c2f0ac89",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
