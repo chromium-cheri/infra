@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "301e2048_6487d7bc",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/IssueWizardConfig.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1434285
+      },
+      "writtenOn": "2022-03-07T22:40:38Z",
+      "side": 1,
+      "message": "\u003e \"conver\" is a possible misspelling of \"convert\".\n\nPlease fix.",
+      "parentUuid": "05eaddb4_285d5658",
+      "range": {
+        "startLine": 8,
+        "startChar": 21,
+        "endLine": 8,
+        "endChar": 27
+      },
+      "revId": "f81ca98b5d4d3bb65e12edf06fc1213f951f01b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
