@@ -218,6 +218,30 @@
       },
       "revId": "a8f5475da6e3448686aab3e63d24b32ccc5d5071",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2bd2158_a4cf54e5",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/dutinfo/dutinfo.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2022-03-07T21:15:17Z",
+      "side": 1,
+      "message": "To save everyone time on this, here\u0027s output followed by the code showing there are 0 methods on that type.\n\n```\nNumber of methods for type *ufspb.BluetoothPeer_RaspberryPi: 0\n```\n\n```\npackage main\n\nimport (\n\t\"fmt\"\n\tufslab \"infra/unifiedfleet/api/v1/models/chromeos/lab\"\n\t\"reflect\"\n)\n\nfunc main() {\n\tvar d *ufslab.BluetoothPeer_RaspberryPi\n\tt :\u003d reflect.TypeOf(d)\n\tfmt.Printf(\"Number of methods for type %T: %d\\n\", d, t.NumMethod())\n}\n```",
+      "parentUuid": "7f09c4bf_fa90d670",
+      "range": {
+        "startLine": 190,
+        "startChar": 16,
+        "endLine": 190,
+        "endChar": 27
+      },
+      "revId": "a8f5475da6e3448686aab3e63d24b32ccc5d5071",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
