@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c550a17_3fc6267d",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-03-07T06:32:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "116f4f13_a6941f8a",
+      "revId": "03d7db81369fca54e1c017b671d55f5d1181c57c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eb9d5c9f_55aa55d5",
@@ -66,6 +84,30 @@
       "writtenOn": "2022-03-04T02:47:49Z",
       "side": 1,
       "message": "i think that is check 2.",
+      "range": {
+        "startLine": 190,
+        "startChar": 2,
+        "endLine": 190,
+        "endChar": 32
+      },
+      "revId": "03d7db81369fca54e1c017b671d55f5d1181c57c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b7abc5d_2816d6c3",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-03-07T06:32:17Z",
+      "side": 1,
+      "message": "Following the logic here: http://cs/chromeos_public/src/third_party/labpack/files/server/hosts/cros_host.py;l\u003d3342;rcl\u003d78104096a4da1b1b2859d1656c3a193d05deb137\n\nFirst we read the power info, and set battery based on that.\n\nThen, if reading power info does not work, we check if the DUT is up, and then whether it has battery. \n\nLooks like that is the logic in current implementation. \n\nIt seems this is the check 1 (power-info is available, and has battery). \n\nPlease let me know if I am not interpreting this correctly.",
+      "parentUuid": "eb9d5c9f_55aa55d5",
       "range": {
         "startLine": 190,
         "startChar": 2,
@@ -99,6 +141,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "68e03e8c_31dc1c3f",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-03-07T06:32:17Z",
+      "side": 1,
+      "message": "Same, as in the previous comment. \n\nPlease let me know if I am not interpreting this correctly and I will be happy to revisit this.",
+      "parentUuid": "5fef3977_c1eb56fb",
+      "range": {
+        "startLine": 192,
+        "startChar": 15,
+        "endLine": 192,
+        "endChar": 48
+      },
+      "revId": "03d7db81369fca54e1c017b671d55f5d1181c57c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b4425e89_fc3a9251",
@@ -112,6 +178,30 @@
       "writtenOn": "2022-03-04T02:47:49Z",
       "side": 1,
       "message": "that is extra, please drop it. not need to check present of control as it extra time the get will check it for you.",
+      "range": {
+        "startLine": 204,
+        "startChar": 1,
+        "endLine": 207,
+        "endChar": 2
+      },
+      "revId": "03d7db81369fca54e1c017b671d55f5d1181c57c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28d73abc_e6ca39c2",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-03-07T06:32:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b4425e89_fc3a9251",
       "range": {
         "startLine": 204,
         "startChar": 1,
@@ -145,6 +235,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "46aaff83_960bf9fc",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-03-07T06:32:17Z",
+      "side": 1,
+      "message": "The current name specifically indicates that the USB is being switched to the DUT side. \n\nThe suggested name only indicates that the visibility is being updated. It does not mention whether USB will be visible at DUT or towards servo. \n\nLet me know if you still think that the name you suggested looks more appropriate.",
+      "parentUuid": "3f0d1f3b_71b827c4",
+      "range": {
+        "startLine": 217,
+        "startChar": 5,
+        "endLine": 217,
+        "endChar": 23
+      },
+      "revId": "03d7db81369fca54e1c017b671d55f5d1181c57c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9129b47c_939973fb",
@@ -168,6 +282,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bdfdf469_994abc2f",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-03-07T06:32:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9129b47c_939973fb",
+      "range": {
+        "startLine": 228,
+        "startChar": 5,
+        "endLine": 228,
+        "endChar": 34
+      },
+      "revId": "03d7db81369fca54e1c017b671d55f5d1181c57c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "39b57686_11cf31e5",
@@ -181,6 +319,30 @@
       "writtenOn": "2022-03-04T02:47:49Z",
       "side": 1,
       "message": "nit: you can inline this to the message",
+      "range": {
+        "startLine": 232,
+        "startChar": 110,
+        "endLine": 232,
+        "endChar": 117
+      },
+      "revId": "03d7db81369fca54e1c017b671d55f5d1181c57c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19d2b62c_c57f9f10",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-03-07T06:32:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "39b57686_11cf31e5",
       "range": {
         "startLine": 232,
         "startChar": 110,
