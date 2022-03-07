@@ -51,6 +51,24 @@
       "parentUuid": "881467b5_f6ac9c60",
       "revId": "324c794fe939256dcdf5bb41e8b27b638a5f098a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4637ff7_a6bb168d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-07T23:00:40Z",
+      "side": 1,
+      "message": "we use local recovery to test logic agains device in the lab https://source.corp.google.com/chromium_infra/go/src/infra/cmd/mallet/internal/cmd/tasks/local_recovery.go",
+      "parentUuid": "d5c0153c_4e0485ae",
+      "revId": "324c794fe939256dcdf5bb41e8b27b638a5f098a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
