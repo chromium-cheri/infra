@@ -25,3 +25,34 @@ func ServodGetString(ctx context.Context, servod components.Servod, command stri
 	}
 	return res.GetString_(), nil
 }
+
+// ServodGetInt retrieves from servod the value of servod command
+// passed as an argument, and returns it as a 32-bit integer.
+func ServodGetInt(ctx context.Context, servod components.Servod, command string) (int32, error) {
+	res, err := servod.Get(ctx, command)
+	if err != nil {
+		return 0, errors.Annotate(err, "servod get").Err()
+	}
+	return res.GetInt(), nil
+}
+
+// servodGetBool retrieves from servod the value of servod command
+// passed as an argument, and returns it as boolean.
+func servodGetBool(ctx context.Context, servod components.Servod, command string) (bool, error) {
+	res, err := servod.Get(ctx, command)
+	if err != nil {
+		return false, errors.Annotate(err, "servod get").Err()
+	}
+	return res.GetBoolean(), nil
+}
+
+// ServodGetDouble retrieves from servod the value of servod command
+// passed as an argument, and returns it as 64-bit floating point
+// value.
+func ServodGetDouble(ctx context.Context, servod components.Servod, command string) (float64, error) {
+	res, err := servod.Get(ctx, command)
+	if err != nil {
+		return 0.0, errors.Annotate(err, "servod get").Err()
+	}
+	return res.GetDouble(), nil
+}
