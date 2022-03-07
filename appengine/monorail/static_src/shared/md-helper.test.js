@@ -98,6 +98,11 @@ describe('renderMarkdown', () => {
     assert.equal(actual, expected);
   });
 
+  it('sanitizes VIDEO content', () => {
+    let actual = renderMarkdown('<video controls></video>');
+    assert.equal(actual, '<p>&lt;input&gt;&lt;/input&gt;</p>\n');
+  });
+
   it('escapes HTML content', () => {
     let actual = renderMarkdown('<input></input>');
     assert.equal(actual, '<p>&lt;input&gt;&lt;/input&gt;</p>\n');

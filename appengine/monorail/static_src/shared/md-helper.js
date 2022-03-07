@@ -43,7 +43,7 @@ export const shouldRenderMarkdown = ({
 /** @const {Object} Options for DOMPurify sanitizer */
 const SANITIZE_OPTIONS = Object.freeze({
   RETURN_TRUSTED_TYPE: true,
-  FORBID_TAGS: ['style'],
+  FORBID_TAGS: ['style', 'video'],
   FORBID_ATTR: ['style', 'autoplay'],
 });
 
