@@ -72,6 +72,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "62606bc9_02536f4f",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/dutinfo/dutinfo.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2022-03-07T20:53:40Z",
+      "side": 1,
+      "message": "Rephrasing the previous comment to be clearer:\n\nTesting that was recommended was to see if it compiles. It compiled on the previous version of the patch and that was already tried. The `vet` warning was also noticed and as mentioned in the original reply it _seemed_ like a false flag — which is [possible](https://github.com/golang/go/issues/10752).",
+      "parentUuid": "05d27b6a_06a164cc",
+      "revId": "a8f5475da6e3448686aab3e63d24b32ccc5d5071",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "17f367c8_c8167234",
