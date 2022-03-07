@@ -71,10 +71,15 @@ func CVRunPubSubHandler(ctx *router.Context) {
 		return
 	case !processed:
 		status = "ignored"
+		ctx.Writer.WriteHeader(http.StatusOK)
 	default:
 		status = "success"
+		// Use subtly different "success" response codes to surface in
+		// standard GAE logs whether an ingestion was ignored or not,
+		// while still acknowledging the pub/sub.
+		// See https://cloud.google.com/pubsub/docs/push#receiving_messages.
+		ctx.Writer.WriteHeader(http.StatusCreated) // 201
 	}
-	ctx.Writer.WriteHeader(http.StatusOK)
 }
 
 func cvPubSubHandlerImpl(ctx context.Context, request *http.Request) (project string, processed bool, err error) {
