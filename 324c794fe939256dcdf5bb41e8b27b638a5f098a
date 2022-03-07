@@ -87,6 +87,24 @@
       "parentUuid": "bed48d30_6bd0ac62",
       "revId": "324c794fe939256dcdf5bb41e8b27b638a5f098a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99b160a8_4bdbdf8b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-03-07T23:20:40Z",
+      "side": 1,
+      "message": "Right, please go to infra/cmd/mallet ... and then compile mallet (it should just work if you use the makefile and are in the right env). Then please find a DUT that isn\u0027t in use, reserve it, and run `./mallet local-recovery ...`.\n\nThat step is actually somewhat complicated ... there\u0027s some more setup that has to be done to get it to work.",
+      "parentUuid": "d4637ff7_a6bb168d",
+      "revId": "324c794fe939256dcdf5bb41e8b27b638a5f098a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
