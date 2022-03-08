@@ -203,6 +203,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "eb8d0582_d2ef585d",
+        "filename": "go/src/infra/cros/recovery/internal/components/servo/servo_power.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-03-08T19:06:17Z",
+      "side": 1,
+      "message": "Sure, I have converted them to local and have created public methods to read these const values.",
+      "parentUuid": "2f37eb94_0458f6fd",
+      "range": {
+        "startLine": 23,
+        "startChar": 1,
+        "endLine": 23,
+        "endChar": 16
+      },
+      "revId": "71d98c0e65c9d60457e049554ba9b32155f454c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "0f66eb49_4db3cef0",
         "filename": "go/src/infra/cros/recovery/internal/components/servo/servod.go",
         "patchSetId": 6

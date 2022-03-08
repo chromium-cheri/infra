@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3ee517b_736dfb79",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/power/power_info.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-03-08T19:06:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c8a6be96_90e0e9db",
+      "range": {
+        "startLine": 23,
+        "startChar": 65,
+        "endLine": 23,
+        "endChar": 67
+      },
+      "revId": "7e2434cceaf0812a154bb8ff2079619d13ac9651",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1e4c0c49_3f65bdb3",
@@ -81,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9f5b228_948367dc",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/power/power_info.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-03-08T19:06:17Z",
+      "side": 1,
+      "message": "I will leave it unchanged since this is how the file was.",
+      "parentUuid": "1e4c0c49_3f65bdb3",
+      "range": {
+        "startLine": 57,
+        "startChar": 42,
+        "endLine": 57,
+        "endChar": 47
+      },
+      "revId": "7e2434cceaf0812a154bb8ff2079619d13ac9651",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9f12091f_0f21c6a6",
@@ -94,6 +142,24 @@
       "writtenOn": "2022-03-08T18:07:24Z",
       "side": 1,
       "message": "i think that is already merged.",
+      "revId": "7e2434cceaf0812a154bb8ff2079619d13ac9651",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb5c1764_c9b24528",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_battery_exec.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-03-08T19:06:17Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9f12091f_0f21c6a6",
       "revId": "7e2434cceaf0812a154bb8ff2079619d13ac9651",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
