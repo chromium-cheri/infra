@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f811306e_30f3131d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-03-08T22:42:25Z",
+      "side": 1,
+      "message": "Otabek, this is the final CL that introduces the exec for OS install recovery.\n\nCan you kindly review this? \n\nI needed to place the exec in execs/servo package because from execs/cros, I am facing import cycle related issues. \n\nIf you strongly suggest this to be moved to execs/cros, I will move a few helper functions such as WrappedServoType to components/servo see if that is the only change needed. ",
+      "revId": "9093751340ec5991cbfe3e20bc47f5fbcaf0ab8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
