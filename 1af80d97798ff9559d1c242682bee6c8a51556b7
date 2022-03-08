@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f322307_1d0e91c1",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/testexec/testexec.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2022-03-08T20:02:47Z",
+      "side": 1,
+      "message": "`filepath.Join(CrosTestRootDirInsideDocker, \"results\")`",
+      "range": {
+        "startLine": 137,
+        "startChar": 56,
+        "endLine": 137,
+        "endChar": 92
+      },
+      "revId": "1af80d97798ff9559d1c242682bee6c8a51556b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d885f61_270929c2",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/testexec/testexec.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2022-03-08T20:02:47Z",
+      "side": 1,
+      "message": "rm this line, uncomment line above with changes",
+      "range": {
+        "startLine": 138,
+        "startChar": 0,
+        "endLine": 138,
+        "endChar": 28
+      },
+      "revId": "1af80d97798ff9559d1c242682bee6c8a51556b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
