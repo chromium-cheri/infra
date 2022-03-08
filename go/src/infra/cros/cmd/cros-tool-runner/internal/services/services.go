@@ -11,6 +11,7 @@ import (
 	"os"
 	"path"
 	"strconv"
+	"strings"
 	"time"
 
 	build_api "go.chromium.org/chromiumos/config/go/build/api"
@@ -104,6 +105,12 @@ func CreateDutServicesForHostNetwork(ctx context.Context, image *build_api.Conta
 	crosDutResultDirName := "/tmp/cros-dut"
 	for _, dut := range duts {
 		dutID := dut.Id.GetValue()
+
+		dutAddr := dutAddress(dut)
+		if getDefaultPort(dut) == 0 {
+			dutAddr = fmt.Sprintf("%s:%v", dutAddress(dut), DefaultDutAddressPort)
+		}
+
 		containerName := fmt.Sprintf(crosDutContainerNameTemplate, dutID)
 		if dut.CacheServer == nil {
 			return nil, errors.Annotate(err, "create dut services for host network: cache server must be specified in DUT").Err()
@@ -117,7 +124,7 @@ func CreateDutServicesForHostNetwork(ctx context.Context, image *build_api.Conta
 				Token:              t,
 				ExecCommand: []string{
 					"cros-dut",
-					"-dut_name", dutAddress(dut),
+					"-dut_address", dutAddr,
 					"-cache_address", endPointToString(dut.CacheServer.GetAddress()),
 					"-port", strconv.Itoa(port),
 				},
@@ -271,7 +278,23 @@ func dutAddress(dut *lab_api.Dut) string {
 		return ""
 	}
 	endPoint := chromeOS.GetSsh()
+	if !strings.HasSuffix(endPoint.GetAddress(), ".cros") {
+		endPoint.Address = fmt.Sprintf("%s%s", endPoint.GetAddress(), ".cros")
+	}
 	return endPointToString(endPoint)
+}
+
+func getDefaultPort(dut *lab_api.Dut) int32 {
+	if dut == nil {
+		return 0
+	}
+	chromeOS := dut.GetChromeos()
+	if chromeOS == nil {
+		return 0
+	}
+
+	endPoint := chromeOS.GetSsh()
+	return endPoint.GetPort()
 }
 
 func endPointToString(endPoint *lab_api.IpEndpoint) string {
