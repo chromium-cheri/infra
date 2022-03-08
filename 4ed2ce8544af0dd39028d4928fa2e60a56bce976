@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b975f5f_7dce2b94",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/testexec/testexec.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2022-03-08T21:10:35Z",
+      "side": 1,
+      "message": "Can we add a comment explaining what we are doing with an example?\n\n```\n// Create the full path to results in the test environment. For example:\n// t.ResultDirPath.Path \u003d \"/tmp/test/results/tauto\"\n// services.CrosTestResultsDirInsideDocker \u003d \"/tmp/test/results\"\n// resultRootDir \u003d \"home/chromeos-test/skylab_bots/c6-r6-r4-h3.393573271/w/ir/x/w/output_dir/cros-test/artifact\"\n// Replace the `/tmp/test/results/` (from `t.ResultDirPath.Path`) with the `resultRootDir`, thus making the full resolved path to the logs for that test.\n\n```",
+      "range": {
+        "startLine": 147,
+        "startChar": 2,
+        "endLine": 147,
+        "endChar": 11
+      },
+      "revId": "4ed2ce8544af0dd39028d4928fa2e60a56bce976",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
