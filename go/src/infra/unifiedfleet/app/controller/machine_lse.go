@@ -1697,6 +1697,90 @@ func UpdateLabMeta(ctx context.Context, meta *ufspb.LabMeta) error {
 	return nil
 }
 
+// UpdateRecoveryData is replacing UpdateLabMeta for updates from recovery
+// It updates Peripherals(servo, wifirouter,...) and Dut's resourceStatee
+func UpdateRecoveryData(ctx context.Context, req *ufsAPI.UpdateDeviceRecoveryDataRequest) error {
+	f := func(ctx context.Context) error {
+		if req.GetHostname() == "" {
+			hostname, err := GetMachineHostnameFromId(ctx, req.GetChromeosDeviceId())
+			if err != nil {
+				logging.Errorf(ctx, "fail to find machine lse: %s", err.Error())
+				return err
+			}
+			req.Hostname = hostname
+		}
+		lse, err := inventory.GetMachineLSE(ctx, req.GetHostname())
+		if err != nil {
+			return err
+		}
+		hc := getHostHistoryClient(lse)
+
+		dut := lse.GetChromeosMachineLse().GetDeviceLse().GetDut()
+		if dut == nil {
+			logging.Warningf(ctx, "%s is not a valid Chromeos DUT", lse.GetName())
+			return nil
+		}
+		// Periphrals cannot be nil for valid DUT
+		if dut.GetPeripherals() == nil {
+			dut.Peripherals = &chromeosLab.Peripherals{}
+		}
+		peri := dut.GetPeripherals()
+		labData := req.GetLabData()
+		// Copy for logging
+		oldLSE := proto.Clone(lse).(*ufspb.MachineLSE)
+
+		// Apply servo edits
+		if servo := peri.GetServo(); servo != nil {
+			servo.ServoType = labData.GetServoType()
+			servo.ServoTopology = labData.GetServoTopology()
+			servo.ServoComponent = extractServoComponents(labData.GetServoType())
+		}
+
+		// Apply smart usb hub edits
+		peri.SmartUsbhub = labData.GetSmartUsbhub()
+
+		// Apply wifirouters edits
+		if labData.GetWifiRouters() != nil {
+			if peri.GetWifi() == nil {
+				peri.Wifi = &chromeosLab.Wifi{}
+			}
+			wifi := peri.GetWifi()
+			// lseRouterMap is Wifirouters as hostname-> wifirouter hashmap for easier individual Wifirouter update
+			lseRouterMap := make(map[string]*chromeosLab.WifiRouter)
+			for _, lseRouter := range wifi.GetWifiRouters() {
+				lseRouterMap[lseRouter.GetHostname()] = lseRouter
+			}
+			for _, labDataRouter := range labData.GetWifiRouters() {
+				if lseRouter, ok := lseRouterMap[labDataRouter.GetHostname()]; ok {
+					lseRouter.State = labDataRouter.GetState()
+				} else {
+					// Add New WifiRouter when hostname is not found
+					wifi.WifiRouters = append(wifi.WifiRouters, &chromeosLab.WifiRouter{
+						Hostname: labDataRouter.GetHostname(),
+						State:    labDataRouter.GetState(),
+					})
+				}
+			}
+		}
+		// Apply resource_state edits
+		if resourceState := req.GetResourceState(); resourceState != ufspb.State_STATE_UNSPECIFIED {
+			lse.ResourceState = resourceState
+		}
+
+		if _, err = inventory.BatchUpdateMachineLSEs(ctx, []*ufspb.MachineLSE{lse}); err != nil {
+			return errors.Annotate(err, "Unable to update labData for %s", lse.Name).Err()
+		}
+		hc.LogMachineLSEChanges(oldLSE, lse)
+		return hc.SaveChangeEvents(ctx)
+	}
+
+	if err := datastore.RunInTransaction(ctx, f, nil); err != nil {
+		logging.Errorf(ctx, "UpdateRecoveryDataDeviceLSE  (%s, %s) - %s", req.GetChromeosDeviceId(), req.GetHostname(), err)
+		return err
+	}
+	return nil
+}
+
 // extractServoComponents extracts servo components based on servo_type.
 // TODO(xianuowang): Move this function out of UFS since UFS doesn't have knowledge of
 // how this should works.
@@ -1788,4 +1872,16 @@ func GetAttachedDeviceData(ctx context.Context, lse *ufspb.MachineLSE) (*ufsAPI.
 		Machine:   machine,
 		DutState:  dutState,
 	}, nil
+}
+
+// GetMachineHostnameFromId returns machine_lse given device id/asset tag
+func GetMachineHostnameFromId(ctx context.Context, machineName string) (string, error) {
+	lses, err := inventory.QueryMachineLSEByPropertyName(ctx, "machine_ids", machineName, true)
+	if err != nil {
+		return "", errors.Annotate(err, "Failed to query machinelses for machine name %s", machineName).Err()
+	}
+	if len(lses) != 1 {
+		return "", status.Errorf(codes.FailedPrecondition, fmt.Sprintf("There should be exactly 1 machinelse associated id. (%d,%s).", len(lses), machineName))
+	}
+	return lses[0].GetName(), nil
 }
