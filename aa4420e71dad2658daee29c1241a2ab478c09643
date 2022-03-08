@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5139c5e7_a837a0f7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-03-08T04:41:04Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "aa4420e71dad2658daee29c1241a2ab478c09643",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4dbaf169_2acc2c20",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/provision_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-03-08T04:41:04Z",
+      "side": 1,
+      "message": "This is not clear to me. Based on how I understood it, let me propose an alternate wording. You are welcome to not accept it if you don\u0027t think this is what you intended to convey:\n\n--\nPath provided by TLS cannot be used for downloading and/or extracting the image file. But we can utilize the address of caching service and apply some string manipulation to construct the URL that can be used for this. \n--",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 0
+      },
+      "revId": "aa4420e71dad2658daee29c1241a2ab478c09643",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
