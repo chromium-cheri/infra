@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5bdb561b_144fc865",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-03-08T22:57:28Z",
+      "side": 1,
+      "message": "nit, you may still want TEST field even no test was run here.\n\nE.g.:\n\n```\nBUG\u003dNone\nTEST\u003dNone\n```",
+      "revId": "539350f9154091ced69f534f32fe7dac18dc2d54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
