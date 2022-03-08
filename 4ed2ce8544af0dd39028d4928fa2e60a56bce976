@@ -22,6 +22,29 @@
       },
       "revId": "4ed2ce8544af0dd39028d4928fa2e60a56bce976",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1560b6fb_8a8b31fc",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/testexec/testexec.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2022-03-08T21:43:12Z",
+      "side": 1,
+      "message": "after more review, this needs to be `CrosTestFinderRootDirInsideDocker`\n\nElse the results/tast and results/tauto directories will get mashed together, making debugging confusing.",
+      "range": {
+        "startLine": 147,
+        "startChar": 62,
+        "endLine": 147,
+        "endChar": 92
+      },
+      "revId": "4ed2ce8544af0dd39028d4928fa2e60a56bce976",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
