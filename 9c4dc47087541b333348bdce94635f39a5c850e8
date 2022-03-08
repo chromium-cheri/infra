@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "91a47762_c43fcfcf",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_battery_exec.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-08T02:43:11Z",
+      "side": 1,
+      "message": "Yes, i try to use more logger directly instead of package.",
+      "parentUuid": "f360db1f_4e6bd4d1",
+      "revId": "9c4dc47087541b333348bdce94635f39a5c850e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d98a9d18_6628cfce",
@@ -65,6 +83,24 @@
       "writtenOn": "2022-03-06T22:38:59Z",
       "side": 1,
       "message": "For future, should we also create a argsMap.AsFloat64 method? \n\nIf so, we can do that in a separate CL, and leave a TODO (perhaps in my name) to make such a change and then comeback and change it here too.",
+      "revId": "9c4dc47087541b333348bdce94635f39a5c850e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36858e21_763b51c9",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_battery_exec.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-08T02:43:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d98a9d18_6628cfce",
       "revId": "9c4dc47087541b333348bdce94635f39a5c850e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
