@@ -181,6 +181,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d3f4284d_29fd71ba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1144530
+      },
+      "writtenOn": "2022-03-08T16:35:15Z",
+      "side": 1,
+      "message": "I tried to contact a few people (I am still waiting for some answers), but did not get a definitive answer yet.\nOne other solution, that would probably be easier, would be to just do a symbolic link to the library next to the library.\nThis could even be done by a small bash script that could then call swift-format.\n\nWould that be an acceptable solution?",
+      "parentUuid": "d5fdc298_4dc19566",
+      "revId": "9a34667255f9a004c380175ffed4f67966710e27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "db7e7262_fd634406",
         "filename": "3pp/swift-format/install.sh",
         "patchSetId": 1
