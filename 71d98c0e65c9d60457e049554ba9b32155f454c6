@@ -177,6 +177,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f37eb94_0458f6fd",
+        "filename": "go/src/infra/cros/recovery/internal/components/servo/servo_power.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-08T18:07:24Z",
+      "side": 1,
+      "message": "it is better to keep then inside package and just expose method to read what we need.",
+      "parentUuid": "be4c1834_463c8fbc",
+      "range": {
+        "startLine": 23,
+        "startChar": 1,
+        "endLine": 23,
+        "endChar": 16
+      },
+      "revId": "71d98c0e65c9d60457e049554ba9b32155f454c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "0f66eb49_4db3cef0",
@@ -272,6 +296,24 @@
       "side": 1,
       "message": "This is a pre-existing function (i.e. not introduced in the current CL): http://cs/chromium_infra/go/src/infra/cros/recovery/internal/execs/servo/servo.go;l\u003d32;rcl\u003d026c064f7f78c9ad6a9f3c0a156429df6ec79aa3\n\nThe current CL only extracts-out the logic to switch the USB to DUT side, and I will now revert this because I will use the already available function UpdateUSBVisibility for this instead of extracting this out. \n\nThe original logic in LABPACK: http://cs/chromeos_public/src/third_party/labpack/files/site_utils/admin_audit/verifiers.py;l\u003d154;rcl\u003da6865239edd6b0bcb82fa3e4683a64e990ddf8a8\n\nDid you mean to say that the original implementation in recovery lib needs to be change?",
       "parentUuid": "dc25fab7_98244aa2",
+      "revId": "71d98c0e65c9d60457e049554ba9b32155f454c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a59673b_250f1166",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-08T18:07:24Z",
+      "side": 1,
+      "message": "oh, then we need to fix it. as separate CL. i will file a bug",
+      "parentUuid": "6820311c_4fac01a9",
       "revId": "71d98c0e65c9d60457e049554ba9b32155f454c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
