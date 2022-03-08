@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2b750c0_97798dbe",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/services/services.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2022-03-08T01:32:02Z",
+      "side": 1,
+      "message": "nit: fmt.Sprintf(\"%s.%s\", endPoint.GetAddress(), \"cros\")",
+      "range": {
+        "startLine": 282,
+        "startChar": 21,
+        "endLine": 282,
+        "endChar": 72
+      },
+      "revId": "1c32a18e7443dceee42f9286cb1bcd35eb259afd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
