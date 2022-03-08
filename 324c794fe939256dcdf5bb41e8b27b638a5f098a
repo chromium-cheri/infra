@@ -123,6 +123,24 @@
       "parentUuid": "99b160a8_4bdbdf8b",
       "revId": "324c794fe939256dcdf5bb41e8b27b638a5f098a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70b715e7_b0e5e71a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-03-08T00:40:21Z",
+      "side": 1,
+      "message": "Okay. Feel free to land the CL.",
+      "parentUuid": "9954ef1e_f78eb4ce",
+      "revId": "324c794fe939256dcdf5bb41e8b27b638a5f098a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
