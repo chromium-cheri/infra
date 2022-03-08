@@ -29,6 +29,7 @@ var crosRepairPlanCriticalActionList = []string{
 	"servo_mac_address",
 	"cros_match_job_repo_url_version_to_inventory",
 	"cros_provisioning_labels_repair",
+	"cros_gsctool",
 	"device_labels",
 	"Collect dmesg logs from DUT",
 }
@@ -61,7 +62,8 @@ const crosRepairPlanActions = `
 	"recovery_actions": [
 		"cros_servo_power_reset_repair",
 		"Trigger kernel panic to reset the whole board and try ssh to DUT",
-		"cros_servo_cr50_reboot_repair"
+		"cros_servo_cr50_reboot_repair",
+		"Install OS in recovery mode by booting from servo USB-drive"
 	]
 },
 "internal_storage":{
@@ -100,12 +102,16 @@ const crosRepairPlanActions = `
 	],
 	"exec_name":"cros_has_python_interpreter_working",
 	"recovery_actions": [
-		"Quick provision OS"
+		"Quick provision OS",
+		"Install OS in recovery mode by booting from servo USB-drive"
 	]
 },
 "last_provision_successful":{
 	"dependencies":[
 		"cros_storage_writing"
+	],
+	"recovery_actions": [
+		"Install OS in recovery mode by booting from servo USB-drive"
 	],
 	"exec_name":"cros_is_last_provision_successful"
 },
@@ -154,7 +160,8 @@ const crosRepairPlanActions = `
 		"Power cycle DUT by RPM and wait",
 		"cros_servo_power_reset_repair",
 		"cros_servo_cr50_reboot_repair",
-		"Restore AC detection by EC console"
+		"Restore AC detection by EC console",
+		"Install OS in recovery mode by booting from servo USB-drive"
 	],
 	"exec_name":"sample_pass"
 },
@@ -163,6 +170,9 @@ const crosRepairPlanActions = `
 		"is_not_flex_board",
 		"cros_is_not_virtual_machine",
 		"cros_is_tpm_present"
+	],
+	"recovery_actions": [
+		"Install OS in recovery mode by booting from servo USB-drive"
 	],
 	"exec_name":"cros_is_tpm_in_good_status"
 },
@@ -188,6 +198,9 @@ const crosRepairPlanActions = `
 		"cros_is_firmware_in_good_state",
 		"cros_rw_firmware_stable_verion"
 	],
+	"recovery_actions": [
+		"Install OS in recovery mode by booting from servo USB-drive"
+	],
 	"exec_name":"sample_pass"
 },
 "stop_start_ui":{
@@ -199,7 +212,8 @@ const crosRepairPlanActions = `
 	},
 	"recovery_actions": [
 		"cros_servo_power_reset_repair",
-		"cros_servo_cr50_reboot_repair"
+		"cros_servo_cr50_reboot_repair",
+		"Install OS in recovery mode by booting from servo USB-drive"
 	],
 	"exec_name":"cros_stop_start_ui"
 },
@@ -211,6 +225,9 @@ const crosRepairPlanActions = `
 		"is_not_flex_board"
 	],
 	"exec_name":"cros_are_required_rw_vpd_keys_present",
+	"recovery_actions": [
+		"Install OS in recovery mode by booting from servo USB-drive"
+	],
 	"allow_fail_after_recovery": true
 },
 "servo_keyboard":{
@@ -314,7 +331,15 @@ const crosRepairPlanActions = `
 	"exec_name":"sample_pass"
 },
 "cros_gsctool":{
-	"exec_name":"sample_pass"
+	"docs":[
+		"Confirm that the GSC tool is function. .",
+		"This action has been created so that it can be used to attach",
+		" a recovery action if the GSC tool is not functional on the DUT."
+	],
+	"recovery_actions": [
+		"Install OS in recovery mode by booting from servo USB-drive"
+	],
+	"exec_name":"cros_is_gsc_tool_present"
 },
 "battery_is_good":{
 	"docs":[
@@ -371,6 +396,9 @@ const crosRepairPlanActions = `
 	"conditions":[
 		"is_not_flex_board"
 	],
+	"recovery_actions": [
+		"Install OS in recovery mode by booting from servo USB-drive"
+	],
 	"exec_name":"cros_match_dev_tpm_firmware_version"
 },
 "cros_tpm_kernver_match":{
@@ -380,6 +408,9 @@ const crosRepairPlanActions = `
 	"conditions":[
 		"is_not_flex_board"
 	],
+	"recovery_actions": [
+		"Install OS in recovery mode by booting from servo USB-drive"
+	],
 	"exec_name":"cros_match_dev_tpm_kernel_version"
 },
 "cros_default_boot":{
@@ -388,6 +419,9 @@ const crosRepairPlanActions = `
 	],
 	"conditions":[
 		"is_not_flex_board"
+	],
+	"recovery_actions": [
+		"Install OS in recovery mode by booting from servo USB-drive"
 	],
 	"exec_name":"cros_is_default_boot_from_disk"
 },
@@ -434,13 +468,17 @@ const crosRepairPlanActions = `
 		"cros_ssh"
 	],
 	"recovery_actions": [
-		"cros_switch_to_secure_mode_and_reboot"
+		"cros_switch_to_secure_mode_and_reboot",
+		"Install OS in recovery mode by booting from servo USB-drive"
 	],
 	"exec_name":"cros_is_file_system_writable"
 },
 "cros_storage_file_system":{
 	"dependencies":[
 		"cros_ssh"
+	],
+	"recovery_actions": [
+		"Install OS in recovery mode by booting from servo USB-drive"
 	],
 	"exec_name":"cros_has_critical_kernel_error"
 },
@@ -699,6 +737,9 @@ const crosRepairPlanActions = `
 	"exec_timeout": {
 		"seconds":150
 	},
+	"recovery_actions": [
+		"Install OS in recovery mode by booting from servo USB-drive"
+	],
 	"exec_name":"cros_ping"
 },
 "Trigger kernel panic to reset the whole board and try ssh to DUT":{
@@ -875,6 +916,26 @@ const crosRepairPlanActions = `
 		"seconds":600
 	},
 	"exec_name":"servo_recover_ac_power"
+},
+"Install OS in recovery mode by booting from servo USB-drive":{
+	"docs":[
+		"This action installs the test image on DUT utilizing the ",
+		"features of servo. DUT will be booted in recovery mode. In ",
+		"some cases RO FW is not allowed to boot in reovery mode",
+		" with active PD, so we will change it to sink-mode if",
+		" required."
+	],
+	"dependencies":[
+		"Servo has USB-key with require image",
+		"cros_update_provision_os_version"
+	],
+	"exec_extra_args":[
+		"halt_timeout:120"
+	],
+	"exec_timeout": {
+		"seconds":3600
+	},
+	"exec_name":"servo_os_install_repair"
 }
 `
 
