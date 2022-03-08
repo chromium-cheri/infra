@@ -46,6 +46,30 @@
       },
       "revId": "a8c2c63d6367b8c58a5bb17a71e35476171953a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff3a98b2_6793eb4a",
+        "filename": "appengine/monorail/static_src/shared/md-helper.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1339492
+      },
+      "writtenOn": "2022-03-08T18:53:52Z",
+      "side": 1,
+      "message": "Ah right, it\u0027s the opposite operation. I got it backwards when I was looking at the minified code, so nevermind.",
+      "parentUuid": "45b1066c_c04e9e69",
+      "range": {
+        "startLine": 147,
+        "startChar": 2,
+        "endLine": 147,
+        "endChar": 43
+      },
+      "revId": "a8c2c63d6367b8c58a5bb17a71e35476171953a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
