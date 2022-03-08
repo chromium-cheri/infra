@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9229925_485bbe5d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2022-03-08T01:07:19Z",
+      "side": 1,
+      "message": "LGTM with one nit ",
+      "revId": "82d1e78ff5bfc0b02d6d02a4597cc89be4980be0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a2d1834_c98639d0",
+        "filename": "appengine/monorail/static_src/shared/md-helper.test.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2022-03-08T01:07:19Z",
+      "side": 1,
+      "message": "Nit: Indent one more level.",
+      "range": {
+        "startLine": 107,
+        "startChar": 0,
+        "endLine": 112,
+        "endChar": 68
+      },
+      "revId": "82d1e78ff5bfc0b02d6d02a4597cc89be4980be0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
