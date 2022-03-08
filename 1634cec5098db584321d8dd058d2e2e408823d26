@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3277e98e_03cb1c28",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-03-08T21:27:02Z",
+      "side": 1,
+      "message": "I added UpdateDeviceRecoveryData but reused UpdateDutMeta, UpdateAssetMeta, and UpdateDutState.  The resourceState is updated inside UpdateRecoveryData so are the labData(old labMeta) and new wifirouters. \n\nLet me know if I need to add more test cases or I need to have clearer comments. or refactor ideas. ",
+      "revId": "1634cec5098db584321d8dd058d2e2e408823d26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
