@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5a1a8d0_6f4a5332",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/cros.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-03-08T04:27:12Z",
+      "side": 1,
+      "message": "I see. \n\nBased on my interpretation of this, I have updated the logic. Can you kindly suggest if this is captures what you intended?",
+      "parentUuid": "ce31d8d4_3ad137bd",
+      "range": {
+        "startLine": 29,
+        "startChar": 1,
+        "endLine": 33,
+        "endChar": 2
+      },
+      "revId": "71d98c0e65c9d60457e049554ba9b32155f454c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c36d09b3_4708a0c0",
@@ -37,6 +61,24 @@
       "writtenOn": "2022-03-07T18:49:25Z",
       "side": 1,
       "message": "Sorry i was not sure you moving it fully as part of the CLs. and it cause some duplication fro you with my CL.\n\nProbably just set note in original file will avoid to create more duplication.",
+      "revId": "71d98c0e65c9d60457e049554ba9b32155f454c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "131487e9_4e75e2b5",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/power/power_info.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-03-08T04:27:12Z",
+      "side": 1,
+      "message": "I will rebase with main and will move the file from execs/cros/power to components/cros/power.",
+      "parentUuid": "c36d09b3_4708a0c0",
       "revId": "71d98c0e65c9d60457e049554ba9b32155f454c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "95821954_b8cff565",
+        "filename": "go/src/infra/cros/recovery/internal/components/servo/servo.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-03-08T04:27:12Z",
+      "side": 1,
+      "message": "Ack. I will eliminate this.",
+      "parentUuid": "ebd60287_c957325e",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 1
+      },
+      "revId": "71d98c0e65c9d60457e049554ba9b32155f454c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c8683623_8a6c0d34",
@@ -77,6 +143,30 @@
       "writtenOn": "2022-03-07T18:49:25Z",
       "side": 1,
       "message": "why are they public?",
+      "range": {
+        "startLine": 23,
+        "startChar": 1,
+        "endLine": 23,
+        "endChar": 16
+      },
+      "revId": "71d98c0e65c9d60457e049554ba9b32155f454c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be4c1834_463c8fbc",
+        "filename": "go/src/infra/cros/recovery/internal/components/servo/servo_power.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-03-08T04:27:12Z",
+      "side": 1,
+      "message": "Because we want to use them in places such as this through a future CL:\nhttp://cs/chromium_infra/go/src/infra/cros/recovery/internal/execs/servo/servo_power_execs.go;l\u003d42;rcl\u003d026c064f7f78c9ad6a9f3c0a156429df6ec79aa3",
+      "parentUuid": "c8683623_8a6c0d34",
       "range": {
         "startLine": 23,
         "startChar": 1,
@@ -127,6 +217,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "94eead91_131946ce",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-03-08T04:27:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "87378f59_ed136870",
+      "range": {
+        "startLine": 32,
+        "startChar": 1,
+        "endLine": 35,
+        "endChar": 35
+      },
+      "revId": "71d98c0e65c9d60457e049554ba9b32155f454c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dc25fab7_98244aa2",
@@ -144,6 +258,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6820311c_4fac01a9",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-03-08T04:27:12Z",
+      "side": 1,
+      "message": "This is a pre-existing function (i.e. not introduced in the current CL): http://cs/chromium_infra/go/src/infra/cros/recovery/internal/execs/servo/servo.go;l\u003d32;rcl\u003d026c064f7f78c9ad6a9f3c0a156429df6ec79aa3\n\nThe current CL only extracts-out the logic to switch the USB to DUT side, and I will now revert this because I will use the already available function UpdateUSBVisibility for this instead of extracting this out. \n\nThe original logic in LABPACK: http://cs/chromeos_public/src/third_party/labpack/files/site_utils/admin_audit/verifiers.py;l\u003d154;rcl\u003da6865239edd6b0bcb82fa3e4683a64e990ddf8a8\n\nDid you mean to say that the original implementation in recovery lib needs to be change?",
+      "parentUuid": "dc25fab7_98244aa2",
+      "revId": "71d98c0e65c9d60457e049554ba9b32155f454c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3e85b545_526cc4b6",
@@ -157,6 +289,30 @@
       "writtenOn": "2022-03-07T18:49:25Z",
       "side": 1,
       "message": "please use `UpdateUSBVisibility(ctx, USBVisibleDUT servod)`  for switch the path",
+      "range": {
+        "startLine": 32,
+        "startChar": 17,
+        "endLine": 32,
+        "endChar": 35
+      },
+      "revId": "71d98c0e65c9d60457e049554ba9b32155f454c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84f546b5_90dc1221",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-03-08T04:27:12Z",
+      "side": 1,
+      "message": "I have reverted the change to this function, since I don\u0027t need to change this function for the OS install repair. The intent was to only extract the logic to switch USB direction into its own function to reuse in other places. \n\nI don\u0027t need to do that now since the suggested function UpdateUSBVisibility should serve this purpose.",
+      "parentUuid": "3e85b545_526cc4b6",
       "range": {
         "startLine": 32,
         "startChar": 17,
