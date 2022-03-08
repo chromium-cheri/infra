@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfd9c858_1bfe2ec6",
+        "filename": "go/src/infra/cmd/drone-agent/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-03-08T00:22:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb462a86_db3c49f3",
+      "revId": "9ba4d319fa476b8fa0b3d96c5478c5458f3a68b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "15eca789_68a87c58",
@@ -48,6 +66,30 @@
       "writtenOn": "2022-03-07T20:18:21Z",
       "side": 1,
       "message": "suggest name initializeHive or similar, get* name is generally for getter that takes 0 args and returns 1 value.",
+      "range": {
+        "startLine": 154,
+        "startChar": 5,
+        "endLine": 154,
+        "endChar": 12
+      },
+      "revId": "9ba4d319fa476b8fa0b3d96c5478c5458f3a68b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee28a212_8762c82c",
+        "filename": "go/src/infra/cmd/drone-agent/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-03-08T00:22:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15eca789_68a87c58",
       "range": {
         "startLine": 154,
         "startChar": 5,
