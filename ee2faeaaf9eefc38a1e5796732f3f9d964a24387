@@ -33,6 +33,24 @@
       "message": "Very minor: Will it make sense to attach go-doc comments for this function now even though it was introduced through an earlier CL, and not the current CL?",
       "revId": "ee2faeaaf9eefc38a1e5796732f3f9d964a24387",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0420432_947a2b82",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/dutinfo/ufs_converters.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-08T00:56:45Z",
+      "side": 1,
+      "message": "The function is private and logic simple described by name. I do not think we need docs here.",
+      "parentUuid": "a0cca732_a61942f3",
+      "revId": "ee2faeaaf9eefc38a1e5796732f3f9d964a24387",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
