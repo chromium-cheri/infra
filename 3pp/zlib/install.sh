@@ -9,6 +9,5 @@ set -o pipefail
 
 PREFIX="$1"
 
-./configure --static \
-  --prefix "$PREFIX"
+./configure --prefix "$PREFIX"
 make install -j $(nproc)
