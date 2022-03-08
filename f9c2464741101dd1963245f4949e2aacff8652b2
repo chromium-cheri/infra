@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08f493fc_b2c6e527",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-08T18:27:54Z",
+      "side": 1,
+      "message": "LGTM % comment\ncc Vineet for context",
+      "revId": "f9c2464741101dd1963245f4949e2aacff8652b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3640d52f_fb3359fe",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/servod/servod.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-08T18:27:54Z",
+      "side": 1,
+      "message": "please move timeout before method name.",
+      "range": {
+        "startLine": 163,
+        "startChar": 64,
+        "endLine": 163,
+        "endChar": 85
+      },
+      "revId": "f9c2464741101dd1963245f4949e2aacff8652b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
