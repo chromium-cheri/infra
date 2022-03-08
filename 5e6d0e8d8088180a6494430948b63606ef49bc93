@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7d3be0d_899a8352",
+        "filename": "go/src/infra/appengine/gofindit/compilefailureanalysis/heuristic/heuristic_analysis.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-03-08T00:03:46Z",
+      "side": 1,
+      "message": "Currently the request took ~1sec to finish. I\u0027ll put a TODO to parallelise them if we really need it.",
+      "parentUuid": "9dbbbf46_44484be4",
+      "revId": "5e6d0e8d8088180a6494430948b63606ef49bc93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9fb5a62a_1b0cf142",
@@ -31,6 +49,30 @@
       "writtenOn": "2022-03-06T19:43:26Z",
       "side": 1,
       "message": "Shouldn\u0027t this use auth.AsProject?",
+      "range": {
+        "startLine": 22,
+        "startChar": 48,
+        "endLine": 22,
+        "endChar": 54
+      },
+      "revId": "5e6d0e8d8088180a6494430948b63606ef49bc93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d264105a_c01862bc",
+        "filename": "go/src/infra/appengine/gofindit/util/network.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-03-08T00:03:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9fb5a62a_1b0cf142",
       "range": {
         "startLine": 22,
         "startChar": 48,
