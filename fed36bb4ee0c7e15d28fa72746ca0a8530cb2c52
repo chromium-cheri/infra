@@ -69,6 +69,24 @@
       "parentUuid": "85a6cc28_73244547",
       "revId": "fed36bb4ee0c7e15d28fa72746ca0a8530cb2c52",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39b46e16_ea13aaa4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2022-03-08T22:00:56Z",
+      "side": 1,
+      "message": "The `LAYOUT` is already a parameter that\u0027s passed. We just don\u0027t let people set the parameter right now. Sounds like the concern is more that elsewhere in the repo things might have hardcode this?",
+      "parentUuid": "b24d6413_1f0940fe",
+      "revId": "fed36bb4ee0c7e15d28fa72746ca0a8530cb2c52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
