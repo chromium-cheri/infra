@@ -22,6 +22,30 @@
       },
       "revId": "a8c2c63d6367b8c58a5bb17a71e35476171953a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45b1066c_c04e9e69",
+        "filename": "appengine/monorail/static_src/shared/md-helper.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2022-03-08T17:28:54Z",
+      "side": 1,
+      "message": "ACK.\n\nThis is a quirk of legacy Monorail comments where we try to preserve the bolding by  replacing `\u003cb\u003e` tags with `**` for Markdown compatibility.",
+      "parentUuid": "ad13f8ba_f2fc55a3",
+      "range": {
+        "startLine": 147,
+        "startChar": 2,
+        "endLine": 147,
+        "endChar": 43
+      },
+      "revId": "a8c2c63d6367b8c58a5bb17a71e35476171953a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
