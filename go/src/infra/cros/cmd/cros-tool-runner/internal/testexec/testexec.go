@@ -11,7 +11,6 @@ import (
 	"os"
 	"path"
 	"path/filepath"
-	"strings"
 
 	"github.com/golang/protobuf/jsonpb"
 
@@ -104,7 +103,7 @@ func Run(ctx context.Context, req *api.CrosToolRunnerTestRequest, crosTestContai
 		return nil, errors.Annotate(err, "run test: failed to read test output").Err()
 	}
 
-	return prepareTestResponse(artifactDir, out.TestCaseResults)
+	return prepareTestResponse(resultDir, out.TestCaseResults)
 }
 
 // writeTestInput writes a CrosTestRequest json.
@@ -135,7 +134,8 @@ func readTestOutput(filePath string) (*api.CrosTestResponse, error) {
 func prepareTestResponse(resultRootDir string, testCaseResults []*api.TestCaseResult) (res *api.CrosToolRunnerTestResponse, err error) {
 	var results []*api.TestCaseResult
 	for _, t := range testCaseResults {
-		resultDir := strings.Replace(t.ResultDirPath.Path, services.CrosTestRootDirInsideDocker, resultRootDir, 1)
+		// resultDir := strings.Replace(t.ResultDirPath.Path, services.CrosTestRootDirInsideDocker, resultRootDir, 1)
+		resultDir := resultRootDir
 		results = append(results, &api.TestCaseResult{
 			TestCaseId:    t.TestCaseId,
 			ResultDirPath: &_go.StoragePath{Path: resultDir},
