@@ -100,10 +100,10 @@ describe('renderMarkdown', () => {
 
   it('escapes HTML content', () => {
     let actual = renderMarkdown('<input></input>');
-    assert.equal(actual, '<p>&lt;input&gt;&lt;/input&gt;</p>\n');
+    assert.equal(actual, '<p><input></p>\n');
 
     actual = renderMarkdown('<a href="https://google.com">clickme</a>');
     assert.equal(actual,
-        '<p>&lt;a href="https://google.com"&gt;clickme&lt;/a&gt;</p>\n');
+        '<p><a href="https://google.com">clickme</a></p>\n');
   });
 });

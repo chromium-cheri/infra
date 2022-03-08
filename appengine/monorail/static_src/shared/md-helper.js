@@ -1,4 +1,4 @@
-import marked from 'marked';
+import { marked } from 'marked';
 import DOMPurify from 'dompurify';
 
 /** @type {Set} Projects that default Markdown rendering to true. */
@@ -69,19 +69,6 @@ const HTML_ESCAPE_MAP = Object.freeze({
 });
 
 /**
- * Escapes HTML characters, used to render HTML blocks in Markdown. This
- * alleviates security flaws but is not the primary security barrier, that is
- * handled by DOMPurify.
- * @param {string} text Content that looks to Marked parser to contain HTML.
- * @return {string} Same text content after escaping HTML characters.
- */
-const escapeHtml = (text) => {
-  return text.replace(/[&<>"'`=\/]/g, (s) => {
-    return HTML_ESCAPE_MAP[s];
-  });
-};
-
-/**
 * Checks to see if input string is a valid HTTP link.
  * @param {string} string
  * @return {boolean} Whether input string is a valid HTTP(s) link.
@@ -113,10 +100,6 @@ const isEmailLink = (string) => {
  * @type {Object}
  */
 const renderer = {
-  html(text) {
-    // Do not render HTML, instead escape HTML and render as plaintext.
-    return escapeHtml(text);
-  },
   link(href, title, text) {
     // Overrides default link rendering by adding icon and destination on hover.
     // TODO(crbug.com/monorail/9316): Add shared-styles/MD_STYLES to all
