@@ -33,6 +33,24 @@
       "message": "can we move it to components.linux? as it will work for other devcies also\n\n+ please add test for that function",
       "revId": "69b3dec8e5994916adc288b429ed92defdc9a36c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0015874e_22a27779",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-03-08T03:25:34Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7994d158_49ddc17b",
+      "revId": "69b3dec8e5994916adc288b429ed92defdc9a36c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
