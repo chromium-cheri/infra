@@ -389,6 +389,9 @@ const crosRepairPlanActions = `
 	"conditions":[
 		"is_not_flex_board"
 	],
+	"recovery_actions": [
+		"Set dev_default_boot to disk"
+	],
 	"exec_name":"cros_is_default_boot_from_disk"
 },
 "cros_boot_in_normal_mode":{
@@ -875,6 +878,19 @@ const crosRepairPlanActions = `
 		"seconds":600
 	},
 	"exec_name":"servo_recover_ac_power"
+},
+"Set dev_default_boot to disk":{
+	"docs":[
+		"Using crossystem to set dev_default_boot to disk."
+	],
+	"dependencies": [
+		"cros_ssh"
+	],
+	"exec_extra_args":[
+		"command:dev_default_boot",
+		"string_value:disk"
+	],
+	"exec_name":"cros_set_cros_system"
 }
 `
 

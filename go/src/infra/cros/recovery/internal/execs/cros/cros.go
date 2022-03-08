@@ -175,6 +175,12 @@ func matchCrosSystemValueToExpectation(ctx context.Context, run execs.Runner, su
 	return nil
 }
 
+// setCrsoSystemValue sets value of the subcommand to the value passed in.
+func setCrsoSystemValue(ctx context.Context, run execs.Runner, subcommand string, value string) error {
+	_, err := run(ctx, time.Minute, fmt.Sprintf("crossystem %s=%s", subcommand, value))
+	return errors.Annotate(err, "set cros system value").Err()
+}
+
 // hasOnlySingleLine determines if the given string is only one single line.
 func hasOnlySingleLine(ctx context.Context, s string) bool {
 	if s == "" {

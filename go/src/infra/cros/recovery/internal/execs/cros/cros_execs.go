@@ -373,6 +373,23 @@ func enrollmentCleanupExec(ctx context.Context, info *execs.ExecInfo) error {
 	return nil
 }
 
+// setCrosSystemExec sets the value of the command to the value passed in from the config file.
+//
+// the actionArgs should be in the format of ["command:....", "string_value:...."]
+func setCrosSystemExec(ctx context.Context, info *execs.ExecInfo) error {
+	m := info.GetActionArgs(ctx)
+	command, existed := m["command"]
+	if !existed {
+		return errors.Reason("set cros system: command not found in the argument").Err()
+	}
+	stringValue, existed := m["string_value"]
+	if !existed {
+		return errors.Reason("set cros system: string value not found in the argument").Err()
+	}
+	run := info.NewRunner(info.RunArgs.DUT.Name)
+	return errors.Annotate(setCrsoSystemValue(ctx, run, command, stringValue), "set cros system").Err()
+}
+
 func init() {
 	execs.Register("cros_ping", pingExec)
 	execs.Register("cros_ssh", sshExec)
@@ -394,4 +411,5 @@ func init() {
 	execs.Register("cros_set_gbb_flags", crosSetGbbFlagsExec)
 	execs.Register("cros_switch_to_secure_mode", crosSwitchToSecureModeExec)
 	execs.Register("cros_enrollment_cleanup", enrollmentCleanupExec)
+	execs.Register("cros_set_cros_system", setCrosSystemExec)
 }
