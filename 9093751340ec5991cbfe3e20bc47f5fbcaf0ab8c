@@ -16,6 +16,23 @@
       "message": "Otabek, this is the final CL that introduces the exec for OS install recovery.\n\nCan you kindly review this? \n\nI needed to place the exec in execs/servo package because from execs/cros, I am facing import cycle related issues. \n\nIf you strongly suggest this to be moved to execs/cros, I will move a few helper functions such as WrappedServoType to components/servo see if that is the only change needed. ",
       "revId": "9093751340ec5991cbfe3e20bc47f5fbcaf0ab8c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04c5dfac_f4d81e70",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 844,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-03-08T23:04:16Z",
+      "side": 1,
+      "message": "The components such as setting power state on, or off, are so small, that I am wondering if creating any helpers for these will be useful. \n\nI thought I should seek your advice if creating such functions will help clarity or reusability of the logic here, before I decide to break it down.",
+      "revId": "9093751340ec5991cbfe3e20bc47f5fbcaf0ab8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
