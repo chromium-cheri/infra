@@ -199,6 +199,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cad59515_ce808b45",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1144530
+      },
+      "writtenOn": "2022-03-08T16:37:54Z",
+      "side": 1,
+      "message": "My comment was not clear \n\nOne other solution, that would probably be easier, would be to just create a symbolic link in the developer directory (not on the bot).",
+      "parentUuid": "d3f4284d_29fd71ba",
+      "revId": "9a34667255f9a004c380175ffed4f67966710e27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "db7e7262_fd634406",
         "filename": "3pp/swift-format/install.sh",
         "patchSetId": 1
