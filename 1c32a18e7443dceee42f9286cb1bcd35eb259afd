@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a762b5ac_0afdfbfe",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/services/services.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2022-03-08T17:55:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f86dfbc1_66e5ea7c",
+      "range": {
+        "startLine": 282,
+        "startChar": 21,
+        "endLine": 282,
+        "endChar": 72
+      },
+      "revId": "1c32a18e7443dceee42f9286cb1bcd35eb259afd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e5a38bcc_f8109125",
@@ -78,6 +102,24 @@
       "writtenOn": "2022-03-08T02:17:27Z",
       "side": 1,
       "message": "I think all you need to do is change this\n\n\tif endPoint.GetPort() \u003d\u003d 0 {\n\t\treturn fmt.sprintf(\"%s:22\", endPoint.GetAddress())\n\t}",
+      "revId": "1c32a18e7443dceee42f9286cb1bcd35eb259afd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6896ecb_525a0ab7",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/services/services.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2022-03-08T17:55:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e5a38bcc_f8109125",
       "revId": "1c32a18e7443dceee42f9286cb1bcd35eb259afd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
