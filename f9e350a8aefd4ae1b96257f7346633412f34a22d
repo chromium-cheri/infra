@@ -16,6 +16,24 @@
       "message": "Love red diffs (even if new code might be incoming to replace it).",
       "revId": "f9e350a8aefd4ae1b96257f7346633412f34a22d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1d59746_cf172061",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-03-09T23:15:32Z",
+      "side": 1,
+      "message": "Keep in mind that we\u0027re losing some test coverage too as a result of yanking out the bigquery wrapper.\n\nThe reason that I\u0027m removing the wrapper is that it is too verbose to define enough interfaces to make the the production version usable. The production API uses two or three methods chained together (for readability?) to grab the inserter for a table.\n\nIn the near future once I know more about the exact API surface I\u0027m going to need, I\u0027m probably going to add a wrapper back to make testing easier.",
+      "parentUuid": "248d381a_a9f99616",
+      "revId": "f9e350a8aefd4ae1b96257f7346633412f34a22d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
