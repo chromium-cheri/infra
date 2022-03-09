@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d98c9df_a2e201ef",
+        "filename": "go/src/infra/tools/dirmd/cli/cmd_update.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-03-09T22:30:52Z",
+      "side": 1,
+      "message": "maybe cloud_project? (just because \u0027project\u0027 seems to show up in dirmd terminology with a different meaning)",
+      "revId": "12123afa00c84df86c31a8a033d9be866f4c63b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1f2f6b8_d1540a7d",
+        "filename": "go/src/infra/tools/dirmd/cli/cmd_update.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-03-09T22:30:52Z",
+      "side": 1,
+      "message": "same",
+      "revId": "12123afa00c84df86c31a8a033d9be866f4c63b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c867717_d244fa23",
+        "filename": "go/src/infra/tools/dirmd/cli/updater/bq.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-03-09T22:30:52Z",
+      "side": 1,
+      "message": "document noop if BqTable is not configured",
+      "revId": "12123afa00c84df86c31a8a033d9be866f4c63b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
