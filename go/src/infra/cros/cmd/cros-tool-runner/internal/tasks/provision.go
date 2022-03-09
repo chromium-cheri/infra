@@ -6,8 +6,6 @@ package tasks
 
 import (
 	"context"
-	"encoding/json"
-	"fmt"
 	"log"
 	"os"
 	"path/filepath"
@@ -23,7 +21,6 @@ import (
 	"go.chromium.org/luci/common/errors"
 	"golang.org/x/sync/errgroup"
 
-	"infra/cmdsupport/cmdlib"
 	"infra/cros/cmd/cros-tool-runner/internal/provision"
 )
 
@@ -91,15 +88,12 @@ func (c *runCmd) Run(a subcommands.Application, args []string, env subcommands.E
 				},
 			},
 		}
+		return 1
 	}
 	if err := saveOutput(out, c.outputPath); err != nil {
 		log.Printf("run: %s", err)
 	}
-	printOutput(out, a)
-	if err != nil {
-		cmdlib.PrintError(a, err)
-		return 1
-	}
+
 	return 0
 }
 
@@ -182,16 +176,4 @@ func saveOutput(out *api.CrosToolRunnerProvisionResponse, outputPath string) err
 		}
 	}
 	return nil
-}
-
-func printOutput(out *api.CrosToolRunnerProvisionResponse, a subcommands.Application) {
-	if out != nil {
-		s, err := json.MarshalIndent(out, "", "\t")
-		if err != nil {
-			log.Printf("output: fail to print info. Error: %s", err)
-		} else {
-			log.Println("output:")
-			fmt.Fprintf(a.GetOut(), "%s\n", s)
-		}
-	}
 }
