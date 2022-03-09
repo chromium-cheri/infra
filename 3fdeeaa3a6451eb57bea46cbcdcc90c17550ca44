@@ -33,6 +33,23 @@
       "message": "+1 in principle, however. The more static checks we can have for plans and actions the better.",
       "revId": "3fdeeaa3a6451eb57bea46cbcdcc90c17550ca44",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2e6ba8a_2d4d6eea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-09T21:15:57Z",
+      "side": 1,
+      "message": "The plan has name but it will be removed. by next CL, chat in offline chat. \nThe method createConfiguration will receive map of the plans.\n\nThat is good changes. Thank you.",
+      "revId": "3fdeeaa3a6451eb57bea46cbcdcc90c17550ca44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
