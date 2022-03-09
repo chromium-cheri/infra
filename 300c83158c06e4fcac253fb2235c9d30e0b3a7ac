@@ -16,6 +16,24 @@
       "message": "Can you set some default swarming servers in case people leave some out?\n\nchrome-swarming.appspot.com\nchromium-swarm.appspot.com\nchromium-swarm-dev.appspot.com (and -staging?)\nomnibot-swarming-server.appspot.com",
       "revId": "300c83158c06e4fcac253fb2235c9d30e0b3a7ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd537711_e3993a54",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1309389
+      },
+      "writtenOn": "2022-03-09T14:36:58Z",
+      "side": 1,
+      "message": "chromium-swarm-staging is gone. chromium-swarm-dev is still very alive. And the rest are valid.",
+      "parentUuid": "5f161992_1fbb0129",
+      "revId": "300c83158c06e4fcac253fb2235c9d30e0b3a7ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
