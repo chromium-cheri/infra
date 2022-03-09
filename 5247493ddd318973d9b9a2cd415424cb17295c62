@@ -34,6 +34,75 @@
       "parentUuid": "b324c4cc_10e02511",
       "revId": "5247493ddd318973d9b9a2cd415424cb17295c62",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6cebb99_2c0a1ea1",
+        "filename": "go/src/infra/cros/karte/api/bigquery/action_value_saver.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-03-09T23:51:24Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b324c4cc_10e02511",
+      "revId": "5247493ddd318973d9b9a2cd415424cb17295c62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e64c6e2f_2c4bab5f",
+        "filename": "go/src/infra/cros/karte/internal/frontend/datastore.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-03-09T23:51:24Z",
+      "side": 1,
+      "message": "Very small: \"an bigquery proto\"  --\u003e \"a bigquery proto\"",
+      "revId": "5247493ddd318973d9b9a2cd415424cb17295c62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d12c5c41_b6e8f3ed",
+        "filename": "go/src/infra/cros/karte/internal/frontend/frontend.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-03-09T23:51:24Z",
+      "side": 1,
+      "message": "Is this intended to be used in future? Or is pending deletion because we are detecting project ID on the fly?",
+      "revId": "5247493ddd318973d9b9a2cd415424cb17295c62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce9c5047_93bff33d",
+        "filename": "go/src/infra/cros/karte/internal/frontend/frontend.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-03-09T23:51:24Z",
+      "side": 1,
+      "message": "So, if this is executed from the context of a prod GCP project, will this pick up that project ID? \n\nIf so, how can we control that this does not attempt to insert in the prod table? Or do we not need to worry at all?\n\nIf this is not a worry at all, this CL looks good.",
+      "revId": "5247493ddd318973d9b9a2cd415424cb17295c62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
