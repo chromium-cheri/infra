@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "998659d6_6bbab6ac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2022-03-09T11:30:46Z",
+      "side": 1,
+      "message": "Interesting changes are in\n\n```\ngo/src/infra/cros/recovery/config_cros.go\ngo/src/infra/cros/recovery/config.go\n```\n\nRest is just painful labor.",
+      "revId": "d95c0bc2bcc04f39d06858ccb7453ce8f96410aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
