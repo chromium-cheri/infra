@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5ff1032_cd1f4de6",
+        "filename": "go/src/infra/cros/recovery/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 882,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-09T03:14:37Z",
+      "side": 1,
+      "message": "maybe just `Set disk as default boot device` or `Set default boot from disk`?",
+      "range": {
+        "startLine": 882,
+        "startChar": 1,
+        "endLine": 882,
+        "endChar": 29
+      },
+      "revId": "7d0e6d2a22c058b8a62076e5197f73a92e299998",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb94a5d1_0253eb44",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-09T03:14:37Z",
+      "side": 1,
+      "message": "1) move to components.cros\n2) verify that command and value are not empty\n3) trim both values\n4) `UpdateCrsoSystem(ctx, run, cmd, val, check\u003dtrue|false)` set option to check that was set successfully",
+      "revId": "7d0e6d2a22c058b8a62076e5197f73a92e299998",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4163f8c8_f972c30e",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-09T03:14:37Z",
+      "side": 1,
+      "message": "`updateCrosSystemExec`?\nplease add new option to check after update\n\nmove to cros_system_exec.go?",
+      "range": {
+        "startLine": 379,
+        "startChar": 5,
+        "endLine": 379,
+        "endChar": 22
+      },
+      "revId": "7d0e6d2a22c058b8a62076e5197f73a92e299998",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e9c967c_9de188ee",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-09T03:14:37Z",
+      "side": 1,
+      "message": "please use m.AsString()",
+      "range": {
+        "startLine": 381,
+        "startChar": 21,
+        "endLine": 381,
+        "endChar": 33
+      },
+      "revId": "7d0e6d2a22c058b8a62076e5197f73a92e299998",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a54715c_b5967fc6",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-09T03:14:37Z",
+      "side": 1,
+      "message": "please use m.AsString()\n\ndo we expect that we will have anything else except string? if yes then helper need to accept interface and set the value accordingly",
+      "range": {
+        "startLine": 385,
+        "startChar": 24,
+        "endLine": 385,
+        "endChar": 42
+      },
+      "revId": "7d0e6d2a22c058b8a62076e5197f73a92e299998",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
