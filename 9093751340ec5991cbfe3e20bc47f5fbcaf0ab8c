@@ -18,6 +18,69 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d890af34_8cd55f8d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-09T00:44:30Z",
+      "side": 1,
+      "message": "LGTM % comment",
+      "revId": "9093751340ec5991cbfe3e20bc47f5fbcaf0ab8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0e29e1a_7e98f7fb",
+        "filename": "go/src/infra/cros/recovery/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-09T00:44:30Z",
+      "side": 1,
+      "message": "that is part of tools_checks i think which already included in critical list",
+      "range": {
+        "startLine": 32,
+        "startChar": 2,
+        "endLine": 32,
+        "endChar": 14
+      },
+      "revId": "9093751340ec5991cbfe3e20bc47f5fbcaf0ab8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2245d7c_04317c9c",
+        "filename": "go/src/infra/cros/recovery/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 925,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-09T00:44:30Z",
+      "side": 1,
+      "message": "nit: better co keep space at the end if they need. But i think you can remove them",
+      "range": {
+        "startLine": 925,
+        "startChar": 3,
+        "endLine": 925,
+        "endChar": 4
+      },
+      "revId": "9093751340ec5991cbfe3e20bc47f5fbcaf0ab8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "04c5dfac_f4d81e70",
@@ -31,6 +94,87 @@
       "writtenOn": "2022-03-08T23:04:16Z",
       "side": 1,
       "message": "The components such as setting power state on, or off, are so small, that I am wondering if creating any helpers for these will be useful. \n\nI thought I should seek your advice if creating such functions will help clarity or reusability of the logic here, before I decide to break it down.",
+      "revId": "9093751340ec5991cbfe3e20bc47f5fbcaf0ab8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26510103_c6948768",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 844,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-09T00:44:30Z",
+      "side": 1,
+      "message": "if talking about pd power\n- on/off PD make sence to keep single method with specify state.\n\nif you talking servo (power_state)\n- yes make sense to create separate function for them as we will reuse them a lot.\n\nif you talking about off/on pd for recovery, we can make function which run one and then provide closer function as this function will be used here and in deployment\n\ni am ok with merge it and work on clean up with next CL",
+      "parentUuid": "04c5dfac_f4d81e70",
+      "revId": "9093751340ec5991cbfe3e20bc47f5fbcaf0ab8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f4b0e3e_387a6670",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 844,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-09T00:44:30Z",
+      "side": 1,
+      "message": "I think we need just move it to cros_install_exec.go as that is logic specific for cros devices",
+      "revId": "9093751340ec5991cbfe3e20bc47f5fbcaf0ab8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d615e3a_f31680e4",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 872,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-09T00:44:30Z",
+      "side": 1,
+      "message": "that need to be driven only by `needSink` flag as you already specify if you need to do anything.",
+      "range": {
+        "startLine": 872,
+        "startChar": 4,
+        "endLine": 872,
+        "endChar": 16
+      },
+      "revId": "9093751340ec5991cbfe3e20bc47f5fbcaf0ab8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d54bd7d0_8e91515a",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 910,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-09T00:44:30Z",
+      "side": 1,
+      "message": "please use UpdateUSBVisibility and if fail just log it and send to karte.",
+      "range": {
+        "startLine": 908,
+        "startChar": 1,
+        "endLine": 910,
+        "endChar": 2
+      },
       "revId": "9093751340ec5991cbfe3e20bc47f5fbcaf0ab8c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
