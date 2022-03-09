@@ -21,6 +21,10 @@ import settings
 
 if not settings.unit_test_mode:
   import grpc
+  import sys
+  import logging
+  import google
+  logging.critical(google)
   from google.cloud import tasks
 
 _client = None

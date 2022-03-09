@@ -24,6 +24,17 @@ vendor.add(lib_path)
 import pkg_resources
 pkg_resources.working_set.add_entry(lib_path)
 
+# Add the gae_ts_mon/protobuf directory into the path for the google package, so
+# "import google.cloud" works.
+import google
+import logging
+lib = os.path.join(os.path.dirname(__file__), 'lib')
+google.__path__.append(os.path.join(lib, 'google'))
+sys.path.insert(0, lib)
+logging.critical(google.__path__)
+
+from google.cloud import tasks
+
 import six
 reload(six)
 
