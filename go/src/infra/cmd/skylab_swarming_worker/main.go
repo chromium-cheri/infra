@@ -139,15 +139,15 @@ func mainInner(a *args) error {
 
 	switch {
 	case a.taskName == setStateNeedsRepairTaskName:
-		setStateForDUTs(i, dutstate.NeedsRepair)
+		setStateForDUTs(i, dutstate.NeedsRepair, dutstate.Ready)
 	case a.taskName == setStateReservedTaskName:
-		setStateForDUTs(i, dutstate.Reserved)
+		setStateForDUTs(i, dutstate.Reserved, dutstate.Ready)
 	case a.taskName == setStateManualRepairTaskName:
-		setStateForDUTs(i, dutstate.ManualRepair)
+		setStateForDUTs(i, dutstate.ManualRepair, dutstate.Ready)
 	case a.taskName == setStateNeedsReplacementTaskName:
-		setStateForDUTs(i, dutstate.NeedsReplacement)
+		setStateForDUTs(i, dutstate.NeedsReplacement, dutstate.Ready)
 	case a.taskName == setStateNeedsManualRepairTaskName:
-		setStateForDUTs(i, dutstate.NeedsManualRepair)
+		setStateForDUTs(i, dutstate.NeedsManualRepair, dutstate.Ready)
 	case isSupportedLuciferTask(a):
 		luciferErr = luciferFlow(ctx, a, i, annotWriter)
 	default:
@@ -160,10 +160,12 @@ func mainInner(a *args) error {
 	return luciferErr
 }
 
-func setStateForDUTs(i *harness.Info, state dutstate.State) {
+func setStateForDUTs(i *harness.Info, chromeOSDeviceState dutstate.State, androidDeviceState dutstate.State) {
 	for _, dh := range i.DUTs {
 		if dh.DeviceType == harness.ChromeOSDevice {
-			dh.LocalState.HostState = state
+			dh.LocalState.HostState = chromeOSDeviceState
+		} else {
+			dh.LocalState.HostState = androidDeviceState
 		}
 	}
 }
@@ -198,6 +200,7 @@ func luciferFlow(ctx context.Context, a *args, i *harness.Info, annotWriter writ
 
 		if dh.DeviceType != harness.ChromeOSDevice {
 			log.Printf("Skipping unsupported device: %s", getDutId(dh))
+			dh.LocalState.HostState = dutstate.Ready
 			continue
 		}
 		ta := lucifer.TaskArgs{
