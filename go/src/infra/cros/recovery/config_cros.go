@@ -20,33 +20,52 @@ func copyPlan(plan *planpb.Plan, allowFail bool) *planpb.Plan {
 
 // CrosRepairConfig provides config for repair cros setup in the lab task.
 func CrosRepairConfig() io.Reader {
-	plans := []*planpb.Plan{
-		copyPlan(servoRepairPlan, true),
-		copyPlan(crosRepairPlan, false),
-		copyPlan(chameleonPlan, true),
-		copyPlan(btpeerRepairPlan, true),
-		copyPlan(wifiRouterRepairPlan, true),
-		copyPlan(crosClosePlan, true),
-	}
-	return mustCreateConfigratuionJSON(plans)
+
+	c := &planpb.Configuration{
+		PlanNames: []string{
+			planServo,
+			planCros,
+			planChameleon,
+			planBluetoothPeer,
+			planWiFiRouter,
+			planClose,
+		},
+		Plans: map[string]*planpb.Plan{
+			planServo:         copyPlan(servoRepairPlan, true),
+			planCros:          copyPlan(crosRepairPlan, false),
+			planChameleon:     copyPlan(chameleonPlan, true),
+			planBluetoothPeer: copyPlan(btpeerRepairPlan, true),
+			planWiFiRouter:    copyPlan(wifiRouterRepairPlan, true),
+			planClose:         copyPlan(crosClosePlan, true),
+		}}
+	return mustCreateConfigurationJSON(c)
 }
 
 // CrosDeployConfig provides config for deploy cros setup in the lab task.
 func CrosDeployConfig() io.Reader {
-	plans := []*planpb.Plan{
-		copyPlan(servoRepairPlan, false),
-		copyPlan(crosDeployPlan, false),
-		copyPlan(chameleonPlan, true),
-		copyPlan(btpeerRepairPlan, true),
-		copyPlan(wifiRouterRepairPlan, true),
-		copyPlan(crosClosePlan, true),
+	c := &planpb.Configuration{
+		PlanNames: []string{
+			planServo,
+			planCros,
+			planChameleon,
+			planBluetoothPeer,
+			planWiFiRouter,
+			planClose,
+		},
+		Plans: map[string]*planpb.Plan{
+			planServo:         copyPlan(servoRepairPlan, false),
+			planCros:          copyPlan(crosDeployPlan, false),
+			planChameleon:     copyPlan(chameleonPlan, true),
+			planBluetoothPeer: copyPlan(btpeerRepairPlan, true),
+			planWiFiRouter:    copyPlan(wifiRouterRepairPlan, true),
+			planClose:         copyPlan(crosClosePlan, true),
+		},
 	}
-	return mustCreateConfigratuionJSON(plans)
+	return mustCreateConfigurationJSON(c)
 }
 
 // crosClosePlan provides plan to close cros repair/deploy tasks.
 var crosClosePlan = &planpb.Plan{
-	Name: "close",
 	CriticalActions: []string{
 		"Remove in-use flag on servo-host",
 		"Remove request to reboot is servo is good",
