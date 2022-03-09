@@ -45,6 +45,54 @@
       },
       "revId": "4ed2ce8544af0dd39028d4928fa2e60a56bce976",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b1b1d32_93babbe6",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/testexec/testexec.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2022-03-09T20:43:55Z",
+      "side": 1,
+      "message": "As discussed offline, test_runner will not depend on it to upload artifacts to GS.",
+      "parentUuid": "1560b6fb_8a8b31fc",
+      "range": {
+        "startLine": 147,
+        "startChar": 62,
+        "endLine": 147,
+        "endChar": 92
+      },
+      "revId": "4ed2ce8544af0dd39028d4928fa2e60a56bce976",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa1a11e7_840a0cd8",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/testexec/testexec.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2022-03-09T20:43:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b975f5f_7dce2b94",
+      "range": {
+        "startLine": 147,
+        "startChar": 2,
+        "endLine": 147,
+        "endChar": 11
+      },
+      "revId": "4ed2ce8544af0dd39028d4928fa2e60a56bce976",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
