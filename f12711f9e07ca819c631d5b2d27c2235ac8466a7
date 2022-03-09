@@ -117,6 +117,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f0a4285_c04bfa20",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1701,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-03-09T22:59:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa102f26_40e08caa",
+      "revId": "f12711f9e07ca819c631d5b2d27c2235ac8466a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "250584af_5bf226cb",
@@ -148,6 +166,24 @@
       "side": 1,
       "message": "Yeah I was thinking UpdateRecoveryData(ctx, hostname, resourceState, labData) since labData and resourceState updates the same ufspb.MachineLSE.",
       "parentUuid": "250584af_5bf226cb",
+      "revId": "f12711f9e07ca819c631d5b2d27c2235ac8466a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0baea054_0ddb8832",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1702,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-03-09T22:59:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "340b018e_b3c1197e",
       "revId": "f12711f9e07ca819c631d5b2d27c2235ac8466a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -270,6 +306,30 @@
       "side": 1,
       "message": "The old API required hostname. It didn\u0027t need this logic. I used QueryMachineLSEByPropertyName that Xixuan suggested. But there could be some existing function that I\u0027m not aware of.",
       "parentUuid": "0b00a496_7efb4da2",
+      "range": {
+        "startLine": 1878,
+        "startChar": 5,
+        "endLine": 1878,
+        "endChar": 29
+      },
+      "revId": "f12711f9e07ca819c631d5b2d27c2235ac8466a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fcfc744e_5449d03c",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1878,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-03-09T22:59:32Z",
+      "side": 1,
+      "message": "It\u0027s also used in state.go.",
+      "parentUuid": "19b74ed5_355c73ea",
       "range": {
         "startLine": 1878,
         "startChar": 5,
