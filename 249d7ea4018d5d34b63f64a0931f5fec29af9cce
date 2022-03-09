@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9bcba492_3706cc2a",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-03-09T05:35:41Z",
+      "side": 1,
+      "message": "Sorry if I didn\u0027t make it clear at the first place, but we don\u0027t need ensure Android state ready here as setStateForDUTs is only used for set dut_state manually from a CLI tool, so we can just set whatever state provided for both ChromeOS or Android devices.\n\nFor repair task, we want Android device always be ready for now, and the line added in luciferFlow is good enough.",
+      "range": {
+        "startLine": 163,
+        "startChar": 74,
+        "endLine": 163,
+        "endChar": 107
+      },
+      "revId": "249d7ea4018d5d34b63f64a0931f5fec29af9cce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
