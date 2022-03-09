@@ -68,6 +68,24 @@
       "parentUuid": "5f8b11d1_347ff030",
       "revId": "3fdeeaa3a6451eb57bea46cbcdcc90c17550ca44",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89936b8a_4d59fbb9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-03-09T22:04:52Z",
+      "side": 1,
+      "message": "I think you\u0027re right. The test that you\u0027re doing does show that the inputs to the recovery engine are exactly the same before and after.\n\nI may be overreacting to recent experience where a supposedly-harmless change I made that should have worked needed to be backed out ... and required backing out two CLs in order because the patches didn\u0027t commute with each other.",
+      "parentUuid": "18ca4f95_8433f92d",
+      "revId": "3fdeeaa3a6451eb57bea46cbcdcc90c17550ca44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
