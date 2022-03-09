@@ -1,0 +1,124 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b699c0f_3041f7db",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/fleet.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 1809,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-09T03:00:36Z",
+      "side": 1,
+      "message": "may be convert to the map as it will help avoid duplicate routers info",
+      "range": {
+        "startLine": 1809,
+        "startChar": 4,
+        "endLine": 1809,
+        "endChar": 41
+      },
+      "revId": "f12711f9e07ca819c631d5b2d27c2235ac8466a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b41304f_5b2d594c",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/validation.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 754,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-09T03:00:36Z",
+      "side": 1,
+      "message": "i though we doing one of them has to be provide or both is critical?",
+      "revId": "f12711f9e07ca819c631d5b2d27c2235ac8466a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "250584af_5bf226cb",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1702,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-09T03:00:36Z",
+      "side": 1,
+      "message": "i think we should not pass request here and method need to be \n```\nUpdateRecoveryData(ctx, hostname, labData) error\n```\n\nSo we will not try to find hostname here agains and the less assumption will be in the method",
+      "revId": "f12711f9e07ca819c631d5b2d27c2235ac8466a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca3f47c2_6b78d830",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1723,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-09T03:00:36Z",
+      "side": 1,
+      "message": "probably can be simplify as check first `if req.GetLabData() !\u003d nil {`  so you do not need look to the data",
+      "revId": "f12711f9e07ca819c631d5b2d27c2235ac8466a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55c1e1f5_f1ddf8cc",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1761,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-09T03:00:36Z",
+      "side": 1,
+      "message": "i think we should not support this case and just log that host was not found.",
+      "range": {
+        "startLine": 1757,
+        "startChar": 5,
+        "endLine": 1761,
+        "endChar": 7
+      },
+      "revId": "f12711f9e07ca819c631d5b2d27c2235ac8466a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b00a496_7efb4da2",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1878,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-09T03:00:36Z",
+      "side": 1,
+      "message": "is not planing to use outside then probably private?\n\ndid we have the logic like that already as probably was exist woith old API?",
+      "range": {
+        "startLine": 1878,
+        "startChar": 5,
+        "endLine": 1878,
+        "endChar": 29
+      },
+      "revId": "f12711f9e07ca819c631d5b2d27c2235ac8466a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
