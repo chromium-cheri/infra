@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "33452c13_f5ff6094",
+        "filename": "go/src/infra/cros/cmd/labpack/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-09T04:06:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d30257f5_23de9c40",
+      "range": {
+        "startLine": 83,
+        "startChar": 4,
+        "endLine": 83,
+        "endChar": 5
+      },
+      "revId": "5412b86a739119d5463d02c91320536b3bafd3c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bf6c76b8_4fb32ce2",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-03-08T01:36:21Z",
       "side": 1,
       "message": "please use particular path.",
+      "range": {
+        "startLine": 119,
+        "startChar": 7,
+        "endLine": 119,
+        "endChar": 10
+      },
+      "revId": "5412b86a739119d5463d02c91320536b3bafd3c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78dec045_fbf068d6",
+        "filename": "go/src/infra/cros/cmd/labpack/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-09T04:06:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf6c76b8_4fb32ce2",
       "range": {
         "startLine": 119,
         "startChar": 7,
