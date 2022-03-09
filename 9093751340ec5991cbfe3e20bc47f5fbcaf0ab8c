@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0247a99b_6a64cbb0",
+        "filename": "go/src/infra/cros/recovery/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-03-09T20:08:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f0e29e1a_7e98f7fb",
+      "range": {
+        "startLine": 32,
+        "startChar": 2,
+        "endLine": 32,
+        "endChar": 14
+      },
+      "revId": "9093751340ec5991cbfe3e20bc47f5fbcaf0ab8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b2245d7c_04317c9c",
@@ -71,6 +95,30 @@
       "writtenOn": "2022-03-09T00:44:30Z",
       "side": 1,
       "message": "nit: better co keep space at the end if they need. But i think you can remove them",
+      "range": {
+        "startLine": 925,
+        "startChar": 3,
+        "endLine": 925,
+        "endChar": 4
+      },
+      "revId": "9093751340ec5991cbfe3e20bc47f5fbcaf0ab8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7dd3d204_2653d0ed",
+        "filename": "go/src/infra/cros/recovery/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 925,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-03-09T20:08:32Z",
+      "side": 1,
+      "message": "Moved spaces to the end.",
+      "parentUuid": "b2245d7c_04317c9c",
       "range": {
         "startLine": 925,
         "startChar": 3,
@@ -133,6 +181,42 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "85e4c363_4d175e35",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 844,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-03-09T20:08:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f4b0e3e_387a6670",
+      "revId": "9093751340ec5991cbfe3e20bc47f5fbcaf0ab8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59c23586_50ebae3f",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 844,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-03-09T20:08:32Z",
+      "side": 1,
+      "message": "Ack, \n\nIn the interest of moving on, let me close this CL for now and then address any changes in a different CL.",
+      "parentUuid": "26510103_c6948768",
+      "revId": "9093751340ec5991cbfe3e20bc47f5fbcaf0ab8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8d615e3a_f31680e4",
@@ -156,6 +240,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9392c5f7_6d6ec57e",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 872,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-03-09T20:08:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d615e3a_f31680e4",
+      "range": {
+        "startLine": 872,
+        "startChar": 4,
+        "endLine": 872,
+        "endChar": 16
+      },
+      "revId": "9093751340ec5991cbfe3e20bc47f5fbcaf0ab8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d54bd7d0_8e91515a",
@@ -169,6 +277,30 @@
       "writtenOn": "2022-03-09T00:44:30Z",
       "side": 1,
       "message": "please use UpdateUSBVisibility and if fail just log it and send to karte.",
+      "range": {
+        "startLine": 908,
+        "startChar": 1,
+        "endLine": 910,
+        "endChar": 2
+      },
+      "revId": "9093751340ec5991cbfe3e20bc47f5fbcaf0ab8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb5d82b8_4aa77d88",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 910,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-03-09T20:08:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d54bd7d0_8e91515a",
       "range": {
         "startLine": 908,
         "startChar": 1,
