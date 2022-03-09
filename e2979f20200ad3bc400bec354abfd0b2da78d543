@@ -34,6 +34,132 @@
       "parentUuid": "4e2327b6_5188a79f",
       "revId": "e2979f20200ad3bc400bec354abfd0b2da78d543",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e571dcb1_c25c2664",
+        "filename": "go/src/infra/tools/dirmd/proto/bq.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-03-09T21:32:24Z",
+      "side": 1,
+      "message": "wdyt about structuring this like:\n\n```\nmessage DirBQRow {\n  // Information about where this data was parsed from\n  Location location \u003d 1;\n\n  Extra extra \u003d 2;\n  \n  Timestamp partition_time ...\n\n  // main data fields  \n  Monorail ...\n} \n\nmessage Location {\n  string host \u003d 1;\n  string project \u003d 2;\n  ...\n  // git revision?\n}\n\nmessage Extra {\n  WPT ...\n  ChromeOS ...\n}\n```",
+      "range": {
+        "startLine": 16,
+        "startChar": 8,
+        "endLine": 16,
+        "endChar": 16
+      },
+      "revId": "e2979f20200ad3bc400bec354abfd0b2da78d543",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f83ddb7c_e433a02e",
+        "filename": "go/src/infra/tools/dirmd/proto/bq.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-03-09T21:32:24Z",
+      "side": 1,
+      "message": "Need GoB host, or this should be the GoB repo (i.e. \"chromium/chromium/src\")",
+      "revId": "e2979f20200ad3bc400bec354abfd0b2da78d543",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a376d4b7_a7be7606",
+        "filename": "go/src/infra/tools/dirmd/proto/bq.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-03-09T21:32:24Z",
+      "side": 1,
+      "message": "should this also have a field for the git ref it was pulled from?",
+      "range": {
+        "startLine": 21,
+        "startChar": 37,
+        "endLine": 21,
+        "endChar": 41
+      },
+      "revId": "e2979f20200ad3bc400bec354abfd0b2da78d543",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd06acb4_be0f3ddb",
+        "filename": "go/src/infra/tools/dirmd/proto/bq.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-03-09T21:32:24Z",
+      "side": 1,
+      "message": "will this ever be false in the future? would it be less painful to make this repeated now?",
+      "range": {
+        "startLine": 28,
+        "startChar": 68,
+        "endLine": 28,
+        "endChar": 75
+      },
+      "revId": "e2979f20200ad3bc400bec354abfd0b2da78d543",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ddc57f8_a25ebc39",
+        "filename": "go/src/infra/tools/dirmd/proto/bq.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-03-09T21:32:24Z",
+      "side": 1,
+      "message": "repeated?",
+      "range": {
+        "startLine": 33,
+        "startChar": 2,
+        "endLine": 33,
+        "endChar": 4
+      },
+      "revId": "e2979f20200ad3bc400bec354abfd0b2da78d543",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6b06df3_2071c17b",
+        "filename": "go/src/infra/tools/dirmd/proto/bq.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-03-09T21:32:24Z",
+      "side": 1,
+      "message": "is it possible to have manual partitions in BQ? e.g. could the dirmd cron just make a manual partition right before each export cycle?",
+      "revId": "e2979f20200ad3bc400bec354abfd0b2da78d543",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
