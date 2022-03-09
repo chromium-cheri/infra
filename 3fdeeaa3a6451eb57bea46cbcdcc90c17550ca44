@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f8b11d1_347ff030",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-03-09T20:45:52Z",
+      "side": 1,
+      "message": "The biggest problem with migrating everything all at once is the inability to cleanly revert the change if there\u0027s a problem.\n\nThis isn\u0027t a theoretical risk. If we need to revert this CL, the cleanest way to do that would be to revert all our CLs on top of it, and then those features would need to be relanded. \n\nMigrating stuff a handful at a time is possible if we add utility methods to take a Plan proto instance and convert it back to JSON. This would be a bit strange since we would be converting to JSON only to convert back to a proto, but it would allow us to break this CL into smaller ones.",
+      "revId": "3fdeeaa3a6451eb57bea46cbcdcc90c17550ca44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
