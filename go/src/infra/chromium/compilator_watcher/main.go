@@ -217,6 +217,15 @@ func processErr(ctx context.Context, err error, luciBuild *buildbucket_pb.Build,
 	if err == nil {
 		return nil
 	}
+	// We want the status to show CANCELED instead of INFRA_FAILURE so
+	// the orchestrator can handle a CANCELED status differently.
+	if errors.Unwrap(err) == context.Canceled {
+		luciBuild.SummaryMarkdown = "compilator_watcher context was canceled. Probably due to the parent orchestrator build being canceled."
+		luciBuild.Status = buildbucket_pb.Status_CANCELED
+		// Returning an err would automatically set the build status to FAILURE
+		// See runUserCode() in go/src/go.chromium.org/luci/luciexe/exe/exe.go in infra/infra
+		return nil
+	}
 	// This enforces the triggered sub_build to have an INFRA_FAILURE
 	// status
 	err = exe.InfraErrorTag.Apply(err)
