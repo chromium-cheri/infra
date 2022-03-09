@@ -150,6 +150,53 @@ func (fs *FleetServerImpl) UpdateDutState(ctx context.Context, req *api.UpdateDu
 	return res, nil
 }
 
+// UpdateDeviceRecoveryData update device configs for a DUT
+func (fs *FleetServerImpl) UpdateDeviceRecoveryData(ctx context.Context, req *api.UpdateDeviceRecoveryDataRequest) (rsp *api.UpdateDeviceRecoveryDataResponse, err error) {
+	if req == nil {
+		return nil, nil
+	}
+	if err := req.Validate(); err != nil {
+		return nil, err
+	}
+	if req.GetHostname() == "" {
+		hostname, err := controller.GetMachineHostnameFromId(ctx, req.GetChromeosDeviceId())
+		if err != nil {
+			logging.Errorf(ctx, "fail to find machine lse: %s", err.Error())
+			return nil, err
+		}
+		req.Hostname = hostname
+	}
+
+	// Reusing UpdateDutState to update DutMeta.
+	// Migrating UpdateLabMeta to UpdateRecoveryDAta because Peripherals data are only stored inside LabMeta.
+	// TODO: Migrate the functionality of UpdateDutMeta, UpdateAssetMeta into UpdateRecoveryData then remove
+	if _, err := fs.UpdateDutState(ctx, &api.UpdateDutStateRequest{
+		DutMeta: &ufspb.DutMeta{
+			ChromeosDeviceId: req.GetChromeosDeviceId(),
+			Hostname:         req.GetHostname(),
+			SerialNumber:     req.GetDutData().GetSerialNumber(),
+			HwID:             req.GetDutData().GetHwID(),
+			DeviceSku:        req.GetDutData().GetDeviceSku(),
+		},
+	}); err != nil {
+		return nil, err
+	}
+
+	// Update Recovery Data back to UFS.
+	err = controller.UpdateRecoveryData(ctx, req.GetHostname(), req.GetResourceState(), req.GetLabData())
+	if err != nil {
+		return nil, err
+	}
+
+	// Update DutState
+	_, err = controller.UpdateDutState(ctx, req.GetDutState())
+	if err != nil {
+		return nil, err
+	}
+
+	return &api.UpdateDeviceRecoveryDataResponse{}, nil
+}
+
 // GetDutState gets the ChromeOS device DutState.
 func (fs *FleetServerImpl) GetDutState(ctx context.Context, req *api.GetDutStateRequest) (rsp *chromeosLab.DutState, err error) {
 	defer func() {

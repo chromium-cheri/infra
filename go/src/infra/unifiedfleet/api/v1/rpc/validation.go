@@ -751,6 +751,46 @@ func (r *UpdateDutStateRequest) Validate() error {
 	return nil
 }
 
+func (r *UpdateDeviceRecoveryDataRequest) Validate() error {
+	if r.DutState == nil {
+		return status.Errorf(codes.InvalidArgument, NilEntity)
+	}
+	if r.GetDutState().GetId() == nil {
+		return status.Errorf(codes.InvalidArgument, EmptyID)
+	}
+	dutID := strings.TrimSpace(r.GetDutState().GetId().GetValue())
+	if dutID == "" {
+		return status.Errorf(codes.InvalidArgument, EmptyID)
+	}
+	if !IDRegex.MatchString(dutID) {
+		return status.Errorf(codes.InvalidArgument, InvalidCharacters)
+	}
+
+	dutHostname := strings.TrimSpace(r.GetDutState().GetHostname())
+	if dutHostname == "" {
+		return status.Errorf(codes.InvalidArgument, "Hostname cannot be empty when updating dut states for %q", dutID)
+	}
+	if r.GetChromeosDeviceId() != dutID {
+		return status.Errorf(codes.InvalidArgument, fmt.Sprintf("Mismatched chromeos device id(%q) with dut state id: %q", r.GetChromeosDeviceId(), dutID))
+	}
+	if r.GetHostname() != "" && r.GetHostname() != dutHostname {
+		return status.Errorf(codes.InvalidArgument, fmt.Sprintf("Mismatched hostname (%q) with dut state %q", r.GetHostname(), dutHostname))
+
+	}
+	if r.GetLabData() != nil {
+		// check no duplicate wifi routers
+		var routerMap map[string]bool
+		for _, router := range r.GetLabData().GetWifiRouters() {
+			if routerMap[router.GetHostname()] == false {
+				routerMap[router.GetHostname()] = true
+			} else {
+				return status.Errorf(codes.InvalidArgument, fmt.Sprintf("Duplicate wifi router (%q) in labdata.wifirouters %q", router.GetHostname(), r.GetLabData().GetWifiRouters()))
+			}
+		}
+	}
+	return nil
+}
+
 // Validate validates input requests of GetDutStateRequest.
 func (r *GetDutStateRequest) Validate() error {
 	if r == nil {
