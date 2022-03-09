@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f383d02_036d97d5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-03-09T18:29:35Z",
+      "side": 1,
+      "message": "Hi Otabek, let\u0027s sync up offline to see what is better for paris on the RPC. CMIIW Xixuan, I think map or lists are fine for UFS.",
+      "revId": "f12711f9e07ca819c631d5b2d27c2235ac8466a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5b699c0f_3041f7db",
@@ -14,6 +31,30 @@
       "writtenOn": "2022-03-09T03:00:36Z",
       "side": 1,
       "message": "may be convert to the map as it will help avoid duplicate routers info",
+      "range": {
+        "startLine": 1809,
+        "startChar": 4,
+        "endLine": 1809,
+        "endChar": 41
+      },
+      "revId": "f12711f9e07ca819c631d5b2d27c2235ac8466a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81efc995_457ed7b9",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/fleet.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 1809,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-03-09T18:29:35Z",
+      "side": 1,
+      "message": "It\u0027s handshake between recovery/UFS. Either way is fine. I think we can add duplicate check it in Validate() if using list. If we move to map, I\u0027d prefer keeping hostname inside wifiRouter as well. Somehow I feel passing an wifiRouter object with hostname makes more sense.",
+      "parentUuid": "5b699c0f_3041f7db",
       "range": {
         "startLine": 1809,
         "startChar": 4,
@@ -43,6 +84,41 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fdb4fc07_6577e5d4",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/validation.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 754,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-03-09T18:29:35Z",
+      "side": 1,
+      "message": "On the top level we only need to provide ChromeDeviceID, but inside `models.chromeos.lab.DutState dut_state \u003d 4 [(google.api.field_behavior) \u003d REQUIRED];` there are embedded hostname and deviceID. We are reusing the same DutState message and UpdateDutState function. So I simply preserved the same validation for DutState. I think we can remove them as long as we make sure to assigned the hostname to DutState from request.hostname which can be derived from request.chromeDeviceId.",
+      "parentUuid": "6b41304f_5b2d594c",
+      "revId": "f12711f9e07ca819c631d5b2d27c2235ac8466a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa102f26_40e08caa",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1701,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-03-09T18:29:35Z",
+      "side": 1,
+      "message": "resourceState",
+      "revId": "f12711f9e07ca819c631d5b2d27c2235ac8466a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "250584af_5bf226cb",
         "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
         "patchSetId": 2
@@ -60,6 +136,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "340b018e_b3c1197e",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1702,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-03-09T18:29:35Z",
+      "side": 1,
+      "message": "Yeah I was thinking UpdateRecoveryData(ctx, hostname, resourceState, labData) since labData and resourceState updates the same ufspb.MachineLSE.",
+      "parentUuid": "250584af_5bf226cb",
+      "revId": "f12711f9e07ca819c631d5b2d27c2235ac8466a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ca3f47c2_6b78d830",
         "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
         "patchSetId": 2
@@ -71,6 +165,23 @@
       "writtenOn": "2022-03-09T03:00:36Z",
       "side": 1,
       "message": "probably can be simplify as check first `if req.GetLabData() !\u003d nil {`  so you do not need look to the data",
+      "revId": "f12711f9e07ca819c631d5b2d27c2235ac8466a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b203a1b5_466dab14",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1742,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-03-09T18:29:35Z",
+      "side": 1,
+      "message": "Is it okay to replace the WifirRouters editing code to a sub function like `editPeripheralWifiRouters(ctx, peri, labData.GetWifiRouters())`, and also similar refactor for servo editPeripheralServo(..). I prefer writing smaller functions, but I\u0027m not sure if it is ok to break away from the current coding style.",
       "revId": "f12711f9e07ca819c631d5b2d27c2235ac8466a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -98,6 +209,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6bbb9e56_8cf9c727",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1761,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-03-09T18:29:35Z",
+      "side": 1,
+      "message": "Ack.",
+      "parentUuid": "55c1e1f5_f1ddf8cc",
+      "range": {
+        "startLine": 1757,
+        "startChar": 5,
+        "endLine": 1761,
+        "endChar": 7
+      },
+      "revId": "f12711f9e07ca819c631d5b2d27c2235ac8466a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0b00a496_7efb4da2",
@@ -111,6 +246,30 @@
       "writtenOn": "2022-03-09T03:00:36Z",
       "side": 1,
       "message": "is not planing to use outside then probably private?\n\ndid we have the logic like that already as probably was exist woith old API?",
+      "range": {
+        "startLine": 1878,
+        "startChar": 5,
+        "endLine": 1878,
+        "endChar": 29
+      },
+      "revId": "f12711f9e07ca819c631d5b2d27c2235ac8466a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19b74ed5_355c73ea",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1878,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-03-09T18:29:35Z",
+      "side": 1,
+      "message": "The old API required hostname. It didn\u0027t need this logic. I used QueryMachineLSEByPropertyName that Xixuan suggested. But there could be some existing function that I\u0027m not aware of.",
+      "parentUuid": "0b00a496_7efb4da2",
       "range": {
         "startLine": 1878,
         "startChar": 5,
