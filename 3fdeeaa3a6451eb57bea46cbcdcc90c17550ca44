@@ -50,6 +50,24 @@
       "message": "The plan has name but it will be removed. by next CL, chat in offline chat. \nThe method createConfiguration will receive map of the plans.\n\nThat is good changes. Thank you.",
       "revId": "3fdeeaa3a6451eb57bea46cbcdcc90c17550ca44",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18ca4f95_8433f92d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2022-03-09T21:36:38Z",
+      "side": 1,
+      "message": "In general what you are saying is true. In this specific situation however, there is a test done to show that the bytes returned before are the equivalent bytes returned now — see the `diff` test.\n\nAnd even if it were not there, the lowest clean way to migrate would be at a plan level thereby not helping reduce the risk at a more granular level. Again, the risk in my opinion is very low because of test `diff`-ing the final output. If you disagree with effectiveness of that test, I would love to hear more.",
+      "parentUuid": "5f8b11d1_347ff030",
+      "revId": "3fdeeaa3a6451eb57bea46cbcdcc90c17550ca44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
