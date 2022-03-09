@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "534e1899_8d432376",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-03-09T19:27:41Z",
+      "side": 1,
+      "message": "Simple dimension update for peripheral_wifi_state and peripheral_wifi_features.  \n\nNot sure if it matters but for label-periphearl_wifi_features should I use singular `feature` or plural `features`. I saw servo_component using singular form. ",
+      "revId": "15424b7d6e035c4d5976df5361fd13d3fd4495fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
