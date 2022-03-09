@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5d2dad7_b6a67acf",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/tasks/provision.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2022-03-09T22:41:53Z",
+      "side": 0,
+      "message": "Let\u0027s add this err !\u003d nil block back. Instead of cmdlib, just use \"log.Printf(\"run: error while saving output, %s\", err)\"",
+      "range": {
+        "startLine": 99,
+        "startChar": 1,
+        "endLine": 102,
+        "endChar": 2
+      },
+      "revId": "3a9ad5ffb081eea73f1aac1703388dc4dca5e6d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
