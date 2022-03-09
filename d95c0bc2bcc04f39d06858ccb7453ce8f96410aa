@@ -16,6 +16,46 @@
       "message": "Interesting changes are in\n\n```\ngo/src/infra/cros/recovery/config_cros.go\ngo/src/infra/cros/recovery/config.go\n```\n\nRest is just painful labor.",
       "revId": "d95c0bc2bcc04f39d06858ccb7453ce8f96410aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73144c1b_6975e715",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-09T17:03:49Z",
+      "side": 1,
+      "message": "I like the vision.\n1) we actively change servo and cros plans\n2) labstations plan is stable for migrate\n\nI think we can first migrate labstaions, wifi-router, btpeer and then separate servo, cros plan to be sure that we did not lost anything.\n\nWhat do you think?",
+      "revId": "d95c0bc2bcc04f39d06858ccb7453ce8f96410aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d8b0867_aa4e238d",
+        "filename": "go/src/infra/cros/recovery/internal/planpb/plan.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-09T17:03:49Z",
+      "side": 1,
+      "message": "plan name is key in configuration. please do not add it to the plan",
+      "range": {
+        "startLine": 23,
+        "startChar": 2,
+        "endLine": 23,
+        "endChar": 18
+      },
+      "revId": "d95c0bc2bcc04f39d06858ccb7453ce8f96410aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
