@@ -16,6 +16,63 @@
       "message": "Otabek, this CL is for creating a new action for powerwash repair.\n\nCan you kindly review this? ",
       "revId": "01197a466dffd4d0c458dbec3d4485237e40043e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5351c9da_fa8fdb95",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-10T21:50:42Z",
+      "side": 1,
+      "message": "Nice i see benefits of custom execs :).",
+      "revId": "01197a466dffd4d0c458dbec3d4485237e40043e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6961efdd_057acc3d",
+        "filename": "go/src/infra/cros/recovery/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 974,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-10T21:50:42Z",
+      "side": 1,
+      "message": "not need dependency to the usb-drive, or update provision labels",
+      "range": {
+        "startLine": 974,
+        "startChar": 4,
+        "endLine": 974,
+        "endChar": 43
+      },
+      "revId": "01197a466dffd4d0c458dbec3d4485237e40043e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e5a5359_963afd49",
+        "filename": "go/src/infra/cros/recovery/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 977,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-10T21:50:42Z",
+      "side": 1,
+      "message": "please add `Quick provision OS` as dependency so we will have the same logic for provisioning.",
+      "revId": "01197a466dffd4d0c458dbec3d4485237e40043e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
