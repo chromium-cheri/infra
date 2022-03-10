@@ -16,6 +16,24 @@
       "message": "i think we should also add this limit to all the customQuestions component. maybe consider add the limit reminder at the button of each input.",
       "revId": "62586c5fc43984d639a56461ff8e8154952e8816",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eea2491a_18755210",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2022-03-10T18:52:07Z",
+      "side": 1,
+      "message": "i think the CustomQuestionTextArea also need the limit",
+      "parentUuid": "fcb136ed_ee203f8c",
+      "revId": "62586c5fc43984d639a56461ff8e8154952e8816",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
