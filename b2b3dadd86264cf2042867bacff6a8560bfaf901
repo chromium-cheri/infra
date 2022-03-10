@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8096503d_dd8ba125",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-03-10T20:45:56Z",
+      "side": 1,
+      "message": "Now that https://chromium-review.googlesource.com/c/infra/infra/+/3515572 has landed, this CL is safe and permission denied errors will not be retried.\n\nIn any event, hold this CL until Monday.",
+      "revId": "b2b3dadd86264cf2042867bacff6a8560bfaf901",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
