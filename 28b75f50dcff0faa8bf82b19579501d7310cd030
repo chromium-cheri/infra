@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53838faf_6435aa56",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-03-10T20:59:57Z",
+      "side": 1,
+      "message": "Otabek, this CL introduces the repair action for provision repair from LABPACK.\n\nI also fixed a mistake in exec name for OS install recovery action. \n\nCan you kindly review this? ",
+      "revId": "28b75f50dcff0faa8bf82b19579501d7310cd030",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
