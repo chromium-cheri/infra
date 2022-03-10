@@ -75,6 +75,10 @@ type schedulerRun struct {
 	// for any labels.
 	perLabelTaskCounter *perLabelTaskCounter
 
+	// knownLabelMatches caches any known matches between requests' base or
+	// provisionable labels and workers' labels.
+	knownLabelMatches map[WorkerLabelsHash]map[RequestLabelsHash]bool
+
 	scheduler *Scheduler
 }
 
@@ -215,11 +219,11 @@ func (m matchList) Swap(i, j int) {
 
 // computeMatch determines whether a request can run on a worker, and the quality
 // of the match.
-func computeMatch(w *Worker, r *TaskRequest) match {
-	if !w.Labels.HasAll(r.BaseLabels...) {
+func (run *schedulerRun) computeMatch(w *Worker, r *TaskRequest) match {
+	if !run.baseLabelMatch(w, r) {
 		return match{match: false}
 	}
-	provisionMatch := w.Labels.HasAll(r.ProvisionableLabels...)
+	provisionMatch := run.provisionableLabelMatch(w, r)
 	quality := len(r.BaseLabels)
 	return match{
 		match:          true,
@@ -228,38 +232,57 @@ func computeMatch(w *Worker, r *TaskRequest) match {
 	}
 }
 
+// baseLabelMatch checks for a base label match between the given worker and
+// request. Caching is used to speed up the matching process.
+func (run *schedulerRun) baseLabelMatch(w *Worker, r *TaskRequest) bool {
+	return run.lazyLabelMatch(w, r.BaseLabels, r.GetBaseLabelsHash())
+}
+
+// provisionableLabelMatch checks for a provisionable label match between the
+// given worker and request. Caching is used to speed up the matching process.
+func (run *schedulerRun) provisionableLabelMatch(w *Worker, r *TaskRequest) bool {
+	return run.lazyLabelMatch(w, r.ProvisionableLabels, r.GetProvisionableLabelsHash())
+}
+
+// lazyLabelMatch checks for a cached label match between the given worker and
+// request labels via their respective hashed values, and calculates it if no
+// cached value is found.
+func (run *schedulerRun) lazyLabelMatch(w *Worker, requestLabels []string, requestHash RequestLabelsHash) bool {
+	if run.knownLabelMatches == nil {
+		run.knownLabelMatches = map[WorkerLabelsHash]map[RequestLabelsHash]bool{}
+	}
+	workerHash := w.GetLabelsHash()
+	if run.knownLabelMatches[workerHash] == nil {
+		run.knownLabelMatches[workerHash] = map[RequestLabelsHash]bool{}
+	}
+	match, cached := run.knownLabelMatches[workerHash][requestHash]
+	if !cached {
+		match = w.Labels.HasAll(requestLabels...)
+		run.knownLabelMatches[workerHash][requestHash] = match
+	}
+	return match
+}
+
 // computeIdleWorkerMatches computes the match lists for all idle workers, against
 // requests at the given priority.
 func (run *schedulerRun) computeIdleWorkerMatches(priority Priority) map[WorkerID]matchList {
 	matchesPerWorker := make(map[WorkerID]matchList, len(run.idleWorkers))
-	type widAndItem struct {
-		wid     WorkerID
-		matches []requestAndMatch
-	}
-	mChan := make(chan widAndItem, len(run.idleWorkers))
 	candidates := run.matchableRequestsPerPriority[priority]
 	for wid, w := range run.idleWorkers {
-		go func(wid WorkerID, w *Worker) {
-			matches := computeMatchList(w, candidates)
-			mChan <- widAndItem{wid: wid, matches: matches}
-		}(wid, w)
-	}
-	for len(matchesPerWorker) < len(run.idleWorkers) {
-		item := <-mChan
-		matchesPerWorker[item.wid] = item.matches
+		matchesPerWorker[wid] = run.computeMatchList(w, candidates)
 	}
 	return matchesPerWorker
 }
 
 // computeMatchList computes the match level for all given requests against a
 // single worker, and returns the matchable requests sorted by match quality.
-func computeMatchList(w *Worker, items matchableRequestList) matchList {
+func (run *schedulerRun) computeMatchList(w *Worker, items matchableRequestList) matchList {
 	var matches matchList
 	end := sort.Search(len(items), func(i int) bool {
 		return items[i].req.examinedTime.After(w.modifiedTime)
 	})
 	for _, item := range items[:end] {
-		m := computeMatch(w, item.req)
+		m := run.computeMatch(w, item.req)
 		if m.match {
 			matches = append(matches, requestAndMatch{match: m, matchableRequest: item})
 		}
@@ -310,7 +333,7 @@ func (run *schedulerRun) assignToIdleWorkers(priority Priority, matchesPerWorker
 					&metrics.TaskEvent_AssignedDetails{
 						Preempting:        false,
 						Priority:          int32(priority),
-						ProvisionRequired: !w.Labels.HasAll(r.ProvisionableLabels...),
+						ProvisionRequired: !run.provisionableLabelMatch(w, r),
 					}))
 			break
 		}
@@ -467,7 +490,7 @@ func (run *schedulerRun) preemptRunningTasks(priority Priority, events EventSink
 
 	for _, worker := range candidates {
 		candidateRequests := run.matchableRequestsPerPriority[priority]
-		matches := computeMatchList(worker, candidateRequests)
+		matches := run.computeMatchList(worker, candidateRequests)
 
 		// Select first matching request from an account that is:
 		// - non-throttled
@@ -510,7 +533,7 @@ func (run *schedulerRun) preemptRunningTasks(priority Priority, events EventSink
 						PreemptionCost:    worker.runningTask.cost[:],
 						PreemptedTaskId:   string(worker.runningTask.request.ID),
 						Priority:          int32(priority),
-						ProvisionRequired: !worker.Labels.HasAll(r.ProvisionableLabels...),
+						ProvisionRequired: !run.provisionableLabelMatch(worker, r),
 					}))
 			events.AddEvent(
 				eventPreempted(worker.runningTask.request, worker, state, state.lastUpdateTime,
