@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63cad14d_f42a9a17",
+        "filename": "go/src/infra/libs/skylab/gs/gs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2022-03-10T15:49:06Z",
+      "side": 1,
+      "message": "This seems brittle if the error string ever changes; can we change this to be (1) shorter or (2) parse the reply for an error code?",
+      "range": {
+        "startLine": 64,
+        "startChar": 41,
+        "endLine": 64,
+        "endChar": 86
+      },
+      "revId": "3dd79d41d9edef918af0b2c98345f5b21237586a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
