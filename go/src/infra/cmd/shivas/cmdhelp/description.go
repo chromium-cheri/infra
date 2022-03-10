@@ -2090,6 +2090,36 @@ Example attached device host:
 
 The protobuf definition of a deployed machine is part of
 https://chromium.googlesource.com/infra/infra/+/refs/heads/main/go/src/infra/unifiedfleet/api/v1/models/machine_lse.proto`
+
+	// GetAttachedDeviceHostText description for GetAttachedDeviceHostCmd
+	GetAttachedDeviceHostText string = `Get attached device host details by filters.
+
+This cmd requires the user to set the NAMESPACE in env. Otherwise, it will
+default to operate in the browser lab namespace.
+
+Example:
+
+shivas get attached-device-host {name1} {name2}
+shivas get attached-device-host -state serving -state needs_repair -zone atl97
+
+Also aliased as 'shivas get adh'.
+
+Gets the attached device host and prints the output in user format.`
+
+	// GetADHText description for GetADHCmd
+	GetADHText string = `Get attached device host details by filters.
+
+This cmd requires the user to set the NAMESPACE in env. Otherwise, it will
+default to operate in the browser lab namespace.
+
+Example:
+
+shivas get adh {name1} {name2}
+shivas get adh -state serving -state needs_repair -zone atl97
+
+Also aliased as 'shivas get attached-device-host'.
+
+Gets the attached device host and prints the output in user format.`
 )
 
 func CronTriggerAvailableJobsString() string {
