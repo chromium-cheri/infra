@@ -128,6 +128,30 @@
       },
       "revId": "dbe324d2cfb6dd40a75eefe9f8f4de10541d21b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bf8ca5f_7cb35b4e",
+        "filename": "recipes/recipes/fleet_systems/dhcp.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2022-03-10T21:34:46Z",
+      "side": 1,
+      "message": "Yeah step_text isn\u0027t html. But you can report a build summary that gets rendered as markdown, eg: https://source.chromium.org/chromium/chromium/tools/build/+/main:recipes/recipes/chromium/compilator.py;drc\u003dc9b5a8b72a93ba7ceb20c3f3c76554fdc3a22ac7;l\u003d206",
+      "parentUuid": "49eb7ae8_9a4a91e9",
+      "range": {
+        "startLine": 118,
+        "startChar": 51,
+        "endLine": 118,
+        "endChar": 60
+      },
+      "revId": "dbe324d2cfb6dd40a75eefe9f8f4de10541d21b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
