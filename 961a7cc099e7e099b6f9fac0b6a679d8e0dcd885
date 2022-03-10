@@ -46,6 +46,30 @@
       },
       "revId": "961a7cc099e7e099b6f9fac0b6a679d8e0dcd885",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ca6568c_177c5e9c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-03-10T22:06:19Z",
+      "side": 1,
+      "message": "I don\u0027t exactly get the pain point, sounds like we could just print attached device title for different namespaces instead of completely hiding it?",
+      "parentUuid": "4c6ec134_c7469d7d",
+      "range": {
+        "startLine": 9,
+        "startChar": 11,
+        "endLine": 10,
+        "endChar": 51
+      },
+      "revId": "961a7cc099e7e099b6f9fac0b6a679d8e0dcd885",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
