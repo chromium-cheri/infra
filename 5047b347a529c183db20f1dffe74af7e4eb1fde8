@@ -69,6 +69,24 @@
       "parentUuid": "1f9a2f22_1e75bf88",
       "revId": "5047b347a529c183db20f1dffe74af7e4eb1fde8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d805d43_c10d6455",
+        "filename": "3pp/httpd-php/install.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1476473
+      },
+      "writtenOn": "2022-03-10T06:29:40Z",
+      "side": 1,
+      "message": "Hi Brian, I added this line back. After I removed this line, compile failed on mac-arm. See patch 7.\n\nShould we go with this or try a different fix?",
+      "parentUuid": "9251b466_416678e4",
+      "revId": "5047b347a529c183db20f1dffe74af7e4eb1fde8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
