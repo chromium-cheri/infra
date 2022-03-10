@@ -2040,6 +2040,56 @@ Example:
 shivas delete adm {Machine Name}
 Deletes the given attached device machine based on machine name.
 `
+
+	// AddAttachedDeviceHostLongDesc long description for AddAttachedDeviceHostCmd
+	AddAttachedDeviceHostLongDesc string = `Add an attached device host on an attached device machine
+
+Examples:
+shivas add attached-device-host -f testhost.json
+Adds an attached device host by reading a JSON file input.
+[WARNING]: machines is a required field in json, all other output only fields will be ignored.
+
+shivas add attached-device-host -name test-adh -machine test-adm -man manufacturer1 -os ios -associated-hostname test-assoc-host -associated-hostport test-assoc-port
+Adds an attached device host by parameters.
+`
+
+	// AddADHLongDesc long description for AddADHCmd
+	AddADHLongDesc string = `Add an attached device host on an attached device machine
+
+Examples:
+shivas add host -f testhost.json
+Adds an attached device host by reading a JSON file input.
+[WARNING]: machines is a required field in json, all other output only fields will be ignored.
+
+shivas add adh -name test-adh -machine test-adm -man manufacturer1 -os ios -associated-hostname test-assoc-host -associated-hostport test-assoc-port
+Adds an attached device host by parameters.
+`
+
+	// AttachedDeviceMachineLSEFileText description for an attached device machinelse/host file input
+	AttachedDeviceMachineLSEFileText string = `[JSON mode] Path to a file containing host specification in JSON format.
+This file must contain one machine deployment JSON message
+
+Example attached device host:
+{
+	"name": "test-adh",
+	"hostname": "test-adh",
+	"attachedDeviceLse": {
+		"osVersion": {
+			"value": "ios",
+		},
+		"associatedHostname": "test-assoc-host",
+		"associatedHostPort": "test-assoc-port"
+	},
+	"machines": [
+		"test-adm"
+	],
+	"manufacturer": "manufacturer1",
+	"tags": [],
+	"schedulable": true
+}
+
+The protobuf definition of a deployed machine is part of
+https://chromium.googlesource.com/infra/infra/+/refs/heads/main/go/src/infra/unifiedfleet/api/v1/models/machine_lse.proto`
 )
 
 func CronTriggerAvailableJobsString() string {
