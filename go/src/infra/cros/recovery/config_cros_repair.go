@@ -58,6 +58,7 @@ var crosRepairPlan = &planpb.Plan{
 				"Trigger kernel panic to reset the whole board and try ssh to DUT",
 				"cros_servo_cr50_reboot_repair",
 				"Install OS in recovery mode by booting from servo USB-drive",
+				"Quick provision OS",
 			},
 		},
 		"internal_storage": {
@@ -107,6 +108,7 @@ var crosRepairPlan = &planpb.Plan{
 			ExecName: "cros_is_last_provision_successful",
 			RecoveryActions: []string{
 				"Install OS in recovery mode by booting from servo USB-drive",
+				"Quick provision OS",
 			},
 		},
 		"device_enrollment": {
@@ -152,6 +154,7 @@ var crosRepairPlan = &planpb.Plan{
 				"cros_servo_cr50_reboot_repair",
 				"Restore AC detection by EC console",
 				"Install OS in recovery mode by booting from servo USB-drive",
+				"Quick provision OS",
 			},
 			ExecName: "sample_pass",
 		},
@@ -163,6 +166,7 @@ var crosRepairPlan = &planpb.Plan{
 			},
 			RecoveryActions: []string{
 				"Install OS in recovery mode by booting from servo USB-drive",
+				"Quick provision OS",
 			},
 			ExecName: "cros_is_tpm_in_good_status",
 		},
@@ -190,6 +194,7 @@ var crosRepairPlan = &planpb.Plan{
 			},
 			RecoveryActions: []string{
 				"Install OS in recovery mode by booting from servo USB-drive",
+				"Quick provision OS",
 			},
 			ExecName: "sample_pass",
 		},
@@ -202,6 +207,7 @@ var crosRepairPlan = &planpb.Plan{
 				"cros_servo_power_reset_repair",
 				"cros_servo_cr50_reboot_repair",
 				"Install OS in recovery mode by booting from servo USB-drive",
+				"Quick provision OS",
 			},
 			ExecName: "cros_stop_start_ui",
 		},
@@ -214,6 +220,7 @@ var crosRepairPlan = &planpb.Plan{
 			},
 			RecoveryActions: []string{
 				"Install OS in recovery mode by booting from servo USB-drive",
+				"Quick provision OS",
 			},
 			ExecName:               "cros_are_required_rw_vpd_keys_present",
 			AllowFailAfterRecovery: true,
@@ -327,6 +334,7 @@ var crosRepairPlan = &planpb.Plan{
 			},
 			RecoveryActions: []string{
 				"Install OS in recovery mode by booting from servo USB-drive",
+				"Quick provision OS",
 			},
 			ExecName: "cros_is_gsc_tool_present",
 		},
@@ -411,6 +419,7 @@ var crosRepairPlan = &planpb.Plan{
 			},
 			RecoveryActions: []string{
 				"Install OS in recovery mode by booting from servo USB-drive",
+				"Quick provision OS",
 			},
 			ExecName: "cros_is_default_boot_from_disk",
 		},
@@ -459,6 +468,7 @@ var crosRepairPlan = &planpb.Plan{
 			RecoveryActions: []string{
 				"cros_switch_to_secure_mode_and_reboot",
 				"Install OS in recovery mode by booting from servo USB-drive",
+				"Quick provision OS",
 			},
 			ExecName: "cros_is_file_system_writable",
 		},
@@ -468,6 +478,7 @@ var crosRepairPlan = &planpb.Plan{
 			},
 			RecoveryActions: []string{
 				"Install OS in recovery mode by booting from servo USB-drive",
+				"Quick provision OS",
 			},
 			ExecName: "cros_has_critical_kernel_error",
 		},
@@ -712,6 +723,7 @@ var crosRepairPlan = &planpb.Plan{
 			ExecTimeout: &durationpb.Duration{Seconds: 150},
 			RecoveryActions: []string{
 				"Install OS in recovery mode by booting from servo USB-drive",
+				"Quick provision OS",
 			},
 			ExecName: "cros_ping",
 		},
@@ -915,7 +927,7 @@ var crosRepairPlan = &planpb.Plan{
 				"Servo has USB-key with require image",
 				"cros_update_provision_os_version",
 			},
-			ExecName:      "cros_disable_fprom_write_protect",
+			ExecName:      "os_install_repair",
 			ExecExtraArgs: []string{"halt_timeout:120"},
 			ExecTimeout:   &durationpb.Duration{Seconds: 3600},
 		},
