@@ -28,8 +28,13 @@ func processErr(ctx *router.Context, err error) string {
 		ctx.Writer.WriteHeader(http.StatusInternalServerError)
 		return "transient-failure"
 	} else {
-		// Permanent failures are 200s so that PubSub does not retry them.
-		ctx.Writer.WriteHeader(http.StatusOK)
+		// Permanent failures are 202s so that:
+		// - PubSub does not retry them, while
+		// - still allowing the result to be distinguished from
+		//   the other successes (which are reported as
+		//   204 No Content / 200 OK) in logs.
+		// See https://cloud.google.com/pubsub/docs/push#receiving_messages.
+		ctx.Writer.WriteHeader(http.StatusAccepted)
 		return "permanent-failure"
 	}
 }
