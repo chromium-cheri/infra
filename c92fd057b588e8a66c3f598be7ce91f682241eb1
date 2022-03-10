@@ -16,6 +16,29 @@
       "message": "LGTM",
       "revId": "c92fd057b588e8a66c3f598be7ce91f682241eb1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77a15ae2_d114c05f",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/testexec/testexec.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2022-03-10T04:13:00Z",
+      "side": 1,
+      "message": "nit: \"Error while running cros-test:...\"",
+      "range": {
+        "startLine": 105,
+        "startChar": 14,
+        "endLine": 105,
+        "endChar": 43
+      },
+      "revId": "c92fd057b588e8a66c3f598be7ce91f682241eb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
