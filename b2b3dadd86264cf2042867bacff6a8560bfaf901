@@ -16,6 +16,29 @@
       "message": "Now that https://chromium-review.googlesource.com/c/infra/infra/+/3515572 has landed, this CL is safe and permission denied errors will not be retried.\n\nIn any event, hold this CL until Monday.",
       "revId": "b2b3dadd86264cf2042867bacff6a8560bfaf901",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5199c6e4_cfa504d8",
+        "filename": "go/src/infra/cros/cmd/labpack/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-10T21:57:35Z",
+      "side": 1,
+      "message": "please update logic how to handle timeouts. Example: https://gobyexample.com/timeouts",
+      "range": {
+        "startLine": 134,
+        "startChar": 5,
+        "endLine": 134,
+        "endChar": 19
+      },
+      "revId": "b2b3dadd86264cf2042867bacff6a8560bfaf901",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
