@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46607b18_d1676a8b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-10T23:23:56Z",
+      "side": 1,
+      "message": "LGTM % comments\n\nsorry missed in first review",
+      "revId": "75cbe2010c8363f8eebf101d1472f7cecaf5a95b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f1f7c1e_c16fc62d",
+        "filename": "go/src/infra/cros/recovery/config_cros_repair.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-10T23:23:56Z",
+      "side": 1,
+      "message": "please drop as ssh is dependency of provision",
+      "range": {
+        "startLine": 61,
+        "startChar": 4,
+        "endLine": 61,
+        "endChar": 25
+      },
+      "revId": "75cbe2010c8363f8eebf101d1472f7cecaf5a95b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "beb8ce1d_e93289ee",
+        "filename": "go/src/infra/cros/recovery/config_cros_repair.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-10T23:23:56Z",
+      "side": 1,
+      "message": "please apply recovery actions to cros_is_firmware_in_good_state",
+      "range": {
+        "startLine": 192,
+        "startChar": 5,
+        "endLine": 192,
+        "endChar": 35
+      },
+      "revId": "75cbe2010c8363f8eebf101d1472f7cecaf5a95b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5e1d01b_d512abaa",
+        "filename": "go/src/infra/cros/recovery/config_cros_repair.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-10T23:23:56Z",
+      "side": 1,
+      "message": "thi actions will not work as core is sample_pass",
+      "range": {
+        "startLine": 195,
+        "startChar": 3,
+        "endLine": 198,
+        "endChar": 5
+      },
+      "revId": "75cbe2010c8363f8eebf101d1472f7cecaf5a95b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54254733_247568af",
+        "filename": "go/src/infra/cros/recovery/config_cros_repair.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 471,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-10T23:23:56Z",
+      "side": 1,
+      "message": "i think we need add one repair action here as simple_reboot by separate CL.",
+      "range": {
+        "startLine": 471,
+        "startChar": 4,
+        "endLine": 471,
+        "endChar": 25
+      },
+      "revId": "75cbe2010c8363f8eebf101d1472f7cecaf5a95b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfddf505_403e7886",
+        "filename": "go/src/infra/cros/recovery/config_cros_repair.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 726,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-10T23:23:56Z",
+      "side": 1,
+      "message": "not applicable",
+      "range": {
+        "startLine": 726,
+        "startChar": 4,
+        "endLine": 726,
+        "endChar": 25
+      },
+      "revId": "75cbe2010c8363f8eebf101d1472f7cecaf5a95b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc3b724e_5c500984",
+        "filename": "go/src/infra/cros/recovery/config_cros_repair.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 930,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-10T23:23:56Z",
+      "side": 1,
+      "message": "good catch, thank you",
+      "range": {
+        "startLine": 930,
+        "startChar": 3,
+        "endLine": 930,
+        "endChar": 38
+      },
+      "revId": "75cbe2010c8363f8eebf101d1472f7cecaf5a95b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
