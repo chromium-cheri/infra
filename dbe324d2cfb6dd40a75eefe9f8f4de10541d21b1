@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "505698b9_1ae50573",
+        "filename": "recipes/recipes/fleet_systems/dhcp.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2022-03-10T20:24:39Z",
+      "side": 1,
+      "message": "nit: can you rename this to path_to_shivas or shivas_path, that makes it a little clearer what\u0027s getting passed around",
+      "range": {
+        "startLine": 78,
+        "startChar": 28,
+        "endLine": 78,
+        "endChar": 34
+      },
+      "revId": "dbe324d2cfb6dd40a75eefe9f8f4de10541d21b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe4364aa_57e362db",
+        "filename": "recipes/recipes/fleet_systems/dhcp.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2022-03-10T20:24:39Z",
+      "side": 1,
+      "message": "I\u0027d flesh out this docstring a bit more, document the args \u0026 return, and mention this prints a step with all the host info",
+      "revId": "dbe324d2cfb6dd40a75eefe9f8f4de10541d21b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ce4fe43_4e05af5e",
+        "filename": "recipes/recipes/fleet_systems/dhcp.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2022-03-10T20:24:39Z",
+      "side": 1,
+      "message": "Is this one line for every dhcp server? Or one line for every host in the fleet?\n\nIf the latter, that\u0027s prob going to run up against the limits of total text that milo can render in a build. JFYI",
+      "range": {
+        "startLine": 118,
+        "startChar": 51,
+        "endLine": 118,
+        "endChar": 60
+      },
+      "revId": "dbe324d2cfb6dd40a75eefe9f8f4de10541d21b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
