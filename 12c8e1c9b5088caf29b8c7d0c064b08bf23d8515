@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "838a6062_2bfdcc00",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-03-10T22:52:15Z",
+      "side": 1,
+      "message": "Otabek, this is the CL for power wash repair. \n\nThis is the same change intended in the previous CL for power wash repair: https://crrev.com/c/3516889\n\nHowever, I made some changes in the upstream branch, and this created a new CL instead up updating the original one. I will abandon the previous CL for powewash. \n\nI have incorporated the changes you had suggested in that CL.\n\nCan you kindly review this? ",
+      "revId": "12c8e1c9b5088caf29b8c7d0c064b08bf23d8515",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
