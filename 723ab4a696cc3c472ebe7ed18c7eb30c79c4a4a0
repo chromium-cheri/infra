@@ -16,6 +16,24 @@
       "message": "a few notes.\n1) provision is not depend to usb-drive\n2) provisioning is doing reboot by it-self\n3) updateProvisionedCrosVersionExec is update provision info, which will be done as part another repair action if they do not match.\n\nWe already have action `Quick provision OS`, you can use as repair action in your case.",
       "revId": "723ab4a696cc3c472ebe7ed18c7eb30c79c4a4a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c50e632_969b1d32",
+        "filename": "go/src/infra/cros/recovery/config_cros_repair.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 935,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-03-10T22:15:34Z",
+      "side": 1,
+      "message": "Done, I have dropped the action I had introduced in the previous patch, and am now using the suggested action Quick provision OS as the repair action following the triggers related logic in LABPACK.",
+      "parentUuid": "dd4e05d2_44c84514",
+      "revId": "723ab4a696cc3c472ebe7ed18c7eb30c79c4a4a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
