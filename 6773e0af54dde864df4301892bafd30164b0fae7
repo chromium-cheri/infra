@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "954ac473_fad8442f",
+        "filename": "go/src/infra/cmd/shivas/cmdhelp/description.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 2050,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2022-03-10T22:16:53Z",
+      "side": 1,
+      "message": "I will remove. Seems a little confusing.",
+      "parentUuid": "40f265c7_ce7fe02a",
+      "revId": "6773e0af54dde864df4301892bafd30164b0fae7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "817a9af2_8bd3786b",
@@ -54,6 +72,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cf75dcb7_3ebc8117",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/attacheddevicehost/add_attached_device_host.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2022-03-10T22:16:53Z",
+      "side": 1,
+      "message": "I have them different because the command usage examples are slightly different. `shivas add adh` vs `shivas add attached-device-host`. I can consolidate all the other ones as well in another CL as code cleanup.",
+      "parentUuid": "817a9af2_8bd3786b",
+      "revId": "6773e0af54dde864df4301892bafd30164b0fae7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9c3a2c79_109de1c1",
         "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/attacheddevicehost/add_attached_device_host.go",
         "patchSetId": 5
@@ -65,6 +101,24 @@
       "writtenOn": "2022-03-10T22:10:06Z",
       "side": 1,
       "message": "Nit: Why not use the entire string \"manufacturer\"  Is this the way it is in other places?",
+      "revId": "6773e0af54dde864df4301892bafd30164b0fae7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63a2b6f5_c85c4690",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/attacheddevicehost/add_attached_device_host.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2022-03-10T22:16:53Z",
+      "side": 1,
+      "message": "This is how it\u0027s defined in other commands. Just keeping for consistency.",
+      "parentUuid": "9c3a2c79_109de1c1",
       "revId": "6773e0af54dde864df4301892bafd30164b0fae7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
