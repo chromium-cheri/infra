@@ -59,6 +59,7 @@ var crosRepairPlan = &planpb.Plan{
 				"cros_servo_cr50_reboot_repair",
 				"Install OS in recovery mode by booting from servo USB-drive",
 				"Quick provision OS",
+				"Repair by powerwash",
 			},
 		},
 		"internal_storage": {
@@ -99,6 +100,7 @@ var crosRepairPlan = &planpb.Plan{
 			RecoveryActions: []string{
 				"Quick provision OS",
 				"Install OS in recovery mode by booting from servo USB-drive",
+				"Repair by powerwash",
 			},
 		},
 		"last_provision_successful": {
@@ -109,6 +111,7 @@ var crosRepairPlan = &planpb.Plan{
 			RecoveryActions: []string{
 				"Install OS in recovery mode by booting from servo USB-drive",
 				"Quick provision OS",
+				"Repair by powerwash",
 			},
 		},
 		"device_enrollment": {
@@ -155,6 +158,7 @@ var crosRepairPlan = &planpb.Plan{
 				"Restore AC detection by EC console",
 				"Install OS in recovery mode by booting from servo USB-drive",
 				"Quick provision OS",
+				"Repair by powerwash",
 			},
 			ExecName: "sample_pass",
 		},
@@ -167,6 +171,7 @@ var crosRepairPlan = &planpb.Plan{
 			RecoveryActions: []string{
 				"Install OS in recovery mode by booting from servo USB-drive",
 				"Quick provision OS",
+				"Repair by powerwash",
 			},
 			ExecName: "cros_is_tpm_in_good_status",
 		},
@@ -195,6 +200,7 @@ var crosRepairPlan = &planpb.Plan{
 			RecoveryActions: []string{
 				"Install OS in recovery mode by booting from servo USB-drive",
 				"Quick provision OS",
+				"Repair by powerwash",
 			},
 			ExecName: "sample_pass",
 		},
@@ -208,6 +214,7 @@ var crosRepairPlan = &planpb.Plan{
 				"cros_servo_cr50_reboot_repair",
 				"Install OS in recovery mode by booting from servo USB-drive",
 				"Quick provision OS",
+				"Repair by powerwash",
 			},
 			ExecName: "cros_stop_start_ui",
 		},
@@ -221,6 +228,7 @@ var crosRepairPlan = &planpb.Plan{
 			RecoveryActions: []string{
 				"Install OS in recovery mode by booting from servo USB-drive",
 				"Quick provision OS",
+				"Repair by powerwash",
 			},
 			ExecName:               "cros_are_required_rw_vpd_keys_present",
 			AllowFailAfterRecovery: true,
@@ -335,6 +343,7 @@ var crosRepairPlan = &planpb.Plan{
 			RecoveryActions: []string{
 				"Install OS in recovery mode by booting from servo USB-drive",
 				"Quick provision OS",
+				"Repair by powerwash",
 			},
 			ExecName: "cros_is_gsc_tool_present",
 		},
@@ -420,6 +429,7 @@ var crosRepairPlan = &planpb.Plan{
 			RecoveryActions: []string{
 				"Install OS in recovery mode by booting from servo USB-drive",
 				"Quick provision OS",
+				"Repair by powerwash",
 			},
 			ExecName: "cros_is_default_boot_from_disk",
 		},
@@ -469,6 +479,7 @@ var crosRepairPlan = &planpb.Plan{
 				"cros_switch_to_secure_mode_and_reboot",
 				"Install OS in recovery mode by booting from servo USB-drive",
 				"Quick provision OS",
+				"Repair by powerwash",
 			},
 			ExecName: "cros_is_file_system_writable",
 		},
@@ -479,6 +490,7 @@ var crosRepairPlan = &planpb.Plan{
 			RecoveryActions: []string{
 				"Install OS in recovery mode by booting from servo USB-drive",
 				"Quick provision OS",
+				"Repair by powerwash",
 			},
 			ExecName: "cros_has_critical_kernel_error",
 		},
@@ -724,6 +736,7 @@ var crosRepairPlan = &planpb.Plan{
 			RecoveryActions: []string{
 				"Install OS in recovery mode by booting from servo USB-drive",
 				"Quick provision OS",
+				"Repair by powerwash",
 			},
 			ExecName: "cros_ping",
 		},
@@ -930,6 +943,23 @@ var crosRepairPlan = &planpb.Plan{
 			ExecName:      "os_install_repair",
 			ExecExtraArgs: []string{"halt_timeout:120"},
 			ExecTimeout:   &durationpb.Duration{Seconds: 3600},
+		},
+		"Write factory-install-reset to file system": {
+			ExecName: "cros_run_shell_command",
+			ExecExtraArgs: []string{
+				"echo \"fast safe\" > /mnt/stateful_partition/factory_install_reset",
+			},
+			AllowFailAfterRecovery: true,
+		},
+		"Repair by powerwash": {
+			Docs: []string{
+				"Install the stable test image designated for the DUT.",
+			},
+			Dependencies: []string{
+				"Write factory-install-reset to file system",
+				"Quick provision OS",
+			},
+			ExecName: "sample_pass",
 		},
 	},
 }
