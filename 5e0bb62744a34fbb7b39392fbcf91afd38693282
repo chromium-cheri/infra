@@ -70,6 +70,30 @@
       },
       "revId": "5e0bb62744a34fbb7b39392fbcf91afd38693282",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b68b7119_c7888748",
+        "filename": "go/src/infra/cros/cmd/labservice/internal/ufs/ufs_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2022-03-10T23:23:26Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f6db164f_d0d40f84",
+      "range": {
+        "startLine": 119,
+        "startChar": 16,
+        "endLine": 119,
+        "endChar": 20
+      },
+      "revId": "5e0bb62744a34fbb7b39392fbcf91afd38693282",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
