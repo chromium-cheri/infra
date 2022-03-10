@@ -94,6 +94,30 @@
       },
       "revId": "961a7cc099e7e099b6f9fac0b6a679d8e0dcd885",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b726d3ca_e3240730",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-03-10T22:16:11Z",
+      "side": 1,
+      "message": "suggest to fix it instead of hiding it. It\u0027s not a big fix that needs to be postponed.",
+      "parentUuid": "83788f1a_0e45eab3",
+      "range": {
+        "startLine": 9,
+        "startChar": 11,
+        "endLine": 10,
+        "endChar": 51
+      },
+      "revId": "961a7cc099e7e099b6f9fac0b6a679d8e0dcd885",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
