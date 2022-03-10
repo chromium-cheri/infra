@@ -40,6 +40,24 @@
       "message": "Simple dimension update for peripheral_wifi_state and peripheral_wifi_features.  \n\nNot sure if it matters but for label-periphearl_wifi_features should I use singular `feature` or plural `features`. I saw servo_component using singular form. ",
       "revId": "15424b7d6e035c4d5976df5361fd13d3fd4495fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "819ce3ac_b533864d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-03-10T02:15:26Z",
+      "side": 1,
+      "message": "Good point, I think we want use singular `feature` given from swarming it\u0027s actually a OR logic for dimension with multiple value.\n\nAnother example is: `label-video_acceleration`, which also normally holds multiple values.",
+      "parentUuid": "534e1899_8d432376",
+      "revId": "15424b7d6e035c4d5976df5361fd13d3fd4495fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
