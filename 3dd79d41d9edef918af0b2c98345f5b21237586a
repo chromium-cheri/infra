@@ -22,6 +22,30 @@
       },
       "revId": "3dd79d41d9edef918af0b2c98345f5b21237586a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f02c04bb_9db77154",
+        "filename": "go/src/infra/libs/skylab/gs/gs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-03-10T19:38:55Z",
+      "side": 1,
+      "message": "So I ended up replacing this with a function that unwraps errors and checks for a *googleapi.Error somewhere in the chain.\n\nThat\u0027s the most robust way I can think of to inspect the error that we\u0027re getting back. It is a lot of code though.",
+      "parentUuid": "63cad14d_f42a9a17",
+      "range": {
+        "startLine": 64,
+        "startChar": 41,
+        "endLine": 64,
+        "endChar": 86
+      },
+      "revId": "3dd79d41d9edef918af0b2c98345f5b21237586a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
