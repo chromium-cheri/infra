@@ -85,6 +85,7 @@ func newStateFromProto(sp *protos.SchedulerState) *state {
 			modifiedTime:  modifiedTime,
 			Labels:        toLabels(w.LabelIds, sp.LabelMap),
 			runningTask:   tr,
+			labelsHash:    WorkerLabelsHash(w.LabelsHash),
 		}
 	}
 
@@ -104,13 +105,15 @@ func protoToTaskRequest(rid RequestID, p *protos.TaskRequest, labelMap map[uint6
 		examinedTime = tutils.Timestamp(p.ExaminedTime)
 	}
 	return &TaskRequest{
-		ID:                  rid,
-		AccountID:           AccountID(p.AccountId),
-		confirmedTime:       tutils.Timestamp(p.ConfirmedTime),
-		examinedTime:        examinedTime,
-		EnqueueTime:         tutils.Timestamp(p.EnqueueTime),
-		ProvisionableLabels: toLabelsSlice(p.ProvisionableLabelIds, labelMap),
-		BaseLabels:          toLabelsSlice(p.BaseLabelIds, labelMap),
+		ID:                      rid,
+		AccountID:               AccountID(p.AccountId),
+		confirmedTime:           tutils.Timestamp(p.ConfirmedTime),
+		examinedTime:            examinedTime,
+		EnqueueTime:             tutils.Timestamp(p.EnqueueTime),
+		ProvisionableLabels:     toLabelsSlice(p.ProvisionableLabelIds, labelMap),
+		provisionableLabelsHash: RequestLabelsHash(p.ProvisionableLabelsHash),
+		BaseLabels:              toLabelsSlice(p.BaseLabelIds, labelMap),
+		baseLabelsHash:          RequestLabelsHash(p.BaseLabelsHash),
 	}
 }
 
@@ -202,6 +205,7 @@ func (s *state) toProto() *protos.SchedulerState {
 			ModifiedTime:  tutils.TimestampProto(w.modifiedTime),
 			RunningTask:   rt,
 			LabelIds:      mb.ForSet(w.Labels),
+			LabelsHash:    uint32(w.labelsHash),
 		}
 	}
 
