@@ -224,6 +224,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1e1b584c_10f3c501",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1742,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-03-10T04:42:25Z",
+      "side": 1,
+      "message": "+1 for helper function. UpdateRecoveryData() is too long",
+      "parentUuid": "b203a1b5_466dab14",
+      "revId": "f12711f9e07ca819c631d5b2d27c2235ac8466a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "55c1e1f5_f1ddf8cc",
         "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
         "patchSetId": 2
