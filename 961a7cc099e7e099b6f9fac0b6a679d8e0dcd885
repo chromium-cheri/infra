@@ -22,6 +22,30 @@
       },
       "revId": "961a7cc099e7e099b6f9fac0b6a679d8e0dcd885",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c6ec134_c7469d7d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2022-03-10T21:48:03Z",
+      "side": 1,
+      "message": "The fields that need to be exposed are different. Currently, Shivas changes the header based on whether the entity has a Browser or an OS machine. That works because Browser machines only exist in Browser namespace and same for OS. But for Attached Devices, they will exist in both namespaces, so the fields we expose for Attached Devices will have to work for both namespaces, meaning probably we have to generalize the header.\n\nhttps://source.corp.google.com/chromium_infra/go/src/infra/cmd/shivas/utils/output.go;l\u003d59-60",
+      "parentUuid": "da7c24a8_25eab208",
+      "range": {
+        "startLine": 9,
+        "startChar": 11,
+        "endLine": 10,
+        "endChar": 51
+      },
+      "revId": "961a7cc099e7e099b6f9fac0b6a679d8e0dcd885",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
