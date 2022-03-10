@@ -162,7 +162,7 @@ func printAttachedDeviceMachineNormal(entities []proto.Message, tsv, keysOnly bo
 		return nil
 	}
 	utils.PrintTableTitle(utils.AttachedDeviceMachineTitle, tsv, keysOnly)
-	utils.PrintMachines(entities, keysOnly)
+	utils.PrintAttachedDeviceMachines(entities, keysOnly)
 	return nil
 }
 

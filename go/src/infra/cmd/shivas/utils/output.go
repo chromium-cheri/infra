@@ -922,6 +922,18 @@ func PrintAssetsJSON(res []proto.Message, emit bool) {
 	fmt.Println("]")
 }
 
+// PrintMachines prints the all machines in table form.
+func PrintMachines(res []proto.Message, keysOnly bool) {
+	machines := make([]*ufspb.Machine, len(res))
+	for i, r := range res {
+		machines[i] = r.(*ufspb.Machine)
+	}
+	defer tw.Flush()
+	for _, m := range machines {
+		printMachine(m, keysOnly)
+	}
+}
+
 func machineOutputStrs(pm proto.Message) []string {
 	m := pm.(*ufspb.Machine)
 	var ts string
@@ -944,19 +956,9 @@ func machineOutputStrs(pm proto.Message) []string {
 			ts,
 		}
 	} else if m.GetAttachedDevice() != nil {
-		return []string{
-			ufsUtil.RemovePrefix(m.GetName()),
-			m.GetSerialNumber(),
-			ufsUtil.RemoveZonePrefix(m.GetLocation().GetZone().String()),
-			m.GetLocation().GetRack(),
-			m.GetAttachedDevice().GetManufacturer(),
-			m.GetAttachedDevice().GetDeviceType().String(),
-			m.GetAttachedDevice().GetModel(),
-			m.GetAttachedDevice().GetBuildTarget(),
-			ufsUtil.RemoveStatePrefix(m.GetResourceState().String()),
-			m.GetRealm(),
-			ts,
-		}
+		// TODO (justinsuen): Omit attached device results for now. Need to refactor
+		// and include attached device machines here as well.
+		return nil
 	}
 	return []string{
 		ufsUtil.RemovePrefix(m.GetName()),
@@ -976,25 +978,60 @@ func machineOutputStrs(pm proto.Message) []string {
 	}
 }
 
-// PrintMachines prints the all machines in table form.
-func PrintMachines(res []proto.Message, keysOnly bool) {
+func printMachine(m *ufspb.Machine, keysOnly bool) {
+	if keysOnly {
+		fmt.Fprintln(tw, ufsUtil.RemovePrefix(m.Name))
+		return
+	}
+	if output := machineOutputStrs(m); output != nil {
+		var out string
+		for _, s := range output {
+			out += fmt.Sprintf("%s\t", s)
+		}
+		fmt.Fprintln(tw, out)
+	}
+}
+
+// PrintAttachedDeviceMachines prints the attached device machines in table form.
+func PrintAttachedDeviceMachines(res []proto.Message, keysOnly bool) {
 	machines := make([]*ufspb.Machine, len(res))
 	for i, r := range res {
 		machines[i] = r.(*ufspb.Machine)
 	}
 	defer tw.Flush()
 	for _, m := range machines {
-		printMachine(m, keysOnly)
+		printAttachedDeviceMachine(m, keysOnly)
 	}
 }
 
-func printMachine(m *ufspb.Machine, keysOnly bool) {
+func attachedDeviceMachineOutputStrs(pm proto.Message) []string {
+	m := pm.(*ufspb.Machine)
+	var ts string
+	if t, err := ptypes.Timestamp(m.GetUpdateTime()); err == nil {
+		ts = t.Local().Format(timeFormat)
+	}
+	return []string{
+		ufsUtil.RemovePrefix(m.GetName()),
+		m.GetSerialNumber(),
+		ufsUtil.RemoveZonePrefix(m.GetLocation().GetZone().String()),
+		m.GetLocation().GetRack(),
+		m.GetAttachedDevice().GetManufacturer(),
+		m.GetAttachedDevice().GetDeviceType().String(),
+		m.GetAttachedDevice().GetModel(),
+		m.GetAttachedDevice().GetBuildTarget(),
+		ufsUtil.RemoveStatePrefix(m.GetResourceState().String()),
+		m.GetRealm(),
+		ts,
+	}
+}
+
+func printAttachedDeviceMachine(m *ufspb.Machine, keysOnly bool) {
 	if keysOnly {
 		fmt.Fprintln(tw, ufsUtil.RemovePrefix(m.Name))
 		return
 	}
 	var out string
-	for _, s := range machineOutputStrs(m) {
+	for _, s := range attachedDeviceMachineOutputStrs(m) {
 		out += fmt.Sprintf("%s\t", s)
 	}
 	fmt.Fprintln(tw, out)
