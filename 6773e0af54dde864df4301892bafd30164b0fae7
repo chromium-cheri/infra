@@ -16,6 +16,57 @@
       "message": "busy with perf, will defer to Gowri and Anu to review.",
       "revId": "6773e0af54dde864df4301892bafd30164b0fae7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40f265c7_ce7fe02a",
+        "filename": "go/src/infra/cmd/shivas/cmdhelp/description.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 2050,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2022-03-10T22:10:06Z",
+      "side": 1,
+      "message": "Is name not a required field?",
+      "revId": "6773e0af54dde864df4301892bafd30164b0fae7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "817a9af2_8bd3786b",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/attacheddevicehost/add_attached_device_host.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2022-03-10T22:10:06Z",
+      "side": 1,
+      "message": "Since this command is an alias can we use the same Long Description constant as AddAttachedDeviceHostCmd to avoid chances of mismatch.",
+      "revId": "6773e0af54dde864df4301892bafd30164b0fae7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c3a2c79_109de1c1",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/attacheddevicehost/add_attached_device_host.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2022-03-10T22:10:06Z",
+      "side": 1,
+      "message": "Nit: Why not use the entire string \"manufacturer\"  Is this the way it is in other places?",
+      "revId": "6773e0af54dde864df4301892bafd30164b0fae7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
