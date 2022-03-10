@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f5df97f_4f04933b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2022-03-10T20:16:38Z",
+      "side": 1,
+      "message": "This description seems inaccurate - did you mean for it to be \"scroll up to top when go to other page\"\" instead?",
+      "revId": "11ce5acf341baccb956e92c274f952882f3c5074",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62716129_1a87e4b7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2022-03-10T20:16:38Z",
+      "side": 1,
+      "message": "LGTM with one nit on CL description",
+      "revId": "11ce5acf341baccb956e92c274f952882f3c5074",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
