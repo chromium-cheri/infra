@@ -76,6 +76,7 @@ func innerMain() error {
 	// The order of tag policies matters! Because tag policies may depend on
 	// each other, e.g. policy of "prod" may depend on policy of "canary".
 	// Please add the dependent policy first.
+	timestampPattern := `^\d{8}T\d{6}$`
 	data := []struct {
 		repo *gcrRepo
 		app  *appConfig
@@ -90,29 +91,34 @@ func innerMain() error {
 		// Images used by caching service.
 		{
 			&gcrRepo{"gcr.io/chromeos-cacheserver-images/nginx", auth},
-			newAppConfig(`^\d{8}T\d{6}-chromeos-test$`, latestOfficialPolicy),
+			newAppConfig(timestampPattern+`-chromeos-test$`, latestOfficialPolicy),
 		},
 		{
 			&gcrRepo{"gcr.io/chromeos-cacheserver-images/conf_creator", auth},
-			newAppConfig(`^\d{8}T\d{6}$`, latestOfficialPolicy),
+			newAppConfig(timestampPattern, latestOfficialPolicy),
 		},
 		{
 			&gcrRepo{"gcr.io/chromeos-cacheserver-images/nginx_access_log_metrics", auth},
-			newAppConfig(`^\d{8}T\d{6}$`, latestOfficialPolicy),
+			newAppConfig(timestampPattern, latestOfficialPolicy),
 		},
 		{
 			&gcrRepo{"gcr.io/chromeos-cacheserver-images/gsa_server", auth},
-			newAppConfig(`^\d{8}T\d{6}$`, latestOfficialPolicy),
+			newAppConfig(timestampPattern, latestOfficialPolicy),
 		},
 		// Image used by RPM service.
 		{
 			&gcrRepo{"gcr.io/chromeos-rpmserver-images/rpm", auth},
-			newAppConfig(`^\d{8}T\d{6}-cloudbuild$`, latestOfficialPolicy),
+			newAppConfig(timestampPattern+`-cloudbuild$`, latestOfficialPolicy),
 		},
 		// Image used by K8s Metrics service.
 		{
 			&gcrRepo{"gcr.io/cros-lab-servers/k8s-metrics", auth},
-			newAppConfig(`^\d{8}T\d{6}$`, latestOfficialPolicy),
+			newAppConfig(timestampPattern, latestOfficialPolicy),
+		},
+		// Image used by K8s container cache.
+		{
+			&gcrRepo{"gcr.io/cros-lab-servers/container-cache", auth},
+			newAppConfig(timestampPattern, latestOfficialPolicy),
 		},
 	}
 	ch := make(chan string, len(data))
