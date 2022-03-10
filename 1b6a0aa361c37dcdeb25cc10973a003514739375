@@ -18,6 +18,41 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9ae4787_ffb3dca2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-03-10T06:19:45Z",
+      "side": 1,
+      "message": "Yes will do.",
+      "parentUuid": "05153cbc_441a03bd",
+      "revId": "1b6a0aa361c37dcdeb25cc10973a003514739375",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8122c32f_774ed37c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-03-10T06:19:45Z",
+      "side": 1,
+      "message": "Thank you for detailed review Xixuan, Will split the CL",
+      "revId": "1b6a0aa361c37dcdeb25cc10973a003514739375",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5e92bceb_4a3ebcba",
@@ -31,6 +66,30 @@
       "writtenOn": "2022-03-10T04:42:25Z",
       "side": 1,
       "message": "need helper function\n\nvalidateDutId\nvalidateDutHostname\nvalidateWifiRouterHostname\n\nAlso in RPC proto, need to specify the requirement, e.g.\ncan user pass empty ChromeosDeviceId?\ncan user pass empty hostname?\nshould user specify deviceid/hostname in dutstate?\n\nAs there\u0027re two places containing device id and hostname, I imagine user will be very confused about it.",
+      "range": {
+        "startLine": 755,
+        "startChar": 1,
+        "endLine": 790,
+        "endChar": 2
+      },
+      "revId": "1b6a0aa361c37dcdeb25cc10973a003514739375",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e48943d_24cf268e",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/validation.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 790,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-03-10T06:19:45Z",
+      "side": 1,
+      "message": "Yes will add those. I agree it was very confusing when I first try to understand the calls from PARIS calls.",
+      "parentUuid": "5e92bceb_4a3ebcba",
       "range": {
         "startLine": 755,
         "startChar": 1,
@@ -66,6 +125,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1377c8ba_9e0ac220",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1748,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-03-10T06:19:45Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f84770b9_286bf44b",
+      "range": {
+        "startLine": 1748,
+        "startChar": 52,
+        "endLine": 1748,
+        "endChar": 63
+      },
+      "revId": "1b6a0aa361c37dcdeb25cc10973a003514739375",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "00443179_e1375f90",
         "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
         "patchSetId": 3
@@ -89,6 +172,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ac60561a_2639c254",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1750,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-03-10T06:19:45Z",
+      "side": 1,
+      "message": "I had the adding new devices in mind in the first version. But @otabek had some concern. I think we should support add/update/remove capabilities. Maybe add new tag to indicate add/update/remove operations?",
+      "parentUuid": "00443179_e1375f90",
+      "range": {
+        "startLine": 1735,
+        "startChar": 3,
+        "endLine": 1750,
+        "endChar": 4
+      },
+      "revId": "1b6a0aa361c37dcdeb25cc10973a003514739375",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "04f10bb0_1226b69d",
         "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
         "patchSetId": 3
@@ -100,6 +207,30 @@
       "writtenOn": "2022-03-10T04:42:25Z",
       "side": 1,
       "message": "UpdateMachineLSE for single update",
+      "range": {
+        "startLine": 1757,
+        "startChar": 24,
+        "endLine": 1757,
+        "endChar": 46
+      },
+      "revId": "1b6a0aa361c37dcdeb25cc10973a003514739375",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2e6bad7_43897833",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1757,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-03-10T06:19:45Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "04f10bb0_1226b69d",
       "range": {
         "startLine": 1757,
         "startChar": 24,
@@ -181,6 +312,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c33c60d3_8e39aee5",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/state.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-03-10T06:19:45Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "cb20a0ff_ad7e14cd",
+      "range": {
+        "startLine": 171,
+        "startChar": 31,
+        "endLine": 171,
+        "endChar": 49
+      },
+      "revId": "1b6a0aa361c37dcdeb25cc10973a003514739375",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1149af06_8cda2322",
         "filename": "go/src/infra/unifiedfleet/app/frontend/state.go",
         "patchSetId": 3
@@ -192,6 +347,30 @@
       "writtenOn": "2022-03-10T04:42:25Z",
       "side": 1,
       "message": "recommend to do the migration now, even duplicating some codes, is better than calling another frontend RPC implementation. \n\nAlso I feel everything should be wrapped into controller.UpdateRecoveryData, as based on its name, it implies that this function updates the entire data, instead of only update labdata, e.g.\n\ncontroller.UpdateRecoveryData(all your data)\n\nin UpdateRecoveryData:\n\nupdateDutState\nupdateDutData\nupdateLabData",
+      "range": {
+        "startLine": 172,
+        "startChar": 1,
+        "endLine": 196,
+        "endChar": 0
+      },
+      "revId": "1b6a0aa361c37dcdeb25cc10973a003514739375",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10cacae7_7b641d33",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/state.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-03-10T06:19:45Z",
+      "side": 1,
+      "message": "YES will do so.",
+      "parentUuid": "1149af06_8cda2322",
       "range": {
         "startLine": 172,
         "startChar": 1,
