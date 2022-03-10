@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e3023f49_6aed8117",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/fleet.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 1809,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-10T19:32:14Z",
+      "side": 1,
+      "message": "will leave for you decision. that was just question.",
+      "parentUuid": "81efc995_457ed7b9",
+      "range": {
+        "startLine": 1809,
+        "startChar": 4,
+        "endLine": 1809,
+        "endChar": 41
+      },
+      "revId": "f12711f9e07ca819c631d5b2d27c2235ac8466a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6b41304f_5b2d594c",
         "filename": "go/src/infra/unifiedfleet/api/v1/rpc/validation.go",
         "patchSetId": 2
@@ -96,6 +120,24 @@
       "side": 1,
       "message": "On the top level we only need to provide ChromeDeviceID, but inside `models.chromeos.lab.DutState dut_state \u003d 4 [(google.api.field_behavior) \u003d REQUIRED];` there are embedded hostname and deviceID. We are reusing the same DutState message and UpdateDutState function. So I simply preserved the same validation for DutState. I think we can remove them as long as we make sure to assigned the hostname to DutState from request.hostname which can be derived from request.chromeDeviceId.",
       "parentUuid": "6b41304f_5b2d594c",
+      "revId": "f12711f9e07ca819c631d5b2d27c2235ac8466a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4cca1cf_c10e1a11",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/validation.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 754,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-10T19:32:14Z",
+      "side": 1,
+      "message": "agree if we have both then we cary only about hostname.",
+      "parentUuid": "fdb4fc07_6577e5d4",
       "revId": "f12711f9e07ca819c631d5b2d27c2235ac8466a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
