@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25382fa1_1718e7d0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-03-10T20:16:40Z",
+      "side": 1,
+      "message": "Last patch fixes imports to group third-party (non-infra non-stdlib) imports together.",
+      "revId": "cdbaa90f96bf72df8fdbff86ced55008917e975d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
