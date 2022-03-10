@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fe3e79f_c321da88",
+        "filename": "recipes/recipes/fleet_systems/dhcp.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2022-03-10T21:24:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "505698b9_1ae50573",
+      "range": {
+        "startLine": 78,
+        "startChar": 28,
+        "endLine": 78,
+        "endChar": 34
+      },
+      "revId": "dbe324d2cfb6dd40a75eefe9f8f4de10541d21b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fe4364aa_57e362db",
@@ -41,6 +65,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fa8a411_b10b2c5b",
+        "filename": "recipes/recipes/fleet_systems/dhcp.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2022-03-10T21:24:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe4364aa_57e362db",
+      "revId": "dbe324d2cfb6dd40a75eefe9f8f4de10541d21b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3ce4fe43_4e05af5e",
@@ -54,6 +96,30 @@
       "writtenOn": "2022-03-10T20:24:39Z",
       "side": 1,
       "message": "Is this one line for every dhcp server? Or one line for every host in the fleet?\n\nIf the latter, that\u0027s prob going to run up against the limits of total text that milo can render in a build. JFYI",
+      "range": {
+        "startLine": 118,
+        "startChar": 51,
+        "endLine": 118,
+        "endChar": 60
+      },
+      "revId": "dbe324d2cfb6dd40a75eefe9f8f4de10541d21b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49eb7ae8_9a4a91e9",
+        "filename": "recipes/recipes/fleet_systems/dhcp.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2022-03-10T21:24:02Z",
+      "side": 1,
+      "message": "One line for every DHCP server in that zone.\n\ngolo:\nns1: 14.04\nns2: 14.04 WARNING: No compatible image for \u002712.04\u0027, testing with \u002714.04\u0027 instead.\nns2-g: 18.04\nns1-g: 18.04\n\nnit: I tried to put some damn \u003cb\u003e in there and it stripped that crap out!",
+      "parentUuid": "3ce4fe43_4e05af5e",
       "range": {
         "startLine": 118,
         "startChar": 51,
