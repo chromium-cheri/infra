@@ -22,6 +22,30 @@
       },
       "revId": "b09a7b99641727b7de865fb8c0423e65a05d4ea0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64f8d8b8_b5389fac",
+        "filename": "appengine/findit/handlers/code_coverage/export_gerrit_filter_coverage.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1423280
+      },
+      "writtenOn": "2022-03-10T21:03:41Z",
+      "side": 0,
+      "message": "This was a premature optimization and our stakeholders are interested in viewing coverage for old features",
+      "parentUuid": "6ecb9c1a_3cbe8f16",
+      "range": {
+        "startLine": 62,
+        "startChar": 12,
+        "endLine": 62,
+        "endChar": 64
+      },
+      "revId": "b09a7b99641727b7de865fb8c0423e65a05d4ea0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
