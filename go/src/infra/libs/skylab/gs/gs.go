@@ -37,12 +37,16 @@ type gsClient interface {
 	NewWriter(p gs.Path) (gs.Writer, error)
 }
 
-// NewDirWriter creates an object which can write a directory and its subdirectories to the given Google Storage path
-func NewDirWriter(client gsClient, maxConcurrentUploads int) *DirWriter {
-	return &DirWriter{
-		client:               client,
-		maxConcurrentUploads: maxConcurrentUploads,
-		retryIterator: &concurrencySafeRetryIterator{
+// transientErrorRetryIterator chooses a delay for all transient errors.
+// It stops on success or a non-transient error.
+type transientErrorRetryIterator struct {
+	impl retry.Iterator
+}
+
+// newTransientErrorRetryIterator creates a new transient error retry iterator.
+func newTransientErrorRetryIterator() *transientErrorRetryIterator {
+	return &transientErrorRetryIterator{
+		impl: &concurrencySafeRetryIterator{
 			i: &retry.ExponentialBackoff{
 				Limited: retry.Limited{
 					Delay:   100 * time.Millisecond,
@@ -52,6 +56,32 @@ func NewDirWriter(client gsClient, maxConcurrentUploads int) *DirWriter {
 				Multiplier: 2,
 			},
 		},
+	}
+}
+
+// insufficientPermissionsFragment identifies errors from attempting to upload to
+// an area where we have insufficient permission to write.
+const insufficientPermissionsFragment = "googleapi: Error 403: Insufficient Permission"
+
+// Next picks a duration to wait after an error. Returns stop if and only if the error is nil or transient.
+func (i *transientErrorRetryIterator) Next(ctx context.Context, e error) time.Duration {
+	// The first few checks are thread-safe and can happen outside the core of the retry iterator
+	// that's governed by the mutex.
+	if e == nil {
+		return retry.Stop
+	}
+	if strings.Contains(e.Error(), insufficientPermissionsFragment) {
+		return retry.Stop
+	}
+	return i.impl.Next(ctx, e)
+}
+
+// NewDirWriter creates an object which can write a directory and its subdirectories to the given Google Storage path
+func NewDirWriter(client gsClient, maxConcurrentUploads int) *DirWriter {
+	return &DirWriter{
+		client:               client,
+		maxConcurrentUploads: maxConcurrentUploads,
+		retryIterator:        newTransientErrorRetryIterator(),
 	}
 }
 
