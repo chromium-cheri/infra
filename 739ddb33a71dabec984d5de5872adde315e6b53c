@@ -16,6 +16,108 @@
       "message": "CL looks good, I will just wait for get clarity about a question posted in the comment. ",
       "revId": "739ddb33a71dabec984d5de5872adde315e6b53c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1740ba0a_5d87beaa",
+        "filename": "go/src/infra/cros/karte/cli/persist_single_action.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2022-03-11T22:00:33Z",
+      "side": 1,
+      "message": "GoDoc: s/PersistSingleActionRun/persistSingleActionRun",
+      "revId": "739ddb33a71dabec984d5de5872adde315e6b53c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33f1af0c_cff86cff",
+        "filename": "go/src/infra/cros/karte/cli/persist_single_action.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2022-03-11T22:00:33Z",
+      "side": 1,
+      "message": "GoDoc: s/InnerRun/innerRun",
+      "revId": "739ddb33a71dabec984d5de5872adde315e6b53c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fffb7c85_f970501d",
+        "filename": "go/src/infra/cros/karte/internal/frontend/frontend.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2022-03-11T22:00:33Z",
+      "side": 1,
+      "message": "Nit: Log lines in Go use sentence case (first letter is capitalized) without the period at the end (like you have it). \n\nSame for other logging.",
+      "revId": "739ddb33a71dabec984d5de5872adde315e6b53c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6719a350_b4c4d009",
+        "filename": "go/src/infra/cros/karte/internal/frontend/frontend.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2022-03-11T22:00:33Z",
+      "side": 1,
+      "message": "Great that you are including what was being attempted when the error happened. Should include the original error as well which is very valuable in debugging.",
+      "revId": "739ddb33a71dabec984d5de5872adde315e6b53c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de8fe44e_205a0d7c",
+        "filename": "go/src/infra/cros/karte/internal/frontend/frontend.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2022-03-11T22:00:33Z",
+      "side": 1,
+      "message": "What about retries? Does the library handle them for you?",
+      "revId": "739ddb33a71dabec984d5de5872adde315e6b53c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc64067e_821e1eef",
+        "filename": "go/src/infra/cros/karte/internal/site/site.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2022-03-11T22:00:33Z",
+      "side": 1,
+      "message": "Stylistic: Both these seem related and might make sense to group\n\n```\nconst(\n...\n)\n```\n\nStylistic so it is your call.",
+      "revId": "739ddb33a71dabec984d5de5872adde315e6b53c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
