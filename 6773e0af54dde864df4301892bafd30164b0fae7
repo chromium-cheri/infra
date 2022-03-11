@@ -90,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0887c453_990444fd",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/attacheddevicehost/add_attached_device_host.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2022-03-11T00:10:22Z",
+      "side": 1,
+      "message": "Isn\u0027t \"add adh\" an alias and does the same thing as \"add attached-device-host\"?",
+      "parentUuid": "cf75dcb7_3ebc8117",
+      "revId": "6773e0af54dde864df4301892bafd30164b0fae7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9c3a2c79_109de1c1",
         "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/attacheddevicehost/add_attached_device_host.go",
         "patchSetId": 5
