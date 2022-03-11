@@ -105,6 +105,24 @@
       "parentUuid": "9251b466_416678e4",
       "revId": "5047b347a529c183db20f1dffe74af7e4eb1fde8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4801e8b6_18c34fe5",
+        "filename": "3pp/httpd-php/install.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1476473
+      },
+      "writtenOn": "2022-03-11T00:43:17Z",
+      "side": 1,
+      "message": "Now compile on mac-arm still failed. I don\u0027t understand why sometimes it passes.",
+      "parentUuid": "0d805d43_c10d6455",
+      "revId": "5047b347a529c183db20f1dffe74af7e4eb1fde8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
