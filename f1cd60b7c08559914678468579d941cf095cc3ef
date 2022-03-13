@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70e562f4_053ffe0d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2022-03-13T09:49:31Z",
+      "side": 1,
+      "message": "Love the clean up! LGTM % minor comment.",
+      "revId": "f1cd60b7c08559914678468579d941cf095cc3ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b43ba55_d028b7ec",
+        "filename": "go/src/infra/cros/recovery/config_cros.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2022-03-13T09:49:31Z",
+      "side": 1,
+      "message": "Minor comment, `copyPlan` already clones it and don\u0027t need clone.",
+      "revId": "f1cd60b7c08559914678468579d941cf095cc3ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fee8455f_a282054d",
+        "filename": "go/src/infra/cros/recovery/recovery.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2022-03-13T09:49:31Z",
+      "side": 1,
+      "message": "Nit: Since you return in each of these `if` statements, you do not need the `else`. I find it easier to read without the `else` and is generally the style that the Go standard library uses.\n\nThis is just stylistic and don\u0027t necessarily have to change it. But if you do end up changing it then the other file in this CL can also use the same change.",
+      "revId": "f1cd60b7c08559914678468579d941cf095cc3ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
