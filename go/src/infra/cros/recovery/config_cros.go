@@ -5,8 +5,6 @@
 package recovery
 
 import (
-	"io"
-
 	"github.com/golang/protobuf/proto"
 
 	"infra/cros/recovery/config"
@@ -20,7 +18,7 @@ func copyPlan(plan *config.Plan, allowFail bool) *config.Plan {
 }
 
 // CrosRepairConfig provides config for repair cros setup in the lab task.
-func CrosRepairConfig() io.Reader {
+func CrosRepairConfig() *config.Configuration {
 	c := &config.Configuration{
 		PlanNames: []string{
 			PlanServo,
@@ -38,11 +36,11 @@ func CrosRepairConfig() io.Reader {
 			PlanWifiRouter:    copyPlan(wifiRouterRepairPlan, true),
 			PlanClosing:       copyPlan(crosClosePlan, true),
 		}}
-	return mustCreateConfigJSON(c)
+	return proto.Clone(c).(*config.Configuration)
 }
 
 // CrosDeployConfig provides config for deploy cros setup in the lab task.
-func CrosDeployConfig() io.Reader {
+func CrosDeployConfig() *config.Configuration {
 	c := &config.Configuration{
 		PlanNames: []string{
 			PlanServo,
@@ -61,7 +59,7 @@ func CrosDeployConfig() io.Reader {
 			PlanClosing:       copyPlan(crosClosePlan, true),
 		},
 	}
-	return mustCreateConfigJSON(c)
+	return proto.Clone(c).(*config.Configuration)
 }
 
 // crosClosePlan provides plan to close cros repair/deploy tasks.
