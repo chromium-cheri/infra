@@ -34,6 +34,18 @@ const (
 
 	// Match file/directory names and also match ., ..
 	FILE_NAME_PATTERN = `[\w\.-]+`
+
+	// Mark the beginning of the failure section in stdout log
+	FAILURE_SECTION_START_PREFIX = "FAILED: "
+
+	// Mark the end of the failure section in stdout log
+	FAILURE_SECTION_END_PATTERN_1 = `^\d+ errors? generated.`
+	FAILURE_SECTION_END_PATTERN_2 = `failed with exit code \d+`
+	// If it reads this line, it is also ends of failure section
+	OUTSIDE_FAILURE_SECTION_PATTERN = `\[\d+/\d+\]`
+
+	NINJA_FAILURE_LINE_END_PREFIX = `ninja: build stopped`
+	NINJA_ERROR_LINE_PREFIX       = `ninja: error`
 )
 
 // ExtractSignals extracts necessary signals for heuristic analysis from logs
@@ -72,7 +84,7 @@ func extractFiles(signal *model.CompileFailureSignal, output string) error {
 		regexp.MustCompile(PYTHON_STACK_TRACE_FRAME_PATTERN_1),
 		regexp.MustCompile(PYTHON_STACK_TRACE_FRAME_PATTERN_2),
 	}
-	filePathLinePattern := regexp.MustCompile(getFileLinePathPattern())
+	filePathLinePattern := regexp.MustCompile(getFileLinePathPatternStr())
 
 	lines := strings.Split(output, "\n")
 	for i, line := range lines {
@@ -120,6 +132,52 @@ func extractFiles(signal *model.CompileFailureSignal, output string) error {
 	return nil
 }
 
+func extractFilesFromLine(signal *model.CompileFailureSignal, line string) error {
+	pythonPatterns := []*regexp.Regexp{
+		regexp.MustCompile(PYTHON_STACK_TRACE_FRAME_PATTERN_1),
+		regexp.MustCompile(PYTHON_STACK_TRACE_FRAME_PATTERN_2),
+	}
+	filePathLinePattern := regexp.MustCompile(getFileLinePathPatternStr())
+
+	// Check if the line matches python pattern
+	matchedPython := false
+	for _, pythonPattern := range pythonPatterns {
+		matches, err := util.MatchedNamedGroup(pythonPattern, line)
+		if err == nil {
+			pyLine, e := strconv.Atoi(matches["line"])
+			if e != nil {
+				return e
+			}
+			signal.AddLine(util.NormalizeFilePath(matches["file"]), pyLine)
+			matchedPython = true
+			continue
+		}
+	}
+	if matchedPython {
+		return nil
+	}
+	// Non-python cases
+	matches := filePathLinePattern.FindAllStringSubmatch(line, -1)
+	if matches != nil {
+		for _, match := range matches {
+			if len(match) != 3 {
+				return fmt.Errorf("Invalid line: %s", line)
+			}
+			// match[1] is file, match[2] is line number
+			if match[2] == "" {
+				signal.AddFilePath(util.NormalizeFilePath(match[1]))
+			} else {
+				lineInt, e := strconv.Atoi(match[2])
+				if e != nil {
+					return e
+				}
+				signal.AddLine(util.NormalizeFilePath(match[1]), lineInt)
+			}
+		}
+	}
+	return nil
+}
+
 func normalizeDependencies(dependencies []string) []string {
 	result := []string{}
 	for _, dependency := range dependencies {
@@ -129,9 +187,68 @@ func normalizeDependencies(dependencies []string) []string {
 }
 
 // ExtractSignalsFromStdoutLog extracts necessary signals for heuristic analysis from stdout log
-func ExtractSignalsFromStdoutLog(c context.Context, log string) (*model.CompileFailureSignal, error) {
-	// TODO: Implement this
-	return nil, nil
+func ExtractSignalsFromStdoutLog(c context.Context, stdoutLog string) (*model.CompileFailureSignal, error) {
+	signal := &model.CompileFailureSignal{}
+	lines := strings.Split(stdoutLog, "\n")
+	failureSectionEndPattern1 := regexp.MustCompile(FAILURE_SECTION_END_PATTERN_1)
+	failureSectionEndPattern2 := regexp.MustCompile(FAILURE_SECTION_END_PATTERN_2)
+	outsideFailureSectionPattern := regexp.MustCompile(OUTSIDE_FAILURE_SECTION_PATTERN)
+	failureStarted := false
+	for _, line := range lines {
+		line = strings.Trim(line, " \t")
+		if strings.HasPrefix(line, FAILURE_SECTION_START_PREFIX) {
+			failureStarted = true
+			line = line[len(FAILURE_SECTION_START_PREFIX):]
+			signal.Nodes = append(signal.Nodes, extractNodes(line)...)
+			continue
+		} else if failureStarted && strings.HasPrefix(line, NINJA_FAILURE_LINE_END_PREFIX) {
+			// End parsing
+			break
+		} else if failureStarted && (failureSectionEndPattern1.MatchString(line) || failureSectionEndPattern2.MatchString(line) || outsideFailureSectionPattern.MatchString(line)) {
+			failureStarted = false
+		}
+
+		if failureStarted || strings.HasPrefix(line, NINJA_ERROR_LINE_PREFIX) {
+			extractFilesFromLine(signal, line)
+		}
+	}
+	return signal, nil
+}
+
+// extractNode returns the list of failed output nodes.
+// Possible format:
+// FAILED: obj/path/to/file.o
+// FAILED: target.exe
+// FAILED: "target with space in name"
+func extractNodes(line string) []string {
+	nodes := []string{}
+	for len(line) > 0 {
+		quoteIndex := strings.Index(line, "\"")
+		if quoteIndex >= 0 { //Found quote
+			subPart := line[:quoteIndex]
+			nodes = addNodes(nodes, strings.Split(subPart, " "))
+			line = line[quoteIndex+1:]
+			matchQuoteIndex := strings.Index(line, "\"")
+			if matchQuoteIndex < 0 {
+				return []string{} // Unexpected format
+			}
+			nodes = append(nodes, line[:matchQuoteIndex])
+			line = line[matchQuoteIndex+1:]
+		} else {
+			nodes = addNodes(nodes, strings.Split(line, " "))
+			break
+		}
+	}
+	return nodes
+}
+
+func addNodes(nodes []string, newNodes []string) []string {
+	for _, node := range newNodes {
+		if node != "" {
+			nodes = append(nodes, node)
+		}
+	}
+	return nodes
 }
 
 /*
@@ -145,11 +262,11 @@ func ExtractSignalsFromStdoutLog(c context.Context, log string) (*model.CompileF
 		a/b/c.txt
 		//BUILD.gn:246
 */
-func getFileLinePathPattern() string {
+func getFileLinePathPatternStr() string {
 	pattern := `(`
 	pattern += ROOT_DIR_PATTERN + "?"                                    // System/Drive root directory.
 	pattern += `(?:` + FILE_NAME_PATTERN + PATH_SEPARATOR_PATTERN + `)*` // Directories.
-	pattern += FILE_NAME_PATTERN + `\.` + getFileExtensionPattern()
+	pattern += FILE_NAME_PATTERN + `\.` + getFileExtensionPatternStr()
 	pattern += `)`                           // File name and extension.
 	pattern += `(?:(?:[\(:]|\[line )(\d+))?` // Line number might not be available.
 	return pattern
@@ -157,7 +274,7 @@ func getFileLinePathPattern() string {
 
 // getFileExtensionPattern matches supported file extensions.
 // Sort extension list to avoid non-full match like 'c' matching 'c' in 'cpp'.
-func getFileExtensionPattern() string {
+func getFileExtensionPatternStr() string {
 	extensions := getSupportedFileExtension()
 	sort.Sort(sort.Reverse(sort.StringSlice(extensions)))
 	return fmt.Sprintf("(?:%s)", strings.Join(extensions, "|"))
