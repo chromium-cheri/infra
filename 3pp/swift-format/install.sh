@@ -8,8 +8,10 @@ set -x
 set -o pipefail
 
 PREFIX="$1"
+SCRIPT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" >/dev/null && pwd )"
 
 swift build -c release
-cp $(swift build -c release --show-bin-path)/swift-format $PREFIX/swift-format
+cp $(swift build -c release --show-bin-path)/swift-format $PREFIX/swift_format
+cp $SCRIPT_DIR/swift-format $PREFIX/swift-format
 
 
