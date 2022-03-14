@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8abc6fb8_ad4c9a59",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_cr50_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-03-14T17:44:21Z",
+      "side": 1,
+      "message": "Reflaah -\u003e Reflash.\n\nIn my opinion `last_recorded_cr50_firmware_reflash_time` is too long for the name of an action kind. Please rename it to `cr50_flash`.",
+      "revId": "554ea9e883c6d78e0d2efe826146830a21163dcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b00df5d_2ee6a66d",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_cr50_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-03-14T17:44:21Z",
+      "side": 1,
+      "message": "`var karteAction` --\u003e `karteAction :\u003d`",
+      "range": {
+        "startLine": 115,
+        "startChar": 4,
+        "endLine": 115,
+        "endChar": 19
+      },
+      "revId": "554ea9e883c6d78e0d2efe826146830a21163dcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3668059_bb800c01",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_cr50_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-03-14T17:44:21Z",
+      "side": 1,
+      "message": "Dummping -\u003e Dumping",
+      "range": {
+        "startLine": 124,
+        "startChar": 18,
+        "endLine": 124,
+        "endChar": 26
+      },
+      "revId": "554ea9e883c6d78e0d2efe826146830a21163dcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c47c6955_1ed15d61",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_cr50_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-03-14T17:44:21Z",
+      "side": 1,
+      "message": "Please add a TODO to call `create` first and then call `update` in a defer.",
+      "range": {
+        "startLine": 125,
+        "startChar": 2,
+        "endLine": 125,
+        "endChar": 44
+      },
+      "revId": "554ea9e883c6d78e0d2efe826146830a21163dcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "156da981_6b2af8e3",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_cr50_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-03-14T17:44:21Z",
+      "side": 1,
+      "message": "This logic here is a bit dangerous.\n\nPlease add a TODO to make this exec `fail safe` by skipping reflash in the event of an error OR an unknown previous reflash time.",
+      "range": {
+        "startLine": 176,
+        "startChar": 0,
+        "endLine": 184,
+        "endChar": 2
+      },
+      "revId": "554ea9e883c6d78e0d2efe826146830a21163dcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
