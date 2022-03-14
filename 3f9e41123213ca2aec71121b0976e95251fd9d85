@@ -50,6 +50,47 @@
       "message": "DevConfig points to the staging instance.\n\nDo we want to talk to staging or prod? I think we most likely want to talk to prod.\n\nPlease add a TODO saying that we should pick whether to use the Dev or Prod service in a principled way.",
       "revId": "3f9e41123213ca2aec71121b0976e95251fd9d85",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0059abeb_4567bb0b",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/local_recovery.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-14T17:45:08Z",
+      "side": 1,
+      "message": "Can we check paaram to tell like `-metrics:prod` or `-metrics:dev` and if not provide then not use them? so we can drive what we want without changes?",
+      "parentUuid": "52cacd45_664a81f0",
+      "revId": "3f9e41123213ca2aec71121b0976e95251fd9d85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a666957_a070b4e1",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/local_recovery.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-14T17:45:08Z",
+      "side": 1,
+      "message": "please stop if fail",
+      "range": {
+        "startLine": 171,
+        "startChar": 3,
+        "endLine": 171,
+        "endChar": 25
+      },
+      "revId": "3f9e41123213ca2aec71121b0976e95251fd9d85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
