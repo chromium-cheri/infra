@@ -1064,7 +1064,7 @@ func GetDUTConnectedToServo(ctx context.Context, servo *chromeosLab.Servo) (*ufs
 func UpdateRecoveryData(ctx context.Context, req *ufsAPI.UpdateDeviceRecoveryDataRequest) error {
 	preprocessRequestHostname(ctx, req)
 	updateDutData(ctx, req.GetChromeosDeviceId(), req.GetDutData())
-	//updateAssetData(ctx, req.GetChromeosDeviceId(), req.GetDutData())
+	updateAssetData(ctx, req.GetChromeosDeviceId(), req.GetDutData())
 	//updateLabData(ctx, req.GetHostname(), req.GetLabData())
 	//ggupdateDutState(ctx, req.GetDutState())
 	//updateDutState(ctx, req)
