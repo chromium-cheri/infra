@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c91624f_a5f0abb8",
+        "filename": "go/src/infra/cros/cmd/branch_util/create.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1524007
+      },
+      "writtenOn": "2022-03-14T16:46:41Z",
+      "side": 1,
+      "message": "just looking above at the other log lines, do you want to annotate this error with a message like \"failed to create gs client\"?",
+      "revId": "87540d94d08c3586d8c5d321d8d8f41b0f7f61ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
