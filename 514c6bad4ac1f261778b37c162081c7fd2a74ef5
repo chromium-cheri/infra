@@ -100,6 +100,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "98b7d66c_aa715a0b",
+        "filename": "go/src/infra/cros/recovery/config_cros_repair.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-03-14T19:52:21Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "20a05dcd_9f2666d3",
+      "revId": "514c6bad4ac1f261778b37c162081c7fd2a74ef5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c0276aa6_a6ad462a",
@@ -137,6 +155,30 @@
       "side": 1,
       "message": "error messages is always lower case. Logging is sentence style.",
       "parentUuid": "c0276aa6_a6ad462a",
+      "range": {
+        "startLine": 53,
+        "startChar": 23,
+        "endLine": 53,
+        "endChar": 24
+      },
+      "revId": "514c6bad4ac1f261778b37c162081c7fd2a74ef5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bac35b33_f397350e",
+        "filename": "go/src/infra/cros/recovery/internal/execs/dut/attributes_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-03-14T19:52:21Z",
+      "side": 1,
+      "message": "Oops, my bad, forgot this is error message and there will be annotation apply later.",
+      "parentUuid": "5f271196_09379d39",
       "range": {
         "startLine": 53,
         "startChar": 23,
