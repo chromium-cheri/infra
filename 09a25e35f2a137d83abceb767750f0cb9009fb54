@@ -16,6 +16,24 @@
       "message": "Hi Brian, I added install_linux.sh to compile httpd for linux. Is it true if we setup LD_LIBRARY_PATH properly, it will work?",
       "revId": "09a25e35f2a137d83abceb767750f0cb9009fb54",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c0de5f1_345b45a9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-03-14T00:21:37Z",
+      "side": 1,
+      "message": "LD_LIBRARY_PATH would have to be set correctly at runtime. I think it would be better to try to fix up the library load paths at build time, but this is more complicated. Could you please revert install_linux.sh and make this CL only build for Mac for now?",
+      "parentUuid": "77d3c522_5f9d8163",
+      "revId": "09a25e35f2a137d83abceb767750f0cb9009fb54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
