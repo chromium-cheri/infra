@@ -177,6 +177,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "2085f70c_3eb0037e",
+        "filename": "go/src/infra/cros/karte/internal/frontend/frontend.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-03-14T18:57:59Z",
+      "side": 1,
+      "message": "It appears to. The default retry policy is probably good for this RPC method, which is mostly intended for admin use. (When exporting to bigquery normally, we persist ranges at a time not single actions).\n\nhttps://github.com/googleapis/google-cloud-go/blob/bigquery/v1.29.0/bigquery/inserter.go#L184-L187",
+      "parentUuid": "de8fe44e_205a0d7c",
+      "revId": "739ddb33a71dabec984d5de5872adde315e6b53c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "dc64067e_821e1eef",
         "filename": "go/src/infra/cros/karte/internal/site/site.go",
         "patchSetId": 4
