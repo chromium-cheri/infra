@@ -89,6 +89,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "34cbe979_181bad0e",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/local_recovery.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-03-14T23:57:32Z",
+      "side": 1,
+      "message": "I would prefer to get this functionality merged with logic that\u0027s as simple as possible (like always send to stuff to dev) first. Then we can consider a default policy that\u0027s more complicated and the right kind of command line override (I would prefer `-karte prod`  and `-karte dev` and `-karte default`, where default tries to determine whether it\u0027s a lab DUT or not (and is the default)).",
+      "parentUuid": "0059abeb_4567bb0b",
+      "revId": "3f9e41123213ca2aec71121b0976e95251fd9d85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9a666957_a070b4e1",
         "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/local_recovery.go",
         "patchSetId": 1
