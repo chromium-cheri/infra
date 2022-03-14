@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73a418df_e535bb5b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-03-14T17:36:28Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "3f9e41123213ca2aec71121b0976e95251fd9d85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2923cf2_ea268fa9",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/local_recovery.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-03-14T17:36:28Z",
+      "side": 1,
+      "message": "Please rename this variable to useMetrics.",
+      "revId": "3f9e41123213ca2aec71121b0976e95251fd9d85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52cacd45_664a81f0",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/local_recovery.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-03-14T17:36:28Z",
+      "side": 1,
+      "message": "DevConfig points to the staging instance.\n\nDo we want to talk to staging or prod? I think we most likely want to talk to prod.\n\nPlease add a TODO saying that we should pick whether to use the Dev or Prod service in a principled way.",
+      "revId": "3f9e41123213ca2aec71121b0976e95251fd9d85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
