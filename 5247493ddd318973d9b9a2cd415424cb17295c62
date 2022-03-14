@@ -71,6 +71,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb6505a1_9a8e25c8",
+        "filename": "go/src/infra/cros/karte/internal/frontend/datastore.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-03-14T19:01:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e64c6e2f_2c4bab5f",
+      "revId": "5247493ddd318973d9b9a2cd415424cb17295c62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d12c5c41_b6e8f3ed",
@@ -84,6 +102,24 @@
       "writtenOn": "2022-03-09T23:51:24Z",
       "side": 1,
       "message": "Is this intended to be used in future? Or is pending deletion because we are detecting project ID on the fly?",
+      "revId": "5247493ddd318973d9b9a2cd415424cb17295c62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b913bfe5_12125c0a",
+        "filename": "go/src/infra/cros/karte/internal/frontend/frontend.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-03-14T19:01:19Z",
+      "side": 1,
+      "message": "Good point. I removed this constant. We don\u0027t need it anymore.",
+      "parentUuid": "d12c5c41_b6e8f3ed",
       "revId": "5247493ddd318973d9b9a2cd415424cb17295c62",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
