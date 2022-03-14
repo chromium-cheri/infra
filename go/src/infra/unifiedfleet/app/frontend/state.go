@@ -152,6 +152,9 @@ func (fs *FleetServerImpl) UpdateDutState(ctx context.Context, req *api.UpdateDu
 
 // UpdateDeviceRecoveryData update device configs for a DUT
 func (fs *FleetServerImpl) UpdateDeviceRecoveryData(ctx context.Context, req *api.UpdateDeviceRecoveryDataRequest) (rsp *api.UpdateDeviceRecoveryDataResponse, err error) {
+	if err = controller.UpdateRecoveryData(ctx, req); err != nil {
+		return nil, err
+	}
 	return &api.UpdateDeviceRecoveryDataResponse{}, nil
 }
 

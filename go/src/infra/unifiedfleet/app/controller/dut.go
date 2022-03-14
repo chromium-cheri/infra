@@ -25,6 +25,7 @@ import (
 	ufsdevice "infra/unifiedfleet/api/v1/models/chromeos/device"
 	chromeosLab "infra/unifiedfleet/api/v1/models/chromeos/lab"
 	ufsmanufacturing "infra/unifiedfleet/api/v1/models/chromeos/manufacturing"
+	ufsAPI "infra/unifiedfleet/api/v1/rpc"
 	"infra/unifiedfleet/app/config"
 	"infra/unifiedfleet/app/external"
 	"infra/unifiedfleet/app/model/configuration"
@@ -1056,4 +1057,33 @@ func GetDUTConnectedToServo(ctx context.Context, servo *chromeosLab.Servo) (*ufs
 		return nil, status.Errorf(codes.Internal, "Misconfigured DUTs. Muiltple DUTS(%d) found with same servo config", len(dut))
 	}
 	return nil, nil
+}
+
+// UpdateRecoveryData is replacing UpdateLabMeta for updates from recovery
+// It updates Peripherals(servo, wifirouter,...) and Dut's resourceStatee
+func UpdateRecoveryData(ctx context.Context, req *ufsAPI.UpdateDeviceRecoveryDataRequest) error {
+	preprocessRequestHostname(ctx, req)
+	updateDutData(ctx, req.GetChromeosDeviceId(), req.GetDutData())
+	//updateAssetData(ctx, req.GetChromeosDeviceId(), req.GetDutData())
+	//updateLabData(ctx, req.GetHostname(), req.GetLabData())
+	//ggupdateDutState(ctx, req.GetDutState())
+	//updateDutState(ctx, req)
+	return nil
+}
+
+// preprocessRequestHostname populates hostname and dus state hostname
+// It is assumed chromeos device id and dut state id are validated.
+func preprocessRequestHostname(ctx context.Context, req *ufsAPI.UpdateDeviceRecoveryDataRequest) error {
+	if req.GetHostname() == "" {
+		if hostname, err := getMachineHostnameFromId(ctx, req.GetChromeosDeviceId()); err != nil {
+			logging.Errorf(ctx, "fail to find host with id: %s", req.GetChromeosDeviceId())
+			return err
+		} else {
+			req.Hostname = hostname
+		}
+	}
+	if req.GetDutState() != nil && req.GetDutState().GetHostname() == "" {
+		req.GetDutState().Hostname = req.GetHostname()
+	}
+	return nil
 }

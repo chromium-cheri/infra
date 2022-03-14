@@ -12,6 +12,7 @@ import (
 	"strings"
 
 	"github.com/golang/protobuf/proto"
+	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
@@ -628,4 +629,16 @@ func parseIntTypeFilter(filterMap map[string][]interface{}, filterName string) (
 		filterMap[filterName] = v
 	}
 	return filterMap, nil
+}
+
+// getMachineHostnameFromId returns machine_lse given device id/asset tag
+func getMachineHostnameFromId(ctx context.Context, machineName string) (string, error) {
+	lses, err := inventory.QueryMachineLSEByPropertyName(ctx, "machine_ids", machineName, true)
+	if err != nil {
+		return "", errors.Annotate(err, "Failed to query machinelses for machine name %s", machineName).Err()
+	}
+	if len(lses) != 1 {
+		return "", status.Errorf(codes.FailedPrecondition, fmt.Sprintf("There should be exactly 1 machinelse associated id. (%d,%s).", len(lses), machineName))
+	}
+	return lses[0].GetName(), nil
 }
