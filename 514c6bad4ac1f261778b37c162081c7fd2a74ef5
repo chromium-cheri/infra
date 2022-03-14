@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "20a05dcd_9f2666d3",
+        "filename": "go/src/infra/cros/recovery/config_cros_repair.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-14T18:47:56Z",
+      "side": 1,
+      "message": "That is for user readability in UI.\n\nwe split naming confession\n- execs - always lower cans and with `_` instead space (no space allowed)\n- action - human readable (sentences) style\n\nFor search we have additional docs under each action so it will help to find actions which used something.",
+      "parentUuid": "cd926f71_310900a6",
+      "revId": "514c6bad4ac1f261778b37c162081c7fd2a74ef5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c0276aa6_a6ad462a",
         "filename": "go/src/infra/cros/recovery/internal/execs/dut/attributes_execs.go",
         "patchSetId": 4
@@ -31,6 +49,30 @@
       "writtenOn": "2022-03-14T18:30:43Z",
       "side": 1,
       "message": "Cap",
+      "range": {
+        "startLine": 53,
+        "startChar": 23,
+        "endLine": 53,
+        "endChar": 24
+      },
+      "revId": "514c6bad4ac1f261778b37c162081c7fd2a74ef5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f271196_09379d39",
+        "filename": "go/src/infra/cros/recovery/internal/execs/dut/attributes_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-14T18:47:56Z",
+      "side": 1,
+      "message": "error messages is always lower case. Logging is sentence style.",
+      "parentUuid": "c0276aa6_a6ad462a",
       "range": {
         "startLine": 53,
         "startChar": 23,
