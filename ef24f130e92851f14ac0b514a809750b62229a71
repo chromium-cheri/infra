@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "acdb55ae_e8734069",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2022-03-14T18:40:18Z",
+      "side": 1,
+      "message": "LGTM with one nit and one general question",
+      "revId": "ef24f130e92851f14ac0b514a809750b62229a71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ccc7dc5b_2d4591cf",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/AttachmentUploader.css",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2022-03-14T18:40:18Z",
+      "side": 1,
+      "message": "Nit: The rest of this CSS file uses single quotes, so it seems like we should use single quotes here as well.",
+      "range": {
+        "startLine": 13,
+        "startChar": 33,
+        "endLine": 13,
+        "endChar": 39
+      },
+      "revId": "ef24f130e92851f14ac0b514a809750b62229a71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e09c0c18_db986a62",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/AttachmentUploader.css",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2022-03-14T18:40:18Z",
+      "side": 1,
+      "message": "I\u0027m guessing we stopped using `makeStyles()` because it didn\u0027t have enough flexibility for adding pseudoclass selectors - \n\nI\u0027m curious - we don\u0027t have super well-defined best practices for CSS in React on Chops yet - would you generally recommend defaulting to using CSS stylesheets over `makeStyles()` for most use cases?",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 31
+      },
+      "revId": "ef24f130e92851f14ac0b514a809750b62229a71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
