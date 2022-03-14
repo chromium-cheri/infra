@@ -105,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "20fe7d86_c26cc2dd",
+        "filename": "go/src/infra/cros/karte/internal/frontend/frontend.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-03-14T18:52:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fffb7c85_f970501d",
+      "revId": "739ddb33a71dabec984d5de5872adde315e6b53c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6719a350_b4c4d009",
@@ -118,6 +136,24 @@
       "writtenOn": "2022-03-11T22:00:33Z",
       "side": 1,
       "message": "Great that you are including what was being attempted when the error happened. Should include the original error as well which is very valuable in debugging.",
+      "revId": "739ddb33a71dabec984d5de5872adde315e6b53c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5a3da3d_baa46779",
+        "filename": "go/src/infra/cros/karte/internal/frontend/frontend.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-03-14T18:52:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6719a350_b4c4d009",
       "revId": "739ddb33a71dabec984d5de5872adde315e6b53c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
