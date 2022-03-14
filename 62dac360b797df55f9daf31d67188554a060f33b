@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "498111b1_8d7164e8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-03-14T16:56:51Z",
+      "side": 1,
+      "message": "LGTM with a small comment. ",
+      "revId": "62dac360b797df55f9daf31d67188554a060f33b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8746879_96928658",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/localproxy/proxy.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-03-14T16:56:51Z",
+      "side": 1,
+      "message": "I believe errors.Reason is the preferred way to generate a custom error.",
+      "range": {
+        "startLine": 106,
+        "startChar": 13,
+        "endLine": 106,
+        "endChar": 65
+      },
+      "revId": "62dac360b797df55f9daf31d67188554a060f33b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
