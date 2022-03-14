@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7fe72ff_7442b90b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-03-14T21:51:19Z",
+      "side": 1,
+      "message": "split cl",
+      "revId": "462558d148c6d04c021a2cfba5b769e953ac91fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "717f94bc_a85e0b23",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1069,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-03-14T21:51:19Z",
+      "side": 1,
+      "message": "reusing UpdateDutState since there is no interface nor implementation changes.",
+      "range": {
+        "startLine": 1069,
+        "startChar": 1,
+        "endLine": 1069,
+        "endChar": 16
+      },
+      "revId": "462558d148c6d04c021a2cfba5b769e953ac91fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83802327_b4c23bf2",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1740,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-03-14T21:51:19Z",
+      "side": 1,
+      "message": "I tried the single update `\tif _, err \u003d inventory.UpdateMachineLSE(ctx, lse); err !\u003d nil { ` It\u0027s giving me errors \n```\n/usr/local/google/home/bniche/cr/infra/go/src/infra/unifiedfleet/app/controller/machine_lse_test.go \n  Line 1583:\n  Expected: nil\n  Actual:   \u0027Unable to update labData for machinelse-labdata-2: put machine LSE: datastore: nested transactions are not supported\u0027\n\n  * /usr/local/google/home/bniche/cr/infra/go/src/infra/unifiedfleet/app/controller/machine_lse_test.go \n  Line 1633:\n  Expected: nil\n  Actual:   \u0027Unable to update labData for machinelse-labdata-3: put machine LSE: datastore: nested transactions are not supported\u0027\n```",
+      "range": {
+        "startLine": 1740,
+        "startChar": 24,
+        "endLine": 1740,
+        "endChar": 47
+      },
+      "revId": "462558d148c6d04c021a2cfba5b769e953ac91fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
