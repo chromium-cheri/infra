@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "13a1b57e_74caad94",
+        "filename": "go/src/infra/cros/karte/cli/persist_single_action.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-03-14T18:07:21Z",
+      "side": 1,
+      "message": "Interestingly, this is not a mistake. Karte consistently uses sentence case at the beginning of sentences for all identifiers regardless of whether they are exported or not. It does this because changing the exportedness of an identifier without changing anything else is a very common change. I checked the Go standard library and it does not put unexported identifiers in sentence case because they occur at the start of a sentence, so I\u0027m changing the convention that Karte uses to match.\n\nI\u0027m making this change in this CL over here: https://chromium-review.googlesource.com/c/infra/infra/+/3523441",
+      "parentUuid": "1740ba0a_5d87beaa",
+      "revId": "739ddb33a71dabec984d5de5872adde315e6b53c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "33f1af0c_cff86cff",
@@ -48,6 +66,24 @@
       "writtenOn": "2022-03-11T22:00:33Z",
       "side": 1,
       "message": "GoDoc: s/InnerRun/innerRun",
+      "revId": "739ddb33a71dabec984d5de5872adde315e6b53c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2390b05_bed98e58",
+        "filename": "go/src/infra/cros/karte/cli/persist_single_action.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-03-14T18:07:21Z",
+      "side": 1,
+      "message": "see comment on line 35.",
+      "parentUuid": "33f1af0c_cff86cff",
       "revId": "739ddb33a71dabec984d5de5872adde315e6b53c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
