@@ -1059,15 +1059,14 @@ func GetDUTConnectedToServo(ctx context.Context, servo *chromeosLab.Servo) (*ufs
 	return nil, nil
 }
 
-// UpdateRecoveryData is replacing UpdateLabMeta for updates from recovery
-// It updates Peripherals(servo, wifirouter,...) and Dut's resourceStatee
+// UpdateRecoveryData updates from data from recovery to UFS
+// It updates Machine, Asset, resource state, peripherals(servo, wifirouter,...) and dutstates
 func UpdateRecoveryData(ctx context.Context, req *ufsAPI.UpdateDeviceRecoveryDataRequest) error {
 	preprocessRequestHostname(ctx, req)
 	updateDutData(ctx, req.GetChromeosDeviceId(), req.GetDutData())
 	updateAssetData(ctx, req.GetChromeosDeviceId(), req.GetDutData())
-	//updateLabData(ctx, req.GetHostname(), req.GetLabData())
-	//ggupdateDutState(ctx, req.GetDutState())
-	//updateDutState(ctx, req)
+	updateLabData(ctx, req.GetHostname(), req.GetResourceState(), req.GetLabData())
+	UpdateDutState(ctx, req.GetDutState())
 	return nil
 }
 
