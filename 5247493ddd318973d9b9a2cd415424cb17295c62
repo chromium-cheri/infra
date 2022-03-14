@@ -139,6 +139,24 @@
       "message": "So, if this is executed from the context of a prod GCP project, will this pick up that project ID? \n\nIf so, how can we control that this does not attempt to insert in the prod table? Or do we not need to worry at all?\n\nIf this is not a worry at all, this CL looks good.",
       "revId": "5247493ddd318973d9b9a2cd415424cb17295c62",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cd2d070_7071b6de",
+        "filename": "go/src/infra/cros/karte/internal/frontend/frontend.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-03-14T19:03:45Z",
+      "side": 1,
+      "message": "This sentinel value directs the bigquery client to infer the project name based on the credentials that we are using. I think that\u0027s the behavior that we want for both dev and prod.\n\nhttps://github.com/googleapis/google-cloud-go/blob/main/firestore/client.go#L45-L52",
+      "parentUuid": "ce9c5047_93bff33d",
+      "revId": "5247493ddd318973d9b9a2cd415424cb17295c62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
