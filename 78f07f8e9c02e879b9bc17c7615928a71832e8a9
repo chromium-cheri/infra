@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e58e4af7_70e1204e",
+        "filename": "go/src/infra/cmd/shivas/utils/output.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1516,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2022-03-14T21:16:42Z",
+      "side": 1,
+      "message": "Nit: Is this logic not sufficient for when the array length is \u003e\u003d 1 ?",
+      "revId": "78f07f8e9c02e879b9bc17c7615928a71832e8a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
