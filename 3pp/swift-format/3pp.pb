@@ -6,6 +6,7 @@ create {
       tag_pattern: "0.%s00.0"
     }
     cpe_base_address: "cpe:/a:swiftformat_project:swiftformat"
+    patch_version: "chromium.1"
   }
   build {}
 }

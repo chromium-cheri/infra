@@ -1,0 +1,49 @@
+#!/bin/bash
+
+SCRIPT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" >/dev/null && pwd )"
+SYMLINK_LIB_PATH=$SCRIPT_DIR/lib_InternalSwiftSyntaxParser.dylib
+
+LIBRARY_VALID=0
+
+# Test that the library symlink exist
+if [ -e $SYMLINK_LIB_PATH ]
+then
+  if [ -L $SYMLINK_LIB_PATH ]
+  then
+    # if it is a symlink, test it is still valid
+    if [ -e "$(readlink $SYMLINK_LIB_PATH)" ] 
+    then
+      LIBRARY_VALID=1
+    fi
+  else
+    # library is not a symlink, it was likely copied by user.
+    # keep it untouched.
+    LIBRARY_VALID=1
+  fi
+fi
+
+if [[ $LIBRARY_VALID == 0 ]];
+then
+  if [ -e $SYMLINK_LIB_PATH ]
+  then
+    rm $SYMLINK_LIB_PATH
+  fi
+  ln -s $(xcode-select -p)/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx/lib_InternalSwiftSyntaxParser.dylib $SYMLINK_LIB_PATH
+fi
+
+if [ -e $SYMLINK_LIB_PATH ]
+then
+  if [ -L $SYMLINK_LIB_PATH ]
+  then
+    LIBRARY_VALID=1
+  fi
+fi
+
+if [[ $LIBRARY_VALID == 0 ]];
+then
+  echo "Unable to add symlink to lib_InternalSwiftSyntaxParser.dylib"
+  exit -1
+fi
+
+$SCRIPT_DIR/swift_format $*
+
