@@ -16,6 +16,149 @@
       "message": "split cl ",
       "revId": "b37aa1305c35fa010702fb513fed4524a82d0fc1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "164d219c_55f16684",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-14T23:46:25Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "b37aa1305c35fa010702fb513fed4524a82d0fc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd90bad7_4b0bdaf2",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/validation.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 754,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-14T23:46:25Z",
+      "side": 1,
+      "message": "please add description",
+      "revId": "b37aa1305c35fa010702fb513fed4524a82d0fc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f529c9d4_1c65beee",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/validation.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 767,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-14T23:46:25Z",
+      "side": 1,
+      "message": "nit: extra empty line?",
+      "revId": "b37aa1305c35fa010702fb513fed4524a82d0fc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53d29816_57ca31d5",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/validation.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 773,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-14T23:46:25Z",
+      "side": 1,
+      "message": "revers is always complicate to read and test. If i got you goal right then it will looks like\n```\nif dutHostname \u003d\u003d \"\" {\n...\n} else if r.GetHostname() !\u003d dutHostname {\n...\n}\n```\n\nI think you need split the checks for better issue report",
+      "range": {
+        "startLine": 773,
+        "startChar": 4,
+        "endLine": 773,
+        "endChar": 59
+      },
+      "revId": "b37aa1305c35fa010702fb513fed4524a82d0fc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7755365_3750d67e",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/validation.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 774,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-14T23:46:25Z",
+      "side": 1,
+      "message": "you do not need handle formating by youself based on https://pkg.go.dev/google.golang.org/grpc/status#Errorf",
+      "range": {
+        "startLine": 774,
+        "startChar": 9,
+        "endLine": 774,
+        "endChar": 134
+      },
+      "revId": "b37aa1305c35fa010702fb513fed4524a82d0fc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ecf9db8_05afeaf3",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/validation.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 787,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-14T23:46:25Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 787,
+        "startChar": 2,
+        "endLine": 787,
+        "endChar": 9
+      },
+      "revId": "b37aa1305c35fa010702fb513fed4524a82d0fc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d34d7407_e2d2e9fb",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/validation.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 804,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-14T23:46:25Z",
+      "side": 1,
+      "message": "nit: just idea regarding reading the code. please ignore if not like it\n```\nif routerMap[router.GetHostname()] {\n  panic(duplicate)\n}\nrouterMap[router.GetHostname()] \u003d true\n```",
+      "range": {
+        "startLine": 800,
+        "startChar": 3,
+        "endLine": 804,
+        "endChar": 4
+      },
+      "revId": "b37aa1305c35fa010702fb513fed4524a82d0fc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
