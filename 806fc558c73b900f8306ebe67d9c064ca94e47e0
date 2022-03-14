@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4aaf96ba_4b3d84f6",
+        "filename": "go/src/infra/appengine/gofindit/compilefailureanalysis/heuristic/signal_extractor.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-03-14T23:27:18Z",
+      "side": 1,
+      "message": "Yes, it works will GoDoc too. But I changed it to the \"//\" style to make it consistent.",
+      "parentUuid": "af73b637_80a326d2",
+      "revId": "806fc558c73b900f8306ebe67d9c064ca94e47e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "13cc76ec_59f2a0f3",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "640762dc_60acbccd",
+        "filename": "go/src/infra/appengine/gofindit/compilefailureanalysis/heuristic/signal_extractor.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-03-14T23:27:18Z",
+      "side": 1,
+      "message": "Added ts.",
+      "parentUuid": "13cc76ec_59f2a0f3",
+      "revId": "806fc558c73b900f8306ebe67d9c064ca94e47e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b29e22e5_2f7f24b7",
@@ -48,6 +84,24 @@
       "writtenOn": "2022-03-14T02:37:53Z",
       "side": 1,
       "message": "Optional: are the edge/node standard terms in Ninja logs?  If so this is ok, but otherwise it would be good to explain them a bit more clearly here. (or rename them, perhaps:\n\ntype CompileFailures struct {\n\tNodes []string  // I\u0027m not actually clear what this is for\n\tFailures []*CompileFailure\n\t// A map of {\u003cfile_path\u003e:[lines]} represents failure positions in source file\n\tFileFailureLines map[string][]int\n}\n\ntype CompileFailure struct {\n\tRule         string // Rule is like CXX, CC...\n\tOutputFiles  []string\n\tDependencyFiles []string\n}",
+      "revId": "806fc558c73b900f8306ebe67d9c064ca94e47e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "672a1579_47969d3d",
+        "filename": "go/src/infra/appengine/gofindit/model/compile_failure_signal.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-03-14T23:27:18Z",
+      "side": 1,
+      "message": "Yes, the \"node\" term presents in the ninja log itself, e.g. https://logs.chromium.org/logs/chromium/buildbucket/cr-buildbucket/8821136825293440641/+/u/compile/json.output_ninja_info_\n\nWhile I think \"edge\" is also standard term, like https://ninja-build.org/manual.html (Search for the word \"edge\")",
+      "parentUuid": "b29e22e5_2f7f24b7",
       "revId": "806fc558c73b900f8306ebe67d9c064ca94e47e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
