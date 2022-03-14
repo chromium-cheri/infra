@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d1ac607_75fa59c5",
+        "filename": "3pp/httpd-php/fetch.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-03-14T22:33:38Z",
+      "side": 1,
+      "message": "It would be nice if this could reference the same php and httpd versions as in get_download_url, to remove the possibility of them getting out of sync.",
+      "revId": "3affc1bc1deed967305d6a367425eaf7afeb015d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

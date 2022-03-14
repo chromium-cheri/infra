@@ -52,6 +52,24 @@
       "parentUuid": "5c0de5f1_345b45a9",
       "revId": "09a25e35f2a137d83abceb767750f0cb9009fb54",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb14a1f8_8e3665aa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-03-14T22:33:38Z",
+      "side": 1,
+      "message": "I see. In that case, if it\u0027s only the one call site, then yes, it seems workable to set LD_LIBRARY_PATH appropriately, although it\u0027s again a difference from our typical package builds.\n\nI would still recommend making this CL Mac-only and then adding Linux as a follow-up, just because the Mac work is blocking OS upgrades, and this will reduce the chances of a rollback.",
+      "parentUuid": "1978f414_b61b5825",
+      "revId": "09a25e35f2a137d83abceb767750f0cb9009fb54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
