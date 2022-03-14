@@ -16,6 +16,24 @@
       "message": "Missed the case thing in this file.",
       "revId": "e18a84a539237795ffeac6b5bacfe57f889fe6b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c97dc741_4be71191",
+        "filename": "go/src/infra/cros/karte/cli/persist_single_action.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-03-14T21:04:48Z",
+      "side": 1,
+      "message": "I\u0027m not changing the casing convention in this CL. I\u0027m going to do it all at once in the other CL, which will land after this one because I\u0027m waiting for feedback from Allen (as primary reviewer of the CLs where the casing convention that we\u0027re considering changing was introduced).",
+      "parentUuid": "e1652703_10d8f2c4",
+      "revId": "e18a84a539237795ffeac6b5bacfe57f889fe6b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
