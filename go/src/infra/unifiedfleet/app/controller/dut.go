@@ -507,6 +507,10 @@ func validateUpdateMachineLSEDUTMask(mask *field_mask.FieldMask, machinelse *ufs
 		case "dut.camerabox.facing":
 		case "dut.camerabox.light":
 		case "dut.usb.smarthub":
+		case "dut.modeminfo.modem":
+		case "dut.modeminfo.imei":
+		case "dut.modeminfo.bands":
+		case "dut.modeminfo.simCount":
 			// valid fields, nothing to validate.
 		default:
 			return status.Errorf(codes.InvalidArgument, "validateUpdateMachineLSEDUTUpdateMask - unsupported update mask path %q", path)
@@ -749,6 +753,14 @@ func processUpdateMachineLSEDUTMask(oldDut, newDut *chromeosLab.DeviceUnderTest,
 		} else {
 			oldDut.GetPeripherals().CameraboxInfo = nil
 		}
+	case "dut.modeminfo.modem":
+		oldDut.GetModeminfo().Type = newDut.GetModeminfo().GetType()
+	case "dut.modeminfo.imei":
+		oldDut.GetModeminfo().Imei = newDut.GetModeminfo().GetImei()
+	case "dut.modeminfo.bands":
+		oldDut.GetModeminfo().SupportedBands = newDut.GetModeminfo().GetSupportedBands()
+	case "dut.modeminfo.simCount":
+		oldDut.GetModeminfo().SimCount = newDut.GetModeminfo().GetSimCount()
 	}
 	return
 }

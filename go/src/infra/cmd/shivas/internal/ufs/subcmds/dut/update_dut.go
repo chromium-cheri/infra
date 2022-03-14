@@ -9,6 +9,7 @@ import (
 	"flag"
 	"fmt"
 	"os"
+	"strconv"
 	"strings"
 
 	"github.com/golang/protobuf/proto"
@@ -76,6 +77,22 @@ const (
 	cameraFacingPath         = "dut.camerabox.facing"
 	cameraLightPath          = "dut.camerabox.light"
 	usbHubPath               = "dut.usb.smarthub"
+
+	// Modem related UpdateMask paths
+	modemTypePath     = "dut.modeminfo.modem"
+	modemImeiPath     = "dut.modeminfo.imei"
+	modemBandsPath    = "dut.modeminfo.bands"
+	modemSimCountPath = "dut.modeminfo.simCount"
+
+	simSlotIdPath   = "dut.siminfo.slotid"
+	simTypePath     = "dut.siminfo.type"
+	simEidPath      = "dut.siminfo.eid"
+	simTestEsimPath = "dut.siminfo.testEsim"
+
+	simProfileIccidPath   = "dut.profileinfo.iccid"
+	simProfilePinPath     = "dut.profileinfo.pin"
+	simProfilePukPath     = "dut.profileinfo.puk"
+	simProfileCarrierPath = "dut.profileinfo.carrier"
 
 	// Operations string for Summary table.
 	ufsOp   = "Update to Database"
@@ -160,6 +177,24 @@ var UpdateDUTCmd = &subcommands.Command{
 		c.Flags.BoolVar(&c.chaos, "chaos", false, "adding this flag will specify if chaos is present")
 		c.Flags.BoolVar(&c.audioCable, "audiocable", false, "adding this flag will specify if audiocable is present")
 		c.Flags.BoolVar(&c.smartUSBHub, "smartusbhub", false, "adding this flag will specify if smartusbhub is present")
+
+		// Modem fields
+		c.Flags.StringVar(&c.modem, "modem", "", "modem type."+". "+cmdhelp.ClearFieldHelpText)
+		c.Flags.StringVar(&c.imei, "imei", "", "modem imei."+". "+cmdhelp.ClearFieldHelpText)
+		c.Flags.StringVar(&c.bands, "bands", "", "modem bands."+". "+cmdhelp.ClearFieldHelpText)
+		c.Flags.StringVar(&c.simCount, "simcount", "", "sim count."+". "+cmdhelp.ClearFieldHelpText)
+
+		// Sim fields
+		c.Flags.StringVar(&c.slotid, "slotid", "", "slot id."+". "+cmdhelp.ClearFieldHelpText)
+		c.Flags.StringVar(&c.simType, "simtype", "", "sim type."+". "+cmdhelp.ClearFieldHelpText)
+		c.Flags.StringVar(&c.eid, "eid", "", "eid."+". "+cmdhelp.ClearFieldHelpText)
+		c.Flags.BoolVar(&c.testEsim, "testEsim", false, "test esim."+". "+cmdhelp.ClearFieldHelpText)
+
+		// Sim profile info fields
+		c.Flags.StringVar(&c.iccid, "iccid", "", "iccid."+". "+cmdhelp.ClearFieldHelpText)
+		c.Flags.StringVar(&c.pin, "pin", "", "pin lock."+". "+cmdhelp.ClearFieldHelpText)
+		c.Flags.StringVar(&c.puk, "puk", "", "puk lock."+". "+cmdhelp.ClearFieldHelpText)
+		c.Flags.StringVar(&c.networkProvider, "network provider", "", "network provider."+". "+cmdhelp.ClearFieldHelpText)
 		return c
 	},
 }
@@ -215,6 +250,20 @@ type updateDUT struct {
 	chaos             bool
 	audioCable        bool
 	smartUSBHub       bool
+
+	modem    string
+	imei     string
+	bands    string
+	simCount string
+
+	slotid          string
+	simType         string
+	eid             string
+	testEsim        bool
+	iccid           string
+	pin             string
+	puk             string
+	networkProvider string
 
 	// For use in determining if a flag is set
 	flagInputs map[string]bool
@@ -403,6 +452,10 @@ func (c updateDUT) validateArgs() error {
 		}
 		if c.light != "" && !ufsUtil.IsLight(c.light) {
 			return cmdlib.NewQuietUsageError(c.Flags, "Wrong usage!!\n%s is not a valid light name, please check help info for '-light'.", c.light)
+		}
+
+		if c.modem != "" && !ufsUtil.IsModemType(c.modem) {
+			return cmdlib.NewQuietUsageError(c.Flags, "Wrong usage!!\n%s is not a valid modem type name, please check help info for '-modem'.", c.modem)
 		}
 	}
 	if c.newSpecsFile != "" {
@@ -828,6 +881,141 @@ func (c *updateDUT) initializeLSEAndMask(recMap map[string]string) (*ufspb.Machi
 		peripherals.SmartUsbhub = c.smartUSBHub
 	}
 
+	// modeminfo struct items type(ModemType enum), imei(string), supportedbands(string), simcount(int32)
+	//modeminfo = lse.GetChromeosMachineLse().GetDeviceLse().GetDut().GetModeminfo()
+	modeminfo := make(chromeosLab.ModemInfo, 0, len(c.ModemInfo))
+	modeminfo = &chromeosLab.ModemInfo{
+		Type: ufsUtil.ToModemType(""),
+	}
+
+	if c.flagInputs["modem"] {
+		if c.modem == utils.ClearFieldValue || !ufsUtil.IsModemType(c.modem) {
+			// Clear the modem type if required
+			modeminfo.Type = ufsUtil.ToModemType("")
+		}
+		mask.Paths = append(mask.Paths, modemTypePath)
+		modeminfo.Type = ufsUtil.ToModemType(c.modem)
+	}
+
+	if c.flagInputs["imei"] {
+		if c.imei == utils.ClearFieldValue {
+			// Clear the modem imei if required
+			c.imei = ""
+		}
+		mask.Paths = append(mask.Paths, modemImeiPath)
+		modeminfo.Imei = c.imei
+	}
+
+	if c.flagInputs["bands"] {
+		if c.bands == utils.ClearFieldValue {
+			// Clear the modem imei if required
+			c.bands = ""
+		}
+		mask.Paths = append(mask.Paths, modemBandsPath)
+		modeminfo.SupportedBands = c.bands
+	}
+
+	if c.flagInputs["simcount"] {
+		if c.simCount == utils.ClearFieldValue {
+			// Clear the modem imei if required
+			c.simCount = ""
+		}
+		count, err := strconv.ParseInt(c.simCount, 10, 32)
+		if err != nil {
+			return nil, nil, cmdlib.NewQuietUsageError(c.Flags, "simcount int conversion failed")
+		}
+		mask.Paths = append(mask.Paths, modemSimCountPath)
+		modeminfo.SimCount = int32(count)
+	}
+	lse.GetChromeosMachineLse().GetDeviceLse().GetDut().Modeminfo = modeminfo
+
+	// siminfo struct item
+	// siminfo := lse.GetChromeosMachineLse().GetDeviceLse().GetDut().GetSimInfo()
+	/*siminfo := &chromeosLab.SIMInfo{
+		Type: ufsUtil.ToSIMType(""),
+	}
+	if c.flagInputs["slotid"] {
+		if c.slotid == utils.ClearFieldValue {
+			// Clear the slotid if required
+			c.slotid = ""
+		}
+		slot, err := strconv.ParseInt(c.slotid, 10, 32)
+		if err != nil {
+			return nil, nil, cmdlib.NewQuietUsageError(c.Flags, "slotid int conversion failed")
+		}
+		mask.Paths = append(mask.Paths, simSlotIdPath)
+		siminfo.SlotId = int32(slot)
+	}
+
+	if c.flagInputs["simtype"] {
+		if c.simType == utils.ClearFieldValue || !ufsUtil.IsSIMType(c.modem) {
+			// Clear the sim type if required
+			siminfo.Type = ufsUtil.ToSIMType("")
+		}
+		mask.Paths = append(mask.Paths, simTypePath)
+		siminfo.Type = ufsUtil.ToSIMType(c.simType)
+	}
+
+	if c.flagInputs["eid"] {
+		if c.eid == utils.ClearFieldValue {
+			// Clear the eid if required
+			c.eid = ""
+		}
+		mask.Paths = append(mask.Paths, simEidPath)
+		siminfo.Eid = c.eid
+	}
+
+	if c.flagInputs["testesim"] {
+		mask.Paths = append(mask.Paths, simTestEsimPath)
+		siminfo.TestEsim = c.testEsim
+	}
+
+	// Profileinfo ProfileInfo []*SIMProfileInfo
+	profileinfo := &chromeosLab.SIMProfileInfo{} //[]*siminfo.ProfileInfo{}
+	//&chromeosLab.ProfileInfo{
+	//	Iccid: "",
+	//}
+
+	if c.flagInputs["iccid"] {
+		if c.iccid == utils.ClearFieldValue {
+			// Clear the iccid if required
+			c.iccid = ""
+		}
+		mask.Paths = append(mask.Paths, simProfileIccidPath)
+		profileinfo.Iccid = c.iccid
+	}
+
+	if c.flagInputs["pin"] {
+		if c.pin == utils.ClearFieldValue {
+			// Clear the pin if required
+			c.pin = ""
+		}
+		mask.Paths = append(mask.Paths, simProfilePinPath)
+		profileinfo.SimPin = c.pin
+	}
+
+	if c.flagInputs["puk"] {
+		if c.puk == utils.ClearFieldValue {
+			// Clear the puk if required
+			c.puk = ""
+		}
+		mask.Paths = append(mask.Paths, simProfilePukPath)
+		profileinfo.SimPuk = c.puk
+	}
+
+	if c.flagInputs["network"] {
+		if c.networkProvider == utils.ClearFieldValue {
+			// Clear the network if required
+			c.networkProvider = ""
+		}
+		mask.Paths = append(mask.Paths, simProfileCarrierPath)
+		profileinfo.CarrierName = ufsUtil.ToNetworkType(c.networkProvider)
+	}
+
+	//siminfo.ProfileInfo[0] = new(chromeosLab.SIMProfileInfo)
+	//siminfo.ProfileInfo[0] = &profileinfo
+	//lse.GetChromeosMachineLse().GetDeviceLse().GetDut().Siminfo[0] = siminfo
+*/
 	// Check if nothing is being updated. Updating with an empty mask overwrites everything.
 	if !c.forceDeploy && (len(mask.Paths) == 0 || mask.Paths[0] == "") {
 		return nil, nil, cmdlib.NewQuietUsageError(c.Flags, "Nothing to update")
