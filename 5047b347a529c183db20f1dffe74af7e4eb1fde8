@@ -159,6 +159,24 @@
       "parentUuid": "d9b19018_243bb7ec",
       "revId": "5047b347a529c183db20f1dffe74af7e4eb1fde8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc3eeab6_c2dc7901",
+        "filename": "3pp/httpd-php/install.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-03-14T05:05:34Z",
+      "side": 1,
+      "message": "This is https://bugs.php.net/bug.php?id\u003d80393\n\nWe\u0027ll basically need to apply the patch there for libtool, or use a version of php \u003e\u003d 7.4.14 to pick up this fix. I don\u0027t know anything about php backwards-compatibility so I leave it to you to pick an appropriate version. If we apply the patch, it\u0027s necessary to run \"./buildconf --force\" before running php configure; this also requires adding tools/autoconf as a build tool in 3pp.pb. I tested locally that this all works.",
+      "parentUuid": "fb779dd5_0e3b8fb3",
+      "revId": "5047b347a529c183db20f1dffe74af7e4eb1fde8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
