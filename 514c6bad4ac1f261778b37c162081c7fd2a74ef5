@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd926f71_310900a6",
+        "filename": "go/src/infra/cros/recovery/config_cros_repair.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-03-14T18:30:43Z",
+      "side": 1,
+      "message": "Any reason to change action name/key to use narrative text instead of keep existing pattern? I\u0027m a bit concerned in have space in action name/keys(e.g. could make search hard in some cases).",
+      "revId": "514c6bad4ac1f261778b37c162081c7fd2a74ef5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0276aa6_a6ad462a",
+        "filename": "go/src/infra/cros/recovery/internal/execs/dut/attributes_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-03-14T18:30:43Z",
+      "side": 1,
+      "message": "Cap",
+      "range": {
+        "startLine": 53,
+        "startChar": 23,
+        "endLine": 53,
+        "endChar": 24
+      },
+      "revId": "514c6bad4ac1f261778b37c162081c7fd2a74ef5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
