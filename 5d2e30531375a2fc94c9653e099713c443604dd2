@@ -33,6 +33,24 @@
       "message": "This is fine, although AFAIK this is not standardized even if there are examples in the stdlib (IIRC there are also opposing examples in the stdlib).\n\nGiven that, it\u0027s more important that there\u0027s consistency in the file, then consistency in the package, then consistency across the team.\n\nI can +1 this, although my personal stance is -0 in the sense of deferring to the convention that already exists here over \"busywork\" changing between conventions.  But since you already have this CL...",
       "revId": "5d2e30531375a2fc94c9653e099713c443604dd2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43a58ee8_2b8ad8e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-03-14T23:26:58Z",
+      "side": 1,
+      "message": "I looked in the stdlib and wasn\u0027t able to find any examples of sentence-casing a doc comment for an unexported symbol. Do you know of any examples?",
+      "parentUuid": "88a84391_ced4e35e",
+      "revId": "5d2e30531375a2fc94c9653e099713c443604dd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
