@@ -168,6 +168,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5e76aae7_bc56287f",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1703,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-03-15T22:49:15Z",
+      "side": 1,
+      "message": "yes. so if both are missing data we skip update.  labData \u003d\u003d nil and resourceState \u003d\u003d UNSPECIFIED.",
+      "parentUuid": "79663598_d11ccd95",
+      "range": {
+        "startLine": 1703,
+        "startChar": 19,
+        "endLine": 1703,
+        "endChar": 21
+      },
+      "revId": "d92d9dea6bb5f031a2d691702819678bae625c5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f40db8cc_d3eb254b",
         "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
         "patchSetId": 2
