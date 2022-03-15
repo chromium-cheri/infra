@@ -195,6 +195,24 @@
       "parentUuid": "bc3eeab6_c2dc7901",
       "revId": "5047b347a529c183db20f1dffe74af7e4eb1fde8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66affe26_f14645e1",
+        "filename": "3pp/httpd-php/install.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1476473
+      },
+      "writtenOn": "2022-03-15T18:31:28Z",
+      "side": 1,
+      "message": "Brian, I tried to install the package in https://chromium-review.googlesource.com/c/chromium/src/+/3524265.\n\nThe httpd built here were not able to run on mac 10.12 and 10.13. Do you think it could be related with this?\n\nWhat I did now is to use system httpd on 10.12 and 10.13, and use httpd built here for other cases.",
+      "parentUuid": "ff98e32d_f161198e",
+      "revId": "5047b347a529c183db20f1dffe74af7e4eb1fde8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
