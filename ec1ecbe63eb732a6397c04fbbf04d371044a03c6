@@ -141,6 +141,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "59c62002_c359ffdf",
+        "filename": "go/src/infra/cros/cmd/labpack/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2022-03-15T22:55:02Z",
+      "side": 1,
+      "message": "Yeah you\u0027re right, ignore me here.",
+      "parentUuid": "5c8e1f7b_63f7d06e",
+      "revId": "ec1ecbe63eb732a6397c04fbbf04d371044a03c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0f3e9f44_84ed09b3",
