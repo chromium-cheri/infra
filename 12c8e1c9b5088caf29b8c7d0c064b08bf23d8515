@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f026aff_2350a9b9",
+        "filename": "go/src/infra/cros/recovery/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-03-15T21:55:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4958f16b_c92896b6",
+      "range": {
+        "startLine": 62,
+        "startChar": 5,
+        "endLine": 62,
+        "endChar": 26
+      },
+      "revId": "12c8e1c9b5088caf29b8c7d0c064b08bf23d8515",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1c98dba8_6af06ffb",
@@ -81,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fdfa210_8a7e2cc7",
+        "filename": "go/src/infra/cros/recovery/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-03-15T21:55:59Z",
+      "side": 1,
+      "message": "I will drop this recovery action, and will correct the rest of the recovery action through http://b/224695628",
+      "parentUuid": "1c98dba8_6af06ffb",
+      "range": {
+        "startLine": 154,
+        "startChar": 3,
+        "endLine": 154,
+        "endChar": 29
+      },
+      "revId": "12c8e1c9b5088caf29b8c7d0c064b08bf23d8515",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b216b8d4_e9585de8",
@@ -94,6 +142,30 @@
       "writtenOn": "2022-03-10T23:25:35Z",
       "side": 1,
       "message": "not applicable",
+      "range": {
+        "startLine": 203,
+        "startChar": 4,
+        "endLine": 203,
+        "endChar": 26
+      },
+      "revId": "12c8e1c9b5088caf29b8c7d0c064b08bf23d8515",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0fdc743_24edc768",
+        "filename": "go/src/infra/cros/recovery/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-03-15T21:55:59Z",
+      "side": 1,
+      "message": "I will drop this.\n\nIn this case too, the exec is sample_pass, the recovery actions will not work. \n\nI have added a comment to http://b/224695628 to address this. We will need to visit all the actions in this config to clean it up.",
+      "parentUuid": "b216b8d4_e9585de8",
       "range": {
         "startLine": 203,
         "startChar": 4,
