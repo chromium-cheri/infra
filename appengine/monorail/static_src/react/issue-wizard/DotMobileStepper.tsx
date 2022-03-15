@@ -80,6 +80,8 @@ export default function DotsMobileStepper(props: Props) : React.ReactElement {
       </Button>);
   }
   return (
+    <>
+    <h4>Warning: Going backwards through form pages does not preserve data.</h4>
     <MobileStepper
       id="mobile-stepper"
       variant="dots"
@@ -95,5 +97,6 @@ export default function DotsMobileStepper(props: Props) : React.ReactElement {
         </Button>
       }
     />
+  </>
   );
 }
