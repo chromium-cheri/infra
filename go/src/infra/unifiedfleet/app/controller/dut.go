@@ -1063,12 +1063,30 @@ func GetDUTConnectedToServo(ctx context.Context, servo *chromeosLab.Servo) (*ufs
 //
 // It updates machine/asset, Peripherals(servo, wifirouter,...) and Dut's resourceState
 func UpdateRecoveryData(ctx context.Context, req *ufsAPI.UpdateDeviceRecoveryDataRequest) error {
+	lses, err := inventory.QueryMachineLSEByPropertyName(ctx, "machine_ids", req.GetChromeosDeviceId(), true)
+	if err != nil {
+		return errors.Annotate(err, "Failed to query host for machine name %s", req.GetChromeosDeviceId()).Err()
+	}
+	if len(lses) != 1 {
+		return status.Errorf(codes.FailedPrecondition, "There should be exactly 1 machinelse associated id. (%d,%s).", len(lses), req.GetChromeosDeviceId())
+	}
+	if lses[0].GetName() != req.GetHostname() {
+		return status.Errorf(codes.FailedPrecondition, "ChromeOs device Id's(%s) hostname does not match request hostname se associated id. (%s,%s).", req.GetChromeosDeviceId(), lses[0].GetName(), req.GetHostname())
+	}
 	if err := updateRecoveryDutData(ctx, req.GetChromeosDeviceId(), req.GetDutData()); err != nil {
 		logging.Errorf(ctx, "UpdateRecoveryData unable to update dut data", err.Error())
 		return err
 	}
 	if err := updateRecoveryAssetData(ctx, req.GetChromeosDeviceId(), req.GetDutData()); err != nil {
 		logging.Errorf(ctx, "UpdateRecoveryData unable to update asset data", err.Error())
+		return err
+	}
+	if err := updateRecoveryLabData(ctx, req.GetHostname(), req.GetResourceState(), req.GetLabData()); err != nil {
+		logging.Errorf(ctx, "UpdateRecoveryData unable to update lab data", err.Error())
+		return err
+	}
+	if _, err := UpdateDutState(ctx, req.GetDutState()); err != nil {
+		logging.Errorf(ctx, "UpdateRecoveryData unable to update dut state", err.Error())
 		return err
 	}
 	return nil
