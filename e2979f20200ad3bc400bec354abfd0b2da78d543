@@ -85,6 +85,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ad79f16b_606821ed",
+        "filename": "go/src/infra/tools/dirmd/proto/bq.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-03-15T23:44:29Z",
+      "side": 1,
+      "message": "Maybe \"TeamSpecific\" would be clearer than \"Extra\"?",
+      "parentUuid": "2ec9b9f1_5b0938e4",
+      "range": {
+        "startLine": 16,
+        "startChar": 8,
+        "endLine": 16,
+        "endChar": 16
+      },
+      "revId": "e2979f20200ad3bc400bec354abfd0b2da78d543",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f83ddb7c_e433a02e",
         "filename": "go/src/infra/tools/dirmd/proto/bq.proto",
         "patchSetId": 4
@@ -155,6 +179,30 @@
       "side": 1,
       "message": "Like git revision, I don\u0027t think we need to do that right now.",
       "parentUuid": "a376d4b7_a7be7606",
+      "range": {
+        "startLine": 21,
+        "startChar": 37,
+        "endLine": 21,
+        "endChar": 41
+      },
+      "revId": "e2979f20200ad3bc400bec354abfd0b2da78d543",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0e0bd71_e9622207",
+        "filename": "go/src/infra/tools/dirmd/proto/bq.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-03-15T23:44:29Z",
+      "side": 1,
+      "message": "I\u0027m meaning that right now this is incompletely specified; To reconstruct the location they would have to guess which ref or commit contained the original data.",
+      "parentUuid": "9d815ef2_fa67a6b7",
       "range": {
         "startLine": 21,
         "startChar": 37,
@@ -290,6 +338,24 @@
       "side": 1,
       "message": "I\u0027m not sure what do you mean by \"manual partitions\". Do you mean each export is a separate partition?\n\nIf so I don\u0027t think that\u0027s doable. It looks like we could only choose from hourly, daily, monthly and yearly: https://cloud.google.com/bigquery/docs/partitioned-tables#choosing_daily_hourly_monthly_or_yearly_partitioning",
       "parentUuid": "e6b06df3_2071c17b",
+      "revId": "e2979f20200ad3bc400bec354abfd0b2da78d543",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e22e55dc_ef970501",
+        "filename": "go/src/infra/tools/dirmd/proto/bq.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-03-15T23:44:29Z",
+      "side": 1,
+      "message": "How much data is there for this? That page is talking about \"small amounts of data\" as \u003c1GB... Does \"clustering\" help here at all? https://cloud.google.com/bigquery/docs/clustered-tables\n\n(e.g. if we had an \"export_id\" column which was e.g. a uuid or something and clustered on that?)",
+      "parentUuid": "63af236c_9beba92d",
       "revId": "e2979f20200ad3bc400bec354abfd0b2da78d543",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
