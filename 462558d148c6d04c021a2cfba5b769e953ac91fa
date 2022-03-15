@@ -62,6 +62,30 @@
       },
       "revId": "462558d148c6d04c021a2cfba5b769e953ac91fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f853c33_2f072fd9",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1740,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-03-15T04:23:01Z",
+      "side": 1,
+      "message": "ah I get it, UpdateMachineLSE calls \"Put\" which is already a transaction and designed to not be called in another transaction.\n\nreference: https://source.corp.google.com/chromium_infra/go/src/infra/unifiedfleet/app/model/datastore/datastore.go;l\u003d55",
+      "parentUuid": "83802327_b4c23bf2",
+      "range": {
+        "startLine": 1740,
+        "startChar": 24,
+        "endLine": 1740,
+        "endChar": 47
+      },
+      "revId": "462558d148c6d04c021a2cfba5b769e953ac91fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

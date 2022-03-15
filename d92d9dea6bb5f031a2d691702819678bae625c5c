@@ -95,6 +95,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5775e03c_1ea30a99",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1728,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-03-15T04:23:01Z",
+      "side": 1,
+      "message": "move it to the beginning of function f",
+      "range": {
+        "startLine": 1727,
+        "startChar": 2,
+        "endLine": 1728,
+        "endChar": 48
+      },
+      "revId": "d92d9dea6bb5f031a2d691702819678bae625c5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "09864dfe_08456455",
         "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
         "patchSetId": 2
@@ -111,6 +134,29 @@
         "startChar": 5,
         "endLine": 1754,
         "endChar": 24
+      },
+      "revId": "d92d9dea6bb5f031a2d691702819678bae625c5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9780052b_827ee225",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1755,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-03-15T04:23:01Z",
+      "side": 1,
+      "message": "the case servo \u003d\u003d nil won\u0027t be updated then?",
+      "range": {
+        "startLine": 1755,
+        "startChar": 4,
+        "endLine": 1755,
+        "endChar": 16
       },
       "revId": "d92d9dea6bb5f031a2d691702819678bae625c5c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
