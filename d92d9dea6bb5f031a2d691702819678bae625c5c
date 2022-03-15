@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "302a0a92_067b5c73",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1069,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-15T02:59:13Z",
+      "side": 1,
+      "message": "probably it is good to set hostname/id before call the method.",
+      "range": {
+        "startLine": 1069,
+        "startChar": 1,
+        "endLine": 1069,
+        "endChar": 39
+      },
+      "revId": "d92d9dea6bb5f031a2d691702819678bae625c5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cca00098_0b085967",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1702,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-15T02:59:13Z",
+      "side": 1,
+      "message": "updateRecoveryLabData? to tell that before under recovery request",
+      "range": {
+        "startLine": 1702,
+        "startChar": 5,
+        "endLine": 1702,
+        "endChar": 18
+      },
+      "revId": "d92d9dea6bb5f031a2d691702819678bae625c5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d43050a_b87f7a4b",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1703,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-15T02:59:13Z",
+      "side": 1,
+      "message": "probably `||` ?",
+      "range": {
+        "startLine": 1703,
+        "startChar": 19,
+        "endLine": 1703,
+        "endChar": 21
+      },
+      "revId": "d92d9dea6bb5f031a2d691702819678bae625c5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f40db8cc_d3eb254b",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1704,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-15T02:59:13Z",
+      "side": 1,
+      "message": "log for debugging",
+      "range": {
+        "startLine": 1704,
+        "startChar": 2,
+        "endLine": 1704,
+        "endChar": 12
+      },
+      "revId": "d92d9dea6bb5f031a2d691702819678bae625c5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09864dfe_08456455",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1754,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-15T02:59:13Z",
+      "side": 1,
+      "message": "updatePeripheralServo? or maybe just copy it where we use it as logic is not complicated to keep inside.",
+      "range": {
+        "startLine": 1754,
+        "startChar": 5,
+        "endLine": 1754,
+        "endChar": 24
+      },
+      "revId": "d92d9dea6bb5f031a2d691702819678bae625c5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63c4eeb9_94b04589",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1763,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-15T02:59:13Z",
+      "side": 1,
+      "message": "updateRecoveryStateForPeripheralWifi?",
+      "range": {
+        "startLine": 1763,
+        "startChar": 5,
+        "endLine": 1763,
+        "endChar": 23
+      },
+      "revId": "d92d9dea6bb5f031a2d691702819678bae625c5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14bbebf1_c76c8543",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1776,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-15T02:59:13Z",
+      "side": 1,
+      "message": "you need to use internal formatter instead used external",
+      "range": {
+        "startLine": 1776,
+        "startChar": 51,
+        "endLine": 1776,
+        "endChar": 63
+      },
+      "revId": "d92d9dea6bb5f031a2d691702819678bae625c5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
