@@ -18,6 +18,7 @@ import (
 	"google.golang.org/grpc/status"
 
 	ufspb "infra/unifiedfleet/api/v1/models"
+	ufsAPI "infra/unifiedfleet/api/v1/rpc"
 	"infra/unifiedfleet/app/model/inventory"
 	"infra/unifiedfleet/app/model/registration"
 	"infra/unifiedfleet/app/util"
@@ -552,6 +553,63 @@ func UpdateAssetMeta(ctx context.Context, meta *ufspb.DutMeta) error {
 
 	if err := datastore.RunInTransaction(ctx, f, nil); err != nil {
 		logging.Errorf(ctx, "UpdateAssetMeta (%s, %s) - %s", meta.GetChromeosDeviceId(), meta.GetHostname(), err.Error())
+		return err
+	}
+	return nil
+}
+
+// updateRecoveryAssetData updates only dut data portion of the Asset.
+//
+// It's a temporary method to correct Serial number, HWID and Sku.
+// Will remove once HaRT could provide us the correct info.
+func updateRecoveryAssetData(ctx context.Context, dutId string, dutData *ufsAPI.UpdateDeviceRecoveryDataRequest_DutData) error {
+	if dutData == nil {
+		logging.Warningf(ctx, "Empty dut data (%s)", dutId)
+		return nil
+	}
+	f := func(ctx context.Context) error {
+		machine, err := registration.GetMachine(ctx, dutId)
+		if err != nil {
+			logging.Errorf(ctx, "updateRecoveryAssetData machine not found(%s) - %s", dutId, err.Error())
+			return err
+		}
+		if machine.GetChromeosMachine() == nil {
+			logging.Warningf(ctx, "%s is not a valid Chromeos machine", dutId)
+			return nil
+		}
+
+		asset, err := registration.GetAsset(ctx, dutId)
+		if err != nil {
+			logging.Errorf(ctx, "updateRecoveryAssetData Asset not found", dutId)
+			return err
+		}
+		hc := &HistoryClient{}
+		// Copy for logging
+		oldAsset := proto.Clone(asset).(*ufspb.Asset)
+		if asset.GetInfo() == nil {
+			asset.Info = &ufspb.AssetInfo{}
+		}
+
+		if asset.GetInfo().GetSerialNumber() == dutData.GetSerialNumber() &&
+			asset.GetInfo().GetHwid() == dutData.GetHwID() &&
+			asset.GetInfo().GetSku() == dutData.GetDeviceSku() {
+			logging.Warningf(ctx, "nothing to update: old serial number %q, old hwid %q, old device-sku %q", dutData.GetSerialNumber(), dutData.GetHwID(), dutData.GetDeviceSku())
+			return nil
+		}
+
+		asset.GetInfo().SerialNumber = dutData.GetSerialNumber()
+		asset.GetInfo().Hwid = dutData.GetHwID()
+		asset.GetInfo().Sku = dutData.GetDeviceSku()
+		// Update the asset
+		if _, err := registration.BatchUpdateAssets(ctx, []*ufspb.Asset{asset}); err != nil {
+			return errors.Annotate(err, "Unable to update dut asset for %s", asset.Name).Err()
+		}
+		hc.LogAssetChanges(oldAsset, asset)
+		return hc.SaveChangeEvents(ctx)
+	}
+
+	if err := datastore.RunInTransaction(ctx, f, nil); err != nil {
+		logging.Errorf(ctx, "updateRecoveryAssetData (%s) - %s", dutId, err.Error())
 		return err
 	}
 	return nil
