@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f551edf0_53469b2a",
+        "filename": "go/src/infra/tools/dirmd/cli/cmd_update.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2022-03-15T22:46:51Z",
+      "side": 1,
+      "message": "if you\u0027re changing other to cloud_project, this should be updated too.",
+      "range": {
+        "startLine": 62,
+        "startChar": 68,
+        "endLine": 62,
+        "endChar": 75
+      },
+      "revId": "12123afa00c84df86c31a8a033d9be866f4c63b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b1f2f6b8_d1540a7d",
         "filename": "go/src/infra/tools/dirmd/cli/cmd_update.go",
         "patchSetId": 3
@@ -31,6 +54,29 @@
       "writtenOn": "2022-03-09T22:30:52Z",
       "side": 1,
       "message": "same",
+      "revId": "12123afa00c84df86c31a8a033d9be866f4c63b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db0404ec_1ace0e0d",
+        "filename": "go/src/infra/tools/dirmd/cli/updater/bq.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2022-03-15T22:46:51Z",
+      "side": 1,
+      "message": "a bit nit: using just the name, it\u0027s not clear what this does (may be interpreted as exporting from or exporting into). Should we just use bqWriter to make it clear what it does?\n\nMy suggestion:\ns/bqExport/bqWriter\ns/exportBQRows/writeToBQ\ns/export/writeBQRows",
+      "range": {
+        "startLine": 39,
+        "startChar": 3,
+        "endLine": 39,
+        "endChar": 11
+      },
       "revId": "12123afa00c84df86c31a8a033d9be866f4c63b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
