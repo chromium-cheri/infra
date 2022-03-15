@@ -16,6 +16,24 @@
       "message": "why this is set to 1000 but the one line summary is set limit to 100?",
       "revId": "f2aee6425e8f27e2a9cc0a7d74aacf3abde0d1e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6590e57_5901f0b6",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/CustomQuestions/CustomQuestionInput.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1434285
+      },
+      "writtenOn": "2022-03-15T01:00:09Z",
+      "side": 1,
+      "message": "I\u0027ve changed it to 100 now.",
+      "parentUuid": "e73d5373_3f54f27c",
+      "revId": "f2aee6425e8f27e2a9cc0a7d74aacf3abde0d1e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
