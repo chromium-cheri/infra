@@ -91,7 +91,7 @@ ALL = {
             openssl_target='linux-armv4',
             packaged=False,
             cipd_platform='linux-armv6l',
-            env={},
+            env={'_PYTHON_HOST_PLATFORM': 'linux-armv6l'},
         ),
         Platform(
             name='linux-arm64',
@@ -104,7 +104,7 @@ ALL = {
             openssl_target='linux-aarch64',
             packaged=False,
             cipd_platform='linux-arm64',
-            env={},
+            env={'_PYTHON_HOST_PLATFORM': 'linux-aarch64'},
         ),
         Platform(
             name='linux-arm64-py3',
@@ -117,7 +117,7 @@ ALL = {
             openssl_target='linux-aarch64',
             packaged=False,
             cipd_platform='linux-arm64',
-            env={},
+            env={'_PYTHON_HOST_PLATFORM': 'linux-aarch64'},
         ),
         Platform(
             name='linux-mipsel',

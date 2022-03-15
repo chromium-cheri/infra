@@ -314,6 +314,12 @@ SPECS.update({
             patch_version='chromium.7',
         ),
         SourceOrPrebuilt(
+            'cffi',
+            '1.15.0',
+            packaged=['windows-x86', 'windows-x64'],
+            pyversions=['py2', 'py3'],
+        ),
+        SourceOrPrebuilt(
             'coverage',
             '4.3.4',
             packaged=[
@@ -510,6 +516,7 @@ SPECS.update({
                 'linux-arm64-py3',
             ],
             pyversions=['py3']),
+        SourceOrPrebuilt('grpcio', '1.44.0', pyversions=['py3']),
         SourceOrPrebuilt(
             'grpcio-tools',
             '1.32.0',
@@ -1430,6 +1437,8 @@ SPECS.update({
         Universal('google-auth-oauthlib', '0.3.0'),
         Universal('google-auth-oauthlib', '0.4.4', pyversions=['py3']),
         Universal('google-auth-oauthlib', '0.4.5', pyversions=['py3']),
+        Universal('google-cloud-appengine-logging', '1.1.1'),
+        Universal('google-cloud-audit-log', '0.2.0'),
         Universal('google-cloud-bigquery', '0.28.0'),
         Universal('google-cloud-bigquery', '2.7.0', pyversions=['py3']),
         Universal('google-cloud-bigtable', '0.28.1'),
@@ -1461,6 +1470,7 @@ SPECS.update({
         Universal('google-resumable-media', '2.2.1', pyversions=['py3']),
         Universal('google-resumable-media', '2.3.0', pyversions=['py3']),
         Universal('googleapis-common-protos', '1.52.0'),
+        Universal('grpcio-status', '1.44.0', pyversions=['py3']),
         Universal('html5lib', '1.0.1'),
         Universal('httplib2', '0.19.1', pyversions=['py3']),
         Universal('hypothesis', '6.9.1', pyversions=['py3']),
@@ -1534,6 +1544,7 @@ SPECS.update({
         Universal('pluggy', '0.13.1', pyversions=['py3']),
         Universal('ply', '3.11'),
         Universal('portend', '2.2'),
+        Universal('proto-plus', '1.20.3', pyversions=['py3']),
         Universal('protobuf', '3.2.0'),
         Universal('protobuf', '3.6.0'),
         Universal('protobuf', '3.6.1'),
@@ -1553,6 +1564,7 @@ SPECS.update({
         Universal('pyasn1_modules', '0.0.8'),
         Universal('pyasn1_modules', '0.2.4'),
         Universal('pyasn1_modules', '0.2.8'),
+        Universal('pycparser', '2.21'),
         Universal('pyfakefs', '3.7.2'),
         Universal('pyglet', '1.5.0'),
         Universal('pylint', '1.6.5', pyversions=['py2']),
