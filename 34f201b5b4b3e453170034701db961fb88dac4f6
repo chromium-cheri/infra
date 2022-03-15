@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a2c1911_02eec996",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-03-15T23:16:58Z",
+      "side": 1,
+      "message": "Ashish, please take another look. The previous callback that was passed into build.Main actually closed over a fair number of things inside `main`. This refactor makes what things are being passed to the extracted func more explicit, but at the cost of some verbosity.",
+      "revId": "34f201b5b4b3e453170034701db961fb88dac4f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
