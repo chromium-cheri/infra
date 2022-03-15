@@ -213,6 +213,24 @@
       "parentUuid": "ff98e32d_f161198e",
       "revId": "5047b347a529c183db20f1dffe74af7e4eb1fde8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "801bfe50_d00e8617",
+        "filename": "3pp/httpd-php/install.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-03-15T22:52:41Z",
+      "side": 1,
+      "message": "Hm, that\u0027s interesting. I see in the test output:\n\n19:27:54.514 79763 Checking build ...\n19:27:54.528 79763 \"/opt/s/w/ir/third_party/apache-mac/bin/httpd -v\" took 0.01s\n19:27:54.529 79763 httpd seems broken. Cannot run http tests.\n\nbut I can\u0027t find any more detail. Do you know if there is a log file somewhere that has stderr output from this command?\n\nOtherwise, what we can do is ssh to one of the 10.12 bots and try to run the binary. I suspect what may have happened is that one of the packages is probing functionality via the configure script that is unavailable on older releases (that is, it doesn\u0027t respect MACOSX_DEPLOYMENT_TARGET). If we can figure out which packages / functions are affected specifically, we can work around it as we\u0027ve done with https://source.chromium.org/chromium/infra/infra/+/main:3pp/cpython_common/py3_install.sh;l\u003d83;drc\u003d98959819792c90f4d74d21c0f4d2a5bf400a7f0e",
+      "parentUuid": "66affe26_f14645e1",
+      "revId": "5047b347a529c183db20f1dffe74af7e4eb1fde8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
