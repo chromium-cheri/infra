@@ -175,6 +175,21 @@ def compute_task_def(build, settings, fake_build):
   return task
 
 
+def _task_id(build_id):
+  """Gets a build's swarming task id."""
+  bundle = model.BuildBundle.get(
+      build_id,
+      infra=True,
+  )
+  if not bundle:  # pragma: no cover
+    return None
+
+  infra = bundle.infra.parse() if bundle.infra else None
+  if infra and infra.swarming:  # pragma: no branch
+    return infra.swarming.task_id
+  return None  # pragma: no cover
+
+
 def _compute_tags(build):
   """Computes the Swarming task request tags to use."""
   tags = {
@@ -196,6 +211,11 @@ def _compute_tags(build):
         'log_location:logdog://%s/%s/%s/+/annotations' %
         (logdog.hostname, logdog.project, logdog.prefix)
     )
+
+  if len(build.proto.ancestor_ids) > 0:
+    parent_task_id = _task_id(build.proto.ancestor_ids[-1])
+    if parent_task_id:  # pragma: no branch
+      tags.add('parent_task_id:%s' % parent_task_id)
 
   tags.update(build.tags)
   return sorted(tags)

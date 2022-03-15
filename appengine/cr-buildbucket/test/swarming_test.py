@@ -345,6 +345,27 @@ class TaskDefTest(BaseTest):
         'git-version-canary',
     )
 
+  def test_compute_tags_with_parent(self):
+    parent_build_bundle = test_util.build_bundle(
+        for_creation=True, id=500, infra=dict(swarming=dict(task_id='t_id'))
+    )
+    parent_build_bundle.put()
+    child_build = self._test_build(id=501, ancestor_ids=[500])
+    tags = swarming._compute_tags(child_build)
+    self.assertEqual(
+        tags, [
+            'build_address:luci.chromium.try/linux/1',
+            'buildbucket_bucket:chromium/try',
+            'buildbucket_build_id:501',
+            'buildbucket_hostname:cr-buildbucket.appspot.com',
+            'buildbucket_template_canary:0',
+            'builder:linux',
+            'buildset:1',
+            'luci_project:chromium',
+            'parent_task_id:t_id',
+        ]
+    )
+
   def test_properties(self):
     self.patch(
         'components.auth.get_current_identity',
