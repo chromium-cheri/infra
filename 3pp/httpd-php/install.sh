@@ -61,7 +61,9 @@ cd ..
 echo "Building APR"
 tar xf "../apr-${apr_version}.tar.gz"
 cd "apr-${apr_version}"
-patch -p1 < ${SCRIPT_DIR}/patches/0001-Handle-macOS-11-and-later-properly.patch
+if [[ $OSTYPE == darwin* ]]; then
+  patch -p1 < ${SCRIPT_DIR}/patches/0001-Handle-macOS-11-and-later-properly.patch
+fi
 CFLAGS="-Wno-format -Wno-implicit-function-declaration" ./configure --prefix="${build}"
 make -j"${jobs}"
 make install
@@ -70,7 +72,11 @@ cd ..
 echo "Building expat"
 tar xf "../expat-${expat_version}.tar.gz"
 cd "expat-${expat_version}"
-./configure --host="$CROSS_TRIPLE" --prefix="${build}"
+if [[ $OSTYPE == darwin* ]]; then
+  ./configure --host="$CROSS_TRIPLE" --prefix="${build}"
+else
+  ./configure --prefix="${build}"
+fi
 make "-j$(jobs)"
 make install
 cd ..
@@ -131,8 +137,10 @@ cd ..
 echo "Building PHP"
 tar xf "../php-${php_version}.tar.gz"
 cd "php-${php_version}"
-patch -p1 < ${SCRIPT_DIR}/patches/libtool.patch.txt
-./buildconf --force
+if [[ $OSTYPE == darwin* ]]; then
+  patch -p1 < ${SCRIPT_DIR}/patches/libtool.patch.txt
+  ./buildconf --force
+fi
 ./configure --prefix="${build}" \
     --disable-cgi \
     --disable-cli \
@@ -147,17 +155,31 @@ cd ..
 bin_files="
     bin/httpd
     bin/openssl"
-lib_files="
-    lib/libapr-1.0.dylib
-    lib/libaprutil-1.0.dylib
-    lib/libcrypto.1.1.dylib
-    lib/libexpat.1.8.7.dylib
-    lib/libpcre.1.dylib
-    lib/libpcrecpp.0.dylib
-    lib/libpcreposix.0.dylib
-    lib/libssl.1.1.dylib
-    lib/libxml2.2.dylib
-    lib/libz.1.2.11.dylib"
+if [[ $OSTYPE == darwin* ]]; then
+  lib_files="
+      lib/libapr-1.0.dylib
+      lib/libaprutil-1.0.dylib
+      lib/libcrypto.1.1.dylib
+      lib/libexpat.1.8.7.dylib
+      lib/libpcre.1.dylib
+      lib/libpcrecpp.0.dylib
+      lib/libpcreposix.0.dylib
+      lib/libssl.1.1.dylib
+      lib/libxml2.2.dylib
+      lib/libz.1.2.11.dylib"
+else
+  lib_files="
+      lib/libapr-1.so
+      lib/libaprutil-1.so
+      lib/libcrypto.so
+      lib/libexpat.so
+      lib/libpcre.so
+      lib/libpcrecpp.so
+      lib/libpcreposix.so
+      lib/libssl.so
+      lib/libxml2.so
+      lib/libz.so"
+fi
 libexec_files="
     libexec/apache2/libphp7.so
     libexec/apache2/mod_access_compat.so
@@ -220,16 +242,20 @@ sed -n -e '/^Copyright notice:/,//p' "${src}/zlib-${zlib_version}/README" >> "${
 
 for f in ${bin_files} ${lib_files} ${libexec_files}; do
   cp "${build}/${f}" "${out}/${f}"
-  for lib in ${lib_files}; do
-    install_name_tool -change "${build}/${lib}" "@rpath/$(basename "${lib}")" "${out}/${f}"
+  if [[ $OSTYPE == darwin* ]]; then
+    for lib in ${lib_files}; do
+      install_name_tool -change "${build}/${lib}" "@rpath/$(basename "${lib}")" "${out}/${f}"
+    done
+  fi
+done
+if [[ $OSTYPE == darwin* ]]; then
+  for f in ${bin_files}; do
+    install_name_tool -add_rpath "@executable_path/../lib" "${out}/${f}"
   done
-done
-for f in ${bin_files}; do
-  install_name_tool -add_rpath "@executable_path/../lib" "${out}/${f}"
-done
-for f in ${lib_files}; do
-  install_name_tool -id "@rpath/$(basename "${f}")" "${out}/${f}"
-done
-for f in ${libexec_files}; do
-  install_name_tool -id "@rpath/../libexec/$(basename "${f}")" "${out}/${f}"
-done
+  for f in ${lib_files}; do
+    install_name_tool -id "@rpath/$(basename "${f}")" "${out}/${f}"
+  done
+  for f in ${libexec_files}; do
+    install_name_tool -id "@rpath/../libexec/$(basename "${f}")" "${out}/${f}"
+  done
+fi
