@@ -266,10 +266,12 @@ func (s *Scheduler) Unassign(ctx context.Context, requestID RequestID, workerID 
 }
 
 // RunOnce performs a single round of the quota scheduler algorithm
-// on a given state and config, and returns a slice of state mutations.
+// on a given state and config, and returns a slice of state mutations and a
+// matrix of worker-to-request label matches.
 func (s *Scheduler) RunOnce(ctx context.Context, e EventSink) []*Assignment {
 	pass := s.newRun()
-	return pass.Run(e)
+	runs, _ := pass.Run(e)
+	return runs
 }
 
 // GetRequest returns the (waiting or running) request for a given ID.
