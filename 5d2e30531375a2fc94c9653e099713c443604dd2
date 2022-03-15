@@ -69,6 +69,24 @@
       "parentUuid": "43a58ee8_2b8ad8e1",
       "revId": "5d2e30531375a2fc94c9653e099713c443604dd2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e950a8c1_70302235",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2022-03-15T00:00:10Z",
+      "side": 1,
+      "message": "\"The first sentence should be a one-sentence summary that starts with the name being declared.\" from [Effective Go](https://go.dev/doc/effective_go#commentary)\n\nI always read the \"name\" in there to mean identifier which is case sensitive. Because `name` and `Name` can both exist and are different. Interesting if there are instances where the standard library does not follow the identifier casing — although I\u0027ve never ran into that.\n\n(As an aside, as far as godoc goes, un-exported things don\u0027t show up there.)",
+      "parentUuid": "d0b33d72_790eb4fb",
+      "revId": "5d2e30531375a2fc94c9653e099713c443604dd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
