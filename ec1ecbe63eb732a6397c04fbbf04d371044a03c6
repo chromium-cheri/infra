@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb7e5f0f_5ad6bbc4",
+        "filename": "go/src/infra/cros/cmd/labpack/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-03-15T18:28:41Z",
+      "side": 1,
+      "message": "I want to call attention to this line. Here I am actually closing over the context inside a callback. The callback is eliminated immediately inside the body of callNullaryFuncWithTimeout, but I\u0027m curious whether it\u0027s better to pass in the context explicitly.",
+      "revId": "ec1ecbe63eb732a6397c04fbbf04d371044a03c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
