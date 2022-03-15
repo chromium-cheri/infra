@@ -35,6 +35,46 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1447c32c_31674cfc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-03-15T04:15:24Z",
+      "side": 1,
+      "message": "+Anu for the asset updating by Hart cron job question",
+      "revId": "cfbbb48c8b9a165fb634e5a333ef8c23d9a9fdf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60adc48a_81b2a522",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1063,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-03-15T04:15:24Z",
+      "side": 1,
+      "message": "empty line between comments\n\n// UpdateRecoveryData ...\n//\n// It updates ...",
+      "range": {
+        "startLine": 1063,
+        "startChar": 0,
+        "endLine": 1063,
+        "endChar": 73
+      },
+      "revId": "cfbbb48c8b9a165fb634e5a333ef8c23d9a9fdf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b25cbd5d_8706c84a",
@@ -48,6 +88,30 @@
       "writtenOn": "2022-03-15T00:04:02Z",
       "side": 1,
       "message": "do you need it?",
+      "range": {
+        "startLine": 1067,
+        "startChar": 1,
+        "endLine": 1070,
+        "endChar": 27
+      },
+      "revId": "cfbbb48c8b9a165fb634e5a333ef8c23d9a9fdf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0778fd21_25467f5a",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1070,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-03-15T04:15:24Z",
+      "side": 1,
+      "message": "remove it if it\u0027s not needed in this CL",
+      "parentUuid": "b25cbd5d_8706c84a",
       "range": {
         "startLine": 1067,
         "startChar": 1,
@@ -76,6 +140,52 @@
         "startChar": 5,
         "endLine": 1076,
         "endChar": 30
+      },
+      "revId": "cfbbb48c8b9a165fb634e5a333ef8c23d9a9fdf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ab89c81_6331ae20",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1076,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-03-15T04:15:24Z",
+      "side": 1,
+      "message": "yes agree, seems splitting it here doesn\u0027t make code easier to read, you return an error but don\u0027t check it.",
+      "range": {
+        "startLine": 1076,
+        "startChar": 5,
+        "endLine": 1076,
+        "endChar": 30
+      },
+      "revId": "cfbbb48c8b9a165fb634e5a333ef8c23d9a9fdf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb2bc34b_421af346",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1079,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-03-15T04:15:24Z",
+      "side": 1,
+      "message": "it\u0027s duplicating the error msg from getMachineHostnameFromId() actually, very similar",
+      "range": {
+        "startLine": 1079,
+        "startChar": 24,
+        "endLine": 1079,
+        "endChar": 51
       },
       "revId": "cfbbb48c8b9a165fb634e5a333ef8c23d9a9fdf1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
@@ -129,6 +239,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3e3fb4b5_ccac1eaf",
+        "filename": "go/src/infra/unifiedfleet/app/controller/helper.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 638,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-03-15T04:15:24Z",
+      "side": 1,
+      "message": "\"hosts\" as error is user-specific",
+      "range": {
+        "startLine": 638,
+        "startChar": 51,
+        "endLine": 638,
+        "endChar": 62
+      },
+      "revId": "cfbbb48c8b9a165fb634e5a333ef8c23d9a9fdf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "952649b2_35e25e3f",
         "filename": "go/src/infra/unifiedfleet/app/controller/helper.go",
         "patchSetId": 1
@@ -145,6 +278,52 @@
         "startChar": 33,
         "endLine": 641,
         "endChar": 51
+      },
+      "revId": "cfbbb48c8b9a165fb634e5a333ef8c23d9a9fdf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5e8fcf4_fea2f3cf",
+        "filename": "go/src/infra/unifiedfleet/app/controller/helper.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 641,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-03-15T04:15:24Z",
+      "side": 1,
+      "message": "no need",
+      "range": {
+        "startLine": 641,
+        "startChar": 53,
+        "endLine": 641,
+        "endChar": 64
+      },
+      "revId": "cfbbb48c8b9a165fb634e5a333ef8c23d9a9fdf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c51a7b4_18f75d6b",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-03-15T04:15:24Z",
+      "side": 1,
+      "message": "highlight that this duplicates UpdateDutMeta and you will remove UpdateDutMeta() at a time",
+      "range": {
+        "startLine": 290,
+        "startChar": 0,
+        "endLine": 290,
+        "endChar": 70
       },
       "revId": "cfbbb48c8b9a165fb634e5a333ef8c23d9a9fdf1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
@@ -232,6 +411,30 @@
       "writtenOn": "2022-03-15T00:04:02Z",
       "side": 1,
       "message": "is it still actual?",
+      "range": {
+        "startLine": 324,
+        "startChar": 2,
+        "endLine": 324,
+        "endChar": 114
+      },
+      "revId": "cfbbb48c8b9a165fb634e5a333ef8c23d9a9fdf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbdd23d4_c8c66f44",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-03-15T04:15:24Z",
+      "side": 1,
+      "message": "not correct anymore, +Anu, if here we update back the asset table, will cron job from HaRT correct it back?",
+      "parentUuid": "bda5d80e_acf20226",
       "range": {
         "startLine": 324,
         "startChar": 2,
