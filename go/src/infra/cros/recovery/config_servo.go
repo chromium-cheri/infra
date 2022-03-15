@@ -431,6 +431,18 @@ var servoRepairPlan = &planpb.Plan{
 				"servo_lid_open",
 				"servo_battery_charging",
 			},
+			RecoveryActions: []string{
+				"servo_host_servod_stop",
+				"servo_power_cycle_repair",
+				"servo_power_delivery_repair",
+				"servo_fake_disconnect_dut_repair",
+				"servo_servod_cc_toggle_repair",
+				"servo_reboot_ec_on_dut",
+				"reboot_dut_by_power_state:reset",
+				"cros_create_reboot_request",
+				"reflash_cr_50_fw_on_dut",
+				"reset_ec_on_dut",
+			},
 			ExecName: "sample_pass",
 		},
 		"dut_has_cros_ec": {
