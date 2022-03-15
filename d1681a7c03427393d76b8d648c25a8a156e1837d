@@ -16,6 +16,24 @@
       "message": "Would the regexp (\"(?:[^\"\\\\]|\\\\.)*\")|(\\S+) work instead of this function?",
       "revId": "d1681a7c03427393d76b8d648c25a8a156e1837d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09c11b65_ff677ae8",
+        "filename": "go/src/infra/appengine/gofindit/compilefailureanalysis/heuristic/signal_extractor.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-03-15T03:17:20Z",
+      "side": 1,
+      "message": "Yes, regexp works here. I\u0027ve replaced it with a regexp to simplify it.",
+      "parentUuid": "d238a31b_e0de6539",
+      "revId": "d1681a7c03427393d76b8d648c25a8a156e1837d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
