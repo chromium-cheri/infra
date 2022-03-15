@@ -145,6 +145,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e44f4290_770c2ca5",
+        "filename": "go/src/infra/cros/cmd/labpack/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2022-03-15T21:27:20Z",
+      "side": 1,
+      "message": "It is defined in `go/src/infra/cros/cmd/labpack/timeout.go`.\n\n+1 for context. Made a similar comment on thread [#134](https://chromium-review.googlesource.com/c/infra/infra/+/3518225/comments/cb7e5f0f_5ad6bbc4) but moments after Otabek. 😊",
+      "parentUuid": "99fec0a6_3a0a0431",
+      "range": {
+        "startLine": 133,
+        "startChar": 20,
+        "endLine": 133,
+        "endChar": 46
+      },
+      "revId": "ec1ecbe63eb732a6397c04fbbf04d371044a03c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cb7e5f0f_5ad6bbc4",
         "filename": "go/src/infra/cros/cmd/labpack/main.go",
         "patchSetId": 2
