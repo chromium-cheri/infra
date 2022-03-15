@@ -94,6 +94,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c3607063_ecd33bd3",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/validation.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 773,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-03-15T04:03:44Z",
+      "side": 1,
+      "message": "feel this adds more lines of codes though as it\u0027s duplicating \"return nil\"",
+      "parentUuid": "53d29816_57ca31d5",
+      "range": {
+        "startLine": 773,
+        "startChar": 4,
+        "endLine": 773,
+        "endChar": 59
+      },
+      "revId": "b37aa1305c35fa010702fb513fed4524a82d0fc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b7755365_3750d67e",
         "filename": "go/src/infra/unifiedfleet/api/v1/rpc/validation.go",
         "patchSetId": 1
@@ -110,6 +134,76 @@
         "startChar": 9,
         "endLine": 774,
         "endChar": 134
+      },
+      "revId": "b37aa1305c35fa010702fb513fed4524a82d0fc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b16db0a7_a33a5f14",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/validation.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 774,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-03-15T04:03:44Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "b7755365_3750d67e",
+      "range": {
+        "startLine": 774,
+        "startChar": 9,
+        "endLine": 774,
+        "endChar": 134
+      },
+      "revId": "b37aa1305c35fa010702fb513fed4524a82d0fc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2026c64_0cc246b0",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/validation.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 782,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-03-15T04:03:44Z",
+      "side": 1,
+      "message": "no need, if it\u0027s nil, dutID \u003d\u003d \"\" also due to line 783",
+      "range": {
+        "startLine": 780,
+        "startChar": 1,
+        "endLine": 782,
+        "endChar": 2
+      },
+      "revId": "b37aa1305c35fa010702fb513fed4524a82d0fc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f04ebf86_458e45f3",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/validation.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 785,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-03-15T04:03:44Z",
+      "side": 1,
+      "message": "the error msg is vague as there\u0027re mulitple IDs in this RPC request, suggest not to use EmptyID and make the err msg more clear.",
+      "range": {
+        "startLine": 785,
+        "startChar": 46,
+        "endLine": 785,
+        "endChar": 53
       },
       "revId": "b37aa1305c35fa010702fb513fed4524a82d0fc1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
@@ -140,6 +234,53 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "16306528_a818b5be",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/validation.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 787,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-03-15T04:03:44Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "7ecf9db8_05afeaf3",
+      "range": {
+        "startLine": 787,
+        "startChar": 2,
+        "endLine": 787,
+        "endChar": 9
+      },
+      "revId": "b37aa1305c35fa010702fb513fed4524a82d0fc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34490721_a75fa792",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/validation.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 790,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-03-15T04:03:44Z",
+      "side": 1,
+      "message": "can user identify this error is due to invalid char in dutID not r.GetChromeosDeviceId()?",
+      "range": {
+        "startLine": 790,
+        "startChar": 23,
+        "endLine": 790,
+        "endChar": 63
+      },
+      "revId": "b37aa1305c35fa010702fb513fed4524a82d0fc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d34d7407_e2d2e9fb",
         "filename": "go/src/infra/unifiedfleet/api/v1/rpc/validation.go",
         "patchSetId": 1
@@ -151,6 +292,30 @@
       "writtenOn": "2022-03-14T23:46:25Z",
       "side": 1,
       "message": "nit: just idea regarding reading the code. please ignore if not like it\n```\nif routerMap[router.GetHostname()] {\n  panic(duplicate)\n}\nrouterMap[router.GetHostname()] \u003d true\n```",
+      "range": {
+        "startLine": 800,
+        "startChar": 3,
+        "endLine": 804,
+        "endChar": 4
+      },
+      "revId": "b37aa1305c35fa010702fb513fed4524a82d0fc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3c18cb4_7c8f677b",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/validation.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 804,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-03-15T04:03:44Z",
+      "side": 1,
+      "message": "+1, also fmt.Sprintf is not needed in status.Errorf()",
+      "parentUuid": "d34d7407_e2d2e9fb",
       "range": {
         "startLine": 800,
         "startChar": 3,
