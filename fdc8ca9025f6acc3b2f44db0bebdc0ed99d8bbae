@@ -1,0 +1,216 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d670d48c_ecec58e9",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-15T22:44:49Z",
+      "side": 1,
+      "message": "please add docs of the action as complicated to remmember the reason of it",
+      "range": {
+        "startLine": 419,
+        "startChar": 2,
+        "endLine": 419,
+        "endChar": 23
+      },
+      "revId": "fdc8ca9025f6acc3b2f44db0bebdc0ed99d8bbae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e1613f7_efd33ea7",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-15T22:44:49Z",
+      "side": 1,
+      "message": "i think order is wrong, need to be like:\n```\n\"Set default boot as disk\",\n\"Quick provision OS\",\n\"Install OS in recovery mode by booting from servo USB-drive\",\n```",
+      "range": {
+        "startLine": 427,
+        "startChar": 4,
+        "endLine": 429,
+        "endChar": 31
+      },
+      "revId": "fdc8ca9025f6acc3b2f44db0bebdc0ed99d8bbae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a6b6bf0_f2e5c114",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 994,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-15T22:44:49Z",
+      "side": 1,
+      "message": "i think that is good if we will rename it to `cros_update_crossystem` as `crossystem` is the name. did not find it last time :)",
+      "range": {
+        "startLine": 994,
+        "startChar": 14,
+        "endLine": 994,
+        "endChar": 37
+      },
+      "revId": "fdc8ca9025f6acc3b2f44db0bebdc0ed99d8bbae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3fd30268_04a3a440",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/cros.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-15T22:44:49Z",
+      "side": 1,
+      "message": "please move  both function to crossystem.go at the same package.",
+      "revId": "fdc8ca9025f6acc3b2f44db0bebdc0ed99d8bbae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04f981bd_995ca7ad",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/cros.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-15T22:44:49Z",
+      "side": 1,
+      "message": "MatchCrossystemValueToExpectation",
+      "range": {
+        "startLine": 58,
+        "startChar": 5,
+        "endLine": 58,
+        "endChar": 38
+      },
+      "revId": "fdc8ca9025f6acc3b2f44db0bebdc0ed99d8bbae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d77eb600_e59e4615",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/cros.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-15T22:44:49Z",
+      "side": 1,
+      "message": "` run(ctx, time.Minute, \"crossystem\", subcommand)` use it directly",
+      "range": {
+        "startLine": 59,
+        "startChar": 12,
+        "endLine": 59,
+        "endChar": 60
+      },
+      "revId": "fdc8ca9025f6acc3b2f44db0bebdc0ed99d8bbae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dcd1cc49_17c65a76",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/cros.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-15T22:44:49Z",
+      "side": 1,
+      "message": "UpdateCrossystem? typo",
+      "range": {
+        "startLine": 73,
+        "startChar": 5,
+        "endLine": 73,
+        "endChar": 21
+      },
+      "revId": "fdc8ca9025f6acc3b2f44db0bebdc0ed99d8bbae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4bcce851_b24c0644",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-15T22:44:49Z",
+      "side": 1,
+      "message": "please create err separate and the annotate.",
+      "revId": "fdc8ca9025f6acc3b2f44db0bebdc0ed99d8bbae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72abcb34_19ebb15e",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-15T22:44:49Z",
+      "side": 1,
+      "message": "same",
+      "revId": "fdc8ca9025f6acc3b2f44db0bebdc0ed99d8bbae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf51c689_a8e55a4b",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-15T22:44:49Z",
+      "side": 1,
+      "message": "offline talk: make it just `value` as always receiving the string and compare with that.",
+      "range": {
+        "startLine": 379,
+        "startChar": 31,
+        "endLine": 379,
+        "endChar": 43
+      },
+      "revId": "fdc8ca9025f6acc3b2f44db0bebdc0ed99d8bbae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
