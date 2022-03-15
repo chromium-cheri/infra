@@ -426,6 +426,7 @@ func crosRepairActions() map[string]*Action {
 			RecoveryActions: []string{
 				"Install OS in recovery mode by booting from servo USB-drive",
 				"Quick provision OS",
+				"Set default boot as disk",
 			},
 			ExecName: "cros_is_default_boot_from_disk",
 		},
@@ -985,8 +986,12 @@ func crosRepairActions() map[string]*Action {
 			Docs: []string{
 				"Set default boot from disk by crossystem.",
 			},
-			ExecName:      "cros_run_shell_command",
-			ExecExtraArgs: []string{"crossystem dev_default_boot=disk"},
+			ExecExtraArgs: []string{
+				"command:dev_default_boot",
+				"string_value:disk",
+				"check_after_update:true",
+			},
+			ExecName: "cros_update_cros_system",
 		},
 		"Device NOT booted from USB-drive": {
 			Docs: []string{

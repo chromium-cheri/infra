@@ -6,12 +6,16 @@ package cros
 
 import (
 	"context"
+	"fmt"
+	"strings"
+	"time"
 
 	"go.chromium.org/luci/common/errors"
 
 	"infra/cros/recovery/internal/components"
 	"infra/cros/recovery/internal/components/cros/power"
 	"infra/cros/recovery/internal/components/servo"
+	"infra/cros/recovery/internal/execs"
 	"infra/cros/recovery/internal/log"
 	"infra/cros/recovery/tlw"
 )
@@ -48,4 +52,30 @@ func RecoveryModeRequiredPDOff(ctx context.Context, run components.Runner, pinge
 		log.Debug(ctx, "require sink mode in recovery: battery level %d is less than the thresold %d. We will attempt to boot host in recovery mode without changing servo to snk mode. Please note that the host may not be able to see usb drive in recovery mode later due to servo not in snk mode.", batteryLevel, MinimumBatteryLevel)
 	}
 	return true, nil
+}
+
+// MatchCrosSystemValueToExpectation reads value from crossystem and compared to expected value.
+func MatchCrosSystemValueToExpectation(ctx context.Context, run execs.Runner, subcommand string, expectedValue string) error {
+	out, err := run(ctx, time.Minute, "crossystem "+subcommand)
+	if err != nil {
+		return errors.Annotate(err, "match crossystem value to expectation: fail read %s", subcommand).Err()
+	}
+	actualValue := strings.TrimSpace(out)
+	if actualValue != expectedValue {
+		return errors.Reason("match crossystem value to expectation: %q, found: %q", expectedValue, actualValue).Err()
+	}
+	return nil
+}
+
+// UpdateCrsoSystem sets value of the subcommand to the value passed in.
+//
+// @params: check: bool value to check whether the crossystem command is being updated successfully.
+func UpdateCrsoSystem(ctx context.Context, run execs.Runner, cmd string, val string, check bool) error {
+	if _, err := run(ctx, time.Minute, fmt.Sprintf("crossystem %s=%s", cmd, val)); err != nil {
+		return errors.Annotate(err, "update cros system value").Err()
+	}
+	if check {
+		return errors.Annotate(MatchCrosSystemValueToExpectation(ctx, run, cmd, val), "update cros system value").Err()
+	}
+	return nil
 }
