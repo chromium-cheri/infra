@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "684e9e09_167d60c5",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/validation.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 771,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-03-15T17:54:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f112a8f1_b5ba5fa7",
+      "range": {
+        "startLine": 771,
+        "startChar": 42,
+        "endLine": 771,
+        "endChar": 61
+      },
+      "revId": "529ae3e6b8c067549caa40e966720c7bab4914a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2b02d042_712644ff",
@@ -78,6 +102,30 @@
       "side": 1,
       "message": "Require hostname in both level certainly simplify the life. In that case, I\u0027ll update the proto to make request hostname required field as well.",
       "parentUuid": "2b02d042_712644ff",
+      "range": {
+        "startLine": 774,
+        "startChar": 4,
+        "endLine": 774,
+        "endChar": 80
+      },
+      "revId": "529ae3e6b8c067549caa40e966720c7bab4914a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67bd5ca5_17e7baca",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/validation.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 774,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-03-15T17:54:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "daa4c8ac_cf6a0c2b",
       "range": {
         "startLine": 774,
         "startChar": 4,
