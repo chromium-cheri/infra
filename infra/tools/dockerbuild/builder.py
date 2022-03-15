@@ -445,8 +445,9 @@ def BuildPackageFromSource(system,
       to build the wheel.
     tpp_libs (List[(str, str)]|None): 3pp static libraries to install in the
       build environment. The list items are (package name, version).
-    env (Dict[str, str]|None): Additional envvars to set while building the
-      wheel.
+    env (Callable[[Wheel], Dict[str, str]]|None): Envvars to set when
+        building the wheel from source. The Wheel object is received as an
+        argument.
     skip_auditwheel (bool): See SourceOrPrebuilt documentation.
   """
   dx = system.dockcross_image(wheel.plat)
@@ -465,7 +466,7 @@ def BuildPackageFromSource(system,
           'host_alias': dx.platform.cross_triple,
       })
     if env:
-      extra_env.update(env)
+      extra_env.update(env(wheel))
 
     with util.tempdir(build_dir, 'deps') as tdeps:
       if tpp_libs:
