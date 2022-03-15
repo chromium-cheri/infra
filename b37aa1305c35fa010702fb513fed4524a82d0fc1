@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d34126d8_27b78df9",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/validation.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 754,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-03-15T16:38:08Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "cd90bad7_4b0bdaf2",
+      "revId": "b37aa1305c35fa010702fb513fed4524a82d0fc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f529c9d4_1c65beee",
@@ -65,6 +83,24 @@
       "writtenOn": "2022-03-14T23:46:25Z",
       "side": 1,
       "message": "nit: extra empty line?",
+      "revId": "b37aa1305c35fa010702fb513fed4524a82d0fc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4573102e_e39ab52b",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/validation.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 767,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-03-15T16:38:08Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f529c9d4_1c65beee",
       "revId": "b37aa1305c35fa010702fb513fed4524a82d0fc1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -106,6 +142,30 @@
       "side": 1,
       "message": "feel this adds more lines of codes though as it\u0027s duplicating \"return nil\"",
       "parentUuid": "53d29816_57ca31d5",
+      "range": {
+        "startLine": 773,
+        "startChar": 4,
+        "endLine": 773,
+        "endChar": 59
+      },
+      "revId": "b37aa1305c35fa010702fb513fed4524a82d0fc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67e6499c_472b30e8",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/validation.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 773,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-03-15T16:38:08Z",
+      "side": 1,
+      "message": "I add a comment to help understand the logic.",
+      "parentUuid": "c3607063_ecd33bd3",
       "range": {
         "startLine": 773,
         "startChar": 4,
@@ -163,6 +223,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cce5fd2a_77cceddf",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/validation.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 774,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-03-15T16:38:08Z",
+      "side": 1,
+      "message": "Yeah I need to pay more attention. I usually copied the Error statements from existing code.",
+      "parentUuid": "b16db0a7_a33a5f14",
+      "range": {
+        "startLine": 774,
+        "startChar": 9,
+        "endLine": 774,
+        "endChar": 134
+      },
+      "revId": "b37aa1305c35fa010702fb513fed4524a82d0fc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d2026c64_0cc246b0",
@@ -186,6 +270,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf8ff2e8_d0785dcf",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/validation.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 782,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-03-15T16:38:08Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d2026c64_0cc246b0",
+      "range": {
+        "startLine": 780,
+        "startChar": 1,
+        "endLine": 782,
+        "endChar": 2
+      },
+      "revId": "b37aa1305c35fa010702fb513fed4524a82d0fc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f04ebf86_458e45f3",
@@ -199,6 +307,30 @@
       "writtenOn": "2022-03-15T04:03:44Z",
       "side": 1,
       "message": "the error msg is vague as there\u0027re mulitple IDs in this RPC request, suggest not to use EmptyID and make the err msg more clear.",
+      "range": {
+        "startLine": 785,
+        "startChar": 46,
+        "endLine": 785,
+        "endChar": 53
+      },
+      "revId": "b37aa1305c35fa010702fb513fed4524a82d0fc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83467a39_5e306e13",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/validation.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 785,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-03-15T16:38:08Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f04ebf86_458e45f3",
       "range": {
         "startLine": 785,
         "startChar": 46,
@@ -256,6 +388,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "09fd4e63_da934855",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/validation.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 787,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-03-15T16:38:08Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "16306528_a818b5be",
+      "range": {
+        "startLine": 787,
+        "startChar": 2,
+        "endLine": 787,
+        "endChar": 9
+      },
+      "revId": "b37aa1305c35fa010702fb513fed4524a82d0fc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "34490721_a75fa792",
@@ -269,6 +425,30 @@
       "writtenOn": "2022-03-15T04:03:44Z",
       "side": 1,
       "message": "can user identify this error is due to invalid char in dutID not r.GetChromeosDeviceId()?",
+      "range": {
+        "startLine": 790,
+        "startChar": 23,
+        "endLine": 790,
+        "endChar": 63
+      },
+      "revId": "b37aa1305c35fa010702fb513fed4524a82d0fc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "834cc803_441e191f",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/validation.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 790,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-03-15T16:38:08Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "34490721_a75fa792",
       "range": {
         "startLine": 790,
         "startChar": 23,
@@ -316,6 +496,30 @@
       "side": 1,
       "message": "+1, also fmt.Sprintf is not needed in status.Errorf()",
       "parentUuid": "d34d7407_e2d2e9fb",
+      "range": {
+        "startLine": 800,
+        "startChar": 3,
+        "endLine": 804,
+        "endChar": 4
+      },
+      "revId": "b37aa1305c35fa010702fb513fed4524a82d0fc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc0be91e_cb7cd96a",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/validation.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 804,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-03-15T16:38:08Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b3c18cb4_7c8f677b",
       "range": {
         "startLine": 800,
         "startChar": 3,
