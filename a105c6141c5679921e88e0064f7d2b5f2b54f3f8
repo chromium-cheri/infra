@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3f22d5f_85bbd950",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-03-15T03:43:02Z",
+      "side": 1,
+      "message": "\u003e \"misssing\" is a possible misspelling of \"missing\".\n\nPlease fix.",
+      "parentUuid": "c4217fc5_f1c5692a",
+      "range": {
+        "startLine": 9,
+        "startChar": 4,
+        "endLine": 9,
+        "endChar": 12
+      },
+      "revId": "a105c6141c5679921e88e0064f7d2b5f2b54f3f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
