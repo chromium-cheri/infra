@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26d573cc_e193e4bd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-15T02:05:20Z",
+      "side": 1,
+      "message": "did they work during the testing?",
+      "revId": "3201761166568ddbff3eb3472de17039d161beff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d77ab81d_6d0fbfb5",
+        "filename": "go/src/infra/cros/recovery/config_servo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-15T02:05:20Z",
+      "side": 1,
+      "message": "i think they need to be applied to the particular action as `sample_pass` will never fail.",
+      "range": {
+        "startLine": 434,
+        "startChar": 3,
+        "endLine": 445,
+        "endChar": 5
+      },
+      "revId": "3201761166568ddbff3eb3472de17039d161beff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
