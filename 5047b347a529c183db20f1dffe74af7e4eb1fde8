@@ -231,6 +231,24 @@
       "parentUuid": "66affe26_f14645e1",
       "revId": "5047b347a529c183db20f1dffe74af7e4eb1fde8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c910a302_8324b824",
+        "filename": "3pp/httpd-php/install.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1476473
+      },
+      "writtenOn": "2022-03-15T23:07:16Z",
+      "side": 1,
+      "message": "Thanks, will give it a try. (I decided to run system httpd on older mac due to this, so this is not a blocker.)",
+      "parentUuid": "801bfe50_d00e8617",
+      "revId": "5047b347a529c183db20f1dffe74af7e4eb1fde8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
