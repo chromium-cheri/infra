@@ -16,6 +16,40 @@
       "message": "Very nice!",
       "revId": "aa2da73449b06c12c5f650e95de4c04645af8370",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6aa2038f_b49e330a",
+        "filename": "go/src/infra/cros/release.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1520537
+      },
+      "writtenOn": "2022-03-15T14:19:10Z",
+      "side": 1,
+      "message": "Nit: Bash functions should use underscores in their names.",
+      "revId": "aa2da73449b06c12c5f650e95de4c04645af8370",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7f00d30_1a51ad0f",
+        "filename": "go/src/infra/cros/release.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1520537
+      },
+      "writtenOn": "2022-03-15T14:19:10Z",
+      "side": 1,
+      "message": "Might be worth specifying that this is the Chrome OS CI/CTP, in case some recipients are not CrOS-focused.",
+      "revId": "aa2da73449b06c12c5f650e95de4c04645af8370",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
