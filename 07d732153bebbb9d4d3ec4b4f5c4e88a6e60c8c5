@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b43dd87a_77c09748",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-03-15T06:00:03Z",
+      "side": 1,
+      "message": "install_linux.sh looks extremely similar to install.sh, can you just do this with some conditionals in install.sh so we don\u0027t have this duplication?\n",
+      "revId": "07d732153bebbb9d4d3ec4b4f5c4e88a6e60c8c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
