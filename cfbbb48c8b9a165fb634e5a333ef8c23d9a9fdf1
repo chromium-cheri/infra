@@ -52,6 +52,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0304b755_c3b3b0af",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-03-15T19:02:03Z",
+      "side": 1,
+      "message": "Adding ",
+      "revId": "cfbbb48c8b9a165fb634e5a333ef8c23d9a9fdf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "60adc48a_81b2a522",
@@ -65,6 +82,30 @@
       "writtenOn": "2022-03-15T04:15:24Z",
       "side": 1,
       "message": "empty line between comments\n\n// UpdateRecoveryData ...\n//\n// It updates ...",
+      "range": {
+        "startLine": 1063,
+        "startChar": 0,
+        "endLine": 1063,
+        "endChar": 73
+      },
+      "revId": "cfbbb48c8b9a165fb634e5a333ef8c23d9a9fdf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9ce90c9_df43a8ea",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1063,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-03-15T19:02:03Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "60adc48a_81b2a522",
       "range": {
         "startLine": 1063,
         "startChar": 0,
@@ -122,6 +163,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac382c06_27e3b0ac",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1070,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-03-15T19:02:03Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0778fd21_25467f5a",
+      "range": {
+        "startLine": 1067,
+        "startChar": 1,
+        "endLine": 1070,
+        "endChar": 27
+      },
+      "revId": "cfbbb48c8b9a165fb634e5a333ef8c23d9a9fdf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7291d83d_250891a7",
@@ -168,6 +233,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5470fea9_8915f415",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1076,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-03-15T19:02:03Z",
+      "side": 1,
+      "message": "preprocessRequestHostname() removed. No longer needed since request hostname and dut state hostname fields are both required fields now.",
+      "parentUuid": "7291d83d_250891a7",
+      "range": {
+        "startLine": 1076,
+        "startChar": 5,
+        "endLine": 1076,
+        "endChar": 30
+      },
+      "revId": "cfbbb48c8b9a165fb634e5a333ef8c23d9a9fdf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b998efdb_62309847",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1076,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-03-15T19:02:03Z",
+      "side": 1,
+      "message": "function no longer needed as hostnames are required fields now",
+      "parentUuid": "0ab89c81_6331ae20",
+      "range": {
+        "startLine": 1076,
+        "startChar": 5,
+        "endLine": 1076,
+        "endChar": 30
+      },
+      "revId": "cfbbb48c8b9a165fb634e5a333ef8c23d9a9fdf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eb2bc34b_421af346",
@@ -181,6 +294,30 @@
       "writtenOn": "2022-03-15T04:15:24Z",
       "side": 1,
       "message": "it\u0027s duplicating the error msg from getMachineHostnameFromId() actually, very similar",
+      "range": {
+        "startLine": 1079,
+        "startChar": 24,
+        "endLine": 1079,
+        "endChar": 51
+      },
+      "revId": "cfbbb48c8b9a165fb634e5a333ef8c23d9a9fdf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eeb0d0c5_248658d4",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1079,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-03-15T19:02:03Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "eb2bc34b_421af346",
       "range": {
         "startLine": 1079,
         "startChar": 24,
@@ -214,6 +351,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f12f54a_7e7962e4",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1087,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-03-15T19:02:03Z",
+      "side": 1,
+      "message": "function removed",
+      "parentUuid": "9ec77c6b_3a615b5a",
+      "range": {
+        "startLine": 1085,
+        "startChar": 1,
+        "endLine": 1087,
+        "endChar": 2
+      },
+      "revId": "cfbbb48c8b9a165fb634e5a333ef8c23d9a9fdf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7589cceb_544b4908",
@@ -237,6 +398,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f867e50c_1f1a73aa",
+        "filename": "go/src/infra/unifiedfleet/app/controller/helper.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 634,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-03-15T19:02:03Z",
+      "side": 1,
+      "message": "function removed.",
+      "parentUuid": "7589cceb_544b4908",
+      "range": {
+        "startLine": 634,
+        "startChar": 36,
+        "endLine": 634,
+        "endChar": 73
+      },
+      "revId": "cfbbb48c8b9a165fb634e5a333ef8c23d9a9fdf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3e3fb4b5_ccac1eaf",
@@ -250,6 +435,30 @@
       "writtenOn": "2022-03-15T04:15:24Z",
       "side": 1,
       "message": "\"hosts\" as error is user-specific",
+      "range": {
+        "startLine": 638,
+        "startChar": 51,
+        "endLine": 638,
+        "endChar": 62
+      },
+      "revId": "cfbbb48c8b9a165fb634e5a333ef8c23d9a9fdf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7305d07_ff107f44",
+        "filename": "go/src/infra/unifiedfleet/app/controller/helper.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 638,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-03-15T19:02:03Z",
+      "side": 1,
+      "message": "function removed",
+      "parentUuid": "3e3fb4b5_ccac1eaf",
       "range": {
         "startLine": 638,
         "startChar": 51,
@@ -306,6 +515,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4aa9cd8_4a72903b",
+        "filename": "go/src/infra/unifiedfleet/app/controller/helper.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 641,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-03-15T19:02:03Z",
+      "side": 1,
+      "message": "Function removed",
+      "parentUuid": "952649b2_35e25e3f",
+      "range": {
+        "startLine": 641,
+        "startChar": 33,
+        "endLine": 641,
+        "endChar": 51
+      },
+      "revId": "cfbbb48c8b9a165fb634e5a333ef8c23d9a9fdf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b69d16d1_6b85901e",
+        "filename": "go/src/infra/unifiedfleet/app/controller/helper.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 641,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-03-15T19:02:03Z",
+      "side": 1,
+      "message": "function removed",
+      "parentUuid": "d5e8fcf4_fea2f3cf",
+      "range": {
+        "startLine": 641,
+        "startChar": 53,
+        "endLine": 641,
+        "endChar": 64
+      },
+      "revId": "cfbbb48c8b9a165fb634e5a333ef8c23d9a9fdf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4c51a7b4_18f75d6b",
@@ -319,6 +576,30 @@
       "writtenOn": "2022-03-15T04:15:24Z",
       "side": 1,
       "message": "highlight that this duplicates UpdateDutMeta and you will remove UpdateDutMeta() at a time",
+      "range": {
+        "startLine": 290,
+        "startChar": 0,
+        "endLine": 290,
+        "endChar": 70
+      },
+      "revId": "cfbbb48c8b9a165fb634e5a333ef8c23d9a9fdf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e7af3f1_08f359e4",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-03-15T19:02:03Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4c51a7b4_18f75d6b",
       "range": {
         "startLine": 290,
         "startChar": 0,
@@ -352,6 +633,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6cde8d4f_7685760d",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-03-15T19:02:03Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "04a34017_77bbc190",
+      "range": {
+        "startLine": 294,
+        "startChar": 5,
+        "endLine": 294,
+        "endChar": 18
+      },
+      "revId": "cfbbb48c8b9a165fb634e5a333ef8c23d9a9fdf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9dec1257_821ea6fb",
@@ -375,6 +680,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8853a90f_ac765476",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-03-15T19:02:03Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9dec1257_821ea6fb",
+      "range": {
+        "startLine": 296,
+        "startChar": 2,
+        "endLine": 296,
+        "endChar": 12
+      },
+      "revId": "cfbbb48c8b9a165fb634e5a333ef8c23d9a9fdf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "00ed1561_c7842ebb",
@@ -388,6 +717,30 @@
       "writtenOn": "2022-03-15T00:04:02Z",
       "side": 1,
       "message": "please log this case",
+      "range": {
+        "startLine": 301,
+        "startChar": 3,
+        "endLine": 301,
+        "endChar": 13
+      },
+      "revId": "cfbbb48c8b9a165fb634e5a333ef8c23d9a9fdf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77777d29_bfd44c7c",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-03-15T19:02:03Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "00ed1561_c7842ebb",
       "range": {
         "startLine": 301,
         "startChar": 3,
@@ -471,6 +824,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "82837db5_f9e9ca3d",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-03-15T19:02:03Z",
+      "side": 1,
+      "message": "Anu@. Do we still need to update machine now we also update asset? or I should just remove the comment and keep both machine and asset update?",
+      "parentUuid": "9c266999_3568a182",
+      "range": {
+        "startLine": 324,
+        "startChar": 2,
+        "endLine": 324,
+        "endChar": 114
+      },
+      "revId": "cfbbb48c8b9a165fb634e5a333ef8c23d9a9fdf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a3db73e0_35b73b23",
         "filename": "go/src/infra/unifiedfleet/app/controller/machine_test.go",
         "patchSetId": 1
@@ -482,6 +859,30 @@
       "writtenOn": "2022-03-15T00:04:02Z",
       "side": 1,
       "message": "wonder if someone will send like that then we will lost data for other fields, right?",
+      "range": {
+        "startLine": 964,
+        "startChar": 4,
+        "endLine": 964,
+        "endChar": 32
+      },
+      "revId": "cfbbb48c8b9a165fb634e5a333ef8c23d9a9fdf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2a7f02d_52e7b7dd",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 964,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-03-15T19:02:03Z",
+      "side": 1,
+      "message": "update is skipped. add more test cases to show data not changed.",
+      "parentUuid": "a3db73e0_35b73b23",
       "range": {
         "startLine": 964,
         "startChar": 4,
@@ -515,6 +916,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "da7a4e15_c9d33eb6",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 985,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-03-15T19:02:03Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b79537a7_16644079",
+      "range": {
+        "startLine": 985,
+        "startChar": 19,
+        "endLine": 985,
+        "endChar": 28
+      },
+      "revId": "cfbbb48c8b9a165fb634e5a333ef8c23d9a9fdf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bba130b5_7facfdec",
@@ -528,6 +953,30 @@
       "writtenOn": "2022-03-15T00:04:02Z",
       "side": 1,
       "message": "nit: annotate?",
+      "range": {
+        "startLine": 156,
+        "startChar": 14,
+        "endLine": 156,
+        "endChar": 17
+      },
+      "revId": "cfbbb48c8b9a165fb634e5a333ef8c23d9a9fdf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16d12381_88e849cd",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/state.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-03-15T19:02:03Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "bba130b5_7facfdec",
       "range": {
         "startLine": 156,
         "startChar": 14,
