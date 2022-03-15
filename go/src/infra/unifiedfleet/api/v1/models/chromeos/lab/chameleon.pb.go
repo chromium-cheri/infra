@@ -21,6 +21,7 @@ It has these top-level messages:
 	ChromeOSDevice
 	DeviceUnderTest
 	Labstation
+	Devboard
 	DutState
 	License
 	ModemInfo
