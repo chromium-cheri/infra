@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7121a9e_05c6b9d4",
+        "filename": "go/src/infra/cros/recovery/config_cros_repair.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-03-15T06:01:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f1f7c1e_c16fc62d",
+      "range": {
+        "startLine": 61,
+        "startChar": 4,
+        "endLine": 61,
+        "endChar": 25
+      },
+      "revId": "75cbe2010c8363f8eebf101d1472f7cecaf5a95b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "beb8ce1d_e93289ee",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-03-10T23:23:56Z",
       "side": 1,
       "message": "please apply recovery actions to cros_is_firmware_in_good_state",
+      "range": {
+        "startLine": 192,
+        "startChar": 5,
+        "endLine": 192,
+        "endChar": 35
+      },
+      "revId": "75cbe2010c8363f8eebf101d1472f7cecaf5a95b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48cf9d5e_cdc1046a",
+        "filename": "go/src/infra/cros/recovery/config_cros_repair.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-03-15T06:01:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "beb8ce1d_e93289ee",
       "range": {
         "startLine": 192,
         "startChar": 5,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9166d7a6_645fa85a",
+        "filename": "go/src/infra/cros/recovery/config_cros_repair.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-03-15T06:01:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e5e1d01b_d512abaa",
+      "range": {
+        "startLine": 195,
+        "startChar": 3,
+        "endLine": 198,
+        "endChar": 5
+      },
+      "revId": "75cbe2010c8363f8eebf101d1472f7cecaf5a95b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "54254733_247568af",
@@ -100,6 +172,30 @@
       "writtenOn": "2022-03-10T23:23:56Z",
       "side": 1,
       "message": "i think we need add one repair action here as simple_reboot by separate CL.",
+      "range": {
+        "startLine": 471,
+        "startChar": 4,
+        "endLine": 471,
+        "endChar": 25
+      },
+      "revId": "75cbe2010c8363f8eebf101d1472f7cecaf5a95b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1d908f4_7377f889",
+        "filename": "go/src/infra/cros/recovery/config_cros_repair.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 471,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-03-15T06:01:29Z",
+      "side": 1,
+      "message": "Ack. \n\nI created bug to track this: http://b/224678352",
+      "parentUuid": "54254733_247568af",
       "range": {
         "startLine": 471,
         "startChar": 4,
@@ -133,6 +229,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "81618126_824505b6",
+        "filename": "go/src/infra/cros/recovery/config_cros_repair.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 726,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-03-15T06:01:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cfddf505_403e7886",
+      "range": {
+        "startLine": 726,
+        "startChar": 4,
+        "endLine": 726,
+        "endChar": 25
+      },
+      "revId": "75cbe2010c8363f8eebf101d1472f7cecaf5a95b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fc3b724e_5c500984",
@@ -146,6 +266,30 @@
       "writtenOn": "2022-03-10T23:23:56Z",
       "side": 1,
       "message": "good catch, thank you",
+      "range": {
+        "startLine": 930,
+        "startChar": 3,
+        "endLine": 930,
+        "endChar": 38
+      },
+      "revId": "75cbe2010c8363f8eebf101d1472f7cecaf5a95b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2f229bc_0588dab0",
+        "filename": "go/src/infra/cros/recovery/config_cros_repair.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 930,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-03-15T06:01:29Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "fc3b724e_5c500984",
       "range": {
         "startLine": 930,
         "startChar": 3,
