@@ -3,6 +3,125 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "eab5f9e8_95f5d7a8",
+        "filename": "go/src/infra/cros/cmd/labpack/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2022-03-15T21:23:49Z",
+      "side": 1,
+      "message": "Could use `log.Fatalf` instead.",
+      "revId": "ec1ecbe63eb732a6397c04fbbf04d371044a03c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e8de0f6_d2aef59b",
+        "filename": "go/src/infra/cros/cmd/labpack/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2022-03-15T21:23:49Z",
+      "side": 1,
+      "message": "Nit: You do not need the `else` block since you panic in the previous block. Less indentation means easier to read — not just visually but I find that you don\u0027t need to maintain data in your mind about being in a block.",
+      "revId": "ec1ecbe63eb732a6397c04fbbf04d371044a03c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc2e0557_5c8503de",
+        "filename": "go/src/infra/cros/cmd/labpack/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2022-03-15T21:23:49Z",
+      "side": 1,
+      "message": "This is a fairly involved in-line function. Maybe time to break it out into a named function.",
+      "revId": "ec1ecbe63eb732a6397c04fbbf04d371044a03c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db3438cf_f5948391",
+        "filename": "go/src/infra/cros/cmd/labpack/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2022-03-15T21:23:49Z",
+      "side": 1,
+      "message": "Let\u0027s use `os.Mode*` constants `|`. It is much easier to read and less prone to silly errors.",
+      "revId": "ec1ecbe63eb732a6397c04fbbf04d371044a03c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f3e9f44_84ed09b3",
+        "filename": "go/src/infra/cros/cmd/labpack/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2022-03-15T21:23:49Z",
+      "side": 1,
+      "message": "Log lines are usually sentence case without ending periods. https://github.com/golang/go/wiki/CodeReviewComments#error-strings",
+      "revId": "ec1ecbe63eb732a6397c04fbbf04d371044a03c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8138b89d_f708315a",
+        "filename": "go/src/infra/cros/cmd/labpack/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2022-03-15T21:23:49Z",
+      "side": 1,
+      "message": "I like the good looking — would be clear as an operator what the program was doing of failed doing what. ❤️",
+      "revId": "ec1ecbe63eb732a6397c04fbbf04d371044a03c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c5999fb_38e20e3d",
+        "filename": "go/src/infra/cros/cmd/labpack/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2022-03-15T21:23:49Z",
+      "side": 1,
+      "message": "Early returns and reducing nesting is generally good practice and very common in Go.",
+      "revId": "ec1ecbe63eb732a6397c04fbbf04d371044a03c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "99fec0a6_3a0a0431",
         "filename": "go/src/infra/cros/cmd/labpack/main.go",
         "patchSetId": 2
@@ -37,6 +156,41 @@
       "writtenOn": "2022-03-15T18:28:41Z",
       "side": 1,
       "message": "I want to call attention to this line. Here I am actually closing over the context inside a callback. The callback is eliminated immediately inside the body of callNullaryFuncWithTimeout, but I\u0027m curious whether it\u0027s better to pass in the context explicitly.",
+      "revId": "ec1ecbe63eb732a6397c04fbbf04d371044a03c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efebdcbb_53340ac7",
+        "filename": "go/src/infra/cros/cmd/labpack/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2022-03-15T21:23:49Z",
+      "side": 1,
+      "message": "Yeah that\u0027s interesting. It might be even more generally useful if your func took a context and would cancel it upon timeout. This way we can have ~turtles~ contexts all the way down.",
+      "parentUuid": "cb7e5f0f_5ad6bbc4",
+      "revId": "ec1ecbe63eb732a6397c04fbbf04d371044a03c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abcd8031_85a4dad7",
+        "filename": "go/src/infra/cros/cmd/labpack/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2022-03-15T21:23:49Z",
+      "side": 1,
+      "message": "Don\u0027t you want to check `err` first though?",
       "revId": "ec1ecbe63eb732a6397c04fbbf04d371044a03c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
