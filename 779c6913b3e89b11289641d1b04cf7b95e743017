@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8f5edec_e2718c76",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/validation.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 764,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-15T21:19:08Z",
+      "side": 1,
+      "message": "based on offline discussion: if ID and hostname is provided do we need to check if they are related to each other?",
+      "range": {
+        "startLine": 762,
+        "startChar": 1,
+        "endLine": 764,
+        "endChar": 2
+      },
+      "revId": "779c6913b3e89b11289641d1b04cf7b95e743017",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
