@@ -106,8 +106,9 @@ class SourceOrPrebuilt(Builder):
           available via PyPi. If None, a default set of packaged wheels will be
           generated based on standard PyPi expectations, encoded with each
           Platform's "packaged" property.
-      env (Dict[str, str]|None): Envvars to set when building the wheel from
-          source.
+      env (Callable[[Wheel], Dict[str, str]]|None): Envvars to set when
+          building the wheel from source. The Wheel object is received as an
+          argument.
       kwargs: Keyword arguments forwarded to Builder.
     """
     self._pypi_src = source.pypi_sdist(
