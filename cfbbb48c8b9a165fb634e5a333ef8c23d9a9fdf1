@@ -447,6 +447,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9c266999_3568a182",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-03-15T04:16:58Z",
+      "side": 1,
+      "message": "oops seems the asset data is updated in CL https://chromium-review.googlesource.com/c/infra/infra/+/3521986/1\n\nif we have to update asset data, better to update them in the same transaction to avoid data inconsistency.",
+      "parentUuid": "fbdd23d4_c8c66f44",
+      "range": {
+        "startLine": 324,
+        "startChar": 2,
+        "endLine": 324,
+        "endChar": 114
+      },
+      "revId": "cfbbb48c8b9a165fb634e5a333ef8c23d9a9fdf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a3db73e0_35b73b23",
         "filename": "go/src/infra/unifiedfleet/app/controller/machine_test.go",
         "patchSetId": 1
