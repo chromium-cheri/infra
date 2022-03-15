@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e718ebad_db8064ee",
+        "filename": "go/src/infra/cros/recovery/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 882,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-03-15T21:31:44Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e5ff1032_cd1f4de6",
+      "range": {
+        "startLine": 882,
+        "startChar": 1,
+        "endLine": 882,
+        "endChar": 29
+      },
+      "revId": "7d0e6d2a22c058b8a62076e5197f73a92e299998",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bb94a5d1_0253eb44",
@@ -41,6 +65,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3876c899_97f1c1f2",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-03-15T21:31:44Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "bb94a5d1_0253eb44",
+      "revId": "7d0e6d2a22c058b8a62076e5197f73a92e299998",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4163f8c8_f972c30e",
@@ -54,6 +96,30 @@
       "writtenOn": "2022-03-09T03:14:37Z",
       "side": 1,
       "message": "`updateCrosSystemExec`?\nplease add new option to check after update\n\nmove to cros_system_exec.go?",
+      "range": {
+        "startLine": 379,
+        "startChar": 5,
+        "endLine": 379,
+        "endChar": 22
+      },
+      "revId": "7d0e6d2a22c058b8a62076e5197f73a92e299998",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6719998c_5f7ae7b1",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-03-15T21:31:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4163f8c8_f972c30e",
       "range": {
         "startLine": 379,
         "startChar": 5,
@@ -87,6 +153,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bcfbfaf_b04e853f",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-03-15T21:31:44Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3e9c967c_9de188ee",
+      "range": {
+        "startLine": 381,
+        "startChar": 21,
+        "endLine": 381,
+        "endChar": 33
+      },
+      "revId": "7d0e6d2a22c058b8a62076e5197f73a92e299998",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7a54715c_b5967fc6",
@@ -100,6 +190,30 @@
       "writtenOn": "2022-03-09T03:14:37Z",
       "side": 1,
       "message": "please use m.AsString()\n\ndo we expect that we will have anything else except string? if yes then helper need to accept interface and set the value accordingly",
+      "range": {
+        "startLine": 385,
+        "startChar": 24,
+        "endLine": 385,
+        "endChar": 42
+      },
+      "revId": "7d0e6d2a22c058b8a62076e5197f73a92e299998",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbef24e2_cfa237f5",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-03-15T21:31:44Z",
+      "side": 1,
+      "message": "I think all of them need to be string type, not other type.\n\nWwhen calling runner, the return output is always string, so we can update/compare the string value instead of int.\n\nWe have the similar comparison already existed for func: `isNotInDevModeExec`",
+      "parentUuid": "7a54715c_b5967fc6",
       "range": {
         "startLine": 385,
         "startChar": 24,
