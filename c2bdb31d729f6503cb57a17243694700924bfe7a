@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d265718_47c204a6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-03-15T22:46:51Z",
+      "side": 1,
+      "message": "@iannucci or @vadimsh for OWNERS stamp. If landing this first and then the reland CL, we don\u0027t need to prepare the manual roll.",
+      "revId": "c2bdb31d729f6503cb57a17243694700924bfe7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
