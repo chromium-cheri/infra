@@ -175,6 +175,11 @@ var servoRepairPlan = &config.Plan{
 				"servo_topology_single_child",
 				"servo_topology_dual_setup",
 			},
+			ExecName: "sample_pass",
+		},
+		"servo_topology_single_child": {
+			Conditions: []string{"is_not_servo_v3"},
+			ExecName:   "servo_topology_update",
 			RecoveryActions: []string{
 				"servo_host_servod_stop",
 				"servo_power_cycle_repair",
@@ -187,11 +192,6 @@ var servoRepairPlan = &config.Plan{
 				"reflash_cr_50_fw_on_dut",
 				"reset_ec_on_dut",
 			},
-			ExecName: "sample_pass",
-		},
-		"servo_topology_single_child": {
-			Conditions: []string{"is_not_servo_v3"},
-			ExecName:   "servo_topology_update",
 			ExecExtraArgs: []string{
 				"min_child:1",
 				"persist_topology:true",
@@ -207,7 +207,18 @@ var servoRepairPlan = &config.Plan{
 				"min_child:2",
 				"persist_topology:true",
 			},
-			RecoveryActions:        []string{"servod_restart_dut"},
+			RecoveryActions: []string{
+				"servo_host_servod_stop",
+				"servo_power_cycle_repair",
+				"servo_power_delivery_repair",
+				"servo_fake_disconnect_dut_repair",
+				"servo_servod_cc_toggle_repair",
+				"servo_reboot_ec_on_dut",
+				"reboot_dut_by_power_state:reset",
+				"cros_create_reboot_request",
+				"reflash_cr_50_fw_on_dut",
+				"reset_ec_on_dut",
+			},
 			AllowFailAfterRecovery: true,
 		},
 		"servo_v3_root_present": {
@@ -449,8 +460,13 @@ var servoRepairPlan = &config.Plan{
 				"commands:ec_system_powerstate,ec_board",
 				"any_one:true",
 			},
-			RecoveryActions: []string{"servo_host_servod_stop"},
-			ExecName:        "servod_can_read_all",
+			RecoveryActions: []string{
+				"servo_reboot_ec_on_dut",
+				"reboot_dut_by_power_state:reset",
+				"reflash_cr_50_fw_on_dut",
+				"reset_ec_on_dut",
+			},
+			ExecName: "servod_can_read_all",
 		},
 		"battery_last_charge_readable": {
 			ExecExtraArgs: []string{"command:battery_full_charge_mah"},
@@ -491,8 +507,13 @@ var servoRepairPlan = &config.Plan{
 			ExecName: "servo_check_servod_control",
 		},
 		"servo_lid_open": {
-			RecoveryActions: []string{"servo_host_servod_stop"},
-			ExecName:        "sample_pass",
+			RecoveryActions: []string{
+				"servo_reboot_ec_on_dut",
+				"reboot_dut_by_power_state:reset",
+				"reflash_cr_50_fw_on_dut",
+				"reset_ec_on_dut",
+			},
+			ExecName: "sample_pass",
 		},
 		"is_not_servo_v3": {
 			Conditions: []string{"is_servo_v3"},
