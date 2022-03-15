@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ecbea760_79b0656f",
+        "filename": "go/src/infra/cros/cmd/labpack/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-03-15T22:22:52Z",
+      "side": 1,
+      "message": "https://chromium-review.googlesource.com/c/infra/infra/+/3526790",
+      "parentUuid": "eab5f9e8_95f5d7a8",
+      "revId": "ec1ecbe63eb732a6397c04fbbf04d371044a03c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1e8de0f6_d2aef59b",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b28ba76_345dac1b",
+        "filename": "go/src/infra/cros/cmd/labpack/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-03-15T22:22:52Z",
+      "side": 1,
+      "message": "https://chromium-review.googlesource.com/c/infra/infra/+/3526791",
+      "parentUuid": "1e8de0f6_d2aef59b",
+      "revId": "ec1ecbe63eb732a6397c04fbbf04d371044a03c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dc2e0557_5c8503de",
@@ -48,6 +84,24 @@
       "writtenOn": "2022-03-15T21:23:49Z",
       "side": 1,
       "message": "This is a fairly involved in-line function. Maybe time to break it out into a named function.",
+      "revId": "ec1ecbe63eb732a6397c04fbbf04d371044a03c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0913a893_1d7b6fc5",
+        "filename": "go/src/infra/cros/cmd/labpack/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-03-15T22:22:52Z",
+      "side": 1,
+      "message": "https://chromium-review.googlesource.com/c/infra/infra/+/3526791",
+      "parentUuid": "dc2e0557_5c8503de",
       "revId": "ec1ecbe63eb732a6397c04fbbf04d371044a03c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
