@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "26661528_3677a130",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1069,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-03-15T22:44:59Z",
+      "side": 1,
+      "message": "id and hostname are both required now. do not need to set hostname and id",
+      "parentUuid": "302a0a92_067b5c73",
+      "range": {
+        "startLine": 1069,
+        "startChar": 1,
+        "endLine": 1069,
+        "endChar": 39
+      },
+      "revId": "d92d9dea6bb5f031a2d691702819678bae625c5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cca00098_0b085967",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-03-15T02:59:13Z",
       "side": 1,
       "message": "updateRecoveryLabData? to tell that before under recovery request",
+      "range": {
+        "startLine": 1702,
+        "startChar": 5,
+        "endLine": 1702,
+        "endChar": 18
+      },
+      "revId": "d92d9dea6bb5f031a2d691702819678bae625c5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c79f095_4951e49b",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1702,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-03-15T22:44:59Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "cca00098_0b085967",
       "range": {
         "startLine": 1702,
         "startChar": 5,
@@ -72,6 +120,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "841666b6_866cc1b4",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1703,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-03-15T22:44:59Z",
+      "side": 1,
+      "message": "I\u0027m using \u0026\u0026 to indicate if either of them have data, we will perform update. If non of them have data, no update needed.\n\nIf we are expecting both values to be available at all time, || is the correct logic.",
+      "parentUuid": "0d43050a_b87f7a4b",
+      "range": {
+        "startLine": 1703,
+        "startChar": 19,
+        "endLine": 1703,
+        "endChar": 21
+      },
+      "revId": "d92d9dea6bb5f031a2d691702819678bae625c5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f40db8cc_d3eb254b",
         "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
         "patchSetId": 2
@@ -83,6 +155,30 @@
       "writtenOn": "2022-03-15T02:59:13Z",
       "side": 1,
       "message": "log for debugging",
+      "range": {
+        "startLine": 1704,
+        "startChar": 2,
+        "endLine": 1704,
+        "endChar": 12
+      },
+      "revId": "d92d9dea6bb5f031a2d691702819678bae625c5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fee6f5e_509f1430",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1704,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-03-15T22:44:59Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f40db8cc_d3eb254b",
       "range": {
         "startLine": 1704,
         "startChar": 2,
@@ -116,6 +212,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc9cd096_83474475",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1728,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-03-15T22:44:59Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5775e03c_1ea30a99",
+      "range": {
+        "startLine": 1727,
+        "startChar": 2,
+        "endLine": 1728,
+        "endChar": 48
+      },
+      "revId": "d92d9dea6bb5f031a2d691702819678bae625c5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "09864dfe_08456455",
@@ -129,6 +249,30 @@
       "writtenOn": "2022-03-15T02:59:13Z",
       "side": 1,
       "message": "updatePeripheralServo? or maybe just copy it where we use it as logic is not complicated to keep inside.",
+      "range": {
+        "startLine": 1754,
+        "startChar": 5,
+        "endLine": 1754,
+        "endChar": 24
+      },
+      "revId": "d92d9dea6bb5f031a2d691702819678bae625c5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dec3e605_3ea467b6",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1754,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-03-15T22:44:59Z",
+      "side": 1,
+      "message": "I chose edit instead of update to differentiate \"local edit\" vs \"datastore transaction update\".",
+      "parentUuid": "09864dfe_08456455",
       "range": {
         "startLine": 1754,
         "startChar": 5,
@@ -164,6 +308,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d6b14fe3_677addbc",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1755,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-03-15T22:44:59Z",
+      "side": 1,
+      "message": "that seems to be the case from original code.  Maybe I can add warning message to indicate servo n\n```\nif servo :\u003d dut.GetPeripherals().GetServo(); servo !\u003d nil {\n\t\t\tservo.ServoType \u003d meta.GetServoType()\n\t\t\tservo.ServoTopology \u003d meta.GetServoTopology()\n\t\t\tservo.ServoComponent \u003d extractServoComponents(meta.GetServoType())\n\t\t}\n```",
+      "parentUuid": "9780052b_827ee225",
+      "range": {
+        "startLine": 1755,
+        "startChar": 4,
+        "endLine": 1755,
+        "endChar": 16
+      },
+      "revId": "d92d9dea6bb5f031a2d691702819678bae625c5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "63c4eeb9_94b04589",
         "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
         "patchSetId": 2
@@ -175,6 +343,30 @@
       "writtenOn": "2022-03-15T02:59:13Z",
       "side": 1,
       "message": "updateRecoveryStateForPeripheralWifi?",
+      "range": {
+        "startLine": 1763,
+        "startChar": 5,
+        "endLine": 1763,
+        "endChar": 23
+      },
+      "revId": "d92d9dea6bb5f031a2d691702819678bae625c5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68404ed6_2a4378c6",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1763,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-03-15T22:44:59Z",
+      "side": 1,
+      "message": "changed to editRecoveryPeripheralWifi.",
+      "parentUuid": "63c4eeb9_94b04589",
       "range": {
         "startLine": 1763,
         "startChar": 5,
@@ -198,6 +390,30 @@
       "writtenOn": "2022-03-15T02:59:13Z",
       "side": 1,
       "message": "you need to use internal formatter instead used external",
+      "range": {
+        "startLine": 1776,
+        "startChar": 51,
+        "endLine": 1776,
+        "endChar": 63
+      },
+      "revId": "d92d9dea6bb5f031a2d691702819678bae625c5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02e6de50_dbd5503f",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1776,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-03-15T22:44:59Z",
+      "side": 1,
+      "message": "yeah, i\u0027ve been reusing existing code without doubling checking the reductant fmt.Sprintf.",
+      "parentUuid": "14bbebf1_c76c8543",
       "range": {
         "startLine": 1776,
         "startChar": 51,
