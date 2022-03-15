@@ -38,13 +38,14 @@ var attachedDeviceLabels = []string{
 	"serial_number:1234567890",
 	"model:dummy_model",
 	"board:dummy_board",
+	"os:android",
 }
 
 func TestConvertEmptyAttachedDeviceData(t *testing.T) {
 	t.Parallel()
 	data := ufsapi.AttachedDeviceData{}
 	got := Convert(&data)
-	var want []string
+	want := []string{"os:unknown"}
 	if diff := cmp.Diff(want, got); diff != "" {
 		t.Errorf("Empty attached device labels mismatch (-want +got):\n%s", diff)
 	}
