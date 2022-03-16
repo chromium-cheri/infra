@@ -21,16 +21,18 @@ func TestNewMetric(t *testing.T) {
 		ctx := context.Background()
 		// Create a harmless metrics implementation using the logger.
 		lg := logger.NewLogger()
-		metrics := metrics.NewLogMetrics(lg)
+		m := metrics.NewLogMetrics(lg)
 		a := &RunArgs{
-			Metrics:        metrics,
+			Metrics:        m,
 			SwarmingTaskID: "f2ef3b36-1985-4b11-9381-f7de82c49bd6",
 		}
-		action, closer, err := a.NewMetric(ctx, "ssh-attempt")
+		actionRef := metrics.NewActionRef()
+		closer, err := a.NewMetric(ctx, "ssh-attempt", actionRef)
 		So(err, ShouldBeNil)
-		So(action, ShouldNotBeNil)
-		if action != nil {
-			So(action.SwarmingTaskID, ShouldEqual, "f2ef3b36-1985-4b11-9381-f7de82c49bd6")
+		So(actionRef, ShouldNotBeNil)
+		So(*actionRef, ShouldNotBeNil)
+		if actionRef != nil && *actionRef != nil {
+			So((*actionRef).SwarmingTaskID, ShouldEqual, "f2ef3b36-1985-4b11-9381-f7de82c49bd6")
 		}
 		So(closer, ShouldNotBeNil)
 	})
@@ -38,16 +40,17 @@ func TestNewMetric(t *testing.T) {
 		ctx := context.Background()
 		// Create a harmless metrics implementation using the logger.
 		lg := logger.NewLogger()
-		metrics := metrics.NewLogMetrics(lg)
+		m := metrics.NewLogMetrics(lg)
 		a := &RunArgs{
-			Metrics:       metrics,
+			Metrics:       m,
 			BuildbucketID: "35510b33-5c0e-44ef-a81d-9bce1ed4137e",
 		}
-		action, closer, err := a.NewMetric(ctx, "ssh-attempt")
+		actionRef := metrics.NewActionRef()
+		closer, err := a.NewMetric(ctx, "ssh-attempt", actionRef)
 		So(err, ShouldBeNil)
-		So(action, ShouldNotBeNil)
-		if action != nil {
-			So(action.BuildbucketID, ShouldEqual, "35510b33-5c0e-44ef-a81d-9bce1ed4137e")
+		So(*actionRef, ShouldNotBeNil)
+		if *actionRef != nil {
+			So((*actionRef).BuildbucketID, ShouldEqual, "35510b33-5c0e-44ef-a81d-9bce1ed4137e")
 		}
 		So(closer, ShouldNotBeNil)
 	})

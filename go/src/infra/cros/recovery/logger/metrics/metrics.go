@@ -64,6 +64,24 @@ type Action struct {
 	Observations []*Observation
 }
 
+// NewActionRef creates a pointer to a pointer to an action, which can then be reseated.
+func NewActionRef() **Action {
+	var action *Action
+	return &action
+}
+
+// PointsToValidAction returns true if and only if the actionRef in question ultimately
+// points to an action that can have individual fields set.
+func PointsToValidAction(actionRef **Action) bool {
+	if actionRef == nil {
+		return false
+	}
+	if *actionRef == nil {
+		return false
+	}
+	return true
+}
+
 // An observation is a measurement associated with an event performed on a DUT.
 type Observation struct {
 	// MetricKind is the metric kind (e.g. battery percentage).
@@ -173,9 +191,9 @@ type QueryResult struct {
 // Metrics is a simple interface for logging
 // structured events and metrics.
 type Metrics interface {
-	// CreateOld records an action with observations. It returns the created observation
-	// and a token that can be used to modify future observations.
-	CreateOld(ctx context.Context, action *Action) (*Action, error)
+	// Create takes a double pointer to an action and reseats it to point
+	// to the new action on success.
+	Create(ctx context.Context, action **Action) error
 
 	// UpdateOld an action with observations.
 	UpdateOld(ctx context.Context, action *Action) (*Action, error)

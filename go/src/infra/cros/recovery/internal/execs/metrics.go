@@ -33,26 +33,32 @@ import (
 //
 type CloserFunc = func(context.Context, error)
 
-// NewMetric creates a new metric.
-func (a *RunArgs) NewMetric(ctx context.Context, kind string) (*metrics.Action, CloserFunc, error) {
+// NewMetric creates a new action reference.
+func (a *RunArgs) NewMetric(ctx context.Context, kind string, actionRef **metrics.Action) (CloserFunc, error) {
 	// Keep this function up to date with the call to args.Metrics.Create in recovery.go
 	if a == nil {
-		return nil, nil, errors.Reason("new metrics: run args cannot be nil").Err()
+		return nil, errors.Reason("new metrics: run args cannot be nil").Err()
+	}
+	if actionRef == nil {
+		return nil, errors.Reason("new metrics: actionRef cannot be nil").Err()
+	}
+	if *actionRef != nil {
+		return nil, errors.Reason("new metrics: contents of actionRef would be discarded").Err()
 	}
 	dutName := ""
 	if a.DUT != nil {
 		dutName = a.DUT.Name
 	}
 	startTime := time.Now()
-	action := &metrics.Action{
+	*actionRef = &metrics.Action{
 		ActionKind:     kind,
 		StartTime:      startTime,
 		SwarmingTaskID: a.SwarmingTaskID,
 		BuildbucketID:  a.BuildbucketID,
 		Hostname:       dutName,
 	}
-	m, c := createMetric(ctx, a.Metrics, action)
-	return m, c, nil
+	c := createMetric(ctx, a.Metrics, actionRef)
+	return c, nil
 }
 
 // CreateMetric creates a metric with an actionKind, and a startTime.
@@ -65,45 +71,50 @@ func (a *RunArgs) NewMetric(ctx context.Context, kind string) (*metrics.Action, 
 //  Note that it is necessary to explicitly defer evaluation of err to the
 //  end of the function.
 //
-//  action, closer := createMetric(ctx, ...)
+//  closer := createMetric(ctx, ...)
 //  if closer != nil {
 //    defer func() {
 //      closer(ctx, err)
 //    }()
 //  }
 //
-func createMetric(ctx context.Context, m metrics.Metrics, action *metrics.Action) (*metrics.Action, func(context.Context, error)) {
+func createMetric(ctx context.Context, m metrics.Metrics, actionRef **metrics.Action) func(context.Context, error) {
 	if m == nil {
-		return nil, nil
+		return nil
 	}
-	a, err := m.CreateOld(ctx, action)
-	if err != nil {
+	if err := m.Create(ctx, actionRef); err != nil {
 		log.Error(ctx, err.Error())
 	}
 	closer := func(ctx context.Context, e error) {
 		if m == nil {
-			log.Debug(ctx, "forgivable error while creating metric, nil metrics")
+			log.Debug(ctx, "Forgivable error while creating metric, nil metrics")
 			return
 		}
-		if a == nil {
-			log.Debug(ctx, "forgivable error while creating metric, nil action")
+		if actionRef == nil {
+			log.Debug(ctx, "Forgivable error while creating metric, nil action reference")
 			return
 		}
-		a.Status = metrics.ActionStatusUnspecified
+		if *actionRef == nil {
+			log.Debug(ctx, "Forgivable error while creating metric, action reference points to nil action")
+			return
+		}
+		(*actionRef).Status = metrics.ActionStatusUnspecified
 		// TODO(gregorynisbet): Consider strategies for multiple fail reasons.
 		if e != nil {
-			log.Debug(ctx, "Updating action %q of kind %q during close failed with reason %q", action.Name, action.ActionKind, e.Error())
-			a.Status = metrics.ActionStatusFail
-			a.FailReason = e.Error()
+			log.Debug(ctx, "Updating action %q of kind %q during close failed with reason %q", (*actionRef).Name, (*actionRef).ActionKind, e.Error())
+			(*actionRef).Status = metrics.ActionStatusFail
+			(*actionRef).FailReason = e.Error()
 		} else {
-			a.Status = metrics.ActionStatusSuccess
-			log.Debug(ctx, "Updating action %q of kind %q during close was successful", action.Name, action.ActionKind)
+			(*actionRef).Status = metrics.ActionStatusSuccess
+			log.Debug(ctx, "Updating action %q of kind %q during close was successful", (*actionRef).Name, (*actionRef).ActionKind)
 		}
-		_, err := m.UpdateOld(ctx, a)
-		if err != nil {
-			log.Error(ctx, "Updating action %q during close had error during upload: %s", action.Name, err.Error())
+		newAction, err := m.UpdateOld(ctx, *actionRef)
+		if err == nil {
+			*actionRef = newAction
+		} else {
+			log.Error(ctx, "Updating action %q during close had error during upload: %s", (*actionRef).Name, err.Error())
 		}
 		return
 	}
-	return a, closer
+	return closer
 }

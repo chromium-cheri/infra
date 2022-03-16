@@ -44,17 +44,19 @@ func sampleSleepExec(ctx context.Context, i *ExecInfo) error {
 // sampleMetricsAction sends a record to the metrics service.
 func sampleMetricsAction(ctx context.Context, ei *ExecInfo) error {
 	// TODO(gregorynisbet): Add more interesting information to the action.
-	action := &metrics.Action{}
+	actionRef := metrics.NewActionRef()
+	*actionRef = &metrics.Action{}
 	if ei.RunArgs.Metrics != nil {
-		action.StartTime = time.Now()
-		action, _ = ei.RunArgs.Metrics.CreateOld(ctx, action)
+		(*actionRef).StartTime = time.Now()
+		// TODO(gregorynisbet): Don't ignore error here.
+		ei.RunArgs.Metrics.Create(ctx, actionRef)
 		// TODO(gregorynisbet): Uncomment when update lands.
 		// defer func() { args.Metrics.Update(ctx, action) }()
 	}
 	// Test sleeping for one nanosecond. This will cause time to pass, which will be
 	// reflected in the action and therefore in Karte.
 	time.Sleep(time.Nanosecond)
-	action.StopTime = time.Now()
+	(*actionRef).StopTime = time.Now()
 	return nil
 }
 
