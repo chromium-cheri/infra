@@ -141,6 +141,30 @@
       },
       "revId": "78202a3e4d1a59d0c740cab81ca29accb0678802",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bc9b5a6_b5f7329e",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 1702,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-16T20:30:19Z",
+      "side": 1,
+      "message": "that sounds like it is good to established rule of paths if you want to update anything you need to provide path to update other ways it will not be updated.",
+      "parentUuid": "5e8fd483_22eaf48f",
+      "range": {
+        "startLine": 1702,
+        "startChar": 5,
+        "endLine": 1702,
+        "endChar": 26
+      },
+      "revId": "78202a3e4d1a59d0c740cab81ca29accb0678802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
