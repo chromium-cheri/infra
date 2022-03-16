@@ -173,9 +173,9 @@ type QueryResult struct {
 // Metrics is a simple interface for logging
 // structured events and metrics.
 type Metrics interface {
-	// CreateOld records an action with observations. It returns the created observation
-	// and a token that can be used to modify future observations.
-	CreateOld(ctx context.Context, action *Action) (*Action, error)
+	// Create takes a double pointer to an action and reseats it to point
+	// to the new action on success.
+	Create(ctx context.Context, action *Action) error
 
 	// UpdateOld an action with observations.
 	UpdateOld(ctx context.Context, action *Action) (*Action, error)

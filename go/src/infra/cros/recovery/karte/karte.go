@@ -28,6 +28,24 @@ func NewMetrics(ctx context.Context, c *kclient.Config, o ...kclient.Option) (me
 	return &client{impl: innerClient}, nil
 }
 
+// Create takes a reference to an action, creates the action in Karte, and reseats the action
+// reference on success.
+func (c *client) Create(ctx context.Context, action *metrics.Action) error {
+	if c == nil {
+		return errors.Reason("create: client cannot be nil").Err()
+	}
+	karteResp, err := c.impl.CreateAction(
+		ctx,
+		&kartepb.CreateActionRequest{
+			Action: convertActionToKarteAction(action),
+		},
+	)
+	if err == nil {
+		*action = *(convertKarteActionToAction(karteResp))
+	}
+	return errors.Annotate(err, "create").Err()
+}
+
 // CreateOld creates an action and returns the action that was just created.
 // Note that an action contains zero or more observations in it and that observations are not
 // separate.
