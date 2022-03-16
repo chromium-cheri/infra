@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "830e2c54_11bc75bb",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1068,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-16T01:08:05Z",
+      "side": 1,
+      "message": "errors messages are always in lower case. the logs starts from upper case.",
+      "range": {
+        "startLine": 1068,
+        "startChar": 31,
+        "endLine": 1068,
+        "endChar": 32
+      },
+      "revId": "0722578e4cf309569f4aab5f4611fcfabe83dcd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d22c7148_de11f83b",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1074,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-16T01:08:05Z",
+      "side": 1,
+      "message": "same, and other places",
+      "range": {
+        "startLine": 1074,
+        "startChar": 50,
+        "endLine": 1074,
+        "endChar": 52
+      },
+      "revId": "0722578e4cf309569f4aab5f4611fcfabe83dcd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

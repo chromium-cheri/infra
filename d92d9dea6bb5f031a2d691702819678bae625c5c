@@ -192,6 +192,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "21861408_7706740c",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1703,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-16T01:08:05Z",
+      "side": 1,
+      "message": "resolved in offline the condition to prevent the session to start which make sense.\n\nPlease add detail of why it is here or it make confuse at first time.",
+      "parentUuid": "5e76aae7_bc56287f",
+      "range": {
+        "startLine": 1703,
+        "startChar": 19,
+        "endLine": 1703,
+        "endChar": 21
+      },
+      "revId": "d92d9dea6bb5f031a2d691702819678bae625c5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f40db8cc_d3eb254b",
         "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
         "patchSetId": 2
@@ -368,6 +392,30 @@
       "side": 1,
       "message": "that seems to be the case from original code.  Maybe I can add warning message to indicate servo n\n```\nif servo :\u003d dut.GetPeripherals().GetServo(); servo !\u003d nil {\n\t\t\tservo.ServoType \u003d meta.GetServoType()\n\t\t\tservo.ServoTopology \u003d meta.GetServoTopology()\n\t\t\tservo.ServoComponent \u003d extractServoComponents(meta.GetServoType())\n\t\t}\n```",
       "parentUuid": "9780052b_827ee225",
+      "range": {
+        "startLine": 1755,
+        "startChar": 4,
+        "endLine": 1755,
+        "endChar": 16
+      },
+      "revId": "d92d9dea6bb5f031a2d691702819678bae625c5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74d7db3b_96fe959a",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1755,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-16T01:08:05Z",
+      "side": 1,
+      "message": "+1 to read from the dut again to avoid any issues",
+      "parentUuid": "d6b14fe3_677addbc",
       "range": {
         "startLine": 1755,
         "startChar": 4,
