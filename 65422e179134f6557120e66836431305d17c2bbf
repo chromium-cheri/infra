@@ -16,6 +16,69 @@
       "message": "Please take a look at the change after code refactor cl merged.\n\nThanks,\nDavid",
       "revId": "65422e179134f6557120e66836431305d17c2bbf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1ce4ce6_dd9eebe4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-16T21:51:28Z",
+      "side": 1,
+      "message": "LGTM % comment",
+      "revId": "65422e179134f6557120e66836431305d17c2bbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "073ab63f_f02bd008",
+        "filename": "go/src/infra/cros/recovery/config/config_servo.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-16T21:51:28Z",
+      "side": 1,
+      "message": "please add `\"servo_host_servod_stop\"` as first action.",
+      "range": {
+        "startLine": 451,
+        "startChar": 4,
+        "endLine": 451,
+        "endChar": 15
+      },
+      "revId": "65422e179134f6557120e66836431305d17c2bbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10132a8f_5bdf6c43",
+        "filename": "go/src/infra/cros/recovery/config/config_servo.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 502,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-16T21:51:28Z",
+      "side": 1,
+      "message": "order of actions here\n```\n\"servo_host_servod_stop\"\n\"servo_reboot_ec_on_dut\",\n\"reboot_dut_by_power_state:reset\",\n\"reflash_cr_50_fw_on_dut\",\n\"reset_ec_on_dut\",\n```\nplease correct me if order is different by python.",
+      "range": {
+        "startLine": 499,
+        "startChar": 5,
+        "endLine": 502,
+        "endChar": 23
+      },
+      "revId": "65422e179134f6557120e66836431305d17c2bbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
