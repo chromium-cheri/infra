@@ -16,6 +16,29 @@
       "message": "speak too early.  hopefully patch3 address all issues. ",
       "revId": "c9420f8e2c64a90309f3823951643dc0efe79beb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "312908f8_ec5389fb",
+        "filename": "go/src/infra/unifiedfleet/app/controller/asset.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-03-16T23:26:11Z",
+      "side": 1,
+      "message": "sorry didn\u0027t make this clearer, please move this to the machine.go instead having a separated transaction to update assets.",
+      "range": {
+        "startLine": 581,
+        "startChar": 2,
+        "endLine": 608,
+        "endChar": 33
+      },
+      "revId": "c9420f8e2c64a90309f3823951643dc0efe79beb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
