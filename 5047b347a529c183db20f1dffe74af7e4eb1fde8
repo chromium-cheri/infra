@@ -249,6 +249,24 @@
       "parentUuid": "801bfe50_d00e8617",
       "revId": "5047b347a529c183db20f1dffe74af7e4eb1fde8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b96ba6d_a401b984",
+        "filename": "3pp/httpd-php/install.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-03-16T01:57:16Z",
+      "side": 1,
+      "message": "I had a chance to check this on a 10.12 bot and the error is as follows:\n\ndyld: Library not loaded: /opt/s/w/ir/x/w/3pp/wd/tools/httpd-php/mac-amd64/httpd2.4.38.php7.3.31.chromium.1/checkout/build/lib/libexpat.1.dylib\n  Referenced from: /Users/chrome-bot/bryner/bin/./httpd\n  Reason: Incompatible library version: httpd requires version 10.0.0 or later, but libexpat.1.dylib provides version 7.0.0\nAbort trap: 6\n\nLooking at the load commands via \u0027otool -l\u0027 I can also see that while some libraries were changed to load via the relative path:\n\nLoad command 12\n          cmd LC_LOAD_DYLIB\n      cmdsize 48\n         name @rpath/libpcre.1.dylib (offset 24)\n   time stamp 2 Wed Dec 31 16:00:02 1969\n      current version 4.9.0\ncompatibility version 4.0.0\n\nlibexpat was not:\n\nLoad command 14\n          cmd LC_LOAD_DYLIB\n      cmdsize 144\n         name /opt/s/w/ir/x/w/3pp/wd/tools/httpd-php/mac-amd64/httpd2.4.38.php7.3.31.chromium.1/checkout/build/lib/libexpat.1.dylib (offset 24)\n   time stamp 2 Wed Dec 31 16:00:02 1969\n      current version 10.7.0\ncompatibility version 10.0.0\n\nIt appears that libexpat was linked via the name libexpat.1.dylib, rather than libexpat.1.8.7 dylib, so we miss changing the load path in the binary. A fix may be as easy as changing lib/libexpat.1.8.7.dylib to lib/libexpat.1.dylib in install.sh. I think we should do this ASAP even though it appears to work on 10.14+, because I don\u0027t know where it\u0027s getting libexpat from and whether it\u0027s guaranteed to be compatible.\n\nFurthermore, I think it would be a good validity check in install.sh to run \"otool -l\" on all binaries and libraries, and fail if ${build} appears anywhere in the output, this would indicate an absolute path that we missed.",
+      "parentUuid": "c910a302_8324b824",
+      "revId": "5047b347a529c183db20f1dffe74af7e4eb1fde8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
