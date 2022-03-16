@@ -283,6 +283,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e64f7f27_97275c24",
+        "filename": "go/src/infra/cros/cmd/labpack/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2022-03-16T20:39:43Z",
+      "side": 1,
+      "message": "But reading through the nesting and out it seems like the error is just returned and there is no other logic that gets executed. Might be reading this wrong?",
+      "parentUuid": "95bdf32d_3cc8847e",
+      "revId": "ec1ecbe63eb732a6397c04fbbf04d371044a03c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "99fec0a6_3a0a0431",
         "filename": "go/src/infra/cros/cmd/labpack/main.go",
         "patchSetId": 2
@@ -405,6 +423,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e5d6531_81b01f1f",
+        "filename": "go/src/infra/cros/cmd/labpack/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2022-03-16T20:39:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "50ed9311_64d16937",
+      "revId": "ec1ecbe63eb732a6397c04fbbf04d371044a03c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "abcd8031_85a4dad7",
@@ -436,6 +472,24 @@
       "side": 1,
       "message": "I\u0027m more interested, at least initially, in whether we canceled the upload task or not than whether it was successful.\n\nIn the future there are going to be a bunch of cases where upload was partially successful ... so failure isn\u0027t binary in this case.\n\nThe status is also a constant, either `interrupted` or `completed`. It can safely be printed without confirming that error is non-nil.",
       "parentUuid": "abcd8031_85a4dad7",
+      "revId": "ec1ecbe63eb732a6397c04fbbf04d371044a03c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "715c0823_96c84cbf",
+        "filename": "go/src/infra/cros/cmd/labpack/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2022-03-16T20:39:43Z",
+      "side": 1,
+      "message": "But you could have errors like incorrect source dir, etc. right?\n\nAlso the log level right now always prints it out at error — where as it could be info, warning, or error based on `completed`, `interrupted`, or `err !\u003d nil` is what I was thinking.",
+      "parentUuid": "36e2c2f2_21f621ba",
       "revId": "ec1ecbe63eb732a6397c04fbbf04d371044a03c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
