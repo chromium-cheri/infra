@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1dc02874_88b82b86",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-03-16T03:44:46Z",
+      "side": 1,
+      "message": "LGTM, except that could you move\n\n\"if err :\u003d req.Validate(); err !\u003d nil {\n\t\tlogging.Errorf(ctx, \"UpdateDeviceRecoverData request validate fail - %s\", err.Error())\n\t\treturn nil, err\n\t}\"\n\t\nfrom next CL to this CL?",
+      "revId": "779c6913b3e89b11289641d1b04cf7b95e743017",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a8f5edec_e2718c76",
