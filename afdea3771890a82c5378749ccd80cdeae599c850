@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e0d5eb8_6cdc3b19",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/attacheddevicehost/add_attached_device_host.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-03-16T17:28:15Z",
+      "side": 1,
+      "message": "Sorry for missed this part earlier, but manufacturer, osVersion and assocHostPort are optional. Wondering if any of them are required from browser lab, if not we probably can remove check for them.",
+      "revId": "afdea3771890a82c5378749ccd80cdeae599c850",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
