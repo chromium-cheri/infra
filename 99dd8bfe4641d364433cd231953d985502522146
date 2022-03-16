@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "045c7758_782de74a",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/ConfrimBackModal.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2022-03-16T20:17:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "87b58ce1_96889eae",
+      "range": {
+        "startLine": 1,
+        "startChar": 12,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "99dd8bfe4641d364433cd231953d985502522146",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5cae9445_8593dfe3",
@@ -71,6 +95,30 @@
       "writtenOn": "2022-03-16T00:02:56Z",
       "side": 1,
       "message": "Nit: This file\u0027s name has a typo - should match this name",
+      "range": {
+        "startLine": 30,
+        "startChar": 16,
+        "endLine": 30,
+        "endChar": 32
+      },
+      "revId": "99dd8bfe4641d364433cd231953d985502522146",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5283042f_0aaef028",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/ConfrimBackModal.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2022-03-16T20:17:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5cae9445_8593dfe3",
       "range": {
         "startLine": 30,
         "startChar": 16,
@@ -104,6 +152,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bc7b624_9a8196d2",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/ConfrimBackModal.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2022-03-16T20:17:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6286ba38_e92f2e0b",
+      "range": {
+        "startLine": 43,
+        "startChar": 27,
+        "endLine": 43,
+        "endChar": 50
+      },
+      "revId": "99dd8bfe4641d364433cd231953d985502522146",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "45264e36_b7e4d997",
@@ -127,6 +199,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f7ac338_71044f21",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/ConfrimBackModal.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2022-03-16T20:17:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "45264e36_b7e4d997",
+      "range": {
+        "startLine": 44,
+        "startChar": 29,
+        "endLine": 44,
+        "endChar": 31
+      },
+      "revId": "99dd8bfe4641d364433cd231953d985502522146",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "342b9f68_9c0acc3c",
@@ -140,6 +236,30 @@
       "writtenOn": "2022-03-16T00:02:56Z",
       "side": 1,
       "message": "Nit: spaces around -",
+      "range": {
+        "startLine": 55,
+        "startChar": 30,
+        "endLine": 55,
+        "endChar": 31
+      },
+      "revId": "99dd8bfe4641d364433cd231953d985502522146",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ea167a0_201d471e",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/DotMobileStepper.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2022-03-16T20:17:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "342b9f68_9c0acc3c",
       "range": {
         "startLine": 55,
         "startChar": 30,
