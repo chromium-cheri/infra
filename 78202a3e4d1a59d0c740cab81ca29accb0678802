@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e618f52_e766b0f1",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 1075,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-03-16T04:04:49Z",
+      "side": 1,
+      "message": "Now this part is only for validation? I roughtly remembered before there\u0027s no error reporting and you reset hostname or dutstate.hostname...please move it to a helper function with input res and output error.",
+      "range": {
+        "startLine": 1066,
+        "startChar": 1,
+        "endLine": 1075,
+        "endChar": 2
+      },
+      "revId": "78202a3e4d1a59d0c740cab81ca29accb0678802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "136ad01f_872f69b5",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 1702,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-03-16T04:04:49Z",
+      "side": 1,
+      "message": "I feel the operation here is not that consistency, you may need to add some comments to protobuf if the inconsistency is expected. \n\n1) for some fields, if the new value is nil, then it\u0027s not get updated, e.g. resourceState, WifiRouters. But other fields still get updated, e.g. servo.\n\n2) for some fields, if the old value is nil, then it\u0027s not get updated, e.g. servo. But other fields don\u0027t meet this requirements.\n\n3) this only happens when you update labdata. For dutdata, seems you update whatever gets passed in without any check without checking old/new value.",
+      "range": {
+        "startLine": 1702,
+        "startChar": 5,
+        "endLine": 1702,
+        "endChar": 26
+      },
+      "revId": "78202a3e4d1a59d0c740cab81ca29accb0678802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
