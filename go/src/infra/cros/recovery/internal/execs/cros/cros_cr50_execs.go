@@ -15,7 +15,14 @@ import (
 
 	"infra/cros/recovery/internal/execs"
 	"infra/cros/recovery/internal/log"
+	"infra/cros/recovery/logger/metrics"
 	"infra/cros/recovery/tlw"
+)
+
+const (
+	// lastRecordedCr50FwReflashTimeKeyword is the name/kind in the karte metrics
+	// used for query or update the cr 50 fw reflash information.
+	lastRecordedCr50FwReflashTimeKeyword = "cr50_flash"
 )
 
 // updateCr50LabelExec will update the DUT's Cr50Phase state into the corresponding Cr50 state.
@@ -105,6 +112,25 @@ func reflashCr50FwExec(ctx context.Context, info *execs.ExecInfo) error {
 	} else {
 		updateCmd = fmt.Sprintf(updateCmd, "prod")
 	}
+	karteAction := &metrics.Action{
+		AssetTag:   info.RunArgs.DUT.Id,
+		ActionKind: lastRecordedCr50FwReflashTimeKeyword,
+		StartTime:  time.Now(),
+		Hostname:   info.RunArgs.ResourceName,
+		Status:     metrics.ActionStatusFail,
+	}
+	karteAction, mErr := info.RunArgs.Metrics.Create(ctx, karteAction)
+	if mErr != nil {
+		log.Debug(ctx, "reflash cr50 firmware: cannot create karte metrics: %s", mErr)
+	}
+	defer func() {
+		// Recoding cr 50 fw reflash to Karte.
+		log.Debug(ctx, "Updating cr 50 fw reflash record to Karte.")
+		karteAction.StopTime = time.Now()
+		if _, mErr := info.RunArgs.Metrics.Update(ctx, karteAction); mErr != nil {
+			log.Debug(ctx, "Reflash cr 50 fw: Metrics error: %s", mErr)
+		}
+	}()
 	run := info.NewRunner(info.RunArgs.DUT.Name)
 	// For "gsctool", we use the traditional runner because the exit code of both 0 and 1
 	// indicates successful execution of the command.
@@ -115,25 +141,60 @@ func reflashCr50FwExec(ctx context.Context, info *execs.ExecInfo) error {
 	if err != nil {
 		errorCode, ok := errors.TagValueIn(execs.ErrCodeTag, err)
 		if !ok {
+			karteAction.FailReason = "reflash cr 50 fw: cannot find error code"
 			return errors.Annotate(err, "reflash cr 50 fw: cannot find error code").Err()
 		}
 		if errorCode != 1 {
+			karteAction.FailReason = fmt.Sprintf("reflash cr 50 fw: fail to flash %q", info.RunArgs.DUT.Cr50Phase)
 			return errors.Annotate(err, "reflash cr 50 fw: fail to flash %q", info.RunArgs.DUT.Cr50Phase).Err()
 		}
 	}
 	log.Debug(ctx, "cr 50 fw update successfully.")
 	// reboot the DUT for the reflash of the cr 50 fw to be effective.
-	if out, err := run(ctx, 30*time.Second, "reboot && exit"); err != nil {
+	if out, err := run(ctx, 30*time.Second, dutRebootAndExitCmd); err != nil {
 		// Client closed connected as rebooting.
 		log.Debug(ctx, "Client exit as device rebooted: %s", err)
+		karteAction.FailReason = fmt.Sprintf("%s : reflash cr 50 fw", err)
 		return errors.Annotate(err, "reflash cr 50 fw").Err()
 	} else {
 		log.Debug(ctx, "Stdout: %s", out)
 	}
-	// TODO: (@yunzhiyu & @gregorynisbet)
-	// Record cr50 fw update attempt along with time to Karte.
+	karteAction.Status = metrics.ActionStatusSuccess
 	log.Debug(ctx, "waiting for %d seconds to let cr50 fw reflash be effective.", waitTimeout)
 	time.Sleep(waitTimeout)
+	return nil
+}
+
+// isTimeToReflashCr50FwExec checks whether it is ok to relash cr 50 fw on the DUT now based on the record from Karte.
+// Karte Metrics give us the last time this particular DUT reflashed its fw.
+//
+// The goal is to limit the number of reflash times to once per once per day to avoid over-flashing the device.
+func isTimeToReflashCr50FwExec(ctx context.Context, info *execs.ExecInfo) error {
+	metric := info.RunArgs.Metrics
+	if metric == nil {
+		return errors.Reason("is time to refalsh cr 50 fw: karte metric has not been initilized").Err()
+	}
+	karteQuery := &metrics.Query{
+		AssetTag:   info.RunArgs.DUT.Id,
+		ActionKind: lastRecordedCr50FwReflashTimeKeyword,
+	}
+	queryRes, err := metric.Search(ctx, karteQuery)
+	if err != nil {
+		return errors.Annotate(err, "is time to reflash cr 50").Err()
+	}
+	matchedQueryResCount := len(queryRes.Actions)
+	if matchedQueryResCount == 0 {
+		log.Debug(ctx, "Is time to reflash cr 50 fw: No last time cr 50 fw reflash time record found. Ok to Reflash.")
+		return nil
+	}
+	// Grabbing the most recent Karte response that
+	karteAction := queryRes.Actions[0]
+	lastCr50FwReflashTime := karteAction.StopTime
+	log.Info(ctx, "Found last time cr 50 fw reflash on the DUT: %v", lastCr50FwReflashTime)
+	if time.Since(lastCr50FwReflashTime) < time.Hour*24 {
+		log.Debug(ctx, "Cannot reflash cr 50 fw on DUT right now, since the last time it flashed is less than 1 day from now.")
+		return errors.Reason("is time to reflash cr 50 fw: cannot reflash cr 50 right now: last time relashed: %v is less than 1 day away", lastCr50FwReflashTime).Err()
+	}
 	return nil
 }
 
@@ -141,4 +202,5 @@ func init() {
 	execs.Register("cros_update_cr50_label", updateCr50LabelExec)
 	execs.Register("cros_update_cr50_key_id_label", updateCr50KeyIdLabelExec)
 	execs.Register("reflash_cr_50_fw", reflashCr50FwExec)
+	execs.Register("is_time_to_reflash_cr50_fw", isTimeToReflashCr50FwExec)
 }
