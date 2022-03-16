@@ -16,6 +16,24 @@
       "message": "Hi Brian, will this fix the issue on mac10.12 and 10.13? Or what is the impact of this?",
       "revId": "ab9fe6d7ff36da5e830989a95fa166291bf90765",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e2fd4d3_019d8f9c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1476473
+      },
+      "writtenOn": "2022-03-16T15:53:51Z",
+      "side": 1,
+      "message": "I just see your comment in the other CL. So pls ignore this, and thanks for the fix.\n\nI will make a follow up change from my side also.",
+      "parentUuid": "28fed647_b520c2e9",
+      "revId": "ab9fe6d7ff36da5e830989a95fa166291bf90765",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
