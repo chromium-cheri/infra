@@ -246,6 +246,30 @@
       },
       "revId": "7d0e6d2a22c058b8a62076e5197f73a92e299998",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5ac6d88_7012e7f4",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-03-16T20:06:02Z",
+      "side": 1,
+      "message": "Offline talk, since the isNotInDevModeExec is comparing string value of the \"0\", no need to extend the helper function to be accepting interfaces.",
+      "parentUuid": "6722f3e8_9f1ae4a2",
+      "range": {
+        "startLine": 385,
+        "startChar": 24,
+        "endLine": 385,
+        "endChar": 42
+      },
+      "revId": "7d0e6d2a22c058b8a62076e5197f73a92e299998",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

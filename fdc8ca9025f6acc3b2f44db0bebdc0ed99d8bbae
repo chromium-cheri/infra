@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5b6ad1c_f6f416ce",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-03-16T20:06:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d670d48c_ecec58e9",
+      "range": {
+        "startLine": 419,
+        "startChar": 2,
+        "endLine": 419,
+        "endChar": 23
+      },
+      "revId": "fdc8ca9025f6acc3b2f44db0bebdc0ed99d8bbae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8e1613f7_efd33ea7",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-03-15T22:44:49Z",
       "side": 1,
       "message": "i think order is wrong, need to be like:\n```\n\"Set default boot as disk\",\n\"Quick provision OS\",\n\"Install OS in recovery mode by booting from servo USB-drive\",\n```",
+      "range": {
+        "startLine": 427,
+        "startChar": 4,
+        "endLine": 429,
+        "endChar": 31
+      },
+      "revId": "fdc8ca9025f6acc3b2f44db0bebdc0ed99d8bbae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c762ed82_2e813035",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-03-16T20:06:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e1613f7_efd33ea7",
       "range": {
         "startLine": 427,
         "startChar": 4,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c844b37_0c1d3251",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 994,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-03-16T20:06:02Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0a6b6bf0_f2e5c114",
+      "range": {
+        "startLine": 994,
+        "startChar": 14,
+        "endLine": 994,
+        "endChar": 37
+      },
+      "revId": "fdc8ca9025f6acc3b2f44db0bebdc0ed99d8bbae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3fd30268_04a3a440",
@@ -87,6 +159,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "062bb321_74aa5c7a",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/cros.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-03-16T20:06:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3fd30268_04a3a440",
+      "revId": "fdc8ca9025f6acc3b2f44db0bebdc0ed99d8bbae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "04f981bd_995ca7ad",
@@ -100,6 +190,30 @@
       "writtenOn": "2022-03-15T22:44:49Z",
       "side": 1,
       "message": "MatchCrossystemValueToExpectation",
+      "range": {
+        "startLine": 58,
+        "startChar": 5,
+        "endLine": 58,
+        "endChar": 38
+      },
+      "revId": "fdc8ca9025f6acc3b2f44db0bebdc0ed99d8bbae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08d4cbd1_e85abff3",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/cros.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-03-16T20:06:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "04f981bd_995ca7ad",
       "range": {
         "startLine": 58,
         "startChar": 5,
@@ -133,6 +247,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec84da39_a053dfa3",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/cros.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-03-16T20:06:02Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d77eb600_e59e4615",
+      "range": {
+        "startLine": 59,
+        "startChar": 12,
+        "endLine": 59,
+        "endChar": 60
+      },
+      "revId": "fdc8ca9025f6acc3b2f44db0bebdc0ed99d8bbae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dcd1cc49_17c65a76",
@@ -146,6 +284,30 @@
       "writtenOn": "2022-03-15T22:44:49Z",
       "side": 1,
       "message": "UpdateCrossystem? typo",
+      "range": {
+        "startLine": 73,
+        "startChar": 5,
+        "endLine": 73,
+        "endChar": 21
+      },
+      "revId": "fdc8ca9025f6acc3b2f44db0bebdc0ed99d8bbae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d93abb21_c4d31424",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/cros.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-03-16T20:06:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dcd1cc49_17c65a76",
       "range": {
         "startLine": 73,
         "startChar": 5,
@@ -173,6 +335,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bf7fe5f_97874d0c",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-03-16T20:06:02Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4bcce851_b24c0644",
+      "revId": "fdc8ca9025f6acc3b2f44db0bebdc0ed99d8bbae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "72abcb34_19ebb15e",
@@ -190,6 +370,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "df33858a_49d12da9",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-03-16T20:06:02Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "72abcb34_19ebb15e",
+      "revId": "fdc8ca9025f6acc3b2f44db0bebdc0ed99d8bbae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bf51c689_a8e55a4b",
@@ -203,6 +401,30 @@
       "writtenOn": "2022-03-15T22:44:49Z",
       "side": 1,
       "message": "offline talk: make it just `value` as always receiving the string and compare with that.",
+      "range": {
+        "startLine": 379,
+        "startChar": 31,
+        "endLine": 379,
+        "endChar": 43
+      },
+      "revId": "fdc8ca9025f6acc3b2f44db0bebdc0ed99d8bbae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8269eb74_ea7b3a68",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-03-16T20:06:02Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "bf51c689_a8e55a4b",
       "range": {
         "startLine": 379,
         "startChar": 31,
