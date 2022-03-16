@@ -265,6 +265,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "95bdf32d_3cc8847e",
+        "filename": "go/src/infra/cros/cmd/labpack/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-03-16T18:25:08Z",
+      "side": 1,
+      "message": "I don\u0027t think this error should interrupt the normal flow of execution. Labpack is supposed to be somewhat tolerant of missing information in its environment.",
+      "parentUuid": "9c5999fb_38e20e3d",
+      "revId": "ec1ecbe63eb732a6397c04fbbf04d371044a03c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "99fec0a6_3a0a0431",
         "filename": "go/src/infra/cros/cmd/labpack/main.go",
         "patchSetId": 2
@@ -371,6 +389,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "50ed9311_64d16937",
+        "filename": "go/src/infra/cros/cmd/labpack/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-03-16T18:25:08Z",
+      "side": 1,
+      "message": "I ended up changing the implementation to take a context after changing the implementation to use context.WithCancel internally.",
+      "parentUuid": "efebdcbb_53340ac7",
+      "revId": "ec1ecbe63eb732a6397c04fbbf04d371044a03c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "abcd8031_85a4dad7",
         "filename": "go/src/infra/cros/cmd/labpack/main.go",
         "patchSetId": 2
@@ -382,6 +418,24 @@
       "writtenOn": "2022-03-15T21:23:49Z",
       "side": 1,
       "message": "Don\u0027t you want to check `err` first though?",
+      "revId": "ec1ecbe63eb732a6397c04fbbf04d371044a03c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36e2c2f2_21f621ba",
+        "filename": "go/src/infra/cros/cmd/labpack/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-03-16T18:25:08Z",
+      "side": 1,
+      "message": "I\u0027m more interested, at least initially, in whether we canceled the upload task or not than whether it was successful.\n\nIn the future there are going to be a bunch of cases where upload was partially successful ... so failure isn\u0027t binary in this case.\n\nThe status is also a constant, either `interrupted` or `completed`. It can safely be printed without confirming that error is non-nil.",
+      "parentUuid": "abcd8031_85a4dad7",
       "revId": "ec1ecbe63eb732a6397c04fbbf04d371044a03c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
