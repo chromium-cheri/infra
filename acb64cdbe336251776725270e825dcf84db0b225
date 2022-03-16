@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "adc68a0b_03df3629",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2022-03-16T01:11:50Z",
+      "side": 1,
+      "message": "This CL will use a dynamic port instead of fix port for cros-dut during test execution. It also copy the polling code from tast to do polling. Please review. Thanks.",
+      "revId": "acb64cdbe336251776725270e825dcf84db0b225",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
