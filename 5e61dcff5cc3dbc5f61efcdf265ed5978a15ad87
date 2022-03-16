@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fec484e_b7699238",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-03-16T19:25:16Z",
+      "side": 1,
+      "message": "LGTM %comments",
+      "revId": "5e61dcff5cc3dbc5f61efcdf265ed5978a15ad87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a0b96cb_fdb2a5a8",
+        "filename": "go/src/infra/cros/recovery/karte/karte.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-03-16T19:25:16Z",
+      "side": 1,
+      "message": "Please mention in the comment that `CreateOld` didn\u0027t change the action passed in in-place.\n\nSo that we have comparison between `CreateOld` and `Create`.",
+      "range": {
+        "startLine": 34,
+        "startChar": 17,
+        "endLine": 34,
+        "endChar": 26
+      },
+      "revId": "5e61dcff5cc3dbc5f61efcdf265ed5978a15ad87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b3b3772_1739d578",
+        "filename": "go/src/infra/cros/recovery/karte/karte.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-03-16T19:25:16Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 50,
+        "startChar": 17,
+        "endLine": 50,
+        "endChar": 26
+      },
+      "revId": "5e61dcff5cc3dbc5f61efcdf265ed5978a15ad87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56207f31_ebe55685",
+        "filename": "go/src/infra/cros/recovery/karte/karte.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-03-16T19:25:16Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 66,
+        "startChar": 17,
+        "endLine": 66,
+        "endChar": 26
+      },
+      "revId": "5e61dcff5cc3dbc5f61efcdf265ed5978a15ad87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
