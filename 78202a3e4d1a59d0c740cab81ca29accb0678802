@@ -93,6 +93,30 @@
       },
       "revId": "78202a3e4d1a59d0c740cab81ca29accb0678802",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85bee076_3fc461b2",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 1702,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-16T17:40:20Z",
+      "side": 1,
+      "message": "Yes we want single request to simplify communication. i understand the concern but nil in some fields is a full data.\n\nI think the idea was to keep everything as it is in old request just add dut_state that will simplify migration for now.\n\nI think we need established\n1) any data on request can be nil which mean this section is not expected to be updated.\n2) we will have cases when some fields is nil and it treated differently\n\nin this case of this function i think we just need to split update of dut_state and lab_data as separate field and create separate function for them.",
+      "parentUuid": "964b53df_c6278e51",
+      "range": {
+        "startLine": 1702,
+        "startChar": 5,
+        "endLine": 1702,
+        "endChar": 26
+      },
+      "revId": "78202a3e4d1a59d0c740cab81ca29accb0678802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
