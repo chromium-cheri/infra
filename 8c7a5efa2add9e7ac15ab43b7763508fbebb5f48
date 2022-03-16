@@ -108,6 +108,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f09e4f2_3835605a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2022-03-16T22:46:23Z",
+      "side": 1,
+      "message": "In that case you still need that leading `*` for `action`.\n\n```\n*action \u003d *convertKarteActionToAction(karteResp)\n```\n\nhttps://go.dev/play/p/2Ob75YYa10R\n\n```\npackage main\n\nimport \"fmt\"\n\ntype action struct {\n\ti int\n}\n\nfunc main() {\n\ta :\u003d \u0026action{5}\n\tfmt.Println(a)\n\tupdateBad(a)\n\tfmt.Println(a)\n\tupdateGood(a)\n\tfmt.Println(a)\n}\n\nfunc updateGood(a *action) {\n\t*a \u003d *new()\n}\n\nfunc updateBad(a *action) {\n\ta \u003d new()\n}\n\nfunc new() *action {\n\treturn \u0026action{10}\n}\n```\n\n```\n\u0026{5}\n\u0026{5}\n\u0026{10}\n```",
+      "parentUuid": "216e0197_c14f93e3",
+      "revId": "8c7a5efa2add9e7ac15ab43b7763508fbebb5f48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "4799bc50_dce3b6e7",
