@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "d82c48c1_e8c25844",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2022-03-16T21:52:17Z",
+      "side": 1,
+      "message": "I don\u0027t think you need a pointer to a pointer for that.\n\nhttps://go.dev/play/p/IEEet9EsqsF\n\n```\npackage main\n\nimport \"fmt\"\n\ntype action struct {\n\ti int\n}\n\nfunc main() {\n\ta :\u003d \u0026action{5}\n\tfmt.Println(a)\n\tupdate(a)\n\tfmt.Println(a)\n}\n\nfunc update(a *action) {\n\t*a \u003d action{10}\n}\n```\n\n```\n\u0026{5}\n\u0026{10}\n```",
+      "parentUuid": "402205ac_d693f99e",
+      "revId": "8c7a5efa2add9e7ac15ab43b7763508fbebb5f48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "4799bc50_dce3b6e7",
