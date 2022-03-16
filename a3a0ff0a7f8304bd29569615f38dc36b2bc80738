@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a82963ee_ad401d81",
+        "filename": "3pp/httpd-php/install.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-03-16T04:32:09Z",
+      "side": 1,
+      "message": "There should be no need to make applying these patches conditional. They don\u0027t affect behavior on non-Mac platforms, as I understand it.",
+      "revId": "a3a0ff0a7f8304bd29569615f38dc36b2bc80738",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b976abd0_c5926f17",
+        "filename": "3pp/httpd-php/install.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-03-16T04:32:09Z",
+      "side": 1,
+      "message": "This also shouldn\u0027t need to be conditional, the --host will not hurt anything on Linux.",
+      "revId": "a3a0ff0a7f8304bd29569615f38dc36b2bc80738",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7920143e_04af92ac",
+        "filename": "3pp/httpd-php/install.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-03-16T04:32:09Z",
+      "side": 1,
+      "message": "See https://chromium-review.googlesource.com/c/infra/infra/+/3527476 , please double check that these are the names the library is linked as in the binary. Otherwise, they will not be used even if LD_LIBRARY_PATH is set.\n\nYou can verify this by running \"ldd\" on the binary. I suspect (though not 100% sure) that for lib_files they probably should have at least a major version, like libz.so.1.",
+      "revId": "a3a0ff0a7f8304bd29569615f38dc36b2bc80738",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
