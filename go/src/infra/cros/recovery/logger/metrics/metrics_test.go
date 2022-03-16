@@ -59,18 +59,17 @@ func TestNewMetrics(t *testing.T) {
 	l := newFakeLogger().(*fakeLogger)
 	m := NewLogMetrics(l)
 
-	m.CreateOld(
-		ctx,
-		&Action{
-			SwarmingTaskID: "a",
-			ActionKind:     "b",
-			Observations: []*Observation{
-				{
-					MetricKind: "c",
-				},
+	actionRef := NewActionRef()
+	*actionRef = &Action{
+		SwarmingTaskID: "a",
+		ActionKind:     "b",
+		Observations: []*Observation{
+			{
+				MetricKind: "c",
 			},
 		},
-	)
+	}
+	m.Create(ctx, actionRef)
 
 	actual := l.messages["debug"]
 
