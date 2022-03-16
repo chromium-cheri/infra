@@ -233,3 +233,11 @@ done
 for f in ${libexec_files}; do
   install_name_tool -id "@rpath/../libexec/$(basename "${f}")" "${out}/${f}"
 done
+
+# Verify that no absolute build paths have leaked into the output.
+for f in ${bin_files} ${lib_files} ${libexec_files}; do
+  if otool -l "${out}/${f}" | grep ${build}; then
+    echo "ERROR: Absolute path found in binary ${f}"
+    exit 1
+  fi
+done
