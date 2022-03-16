@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f159e854_e0c47709",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2022-03-16T21:47:49Z",
+      "side": 1,
+      "message": "Had to add some additional logic to properly show all changes that might affect any one of the packages being released.",
+      "revId": "19d20472adef80d1d279c06e197451558c314fef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
