@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bae7712b_358fe3af",
+        "filename": "go/src/infra/cros/recovery/karte/karte.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2022-03-16T23:50:09Z",
+      "side": 1,
+      "message": "Maybe do this even if it is negative since `Limit` is a signed `int`.",
+      "revId": "c2d783184347f958c4e73359f400b7c6110883d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
