@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "402205ac_d693f99e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-03-16T21:42:00Z",
+      "side": 1,
+      "message": "Ah, sorry, the commit message in the CL immediately below this one stackwise (https://chromium-review.googlesource.com/c/infra/infra/+/3529780) has a more complete explanation.\n\nBasically, the way that the old metrics API worked is really weird.\n\nIt had the following signature:\n\nUpdate(context.Context, *metrics.Action) (*metrics.Action, error)\n\nThe way it was intended to work was similar to `append`, which, in a certain sense, invalidates the argument that it is given and returns the new thing that you are supposed to use instead.\n\nOtabek, David, and I discussed yesterday how to make this API more difficult to misuse, and one idea that was floated around was to use a pointer-to-pointer.\n\nI implemented this change earlier today (for Create) only so far and I\u0027m pleased with the results.\n\nClient code can now create an actionRef at the top of the function body and then just pass it in and the argument will get mutated as necessary.\n\nI\u0027m using a **Action instead of an *Action because, most of the time, the Action will be replaced under the hood with an entirely new thing based on the response from the RPC service. It also avoids the need for a `SetFields` function or something to copy fields over from one struct to another which seems error-prone.",
+      "parentUuid": "6c2b771c_77c6f6b8",
+      "revId": "8c7a5efa2add9e7ac15ab43b7763508fbebb5f48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "4799bc50_dce3b6e7",
