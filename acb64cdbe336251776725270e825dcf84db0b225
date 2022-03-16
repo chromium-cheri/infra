@@ -64,6 +64,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6dd7d55e_66556309",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/services/services.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2022-03-16T22:40:18Z",
+      "side": 1,
+      "message": "This is for the cros-provision run (aka cros-tool-runner provision). It always use private network and it need to work with only one dut so it can use a fix port, 80 in this case.",
+      "parentUuid": "df03990e_4c6addaf",
+      "range": {
+        "startLine": 66,
+        "startChar": 82,
+        "endLine": 66,
+        "endChar": 84
+      },
+      "revId": "acb64cdbe336251776725270e825dcf84db0b225",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87ed8dec_c868493c",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/services/services.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2022-03-16T22:40:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e01d39f_7b44a380",
+      "range": {
+        "startLine": 66,
+        "startChar": 82,
+        "endLine": 66,
+        "endChar": 84
+      },
+      "revId": "acb64cdbe336251776725270e825dcf84db0b225",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b65b52f5_3a29d6c9",
@@ -77,6 +125,30 @@
       "writtenOn": "2022-03-16T20:51:15Z",
       "side": 1,
       "message": "good point, I vote its probably not good idea as it breaks the idea of hermetic tests, especially if its a silent fallback",
+      "range": {
+        "startLine": 79,
+        "startChar": 5,
+        "endLine": 79,
+        "endChar": 9
+      },
+      "revId": "acb64cdbe336251776725270e825dcf84db0b225",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc0531d6_d959364f",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/services/services.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2022-03-16T22:40:18Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b65b52f5_3a29d6c9",
       "range": {
         "startLine": 79,
         "startChar": 5,
@@ -110,6 +182,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "593cf1e0_b6b8fe5e",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/services/services.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2022-03-16T22:40:18Z",
+      "side": 1,
+      "message": "I have filed a new buganzier: b/225046577",
+      "parentUuid": "6fe8c0fe_80eb4e79",
+      "range": {
+        "startLine": 305,
+        "startChar": 5,
+        "endLine": 305,
+        "endChar": 18
+      },
+      "revId": "acb64cdbe336251776725270e825dcf84db0b225",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ba308968_d19aa1df",
@@ -123,6 +219,24 @@
       "writtenOn": "2022-03-16T20:51:15Z",
       "side": 1,
       "message": "I think 1 second still has no guarantee that the port exists.\n\n\nI would lean towards moving this into a poll as well\n\n\"\"\"While time \u003c startTime + timeOut:\n    \u003csearch for the port string\u003e\n\n\"\"\"",
+      "revId": "acb64cdbe336251776725270e825dcf84db0b225",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4100f20d_1299c9ab",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/services/services.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2022-03-16T22:40:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba308968_d19aa1df",
       "revId": "acb64cdbe336251776725270e825dcf84db0b225",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
