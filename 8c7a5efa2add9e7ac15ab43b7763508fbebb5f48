@@ -90,6 +90,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "216e0197_c14f93e3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-03-16T22:35:45Z",
+      "side": 1,
+      "message": "convertKarteActionToAction(karteResp) is returning a pointer though.\n\nThe only way \n\n```\n*action \u003d convertKarteActionToAction(karteResp)\n```\n\nwill work is that convertKarteActionToAction is actually returning a struct value instead of the pointer to that.\n\nBut that would require changing this function\u0027s return type, which seems kind of wierd because of most function returns of a struct is its pointer instead of its value.",
+      "parentUuid": "a47bc92a_0e388739",
+      "revId": "8c7a5efa2add9e7ac15ab43b7763508fbebb5f48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "4799bc50_dce3b6e7",
