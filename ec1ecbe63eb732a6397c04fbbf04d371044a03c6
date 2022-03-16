@@ -274,6 +274,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2213bedc_bedc0bae",
+        "filename": "go/src/infra/cros/cmd/labpack/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-03-16T18:16:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e44f4290_770c2ca5",
+      "range": {
+        "startLine": 133,
+        "startChar": 20,
+        "endLine": 133,
+        "endChar": 46
+      },
+      "revId": "ec1ecbe63eb732a6397c04fbbf04d371044a03c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cb7e5f0f_5ad6bbc4",
@@ -339,6 +363,24 @@
       "writtenOn": "2022-03-16T00:56:48Z",
       "side": 1,
       "message": "why not use https://pkg.go.dev/context#WithTimeout in that case",
+      "revId": "ec1ecbe63eb732a6397c04fbbf04d371044a03c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bf2c46f_6a92cb45",
+        "filename": "go/src/infra/cros/cmd/labpack/timeout.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-03-16T18:16:13Z",
+      "side": 1,
+      "message": "Done-ish. I used context.WithCancel instead.",
+      "parentUuid": "7badace4_cd855435",
       "revId": "ec1ecbe63eb732a6397c04fbbf04d371044a03c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
