@@ -16,6 +16,24 @@
       "message": "\u003e Patch Set 1:\n\u003e \n\u003e Reviewer source(s):\n\u003e xixuan is from group(browser-fleet-automation-reviewers@google.com)\n\nhow could this happen?!",
       "revId": "80e231833e641a91df10ad33b459adc3cdb8da72",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7970d56_65fa5dcb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2022-03-16T03:33:21Z",
+      "side": 1,
+      "message": "😂😂😂😂😂😂😂😂😂😂😂😂😂\n\nI wonder if it\u0027s because I added you to the reviewer list so it saw that a reviewer is already from the browser-fleet-automation-reviewers group and did not try to add another one. Will test with the next CL 😂",
+      "parentUuid": "ea42dcf3_006b08e3",
+      "revId": "80e231833e641a91df10ad33b459adc3cdb8da72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
