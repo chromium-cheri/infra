@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "756e3002_039f3b0f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2022-03-16T00:02:56Z",
+      "side": 1,
+      "message": "Looks pretty good to me with one high level concern - it feels like there\u0027s enough logic here that we probably want to add tests ",
+      "revId": "99dd8bfe4641d364433cd231953d985502522146",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87b58ce1_96889eae",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/ConfrimBackModal.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2022-03-16T00:02:56Z",
+      "side": 1,
+      "message": "Nit: 2022?",
+      "range": {
+        "startLine": 1,
+        "startChar": 12,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "99dd8bfe4641d364433cd231953d985502522146",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5cae9445_8593dfe3",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/ConfrimBackModal.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2022-03-16T00:02:56Z",
+      "side": 1,
+      "message": "Nit: This file\u0027s name has a typo - should match this name",
+      "range": {
+        "startLine": 30,
+        "startChar": 16,
+        "endLine": 30,
+        "endChar": 32
+      },
+      "revId": "99dd8bfe4641d364433cd231953d985502522146",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6286ba38_e92f2e0b",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/ConfrimBackModal.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2022-03-16T00:02:56Z",
+      "side": 1,
+      "message": "Nit: In this case, if typechecking allows, I would recommend using the shorthand form for one-line arrow functions to improve readability. \n\nie: \n\n`onClick\u003d{() \u003d\u003e setEnable(false)}`",
+      "range": {
+        "startLine": 43,
+        "startChar": 27,
+        "endLine": 43,
+        "endChar": 50
+      },
+      "revId": "99dd8bfe4641d364433cd231953d985502522146",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45264e36_b7e4d997",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/ConfrimBackModal.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2022-03-16T00:02:56Z",
+      "side": 1,
+      "message": "Nit: usually Google TS style expects spaces around the arrows in an arrow function (we may need to fix our TypeScript linter if it\u0027s not catching stuff like this).",
+      "range": {
+        "startLine": 44,
+        "startChar": 29,
+        "endLine": 44,
+        "endChar": 31
+      },
+      "revId": "99dd8bfe4641d364433cd231953d985502522146",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "342b9f68_9c0acc3c",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/DotMobileStepper.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2022-03-16T00:02:56Z",
+      "side": 1,
+      "message": "Nit: spaces around -",
+      "range": {
+        "startLine": 55,
+        "startChar": 30,
+        "endLine": 55,
+        "endChar": 31
+      },
+      "revId": "99dd8bfe4641d364433cd231953d985502522146",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
