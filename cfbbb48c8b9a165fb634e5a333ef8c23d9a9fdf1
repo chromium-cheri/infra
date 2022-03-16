@@ -920,6 +920,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9c51019a_5db52c63",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-03-16T22:14:54Z",
+      "side": 1,
+      "message": "Doesn\u0027t look like updateMachineHelper was called by BatchUpdateAssets.It\u0027s not clear to me if updating asset will update the machine. I\u0027m a bit confused on which triggers which without proper context.",
+      "parentUuid": "d9288e91_0c18e3e0",
+      "range": {
+        "startLine": 324,
+        "startChar": 2,
+        "endLine": 324,
+        "endChar": 114
+      },
+      "revId": "cfbbb48c8b9a165fb634e5a333ef8c23d9a9fdf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a3db73e0_35b73b23",
         "filename": "go/src/infra/unifiedfleet/app/controller/machine_test.go",
         "patchSetId": 1
