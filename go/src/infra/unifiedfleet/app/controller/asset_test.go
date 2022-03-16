@@ -14,6 +14,7 @@ import (
 	"google.golang.org/grpc/codes"
 
 	ufspb "infra/unifiedfleet/api/v1/models"
+	ufsAPI "infra/unifiedfleet/api/v1/rpc"
 	"infra/unifiedfleet/app/config"
 	. "infra/unifiedfleet/app/model/datastore"
 	"infra/unifiedfleet/app/model/history"
@@ -637,6 +638,72 @@ func TestUpdateAssetMeta(t *testing.T) {
 			So(asset.GetInfo().GetSerialNumber(), ShouldEqual, "fake-serial")
 			So(asset.GetInfo().GetHwid(), ShouldEqual, "fake-hwid")
 			So(asset.GetInfo().GetSku(), ShouldEqual, "fake-devicesku")
+		})
+	})
+}
+
+func TestUpdateRecoveryAssetData(t *testing.T) {
+	t.Parallel()
+	ctx := testingContext()
+	Convey("UpdateRecoveryAssetData for an OS machine", t, func() {
+		Convey("Update a non-OS machine", func() {
+			_, err := registration.CreateMachine(ctx, &ufspb.Machine{
+				Name: "machine-assetdata-1",
+				Device: &ufspb.Machine_ChromeBrowserMachine{
+					ChromeBrowserMachine: &ufspb.ChromeBrowserMachine{},
+				},
+			})
+			So(err, ShouldBeNil)
+
+			err = updateRecoveryAssetData(ctx, "machine-assetdata-1", &ufsAPI.UpdateDeviceRecoveryDataRequest_DutData{
+				SerialNumber: "fake-serial",
+			})
+			// Update is skipped without error
+			So(err, ShouldBeNil)
+			req, err := registration.GetMachine(ctx, "machine-assetdata-1")
+			So(req.GetSerialNumber(), ShouldEqual, "")
+			So(req.GetChromeosMachine().GetHwid(), ShouldEqual, "")
+			So(req.GetChromeosMachine().GetSku(), ShouldEqual, "")
+		})
+
+		Convey("Update a OS machine - happy path", func() {
+			machine := &ufspb.Machine{
+				Name: "machine-assetdata-2",
+				Device: &ufspb.Machine_ChromeosMachine{
+					ChromeosMachine: &ufspb.ChromeOSMachine{},
+				},
+			}
+			req, err := registration.CreateMachine(ctx, machine)
+			So(err, ShouldBeNil)
+			So(req.GetSerialNumber(), ShouldBeEmpty)
+			So(req.GetChromeosMachine().GetHwid(), ShouldBeEmpty)
+			So(req.GetChromeosMachine().GetSku(), ShouldBeEmpty)
+
+			asset := &ufspb.Asset{
+				Name: "machine-assetdata-2",
+				Info: &ufspb.AssetInfo{
+					AssetTag: "machine-assetdata-2",
+				},
+				Type:     ufspb.AssetType_DUT,
+				Location: &ufspb.Location{},
+			}
+			asset, err = registration.CreateAsset(ctx, asset)
+			So(err, ShouldBeNil)
+			So(asset.GetInfo().GetSerialNumber(), ShouldBeEmpty)
+			So(asset.GetInfo().GetHwid(), ShouldBeEmpty)
+			So(asset.GetInfo().GetSku(), ShouldBeEmpty)
+
+			err = updateRecoveryAssetData(ctx, "machine-assetdata-2", &ufsAPI.UpdateDeviceRecoveryDataRequest_DutData{
+				SerialNumber: "fake-serial",
+				HwID:         "fAke-hwid ",
+				DeviceSku:    "f!ke-devicesku",
+			})
+			So(err, ShouldBeNil)
+			asset, err = registration.GetAsset(ctx, "machine-assetdata-2")
+			So(err, ShouldBeNil)
+			So(asset.GetInfo().GetSerialNumber(), ShouldEqual, "fake-serial")
+			So(asset.GetInfo().GetHwid(), ShouldEqual, "fAke-hwid ")
+			So(asset.GetInfo().GetSku(), ShouldEqual, "f!ke-devicesku")
 		})
 	})
 }

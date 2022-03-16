@@ -15,6 +15,7 @@ import (
 	"google.golang.org/genproto/protobuf/field_mask"
 
 	ufspb "infra/unifiedfleet/api/v1/models"
+	ufsAPI "infra/unifiedfleet/api/v1/rpc"
 	"infra/unifiedfleet/app/model/configuration"
 	. "infra/unifiedfleet/app/model/datastore"
 	"infra/unifiedfleet/app/model/history"
@@ -942,6 +943,58 @@ func TestUpdateDutMeta(t *testing.T) {
 			So(req.GetSerialNumber(), ShouldEqual, "fake-serial")
 			So(req.GetChromeosMachine().GetHwid(), ShouldEqual, "fake-hwid")
 			So(req.GetChromeosMachine().GetSku(), ShouldEqual, "fake-devicesku")
+		})
+	})
+}
+
+func TestUpdateRecoveryDutData(t *testing.T) {
+	t.Parallel()
+	ctx := testingContext()
+	Convey("UpdateRecoveryDutData for an OS machine", t, func() {
+		Convey("Update a non-OS machine", func() {
+			_, err := registration.CreateMachine(ctx, &ufspb.Machine{
+				Name: "machine-dutdata-1",
+				Device: &ufspb.Machine_ChromeBrowserMachine{
+					ChromeBrowserMachine: &ufspb.ChromeBrowserMachine{},
+				},
+			})
+			So(err, ShouldBeNil)
+
+			err = updateRecoveryDutData(ctx, "machine-dutdata-1", &ufsAPI.UpdateDeviceRecoveryDataRequest_DutData{
+				SerialNumber: "fake-serial",
+			})
+			// Update is skipped without error
+			So(err, ShouldBeNil)
+			req, err := registration.GetMachine(ctx, "machine-dutdata-1")
+			So(req.GetSerialNumber(), ShouldEqual, "")
+			So(req.GetChromeosMachine().GetHwid(), ShouldEqual, "")
+			So(req.GetChromeosMachine().GetSku(), ShouldEqual, "")
+		})
+
+		Convey("Update a OS machine - happy path", func() {
+			machine := &ufspb.Machine{
+				Name: "machine-dutdata-2",
+				Device: &ufspb.Machine_ChromeosMachine{
+					ChromeosMachine: &ufspb.ChromeOSMachine{},
+				},
+			}
+			req, err := registration.CreateMachine(ctx, machine)
+			So(err, ShouldBeNil)
+			So(req.GetSerialNumber(), ShouldBeEmpty)
+			So(req.GetChromeosMachine().GetHwid(), ShouldBeEmpty)
+			So(req.GetChromeosMachine().GetSku(), ShouldBeEmpty)
+
+			err = updateRecoveryDutData(ctx, "machine-dutdata-2", &ufsAPI.UpdateDeviceRecoveryDataRequest_DutData{
+				SerialNumber: "fake-serial",
+				HwID:         "fAke-hwid ",
+				DeviceSku:    "f!ke-devicesku",
+			})
+			So(err, ShouldBeNil)
+			req, err = registration.GetMachine(ctx, "machine-dutdata-2")
+			So(err, ShouldBeNil)
+			So(req.GetSerialNumber(), ShouldEqual, "fake-serial")
+			So(req.GetChromeosMachine().GetHwid(), ShouldEqual, "fAke-hwid ")
+			So(req.GetChromeosMachine().GetSku(), ShouldEqual, "f!ke-devicesku")
 		})
 	})
 }
