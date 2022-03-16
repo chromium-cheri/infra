@@ -126,6 +126,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a59df27_e3065867",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2022-03-16T22:54:54Z",
+      "side": 1,
+      "message": "Found a better way to phrase this. Update the (value at one pointer) `*ptr` with the (value at another pointer) `*anotherPtr`. Then you\u0027ll have the desired side-effect and the functional programming folks will hate you. 😄\n\n```\n*ptr \u003d *anotherPtr\n```",
+      "parentUuid": "5f09e4f2_3835605a",
+      "revId": "8c7a5efa2add9e7ac15ab43b7763508fbebb5f48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "4799bc50_dce3b6e7",
