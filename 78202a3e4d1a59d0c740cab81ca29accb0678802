@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c4f3d18f_c545514e",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 1075,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-03-16T17:29:25Z",
+      "side": 1,
+      "message": "yeah previously using a sub function to deal with missing hostname. Now only checking if the request hostname matches devId\u0027s associated hostname.",
+      "parentUuid": "0e618f52_e766b0f1",
+      "range": {
+        "startLine": 1066,
+        "startChar": 1,
+        "endLine": 1075,
+        "endChar": 2
+      },
+      "revId": "78202a3e4d1a59d0c740cab81ca29accb0678802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "136ad01f_872f69b5",
         "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
         "patchSetId": 4
@@ -37,6 +61,30 @@
       "writtenOn": "2022-03-16T04:04:49Z",
       "side": 1,
       "message": "I feel the operation here is not that consistency, you may need to add some comments to protobuf if the inconsistency is expected. \n\n1) for some fields, if the new value is nil, then it\u0027s not get updated, e.g. resourceState, WifiRouters. But other fields still get updated, e.g. servo.\n\n2) for some fields, if the old value is nil, then it\u0027s not get updated, e.g. servo. But other fields don\u0027t meet this requirements.\n\n3) this only happens when you update labdata. For dutdata, seems you update whatever gets passed in without any check without checking old/new value.",
+      "range": {
+        "startLine": 1702,
+        "startChar": 5,
+        "endLine": 1702,
+        "endChar": 26
+      },
+      "revId": "78202a3e4d1a59d0c740cab81ca29accb0678802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "964b53df_c6278e51",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 1702,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-03-16T17:29:25Z",
+      "side": 1,
+      "message": "I do see the concern here.\n@Otabek, We should expect PARIS providing full data per request right? IIRC that was the reason to have only single request. I don\u0027t see why we should handle update differently.",
+      "parentUuid": "136ad01f_872f69b5",
       "range": {
         "startLine": 1702,
         "startChar": 5,
