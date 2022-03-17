@@ -6,6 +6,7 @@ package experimental
 
 import (
 	"fmt"
+	"strings"
 
 	"github.com/maruel/subcommands"
 
@@ -137,7 +138,15 @@ func (c *verifyBotStatusRun) innerRun(a subcommands.Application, args []string, 
 	return nil
 }
 
+var excludeBotIDSubstr = []string{"fluter", "skia"}
+
 func excludeBot(b *swarmingAPI.SwarmingRpcsBotInfo) bool {
+	for _, s := range excludeBotIDSubstr {
+		if strings.Contains(b.BotId, s) {
+			return true
+		}
+	}
+	var hasZone bool
 	for _, d := range b.Dimensions {
 		if d.Key == "os" && len(d.Value) > 0 {
 			// Exclude android bots
@@ -157,6 +166,18 @@ func excludeBot(b *swarmingAPI.SwarmingRpcsBotInfo) bool {
 		if d.Key == "inside_docker" && len(d.Value) > 0 {
 			return true
 		}
+		if d.Key == "zone" {
+			hasZone = true
+			for _, v := range d.Value {
+				if v == "us-atl" || v == "us-iad" || v == "us-mtv" {
+					return false
+				}
+			}
+			return true
+		}
+	}
+	if !hasZone {
+		return true
 	}
 	return false
 }
