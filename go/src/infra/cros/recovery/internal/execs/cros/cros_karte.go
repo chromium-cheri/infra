@@ -1,0 +1,41 @@
+// Copyright 2022 The Chromium OS Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+package cros
+
+import (
+	"context"
+
+	"go.chromium.org/luci/common/errors"
+
+	"infra/cros/recovery/internal/execs"
+	"infra/cros/recovery/logger/metrics"
+)
+
+func failedRepairCountFromKarte(ctx context.Context, info *execs.ExecInfo) (int, error) {
+	metric := info.RunArgs.Metrics
+	if metric == nil {
+		return -1, errors.Reason("failed repair count from karte: karte metric has not been initialized").Err()
+	}
+	karteQuery := &metrics.Query{
+		AssetTag:   info.RunArgs.DUT.Id,
+		ActionKind: "run_recovery",
+	}
+	queryRes, err := metric.Search(ctx, karteQuery)
+	if err != nil {
+		return -1, errors.Annotate(err, "failed repair count from karte").Err()
+	}
+	matchedQueryResCount := len(queryRes.Actions)
+	if matchedQueryResCount == 0 {
+		return 0, nil
+	}
+	var failedRepairCount int
+	for i := 0; i < matchedQueryResCount; i++ {
+		if queryRes.Actions[i].Status == metrics.ActionStatusSuccess {
+			break
+		}
+		failedRepairCount += 1
+	}
+	return failedRepairCount, nil
+}
