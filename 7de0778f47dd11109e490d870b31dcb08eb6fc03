@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6b70cf1_116c223d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1111977
+      },
+      "writtenOn": "2022-03-17T17:20:58Z",
+      "side": 1,
+      "message": "PTAL.\n\nWhen trying to drive this internally I keep getting asked for server IP addresses (either Google\u0027s or Intel\u0027s) although this is almost impossible to get via GAE.\n\nThe |notification| and |original| attributes only have the contents of a few headers, so I think the best we can do is log all headers of the original message and hope the servers in the Received header(s) provide enough information.\n\nThe GAE documentation for this part of the API is not great, so I am not 100% sure this is the right/best way to access the original headers.",
+      "revId": "7de0778f47dd11109e490d870b31dcb08eb6fc03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
