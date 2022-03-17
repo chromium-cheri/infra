@@ -1031,5 +1031,26 @@ func crosRepairActions() map[string]*Action {
 			},
 			ExecName: "sample_pass",
 		},
+		"Update FW from fw-image by servo": {
+			Docs: []string{
+				"Download fw-image specified in stable version and flash EC/AP to the DUT by servo",
+				"Set timeout for 100 minutes for now as = 10m(download)+ 7*3m(extraction-file)+10m(ec-update)+30m(ap-update).",
+				"The time will be updated later based on collected metrics",
+				"Each operation with extraction files can take up to a few minutes.",
+				"Ap update on the DUT can take up to 30 minutes",
+			},
+			Dependencies: []string{
+				"has_stable_version_fw_version",
+			},
+			ExecName: "cros_update_fw_with_fw_image_by_servo_from",
+			ExecExtraArgs: []string{
+				"update_ec:true",
+				"update_ap:true",
+				"download_timeout:600",
+			},
+			ExecTimeout: &durationpb.Duration{
+				Seconds: 6000,
+			},
+		},
 	}
 }
