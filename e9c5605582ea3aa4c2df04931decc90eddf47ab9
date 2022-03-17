@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "734b444a_0388247a",
+        "filename": "go/src/infra/cros/recovery/logger/metrics/metrics.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-03-17T01:24:19Z",
+      "side": 1,
+      "message": "It is actually possible to search by start time. The start time is one of the features that we store in datastore for Karte. However, we don\u0027t need it right now, so I\u0027m deferring its implementation.\n\nAlso, right now, the start time is required to be zero. I want to give people a somewhat informative error message if they try to search by something that isn\u0027t supported yet in the wrapper.",
+      "parentUuid": "a0fe533d_c6c34158",
+      "range": {
+        "startLine": 138,
+        "startChar": 35,
+        "endLine": 138,
+        "endChar": 54
+      },
+      "revId": "e9c5605582ea3aa4c2df04931decc90eddf47ab9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "037ec60c_9445b4ac",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "27ad462a_948dd310",
+        "filename": "go/src/infra/cros/recovery/logger/metrics/metrics.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-03-17T01:24:19Z",
+      "side": 1,
+      "message": "This is a deferred feature.",
+      "parentUuid": "037ec60c_9445b4ac",
+      "range": {
+        "startLine": 141,
+        "startChar": 35,
+        "endLine": 141,
+        "endChar": 54
+      },
+      "revId": "e9c5605582ea3aa4c2df04931decc90eddf47ab9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c84d9eaf_1444fcec",
@@ -60,6 +108,30 @@
       "writtenOn": "2022-03-17T01:06:12Z",
       "side": 1,
       "message": "same.\n\nAnd I believe this should be `q.AssestTag \u003d\u003d \"\"`?",
+      "range": {
+        "startLine": 144,
+        "startChar": 35,
+        "endLine": 144,
+        "endChar": 54
+      },
+      "revId": "e9c5605582ea3aa4c2df04931decc90eddf47ab9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e95ccd1_94b43a02",
+        "filename": "go/src/infra/cros/recovery/logger/metrics/metrics.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-03-17T01:24:19Z",
+      "side": 1,
+      "message": "This is a deferred feature.",
+      "parentUuid": "c84d9eaf_1444fcec",
       "range": {
         "startLine": 144,
         "startChar": 35,
