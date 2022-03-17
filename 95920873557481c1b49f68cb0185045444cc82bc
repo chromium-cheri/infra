@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c8328db3_ea7f59a8",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/attacheddevicehost/update_attached_device_host.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2022-03-17T21:20:29Z",
+      "side": 1,
+      "message": "If I set a default value, then it will always update to that default value even if the user didn\u0027t specify. I wasn\u0027t sure if there was a way to ignore the value so my work around was line 188\n\n```\nif c.schedulable \u003d\u003d \"true\" {\n\tlse.Schedulable \u003d true\n} else if c.schedulable \u003d\u003d \"false\" {\n\tlse.Schedulable \u003d false\n}\n```\n\nI want to preserve the value that is in UFS if the user chooses not to update this. Any better way?",
+      "parentUuid": "aab6775b_3f8025e1",
+      "range": {
+        "startLine": 54,
+        "startChar": 9,
+        "endLine": 54,
+        "endChar": 18
+      },
+      "revId": "95920873557481c1b49f68cb0185045444cc82bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "60e40488_988aa074",
         "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
         "patchSetId": 2
