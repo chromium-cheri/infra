@@ -39,6 +39,30 @@
       },
       "revId": "c9420f8e2c64a90309f3823951643dc0efe79beb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afc27bc6_e7706f3b",
+        "filename": "go/src/infra/unifiedfleet/app/controller/asset.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-03-17T03:10:50Z",
+      "side": 1,
+      "message": "ah.. now previous comments makes much more sense now.  I\u0027ll upload new patch tomorrow.",
+      "parentUuid": "312908f8_ec5389fb",
+      "range": {
+        "startLine": 581,
+        "startChar": 2,
+        "endLine": 608,
+        "endChar": 33
+      },
+      "revId": "c9420f8e2c64a90309f3823951643dc0efe79beb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
