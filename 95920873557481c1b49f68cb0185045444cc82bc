@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d9b12e08_98d0bf04",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/attacheddevicehost/update_attached_device_host.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-03-17T21:47:36Z",
+      "side": 1,
+      "message": "Maybe this way\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/infra/cmd/shivas/internal/ufs/subcmds/dut/update_dut.go;l\u003d233\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/infra/cmd/shivas/internal/ufs/subcmds/dut/update_dut.go;l\u003d431\n\nOr validate the sting input for this flag.",
+      "parentUuid": "c8328db3_ea7f59a8",
+      "range": {
+        "startLine": 54,
+        "startChar": 9,
+        "endLine": 54,
+        "endChar": 18
+      },
+      "revId": "95920873557481c1b49f68cb0185045444cc82bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "60e40488_988aa074",
         "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
         "patchSetId": 2
