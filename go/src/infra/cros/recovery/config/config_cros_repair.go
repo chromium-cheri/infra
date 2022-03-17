@@ -449,7 +449,7 @@ func crosRepairActions() map[string]*Action {
 				"cros_storage_writing",
 			},
 			RecoveryActions: []string{
-				"cros_switch_to_secure_mode_and_reboot",
+				"Switch to secure-mode and reboot",
 			},
 			ExecName: "cros_is_not_in_dev_mode",
 		},
@@ -484,7 +484,7 @@ func crosRepairActions() map[string]*Action {
 				"cros_ssh",
 			},
 			RecoveryActions: []string{
-				"cros_switch_to_secure_mode_and_reboot",
+				"Switch to secure-mode and reboot",
 				"Install OS in recovery mode by booting from servo USB-drive",
 				"Quick provision OS",
 				"Repair by powerwash",
@@ -674,7 +674,7 @@ func crosRepairActions() map[string]*Action {
 			},
 			ExecName: "sample_pass",
 		},
-		"cros_switch_to_secure_mode_and_reboot": {
+		"Switch to secure-mode and reboot": {
 			Docs: []string{
 				"This repair action utilizes the dependent actions to set the",
 				" GBB flags and disable booting into dev-mode. Then it reboots",
@@ -682,15 +682,15 @@ func crosRepairActions() map[string]*Action {
 			},
 			Conditions: []string{"Pools required to be in Secure mode"},
 			Dependencies: []string{
-				"Reset GBB flags",
+				"Reset GBB flags by host",
 				"cros_switch_to_secure_mode",
 				"cros_reboot",
 			},
 			ExecName: "sample_pass",
 		},
-		"Reset GBB flags": {
+		"Reset GBB flags by host": {
 			Docs: []string{
-				"This action sets the GBB flags.",
+				"This action sets the GBB flags to 0x0.",
 			},
 			ExecName:               "cros_set_gbb_flags",
 			ExecTimeout:            &durationpb.Duration{Seconds: 3600},
@@ -1038,6 +1038,27 @@ func crosRepairActions() map[string]*Action {
 				"Quick provision OS",
 			},
 			ExecName: "sample_pass",
+		},
+		"Update FW from fw-image by servo": {
+			Docs: []string{
+				"Download fw-image specified in stable version and flash EC/AP to the DUT by servo",
+				"Set timeout for 100 minutes for now as = 10m(download)+ 7*3m(extraction-file)+10m(ec-update)+30m(ap-update).",
+				"The time will be updated later based on collected metrics",
+				"Each operation with extraction files can take up to a few minutes.",
+				"Ap update on the DUT can take up to 30 minutes",
+			},
+			Dependencies: []string{
+				"has_stable_version_fw_version",
+			},
+			ExecName: "cros_update_fw_with_fw_image_by_servo_from",
+			ExecExtraArgs: []string{
+				"update_ec:true",
+				"update_ap:true",
+				"download_timeout:600",
+			},
+			ExecTimeout: &durationpb.Duration{
+				Seconds: 6000,
+			},
 		},
 	}
 }
