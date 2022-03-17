@@ -33,6 +33,23 @@
       "message": "learning paris. defer review to Vineet",
       "revId": "9c600445634f77a4725652e3f7bb4e200c87324d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7730456d_1cc7d6a0",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/download_to_usb.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-17T22:04:35Z",
+      "side": 1,
+      "message": "wonder if keep the plan just inside config package will be more safely?",
+      "revId": "9c600445634f77a4725652e3f7bb4e200c87324d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
