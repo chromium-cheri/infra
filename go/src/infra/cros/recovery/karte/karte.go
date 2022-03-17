@@ -66,7 +66,7 @@ func (c *client) CreateOld(ctx context.Context, action *metrics.Action) (*metric
 // UpdateOld takes an action and updates the entry in the Karte service, the source of truth.
 // TODO(gregorynisbet): This implementation is not complete. A metrics action has observations attached to it.
 // Updating Karte will require inspecting those observations and potentially updating or replacing them.
-func (c *client) UpdateOld(ctx context.Context, action *metrics.Action) (*metrics.Action, error) {
+func (c *client) Update(ctx context.Context, action *metrics.Action) error {
 	a := convertActionToKarteAction(action)
 	karteResp, err := c.impl.UpdateAction(
 		ctx,
@@ -76,9 +76,10 @@ func (c *client) UpdateOld(ctx context.Context, action *metrics.Action) (*metric
 		},
 	)
 	if err != nil {
-		return nil, errors.Annotate(err, "karte update").Err()
+		return errors.Annotate(err, "karte update").Err()
 	}
-	return convertKarteActionToAction(karteResp), nil
+	*action = *convertKarteActionToAction(karteResp)
+	return nil
 }
 
 // Search takes a query struct and produces a resultset.
