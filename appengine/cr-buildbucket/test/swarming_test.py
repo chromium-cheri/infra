@@ -365,6 +365,52 @@ class TaskDefTest(BaseTest):
         'git-version-canary',
     )
 
+  def test_compute_cipd_input_bbagent_cipd_handling(self):
+    build = self._test_build(
+        input=dict(
+            experiments=[
+                experiments.BBAGENT_DOWNLOAD_CIPD, experiments.USE_BBAGENT
+            ],
+        ),
+    )
+    cipd_input = swarming._compute_cipd_input(build, self.settings)
+    packages = {p['package_name']: p for p in cipd_input['packages']}
+    self.assertEquals(len(packages), 1)
+    self.assertEqual(
+        packages['infra/tools/bbagent']['version'],
+        'luci-runner-version',
+    )
+    self.assertEqual(
+        packages['infra/tools/bbagent']['path'],
+        '.',
+    )
+
+  def test_compute_env_prefixes_bbagent_cipd_handling(self):
+    build = self._test_build(
+        input=dict(experiments=[experiments.BBAGENT_DOWNLOAD_CIPD],),
+        infra=dict(
+            swarming=dict(
+                caches=[
+                    dict(
+                        path='vpython',
+                        name='vpython',
+                        env_var='VPYTHON_VIRTUALENV_ROOT'
+                    ),
+                ],
+            ),
+        ),
+    )
+    env_prefixes = swarming._compute_env_prefixes(build, self.settings)
+    self.assertEquals(len(env_prefixes), 1)
+    self.assertEqual(
+        env_prefixes[0]['key'],
+        'VPYTHON_VIRTUALENV_ROOT',
+    )
+    self.assertEqual(
+        env_prefixes[0]['value'],
+        'cache/vpython',
+    )
+
   def test_properties(self):
     self.patch(
         'components.auth.get_current_identity',
