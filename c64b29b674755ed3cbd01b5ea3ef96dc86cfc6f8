@@ -22,6 +22,30 @@
       },
       "revId": "c64b29b674755ed3cbd01b5ea3ef96dc86cfc6f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4686203e_a64592db",
+        "filename": "go/src/infra/cros/recovery/logger/metrics/metrics.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-03-17T00:54:06Z",
+      "side": 1,
+      "message": "That\u0027s a good point. I mentioned that we mutate our argument in the comments for the concrete implementation, but not for the interface itself. Fixed. Also, this comment is out of date and refers to stuff that\u0027s only true in a previous patchset.",
+      "parentUuid": "1d1668b8_87e3b388",
+      "range": {
+        "startLine": 176,
+        "startChar": 4,
+        "endLine": 177,
+        "endChar": 33
+      },
+      "revId": "c64b29b674755ed3cbd01b5ea3ef96dc86cfc6f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
