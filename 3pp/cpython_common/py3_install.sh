@@ -149,6 +149,8 @@ else
   SETUP_LOCAL_ATTACH+=("$DEPS_PREFIX/lib/libffi.a")
 fi
 
+export ac_cv_header_linux_auxvec_h=n
+
 # Python tends to hard-code /usr/include and /usr/local/include in its setup.py
 # file which can end up picking up headers and stuff from wherever.
 sed -i \
