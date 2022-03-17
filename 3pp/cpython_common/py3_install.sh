@@ -189,6 +189,8 @@ fi
 export LDFLAGS=
 export CPPFLAGS=
 
+export CFLAGS="${CFLAGS} -DHAVE_LINUX_AUXVEC_H=0"
+
 if [ ! $USE_SYSTEM_FFI ]; then
   # Tweak Makefile to change LIBFFI_INCLUDEDIR=<TAB>path
   sed -i \
