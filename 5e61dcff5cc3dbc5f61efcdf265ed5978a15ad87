@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d9bc894_d10029a8",
+        "filename": "go/src/infra/cros/recovery/karte/karte.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-03-17T20:57:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a0b96cb_fdb2a5a8",
+      "range": {
+        "startLine": 34,
+        "startChar": 17,
+        "endLine": 34,
+        "endChar": 26
+      },
+      "revId": "5e61dcff5cc3dbc5f61efcdf265ed5978a15ad87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8b3b3772_1739d578",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1003ce7b_e8d4b2da",
+        "filename": "go/src/infra/cros/recovery/karte/karte.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-03-17T20:57:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8b3b3772_1739d578",
+      "range": {
+        "startLine": 50,
+        "startChar": 17,
+        "endLine": 50,
+        "endChar": 26
+      },
+      "revId": "5e61dcff5cc3dbc5f61efcdf265ed5978a15ad87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "56207f31_ebe55685",
@@ -77,6 +125,30 @@
       "writtenOn": "2022-03-16T19:25:16Z",
       "side": 1,
       "message": "same",
+      "range": {
+        "startLine": 66,
+        "startChar": 17,
+        "endLine": 66,
+        "endChar": 26
+      },
+      "revId": "5e61dcff5cc3dbc5f61efcdf265ed5978a15ad87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1bbcb2e_991b8500",
+        "filename": "go/src/infra/cros/recovery/karte/karte.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-03-17T20:57:13Z",
+      "side": 1,
+      "message": "I removed searchOld. Done.",
+      "parentUuid": "56207f31_ebe55685",
       "range": {
         "startLine": 66,
         "startChar": 17,
