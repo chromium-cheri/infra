@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a647e943_5652b043",
+        "filename": "go/src/infra/cros/recovery/internal/engine/helpers_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-03-17T21:15:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a7fcf443_3bd1b713",
+      "revId": "c64b29b674755ed3cbd01b5ea3ef96dc86cfc6f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1d1668b8_87e3b388",
