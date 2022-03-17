@@ -39,6 +39,30 @@
       },
       "revId": "950c66fcf831ba3281c0602fdb52afb1c764b63c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d1932e3_4745df2d",
+        "filename": "go/src/infra/cros/recovery/config/config_wifirouter.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-03-17T02:57:31Z",
+      "side": 1,
+      "message": "I think one is good for now. We split into multiple actions if separate cl if needed",
+      "parentUuid": "72113a82_315ee636",
+      "range": {
+        "startLine": 116,
+        "startChar": 5,
+        "endLine": 116,
+        "endChar": 95
+      },
+      "revId": "950c66fcf831ba3281c0602fdb52afb1c764b63c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
