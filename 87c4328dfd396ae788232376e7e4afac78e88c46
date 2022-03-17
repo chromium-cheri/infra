@@ -16,6 +16,24 @@
       "message": "Simpler?\n\n  switch d.Value[0] {\n  case \"Android\", \"ChromeOS\", \"Fuchsia\":\n    return true\n  }",
       "revId": "87c4328dfd396ae788232376e7e4afac78e88c46",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "098f5f8c_f5cd1e84",
+        "filename": "go/src/infra/cmd/shivas/internal/experimental/verify_bot_status.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-03-17T20:51:15Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "dfa02f1a_7b04dbfd",
+      "revId": "87c4328dfd396ae788232376e7e4afac78e88c46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
