@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19141eb6_a21f8b63",
+        "filename": "go/src/infra/appengine/weetbix/internal/span/init_db.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-03-18T00:35:05Z",
+      "side": 1,
+      "message": "This renaming is to ensure we can keep the old index in parallel with the new one while we rollout the code change.\n\nWe will then delete the old index to fix the cron job.\n\nExpect to see a request to roll to prod once this CL lands.",
+      "range": {
+        "startLine": 133,
+        "startChar": 27,
+        "endLine": 133,
+        "endChar": 64
+      },
+      "revId": "45edbbd7fbb20a40806daff93263b554e961abc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
