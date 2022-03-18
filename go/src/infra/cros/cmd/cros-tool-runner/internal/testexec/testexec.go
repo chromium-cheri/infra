@@ -22,6 +22,7 @@ import (
 	"go.chromium.org/chromiumos/config/go/test/api"
 	"go.chromium.org/luci/common/errors"
 
+	"infra/cros/cmd/cros-test-libs/libsserver"
 	"infra/cros/cmd/cros-tool-runner/internal/services"
 )
 
@@ -76,6 +77,20 @@ func Run(ctx context.Context, req *api.CrosToolRunnerTestRequest, crosTestContai
 		}
 		log.Printf("Run test: created the cros-dut artifact directory %s", crosDUTDirForDut)
 	}
+
+	// Create and run LibsServer.
+	// TODO kathrelkeld@: port and registration info hardcoded for now
+	libsServerPort := "1108"
+	libsServer, err := libsserver.New("", libsServerPort, log.Default())
+	if err != nil {
+		return nil, errors.Annotate(err, "could not start libsserver").Err()
+	}
+	go func() {
+		if err = libsServer.Serve(); err != nil {
+			log.Printf("libsserver error: %v", err)
+		}
+	}()
+	defer libsServer.Stop(ctx)
 
 	dutServices, err := services.CreateDutServicesForHostNetwork(ctx, crosDUTContainer, duts, crosDUTDir, token)
 	if err != nil {
