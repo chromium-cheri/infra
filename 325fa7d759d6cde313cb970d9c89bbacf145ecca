@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad32760f_2b73ef63",
+        "filename": "go/src/infra/appengine/weetbix/internal/config/proto/config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-03-18T02:07:03Z",
+      "side": 1,
+      "message": "When this CL lands, it will disable bug-filing. I will land a follow-up change to re-enable it.",
+      "revId": "325fa7d759d6cde313cb970d9c89bbacf145ecca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
