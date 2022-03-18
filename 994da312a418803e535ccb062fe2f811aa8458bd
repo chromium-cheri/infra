@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "acda072d_9259b33a",
+        "filename": "go/src/infra/cros/recovery/config/config_servo.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 868,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-03-18T23:01:12Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4282b991_09080d33",
+      "range": {
+        "startLine": 868,
+        "startChar": 4,
+        "endLine": 868,
+        "endChar": 19
+      },
+      "revId": "994da312a418803e535ccb062fe2f811aa8458bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "51dc9dc7_bf9a6b40",
@@ -37,6 +61,24 @@
       "writtenOn": "2022-03-18T01:34:37Z",
       "side": 1,
       "message": "let move it to \"infra/cros/recovery/logger/metrics/kinds.go\" so we will keep all of them there.",
+      "revId": "994da312a418803e535ccb062fe2f811aa8458bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a0206bc_f12203f6",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_cr50_execs.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-03-18T23:01:12Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "51dc9dc7_bf9a6b40",
       "revId": "994da312a418803e535ccb062fe2f811aa8458bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c18e30b0_9d2fe340",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_cr50_execs.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-03-18T23:01:12Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8964d5f8_53501ed5",
+      "range": {
+        "startLine": 169,
+        "startChar": 73,
+        "endLine": 169,
+        "endChar": 75
+      },
+      "revId": "994da312a418803e535ccb062fe2f811aa8458bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7a4e6766_b464f446",
@@ -81,6 +147,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5c0de3f_ce486faf",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_cr50_execs.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-03-18T23:01:12Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7a4e6766_b464f446",
+      "revId": "994da312a418803e535ccb062fe2f811aa8458bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a19e45ba_94eb3860",
@@ -94,6 +178,30 @@
       "writtenOn": "2022-03-18T01:34:37Z",
       "side": 1,
       "message": "can we read it from action args so it will be easier to configure if needed.",
+      "range": {
+        "startLine": 196,
+        "startChar": 40,
+        "endLine": 196,
+        "endChar": 52
+      },
+      "revId": "994da312a418803e535ccb062fe2f811aa8458bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e80a733_daed2180",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_cr50_execs.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-03-18T23:01:12Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a19e45ba_94eb3860",
       "range": {
         "startLine": 196,
         "startChar": 40,
@@ -127,6 +235,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf175608_44e65594",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_cr50_execs.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-03-18T23:01:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6408fbdb_ccc37200",
+      "range": {
+        "startLine": 206,
+        "startChar": 17,
+        "endLine": 206,
+        "endChar": 33
+      },
+      "revId": "994da312a418803e535ccb062fe2f811aa8458bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9b3d91d7_6a0e4925",
@@ -140,6 +272,30 @@
       "writtenOn": "2022-03-18T01:34:37Z",
       "side": 1,
       "message": "`crso_is_time_to_reflash_cr50_fw` please keep prefix cros as package cros.",
+      "range": {
+        "startLine": 207,
+        "startChar": 17,
+        "endLine": 207,
+        "endChar": 43
+      },
+      "revId": "994da312a418803e535ccb062fe2f811aa8458bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "007ed4ef_9317b25e",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_cr50_execs.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-03-18T23:01:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b3d91d7_6a0e4925",
       "range": {
         "startLine": 207,
         "startChar": 17,
