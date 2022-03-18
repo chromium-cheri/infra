@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2650aa10_3101f5b0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520537
+      },
+      "writtenOn": "2022-03-18T03:11:56Z",
+      "side": 1,
+      "message": "I looked at what you\u0027ve done, and I commented on a few places where I could see a way to speed things up further.\n\nI know you said there\u0027s been a huge increase in runtime compared to before your changes, and I don\u0027t see anything here that would explain that unless the # of workers and # of tasks are both tiny. And even then, I still would expect to see maybe a doubling, not 30x or whatever it was you saw. So hopefully that\u0027s just a microbenchmarking error, not actual behavior.\n\nI\u0027d encourage you to run with a number of tasks that was along the lines of what we saw during the P0 that sparked this, in the hopes that that\u0027ll highlight an improvement. https://screenshot.googleplex.com/7JXfQd3L3yJGAPQ shows that most of our time was being spent in computeMatch(), and by cutting down the number of permutations in the pre-computation we should be able to eliminate most of that time.",
+      "revId": "332b4bf661710e506bb50fc0006d8c55b1098462",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8634365b_c5c7fe48",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler_run.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1520537
+      },
+      "writtenOn": "2022-03-18T03:11:56Z",
+      "side": 1,
+      "message": "One thing that should significantly improve speed would be to slim down to the distinct label sets on each side and then iterate only the unique permutations.",
+      "revId": "332b4bf661710e506bb50fc0006d8c55b1098462",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68776268_24066308",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler_run.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1520537
+      },
+      "writtenOn": "2022-03-18T03:11:56Z",
+      "side": 1,
+      "message": "One other thing to think about: if you\u0027re hashing, there\u0027s a risk (low, but non-zero) of hash collision for non-equal values. When you\u0027re iterating all the label sets, you should probably check for this collision (just keep a map from hash to tagset and confirm the sets are equal if your computed hash is already in the map) and warn if it happens. I\u0027d say don\u0027t bother writing code to behave correctly in that case (that\u0027s going to be more complicated code) and just log that it occurred and we can monitor for it. If it happens and things break, at least we\u0027ll be able to tell that that\u0027s what\u0027s going wrong, and it\u0027ll simplify troubleshooting.",
+      "revId": "332b4bf661710e506bb50fc0006d8c55b1098462",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16b67de3_8aafa2c3",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler_run.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1520537
+      },
+      "writtenOn": "2022-03-18T03:11:56Z",
+      "side": 1,
+      "message": "I looked at this eventAssigned() method, and it\u0027s sorting both sets of labels each time it creates an event. Seems like we should just sort them in the pre-computation process and then just rely on that thereafter, to only do it O(W + T) times instead of O(W * T) times.",
+      "revId": "332b4bf661710e506bb50fc0006d8c55b1098462",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
