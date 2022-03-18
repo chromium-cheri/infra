@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01f0b467_0643d2fc",
+        "filename": "go/src/infra/appengine/gofindit/compilefailureanalysis/heuristic/changelog_analyzer.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-03-18T00:44:05Z",
+      "side": 1,
+      "message": "Is it worth continuing to analyze the other commits even if we get an error on one of them?",
+      "revId": "f3441f3782ec2cc59fd076f55b892e1dd40a7152",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5a219be_0ded0eaa",
+        "filename": "go/src/infra/appengine/gofindit/compilefailureanalysis/heuristic/changelog_analyzer.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-03-18T00:44:05Z",
+      "side": 1,
+      "message": "Does this need to be public?  If so it needs doc comment.",
+      "range": {
+        "startLine": 30,
+        "startChar": 5,
+        "endLine": 30,
+        "endChar": 24
+      },
+      "revId": "f3441f3782ec2cc59fd076f55b892e1dd40a7152",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "166e0635_0ec33852",
+        "filename": "go/src/infra/appengine/gofindit/compilefailureanalysis/heuristic/changelog_analyzer.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-03-18T00:44:05Z",
+      "side": 1,
+      "message": "Why is this in gfim?  why not just ScoringCriteria in this package?  externally it can be referred to as heuristic.ScoringCriteria?",
+      "range": {
+        "startLine": 42,
+        "startChar": 14,
+        "endLine": 42,
+        "endChar": 47
+      },
+      "revId": "f3441f3782ec2cc59fd076f55b892e1dd40a7152",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb45aebb_9d3aa075",
+        "filename": "go/src/infra/appengine/gofindit/compilefailureanalysis/heuristic/changelog_analyzer.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-03-18T00:44:05Z",
+      "side": 1,
+      "message": "Why is this a function and not just a var?",
+      "revId": "f3441f3782ec2cc59fd076f55b892e1dd40a7152",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
