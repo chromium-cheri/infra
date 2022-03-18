@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32f63357_3af98206",
+        "filename": "go/src/infra/cmd/gaedeploy/cmdbase.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-03-18T18:35:35Z",
+      "side": 1,
+      "message": "hm... why? I always thought the strings were the more stable identifiers (I mean, really they both have to be stable, but the strings are easier to debug I think)",
+      "revId": "cc2e34e640ecef3a78b81b466eea2b9d442f4a61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
