@@ -70,6 +70,30 @@
       },
       "revId": "37b51630419cc543390f01b158bfeb5eb15f9c26",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80cbcc6c_85aabda6",
+        "filename": "go/src/infra/appengine/weetbix/internal/verdicts/span.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-03-18T05:18:10Z",
+      "side": 0,
+      "message": "unfortunately it can be used implicitly too.  Still I think this is the only use too.",
+      "parentUuid": "ea76548f_5337a111",
+      "range": {
+        "startLine": 34,
+        "startChar": 29,
+        "endLine": 34,
+        "endChar": 58
+      },
+      "revId": "37b51630419cc543390f01b158bfeb5eb15f9c26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
