@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "717e5b54_86ef5ac2",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/firmware/firmware.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-18T02:12:19Z",
+      "side": 1,
+      "message": "Thank you. Done",
+      "parentUuid": "9ccb2c40_fc00c2eb",
+      "range": {
+        "startLine": 158,
+        "startChar": 31,
+        "endLine": 158,
+        "endChar": 32
+      },
+      "revId": "a1f5ac3595e0204fda1d94f4db8e2d40f412be98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e9e19ed9_262153e8",
@@ -54,6 +78,24 @@
       "writtenOn": "2022-03-17T17:19:19Z",
       "side": 1,
       "message": "Minor comment: Fail -\u003e Failed, because this log message will be printed after the failure has already happened, and is (very recent) past.",
+      "revId": "a1f5ac3595e0204fda1d94f4db8e2d40f412be98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bcb02f4_b50d6b60",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/firmware/firmware.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-18T02:12:19Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e9e19ed9_262153e8",
       "revId": "a1f5ac3595e0204fda1d94f4db8e2d40f412be98",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
