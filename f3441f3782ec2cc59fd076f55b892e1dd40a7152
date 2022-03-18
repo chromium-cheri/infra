@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d40b5bb1_30b7237f",
+        "filename": "go/src/infra/appengine/gofindit/compilefailureanalysis/heuristic/changelog_analyzer.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-03-18T03:36:12Z",
+      "side": 1,
+      "message": "Good point. I will just print out the error and continue.",
+      "parentUuid": "01f0b467_0643d2fc",
+      "revId": "f3441f3782ec2cc59fd076f55b892e1dd40a7152",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f5a219be_0ded0eaa",
@@ -31,6 +49,30 @@
       "writtenOn": "2022-03-18T00:44:05Z",
       "side": 1,
       "message": "Does this need to be public?  If so it needs doc comment.",
+      "range": {
+        "startLine": 30,
+        "startChar": 5,
+        "endLine": 30,
+        "endChar": 24
+      },
+      "revId": "f3441f3782ec2cc59fd076f55b892e1dd40a7152",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e25ee2ff_519495b7",
+        "filename": "go/src/infra/appengine/gofindit/compilefailureanalysis/heuristic/changelog_analyzer.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-03-18T03:36:12Z",
+      "side": 1,
+      "message": "Added a doc comment. I prefer to keep this as public for the purpose of unit testing.",
+      "parentUuid": "f5a219be_0ded0eaa",
       "range": {
         "startLine": 30,
         "startChar": 5,
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "919dc979_aee013f1",
+        "filename": "go/src/infra/appengine/gofindit/compilefailureanalysis/heuristic/changelog_analyzer.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-03-18T03:36:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "166e0635_0ec33852",
+      "range": {
+        "startLine": 42,
+        "startChar": 14,
+        "endLine": 42,
+        "endChar": 47
+      },
+      "revId": "f3441f3782ec2cc59fd076f55b892e1dd40a7152",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cb45aebb_9d3aa075",
@@ -77,6 +143,24 @@
       "writtenOn": "2022-03-18T00:44:05Z",
       "side": 1,
       "message": "Why is this a function and not just a var?",
+      "revId": "f3441f3782ec2cc59fd076f55b892e1dd40a7152",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be078e1f_50d9955e",
+        "filename": "go/src/infra/appengine/gofindit/compilefailureanalysis/heuristic/changelog_analyzer.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-03-18T03:36:12Z",
+      "side": 1,
+      "message": "It\u0027s mainly because I tend to avoid declaring a non-const global var. https://qvault.io/golang/golang-constant-maps-slices/",
+      "parentUuid": "cb45aebb_9d3aa075",
       "revId": "f3441f3782ec2cc59fd076f55b892e1dd40a7152",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
