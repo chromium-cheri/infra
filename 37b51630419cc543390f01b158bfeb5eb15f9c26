@@ -46,6 +46,30 @@
       },
       "revId": "37b51630419cc543390f01b158bfeb5eb15f9c26",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea76548f_5337a111",
+        "filename": "go/src/infra/appengine/weetbix/internal/verdicts/span.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-03-18T04:29:51Z",
+      "side": 0,
+      "message": "See https://source.chromium.org/search?q\u003dVerdictsByKeyAndIngestionTime\u0026type\u003dcs",
+      "parentUuid": "257ef761_593ed1be",
+      "range": {
+        "startLine": 34,
+        "startChar": 29,
+        "endLine": 34,
+        "endChar": 58
+      },
+      "revId": "37b51630419cc543390f01b158bfeb5eb15f9c26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
