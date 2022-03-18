@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6965d820_ff42b113",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/dut/add_dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 458,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-18T18:43:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd8387e0_23747950",
+      "revId": "cdb81653457d12a16f6f717bed022564b03758ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3820790d_5071f865",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-03-18T18:15:57Z",
       "side": 1,
       "message": "Import `deployDutToBB` from utils or define type method. Clearer to know where the method is coming from.",
+      "revId": "cdb81653457d12a16f6f717bed022564b03758ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c395ac8c_78da6d43",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/dut/update_dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-18T18:43:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3820790d_5071f865",
       "revId": "cdb81653457d12a16f6f717bed022564b03758ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
