@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "11eaf77a_7b844e19",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler_run.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2022-03-18T21:43:03Z",
+      "side": 1,
+      "message": "Good call! Done.",
+      "parentUuid": "8634365b_c5c7fe48",
+      "revId": "332b4bf661710e506bb50fc0006d8c55b1098462",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "68776268_24066308",
