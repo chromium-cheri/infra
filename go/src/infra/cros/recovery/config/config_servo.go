@@ -867,15 +867,6 @@ func servoRepairPlan() *Plan {
 				ExecTimeout: &durationpb.Duration{Seconds: 150},
 				RunControl:  1,
 			},
-			"is_time_to_reflash_cr50_fw": {
-				Docs: []string{
-					"Verify that it is time when we can try to re-flash fw on cr50 (H1).",
-					"Re-flashing limited to once per once per day to avoid over-flashing the device.",
-					"TODO: (@gregorynisbet): Add and register exec function for this servo condition action.",
-					"b/216567871",
-				},
-				ExecName: "sample_pass",
-			},
 			"reset_ec_on_dut": {
 				Docs:         []string{"Try to reset EC from DUT side to wake CR50 up. And then restart the servod."},
 				Conditions:   []string{"is_servo_type_ccd"},
