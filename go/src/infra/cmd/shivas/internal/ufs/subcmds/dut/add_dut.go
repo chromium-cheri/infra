@@ -97,6 +97,7 @@ var AddDUTCmd = &subcommands.Command{
 		c.Flags.Var(utils.CSVString(&c.cables), "cables", cmdhelp.CableTypeHelpText)
 		c.Flags.StringVar(&c.antennaConnection, "antennaconnection", "", cmdhelp.AntennaConnectionHelpText)
 		c.Flags.StringVar(&c.router, "router", "", cmdhelp.RouterHelpText)
+		c.Flags.StringVar(&c.peripheralWifi, "peripheral-wifi", "", cmdhelp.PeripheralWifiHelpText)
 		c.Flags.StringVar(&c.facing, "facing", "", cmdhelp.FacingHelpText)
 		c.Flags.StringVar(&c.light, "light", "", cmdhelp.LightHelpText)
 		c.Flags.StringVar(&c.carrier, "carrier", "", "name of the carrier.")
@@ -159,6 +160,7 @@ type addDUT struct {
 	cameras           []string
 	antennaConnection string
 	router            string
+	peripheralWifi    string
 	cables            []string
 	facing            string
 	light             string
@@ -339,6 +341,9 @@ func (c addDUT) validateArgs() error {
 		if c.router != "" && !ufsUtil.IsRouter(c.router) {
 			return cmdlib.NewQuietUsageError(c.Flags, "Wrong usage!!\n%s is not a valid router name, please check help info for '-router'.", c.router)
 		}
+		if c.peripheralWifi != "" && !ufsUtil.IsPeripheralWifi(c.peripheralWifi) {
+			return cmdlib.NewQuietUsageError(c.Flags, "Wrong usage!!\n%s is not a valid peripheral wifi value, please check help info for '-peripheralwifi'.", c.router)
+		}
 		if c.facing != "" && !ufsUtil.IsFacing(c.facing) {
 			return cmdlib.NewQuietUsageError(c.Flags, "Wrong usage!!\n%s is not a valid facing name, please check help info for '-facing'.", c.facing)
 		}
@@ -505,6 +510,7 @@ func (c *addDUT) initializeLSEAndAsset(recMap map[string]string) (*dutDeployUFSP
 		pools = strings.Fields(recMap["pools"])
 		model = recMap["model"]
 		board = recMap["board"]
+		c.peripheralWifi = recMap["peripheral_wifi"]
 	} else {
 		// command line parameters
 		name = c.hostname
@@ -596,6 +602,9 @@ func (c *addDUT) initializeLSEAndAsset(recMap map[string]string) (*dutDeployUFSP
 	peripherals.Camerabox = c.cameraBox
 	peripherals.Chaos = c.chaos
 	peripherals.SmartUsbhub = c.smartUSBHub
+	if c.peripheralWifi != "" {
+		peripherals.GetWifi().WifiRouters = getPeripheralWifiRouters(name, c.peripheralWifi)
+	}
 	// Get the updated asset and update paths
 	asset, paths, err := utils.GenerateAssetUpdate(lse.GetName(), machines[0], model, board, c.zone, c.rack)
 	if err != nil {
@@ -681,4 +690,22 @@ func getServolessFilteredDeployActions(deployActions []string) []string {
 		}
 	}
 	return newDeployActions
+}
+
+func getPeripheralWifiRouters(hostname string, peripheralWifiFlag string) []*chromeosLab.WifiRouter {
+	if peripheralWifiFlag == "default" {
+		return []*chromeosLab.WifiRouter{
+			{
+				Hostname:    fmt.Sprintf(hostname + "-router"),
+				Model:       "gale",
+				BuildTarget: "gale",
+			},
+			{
+				Hostname:    fmt.Sprintf(hostname + "-pcap"),
+				Model:       "gale",
+				BuildTarget: "gale",
+			},
+		}
+	}
+	return nil
 }

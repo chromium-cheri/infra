@@ -1623,6 +1623,10 @@ Operation will be faster as only name/id will be retrieved from the service.`
 	RouterHelpText string = fmt.Sprintf("the name of the wifi router. "+
 		"Valid Router strings: [%s]", strings.Join(ufsUtil.ValidRouterStr(), ", "))
 
+	//PeripheralWifiHelpText help text for enableperipheralwifi command line options
+	PeripheralWifiHelpText = fmt.Sprintf("the name of peripheral wifi setting."+
+		"Valid PeripheralWifi strings: [%s]", strings.Join(ufsUtil.ValidPeripheralWifiStr(), ","))
+
 	//FacingHelpText help text for facing command line options
 	FacingHelpText string = fmt.Sprintf("the name of the camerabox info facing. "+
 		"Valid Facing strings: [%s]", strings.Join(ufsUtil.ValidFacingStr(), ", "))

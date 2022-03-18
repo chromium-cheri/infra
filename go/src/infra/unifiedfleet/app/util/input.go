@@ -636,6 +636,23 @@ func ValidRouterStr() []string {
 	return ks
 }
 
+// IsPeripheralWifi check if a string refers to a valid peripheral wifi.
+func IsPeripheralWifi(epw string) bool {
+	for _, s := range ValidPeripheralWifiStr() {
+		if s == epw {
+			return true
+		}
+	}
+	return false
+}
+
+// ValidPeripheralWifiStr return a valid str list for PeripheralWifi strings.
+func ValidPeripheralWifiStr() []string {
+	return []string{
+		"default",
+	}
+}
+
 // ToRouter converts router string to a Wifi_Router enum.
 func ToRouter(router string) chromeosLab.Wifi_Router {
 	router = RemoveGivenPrefix(router, "router_")
