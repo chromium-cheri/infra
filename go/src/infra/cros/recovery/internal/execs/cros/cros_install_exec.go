@@ -110,8 +110,25 @@ func osInstallRepairExec(ctx context.Context, info *execs.ExecInfo) error {
 	return nil
 }
 
+// isTimeToForceDownloadImageToUsbKeyExec verifies if we want to force download image to usbkey.
+func isTimeToForceDownloadImageToUsbKeyExec(ctx context.Context, info *execs.ExecInfo) error {
+	repairFailedCount, err := failedRepairCountFromKarte(ctx, info)
+	if err != nil {
+		return errors.Annotate(err, "is time to force download image to usbkey").Err()
+	}
+	if repairFailedCount == 0 {
+		return errors.Reason("is time to force download image to usbkey: the number of failed repair is 0, will not force to install os iamge").Err()
+	}
+	if repairFailedCount == 1 || repairFailedCount%10 == 0 {
+		log.Info(ctx, "Required re-download image to usbkey as a previous repair failed. Fail count: %d", repairFailedCount)
+		return nil
+	}
+	return errors.Reason("is time to force download image to usbkey: Fail count: %d", repairFailedCount).Err()
+}
+
 func init() {
 	execs.Register("cros_dev_mode_boot_from_servo_usb_drive", devModeBootFromServoUSBDriveExec)
 	execs.Register("cros_run_chromeos_install_command_after_boot_usbdrive", runChromeosInstallCommandWhenBootFromUSBDriveExec)
 	execs.Register("os_install_repair", osInstallRepairExec)
+	execs.Register("cros_is_time_to_force_download_image_to_usbkey", isTimeToForceDownloadImageToUsbKeyExec)
 }
