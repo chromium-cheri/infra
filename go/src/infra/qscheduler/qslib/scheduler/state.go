@@ -19,6 +19,7 @@ import (
 	"fmt"
 	"hash/fnv"
 	"sort"
+	"strings"
 	"time"
 
 	"infra/qscheduler/qslib/protos"
@@ -66,6 +67,26 @@ type state struct {
 // the entire fanout group descriptor string.
 type fanoutGroup uint64
 
+// hashLabels takes a slice of labels, sorts it alphabetically, and hashes it to
+// an integer using the FNV-1a hash function.
+func hashLabels(labels []string) uint32 {
+	sortedLabels := sortLabels(labels)
+	joinedLabels := strings.Join(sortedLabels, ",")
+	h := fnv.New32a()
+	h.Write([]byte(joinedLabels))
+	return h.Sum32()
+}
+
+// RequestLabelsHash is an uint32 hash created using the hash/fnv library.
+type RequestLabelsHash uint32
+
+// WorkerLabelsHash is an uint32 hash created using the hash/fnv library.
+type WorkerLabelsHash uint32
+
+// LabelMatchMatrix is a two-dimensional map indicating which worker label sets
+// match with which request label sets.
+type LabelMatchMatrix map[WorkerLabelsHash]map[RequestLabelsHash]bool
+
 // TaskRequest represents a queued or running task TaskRequest.
 type TaskRequest struct {
 	// ID is the ID of this request.
@@ -80,8 +101,15 @@ type TaskRequest struct {
 	// ProvisionableLabels is the set of Provisionable Labels for this task.
 	ProvisionableLabels []string
 
+	// provisionableLabelsHash is the hashed identifier for the request's
+	// ProvisionableLabels set.
+	provisionableLabelsHash RequestLabelsHash
+
 	// BaseLabels is the set of base labels for this task.
 	BaseLabels []string
+
+	// baseLabelsHash is the hashed identifier for the request's baseLabels set.
+	baseLabelsHash RequestLabelsHash
 
 	// confirmedTime is the most recent time at which the Request state was
 	// provided or confirmed by external authority (via a call to Enforce or
@@ -97,6 +125,22 @@ type TaskRequest struct {
 	memoizedFanoutGroup   fanoutGroup
 }
 
+func (t *TaskRequest) GetBaseLabelsHash() RequestLabelsHash {
+	if t.baseLabelsHash == 0 {
+		hashedLabels := hashLabels(t.BaseLabels)
+		t.baseLabelsHash = RequestLabelsHash(hashedLabels)
+	}
+	return t.baseLabelsHash
+}
+
+func (t *TaskRequest) GetProvisionableLabelsHash() RequestLabelsHash {
+	if t.provisionableLabelsHash == 0 {
+		hashedLabels := hashLabels(t.ProvisionableLabels)
+		t.provisionableLabelsHash = RequestLabelsHash(hashedLabels)
+	}
+	return t.provisionableLabelsHash
+}
+
 // ConfirmedTime returns the latest time at which the task request's state was
 // confirmed by source of truth (swarming).
 func (t *TaskRequest) ConfirmedTime() time.Time {
@@ -107,12 +151,14 @@ func (t *TaskRequest) ConfirmedTime() time.Time {
 // Note: TaskRequest does not include the request's ID, so this conversion is lossy.
 func requestProto(r *TaskRequest, mb *mapBuilder) *protos.TaskRequest {
 	return &protos.TaskRequest{
-		AccountId:             string(r.AccountID),
-		ConfirmedTime:         tutils.TimestampProto(r.confirmedTime),
-		ExaminedTime:          tutils.TimestampProto(r.examinedTime),
-		EnqueueTime:           tutils.TimestampProto(r.EnqueueTime),
-		ProvisionableLabelIds: mb.ForSlice(r.ProvisionableLabels),
-		BaseLabelIds:          mb.ForSlice(r.BaseLabels),
+		AccountId:               string(r.AccountID),
+		ConfirmedTime:           tutils.TimestampProto(r.confirmedTime),
+		ExaminedTime:            tutils.TimestampProto(r.examinedTime),
+		EnqueueTime:             tutils.TimestampProto(r.EnqueueTime),
+		ProvisionableLabelIds:   mb.ForSlice(r.ProvisionableLabels),
+		ProvisionableLabelsHash: uint32(r.provisionableLabelsHash),
+		BaseLabelIds:            mb.ForSlice(r.BaseLabels),
+		BaseLabelsHash:          uint32(r.baseLabelsHash),
 	}
 }
 
@@ -165,6 +211,9 @@ type Worker struct {
 	// Labels represents the set of Labels that this worker possesses.
 	Labels stringset.Set
 
+	// LabelsHash is the hashed identifier for the worker's labels set.
+	labelsHash WorkerLabelsHash
+
 	// runningTask is, if non-nil, the task that is currently running on the
 	// worker.
 	runningTask *taskRun
@@ -177,6 +226,14 @@ type Worker struct {
 	// modifiedTime is the most recent time at which the Worker either became
 	// idle or had its labels change.
 	modifiedTime time.Time
+}
+
+func (w *Worker) GetLabelsHash() WorkerLabelsHash {
+	if w.labelsHash == 0 {
+		hashedLabels := hashLabels(w.Labels.ToSlice())
+		w.labelsHash = WorkerLabelsHash(hashedLabels)
+	}
+	return w.labelsHash
 }
 
 // ConfirmedTime returns the latest time at which the worker's state was
