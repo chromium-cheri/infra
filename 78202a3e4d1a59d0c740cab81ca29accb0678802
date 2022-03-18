@@ -261,6 +261,30 @@
       },
       "revId": "78202a3e4d1a59d0c740cab81ca29accb0678802",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a67e3b08_1a715ef6",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 1702,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-03-18T23:10:39Z",
+      "side": 1,
+      "message": "We are replacing all the values that servo and wifi router is providing. We also remove wifirouter if it was in UFS but not provided by labdata and add wifirouter if it was not in UFS but in labdata. Currently there is only state for wifi router in labdata. We will expand it to other router features as they become available in rcp.",
+      "parentUuid": "cbb677c6_af32df91",
+      "range": {
+        "startLine": 1702,
+        "startChar": 5,
+        "endLine": 1702,
+        "endChar": 26
+      },
+      "revId": "78202a3e4d1a59d0c740cab81ca29accb0678802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
