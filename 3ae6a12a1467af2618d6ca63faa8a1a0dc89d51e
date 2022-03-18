@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "081c1702_29fd47b3",
+        "filename": "go/src/infra/appengine/weetbix/internal/bugs/updater/cron.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-03-18T03:28:59Z",
+      "side": 1,
+      "message": "Is this meant to be in this CL?",
+      "revId": "3ae6a12a1467af2618d6ca63faa8a1a0dc89d51e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
