@@ -26,7 +26,7 @@ import (
 var UpdateAttachedDeviceMachineCmd = &subcommands.Command{
 	UsageLine:  "attached-device-machine ...",
 	ShortDesc:  "Update attached device machine details by filters",
-	LongDesc:   cmdhelp.UpdateAttachedDeviceMachineText,
+	LongDesc:   cmdhelp.UpdateADMText,
 	CommandRun: updateADMCommandRun,
 }
 
