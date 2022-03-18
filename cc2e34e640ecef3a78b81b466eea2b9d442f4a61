@@ -16,6 +16,24 @@
       "message": "hm... why? I always thought the strings were the more stable identifiers (I mean, really they both have to be stable, but the strings are easier to debug I think)",
       "revId": "cc2e34e640ecef3a78b81b466eea2b9d442f4a61",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcb0cd13_0a1874a4",
+        "filename": "go/src/infra/cmd/gaedeploy/cmdbase.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-03-18T19:18:13Z",
+      "side": 1,
+      "message": "Because enum casts like\n\n   modelpb.AppengineState_Service_TrafficSplitting(service.Split.GetShardBy())\n   \n   \nIf there\u0027s a new variant, everything would work fine when using numbers. But serializing to strings would fail.\n\nOTOH, it is unlikely they\u0027ll add new variants and it is not a big deal to redeploy the binary if they do... Will change to false.",
+      "parentUuid": "32f63357_3af98206",
+      "revId": "cc2e34e640ecef3a78b81b466eea2b9d442f4a61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
