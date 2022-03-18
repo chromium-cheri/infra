@@ -42,6 +42,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e558114_a5e7614a",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/firmware/firmware.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-18T02:15:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53610585_6273b0df",
+      "range": {
+        "startLine": 190,
+        "startChar": 68,
+        "endLine": 190,
+        "endChar": 77
+      },
+      "revId": "d836dafb28cfe79b30df348b52923508a42f1119",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "627a848f_a9a74385",
@@ -55,6 +79,30 @@
       "writtenOn": "2022-03-17T17:31:14Z",
       "side": 1,
       "message": "Does this need to be p.ProgramAP instead of p.ProgramEC?",
+      "range": {
+        "startLine": 223,
+        "startChar": 12,
+        "endLine": 223,
+        "endChar": 23
+      },
+      "revId": "d836dafb28cfe79b30df348b52923508a42f1119",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e47862f2_8a45d0f1",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/firmware/firmware.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-18T02:15:32Z",
+      "side": 1,
+      "message": "good catch. i missed it.",
+      "parentUuid": "627a848f_a9a74385",
       "range": {
         "startLine": 223,
         "startChar": 12,
