@@ -50,6 +50,24 @@
       "message": "wonder if keep the plan just inside config package will be more safely?",
       "revId": "9c600445634f77a4725652e3f7bb4e200c87324d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eda250d5_c1b5842f",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/download_to_usb.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-18T18:34:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7730456d_1cc7d6a0",
+      "revId": "9c600445634f77a4725652e3f7bb4e200c87324d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
