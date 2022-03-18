@@ -1,0 +1,153 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4282b991_09080d33",
+        "filename": "go/src/infra/cros/recovery/config/config_servo.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 868,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-18T01:34:37Z",
+      "side": 1,
+      "message": "please drop it as it should not run more than once per plan.",
+      "range": {
+        "startLine": 868,
+        "startChar": 4,
+        "endLine": 868,
+        "endChar": 19
+      },
+      "revId": "994da312a418803e535ccb062fe2f811aa8458bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51dc9dc7_bf9a6b40",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_cr50_execs.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-18T01:34:37Z",
+      "side": 1,
+      "message": "let move it to \"infra/cros/recovery/logger/metrics/kinds.go\" so we will keep all of them there.",
+      "revId": "994da312a418803e535ccb062fe2f811aa8458bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8964d5f8_53501ed5",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_cr50_execs.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-18T01:34:37Z",
+      "side": 1,
+      "message": "please specify `cr50 fw`",
+      "range": {
+        "startLine": 169,
+        "startChar": 73,
+        "endLine": 169,
+        "endChar": 75
+      },
+      "revId": "994da312a418803e535ccb062fe2f811aa8458bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a4e6766_b464f446",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_cr50_execs.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-18T01:34:37Z",
+      "side": 1,
+      "message": "just idea. can we convert it to the common exec like `metrics_found_at_last_time` with \u0027metrics_kind:xxx\u0027, \u0027time_frame_hours:24\u0027 (please create separate package in execs)",
+      "revId": "994da312a418803e535ccb062fe2f811aa8458bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a19e45ba_94eb3860",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_cr50_execs.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-18T01:34:37Z",
+      "side": 1,
+      "message": "can we read it from action args so it will be easier to configure if needed.",
+      "range": {
+        "startLine": 196,
+        "startChar": 40,
+        "endLine": 196,
+        "endChar": 52
+      },
+      "revId": "994da312a418803e535ccb062fe2f811aa8458bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6408fbdb_ccc37200",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_cr50_execs.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-18T01:34:37Z",
+      "side": 1,
+      "message": "if possible apply in separate cl:\nchange it to `cros_reflash_cr_50_fw`",
+      "range": {
+        "startLine": 206,
+        "startChar": 17,
+        "endLine": 206,
+        "endChar": 33
+      },
+      "revId": "994da312a418803e535ccb062fe2f811aa8458bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b3d91d7_6a0e4925",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_cr50_execs.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-18T01:34:37Z",
+      "side": 1,
+      "message": "`crso_is_time_to_reflash_cr50_fw` please keep prefix cros as package cros.",
+      "range": {
+        "startLine": 207,
+        "startChar": 17,
+        "endLine": 207,
+        "endChar": 43
+      },
+      "revId": "994da312a418803e535ccb062fe2f811aa8458bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "418de9cf_7abf8d20",
+        "filename": "go/src/infra/cros/recovery/config/config_servo.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 870,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-18T01:34:37Z",
+      "side": 0,
+      "message": "please keep the action and add details of what does that mean and what we measure.",
+      "range": {
+        "startLine": 870,
+        "startChar": 4,
+        "endLine": 870,
+        "endChar": 30
+      },
+      "revId": "a1d2c5590b2dafa87cb745b785e5f0e7b693e25e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
