@@ -83,6 +83,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4734f87b_9b140ef3",
+        "filename": "go/src/infra/appengine/gofindit/compilefailureanalysis/heuristic/changelog_analyzer.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-03-18T05:15:36Z",
+      "side": 1,
+      "message": "unit tests in the same package can call private functions, but feel free to keep it public if you prefer.",
+      "parentUuid": "e25ee2ff_519495b7",
+      "range": {
+        "startLine": 30,
+        "startChar": 5,
+        "endLine": 30,
+        "endChar": 24
+      },
+      "revId": "f3441f3782ec2cc59fd076f55b892e1dd40a7152",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "166e0635_0ec33852",
@@ -161,6 +185,24 @@
       "side": 1,
       "message": "It\u0027s mainly because I tend to avoid declaring a non-const global var. https://qvault.io/golang/golang-constant-maps-slices/",
       "parentUuid": "cb45aebb_9d3aa075",
+      "revId": "f3441f3782ec2cc59fd076f55b892e1dd40a7152",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14d036b7_ab455532",
+        "filename": "go/src/infra/appengine/gofindit/compilefailureanalysis/heuristic/changelog_analyzer.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-03-18T05:15:36Z",
+      "side": 1,
+      "message": "I thought so, just wanted to check if there was some other reason.",
+      "parentUuid": "be078e1f_50d9955e",
       "revId": "f3441f3782ec2cc59fd076f55b892e1dd40a7152",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
