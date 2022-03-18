@@ -22,6 +22,9 @@ import (
 	"infra/cmd/shivas/site"
 	"infra/cmd/shivas/utils"
 	"infra/cmdsupport/cmdlib"
+	"infra/cros/recovery/tasknames"
+	"infra/libs/skylab/buildbucket"
+	"infra/libs/skylab/buildbucket/labpack"
 	"infra/libs/skylab/common/heuristics"
 	swarming "infra/libs/swarming"
 	ufspb "infra/unifiedfleet/api/v1/models"
@@ -62,6 +65,7 @@ var AddDUTCmd = &subcommands.Command{
 		c.commonFlags.Register(&c.Flags)
 
 		c.Flags.StringVar(&c.newSpecsFile, "f", "", cmdhelp.DUTRegistrationFileText)
+		c.Flags.BoolVar(&c.paris, "paris", false, "Use PARIS rather than legacy flow (dogfood).")
 
 		// Asset location fields
 		c.Flags.StringVar(&c.zone, "zone", "", "Zone that the asset is in. "+cmdhelp.ZoneFilterHelpText)
@@ -123,6 +127,9 @@ type addDUT struct {
 	authFlags   authcli.Flags
 	envFlags    site.EnvFlags
 	commonFlags site.CommonFlags
+
+	// TODO(b/225378510): Remove and make paris logic as default for scheduling.
+	paris bool
 
 	newSpecsFile             string
 	hostname                 string
@@ -246,8 +253,17 @@ func (c *addDUT) innerRun(a subcommands.Application, args []string, env subcomma
 	if err != nil {
 		return err
 	}
-
-	c.updateDeployActions()
+	var bc buildbucket.Client
+	if c.paris {
+		var err error
+		fmt.Fprintf(a.GetErr(), "Using PARIS flow for repair\n")
+		bc, err = buildbucket.NewClient(ctx, c.authFlags, site.DefaultPRPCOptions, "chromeos", "labpack", "labpack")
+		if err != nil {
+			return err
+		}
+	} else {
+		c.updateDeployActions()
+	}
 
 	// Update the UFS database if enabled.
 	if !c.ignoreUFS {
@@ -267,7 +283,11 @@ func (c *addDUT) innerRun(a subcommands.Application, args []string, env subcomma
 				// skip deployment
 				continue
 			}
-			c.deployDutToSwarming(ctx, tc, param.DUT)
+			if c.paris {
+				deployDutToBB(ctx, bc, e, param.DUT.GetName())
+			} else {
+				c.deployDutToSwarming(ctx, tc, param.DUT)
+			}
 		}
 		if len(dutParams) > 1 {
 			fmt.Fprintf(a.GetOut(), "\nBatch tasks URL: %s\n\n", tc.SessionTasksURL())
@@ -277,7 +297,11 @@ func (c *addDUT) innerRun(a subcommands.Application, args []string, env subcomma
 
 	// Run the deployment task
 	for _, param := range dutParams {
-		c.deployDutToSwarming(ctx, tc, param.DUT)
+		if c.paris {
+			deployDutToBB(ctx, bc, e, param.DUT.GetName())
+		} else {
+			c.deployDutToSwarming(ctx, tc, param.DUT)
+		}
 	}
 	return nil
 }
@@ -430,10 +454,27 @@ func (c *addDUT) addDutToUFS(ctx context.Context, ic ufsAPI.FleetClient, param *
 	return nil
 }
 
+// deployDutToBB schedules a deploy task by Buildbucket for PARIS.
+func deployDutToBB(ctx context.Context, bc buildbucket.Client, e site.Environment, unit string) error {
+	p := &labpack.Params{
+		UnitName:       unit,
+		TaskName:       string(tasknames.Deploy),
+		EnableRecovery: true,
+		AdminService:   e.AdminService,
+		// NOTE: We use the UFS service, not the Inventory service here.
+		InventoryService: e.UnifiedFleetService,
+	}
+	taskID, err := labpack.ScheduleTask(ctx, bc, p)
+	if err != nil {
+		return err
+	}
+	fmt.Printf("Triggered Deploy task for DUT %s. Follow the deploy job at %s\n", p.UnitName, bc.BuildURL(taskID))
+	return nil
+}
+
 func (c *addDUT) deployDutToSwarming(ctx context.Context, tc *swarming.TaskCreator, lse *ufspb.MachineLSE) error {
 	deployActions := c.deployActions
 	if !isUsingServo(lse) {
-
 		deployActions = getServolessFilteredDeployActions(deployActions)
 		if c.commonFlags.Verbose() {
 			fmt.Printf("Host %q use servoless deployment\n", lse.Name)
