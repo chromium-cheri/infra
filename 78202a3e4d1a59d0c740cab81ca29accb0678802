@@ -237,6 +237,30 @@
       },
       "revId": "78202a3e4d1a59d0c740cab81ca29accb0678802",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbb677c6_af32df91",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 1702,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-18T20:42:14Z",
+      "side": 1,
+      "message": "I think i am not quite understand the statements:\n- `Servo and WifiRouter is providing full data` - PARIS provide only details what need to be changed but the structure will be always provide the full data or nil if not need to update.\n- `update without checking old/new values.` - if mean we replace states with what we sent, then yes.\n\nprobably everything is good. just clarify it.",
+      "parentUuid": "39022812_74f84b27",
+      "range": {
+        "startLine": 1702,
+        "startChar": 5,
+        "endLine": 1702,
+        "endChar": 26
+      },
+      "revId": "78202a3e4d1a59d0c740cab81ca29accb0678802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
