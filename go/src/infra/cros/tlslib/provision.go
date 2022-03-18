@@ -183,6 +183,16 @@ func (s *Server) provision(req *tls.ProvisionDutRequest, opName string) {
 					tls.ProvisionDutResponse_REASON_PROVISIONING_FAILED.String()))
 				return
 			}
+			// The successful kernel MUST be set (b/223864289 and b/223249027).
+			// Otherwise, subsequent reboots can lead to rollbacks / switching slots
+			// prior to the kernel being marked successful.
+			if err := runCmd(p.c, "/usr/sbin/chromeos-setgoodkernel"); err != nil {
+				setError(newOperationError(
+					codes.Aborted,
+					fmt.Sprintf("provision: failed to setgoodkernel, %s", err),
+					tls.ProvisionDutResponse_REASON_PROVISIONING_FAILED.String()))
+				return
+			}
 			log.Printf("provision: time to verify provision took %v", time.Since(t))
 		}
 	} else if isStatefulCorrupt(p.c) {
