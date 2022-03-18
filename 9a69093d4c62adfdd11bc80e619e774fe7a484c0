@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "528278f3_1ae3dc10",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 629,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-18T01:49:18Z",
+      "side": 1,
+      "message": "please separate action with configuration.",
+      "range": {
+        "startLine": 629,
+        "startChar": 5,
+        "endLine": 629,
+        "endChar": 51
+      },
+      "revId": "9a69093d4c62adfdd11bc80e619e774fe7a484c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a004496_73d472d0",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_install_exec.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-18T01:49:18Z",
+      "side": 1,
+      "message": "please extract as action_arg with default 10",
+      "range": {
+        "startLine": 122,
+        "startChar": 48,
+        "endLine": 122,
+        "endChar": 50
+      },
+      "revId": "9a69093d4c62adfdd11bc80e619e774fe7a484c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3ebfd31_3e46be52",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_install_exec.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-18T01:49:18Z",
+      "side": 1,
+      "message": "please extract as action_arg with default 1",
+      "range": {
+        "startLine": 122,
+        "startChar": 25,
+        "endLine": 122,
+        "endChar": 26
+      },
+      "revId": "9a69093d4c62adfdd11bc80e619e774fe7a484c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3551257_936a4bf3",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_karte.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-18T01:49:18Z",
+      "side": 1,
+      "message": "`CountFailedRepairFromMetrics` as we use metrics and karte is just one of implementations.",
+      "range": {
+        "startLine": 16,
+        "startChar": 5,
+        "endLine": 16,
+        "endChar": 31
+      },
+      "revId": "9a69093d4c62adfdd11bc80e619e774fe7a484c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b194823_1d4bf336",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_karte.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-18T01:49:18Z",
+      "side": 1,
+      "message": "please extract as const to metrics kinds\n\n\nI think we need another kind as `run_recovery` used to tell that we start process for unit, not for dut. please create action per DUT and add observation with details of task (if supported).",
+      "range": {
+        "startLine": 25,
+        "startChar": 14,
+        "endLine": 25,
+        "endChar": 28
+      },
+      "revId": "9a69093d4c62adfdd11bc80e619e774fe7a484c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
