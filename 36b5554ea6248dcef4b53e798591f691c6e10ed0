@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "887124e9_4d29ae63",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2022-03-18T21:56:22Z",
+      "side": 1,
+      "message": "I have added Go readability comments but have marked them as resolved so as to not block you.",
+      "revId": "36b5554ea6248dcef4b53e798591f691c6e10ed0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc692bc0_857e046e",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2022-03-18T21:56:22Z",
+      "side": 1,
+      "message": "Style: Instead of `-` it is more common to use `:`. Also you it more idiomatic to use `%v` in the format string and you don\u0027t have to do `err.Error()`.",
+      "revId": "36b5554ea6248dcef4b53e798591f691c6e10ed0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc8052a7_9f8a4ea3",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2022-03-18T21:56:22Z",
+      "side": 1,
+      "message": "Style: Logging is usually sentence case without the ending period (`.`). So capital letter at the start. If one can just read a log line and tell what is happening it\u0027s ideal. So in this case more context like *what* was being done when you encountered the error would be great.",
+      "revId": "36b5554ea6248dcef4b53e798591f691c6e10ed0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9203e583_171a3a36",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2022-03-18T21:56:22Z",
+      "side": 1,
+      "message": "Style: Error names are lower case because they usually end up becoming part of a sentence like in a log line. https://go.dev/doc/effective_go",
+      "revId": "36b5554ea6248dcef4b53e798591f691c6e10ed0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
