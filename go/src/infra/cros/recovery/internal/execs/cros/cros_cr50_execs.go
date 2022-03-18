@@ -115,14 +115,14 @@ func reflashCr50FwExec(ctx context.Context, info *execs.ExecInfo) error {
 	if err != nil {
 		errorCode, ok := errors.TagValueIn(execs.ErrCodeTag, err)
 		if !ok {
-			return errors.Annotate(err, "reflash cr 50 fw: cannot find error code").Err()
+			return errors.Annotate(err, "reflash cr50 fw: cannot find error code").Err()
 		}
 		if errorCode != 1 {
-			return errors.Annotate(err, "reflash cr 50 fw: fail to flash %q", info.RunArgs.DUT.Cr50Phase).Err()
+			return errors.Annotate(err, "reflash cr50 fw: fail to flash %q", info.RunArgs.DUT.Cr50Phase).Err()
 		}
 	}
-	log.Debug(ctx, "cr 50 fw update successfully.")
-	// reboot the DUT for the reflash of the cr 50 fw to be effective.
+	log.Debug(ctx, "cr50 fw update successfully.")
+	// reboot the DUT for the reflash of the cr 50fw to be effective.
 	if out, err := run(ctx, 30*time.Second, "reboot && exit"); err != nil {
 		// Client closed connected as rebooting.
 		log.Debug(ctx, "Client exit as device rebooted: %s", err)
@@ -140,5 +140,5 @@ func reflashCr50FwExec(ctx context.Context, info *execs.ExecInfo) error {
 func init() {
 	execs.Register("cros_update_cr50_label", updateCr50LabelExec)
 	execs.Register("cros_update_cr50_key_id_label", updateCr50KeyIdLabelExec)
-	execs.Register("reflash_cr_50_fw", reflashCr50FwExec)
+	execs.Register("cros_reflash_cr50_fw", reflashCr50FwExec)
 }
