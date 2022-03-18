@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed088680_2ce9fa8f",
+        "filename": "go/src/infra/cros/recovery/internal/components/servo/power_state.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-18T23:09:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d541e00_d7210dfc",
+      "range": {
+        "startLine": 16,
+        "startChar": 5,
+        "endLine": 16,
+        "endChar": 20
+      },
+      "revId": "cef241c15966d2639d3b55d6c52e78882c5b7c1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7cd9e75e_4f058419",
@@ -54,6 +78,24 @@
       "writtenOn": "2022-03-18T22:57:25Z",
       "side": 1,
       "message": "This is not currently being used. I am guessing this is for potential use in future?",
+      "revId": "cef241c15966d2639d3b55d6c52e78882c5b7c1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd3eebb1_00191205",
+        "filename": "go/src/infra/cros/recovery/internal/components/servo/power_state.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-18T23:09:00Z",
+      "side": 1,
+      "message": "Yes. we use it somewhere already.",
+      "parentUuid": "7cd9e75e_4f058419",
       "revId": "cef241c15966d2639d3b55d6c52e78882c5b7c1c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
