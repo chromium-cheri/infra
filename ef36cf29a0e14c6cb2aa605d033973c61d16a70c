@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fdcde3d_8f65783b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-18T23:58:17Z",
+      "side": 1,
+      "message": "LGTM % comment",
+      "revId": "ef36cf29a0e14c6cb2aa605d033973c61d16a70c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c0121bf_be3d4c06",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_cr50_execs.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-18T23:58:17Z",
+      "side": 1,
+      "message": "i think in future we can create method like \n```\naction, closer, err :\u003d info.CreateDUTAction(\"my_kind\")\ndefer closer()\nif err !\u003d nil{\n  panic(err)\n}\n// do something with action\n// ....\n```\nto avoid create and then call something and have closer which will call update at the end",
+      "range": {
+        "startLine": 117,
+        "startChar": 12,
+        "endLine": 117,
+        "endChar": 58
+      },
+      "revId": "ef36cf29a0e14c6cb2aa605d033973c61d16a70c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "562879f5_c6a03b17",
+        "filename": "go/src/infra/cros/recovery/logger/metrics/kinds.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-18T23:58:17Z",
+      "side": 1,
+      "message": "two option to go or make it string reference type `type MetricsKind \u003d string` or just remove it and all const is just strings.\n\nThat will simplify it and also remove extra type conversion.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 23
+      },
+      "revId": "ef36cf29a0e14c6cb2aa605d033973c61d16a70c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
