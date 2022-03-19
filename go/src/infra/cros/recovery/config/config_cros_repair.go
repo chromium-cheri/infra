@@ -630,12 +630,25 @@ func crosRepairActions() map[string]*Action {
 				"Download lab stable image on servo USB-key",
 				"Download the image can take longer if labstation download parallel a few images.",
 			},
+			Conditions: []string{
+				"cros_is_time_to_force_download_image_to_usbkey",
+			},
 			Dependencies: []string{
 				"dut_servo_host_present",
 				"servo_state_is_working",
 			},
 			ExecName:    "servo_download_image_to_usb",
 			ExecTimeout: &durationpb.Duration{Seconds: 3000},
+		},
+		"cros_is_time_to_force_download_image_to_usbkey": {
+			Docs: []string{
+				"Check if it is time to force download image to usbkey",
+				"from the number of failed recoveries since last successful PARIS repair task.",
+			},
+			ExecExtraArgs: []string{
+				"first_repair_failed_count:1",
+				"repair_failed_interval:10",
+			},
 		},
 		"Match provision labels": {
 			Docs: []string{
