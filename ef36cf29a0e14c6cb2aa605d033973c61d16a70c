@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fe55b4fc_8d7a2632",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_cr50_execs.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-03-19T01:48:14Z",
+      "side": 1,
+      "message": "Will address in a seperate bug for refactoring karte create actions. (b/225437186)",
+      "parentUuid": "5c0121bf_be3d4c06",
+      "range": {
+        "startLine": 117,
+        "startChar": 12,
+        "endLine": 117,
+        "endChar": 58
+      },
+      "revId": "ef36cf29a0e14c6cb2aa605d033973c61d16a70c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "562879f5_c6a03b17",
         "filename": "go/src/infra/cros/recovery/logger/metrics/kinds.go",
         "patchSetId": 9
@@ -54,6 +78,30 @@
       "writtenOn": "2022-03-18T23:58:17Z",
       "side": 1,
       "message": "two option to go or make it string reference type `type MetricsKind \u003d string` or just remove it and all const is just strings.\n\nThat will simplify it and also remove extra type conversion.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 23
+      },
+      "revId": "ef36cf29a0e14c6cb2aa605d033973c61d16a70c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe04578f_b3985b0a",
+        "filename": "go/src/infra/cros/recovery/logger/metrics/kinds.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-03-19T01:48:14Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "562879f5_c6a03b17",
       "range": {
         "startLine": 7,
         "startChar": 0,
