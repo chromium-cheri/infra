@@ -22,6 +22,30 @@
       },
       "revId": "4b86ec19932628a2208baa776c142233bb3c13c4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e7f455e_cdf89503",
+        "filename": "go/src/infra/appengine/gofindit/model/suspect_justification.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-03-19T23:26:17Z",
+      "side": 1,
+      "message": "Actually \"\u003e\" is correct. I am trying to sort descendingly, based on the score.",
+      "parentUuid": "92cc58fa_648f09e1",
+      "range": {
+        "startLine": 57,
+        "startChar": 38,
+        "endLine": 57,
+        "endChar": 39
+      },
+      "revId": "4b86ec19932628a2208baa776c142233bb3c13c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
