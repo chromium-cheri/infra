@@ -482,6 +482,7 @@ func crosRepairActions() map[string]*Action {
 		"cros_storage_writing": {
 			Dependencies: []string{
 				"cros_ssh",
+				"Device booted from USB-drive",
 			},
 			RecoveryActions: []string{
 				"cros_switch_to_secure_mode_and_reboot",
