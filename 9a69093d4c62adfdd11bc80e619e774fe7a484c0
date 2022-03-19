@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d0f70ed_605979d9",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 629,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-03-19T01:48:39Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "528278f3_1ae3dc10",
+      "range": {
+        "startLine": 629,
+        "startChar": 5,
+        "endLine": 629,
+        "endChar": 51
+      },
+      "revId": "9a69093d4c62adfdd11bc80e619e774fe7a484c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3a004496_73d472d0",
@@ -70,6 +94,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "592810ab_dc0ab4bf",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_install_exec.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-03-19T01:48:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a004496_73d472d0",
+      "range": {
+        "startLine": 122,
+        "startChar": 48,
+        "endLine": 122,
+        "endChar": 50
+      },
+      "revId": "9a69093d4c62adfdd11bc80e619e774fe7a484c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38b981f3_fb9663bf",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_install_exec.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-03-19T01:48:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f3ebfd31_3e46be52",
+      "range": {
+        "startLine": 122,
+        "startChar": 25,
+        "endLine": 122,
+        "endChar": 26
+      },
+      "revId": "9a69093d4c62adfdd11bc80e619e774fe7a484c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f3551257_936a4bf3",
@@ -93,6 +165,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb4b1847_4241dc76",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_karte.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-03-19T01:48:39Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f3551257_936a4bf3",
+      "range": {
+        "startLine": 16,
+        "startChar": 5,
+        "endLine": 16,
+        "endChar": 31
+      },
+      "revId": "9a69093d4c62adfdd11bc80e619e774fe7a484c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8b194823_1d4bf336",
@@ -106,6 +202,30 @@
       "writtenOn": "2022-03-18T01:49:18Z",
       "side": 1,
       "message": "please extract as const to metrics kinds\n\n\nI think we need another kind as `run_recovery` used to tell that we start process for unit, not for dut. please create action per DUT and add observation with details of task (if supported).",
+      "range": {
+        "startLine": 25,
+        "startChar": 14,
+        "endLine": 25,
+        "endChar": 28
+      },
+      "revId": "9a69093d4c62adfdd11bc80e619e774fe7a484c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b1d8a8a_ce6501a4",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_karte.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-03-19T01:48:39Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8b194823_1d4bf336",
       "range": {
         "startLine": 25,
         "startChar": 14,
