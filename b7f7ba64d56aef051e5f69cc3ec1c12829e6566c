@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "226a97f8_1b7fd579",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-03-20T18:09:28Z",
+      "side": 1,
+      "message": "Otabek, this CL is follows from our discussion about checking that the device has booted from USB, after it becomes accessible through SSH. \n\nCan you please review this? ",
+      "revId": "b7f7ba64d56aef051e5f69cc3ec1c12829e6566c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
