@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "47db850c_10a2b010",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/ssh/ssh.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-20T19:08:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "94c7db07_6b7b5abc",
+      "revId": "5a513abf55aec9dc31da1fd8f37929beeebf869c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ef1f7db9_5584e150",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7a0e524_f2c6d684",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/ssh/ssh.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-20T19:08:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef1f7db9_5584e150",
+      "revId": "5a513abf55aec9dc31da1fd8f37929beeebf869c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "68f31376_0cc94fc3",
@@ -48,6 +84,24 @@
       "writtenOn": "2022-03-20T17:45:39Z",
       "side": 1,
       "message": "You might end up double closing this. Like the comment says the `defer` also closes this.",
+      "revId": "5a513abf55aec9dc31da1fd8f37929beeebf869c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54183c62_279fcdb5",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/ssh/ssh.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-20T19:08:54Z",
+      "side": 1,
+      "message": "Good catch! Forgot to remove after manual testing possibilities :). Done.",
+      "parentUuid": "68f31376_0cc94fc3",
       "revId": "5a513abf55aec9dc31da1fd8f37929beeebf869c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
