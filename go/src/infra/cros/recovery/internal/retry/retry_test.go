@@ -6,6 +6,7 @@ package retry
 
 import (
 	"context"
+	"strings"
 	"testing"
 	"time"
 
@@ -16,20 +17,44 @@ func TestLimitCount(t *testing.T) {
 	ctx := context.Background()
 	t.Run("Fail as reached limit", func(t *testing.T) {
 		t.Parallel()
-		if err := LimitCount(ctx, 2, time.Nanosecond, createFunc(2), "Fail with reached limit"); err == nil {
+		if err := LimitCount(ctx, 4, time.Nanosecond, createFunc(4, 0), "Retry test by count"); err == nil {
 			t.Errorf("Expected to fail")
+		} else if !strings.Contains(err.Error(), simpleErrorMsg) {
+			t.Errorf("Expected to finish with error from func: %s", err)
+		} else if !strings.Contains(err.Error(), "attempt: 4") {
+			t.Errorf("Expected to stop by abort: %s", err)
 		}
 	})
 	t.Run("Passed as not reached limit", func(t *testing.T) {
 		t.Parallel()
-		if err := LimitCount(ctx, 2, time.Nanosecond, createFunc(1), "Passed as not reached limit"); err != nil {
+		if err := LimitCount(ctx, 2, time.Nanosecond, createFunc(1, 0), "Retry test by count"); err != nil {
 			t.Errorf("Expected to pass: %s", err)
 		}
 	})
 	t.Run("Passed with first attemp", func(t *testing.T) {
 		t.Parallel()
-		if err := LimitCount(ctx, 0, time.Nanosecond, createFunc(0), "Passed with first attemp"); err != nil {
+		if err := LimitCount(ctx, 0, time.Nanosecond, createFunc(0, 0), "Retry test by count"); err != nil {
 			t.Errorf("Expected to pass: %s", err)
+		}
+	})
+	t.Run("Break before reached the time count", func(t *testing.T) {
+		t.Parallel()
+		if err := LimitCount(ctx, 10, time.Nanosecond, createFunc(8, 5), "Retry test by count"); err == nil {
+			t.Errorf("Expected to fail: %s", err)
+		} else if !strings.Contains(err.Error(), abortErrorMsg) {
+			t.Errorf("Expected to stop by abort: %s", err)
+		} else if !strings.Contains(err.Error(), "attempt: 5") {
+			t.Errorf("Expected to stop by abort: %s", err)
+		}
+	})
+	t.Run("Cancel by parent context", func(t *testing.T) {
+		t.Parallel()
+		ctx, cancel := context.WithTimeout(ctx, time.Nanosecond)
+		defer func() { cancel() }()
+		if err := LimitCount(ctx, 10, time.Second, createFunc(0, 0), "Retry test by count"); err == nil {
+			t.Errorf("Expected to fail by pass")
+		} else if !strings.Contains(err.Error(), "failed 0 attempts took 0.00 seconds: context deadline exceeded") {
+			t.Errorf("Expected to stop by abort: %s", err)
 		}
 	})
 }
@@ -38,30 +63,66 @@ func TestLimitTime(t *testing.T) {
 	ctx := context.Background()
 	t.Run("Fail as reached limit", func(t *testing.T) {
 		t.Parallel()
-		if err := WithTimeout(ctx, time.Millisecond, 50*time.Millisecond, createFunc(50), "Fail as reached limit"); err == nil {
+		if err := WithTimeout(ctx, time.Millisecond, 50*time.Millisecond, createFunc(50, 0), "Retry test by time"); err == nil {
 			t.Errorf("Expected to fail")
+		} else if !strings.Contains(err.Error(), "context deadline exceeded") {
+			t.Errorf("Expected to finish with error from func: %s", err)
+		} else if !strings.Contains(err.Error(), "took 0.05 seconds") {
+			t.Errorf("Expected to stop by abort: %s", err)
 		}
 	})
 	t.Run("Passed as not reached limit", func(t *testing.T) {
 		t.Parallel()
-		if err := WithTimeout(ctx, time.Millisecond, time.Second, createFunc(10), "Passed as not reached limit"); err != nil {
+		if err := WithTimeout(ctx, time.Millisecond, time.Second, createFunc(10, 0), "Retry test by time"); err != nil {
 			t.Errorf("Expected to pass: %s", err)
 		}
 	})
 	t.Run("Passed with first attempt", func(t *testing.T) {
 		t.Parallel()
-		if err := WithTimeout(ctx, time.Millisecond, 50*time.Millisecond, createFunc(0), "Passed with first attemp"); err != nil {
+		if err := WithTimeout(ctx, time.Millisecond, 50*time.Millisecond, createFunc(0, 0), "Retry test by time"); err != nil {
 			t.Errorf("Expected to pass: %s", err)
+		}
+	})
+	t.Run("Break before reached the time count", func(t *testing.T) {
+		t.Parallel()
+		if err := WithTimeout(ctx, time.Millisecond, 5*time.Second, createFunc(8, 5), "Retry test by time"); err == nil {
+			t.Errorf("Expected to fail: %s", err)
+		} else if !strings.Contains(err.Error(), abortErrorMsg) {
+			t.Errorf("Expected to stop by abort: %s", err)
+		} else if !strings.Contains(err.Error(), "attempt: 5") {
+			t.Errorf("Expected to stop by abort: %s", err)
+		}
+	})
+	t.Run("Cancel by parent context", func(t *testing.T) {
+		t.Parallel()
+		ctx, cancel := context.WithTimeout(ctx, time.Nanosecond)
+		defer func() { cancel() }()
+		if err := WithTimeout(ctx, time.Second, time.Second, createFunc(0, 0), "Retry test by time"); err == nil {
+			t.Errorf("Expected to fail by pass")
+		} else if !strings.Contains(err.Error(), "failed 0 attempts took 0.00 seconds: context deadline exceeded") {
+			t.Errorf("Expected to stop by abort: %s", err)
 		}
 	})
 }
 
-func createFunc(count int) func() error {
+const (
+	abortErrorMsg  = "err !abort! for attempt"
+	simpleErrorMsg = "err for attempt"
+)
+
+// create target function which will several times per request.
+//
+// count: 			How many times function will return simple error, after that it will rerun nil
+// abortOnAttempt:	When generate error fo abort. if 0 then never.
+func createFunc(count, abortOnAttempt int) func() error {
 	var i int
 	return func() error {
+		if abortOnAttempt != 0 && i == abortOnAttempt {
+			return errors.Reason("%s: %d", abortErrorMsg, i).Tag(LoopBreakTag()).Err()
+		}
 		if i < count {
 			i++
-			return errors.Reason("err for attempt: %d", i).Err()
+			return errors.Reason("%s: %d", simpleErrorMsg, i).Err()
 		}
 		return nil
 	}
