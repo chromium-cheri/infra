@@ -743,6 +743,7 @@ func crosRepairActions() map[string]*Action {
 			Dependencies: []string{
 				"servo_power_state_reset",
 				"Wait DUT to be SSHable after reset",
+				"Device booted from USB-drive",
 			},
 			ExecName: "sample_pass",
 		},
@@ -775,6 +776,7 @@ func crosRepairActions() map[string]*Action {
 			Dependencies: []string{
 				"Trigger kernel panic by servod",
 				"Wait DUT to be SSHable after reset",
+				"Device booted from USB-drive",
 			},
 			ExecName: "sample_pass",
 		},
@@ -808,6 +810,7 @@ func crosRepairActions() map[string]*Action {
 				"sleep_1_second",
 				"init_dut_for_servo",
 				"Wait DUT to be SSHable after reset",
+				"Device booted from USB-drive",
 			},
 			ExecName: "sample_pass",
 		},
