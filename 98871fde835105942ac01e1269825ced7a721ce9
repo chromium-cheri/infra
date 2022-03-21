@@ -138,6 +138,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4095dee_7b2a4274",
+        "filename": "go/src/infra/cros/recovery/internal/execs/metrics/metrics_execs.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-03-21T21:02:17Z",
+      "side": 1,
+      "message": "Resolving based on in-person discussion.",
+      "parentUuid": "40ea0af7_b4617041",
+      "revId": "98871fde835105942ac01e1269825ced7a721ce9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "109d0894_fd498e42",
