@@ -77,6 +77,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "55abbb11_d89cf20a",
+        "filename": "go/src/infra/appengine/weetbix/frontend/handlers/filter/filter_parser.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-03-21T04:00:33Z",
+      "side": 1,
+      "message": "Typo: Perhaps it is easier to match NOT, AND, OR using the same regexp match group as identifiers and only splitting out AND/OR/NOT out as separate tokens afterwords?",
+      "parentUuid": "08a9306d_7ebbafe3",
+      "range": {
+        "startLine": 26,
+        "startChar": 100,
+        "endLine": 26,
+        "endChar": 140
+      },
+      "revId": "1381f1d5f5fb745c831ab31c67818b525ac278da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "efa8b4d1_26a15039",
         "filename": "go/src/infra/appengine/weetbix/frontend/handlers/filter/filter_parser.go",
         "patchSetId": 1
