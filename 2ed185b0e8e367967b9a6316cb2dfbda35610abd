@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfbf2ec0_9e6e95eb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-03-21T22:57:41Z",
+      "side": 1,
+      "message": "anu to make sure I\u0027m changing UFS correctly\n\naluo, kmshelton to make sure what being added correctly represents devboard requirements.  Note that adding new fields in the future is easy, but changing/removing ones we add now is hard.",
+      "revId": "2ed185b0e8e367967b9a6316cb2dfbda35610abd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
