@@ -285,6 +285,30 @@
       },
       "revId": "78202a3e4d1a59d0c740cab81ca29accb0678802",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ed8601d_1464445a",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 1702,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-03-21T18:26:42Z",
+      "side": 1,
+      "message": "not in this CL, but please update the \"update action\" to the proto file (maybe add a TODO also) to highlight that servo and wifi router is completely updated (not like other fields)",
+      "parentUuid": "a67e3b08_1a715ef6",
+      "range": {
+        "startLine": 1702,
+        "startChar": 5,
+        "endLine": 1702,
+        "endChar": 26
+      },
+      "revId": "78202a3e4d1a59d0c740cab81ca29accb0678802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
