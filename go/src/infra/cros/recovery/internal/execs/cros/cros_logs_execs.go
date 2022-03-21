@@ -9,7 +9,9 @@ import (
 	"fmt"
 	"io/fs"
 	"io/ioutil"
+	"os/exec"
 	"path/filepath"
+	"strings"
 	"time"
 
 	"go.chromium.org/luci/common/errors"
@@ -27,7 +29,7 @@ func dmesgExec(ctx context.Context, info *execs.ExecInfo) error {
 	run := info.DefaultRunner()
 	log := info.NewLogger()
 	logRoot := info.GetLogRoot()
-	output, err := run(ctx, time.Minute, `dmesg`)
+	output, err := run(ctx, time.Minute, "dmesg", "-H")
 	if err != nil {
 		return errors.Annotate(err, "dmesg exec").Err()
 	}
@@ -42,6 +44,45 @@ func dmesgExec(ctx context.Context, info *execs.ExecInfo) error {
 	return nil
 }
 
+// copyFileToLogExec grabs the file from the host and copy to the log directory.
+//
+// For now implementation support only servo-host.
+// TODO: Extend support to collect logs from any host.
+func copyFileToLogExec(ctx context.Context, info *execs.ExecInfo) error {
+	resource := info.RunArgs.DUT.ServoHost.Name
+	run := info.NewRunner(resource)
+	log := info.NewLogger()
+	logRoot := info.GetLogRoot()
+	am := info.GetActionArgs(ctx)
+	fullPath := strings.TrimSpace(am.AsString(ctx, "filepath", ""))
+	if fullPath == "" {
+		return errors.Reason("copy file to logs: filepath is empty or not provided").Err()
+	}
+	var err error
+	newName := strings.TrimSpace(am.AsString(ctx, "filename", ""))
+	if newName == "" {
+		newName, err = run(ctx, time.Minute, "basename", fullPath)
+		if err != nil {
+			return errors.Annotate(err, "copy file to logs").Err()
+		}
+	}
+	if newName == "" {
+		return errors.Reason("copy file to logs: filename is empty and could not extracted from filepath").Err()
+	}
+	// Logs will be saved to the resource folder.
+	if am.AsBool(ctx, "use_host_dir", false) {
+		logRoot := filepath.Join(logRoot, resource)
+		if err := exec.CommandContext(ctx, "mkdir", "-p", logRoot).Run(); err != nil {
+			return errors.Annotate(err, "copy file to logs").Err()
+		}
+	}
+	destFile := filepath.Join(logRoot, newName)
+	log.Debug("Try to collect servod log %q to %q!", fullPath, destFile)
+	err = info.CopyFrom(ctx, resource, fullPath, destFile)
+	return errors.Annotate(err, "copy file to logs").Err()
+}
+
 func init() {
 	execs.Register("cros_dmesg", dmesgExec)
+	execs.Register("cros_copy_file_to_log", copyFileToLogExec)
 }
