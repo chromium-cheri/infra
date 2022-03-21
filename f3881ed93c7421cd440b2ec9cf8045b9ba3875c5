@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "534a9315_0f67a510",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-03-21T16:52:43Z",
+      "side": 1,
+      "message": "I see, one more question, there are scenarios(e.g bad build) that `system services` is not start correctly after boot. Do we still want to set good kernel in this case?\n\nBackground: We had a post provision verify step that polling and ensure `status system-services` reports `start/running` before we moved from autotest based provision to tls provision.",
+      "parentUuid": "9ba0cf40_b9e0f2f1",
+      "range": {
+        "startLine": 25,
+        "startChar": 23,
+        "endLine": 27,
+        "endChar": 27
+      },
+      "revId": "f3881ed93c7421cd440b2ec9cf8045b9ba3875c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "44d3ed3c_660b19f4",
