@@ -46,6 +46,30 @@
       },
       "revId": "11ea745312bb6a0f0d166abe5618aaf7671fe15d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d577421a_8b5c13a7",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 1741,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-21T19:48:08Z",
+      "side": 1,
+      "message": "If it the case when we working with labstations? if not then we need to fail",
+      "parentUuid": "4f73a810_e8d1599e",
+      "range": {
+        "startLine": 1740,
+        "startChar": 4,
+        "endLine": 1741,
+        "endChar": 14
+      },
+      "revId": "11ea745312bb6a0f0d166abe5618aaf7671fe15d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
