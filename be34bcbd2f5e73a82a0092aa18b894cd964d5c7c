@@ -34,6 +34,24 @@
       "parentUuid": "3f35d735_c5b4d58d",
       "revId": "be34bcbd2f5e73a82a0092aa18b894cd964d5c7c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ea3e277_7f41e4ef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2022-03-21T23:55:10Z",
+      "side": 1,
+      "message": "https://stackoverflow.com/questions/29657165/detecting-chrome-os-with-javascript\nlooks like u can just check for string `CrOS`",
+      "parentUuid": "6a983bf6_e646b333",
+      "revId": "be34bcbd2f5e73a82a0092aa18b894cd964d5c7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
