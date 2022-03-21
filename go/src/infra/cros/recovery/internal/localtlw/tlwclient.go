@@ -19,7 +19,6 @@ import (
 	"google.golang.org/grpc/status"
 
 	fleet "infra/appengine/crosskylabadmin/api/fleet/v1"
-	"infra/cros/dutstate"
 	"infra/cros/recovery/docker"
 	"infra/cros/recovery/internal/localtlw/dutinfo"
 	tlwio "infra/cros/recovery/internal/localtlw/io"
@@ -33,7 +32,6 @@ import (
 	"infra/cros/recovery/tlw"
 	"infra/libs/sshpool"
 	ufspb "infra/unifiedfleet/api/v1/models"
-	ufslab "infra/unifiedfleet/api/v1/models/chromeos/lab"
 	ufsAPI "infra/unifiedfleet/api/v1/rpc"
 	ufsUtil "infra/unifiedfleet/app/util"
 )
@@ -54,8 +52,8 @@ type UFSClient interface {
 	GetSchedulingUnit(ctx context.Context, req *ufsAPI.GetSchedulingUnitRequest, opts ...grpc.CallOption) (rsp *ufspb.SchedulingUnit, err error)
 	// GetChromeOSDeviceData retrieves requested Chrome OS device data from the UFS and inventoryV2.
 	GetChromeOSDeviceData(ctx context.Context, req *ufsAPI.GetChromeOSDeviceDataRequest, opts ...grpc.CallOption) (rsp *ufspb.ChromeOSDeviceData, err error)
-	// UpdateDutState updates the state config for a DUT
-	UpdateDutState(ctx context.Context, in *ufsAPI.UpdateDutStateRequest, opts ...grpc.CallOption) (*ufslab.DutState, error)
+	// UpdateDeviceRecoveryData updates the labdata, dutdata, resource state, dut states for a DUT
+	UpdateDeviceRecoveryData(ctx context.Context, in *ufsAPI.UpdateDeviceRecoveryDataRequest, opts ...grpc.CallOption) (*ufsAPI.UpdateDeviceRecoveryDataResponse, error)
 }
 
 // CSAClient is a client that knows how to respond to the GetStableVersion RPC call.
@@ -799,17 +797,11 @@ func (c *tlwClient) UpdateDut(ctx context.Context, dut *tlw.Dut) error {
 		return errors.Annotate(err, "update DUT %q", dut.Name).Err()
 	}
 	log.Debug(ctx, "Update DUT: update request: %s", req)
-	if _, err := c.ufsClient.UpdateDutState(ctx, req); err != nil {
+	if _, err := c.ufsClient.UpdateDeviceRecoveryData(ctx, req); err != nil {
 		return errors.Annotate(err, "update DUT %q", dut.Name).Err()
 	}
 	c.unCacheDevice(dut)
-	if ufs, ok := c.ufsClient.(dutstate.UFSClient); ok {
-		if err := dutstate.Update(ctx, ufs, dut.Name, dut.State); err != nil {
-			return errors.Annotate(err, "update DUT %q", dut.Name).Err()
-		}
-	} else {
-		return errors.Reason("update DUT %q: dutstate.UFSClient interface is not implemented by client", dut.Name).Err()
-	}
+	// Why do we return err all the time? when do we switch?
 	return errors.Annotate(localinfo.UpdateProvisionInfo(ctx, dut), "udpate dut").Err()
 }
 
