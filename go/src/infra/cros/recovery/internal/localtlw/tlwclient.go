@@ -509,10 +509,38 @@ func (c *tlwClient) CopyFileTo(ctx context.Context, req *tlw.CopyRequest) error 
 
 // CopyFileFrom copies file from remote device to local.
 func (c *tlwClient) CopyFileFrom(ctx context.Context, req *tlw.CopyRequest) error {
-	if err := tlwio.CopyFileFrom(ctx, c.sshPool, req); err != nil {
-		return errors.Annotate(err, "copy file from").Err()
+	if req.Resource == "" {
+		return errors.Reason("copy file from: resource is not provided").Err()
+	} else if req.PathSource == "" {
+		return errors.Reason("copy file from %q: src path is empty", req.Resource).Err()
+	} else if req.PathDestination == "" {
+		return errors.Reason("copy file from %q: destination path is not provided", req.Resource).Err()
 	}
-	return nil
+	dut, err := c.getDevice(ctx, req.Resource)
+	if err != nil {
+		return errors.Annotate(err, "copy file from %q", req.Resource).Err()
+	}
+	if c.isServoHost(req.Resource) && isServodContainer(dut) {
+		d, err := c.dockerClient(ctx)
+		if err != nil {
+			return errors.Annotate(err, "copy file from %q", req.Resource).Err()
+		}
+		containerName := servoContainerName(dut)
+		if up, err := d.IsUp(ctx, containerName); err != nil {
+			return errors.Annotate(err, "copy file from %q", req.Resource).Err()
+		} else if !up {
+			log.Info(ctx, "Copy file from: servod container %s is down!", containerName)
+			return errors.Annotate(err, "copy file from %q", req.Resource).Err()
+		}
+		err = d.CopyFrom(ctx, containerName, req.PathSource, req.PathDestination)
+	} else {
+		err = tlwio.CopyFileFrom(ctx, c.sshPool, &tlw.CopyRequest{
+			Resource:        localproxy.BuildAddr(req.Resource),
+			PathSource:      req.PathSource,
+			PathDestination: req.PathDestination,
+		})
+	}
+	return errors.Annotate(err, "copy file from %q", req.Resource).Err()
 }
 
 // CopyDirectoryTo copies directory to remote device from local, recursively.
