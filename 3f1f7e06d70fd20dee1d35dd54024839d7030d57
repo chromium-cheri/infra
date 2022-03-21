@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "529e599a_65e4acee",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_install_exec.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-03-21T18:03:46Z",
+      "side": 1,
+      "message": "Please add a test for this function.",
+      "range": {
+        "startLine": 149,
+        "startChar": 5,
+        "endLine": 149,
+        "endChar": 43
+      },
+      "revId": "3f1f7e06d70fd20dee1d35dd54024839d7030d57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ceb37781_9893268f",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_karte.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-03-21T18:03:46Z",
+      "side": 1,
+      "message": "Please add a test for this function",
+      "range": {
+        "startLine": 19,
+        "startChar": 5,
+        "endLine": 19,
+        "endChar": 33
+      },
+      "revId": "3f1f7e06d70fd20dee1d35dd54024839d7030d57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f3151a3_d3ff953d",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_karte.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-03-21T18:03:46Z",
+      "side": 1,
+      "message": "Please return zero in the event of an error.",
+      "range": {
+        "startLine": 22,
+        "startChar": 9,
+        "endLine": 22,
+        "endChar": 11
+      },
+      "revId": "3f1f7e06d70fd20dee1d35dd54024839d7030d57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ea55d05_630d3c59",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_karte.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-03-21T18:03:46Z",
+      "side": 1,
+      "message": "Please use `TODO(gregorynisbet)`.",
+      "range": {
+        "startLine": 25,
+        "startChar": 5,
+        "endLine": 25,
+        "endChar": 27
+      },
+      "revId": "3f1f7e06d70fd20dee1d35dd54024839d7030d57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b9748ae_bf214d05",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_karte.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-03-21T18:03:46Z",
+      "side": 1,
+      "message": "karte\u0027 -\u003e karte\u0027s",
+      "range": {
+        "startLine": 25,
+        "startChar": 34,
+        "endLine": 25,
+        "endChar": 40
+      },
+      "revId": "3f1f7e06d70fd20dee1d35dd54024839d7030d57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad557087_3b547c5e",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_karte.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-03-21T18:03:46Z",
+      "side": 1,
+      "message": "Please return zero in the event of an error.",
+      "range": {
+        "startLine": 32,
+        "startChar": 9,
+        "endLine": 32,
+        "endChar": 11
+      },
+      "revId": "3f1f7e06d70fd20dee1d35dd54024839d7030d57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
