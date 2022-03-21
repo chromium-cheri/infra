@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7fd0b52_eef0c1c8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-21T17:59:21Z",
+      "side": 1,
+      "message": "LGTM % last nit",
+      "revId": "98871fde835105942ac01e1269825ced7a721ce9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2db4b0a1_741442e3",
+        "filename": "go/src/infra/cros/recovery/logger/metrics/kinds.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-21T17:59:21Z",
+      "side": 1,
+      "message": "sorry for missing before.\nnit: that is not `last recorder` as it will be always recorded as we do it. I think \n`Cr50FwReflashKind` will address what you have.",
+      "range": {
+        "startLine": 10,
+        "startChar": 1,
+        "endLine": 10,
+        "endChar": 37
+      },
+      "revId": "98871fde835105942ac01e1269825ced7a721ce9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
