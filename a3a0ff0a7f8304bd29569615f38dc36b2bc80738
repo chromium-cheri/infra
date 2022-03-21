@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a37136a9_5cedf6e1",
+        "filename": "3pp/httpd-php/install.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1476473
+      },
+      "writtenOn": "2022-03-21T16:56:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a82963ee_ad401d81",
+      "revId": "a3a0ff0a7f8304bd29569615f38dc36b2bc80738",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b976abd0_c5926f17",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5b2b20a_dd955964",
+        "filename": "3pp/httpd-php/install.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1476473
+      },
+      "writtenOn": "2022-03-21T16:56:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b976abd0_c5926f17",
+      "revId": "a3a0ff0a7f8304bd29569615f38dc36b2bc80738",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7920143e_04af92ac",
@@ -48,6 +84,24 @@
       "writtenOn": "2022-03-16T04:32:09Z",
       "side": 1,
       "message": "See https://chromium-review.googlesource.com/c/infra/infra/+/3527476 , please double check that these are the names the library is linked as in the binary. Otherwise, they will not be used even if LD_LIBRARY_PATH is set.\n\nYou can verify this by running \"ldd\" on the binary. I suspect (though not 100% sure) that for lib_files they probably should have at least a major version, like libz.so.1.",
+      "revId": "a3a0ff0a7f8304bd29569615f38dc36b2bc80738",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7db0b937_bfc66ad9",
+        "filename": "3pp/httpd-php/install.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1476473
+      },
+      "writtenOn": "2022-03-21T16:56:21Z",
+      "side": 1,
+      "message": "Thank you, Brian! Do you think now it looks good?\n\nI run ldd on libaprutil-1.so.0 and openssl, and looks like they are using different name for libcrypt.so. Is that correct we only need put libcrypt.so.1 there?\n\nldd libaprutil-1.so.0\nlibcrypt.so.1 \u003d\u003e /lib/x86_64-linux-gnu/libcrypt.so.1 (0x00007fa76d29f000)\n\nldd openssl\nlibcrypto.so.1.1 \u003d\u003e /lib/x86_64-linux-gnu/libcrypto.so.1.1 (0x00007faab148f000)",
+      "parentUuid": "7920143e_04af92ac",
       "revId": "a3a0ff0a7f8304bd29569615f38dc36b2bc80738",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
