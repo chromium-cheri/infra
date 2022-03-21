@@ -146,6 +146,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "f6be03d4_fb5fff35",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2022-03-21T19:30:12Z",
+      "side": 1,
+      "message": "Done, I edited the title in local, but I guess `git cl upload` doesn\u0027t modify it in gerrit.",
+      "parentUuid": "e013abd8_d4c65ea9",
+      "range": {
+        "startLine": 25,
+        "startChar": 23,
+        "endLine": 27,
+        "endChar": 27
+      },
+      "revId": "f3881ed93c7421cd440b2ec9cf8045b9ba3875c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "44d3ed3c_660b19f4",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
