@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4790522f_457ff730",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-03-21T18:18:31Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "089664123f2af6134b29c0e3adac5cb286bc3b02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f64c15db_a1bd0468",
+        "filename": "go/src/infra/cros/recovery/docker/docker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-03-21T18:18:31Z",
+      "side": 1,
+      "message": "Please include `--` between `cp` and its arguments.\n\n`docker cp -- src dest`. This will prevent `src` from being interpreted as an argument.",
+      "revId": "089664123f2af6134b29c0e3adac5cb286bc3b02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cf3a40f_959ed2e9",
+        "filename": "go/src/infra/cros/recovery/docker/docker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-03-21T18:18:31Z",
+      "side": 1,
+      "message": "Please factor out the thing that generates a docker cp command line into a separate function and describe what `--` is for.",
+      "range": {
+        "startLine": 249,
+        "startChar": 2,
+        "endLine": 249,
+        "endChar": 63
+      },
+      "revId": "089664123f2af6134b29c0e3adac5cb286bc3b02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "565d1a65_01295062",
+        "filename": "go/src/infra/cros/recovery/docker/docker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-03-21T18:18:31Z",
+      "side": 1,
+      "message": "Same.",
+      "revId": "089664123f2af6134b29c0e3adac5cb286bc3b02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
