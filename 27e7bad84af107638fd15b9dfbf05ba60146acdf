@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ab0468e_8b30bbad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2022-03-21T01:45:44Z",
+      "side": 1,
+      "message": "LGTM % comment.",
+      "revId": "27e7bad84af107638fd15b9dfbf05ba60146acdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cef496d2_636510dd",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/ssh/ssh.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2022-03-21T01:45:44Z",
+      "side": 1,
+      "message": "The `switch` should be able to handle `nil` as well.\n\nhttps://go.dev/play/p/UWfM1T10FYB\n\n```\npackage main\n\nimport \"fmt\"\n\nfunc main() {\n\tvar err error\n\tswitch err.(type) {\n\tcase nil:\n\t\tfmt.Println(\"nil\")\n\tdefault:\n\t\tfmt.Println(\"default\")\n\t}\n}\n```\n\n```\nnil\n```",
+      "revId": "27e7bad84af107638fd15b9dfbf05ba60146acdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
