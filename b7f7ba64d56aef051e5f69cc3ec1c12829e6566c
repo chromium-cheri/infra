@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d665c1c0_d8d9be07",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 746,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-03-21T15:16:42Z",
+      "side": 1,
+      "message": "Ack.\n\nI have used a different way of creating this dependency. Is this the correct way to capture these dependencies?",
+      "parentUuid": "789e1423_32f13380",
+      "range": {
+        "startLine": 746,
+        "startChar": 4,
+        "endLine": 746,
+        "endChar": 35
+      },
+      "revId": "b7f7ba64d56aef051e5f69cc3ec1c12829e6566c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bfc63a9c_4e88399b",
@@ -81,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "79e10183_aee72870",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 779,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-03-21T15:16:42Z",
+      "side": 1,
+      "message": "Ack.\n\nI have used a different way of creating this dependency. Is this the correct way to capture these dependencies?",
+      "parentUuid": "bfc63a9c_4e88399b",
+      "range": {
+        "startLine": 779,
+        "startChar": 4,
+        "endLine": 779,
+        "endChar": 35
+      },
+      "revId": "b7f7ba64d56aef051e5f69cc3ec1c12829e6566c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3efd971d_55652496",
@@ -94,6 +142,30 @@
       "writtenOn": "2022-03-20T19:18:35Z",
       "side": 1,
       "message": "same",
+      "range": {
+        "startLine": 813,
+        "startChar": 4,
+        "endLine": 813,
+        "endChar": 35
+      },
+      "revId": "b7f7ba64d56aef051e5f69cc3ec1c12829e6566c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7bfdefd_3281f5f5",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 813,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-03-21T15:16:42Z",
+      "side": 1,
+      "message": "Ack.\n\nI have used a different way of creating this dependency. Is this the correct way to capture these dependencies?",
+      "parentUuid": "3efd971d_55652496",
       "range": {
         "startLine": 813,
         "startChar": 4,
