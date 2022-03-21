@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c3806fc_aa85ef42",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2022-03-21T06:32:22Z",
+      "side": 1,
+      "message": "I appreciate the tests.\n\n(Also left some minor comments.)",
+      "revId": "b6f4bd171c11ef590d372a120172491cc4ac22bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e33e952_e695abf2",
+        "filename": "go/src/infra/cros/recovery/internal/retry/retry.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2022-03-21T06:32:22Z",
+      "side": 1,
+      "message": "Style: Unlike Python or other languages usually you do not split such a statement onto multiple lines in Go. This will print a single log line and is best to keep it on the same line.",
+      "revId": "b6f4bd171c11ef590d372a120172491cc4ac22bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "152a5c16_2638f95a",
+        "filename": "go/src/infra/cros/recovery/internal/retry/retry.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2022-03-21T06:32:22Z",
+      "side": 1,
+      "message": "Simplification: You can just return `!abort`.",
+      "revId": "b6f4bd171c11ef590d372a120172491cc4ac22bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57d7e1ca_a43feac7",
+        "filename": "go/src/infra/cros/recovery/internal/retry/retry.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2022-03-21T06:32:22Z",
+      "side": 1,
+      "message": "Comment for the future reader that this is buffered so the goroutine sending a message here does not block when this goroutine is no longer reading from it.",
+      "revId": "b6f4bd171c11ef590d372a120172491cc4ac22bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37d4628d_4bf86392",
+        "filename": "go/src/infra/cros/recovery/internal/retry/retry.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2022-03-21T06:32:22Z",
+      "side": 1,
+      "message": "Simplification: I wonder if it would make it easier to read if this line gets put in a `defer` and instead of `break` you just return making it obvious to the reader there is nothing more going on in this entire function.\n\n(Otherwise, as a reader I ah, so we break out of this loop, what happens next -\u003e we send on the channel -\u003e there\u0027s nothing more so we the function returns.)",
+      "revId": "b6f4bd171c11ef590d372a120172491cc4ac22bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
