@@ -20,6 +20,241 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "38c8d758_0df8a905",
+        "filename": "go/src/infra/cros/recovery/config/config_servo.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 881,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-03-21T17:59:37Z",
+      "side": 1,
+      "message": "Consider \"Rate limit cr50 flashing. Confirm that no cr50 reflash action has occurred in the past 24 hours\".",
+      "range": {
+        "startLine": 881,
+        "startChar": 6,
+        "endLine": 881,
+        "endChar": 82
+      },
+      "revId": "98871fde835105942ac01e1269825ced7a721ce9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4568457c_a0b6e171",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_cr50_execs.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-03-21T17:59:37Z",
+      "side": 1,
+      "message": "Please use \"// TODO(gregorynisbet): ...\".",
+      "revId": "98871fde835105942ac01e1269825ced7a721ce9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fb641dd_21a9c331",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_cr50_execs.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-03-21T17:59:37Z",
+      "side": 1,
+      "message": "This potentially panics, the `info` could be nil. So could RunArgs and DUT.\n\nPlease extract the hostname in a helper function and set it to something like `\"unknown\"` or `\"\"` if no hostname is present.",
+      "revId": "98871fde835105942ac01e1269825ced7a721ce9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e148f581_31210918",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_cr50_execs.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-03-21T17:59:37Z",
+      "side": 1,
+      "message": "Please capitalize.",
+      "range": {
+        "startLine": 118,
+        "startChar": 17,
+        "endLine": 118,
+        "endChar": 19
+      },
+      "revId": "98871fde835105942ac01e1269825ced7a721ce9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56b588bb_fb417139",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_cr50_execs.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-03-21T17:59:37Z",
+      "side": 1,
+      "message": "to -\u003e in",
+      "range": {
+        "startLine": 122,
+        "startChar": 51,
+        "endLine": 122,
+        "endChar": 53
+      },
+      "revId": "98871fde835105942ac01e1269825ced7a721ce9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40ea0af7_b4617041",
+        "filename": "go/src/infra/cros/recovery/internal/execs/metrics/metrics_execs.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-03-21T17:59:37Z",
+      "side": 1,
+      "message": "Is there a way to add a test for this file? There\u0027s a fake metrics implementation here `infra/go/src/infra/cros/recovery/internal/engine/helpers_test.go`.\n\nSince the metrics service appears to be the only heavy runtime dependency here, it should be possible to use this fake version. The fake version is currently only exposed to the engine module; it will have to be moved or copied to be used here.",
+      "revId": "98871fde835105942ac01e1269825ced7a721ce9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "109d0894_fd498e42",
+        "filename": "go/src/infra/cros/recovery/internal/execs/metrics/metrics_execs.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-03-21T17:59:37Z",
+      "side": 1,
+      "message": "The time range here is not configurable. Consider renaming the function to something like \"metricFoundLast24Hours\" or similar.",
+      "range": {
+        "startLine": 23,
+        "startChar": 5,
+        "endLine": 23,
+        "endChar": 31
+      },
+      "revId": "98871fde835105942ac01e1269825ced7a721ce9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8844b18_21043c81",
+        "filename": "go/src/infra/cros/recovery/internal/execs/metrics/metrics_execs.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-03-21T17:59:37Z",
+      "side": 1,
+      "message": "This should be a constant.",
+      "range": {
+        "startLine": 26,
+        "startChar": 38,
+        "endLine": 26,
+        "endChar": 52
+      },
+      "revId": "98871fde835105942ac01e1269825ced7a721ce9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fadcad6f_d2b107c6",
+        "filename": "go/src/infra/cros/recovery/internal/execs/metrics/metrics_execs.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-03-21T17:59:37Z",
+      "side": 1,
+      "message": "This should be a constant.",
+      "range": {
+        "startLine": 32,
+        "startChar": 43,
+        "endLine": 32,
+        "endChar": 61
+      },
+      "revId": "98871fde835105942ac01e1269825ced7a721ce9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63f298e6_4f9df5dc",
+        "filename": "go/src/infra/cros/recovery/internal/execs/metrics/metrics_execs.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-03-21T17:59:37Z",
+      "side": 1,
+      "message": "24 Should also be a constant.",
+      "range": {
+        "startLine": 32,
+        "startChar": 63,
+        "endLine": 32,
+        "endChar": 65
+      },
+      "revId": "98871fde835105942ac01e1269825ced7a721ce9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f9dc958_15218164",
+        "filename": "go/src/infra/cros/recovery/internal/execs/metrics/metrics_execs.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-03-21T17:59:37Z",
+      "side": 1,
+      "message": "There might be a nil pointer in this chain. Please extract the hostname in a way that does not panic.",
+      "range": {
+        "startLine": 40,
+        "startChar": 14,
+        "endLine": 40,
+        "endChar": 35
+      },
+      "revId": "98871fde835105942ac01e1269825ced7a721ce9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2db4b0a1_741442e3",
         "filename": "go/src/infra/cros/recovery/logger/metrics/kinds.go",
         "patchSetId": 10
