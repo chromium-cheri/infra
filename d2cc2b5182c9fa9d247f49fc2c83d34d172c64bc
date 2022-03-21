@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a471b259_15774b9b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-03-21T23:11:46Z",
+      "side": 1,
+      "message": "Otabek, this CL is the change for booting the device in dev mode, and then installing the OS. This CL follows from our in-person conversation about this.",
+      "revId": "d2cc2b5182c9fa9d247f49fc2c83d34d172c64bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
