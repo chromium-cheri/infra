@@ -2142,6 +2142,15 @@ shivas replace peripheral-wifi -f {fpath.csv}
 shivas delete peripheral-wifi -f {fpath.csv}
 `
 
+	// AddDevboardLongDesc long description for AddDevboardCmd
+	AddDevboardLongDesc string = `Add a devboard.
+Examples:
+shivas add devboard -name {name} -asset {asset tag} -servo {servo host}:{servo port} -servo-serial {servo serial} -pools {dut pool}
+Adds a devboard to UFS.
+
+For now, only used on Satlab.
+`
+
 	// AddDevboardMachineLongDesc long description for AddDevboardMachineCmd
 	AddDevboardMachineLongDesc string = `Add a devboard machine.
 Examples:
