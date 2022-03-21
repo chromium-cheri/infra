@@ -22,6 +22,30 @@
       },
       "revId": "11ea745312bb6a0f0d166abe5618aaf7671fe15d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f73a810_e8d1599e",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 1741,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-03-21T18:57:26Z",
+      "side": 1,
+      "message": "I feel fail is better than warning. But in updateRecoveryDutData, it also uses warning for dut without machine. I assume it is for ChromeBrowserMachine from the test cases.",
+      "parentUuid": "05984bc7_39a25790",
+      "range": {
+        "startLine": 1740,
+        "startChar": 4,
+        "endLine": 1741,
+        "endChar": 14
+      },
+      "revId": "11ea745312bb6a0f0d166abe5618aaf7671fe15d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
