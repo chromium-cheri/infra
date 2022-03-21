@@ -1,0 +1,502 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6cc2cba_79d3e339",
+        "filename": "go/src/infra/appengine/weetbix/frontend/handlers/filter/filter_parser.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-03-21T03:53:57Z",
+      "side": 1,
+      "message": "optional: Did you consider using a library like participle? This may allow you to remove a bunch of the lexing and parsing boilerplate.\n\nE.g. as used for failure association rule parsing:\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/infra/appengine/weetbix/internal/clustering/rules/lang/lang.go?q\u003dlang.go\u0026type\u003dcs",
+      "revId": "1381f1d5f5fb745c831ab31c67818b525ac278da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a20c6438_8a1d0a08",
+        "filename": "go/src/infra/appengine/weetbix/frontend/handlers/filter/filter_parser.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-03-21T03:53:57Z",
+      "side": 1,
+      "message": "Please add copyright header.",
+      "revId": "1381f1d5f5fb745c831ab31c67818b525ac278da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31da741a_ea15b29f",
+        "filename": "go/src/infra/appengine/weetbix/frontend/handlers/filter/filter_parser.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-03-21T03:53:57Z",
+      "side": 1,
+      "message": "It might be nice to include the production rules at the top of the file allow the reader to grasp the basic language structure and the names of the productions before diving into the implementation.\n\nE.g.\nFilter \u003d [ Expression ] ;\nExpression \u003d Sequence { WS \"AND\" WS Sequence } ;\nSequence \u003d Factor { WS Factor } ;\nFactor \u003d Term { WS \"OR\" WS Term } ;\nTerm \u003d [(\"NOT\" WS | \"-\")] Simple ;\nSimple \u003d Restriction | Composite ;\n...",
+      "revId": "1381f1d5f5fb745c831ab31c67818b525ac278da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08a9306d_7ebbafe3",
+        "filename": "go/src/infra/appengine/weetbix/frontend/handlers/filter/filter_parser.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-03-21T03:53:57Z",
+      "side": 1,
+      "message": "Maybe I have misread, but it seems like this will also match NOT, AND, OR.\nPerhaps it is matching parsing NOT, AND, OR using the same regexp match group as identifiers and only splitting out AND/OR/NOT as separate tokens once you identify they are an and, or or a not?\n\nIn particular, when presented with input like \"ANDERSON\", the current lexer will interpret this as an \"AND\" followed by \"ERSON\", which seems undesirable. The suggested approach would avoid that.",
+      "range": {
+        "startLine": 26,
+        "startChar": 100,
+        "endLine": 26,
+        "endChar": 140
+      },
+      "revId": "1381f1d5f5fb745c831ab31c67818b525ac278da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efa8b4d1_26a15039",
+        "filename": "go/src/infra/appengine/weetbix/frontend/handlers/filter/filter_parser.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-03-21T03:53:57Z",
+      "side": 1,
+      "message": "This seems like it will skip arbitrarily far ahead into the string to find the next token, even though that is not what I think you want.\n\nIn your regexp, do you need to explicitly match at start of string (i.e. add \u0027^\u0027 to start of the regexp?)",
+      "range": {
+        "startLine": 63,
+        "startChar": 12,
+        "endLine": 63,
+        "endChar": 51
+      },
+      "revId": "1381f1d5f5fb745c831ab31c67818b525ac278da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c44e898_eee65144",
+        "filename": "go/src/infra/appengine/weetbix/frontend/handlers/filter/filter_parser.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-03-21T03:53:57Z",
+      "side": 1,
+      "message": "optional: What about l.input \u003d l.input[len(matches[0]):] ?",
+      "range": {
+        "startLine": 67,
+        "startChar": 1,
+        "endLine": 67,
+        "endChar": 50
+      },
+      "revId": "1381f1d5f5fb745c831ab31c67818b525ac278da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "daff5f85_44949079",
+        "filename": "go/src/infra/appengine/weetbix/frontend/handlers/filter/filter_parser.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-03-21T03:53:57Z",
+      "side": 1,
+      "message": "clar: Can you clarify what this is doing? I believe your regexp above will not match \"NOTother\", nor do I believe https://google.aip.dev/assets/misc/ebnf-filtering.txt allows such input (NOT must be followed by at least one whitespace?).",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 0
+      },
+      "revId": "1381f1d5f5fb745c831ab31c67818b525ac278da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b68e804_f93c0152",
+        "filename": "go/src/infra/appengine/weetbix/frontend/handlers/filter/filter_parser.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-03-21T03:53:57Z",
+      "side": 1,
+      "message": "Maybe add a comment making clear this is optional?",
+      "range": {
+        "startLine": 115,
+        "startChar": 1,
+        "endLine": 115,
+        "endChar": 11
+      },
+      "revId": "1381f1d5f5fb745c831ab31c67818b525ac278da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8bf747e_9e9ef8e8",
+        "filename": "go/src/infra/appengine/weetbix/frontend/handlers/filter/filter_parser.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 500,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-03-21T03:53:57Z",
+      "side": 1,
+      "message": "It seems to me this allows me to write a filter such as:\nsequence WS AND WS\n\nand for this to be accepted as a valid filter, even though the sequence after the AND is obviously missing. I believe this early termination should only be allowed if there are zero Sequences in the Expression.",
+      "range": {
+        "startLine": 498,
+        "startChar": 2,
+        "endLine": 500,
+        "endChar": 3
+      },
+      "revId": "1381f1d5f5fb745c831ab31c67818b525ac278da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "341063c8_012d8877",
+        "filename": "go/src/infra/appengine/weetbix/frontend/handlers/filter/filter_parser.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 502,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-03-21T03:53:57Z",
+      "side": 1,
+      "message": "Currently the whitespace here is optional, but the Grammar suggests it is mandatory:\nhttps://google.aip.dev/assets/misc/ebnf-filtering.txt",
+      "range": {
+        "startLine": 502,
+        "startChar": 14,
+        "endLine": 502,
+        "endChar": 28
+      },
+      "revId": "1381f1d5f5fb745c831ab31c67818b525ac278da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e4d064e_fd519c88",
+        "filename": "go/src/infra/appengine/weetbix/frontend/handlers/filter/filter_parser.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 509,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-03-21T03:53:57Z",
+      "side": 1,
+      "message": "The Grammar would suggest repetition stops after the absence of whitespace, not after the AND. If the desire is to accept leading/trailing whitespace, perhaps the whole input could be trimmed before it was parsed?",
+      "range": {
+        "startLine": 509,
+        "startChar": 2,
+        "endLine": 509,
+        "endChar": 17
+      },
+      "revId": "1381f1d5f5fb745c831ab31c67818b525ac278da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7ee4270_1b9162be",
+        "filename": "go/src/infra/appengine/weetbix/frontend/handlers/filter/filter_parser.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 512,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-03-21T03:53:57Z",
+      "side": 1,
+      "message": "ditto: Currently the whitespace here is optional, but the Grammar suggests it is mandatory:\nhttps://google.aip.dev/assets/misc/ebnf-filtering.txt",
+      "range": {
+        "startLine": 512,
+        "startChar": 14,
+        "endLine": 512,
+        "endChar": 28
+      },
+      "revId": "1381f1d5f5fb745c831ab31c67818b525ac278da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bcf5acc_d633efc2",
+        "filename": "go/src/infra/appengine/weetbix/frontend/handlers/filter/filter_parser.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 530,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-03-21T03:53:57Z",
+      "side": 1,
+      "message": "As above (repetition termination criteria.)",
+      "revId": "1381f1d5f5fb745c831ab31c67818b525ac278da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb0e76fe_6fa37f94",
+        "filename": "go/src/infra/appengine/weetbix/frontend/handlers/filter/filter_parser.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 533,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-03-21T03:53:57Z",
+      "side": 1,
+      "message": "Same note as above. Grammar suggests white space is mandatory between factors. If it is not present, it should be grounds for not entering (or continuing) the repetition.",
+      "range": {
+        "startLine": 533,
+        "startChar": 14,
+        "endLine": 533,
+        "endChar": 28
+      },
+      "revId": "1381f1d5f5fb745c831ab31c67818b525ac278da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de296d8b_e9fde0ed",
+        "filename": "go/src/infra/appengine/weetbix/frontend/handlers/filter/filter_parser.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 534,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-03-21T03:53:57Z",
+      "side": 1,
+      "message": "I see the dilemma here: the Grammar says you should match the whitespace between repeated factors.\nHowever, with this parsing approach and only 1 lookahead, you do not know if any such whitespace belongs to a (WS Factor) or a (WS AND WS Sequence), i.e. you need more than 1 look ahead to do the parsing properly here.",
+      "revId": "1381f1d5f5fb745c831ab31c67818b525ac278da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c5db948_add5342c",
+        "filename": "go/src/infra/appengine/weetbix/frontend/handlers/filter/filter_parser.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 551,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-03-21T03:53:57Z",
+      "side": 1,
+      "message": "As above (repetition termination criteria.)",
+      "revId": "1381f1d5f5fb745c831ab31c67818b525ac278da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0154ed5_8ac9c0e5",
+        "filename": "go/src/infra/appengine/weetbix/frontend/handlers/filter/filter_parser.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 554,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-03-21T03:53:57Z",
+      "side": 1,
+      "message": "As above. (Whitespace mandatory.)",
+      "range": {
+        "startLine": 554,
+        "startChar": 14,
+        "endLine": 554,
+        "endChar": 28
+      },
+      "revId": "1381f1d5f5fb745c831ab31c67818b525ac278da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4291477a_7f2880a3",
+        "filename": "go/src/infra/appengine/weetbix/frontend/handlers/filter/filter_parser.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 561,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-03-21T03:53:57Z",
+      "side": 1,
+      "message": "As above (break repetition after absence of whitespace instead of absence of OR).",
+      "range": {
+        "startLine": 561,
+        "startChar": 2,
+        "endLine": 561,
+        "endChar": 16
+      },
+      "revId": "1381f1d5f5fb745c831ab31c67818b525ac278da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26456f5f_5df9bc62",
+        "filename": "go/src/infra/appengine/weetbix/frontend/handlers/filter/filter_parser.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 564,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-03-21T03:53:57Z",
+      "side": 1,
+      "message": "As above. (Whitespace mandatory.)",
+      "range": {
+        "startLine": 564,
+        "startChar": 14,
+        "endLine": 564,
+        "endChar": 28
+      },
+      "revId": "1381f1d5f5fb745c831ab31c67818b525ac278da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53260c7b_c707573d",
+        "filename": "go/src/infra/appengine/weetbix/frontend/handlers/filter/filter_parser.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 575,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-03-21T03:53:57Z",
+      "side": 1,
+      "message": "I see here this is the reason you are treating MINUS and NOT\\s as one token in the lexer. If this is creating extra complexity in the lexer, perhaps it is better to match the two alternatives (MINUS and NOT WS) separately here.",
+      "range": {
+        "startLine": 575,
+        "startChar": 20,
+        "endLine": 575,
+        "endChar": 30
+      },
+      "revId": "1381f1d5f5fb745c831ab31c67818b525ac278da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a245cd7f_6d19563b",
+        "filename": "go/src/infra/appengine/weetbix/frontend/handlers/filter/filter_parser.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 581,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-03-21T03:53:57Z",
+      "side": 1,
+      "message": "The Grammar does not allow WS between the Minus and a simple expression.",
+      "range": {
+        "startLine": 579,
+        "startChar": 1,
+        "endLine": 581,
+        "endChar": 2
+      },
+      "revId": "1381f1d5f5fb745c831ab31c67818b525ac278da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef77c868_5c005ac7",
+        "filename": "go/src/infra/appengine/weetbix/frontend/handlers/filter/filter_parser.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 594,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-03-21T03:53:57Z",
+      "side": 1,
+      "message": "Have omitted to comment further down to avoid being repetitive.",
+      "revId": "1381f1d5f5fb745c831ab31c67818b525ac278da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2ae0d79_02c4e27e",
+        "filename": "go/src/infra/appengine/weetbix/frontend/handlers/filter/filter_parser_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-03-21T03:53:57Z",
+      "side": 1,
+      "message": "Please add copyright header.",
+      "revId": "1381f1d5f5fb745c831ab31c67818b525ac278da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06430a65_0e8690d5",
+        "filename": "go/src/infra/appengine/weetbix/frontend/handlers/filter/filter_parser_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-03-21T03:53:57Z",
+      "side": 1,
+      "message": "Delete?",
+      "revId": "1381f1d5f5fb745c831ab31c67818b525ac278da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
