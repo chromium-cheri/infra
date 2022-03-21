@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "718b04e8_71cedbc3",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 633,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-21T18:17:44Z",
+      "side": 1,
+      "message": "i think it need to trigger to download which is triggered in \"Servo has USB-key with require image\" not a. condition here.\n\nthe goal to download is:\n1) we do not ahev expected image any any time in disregard of count failed repairs\n2) re-download when we reached condition to do so.",
+      "revId": "3f1f7e06d70fd20dee1d35dd54024839d7030d57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "529e599a_65e4acee",
         "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_install_exec.go",
         "patchSetId": 5
@@ -20,6 +37,69 @@
         "endLine": 149,
         "endChar": 43
       },
+      "revId": "3f1f7e06d70fd20dee1d35dd54024839d7030d57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a1d8d94_ab36ef00",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_install_exec.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-21T18:17:44Z",
+      "side": 1,
+      "message": "if we alwasy will have it as 1 then we do not need option for that. if we have option then it should tell that is only for first case only. Probably `repair_failed_count` will address it",
+      "range": {
+        "startLine": 151,
+        "startChar": 47,
+        "endLine": 151,
+        "endChar": 72
+      },
+      "revId": "3f1f7e06d70fd20dee1d35dd54024839d7030d57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5214a590_e153a9c2",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_install_exec.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-21T18:17:44Z",
+      "side": 1,
+      "message": "i think if we did not received the count we should not fail as it can really first time we run repair and usb is already good.\n\nprobably just log this case and finish with success or specify it with option like `skip_for_0:true|false`",
+      "range": {
+        "startLine": 157,
+        "startChar": 1,
+        "endLine": 159,
+        "endChar": 2
+      },
+      "revId": "3f1f7e06d70fd20dee1d35dd54024839d7030d57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d10a0c32_3726da94",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_karte.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-21T18:17:44Z",
+      "side": 1,
+      "message": "please rename to metrics.go and put in metrics package.",
       "revId": "3f1f7e06d70fd20dee1d35dd54024839d7030d57",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -60,6 +140,30 @@
       "writtenOn": "2022-03-21T18:03:46Z",
       "side": 1,
       "message": "Please return zero in the event of an error.",
+      "range": {
+        "startLine": 22,
+        "startChar": 9,
+        "endLine": 22,
+        "endChar": 11
+      },
+      "revId": "3f1f7e06d70fd20dee1d35dd54024839d7030d57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75dab88e_1551f933",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_karte.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-21T18:17:44Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "1f3151a3_d3ff953d",
       "range": {
         "startLine": 22,
         "startChar": 9,
