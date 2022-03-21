@@ -20,6 +20,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1498fda8_ec579da6",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/ssh/ssh.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-03-21T18:12:34Z",
+      "side": 1,
+      "message": "Two seconds is a very short timeout. Please indicate in the comment where this timeout comes from.",
+      "revId": "27e7bad84af107638fd15b9dfbf05ba60146acdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89e92cda_4258794c",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/ssh/ssh.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-03-21T18:12:34Z",
+      "side": 1,
+      "message": "Please document this function.",
+      "revId": "27e7bad84af107638fd15b9dfbf05ba60146acdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cef496d2_636510dd",
         "filename": "go/src/infra/cros/recovery/internal/localtlw/ssh/ssh.go",
         "patchSetId": 4
@@ -31,6 +65,29 @@
       "writtenOn": "2022-03-21T01:45:44Z",
       "side": 1,
       "message": "The `switch` should be able to handle `nil` as well.\n\nhttps://go.dev/play/p/UWfM1T10FYB\n\n```\npackage main\n\nimport \"fmt\"\n\nfunc main() {\n\tvar err error\n\tswitch err.(type) {\n\tcase nil:\n\t\tfmt.Println(\"nil\")\n\tdefault:\n\t\tfmt.Println(\"default\")\n\t}\n}\n```\n\n```\nnil\n```",
+      "revId": "27e7bad84af107638fd15b9dfbf05ba60146acdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04c44145_ab2229dd",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/ssh/ssh.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-03-21T18:12:34Z",
+      "side": 1,
+      "message": "Do we want to abort the entire process when the ssh connection times out?\n\nI find it kind of weird that this function exits the process as a whole.",
+      "range": {
+        "startLine": 105,
+        "startChar": 1,
+        "endLine": 113,
+        "endChar": 2
+      },
       "revId": "27e7bad84af107638fd15b9dfbf05ba60146acdf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
