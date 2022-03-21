@@ -69,6 +69,7 @@ func (c addApp) GetCommands() []*subcommands.Command {
 		subcommands.CmdHelp,
 		asset.AddAssetCmd,
 		dut.AddDUTCmd,
+		devboard.AddDevboardCmd,
 		labstation.AddLabstationCmd,
 		cachingservice.AddCachingServiceCmd,
 		schedulingunit.AddSchedulingUnitCmd,
