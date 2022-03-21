@@ -16,6 +16,24 @@
       "message": "Kevin is not used anymore?",
       "revId": "54deb0abefcb01128bb188cdb9945a7220bba5ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8248f022_f360210b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2022-03-21T16:36:19Z",
+      "side": 1,
+      "message": "It seems Kevin board does not support \"amd64-generic\" build which is what we are using in the try builder.",
+      "parentUuid": "de968be0_ef95b79d",
+      "revId": "54deb0abefcb01128bb188cdb9945a7220bba5ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
