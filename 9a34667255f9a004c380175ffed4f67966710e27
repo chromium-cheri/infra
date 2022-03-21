@@ -325,6 +325,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5e72a2c8_b9aabcbf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1144530
+      },
+      "writtenOn": "2022-03-21T14:36:34Z",
+      "side": 1,
+      "message": "it is run_locally, with macOS12.3.\nAnd the command I run is \n./run_locally.sh \u0027to_build\u003d[\"tools/swift-format\"]\u0027\n\nIt seems that the issue is that new branch requires an even newer xcode.\nSo I filtered branch 505 and it works locally.\nWe will need to wait until xcode is bumped in mac_toolchain to use new branch.",
+      "parentUuid": "7bc07c40_32deb6be",
+      "revId": "9a34667255f9a004c380175ffed4f67966710e27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "db7e7262_fd634406",
         "filename": "3pp/swift-format/install.sh",
         "patchSetId": 1
