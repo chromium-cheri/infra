@@ -94,6 +94,30 @@
       },
       "revId": "11ea745312bb6a0f0d166abe5618aaf7671fe15d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6b68845_ede530e7",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 1741,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-03-21T20:57:58Z",
+      "side": 1,
+      "message": "I\u0027ve created bug:225955294 to track this. We can address it in a different CL.",
+      "parentUuid": "9fb111d3_980c030c",
+      "range": {
+        "startLine": 1740,
+        "startChar": 4,
+        "endLine": 1741,
+        "endChar": 14
+      },
+      "revId": "11ea745312bb6a0f0d166abe5618aaf7671fe15d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
