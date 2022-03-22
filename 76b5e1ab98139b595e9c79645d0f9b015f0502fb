@@ -229,6 +229,24 @@
       "parentUuid": "e38d6ab5_e7a80b6d",
       "revId": "76b5e1ab98139b595e9c79645d0f9b015f0502fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01e9b0ba_c5b356ec",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/peripherals/bluetoothpeers.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2022-03-22T22:02:40Z",
+      "side": 1,
+      "message": "Got it — so the RPC in this CL is the appropriate one.",
+      "parentUuid": "b4ee4745_1f372c33",
+      "revId": "76b5e1ab98139b595e9c79645d0f9b015f0502fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
