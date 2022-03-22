@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cd48dfc_2f60fed9",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_logs_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-22T17:44:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e9aa0d6_fabefcbd",
+      "revId": "cce97d5378c350e743cb8a28805fa389cc3ad070",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d36d8726_653e4967",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-03-21T23:21:32Z",
       "side": 1,
       "message": "Why are we calling basename remotely? Can we do string manipulation instead?",
+      "revId": "cce97d5378c350e743cb8a28805fa389cc3ad070",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c8285f2_9fc8b0e5",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_logs_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-22T17:44:26Z",
+      "side": 1,
+      "message": "Good catch! Add check to be sure the file is exist. and migrate logic to go. Done",
+      "parentUuid": "d36d8726_653e4967",
       "revId": "cce97d5378c350e743cb8a28805fa389cc3ad070",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
