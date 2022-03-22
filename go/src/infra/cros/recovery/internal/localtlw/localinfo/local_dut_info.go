@@ -64,11 +64,16 @@ func (s *store) writeStore() error {
 	}
 	data, err := s.LocalDUTState.marshal()
 	if err != nil {
-		return errors.Annotate(err, "write store").Err()
+		return errors.Annotate(err, "write store 333").Err()
 	}
 	filePathForDut, err := localDUTInfoFilePath(s.dutHostname)
 	if err != nil {
-		return errors.Annotate(err, "write store").Err()
+		return errors.Annotate(err, "write store  222").Err()
+	}
+	// Create directories if it is not exist.
+	newpath := filepath.Dir(filePathForDut)
+	if err := os.MkdirAll(newpath, os.ModePerm); err != nil {
+		return errors.Annotate(err, "write store 11").Err()
 	}
 	// Write DUT state into a local file named by DUT's hostname.
 	if err := ioutil.WriteFile(filePathForDut, data, 0666); err != nil {
