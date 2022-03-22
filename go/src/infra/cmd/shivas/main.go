@@ -22,6 +22,7 @@ import (
 	bot_cmds "infra/cmd/shivas/internal/ufs/cmds/bot"
 	"infra/cmd/shivas/internal/ufs/cmds/operations"
 	"infra/cmd/shivas/internal/ufs/cmds/state"
+	"infra/cmd/shivas/internal/ufs/subcmds/peripherals"
 	"infra/cmd/shivas/site"
 )
 
@@ -50,6 +51,8 @@ Full documentation http://go/shivas-cli`,
 			operations.DeleteCmd,
 			operations.GetCmd,
 			operations.RenameCmd,
+			subcommands.Section("Multi-Peripheral"),
+			peripherals.BluetoothPeersCmd,
 			subcommands.Section("Repair"),
 			sw_cmds.RepairDutsCmd,
 			sw_cmds.AuditDutsCmd,
