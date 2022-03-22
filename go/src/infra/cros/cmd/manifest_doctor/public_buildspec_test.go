@@ -14,8 +14,10 @@ import (
 	"testing"
 
 	"github.com/golang/mock/gomock"
+	gerritpb "go.chromium.org/luci/common/proto/gerrit"
 	gitilespb "go.chromium.org/luci/common/proto/gitiles"
 	"go.chromium.org/luci/common/proto/gitiles/mock_gitiles"
+	timestamppb "google.golang.org/protobuf/types/known/timestamppb"
 )
 
 const (
@@ -276,6 +278,17 @@ func legacyTest(t *testing.T, externalList []string, externalDownloads map[strin
 			}: externalList,
 		},
 		ExpectedDownloads: expectedDownloads,
+		ExpectedListChanges: map[string]map[string][]*gerritpb.ChangeInfo{
+			chromeInternalHost: {
+				"project:chromeos/manifest-versions Add test/foo.xml": []*gerritpb.ChangeInfo{
+					{
+						Created: &timestamppb.Timestamp{
+							Seconds: 1337,
+						},
+					},
+				},
+			},
+		},
 	}
 
 	expectedLists := map[string]map[string][]string{
@@ -290,10 +303,19 @@ func legacyTest(t *testing.T, externalList []string, externalDownloads map[strin
 	if expectedGSWrites != nil {
 		expectedWrites = expectedGSWrites
 	}
+	expectedMetadata := map[string]map[string]string{
+		"gs://chromeos-manifest-versions/test/foo.xml": {
+			"create_time_seconds": "1337",
+		},
+		"gs://chromiumos-manifest-versions/test/foo.xml": {
+			"create_time_seconds": "1337",
+		},
+	}
 	f := &gs.FakeClient{
-		T:              t,
-		ExpectedLists:  expectedLists,
-		ExpectedWrites: expectedWrites,
+		T:                t,
+		ExpectedLists:    expectedLists,
+		ExpectedWrites:   expectedWrites,
+		ExpectedMetadata: expectedMetadata,
 	}
 	return f, gc
 }

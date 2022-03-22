@@ -7,6 +7,7 @@ import (
 	"context"
 	"fmt"
 	"path/filepath"
+	"strconv"
 	"strings"
 
 	"github.com/maruel/subcommands"
@@ -102,17 +103,51 @@ func (b *publicBuildspec) Run(a subcommands.Application, args []string, env subc
 	return 0
 }
 
-func (b *publicBuildspec) copyExternalBuildspec(ctx context.Context, gsClient gs.Client, gerritClient gerrit.Client, externalBuildspec string) error {
+func (b *publicBuildspec) copyExternalBuildspec(ctx context.Context, gsClient gs.Client, gerritClient gerrit.Client, externalBuildspec string) (lgs.Path, error) {
 	data, err := gerritClient.DownloadFileFromGitiles(ctx, chromeExternalHost,
 		externalManifestVersionsProject, "HEAD", externalBuildspec)
 	if err != nil {
-		return errors.Annotate(err, "failed to download %s from %s", externalBuildspec, externalManifestVersionsProject).Err()
+		return "", errors.Annotate(err, "failed to download %s from %s", externalBuildspec, externalManifestVersionsProject).Err()
 	}
 	if b.push {
 		uploadPath := lgs.MakePath(b.externalBuildspecsGSBucket, externalBuildspec)
 		if err := gsClient.WriteFileToGS(uploadPath, []byte(data)); err != nil {
-			return errors.Annotate(err, "failed to write external buildspec to %s", string(uploadPath)).Err()
+			return "", errors.Annotate(err, "failed to write external buildspec to %s", string(uploadPath)).Err()
 		}
+		return uploadPath, nil
+	}
+	return "", nil
+}
+
+func (b *publicBuildspec) setCreateTimeMetadata(ctx context.Context, gsClient gs.Client, gerritClient gerrit.Client, gsPath lgs.Path) error {
+	/*var gitilesHost, gitilesProject, manifestVersionsProject string
+	if gsPath.Bucket() == b.internalBuildspecsGSBucket {
+		gitilesHost = chromeInternalHost
+		gitilesProject = internalManifestVersionsProject
+	} else if gsPath.Bucket() == b.externalBuildspecsGSBucket {
+		gitilesHost = chromeExternalHost
+		gitilesProject = externalManifestVersionsProject
+	}*/
+
+	// Get Create Time from Gerrit.
+	query := fmt.Sprintf("project:%s Add %s", internalManifestVersionsProject, gsPath.Filename())
+	changes, err := gerritClient.ListChanges(ctx, chromeInternalHost, query, 1)
+	if err != nil {
+		return errors.Annotate(err, "error fetching changes for query `%s`: ", query).Err()
+	}
+
+	// TODO: Fix
+	// Legacy Buildspecs were not uploaded via Gerrit (they were pushed directly) until
+	// a certain point, so change information is not always available.
+	// Metadata for these older buildspecs has been manually set.
+	if len(changes) < 1 {
+		LogOut("Could not find Gerrit change for %s, not setting metadata...", gsPath.Filename())
+		return nil
+	}
+
+	create_time_seconds := strconv.FormatInt(changes[0].Created.Seconds, 10)
+	if err := gsClient.SetMetadata(ctx, gsPath, "create_time_seconds", create_time_seconds); err != nil {
+		return errors.Annotate(err, "failed to set `create_time_seconds` metadata for %s: ", gsPath).Err()
 	}
 	return nil
 }
@@ -203,15 +238,30 @@ func (b *publicBuildspec) CreatePublicBuildspecs(ctx context.Context, gsClient g
 					errs = append(errs, err)
 					continue
 				}
+				// If we're uploading a legacy buildspec, set the create time metadata.
+				if err := b.setCreateTimeMetadata(ctx, gsClient, gerritClient, uploadPath); err != nil {
+					LogErr(err.Error())
+					errs = append(errs, err)
+					continue
+				}
 			}
 
 			// If we're reading from legacy and an external buildspec already exists, we should
 			// use that instead of creating a new one.
 			if _, ok := legacyExternalBuildspecMap[externalBuildspec]; ok {
-				if err := b.copyExternalBuildspec(ctx, gsClient, gerritClient, externalBuildspec); err != nil {
+				uploadPath, err := b.copyExternalBuildspec(ctx, gsClient, gerritClient, externalBuildspec)
+				if err != nil {
 					LogErr(err.Error())
 					errs = append(errs, err)
 					continue
+				}
+				if uploadPath != "" {
+					if err := b.setCreateTimeMetadata(ctx, gsClient, gerritClient, uploadPath); err != nil {
+						// If we're uploading a legacy buildspec, set the create time metadata.
+						LogErr(err.Error())
+						errs = append(errs, err)
+						continue
+					}
 				}
 			} else {
 				// Create and upload external buildspec.
