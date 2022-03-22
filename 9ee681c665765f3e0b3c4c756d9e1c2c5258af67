@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28f79420_b305b3cc",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/localinfo/local_dut_info.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-03-22T21:43:32Z",
+      "side": 1,
+      "message": "what\u0027s the meaning of 333 here? \n\nIf it refers to a specific error code or magic number. Please explain that in the comment maybe?",
+      "range": {
+        "startLine": 67,
+        "startChar": 43,
+        "endLine": 67,
+        "endChar": 46
+      },
+      "revId": "9ee681c665765f3e0b3c4c756d9e1c2c5258af67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b21bebc_e6b94db0",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/localinfo/local_dut_info.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-03-22T21:43:32Z",
+      "side": 1,
+      "message": "I believe line 78\u0027s `ioutil.WriteFile` already has the ability to create the file path if the file path passed in does not exist.\n\nIf you specifically wants to write it in `0777`, then why cannot just replace the `0666` into `0777`?",
+      "range": {
+        "startLine": 73,
+        "startChar": 1,
+        "endLine": 77,
+        "endChar": 2
+      },
+      "revId": "9ee681c665765f3e0b3c4c756d9e1c2c5258af67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
