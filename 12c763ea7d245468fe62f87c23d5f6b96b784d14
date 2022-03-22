@@ -16,6 +16,24 @@
       "message": "nit: this was probably a copy-and-paste, but it doesn\u0027t seem like the manifest is \"partial\", as this is the final output.",
       "revId": "12c763ea7d245468fe62f87c23d5f6b96b784d14",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "019097db_fbf0a68a",
+        "filename": "3pp/openocd/fetch.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1356118
+      },
+      "writtenOn": "2022-03-22T14:37:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df8c6502_118f540f",
+      "revId": "12c763ea7d245468fe62f87c23d5f6b96b784d14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
