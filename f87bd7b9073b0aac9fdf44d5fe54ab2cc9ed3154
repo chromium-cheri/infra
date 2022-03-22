@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2aa0fe2_f1de9f5a",
+        "filename": "go/src/infra/cros/tlslib/provision_state.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1355298
+      },
+      "writtenOn": "2022-03-22T21:05:02Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "fe93f9c9_87be7a38",
+      "range": {
+        "startLine": 258,
+        "startChar": 56,
+        "endLine": 258,
+        "endChar": 69
+      },
+      "revId": "f87bd7b9073b0aac9fdf44d5fe54ab2cc9ed3154",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ff748c29_db8e150e",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-03-22T20:57:36Z",
       "side": 1,
       "message": "```\n2022/03/22 20:46:38 Running command with output: sha256sum /tmp/tmp.JWa8PS362L/etc/lsb-release\neafee73ff02c66c5b655d4cad4c7527d65bdd9a0dc9f19c3b5c8a2f4f38e49da  /tmp/tmp.JWa8PS362L/etc/lsb-release\n...\n2022/03/22 20:51:15 Running command with output: sha256sum /etc/lsb-release\neafee73ff02c66c5b655d4cad4c7527d65bdd9a0dc9f19c3b5c8a2f4f38e49da  /etc/lsb-release\n```\n\nThe sha256sum\u0027s will not match as it printout include the \"path\".\nYou can split the path or print the lsb-release + sha256sum it on provisioning side.",
+      "range": {
+        "startLine": 322,
+        "startChar": 0,
+        "endLine": 322,
+        "endChar": 93
+      },
+      "revId": "f87bd7b9073b0aac9fdf44d5fe54ab2cc9ed3154",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27a1d760_844cbdbe",
+        "filename": "go/src/infra/cros/tlslib/provision_state.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1355298
+      },
+      "writtenOn": "2022-03-22T21:05:02Z",
+      "side": 1,
+      "message": "Ack! I should have invested in local testing (as getting to ps20 indicates).",
+      "parentUuid": "ff748c29_db8e150e",
       "range": {
         "startLine": 322,
         "startChar": 0,
