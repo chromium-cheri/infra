@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b3a8756e_f81b0047",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/device.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-03-22T21:42:36Z",
+      "side": 1,
+      "message": "This one is more about how the device is set up and the other one is about the physical device.  Example, relocating the device affects this one and not the other.",
+      "parentUuid": "2c96328e_98512523",
+      "revId": "2ed185b0e8e367967b9a6316cb2dfbda35610abd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9c10d0db_35c61944",
         "filename": "go/src/infra/unifiedfleet/api/v1/models/machine.proto",
         "patchSetId": 2
