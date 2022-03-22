@@ -88,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "70c7ed21_1af30c5a",
+        "filename": "go/src/infra/cros/karte/cli/example_create_update_action.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-03-22T22:26:57Z",
+      "side": 1,
+      "message": "This thing is basically a regression test. Creating and then immediately updating an action is not necessary as an administrative action.",
+      "parentUuid": "17c9447a_5a8f42e6",
+      "range": {
+        "startLine": 24,
+        "startChar": 13,
+        "endLine": 24,
+        "endChar": 41
+      },
+      "revId": "b86bcdc51a2e63a7a38c8dea3321000f3286d1f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ed48b3a1_a1f6d949",
