@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "12f3b9c8_b09194cf",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/ssh/ssh.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-22T01:29:59Z",
+      "side": 1,
+      "message": "that is enough to established connection. please note that is not execution timeout.",
+      "parentUuid": "1498fda8_ec579da6",
+      "revId": "27e7bad84af107638fd15b9dfbf05ba60146acdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "89e92cda_4258794c",
@@ -48,6 +66,24 @@
       "writtenOn": "2022-03-21T18:12:34Z",
       "side": 1,
       "message": "Please document this function.",
+      "revId": "27e7bad84af107638fd15b9dfbf05ba60146acdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e5b7e06_a52282dd",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/ssh/ssh.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-22T01:29:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "89e92cda_4258794c",
       "revId": "27e7bad84af107638fd15b9dfbf05ba60146acdf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "45e42a89_01daff14",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/ssh/ssh.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-22T01:29:59Z",
+      "side": 1,
+      "message": "Thank you for example. Done. I learn something new https://go.dev/play/p/NtaLku8Dnz1",
+      "parentUuid": "cef496d2_636510dd",
+      "revId": "27e7bad84af107638fd15b9dfbf05ba60146acdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "04c44145_ab2229dd",
@@ -82,6 +136,30 @@
       "writtenOn": "2022-03-21T18:12:34Z",
       "side": 1,
       "message": "Do we want to abort the entire process when the ssh connection times out?\n\nI find it kind of weird that this function exits the process as a whole.",
+      "range": {
+        "startLine": 105,
+        "startChar": 1,
+        "endLine": 113,
+        "endChar": 2
+      },
+      "revId": "27e7bad84af107638fd15b9dfbf05ba60146acdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c02e0e7c_49db6ecd",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/ssh/ssh.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-22T01:29:59Z",
+      "side": 1,
+      "message": "in our case context is tracking timeout of execution. the ssh command does not have this option AFAIK\n\nWe do  abort the remote executed command.\n\nNot quite understood `I find it kind of weird that this function exits the process as a whole.` i think the question why session is not report timeout? if yes, details above.",
+      "parentUuid": "04c44145_ab2229dd",
       "range": {
         "startLine": 105,
         "startChar": 1,
