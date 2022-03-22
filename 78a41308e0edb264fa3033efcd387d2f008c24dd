@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a4eee8d_3a2d3856",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-03-22T05:14:17Z",
+      "side": 1,
+      "message": "There\u0027s some new changes:\n- the command now asks for gitiles info for bq export\n- remove the chromeos info from the row, since it\u0027s causing trouble for generating schema (because it\u0027s defined at another place) and chromium is not using it for now.\n\nPlease take another look.\n\n",
+      "revId": "78a41308e0edb264fa3033efcd387d2f008c24dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
