@@ -89,6 +89,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2bbd7b8_05a338d0",
+        "filename": "go/src/infra/cmd/shivas/cmdhelp/description.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 2102,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2022-03-22T21:36:14Z",
+      "side": 1,
+      "message": "Update on the Chat thread mentioned earlier, we will go with this option and create a new top-level replace command. The CL has been updated.",
+      "parentUuid": "547f0c60_c55ab431",
+      "revId": "76b5e1ab98139b595e9c79645d0f9b015f0502fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3448c7d2_86216928",
