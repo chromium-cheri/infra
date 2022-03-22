@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "18e6a42d_5ddcb0b6",
+        "filename": "go/src/infra/cmd/shivas/cmdhelp/description.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 2102,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2022-03-22T17:55:33Z",
+      "side": 1,
+      "message": "That will need to introduce a new method called `replace` which will not be as generally applicable and can cause confusion. At least that\u0027s what I was thinking. Do we still want to do that? Maybe let\u0027s loop in lab folks as well and happy to change it as they prefer.\n\nStarted a Chat thread on that and will update here.",
+      "parentUuid": "22629251_ef323132",
+      "revId": "76b5e1ab98139b595e9c79645d0f9b015f0502fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3448c7d2_86216928",
         "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/peripherals/bluetoothpeers.go",
         "patchSetId": 2
@@ -31,6 +49,24 @@
       "writtenOn": "2022-03-22T16:19:25Z",
       "side": 1,
       "message": "Probably we need to sync how we will extend it when we will add models per btpeers in future? How it will look like?",
+      "revId": "76b5e1ab98139b595e9c79645d0f9b015f0502fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd80b91b_b104408c",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/peripherals/bluetoothpeers.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2022-03-22T17:55:33Z",
+      "side": 1,
+      "message": "Do you want to discuss future design? From the perspective of how to handle more complex objects we will do what we already do for others complex objects — add a JSON option, etc. This would not be the first case for this, right?",
+      "parentUuid": "3448c7d2_86216928",
       "revId": "76b5e1ab98139b595e9c79645d0f9b015f0502fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
