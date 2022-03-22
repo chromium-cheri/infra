@@ -24,6 +24,7 @@ type provisionState struct {
 	dutName           string
 	imagePath         string
 	targetBuilderPath string
+	targetLsbHash     string
 	forceProvisionOs  bool
 	preventReboot     bool
 }
@@ -179,24 +180,14 @@ func (p *provisionState) provisionStateful(ctx context.Context) error {
 	return nil
 }
 
-func (p *provisionState) verifyOSProvision(ctx context.Context) error {
-	if err := p.verifyBuilderPath(); err != nil {
-		return err
-	}
-	if err := p.verifyKernelState(ctx); err != nil {
-		return err
-	}
-	return nil
-}
-
-func (p *provisionState) verifyBuilderPath() error {
-	actualBuilderPath, err := getBuilderPath(p.c)
+func (p *provisionState) verifyOSProvision() error {
+	sourceLsbHash, err := runCmdOutput(p.c, "sha256sum /etc/lsb-release")
 	if err != nil {
-		return fmt.Errorf("verifyBuilderPath: failed to get builder path, %s", err)
+		return fmt.Errorf("verify OS provision: failed to get /etc/lsb-release hash, %s", err)
 	}
-	if actualBuilderPath != p.targetBuilderPath {
-		return fmt.Errorf("verifyBuilderPath: DUT is on builder path %s when expected builder path is %s",
-			actualBuilderPath, p.targetBuilderPath)
+	sourceLsbHash = strings.TrimSpace(sourceLsbHash)
+	if sourceLsbHash != p.targetLsbHash {
+		return fmt.Errorf("verify OS provision: /etc/lsb-release hashes differ, found %s, %s was expected", sourceLsbHash, p.targetLsbHash)
 	}
 	return nil
 }
@@ -257,7 +248,11 @@ func (p *provisionState) installRoot(ctx context.Context, pi partitionInfo) erro
 	if err != nil {
 		return fmt.Errorf("install root: failed to get GS Cache URL, %s", err)
 	}
-	return runCmdRetry(ctx, p.c, 5, fmt.Sprintf(fetchUngzipConvertCmd, url, pi.inactiveRoot))
+	err = runCmdRetry(ctx, p.c, 5, fmt.Sprintf(fetchUngzipConvertCmd, url, pi.inactiveRoot))
+	if err != nil {
+		return fmt.Errorf("install root: download and copy to Dut fs failed, %s", err)
+	}
+	return nil
 }
 
 // installMiniOS updates miniOS Partitions on disk.
@@ -309,20 +304,33 @@ func (p *provisionState) installPartitions(ctx context.Context, pi partitionInfo
 func (p *provisionState) postInstall(pi partitionInfo) error {
 	tmpMnt, err := runCmdOutput(p.c, "mktemp -d")
 	if err != nil {
-		return fmt.Errorf("postInstall: failed to create temporary directory, %s", err)
+		return fmt.Errorf("postInstall: couldn't create temp directory, %s", err)
 	}
 	tmpMnt = strings.TrimSpace(tmpMnt)
-	if err := runCmd(p.c, fmt.Sprintf("mount -o ro %s %s", pi.inactiveRoot, tmpMnt)); err != nil {
-		return fmt.Errorf("postInstall: failed to mount inactive root, %s", err)
+
+	// Mount, get hash, unmount.
+	err = runCmd(p.c, fmt.Sprintf("mount -o ro %s %s", pi.inactiveRoot, tmpMnt))
+	if err != nil {
+		return fmt.Errorf("postInstall: mounting rootfs to temp mount failed, %s", err)
 	}
-	if err := runCmd(p.c, fmt.Sprintf("%s/postinst %s", tmpMnt, pi.inactiveRoot)); err != nil {
-		return fmt.Errorf("postInstall: failed to postinst from inactive root, %s", err)
+
+	targetLsbHash, err := runCmdOutput(p.c, fmt.Sprintf("sha256sum %s/etc/lsb-release", tmpMnt))
+	if err != nil {
+		return fmt.Errorf("postInstall: getting sha256 hash of /etc/lsb-release within tmp rootfs mount failed, %s", err)
 	}
-	if err := runCmd(p.c, fmt.Sprintf("umount %s", tmpMnt)); err != nil {
-		return fmt.Errorf("postInstall: failed to umount temporary directory, %s", err)
+	p.targetLsbHash = targetLsbHash
+
+	err = runCmd(p.c, fmt.Sprintf("%s/postinst %s", tmpMnt, pi.inactiveRoot))
+	if err != nil {
+		return fmt.Errorf("postInstall: running tmp/postinst failed, %s", err)
 	}
-	if err := runCmd(p.c, fmt.Sprintf("rmdir %s", tmpMnt)); err != nil {
-		return fmt.Errorf("postInstall: failed to remove temporary directory, %s", err)
+
+	err = runCmd(p.c, strings.Join([]string{
+		fmt.Sprintf("{ umount %s || true; }", tmpMnt),
+		fmt.Sprintf("{ rmdir %s || true; }", tmpMnt),
+	}, " && "))
+	if err != nil {
+		return fmt.Errorf("postInstall: unmount and removal of temporary mount point failed, %s", err)
 	}
 	return nil
 }
