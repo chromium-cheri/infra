@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8683e3f_e4a8bc7d",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/localinfo/local_dut_info.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-03-22T22:55:12Z",
+      "side": 1,
+      "message": "Please change this access code to: `0750`,\n\nThe original `0666` will not allow the folder to be able to read.",
+      "range": {
+        "startLine": 75,
+        "startChar": 32,
+        "endLine": 75,
+        "endChar": 36
+      },
+      "revId": "a4c7baf7e504ca72471a66bc25d63983411a2fa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
