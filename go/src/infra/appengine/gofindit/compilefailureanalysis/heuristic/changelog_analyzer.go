@@ -9,6 +9,7 @@ import (
 	"fmt"
 	gfim "infra/appengine/gofindit/model"
 	"path/filepath"
+	"sort"
 	"strings"
 
 	"go.chromium.org/luci/common/logging"
@@ -24,10 +25,38 @@ type ScoringCriteria struct {
 	TouchedSameLine int
 }
 
+type AnalysisResult struct {
+	// A slice of possible culprit, sorted by score descendingly
+	Items []*AnalysisResultItem
+}
+
+type AnalysisResultItem struct {
+	Commit        string
+	ReviewUrl     string
+	Justification *gfim.SuspectJustification
+}
+
+func (r *AnalysisResult) AddItem(commit string, reviewUrl string, justification *gfim.SuspectJustification) {
+	item := &AnalysisResultItem{
+		Commit:        commit,
+		ReviewUrl:     reviewUrl,
+		Justification: justification,
+	}
+	r.Items = append(r.Items, item)
+}
+
+// Sort items descendingly based on score (CLs with higher possibility to be
+// culprit will come first)
+func (r *AnalysisResult) Sort() {
+	sort.Slice(r.Items, func(i, j int) bool {
+		return r.Items[i].Justification.GetScore() > r.Items[j].Justification.GetScore()
+	})
+}
+
 // AnalyzeChangeLogs analyzes the changelogs based on the failure signals.
 // Returns a dictionary that maps the commits and the result found.
-func AnalyzeChangeLogs(c context.Context, signal *gfim.CompileFailureSignal, changelogs []*gfim.ChangeLog) (map[string]*gfim.SuspectJustification, error) {
-	result := map[string]*gfim.SuspectJustification{}
+func AnalyzeChangeLogs(c context.Context, signal *gfim.CompileFailureSignal, changelogs []*gfim.ChangeLog) (*AnalysisResult, error) {
+	result := &AnalysisResult{}
 	for _, changelog := range changelogs {
 		justification, err := AnalyzeOneChangeLog(c, signal, changelog)
 		commit := changelog.Commit
@@ -35,8 +64,18 @@ func AnalyzeChangeLogs(c context.Context, signal *gfim.CompileFailureSignal, cha
 			logging.Errorf(c, "Error analyze change log for commit %s. Error: %w", commit, err)
 			continue
 		}
-		result[commit] = justification
+		reviewUrl, err := changelog.GetReviewUrl()
+		if err != nil {
+			logging.Errorf(c, "Error getting reviewUrl for commit: %s. Error: %w", commit, err)
+			continue
+		}
+
+		// We only care about those relevant CLs
+		if justification.GetScore() > 0 {
+			result.AddItem(commit, reviewUrl, justification)
+		}
 	}
+	result.Sort()
 	return result, nil
 }
 
