@@ -22,6 +22,30 @@
       },
       "revId": "36a979435856c2db2bc9de2332e305f083d04368",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fff160d_d5128597",
+        "filename": "3pp/swift-format/install.sh",
+        "patchSetId": 8
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1144530
+      },
+      "writtenOn": "2022-03-22T08:55:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1676278d_14bc2cb8",
+      "range": {
+        "startLine": 16,
+        "startChar": 13,
+        "endLine": 16,
+        "endChar": 14
+      },
+      "revId": "36a979435856c2db2bc9de2332e305f083d04368",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
