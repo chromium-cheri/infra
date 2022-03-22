@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "547f0c60_c55ab431",
+        "filename": "go/src/infra/cmd/shivas/cmdhelp/description.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 2102,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2022-03-22T18:47:53Z",
+      "side": 1,
+      "message": "That\u0027s different. As the docs say, replace replaces the entire set of BTPs. It does not rename an existing one.",
+      "parentUuid": "9683cce2_dc69518f",
+      "revId": "76b5e1ab98139b595e9c79645d0f9b015f0502fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3448c7d2_86216928",
         "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/peripherals/bluetoothpeers.go",
         "patchSetId": 2
@@ -103,6 +121,24 @@
       "side": 1,
       "message": "we know that right now it is RasberyPi and possible something something else, i just want to be sure it will be supported. fro example we can set model as default rasbery-pi and later used can set something else what we will support",
       "parentUuid": "bd80b91b_b104408c",
+      "revId": "76b5e1ab98139b595e9c79645d0f9b015f0502fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fb5858c_f3acddae",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/peripherals/bluetoothpeers.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2022-03-22T18:47:53Z",
+      "side": 1,
+      "message": "Yes, we can do that in future version without breaking backwards compatibility by setting defaults like you said. I don\u0027t think any future migrations are blocked by the current design, do you agree?\n\nAs long as future changes are not limited, I prefer not add complexity today when it is not necessary.",
+      "parentUuid": "e1cb1d1f_6b665fd2",
       "revId": "76b5e1ab98139b595e9c79645d0f9b015f0502fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
