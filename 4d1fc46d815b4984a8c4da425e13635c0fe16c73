@@ -16,6 +16,29 @@
       "message": "Otabek, this CL is about updating the firmware from the installed OS if the DUT has stable OS on it.\n\nCan you kindly review this? ",
       "revId": "4d1fc46d815b4984a8c4da425e13635c0fe16c73",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c52bad0c_64e2aecc",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-22T01:58:32Z",
+      "side": 1,
+      "message": "that is good you just need also update fw as soon provision is done.\n\nlike \n1) `fw update from DUT and Quick provision OS if not on stable OS`\n2) `fw update from DUT and Install OS in recovery mode by booting from servo USB-drive if not on stable OS`\n\nwhere as example\n```\n`fw update from DUT and Quick provision OS if not on stable OS`\n  Dependencies:{\n     \"Quick provision OS if not on stable OS\",\n  }\n  ExecName:    \"cros_run_firmware_update\",\n  ExecExtraArgs: []string{\n     \"mode:recovery\",\n     \"reboot:by_host\",\n  },\n```",
+      "range": {
+        "startLine": 198,
+        "startChar": 0,
+        "endLine": 199,
+        "endChar": 86
+      },
+      "revId": "4d1fc46d815b4984a8c4da425e13635c0fe16c73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
