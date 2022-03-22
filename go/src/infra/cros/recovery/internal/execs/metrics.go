@@ -10,6 +10,7 @@ import (
 
 	"infra/cros/recovery/internal/log"
 	"infra/cros/recovery/logger/metrics"
+	"infra/libs/skylab/common/timeout"
 
 	"go.chromium.org/luci/common/errors"
 )
@@ -85,6 +86,7 @@ func createMetric(ctx context.Context, m metrics.Metrics, action *metrics.Action
 		log.Error(ctx, err.Error())
 	}
 	closer := func(ctx context.Context, e error) {
+		ctx := timeout.StrictlyWithTimeout(ctx, 30*time.Second)
 		if m == nil {
 			log.Debug(ctx, "Forgivable error while creating metric, nil metrics")
 			return
