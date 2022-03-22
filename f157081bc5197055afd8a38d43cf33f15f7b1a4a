@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "93bec89b_13338557",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_logs_execs_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-22T01:44:57Z",
+      "side": 1,
+      "message": "I will keep it outside as mostly recommended when usign table testing. The test code is not compile when you build it.",
+      "parentUuid": "e67f9928_c5e10ef2",
+      "revId": "f157081bc5197055afd8a38d43cf33f15f7b1a4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "58b8a7b5_074c51e1",
@@ -48,6 +66,24 @@
       "writtenOn": "2022-03-21T23:17:03Z",
       "side": 1,
       "message": "Please document this test.",
+      "revId": "f157081bc5197055afd8a38d43cf33f15f7b1a4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d7dab18_7a7912b7",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_logs_execs_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-22T01:44:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "58b8a7b5_074c51e1",
       "revId": "f157081bc5197055afd8a38d43cf33f15f7b1a4a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc52da87_d9c6c1d0",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_logs_execs_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-22T01:44:57Z",
+      "side": 1,
+      "message": "same as another comment",
+      "parentUuid": "d251aaea_756ba2d0",
+      "revId": "f157081bc5197055afd8a38d43cf33f15f7b1a4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f3a847a2_3c641b1e",
@@ -82,6 +136,24 @@
       "writtenOn": "2022-03-21T23:17:03Z",
       "side": 1,
       "message": "Please document this test.",
+      "revId": "f157081bc5197055afd8a38d43cf33f15f7b1a4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93d65cb2_d7334bc5",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_logs_execs_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-22T01:44:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f3a847a2_3c641b1e",
       "revId": "f157081bc5197055afd8a38d43cf33f15f7b1a4a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -103,6 +175,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c811ad5_e1df624d",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 511,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-22T01:44:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dbc334eb_a4510bb3",
+      "revId": "f157081bc5197055afd8a38d43cf33f15f7b1a4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2da03148_04e4c43b",
@@ -120,6 +210,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5f004ca_8bff4821",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 523,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-22T01:44:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2da03148_04e4c43b",
+      "revId": "f157081bc5197055afd8a38d43cf33f15f7b1a4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "08a8d3dc_b0939b50",
@@ -133,6 +241,24 @@
       "writtenOn": "2022-03-21T23:17:03Z",
       "side": 1,
       "message": "Please add a comment explaining what assumptions we\u0027re making because the condition on line 523 failed.",
+      "revId": "f157081bc5197055afd8a38d43cf33f15f7b1a4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a806997_82b74813",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 536,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-22T01:44:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08a8d3dc_b0939b50",
       "revId": "f157081bc5197055afd8a38d43cf33f15f7b1a4a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
