@@ -11,6 +11,8 @@ import (
 	"fmt"
 	"os"
 	"testing"
+
+	gerritpb "go.chromium.org/luci/common/proto/gerrit"
 )
 
 type ExpectedFetch struct {
@@ -35,6 +37,8 @@ type MockClient struct {
 	ExpectedBranches map[string]map[string]map[string]string
 	ExpectedProjects map[string][]string
 	ExpectedLists    map[ExpectedPathParams][]string
+	// Maps host to query to list of ChangeInfo objects.
+	ExpectedListChanges map[string]map[string][]*gerritpb.ChangeInfo
 }
 
 func contains(arr []string, str string) bool {
@@ -140,4 +144,17 @@ func (c *MockClient) ListFiles(ctx context.Context, host, project, ref, path str
 		c.T.Fatalf("unexpected ListFiles for %+v", expectedList)
 	}
 	return files, nil
+}
+
+// ListChanges queries Gerrit for changes.
+func (c *MockClient) ListChanges(ctx context.Context, host, query string, n int64) ([]*gerritpb.ChangeInfo, error) {
+	hostinfo, ok := c.ExpectedListChanges[host]
+	if !ok {
+		c.T.Fatalf("unexpected ListChanges for host %s", host)
+	}
+	changes, ok := hostinfo[query]
+	if !ok {
+		c.T.Fatalf("unexpected ListChanges for host %s, query %s", host, query)
+	}
+	return changes, nil
 }

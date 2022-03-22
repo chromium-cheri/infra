@@ -20,9 +20,11 @@ import (
 
 	"infra/cros/internal/shared"
 
+	"go.chromium.org/luci/common/api/gerrit"
 	"go.chromium.org/luci/common/api/gitiles"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
+	gerritpb "go.chromium.org/luci/common/proto/gerrit"
 	gitilespb "go.chromium.org/luci/common/proto/gitiles"
 )
 
@@ -33,6 +35,7 @@ type Client interface {
 	Branches(ctx context.Context, host, project string) (map[string]string, error)
 	Projects(ctx context.Context, host string) ([]string, error)
 	ListFiles(ctx context.Context, host, project, ref, path string) ([]string, error)
+	ListChanges(ctx context.Context, host, query string, n int64) ([]*gerritpb.ChangeInfo, error)
 }
 
 // Client is a client for interacting with gerrit.
@@ -41,6 +44,8 @@ type ProdClient struct {
 	authedClient *http.Client
 	// gitilesClient maps individual gerrit host to gitiles client.
 	gitilesClient map[string]gitilespb.GitilesClient
+	// gerritClient maps individual gerrit host to gerrit client.
+	gerritClient map[string]gerritpb.GerritClient
 }
 
 // NewClient returns a new Client object.
@@ -49,6 +54,7 @@ func NewClient(authedClient *http.Client) (*ProdClient, error) {
 		isTestClient:  false,
 		authedClient:  authedClient,
 		gitilesClient: map[string]gitilespb.GitilesClient{},
+		gerritClient:  map[string]gerritpb.GerritClient{},
 	}, nil
 }
 
@@ -67,6 +73,23 @@ func (c *ProdClient) getHostClient(host string) (gitilespb.GitilesClient, error)
 		return nil, err
 	}
 	return c.gitilesClient[host], err
+}
+
+// getGerritHostClient retrieves the inner gerrit.Client for the specific
+// host if it exists and creates a new one if it does not.
+func (c *ProdClient) getGerritHostClient(host string) (gerritpb.GerritClient, error) {
+	if client, ok := c.gerritClient[host]; ok {
+		return client, nil
+	}
+	if c.isTestClient {
+		return nil, fmt.Errorf("test clients must have all inner clients set at initialization.")
+	}
+	var err error
+	c.gerritClient[host], err = gerrit.NewRESTClient(c.authedClient, host, true)
+	if err != nil {
+		return nil, err
+	}
+	return c.gerritClient[host], err
 }
 
 // NewTestClient returns a new Client that uses the provided GitilesClient
@@ -287,4 +310,21 @@ func (c *ProdClient) ListFiles(ctx context.Context, host, project, ref, path str
 		names[i] = file.GetPath()
 	}
 	return names, err
+}
+
+// ListChanges queries Gerrit for changes.
+func (c *ProdClient) ListChanges(ctx context.Context, host, query string, n int64) ([]*gerritpb.ChangeInfo, error) {
+	gc, err := c.getGerritHostClient(host)
+	if err != nil {
+		return nil, err
+	}
+	req := &gerritpb.ListChangesRequest{
+		Query: query,
+		Limit: n,
+	}
+	changes, err := gc.ListChanges(ctx, req)
+	if changes != nil {
+		return changes.Changes, err
+	}
+	return nil, err
 }

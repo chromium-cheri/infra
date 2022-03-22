@@ -14,9 +14,12 @@ import (
 	"infra/cros/internal/assert"
 
 	"github.com/golang/mock/gomock"
+	"go.chromium.org/luci/common/proto"
+	gerritpb "go.chromium.org/luci/common/proto/gerrit"
 	gitpb "go.chromium.org/luci/common/proto/git"
 	gitilespb "go.chromium.org/luci/common/proto/gitiles"
 	"go.chromium.org/luci/common/proto/gitiles/mock_gitiles"
+	timestamppb "google.golang.org/protobuf/types/known/timestamppb"
 )
 
 func testDownloadFileFromGitilesSetUp(t *testing.T) Client {
@@ -273,4 +276,59 @@ func TestList(t *testing.T) {
 
 	assert.NilError(t, err)
 	assert.Assert(t, reflect.DeepEqual(got, files))
+}
+
+func TestListChanges(t *testing.T) {
+	ctl := gomock.NewController(t)
+	defer ctl.Finish()
+
+	querystr := "foobar"
+	n := int64(1)
+
+	changes := []*gerritpb.ChangeInfo{
+		{
+			Number:          00000,
+			CurrentRevision: "123abc",
+			Project:         "example",
+			Revisions: map[string]*gerritpb.RevisionInfo{
+				"123abc": {
+					Created: &timestamppb.Timestamp{
+						Seconds: 1647978157,
+					},
+				},
+			},
+			Labels: map[string]*gerritpb.LabelInfo{
+				"Auto-Submit": {Approved: &gerritpb.AccountInfo{}},
+			},
+		},
+		{
+			Number:          00001,
+			CurrentRevision: "234abc",
+			Project:         "example",
+			Revisions: map[string]*gerritpb.RevisionInfo{
+				"234abc": {},
+			},
+		},
+	}
+
+	gerritMock := gerritpb.NewMockGerritClient(ctl)
+	gerritMock.EXPECT().ListChanges(gomock.Any(), proto.MatcherEqual(&gerritpb.ListChangesRequest{
+		Query: querystr,
+		Limit: n,
+	})).Return(&gerritpb.ListChangesResponse{
+		Changes: changes,
+	}, nil)
+
+	host := "limited-review.googlesource.com"
+	mockMap := map[string]gerritpb.GerritClient{
+		host: gerritMock,
+	}
+	gc := &ProdClient{
+		isTestClient: true,
+		gerritClient: mockMap,
+	}
+	got, err := gc.ListChanges(context.Background(), host, querystr, n)
+
+	assert.NilError(t, err)
+	assert.Assert(t, reflect.DeepEqual(got, changes))
 }
