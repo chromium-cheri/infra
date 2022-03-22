@@ -104,6 +104,24 @@
       "parentUuid": "7920143e_04af92ac",
       "revId": "a3a0ff0a7f8304bd29569615f38dc36b2bc80738",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8196a639_3fc6bd70",
+        "filename": "3pp/httpd-php/install.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-03-22T00:12:12Z",
+      "side": 1,
+      "message": "libcrypt is not the same as libcrypto.\n\nlibcrypt is part of glibc, it won\u0027t be part of the httpd-php package.\n\nlibcrypto is part of openssl, it should be included in the list as libcrypto.so.1.1 (per your \u0027ldd openssl\u0027 output).",
+      "parentUuid": "7db0b937_bfc66ad9",
+      "revId": "a3a0ff0a7f8304bd29569615f38dc36b2bc80738",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
