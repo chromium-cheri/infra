@@ -268,6 +268,24 @@
       "message": "extra empty line?",
       "revId": "b86bcdc51a2e63a7a38c8dea3321000f3286d1f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4524f3ef_7d749873",
+        "filename": "go/src/infra/cros/karte/cli/example_create_update_action.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-03-22T23:56:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b0507943_711bc86f",
+      "revId": "b86bcdc51a2e63a7a38c8dea3321000f3286d1f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
