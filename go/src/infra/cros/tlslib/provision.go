@@ -192,9 +192,7 @@ func (s *Server) provision(req *tls.ProvisionDutRequest, opName string) {
 
 		if !req.PreventReboot {
 			t = time.Now()
-			verifyCtx, cancel := context.WithTimeout(ctx, verificationTimeout)
-			defer cancel()
-			if err := p.verifyOSProvision(verifyCtx); err != nil {
+			if err := p.verifyOSProvision(); err != nil {
 				setError(newOperationError(
 					codes.Aborted,
 					fmt.Sprintf("provision: failed to verify OS provision, %s", err),
@@ -513,6 +511,16 @@ func readLsbRelease(c *ssh.Client, r *regexp.Regexp) (string, error) {
 		return "", fmt.Errorf("read lsb release: no match found in lsb-release for %s", r.String())
 	}
 	return match[1], nil
+}
+
+func getDutLsbHash(c *ssh.Client) (string, error) {
+	// Read the /etc/lsb-release file from the ssh connection.
+	lsbHash, err := runCmdOutput(c, "sha256sum /etc/lsb-release")
+	if err != nil {
+		return "", fmt.Errorf("get /etc/lsb-release hash failed: %s", err)
+	}
+
+	return lsbHash, nil
 }
 
 func isStatefulCorrupt(c *ssh.Client) bool {
