@@ -4,6 +4,11 @@
 
 package model
 
+import (
+	"fmt"
+	"regexp"
+)
+
 // ChangeLog represents the changes of a revision
 type ChangeLog struct {
 	Commit         string          `json:"commit"`
@@ -45,4 +50,13 @@ const (
 type ChangeLogResponse struct {
 	Log  []*ChangeLog `json:"log"`
 	Next string       `json:"next"` // From next revision
+}
+
+func (cl *ChangeLog) GetReviewUrl() (string, error) {
+	pattern := regexp.MustCompile("\\nReviewed-on: (https://.+)\\n")
+	matches := pattern.FindStringSubmatch(cl.Message)
+	if matches == nil {
+		return "", fmt.Errorf("Could not find review CL. Message: %s", cl.Message)
+	}
+	return matches[1], nil
 }
