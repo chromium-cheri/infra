@@ -9,6 +9,7 @@ import (
 	"fmt"
 	gfim "infra/appengine/gofindit/model"
 	"path/filepath"
+	"sort"
 	"strings"
 
 	"go.chromium.org/luci/common/logging"
@@ -24,10 +25,38 @@ type ScoringCriteria struct {
 	TouchedSameLine int
 }
 
+type AnalysisResult struct {
+	// A slice of possible culprit, sorted by score descendingly
+	Items []*AnalysisResultItem
+}
+
+type AnalysisResultItem struct {
+	Commit        string
+	ReviewUrl     string
+	Justification *SuspectJustification
+}
+
+func (r *AnalysisResult) AddItem(commit string, reviewUrl string, justification *SuspectJustification) {
+	item := &AnalysisResultItem{
+		Commit:        commit,
+		ReviewUrl:     reviewUrl,
+		Justification: justification,
+	}
+	r.Items = append(r.Items, item)
+}
+
+// Sort items descendingly based on score (CLs with higher possibility to be
+// culprit will come first)
+func (r *AnalysisResult) Sort() {
+	sort.Slice(r.Items, func(i, j int) bool {
+		return r.Items[i].Justification.GetScore() > r.Items[j].Justification.GetScore()
+	})
+}
+
 // AnalyzeChangeLogs analyzes the changelogs based on the failure signals.
 // Returns a dictionary that maps the commits and the result found.
-func AnalyzeChangeLogs(c context.Context, signal *gfim.CompileFailureSignal, changelogs []*gfim.ChangeLog) (map[string]*gfim.SuspectJustification, error) {
-	result := map[string]*gfim.SuspectJustification{}
+func AnalyzeChangeLogs(c context.Context, signal *gfim.CompileFailureSignal, changelogs []*gfim.ChangeLog) (*AnalysisResult, error) {
+	result := &AnalysisResult{}
 	for _, changelog := range changelogs {
 		justification, err := AnalyzeOneChangeLog(c, signal, changelog)
 		commit := changelog.Commit
@@ -35,21 +64,31 @@ func AnalyzeChangeLogs(c context.Context, signal *gfim.CompileFailureSignal, cha
 			logging.Errorf(c, "Error analyze change log for commit %s. Error: %w", commit, err)
 			continue
 		}
-		result[commit] = justification
+		reviewUrl, err := changelog.GetReviewUrl()
+		if err != nil {
+			logging.Errorf(c, "Error getting reviewUrl for commit: %s. Error: %w", commit, err)
+			continue
+		}
+
+		// We only care about those relevant CLs
+		if justification.GetScore() > 0 {
+			result.AddItem(commit, reviewUrl, justification)
+		}
 	}
+	result.Sort()
 	return result, nil
 }
 
 // AnalyzeOneChangeLog analyzes one changelog(revision) and returns the
 // justification of how likely that changelog is the culprit.
-func AnalyzeOneChangeLog(c context.Context, signal *gfim.CompileFailureSignal, changelog *gfim.ChangeLog) (*gfim.SuspectJustification, error) {
+func AnalyzeOneChangeLog(c context.Context, signal *gfim.CompileFailureSignal, changelog *gfim.ChangeLog) (*SuspectJustification, error) {
 	// TODO (crbug.com/1295566): check DEPs file as well, if the CL touches DEPs.
 	// This is a nice-to-have feature, and is an edge case.
-	justification := &gfim.SuspectJustification{}
+	justification := &SuspectJustification{}
 	author := changelog.Author.Email
 	for _, email := range getNonBlamableEmail() {
 		if email == author {
-			return &gfim.SuspectJustification{IsNonBlamable: true}, nil
+			return &SuspectJustification{IsNonBlamable: true}, nil
 		}
 	}
 
@@ -88,7 +127,7 @@ func AnalyzeOneChangeLog(c context.Context, signal *gfim.CompileFailureSignal, c
 	return justification, nil
 }
 
-func updateJustification(c context.Context, justification *gfim.SuspectJustification, fileInLog string, lines []int, diff gfim.ChangeLogDiff, criteria *ScoringCriteria) error {
+func updateJustification(c context.Context, justification *SuspectJustification, fileInLog string, lines []int, diff gfim.ChangeLogDiff, criteria *ScoringCriteria) error {
 	// TODO (crbug.com/1295566): In case of MODIFY, also query Gitiles for the
 	// changed region and compared with lines. If they intersect, increase the score.
 	// This may lead to a better score indicator.
