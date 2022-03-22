@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1bdb2e2b_a18cc11d",
+        "filename": "go/src/infra/cros/tlslib/provision_state.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2022-03-22T21:39:36Z",
+      "side": 1,
+      "message": "Seems like a good candidate as a function.\n\n`getLsbHash(lsbPath string)`",
+      "range": {
+        "startLine": 184,
+        "startChar": 1,
+        "endLine": 193,
+        "endChar": 29
+      },
+      "revId": "4577ceb00a00b4c8f1c28b9fa49cb24584322541",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
