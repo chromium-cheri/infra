@@ -16,6 +16,24 @@
       "message": "+ chops folks for the go.mod change.",
       "revId": "f456ab730b18d43cae254bfbf16f465ca545a11c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93377029_b032593d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-03-22T17:31:04Z",
+      "side": 1,
+      "message": "hmm.. Is the go.sum change needed? I don\u0027t see any change in go.mod.",
+      "parentUuid": "40004b6b_db6022d8",
+      "revId": "f456ab730b18d43cae254bfbf16f465ca545a11c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
