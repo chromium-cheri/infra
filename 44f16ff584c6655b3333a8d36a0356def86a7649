@@ -33,6 +33,24 @@
       "message": "Hm... lgtm but kitchen hasn\u0027t been updated in quite a while. CrOS is working on removing kitchen usage now. Maybe worth considering?",
       "revId": "44f16ff584c6655b3333a8d36a0356def86a7649",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "422a8c90_b7dcc313",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-03-22T21:20:43Z",
+      "side": 1,
+      "message": "I think it\u0027s OK to leave kitchen alone. The server checks both token headers anyways.",
+      "parentUuid": "6f6217ed_dc83cf9a",
+      "revId": "44f16ff584c6655b3333a8d36a0356def86a7649",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
