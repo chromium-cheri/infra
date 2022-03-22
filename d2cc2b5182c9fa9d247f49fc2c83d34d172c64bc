@@ -16,6 +16,69 @@
       "message": "Otabek, this CL is the change for booting the device in dev mode, and then installing the OS. This CL follows from our in-person conversation about this.",
       "revId": "d2cc2b5182c9fa9d247f49fc2c83d34d172c64bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "236c1be0_377cc79c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-22T00:28:58Z",
+      "side": 1,
+      "message": "LGTM % comments.\n\nSorry for leaving incorrect  docs in the actions.",
+      "revId": "d2cc2b5182c9fa9d247f49fc2c83d34d172c64bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15b2509b_36b71dd7",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 994,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-22T00:28:58Z",
+      "side": 1,
+      "message": "I think i left it wrong. need to be \n`Cold reset device by servo and wait for DUT become ping-able.`",
+      "range": {
+        "startLine": 994,
+        "startChar": 19,
+        "endLine": 994,
+        "endChar": 87
+      },
+      "revId": "d2cc2b5182c9fa9d247f49fc2c83d34d172c64bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6185471c_198d3f8e",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1005,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-22T00:28:58Z",
+      "side": 1,
+      "message": "I think i left it wrong. need to be \n`Cold reset device by servo and do not wait.`",
+      "range": {
+        "startLine": 1005,
+        "startChar": 18,
+        "endLine": 1005,
+        "endChar": 88
+      },
+      "revId": "d2cc2b5182c9fa9d247f49fc2c83d34d172c64bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
