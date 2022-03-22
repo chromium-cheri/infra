@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9683cce2_dc69518f",
+        "filename": "go/src/infra/cmd/shivas/cmdhelp/description.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 2102,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-22T18:09:21Z",
+      "side": 1,
+      "message": "i think you mean rename option which used to rename hostname. \nin case more data per peripheral  we will probably proceed with remove+add option to reset states of them.",
+      "parentUuid": "18e6a42d_5ddcb0b6",
+      "revId": "76b5e1ab98139b595e9c79645d0f9b015f0502fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3448c7d2_86216928",
         "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/peripherals/bluetoothpeers.go",
         "patchSetId": 2
@@ -67,6 +85,24 @@
       "side": 1,
       "message": "Do you want to discuss future design? From the perspective of how to handle more complex objects we will do what we already do for others complex objects — add a JSON option, etc. This would not be the first case for this, right?",
       "parentUuid": "3448c7d2_86216928",
+      "revId": "76b5e1ab98139b595e9c79645d0f9b015f0502fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1cb1d1f_6b665fd2",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/peripherals/bluetoothpeers.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-22T18:09:21Z",
+      "side": 1,
+      "message": "we know that right now it is RasberyPi and possible something something else, i just want to be sure it will be supported. fro example we can set model as default rasbery-pi and later used can set something else what we will support",
+      "parentUuid": "bd80b91b_b104408c",
       "revId": "76b5e1ab98139b595e9c79645d0f9b015f0502fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
