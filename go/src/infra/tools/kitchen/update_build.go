@@ -172,7 +172,7 @@ func (b *buildUpdater) updateBuildBytes(ctx context.Context, annBytes []byte) er
 // UpdateBuild updates a build on the buildbucket server.
 // Includes a build token in the request.
 func (b *buildUpdater) UpdateBuild(ctx context.Context, req *buildbucketpb.UpdateBuildRequest) error {
-	ctx = metadata.NewOutgoingContext(ctx, metadata.Pairs(buildbucket.BuildTokenHeader, b.buildToken))
+	ctx = metadata.NewOutgoingContext(ctx, metadata.Pairs(buildbucket.BuildbucketTokenHeader, b.buildToken))
 	_, err := b.client.UpdateBuild(ctx, req)
 	return err
 }

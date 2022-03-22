@@ -86,7 +86,7 @@ func TestBuildUpdater(t *testing.T) {
 			updateBuild := func(ctx context.Context, req *buildbucketpb.UpdateBuildRequest, opts ...grpc.CallOption) (*buildbucketpb.Build, error) {
 				md, ok := metadata.FromOutgoingContext(ctx)
 				c.So(ok, ShouldBeTrue)
-				c.So(md.Get(buildbucket.BuildTokenHeader), ShouldResemble, []string{"build token"})
+				c.So(md.Get(buildbucket.BuildbucketTokenHeader), ShouldResemble, []string{"build token"})
 				res := &buildbucketpb.Build{}
 				return res, nil
 			}
