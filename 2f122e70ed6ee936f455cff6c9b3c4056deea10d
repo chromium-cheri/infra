@@ -522,6 +522,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1aac75d1_b07fa849",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/peripherals/bluetoothpeers.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2022-03-23T23:55:05Z",
+      "side": 1,
+      "message": "tl;dr: Error + test case for duplicate but not for empty.",
+      "parentUuid": "2d40b757_ee55e1ee",
+      "range": {
+        "startLine": 209,
+        "startChar": 3,
+        "endLine": 209,
+        "endChar": 31
+      },
+      "revId": "2f122e70ed6ee936f455cff6c9b3c4056deea10d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d54afddb_c7df7f80",
@@ -559,6 +583,30 @@
       "side": 1,
       "message": "Using the other thread.",
       "parentUuid": "d54afddb_c7df7f80",
+      "range": {
+        "startLine": 217,
+        "startChar": 3,
+        "endLine": 217,
+        "endChar": 31
+      },
+      "revId": "2f122e70ed6ee936f455cff6c9b3c4056deea10d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce09d963_dbdbe7b4",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/peripherals/bluetoothpeers.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2022-03-23T23:55:05Z",
+      "side": 1,
+      "message": "Added error + test for this.",
+      "parentUuid": "c2d73098_7898b949",
       "range": {
         "startLine": 217,
         "startChar": 3,
