@@ -140,6 +140,24 @@
       "parentUuid": "8196a639_3fc6bd70",
       "revId": "a3a0ff0a7f8304bd29569615f38dc36b2bc80738",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6e48431_19c4a362",
+        "filename": "3pp/httpd-php/install.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1476473
+      },
+      "writtenOn": "2022-03-23T23:01:23Z",
+      "side": 1,
+      "message": "Hi Brian, I tried to run httpd from this package, but got error \"libcrypt.so.2 \u003d\u003e not found\".\n\nIs this because we are having different glibc in my env and in the docker?",
+      "parentUuid": "2caed876_ac3e8fa7",
+      "revId": "a3a0ff0a7f8304bd29569615f38dc36b2bc80738",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
