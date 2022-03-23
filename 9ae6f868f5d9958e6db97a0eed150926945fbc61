@@ -16,6 +16,29 @@
       "message": "Can you also run `go mod tidy`?",
       "revId": "9ae6f868f5d9958e6db97a0eed150926945fbc61",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0cb0139e_f5be0094",
+        "filename": "go/src/infra/appengine/rubber-stamper/tasks/tasks.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-03-23T17:25:12Z",
+      "side": 1,
+      "message": "Errorf? I don\u0027t think warning log will be send to error reporting.",
+      "range": {
+        "startLine": 32,
+        "startChar": 28,
+        "endLine": 32,
+        "endChar": 36
+      },
+      "revId": "9ae6f868f5d9958e6db97a0eed150926945fbc61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
