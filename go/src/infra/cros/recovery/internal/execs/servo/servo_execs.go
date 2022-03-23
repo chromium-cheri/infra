@@ -21,6 +21,7 @@ import (
 	"infra/cros/recovery/internal/localtlw/servod"
 	"infra/cros/recovery/internal/log"
 	"infra/cros/recovery/internal/retry"
+	"infra/cros/recovery/logger/metrics"
 	"infra/cros/recovery/tlw"
 )
 
@@ -584,8 +585,8 @@ func initDutForServoExec(ctx context.Context, info *execs.ExecInfo) error {
 // @params ignore_version:     Skip check the version on the device.
 //
 // @params: actionArgs should be in the format of:
-// Ex: ["try_attempt_count:x", "try_force_update_after_fail:true/false", "force_update:true/false", "ignore_version:true/false"]
-func servoUpdateServoFirmwareExec(ctx context.Context, info *execs.ExecInfo) error {
+// Ex: ["try_attempt_count:x", "try_force_update_after_fail:true/false", "force_update:true/false", "ignore_version:true/false", "servo_micro_update_only:true/false"]
+func servoUpdateServoFirmwareExec(ctx context.Context, info *execs.ExecInfo) (err error) {
 	fwUpdateMap := info.GetActionArgs(ctx)
 	// If the passed in "try_attempt_count" is either 0 or cannot be parsed successfully,
 	// then, we default the count to be 1 to at least try to update it once.
@@ -593,6 +594,31 @@ func servoUpdateServoFirmwareExec(ctx context.Context, info *execs.ExecInfo) err
 	tryForceUpdateAfterFail := fwUpdateMap.AsBool(ctx, "try_force_update_after_fail", false)
 	forceUpdate := fwUpdateMap.AsBool(ctx, "force_update", false)
 	ignoreVersion := fwUpdateMap.AsBool(ctx, "ignore_version", false)
+	servoMicroUpdateOnly := fwUpdateMap.AsBool(ctx, "servo_micro_update_only", false)
+	// record fw flash time to karte.
+	action := &metrics.Action{
+		// TODO(@gregorynisbet): When karte' Search API is capable of taking in asset tag,
+		// change the query to use asset tag instead of using hostname.
+		Hostname:   info.RunArgs.DUT.Name,
+		ActionKind: metrics.ServoFwUpdateKind,
+		StartTime:  time.Now(),
+		Status:     metrics.ActionStatusSuccess,
+	}
+	if mErr := info.RunArgs.Metrics.Create(ctx, action); mErr != nil {
+		log.Debugf(ctx, "Servo update servo firmare: cannot create karte metrics: %s", mErr)
+	}
+	defer func() {
+		// Recoding cr 50 fw reflash to Karte.
+		log.Debugf(ctx, "Updating servo firmware information in Karte.")
+		action.StopTime = time.Now()
+		if err != nil {
+			action.Status = metrics.ActionStatusFail
+			action.FailReason = err.Error()
+		}
+		if mErr := info.RunArgs.Metrics.Update(ctx, action); mErr != nil {
+			log.Debugf(ctx, "Reflash cr 50 fw: Metrics error: %s", mErr)
+		}
+	}()
 	run := info.NewRunner(info.RunArgs.DUT.ServoHost.Name)
 	if forceUpdate {
 		// If requested to update with force then first attempt will be with force
@@ -608,7 +634,13 @@ func servoUpdateServoFirmwareExec(ctx context.Context, info *execs.ExecInfo) err
 		ForceUpdate:             forceUpdate,
 		IgnoreVersion:           ignoreVersion,
 	}
-	failBoards := UpdateBoardsServoFw(ctx, run, req, topology.AllDevices(info.RunArgs.DUT.ServoHost.ServoTopology))
+	var devicesToUpdate []*tlw.ServoTopologyItem
+	if servoMicroUpdateOnly {
+		devicesToUpdate = topology.ServoMicroDevice(info.RunArgs.DUT.ServoHost.ServoTopology)
+	} else {
+		devicesToUpdate = topology.AllDevices(info.RunArgs.DUT.ServoHost.ServoTopology)
+	}
+	failBoards := UpdateBoardsServoFw(ctx, run, req, devicesToUpdate)
 	if len(failBoards) != 0 {
 		info.RunArgs.DUT.ServoHost.Servo.State = tlw.ServoStateNeedReplacement
 		return errors.Reason("servo update servo firmware: %d servo devices fails the update process", len(failBoards)).Err()

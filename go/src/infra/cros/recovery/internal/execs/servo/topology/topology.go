@@ -163,7 +163,7 @@ func GetServoUsbDevnum(ctx context.Context, runner execs.Runner, servoSerial str
 // directory that contains servo details.
 func readServoFs(ctx context.Context, runner execs.Runner, servoPath string, filename string) (string, error) {
 	fullPath := filepath.Join(servoPath, filename)
-	v, err := runner(ctx, time.Minute, fmt.Sprintf(fileReadCmd, fullPath))
+	v, err := runner(ctx, 20*time.Second, fmt.Sprintf(fileReadCmd, fullPath))
 	if err != nil {
 		return "", errors.Annotate(err, "read servo file %s", fullPath).Err()
 	}
@@ -288,4 +288,14 @@ func AllDevices(c *tlw.ServoTopology) []*tlw.ServoTopologyItem {
 		devices = append(devices, d)
 	}
 	return devices
+}
+
+// Find and return that servo micro device in servo topology.
+func ServoMicroDevice(c *tlw.ServoTopology) []*tlw.ServoTopologyItem {
+	for _, d := range c.Children {
+		if d.Type == SERVO_SERVO_MICRO_TYPE {
+			return []*tlw.ServoTopologyItem{d}
+		}
+	}
+	return nil
 }
