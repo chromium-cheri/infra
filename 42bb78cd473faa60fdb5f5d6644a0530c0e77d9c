@@ -16,6 +16,69 @@
       "message": ".",
       "revId": "42bb78cd473faa60fdb5f5d6644a0530c0e77d9c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c81c23aa_db2a25b9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-23T01:26:14Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "42bb78cd473faa60fdb5f5d6644a0530c0e77d9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7520f078_4be88ed5",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_install_exec.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-23T01:26:14Z",
+      "side": 1,
+      "message": "this value need to be passed by action_arg and if that is not provided then ignore , but if provided as 0 then we need react with 0.\n\nFor time based we can add it as todo and move on for now if you want.",
+      "range": {
+        "startLine": 161,
+        "startChar": 25,
+        "endLine": 161,
+        "endChar": 26
+      },
+      "revId": "42bb78cd473faa60fdb5f5d6644a0530c0e77d9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b50377a4_5a4e572a",
+        "filename": "go/src/infra/cros/recovery/internal/execs/metrics/metrics_helper.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-23T01:26:14Z",
+      "side": 1,
+      "message": "please add note to explain. it like \n```\nThe metrics return records in revers where first is latest record. \nafter each success of the task we reset the count to 0, so if we reached the success record that mean we reached latest success task and we need stop counting it.\n```\nPlease changes it or split if you need to set proper comments to better understand the logic.",
+      "range": {
+        "startLine": 41,
+        "startChar": 3,
+        "endLine": 41,
+        "endChar": 8
+      },
+      "revId": "42bb78cd473faa60fdb5f5d6644a0530c0e77d9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
