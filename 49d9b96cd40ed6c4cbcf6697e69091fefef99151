@@ -16,6 +16,46 @@
       "message": "Requesting review from one of mwarton@ or nqmtuan@",
       "revId": "49d9b96cd40ed6c4cbcf6697e69091fefef99151",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5aa40f9f_3afcde33",
+        "filename": "go/src/infra/appengine/weetbix/app/join.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-03-23T05:53:13Z",
+      "side": 1,
+      "message": "a number of CV runs will not join now by design right?  How do we adjust the alerting for this?",
+      "revId": "49d9b96cd40ed6c4cbcf6697e69091fefef99151",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf8d780e_5a03a0a2",
+        "filename": "go/src/infra/appengine/weetbix/internal/span/init_db.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-03-23T05:53:13Z",
+      "side": 1,
+      "message": "Any reason to not just add IsPresubmit to the primary key of the table and drop the index?",
+      "range": {
+        "startLine": 342,
+        "startChar": 0,
+        "endLine": 342,
+        "endChar": 50
+      },
+      "revId": "49d9b96cd40ed6c4cbcf6697e69091fefef99151",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
