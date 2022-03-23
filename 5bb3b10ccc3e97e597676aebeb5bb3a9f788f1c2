@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfc78639_6cf5ee46",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/peripherals/bluetoothpeers.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2022-03-23T20:58:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "465a93a7_d5ce7932",
+      "range": {
+        "startLine": 103,
+        "startChar": 1,
+        "endLine": 103,
+        "endChar": 8
+      },
+      "revId": "5bb3b10ccc3e97e597676aebeb5bb3a9f788f1c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f3223fb3_ee9b5f11",
@@ -54,6 +78,24 @@
       "writtenOn": "2022-03-23T20:48:41Z",
       "side": 1,
       "message": "Use errors.Annotate from `go.chromium.org/luci/common/errors`,\n\nE.g. `errors.Annotate(err, \"DUT name is not a chromeOS machine\").Err()`",
+      "revId": "5bb3b10ccc3e97e597676aebeb5bb3a9f788f1c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48beae50_79660f7b",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/peripherals/bluetoothpeers.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2022-03-23T20:58:28Z",
+      "side": 1,
+      "message": "Not a fan of that package. Some of it is trying to build in the call stack, etc. into errors — trying to make them more like exceptions in other languages. Since it seems to already be in use in shivas in some places I have switched to it.",
+      "parentUuid": "f3223fb3_ee9b5f11",
       "revId": "5bb3b10ccc3e97e597676aebeb5bb3a9f788f1c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
