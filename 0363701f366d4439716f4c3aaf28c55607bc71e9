@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1ada074_fcd88517",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-03-23T01:23:50Z",
+      "side": 1,
+      "message": "Are we still want to update ap/pcap in this way, or we will use the same pattern like https://crrev.com/c/3541050?",
+      "revId": "0363701f366d4439716f4c3aaf28c55607bc71e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
