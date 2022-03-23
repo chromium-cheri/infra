@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "16286bbb_9f43372f",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 633,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-03-23T00:12:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "718b04e8_71cedbc3",
+      "revId": "3f1f7e06d70fd20dee1d35dd54024839d7030d57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "529e599a_65e4acee",
@@ -41,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b9d344e_59e9f8c5",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_install_exec.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-03-23T00:12:55Z",
+      "side": 1,
+      "message": "As discussed offline, defer the implementation of the test for this function until the fakeMetric is finished.",
+      "parentUuid": "529e599a_65e4acee",
+      "range": {
+        "startLine": 149,
+        "startChar": 5,
+        "endLine": 149,
+        "endChar": 43
+      },
+      "revId": "3f1f7e06d70fd20dee1d35dd54024839d7030d57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0a1d8d94_ab36ef00",
@@ -54,6 +96,30 @@
       "writtenOn": "2022-03-21T18:17:44Z",
       "side": 1,
       "message": "if we alwasy will have it as 1 then we do not need option for that. if we have option then it should tell that is only for first case only. Probably `repair_failed_count` will address it",
+      "range": {
+        "startLine": 151,
+        "startChar": 47,
+        "endLine": 151,
+        "endChar": 72
+      },
+      "revId": "3f1f7e06d70fd20dee1d35dd54024839d7030d57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70a23f58_a9dd7737",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_install_exec.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-03-23T00:12:55Z",
+      "side": 1,
+      "message": "We always have it as 1, so deleting this option for actionArgs.",
+      "parentUuid": "0a1d8d94_ab36ef00",
       "range": {
         "startLine": 151,
         "startChar": 47,
@@ -89,6 +155,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4faebb3f_9e0d7c6f",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_install_exec.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-03-23T00:12:55Z",
+      "side": 1,
+      "message": "This is the condition for downloading image to usbkey. So when the case for repairFailedCount \u003d\u003d 0, we will not download image to usbkey as it is the condition for that. We are failing the condition to not to download the image.",
+      "parentUuid": "5214a590_e153a9c2",
+      "range": {
+        "startLine": 157,
+        "startChar": 1,
+        "endLine": 159,
+        "endChar": 2
+      },
+      "revId": "3f1f7e06d70fd20dee1d35dd54024839d7030d57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d10a0c32_3726da94",
         "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_karte.go",
         "patchSetId": 5
@@ -100,6 +190,24 @@
       "writtenOn": "2022-03-21T18:17:44Z",
       "side": 1,
       "message": "please rename to metrics.go and put in metrics package.",
+      "revId": "3f1f7e06d70fd20dee1d35dd54024839d7030d57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92be9c29_d11e7382",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_karte.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-03-23T00:12:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d10a0c32_3726da94",
       "revId": "3f1f7e06d70fd20dee1d35dd54024839d7030d57",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -117,6 +225,30 @@
       "writtenOn": "2022-03-21T18:03:46Z",
       "side": 1,
       "message": "Please add a test for this function",
+      "range": {
+        "startLine": 19,
+        "startChar": 5,
+        "endLine": 19,
+        "endChar": 33
+      },
+      "revId": "3f1f7e06d70fd20dee1d35dd54024839d7030d57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58f7f6dc_cbc0948e",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_karte.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-03-23T00:12:55Z",
+      "side": 1,
+      "message": "same.",
+      "parentUuid": "ceb37781_9893268f",
       "range": {
         "startLine": 19,
         "startChar": 5,
@@ -174,6 +306,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c10d9179_f4114196",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_karte.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-03-23T00:12:55Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "75dab88e_1551f933",
+      "range": {
+        "startLine": 22,
+        "startChar": 9,
+        "endLine": 22,
+        "endChar": 11
+      },
+      "revId": "3f1f7e06d70fd20dee1d35dd54024839d7030d57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4ea55d05_630d3c59",
@@ -220,6 +376,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a708491_6408bcf9",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_karte.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-03-23T00:12:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ea55d05_630d3c59",
+      "range": {
+        "startLine": 25,
+        "startChar": 5,
+        "endLine": 25,
+        "endChar": 27
+      },
+      "revId": "3f1f7e06d70fd20dee1d35dd54024839d7030d57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fab6a4e2_8be80cc6",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_karte.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-03-23T00:12:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b9748ae_bf214d05",
+      "range": {
+        "startLine": 25,
+        "startChar": 34,
+        "endLine": 25,
+        "endChar": 40
+      },
+      "revId": "3f1f7e06d70fd20dee1d35dd54024839d7030d57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ad557087_3b547c5e",
@@ -233,6 +437,30 @@
       "writtenOn": "2022-03-21T18:03:46Z",
       "side": 1,
       "message": "Please return zero in the event of an error.",
+      "range": {
+        "startLine": 32,
+        "startChar": 9,
+        "endLine": 32,
+        "endChar": 11
+      },
+      "revId": "3f1f7e06d70fd20dee1d35dd54024839d7030d57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51577d67_d7f769cb",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_karte.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-03-23T00:12:55Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ad557087_3b547c5e",
       "range": {
         "startLine": 32,
         "startChar": 9,
