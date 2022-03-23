@@ -216,6 +216,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "246db58b_08d758f6",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/peripherals/bluetoothpeers.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2022-03-23T23:27:46Z",
+      "side": 1,
+      "message": "You mean keep the duplicate check but modify current?\n\nI don\u0027t like to have side-effects like that unless needed.\n\nhttps://go.dev/play/p/QQPxGZMqoif\n\n```\nfunc main() {\n\tis :\u003d make([]int, 0, 2)\n\tgot1 :\u003d grow1(is)\n\tfmt.Println(\"got1\", got1)\n\tgot2 :\u003d grow2(is)\n\tfmt.Println(\"got2\", got2)\n\tfmt.Println(\"got1 changed too! :(\", got1)\n}\n\nfunc grow1(s []int) []int {\n\ts \u003d append(s, 1)\n\treturn s\n}\n\nfunc grow2(s []int) []int {\n\ts \u003d append(s, 2)\n\treturn s\n}\n```\n\n```\ngot1 [1]\ngot2 [2]\ngot1 changed too! :( [2]\n```",
+      "parentUuid": "5c9dc48b_a0f96076",
+      "range": {
+        "startLine": 163,
+        "startChar": 1,
+        "endLine": 164,
+        "endChar": 16
+      },
+      "revId": "2f122e70ed6ee936f455cff6c9b3c4056deea10d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cfca16b3_6541c7c7",
