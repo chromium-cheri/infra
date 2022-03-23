@@ -16,6 +16,69 @@
       "message": "There\u0027s some new changes:\n- the command now asks for gitiles info for bq export\n- remove the chromeos info from the row, since it\u0027s causing trouble for generating schema (because it\u0027s defined at another place) and chromium is not using it for now.\n\nPlease take another look.\n\n",
       "revId": "78a41308e0edb264fa3033efcd387d2f008c24dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd92b51d_ebbf48c9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2022-03-23T16:10:17Z",
+      "side": 1,
+      "message": "lgtm with nit comments",
+      "revId": "78a41308e0edb264fa3033efcd387d2f008c24dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0a19ae5_4a6d355f",
+        "filename": "go/src/infra/tools/dirmd/cli/cmd_update.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2022-03-23T16:10:17Z",
+      "side": 1,
+      "message": "nit: just git, or gob. Gitiles is a web repo browser.",
+      "range": {
+        "startLine": 38,
+        "startChar": 70,
+        "endLine": 38,
+        "endChar": 77
+      },
+      "revId": "78a41308e0edb264fa3033efcd387d2f008c24dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17c32288_d78dba8a",
+        "filename": "go/src/infra/tools/dirmd/cli/cmd_update.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2022-03-23T16:10:17Z",
+      "side": 1,
+      "message": "nit: use gitHost. Also applies to the rest: s/gitiles/git",
+      "range": {
+        "startLine": 56,
+        "startChar": 1,
+        "endLine": 56,
+        "endChar": 12
+      },
+      "revId": "78a41308e0edb264fa3033efcd387d2f008c24dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
