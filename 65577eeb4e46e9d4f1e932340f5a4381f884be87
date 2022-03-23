@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7349cdbc_b0dc37db",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-03-23T22:31:15Z",
+      "side": 1,
+      "message": "\u003e \"firmare\" is a possible misspelling of \"firmware\".\n\nPlease fix.",
+      "parentUuid": "bcd7d19f_1568a36e",
+      "range": {
+        "startLine": 608,
+        "startChar": 38,
+        "endLine": 608,
+        "endChar": 45
+      },
+      "revId": "65577eeb4e46e9d4f1e932340f5a4381f884be87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
