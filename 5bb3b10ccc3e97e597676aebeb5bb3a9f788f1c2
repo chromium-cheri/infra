@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e5c02cf_7bbbda63",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-03-23T20:48:41Z",
+      "side": 1,
+      "message": "SGTM % two style comments",
+      "revId": "5bb3b10ccc3e97e597676aebeb5bb3a9f788f1c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "465a93a7_d5ce7932",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/peripherals/bluetoothpeers.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-03-23T20:48:41Z",
+      "side": 1,
+      "message": "nit: Given the machine and machinelse is two different thing in UFS, probably use `lse` here is better.",
+      "range": {
+        "startLine": 103,
+        "startChar": 1,
+        "endLine": 103,
+        "endChar": 8
+      },
+      "revId": "5bb3b10ccc3e97e597676aebeb5bb3a9f788f1c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3223fb3_ee9b5f11",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/peripherals/bluetoothpeers.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-03-23T20:48:41Z",
+      "side": 1,
+      "message": "Use errors.Annotate from `go.chromium.org/luci/common/errors`,\n\nE.g. `errors.Annotate(err, \"DUT name is not a chromeOS machine\").Err()`",
+      "revId": "5bb3b10ccc3e97e597676aebeb5bb3a9f788f1c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
