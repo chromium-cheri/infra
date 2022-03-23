@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38c81e69_0db22ba6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-23T22:34:23Z",
+      "side": 1,
+      "message": "LGTM \n\nDo we suspect that we have some cases when talking to karte takes longer?",
+      "revId": "f670ffc2e831af6d137d34635030eb2be6eccf18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
