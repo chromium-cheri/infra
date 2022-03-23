@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f89f2a9_a96692a0",
+        "filename": "go/src/infra/cmd/shivas/cmdhelp/description.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1628,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-03-23T00:24:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d2d4115c_3498d895",
+      "revId": "f5bda2d40b3fedbd38a46e17cac1aace42b2f759",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b844fcac_aa94ca2a",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "462f3bfe_7c3dcde1",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/dut/add_dut.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 700,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-03-23T00:24:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b844fcac_aa94ca2a",
+      "revId": "f5bda2d40b3fedbd38a46e17cac1aace42b2f759",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5d91b10c_4eee4713",
@@ -48,6 +84,24 @@
       "writtenOn": "2022-03-22T17:25:23Z",
       "side": 1,
       "message": "Is there a plan to add more peripheral wifi options to the valid list in the near future?",
+      "revId": "f5bda2d40b3fedbd38a46e17cac1aace42b2f759",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61ca9a10_201ab248",
+        "filename": "go/src/infra/unifiedfleet/app/util/input.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 652,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-03-23T00:24:51Z",
+      "side": 1,
+      "message": "There will be new options such as OPENWRT when the routers become available.",
+      "parentUuid": "5d91b10c_4eee4713",
       "revId": "f5bda2d40b3fedbd38a46e17cac1aace42b2f759",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
