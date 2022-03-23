@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f048073_ef0ac899",
+        "filename": "go/src/infra/cmd/shivas/cmdhelp/description.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 2102,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2022-03-23T23:18:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "48a97996_151b15d0",
+      "revId": "2f122e70ed6ee936f455cff6c9b3c4056deea10d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7f6276ca_f1b72c02",
@@ -104,6 +122,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b86c5e3_4fe9b6af",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/peripherals/bluetoothpeers.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2022-03-23T23:18:31Z",
+      "side": 1,
+      "message": "100% of the list is replaced. It is not selective.",
+      "parentUuid": "5168a63d_e0009663",
+      "revId": "2f122e70ed6ee936f455cff6c9b3c4056deea10d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a204e9a0_831ef1b3",
@@ -117,6 +153,24 @@
       "writtenOn": "2022-03-23T22:16:37Z",
       "side": 1,
       "message": "nit: log created btp for verbose mode.",
+      "revId": "2f122e70ed6ee936f455cff6c9b3c4056deea10d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f2eea6c_715759af",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/peripherals/bluetoothpeers.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2022-03-23T23:18:31Z",
+      "side": 1,
+      "message": "It is not really creating them on UFS. It is creating a struct for the program\u0027s internal use. I don\u0027t think you want that printed.",
+      "parentUuid": "a204e9a0_831ef1b3",
       "revId": "2f122e70ed6ee936f455cff6c9b3c4056deea10d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -167,6 +221,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff206cd5_5dc17563",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/peripherals/bluetoothpeers.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2022-03-23T23:18:31Z",
+      "side": 1,
+      "message": "It is, but instead of listing out an internal field of a sturct it just mentions whatever is specified in `c` — however that is done.",
+      "parentUuid": "cfca16b3_6541c7c7",
+      "range": {
+        "startLine": 167,
+        "startChar": 88,
+        "endLine": 167,
+        "endChar": 100
+      },
+      "revId": "2f122e70ed6ee936f455cff6c9b3c4056deea10d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b4fd24f3_8244c05c",
@@ -180,6 +258,24 @@
       "writtenOn": "2022-03-23T22:16:37Z",
       "side": 1,
       "message": "i think usage c.hostsMap will reduce loops and to one instead 3.",
+      "revId": "2f122e70ed6ee936f455cff6c9b3c4056deea10d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90c5b8ee_0ee6bd35",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/peripherals/bluetoothpeers.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2022-03-23T23:18:31Z",
+      "side": 1,
+      "message": "Discussed out of band:\n\nThe fewer loops algorithm in mind does not check if `hostMap` is a subset of `current` — a feature that is intentionally included here to avoid silent errors.\n\n(Imagine if an operator does want to indeed remove a BTP but passes the wrong DUT name. The command ignoring a BTP that is already not present would not provide feedback to the user and silently ignore their error.)",
+      "parentUuid": "b4fd24f3_8244c05c",
       "revId": "2f122e70ed6ee936f455cff6c9b3c4056deea10d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -207,6 +303,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "06f10ea1_fdc2cf24",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/peripherals/bluetoothpeers.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2022-03-23T23:18:31Z",
+      "side": 1,
+      "message": "This is most likely a misuse of the tool in that case. If you are bootstrapping you use the `replace` command.",
+      "parentUuid": "fdbbcfd8_c3452b64",
+      "range": {
+        "startLine": 177,
+        "startChar": 3,
+        "endLine": 177,
+        "endChar": 67
+      },
+      "revId": "2f122e70ed6ee936f455cff6c9b3c4056deea10d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "00b4099c_27b78f92",
@@ -220,6 +340,24 @@
       "writtenOn": "2022-03-23T22:16:37Z",
       "side": 1,
       "message": "nit: i think for verbose is good to log which btp is removed.",
+      "revId": "2f122e70ed6ee936f455cff6c9b3c4056deea10d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e45995c9_08644169",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/peripherals/bluetoothpeers.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2022-03-23T23:18:31Z",
+      "side": 1,
+      "message": "It removes whatever BTPs are passed. If 100% of them can\u0027t be removed it throws an error.",
+      "parentUuid": "00b4099c_27b78f92",
       "revId": "2f122e70ed6ee936f455cff6c9b3c4056deea10d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -241,6 +379,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9094dd6f_1f0ecada",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/peripherals/bluetoothpeers.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2022-03-23T23:18:31Z",
+      "side": 1,
+      "message": "Such validations make sense on the server side then, right? Otherwise all clients have to have them or you end up duplicating the same logic.",
+      "parentUuid": "63d57ea5_b5401fc1",
+      "revId": "2f122e70ed6ee936f455cff6c9b3c4056deea10d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "59e06c0a_1b0c458c",
@@ -254,6 +410,30 @@
       "writtenOn": "2022-03-23T22:16:37Z",
       "side": 1,
       "message": "i think that is error message as tool is miss used.",
+      "range": {
+        "startLine": 209,
+        "startChar": 3,
+        "endLine": 209,
+        "endChar": 31
+      },
+      "revId": "2f122e70ed6ee936f455cff6c9b3c4056deea10d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d40b757_ee55e1ee",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/peripherals/bluetoothpeers.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2022-03-23T23:18:31Z",
+      "side": 1,
+      "message": "I like errors over silent corrections overall. That is why right in this CL the tool fails for cases like if you ask for a BTP deletion that is not associated with the DUT you specified. It does not do partial deletes while silently ignoring others.\n\nBut for these flags, when an empty hostname or duplicate hostname is passed the severity of the operator error is not that high IMO. Empty means someone forgot to remove an extra `-hostname` flag and duplicate means someone pasted one twice. I can see that the latter might be a more severe error — because the wrong thing was pasted (like a previous copy) so changing that. But I think we should continue removing empty ones for the operator.",
+      "parentUuid": "59e06c0a_1b0c458c",
       "range": {
         "startLine": 209,
         "startChar": 3,
@@ -287,6 +467,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2d73098_7898b949",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/peripherals/bluetoothpeers.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2022-03-23T23:18:31Z",
+      "side": 1,
+      "message": "Using the other thread.",
+      "parentUuid": "d54afddb_c7df7f80",
+      "range": {
+        "startLine": 217,
+        "startChar": 3,
+        "endLine": 217,
+        "endChar": 31
+      },
+      "revId": "2f122e70ed6ee936f455cff6c9b3c4056deea10d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c9884896_219b55cb",
@@ -300,6 +504,30 @@
       "writtenOn": "2022-03-23T22:16:37Z",
       "side": 1,
       "message": "please add notes why 1 as it confused when you reading or we can add message `Wrong usage!!` later when create the message.\n\neg  `\"Wrong usage!!\\n%s\"`",
+      "range": {
+        "startLine": 231,
+        "startChar": 20,
+        "endLine": 231,
+        "endChar": 21
+      },
+      "revId": "2f122e70ed6ee936f455cff6c9b3c4056deea10d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85e5c0ff_bfe7cf0b",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/peripherals/bluetoothpeers.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2022-03-23T23:18:31Z",
+      "side": 1,
+      "message": "There already is a note on the previous line.\n\n```\n// We start with a header pre-populated in the slice.\n```",
+      "parentUuid": "c9884896_219b55cb",
       "range": {
         "startLine": 231,
         "startChar": 20,
@@ -333,6 +561,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf45f005_f4de5124",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/peripherals/bluetoothpeers.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2022-03-23T23:18:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa169936_08782cef",
+      "range": {
+        "startLine": 244,
+        "startChar": 13,
+        "endLine": 244,
+        "endChar": 42
+      },
+      "revId": "2f122e70ed6ee936f455cff6c9b3c4056deea10d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cf2a6e70_11e487b5",
@@ -346,6 +598,24 @@
       "writtenOn": "2022-03-23T22:16:37Z",
       "side": 1,
       "message": "Nitpick \nI can be wrong but mostly doc.go file in infra has copy-rite and then package description.\n\nI am ok with both cases but it is nice more common case.",
+      "revId": "2f122e70ed6ee936f455cff6c9b3c4056deea10d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20ff31d8_648565b1",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/peripherals/doc.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2022-03-23T23:18:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf2a6e70_11e487b5",
       "revId": "2f122e70ed6ee936f455cff6c9b3c4056deea10d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
