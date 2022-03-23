@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba08b2bc_f8207baf",
+        "filename": "go/src/infra/appengine/weetbix/app/join.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-03-23T06:38:29Z",
+      "side": 1,
+      "message": "The primary join direction we will monitor is from buildbucket to CV. This should almost always (eventually) join.\n\nThe other direction will remain informational or have a lower join SLO.\nNote that we still only report the CV to buildbucket direction for configured project, so we should still expect a reasonable proportion (e.g. \u003e50%) will get joined. If this is not satisfactory we can choose to join all buildbucket + CV runs and only do the project filtering after the join.",
+      "parentUuid": "5aa40f9f_3afcde33",
+      "revId": "49d9b96cd40ed6c4cbcf6697e69091fefef99151",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bf8d780e_5a03a0a2",
@@ -48,6 +66,30 @@
       "writtenOn": "2022-03-23T05:53:13Z",
       "side": 1,
       "message": "Any reason to not just add IsPresubmit to the primary key of the table and drop the index?",
+      "range": {
+        "startLine": 342,
+        "startChar": 0,
+        "endLine": 342,
+        "endChar": 50
+      },
+      "revId": "49d9b96cd40ed6c4cbcf6697e69091fefef99151",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd36b511_313159ac",
+        "filename": "go/src/infra/appengine/weetbix/internal/span/init_db.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-03-23T06:38:29Z",
+      "side": 1,
+      "message": "Good question.\n\nThe presubmit and build side of the join may not agree on whether the build relates to a presubmit run, and this makes it easy to detect that case if/when it arises (and resolve it). (Currently it occurs in ~1% of time. A plan is in place to close this gap.)",
+      "parentUuid": "bf8d780e_5a03a0a2",
       "range": {
         "startLine": 342,
         "startChar": 0,
