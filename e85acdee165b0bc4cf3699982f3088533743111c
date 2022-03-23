@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f1138895_0cb4ea06",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/stableversion/preprocess_args.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-03-23T23:01:44Z",
+      "side": 1,
+      "message": "This section is logically part of input validation. I think it belongs here. By default, we use the \"prod\" version of these two functions that inspect their environment. Supplying the default value closer to their usage increases the likelihood of a mistake and makes the rest of the code less readable IMO.",
+      "parentUuid": "f966fda7_c7bb2dbe",
+      "range": {
+        "startLine": 30,
+        "startChar": 1,
+        "endLine": 32,
+        "endChar": 2
+      },
+      "revId": "e85acdee165b0bc4cf3699982f3088533743111c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c23477b2_62ff0a7b",
         "filename": "go/src/infra/cros/cmd/satlab/internal/stableversion/preprocess_args.go",
         "patchSetId": 1
@@ -37,6 +61,30 @@
       "writtenOn": "2022-03-23T22:50:14Z",
       "side": 1,
       "message": "please move down where we use it.",
+      "range": {
+        "startLine": 33,
+        "startChar": 1,
+        "endLine": 35,
+        "endChar": 2
+      },
+      "revId": "e85acdee165b0bc4cf3699982f3088533743111c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bf1cad9_4367bd20",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/stableversion/preprocess_args.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-03-23T23:01:44Z",
+      "side": 1,
+      "message": "I\u0027m marking this comment resolved. We can continue discussion on the comment about `if getDHBID \u003d\u003d nil ...`.",
+      "parentUuid": "c23477b2_62ff0a7b",
       "range": {
         "startLine": 33,
         "startChar": 1,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "00930471_1f35f3d8",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/stableversion/preprocess_args.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-03-23T23:01:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ad4698e_25dd4809",
+      "range": {
+        "startLine": 37,
+        "startChar": 1,
+        "endLine": 41,
+        "endChar": 2
+      },
+      "revId": "e85acdee165b0bc4cf3699982f3088533743111c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "126195f7_5858604e",
@@ -83,6 +155,30 @@
       "writtenOn": "2022-03-23T22:50:14Z",
       "side": 1,
       "message": "why we return error here as function just checks is hostname started with satlab and does not checks against satlabid? or we expected that if user specified id then hostname has to be just like `host1` and not `satlabXXXXXXX-host1`?",
+      "range": {
+        "startLine": 48,
+        "startChar": 3,
+        "endLine": 48,
+        "endChar": 141
+      },
+      "revId": "e85acdee165b0bc4cf3699982f3088533743111c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "adfd9540_5cc629d6",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/stableversion/preprocess_args.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-03-23T23:01:44Z",
+      "side": 1,
+      "message": "If we reach this part of the code, then the user ran something like `satlab get-stable-version -satlab-id 1111111 satlab-2222222-host1`",
+      "parentUuid": "126195f7_5858604e",
       "range": {
         "startLine": 48,
         "startChar": 3,
