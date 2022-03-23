@@ -85,6 +85,7 @@ func (c *downloadToUsbDriveRun) innerRun(a subcommands.Application, args []strin
 				// We do not update as this is just manual action.
 				UpdateInventory: false,
 			},
+			nil,
 		)
 		if err != nil {
 			fmt.Fprintf(a.GetErr(), "Created recovery task for %q fail: %s\n", unit, err)

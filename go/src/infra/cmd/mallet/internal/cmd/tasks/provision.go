@@ -82,6 +82,7 @@ func (c *customProvisionRun) innerRun(a subcommands.Application, args []string, 
 			// We do not update as this is just manual action.
 			UpdateInventory: false,
 		},
+		nil,
 	)
 	if err != nil {
 		return errors.Annotate(err, "create recovery task").Err()

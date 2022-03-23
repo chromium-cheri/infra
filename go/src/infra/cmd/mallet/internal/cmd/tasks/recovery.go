@@ -67,7 +67,15 @@ func (c *recoveryRun) innerRun(a subcommands.Application, args []string, env sub
 	if err != nil {
 		return errors.Annotate(err, "recovery run").Err()
 	}
-	bc, err := buildbucket.NewClient2(ctx, hc, site.DefaultPRPCOptions, site.BBProject, site.MalletBucket, site.MalletBuilder)
+	builder := site.MalletBuilder
+	var extraTags []string
+	if c.latest {
+		fmt.Fprintf(os.Stderr, "Using latest version of labpack\n")
+		builder = site.MalletBuilderLatest
+		// Add an extra tag at the swarming level to keep track of stuff.
+		extraTags = append(extraTags, "labpack-cipd-tag:latest")
+	}
+	bc, err := buildbucket.NewClient2(ctx, hc, site.DefaultPRPCOptions, site.BBProject, site.MalletBucket, builder)
 	if err != nil {
 		return err
 	}
@@ -108,6 +116,7 @@ func (c *recoveryRun) innerRun(a subcommands.Application, args []string, env sub
 				NoMetrics:        true,
 				Configuration:    configuration,
 			},
+			extraTags,
 		)
 		if err != nil {
 			return errors.Annotate(err, "create recovery task").Err()

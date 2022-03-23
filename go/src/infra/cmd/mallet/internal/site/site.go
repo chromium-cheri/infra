@@ -25,7 +25,10 @@ const BBProject = "chromeos"
 const MalletBucket = "labpack"
 
 // MalletBuilder is the bucket used by the labpack recipe and its associated builder.
-const MalletBuilder = "labpack"
+const MalletBuilder = "labpack_builder"
+
+// MalletBuilderLatest is the bucket used by the labpack recipe and its associated builder.
+const MalletBuilderLatest = "labpack_builder-latest"
 
 // Environment contains environment specific values.
 type Environment struct {

@@ -27,7 +27,6 @@ type ScheduleLabpackTaskParams struct {
 	UnitName         string
 	ExpectedDUTState string
 	Props            *structbuilder.Struct
-	ExtraTags        []string
 	// TODO(gregorynisbet): Support map[string]string as dims value.
 	ExtraDims map[string]string
 	// Bullder custom fields. If not provide default values will be used
@@ -39,7 +38,7 @@ type ScheduleLabpackTaskParams struct {
 // Client provides helper methods to interact with buildbucket builds.
 type Client interface {
 	// ScheduleLabpackTask schedules a labpack task.
-	ScheduleLabpackTask(ctx context.Context, params *ScheduleLabpackTaskParams) (int64, error)
+	ScheduleLabpackTask(ctx context.Context, params *ScheduleLabpackTaskParams, extraTags []string) (int64, error)
 	// BuildURL constructs the URL to a build with the given ID.
 	BuildURL(buildID int64) string
 }
@@ -48,6 +47,7 @@ type Client interface {
 type clientImpl struct {
 	client    buildbucket_pb.BuildsClient
 	builderID *buildbucket_pb.BuilderID
+	builder   string
 }
 
 // NewClient returns a new client to interact with buildbucket builds.
@@ -84,6 +84,7 @@ func NewClient2(ctx context.Context, hc *http.Client, options *prpc.Options, pro
 			Bucket:  bucket,
 			Builder: builder,
 		},
+		builder: builder,
 	}, nil
 }
 
@@ -102,10 +103,11 @@ func NewHTTPClient(ctx context.Context, f *authcli.Flags) (*http.Client, error) 
 }
 
 // ScheduleLabpackTask creates new task in build bucket with labpack.
-func (c *clientImpl) ScheduleLabpackTask(ctx context.Context, params *ScheduleLabpackTaskParams) (int64, error) {
+func (c *clientImpl) ScheduleLabpackTask(ctx context.Context, params *ScheduleLabpackTaskParams, extraTags []string) (int64, error) {
 	if params == nil {
 		return 0, errors.Reason("ScheduleLabpackTask: params cannot be nil").Err()
 	}
+
 	dims := make(map[string]string)
 	dims["id"] = "crossk-" + params.UnitName
 	if params.ExpectedDUTState != "" {
@@ -120,7 +122,7 @@ func (c *clientImpl) ScheduleLabpackTask(ctx context.Context, params *ScheduleLa
 	tags := []string{
 		fmt.Sprintf("dut-name:%s", params.UnitName),
 	}
-	tags = append(tags, params.ExtraTags...)
+	tags = append(tags, extraTags...)
 
 	tagPairs, err := splitTagPairs(tags)
 	if err != nil {
@@ -129,7 +131,7 @@ func (c *clientImpl) ScheduleLabpackTask(ctx context.Context, params *ScheduleLa
 	b := &buildbucket_pb.BuilderID{
 		Project: "chromeos",
 		Bucket:  "labpack_runner",
-		Builder: "labpack_builder",
+		Builder: c.builder,
 	}
 	if params.BuilderName != "" {
 		b.Builder = params.BuilderName

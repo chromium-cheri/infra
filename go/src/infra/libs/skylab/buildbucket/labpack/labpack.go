@@ -67,7 +67,7 @@ const (
 )
 
 // ScheduleTask schedules a buildbucket task.
-func ScheduleTask(ctx context.Context, client buildbucket.Client, v CIPDVersion, params *Params) (int64, error) {
+func ScheduleTask(ctx context.Context, client buildbucket.Client, v CIPDVersion, params *Params, extraTags []string) (int64, error) {
 	props, err := structbuilder.NewStruct(params.AsMap())
 	if err != nil {
 		return 0, err
@@ -86,7 +86,7 @@ func ScheduleTask(ctx context.Context, client buildbucket.Client, v CIPDVersion,
 	default:
 		return 0, errors.Reason("scheduling task: unsupported CIPD version %s", v).Err()
 	}
-	taskID, err := client.ScheduleLabpackTask(ctx, p)
+	taskID, err := client.ScheduleLabpackTask(ctx, p, extraTags)
 	if err != nil {
 		return 0, errors.Annotate(err, "scheduling task").Err()
 	}
