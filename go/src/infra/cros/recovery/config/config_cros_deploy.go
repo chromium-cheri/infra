@@ -216,7 +216,6 @@ func deployActions() map[string]*Action {
 			Dependencies: []string{
 				"Set GBB flags to 0x18 by servo",
 				"Boot DUT from USB in DEV mode",
-				"Device booted from USB-drive",
 				"Run install after boot from USB-drive",
 				"Cold reset DUT by servo and wait to boot",
 				"Wait DUT to be SSHable after reset",
