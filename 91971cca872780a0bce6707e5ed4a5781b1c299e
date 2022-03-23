@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "383f3a34_2417f79b",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/cmds/operations/add.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2022-03-23T05:17:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fddd3589_45d9c7ab",
+      "revId": "91971cca872780a0bce6707e5ed4a5781b1c299e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "209fd6c1_7db008cc",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b26d477_9bed238d",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/cmds/operations/delete.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2022-03-23T05:17:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "209fd6c1_7db008cc",
+      "revId": "91971cca872780a0bce6707e5ed4a5781b1c299e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2c27d144_5e8e9a0e",
@@ -48,6 +84,24 @@
       "writtenOn": "2022-03-23T01:38:14Z",
       "side": 1,
       "message": "Leave room for other peripherals? E.g.:\n\n```\n`Replace a peripheral of\nbtp`\n```",
+      "revId": "91971cca872780a0bce6707e5ed4a5781b1c299e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ed2a7b9_856615d7",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/cmds/operations/replace.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2022-03-23T05:17:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c27d144_5e8e9a0e",
       "revId": "91971cca872780a0bce6707e5ed4a5781b1c299e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
