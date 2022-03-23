@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1b6209c_7a1ae5dd",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/cmds/operations/replace.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2022-03-23T22:17:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5425debf_a1197f02",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 18
+      },
+      "revId": "2f2f4f0f3f6b36bd7c97f192c5ce10cf95e6bcb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ac72bf93_af348779",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-03-23T22:13:37Z",
       "side": 1,
       "message": "typo \"failure\"",
+      "range": {
+        "startLine": 82,
+        "startChar": 67,
+        "endLine": 82,
+        "endChar": 74
+      },
+      "revId": "2f2f4f0f3f6b36bd7c97f192c5ce10cf95e6bcb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33d043b2_f9b024de",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/peripherals/bluetoothpeers_test.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2022-03-23T22:17:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac72bf93_af348779",
       "range": {
         "startLine": 82,
         "startChar": 67,
