@@ -16,6 +16,23 @@
       "message": "I think this might be needed for the autoroll to succeed (https://chromium-review.googlesource.com/c/infra/infra/+/3546913)?",
       "revId": "37ddfb8d06147b38e840b3556568fb4e43e42975",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1a5dc1f_f5f8578b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-03-24T02:32:15Z",
+      "side": 1,
+      "message": "lgtm, but if it doesn\u0027t help you may need to combine this CL with the DEPS roll",
+      "revId": "37ddfb8d06147b38e840b3556568fb4e43e42975",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
