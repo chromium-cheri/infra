@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38ed3e99_f7299397",
+        "filename": "go/src/infra/cros/recovery/config/config_servo.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 579,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-24T03:08:51Z",
+      "side": 1,
+      "message": "i think we do not need it here?",
+      "range": {
+        "startLine": 579,
+        "startChar": 4,
+        "endLine": 579,
+        "endChar": 53
+      },
+      "revId": "1b151710fd15767cf2aefee95791a1342f462a45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "674128f6_54608040",
+        "filename": "go/src/infra/cros/recovery/config/config_servo.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-24T03:08:51Z",
+      "side": 1,
+      "message": "in legacy we track fw update separate from servo_micro force update specified per repair action. \n\nWonder maybe it is good to create separate exec for servo micro or option to tell which metrics to generate additional with `servo_firmware_update` kind. Like exec is allowed to pass additional kind name like `servo_micro_fw_force_update` to we can created them separate and use when we need.",
+      "range": {
+        "startLine": 608,
+        "startChar": 4,
+        "endLine": 608,
+        "endChar": 50
+      },
+      "revId": "1b151710fd15767cf2aefee95791a1342f462a45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8168d415_b2aab985",
+        "filename": "go/src/infra/cros/recovery/config/config_servo.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 610,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-24T03:08:51Z",
+      "side": 1,
+      "message": "please add like `... 2 weeks (336 hours)`",
+      "range": {
+        "startLine": 610,
+        "startChar": 73,
+        "endLine": 610,
+        "endChar": 80
+      },
+      "revId": "1b151710fd15767cf2aefee95791a1342f462a45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
