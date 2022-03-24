@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cebdc8da_f49e87f7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-03-24T18:43:32Z",
+      "side": 1,
+      "message": "Otabek, this CL includes a verifier for whether the DUT includes its HWID. \n\nCan you kindly review this?",
+      "revId": "3673bbc42b97c17c02a40318fa66a92495f43755",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
