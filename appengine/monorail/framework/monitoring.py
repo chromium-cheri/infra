@@ -4,6 +4,7 @@
 
 """Monitoring ts_mon custom to monorail."""
 
+from google.cloud import logging
 from infra_libs import ts_mon
 from framework import framework_helpers
 
@@ -24,14 +25,18 @@ API_REQUESTS_COUNT = ts_mon.CounterMetric(
      ts_mon.StringField('client_email'),
      ts_mon.StringField('version')])
 
-def IncrementAPIRequestsCount(version, client_id, client_email=None):
-  # type: (str, str, Optional[str]) -> None
+
+def IncrementAPIRequestsCount(
+    version, client_id, client_email=None, handler=None):
+  # type: (str, str, Optional[str], Optional[str]) -> None
   """Increment the request count in ts_mon."""
   if not client_email:
     client_email = 'anonymous'
   elif not framework_helpers.IsServiceAccount(client_email):
     # Avoid value explosion and protect PII info
     client_email = 'user@email.com'
+  if not handler:
+    handler = 'none'
 
   fields = {
       'client_id': client_id,
@@ -39,6 +44,17 @@ def IncrementAPIRequestsCount(version, client_id, client_email=None):
       'version': version
   }
   API_REQUESTS_COUNT.increment_by(1, fields)
+
+  logging_client = logging.Client()
+  logger = logging_client.logger("request_log")
+  logger.log_struct(
+      {
+          "log_type": "IncrementAPIRequestsCount",
+          "client_id": client_id,
+          "service_account_name": client_email,
+          "requests_count": str(API_REQUESTS_COUNT.get(fields)),
+          "endpoint": handler
+      })
 
 
 # 90% of durations are in the range 11-1873ms.  Growth factor 10^0.06 puts that
