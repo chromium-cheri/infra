@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf166a1a_3d591ffd",
+        "filename": "go/src/infra/cros/recovery/internal/execs/metrics/metrics_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-24T03:01:56Z",
+      "side": 1,
+      "message": "why it is error? if there is no record it is still result and good one, right?\n\nI am ok to make it error with option to make it as not error if user specified as in some cases no result still is good case.",
+      "range": {
+        "startLine": 54,
+        "startChar": 2,
+        "endLine": 54,
+        "endChar": 93
+      },
+      "revId": "0d4c8b4c413c58ac78355b831f0483f15ca8efca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "096ad17c_4ac72554",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 597,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-24T03:01:56Z",
+      "side": 1,
+      "message": "please specify the like `servo_board` so we can set like `servo_board:servo_micro` or another.",
+      "range": {
+        "startLine": 597,
+        "startChar": 50,
+        "endLine": 597,
+        "endChar": 73
+      },
+      "revId": "0d4c8b4c413c58ac78355b831f0483f15ca8efca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2658b692_9a299508",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 598,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-24T03:01:56Z",
+      "side": 1,
+      "message": "nit: please use `Record ...` as beginning of sentence",
+      "range": {
+        "startLine": 598,
+        "startChar": 4,
+        "endLine": 598,
+        "endChar": 10
+      },
+      "revId": "0d4c8b4c413c58ac78355b831f0483f15ca8efca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5575ab4f_d3961c39",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 606,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-24T03:01:56Z",
+      "side": 1,
+      "message": "I think it is good if we can add abservation like servo-hostname or board name used to updated.",
+      "revId": "0d4c8b4c413c58ac78355b831f0483f15ca8efca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5dfc2a2_2d616418",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 641,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-24T03:01:56Z",
+      "side": 1,
+      "message": "we can call `topology.Devices(info.RunArgs.DUT.ServoHost.ServoTopology, filterBoards)` ans if boards is empty to returrn all otherwise only specified",
+      "range": {
+        "startLine": 641,
+        "startChar": 20,
+        "endLine": 641,
+        "endChar": 81
+      },
+      "revId": "0d4c8b4c413c58ac78355b831f0483f15ca8efca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48df73e1_a2bae0b1",
+        "filename": "go/src/infra/cros/recovery/logger/metrics/kinds.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-24T03:01:56Z",
+      "side": 1,
+      "message": "lat include the servo board name inside so we can build logic per type of fw update",
+      "range": {
+        "startLine": 18,
+        "startChar": 22,
+        "endLine": 18,
+        "endChar": 43
+      },
+      "revId": "0d4c8b4c413c58ac78355b831f0483f15ca8efca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
