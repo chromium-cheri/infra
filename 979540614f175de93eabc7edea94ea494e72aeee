@@ -34,6 +34,133 @@
       "parentUuid": "951980d1_39098c5f",
       "revId": "979540614f175de93eabc7edea94ea494e72aeee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45627dcf_01dbe70f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-24T17:10:21Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "979540614f175de93eabc7edea94ea494e72aeee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb9809f9_8530c65b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-24T17:10:21Z",
+      "side": 1,
+      "message": "Thank you.",
+      "parentUuid": "25258fe5_94afc042",
+      "revId": "979540614f175de93eabc7edea94ea494e72aeee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59738fb7_3a1af8a3",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/dutinfo/dutinfo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-24T17:10:21Z",
+      "side": 1,
+      "message": "i think now we do not need checks and just set to the dutData.",
+      "range": {
+        "startLine": 362,
+        "startChar": 1,
+        "endLine": 362,
+        "endChar": 28
+      },
+      "revId": "979540614f175de93eabc7edea94ea494e72aeee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbb97229_29c25c5e",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/dutinfo/dutinfo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-24T17:10:21Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 365,
+        "startChar": 1,
+        "endLine": 365,
+        "endChar": 20
+      },
+      "revId": "979540614f175de93eabc7edea94ea494e72aeee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "097965e5_9c2f6c8b",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 800,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-24T17:10:21Z",
+      "side": 1,
+      "message": "please receive and just print to the debug logs for case we will change it.",
+      "range": {
+        "startLine": 800,
+        "startChar": 4,
+        "endLine": 800,
+        "endChar": 5
+      },
+      "revId": "979540614f175de93eabc7edea94ea494e72aeee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85eedcc6_8751d7cc",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 805,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-24T17:10:21Z",
+      "side": 1,
+      "message": "based on offline chat let make it more clean for reading \n```\n// Update provisioning data on the execution env.\nerr \u003d localinfo.UpdateProvisionInfo(ctx, dut)\nreturn errors.Annotate(err, \"udpate dut\").Err()\n```",
+      "range": {
+        "startLine": 805,
+        "startChar": 1,
+        "endLine": 805,
+        "endChar": 84
+      },
+      "revId": "979540614f175de93eabc7edea94ea494e72aeee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
