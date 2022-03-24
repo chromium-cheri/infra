@@ -47,13 +47,15 @@ def try_builder(
         experiment_percentage = None,
         owner_whitelist = None,
         mode_allowlist = None,
-        use_python3 = True):
+        use_python3 = True,
+        experiments = {}):
     infra.builder(
         name = name,
         bucket = "try",
         executable = infra.recipe(recipe or "luci_go", use_python3 = use_python3),
         os = os,
         properties = properties,
+        experiments = experiments,
     )
     if in_cq:
         luci.cq_tryjob_verifier(
@@ -89,9 +91,12 @@ try_builder(name = "luci-go-try-bionic-64", os = "Ubuntu-18.04", properties = {
     "run_integration_tests": True,
     "go_version_variant": "bleeding_edge",
 })
-try_builder(name = "luci-go-try-mac", os = "Mac-10.15", properties = {
-    "go_version_variant": "legacy",
-})
+try_builder(
+    name = "luci-go-try-mac",
+    os = "Mac-10.15",
+    properties = {"go_version_variant": "legacy"},
+    experiments = {"luci.buildbucket.agent.cipd_installation": 50},
+)
 try_builder(name = "luci-go-try-win", os = "Windows-10")
 
 try_builder(
