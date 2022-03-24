@@ -158,6 +158,24 @@
       "parentUuid": "2caed876_ac3e8fa7",
       "revId": "a3a0ff0a7f8304bd29569615f38dc36b2bc80738",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea827955_c064faec",
+        "filename": "3pp/httpd-php/install.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-03-24T00:11:14Z",
+      "side": 1,
+      "message": "Unfortunately, yes. This is one of the pitfalls of trying to produce universally compatible binaries on Linux.\n\nIdeally, we can tweak the build configuration to link libcrypt statically. You\u0027ll notice in the 3pp cpython / cpython3 / cpython38 install.sh we set some variables to force that, to avoid this issue.",
+      "parentUuid": "e6e48431_19c4a362",
+      "revId": "a3a0ff0a7f8304bd29569615f38dc36b2bc80738",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
