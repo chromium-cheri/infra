@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f65faa9_8f9f246d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-03-24T18:29:12Z",
+      "side": 1,
+      "message": "Thanks!",
+      "parentUuid": "cd92b51d_ebbf48c9",
+      "revId": "78a41308e0edb264fa3033efcd387d2f008c24dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a0a19ae5_4a6d355f",
@@ -58,6 +76,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f598ef9_c00d32f5",
+        "filename": "go/src/infra/tools/dirmd/cli/cmd_update.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-03-24T18:29:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a0a19ae5_4a6d355f",
+      "range": {
+        "startLine": 38,
+        "startChar": 70,
+        "endLine": 38,
+        "endChar": 77
+      },
+      "revId": "78a41308e0edb264fa3033efcd387d2f008c24dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "17c32288_d78dba8a",
@@ -71,6 +113,30 @@
       "writtenOn": "2022-03-23T16:10:17Z",
       "side": 1,
       "message": "nit: use gitHost. Also applies to the rest: s/gitiles/git",
+      "range": {
+        "startLine": 56,
+        "startChar": 1,
+        "endLine": 56,
+        "endChar": 12
+      },
+      "revId": "78a41308e0edb264fa3033efcd387d2f008c24dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3dd16c6_834f006e",
+        "filename": "go/src/infra/tools/dirmd/cli/cmd_update.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-03-24T18:29:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "17c32288_d78dba8a",
       "range": {
         "startLine": 56,
         "startChar": 1,
