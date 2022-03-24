@@ -485,7 +485,9 @@ func crosRepairActions() map[string]*Action {
 			ExecName: "cros_match_serial_number_inventory",
 		},
 		"dut_has_hwid_info": {
-			ExecName: "sample_pass",
+			Docs: []string{
+				"Check whether the DUT information includes its HWID.",
+			},
 		},
 		"dut_has_serial_number_info": {
 			ExecName: "sample_pass",
