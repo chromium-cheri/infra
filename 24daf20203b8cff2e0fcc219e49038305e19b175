@@ -17,6 +17,24 @@
       "tag": "mailMessageId\u003d\u003cCADXrSirUdfm7GtJJRX8ZPAtFL00TDnq3L9qPQCv0zCjujBtA3g@mail.gmail.com\u003e",
       "revId": "24daf20203b8cff2e0fcc219e49038305e19b175",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce46dfc3_a181ba97",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-03-24T00:28:17Z",
+      "side": 1,
+      "message": "My initial suggestion would be to set:\n\nLIBS +\u003d \"-l:libcrypt.a\"\n\nin the environment on Linux and see if that does it.",
+      "parentUuid": "0bf8a7de_b5e611d2",
+      "revId": "24daf20203b8cff2e0fcc219e49038305e19b175",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
