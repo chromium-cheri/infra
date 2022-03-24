@@ -53,6 +53,24 @@
       "parentUuid": "ce46dfc3_a181ba97",
       "revId": "24daf20203b8cff2e0fcc219e49038305e19b175",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "189424fe_ea71d8fa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-03-24T04:19:55Z",
+      "side": 1,
+      "message": "Add to this that libcrypt is also a dependency of the php module, which to my knowledge must be a shared library.\n\nI can think of a couple of alternatives:\n\n1) Easiest, pretty hacky: copy libcrypt.so.2 into the lib/ directory during packaging. This should work since you plan to set LD_LIBRARY_PATH anyway.\n\n2) Otherwise, I believe what the docker image uses as libcrypt.so.2 is https://github.com/pypa/manylinux/blob/main/docker/build_scripts/install-libxcrypt.sh . We could conceivably build this ourselves as a static library with -fPIC.\n\nI\u0027d probably advise (1) for now.",
+      "parentUuid": "e958d602_e6c58461",
+      "revId": "24daf20203b8cff2e0fcc219e49038305e19b175",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
