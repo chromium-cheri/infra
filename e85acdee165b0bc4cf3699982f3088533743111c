@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d046e5e9_3986a7c6",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/stableversion/preprocess_args.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-03-24T03:24:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5887b1da_4b817881",
+      "range": {
+        "startLine": 28,
+        "startChar": 84,
+        "endLine": 28,
+        "endChar": 86
+      },
+      "revId": "e85acdee165b0bc4cf3699982f3088533743111c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "da40a2d6_d57e4082",
@@ -54,6 +78,24 @@
       "writtenOn": "2022-03-24T03:20:54Z",
       "side": 1,
       "message": "Add comment: check to make sure that, in the production path, we always set these ...",
+      "revId": "e85acdee165b0bc4cf3699982f3088533743111c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c0aabef_62207f0c",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/stableversion/preprocess_args.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-03-24T03:24:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da40a2d6_d57e4082",
       "revId": "e85acdee165b0bc4cf3699982f3088533743111c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -105,6 +147,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f18b8c1_3db1c4cf",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/stableversion/preprocess_args.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-03-24T03:24:21Z",
+      "side": 1,
+      "message": "resolved via in person discussion.",
+      "parentUuid": "f1138895_0cb4ea06",
+      "range": {
+        "startLine": 30,
+        "startChar": 1,
+        "endLine": 32,
+        "endChar": 2
+      },
+      "revId": "e85acdee165b0bc4cf3699982f3088533743111c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c23477b2_62ff0a7b",
@@ -142,6 +208,30 @@
       "side": 1,
       "message": "I\u0027m marking this comment resolved. We can continue discussion on the comment about `if getDHBID \u003d\u003d nil ...`.",
       "parentUuid": "c23477b2_62ff0a7b",
+      "range": {
+        "startLine": 33,
+        "startChar": 1,
+        "endLine": 35,
+        "endChar": 2
+      },
+      "revId": "e85acdee165b0bc4cf3699982f3088533743111c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68a76c7f_ba84a989",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/stableversion/preprocess_args.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-03-24T03:24:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0bf1cad9_4367bd20",
       "range": {
         "startLine": 33,
         "startChar": 1,
