@@ -16,6 +16,46 @@
       "message": "Otabek, this CL includes a verifier for whether the DUT includes its HWID. \n\nCan you kindly review this?",
       "revId": "3673bbc42b97c17c02a40318fa66a92495f43755",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6969264c_f1acf42f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-24T19:06:41Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "3673bbc42b97c17c02a40318fa66a92495f43755",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d40a0541_6b2424f8",
+        "filename": "go/src/infra/cros/recovery/internal/execs/dut/dut_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-24T19:06:41Z",
+      "side": 1,
+      "message": "nit: as exec is nothing about info meybe just `dut_has_hwid`\n\nfeel to ignore as too small change",
+      "range": {
+        "startLine": 180,
+        "startChar": 17,
+        "endLine": 180,
+        "endChar": 34
+      },
+      "revId": "3673bbc42b97c17c02a40318fa66a92495f43755",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
