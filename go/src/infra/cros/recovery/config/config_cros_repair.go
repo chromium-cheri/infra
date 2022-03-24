@@ -490,7 +490,10 @@ func crosRepairActions() map[string]*Action {
 			},
 		},
 		"dut_has_serial_number_info": {
-			ExecName: "sample_pass",
+			Docs: []string{
+				"Check whether the DUT information includes its ",
+				"serial number.",
+			},
 		},
 		"cros_storage_writing": {
 			Dependencies: []string{
