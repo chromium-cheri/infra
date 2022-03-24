@@ -55,7 +55,7 @@ export class ClusterPage extends LitElement {
     }
 
     render() {
-        const c = this.cluster;
+        const currentCluster = this.cluster;
         const metric = (counts: Counts): number => {
             return counts.nominal;
         }
@@ -66,7 +66,7 @@ export class ClusterPage extends LitElement {
                 <rule-section project=${this.project} ruleId=${this.clusterId} @rulechanged=${this.onRuleChanged}>
                 </rule-section>
             `;
-        } else if (c !== undefined) {
+        } else if (currentCluster !== undefined) {
             var criteriaName = ""
             if (this.clusterAlgorithm.startsWith("testname-")) {
                 criteriaName = "Test name-based clustering";
@@ -74,14 +74,14 @@ export class ClusterPage extends LitElement {
                 criteriaName = "Failure reason-based clustering";
             }
             let newRuleButton: TemplateResult = html``
-            if (c.failureAssociationRule) {
+            if (currentCluster.failureAssociationRule) {
                 newRuleButton = html`<mwc-button class="new-rule-button" raised @click=${this.newRuleClicked}>New Rule from Cluster</mwc-button>`;
             }
 
             definitionSection = html`
             <h1>Cluster <span class="cluster-id">${this.clusterAlgorithm}/${this.clusterId}</span></h1>
             <div class="definition-box-container">
-                <pre class="definition-box">${c.title}</pre>
+                <pre class="definition-box">${currentCluster.title}</pre>
             </div>
             <table class="definition-table">
                 <tbody>
@@ -100,7 +100,7 @@ export class ClusterPage extends LitElement {
         }
 
         var impactTable = html`Loading...`;
-        if (c !== undefined) {
+        if (currentCluster !== undefined) {
             impactTable = html`
             <table>
                 <thead>
@@ -114,21 +114,21 @@ export class ClusterPage extends LitElement {
                 <tbody class="data">
                     <tr>
                         <th>User Cls Failed Presubmit</th>
-                        <td class="number">${metric(c.presubmitRejects1d)}</td>
-                        <td class="number">${metric(c.presubmitRejects3d)}</td>
-                        <td class="number">${metric(c.presubmitRejects7d)}</td>
+                        <td class="number">${metric(currentCluster.presubmitRejects1d)}</td>
+                        <td class="number">${metric(currentCluster.presubmitRejects3d)}</td>
+                        <td class="number">${metric(currentCluster.presubmitRejects7d)}</td>
                     </tr>
                     <tr>
                         <th>Test Runs Failed</th>
-                        <td class="number">${metric(c.testRunFailures1d)}</td>
-                        <td class="number">${metric(c.testRunFailures3d)}</td>
-                        <td class="number">${metric(c.testRunFailures7d)}</td>
+                        <td class="number">${metric(currentCluster.testRunFailures1d)}</td>
+                        <td class="number">${metric(currentCluster.testRunFailures3d)}</td>
+                        <td class="number">${metric(currentCluster.testRunFailures7d)}</td>
                     </tr>
                     <tr>
                         <th>Unexpected Failures</th>
-                        <td class="number">${metric(c.failures1d)}</td>
-                        <td class="number">${metric(c.failures3d)}</td>
-                        <td class="number">${metric(c.failures7d)}</td>
+                        <td class="number">${metric(currentCluster.failures1d)}</td>
+                        <td class="number">${metric(currentCluster.failures3d)}</td>
+                        <td class="number">${metric(currentCluster.failures7d)}</td>
                     </tr>
                 </tbody>
             </table>`;

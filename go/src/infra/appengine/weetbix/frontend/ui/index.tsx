@@ -11,4 +11,4 @@ ReactDOM.render(
     <BrowserRouter>
     <App />
     </BrowserRouter>
-, document.getElementById('outlet'));
+, document.getElementById('app-root'));
