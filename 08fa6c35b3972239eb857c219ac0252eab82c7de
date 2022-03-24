@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfbcd608_586b87e3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356118
+      },
+      "writtenOn": "2022-03-24T17:12:15Z",
+      "side": 1,
+      "message": "Tested that packages were created successfully for all six relevant platforms with run_remotely.sh:\n\n```\n$ cipd ls experimental/mohrr_at_google.com/tools/bazel_bootstrap\nexperimental/mohrr_at_google.com/tools/bazel_bootstrap/linux-amd64\nexperimental/mohrr_at_google.com/tools/bazel_bootstrap/linux-arm64\nexperimental/mohrr_at_google.com/tools/bazel_bootstrap/mac-amd64\nexperimental/mohrr_at_google.com/tools/bazel_bootstrap/mac-arm64\nexperimental/mohrr_at_google.com/tools/bazel_bootstrap/windows-amd64\nexperimental/mohrr_at_google.com/tools/bazel_bootstrap/windows-arm64\n```",
+      "revId": "08fa6c35b3972239eb857c219ac0252eab82c7de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
