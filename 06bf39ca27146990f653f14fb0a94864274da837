@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb7e2a73_6eee4372",
+        "filename": "go/src/infra/cmd/shivas/cmdhelp/description.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 2103,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2022-03-24T00:55:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ee9c17f_97af92e4",
+      "range": {
+        "startLine": 2103,
+        "startChar": 26,
+        "endLine": 2103,
+        "endChar": 59
+      },
+      "revId": "06bf39ca27146990f653f14fb0a94864274da837",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "adf959c3_68a84876",
@@ -41,6 +65,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd8ef959_db89e3de",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/cmds/operations/replace.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2022-03-24T00:55:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "adf959c3_68a84876",
+      "revId": "06bf39ca27146990f653f14fb0a94864274da837",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d1ecf961_4d7f7ae4",
@@ -54,6 +96,30 @@
       "writtenOn": "2022-03-24T00:48:54Z",
       "side": 1,
       "message": "offline chat, print what we have at the end.",
+      "range": {
+        "startLine": 126,
+        "startChar": 1,
+        "endLine": 126,
+        "endChar": 32
+      },
+      "revId": "06bf39ca27146990f653f14fb0a94864274da837",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51719fc5_a4005b14",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/peripherals/bluetoothpeers.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2022-03-24T00:55:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d1ecf961_4d7f7ae4",
       "range": {
         "startLine": 126,
         "startChar": 1,
