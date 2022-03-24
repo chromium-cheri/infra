@@ -16,6 +16,24 @@
       "message": "a few questions\n1) did we tested with DUT with/without servo setup?\n2) did we tested with DUT with/without peripherals setup?\n2) did we tested with labstation setup?\n4) did we tested with multi-dut unit? (should to work but better to check)\n",
       "revId": "979540614f175de93eabc7edea94ea494e72aeee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25258fe5_94afc042",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-03-24T16:23:31Z",
+      "side": 1,
+      "message": "Tested all of the above with local-recovery -update-inv.  They all passed",
+      "parentUuid": "951980d1_39098c5f",
+      "revId": "979540614f175de93eabc7edea94ea494e72aeee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
