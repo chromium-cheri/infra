@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9430fc4_0db41c06",
+        "filename": "go/src/infra/cmd/shivas/cmdhelp/description.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 2103,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2022-03-24T07:16:44Z",
+      "side": 1,
+      "message": "This was done in the usage string and not example.",
+      "parentUuid": "eb7e2a73_6eee4372",
+      "range": {
+        "startLine": 2103,
+        "startChar": 26,
+        "endLine": 2103,
+        "endChar": 59
+      },
+      "revId": "06bf39ca27146990f653f14fb0a94864274da837",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "adf959c3_68a84876",
