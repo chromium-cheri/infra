@@ -47,8 +47,20 @@ func matchWifirouterBoardAndModelExec(ctx context.Context, info *execs.ExecInfo)
 	return errors.Reason("wifirouter %q board model not matching %q", info.RunArgs.ResourceName, info.ActionArgs).Err()
 }
 
+func updateFeaturesExec(ctx context.Context, info *execs.ExecInfo) error {
+	h, err := activeHost(info.RunArgs)
+	if err != nil {
+		return errors.Annotate(err, "failed to get the active wifi router host").Err()
+	}
+	if err := updateFeatures(ctx, h, info.DefaultRunner()); err != nil {
+		return errors.Annotate(err, "failed to update features").Err()
+	}
+	return nil
+}
+
 func init() {
 	execs.Register("wifirouter_state_broken", setStateBrokenExec)
 	execs.Register("wifirouter_state_working", setStateWorkingExec)
 	execs.Register("is_wifirouter_board_model_matching", matchWifirouterBoardAndModelExec)
+	execs.Register("wifirouter_update_features", updateFeaturesExec)
 }

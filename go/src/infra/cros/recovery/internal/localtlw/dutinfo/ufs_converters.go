@@ -147,6 +147,18 @@ func convertWifiRouterState(s ufslab.PeripheralState) tlw.WifiRouterHost_State {
 	return tlw.WifiRouterHost_UNSPECIFIED
 }
 
+func convertWifiRouterFeature(feature ufslab.WifiRouter_Feature) tlw.WifiRouterHost_Feature {
+	return tlw.WifiRouterHost_Feature(int(feature))
+}
+
+func convertWifiRouterFeatures(features ...ufslab.WifiRouter_Feature) []tlw.WifiRouterHost_Feature {
+	results := make([]tlw.WifiRouterHost_Feature, len(features))
+	for i, feature := range features {
+		results[i] = convertWifiRouterFeature(feature)
+	}
+	return results
+}
+
 var rpmStates = map[ufslab.PeripheralState]tlw.RPMOutlet_State{
 	ufslab.PeripheralState_WORKING:        tlw.RPMOutlet_WORKING,
 	ufslab.PeripheralState_MISSING_CONFIG: tlw.RPMOutlet_MISSING_CONFIG,

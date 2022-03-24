@@ -115,6 +115,16 @@ message WifiRouterHost {
   string board = 4;
   // RPMOutlet the router power connects to if it exists.
   RPMOutlet RPMOutlet = 5;
+  // Feature for Wifi Routers.
+  enum Feature {
+    UNKNOWN = 0;
+    OS_LEGACY = 1;
+    OS_OPENWRT = 2;
+    IS_ROUTER = 3;
+    IS_PCAP = 4;
+  }
+  // Features this router exhibits.
+  repeated Feature features = 6;
 }
 
 // VersionRequest holds data for version service request.

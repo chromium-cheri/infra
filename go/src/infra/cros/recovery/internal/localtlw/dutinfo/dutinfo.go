@@ -333,6 +333,7 @@ func createWifiRouterHosts(wifi *ufslab.Wifi) []*tlw.WifiRouterHost {
 			Model:     ufsRouter.GetModel(),
 			Board:     ufsRouter.GetBuildTarget(),
 			RPMOutlet: &tlwRpm,
+			Features:  convertWifiRouterFeatures(ufsRouter.GetFeatures()...),
 		})
 	}
 	return routers

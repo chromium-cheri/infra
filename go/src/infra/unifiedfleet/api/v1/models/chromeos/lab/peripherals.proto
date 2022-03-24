@@ -128,10 +128,16 @@ message Wifi {
   // collections of routers used for wifi testing.
   repeated WifiRouter wifi_routers = 4;
 
-  // Feature for Wifi.
+  // Feature of the wificell.
   // Next Tag: 6
   enum Feature {
-    UNKNOWN = 0;
+    UNKNOWN = 0;        // The wificell features have for yet been evaluated.
+    ROUTER = 1;         // Has a router device.
+    PCAP = 2;           // Has a pcap device.
+    LEGACY_ROUTER = 3;  // Has a router device which has the Legacy OS.
+    LEGACY_PCAP = 4;    // Has a pcap device which has the Legacy OS.
+    OPENWRT_ROUTER = 5; // Has a router device which has the OpenWrt OS.
+    OPENWRT_PCAP = 6;   // Has a pcap device which has the OpenWrt OS.
   }
   // Features this wifi testbed has.
   repeated Feature features = 5;
@@ -149,10 +155,14 @@ message WifiRouter {
   // RPM to perform remote power management. use OSRPM defined here.
   OSRPM rpm = 5;
 
-  // Feature for Wifi.
+  // Feature of the router.
   // Next Tag: 7
   enum Feature {
-    UNKNOWN = 0;
+    UNKNOWN = 0;      // The router features have not yet been evaluated.
+    OS_LEGACY = 1;    // The router OS is the Legacy OS.
+    OS_OPENWRT = 2;   // The router OS is the OpenWrt OS.
+    IS_ROUTER = 3;    // This router is used as a router.
+    IS_PCAP = 4;      // This router is used as a pcap.
   }
   // Features this router exhibits.
   repeated Feature features = 6;

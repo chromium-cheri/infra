@@ -27,6 +27,7 @@ func wifiRouterRepairPlan() *Plan {
 			"is_wifirouter_tools_present",
 			"Device has 50 percent tmp diskspace",
 			"Device has 50 percent stateful partition diskspace",
+			"wifirouter_update_features",
 			"wifirouter_state_working",
 		},
 		Actions: map[string]*Action{
