@@ -83,7 +83,8 @@ def builder(
         triggered_by = None,
 
         # LUCI-Notify config.
-        notifies = None):
+        notifies = None,
+        experiments = {}):
     """Defines a basic infra builder (CI or Try).
 
     It is a builder that needs an infra.git checkout to do stuff.
@@ -104,6 +105,8 @@ def builder(
       extra_dimensions: a dict with additional Swarming dimensions.
       triggered_by: builders that trigger this one.
       notifies: what luci.notifier(...) to notify when its done.
+      experiments: a dict that maps experiment name to percentage chance that it
+      will apply to builds generated from this builder.
     """
     if bucket == "ci":
         pool = pool or "luci.flex.ci"
@@ -126,7 +129,7 @@ def builder(
             "pool" in extra_dimensions):
             fail("specify 'cpu', 'os', or 'pool' directly")
         dimensions.update(extra_dimensions)
-
+    experiments = {}
     luci.builder(
         name = name,
         bucket = bucket,
@@ -140,6 +143,7 @@ def builder(
         task_template_canary_percentage = 30,
         triggered_by = triggered_by,
         notifies = notifies,
+        experiments = experiments,
         resultdb_settings = resultdb.settings(
             enable = True,
             history_options = resultdb.history_options(
