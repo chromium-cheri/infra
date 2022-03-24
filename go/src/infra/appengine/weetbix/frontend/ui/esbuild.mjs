@@ -8,6 +8,14 @@ esbuild.build({
     minify: true,
     sourcemap: true,
     plugins: [sassPlugin()],
+    loader: {
+        '.png': 'dataurl',
+        '.woff': 'dataurl',
+        '.woff2': 'dataurl',
+        '.eot': 'dataurl',
+        '.ttf': 'dataurl',
+        '.svg': 'dataurl',
+    },
 }).catch((e) => {
     process.exit(1);
 })

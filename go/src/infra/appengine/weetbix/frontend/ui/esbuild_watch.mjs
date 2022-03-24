@@ -1,4 +1,4 @@
-import  { sassPlugin } from 'esbuild-sass-plugin';
+import { sassPlugin } from 'esbuild-sass-plugin';
 import esbuild from 'esbuild';
 
 esbuild.build({
@@ -9,6 +9,14 @@ esbuild.build({
     logLevel: 'debug',
     plugins: [sassPlugin()],
     watch: true,
+    loader: {
+        '.png': 'dataurl',
+        '.woff': 'dataurl',
+        '.woff2': 'dataurl',
+        '.eot': 'dataurl',
+        '.ttf': 'dataurl',
+        '.svg': 'dataurl',
+    },
 }).catch((e) => {
     console.log(e);
 })
