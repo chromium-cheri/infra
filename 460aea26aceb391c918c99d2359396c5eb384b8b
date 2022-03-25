@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30b2fded_614a8733",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/dutinfo/dutinfo.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-03-25T23:05:04Z",
+      "side": 1,
+      "message": "I think we need to add a SetupType for Android, and set Dut.SetupType here, so later we can use it to determine special plan for Android.",
+      "revId": "460aea26aceb391c918c99d2359396c5eb384b8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b5a9b23_194a9b0d",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 658,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-03-25T23:05:04Z",
+      "side": 1,
+      "message": "Not necessary to check if resourceNames \u003d\u003d nil here. Also looks like the only case len(resourceNames) could be 0 is an empty scheduling unit, so probably move the logic inside scheduling unit case.",
+      "revId": "460aea26aceb391c918c99d2359396c5eb384b8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29a6ec40_d6f964fb",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 711,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-03-25T23:05:04Z",
+      "side": 1,
+      "message": "Best practice is pin a bug or username(less preferred) for the TODO.\n\nContext: https://engdoc.corp.google.com/eng/doc/devguide/practices/comments.md?cl\u003dhead#todo",
+      "revId": "460aea26aceb391c918c99d2359396c5eb384b8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5324de02_5812132f",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 748,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-03-25T23:05:04Z",
+      "side": 1,
+      "message": "We probably should return error and hard exit in here so it\u0027s easier to find out when we hit a device type we don\u0027t expected.",
+      "revId": "460aea26aceb391c918c99d2359396c5eb384b8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
