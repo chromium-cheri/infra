@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "89277a26_c08a4493",
+        "filename": "go/src/infra/cros/recovery/config/config_servo.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 579,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-03-25T20:23:39Z",
+      "side": 1,
+      "message": "Why don\u0027t we need it, according to the python code, the timeout specified is 600s. Besides, this `servo_micro_fw_update_repair` action not only needs to update the fw, but also performing the servod restart. Therefore, we need it instead of the default 1 min, right?",
+      "parentUuid": "38ed3e99_f7299397",
+      "range": {
+        "startLine": 579,
+        "startChar": 4,
+        "endLine": 579,
+        "endChar": 53
+      },
+      "revId": "1b151710fd15767cf2aefee95791a1342f462a45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "674128f6_54608040",
         "filename": "go/src/infra/cros/recovery/config/config_servo.go",
         "patchSetId": 2
@@ -49,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d9dffa94_f6a8a4d1",
+        "filename": "go/src/infra/cros/recovery/config/config_servo.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-03-25T20:23:39Z",
+      "side": 1,
+      "message": "As modified in the parent cl, the new servo_fw_update exec function is now taking actionArgs parameter to specifiy if only `servo_micro` needs to be updated.\n\nThe reason I didn\u0027t create a seperate exec is that most of the logic is the same execpt in the `servo_micro_repair`, we are only updating the `servo_micro` board.",
+      "parentUuid": "674128f6_54608040",
+      "range": {
+        "startLine": 608,
+        "startChar": 4,
+        "endLine": 608,
+        "endChar": 50
+      },
+      "revId": "1b151710fd15767cf2aefee95791a1342f462a45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8168d415_b2aab985",
         "filename": "go/src/infra/cros/recovery/config/config_servo.go",
         "patchSetId": 2
@@ -60,6 +108,30 @@
       "writtenOn": "2022-03-24T03:08:51Z",
       "side": 1,
       "message": "please add like `... 2 weeks (336 hours)`",
+      "range": {
+        "startLine": 610,
+        "startChar": 73,
+        "endLine": 610,
+        "endChar": 80
+      },
+      "revId": "1b151710fd15767cf2aefee95791a1342f462a45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a71b181d_4b5d33a1",
+        "filename": "go/src/infra/cros/recovery/config/config_servo.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 610,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-03-25T20:23:39Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8168d415_b2aab985",
       "range": {
         "startLine": 610,
         "startChar": 73,
