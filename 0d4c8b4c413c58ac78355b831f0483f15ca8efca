@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "62405d56_338f7922",
+        "filename": "go/src/infra/cros/recovery/internal/execs/metrics/metrics_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-03-25T20:23:31Z",
+      "side": 1,
+      "message": "Because the name of this function is called metrics found at last time, therefore, only when it is found, then we can return nil indicating we found the matched record within the specified time.\n\nOtherwise, it will all fail. As you can see the usage of this action in the config file, this action is usually the reverse of the condition for whatever repair we are doing. Therefore, it is important we only return nil when we found something. Otherwise, the reverse of the nil of this function will indicate don\u0027t do the specific repair action.",
+      "parentUuid": "bf166a1a_3d591ffd",
+      "range": {
+        "startLine": 54,
+        "startChar": 2,
+        "endLine": 54,
+        "endChar": 93
+      },
+      "revId": "0d4c8b4c413c58ac78355b831f0483f15ca8efca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "096ad17c_4ac72554",
         "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
         "patchSetId": 2
@@ -37,6 +61,30 @@
       "writtenOn": "2022-03-24T03:01:56Z",
       "side": 1,
       "message": "please specify the like `servo_board` so we can set like `servo_board:servo_micro` or another.",
+      "range": {
+        "startLine": 597,
+        "startChar": 50,
+        "endLine": 597,
+        "endChar": 73
+      },
+      "revId": "0d4c8b4c413c58ac78355b831f0483f15ca8efca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "784aedb0_5843f54d",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 597,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-03-25T20:23:31Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "096ad17c_4ac72554",
       "range": {
         "startLine": 597,
         "startChar": 50,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "90a3f295_4fec31fc",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 598,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-03-25T20:23:31Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2658b692_9a299508",
+      "range": {
+        "startLine": 598,
+        "startChar": 4,
+        "endLine": 598,
+        "endChar": 10
+      },
+      "revId": "0d4c8b4c413c58ac78355b831f0483f15ca8efca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5575ab4f_d3961c39",
@@ -83,6 +155,24 @@
       "writtenOn": "2022-03-24T03:01:56Z",
       "side": 1,
       "message": "I think it is good if we can add abservation like servo-hostname or board name used to updated.",
+      "revId": "0d4c8b4c413c58ac78355b831f0483f15ca8efca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62ee48e8_24a79474",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 606,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-03-25T20:23:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5575ab4f_d3961c39",
       "revId": "0d4c8b4c413c58ac78355b831f0483f15ca8efca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -110,6 +200,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c69c8c1_83c8589d",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 641,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-03-25T20:23:31Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d5dfc2a2_2d616418",
+      "range": {
+        "startLine": 641,
+        "startChar": 20,
+        "endLine": 641,
+        "endChar": 81
+      },
+      "revId": "0d4c8b4c413c58ac78355b831f0483f15ca8efca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "48df73e1_a2bae0b1",
@@ -123,6 +237,30 @@
       "writtenOn": "2022-03-24T03:01:56Z",
       "side": 1,
       "message": "lat include the servo board name inside so we can build logic per type of fw update",
+      "range": {
+        "startLine": 18,
+        "startChar": 22,
+        "endLine": 18,
+        "endChar": 43
+      },
+      "revId": "0d4c8b4c413c58ac78355b831f0483f15ca8efca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ce0b0d2_cce60934",
+        "filename": "go/src/infra/cros/recovery/logger/metrics/kinds.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-03-25T20:23:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "48df73e1_a2bae0b1",
       "range": {
         "startLine": 18,
         "startChar": 22,
