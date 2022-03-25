@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f92a71c_826f2ab2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-03-25T03:29:02Z",
+      "side": 1,
+      "message": "I\"m uploading peripheral wifi state udpate in closing plan. We can do the same for wifi features as well. I\u0027ll do more detailed review after.",
+      "revId": "cbfc6e0c356d14ca0b3f72f037c038c3716e3cf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2a794e0_e6012048",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/wifirouter_features.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-03-25T03:29:02Z",
+      "side": 1,
+      "message": "not sure if we need to sort the features.",
+      "revId": "cbfc6e0c356d14ca0b3f72f037c038c3716e3cf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98988f5b_c0bab7bf",
+        "filename": "go/src/infra/unifiedfleet/app/util/osutil/exporting_adapter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-03-25T03:29:02Z",
+      "side": 1,
+      "message": "We will move the logic inside recovery.",
+      "revId": "cbfc6e0c356d14ca0b3f72f037c038c3716e3cf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
