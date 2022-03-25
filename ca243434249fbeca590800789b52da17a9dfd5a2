@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "28d70c6a_5e4bf84c",
+        "filename": "appengine/monorail/framework/cloud_tasks_helpers.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1434285
+      },
+      "writtenOn": "2022-03-25T18:18:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "91f9e03c_9e4b7de9",
+      "revId": "ca243434249fbeca590800789b52da17a9dfd5a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d20e4307_3e67e434",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f882946_b99ec988",
+        "filename": "appengine/monorail/framework/monitoring.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1434285
+      },
+      "writtenOn": "2022-03-25T18:18:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d20e4307_3e67e434",
+      "revId": "ca243434249fbeca590800789b52da17a9dfd5a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "207bfe4e_fd29cb7e",
@@ -48,6 +84,24 @@
       "writtenOn": "2022-03-25T02:51:37Z",
       "side": 1,
       "message": "nit: choose consistent canonical names for all the metrics fields, it\u0027s the kind of thing that\u0027s hard to change later",
+      "revId": "ca243434249fbeca590800789b52da17a9dfd5a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "731fce92_f450de89",
+        "filename": "appengine/monorail/framework/monitoring.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1434285
+      },
+      "writtenOn": "2022-03-25T18:18:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "207bfe4e_fd29cb7e",
       "revId": "ca243434249fbeca590800789b52da17a9dfd5a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -71,6 +125,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b5d4e6c5_f18bfe64",
+        "filename": "appengine/monorail/framework/monitoring.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1434285
+      },
+      "writtenOn": "2022-03-25T18:18:26Z",
+      "side": 1,
+      "message": "From the documentation in metrics.py, it looks like the data is being fetched from outside, though I\u0027m not entirely sure.",
+      "parentUuid": "3ac80f73_844d520c",
+      "revId": "ca243434249fbeca590800789b52da17a9dfd5a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "48b4230f_cf1e382d",
         "filename": "appengine/monorail/framework/monitoring.py",
         "patchSetId": 7
@@ -82,6 +154,24 @@
       "writtenOn": "2022-03-25T02:51:37Z",
       "side": 1,
       "message": "style nit: all single quotes for consistency",
+      "revId": "ca243434249fbeca590800789b52da17a9dfd5a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a588865d_c4cbcb55",
+        "filename": "appengine/monorail/framework/monitoring.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1434285
+      },
+      "writtenOn": "2022-03-25T18:18:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "48b4230f_cf1e382d",
       "revId": "ca243434249fbeca590800789b52da17a9dfd5a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
