@@ -291,6 +291,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1e035fac_abefa0d7",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/components/bug_picker/bug_picker.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-03-25T07:00:04Z",
+      "side": 1,
+      "message": "It seems FC is usually not recommended?  Do you have a strong preference for it?\n\nhttps://github.com/facebook/create-react-app/pull/8177",
+      "range": {
+        "startLine": 76,
+        "startChar": 17,
+        "endLine": 76,
+        "endChar": 19
+      },
+      "revId": "d73de46bdfe8c14fb8f5aae893e6b76a4512b80a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "de4024df_975a3a55",
         "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/components/bug_picker/bug_picker.tsx",
         "patchSetId": 2

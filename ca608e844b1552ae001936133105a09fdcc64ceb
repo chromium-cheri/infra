@@ -1,0 +1,210 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c67079fb_f5fdd60e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-03-25T07:00:04Z",
+      "side": 1,
+      "message": "An overall concern is what happens if a rule is modified by someone else while being edited in one of the various dialogs?\n\nBecause of react queries auto-refreshing, are we going to lose the users changes if they switch tabs to check something (e.g. the error message) and then refocus?",
+      "revId": "ca608e844b1552ae001936133105a09fdcc64ceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00597c44_eab199e0",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/components/bug_picker/bug_picker.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-03-25T07:00:04Z",
+      "side": 1,
+      "message": "rather than the ! can we just check for null project with an assertion immediately after useParams?",
+      "range": {
+        "startLine": 91,
+        "startChar": 46,
+        "endLine": 91,
+        "endChar": 47
+      },
+      "revId": "ca608e844b1552ae001936133105a09fdcc64ceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cda6819e_a6ce1f1d",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/components/bug_picker/bug_picker.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-03-25T07:00:04Z",
+      "side": 1,
+      "message": "Maybe add some instructions on common error cases:\n\n\"Check the project spelling in the URL and reload the page.\"",
+      "range": {
+        "startLine": 106,
+        "startChar": 84,
+        "endLine": 106,
+        "endChar": 85
+      },
+      "revId": "ca608e844b1552ae001936133105a09fdcc64ceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab40294d_8a23d536",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/components/rule/bug_edit_dialog/bug_edit_actions.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-03-25T07:00:04Z",
+      "side": 1,
+      "message": "Why a reducer here?  Are you expecting this to become more complicated in the near future? \n\nIf not, please just use useState for simplicity and less code. (unless I am missing something :) )",
+      "range": {
+        "startLine": 19,
+        "startChar": 13,
+        "endLine": 19,
+        "endChar": 27
+      },
+      "revId": "ca608e844b1552ae001936133105a09fdcc64ceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "236644c6_67113f26",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/components/rule/bug_edit_dialog/bug_edit_dialog.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-03-25T07:00:04Z",
+      "side": 1,
+      "message": "This concerns me a little (although I haven\u0027t reviewed ruleService)\n\nShouldn\u0027t we be refetching the latest version of the rule from the server every time we open the dialog rather than using the initial state from the first time we did so?  This minimises the chance of conflicts.",
+      "range": {
+        "startLine": 77,
+        "startChar": 21,
+        "endLine": 77,
+        "endChar": 36
+      },
+      "revId": "ca608e844b1552ae001936133105a09fdcc64ceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "110adf16_ae9aa13d",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/components/rule/rule_edit_dialog/rule_edit_dialog.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-03-25T07:00:04Z",
+      "side": 1,
+      "message": "We probably need some syntax help in this dialog, but that can be in a follow up CL.",
+      "revId": "ca608e844b1552ae001936133105a09fdcc64ceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa51090a_4586f3b7",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/components/rule/rule_info/rule_info.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-03-25T07:00:04Z",
+      "side": 1,
+      "message": "This probably needs some text as to what they are confirming, especially whether they are archiving or unarchiving the rule.",
+      "revId": "ca608e844b1552ae001936133105a09fdcc64ceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3496e8c1_0360b35e",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/components/timestamp_info_bar/timestamp_info_bar.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-03-25T07:00:04Z",
+      "side": 1,
+      "message": "https?",
+      "range": {
+        "startLine": 35,
+        "startChar": 44,
+        "endLine": 35,
+        "endChar": 48
+      },
+      "revId": "ca608e844b1552ae001936133105a09fdcc64ceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8d7965f_da158313",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/components/timestamp_info_bar/timestamp_info_bar.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-03-25T07:00:04Z",
+      "side": 1,
+      "message": "It would be useful if there was a tooltip with the exact time on these too.",
+      "range": {
+        "startLine": 50,
+        "startChar": 146,
+        "endLine": 50,
+        "endChar": 172
+      },
+      "revId": "ca608e844b1552ae001936133105a09fdcc64ceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7beac0eb_0f4bd69d",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/views/rule/rule.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-03-25T07:00:04Z",
+      "side": 1,
+      "message": "does this mean that if we submit this we lose the impact + examples UI?",
+      "revId": "ca608e844b1552ae001936133105a09fdcc64ceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
