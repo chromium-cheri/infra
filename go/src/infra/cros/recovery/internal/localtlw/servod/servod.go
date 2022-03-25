@@ -106,9 +106,15 @@ func (s *servod) start(ctx context.Context, pool *sshpool.Pool) error {
 	if r.ExitCode != 0 {
 		return errors.Reason("start servod: %s", r.Stderr).Err()
 	}
-	// Waiting to start servod.
-	// TODO(otabek@): Replace to use servod tool to wait servod start.
+	// User servodtool to check whether the servod is started.
+	sp := fmt.Sprintf("%d", s.port)
+	servodCheckCmd := strings.Join([]string{"servodtool", "instance", "wait-for-active", "-p", sp}, " ")
+	r = ssh.Run(ctx, pool, s.host, servodCheckCmd)
+	if r.ExitCode != 0 {
+		return errors.Reason("start servod: servodtool check: %s", r.Stderr).Err()
+	}
 	log.Debugf(ctx, "Start servod: waiting %d seconds to initialize daemon.", startServodTimeout)
+	// Waiting to start servod.
 	time.Sleep(startServodTimeout * time.Second)
 	return nil
 }
