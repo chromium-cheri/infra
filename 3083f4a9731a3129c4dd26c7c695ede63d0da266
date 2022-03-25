@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4bf2389e_b1fa8135",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 656,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-03-25T21:29:52Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3b963c60_86df333b",
+      "range": {
+        "startLine": 629,
+        "startChar": 0,
+        "endLine": 656,
+        "endChar": 2
+      },
+      "revId": "3083f4a9731a3129c4dd26c7c695ede63d0da266",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "07a94278_d2d055dd",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-03-25T20:11:22Z",
       "side": 1,
       "message": "Same as above, so it\u0027s easier for you to handle all unsupported device type.\n\n```\nswitch ddrsp.GetResourceType() {\ncase ufsAPI.GetDeviceDataResponse_RESOURCE_TYPE_CHROMEOS_DEVICE:\n    do things for chromeos device...\ncase ufsAPI.GetDeviceDataResponse_RESOURCE_TYPE_ATTACHED_DEVICE:\n    do things for attached device...\ndefault:\n    Handle unsupported type...\n```",
+      "range": {
+        "startLine": 726,
+        "startChar": 0,
+        "endLine": 744,
+        "endChar": 2
+      },
+      "revId": "3083f4a9731a3129c4dd26c7c695ede63d0da266",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fefefe4_ed860ae5",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 744,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-03-25T21:29:52Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "07a94278_d2d055dd",
       "range": {
         "startLine": 726,
         "startChar": 0,
