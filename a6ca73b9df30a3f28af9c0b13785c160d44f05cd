@@ -39,6 +39,30 @@
       },
       "revId": "a6ca73b9df30a3f28af9c0b13785c160d44f05cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "706329dd_e5840acb",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/wifirouter_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-03-25T03:37:34Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "707e2a25_b4ca68c5",
+      "range": {
+        "startLine": 52,
+        "startChar": 39,
+        "endLine": 52,
+        "endChar": 56
+      },
+      "revId": "a6ca73b9df30a3f28af9c0b13785c160d44f05cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
