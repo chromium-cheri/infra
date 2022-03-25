@@ -94,6 +94,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "367e8309_39d3e06b",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/dutinfo/dutinfo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-03-25T01:53:33Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "59738fb7_3a1af8a3",
+      "range": {
+        "startLine": 362,
+        "startChar": 1,
+        "endLine": 362,
+        "endChar": 28
+      },
+      "revId": "979540614f175de93eabc7edea94ea494e72aeee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dbb97229_29c25c5e",
@@ -107,6 +131,30 @@
       "writtenOn": "2022-03-24T17:10:21Z",
       "side": 1,
       "message": "same",
+      "range": {
+        "startLine": 365,
+        "startChar": 1,
+        "endLine": 365,
+        "endChar": 20
+      },
+      "revId": "979540614f175de93eabc7edea94ea494e72aeee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c5d8ca5_d146f317",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/dutinfo/dutinfo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-03-25T01:53:33Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "dbb97229_29c25c5e",
       "range": {
         "startLine": 365,
         "startChar": 1,
@@ -142,6 +190,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a5d8d96b_b594f57b",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 800,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-03-25T01:53:33Z",
+      "side": 1,
+      "message": "Updated. not sure if I catch all the requirement so i\u0027m leaving it unresolved.",
+      "parentUuid": "097965e5_9c2f6c8b",
+      "range": {
+        "startLine": 800,
+        "startChar": 4,
+        "endLine": 800,
+        "endChar": 5
+      },
+      "revId": "979540614f175de93eabc7edea94ea494e72aeee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "85eedcc6_8751d7cc",
         "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
         "patchSetId": 1
@@ -153,6 +225,30 @@
       "writtenOn": "2022-03-24T17:10:21Z",
       "side": 1,
       "message": "based on offline chat let make it more clean for reading \n```\n// Update provisioning data on the execution env.\nerr \u003d localinfo.UpdateProvisionInfo(ctx, dut)\nreturn errors.Annotate(err, \"udpate dut\").Err()\n```",
+      "range": {
+        "startLine": 805,
+        "startChar": 1,
+        "endLine": 805,
+        "endChar": 84
+      },
+      "revId": "979540614f175de93eabc7edea94ea494e72aeee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff5fc3eb_8635d964",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 805,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-03-25T01:53:33Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "85eedcc6_8751d7cc",
       "range": {
         "startLine": 805,
         "startChar": 1,
