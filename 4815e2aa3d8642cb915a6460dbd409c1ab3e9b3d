@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed5ffc82_4cfc9fcc",
+        "filename": "go/src/infra/appengine/weetbix/internal/bugs/updater/updater.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-03-25T10:37:16Z",
+      "side": 1,
+      "message": "This will return inactive bug clusters as well right?  Does this matter? (e.g. for performance over time?)",
+      "range": {
+        "startLine": 138,
+        "startChar": 28,
+        "endLine": 138,
+        "endChar": 32
+      },
+      "revId": "4815e2aa3d8642cb915a6460dbd409c1ab3e9b3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
