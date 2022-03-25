@@ -19,6 +19,8 @@ from util import STORAGE_URL, OBJECT_URL, LOCAL_STORAGE_PATH, LOCAL_OBJECT_URL
 from util import build_manifest, filter_deps, read_python_literal, \
                  merge_deps, print_deps, platform_tag
 
+from __future__ import print_function
+
 LOGGER = logging.getLogger(__name__)
 
 # /path/to/infra
@@ -188,14 +190,14 @@ def install(deps):
 
 def activate_env(env, manifest, quiet=False):
   if not quiet:
-    print 'Activating environment: %r' % env
+    print('Activating environment: %r' % env)
   assert isinstance(manifest, dict)
 
   manifest_path = os.path.join(env, 'manifest.pyl')
   cur_manifest = read_python_literal(manifest_path)
   if cur_manifest != manifest:
     if not quiet:
-      print '  Removing old environment: %r' % cur_manifest
+      print('  Removing old environment: %r' % cur_manifest)
     shutil.rmtree(env, ignore_errors=True)
     cur_manifest = None
 
@@ -220,11 +222,11 @@ def activate_env(env, manifest, quiet=False):
     check_pydistutils()
 
     if not quiet:
-      print '  Building new environment'
+      print('  Building new environment')
     subprocess.check_call([real_python, virtualenv_py, env, '--no-download'])
 
   if not quiet:
-    print '  Activating environment'
+    print('  Activating environment')
   bin_dir = 'Scripts' if sys.platform.startswith('win') else 'bin'
   activate_this = os.path.join(env, bin_dir, 'activate_this.py')
   execfile(activate_this, dict(__file__=activate_this))
@@ -232,7 +234,7 @@ def activate_env(env, manifest, quiet=False):
   if cur_manifest is None:
     deps = manifest.get('deps', {})
     if not quiet:
-      print '  Installing deps'
+      print('  Installing deps')
       print_deps(deps, indent=2, with_implicit=False)
     install(deps)
     subprocess.check_call([real_python, virtualenv_py, env, '--relocatable'])
@@ -252,7 +254,7 @@ def activate_env(env, manifest, quiet=False):
         python_bat_file.write(PYTHON_BAT_WIN)
 
   if not quiet:
-    print 'Done creating environment'
+    print('Done creating environment')
 
 
 def main(args):
@@ -267,6 +269,7 @@ def main(args):
                       default='ENV')
   opts = parser.parse_args(args)
   opts.deps_file = opts.deps_file or [os.path.join(ROOT, 'bootstrap/deps.pyl')]
+
 
   # Skip deps not available for this flavor of Python interpreter.
   #
@@ -292,11 +295,11 @@ def main(args):
   machine = platform.machine()
   arch = 'arm' if ('arm' in machine or 'aarch' in machine) else 'intel'
   if arch == 'arm':
-    print '---------------------------'
-    print 'WARNING! WARNING! WARNING! '
-    print '---------------------------'
-    print 'The infra python environment is not available on ARM.'
-    print 'If you need to develop infra tools for ARM, use Go instead.'
+    print('---------------------------')
+    print('WARNING! WARNING! WARNING! ')
+    print('---------------------------')
+    print('The infra python environment is not available on ARM.')
+    print('If you need to develop infra tools for ARM, use Go instead.')
     return
 
   plat = '%s_%s' % (osname, bitness)
@@ -306,12 +309,13 @@ def main(args):
   activate_env(opts.env_path, manifest, opts.quiet)
 
   if not opts.quiet and kicked:
-    print '---------------------------'
-    print 'WARNING! WARNING! WARNING! '
-    print '---------------------------'
-    print 'The following deps were skipped, they are not available on %s' % plat
+    print('---------------------------')
+    print('WARNING! WARNING! WARNING! ')
+    print('---------------------------')
+    print('The following deps were skipped, they are not available on %s' %
+          plat)
     for pkg, dep in sorted(kicked.iteritems()):
-      print '  * %s (%s)' % (pkg, dep['version'])
+      print('  * %s (%s)' % (pkg, dep['version']))
 
 
 if __name__ == '__main__':
