@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e38140c6_95be37d7",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/wifirouter_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-03-25T18:47:50Z",
+      "side": 1,
+      "message": "update from previous cl. remove nil check as it is not needed",
+      "revId": "3083f4a9731a3129c4dd26c7c695ede63d0da266",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
