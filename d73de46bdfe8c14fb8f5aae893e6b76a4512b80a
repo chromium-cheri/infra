@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d6510b17_08abba1c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-03-25T04:23:31Z",
+      "side": 1,
+      "message": "No worries mate, just review what you can.",
+      "parentUuid": "d2fa2421_a707ed02",
+      "revId": "d73de46bdfe8c14fb8f5aae893e6b76a4512b80a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d7284648_c1d99123",
         "filename": "go/src/infra/appengine/weetbix/frontend/ui/esbuild.mjs",
         "patchSetId": 2
@@ -31,6 +49,24 @@
       "writtenOn": "2022-03-24T22:47:46Z",
       "side": 1,
       "message": "Copyright header?",
+      "revId": "d73de46bdfe8c14fb8f5aae893e6b76a4512b80a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "660aef5b_7f2fd8d7",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/esbuild.mjs",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-03-25T04:23:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d7284648_c1d99123",
       "revId": "d73de46bdfe8c14fb8f5aae893e6b76a4512b80a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -48,6 +84,24 @@
       "writtenOn": "2022-03-24T22:47:46Z",
       "side": 1,
       "message": "Copyright header?",
+      "revId": "d73de46bdfe8c14fb8f5aae893e6b76a4512b80a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f882ab75_a45dd2c7",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/esbuild_watch.mjs",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-03-25T04:23:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "275dfb17_8faa26da",
       "revId": "d73de46bdfe8c14fb8f5aae893e6b76a4512b80a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -75,6 +129,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b0c071a_36e8308b",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/jest.config.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-03-25T04:23:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f6aac567_11f252a0",
+      "range": {
+        "startLine": 13,
+        "startChar": 92,
+        "endLine": 13,
+        "endChar": 93
+      },
+      "revId": "d73de46bdfe8c14fb8f5aae893e6b76a4512b80a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2616cf2e_6abc527b",
@@ -88,6 +166,30 @@
       "writtenOn": "2022-03-24T22:47:46Z",
       "side": 1,
       "message": "nit: various trailing whitespace in this file, please delete",
+      "range": {
+        "startLine": 49,
+        "startChar": 2,
+        "endLine": 49,
+        "endChar": 3
+      },
+      "revId": "d73de46bdfe8c14fb8f5aae893e6b76a4512b80a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aaa39fd0_7f95c3c2",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/components/bug_picker/bug_picker.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-03-25T04:23:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2616cf2e_6abc527b",
       "range": {
         "startLine": 49,
         "startChar": 2,
@@ -123,6 +225,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "29189e36_99656cec",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/components/bug_picker/bug_picker.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-03-25T04:23:31Z",
+      "side": 1,
+      "message": "yeah for some reason this is how it works.",
+      "parentUuid": "9c2e27d6_ac7d55ca",
+      "range": {
+        "startLine": 59,
+        "startChar": 30,
+        "endLine": 59,
+        "endChar": 43
+      },
+      "revId": "d73de46bdfe8c14fb8f5aae893e6b76a4512b80a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "de4024df_975a3a55",
         "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/components/bug_picker/bug_picker.tsx",
         "patchSetId": 2
@@ -134,6 +260,30 @@
       "writtenOn": "2022-03-24T22:47:46Z",
       "side": 1,
       "message": "minor/optional: Maybe: \ntitle: \"Failed to load project configuration\"\nbody: \"${error}\"\n\n(Exclamation points in dialog titles seem a bit unusual, and the body probably does not need to repeat the title.)",
+      "range": {
+        "startLine": 105,
+        "startChar": 0,
+        "endLine": 106,
+        "endChar": 72
+      },
+      "revId": "d73de46bdfe8c14fb8f5aae893e6b76a4512b80a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93675d07_241ae227",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/components/bug_picker/bug_picker.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-03-25T04:23:31Z",
+      "side": 1,
+      "message": "yeah I can remove the exclamation and rephrase the body.",
+      "parentUuid": "de4024df_975a3a55",
       "range": {
         "startLine": 105,
         "startChar": 0,
@@ -169,6 +319,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "98b9d8e7_43415a94",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/components/bug_picker/bug_picker.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-03-25T04:23:31Z",
+      "side": 1,
+      "message": "it\u0027s a global prop found in all of MUIs elements https://mui.com/system/the-sx-prop/",
+      "parentUuid": "c33a6368_9a89a70b",
+      "range": {
+        "startLine": 127,
+        "startChar": 47,
+        "endLine": 127,
+        "endChar": 61
+      },
+      "revId": "d73de46bdfe8c14fb8f5aae893e6b76a4512b80a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9d00e0ad_4362d90b",
         "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/components/confirm_dialog/confirm_dialog.test.tsx",
         "patchSetId": 2
@@ -180,6 +354,30 @@
       "writtenOn": "2022-03-24T22:47:46Z",
       "side": 1,
       "message": "trailing whitespace",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 4
+      },
+      "revId": "d73de46bdfe8c14fb8f5aae893e6b76a4512b80a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e72e2cf8_0bd044bf",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/components/confirm_dialog/confirm_dialog.test.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-03-25T04:23:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d00e0ad_4362d90b",
       "range": {
         "startLine": 38,
         "startChar": 0,
@@ -203,6 +401,30 @@
       "writtenOn": "2022-03-24T22:47:46Z",
       "side": 1,
       "message": "nit: trailing whitespace, please delete",
+      "range": {
+        "startLine": 25,
+        "startChar": 83,
+        "endLine": 25,
+        "endChar": 103
+      },
+      "revId": "d73de46bdfe8c14fb8f5aae893e6b76a4512b80a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46718dc6_8df93469",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/components/grid_label/grid_label.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-03-25T04:23:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a3997eea_4502fe15",
       "range": {
         "startLine": 25,
         "startChar": 83,
@@ -238,6 +460,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bac5d376_fee88fca",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/components/rule/bug_edit_dialog/bug_edit_dialog.test.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-03-25T04:23:31Z",
+      "side": 1,
+      "message": "yeah I can add a test case for that.",
+      "parentUuid": "7ac47393_112f8cfe",
+      "range": {
+        "startLine": 48,
+        "startChar": 4,
+        "endLine": 48,
+        "endChar": 74
+      },
+      "revId": "d73de46bdfe8c14fb8f5aae893e6b76a4512b80a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "89295f66_a2ed986f",
         "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/components/rule/bug_edit_dialog/bug_edit_dialog.tsx",
         "patchSetId": 2
@@ -255,6 +501,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8360885b_b5a74ce9",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/components/rule/bug_edit_dialog/bug_edit_dialog.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-03-25T04:23:31Z",
+      "side": 1,
+      "message": "This will actually not get triggered until they click save and we use `mutateRule.mutate`. The object received will be updated when the call to `queryClient.setQueryData([\u0027rule\u0027, rule.ruleId], data);` is made.",
+      "parentUuid": "89295f66_a2ed986f",
+      "revId": "d73de46bdfe8c14fb8f5aae893e6b76a4512b80a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "86c09f13_883809f2",
         "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/components/rule/rule_top_panel/rule_top_panel.tsx",
         "patchSetId": 2
@@ -266,6 +530,30 @@
       "writtenOn": "2022-03-24T22:47:46Z",
       "side": 1,
       "message": "nit/minor: maybe drop this exclamation point",
+      "range": {
+        "startLine": 35,
+        "startChar": 58,
+        "endLine": 35,
+        "endChar": 59
+      },
+      "revId": "d73de46bdfe8c14fb8f5aae893e6b76a4512b80a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "037856a5_8734e148",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/components/rule/rule_top_panel/rule_top_panel.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-03-25T04:23:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "86c09f13_883809f2",
       "range": {
         "startLine": 35,
         "startChar": 58,
@@ -299,6 +587,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "456c49a5_46bd8633",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/components/rule/rule_top_panel/rule_top_panel.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-03-25T04:23:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3cbfc812_3ee03d46",
+      "range": {
+        "startLine": 40,
+        "startChar": 20,
+        "endLine": 40,
+        "endChar": 21
+      },
+      "revId": "d73de46bdfe8c14fb8f5aae893e6b76a4512b80a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "501489fb_174163b5",
@@ -316,6 +628,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a973240_744ac171",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/components/timestamp_info_bar/styles.css",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-03-25T04:23:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "501489fb_174163b5",
+      "revId": "d73de46bdfe8c14fb8f5aae893e6b76a4512b80a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "90273d2a_5a2f1d6e",
@@ -329,6 +659,30 @@
       "writtenOn": "2022-03-24T22:47:46Z",
       "side": 1,
       "message": "nit: in this test you use sentence case for the test case \u0027it\u0027 descriptions, in the other files you use all lower case.\nnit: in this test, you finish with a \u0027.\u0027, in the others you do not.",
+      "range": {
+        "startLine": 19,
+        "startChar": 73,
+        "endLine": 19,
+        "endChar": 74
+      },
+      "revId": "d73de46bdfe8c14fb8f5aae893e6b76a4512b80a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "732b8acb_dc273929",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/components/timestamp_info_bar/timestamp_info_bar.test.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-03-25T04:23:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "90273d2a_5a2f1d6e",
       "range": {
         "startLine": 19,
         "startChar": 73,
@@ -362,6 +716,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "72888220_a403caf9",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/components/timestamp_info_bar/timestamp_info_bar.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-03-25T04:23:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3faf0ee_f496487e",
+      "range": {
+        "startLine": 50,
+        "startChar": 176,
+        "endLine": 50,
+        "endChar": 177
+      },
+      "revId": "d73de46bdfe8c14fb8f5aae893e6b76a4512b80a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "11a368ce_7bb1420b",
@@ -375,6 +753,30 @@
       "writtenOn": "2022-03-24T22:47:46Z",
       "side": 1,
       "message": "nit: trailing whitespace (various in this file)",
+      "range": {
+        "startLine": 20,
+        "startChar": 2,
+        "endLine": 20,
+        "endChar": 3
+      },
+      "revId": "d73de46bdfe8c14fb8f5aae893e6b76a4512b80a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e56c4487_ae19e0e1",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/testing_tools/libs/mock_router.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-03-25T04:23:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "11a368ce_7bb1420b",
       "range": {
         "startLine": 20,
         "startChar": 2,
@@ -408,6 +810,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "63c4414b_dd26909e",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/testing_tools/libs/mock_rquery.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-03-25T04:23:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a65caf82_55ee498a",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 2
+      },
+      "revId": "d73de46bdfe8c14fb8f5aae893e6b76a4512b80a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "53e3d521_bd7ee911",
@@ -421,6 +847,30 @@
       "writtenOn": "2022-03-24T22:47:46Z",
       "side": 1,
       "message": "empty grid? if needed, maybe add a comment.\nalso, nit: trailing whitespace, delete",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 20
+      },
+      "revId": "d73de46bdfe8c14fb8f5aae893e6b76a4512b80a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b072496_0bffe68e",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/views/rule/rule.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-03-25T04:23:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53e3d521_bd7ee911",
       "range": {
         "startLine": 26,
         "startChar": 0,
