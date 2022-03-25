@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ee4ced2_29b8bfe5",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1790,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-03-25T21:09:49Z",
+      "side": 1,
+      "message": "this function only updates the states, won\u0027t delete undetected btp or add new btp?",
+      "range": {
+        "startLine": 1790,
+        "startChar": 8,
+        "endLine": 1790,
+        "endChar": 12
+      },
+      "revId": "51aa5717de53604b9cdb67b12791a737260dfa06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b04d5920_be330913",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1813,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-03-25T21:09:49Z",
+      "side": 1,
+      "message": "not related to this CL... seems this ctx is not used.",
+      "range": {
+        "startLine": 1813,
+        "startChar": 33,
+        "endLine": 1813,
+        "endChar": 52
+      },
+      "revId": "51aa5717de53604b9cdb67b12791a737260dfa06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
