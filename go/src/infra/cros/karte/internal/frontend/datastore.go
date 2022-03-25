@@ -246,6 +246,24 @@ func newActionEntitiesQuery(token string, filter string) (*ActionEntitiesQuery, 
 	}, nil
 }
 
+// newActionNameRangeQuery takes a beginning name and an end name and produces a query.
+//
+// This query will apply to names strictly in the range [begin, end).
+func newActionNameRangeQuery(begin string, end string) (*ActionEntitiesQuery, error) {
+	if begin == "" {
+		return nil, errors.Reason("new action name range query: begin cannot be empty").Err()
+	}
+	if end == "" {
+		return nil, errors.Reason("new action name range query: end cannot be empty").Err()
+	}
+	q := datastore.NewQuery(ActionKind)
+	q = q.Gte("name", begin).Lt("name", end)
+	return &ActionEntitiesQuery{
+		Query: q,
+		Token: "",
+	}, nil
+}
+
 // ObservationEntitiesQuery is a wrapped query of action entities bearing a page token.
 type ObservationEntitiesQuery struct {
 	// Token is the pagination token used by datastore.
