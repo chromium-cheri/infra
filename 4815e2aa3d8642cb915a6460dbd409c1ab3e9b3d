@@ -22,6 +22,30 @@
       },
       "revId": "4815e2aa3d8642cb915a6460dbd409c1ab3e9b3d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc3ecff6_9e772a10",
+        "filename": "go/src/infra/appengine/weetbix/internal/bugs/updater/updater.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-03-25T23:24:25Z",
+      "side": 1,
+      "message": "Once rules become inactive they actually become re-clustered so that they have no results in the clusters table at all. (Right now, anyway.)",
+      "parentUuid": "ed5ffc82_4cfc9fcc",
+      "range": {
+        "startLine": 138,
+        "startChar": 28,
+        "endLine": 138,
+        "endChar": 32
+      },
+      "revId": "4815e2aa3d8642cb915a6460dbd409c1ab3e9b3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
