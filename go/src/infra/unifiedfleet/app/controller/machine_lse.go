@@ -567,7 +567,7 @@ func DeleteMachineLSE(ctx context.Context, id string) error {
 			vmIDs = append(vmIDs, vm.GetName())
 			hc.LogVMChanges(&ufspb.VM{Name: vm.GetName()}, nil)
 		}
-		if vmIDs != nil && len(vmIDs) > 0 {
+		if len(vmIDs) > 0 {
 			if err := inventory.BatchDeleteVMs(ctx, vmIDs); err != nil {
 				return err
 			}
@@ -813,7 +813,6 @@ func deleteNonExistingMachineLSEs(ctx context.Context, machineLSEs []*ufspb.Mach
 		return nil, err
 	}
 	var toDelete []string
-	var toDeleteDHCPHost []string
 	for _, sr := range resp.Passed() {
 		s := sr.Data.(*ufspb.MachineLSE)
 		if lseType == "browser" && s.GetChromeosMachineLse() != nil {
@@ -824,12 +823,6 @@ func deleteNonExistingMachineLSEs(ctx context.Context, machineLSEs []*ufspb.Mach
 		}
 		if _, ok := resMap[s.GetName()]; !ok {
 			toDelete = append(toDelete, s.GetName())
-			toDeleteDHCPHost = append(toDeleteDHCPHost, s.GetName())
-		}
-		if s.GetChromeBrowserMachineLse() != nil {
-			for _, vm := range s.GetChromeBrowserMachineLse().GetVms() {
-				toDeleteDHCPHost = append(toDeleteDHCPHost, vm.GetHostname())
-			}
 		}
 	}
 	logging.Infof(ctx, "Deleting %d non-existing machine lses", len(toDelete))
@@ -870,12 +863,10 @@ func deleteNonExistingVMs(ctx context.Context, vms []*ufspb.VM, pageSize int) (*
 		return nil, err
 	}
 	var toDelete []string
-	var toDeleteDHCPHost []string
 	for _, sr := range resp.Passed() {
 		s := sr.Data.(*ufspb.VM)
 		if _, ok := resMap[s.GetName()]; !ok {
 			toDelete = append(toDelete, s.GetName())
-			toDeleteDHCPHost = append(toDeleteDHCPHost, s.GetName())
 		}
 	}
 	logging.Infof(ctx, "Deleting %d non-existing vms", len(toDelete))
