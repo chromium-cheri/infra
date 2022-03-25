@@ -7,8 +7,8 @@ import { DOMAttributes } from 'react';
 import { TitleBar } from './src/shared_elements/title_bar';
 import { BugPage } from './src/views/bug/bug_page/bug_page';
 import { BugsTable } from './src/views/bug/bug_table/bugs_table';
-import { ClusterPage } from './src/views/cluster/cluster_page/cluster_page';
-import { ClusterTable } from './src/views/cluster/cluster_table/cluster_table';
+import { ClusterPage } from './src/views/clusters/cluster/cluster_page';
+import { ClusterTable } from './src/views/clusters/cluster_table/cluster_table';
 import { HomePage } from './src/views/home/home_page';
 import { NewRulePage } from './src/views/new_rule/new_rule_page';
 
