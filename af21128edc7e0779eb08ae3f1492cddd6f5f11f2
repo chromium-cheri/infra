@@ -1,0 +1,186 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fa9b600_dce24b6a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-03-25T23:40:25Z",
+      "side": 1,
+      "message": "sorry I didn\u0027t reply to this one sooner 😞",
+      "revId": "af21128edc7e0779eb08ae3f1492cddd6f5f11f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e1aa622_1b56bea9",
+        "filename": "recipes/recipe_modules/virtualbox/__init__.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-03-25T23:40:25Z",
+      "side": 1,
+      "message": "please use protobufs instead of Property (i.e. https://chromium.googlesource.com/infra/luci/recipes-py/+/master/doc/user_guide.md#Working-with-Protobuf-files)",
+      "revId": "af21128edc7e0779eb08ae3f1492cddd6f5f11f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4107cee7_9969ec33",
+        "filename": "recipes/recipe_modules/virtualbox/api.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-03-25T23:40:25Z",
+      "side": 1,
+      "message": "imo inline this (I don\u0027t think \"CMD\" provides any extra value vs. just writing \u0027msiexec\u0027 directly)",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 3
+      },
+      "revId": "af21128edc7e0779eb08ae3f1492cddd6f5f11f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "409cef4b_3cf6dc44",
+        "filename": "recipes/recipe_modules/virtualbox/api.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-03-25T23:40:25Z",
+      "side": 1,
+      "message": "Note that this will lead to an arg appearing like:\n\n```\ncmd .... \"/i \u003cformated data\u003e\" ...\n```\n\nYou probably want \"/i\" and the formatted data to be separate arguments?",
+      "revId": "af21128edc7e0779eb08ae3f1492cddd6f5f11f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbd67f14_c12e4380",
+        "filename": "recipes/recipe_modules/virtualbox/api.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-03-25T23:40:25Z",
+      "side": 1,
+      "message": "This is alarming; we don\u0027t usually install things into system paths from recipes like this. Can you install it under the task root somewhere instead? Probably a named cache?",
+      "revId": "af21128edc7e0779eb08ae3f1492cddd6f5f11f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b64d7537_7b1df248",
+        "filename": "recipes/recipe_modules/virtualbox/api.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-03-25T23:40:25Z",
+      "side": 1,
+      "message": "It\u0027s a bit weird to have an infra (public) module which depends on an infra_internal (private) package. Should this module be in an internal repo instead?",
+      "revId": "af21128edc7e0779eb08ae3f1492cddd6f5f11f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "daef9add_301063db",
+        "filename": "recipes/recipe_modules/virtualbox/api.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-03-25T23:40:25Z",
+      "side": 1,
+      "message": "I recommend using the ok_ret kwarg to allow this to fail without raising an exception, especially since there\u0027s a major code path where you _expect_ this to fail (the \"except StepFailure\" suite below)",
+      "range": {
+        "startLine": 54,
+        "startChar": 28,
+        "endLine": 54,
+        "endChar": 38
+      },
+      "revId": "af21128edc7e0779eb08ae3f1492cddd6f5f11f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f0ab71c_f6682cc4",
+        "filename": "recipes/recipe_modules/virtualbox/api.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-03-25T23:40:25Z",
+      "side": 1,
+      "message": "Note this is a very unusual way to do cipd installations; \"cipd ensure\" keeps track of what is installed in a given root, so the expected way to install things with cipd is to provide an ensure file (with exactly what you want installed) and call `cipd ensure` on that in the target directory. If the same version is already installed, `cipd ensure` does nothing.",
+      "revId": "af21128edc7e0779eb08ae3f1492cddd6f5f11f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e800571_ad7823b1",
+        "filename": "recipes/recipe_modules/virtualbox/api.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-03-25T23:40:25Z",
+      "side": 1,
+      "message": "IIUC \u0027uninstall\u0027 would be stopping some processes?",
+      "revId": "af21128edc7e0779eb08ae3f1492cddd6f5f11f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad498ba5_285f9e67",
+        "filename": "recipes/recipe_modules/virtualbox/api.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-03-25T23:40:25Z",
+      "side": 1,
+      "message": "oh... I see, this isn\u0027t a real cipd package, it\u0027s a package-of-an-installer 😞 (which is probably why you\u0027re installing it to the global C:\\... location, too?).\n\nI would maybe make a note in the module docs that this module is likely dangerous to use and will lead to management problems for virtualbox and the bot this runs on.",
+      "revId": "af21128edc7e0779eb08ae3f1492cddd6f5f11f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
