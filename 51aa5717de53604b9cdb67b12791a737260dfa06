@@ -93,6 +93,30 @@
       },
       "revId": "51aa5717de53604b9cdb67b12791a737260dfa06",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5dfbd14_865462ee",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1813,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-03-25T21:37:30Z",
+      "side": 1,
+      "message": "how do I do go static check?",
+      "parentUuid": "4755557a_0e20151c",
+      "range": {
+        "startLine": 1813,
+        "startChar": 33,
+        "endLine": 1813,
+        "endChar": 52
+      },
+      "revId": "51aa5717de53604b9cdb67b12791a737260dfa06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
