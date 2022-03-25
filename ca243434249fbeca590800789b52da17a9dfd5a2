@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91f9e03c_9e4b7de9",
+        "filename": "appengine/monorail/framework/cloud_tasks_helpers.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-03-25T02:51:37Z",
+      "side": 1,
+      "message": "nit: remove extraneous changes",
+      "revId": "ca243434249fbeca590800789b52da17a9dfd5a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d20e4307_3e67e434",
+        "filename": "appengine/monorail/framework/monitoring.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-03-25T02:51:37Z",
+      "side": 1,
+      "message": "nit: I think you could just specify the default argument for this",
+      "revId": "ca243434249fbeca590800789b52da17a9dfd5a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "207bfe4e_fd29cb7e",
+        "filename": "appengine/monorail/framework/monitoring.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-03-25T02:51:37Z",
+      "side": 1,
+      "message": "nit: choose consistent canonical names for all the metrics fields, it\u0027s the kind of thing that\u0027s hard to change later",
+      "revId": "ca243434249fbeca590800789b52da17a9dfd5a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ac80f73_844d520c",
+        "filename": "appengine/monorail/framework/monitoring.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-03-25T02:51:37Z",
+      "side": 1,
+      "message": "Sorry, I haven\u0027t looked too deeply into this and have questions about how the metric works.\n\nWhen calling get(), does ts_mon fetch the data from an outside service? Otherwise, I\u0027m unsure how it could have a consistent result across all instances of the app.\n\nFor the API client metrics we\u0027re trying to add, do we have the ability to just filter and count the log entries based on time range? Then maybe requests_count is implicitly 1 for each call?",
+      "revId": "ca243434249fbeca590800789b52da17a9dfd5a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48b4230f_cf1e382d",
+        "filename": "appengine/monorail/framework/monitoring.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-03-25T02:51:37Z",
+      "side": 1,
+      "message": "style nit: all single quotes for consistency",
+      "revId": "ca243434249fbeca590800789b52da17a9dfd5a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
