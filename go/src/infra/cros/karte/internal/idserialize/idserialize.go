@@ -8,8 +8,12 @@ import (
 	"bytes"
 	"encoding/binary"
 	"fmt"
+	"time"
+
+	"google.golang.org/protobuf/types/known/timestamppb"
 
 	"infra/cros/karte/internal/lex64"
+	"infra/cros/karte/internal/scalars"
 )
 
 // Further fields may be added after Disambiguation without breaking backward-compatibility.
@@ -50,4 +54,19 @@ func (i *IDInfo) Encoded() (string, error) {
 		return "", err
 	}
 	return fmt.Sprintf("%s%s", i.Version, encoded), nil
+}
+
+// Time returns the time component associated with IDInfo.
+func (i *IDInfo) Time() time.Time {
+	// Converting to a timestamp proto and then to a time.Time saves some trouble.
+	// This makes sure that time conversions are the same throughout Karte and never produces
+	// a local time the way time.Time or time.Unix would.
+	var tpb *timestamppb.Timestamp
+	if i != nil {
+		tpb = &timestamppb.Timestamp{}
+		// These casts are probably fine.
+		tpb.Seconds = int64(i.CoarseTime)
+		tpb.Nanos = int32(i.FineTime)
+	}
+	return scalars.ConvertTimestampPtrToTime(tpb)
 }
