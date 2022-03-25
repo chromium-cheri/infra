@@ -16,6 +16,24 @@
       "message": "Maybe add a comment that the download for these platforms is just a self-contained binary, since it\u0027s a bit uncommon in our specs.",
       "revId": "f663125266b4a96f6ff30bc93326839521f0ec38",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37f5d7b2_b1797c32",
+        "filename": "3pp/bazel_bootstrap/3pp.pb",
+        "patchSetId": 9
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1356118
+      },
+      "writtenOn": "2022-03-25T14:30:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1fdd9621_24534699",
+      "revId": "f663125266b4a96f6ff30bc93326839521f0ec38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
