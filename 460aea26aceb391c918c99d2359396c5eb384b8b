@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "16d2ffe7_c607d85f",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/dutinfo/dutinfo.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-03-26T00:46:46Z",
+      "side": 1,
+      "message": "SG, I think that\u0027s fair since handle Android is a separated bug.",
+      "parentUuid": "96ef8608_e2cf064d",
+      "revId": "460aea26aceb391c918c99d2359396c5eb384b8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4b5a9b23_194a9b0d",
