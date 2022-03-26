@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "96ef8608_e2cf064d",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/dutinfo/dutinfo.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-03-26T00:35:52Z",
+      "side": 1,
+      "message": "If there is a strong need I can add now, but probably better to add it in a separate CL later.",
+      "parentUuid": "30b2fded_614a8733",
+      "revId": "460aea26aceb391c918c99d2359396c5eb384b8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4b5a9b23_194a9b0d",
@@ -70,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "428e0c70_6d0ec138",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 658,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-03-26T00:35:52Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4b5a9b23_194a9b0d",
+      "revId": "460aea26aceb391c918c99d2359396c5eb384b8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "29a6ec40_d6f964fb",
@@ -83,6 +119,24 @@
       "writtenOn": "2022-03-25T23:05:04Z",
       "side": 1,
       "message": "Best practice is pin a bug or username(less preferred) for the TODO.\n\nContext: https://engdoc.corp.google.com/eng/doc/devguide/practices/comments.md?cl\u003dhead#todo",
+      "revId": "460aea26aceb391c918c99d2359396c5eb384b8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e984d89_6a56b2c3",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 711,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-03-26T00:35:52Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "29a6ec40_d6f964fb",
       "revId": "460aea26aceb391c918c99d2359396c5eb384b8b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -117,6 +171,24 @@
       "writtenOn": "2022-03-26T00:08:36Z",
       "side": 1,
       "message": "+1\n\nYou are already doing this by check if `dut \u003d\u003d nil` outside of the `switch` statement but it\u0027d be more obvious if you just put it in here.",
+      "parentUuid": "5324de02_5812132f",
+      "revId": "460aea26aceb391c918c99d2359396c5eb384b8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed9abc27_38db7d7d",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 748,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-03-26T00:35:52Z",
+      "side": 1,
+      "message": "yeah it will be a hard exit when dut \u003d\u003d nil. I\u0027ll move it inside here to make it clearer",
       "parentUuid": "5324de02_5812132f",
       "revId": "460aea26aceb391c918c99d2359396c5eb384b8b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
