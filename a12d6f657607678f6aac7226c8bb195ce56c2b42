@@ -33,6 +33,24 @@
       "message": "nit: Use \"TODO($BUG): $Description\" format, there are some internal automation tool may parse in certain pattern.\nE.g.:\n```\n// TODO(b/226985165): Refactor code inside getDevice and ListResourcesForUnit\n// as they sharing similar logic that converts/cache response to tlw dut.\n```",
       "revId": "a12d6f657607678f6aac7226c8bb195ce56c2b42",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "996fcfc2_437592a4",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 711,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-03-26T01:04:30Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "516a6547_5130e6bd",
+      "revId": "a12d6f657607678f6aac7226c8bb195ce56c2b42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
