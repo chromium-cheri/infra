@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0613a5f2_c946dba6",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/wifirouter_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2022-03-26T00:08:36Z",
+      "side": 1,
+      "message": "❤️",
+      "revId": "460aea26aceb391c918c99d2359396c5eb384b8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "30b2fded_614a8733",
@@ -37,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ac95dff9_2102ab4f",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 658,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2022-03-26T00:08:36Z",
+      "side": 1,
+      "message": "+1 for no need for null check.",
+      "parentUuid": "4b5a9b23_194a9b0d",
+      "revId": "460aea26aceb391c918c99d2359396c5eb384b8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "29a6ec40_d6f964fb",
         "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
         "patchSetId": 2
@@ -65,6 +100,24 @@
       "writtenOn": "2022-03-25T23:05:04Z",
       "side": 1,
       "message": "We probably should return error and hard exit in here so it\u0027s easier to find out when we hit a device type we don\u0027t expected.",
+      "revId": "460aea26aceb391c918c99d2359396c5eb384b8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7bcd80f7_3918a697",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 748,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2022-03-26T00:08:36Z",
+      "side": 1,
+      "message": "+1\n\nYou are already doing this by check if `dut \u003d\u003d nil` outside of the `switch` statement but it\u0027d be more obvious if you just put it in here.",
+      "parentUuid": "5324de02_5812132f",
       "revId": "460aea26aceb391c918c99d2359396c5eb384b8b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
