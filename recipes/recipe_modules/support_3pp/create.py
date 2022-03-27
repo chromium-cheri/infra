@@ -192,3 +192,10 @@ def _build_impl(api, cipd_spec, is_latest, spec_lookup, force_build, recurse_fn,
             upload_presentation.links[pin_result['instance_id']] = (
                 'https://chrome-infra-packages.appspot.com' +
                 '/p/%(package)s/+/%(instance_id)s' % pin_result)
+
+        # Attach provenance after the package has been uploaded.
+        try:
+          api.snoopy.report_cipd(package_hash, spec.cipd_pkg_name,
+                                 pin_result['instance_id'])
+        except Exception:
+          api.step.active_result.presentation.status = api.step.FAILURE
