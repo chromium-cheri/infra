@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a205607b_915d2ff1",
+        "filename": "recipes/recipe_modules/support_3pp/create.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2022-03-28T02:44:08Z",
+      "side": 1,
+      "message": "Okay, will do that and close this thread.",
+      "parentUuid": "14c497b7_a724f7d0",
+      "range": {
+        "startLine": 198,
+        "startChar": 47,
+        "endLine": 198,
+        "endChar": 65
+      },
+      "revId": "c6f06a53225c1e65ca05f093a0c99f5f3984a3e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cd451a6a_aaf1bcc2",
         "filename": "recipes/recipes/3pp.py",
         "patchSetId": 2
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "I\u0027m actually kind of confused about what will happen on non-Linux platforms since the exception handler sets the status to failure.\n\nFor the rollout, have you considered using a buildbucket experiment? Then we could query that here to decide whether to call snoopy.",
       "parentUuid": "cd451a6a_aaf1bcc2",
+      "range": {
+        "startLine": 83,
+        "startChar": 1,
+        "endLine": 83,
+        "endChar": 19
+      },
+      "revId": "c6f06a53225c1e65ca05f093a0c99f5f3984a3e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07bba98b_416a1071",
+        "filename": "recipes/recipes/3pp.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2022-03-28T02:44:08Z",
+      "side": 1,
+      "message": "We can change the status to WARNING actually.\n\nBut I like the second suggestion, I\u0027m not sure what you mean though, would you mind providing some detail, I haven\u0027t done such things yet, so I might be unaware.",
+      "parentUuid": "e39fa94a_2c2cdca5",
       "range": {
         "startLine": 83,
         "startChar": 1,
