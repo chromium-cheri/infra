@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "14c497b7_a724f7d0",
+        "filename": "recipes/recipe_modules/support_3pp/create.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-03-28T02:15:09Z",
+      "side": 1,
+      "message": "This is not the complete CIPD package name.\n\nI\u0027d recommend adding a public \u0027name\u0027 property to CIPDSpec that returns self._pkg, then use cipd_spec.name.",
+      "parentUuid": "c0df5a4b_c012ad54",
+      "range": {
+        "startLine": 198,
+        "startChar": 47,
+        "endLine": 198,
+        "endChar": 65
+      },
+      "revId": "c6f06a53225c1e65ca05f093a0c99f5f3984a3e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cd451a6a_aaf1bcc2",
         "filename": "recipes/recipes/3pp.py",
         "patchSetId": 2
@@ -37,6 +61,30 @@
       "writtenOn": "2022-03-28T01:44:38Z",
       "side": 1,
       "message": "Catching all exception here because this is only rolled out to Linux, do you think we should wait till we make it available on other platforms (win and mac)?\n\nWe wanted to verify its working in close environment first.",
+      "range": {
+        "startLine": 83,
+        "startChar": 1,
+        "endLine": 83,
+        "endChar": 19
+      },
+      "revId": "c6f06a53225c1e65ca05f093a0c99f5f3984a3e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e39fa94a_2c2cdca5",
+        "filename": "recipes/recipes/3pp.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-03-28T02:15:09Z",
+      "side": 1,
+      "message": "I\u0027m actually kind of confused about what will happen on non-Linux platforms since the exception handler sets the status to failure.\n\nFor the rollout, have you considered using a buildbucket experiment? Then we could query that here to decide whether to call snoopy.",
+      "parentUuid": "cd451a6a_aaf1bcc2",
       "range": {
         "startLine": 83,
         "startChar": 1,
