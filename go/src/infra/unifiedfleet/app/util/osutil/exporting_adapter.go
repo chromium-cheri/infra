@@ -7,6 +7,7 @@ package osutil
 import (
 	"fmt"
 	"runtime/debug"
+	"sort"
 	"strings"
 
 	"github.com/golang/protobuf/proto"
@@ -138,29 +139,63 @@ func setDutPeripherals(labels *inventory.SchedulableLabels, d *chromeosLab.Perip
 			p.Router_802_11Ax = &falseValue
 		}
 
-		uniqFeatures := make(map[inventory.Peripherals_WifiFeature]bool)
+		peripheralFeatures := make(map[inventory.Peripherals_WifiFeature]bool)
+		if len(p.PeripheralWifiFeatures) == 0 || len(p.PeripheralWifiFeatures) == 1 && p.PeripheralWifiFeatures[0] == inventory.Peripherals_UNKNOWN {
+			peripheralFeatures[inventory.Peripherals_UNKNOWN] = true
+		} else {
+			for _, feature := range p.PeripheralWifiFeatures {
+				peripheralFeatures[feature] = true
+			}
+		}
 		// Collect wifi features
 		for _, wifiFeature := range wifi.GetFeatures() {
 			if wifiFeature != chromeosLab.Wifi_UNKNOWN {
 				v1Feature := inventory.Peripherals_WifiFeature(inventory.Peripherals_WifiFeature_value[wifiFeature.String()])
-				if uniqFeatures[v1Feature] == false {
-					uniqFeatures[v1Feature] = true
-					p.PeripheralWifiFeatures = append(p.PeripheralWifiFeatures, v1Feature)
-				}
+				peripheralFeatures[v1Feature] = true
 			}
 		}
 		// Collect wifirouters features
+		routersWithKnownFeatures := 0
 		for _, wifiRouter := range wifi.GetWifiRouters() {
-			for _, routerFeature := range wifiRouter.GetFeatures() {
-				if routerFeature != chromeosLab.WifiRouter_UNKNOWN {
-					v1Feature := inventory.Peripherals_WifiFeature(inventory.Peripherals_WifiFeature_value[routerFeature.String()])
-					if uniqFeatures[v1Feature] == false {
-						uniqFeatures[v1Feature] = true
-						p.PeripheralWifiFeatures = append(p.PeripheralWifiFeatures, v1Feature)
-					}
-				}
+			// Collect known router features.
+			routerFeaturesList := wifiRouter.GetFeatures()
+			if len(routerFeaturesList) == 0 || len(routerFeaturesList) == 1 && routerFeaturesList[0] == chromeosLab.WifiRouter_UNKNOWN {
+				continue
+			}
+			routersWithKnownFeatures += 1
+			knownRouterFeatures := map[chromeosLab.WifiRouter_Feature]bool{
+				chromeosLab.WifiRouter_OS_LEGACY:  false,
+				chromeosLab.WifiRouter_OS_OPENWRT: false,
+				chromeosLab.WifiRouter_IS_ROUTER:  false,
+				chromeosLab.WifiRouter_IS_PCAP:    false,
+			}
+			for _, feature := range routerFeaturesList {
+				knownRouterFeatures[feature] = true
+			}
+			if knownRouterFeatures[chromeosLab.WifiRouter_IS_ROUTER] {
+				peripheralFeatures[inventory.Peripherals_ROUTER] = true
+				peripheralFeatures[inventory.Peripherals_LEGACY_ROUTER] = knownRouterFeatures[chromeosLab.WifiRouter_OS_LEGACY]
+				peripheralFeatures[inventory.Peripherals_OPENWRT_ROUTER] = knownRouterFeatures[chromeosLab.WifiRouter_OS_OPENWRT]
+			}
+			if knownRouterFeatures[chromeosLab.WifiRouter_IS_PCAP] {
+				peripheralFeatures[inventory.Peripherals_PCAP] = true
+				peripheralFeatures[inventory.Peripherals_LEGACY_PCAP] = knownRouterFeatures[chromeosLab.WifiRouter_OS_LEGACY]
+				peripheralFeatures[inventory.Peripherals_OPENWRT_PCAP] = knownRouterFeatures[chromeosLab.WifiRouter_OS_OPENWRT]
 			}
 		}
+		if routersWithKnownFeatures > 0 || len(peripheralFeatures) > 1 {
+			// No longer unknown since at least one other feature has been evaluated.
+			peripheralFeatures[inventory.Peripherals_UNKNOWN] = false
+		}
+		p.PeripheralWifiFeatures = make([]inventory.Peripherals_WifiFeature, 0)
+		for feature, isEnabled := range peripheralFeatures {
+			if isEnabled {
+				p.PeripheralWifiFeatures = append(p.PeripheralWifiFeatures, feature)
+			}
+		}
+		sort.SliceStable(p.PeripheralWifiFeatures, func(i int, j int) bool {
+			return p.PeripheralWifiFeatures[i] < p.PeripheralWifiFeatures[j]
+		})
 	}
 
 	if touch := d.GetTouch(); touch != nil {
