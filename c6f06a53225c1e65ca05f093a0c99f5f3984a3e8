@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb5ebc38_320f09e8",
+        "filename": "recipes/recipe_modules/support_3pp/create.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2022-03-28T03:40:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a205607b_915d2ff1",
+      "range": {
+        "startLine": 198,
+        "startChar": 47,
+        "endLine": 198,
+        "endChar": 65
+      },
+      "revId": "c6f06a53225c1e65ca05f093a0c99f5f3984a3e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cd451a6a_aaf1bcc2",
@@ -205,6 +229,30 @@
       "side": 1,
       "message": "Done: https://chrome-internal-review.googlesource.com/c/infra/infra_internal/+/4644494",
       "parentUuid": "97c579bb_d39b534b",
+      "range": {
+        "startLine": 83,
+        "startChar": 1,
+        "endLine": 83,
+        "endChar": 19
+      },
+      "revId": "c6f06a53225c1e65ca05f093a0c99f5f3984a3e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58f96408_360ea659",
+        "filename": "recipes/recipes/3pp.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2022-03-28T03:40:34Z",
+      "side": 1,
+      "message": "Probably I will have to wait for this to be rolled before using it inside recipe?",
+      "parentUuid": "95a0f155_ff752525",
       "range": {
         "startLine": 83,
         "startChar": 1,
