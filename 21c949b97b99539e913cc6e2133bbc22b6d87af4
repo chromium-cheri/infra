@@ -16,6 +16,24 @@
       "message": "You should only use \"set noparent\" if changes can cause problems like an outage. That doesn\u0027t look to be the case here.",
       "revId": "21c949b97b99539e913cc6e2133bbc22b6d87af4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc9ed75d_cdd1b81d",
+        "filename": "go/src/infra/appengine/edm/OWNERS",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1518687
+      },
+      "writtenOn": "2022-03-28T21:05:01Z",
+      "side": 1,
+      "message": "Thanks for the information, I removed it.",
+      "parentUuid": "963ee797_df66967b",
+      "revId": "21c949b97b99539e913cc6e2133bbc22b6d87af4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
