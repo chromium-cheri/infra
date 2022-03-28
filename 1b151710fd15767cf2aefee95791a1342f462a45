@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "272a9336_6efdb19c",
+        "filename": "go/src/infra/cros/recovery/config/config_servo.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 579,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-28T18:24:28Z",
+      "side": 1,
+      "message": "python code is include many cases which in recovery can be split by actions.\n\nI think all dependencies+exec can have this timeout, in this case we have only stop which need to be finished in 10 seconds but we can keep 1 minute here.\n\nThe 10 minutes in python code was a default which we set to minimize question even if action expected finished in 2 minutes.\n\nmaybe we can set:\nservo_host_servod_stop - 30 sec/no-need\n\"servo_host_is_labstation\", - no-need\n\"is_servo_micro\", - no-need\n\"is_time_to_update_servo_micro_fw\", - 1 minutes\nservo_micro_fw_update - up to 3 minutes as that is one attempt which mostly takes from 1-3 minutes in slow cases. 3 in case we have some delays.",
+      "parentUuid": "89277a26_c08a4493",
+      "range": {
+        "startLine": 579,
+        "startChar": 4,
+        "endLine": 579,
+        "endChar": 53
+      },
+      "revId": "1b151710fd15767cf2aefee95791a1342f462a45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "674128f6_54608040",
         "filename": "go/src/infra/cros/recovery/config/config_servo.go",
         "patchSetId": 2
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "As modified in the parent cl, the new servo_fw_update exec function is now taking actionArgs parameter to specifiy if only `servo_micro` needs to be updated.\n\nThe reason I didn\u0027t create a seperate exec is that most of the logic is the same execpt in the `servo_micro_repair`, we are only updating the `servo_micro` board.",
       "parentUuid": "674128f6_54608040",
+      "range": {
+        "startLine": 608,
+        "startChar": 4,
+        "endLine": 608,
+        "endChar": 50
+      },
+      "revId": "1b151710fd15767cf2aefee95791a1342f462a45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e0b5632_e3780808",
+        "filename": "go/src/infra/cros/recovery/config/config_servo.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-28T18:24:28Z",
+      "side": 1,
+      "message": "resolved in offline chat.",
+      "parentUuid": "d9dffa94_f6a8a4d1",
       "range": {
         "startLine": 608,
         "startChar": 4,
