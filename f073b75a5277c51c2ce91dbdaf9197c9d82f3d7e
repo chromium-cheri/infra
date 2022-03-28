@@ -16,6 +16,103 @@
       "message": "Otabek, this CL is ready for review. \n\nThis is the change for RPM Audit when battery is present. \n",
       "revId": "f073b75a5277c51c2ce91dbdaf9197c9d82f3d7e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55d33936_0bc41bb6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-28T17:28:18Z",
+      "side": 1,
+      "message": "LGTM % comment",
+      "revId": "f073b75a5277c51c2ce91dbdaf9197c9d82f3d7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8adb632d_bad6cf79",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_deploy.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-28T17:28:18Z",
+      "side": 1,
+      "message": "please add to action to explain is_servo_main_ccd_cr50 and AllowFailAfterRecovery\n```\n\"Not applicable for cr50 servos based on b/205728276\",\n\"Action is not critical as it updates own state.\",\n```",
+      "revId": "f073b75a5277c51c2ce91dbdaf9197c9d82f3d7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f0f4503_de0f19a7",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/rpm/rpm.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-28T17:28:18Z",
+      "side": 1,
+      "message": "please add go-docs for public method",
+      "revId": "f073b75a5277c51c2ce91dbdaf9197c9d82f3d7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5cc23bdb_2711de1d",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/rpm/rpm.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-28T17:28:18Z",
+      "side": 1,
+      "message": "please set name to answer when it is true of false. possible isOnline, isDetected, expectedPower, expectedOnline or any possible. or describe in the docs.",
+      "range": {
+        "startLine": 20,
+        "startChar": 94,
+        "endLine": 20,
+        "endChar": 107
+      },
+      "revId": "f073b75a5277c51c2ce91dbdaf9197c9d82f3d7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f162d9ad_99a8bdcc",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/rpm/rpm.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-28T17:28:18Z",
+      "side": 1,
+      "message": "i think that is wrapper over retry. I think you need or check that parent will be longer that this (timeOut\u003ecros.NormalBootingTime) or use direct ssh validate here.",
+      "range": {
+        "startLine": 22,
+        "startChar": 12,
+        "endLine": 22,
+        "endChar": 33
+      },
+      "revId": "f073b75a5277c51c2ce91dbdaf9197c9d82f3d7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
