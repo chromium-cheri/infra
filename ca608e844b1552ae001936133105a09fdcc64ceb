@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "40112eb9_514603dc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-03-28T04:36:35Z",
+      "side": 1,
+      "message": "Yes they would likely lose their changes, we can disable refetching on window focus though.",
+      "parentUuid": "c67079fb_f5fdd60e",
+      "revId": "ca608e844b1552ae001936133105a09fdcc64ceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "00597c44_eab199e0",
         "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/components/bug_picker/bug_picker.tsx",
         "patchSetId": 3
@@ -65,6 +83,30 @@
       "writtenOn": "2022-03-25T07:00:04Z",
       "side": 1,
       "message": "rather than the ! can we just check for null project with an assertion immediately after useParams?",
+      "range": {
+        "startLine": 91,
+        "startChar": 46,
+        "endLine": 91,
+        "endChar": 47
+      },
+      "revId": "ca608e844b1552ae001936133105a09fdcc64ceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e804a769_991dbd5d",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/components/bug_picker/bug_picker.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-03-28T04:36:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "00597c44_eab199e0",
       "range": {
         "startLine": 91,
         "startChar": 46,
@@ -100,6 +142,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9ec6c669_b18c7a6a",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/components/bug_picker/bug_picker.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-03-28T04:36:35Z",
+      "side": 1,
+      "message": "hmm would that make sense here? Most likely the URL is not typed manually and the issues are also not resolvable by the user.",
+      "parentUuid": "cda6819e_a6ce1f1d",
+      "range": {
+        "startLine": 106,
+        "startChar": 84,
+        "endLine": 106,
+        "endChar": 85
+      },
+      "revId": "ca608e844b1552ae001936133105a09fdcc64ceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ab40294d_8a23d536",
         "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/components/rule/bug_edit_dialog/bug_edit_actions.ts",
         "patchSetId": 3
@@ -111,6 +177,30 @@
       "writtenOn": "2022-03-25T07:00:04Z",
       "side": 1,
       "message": "Why a reducer here?  Are you expecting this to become more complicated in the near future? \n\nIf not, please just use useState for simplicity and less code. (unless I am missing something :) )",
+      "range": {
+        "startLine": 19,
+        "startChar": 13,
+        "endLine": 19,
+        "endChar": 27
+      },
+      "revId": "ca608e844b1552ae001936133105a09fdcc64ceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78a3d455_c2e87de1",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/components/rule/bug_edit_dialog/bug_edit_actions.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-03-28T04:36:35Z",
+      "side": 1,
+      "message": "My thought here was that both items in the state change together normally, but perhaps there is no need in this case.",
+      "parentUuid": "ab40294d_8a23d536",
       "range": {
         "startLine": 19,
         "startChar": 13,
@@ -203,6 +293,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bf17d63a_f06c20e9",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/components/timestamp_info_bar/timestamp_info_bar.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-03-28T04:36:35Z",
+      "side": 1,
+      "message": "Doesn\u0027t work for some reason, it redirects to Https however",
+      "parentUuid": "3496e8c1_0360b35e",
+      "range": {
+        "startLine": 35,
+        "startChar": 44,
+        "endLine": 35,
+        "endChar": 48
+      },
+      "revId": "ca608e844b1552ae001936133105a09fdcc64ceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a8d7965f_da158313",
         "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/components/timestamp_info_bar/timestamp_info_bar.tsx",
         "patchSetId": 3
@@ -237,6 +351,24 @@
       "writtenOn": "2022-03-25T07:00:04Z",
       "side": 1,
       "message": "does this mean that if we submit this we lose the impact + examples UI?",
+      "revId": "ca608e844b1552ae001936133105a09fdcc64ceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fae671c8_9f27a9e5",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/views/rule/rule.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-03-28T04:36:35Z",
+      "side": 1,
+      "message": "yes as it currently stands.",
+      "parentUuid": "7beac0eb_0f4bd69d",
       "revId": "ca608e844b1552ae001936133105a09fdcc64ceb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
