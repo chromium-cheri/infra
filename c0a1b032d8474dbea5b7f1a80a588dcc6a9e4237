@@ -33,6 +33,29 @@
       "message": "normally we wouldn\u0027t want to rename/renumber fields, but as this is not in use yet it is ok.",
       "revId": "c0a1b032d8474dbea5b7f1a80a588dcc6a9e4237",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5222f5c3_80bf9e45",
+        "filename": "go/src/infra/appengine/gofindit/server/gofindit_server.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-03-28T22:41:39Z",
+      "side": 1,
+      "message": "nit: replace with a switch?",
+      "range": {
+        "startLine": 29,
+        "startChar": 1,
+        "endLine": 34,
+        "endChar": 2
+      },
+      "revId": "c0a1b032d8474dbea5b7f1a80a588dcc6a9e4237",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
