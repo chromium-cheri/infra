@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "68ccb409_48244fb1",
+        "filename": "go/src/infra/cros/recovery/config/config_servo.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 579,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-03-28T21:36:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "272a9336_6efdb19c",
+      "range": {
+        "startLine": 579,
+        "startChar": 4,
+        "endLine": 579,
+        "endChar": 53
+      },
+      "revId": "1b151710fd15767cf2aefee95791a1342f462a45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "674128f6_54608040",
@@ -133,6 +157,30 @@
       "side": 1,
       "message": "resolved in offline chat.",
       "parentUuid": "d9dffa94_f6a8a4d1",
+      "range": {
+        "startLine": 608,
+        "startChar": 4,
+        "endLine": 608,
+        "endChar": 50
+      },
+      "revId": "1b151710fd15767cf2aefee95791a1342f462a45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c12533cc_86aa4d03",
+        "filename": "go/src/infra/cros/recovery/config/config_servo.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-03-28T21:36:31Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1e0b5632_e3780808",
       "range": {
         "startLine": 608,
         "startChar": 4,
