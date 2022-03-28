@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4f7d3454_1ac0a43b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-03-28T22:17:29Z",
+      "side": 1,
+      "message": "Right, I was more meaning \"this is trying to globally install some third-party software, but kind of dressed up like a cipd package\".\n\nFWIW, I believe virtualbox does have a \u0027portable\u0027 installation mode which is probably more compatible with the cipd way of doing things (in ~2000s I worked for a startup and we managed to get it installing and running VMs off of a USB stick, so I think this should still be possible?)",
+      "parentUuid": "3b58b9fa_6cb0947f",
+      "revId": "af21128edc7e0779eb08ae3f1492cddd6f5f11f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4e1aa622_1b56bea9",
         "filename": "recipes/recipe_modules/virtualbox/__init__.py",
         "patchSetId": 10
