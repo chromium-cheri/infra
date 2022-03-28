@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "617b46f0_d96b9045",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-28T23:40:06Z",
+      "side": 1,
+      "message": "LGTM % comments. sorry for late notice.",
+      "revId": "29ee851c84cffd7bacdd8407d647120801b39103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c9df733_e75efd4a",
+        "filename": "go/src/infra/cros/recovery/config/config_servo.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 453,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-28T23:40:06Z",
+      "side": 1,
+      "message": "sorry always missing the order in review\nHere it is:\n```\n\"servo_host_servod_stop\",\n\"servo_power_delivery_repair\",\n\"servo_fake_disconnect_dut_repair\",\n\"servo_servod_cc_toggle_repair\",\n\"servo_reboot_ec_on_dut\",\n\"reboot_dut_by_power_state:reset\",\n\"reset_ec_on_dut\",\n\"servo_micro_fw_update_repair\",\n\"reflash_cr_50_fw_on_dut\",\n```",
+      "range": {
+        "startLine": 445,
+        "startChar": 5,
+        "endLine": 453,
+        "endChar": 23
+      },
+      "revId": "29ee851c84cffd7bacdd8407d647120801b39103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce1e3bfc_b91c9b90",
+        "filename": "go/src/infra/cros/recovery/config/config_servo.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 604,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-28T23:40:06Z",
+      "side": 1,
+      "message": "need to set force update true based on python code.\n```\nservo_updater.update_servo_firmware(host,\n          boards\u003d(self._TARGET_SERVO, ),\n          force_update\u003dTrue,\n          ignore_version\u003dTrue)\n```",
+      "revId": "29ee851c84cffd7bacdd8407d647120801b39103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
