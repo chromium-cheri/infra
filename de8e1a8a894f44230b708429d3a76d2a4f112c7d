@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b757ed4d_c043fbab",
+        "filename": "go/src/infra/go.sum",
+        "patchSetId": 1
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2022-03-28T21:58:31Z",
+      "side": 1,
+      "message": "Any idea why this is necessary? I get a presubmit warning but I don\u0027t have a change in imports so I\u0027m not sure why this is happening",
+      "revId": "de8e1a8a894f44230b708429d3a76d2a4f112c7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
