@@ -18,6 +18,46 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0dc24c23_54799edc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-03-28T17:59:54Z",
+      "side": 1,
+      "message": "Looks good from UFS perspective",
+      "revId": "2ed185b0e8e367967b9a6316cb2dfbda35610abd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff4095f6_30e95b99",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/asset.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-03-28T17:59:54Z",
+      "side": 1,
+      "message": "You can skip creating an asset if the dev board doesn\u0027t have a google issued asset ID. Unless you want to track some data as a part of this.",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 15
+      },
+      "revId": "2ed185b0e8e367967b9a6316cb2dfbda35610abd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2c96328e_98512523",
