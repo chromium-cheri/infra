@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "225ac7a1_7918f284",
+        "filename": "go/src/infra/cros/recovery/internal/execs/metrics/metrics_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-28T17:34:26Z",
+      "side": 1,
+      "message": "found 0 it is still the result. Let keep it like that as it is. Ack.",
+      "parentUuid": "62405d56_338f7922",
+      "range": {
+        "startLine": 54,
+        "startChar": 2,
+        "endLine": 54,
+        "endChar": 93
+      },
+      "revId": "0d4c8b4c413c58ac78355b831f0483f15ca8efca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "096ad17c_4ac72554",
