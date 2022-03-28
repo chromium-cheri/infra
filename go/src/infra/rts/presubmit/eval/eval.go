@@ -129,7 +129,7 @@ func (e *Eval) EvaluateSafety(ctx context.Context, strategy Strategy) (*evalpb.R
 	})
 
 	res := &evalpb.Results{}
-	e.goMany(eg, func() error {
+	e.goMany(eg, func(i int) error {
 		for rej := range rejC {
 			// TODO(crbug.com/1112125): skip the patchset if it has a ton of failed tests.
 			// Most selection strategies would reject such a patchset, so it represents noise.
@@ -138,7 +138,7 @@ func (e *Eval) EvaluateSafety(ctx context.Context, strategy Strategy) (*evalpb.R
 			in := Input{TestVariants: rej.FailedTestVariants}
 			in.ensureChangedFilesInclude(rej.Patchsets...)
 			out := &Output{TestVariantAffectedness: make([]rts.Affectedness, len(in.TestVariants))}
-			if err := strategy(ctx, in, out); err != nil {
+			if err := strategy(ctx, in, out, i); err != nil {
 				return errors.Annotate(err, "the selection strategy failed").Err()
 			}
 
@@ -245,7 +245,7 @@ func (e *Eval) evaluateEfficiency(ctx context.Context, strategy Strategy, res *e
 	})
 
 	records := int64(0)
-	e.goMany(eg, func() error {
+	e.goMany(eg, func(i int) error {
 		in := Input{}
 		out := &Output{}
 		for rec := range recordC {
@@ -261,7 +261,7 @@ func (e *Eval) evaluateEfficiency(ctx context.Context, strategy Strategy, res *e
 			in.ensureChangedFilesInclude(rec.Patchsets...)
 
 			out.TestVariantAffectedness = make([]rts.Affectedness, len(in.TestVariants))
-			if err := strategy(ctx, in, out); err != nil {
+			if err := strategy(ctx, in, out, i); err != nil {
 				return errors.Annotate(err, "the selection strategy failed").Err()
 			}
 
@@ -300,14 +300,15 @@ func (e *Eval) evaluateEfficiency(ctx context.Context, strategy Strategy, res *e
 	return nil
 }
 
-func (e *Eval) goMany(eg *errgroup.Group, f func() error) {
+func (e *Eval) goMany(eg *errgroup.Group, f func(id int) error) {
 	concurrency := e.Concurrency
 	if concurrency <= 0 {
 		concurrency = defaultConcurrency
 	}
 	for i := 0; i < concurrency; i++ {
+		j := i
 		eg.Go(func() error {
-			return f()
+			return f(j)
 		})
 	}
 }
