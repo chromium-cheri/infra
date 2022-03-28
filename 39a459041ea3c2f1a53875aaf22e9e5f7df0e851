@@ -33,6 +33,24 @@
       "message": "Why not keep all Go files under a single directory, e.g:\n  infra/tools/vpython/*.go # keep where they are\n  infra/tools/vpython/cmd/vpython/main.go\n  infra/tools/vpython/cmd/vpython3/main.go\n  \nOtherwise seems fine (assuming vpython3 will start diverging?)",
       "revId": "39a459041ea3c2f1a53875aaf22e9e5f7df0e851",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea8a113e_49b1202b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-03-28T22:29:27Z",
+      "side": 1,
+      "message": "I was thinking to make infra/tools/vpython still install-able incase there was some reference to it elsewhere...\n\nBut you\u0027re probably right that it\u0027s a better way 😋",
+      "parentUuid": "36259494_be4d39bc",
+      "revId": "39a459041ea3c2f1a53875aaf22e9e5f7df0e851",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
