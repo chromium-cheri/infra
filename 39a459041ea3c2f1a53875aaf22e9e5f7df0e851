@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fe80e35_08c95cfc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-03-28T21:17:58Z",
+      "side": 1,
+      "message": "PTAL:\n - vadimsh for overall approach \u0026 correctness\n - bryner b/c this is touching the vpython code and location\n - tikuta b/c this will enable you to drop vpython when opting out of python2 on a builder.\n \nI did this by mv\u0027ing the infra/tools/vpython folder to infra/libs/vpythonimpl, then creating two small wrappers (vpython and vpython3) in infra/tools/, and then duplicating the package definitions (yamls).\n\nI considered adding another feature to build.py to allow it to rename (instead of symlink), but I thought this approach would be less confusing (i.e. I see a vpython3 binary, I expect to see a vpython3 package somewhere). Renaming the binary after the fact I thought would lead to more confusion.\n\nLMK what you think, thanks 😊",
+      "revId": "39a459041ea3c2f1a53875aaf22e9e5f7df0e851",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
