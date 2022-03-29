@@ -33,6 +33,24 @@
       "message": "This comment is incomplete?",
       "revId": "ddf241963ff098be3724b044bd096f7562d4fed9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c4a6f25_a0954b40",
+        "filename": "go/src/infra/tools/vpython/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-03-29T03:43:34Z",
+      "side": 1,
+      "message": ":D",
+      "parentUuid": "1cca6330_e70030d1",
+      "revId": "ddf241963ff098be3724b044bd096f7562d4fed9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
