@@ -95,6 +95,23 @@ def _BuildParser():
                       dest='force',
                       help='If set, clear cache')
 
+  parser.add_argument('--keep-going',
+                      '--keep_going',
+                      action='store_true',
+                      default=False,
+                      dest='keep_going',
+                      help="""\
+    If set, skips failed packages and continues execution.""")
+
+  parser.add_argument('--skip-packages',
+                      '--skip_packages',
+                      type=str,
+                      default='',
+                      dest='skip_packages',
+                      help="""\
+    String with space-separated list of full named
+    packages to be ignored and skipped.""")
+
   compile_commands_args = parser.add_mutually_exclusive_group()
   compile_commands_args.add_argument('--compile-commands',
                                      '--compile_commands',
@@ -157,7 +174,8 @@ def main():
   if args.build_dir:
     args.build_dir = os.path.abspath(args.build_dir)
 
-  SetupLogger(logging.DEBUG if args.verbose else logging.WARNING)
+  # SetupLogger(logging.DEBUG if args.verbose else logging.WARNING)
+  SetupLogger(logging.DEBUG if args.verbose else logging.ERROR)
 
   chromite_dir = _FindChromite(os.getcwd())
   if not chromite_dir:
@@ -170,7 +188,7 @@ def main():
   from lib.conductor import Conductor
   from lib.util import Setup
 
-  setup = Setup(args.board)
+  setup = Setup(args.board, skip_packages=args.skip_packages.split(' '))
   cache_provider = CacheProvider(package_cache=PackageCache(setup))
 
   if args.force:
@@ -181,7 +199,8 @@ def main():
   conductor.Prepare(package_names=args.packages, with_build=args.with_build)
   conductor.DoMagic(cdb_output_file=args.compile_commands_file,
                     targets_output_file=args.gn_targets_file,
-                    build_output_dir=args.build_dir)
+                    build_output_dir=args.build_dir,
+                    keep_going=args.keep_going)
 
 
 if __name__ == '__main__':
