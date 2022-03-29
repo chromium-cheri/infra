@@ -21,9 +21,12 @@ import (
 	"go.chromium.org/luci/hardcoded/chromeinfra"
 )
 
+// signalChannelCap was originally unbuffered. 100 is probably safe.
+const signalChannelCap = 100
+
 func handleInterruption(ctx context.Context) context.Context {
 	ctx, cancel := context.WithCancel(ctx)
-	signalC := make(chan os.Signal)
+	signalC := make(chan os.Signal, signalChannelCap)
 	signal.Notify(signalC, os.Interrupt)
 	go func() {
 		interrupted := false
