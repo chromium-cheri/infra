@@ -51,6 +51,23 @@
       "parentUuid": "36259494_be4d39bc",
       "revId": "39a459041ea3c2f1a53875aaf22e9e5f7df0e851",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72f53eb6_c1c73be8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2022-03-29T00:43:09Z",
+      "side": 1,
+      "message": "We plan to do similar things:\nhttps://chromium-review.googlesource.com/c/infra/infra/+/3527477",
+      "revId": "39a459041ea3c2f1a53875aaf22e9e5f7df0e851",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
