@@ -39,6 +39,30 @@
       },
       "revId": "300f390985a9611f481e24cd777ede3f2a3a928d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b1adcfd_1e4331e4",
+        "filename": "go/src/infra/tools/dirmd/cli/cmd_update.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-03-29T21:07:43Z",
+      "side": 1,
+      "message": "I mean here: https://chromium.googlesource.com/infra/infra/+/refs/changes/16/3558516/2/go/src/infra/tools/dirmd/cli/app.go#34",
+      "parentUuid": "7b998d77_47760c1e",
+      "range": {
+        "startLine": 124,
+        "startChar": 13,
+        "endLine": 124,
+        "endChar": 26
+      },
+      "revId": "300f390985a9611f481e24cd777ede3f2a3a928d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
