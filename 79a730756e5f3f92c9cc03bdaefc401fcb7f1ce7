@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "811da8c9_15dff60c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-29T16:44:56Z",
+      "side": 1,
+      "message": "is it still WIP?",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 5
+      },
+      "revId": "79a730756e5f3f92c9cc03bdaefc401fcb7f1ce7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "e779e8de_fa483a09",
@@ -14,6 +37,46 @@
       "writtenOn": "2022-03-29T04:31:41Z",
       "side": 1,
       "message": "So, as a note to the reviewers, this thing is still WIP.\n\nHere\u0027s the stuff I\u0027m still working on or am going to add in the future:\n1) The exact semantics of the start and end version.\n\nEvery Karte entry carries the Karte schema version and the version is the most significant thing when sorting. I\u0027m going to change this thing to filter on both the name (using the schema and time) and the createtime (which is implied by the schema). Basically, I want to persist entries into bigquery by createtime alone, but also include enough information to filter by name since that will be much faster.\n\n2) Tests. There are going to be a lot more.\n\nThe following thing(s) is(are) ready for review now:\nA) I\u0027m breaking up PersistActionRange in order to facilitate testing. We don\u0027t have a great way to patch in a dev implementation of BigQuery, so that\u0027s why the function is broken up the way it is.\n\nB) The decision *not* to spawn a bunch of goroutines for offloading records. I\u0027m deliberately deferring this into the future. I don\u0027t think it needs to be done now and may not even be a good idea.",
+      "revId": "79a730756e5f3f92c9cc03bdaefc401fcb7f1ce7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af0698be_14594c99",
+        "filename": "go/src/infra/cros/karte/internal/frontend/frontend.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-29T16:44:56Z",
+      "side": 1,
+      "message": "I do not think we need the client as just pass the instance of interface insertCb is everything we need in persistActionRangeImpl.",
+      "revId": "79a730756e5f3f92c9cc03bdaefc401fcb7f1ce7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "133f5158_5b378b83",
+        "filename": "go/src/infra/cros/karte/internal/frontend/frontend.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-29T16:44:56Z",
+      "side": 1,
+      "message": "based on GO style probably `bqInterter`?",
+      "range": {
+        "startLine": 163,
+        "startChar": 5,
+        "endLine": 163,
+        "endChar": 13
+      },
       "revId": "79a730756e5f3f92c9cc03bdaefc401fcb7f1ce7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
