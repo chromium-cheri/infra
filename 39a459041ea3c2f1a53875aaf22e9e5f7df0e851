@@ -104,6 +104,24 @@
       "parentUuid": "b4feddee_2aff049a",
       "revId": "39a459041ea3c2f1a53875aaf22e9e5f7df0e851",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92a74a47_11d2d04c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2022-03-29T01:21:54Z",
+      "side": 1,
+      "message": "The prototype is for ChromeOS branch so it\u0027s bundled with python 2.7. It\u0027s a long term project that will at least take 1-2Q for landing. I\u0027m fine with this change including moving stuff deeper since we will probally do that when we seperate the implementation for different minor veriosns.",
+      "parentUuid": "b3fe73a4_4cd2777a",
+      "revId": "39a459041ea3c2f1a53875aaf22e9e5f7df0e851",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
