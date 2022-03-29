@@ -22,6 +22,30 @@
       },
       "revId": "904263003627fbb4633ceb24bbd912b839c479aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b331cb9_7abf03dd",
+        "filename": "go/src/infra/tools/gsutil/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-03-29T21:02:49Z",
+      "side": 1,
+      "message": "Done. I set the channel capacity to 1.",
+      "parentUuid": "323715ff_e53ace3f",
+      "range": {
+        "startLine": 29,
+        "startChar": 33,
+        "endLine": 29,
+        "endChar": 49
+      },
+      "revId": "904263003627fbb4633ceb24bbd912b839c479aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
