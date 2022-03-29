@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "323715ff_e53ace3f",
+        "filename": "go/src/infra/tools/gsutil/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-03-29T20:55:33Z",
+      "side": 1,
+      "message": "just 1\n\nseems to work well enough for everyone else https://source.chromium.org/search?q\u003d%22make(chan%20os.Signal%22\u0026ss\u003dchromium\n\nOr just replace this thing with https://pkg.go.dev/go.chromium.org/luci@v0.0.0-20220329192947-7752e5cb9628/common/system/signals#HandleInterrupt",
+      "range": {
+        "startLine": 29,
+        "startChar": 33,
+        "endLine": 29,
+        "endChar": 49
+      },
+      "revId": "904263003627fbb4633ceb24bbd912b839c479aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
