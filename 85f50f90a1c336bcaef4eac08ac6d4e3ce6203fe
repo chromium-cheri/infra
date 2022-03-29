@@ -3,6 +3,98 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "68bcead3_2faff603",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2022-03-29T20:01:37Z",
+      "side": 1,
+      "message": "Typo: \"peripheral\"",
+      "range": {
+        "startLine": 7,
+        "startChar": 8,
+        "endLine": 7,
+        "endChar": 18
+      },
+      "revId": "85f50f90a1c336bcaef4eac08ac6d4e3ce6203fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b93a3cc_93c855ed",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2022-03-29T20:01:37Z",
+      "side": 1,
+      "message": "Can you add an example with output for the commands here? If too verbose, can you link to a doc with sample command and output?",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 49
+      },
+      "revId": "85f50f90a1c336bcaef4eac08ac6d4e3ce6203fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c005a47c_71591235",
+        "filename": "go/src/infra/cmd/shivas/cmdhelp/description.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 2126,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2022-03-29T20:01:37Z",
+      "side": 1,
+      "message": "Typo: \"specified\"",
+      "range": {
+        "startLine": 2126,
+        "startChar": 15,
+        "endLine": 2126,
+        "endChar": 24
+      },
+      "revId": "85f50f90a1c336bcaef4eac08ac6d4e3ce6203fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "252869b3_bd5a1433",
+        "filename": "go/src/infra/cmd/shivas/cmdhelp/description.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 2126,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2022-03-29T20:01:37Z",
+      "side": 1,
+      "message": "Typo: \"remaining untouched\"",
+      "range": {
+        "startLine": 2126,
+        "startChar": 72,
+        "endLine": 2126,
+        "endChar": 82
+      },
+      "revId": "85f50f90a1c336bcaef4eac08ac6d4e3ce6203fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "93f77a1d_21595cc9",
         "filename": "go/src/infra/cmd/shivas/cmdhelp/description.go",
         "patchSetId": 1
@@ -14,6 +106,47 @@
       "writtenOn": "2022-03-29T18:53:15Z",
       "side": 1,
       "message": "is json new way to pass data or we will use old way to request each data per separate field?",
+      "revId": "85f50f90a1c336bcaef4eac08ac6d4e3ce6203fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d845e808_7b16d7dd",
+        "filename": "go/src/infra/cmd/shivas/cmdhelp/description.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 2135,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2022-03-29T20:01:37Z",
+      "side": 1,
+      "message": "+1 on json mode",
+      "parentUuid": "93f77a1d_21595cc9",
+      "revId": "85f50f90a1c336bcaef4eac08ac6d4e3ce6203fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "306abccb_8a4a348e",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/peripherals/wifi.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2022-03-29T20:01:37Z",
+      "side": 1,
+      "message": "Suggest adding a json mode for adding or replacing a wifi peripheral. Could be in another CL in the future. It would be much less verbose than separating all the fields into their own params in a shivas command.",
+      "range": {
+        "startLine": 54,
+        "startChar": 5,
+        "endLine": 54,
+        "endChar": 18
+      },
       "revId": "85f50f90a1c336bcaef4eac08ac6d4e3ce6203fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -36,6 +169,144 @@
         "startChar": 31,
         "endLine": 108,
         "endChar": 65
+      },
+      "revId": "85f50f90a1c336bcaef4eac08ac6d4e3ce6203fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5942f9c_09baa23a",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/peripherals/wifi.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2022-03-29T20:01:37Z",
+      "side": 1,
+      "message": "The name newWifi is a bit confusing to me. Can we change this to be more descriptive? Maybe updatedWifiList or something?",
+      "range": {
+        "startLine": 133,
+        "startChar": 24,
+        "endLine": 133,
+        "endChar": 31
+      },
+      "revId": "85f50f90a1c336bcaef4eac08ac6d4e3ce6203fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b20e15c_13acf439",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/peripherals/wifi.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2022-03-29T20:01:37Z",
+      "side": 1,
+      "message": "Suggest returning error in replaceWifi",
+      "range": {
+        "startLine": 141,
+        "startChar": 33,
+        "endLine": 141,
+        "endChar": 36
+      },
+      "revId": "85f50f90a1c336bcaef4eac08ac6d4e3ce6203fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65f0717c_335b0f5c",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/peripherals/wifi.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2022-03-29T20:01:37Z",
+      "side": 1,
+      "message": "Typo: \"routers\"",
+      "range": {
+        "startLine": 149,
+        "startChar": 68,
+        "endLine": 149,
+        "endChar": 76
+      },
+      "revId": "85f50f90a1c336bcaef4eac08ac6d4e3ce6203fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c82e22c0_1e8d04e5",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/peripherals/wifi.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2022-03-29T20:01:37Z",
+      "side": 1,
+      "message": "This is inconsistent with addWifi and deleteWifi. They should all return (*lab.Wifi, error).",
+      "range": {
+        "startLine": 150,
+        "startChar": 0,
+        "endLine": 150,
+        "endChar": 66
+      },
+      "revId": "85f50f90a1c336bcaef4eac08ac6d4e3ce6203fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72b7bf37_2398b0ae",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/peripherals/wifi.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2022-03-29T20:01:37Z",
+      "side": 1,
+      "message": "Typo: \"exist\"",
+      "range": {
+        "startLine": 201,
+        "startChar": 56,
+        "endLine": 201,
+        "endChar": 62
+      },
+      "revId": "85f50f90a1c336bcaef4eac08ac6d4e3ce6203fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9365fe0_0d1e734a",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/peripherals/wifi.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2022-03-29T20:01:37Z",
+      "side": 1,
+      "message": "\"wifi router\" to keep consistent with other messages.",
+      "range": {
+        "startLine": 207,
+        "startChar": 30,
+        "endLine": 207,
+        "endChar": 39
       },
       "revId": "85f50f90a1c336bcaef4eac08ac6d4e3ce6203fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
