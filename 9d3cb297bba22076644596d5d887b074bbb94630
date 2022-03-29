@@ -33,6 +33,24 @@
       "message": "Just as a caution, typically we don\u0027t use MultiWheel for capturing dependencies, and leave this to the spec author (as un-ideal as that is, and we\u0027re looking to improve it). One of the things that could get awkward about this is what happens if you want to use ptyprocess directly, now you have to know it\u0027s bundled in pexpect, or if we added it as a standalone wheel it might conflict with pexpect at install time (not sure).\n\nI think in this case it\u0027s ok as (1) we don\u0027t have ptyprocess as a standalone wheel, and (2) it seems to be clearly part of the pexpect project.\n",
       "revId": "9d3cb297bba22076644596d5d887b074bbb94630",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39421ab0_3319e09c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1163549
+      },
+      "writtenOn": "2022-03-29T23:54:02Z",
+      "side": 1,
+      "message": "Ack, I\u0027ll keep that in mind for any future dependencies.",
+      "parentUuid": "bf7a9b23_e8f7f58c",
+      "revId": "9d3cb297bba22076644596d5d887b074bbb94630",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
