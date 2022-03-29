@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1f0a7bd_fc93e37d",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_deploy.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-03-29T07:12:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8adb632d_bad6cf79",
+      "revId": "f073b75a5277c51c2ce91dbdaf9197c9d82f3d7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0f0f4503_de0f19a7",
@@ -92,6 +110,48 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "71725104_b3ba2942",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/rpm/rpm.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-03-29T07:12:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5cc23bdb_2711de1d",
+      "range": {
+        "startLine": 20,
+        "startChar": 94,
+        "endLine": 20,
+        "endChar": 107
+      },
+      "revId": "f073b75a5277c51c2ce91dbdaf9197c9d82f3d7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "951b272a_f33477f1",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/rpm/rpm.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-03-29T07:12:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f0f4503_de0f19a7",
+      "revId": "f073b75a5277c51c2ce91dbdaf9197c9d82f3d7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f162d9ad_99a8bdcc",
@@ -105,6 +165,30 @@
       "writtenOn": "2022-03-28T17:28:18Z",
       "side": 1,
       "message": "i think that is wrapper over retry. I think you need or check that parent will be longer that this (timeOut\u003ecros.NormalBootingTime) or use direct ssh validate here.",
+      "range": {
+        "startLine": 22,
+        "startChar": 12,
+        "endLine": 22,
+        "endChar": 33
+      },
+      "revId": "f073b75a5277c51c2ce91dbdaf9197c9d82f3d7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45acd7ed_1b25e845",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/rpm/rpm.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-03-29T07:12:40Z",
+      "side": 1,
+      "message": "Thanks, I ended up using the direct ssh here.",
+      "parentUuid": "f162d9ad_99a8bdcc",
       "range": {
         "startLine": 22,
         "startChar": 12,
