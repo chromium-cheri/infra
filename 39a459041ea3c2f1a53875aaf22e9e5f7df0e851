@@ -86,6 +86,24 @@
       "parentUuid": "72f53eb6_c1c73be8",
       "revId": "39a459041ea3c2f1a53875aaf22e9e5f7df0e851",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3fe73a4_4cd2777a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-03-29T01:03:13Z",
+      "side": 1,
+      "message": "I was hoping that we\u0027d be able to land this sooner than later (i.e. today or tomorrow) so that we could start having builders which omit python2; How soon do you think those other CLs could land?\n\nAny opinions about moving the bulk of stuff deeper in the vpython folder vs. not?\n\nNote that having a vpython27 go package will likely require changing every vpython callsite in existance, which will likely be non-trivial (unless you\u0027re planning to also introduce additional vpython-\u003evpython27 symlinks. I wouldn\u0027t ever recommend a vpython-\u003evpython3X symlink though...)",
+      "parentUuid": "b4feddee_2aff049a",
+      "revId": "39a459041ea3c2f1a53875aaf22e9e5f7df0e851",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
