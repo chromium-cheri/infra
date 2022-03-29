@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d846d67a_b8f91205",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-03-29T01:43:01Z",
+      "side": 1,
+      "message": "PTAL; I moved all the vpython guts back and moved the cmd shells into .../cmd/vpython*",
+      "revId": "ddf241963ff098be3724b044bd096f7562d4fed9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
