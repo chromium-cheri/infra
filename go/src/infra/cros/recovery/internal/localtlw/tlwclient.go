@@ -16,6 +16,7 @@ import (
 	"go.chromium.org/luci/common/errors"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/codes"
+	"google.golang.org/grpc/metadata"
 	"google.golang.org/grpc/status"
 
 	fleet "infra/appengine/crosskylabadmin/api/fleet/v1"
@@ -833,6 +834,7 @@ func (c *tlwClient) UpdateDut(ctx context.Context, dut *tlw.Dut) error {
 	if dut == nil {
 		return errors.Reason("update DUT: DUT is not provided").Err()
 	}
+	ctx = setupContextNamespace(ctx, ufsUtil.OSNamespace)
 	dut, err := c.getDevice(ctx, dut.Name)
 	if err != nil {
 		return errors.Annotate(err, "update DUT %q", dut.Name).Err()
@@ -900,4 +902,10 @@ func servoContainerName(d *tlw.Dut) string {
 		return ""
 	}
 	return d.ServoHost.ContainerName
+}
+
+// setupContextNamespace sets namespace to the context for UFS client.
+func setupContextNamespace(ctx context.Context, namespace string) context.Context {
+	md := metadata.Pairs(ufsUtil.Namespace, namespace)
+	return metadata.NewOutgoingContext(ctx, md)
 }
