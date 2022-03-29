@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c604877_05971952",
+        "filename": "go/src/infra/appengine/weetbix/app/commitverifier_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-03-29T09:02:08Z",
+      "side": 1,
+      "message": "super nit: maybe add some spaces around %, and maybe some parenthese, at first I thought this was a typo.",
+      "range": {
+        "startLine": 286,
+        "startChar": 12,
+        "endLine": 286,
+        "endChar": 17
+      },
+      "revId": "a693b2781a122ae54a4813602ba578cdbea97d92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
