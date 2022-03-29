@@ -16,6 +16,24 @@
       "message": "If you want to support 32-bit architectures, you\u0027ll need to refactor shivas CLI binary not to depend on github.com/google/tink/go/aead (which doesn\u0027t compile for 32-bit targets).\n\ngithub.com/google/tink/go/aead is included by go.chromium.org/luci/server/secrets which is included by some your server-side code, which is likely linked to by shivas CLI (i.e. the client binary ends up depending on packages with service implementation guts, which is bad).",
       "revId": "2a03a9553b773ac757f5bb1745e4af49611ac1cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ed7aea5_ad0d80a7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-03-29T05:28:46Z",
+      "side": 1,
+      "message": "thanks! just found that it mistakenly includes a server-side. Refactoring.",
+      "parentUuid": "b899edb4_aba40c7c",
+      "revId": "2a03a9553b773ac757f5bb1745e4af49611ac1cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
