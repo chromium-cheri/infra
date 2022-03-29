@@ -103,6 +103,23 @@
       },
       "revId": "79a730756e5f3f92c9cc03bdaefc401fcb7f1ce7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6962ec9d_68bcdaca",
+        "filename": "go/src/infra/cros/karte/internal/frontend/frontend.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-03-29T17:55:54Z",
+      "side": 1,
+      "message": "You need to retry this.",
+      "revId": "79a730756e5f3f92c9cc03bdaefc401fcb7f1ce7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
