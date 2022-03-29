@@ -39,6 +39,30 @@
       },
       "revId": "96b1ea3498f73c763fba68b6573e99574a94f483",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f69a509_be39900c",
+        "filename": "go/src/infra/libs/skylab/buildbucket/labpack/labpack.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-29T21:04:38Z",
+      "side": 1,
+      "message": "Default value is down when we have. did not move as we have it there.",
+      "parentUuid": "4b019a2d_824da6f1",
+      "range": {
+        "startLine": 82,
+        "startChar": 2,
+        "endLine": 82,
+        "endChar": 49
+      },
+      "revId": "96b1ea3498f73c763fba68b6573e99574a94f483",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
