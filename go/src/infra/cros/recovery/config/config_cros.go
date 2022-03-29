@@ -16,6 +16,7 @@ func CrosRepairConfig() *Configuration {
 		PlanNames: []string{
 			PlanServo,
 			PlanCrOS,
+			PlanAndroid,
 			PlanChameleon,
 			PlanBluetoothPeer,
 			PlanWifiRouter,
@@ -24,6 +25,7 @@ func CrosRepairConfig() *Configuration {
 		Plans: map[string]*Plan{
 			PlanServo:         setAllowFail(servoRepairPlan(), true),
 			PlanCrOS:          setAllowFail(crosRepairPlan(), false),
+			PlanAndroid:       setAllowFail(androidPlan(), false),
 			PlanChameleon:     setAllowFail(chameleonPlan(), true),
 			PlanBluetoothPeer: setAllowFail(btpeerRepairPlan(), true),
 			PlanWifiRouter:    setAllowFail(wifiRouterRepairPlan(), true),
@@ -37,6 +39,7 @@ func CrosDeployConfig() *Configuration {
 		PlanNames: []string{
 			PlanServo,
 			PlanCrOS,
+			PlanAndroid,
 			PlanChameleon,
 			PlanBluetoothPeer,
 			PlanWifiRouter,
@@ -45,6 +48,7 @@ func CrosDeployConfig() *Configuration {
 		Plans: map[string]*Plan{
 			PlanServo:         setAllowFail(servoRepairPlan(), false),
 			PlanCrOS:          setAllowFail(crosDeployPlan(), false),
+			PlanAndroid:       setAllowFail(androidPlan(), false),
 			PlanChameleon:     setAllowFail(chameleonPlan(), true),
 			PlanBluetoothPeer: setAllowFail(btpeerRepairPlan(), true),
 			PlanWifiRouter:    setAllowFail(wifiRouterRepairPlan(), true),
