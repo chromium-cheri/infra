@@ -121,6 +121,8 @@ func (r *chromiumUpdateRun) Run(a subcommands.Application, args []string, env su
 }
 
 func (r *chromiumUpdateRun) newTokenSource(ctx context.Context) (oauth2.TokenSource, error) {
-	authenticator := auth.NewAuthenticator(ctx, auth.SilentLogin, r.params.Auth)
+	authOpts := r.params.Auth
+	authOpts.Scopes = append(authOpts.Scopes, bigquery.Scope)
+	authenticator := auth.NewAuthenticator(ctx, auth.SilentLogin, authOpts)
 	return authenticator.TokenSource()
 }
