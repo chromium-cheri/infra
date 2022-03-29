@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1555e7e_22e87b62",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/servod/servod.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-03-29T21:57:56Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d2ef14cd_c62e628f",
+      "range": {
+        "startLine": 109,
+        "startChar": 1,
+        "endLine": 115,
+        "endChar": 2
+      },
+      "revId": "b81f9ad302360a11e47964eac2166b09c9d8c8ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "52e9edf1_7727e9d8",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-03-28T17:42:08Z",
       "side": 1,
       "message": "please keep it only for servo_v3",
+      "range": {
+        "startLine": 117,
+        "startChar": 1,
+        "endLine": 118,
+        "endChar": 45
+      },
+      "revId": "b81f9ad302360a11e47964eac2166b09c9d8c8ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3a6fe61_ad829739",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/servod/servod.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-03-29T21:57:56Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "52e9edf1_7727e9d8",
       "range": {
         "startLine": 117,
         "startChar": 1,
