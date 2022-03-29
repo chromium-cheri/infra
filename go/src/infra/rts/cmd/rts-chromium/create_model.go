@@ -57,9 +57,10 @@ type createModelRun struct {
 	baseCommandRun
 	modelDir string
 
-	checkout    string
-	loadOptions git.LoadOptions
-	fg          *git.Graph
+	checkout     string
+	loadOptions  git.LoadOptions
+	fg           *git.Graph
+	stabilityMap map[string]bqStabilityRow
 
 	ev eval.Eval
 
@@ -166,7 +167,7 @@ func (r *createModelRun) writeFileGraph(ctx context.Context, fileName string) er
 func (r *createModelRun) writeStrategyConfig(ctx context.Context, fileName string) error {
 	// Compute max distance for change-log-based strategy.
 	logging.Infof(ctx, "Computing stats for the change-log-based strategy...")
-	changeLogRes, err := r.ev.EvaluateSafety(ctx, r.evalStrategy(&git.EdgeReader{
+	changeLogRes, err := r.ev.EvaluateSafety(ctx, r.evalStrategy(ctx, &git.EdgeReader{
 		ChangeLogDistanceFactor: 1,
 	}))
 	if err != nil {
@@ -175,7 +176,7 @@ func (r *createModelRun) writeStrategyConfig(ctx context.Context, fileName strin
 
 	// Compute max distance for file-structured-based strategy.
 	logging.Infof(ctx, "Computing stats for the file-structure-based strategy...")
-	fsRes, err := r.ev.EvaluateSafety(ctx, r.evalStrategy(&git.EdgeReader{
+	fsRes, err := r.ev.EvaluateSafety(ctx, r.evalStrategy(ctx, &git.EdgeReader{
 		FileStructureDistanceFactor: 1,
 	}))
 	if err != nil {
@@ -189,7 +190,7 @@ func (r *createModelRun) writeStrategyConfig(ctx context.Context, fileName strin
 		ChangeLogDistanceFactor:     100 / float64(changeLogRes.RejectionClosestDistanceStats.MaxNonInf),
 		FileStructureDistanceFactor: 100 / float64(fsRes.RejectionClosestDistanceStats.MaxNonInf),
 	}
-	res, err := r.ev.Run(ctx, r.evalStrategy(er))
+	res, err := r.ev.Run(ctx, r.evalStrategy(ctx, er))
 	if err != nil {
 		return err
 	}

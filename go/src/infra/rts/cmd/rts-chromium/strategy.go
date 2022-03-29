@@ -5,10 +5,15 @@
 package main
 
 import (
+	"bufio"
 	"context"
 	"fmt"
+	"io"
+	"os"
+	"os/exec"
 	"path"
 	"regexp"
+	"strconv"
 	"strings"
 
 	"go.chromium.org/luci/common/errors"
@@ -18,6 +23,10 @@ import (
 	"infra/rts/filegraph/git"
 	"infra/rts/presubmit/eval"
 	evalpb "infra/rts/presubmit/eval/proto"
+
+	"google.golang.org/api/iterator"
+
+	"cloud.google.com/go/bigquery"
 )
 
 // The range of the number of changed files to enable RTS.
@@ -103,7 +112,20 @@ func (r *selectRun) selectTests(skipFile func(*TestFile) error) (err error) {
 	return
 }
 
-func (r *createModelRun) evalStrategy(er *git.EdgeReader) eval.Strategy {
+type bqStabilityRow struct {
+	TestId            string `bigquery:"test_id"`
+	VariantHash       string `bigquery:"variant_hash"`
+	SixMonthFailCount int64  `bigquery:"six_month_fail_count"`
+	SixMonthRunCount  int64  `bigquery:"six_month_run_count"`
+	OneMonthFailCount int64  `bigquery:"one_month_fail_count"`
+	OneMonthRunCount  int64  `bigquery:"one_month_run_count"`
+	OneWeekFailCount  int64  `bigquery:"one_week_fail_count"`
+	OneWeekRunCount   int64  `bigquery:"one_week_run_count"`
+	Distance          float64
+	UseDistance       bool
+}
+
+func (r *createModelRun) evalStrategy(ctx context.Context, er *git.EdgeReader) eval.Strategy {
 	s := &git.SelectionStrategy{
 		Graph:      r.fg,
 		EdgeReader: er,
@@ -116,7 +138,18 @@ func (r *createModelRun) evalStrategy(er *git.EdgeReader) eval.Strategy {
 		},
 	}
 
-	return func(ctx context.Context, in eval.Input, out *eval.Output) error {
+	// Collect the test stability info once
+	if r.stabilityMap == nil {
+		test_stability, _ := queryStability(ctx, r.bqClient)
+
+		test_stability_map := make(map[string]bqStabilityRow)
+		for _, row := range test_stability {
+			test_stability_map[row.TestId] = row
+		}
+		r.stabilityMap = test_stability_map
+	}
+
+	return func(ctx context.Context, in eval.Input, out *eval.Output, i int) error {
 		for _, f := range in.ChangedFiles {
 			switch {
 			case f.Repo != "https://chromium.googlesource.com/chromium/src":
@@ -126,7 +159,68 @@ func (r *createModelRun) evalStrategy(er *git.EdgeReader) eval.Strategy {
 			}
 		}
 
+		// Get the distance
 		if err := s.SelectEval(ctx, in, out); err != nil {
+			return err
+		}
+
+		feature_file := "/usr/local/google/home/sshrimp/Documents/tf/PsFeatures_thread" + fmt.Sprint(i) + ".csv"
+		file, err := os.Create(feature_file)
+		writeCsvHeader(file)
+
+		if err != nil {
+			return err
+		}
+
+		// Construct the features
+		for i := range in.TestVariants {
+			row := r.stabilityMap[in.TestVariants[i].Id]
+			row.Distance = out.TestVariantAffectedness[i].Distance
+			row.UseDistance = out.TestVariantAffectedness[i].Distance != 0.0
+			writeCsv(file, row)
+		}
+		file.Close()
+
+		predictions_file := "/usr/local/google/home/sshrimp/Documents/tf/PsFeatures_thread" + fmt.Sprint(i) + "_predictions.csv"
+
+		// Predict
+		cmd := exec.Command("python3",
+			"/usr/local/google/home/sshrimp/chromium-checkouts/chrome_go/cr-infra-go-area/infra/go/src/infra/rts/cmd/rts-chromium/ml_cli.py",
+			"predict",
+			feature_file,
+			"--model",
+			"/usr/local/google/home/sshrimp/Documents/keras_model/",
+			"--output",
+			predictions_file)
+
+		if out, err := cmd.CombinedOutput(); err != nil {
+			fmt.Print(err)
+			fmt.Print(string(out))
+			return err
+		}
+
+		// Get back the predictions
+		file, err = os.Open(predictions_file)
+		if err != nil {
+			return err
+		}
+
+		defer file.Close()
+
+		scanner := bufio.NewScanner(file)
+		line_number := 0
+		for scanner.Scan() {
+			line := scanner.Text()
+			distance, err := strconv.ParseFloat(line, 64)
+
+			if err != nil {
+				return err
+			}
+
+			out.TestVariantAffectedness[line_number] = rts.Affectedness{Distance: distance}
+		}
+
+		if err := scanner.Err(); err != nil {
 			return err
 		}
 
@@ -139,3 +233,80 @@ func (r *createModelRun) evalStrategy(er *git.EdgeReader) eval.Strategy {
 		return nil
 	}
 }
+
+func writeCsvHeader(file io.Writer) {
+	fmt.Fprintf(file, "TestId,SixMonthRunCount,SixMonthFailCount,Distance,UseDistance\n")
+}
+
+func writeCsv(file io.Writer, row bqStabilityRow) {
+	fmt.Fprintf(file, "%v,", strings.ReplaceAll(row.TestId, ",", ";"))
+	fmt.Fprintf(file, "%v,", row.SixMonthRunCount)
+	fmt.Fprintf(file, "%v,", row.SixMonthFailCount)
+
+	// Training will handle missing values. This lets us continuously append
+	// without having to keep track of any running values.
+	if row.UseDistance {
+		fmt.Fprintf(file, "%f,", row.Distance)
+	} else {
+		fmt.Fprintf(file, ",")
+	}
+
+	fmt.Fprintf(file, "%v", row.UseDistance)
+	fmt.Fprintf(file, "\n")
+}
+
+func queryStability(ctx context.Context, bqClient *bigquery.Client) ([]bqStabilityRow, error) {
+	q := bqClient.Query(stability_query)
+	q.Parameters = []bigquery.QueryParameter{
+		{Name: "testSuite", Value: ""},
+		{Name: "builder", Value: "linux-rel"},
+	}
+
+	fmt.Printf("Querying for entries\n")
+	it, err := q.Read(ctx)
+	if err != nil {
+		return nil, err
+	}
+
+	rows := []bqStabilityRow{}
+	row := &bqStabilityRow{}
+	for {
+		if ctx.Err() != nil {
+			return nil, ctx.Err()
+		}
+		// Read the next row.
+		switch err := it.Next(row); {
+		case err == iterator.Done:
+			return rows, ctx.Err()
+		case err != nil:
+			return nil, err
+		}
+
+		rows = append(rows, *row)
+	}
+}
+
+const stability_query = `
+SELECT
+    ds.test_id test_id,
+    ds.variant_hash variant_hash,
+    ANY_VALUE(SUBSTR((SELECT v FROM ds.testVariant.variant v WHERE v LIKE 'builder:%'), 9)) as builder,
+    ANY_VALUE(SUBSTR((SELECT v FROM ds.testVariant.variant v WHERE v LIKE 'test_suite:%'), 12)) as test_suite,
+    SUM(ARRAY_LENGTH(ds.patchsets_with_failures)) six_month_fail_count,
+    SUM(ds.run_count) six_month_run_count,
+    SUM(IF(day > TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 30 DAY), ARRAY_LENGTH(ds.patchsets_with_failures), 0)) one_month_fail_count,
+    SUM(IF(day > TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 30 DAY), ds.run_count, 0)) one_month_run_count,
+    SUM(IF(day > TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 7 DAY), ARRAY_LENGTH(ds.patchsets_with_failures), 0)) one_week_fail_count,
+    SUM(IF(day > TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 7 DAY), ds.run_count, 0)) one_week_run_count,
+FROM
+    chrome-trooper-analytics.test_results.daily_summary ds
+WHERE
+    ds.day > TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 180 DAY)
+GROUP BY 
+    ds.test_id, ds.variant_hash
+HAVING 
+	(@testSuite = "" OR test_suite = @testSuite)
+    AND (@builder = "" OR builder = @builder)
+    AND six_month_run_count IS NOT NULL
+    AND six_month_run_count > 0
+`
