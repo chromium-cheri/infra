@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d62f76c_915f673e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-03-29T17:54:46Z",
+      "side": 1,
+      "message": "Yes. I wrote a message (note to reviewers). Parts of it are WIP, parts of it are not. I\u0027m trying to get early feedback in case I need to change stuff.",
+      "parentUuid": "811da8c9_15dff60c",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 5
+      },
+      "revId": "79a730756e5f3f92c9cc03bdaefc401fcb7f1ce7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "e779e8de_fa483a09",
