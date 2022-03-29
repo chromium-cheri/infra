@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93f77a1d_21595cc9",
+        "filename": "go/src/infra/cmd/shivas/cmdhelp/description.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 2135,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-29T18:53:15Z",
+      "side": 1,
+      "message": "is json new way to pass data or we will use old way to request each data per separate field?",
+      "revId": "85f50f90a1c336bcaef4eac08ac6d4e3ce6203fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04e51f90_ffb2cbbc",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/peripherals/wifi.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-29T18:53:15Z",
+      "side": 1,
+      "message": "if not mistaken then it tells that device found is not a dut? if yes, please update the message.",
+      "range": {
+        "startLine": 108,
+        "startChar": 31,
+        "endLine": 108,
+        "endChar": 65
+      },
+      "revId": "85f50f90a1c336bcaef4eac08ac6d4e3ce6203fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d739414_e875d021",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/peripherals/wifi.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-29T18:53:15Z",
+      "side": 1,
+      "message": "if not mistake, wifi features is combinatoin of features from routers? if yes, why not just collect from rest or router at the end?",
+      "revId": "85f50f90a1c336bcaef4eac08ac6d4e3ce6203fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "edd86e87_b9f4945b",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/peripherals/wifi.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-29T18:53:15Z",
+      "side": 1,
+      "message": "why not use json parser instead creating own format? if that is not a json then we do not need use `{}` in param and specify format",
+      "revId": "85f50f90a1c336bcaef4eac08ac6d4e3ce6203fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
