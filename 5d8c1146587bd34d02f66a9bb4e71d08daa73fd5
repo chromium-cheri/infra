@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b127e71_0af26b55",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1202834
+      },
+      "writtenOn": "2022-03-29T21:01:38Z",
+      "side": 1,
+      "message": "LGTM on the representing the devboard requirements front.  Might be able to tweak the debug cable representation to avoid change in the future.",
+      "revId": "5d8c1146587bd34d02f66a9bb4e71d08daa73fd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

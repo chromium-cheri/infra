@@ -126,6 +126,24 @@
       "message": "Can this be named something like unique_id for sake of generality?  Or alternatively to be more extensible, make Devboard a oneof {Andreiboard, DragonClaw, IceTower, etc ...}? (this would also remove the need for board_name)",
       "revId": "2ed185b0e8e367967b9a6316cb2dfbda35610abd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c37d77f_affec365",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/machine.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1202834
+      },
+      "writtenOn": "2022-03-29T21:01:38Z",
+      "side": 1,
+      "message": "Focusing on the parameter of changing fields here being hard, I see ultradebug_serial can be empty, so that seems reasonable as a hypderdebug_serial field could be added.  Perhaps it would avoid some pain in the future to just be: debug_serial or debug_cable_serial, since we know we will need to be tracking hyperdebug serials in addition to ultradebug serials?",
+      "parentUuid": "9c10d0db_35c61944",
+      "revId": "2ed185b0e8e367967b9a6316cb2dfbda35610abd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
