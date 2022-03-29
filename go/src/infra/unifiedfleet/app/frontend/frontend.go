@@ -6,6 +6,7 @@ package frontend
 
 import (
 	"context"
+	"log"
 	"strings"
 
 	"github.com/golang/protobuf/proto"
@@ -20,12 +21,15 @@ import (
 )
 
 // InstallServices installs ...
-func InstallServices(apiServer *prpc.Server) {
+func InstallServices(apiServer *prpc.Server, ctx context.Context) {
 	apiServer.AccessControl = prpc.AllowOriginAll
 	api.RegisterFleetServer(apiServer, &api.DecoratedFleet{
 		Service: &FleetServerImpl{},
 		Prelude: checkAccess,
 	})
+	if err := backfillBluetoothPeers(ctx); err != nil {
+		log.Printf("Failed to backfill Bluetooth peers: %v", err)
+	}
 }
 
 // InstallHandlers installs non PRPC handlers

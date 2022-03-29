@@ -60,7 +60,7 @@ func main() {
 		srv.Context = external.WithServerInterface(srv.Context)
 		srv.RegisterUnaryServerInterceptor(versionInterceptor)
 		srv.RegisterUnaryServerInterceptor(namespaceInterceptor)
-		frontend.InstallServices(srv.PRPC)
+		frontend.InstallServices(srv.PRPC, srv.Context)
 
 		// Add authenticator for handling JWT tokens. This is required to
 		// authenticate PubSub push responses sent as HTTP POST requests. See
