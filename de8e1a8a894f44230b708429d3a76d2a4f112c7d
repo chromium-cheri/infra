@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "f5c5a4f4_a75c3964",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2022-03-29T18:24:24Z",
+      "side": 1,
+      "message": "Looks like I just didn\u0027t hit save on my edits lol",
+      "parentUuid": "f67d15c5_e7110669",
+      "revId": "de8e1a8a894f44230b708429d3a76d2a4f112c7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "2ae48af0_6777302b",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -70,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e56aec72_d2679fdc",
+        "filename": "go/src/infra/go.sum",
+        "patchSetId": 1
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2022-03-29T18:24:24Z",
+      "side": 1,
+      "message": "Any idea if these need to be somehow removed then? I would think that wouldn\u0027t cause my CL to require them but I get hit by presubmit errors if I don\u0027t include this change",
+      "parentUuid": "b3026cc1_24b14411",
+      "revId": "de8e1a8a894f44230b708429d3a76d2a4f112c7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8dcc0c11_f660298c",
@@ -87,6 +123,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "33ca071d_ebe13ede",
+        "filename": "go/src/infra/rts/cmd/rts-ml-data/gen_training_data.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2022-03-29T18:24:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8dcc0c11_f660298c",
+      "revId": "de8e1a8a894f44230b708429d3a76d2a4f112c7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b41b7fa9_3a2251dc",
@@ -100,6 +154,24 @@
       "writtenOn": "2022-03-29T01:02:19Z",
       "side": 1,
       "message": "Can we use standard 3 part for loop syntax here? E.g. what might simplify it is if we store a \"lastChangeId\", and then use a single for loop with standard syntax, and a special case for lastChangeId !\u003d changeId. Lmk if you\u0027d like some more concrete code.",
+      "revId": "de8e1a8a894f44230b708429d3a76d2a4f112c7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c167fdc4_028e7d60",
+        "filename": "go/src/infra/rts/cmd/rts-ml-data/gen_training_data.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2022-03-29T18:24:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b41b7fa9_3a2251dc",
       "revId": "de8e1a8a894f44230b708429d3a76d2a4f112c7d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -123,6 +195,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f80191ff_60681fcc",
+        "filename": "go/src/infra/rts/cmd/rts-ml-data/gen_training_data.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2022-03-29T18:24:24Z",
+      "side": 1,
+      "message": "Maybe. I did tried to and it reached the max row size since so many entries get put in a single row so there\u0027s not a straight forward solution that I\u0027m aware of. Eventually maybe we want to limit the number per row anyway since we\u0027re down-sampling the results",
+      "parentUuid": "124f3cd8_bfae178f",
+      "revId": "de8e1a8a894f44230b708429d3a76d2a4f112c7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5c451be3_ad543546",
         "filename": "go/src/infra/rts/cmd/rts-ml-data/gen_training_data.go",
         "patchSetId": 1
@@ -134,6 +224,24 @@
       "writtenOn": "2022-03-29T01:02:19Z",
       "side": 1,
       "message": "Let\u0027s stick to camelCase.",
+      "revId": "de8e1a8a894f44230b708429d3a76d2a4f112c7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39d0316c_8355fbc0",
+        "filename": "go/src/infra/rts/cmd/rts-ml-data/gen_training_data.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2022-03-29T18:24:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c451be3_ad543546",
       "revId": "de8e1a8a894f44230b708429d3a76d2a4f112c7d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -155,6 +263,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8faef54_a97868ab",
+        "filename": "go/src/infra/rts/cmd/rts-ml-data/gen_training_data.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2022-03-29T18:24:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "04cbfc9e_35bc2737",
+      "revId": "de8e1a8a894f44230b708429d3a76d2a4f112c7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b2938e8a_2f85d46c",
@@ -168,6 +294,24 @@
       "writtenOn": "2022-03-29T01:02:19Z",
       "side": 1,
       "message": "Shall we give the user some progress in stdout, as this feels like it might take a while.",
+      "revId": "de8e1a8a894f44230b708429d3a76d2a4f112c7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90c3e1d5_afeb29d8",
+        "filename": "go/src/infra/rts/cmd/rts-ml-data/gen_training_data.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2022-03-29T18:24:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b2938e8a_2f85d46c",
       "revId": "de8e1a8a894f44230b708429d3a76d2a4f112c7d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -191,6 +335,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e2dc4cd8_e3511e59",
+        "filename": "go/src/infra/rts/cmd/rts-ml-data/gen_training_data.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2022-03-29T18:24:24Z",
+      "side": 1,
+      "message": "This is no longer a time range. It needs to simulate the stability on the day the results came in so it\u0027ll need to be run once per day (or a much more complex query that probably won\u0027t fit in memory anyway)",
+      "parentUuid": "beb0c627_9b570188",
+      "revId": "de8e1a8a894f44230b708429d3a76d2a4f112c7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "85b1009d_8a7d07ad",
         "filename": "go/src/infra/rts/cmd/rts-ml-data/gen_training_data.go",
         "patchSetId": 1
@@ -202,6 +364,24 @@
       "writtenOn": "2022-03-29T01:02:19Z",
       "side": 1,
       "message": "What is up with the 8 day weeks and 31 day months (much more concerned about the 8 day weeks)? Would \u003e\u003d 7 days work?",
+      "revId": "de8e1a8a894f44230b708429d3a76d2a4f112c7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50843741_cba81bfc",
+        "filename": "go/src/infra/rts/cmd/rts-ml-data/gen_training_data.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2022-03-29T18:24:24Z",
+      "side": 1,
+      "message": "The key to this is the between below. This is to account for a day delay between when the stability info is created and being digested into the daily summary table",
+      "parentUuid": "85b1009d_8a7d07ad",
       "revId": "de8e1a8a894f44230b708429d3a76d2a4f112c7d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -225,6 +405,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a7dbe2b7_a858fef1",
+        "filename": "go/src/infra/rts/cmd/rts-ml-data/gen_training_data.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2022-03-29T18:24:24Z",
+      "side": 1,
+      "message": "This runs per day. We don\u0027t want to apply the stability info as it was that day to any others",
+      "parentUuid": "2c8a29ac_89216c58",
+      "revId": "de8e1a8a894f44230b708429d3a76d2a4f112c7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "49e62752_d354a6e2",
         "filename": "go/src/infra/rts/cmd/rts-ml-data/gen_training_data.go",
         "patchSetId": 1
@@ -236,6 +434,24 @@
       "writtenOn": "2022-03-29T01:02:19Z",
       "side": 1,
       "message": "Is this on purpose?",
+      "revId": "de8e1a8a894f44230b708429d3a76d2a4f112c7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41300c70_2514abaf",
+        "filename": "go/src/infra/rts/cmd/rts-ml-data/gen_training_data.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2022-03-29T18:24:24Z",
+      "side": 1,
+      "message": "Yeah, it might need to be removed but including try jobs with no failures is just going to drown out the test failures so this seems like the best way handle it for now",
+      "parentUuid": "49e62752_d354a6e2",
       "revId": "de8e1a8a894f44230b708429d3a76d2a4f112c7d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -257,6 +473,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "453d8305_1604f69d",
+        "filename": "go/src/infra/rts/cmd/rts-ml-data/gen_training_data.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2022-03-29T18:24:24Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5960466d_08e69502",
+      "revId": "de8e1a8a894f44230b708429d3a76d2a4f112c7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "16e70b8b_9cc260f8",
@@ -270,6 +504,24 @@
       "writtenOn": "2022-03-29T01:02:19Z",
       "side": 1,
       "message": "Isn\u0027t a failure just \"any unexpected\"? Why are we looking for \"all unexpected\"?",
+      "revId": "de8e1a8a894f44230b708429d3a76d2a4f112c7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "891a966e_4b2bc028",
+        "filename": "go/src/infra/rts/cmd/rts-ml-data/gen_training_data.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2022-03-29T18:24:24Z",
+      "side": 1,
+      "message": "No, those are flakes. I\u0027m pretty sure that\u0027s how the eval/testing handles test status. Tests are sticky pass if that makes sense",
+      "parentUuid": "16e70b8b_9cc260f8",
       "revId": "de8e1a8a894f44230b708429d3a76d2a4f112c7d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
