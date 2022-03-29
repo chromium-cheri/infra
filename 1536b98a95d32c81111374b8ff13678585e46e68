@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fec22fd6_c5e81030",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-29T22:05:44Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "1536b98a95d32c81111374b8ff13678585e46e68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6d56823_694ad0d0",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/servod/servod.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-29T22:05:44Z",
+      "side": 1,
+      "message": "please add TODO to remove later when data will pass by request.",
+      "revId": "1536b98a95d32c81111374b8ff13678585e46e68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1110857e_9c87ade5",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/servod/servod.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-29T22:05:44Z",
+      "side": 1,
+      "message": "i think just inline it will be easy to read and not ned to create it above. \n`isLabstation :\u003d strings.HasSuffix(strings.TrimSpace(r.Stdout), \"labstation\")`",
+      "range": {
+        "startLine": 110,
+        "startChar": 1,
+        "endLine": 112,
+        "endChar": 2
+      },
+      "revId": "1536b98a95d32c81111374b8ff13678585e46e68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1369ddb9_d9b59069",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/servod/servod.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-29T22:05:44Z",
+      "side": 1,
+      "message": "please add debug log to tell started and now we wait by servodtool.",
+      "revId": "1536b98a95d32c81111374b8ff13678585e46e68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
