@@ -184,24 +184,23 @@ func getProject(ctx context.Context) string {
 	return ctx.Value(projectKey).(string)
 }
 
-func exportToBQ(ctx context.Context, f func(ctx context.Context, bqClient *bigquery.Client) error) (err error) {
+func exportToBQ(ctx context.Context, f func(ctx context.Context, bqClient *bigquery.Client) error) error {
+	var err error
 	for _, ns := range util.ClientToDatastoreNamespace {
 		newCtx, err1 := util.SetupDatastoreNamespace(ctx, ns)
 		if ns == "" {
 			// This is only for printing error message for default namespace.
 			ns = "default"
 		}
-		logging.Debugf(newCtx, "Exporting to BQ for namespace %q", ns)
+		logging.Infof(newCtx, "Exporting to BQ for namespace %q", ns)
 		if err1 != nil {
-			err1 = errors.Annotate(err, "Setting namespace %q failed. BQ export skipped for the namespace %q", ns, ns).Err()
-			logging.Errorf(ctx, err.Error())
+			logging.Errorf(ctx, "Setting namespace %q failed, BQ export skipped: %s", ns, err1.Error())
 			err = errors.NewMultiError(err, err1)
 			continue
 		}
 		err1 = f(newCtx, get(newCtx))
 		if err1 != nil {
-			err1 = errors.Annotate(err, "BQ export failed for the namespace %q", ns).Err()
-			logging.Errorf(ctx, err.Error())
+			logging.Errorf(ctx, "BQ export failed for the namespace %q: %s", ns, err1.Error())
 			err = errors.NewMultiError(err, err1)
 		}
 	}
