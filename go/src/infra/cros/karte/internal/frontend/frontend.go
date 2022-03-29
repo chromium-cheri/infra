@@ -163,11 +163,11 @@ func (k *karteFrontend) PersistActionRange(ctx context.Context, req *kartepb.Per
 	return k.persistActionRangeImpl(ctx, client)
 }
 
-// persistBQIf is the subset of the BigQuery interface used by the implementation of persistAction.
-type persistBQIf interface{}
+// bqPersister is the subset of the BigQuery interface used by the implementation of persistAction.
+type bqPersister interface{}
 
 // persistActionRangeImpl is the implementation of persist range action.
-func (_ *karteFrontend) persistActionRangeImpl(ctx context.Context, _ persistBQIf) (*kartepb.PersistActionRangeResponse, error) {
+func (_ *karteFrontend) persistActionRangeImpl(ctx context.Context, _ bqPersister) (*kartepb.PersistActionRangeResponse, error) {
 	return &kartepb.PersistActionRangeResponse{
 		Succeeded:      true,
 		CreatedRecords: 1,
