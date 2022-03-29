@@ -16,6 +16,23 @@
       "message": "Example\n\n```\n2022/03/29 02:56:49 Will add to chromeos15-row8-rack10-host5: [raspberry_pi:{hostname:\"chromeos15-row8-rack10-host5-btpeer0\" state:WORKING} raspberry_pi:{hostname:\"chromeos15-row8-rack10-host5-btpeer1\" state:WORKING} raspberry_pi:{hostname:\"chromeos15-row8-rack10-host5-btpeer2\" state:WORKING} raspberry_pi:{hostname:\"chromeos15-row8-rack10-host5-btpeer3\" state:WORKING}]\n```",
       "revId": "686808954a1ef2c55da65eab24c5df106e0dff4a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59b22927_9da8c8df",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/inventory.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 880,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-03-29T03:11:50Z",
+      "side": 1,
+      "message": "Consider to add something like:\n```\np :\u003d lse.GetChromeosMachineLse().GetDeviceLse().GetDut().GetPeripherals()\nif len(p.BluetoothPeers) \u003d\u003d btpN {\n    continue\n}\n```\nAnd then you can just exit right away if encounter any error on update, instead of append the error and handle later. Which will break less DUTs in case anything goes wrong.",
+      "revId": "686808954a1ef2c55da65eab24c5df106e0dff4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
