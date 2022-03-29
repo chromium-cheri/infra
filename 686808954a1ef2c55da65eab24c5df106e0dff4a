@@ -33,6 +33,24 @@
       "message": "Consider to add something like:\n```\np :\u003d lse.GetChromeosMachineLse().GetDeviceLse().GetDut().GetPeripherals()\nif len(p.BluetoothPeers) \u003d\u003d btpN {\n    continue\n}\n```\nAnd then you can just exit right away if encounter any error on update, instead of append the error and handle later. Which will break less DUTs in case anything goes wrong.",
       "revId": "686808954a1ef2c55da65eab24c5df106e0dff4a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ec5fd6f_fd2779fa",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/inventory.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 880,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2022-03-29T05:47:46Z",
+      "side": 1,
+      "message": "Good idea to do some defensive sanity checking. I did the following instead.\n\n```\nif len(p.BluetoothPeers) \u003e 0 {\n    continue\n}\n```\n\nVery conservative.",
+      "parentUuid": "59b22927_9da8c8df",
+      "revId": "686808954a1ef2c55da65eab24c5df106e0dff4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
