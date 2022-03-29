@@ -7,6 +7,7 @@ package frontend
 import (
 	"context"
 	"fmt"
+	"log"
 
 	empty "github.com/golang/protobuf/ptypes/empty"
 	"go.chromium.org/luci/common/errors"
@@ -19,10 +20,12 @@ import (
 
 	invV2Api "infra/appengine/cros/lab_inventory/api/v1"
 	ufspb "infra/unifiedfleet/api/v1/models"
+	chromeosLab "infra/unifiedfleet/api/v1/models/chromeos/lab"
 	ufsAPI "infra/unifiedfleet/api/v1/rpc"
 	"infra/unifiedfleet/app/controller"
 	"infra/unifiedfleet/app/external"
 	"infra/unifiedfleet/app/model/inventory"
+	"infra/unifiedfleet/app/model/state"
 	"infra/unifiedfleet/app/util"
 )
 
@@ -843,4 +846,55 @@ func getMachineLseIfExists(ctx context.Context, id, hostname string) (*ufspb.Mac
 		lse = machinelses[0]
 	}
 	return lse, nil
+}
+
+func backfillBluetoothPeers(ctx context.Context) error {
+	resp, err := state.GetAllDutStates(ctx)
+	if err != nil {
+		return err
+	}
+	log.Printf("Got %d DUTs", len(resp.Passed()))
+
+	dutsToBTPS := make(map[string]int32)
+	for _, e := range resp.Passed() {
+		ds := e.Data.(*chromeosLab.DutState)
+		if ds.GetWorkingBluetoothBtpeer() == 0 {
+			continue
+		}
+		dutsToBTPS[ds.GetHostname()] = ds.GetWorkingBluetoothBtpeer()
+	}
+	log.Printf("Got %d DUTs with working BTPs", len(dutsToBTPS))
+
+	var errs []error
+	for dut, btpN := range dutsToBTPS {
+		lse, err := inventory.GetMachineLSE(ctx, dut)
+		if err != nil {
+			errs = append(errs, fmt.Errorf("inventory: failed to get %s: %v", dut, err))
+			continue
+		}
+
+		var btps []*chromeosLab.BluetoothPeer
+		for i := 0; i < int(btpN); i++ {
+			btps = append(btps, &chromeosLab.BluetoothPeer{
+				Device: &chromeosLab.BluetoothPeer_RaspberryPi{
+					RaspberryPi: &chromeosLab.RaspberryPi{
+						Hostname: fmt.Sprintf("%s-btpeer%d", dut, i),
+						State:    chromeosLab.PeripheralState_WORKING,
+					},
+				},
+			})
+		}
+
+		p := lse.GetChromeosMachineLse().GetDeviceLse().GetDut().GetPeripherals()
+		p.BluetoothPeers = btps
+		if _, err := inventory.UpdateMachineLSE(ctx, lse); err != nil {
+			errs = append(errs, fmt.Errorf("inventory: failed to update machine %s: %v", dut, err))
+		}
+	}
+
+	if len(errs) == 0 {
+		return nil
+	}
+	log.Printf("Encountered %d errors while updating BTPs", len(errs))
+	return fmt.Errorf("%v", errs)
 }
