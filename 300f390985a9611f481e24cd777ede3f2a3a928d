@@ -63,6 +63,30 @@
       },
       "revId": "300f390985a9611f481e24cd777ede3f2a3a928d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56d75f18_fd4a9d6e",
+        "filename": "go/src/infra/tools/dirmd/cli/cmd_update.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-03-29T21:14:30Z",
+      "side": 1,
+      "message": "Thanks! Done.",
+      "parentUuid": "6b1adcfd_1e4331e4",
+      "range": {
+        "startLine": 124,
+        "startChar": 13,
+        "endLine": 124,
+        "endChar": 26
+      },
+      "revId": "300f390985a9611f481e24cd777ede3f2a3a928d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
