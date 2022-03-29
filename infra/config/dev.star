@@ -189,6 +189,67 @@ adhoc_builder(
     schedule = "with 10m interval",
 )
 
+adhoc_builder(
+    name = "linux-rel-buildbucket",
+    os = "Ubuntu-18.04",
+    executable = luci.recipe(
+        name = "placeholder",
+        cipd_package = "infra/recipe_bundles/chromium.googlesource.com/infra/luci/recipes-py",
+        use_python3 = True,
+    ),
+    properties = {
+        "status": "SUCCESS",
+        "steps": [
+            {
+                "name": "can_outlive_parent child",
+                "child_build": {
+                    "buildbucket": {
+                        "builder": {
+                            "project": "chromium",
+                            "bucket": "ci",
+                            "builder": "linux-rel-buildbucket-child",
+                        },
+                    },
+                    "with_swarming_parent_run_id": False,
+                },
+            },
+            {
+                "name": "cannot_outlive_parent child",
+                "child_build": {
+                    "buildbucket": {
+                        "builder": {
+                            "project": "chromium",
+                            "bucket": "ci",
+                            "builder": "linux-rel-buildbucket-child",
+                        },
+                    },
+                    "with_swarming_parent_run_id": True,
+                },
+            },
+            {
+                "name": "sleep",
+                "fake_step": {
+                    "duration_secs": 60,
+                },
+            },
+        ],
+    },
+    schedule = "with 10m interval",
+)
+
+adhoc_builder(
+    name = "linux-rel-buildbucket-child",
+    os = "Ubuntu-18.04",
+    executable = luci.recipe(
+        name = "placeholder",
+        cipd_package = "infra/recipe_bundles/chromium.googlesource.com/infra/luci/recipes-py",
+        use_python3 = True,
+    ),
+    properties = {
+        "status": "SUCCESS",
+    },
+)
+
 luci.notifier(
     name = "nodir-spam",
     on_success = True,
