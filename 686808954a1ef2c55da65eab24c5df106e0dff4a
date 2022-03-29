@@ -1,5 +1,23 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0040a38_f53a48cf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2022-03-29T02:59:06Z",
+      "side": 1,
+      "message": "Example\n\n```\n2022/03/29 02:56:49 Will add to chromeos15-row8-rack10-host5: [raspberry_pi:{hostname:\"chromeos15-row8-rack10-host5-btpeer0\" state:WORKING} raspberry_pi:{hostname:\"chromeos15-row8-rack10-host5-btpeer1\" state:WORKING} raspberry_pi:{hostname:\"chromeos15-row8-rack10-host5-btpeer2\" state:WORKING} raspberry_pi:{hostname:\"chromeos15-row8-rack10-host5-btpeer3\" state:WORKING}]\n```",
+      "revId": "686808954a1ef2c55da65eab24c5df106e0dff4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
