@@ -16,6 +16,24 @@
       "message": "Will first run with this removed and instead logged.",
       "revId": "163620cc55b023cec7a772488676bd331d23d68a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfb928d1_b2c8c094",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/inventory.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 890,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2022-03-29T02:27:47Z",
+      "side": 1,
+      "message": "Basically,\n\n```\n\t\tif false {\n\t\t\tif _, err :\u003d inventory.UpdateMachineLSE(ctx, lse); err !\u003d nil {\n\t\t\t\terrs \u003d append(errs, fmt.Errorf(\"inventory: failed to update machine %s: %v\", dut, err))\n\t\t\t}\n\t\t} else {\n\t\t\tlog.Printf(\"Will add to %s: %v\", dut, btps)\n\t\t}\n```",
+      "parentUuid": "cc2b1730_5fa75d17",
+      "revId": "163620cc55b023cec7a772488676bd331d23d68a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
