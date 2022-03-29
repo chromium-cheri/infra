@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ce9bf5d_933ec3cb",
+        "filename": "go/src/infra/cros/cmd/manifest_doctor/public_buildspec.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1524007
+      },
+      "writtenOn": "2022-03-29T21:13:07Z",
+      "side": 1,
+      "message": "do you want to annotate the error with a message similar to the other failures above?",
+      "range": {
+        "startLine": 232,
+        "startChar": 12,
+        "endLine": 232,
+        "endChar": 15
+      },
+      "revId": "95111359189cfa2803a0726839fe052d24e2fff5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b85924d9_d4d9d93e",
+        "filename": "go/src/infra/cros/cmd/manifest_doctor/public_buildspec.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1524007
+      },
+      "writtenOn": "2022-03-29T21:13:07Z",
+      "side": 1,
+      "message": "ditto?",
+      "range": {
+        "startLine": 250,
+        "startChar": 13,
+        "endLine": 250,
+        "endChar": 16
+      },
+      "revId": "95111359189cfa2803a0726839fe052d24e2fff5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5697261c_c159e070",
+        "filename": "go/src/infra/cros/cmd/manifest_doctor/public_buildspec.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1524007
+      },
+      "writtenOn": "2022-03-29T21:13:07Z",
+      "side": 1,
+      "message": "this section seems to be copy-pasta, worth extracting to a method?",
+      "range": {
+        "startLine": 265,
+        "startChar": 0,
+        "endLine": 272,
+        "endChar": 4
+      },
+      "revId": "95111359189cfa2803a0726839fe052d24e2fff5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
