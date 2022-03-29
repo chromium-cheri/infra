@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "9058db30_ecb7647a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2022-03-29T20:35:13Z",
+      "side": 1,
+      "message": "Ending a day before the provided day. The important part is it doesn\u0027t use the day this query is being run anymore which was leaking the test failure into the training data (which caused a very high attribution for 7 day failure rate in autotfx)",
+      "parentUuid": "eb565368_1ca68f38",
+      "revId": "347d16254a786c15419eac4b641fafe0ffdb2168",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "5434a14f_cb4f0c1e",
@@ -52,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "20f9fe34_016e3f29",
+        "filename": "go/src/infra/rts/cmd/rts-ml-data/gen_training_data.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2022-03-29T20:35:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f1cdff6_d5a420fc",
+      "revId": "347d16254a786c15419eac4b641fafe0ffdb2168",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "abad9d0b_b025d8c2",
@@ -69,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c793f933_2be54d8a",
+        "filename": "go/src/infra/rts/cmd/rts-ml-data/gen_training_data.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2022-03-29T20:35:13Z",
+      "side": 1,
+      "message": "Oops, fixed on the wrong branch",
+      "parentUuid": "abad9d0b_b025d8c2",
+      "revId": "347d16254a786c15419eac4b641fafe0ffdb2168",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e95808e4_785f589e",
@@ -82,6 +136,24 @@
       "writtenOn": "2022-03-29T18:51:46Z",
       "side": 1,
       "message": "I think this can be just a `if len(rows) \u003d\u003d 0 { return 0 }`, and then dedent the rest?",
+      "revId": "347d16254a786c15419eac4b641fafe0ffdb2168",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afbdb4a2_b64d6279",
+        "filename": "go/src/infra/rts/cmd/rts-ml-data/gen_training_data.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2022-03-29T20:35:13Z",
+      "side": 1,
+      "message": "I don\u0027t think so, this is a loop. Maybe this comment was put in the wrong spot or I\u0027m misreading something",
+      "parentUuid": "e95808e4_785f589e",
       "revId": "347d16254a786c15419eac4b641fafe0ffdb2168",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -116,6 +188,24 @@
       "writtenOn": "2022-03-29T18:51:46Z",
       "side": 1,
       "message": "Nit: an early return in the `if` is preferable to an else clause",
+      "revId": "347d16254a786c15419eac4b641fafe0ffdb2168",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f72b2cbd_c4dfbf74",
+        "filename": "go/src/infra/rts/cmd/rts-ml-data/gen_training_data.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2022-03-29T20:35:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "759e2c77_3e7e3358",
       "revId": "347d16254a786c15419eac4b641fafe0ffdb2168",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

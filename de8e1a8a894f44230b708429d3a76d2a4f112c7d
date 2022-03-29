@@ -229,6 +229,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebe42d0a_700fe80f",
+        "filename": "go/src/infra/rts/cmd/rts-ml-data/gen_training_data.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2022-03-29T20:35:13Z",
+      "side": 1,
+      "message": "Putting this in as a comment for something we can do",
+      "parentUuid": "eac09baa_fd1af183",
+      "revId": "de8e1a8a894f44230b708429d3a76d2a4f112c7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5c451be3_ad543546",
@@ -387,6 +405,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa4ed865_701f141d",
+        "filename": "go/src/infra/rts/cmd/rts-ml-data/gen_training_data.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2022-03-29T20:35:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "31df0481_005b292a",
+      "revId": "de8e1a8a894f44230b708429d3a76d2a4f112c7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "85b1009d_8a7d07ad",
@@ -436,6 +472,24 @@
       "side": 1,
       "message": "This still comes out to 7 days though because of the \u003e, right?",
       "parentUuid": "50843741_cba81bfc",
+      "revId": "de8e1a8a894f44230b708429d3a76d2a4f112c7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79aaccae_10cfce8d",
+        "filename": "go/src/infra/rts/cmd/rts-ml-data/gen_training_data.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2022-03-29T20:35:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bfb7b35f_ebfd0fc5",
       "revId": "de8e1a8a894f44230b708429d3a76d2a4f112c7d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
