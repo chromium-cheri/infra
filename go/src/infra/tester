@@ -1,0 +1,43 @@
+#!/bin/sh
+
+# Run go test and go test -race in a slightly modified environment.
+# This environment stubs out version control commands (git and repo) and
+# replaces them with shell scripts that successfully do nothing.
+#
+# Note that we have to trick the go tool too since it does some VCS sniffing.
+
+die() { printf '%s\n' "$@"; exit 1; }
+
+1>/dev/null type cat || die 'no cat'
+1>/dev/null type chmod || die 'no chmod'
+1>/dev/null type mkdir || die 'no mkdir'
+1>/dev/null type mktemp || die 'no mktemp'
+
+t="$(mktemp -d)"  || die 'cannot make temporary directory'
+mkdir -p "$t"/bin || die 'cannot make bin'
+
+cat <<'EOF' > "$t"/bin/git
+#!/bin/sh
+echo 38766e8e-4edc-40d8-b540-091a809dcd03
+1>&2 echo 'fake git: successfully do nothing!'
+exit 0
+EOF
+chmod a+xr "$t"/bin/git || die 'failed to make fake git executable'
+
+cat <<'EOF' > "$t"/bin/repo
+#!/bin/sh
+echo 38766e8e-4edc-40d8-b540-091a809dcd03
+1>&2 echo 'fake repo: successfully do nothing!'
+exit 0
+EOF
+chmod a+xr "$t"/bin/repo || die 'failed to make fake git executable'
+
+PATH="$t/bin:$PATH"
+test "$(type -p git)" = "$t"/bin/git || die 'fake git is not first on path'
+
+# Now we can begin, run the tests!
+# Make sure we direct go not to try to interact with the version control system.
+
+go vet  -buildvcs=false ./... || die 'exiting early, go vet failures'
+go test -buildvcs=false ./...
+go test -buildvcs=false -race ./...
