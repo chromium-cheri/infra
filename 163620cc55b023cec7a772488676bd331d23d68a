@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc2b1730_5fa75d17",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/inventory.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 890,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2022-03-29T02:23:58Z",
+      "side": 1,
+      "message": "Will first run with this removed and instead logged.",
+      "revId": "163620cc55b023cec7a772488676bd331d23d68a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
