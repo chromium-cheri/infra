@@ -7,7 +7,7 @@ import (
 
 	proto "github.com/golang/protobuf/proto"
 
-	emptypb "google.golang.org/protobuf/types/known/emptypb"
+	google_protobuf "google.golang.org/protobuf/types/known/emptypb"
 )
 
 type DecoratedCron struct {
@@ -25,7 +25,7 @@ type DecoratedCron struct {
 	Postlude func(ctx context.Context, methodName string, rsp proto.Message, err error) error
 }
 
-func (s *DecoratedCron) TriggerCronJob(ctx context.Context, req *TriggerCronJobReq) (rsp *emptypb.Empty, err error) {
+func (s *DecoratedCron) TriggerCronJob(ctx context.Context, req *TriggerCronJobReq) (rsp *google_protobuf.Empty, err error) {
 	if s.Prelude != nil {
 		var newCtx context.Context
 		newCtx, err = s.Prelude(ctx, "TriggerCronJob", req)

@@ -7,10 +7,22 @@ import (
 
 	proto "github.com/golang/protobuf/proto"
 
-	status "google.golang.org/genproto/googleapis/rpc/status"
-	emptypb "google.golang.org/protobuf/types/known/emptypb"
-	models "infra/unifiedfleet/api/v1/models"
-	lab "infra/unifiedfleet/api/v1/models/chromeos/lab"
+	google_rpc "google.golang.org/genproto/googleapis/rpc/status"
+	google_protobuf "google.golang.org/protobuf/types/known/emptypb"
+	unifiedfleet_api_v1_models10 "infra/unifiedfleet/api/v1/models"
+	unifiedfleet_api_v1_models11 "infra/unifiedfleet/api/v1/models"
+	unifiedfleet_api_v1_models12 "infra/unifiedfleet/api/v1/models"
+	unifiedfleet_api_v1_models14 "infra/unifiedfleet/api/v1/models"
+	unifiedfleet_api_v1_models15 "infra/unifiedfleet/api/v1/models"
+	unifiedfleet_api_v1_models2 "infra/unifiedfleet/api/v1/models"
+	unifiedfleet_api_v1_models3 "infra/unifiedfleet/api/v1/models"
+	unifiedfleet_api_v1_models4 "infra/unifiedfleet/api/v1/models"
+	unifiedfleet_api_v1_models5 "infra/unifiedfleet/api/v1/models"
+	unifiedfleet_api_v1_models6 "infra/unifiedfleet/api/v1/models"
+	unifiedfleet_api_v1_models7 "infra/unifiedfleet/api/v1/models"
+	unifiedfleet_api_v1_models8 "infra/unifiedfleet/api/v1/models"
+	unifiedfleet_api_v1_models9 "infra/unifiedfleet/api/v1/models"
+	unifiedfleet_api_v1_models_chromeos_lab5 "infra/unifiedfleet/api/v1/models/chromeos/lab"
 )
 
 type DecoratedFleet struct {
@@ -28,7 +40,7 @@ type DecoratedFleet struct {
 	Postlude func(ctx context.Context, methodName string, rsp proto.Message, err error) error
 }
 
-func (s *DecoratedFleet) CreateChromePlatform(ctx context.Context, req *CreateChromePlatformRequest) (rsp *models.ChromePlatform, err error) {
+func (s *DecoratedFleet) CreateChromePlatform(ctx context.Context, req *CreateChromePlatformRequest) (rsp *unifiedfleet_api_v1_models9.ChromePlatform, err error) {
 	if s.Prelude != nil {
 		var newCtx context.Context
 		newCtx, err = s.Prelude(ctx, "CreateChromePlatform", req)
@@ -45,7 +57,7 @@ func (s *DecoratedFleet) CreateChromePlatform(ctx context.Context, req *CreateCh
 	return
 }
 
-func (s *DecoratedFleet) UpdateChromePlatform(ctx context.Context, req *UpdateChromePlatformRequest) (rsp *models.ChromePlatform, err error) {
+func (s *DecoratedFleet) UpdateChromePlatform(ctx context.Context, req *UpdateChromePlatformRequest) (rsp *unifiedfleet_api_v1_models9.ChromePlatform, err error) {
 	if s.Prelude != nil {
 		var newCtx context.Context
 		newCtx, err = s.Prelude(ctx, "UpdateChromePlatform", req)
@@ -62,7 +74,7 @@ func (s *DecoratedFleet) UpdateChromePlatform(ctx context.Context, req *UpdateCh
 	return
 }
 
-func (s *DecoratedFleet) GetChromePlatform(ctx context.Context, req *GetChromePlatformRequest) (rsp *models.ChromePlatform, err error) {
+func (s *DecoratedFleet) GetChromePlatform(ctx context.Context, req *GetChromePlatformRequest) (rsp *unifiedfleet_api_v1_models9.ChromePlatform, err error) {
 	if s.Prelude != nil {
 		var newCtx context.Context
 		newCtx, err = s.Prelude(ctx, "GetChromePlatform", req)
@@ -96,7 +108,7 @@ func (s *DecoratedFleet) ListChromePlatforms(ctx context.Context, req *ListChrom
 	return
 }
 
-func (s *DecoratedFleet) DeleteChromePlatform(ctx context.Context, req *DeleteChromePlatformRequest) (rsp *emptypb.Empty, err error) {
+func (s *DecoratedFleet) DeleteChromePlatform(ctx context.Context, req *DeleteChromePlatformRequest) (rsp *google_protobuf.Empty, err error) {
 	if s.Prelude != nil {
 		var newCtx context.Context
 		newCtx, err = s.Prelude(ctx, "DeleteChromePlatform", req)
@@ -113,7 +125,7 @@ func (s *DecoratedFleet) DeleteChromePlatform(ctx context.Context, req *DeleteCh
 	return
 }
 
-func (s *DecoratedFleet) ImportChromePlatforms(ctx context.Context, req *ImportChromePlatformsRequest) (rsp *status.Status, err error) {
+func (s *DecoratedFleet) ImportChromePlatforms(ctx context.Context, req *ImportChromePlatformsRequest) (rsp *google_rpc.Status, err error) {
 	if s.Prelude != nil {
 		var newCtx context.Context
 		newCtx, err = s.Prelude(ctx, "ImportChromePlatforms", req)
@@ -147,7 +159,7 @@ func (s *DecoratedFleet) ListOSVersions(ctx context.Context, req *ListOSVersions
 	return
 }
 
-func (s *DecoratedFleet) ImportOSVersions(ctx context.Context, req *ImportOSVersionsRequest) (rsp *status.Status, err error) {
+func (s *DecoratedFleet) ImportOSVersions(ctx context.Context, req *ImportOSVersionsRequest) (rsp *google_rpc.Status, err error) {
 	if s.Prelude != nil {
 		var newCtx context.Context
 		newCtx, err = s.Prelude(ctx, "ImportOSVersions", req)
@@ -164,7 +176,7 @@ func (s *DecoratedFleet) ImportOSVersions(ctx context.Context, req *ImportOSVers
 	return
 }
 
-func (s *DecoratedFleet) CreateMachineLSEPrototype(ctx context.Context, req *CreateMachineLSEPrototypeRequest) (rsp *models.MachineLSEPrototype, err error) {
+func (s *DecoratedFleet) CreateMachineLSEPrototype(ctx context.Context, req *CreateMachineLSEPrototypeRequest) (rsp *unifiedfleet_api_v1_models12.MachineLSEPrototype, err error) {
 	if s.Prelude != nil {
 		var newCtx context.Context
 		newCtx, err = s.Prelude(ctx, "CreateMachineLSEPrototype", req)
@@ -181,7 +193,7 @@ func (s *DecoratedFleet) CreateMachineLSEPrototype(ctx context.Context, req *Cre
 	return
 }
 
-func (s *DecoratedFleet) UpdateMachineLSEPrototype(ctx context.Context, req *UpdateMachineLSEPrototypeRequest) (rsp *models.MachineLSEPrototype, err error) {
+func (s *DecoratedFleet) UpdateMachineLSEPrototype(ctx context.Context, req *UpdateMachineLSEPrototypeRequest) (rsp *unifiedfleet_api_v1_models12.MachineLSEPrototype, err error) {
 	if s.Prelude != nil {
 		var newCtx context.Context
 		newCtx, err = s.Prelude(ctx, "UpdateMachineLSEPrototype", req)
@@ -198,7 +210,7 @@ func (s *DecoratedFleet) UpdateMachineLSEPrototype(ctx context.Context, req *Upd
 	return
 }
 
-func (s *DecoratedFleet) GetMachineLSEPrototype(ctx context.Context, req *GetMachineLSEPrototypeRequest) (rsp *models.MachineLSEPrototype, err error) {
+func (s *DecoratedFleet) GetMachineLSEPrototype(ctx context.Context, req *GetMachineLSEPrototypeRequest) (rsp *unifiedfleet_api_v1_models12.MachineLSEPrototype, err error) {
 	if s.Prelude != nil {
 		var newCtx context.Context
 		newCtx, err = s.Prelude(ctx, "GetMachineLSEPrototype", req)
@@ -232,7 +244,7 @@ func (s *DecoratedFleet) ListMachineLSEPrototypes(ctx context.Context, req *List
 	return
 }
 
-func (s *DecoratedFleet) DeleteMachineLSEPrototype(ctx context.Context, req *DeleteMachineLSEPrototypeRequest) (rsp *emptypb.Empty, err error) {
+func (s *DecoratedFleet) DeleteMachineLSEPrototype(ctx context.Context, req *DeleteMachineLSEPrototypeRequest) (rsp *google_protobuf.Empty, err error) {
 	if s.Prelude != nil {
 		var newCtx context.Context
 		newCtx, err = s.Prelude(ctx, "DeleteMachineLSEPrototype", req)
@@ -249,7 +261,7 @@ func (s *DecoratedFleet) DeleteMachineLSEPrototype(ctx context.Context, req *Del
 	return
 }
 
-func (s *DecoratedFleet) CreateRackLSEPrototype(ctx context.Context, req *CreateRackLSEPrototypeRequest) (rsp *models.RackLSEPrototype, err error) {
+func (s *DecoratedFleet) CreateRackLSEPrototype(ctx context.Context, req *CreateRackLSEPrototypeRequest) (rsp *unifiedfleet_api_v1_models12.RackLSEPrototype, err error) {
 	if s.Prelude != nil {
 		var newCtx context.Context
 		newCtx, err = s.Prelude(ctx, "CreateRackLSEPrototype", req)
@@ -266,7 +278,7 @@ func (s *DecoratedFleet) CreateRackLSEPrototype(ctx context.Context, req *Create
 	return
 }
 
-func (s *DecoratedFleet) UpdateRackLSEPrototype(ctx context.Context, req *UpdateRackLSEPrototypeRequest) (rsp *models.RackLSEPrototype, err error) {
+func (s *DecoratedFleet) UpdateRackLSEPrototype(ctx context.Context, req *UpdateRackLSEPrototypeRequest) (rsp *unifiedfleet_api_v1_models12.RackLSEPrototype, err error) {
 	if s.Prelude != nil {
 		var newCtx context.Context
 		newCtx, err = s.Prelude(ctx, "UpdateRackLSEPrototype", req)
@@ -283,7 +295,7 @@ func (s *DecoratedFleet) UpdateRackLSEPrototype(ctx context.Context, req *Update
 	return
 }
 
-func (s *DecoratedFleet) GetRackLSEPrototype(ctx context.Context, req *GetRackLSEPrototypeRequest) (rsp *models.RackLSEPrototype, err error) {
+func (s *DecoratedFleet) GetRackLSEPrototype(ctx context.Context, req *GetRackLSEPrototypeRequest) (rsp *unifiedfleet_api_v1_models12.RackLSEPrototype, err error) {
 	if s.Prelude != nil {
 		var newCtx context.Context
 		newCtx, err = s.Prelude(ctx, "GetRackLSEPrototype", req)
@@ -317,7 +329,7 @@ func (s *DecoratedFleet) ListRackLSEPrototypes(ctx context.Context, req *ListRac
 	return
 }
 
-func (s *DecoratedFleet) DeleteRackLSEPrototype(ctx context.Context, req *DeleteRackLSEPrototypeRequest) (rsp *emptypb.Empty, err error) {
+func (s *DecoratedFleet) DeleteRackLSEPrototype(ctx context.Context, req *DeleteRackLSEPrototypeRequest) (rsp *google_protobuf.Empty, err error) {
 	if s.Prelude != nil {
 		var newCtx context.Context
 		newCtx, err = s.Prelude(ctx, "DeleteRackLSEPrototype", req)
@@ -334,7 +346,7 @@ func (s *DecoratedFleet) DeleteRackLSEPrototype(ctx context.Context, req *Delete
 	return
 }
 
-func (s *DecoratedFleet) MachineRegistration(ctx context.Context, req *MachineRegistrationRequest) (rsp *models.Machine, err error) {
+func (s *DecoratedFleet) MachineRegistration(ctx context.Context, req *MachineRegistrationRequest) (rsp *unifiedfleet_api_v1_models6.Machine, err error) {
 	if s.Prelude != nil {
 		var newCtx context.Context
 		newCtx, err = s.Prelude(ctx, "MachineRegistration", req)
@@ -351,7 +363,7 @@ func (s *DecoratedFleet) MachineRegistration(ctx context.Context, req *MachineRe
 	return
 }
 
-func (s *DecoratedFleet) UpdateMachine(ctx context.Context, req *UpdateMachineRequest) (rsp *models.Machine, err error) {
+func (s *DecoratedFleet) UpdateMachine(ctx context.Context, req *UpdateMachineRequest) (rsp *unifiedfleet_api_v1_models6.Machine, err error) {
 	if s.Prelude != nil {
 		var newCtx context.Context
 		newCtx, err = s.Prelude(ctx, "UpdateMachine", req)
@@ -368,7 +380,7 @@ func (s *DecoratedFleet) UpdateMachine(ctx context.Context, req *UpdateMachineRe
 	return
 }
 
-func (s *DecoratedFleet) GetMachine(ctx context.Context, req *GetMachineRequest) (rsp *models.Machine, err error) {
+func (s *DecoratedFleet) GetMachine(ctx context.Context, req *GetMachineRequest) (rsp *unifiedfleet_api_v1_models6.Machine, err error) {
 	if s.Prelude != nil {
 		var newCtx context.Context
 		newCtx, err = s.Prelude(ctx, "GetMachine", req)
@@ -402,7 +414,7 @@ func (s *DecoratedFleet) ListMachines(ctx context.Context, req *ListMachinesRequ
 	return
 }
 
-func (s *DecoratedFleet) DeleteMachine(ctx context.Context, req *DeleteMachineRequest) (rsp *emptypb.Empty, err error) {
+func (s *DecoratedFleet) DeleteMachine(ctx context.Context, req *DeleteMachineRequest) (rsp *google_protobuf.Empty, err error) {
 	if s.Prelude != nil {
 		var newCtx context.Context
 		newCtx, err = s.Prelude(ctx, "DeleteMachine", req)
@@ -419,7 +431,7 @@ func (s *DecoratedFleet) DeleteMachine(ctx context.Context, req *DeleteMachineRe
 	return
 }
 
-func (s *DecoratedFleet) ImportMachines(ctx context.Context, req *ImportMachinesRequest) (rsp *status.Status, err error) {
+func (s *DecoratedFleet) ImportMachines(ctx context.Context, req *ImportMachinesRequest) (rsp *google_rpc.Status, err error) {
 	if s.Prelude != nil {
 		var newCtx context.Context
 		newCtx, err = s.Prelude(ctx, "ImportMachines", req)
@@ -436,7 +448,7 @@ func (s *DecoratedFleet) ImportMachines(ctx context.Context, req *ImportMachines
 	return
 }
 
-func (s *DecoratedFleet) RenameMachine(ctx context.Context, req *RenameMachineRequest) (rsp *models.Machine, err error) {
+func (s *DecoratedFleet) RenameMachine(ctx context.Context, req *RenameMachineRequest) (rsp *unifiedfleet_api_v1_models6.Machine, err error) {
 	if s.Prelude != nil {
 		var newCtx context.Context
 		newCtx, err = s.Prelude(ctx, "RenameMachine", req)
@@ -453,7 +465,7 @@ func (s *DecoratedFleet) RenameMachine(ctx context.Context, req *RenameMachineRe
 	return
 }
 
-func (s *DecoratedFleet) RackRegistration(ctx context.Context, req *RackRegistrationRequest) (rsp *models.Rack, err error) {
+func (s *DecoratedFleet) RackRegistration(ctx context.Context, req *RackRegistrationRequest) (rsp *unifiedfleet_api_v1_models8.Rack, err error) {
 	if s.Prelude != nil {
 		var newCtx context.Context
 		newCtx, err = s.Prelude(ctx, "RackRegistration", req)
@@ -470,7 +482,7 @@ func (s *DecoratedFleet) RackRegistration(ctx context.Context, req *RackRegistra
 	return
 }
 
-func (s *DecoratedFleet) UpdateRack(ctx context.Context, req *UpdateRackRequest) (rsp *models.Rack, err error) {
+func (s *DecoratedFleet) UpdateRack(ctx context.Context, req *UpdateRackRequest) (rsp *unifiedfleet_api_v1_models8.Rack, err error) {
 	if s.Prelude != nil {
 		var newCtx context.Context
 		newCtx, err = s.Prelude(ctx, "UpdateRack", req)
@@ -487,7 +499,7 @@ func (s *DecoratedFleet) UpdateRack(ctx context.Context, req *UpdateRackRequest)
 	return
 }
 
-func (s *DecoratedFleet) GetRack(ctx context.Context, req *GetRackRequest) (rsp *models.Rack, err error) {
+func (s *DecoratedFleet) GetRack(ctx context.Context, req *GetRackRequest) (rsp *unifiedfleet_api_v1_models8.Rack, err error) {
 	if s.Prelude != nil {
 		var newCtx context.Context
 		newCtx, err = s.Prelude(ctx, "GetRack", req)
@@ -521,7 +533,7 @@ func (s *DecoratedFleet) ListRacks(ctx context.Context, req *ListRacksRequest) (
 	return
 }
 
-func (s *DecoratedFleet) DeleteRack(ctx context.Context, req *DeleteRackRequest) (rsp *emptypb.Empty, err error) {
+func (s *DecoratedFleet) DeleteRack(ctx context.Context, req *DeleteRackRequest) (rsp *google_protobuf.Empty, err error) {
 	if s.Prelude != nil {
 		var newCtx context.Context
 		newCtx, err = s.Prelude(ctx, "DeleteRack", req)
@@ -538,7 +550,7 @@ func (s *DecoratedFleet) DeleteRack(ctx context.Context, req *DeleteRackRequest)
 	return
 }
 
-func (s *DecoratedFleet) CreateMachineLSE(ctx context.Context, req *CreateMachineLSERequest) (rsp *models.MachineLSE, err error) {
+func (s *DecoratedFleet) CreateMachineLSE(ctx context.Context, req *CreateMachineLSERequest) (rsp *unifiedfleet_api_v1_models10.MachineLSE, err error) {
 	if s.Prelude != nil {
 		var newCtx context.Context
 		newCtx, err = s.Prelude(ctx, "CreateMachineLSE", req)
@@ -555,7 +567,7 @@ func (s *DecoratedFleet) CreateMachineLSE(ctx context.Context, req *CreateMachin
 	return
 }
 
-func (s *DecoratedFleet) UpdateMachineLSE(ctx context.Context, req *UpdateMachineLSERequest) (rsp *models.MachineLSE, err error) {
+func (s *DecoratedFleet) UpdateMachineLSE(ctx context.Context, req *UpdateMachineLSERequest) (rsp *unifiedfleet_api_v1_models10.MachineLSE, err error) {
 	if s.Prelude != nil {
 		var newCtx context.Context
 		newCtx, err = s.Prelude(ctx, "UpdateMachineLSE", req)
@@ -572,7 +584,7 @@ func (s *DecoratedFleet) UpdateMachineLSE(ctx context.Context, req *UpdateMachin
 	return
 }
 
-func (s *DecoratedFleet) GetMachineLSE(ctx context.Context, req *GetMachineLSERequest) (rsp *models.MachineLSE, err error) {
+func (s *DecoratedFleet) GetMachineLSE(ctx context.Context, req *GetMachineLSERequest) (rsp *unifiedfleet_api_v1_models10.MachineLSE, err error) {
 	if s.Prelude != nil {
 		var newCtx context.Context
 		newCtx, err = s.Prelude(ctx, "GetMachineLSE", req)
@@ -606,7 +618,7 @@ func (s *DecoratedFleet) ListMachineLSEs(ctx context.Context, req *ListMachineLS
 	return
 }
 
-func (s *DecoratedFleet) DeleteMachineLSE(ctx context.Context, req *DeleteMachineLSERequest) (rsp *emptypb.Empty, err error) {
+func (s *DecoratedFleet) DeleteMachineLSE(ctx context.Context, req *DeleteMachineLSERequest) (rsp *google_protobuf.Empty, err error) {
 	if s.Prelude != nil {
 		var newCtx context.Context
 		newCtx, err = s.Prelude(ctx, "DeleteMachineLSE", req)
@@ -623,7 +635,7 @@ func (s *DecoratedFleet) DeleteMachineLSE(ctx context.Context, req *DeleteMachin
 	return
 }
 
-func (s *DecoratedFleet) RenameMachineLSE(ctx context.Context, req *RenameMachineLSERequest) (rsp *models.MachineLSE, err error) {
+func (s *DecoratedFleet) RenameMachineLSE(ctx context.Context, req *RenameMachineLSERequest) (rsp *unifiedfleet_api_v1_models10.MachineLSE, err error) {
 	if s.Prelude != nil {
 		var newCtx context.Context
 		newCtx, err = s.Prelude(ctx, "RenameMachineLSE", req)
@@ -640,7 +652,7 @@ func (s *DecoratedFleet) RenameMachineLSE(ctx context.Context, req *RenameMachin
 	return
 }
 
-func (s *DecoratedFleet) ImportMachineLSEs(ctx context.Context, req *ImportMachineLSEsRequest) (rsp *status.Status, err error) {
+func (s *DecoratedFleet) ImportMachineLSEs(ctx context.Context, req *ImportMachineLSEsRequest) (rsp *google_rpc.Status, err error) {
 	if s.Prelude != nil {
 		var newCtx context.Context
 		newCtx, err = s.Prelude(ctx, "ImportMachineLSEs", req)
@@ -657,7 +669,7 @@ func (s *DecoratedFleet) ImportMachineLSEs(ctx context.Context, req *ImportMachi
 	return
 }
 
-func (s *DecoratedFleet) ImportOSMachineLSEs(ctx context.Context, req *ImportOSMachineLSEsRequest) (rsp *status.Status, err error) {
+func (s *DecoratedFleet) ImportOSMachineLSEs(ctx context.Context, req *ImportOSMachineLSEsRequest) (rsp *google_rpc.Status, err error) {
 	if s.Prelude != nil {
 		var newCtx context.Context
 		newCtx, err = s.Prelude(ctx, "ImportOSMachineLSEs", req)
@@ -674,7 +686,7 @@ func (s *DecoratedFleet) ImportOSMachineLSEs(ctx context.Context, req *ImportOSM
 	return
 }
 
-func (s *DecoratedFleet) CreateRackLSE(ctx context.Context, req *CreateRackLSERequest) (rsp *models.RackLSE, err error) {
+func (s *DecoratedFleet) CreateRackLSE(ctx context.Context, req *CreateRackLSERequest) (rsp *unifiedfleet_api_v1_models11.RackLSE, err error) {
 	if s.Prelude != nil {
 		var newCtx context.Context
 		newCtx, err = s.Prelude(ctx, "CreateRackLSE", req)
@@ -691,7 +703,7 @@ func (s *DecoratedFleet) CreateRackLSE(ctx context.Context, req *CreateRackLSERe
 	return
 }
 
-func (s *DecoratedFleet) UpdateRackLSE(ctx context.Context, req *UpdateRackLSERequest) (rsp *models.RackLSE, err error) {
+func (s *DecoratedFleet) UpdateRackLSE(ctx context.Context, req *UpdateRackLSERequest) (rsp *unifiedfleet_api_v1_models11.RackLSE, err error) {
 	if s.Prelude != nil {
 		var newCtx context.Context
 		newCtx, err = s.Prelude(ctx, "UpdateRackLSE", req)
@@ -708,7 +720,7 @@ func (s *DecoratedFleet) UpdateRackLSE(ctx context.Context, req *UpdateRackLSERe
 	return
 }
 
-func (s *DecoratedFleet) GetRackLSE(ctx context.Context, req *GetRackLSERequest) (rsp *models.RackLSE, err error) {
+func (s *DecoratedFleet) GetRackLSE(ctx context.Context, req *GetRackLSERequest) (rsp *unifiedfleet_api_v1_models11.RackLSE, err error) {
 	if s.Prelude != nil {
 		var newCtx context.Context
 		newCtx, err = s.Prelude(ctx, "GetRackLSE", req)
@@ -742,7 +754,7 @@ func (s *DecoratedFleet) ListRackLSEs(ctx context.Context, req *ListRackLSEsRequ
 	return
 }
 
-func (s *DecoratedFleet) DeleteRackLSE(ctx context.Context, req *DeleteRackLSERequest) (rsp *emptypb.Empty, err error) {
+func (s *DecoratedFleet) DeleteRackLSE(ctx context.Context, req *DeleteRackLSERequest) (rsp *google_protobuf.Empty, err error) {
 	if s.Prelude != nil {
 		var newCtx context.Context
 		newCtx, err = s.Prelude(ctx, "DeleteRackLSE", req)
@@ -759,7 +771,7 @@ func (s *DecoratedFleet) DeleteRackLSE(ctx context.Context, req *DeleteRackLSERe
 	return
 }
 
-func (s *DecoratedFleet) CreateNic(ctx context.Context, req *CreateNicRequest) (rsp *models.Nic, err error) {
+func (s *DecoratedFleet) CreateNic(ctx context.Context, req *CreateNicRequest) (rsp *unifiedfleet_api_v1_models5.Nic, err error) {
 	if s.Prelude != nil {
 		var newCtx context.Context
 		newCtx, err = s.Prelude(ctx, "CreateNic", req)
@@ -776,7 +788,7 @@ func (s *DecoratedFleet) CreateNic(ctx context.Context, req *CreateNicRequest) (
 	return
 }
 
-func (s *DecoratedFleet) UpdateNic(ctx context.Context, req *UpdateNicRequest) (rsp *models.Nic, err error) {
+func (s *DecoratedFleet) UpdateNic(ctx context.Context, req *UpdateNicRequest) (rsp *unifiedfleet_api_v1_models5.Nic, err error) {
 	if s.Prelude != nil {
 		var newCtx context.Context
 		newCtx, err = s.Prelude(ctx, "UpdateNic", req)
@@ -793,7 +805,7 @@ func (s *DecoratedFleet) UpdateNic(ctx context.Context, req *UpdateNicRequest) (
 	return
 }
 
-func (s *DecoratedFleet) GetNic(ctx context.Context, req *GetNicRequest) (rsp *models.Nic, err error) {
+func (s *DecoratedFleet) GetNic(ctx context.Context, req *GetNicRequest) (rsp *unifiedfleet_api_v1_models5.Nic, err error) {
 	if s.Prelude != nil {
 		var newCtx context.Context
 		newCtx, err = s.Prelude(ctx, "GetNic", req)
@@ -827,7 +839,7 @@ func (s *DecoratedFleet) ListNics(ctx context.Context, req *ListNicsRequest) (rs
 	return
 }
 
-func (s *DecoratedFleet) DeleteNic(ctx context.Context, req *DeleteNicRequest) (rsp *emptypb.Empty, err error) {
+func (s *DecoratedFleet) DeleteNic(ctx context.Context, req *DeleteNicRequest) (rsp *google_protobuf.Empty, err error) {
 	if s.Prelude != nil {
 		var newCtx context.Context
 		newCtx, err = s.Prelude(ctx, "DeleteNic", req)
@@ -844,7 +856,7 @@ func (s *DecoratedFleet) DeleteNic(ctx context.Context, req *DeleteNicRequest) (
 	return
 }
 
-func (s *DecoratedFleet) ImportNics(ctx context.Context, req *ImportNicsRequest) (rsp *status.Status, err error) {
+func (s *DecoratedFleet) ImportNics(ctx context.Context, req *ImportNicsRequest) (rsp *google_rpc.Status, err error) {
 	if s.Prelude != nil {
 		var newCtx context.Context
 		newCtx, err = s.Prelude(ctx, "ImportNics", req)
@@ -861,7 +873,7 @@ func (s *DecoratedFleet) ImportNics(ctx context.Context, req *ImportNicsRequest)
 	return
 }
 
-func (s *DecoratedFleet) RenameNic(ctx context.Context, req *RenameNicRequest) (rsp *models.Nic, err error) {
+func (s *DecoratedFleet) RenameNic(ctx context.Context, req *RenameNicRequest) (rsp *unifiedfleet_api_v1_models5.Nic, err error) {
 	if s.Prelude != nil {
 		var newCtx context.Context
 		newCtx, err = s.Prelude(ctx, "RenameNic", req)
@@ -878,7 +890,7 @@ func (s *DecoratedFleet) RenameNic(ctx context.Context, req *RenameNicRequest) (
 	return
 }
 
-func (s *DecoratedFleet) ImportDatacenters(ctx context.Context, req *ImportDatacentersRequest) (rsp *status.Status, err error) {
+func (s *DecoratedFleet) ImportDatacenters(ctx context.Context, req *ImportDatacentersRequest) (rsp *google_rpc.Status, err error) {
 	if s.Prelude != nil {
 		var newCtx context.Context
 		newCtx, err = s.Prelude(ctx, "ImportDatacenters", req)
@@ -895,7 +907,7 @@ func (s *DecoratedFleet) ImportDatacenters(ctx context.Context, req *ImportDatac
 	return
 }
 
-func (s *DecoratedFleet) CreateKVM(ctx context.Context, req *CreateKVMRequest) (rsp *models.KVM, err error) {
+func (s *DecoratedFleet) CreateKVM(ctx context.Context, req *CreateKVMRequest) (rsp *unifiedfleet_api_v1_models4.KVM, err error) {
 	if s.Prelude != nil {
 		var newCtx context.Context
 		newCtx, err = s.Prelude(ctx, "CreateKVM", req)
@@ -912,7 +924,7 @@ func (s *DecoratedFleet) CreateKVM(ctx context.Context, req *CreateKVMRequest) (
 	return
 }
 
-func (s *DecoratedFleet) UpdateKVM(ctx context.Context, req *UpdateKVMRequest) (rsp *models.KVM, err error) {
+func (s *DecoratedFleet) UpdateKVM(ctx context.Context, req *UpdateKVMRequest) (rsp *unifiedfleet_api_v1_models4.KVM, err error) {
 	if s.Prelude != nil {
 		var newCtx context.Context
 		newCtx, err = s.Prelude(ctx, "UpdateKVM", req)
@@ -929,7 +941,7 @@ func (s *DecoratedFleet) UpdateKVM(ctx context.Context, req *UpdateKVMRequest) (
 	return
 }
 
-func (s *DecoratedFleet) GetKVM(ctx context.Context, req *GetKVMRequest) (rsp *models.KVM, err error) {
+func (s *DecoratedFleet) GetKVM(ctx context.Context, req *GetKVMRequest) (rsp *unifiedfleet_api_v1_models4.KVM, err error) {
 	if s.Prelude != nil {
 		var newCtx context.Context
 		newCtx, err = s.Prelude(ctx, "GetKVM", req)
@@ -963,7 +975,7 @@ func (s *DecoratedFleet) ListKVMs(ctx context.Context, req *ListKVMsRequest) (rs
 	return
 }
 
-func (s *DecoratedFleet) DeleteKVM(ctx context.Context, req *DeleteKVMRequest) (rsp *emptypb.Empty, err error) {
+func (s *DecoratedFleet) DeleteKVM(ctx context.Context, req *DeleteKVMRequest) (rsp *google_protobuf.Empty, err error) {
 	if s.Prelude != nil {
 		var newCtx context.Context
 		newCtx, err = s.Prelude(ctx, "DeleteKVM", req)
@@ -980,7 +992,7 @@ func (s *DecoratedFleet) DeleteKVM(ctx context.Context, req *DeleteKVMRequest) (
 	return
 }
 
-func (s *DecoratedFleet) CreateRPM(ctx context.Context, req *CreateRPMRequest) (rsp *models.RPM, err error) {
+func (s *DecoratedFleet) CreateRPM(ctx context.Context, req *CreateRPMRequest) (rsp *unifiedfleet_api_v1_models4.RPM, err error) {
 	if s.Prelude != nil {
 		var newCtx context.Context
 		newCtx, err = s.Prelude(ctx, "CreateRPM", req)
@@ -997,7 +1009,7 @@ func (s *DecoratedFleet) CreateRPM(ctx context.Context, req *CreateRPMRequest) (
 	return
 }
 
-func (s *DecoratedFleet) UpdateRPM(ctx context.Context, req *UpdateRPMRequest) (rsp *models.RPM, err error) {
+func (s *DecoratedFleet) UpdateRPM(ctx context.Context, req *UpdateRPMRequest) (rsp *unifiedfleet_api_v1_models4.RPM, err error) {
 	if s.Prelude != nil {
 		var newCtx context.Context
 		newCtx, err = s.Prelude(ctx, "UpdateRPM", req)
@@ -1014,7 +1026,7 @@ func (s *DecoratedFleet) UpdateRPM(ctx context.Context, req *UpdateRPMRequest) (
 	return
 }
 
-func (s *DecoratedFleet) GetRPM(ctx context.Context, req *GetRPMRequest) (rsp *models.RPM, err error) {
+func (s *DecoratedFleet) GetRPM(ctx context.Context, req *GetRPMRequest) (rsp *unifiedfleet_api_v1_models4.RPM, err error) {
 	if s.Prelude != nil {
 		var newCtx context.Context
 		newCtx, err = s.Prelude(ctx, "GetRPM", req)
@@ -1048,7 +1060,7 @@ func (s *DecoratedFleet) ListRPMs(ctx context.Context, req *ListRPMsRequest) (rs
 	return
 }
 
-func (s *DecoratedFleet) DeleteRPM(ctx context.Context, req *DeleteRPMRequest) (rsp *emptypb.Empty, err error) {
+func (s *DecoratedFleet) DeleteRPM(ctx context.Context, req *DeleteRPMRequest) (rsp *google_protobuf.Empty, err error) {
 	if s.Prelude != nil {
 		var newCtx context.Context
 		newCtx, err = s.Prelude(ctx, "DeleteRPM", req)
@@ -1065,7 +1077,7 @@ func (s *DecoratedFleet) DeleteRPM(ctx context.Context, req *DeleteRPMRequest) (
 	return
 }
 
-func (s *DecoratedFleet) CreateDrac(ctx context.Context, req *CreateDracRequest) (rsp *models.Drac, err error) {
+func (s *DecoratedFleet) CreateDrac(ctx context.Context, req *CreateDracRequest) (rsp *unifiedfleet_api_v1_models4.Drac, err error) {
 	if s.Prelude != nil {
 		var newCtx context.Context
 		newCtx, err = s.Prelude(ctx, "CreateDrac", req)
@@ -1082,7 +1094,7 @@ func (s *DecoratedFleet) CreateDrac(ctx context.Context, req *CreateDracRequest)
 	return
 }
 
-func (s *DecoratedFleet) UpdateDrac(ctx context.Context, req *UpdateDracRequest) (rsp *models.Drac, err error) {
+func (s *DecoratedFleet) UpdateDrac(ctx context.Context, req *UpdateDracRequest) (rsp *unifiedfleet_api_v1_models4.Drac, err error) {
 	if s.Prelude != nil {
 		var newCtx context.Context
 		newCtx, err = s.Prelude(ctx, "UpdateDrac", req)
@@ -1099,7 +1111,7 @@ func (s *DecoratedFleet) UpdateDrac(ctx context.Context, req *UpdateDracRequest)
 	return
 }
 
-func (s *DecoratedFleet) GetDrac(ctx context.Context, req *GetDracRequest) (rsp *models.Drac, err error) {
+func (s *DecoratedFleet) GetDrac(ctx context.Context, req *GetDracRequest) (rsp *unifiedfleet_api_v1_models4.Drac, err error) {
 	if s.Prelude != nil {
 		var newCtx context.Context
 		newCtx, err = s.Prelude(ctx, "GetDrac", req)
@@ -1133,7 +1145,7 @@ func (s *DecoratedFleet) ListDracs(ctx context.Context, req *ListDracsRequest) (
 	return
 }
 
-func (s *DecoratedFleet) DeleteDrac(ctx context.Context, req *DeleteDracRequest) (rsp *emptypb.Empty, err error) {
+func (s *DecoratedFleet) DeleteDrac(ctx context.Context, req *DeleteDracRequest) (rsp *google_protobuf.Empty, err error) {
 	if s.Prelude != nil {
 		var newCtx context.Context
 		newCtx, err = s.Prelude(ctx, "DeleteDrac", req)
@@ -1150,7 +1162,7 @@ func (s *DecoratedFleet) DeleteDrac(ctx context.Context, req *DeleteDracRequest)
 	return
 }
 
-func (s *DecoratedFleet) CreateSwitch(ctx context.Context, req *CreateSwitchRequest) (rsp *models.Switch, err error) {
+func (s *DecoratedFleet) CreateSwitch(ctx context.Context, req *CreateSwitchRequest) (rsp *unifiedfleet_api_v1_models4.Switch, err error) {
 	if s.Prelude != nil {
 		var newCtx context.Context
 		newCtx, err = s.Prelude(ctx, "CreateSwitch", req)
@@ -1167,7 +1179,7 @@ func (s *DecoratedFleet) CreateSwitch(ctx context.Context, req *CreateSwitchRequ
 	return
 }
 
-func (s *DecoratedFleet) UpdateSwitch(ctx context.Context, req *UpdateSwitchRequest) (rsp *models.Switch, err error) {
+func (s *DecoratedFleet) UpdateSwitch(ctx context.Context, req *UpdateSwitchRequest) (rsp *unifiedfleet_api_v1_models4.Switch, err error) {
 	if s.Prelude != nil {
 		var newCtx context.Context
 		newCtx, err = s.Prelude(ctx, "UpdateSwitch", req)
@@ -1184,7 +1196,7 @@ func (s *DecoratedFleet) UpdateSwitch(ctx context.Context, req *UpdateSwitchRequ
 	return
 }
 
-func (s *DecoratedFleet) GetSwitch(ctx context.Context, req *GetSwitchRequest) (rsp *models.Switch, err error) {
+func (s *DecoratedFleet) GetSwitch(ctx context.Context, req *GetSwitchRequest) (rsp *unifiedfleet_api_v1_models4.Switch, err error) {
 	if s.Prelude != nil {
 		var newCtx context.Context
 		newCtx, err = s.Prelude(ctx, "GetSwitch", req)
@@ -1218,7 +1230,7 @@ func (s *DecoratedFleet) ListSwitches(ctx context.Context, req *ListSwitchesRequ
 	return
 }
 
-func (s *DecoratedFleet) DeleteSwitch(ctx context.Context, req *DeleteSwitchRequest) (rsp *emptypb.Empty, err error) {
+func (s *DecoratedFleet) DeleteSwitch(ctx context.Context, req *DeleteSwitchRequest) (rsp *google_protobuf.Empty, err error) {
 	if s.Prelude != nil {
 		var newCtx context.Context
 		newCtx, err = s.Prelude(ctx, "DeleteSwitch", req)
@@ -1235,7 +1247,7 @@ func (s *DecoratedFleet) DeleteSwitch(ctx context.Context, req *DeleteSwitchRequ
 	return
 }
 
-func (s *DecoratedFleet) RenameSwitch(ctx context.Context, req *RenameSwitchRequest) (rsp *models.Switch, err error) {
+func (s *DecoratedFleet) RenameSwitch(ctx context.Context, req *RenameSwitchRequest) (rsp *unifiedfleet_api_v1_models4.Switch, err error) {
 	if s.Prelude != nil {
 		var newCtx context.Context
 		newCtx, err = s.Prelude(ctx, "RenameSwitch", req)
@@ -1252,7 +1264,7 @@ func (s *DecoratedFleet) RenameSwitch(ctx context.Context, req *RenameSwitchRequ
 	return
 }
 
-func (s *DecoratedFleet) CreateVlan(ctx context.Context, req *CreateVlanRequest) (rsp *models.Vlan, err error) {
+func (s *DecoratedFleet) CreateVlan(ctx context.Context, req *CreateVlanRequest) (rsp *unifiedfleet_api_v1_models5.Vlan, err error) {
 	if s.Prelude != nil {
 		var newCtx context.Context
 		newCtx, err = s.Prelude(ctx, "CreateVlan", req)
@@ -1269,7 +1281,7 @@ func (s *DecoratedFleet) CreateVlan(ctx context.Context, req *CreateVlanRequest)
 	return
 }
 
-func (s *DecoratedFleet) UpdateVlan(ctx context.Context, req *UpdateVlanRequest) (rsp *models.Vlan, err error) {
+func (s *DecoratedFleet) UpdateVlan(ctx context.Context, req *UpdateVlanRequest) (rsp *unifiedfleet_api_v1_models5.Vlan, err error) {
 	if s.Prelude != nil {
 		var newCtx context.Context
 		newCtx, err = s.Prelude(ctx, "UpdateVlan", req)
@@ -1286,7 +1298,7 @@ func (s *DecoratedFleet) UpdateVlan(ctx context.Context, req *UpdateVlanRequest)
 	return
 }
 
-func (s *DecoratedFleet) GetVlan(ctx context.Context, req *GetVlanRequest) (rsp *models.Vlan, err error) {
+func (s *DecoratedFleet) GetVlan(ctx context.Context, req *GetVlanRequest) (rsp *unifiedfleet_api_v1_models5.Vlan, err error) {
 	if s.Prelude != nil {
 		var newCtx context.Context
 		newCtx, err = s.Prelude(ctx, "GetVlan", req)
@@ -1320,7 +1332,7 @@ func (s *DecoratedFleet) ListVlans(ctx context.Context, req *ListVlansRequest) (
 	return
 }
 
-func (s *DecoratedFleet) DeleteVlan(ctx context.Context, req *DeleteVlanRequest) (rsp *emptypb.Empty, err error) {
+func (s *DecoratedFleet) DeleteVlan(ctx context.Context, req *DeleteVlanRequest) (rsp *google_protobuf.Empty, err error) {
 	if s.Prelude != nil {
 		var newCtx context.Context
 		newCtx, err = s.Prelude(ctx, "DeleteVlan", req)
@@ -1337,7 +1349,7 @@ func (s *DecoratedFleet) DeleteVlan(ctx context.Context, req *DeleteVlanRequest)
 	return
 }
 
-func (s *DecoratedFleet) ImportVlans(ctx context.Context, req *ImportVlansRequest) (rsp *status.Status, err error) {
+func (s *DecoratedFleet) ImportVlans(ctx context.Context, req *ImportVlansRequest) (rsp *google_rpc.Status, err error) {
 	if s.Prelude != nil {
 		var newCtx context.Context
 		newCtx, err = s.Prelude(ctx, "ImportVlans", req)
@@ -1354,7 +1366,7 @@ func (s *DecoratedFleet) ImportVlans(ctx context.Context, req *ImportVlansReques
 	return
 }
 
-func (s *DecoratedFleet) ImportOSVlans(ctx context.Context, req *ImportOSVlansRequest) (rsp *status.Status, err error) {
+func (s *DecoratedFleet) ImportOSVlans(ctx context.Context, req *ImportOSVlansRequest) (rsp *google_rpc.Status, err error) {
 	if s.Prelude != nil {
 		var newCtx context.Context
 		newCtx, err = s.Prelude(ctx, "ImportOSVlans", req)
@@ -1371,7 +1383,7 @@ func (s *DecoratedFleet) ImportOSVlans(ctx context.Context, req *ImportOSVlansRe
 	return
 }
 
-func (s *DecoratedFleet) ImportStates(ctx context.Context, req *ImportStatesRequest) (rsp *status.Status, err error) {
+func (s *DecoratedFleet) ImportStates(ctx context.Context, req *ImportStatesRequest) (rsp *google_rpc.Status, err error) {
 	if s.Prelude != nil {
 		var newCtx context.Context
 		newCtx, err = s.Prelude(ctx, "ImportStates", req)
@@ -1388,7 +1400,7 @@ func (s *DecoratedFleet) ImportStates(ctx context.Context, req *ImportStatesRequ
 	return
 }
 
-func (s *DecoratedFleet) UpdateState(ctx context.Context, req *UpdateStateRequest) (rsp *models.StateRecord, err error) {
+func (s *DecoratedFleet) UpdateState(ctx context.Context, req *UpdateStateRequest) (rsp *unifiedfleet_api_v1_models3.StateRecord, err error) {
 	if s.Prelude != nil {
 		var newCtx context.Context
 		newCtx, err = s.Prelude(ctx, "UpdateState", req)
@@ -1405,7 +1417,7 @@ func (s *DecoratedFleet) UpdateState(ctx context.Context, req *UpdateStateReques
 	return
 }
 
-func (s *DecoratedFleet) GetState(ctx context.Context, req *GetStateRequest) (rsp *models.StateRecord, err error) {
+func (s *DecoratedFleet) GetState(ctx context.Context, req *GetStateRequest) (rsp *unifiedfleet_api_v1_models3.StateRecord, err error) {
 	if s.Prelude != nil {
 		var newCtx context.Context
 		newCtx, err = s.Prelude(ctx, "GetState", req)
@@ -1422,7 +1434,7 @@ func (s *DecoratedFleet) GetState(ctx context.Context, req *GetStateRequest) (rs
 	return
 }
 
-func (s *DecoratedFleet) GetDutState(ctx context.Context, req *GetDutStateRequest) (rsp *lab.DutState, err error) {
+func (s *DecoratedFleet) GetDutState(ctx context.Context, req *GetDutStateRequest) (rsp *unifiedfleet_api_v1_models_chromeos_lab5.DutState, err error) {
 	if s.Prelude != nil {
 		var newCtx context.Context
 		newCtx, err = s.Prelude(ctx, "GetDutState", req)
@@ -1456,7 +1468,7 @@ func (s *DecoratedFleet) ListDutStates(ctx context.Context, req *ListDutStatesRe
 	return
 }
 
-func (s *DecoratedFleet) UpdateDutState(ctx context.Context, req *UpdateDutStateRequest) (rsp *lab.DutState, err error) {
+func (s *DecoratedFleet) UpdateDutState(ctx context.Context, req *UpdateDutStateRequest) (rsp *unifiedfleet_api_v1_models_chromeos_lab5.DutState, err error) {
 	if s.Prelude != nil {
 		var newCtx context.Context
 		newCtx, err = s.Prelude(ctx, "UpdateDutState", req)
@@ -1490,7 +1502,7 @@ func (s *DecoratedFleet) UpdateDeviceRecoveryData(ctx context.Context, req *Upda
 	return
 }
 
-func (s *DecoratedFleet) GetDHCPConfig(ctx context.Context, req *GetDHCPConfigRequest) (rsp *models.DHCPConfig, err error) {
+func (s *DecoratedFleet) GetDHCPConfig(ctx context.Context, req *GetDHCPConfigRequest) (rsp *unifiedfleet_api_v1_models5.DHCPConfig, err error) {
 	if s.Prelude != nil {
 		var newCtx context.Context
 		newCtx, err = s.Prelude(ctx, "GetDHCPConfig", req)
@@ -1507,7 +1519,7 @@ func (s *DecoratedFleet) GetDHCPConfig(ctx context.Context, req *GetDHCPConfigRe
 	return
 }
 
-func (s *DecoratedFleet) CreateVM(ctx context.Context, req *CreateVMRequest) (rsp *models.VM, err error) {
+func (s *DecoratedFleet) CreateVM(ctx context.Context, req *CreateVMRequest) (rsp *unifiedfleet_api_v1_models10.VM, err error) {
 	if s.Prelude != nil {
 		var newCtx context.Context
 		newCtx, err = s.Prelude(ctx, "CreateVM", req)
@@ -1524,7 +1536,7 @@ func (s *DecoratedFleet) CreateVM(ctx context.Context, req *CreateVMRequest) (rs
 	return
 }
 
-func (s *DecoratedFleet) UpdateVM(ctx context.Context, req *UpdateVMRequest) (rsp *models.VM, err error) {
+func (s *DecoratedFleet) UpdateVM(ctx context.Context, req *UpdateVMRequest) (rsp *unifiedfleet_api_v1_models10.VM, err error) {
 	if s.Prelude != nil {
 		var newCtx context.Context
 		newCtx, err = s.Prelude(ctx, "UpdateVM", req)
@@ -1541,7 +1553,7 @@ func (s *DecoratedFleet) UpdateVM(ctx context.Context, req *UpdateVMRequest) (rs
 	return
 }
 
-func (s *DecoratedFleet) DeleteVM(ctx context.Context, req *DeleteVMRequest) (rsp *emptypb.Empty, err error) {
+func (s *DecoratedFleet) DeleteVM(ctx context.Context, req *DeleteVMRequest) (rsp *google_protobuf.Empty, err error) {
 	if s.Prelude != nil {
 		var newCtx context.Context
 		newCtx, err = s.Prelude(ctx, "DeleteVM", req)
@@ -1558,7 +1570,7 @@ func (s *DecoratedFleet) DeleteVM(ctx context.Context, req *DeleteVMRequest) (rs
 	return
 }
 
-func (s *DecoratedFleet) GetVM(ctx context.Context, req *GetVMRequest) (rsp *models.VM, err error) {
+func (s *DecoratedFleet) GetVM(ctx context.Context, req *GetVMRequest) (rsp *unifiedfleet_api_v1_models10.VM, err error) {
 	if s.Prelude != nil {
 		var newCtx context.Context
 		newCtx, err = s.Prelude(ctx, "GetVM", req)
@@ -1592,7 +1604,7 @@ func (s *DecoratedFleet) ListVMs(ctx context.Context, req *ListVMsRequest) (rsp 
 	return
 }
 
-func (s *DecoratedFleet) CreateAsset(ctx context.Context, req *CreateAssetRequest) (rsp *models.Asset, err error) {
+func (s *DecoratedFleet) CreateAsset(ctx context.Context, req *CreateAssetRequest) (rsp *unifiedfleet_api_v1_models2.Asset, err error) {
 	if s.Prelude != nil {
 		var newCtx context.Context
 		newCtx, err = s.Prelude(ctx, "CreateAsset", req)
@@ -1609,7 +1621,7 @@ func (s *DecoratedFleet) CreateAsset(ctx context.Context, req *CreateAssetReques
 	return
 }
 
-func (s *DecoratedFleet) UpdateAsset(ctx context.Context, req *UpdateAssetRequest) (rsp *models.Asset, err error) {
+func (s *DecoratedFleet) UpdateAsset(ctx context.Context, req *UpdateAssetRequest) (rsp *unifiedfleet_api_v1_models2.Asset, err error) {
 	if s.Prelude != nil {
 		var newCtx context.Context
 		newCtx, err = s.Prelude(ctx, "UpdateAsset", req)
@@ -1626,7 +1638,7 @@ func (s *DecoratedFleet) UpdateAsset(ctx context.Context, req *UpdateAssetReques
 	return
 }
 
-func (s *DecoratedFleet) GetAsset(ctx context.Context, req *GetAssetRequest) (rsp *models.Asset, err error) {
+func (s *DecoratedFleet) GetAsset(ctx context.Context, req *GetAssetRequest) (rsp *unifiedfleet_api_v1_models2.Asset, err error) {
 	if s.Prelude != nil {
 		var newCtx context.Context
 		newCtx, err = s.Prelude(ctx, "GetAsset", req)
@@ -1660,7 +1672,7 @@ func (s *DecoratedFleet) ListAssets(ctx context.Context, req *ListAssetsRequest)
 	return
 }
 
-func (s *DecoratedFleet) DeleteAsset(ctx context.Context, req *DeleteAssetRequest) (rsp *emptypb.Empty, err error) {
+func (s *DecoratedFleet) DeleteAsset(ctx context.Context, req *DeleteAssetRequest) (rsp *google_protobuf.Empty, err error) {
 	if s.Prelude != nil {
 		var newCtx context.Context
 		newCtx, err = s.Prelude(ctx, "DeleteAsset", req)
@@ -1677,7 +1689,7 @@ func (s *DecoratedFleet) DeleteAsset(ctx context.Context, req *DeleteAssetReques
 	return
 }
 
-func (s *DecoratedFleet) RenameAsset(ctx context.Context, req *RenameAssetRequest) (rsp *models.Asset, err error) {
+func (s *DecoratedFleet) RenameAsset(ctx context.Context, req *RenameAssetRequest) (rsp *unifiedfleet_api_v1_models2.Asset, err error) {
 	if s.Prelude != nil {
 		var newCtx context.Context
 		newCtx, err = s.Prelude(ctx, "RenameAsset", req)
@@ -1932,7 +1944,7 @@ func (s *DecoratedFleet) BatchGetRackLSEPrototypes(ctx context.Context, req *Bat
 	return
 }
 
-func (s *DecoratedFleet) GetChromeOSDeviceData(ctx context.Context, req *GetChromeOSDeviceDataRequest) (rsp *models.ChromeOSDeviceData, err error) {
+func (s *DecoratedFleet) GetChromeOSDeviceData(ctx context.Context, req *GetChromeOSDeviceDataRequest) (rsp *unifiedfleet_api_v1_models10.ChromeOSDeviceData, err error) {
 	if s.Prelude != nil {
 		var newCtx context.Context
 		newCtx, err = s.Prelude(ctx, "GetChromeOSDeviceData", req)
@@ -1949,7 +1961,7 @@ func (s *DecoratedFleet) GetChromeOSDeviceData(ctx context.Context, req *GetChro
 	return
 }
 
-func (s *DecoratedFleet) CreateCachingService(ctx context.Context, req *CreateCachingServiceRequest) (rsp *models.CachingService, err error) {
+func (s *DecoratedFleet) CreateCachingService(ctx context.Context, req *CreateCachingServiceRequest) (rsp *unifiedfleet_api_v1_models7.CachingService, err error) {
 	if s.Prelude != nil {
 		var newCtx context.Context
 		newCtx, err = s.Prelude(ctx, "CreateCachingService", req)
@@ -1966,7 +1978,7 @@ func (s *DecoratedFleet) CreateCachingService(ctx context.Context, req *CreateCa
 	return
 }
 
-func (s *DecoratedFleet) UpdateCachingService(ctx context.Context, req *UpdateCachingServiceRequest) (rsp *models.CachingService, err error) {
+func (s *DecoratedFleet) UpdateCachingService(ctx context.Context, req *UpdateCachingServiceRequest) (rsp *unifiedfleet_api_v1_models7.CachingService, err error) {
 	if s.Prelude != nil {
 		var newCtx context.Context
 		newCtx, err = s.Prelude(ctx, "UpdateCachingService", req)
@@ -1983,7 +1995,7 @@ func (s *DecoratedFleet) UpdateCachingService(ctx context.Context, req *UpdateCa
 	return
 }
 
-func (s *DecoratedFleet) GetCachingService(ctx context.Context, req *GetCachingServiceRequest) (rsp *models.CachingService, err error) {
+func (s *DecoratedFleet) GetCachingService(ctx context.Context, req *GetCachingServiceRequest) (rsp *unifiedfleet_api_v1_models7.CachingService, err error) {
 	if s.Prelude != nil {
 		var newCtx context.Context
 		newCtx, err = s.Prelude(ctx, "GetCachingService", req)
@@ -2017,7 +2029,7 @@ func (s *DecoratedFleet) ListCachingServices(ctx context.Context, req *ListCachi
 	return
 }
 
-func (s *DecoratedFleet) DeleteCachingService(ctx context.Context, req *DeleteCachingServiceRequest) (rsp *emptypb.Empty, err error) {
+func (s *DecoratedFleet) DeleteCachingService(ctx context.Context, req *DeleteCachingServiceRequest) (rsp *google_protobuf.Empty, err error) {
 	if s.Prelude != nil {
 		var newCtx context.Context
 		newCtx, err = s.Prelude(ctx, "DeleteCachingService", req)
@@ -2034,7 +2046,7 @@ func (s *DecoratedFleet) DeleteCachingService(ctx context.Context, req *DeleteCa
 	return
 }
 
-func (s *DecoratedFleet) UpdateMachineLSEDeployment(ctx context.Context, req *UpdateMachineLSEDeploymentRequest) (rsp *models.MachineLSEDeployment, err error) {
+func (s *DecoratedFleet) UpdateMachineLSEDeployment(ctx context.Context, req *UpdateMachineLSEDeploymentRequest) (rsp *unifiedfleet_api_v1_models14.MachineLSEDeployment, err error) {
 	if s.Prelude != nil {
 		var newCtx context.Context
 		newCtx, err = s.Prelude(ctx, "UpdateMachineLSEDeployment", req)
@@ -2068,7 +2080,7 @@ func (s *DecoratedFleet) BatchUpdateMachineLSEDeployment(ctx context.Context, re
 	return
 }
 
-func (s *DecoratedFleet) GetMachineLSEDeployment(ctx context.Context, req *GetMachineLSEDeploymentRequest) (rsp *models.MachineLSEDeployment, err error) {
+func (s *DecoratedFleet) GetMachineLSEDeployment(ctx context.Context, req *GetMachineLSEDeploymentRequest) (rsp *unifiedfleet_api_v1_models14.MachineLSEDeployment, err error) {
 	if s.Prelude != nil {
 		var newCtx context.Context
 		newCtx, err = s.Prelude(ctx, "GetMachineLSEDeployment", req)
@@ -2119,7 +2131,7 @@ func (s *DecoratedFleet) ListMachineLSEDeployments(ctx context.Context, req *Lis
 	return
 }
 
-func (s *DecoratedFleet) CreateSchedulingUnit(ctx context.Context, req *CreateSchedulingUnitRequest) (rsp *models.SchedulingUnit, err error) {
+func (s *DecoratedFleet) CreateSchedulingUnit(ctx context.Context, req *CreateSchedulingUnitRequest) (rsp *unifiedfleet_api_v1_models15.SchedulingUnit, err error) {
 	if s.Prelude != nil {
 		var newCtx context.Context
 		newCtx, err = s.Prelude(ctx, "CreateSchedulingUnit", req)
@@ -2136,7 +2148,7 @@ func (s *DecoratedFleet) CreateSchedulingUnit(ctx context.Context, req *CreateSc
 	return
 }
 
-func (s *DecoratedFleet) UpdateSchedulingUnit(ctx context.Context, req *UpdateSchedulingUnitRequest) (rsp *models.SchedulingUnit, err error) {
+func (s *DecoratedFleet) UpdateSchedulingUnit(ctx context.Context, req *UpdateSchedulingUnitRequest) (rsp *unifiedfleet_api_v1_models15.SchedulingUnit, err error) {
 	if s.Prelude != nil {
 		var newCtx context.Context
 		newCtx, err = s.Prelude(ctx, "UpdateSchedulingUnit", req)
@@ -2153,7 +2165,7 @@ func (s *DecoratedFleet) UpdateSchedulingUnit(ctx context.Context, req *UpdateSc
 	return
 }
 
-func (s *DecoratedFleet) GetSchedulingUnit(ctx context.Context, req *GetSchedulingUnitRequest) (rsp *models.SchedulingUnit, err error) {
+func (s *DecoratedFleet) GetSchedulingUnit(ctx context.Context, req *GetSchedulingUnitRequest) (rsp *unifiedfleet_api_v1_models15.SchedulingUnit, err error) {
 	if s.Prelude != nil {
 		var newCtx context.Context
 		newCtx, err = s.Prelude(ctx, "GetSchedulingUnit", req)
@@ -2187,7 +2199,7 @@ func (s *DecoratedFleet) ListSchedulingUnits(ctx context.Context, req *ListSched
 	return
 }
 
-func (s *DecoratedFleet) DeleteSchedulingUnit(ctx context.Context, req *DeleteSchedulingUnitRequest) (rsp *emptypb.Empty, err error) {
+func (s *DecoratedFleet) DeleteSchedulingUnit(ctx context.Context, req *DeleteSchedulingUnitRequest) (rsp *google_protobuf.Empty, err error) {
 	if s.Prelude != nil {
 		var newCtx context.Context
 		newCtx, err = s.Prelude(ctx, "DeleteSchedulingUnit", req)
