@@ -3,6 +3,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f67d15c5_e7110669",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2022-03-29T01:02:19Z",
+      "side": 1,
+      "message": "Would be nice to have an explanation of the changes we\u0027re making here.",
+      "revId": "de8e1a8a894f44230b708429d3a76d2a4f112c7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ae48af0_6777302b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2022-03-29T01:02:19Z",
+      "side": 1,
+      "message": "First pass! Hopefully if the for loops are rewritten, any potential bugs will be easier to spot.",
+      "revId": "de8e1a8a894f44230b708429d3a76d2a4f112c7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b757ed4d_c043fbab",
         "filename": "go/src/infra/go.sum",
         "patchSetId": 1
@@ -14,6 +48,228 @@
       "writtenOn": "2022-03-28T21:58:31Z",
       "side": 1,
       "message": "Any idea why this is necessary? I get a presubmit warning but I don\u0027t have a change in imports so I\u0027m not sure why this is happening",
+      "revId": "de8e1a8a894f44230b708429d3a76d2a4f112c7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3026cc1_24b14411",
+        "filename": "go/src/infra/go.sum",
+        "patchSetId": 1
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2022-03-29T01:02:19Z",
+      "side": 1,
+      "message": "I think this means one of our imports referenced this package. Aka it\u0027s now an indirect dependency.",
+      "parentUuid": "b757ed4d_c043fbab",
+      "revId": "de8e1a8a894f44230b708429d3a76d2a4f112c7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8dcc0c11_f660298c",
+        "filename": "go/src/infra/rts/cmd/rts-ml-data/gen_training_data.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2022-03-29T01:02:19Z",
+      "side": 1,
+      "message": "s/Benerate/Generate/",
+      "revId": "de8e1a8a894f44230b708429d3a76d2a4f112c7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b41b7fa9_3a2251dc",
+        "filename": "go/src/infra/rts/cmd/rts-ml-data/gen_training_data.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2022-03-29T01:02:19Z",
+      "side": 1,
+      "message": "Can we use standard 3 part for loop syntax here? E.g. what might simplify it is if we store a \"lastChangeId\", and then use a single for loop with standard syntax, and a special case for lastChangeId !\u003d changeId. Lmk if you\u0027d like some more concrete code.",
+      "revId": "de8e1a8a894f44230b708429d3a76d2a4f112c7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "124f3cd8_bfae178f",
+        "filename": "go/src/infra/rts/cmd/rts-ml-data/gen_training_data.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2022-03-29T01:02:19Z",
+      "side": 1,
+      "message": "Can we just do this in the query?",
+      "revId": "de8e1a8a894f44230b708429d3a76d2a4f112c7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c451be3_ad543546",
+        "filename": "go/src/infra/rts/cmd/rts-ml-data/gen_training_data.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2022-03-29T01:02:19Z",
+      "side": 1,
+      "message": "Let\u0027s stick to camelCase.",
+      "revId": "de8e1a8a894f44230b708429d3a76d2a4f112c7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04cbfc9e_35bc2737",
+        "filename": "go/src/infra/rts/cmd/rts-ml-data/gen_training_data.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2022-03-29T01:02:19Z",
+      "side": 1,
+      "message": "Hopefully we can eliminate this nested loop as well. I don\u0027t see a real reason for it.",
+      "revId": "de8e1a8a894f44230b708429d3a76d2a4f112c7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2938e8a_2f85d46c",
+        "filename": "go/src/infra/rts/cmd/rts-ml-data/gen_training_data.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2022-03-29T01:02:19Z",
+      "side": 1,
+      "message": "Shall we give the user some progress in stdout, as this feels like it might take a while.",
+      "revId": "de8e1a8a894f44230b708429d3a76d2a4f112c7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "beb0c627_9b570188",
+        "filename": "go/src/infra/rts/cmd/rts-ml-data/gen_training_data.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2022-03-29T01:02:19Z",
+      "side": 1,
+      "message": "Why change the name to runDate? StartTime seems more appropriate.",
+      "revId": "de8e1a8a894f44230b708429d3a76d2a4f112c7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85b1009d_8a7d07ad",
+        "filename": "go/src/infra/rts/cmd/rts-ml-data/gen_training_data.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2022-03-29T01:02:19Z",
+      "side": 1,
+      "message": "What is up with the 8 day weeks and 31 day months (much more concerned about the 8 day weeks)? Would \u003e\u003d 7 days work?",
+      "revId": "de8e1a8a894f44230b708429d3a76d2a4f112c7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c8a29ac_89216c58",
+        "filename": "go/src/infra/rts/cmd/rts-ml-data/gen_training_data.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2022-03-29T01:02:19Z",
+      "side": 1,
+      "message": "Why is this a \u003d rather than a \u003e?",
+      "revId": "de8e1a8a894f44230b708429d3a76d2a4f112c7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49e62752_d354a6e2",
+        "filename": "go/src/infra/rts/cmd/rts-ml-data/gen_training_data.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2022-03-29T01:02:19Z",
+      "side": 1,
+      "message": "Is this on purpose?",
+      "revId": "de8e1a8a894f44230b708429d3a76d2a4f112c7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5960466d_08e69502",
+        "filename": "go/src/infra/rts/cmd/rts-ml-data/gen_training_data.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2022-03-29T01:02:19Z",
+      "side": 1,
+      "message": "Nice!",
+      "revId": "de8e1a8a894f44230b708429d3a76d2a4f112c7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16e70b8b_9cc260f8",
+        "filename": "go/src/infra/rts/cmd/rts-ml-data/gen_training_data.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2022-03-29T01:02:19Z",
+      "side": 1,
+      "message": "Isn\u0027t a failure just \"any unexpected\"? Why are we looking for \"all unexpected\"?",
       "revId": "de8e1a8a894f44230b708429d3a76d2a4f112c7d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
