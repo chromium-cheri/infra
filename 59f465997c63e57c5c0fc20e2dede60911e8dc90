@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2691495_ed44a6bb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344230
+      },
+      "writtenOn": "2022-03-29T16:37:41Z",
+      "side": 1,
+      "message": "When we submit code under this folder, any kind of presubmit checks done automatically? Like gofmt?",
+      "revId": "59f465997c63e57c5c0fc20e2dede60911e8dc90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d065d1d8_7b4452d8",
+        "filename": "go/src/infra/appengine/poros/api/proto/resources.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1344230
+      },
+      "writtenOn": "2022-03-29T16:37:41Z",
+      "side": 1,
+      "message": "Maybe replace Lab with Asset, also asset_id? I feel Lab is a vague term, and it always confuses new users when we had the CE Lab naming.",
+      "revId": "59f465997c63e57c5c0fc20e2dede60911e8dc90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
