@@ -56,7 +56,8 @@ func (u *Updater) bqWrite(ctx context.Context, mapping *dirmd.Mapping) error {
 	if err := bq.EnsureTable(ctx, u.BqTable, tblMD); err != nil {
 		return err
 	}
-	return writeToBQ(ctx, u.BqTable.Inserter(), mapping, u.Commit)
+	return nil
+	//return writeToBQ(ctx, u.BqTable.Inserter(), mapping, u.Commit)
 }
 
 func generateSchema() (schema bigquery.Schema, err error) {
