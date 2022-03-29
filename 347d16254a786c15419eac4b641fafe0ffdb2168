@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb565368_1ca68f38",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2022-03-29T18:51:46Z",
+      "side": 1,
+      "message": "Starting from the provided day, right?",
+      "revId": "347d16254a786c15419eac4b641fafe0ffdb2168",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e95808e4_785f589e",
+        "filename": "go/src/infra/rts/cmd/rts-ml-data/gen_training_data.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2022-03-29T18:51:46Z",
+      "side": 1,
+      "message": "I think this can be just a `if len(rows) \u003d\u003d 0 { return 0 }`, and then dedent the rest?",
+      "revId": "347d16254a786c15419eac4b641fafe0ffdb2168",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "017901b0_38cc882f",
+        "filename": "go/src/infra/rts/cmd/rts-ml-data/gen_training_data.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2022-03-29T18:51:46Z",
+      "side": 1,
+      "message": "Yay!",
+      "revId": "347d16254a786c15419eac4b641fafe0ffdb2168",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "759e2c77_3e7e3358",
+        "filename": "go/src/infra/rts/cmd/rts-ml-data/gen_training_data.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2022-03-29T18:51:46Z",
+      "side": 1,
+      "message": "Nit: an early return in the `if` is preferable to an else clause",
+      "revId": "347d16254a786c15419eac4b641fafe0ffdb2168",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
