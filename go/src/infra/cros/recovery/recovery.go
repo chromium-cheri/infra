@@ -243,6 +243,8 @@ func defaultConfiguration(tn tasknames.TaskName, ds tlw.DUTSetupType) (*config.C
 			return config.CrosRepairConfig(), nil
 		case tlw.DUTSetupTypeLabstation:
 			return config.LabstationRepairConfig(), nil
+		case tlw.DUTSetupTypeAndroid:
+			return config.AndroidRepairConfig(), nil
 		default:
 			return nil, errors.Reason("Setup type: %q is not supported for task: %q!", ds, tn).Err()
 		}
@@ -252,6 +254,8 @@ func defaultConfiguration(tn tasknames.TaskName, ds tlw.DUTSetupType) (*config.C
 			return config.CrosDeployConfig(), nil
 		case tlw.DUTSetupTypeLabstation:
 			return config.LabstationDeployConfig(), nil
+		case tlw.DUTSetupTypeAndroid:
+			return config.AndroidDeployConfig(), nil
 		default:
 			return nil, errors.Reason("Setup type: %q is not supported for task: %q!", ds, tn).Err()
 		}
