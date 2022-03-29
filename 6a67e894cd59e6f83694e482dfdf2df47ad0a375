@@ -16,6 +16,41 @@
       "message": "What is the version in this context? \nWhy do we need stop/start of them?\nWho is going to set this values? ",
       "revId": "6a67e894cd59e6f83694e482dfdf2df47ad0a375",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8caf767f_8c4628a9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-29T16:36:51Z",
+      "side": 1,
+      "message": "LGTM % comment",
+      "revId": "6a67e894cd59e6f83694e482dfdf2df47ad0a375",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57d5770f_ee379399",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-29T16:36:51Z",
+      "side": 1,
+      "message": "I think i got it.\nWhat is the version in this context? - the request belong to range saving to BQ and need to specify from which i till which need to be saved. \nWhy do we need stop/start of them? - as we saving range we need start/end or sub-set to save it\nWho is going to set this values? - that is name of the action\n\nproposal\n1) change version to the (start/stop)_name as action is part of struct name.\n2) add detail to the struct to tell what for we use it.",
+      "parentUuid": "50868ad8_769d6bd1",
+      "revId": "6a67e894cd59e6f83694e482dfdf2df47ad0a375",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
