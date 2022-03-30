@@ -16,6 +16,24 @@
       "message": "@otabek: Would you rather have this fail if an unknown type is found or would you prefer it to log a warning (maybe even log at error level) and move on?",
       "revId": "0535534d42efaf309df3407f4dbb93a806124d0f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "283cb43c_b9a86ec6",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/dutinfo/dutinfo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2022-03-30T21:22:11Z",
+      "side": 1,
+      "message": "I think returning and error is best. Right now there is no automated monitoring of errors or warnings.",
+      "parentUuid": "973f5f8a_eada93c7",
+      "revId": "0535534d42efaf309df3407f4dbb93a806124d0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
