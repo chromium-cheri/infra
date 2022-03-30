@@ -97,6 +97,45 @@ message RPMOutlet {
   State state = 3;
 }
 
+message Wifi {
+  // Indicate if the device is inside a hermetic wifi cell.
+  bool wificell = 1;
+
+  // DUT's WiFi antenna's connection.
+  // Next Tag: 3
+  enum AntennaConnection {
+    CONN_UNKNOWN = 0;
+    // WIFI antenna is connected conductively.
+    CONN_CONDUCTIVE = 1;
+    // WIFI antenna is connected over-the-air.
+    CONN_OTA = 2;
+  }
+  AntennaConnection antenna_conn = 2;
+
+  enum Router {
+    ROUTER_UNSPECIFIED = 0;
+    ROUTER_802_11AX = 1;
+  }
+  // Indicate if the device is in a pre-setup environment with 802.11ax routers.
+  // crbug.com/1044786
+  Router router = 3;
+  // collections of routers used for wifi testing.
+  repeated WifiRouterHost wifi_routers = 4;
+
+  // Feature of the wificell.
+  enum Feature {
+    UNKNOWN = 0;        // The wificell features have for yet been evaluated.
+    ROUTER = 1;         // Has a router device.
+    PCAP = 2;           // Has a pcap device.
+    LEGACY_ROUTER = 3;  // Has a router device which has the Legacy OS.
+    LEGACY_PCAP = 4;    // Has a pcap device which has the Legacy OS.
+    OPENWRT_ROUTER = 5; // Has a router device which has the OpenWrt OS.
+    OPENWRT_PCAP = 6;   // Has a pcap device which has the OpenWrt OS.
+  }
+  // Features this wifi testbed has.
+  repeated Feature features = 5;
+}
+
 // Router devices
 message WifiRouterHost {
   // Name name of router device e.g. "chromeos15-row99-rack33-host105-router".
@@ -115,6 +154,16 @@ message WifiRouterHost {
   string board = 4;
   // RPMOutlet the router power connects to if it exists.
   RPMOutlet RPMOutlet = 5;
+  // Feature for Wifi Routers.
+  enum Feature {
+    UNKNOWN = 0;
+    OS_LEGACY = 1;
+    OS_OPENWRT = 2;
+    IS_ROUTER = 3;
+    IS_PCAP = 4;
+  }
+  // Features this router exhibits.
+  repeated Feature features = 6;
 }
 
 // VersionRequest holds data for version service request.

@@ -136,6 +136,13 @@ func crosClosePlan() *Plan {
 				ExecName:               "update_peripheral_wifi_state",
 				AllowFailAfterRecovery: true,
 			},
+			"Update peripheral wifi features": {
+				Docs: []string{
+					"Update peripheral wifi features list based on dut and peripherals",
+				},
+				ExecName:               "update_peripheral_wifi_features",
+				AllowFailAfterRecovery: true,
+			},
 		},
 	}
 }

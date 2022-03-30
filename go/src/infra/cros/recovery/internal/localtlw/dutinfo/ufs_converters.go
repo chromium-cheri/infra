@@ -179,6 +179,30 @@ func convertPeripheralWifiState(s ufslab.PeripheralState) tlw.PeripheralWifiStat
 	return tlw.PeripheralWifiStateUnspecified
 }
 
+func convertPeripheralWifiFeature(feature ufslab.Wifi_Feature) tlw.Wifi_Feature {
+	return tlw.Wifi_Feature(tlw.Wifi_Feature_value[feature.String()])
+}
+
+func convertPeripheralWifiFeatures(features ...ufslab.Wifi_Feature) []tlw.Wifi_Feature {
+	results := make([]tlw.Wifi_Feature, len(features))
+	for i, feature := range features {
+		results[i] = convertPeripheralWifiFeature(feature)
+	}
+	return results
+}
+
+func convertWifiRouterFeature(feature ufslab.WifiRouter_Feature) tlw.WifiRouterHost_Feature {
+	return tlw.WifiRouterHost_Feature(tlw.WifiRouterHost_Feature_value[feature.String()])
+}
+
+func convertWifiRouterFeatures(features ...ufslab.WifiRouter_Feature) []tlw.WifiRouterHost_Feature {
+	results := make([]tlw.WifiRouterHost_Feature, len(features))
+	for i, feature := range features {
+		results[i] = convertWifiRouterFeature(feature)
+	}
+	return results
+}
+
 var rpmStates = map[ufslab.PeripheralState]tlw.RPMOutlet_State{
 	ufslab.PeripheralState_WORKING:        tlw.RPMOutlet_WORKING,
 	ufslab.PeripheralState_MISSING_CONFIG: tlw.RPMOutlet_MISSING_CONFIG,
