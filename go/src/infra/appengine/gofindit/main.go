@@ -7,18 +7,36 @@
 package main
 
 import (
+	"context"
+	"fmt"
 	"infra/appengine/gofindit/compilefailureanalysis"
 	"infra/appengine/gofindit/model"
 	gfipb "infra/appengine/gofindit/proto"
 	gfis "infra/appengine/gofindit/server"
+	"net/http"
 
+	"github.com/golang/protobuf/proto"
+	"go.chromium.org/luci/auth/identity"
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/gae/service/datastore"
 	"go.chromium.org/luci/server"
+	"go.chromium.org/luci/server/auth"
+	"go.chromium.org/luci/server/encryptedcookies"
+
+	// Store auth sessions in the datastore.
+	_ "go.chromium.org/luci/server/encryptedcookies/session/datastore"
+
 	"go.chromium.org/luci/server/gaeemulation"
 	"go.chromium.org/luci/server/module"
 	"go.chromium.org/luci/server/router"
+	"go.chromium.org/luci/server/secrets"
+	"google.golang.org/grpc/codes"
+	"google.golang.org/grpc/status"
+)
+
+const (
+	ACCESS_GROUP = "gofindit-access"
 )
 
 func init() {
@@ -26,23 +44,66 @@ func init() {
 	datastore.EnableSafeGet()
 }
 
+func pageMiddlewareChain(srv *server.Server) router.MiddlewareChain {
+	return router.NewMiddlewareChain(
+		auth.Authenticate(srv.CookieAuth),
+	)
+}
+
+func checkAPIAccess(ctx context.Context, methodName string, req proto.Message) (context.Context, error) {
+	identity := string(auth.CurrentIdentity(ctx))
+	permissionErr := status.Errorf(codes.PermissionDenied, "%s does not have access to method %s of GoFindit", identity, methodName)
+	hasAccess, err := auth.IsMember(ctx, ACCESS_GROUP)
+	if err != nil {
+		return nil, err
+	}
+	if !hasAccess {
+		return nil, permissionErr
+	}
+	return ctx, nil
+}
+
 func main() {
 	modules := []module.Module{
 		gaeemulation.NewModuleFromFlags(),
+		encryptedcookies.NewModuleFromFlags(), // Required for auth sessions.
+		secrets.NewModuleFromFlags(),          // Needed by encryptedcookies.
 	}
 
 	server.Main(nil, modules, func(srv *server.Server) error {
-		srv.Routes.GET("/", router.MiddlewareChain{}, func(c *router.Context) {
-			c.Writer.Write([]byte("Placeholder for GoFindit UI"))
+		mwc := pageMiddlewareChain(srv)
+
+		srv.Routes.GET("/", mwc, func(c *router.Context) {
+			user := auth.CurrentIdentity(c.Context)
+			if user.Kind() == identity.Anonymous {
+				url, err := auth.LoginURL(c.Context, c.Request.URL.RequestURI())
+				if err != nil {
+					http.Error(c.Writer, "Cannot get login URL", http.StatusInternalServerError)
+					return
+				}
+				http.Redirect(c.Writer, c.Request, url, http.StatusFound)
+			} else {
+				hasAccess, err := auth.IsMember(c.Context, ACCESS_GROUP)
+				if err != nil {
+					http.Error(c.Writer, "Cannot check user authorization", http.StatusInternalServerError)
+					return
+				}
+				if !hasAccess {
+					http.Error(c.Writer, "Forbidden", http.StatusForbidden)
+					return
+				}
+				text := fmt.Sprintf("You are logged in as %s", auth.CurrentUser(c.Context).Identity.Email())
+				c.Writer.Write([]byte(text))
+			}
 		})
 
 		// Installs PRPC service.
 		gfipb.RegisterGoFinditServiceServer(srv.PRPC, &gfipb.DecoratedGoFinditService{
-			// TODO(nqmtuan): Check for auth here.
 			Service: &gfis.GoFinditServer{},
+			Prelude: checkAPIAccess,
 		})
 
-		srv.Routes.GET("/test", router.MiddlewareChain{}, func(c *router.Context) {
+		srv.Routes.GET("/test", mwc, func(c *router.Context) {
 			// For testing the flow
 			// TODO (nqmtuan) remove this endpoint later
 			failed_build := &model.LuciFailedBuild{
