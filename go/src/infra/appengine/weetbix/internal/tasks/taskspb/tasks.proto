@@ -137,3 +137,13 @@ message ReclusterChunkState {
   // The last progress value which was reported.
   int64 last_reported_progress = 4;
 }
+
+// Payload of CollectTestVerdicts task.
+message CollectTestVerdicts {
+  // ResultDB-specific information.
+  ResultDB resultdb = 1;
+  // If the task is for a try build.
+  bool is_pre_submit = 2;
+  // If the try build contributes to a CL's submission.
+  bool contributed_to_cl_submission = 3;
+}
