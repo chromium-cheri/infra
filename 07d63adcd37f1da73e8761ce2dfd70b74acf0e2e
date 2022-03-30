@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ceb2a75f_c13bfd72",
+        "filename": "go/src/infra/appengine/gofindit/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-03-30T21:16:51Z",
+      "side": 1,
+      "message": "this package is deprecated, please use google.golang.org/protobuf/proto",
+      "range": {
+        "startLine": 18,
+        "startChar": 1,
+        "endLine": 18,
+        "endChar": 35
+      },
+      "revId": "07d63adcd37f1da73e8761ce2dfd70b74acf0e2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90ae11a0_76b91d05",
+        "filename": "go/src/infra/appengine/gofindit/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-03-30T21:16:51Z",
+      "side": 1,
+      "message": "are you planning to add more stuff there? It always returns `ctx` now, seems unnecessary.",
+      "range": {
+        "startLine": 53,
+        "startChar": 80,
+        "endLine": 53,
+        "endChar": 95
+      },
+      "revId": "07d63adcd37f1da73e8761ce2dfd70b74acf0e2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f662ea41_73e0011d",
+        "filename": "go/src/infra/appengine/gofindit/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-03-30T21:16:51Z",
+      "side": 1,
+      "message": "why creating the error object if in most cases it won\u0027t be used?\n\nThe idiomatic way to write this check is:\n\n  switch yes, err :\u003d auth.IsMember(ctx, ...); {\n    case err !\u003d nil:\n      return status.Errorf(codes.Internal, \"error when checking group membership\")\n    case !yes:\n      return status.Errorf(codes.PermissionDenined, \"%s doesn\u0027t have ...\", auth.CurrentIdentity(ctx))\n    default:\n      return nil\n  }",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 63,
+        "endChar": 16
+      },
+      "revId": "07d63adcd37f1da73e8761ce2dfd70b74acf0e2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7846559_ec230bef",
+        "filename": "go/src/infra/appengine/gofindit/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-03-30T21:16:51Z",
+      "side": 1,
+      "message": "You\u0027ll most likely will want to reuse this logic elsewhere and it can be moved into a middleware e.g. something like this, but with the authorization step: https://chromium.googlesource.com/infra/luci/luci-go/+/refs/heads/main/deploy/service/ui/common.go#97",
+      "revId": "07d63adcd37f1da73e8761ce2dfd70b74acf0e2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7a720da_dd8d72b7",
+        "filename": "go/src/infra/appengine/gofindit/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-03-30T21:16:51Z",
+      "side": 1,
+      "message": "this actually needs an HTML page with a logout button, otherwise it is a trap: once logged in with a wrong account (e.g. @chromium.org instead of @google.com) there\u0027s no easy way to log out to pick the correct account",
+      "range": {
+        "startLine": 91,
+        "startChar": 4,
+        "endLine": 94,
+        "endChar": 5
+      },
+      "revId": "07d63adcd37f1da73e8761ce2dfd70b74acf0e2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ccc4d42e_25af5930",
+        "filename": "go/src/infra/appengine/gofindit/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-03-30T21:16:51Z",
+      "side": 1,
+      "message": "what will be calling it?",
+      "range": {
+        "startLine": 101,
+        "startChar": 8,
+        "endLine": 101,
+        "endChar": 37
+      },
+      "revId": "07d63adcd37f1da73e8761ce2dfd70b74acf0e2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
