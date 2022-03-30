@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5e22f1c_9e608a13",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-30T16:20:24Z",
+      "side": 1,
+      "message": "Please sync up merge to be sure we do not blocked",
+      "revId": "c80258db822de9ed350850002495c4154c9e5cc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a3d2aa2_f7b868d0",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/dutinfo/dutinfo.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 490,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-30T16:20:24Z",
+      "side": 1,
+      "message": "do we need it here as this logic is in updatePeripheralWifiStateExec?",
+      "revId": "c80258db822de9ed350850002495c4154c9e5cc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
