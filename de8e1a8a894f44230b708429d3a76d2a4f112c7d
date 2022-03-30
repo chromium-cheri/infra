@@ -106,6 +106,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c63f46c4_6c5f5d09",
+        "filename": "go/src/infra/go.sum",
+        "patchSetId": 1
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2022-03-30T21:40:15Z",
+      "side": 1,
+      "message": "Ah, this was as simple as rebasing/updating the repo. I guess I was accidentally trying to re-add a dependency",
+      "parentUuid": "e56aec72_d2679fdc",
+      "revId": "de8e1a8a894f44230b708429d3a76d2a4f112c7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8dcc0c11_f660298c",
