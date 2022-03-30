@@ -2,27 +2,50 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-import React, { useState } from 'react';
+import React from 'react';
 
 import { useAppSelector, useAppDispatch } from '../../app/hooks';
-import { fetchLabAsync, selectLab } from './labSlice'
-import styles from './Lab.module.css';
+import { createLabAsync, fetchLabAsync, selectLab } from './labSlice';
 
 export function Lab() {
   const lab = useAppSelector(selectLab);
   const dispatch = useAppDispatch();
-
+  const styles = {
+    container: {
+      width: 300,
+      height: 300,
+      margin: '50px auto',
+      backgroundColor: 'orange',
+      display: 'flex',
+      flexDirection: 'column',
+      justifyContent: 'center',
+      alignItems: 'center',
+      fontWeight: 'bold',
+    },
+  } as const;
   return (
     <div>
-      <div className={styles.row}>
+      <div>
         <button
-          className={styles.asyncButton}
-          onClick={() => dispatch(fetchLabAsync('test'))}
+          onClick={() =>
+            dispatch(fetchLabAsync('5a83a83c-29e6-4ee5-912b-4fa4898fff5b'))
+          }
         >
           Update
         </button>
-        <span className={styles.value}>{lab.name}</span>
+        <span style={styles.container}>{lab.name}</span>
+      </div>
+
+      <div>
+        <button
+          onClick={() =>
+            dispatch(createLabAsync({ name: '', description: '' }))
+          }
+        >
+          Create
+        </button>
+        <span style={styles.container}>{lab.name}</span>
       </div>
     </div>
-  )
+  );
 }

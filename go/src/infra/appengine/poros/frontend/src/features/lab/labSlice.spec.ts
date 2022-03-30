@@ -2,10 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-import labReducer, {
-  fetchLabAsync,
-  LabState
-} from './labSlice';
+import labReducer, { LabState } from './labSlice';
 
 describe('lab reducer', () => {
   const initialState: LabState = {
@@ -14,10 +11,6 @@ describe('lab reducer', () => {
     status: 'idle',
   };
   it('should handle initial state', () => {
-    expect(labReducer(undefined, { type: 'unknown' })).toEqual({
-      name: '',
-      labId: '',
-      status: 'idle',
-    });
+    expect(labReducer(undefined, { type: 'unknown' })).toEqual(initialState);
   });
 });
