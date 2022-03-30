@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c40da0fe_03721e46",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/resultingester/ingest_test_results.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-03-30T22:40:23Z",
+      "side": 1,
+      "message": "\u003etestverdictingester.Schedule is called outside of the if statement.\nOoops, yes, you are right :)\n\n\u003eDidn\u0027t know that. Where is this filter applied?\nIn the buildbucket pub/sub handler.\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/infra/appengine/weetbix/app/buildbucket.go;l\u003d133?q\u003dprocessBBMessage\u0026type\u003dcs",
+      "parentUuid": "182e0ef2_197b4794",
+      "revId": "ae8feae81e007f271fb8f7810f44e365a73eaa00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "47f534f6_65b3488e",
         "filename": "go/src/infra/appengine/weetbix/internal/services/testverdictingester/ingest_test_verdicts.go",
         "patchSetId": 4
