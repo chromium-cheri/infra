@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1ad5ba9_77691ca5",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/src/disable_button.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-03-30T23:19:08Z",
+      "side": 1,
+      "message": "`super.connectedCallback()`?",
+      "revId": "44331b15979a40ccd078a9beb789d752f7463926",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95aef07f_304425cf",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/src/disable_button.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-03-30T23:19:08Z",
+      "side": 1,
+      "message": "is this intended for update or rendering? I think `requestUpdate()` might work better for updates.",
+      "revId": "44331b15979a40ccd078a9beb789d752f7463926",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
