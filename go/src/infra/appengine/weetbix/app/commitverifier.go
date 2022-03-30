@@ -110,20 +110,7 @@ func cvPubSubHandlerImpl(ctx context.Context, request *http.Request) (project st
 		owner = "automation"
 	}
 
-	pr := &ctlpb.PresubmitResult{
-		PresubmitRunId: &pb.PresubmitRunId{
-			System: "luci-cv",
-			Id:     fmt.Sprintf("%s/%s", project, runID),
-		},
-		PresubmitRunSucceeded: run.Status == cvv0.Run_SUCCEEDED,
-		Mode:                  run.GetMode(),
-		Owner:                 owner,
-		Cls:                   extractRunChangelists(run.Cls),
-		CreationTime:          run.CreateTime,
-	}
-
-	// Schedule ResultIngestion tasks for each build.
-	var buildIDs []string
+	presubmitResultByBuildID := make(map[string]*ctlpb.PresubmitResult)
 	for _, tj := range run.Tryjobs {
 		b := tj.GetResult().GetBuildbucket()
 		if b == nil {
@@ -131,10 +118,22 @@ func cvPubSubHandlerImpl(ctx context.Context, request *http.Request) (project st
 			continue
 		}
 
-		buildIDs = append(buildIDs, buildID(bbHost, b.Id))
+		buildID := buildID(bbHost, b.Id)
+		presubmitResultByBuildID[buildID] = &ctlpb.PresubmitResult{
+			PresubmitRunId: &pb.PresubmitRunId{
+				System: "luci-cv",
+				Id:     fmt.Sprintf("%s/%s", project, runID),
+			},
+			PresubmitRunSucceeded: run.Status == cvv0.Run_SUCCEEDED,
+			Mode:                  run.GetMode(),
+			Owner:                 owner,
+			Cls:                   extractRunChangelists(run.Cls),
+			CreationTime:          run.CreateTime,
+			Critical:              tj.Critical,
+		}
 	}
 
-	if err := JoinPresubmitResult(ctx, buildIDs, project, pr); err != nil {
+	if err := JoinPresubmitResult(ctx, presubmitResultByBuildID, project); err != nil {
 		return project, true, errors.Annotate(err, "joining presubmit results").Err()
 	}
 
