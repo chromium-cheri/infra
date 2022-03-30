@@ -52,6 +52,24 @@
       "parentUuid": "f859a503_61e2fb1b",
       "revId": "4981bfd69ba46894600f11ec8973def1004a958d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7aa7ff99_15d393f7",
+        "filename": "go/src/infra/rts/cmd/rts-chromium/ml_cli.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2022-03-30T21:49:28Z",
+      "side": 1,
+      "message": "Yeah but those thresholds are only used for selecting the distance to cut off testing right? I\u0027m concerned I\u0027m creating a feedback loop but I believe it should be okay since that threshold is only for handling the distance after it\u0027s produced. Essentially, normalizing the distance values here shouldn\u0027t create a model that produces normalized distances right? Let me double check that",
+      "parentUuid": "2565823e_b3858bc5",
+      "revId": "4981bfd69ba46894600f11ec8973def1004a958d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
