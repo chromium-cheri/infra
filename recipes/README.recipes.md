@@ -16,6 +16,7 @@
   * [recipe_autoroller](#recipe_modules-recipe_autoroller) (Python3 ✅)
   * [snoopy](#recipe_modules-snoopy) (Python3 ✅)
   * [support_3pp](#recipe_modules-support_3pp) (Python3 ✅) &mdash; Allows uniform cross-compiliation, version tracking and archival for third-party software packages (libs+tools) for distribution via CIPD.
+  * [virtualbox](#recipe_modules-virtualbox) (Python3 ✅)
   * [windows_adk](#recipe_modules-windows_adk) (Python3 ✅)
   * [windows_scripts_executor](#recipe_modules-windows_scripts_executor) (Python3 ✅)
   * [windows_sdk](#recipe_modules-windows_sdk) (Python3 ✅)
@@ -67,6 +68,7 @@
   * [support_3pp:tests/full](#recipes-support_3pp_tests_full) (Python3 ✅)
   * [tricium_infra](#recipes-tricium_infra) (Python3 ✅)
   * [update_submodules_mirror](#recipes-update_submodules_mirror) (Python3 ✅)
+  * [virtualbox:examples/test](#recipes-virtualbox_examples_test) (Python3 ✅)
   * [windows_adk:examples/ensure](#recipes-windows_adk_examples_ensure)
   * [windows_image_builder/offline](#recipes-windows_image_builder_offline) (Python3 ✅)
   * [windows_image_builder/winpe_customization](#recipes-windows_image_builder_winpe_customization) (Python3 ✅)
@@ -1038,6 +1040,28 @@ prepended to them.
 &mdash; **def [set\_source\_cache\_prefix](/recipes/recipe_modules/support_3pp/api.py#445)(self, prefix):**
 
 Set the CIPD namespace (str) to store the source of the packages.
+### *recipe_modules* / [virtualbox](/recipes/recipe_modules/virtualbox)
+
+[DEPS](/recipes/recipe_modules/virtualbox/__init__.py#6): [powershell](#recipe_modules-powershell), [recipe\_engine/cipd][recipe_engine/recipe_modules/cipd], [recipe\_engine/context][recipe_engine/recipe_modules/context], [recipe\_engine/file][recipe_engine/recipe_modules/file], [recipe\_engine/path][recipe_engine/recipe_modules/path], [recipe\_engine/step][recipe_engine/recipe_modules/step]
+
+PYTHON_VERSION_COMPATIBILITY: PY3
+
+#### **class [VirtualBox](/recipes/recipe_modules/virtualbox/api.py#17)([RecipeApi][recipe_engine/wkt/RecipeApi]):**
+
+API to ensure the correct version of VirtualBox is installed. 
+
+&mdash; **def [init](/recipes/recipe_modules/virtualbox/api.py#27)(self, version):**
+
+VirtualBox supports using virtual box virtual machine. This call checks
+if there is any existing installation. If there is no virtualbox on the
+system, it downloads and installs it from cipd.
+Note:
+  1. VirtualBox installation on windows will fire up an UI prompt if
+     windows hasn't seen the driver certificate before. This module
+     implements a workaround for that.
+  2. CIPD VirtualBox package needs to be tagged with the version:xxxx
+     representing the virtualbox version. The installation fails
+     otherwise.
 ### *recipe_modules* / [windows\_adk](/recipes/recipe_modules/windows_adk)
 
 [DEPS](/recipes/recipe_modules/windows_adk/__init__.py#5): [powershell](#recipe_modules-powershell), [recipe\_engine/cipd][recipe_engine/recipe_modules/cipd], [recipe\_engine/context][recipe_engine/recipe_modules/context], [recipe\_engine/file][recipe_engine/recipe_modules/file], [recipe\_engine/path][recipe_engine/recipe_modules/path], [recipe\_engine/step][recipe_engine/recipe_modules/step]
@@ -1684,6 +1708,13 @@ PYTHON_VERSION_COMPATIBILITY: PY3
 &mdash; **def [RefToRemoteRef](/recipes/recipes/update_submodules_mirror.py#174)(ref):**
 
 &mdash; **def [RunSteps](/recipes/recipes/update_submodules_mirror.py#58)(api, source_repo, target_repo, extra_submodules, refs, overlays, internal):**
+### *recipes* / [virtualbox:examples/test](/recipes/recipe_modules/virtualbox/examples/test.py)
+
+[DEPS](/recipes/recipe_modules/virtualbox/examples/test.py#9): [virtualbox](#recipe_modules-virtualbox), [recipe\_engine/json][recipe_engine/recipe_modules/json]
+
+PYTHON_VERSION_COMPATIBILITY: PY3
+
+&mdash; **def [RunSteps](/recipes/recipe_modules/virtualbox/examples/test.py#17)(api):**
 ### *recipes* / [windows\_adk:examples/ensure](/recipes/recipe_modules/windows_adk/examples/ensure.py)
 
 [DEPS](/recipes/recipe_modules/windows_adk/examples/ensure.py#7): [windows\_adk](#recipe_modules-windows_adk), [recipe\_engine/file][recipe_engine/recipe_modules/file], [recipe\_engine/json][recipe_engine/recipe_modules/json], [recipe\_engine/path][recipe_engine/recipe_modules/path], [recipe\_engine/properties][recipe_engine/recipe_modules/properties]
