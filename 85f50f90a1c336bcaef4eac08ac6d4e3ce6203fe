@@ -344,6 +344,24 @@
       "message": "why not use json parser instead creating own format? if that is not a json then we do not need use `{}` in param and specify format",
       "revId": "85f50f90a1c336bcaef4eac08ac6d4e3ce6203fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a74c5c8_a4be278d",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/peripherals/wifi.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2022-03-30T20:32:00Z",
+      "side": 1,
+      "message": "This is going to get tricky quickly for users. They\u0027ll have to surround the input with `\u0027` so `\"` is not escaped by the shell.\n\n```\n❯ go run /tmp/main.go -f {\"key\":\"value\"}\n{key:value}\n\n❯ go run /tmp/main.go -f \u0027{\"key\":\"value\"}\u0027\n{\"key\":\"value\"}\n```\n\nWe already support CSVs in Shivas.",
+      "parentUuid": "edd86e87_b9f4945b",
+      "revId": "85f50f90a1c336bcaef4eac08ac6d4e3ce6203fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
