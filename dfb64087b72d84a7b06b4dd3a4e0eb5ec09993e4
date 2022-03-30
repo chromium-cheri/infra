@@ -16,6 +16,24 @@
       "message": "Assuming we also need to set dut.DUTSetupType to DUTSetupTypeAndroid in ConvertAttachedDeviceToTlw?",
       "revId": "dfb64087b72d84a7b06b4dd3a4e0eb5ec09993e4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7c1f6ee_ff3616af",
+        "filename": "go/src/infra/cros/recovery/recovery.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-30T22:22:01Z",
+      "side": 1,
+      "message": "Right next CL will do it. Current API did not supported it.",
+      "parentUuid": "d7bc3068_4a401811",
+      "revId": "dfb64087b72d84a7b06b4dd3a4e0eb5ec09993e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
