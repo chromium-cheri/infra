@@ -137,3 +137,14 @@ message ReclusterChunkState {
   // The last progress value which was reported.
   int64 last_reported_progress = 4;
 }
+
+// Payload of IngestTestVerdicts task.
+message IngestTestVerdicts {
+  // Timestamp representing the start of the data retention period
+  // for the ingested test results.
+  google.protobuf.Timestamp partition_time = 1;
+  // ResultDB-specific information. Contains the invocation being ingested.
+  ResultDB resultdb = 2;
+  // If the task is for a try build.
+  bool is_pre_submit = 3;
+}
