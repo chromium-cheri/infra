@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a4c1745_5f25263d",
+        "filename": "go/src/infra/cros/recovery/config/config_cros.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-03-30T03:35:15Z",
+      "side": 1,
+      "message": "From your log, looks like it never ran wifirouter plan because it failed PlanCrOS. Let\u0027s comment all plans except for PlanWifiRouter for testing. \n\n\treturn \u0026Configuration{\n\t\tPlanNames: []string{\n//\t\t\tPlanServo,\n//\t\t\tPlanCrOS,\n//\t\t\tPlanChameleon,\n//\t\t\tPlanBluetoothPeer,\n\t\t\tPlanWifiRouter,\n//\t\t\tPlanClosing,\n\t\t},\n\t\tPlans: map[string]*Plan{\n//\t\t\tPlanServo:         setAllowFail(servoRepairPlan(), true),\n//\t\t\tPlanCrOS:          setAllowFail(crosRepairPlan(), false),\n//\t\t\tPlanChameleon:     setAllowFail(chameleonPlan(), true),\n//\t\t\tPlanBluetoothPeer: setAllowFail(btpeerRepairPlan(), true),\n//\t\t\tPlanWifiRouter:    setAllowFail(wifiRouterRepairPlan(), true),\n//\t\t\tPlanClosing:       setAllowFail(crosClosePlan(), true),\n\t\t}}",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 4
+      },
+      "revId": "7f95341696c64807514a700f44ac97219686ac71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
