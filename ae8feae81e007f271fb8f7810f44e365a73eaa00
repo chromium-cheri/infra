@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ece609a9_3902ad67",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/resultingester/ingest_test_results.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-03-30T06:16:21Z",
+      "side": 1,
+      "message": "Oops, the second last line should say ingest test verdicts task.\n\nAn alternative to moving it weetbix/app/join.go is obviously moving this Schedule() call above line 132/133 in this file. However, I tend to think that exactly-once task enqueue semantics is more desirable and it I don\u0027t think it adds additional complexity.",
+      "parentUuid": "bb0ed219_acbdc707",
+      "revId": "ae8feae81e007f271fb8f7810f44e365a73eaa00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "47f534f6_65b3488e",
         "filename": "go/src/infra/appengine/weetbix/internal/services/testverdictingester/ingest_test_verdicts.go",
         "patchSetId": 4
