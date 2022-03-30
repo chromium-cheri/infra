@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ffc6e67_89deb5c2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1380654
+      },
+      "writtenOn": "2022-03-30T09:24:24Z",
+      "side": 1,
+      "message": "Thanks!",
+      "parentUuid": "ca874bc0_1bf432a8",
+      "revId": "e28ecb5f0b17f0faf784b8fd5f64994c232b66a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c6652886_8145641d",
@@ -48,6 +66,30 @@
       "writtenOn": "2022-03-29T23:06:48Z",
       "side": 1,
       "message": "nit: remove comment",
+      "range": {
+        "startLine": 177,
+        "startChar": 2,
+        "endLine": 177,
+        "endChar": 67
+      },
+      "revId": "e28ecb5f0b17f0faf784b8fd5f64994c232b66a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87c2b943_741c33b2",
+        "filename": "go/src/infra/cmd/package_index_cros/main.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1380654
+      },
+      "writtenOn": "2022-03-30T09:24:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c6652886_8145641d",
       "range": {
         "startLine": 177,
         "startChar": 2,
