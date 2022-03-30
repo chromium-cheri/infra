@@ -257,7 +257,27 @@ class SomAlertView extends Polymer.mixinBehaviors(
         response.statusText;
       return false;
     }
-    return response.json();
+    //return response.json();
+    // FIXME: debug only, please remove
+    return response.json().then(modified => {
+      const fakeReason = {
+        "num_failing_tests": 1,
+        "step": "blink_web_tests on Mac-10.12.6",
+        "tests": [
+          {
+            "artifacts": null,
+            "expectations": null,
+            "is_flaky": false,
+            "suspected_cls": null,
+            "test_name": "external/wpt/FileAPI/url/url-lifetime.html"
+          }
+        ]
+      };
+      for (let i = 0; i < modified.alerts.length; i++) {
+        modified.alerts[i].extension.reason = fakeReason;
+      }
+      return modified;
+    });
   }
 
   _handleAlertsError(error) {
