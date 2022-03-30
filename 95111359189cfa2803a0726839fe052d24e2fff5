@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "136f64ae_e698958c",
+        "filename": "go/src/infra/cros/cmd/manifest_doctor/public_buildspec.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2022-03-30T16:22:11Z",
+      "side": 1,
+      "message": "They\u0027re already well annotated in setCreateTimeMetadata, so I didn\u0027t see the need to add an additional annotation here.",
+      "parentUuid": "6ce9bf5d_933ec3cb",
+      "range": {
+        "startLine": 232,
+        "startChar": 12,
+        "endLine": 232,
+        "endChar": 15
+      },
+      "revId": "95111359189cfa2803a0726839fe052d24e2fff5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b85924d9_d4d9d93e",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "198c21a7_00fb1677",
+        "filename": "go/src/infra/cros/cmd/manifest_doctor/public_buildspec.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2022-03-30T16:22:11Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b85924d9_d4d9d93e",
+      "range": {
+        "startLine": 250,
+        "startChar": 13,
+        "endLine": 250,
+        "endChar": 16
+      },
+      "revId": "95111359189cfa2803a0726839fe052d24e2fff5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5697261c_c159e070",
@@ -60,6 +108,30 @@
       "writtenOn": "2022-03-29T21:13:07Z",
       "side": 1,
       "message": "this section seems to be copy-pasta, worth extracting to a method?",
+      "range": {
+        "startLine": 265,
+        "startChar": 0,
+        "endLine": 272,
+        "endChar": 4
+      },
+      "revId": "95111359189cfa2803a0726839fe052d24e2fff5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "177e8ce8_f108b090",
+        "filename": "go/src/infra/cros/cmd/manifest_doctor/public_buildspec.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2022-03-30T16:22:11Z",
+      "side": 1,
+      "message": "IMO no, as both `errs \u003d append(errs, err)` and `continue` depend on being in this method -- we\u0027d need to add similarly duplicated code to get the error and continue if it\u0027s not nil, etc.",
+      "parentUuid": "5697261c_c159e070",
       "range": {
         "startLine": 265,
         "startChar": 0,
