@@ -165,6 +165,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a544d0d4_2014469c",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/testverdictcollector/collect_test_verdicts.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-03-30T22:34:25Z",
+      "side": 1,
+      "message": "Oops. Forgot to `git add --all`",
+      "parentUuid": "e32bdc3e_36b41062",
+      "revId": "ff8a9c21fef62d64887f1915dc18055502b2efb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "84e8f192_cf7c14cb",

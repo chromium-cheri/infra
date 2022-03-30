@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "182e0ef2_197b4794",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/resultingester/ingest_test_results.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-03-30T22:34:25Z",
+      "side": 1,
+      "message": "\u003e The location excludes all CV runs that are DRY_RUNs, due to line 132/133.\nAt the moment, we don\u0027t have a design for dry run histories. Since weetbix doesn\u0027t need them either, I think it\u0027s fine to exclude them.\n\n\u003e The current if-statement excludes cases where test variant analysis BQ export is not configured, or it is a presubmit run that is either not a FULL_RUN or the presubmit run did not succeed.\ntestverdictingester.Schedule is called outside of the if statement.\n\n\u003e This task implicitly excludes all projects not configured in Weetbix, due to checks made upstream in ingestion.\nDidn\u0027t know that. Where is this filter applied?",
+      "parentUuid": "ece609a9_3902ad67",
+      "revId": "ae8feae81e007f271fb8f7810f44e365a73eaa00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "47f534f6_65b3488e",
         "filename": "go/src/infra/appengine/weetbix/internal/services/testverdictingester/ingest_test_verdicts.go",
         "patchSetId": 4
