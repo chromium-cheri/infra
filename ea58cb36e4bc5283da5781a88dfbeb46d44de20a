@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7059cd3a_50d26fde",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-03-30T06:31:38Z",
+      "side": 1,
+      "message": "LGTM, but please wait for review from Vadim.",
+      "revId": "ea58cb36e4bc5283da5781a88dfbeb46d44de20a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f5c2ebc_9ccb00dc",
+        "filename": "go/src/infra/appengine/gofindit/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-03-30T06:31:38Z",
+      "side": 1,
+      "message": "use mwc here as well",
+      "range": {
+        "startLine": 106,
+        "startChar": 26,
+        "endLine": 106,
+        "endChar": 50
+      },
+      "revId": "ea58cb36e4bc5283da5781a88dfbeb46d44de20a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
