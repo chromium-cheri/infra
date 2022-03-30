@@ -147,6 +147,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce75cff7_a0bfc9cc",
+        "filename": "recipes/recipe_modules/virtualbox/api.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-03-30T02:59:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4107cee7_9969ec33",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 3
+      },
+      "revId": "af21128edc7e0779eb08ae3f1492cddd6f5f11f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "409cef4b_3cf6dc44",
@@ -160,6 +184,24 @@
       "writtenOn": "2022-03-25T23:40:25Z",
       "side": 1,
       "message": "Note that this will lead to an arg appearing like:\n\n```\ncmd .... \"/i \u003cformated data\u003e\" ...\n```\n\nYou probably want \"/i\" and the formatted data to be separate arguments?",
+      "revId": "af21128edc7e0779eb08ae3f1492cddd6f5f11f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "103ab45c_dbdcece4",
+        "filename": "recipes/recipe_modules/virtualbox/api.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-03-30T02:59:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "409cef4b_3cf6dc44",
       "revId": "af21128edc7e0779eb08ae3f1492cddd6f5f11f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -287,6 +329,24 @@
       "writtenOn": "2022-03-25T23:40:25Z",
       "side": 1,
       "message": "IIUC \u0027uninstall\u0027 would be stopping some processes?",
+      "revId": "af21128edc7e0779eb08ae3f1492cddd6f5f11f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "240c64d2_efec9081",
+        "filename": "recipes/recipe_modules/virtualbox/api.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-03-30T02:59:14Z",
+      "side": 1,
+      "message": "Yes. If there are any VMs running we\u0027d have to stop it. Then uninstall the virtualbox software itself",
+      "parentUuid": "9e800571_ad7823b1",
       "revId": "af21128edc7e0779eb08ae3f1492cddd6f5f11f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

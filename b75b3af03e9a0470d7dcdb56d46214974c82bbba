@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9750dc3b_ee1af2eb",
+        "filename": "recipes/recipe_modules/virtualbox/api.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-03-30T02:59:14Z",
+      "side": 1,
+      "message": "\u003e \"verison\" is a possible misspelling of \"version\".\n\nPlease fix.",
+      "parentUuid": "a6434644_54132715",
+      "range": {
+        "startLine": 78,
+        "startChar": 35,
+        "endLine": 78,
+        "endChar": 42
+      },
+      "revId": "b75b3af03e9a0470d7dcdb56d46214974c82bbba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
