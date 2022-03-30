@@ -91,6 +91,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6ec654e0_e6ea2e2a",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/resultingester/ingest_test_results.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-03-30T23:44:11Z",
+      "side": 1,
+      "message": "Do we have that filter applied for CV messages?\nIt appears that we unconditionally store an entry for each build ID from the CV message. builds from projects without the weetbix configuration will never populate the entry.BuildResult therefore those tasks will never trigger. Is this correct?",
+      "parentUuid": "c40da0fe_03721e46",
+      "revId": "ae8feae81e007f271fb8f7810f44e365a73eaa00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "47f534f6_65b3488e",
         "filename": "go/src/infra/appengine/weetbix/internal/services/testverdictingester/ingest_test_verdicts.go",
         "patchSetId": 4
