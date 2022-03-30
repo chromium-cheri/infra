@@ -34,6 +34,24 @@
       "parentUuid": "bdb85d29_0cf7c18f",
       "revId": "4981bfd69ba46894600f11ec8973def1004a958d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2565823e_b3858bc5",
+        "filename": "go/src/infra/rts/cmd/rts-chromium/ml_cli.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2022-03-30T21:14:15Z",
+      "side": 1,
+      "message": "Without saying whether this breaks anything or not, evalStrategy is used in model creation, as it outputs the distance thresholds, or as it\u0027s known in the code -- \"StrategyConfig\"",
+      "parentUuid": "f859a503_61e2fb1b",
+      "revId": "4981bfd69ba46894600f11ec8973def1004a958d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
