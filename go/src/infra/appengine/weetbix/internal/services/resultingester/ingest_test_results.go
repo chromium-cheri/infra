@@ -31,6 +31,7 @@ import (
 	"infra/appengine/weetbix/internal/config"
 	"infra/appengine/weetbix/internal/resultdb"
 	"infra/appengine/weetbix/internal/services/resultcollector"
+	"infra/appengine/weetbix/internal/services/testverdictingester"
 	"infra/appengine/weetbix/internal/tasks/taskspb"
 )
 
@@ -212,12 +213,24 @@ func (i *resultIngester) ingestTestResults(ctx context.Context, payload *taskspb
 		return errors.Annotate(err, "ingesting for clustering").Err()
 	}
 
+	isPreSubmit := payload.PresubmitRun != nil
+	contributedToCLSubmission := payload.PresubmitRun != nil && payload.PresubmitRun.PresubmitRunSucceeded
 	if ingestForTestVariantAnalysis {
-		isPreSubmit := payload.PresubmitRun != nil
-		contributedToCLSubmission := payload.PresubmitRun != nil && payload.PresubmitRun.PresubmitRunSucceeded
 		if err = resultcollector.Schedule(ctx, inv, rdbHost, b.Builder.Builder, isPreSubmit, contributedToCLSubmission); err != nil {
 			return err
 		}
+	}
+	ingestTVTask := &taskspb.IngestTestVerdicts{
+		PartitionTime: payload.PartitionTime,
+		Resultdb: &taskspb.ResultDB{
+			Invocation: inv,
+			Host:       rdbHost,
+		},
+		IsPreSubmit: isPreSubmit,
+	}
+	if err = testverdictingester.Schedule(ctx, ingestTVTask); err != nil {
+		// test-verdict-ingestion is not critical yet. Log the error then ignore it.
+		logging.WithError(err).Warningf(ctx, "failed to schedule a test-verdict-ingestion task")
 	}
 
 	return nil
