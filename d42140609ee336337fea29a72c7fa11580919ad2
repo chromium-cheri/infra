@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8ca57a2_6ab63731",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-30T16:09:10Z",
+      "side": 1,
+      "message": "Good catch! missed :(",
+      "parentUuid": "b1fb4170_69b569d6",
+      "revId": "d42140609ee336337fea29a72c7fa11580919ad2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "773d62ca_b528e4fb",
@@ -48,6 +66,24 @@
       "writtenOn": "2022-03-30T14:30:10Z",
       "side": 1,
       "message": "Will we need to check whether d.Board and d.Model are empty?",
+      "revId": "d42140609ee336337fea29a72c7fa11580919ad2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c6bf52d_df5e6de4",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-30T16:09:10Z",
+      "side": 1,
+      "message": "We do not need to check it as field has default empty and it will be verified before generate params.",
+      "parentUuid": "773d62ca_b528e4fb",
       "revId": "d42140609ee336337fea29a72c7fa11580919ad2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
