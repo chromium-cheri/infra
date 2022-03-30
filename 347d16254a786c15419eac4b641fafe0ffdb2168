@@ -38,6 +38,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "73ff5840_82d1a008",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2022-03-30T21:06:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9058db30_ecb7647a",
+      "revId": "347d16254a786c15419eac4b641fafe0ffdb2168",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "5434a14f_cb4f0c1e",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
@@ -154,6 +172,24 @@
       "side": 1,
       "message": "I don\u0027t think so, this is a loop. Maybe this comment was put in the wrong spot or I\u0027m misreading something",
       "parentUuid": "e95808e4_785f589e",
+      "revId": "347d16254a786c15419eac4b641fafe0ffdb2168",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "faa2fe6f_056e8e4b",
+        "filename": "go/src/infra/rts/cmd/rts-ml-data/gen_training_data.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2022-03-30T21:06:06Z",
+      "side": 1,
+      "message": "Oh right, missed the point where it needs to loop again after requerying.",
+      "parentUuid": "afbdb4a2_b64d6279",
       "revId": "347d16254a786c15419eac4b641fafe0ffdb2168",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
