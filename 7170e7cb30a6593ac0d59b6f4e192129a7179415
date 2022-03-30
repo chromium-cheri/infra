@@ -68,6 +68,23 @@
       "parentUuid": "bba06644_f9fd5ea0",
       "revId": "7170e7cb30a6593ac0d59b6f4e192129a7179415",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdabca8c_c4b7ea84",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-03-30T03:09:35Z",
+      "side": 1,
+      "message": "I think the most straightforward way would be to add a new BUILDBUCKET_TRIGGERER ACL for the \"adhoc-testing\" account (account: https://chromium.googlesource.com/infra/infra/+/refs/heads/main/infra/config/dev.star#147), which would allow all builders on the infra -dev project to schedule builds in the infra -dev project.\n\nLocation to add acls (https://chromium.googlesource.com/infra/infra/+/refs/heads/main/infra/config/dev.star#52)\n\n(note/fyi: this dev.star is still using legacy acl definitions rather than realms)\n\n+vadimsh in case he has a better idea (but since it\u0027s -dev I figure it\u0027s probably fine to just let everything trigger everything else)",
+      "revId": "7170e7cb30a6593ac0d59b6f4e192129a7179415",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
