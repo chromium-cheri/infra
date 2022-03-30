@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb0ed219_acbdc707",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/resultingester/ingest_test_results.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-03-30T06:13:22Z",
+      "side": 1,
+      "message": "I believe this task is not being enqueued in all the cases you want:\n- The location excludes all CV runs that are DRY_RUNs, due to line 132/133.\n- The current if-statement excludes cases where test variant analysis BQ export is not configured, or it is a presubmit run that is either not a FULL_RUN or the presubmit run did not succeed.\n- This task implicitly excludes all projects not configured in Weetbix, due to checks made upstream in ingestion.\n\nAt this stage, I believe we are going for all test results to be ingested into test history (?).\n\nTo achieve this:\n- This should be moved to weetbix/app/join.go. A bonus is you can enqueue the task transactionally, to reduce the risk this task will be created multiple times for the same build. (When you do this, you should also modify your task queue type to be transactional.)\n- We will need to modify ingestion so that projects which do not configure Weetbix still schedule an ingest test results task. (If this is what you desire, let me know, and I can prepare a CL to do this.)",
+      "revId": "ae8feae81e007f271fb8f7810f44e365a73eaa00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47f534f6_65b3488e",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/testverdictingester/ingest_test_verdicts.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-03-30T06:13:22Z",
+      "side": 1,
+      "message": "If you take my suggestion of moving this to weetbix/app/join.go, line ~250, you should make this Transactional.",
+      "range": {
+        "startLine": 28,
+        "startChar": 16,
+        "endLine": 28,
+        "endChar": 32
+      },
+      "revId": "ae8feae81e007f271fb8f7810f44e365a73eaa00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
