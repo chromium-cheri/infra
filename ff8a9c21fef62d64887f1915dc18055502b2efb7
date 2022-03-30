@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3500e576_96498963",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-03-30T04:15:28Z",
+      "side": 1,
+      "message": "I assume you will send a CL around adding the task queue in terraform before submitting this CL?",
+      "revId": "ff8a9c21fef62d64887f1915dc18055502b2efb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1029e117_1d7f858b",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/testverdictcollector/collect_test_verdicts.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-03-30T04:15:28Z",
+      "side": 1,
+      "message": "nit: 2022",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "ff8a9c21fef62d64887f1915dc18055502b2efb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84e8f192_cf7c14cb",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/testverdictcollector/collect_test_verdicts.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-03-30T04:15:28Z",
+      "side": 1,
+      "message": "You are missing the PartitionTime, which your design calls for.",
+      "revId": "ff8a9c21fef62d64887f1915dc18055502b2efb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "735e96b4_f585e97c",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/testverdictcollector/collect_test_verdicts.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-03-30T04:15:28Z",
+      "side": 1,
+      "message": "optional: I don\u0027t think you are using this in your table, so you might elect to drop this field.",
+      "range": {
+        "startLine": 48,
+        "startChar": 3,
+        "endLine": 48,
+        "endChar": 28
+      },
+      "revId": "ff8a9c21fef62d64887f1915dc18055502b2efb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
