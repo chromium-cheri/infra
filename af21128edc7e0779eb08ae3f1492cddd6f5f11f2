@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "69bc29ea_c405e6b1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-03-30T00:06:34Z",
+      "side": 1,
+      "message": "Changed to install into builder cache. PTAL",
+      "parentUuid": "4f7d3454_1ac0a43b",
+      "revId": "af21128edc7e0779eb08ae3f1492cddd6f5f11f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4e1aa622_1b56bea9",
         "filename": "recipes/recipe_modules/virtualbox/__init__.py",
         "patchSetId": 10
@@ -84,6 +102,24 @@
       "writtenOn": "2022-03-25T23:40:25Z",
       "side": 1,
       "message": "please use protobufs instead of Property (i.e. https://chromium.googlesource.com/infra/luci/recipes-py/+/master/doc/user_guide.md#Working-with-Protobuf-files)",
+      "revId": "af21128edc7e0779eb08ae3f1492cddd6f5f11f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88ac6d3f_753f1946",
+        "filename": "recipes/recipe_modules/virtualbox/__init__.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-03-30T00:06:34Z",
+      "side": 1,
+      "message": "Ack. Will use protobufs in future. Removed the property",
+      "parentUuid": "4e1aa622_1b56bea9",
       "revId": "af21128edc7e0779eb08ae3f1492cddd6f5f11f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -145,6 +181,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "68fde028_2b7e38a5",
+        "filename": "recipes/recipe_modules/virtualbox/api.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-03-30T00:06:34Z",
+      "side": 1,
+      "message": "I was unable to get it to install in cache. However, I was able to fix that. It installs to cache now",
+      "parentUuid": "bbd67f14_c12e4380",
+      "revId": "af21128edc7e0779eb08ae3f1492cddd6f5f11f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b64d7537_7b1df248",
@@ -158,6 +212,24 @@
       "writtenOn": "2022-03-25T23:40:25Z",
       "side": 1,
       "message": "It\u0027s a bit weird to have an infra (public) module which depends on an infra_internal (private) package. Should this module be in an internal repo instead?",
+      "revId": "af21128edc7e0779eb08ae3f1492cddd6f5f11f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63e62ad5_2f1d0f7e",
+        "filename": "recipes/recipe_modules/virtualbox/api.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-03-30T00:06:34Z",
+      "side": 1,
+      "message": "It\u0027s meant to be used from https://chromium.googlesource.com/infra/infra/+/HEAD/recipes/recipes/windows_image_builder. Should I upload the cipd package to public?",
+      "parentUuid": "b64d7537_7b1df248",
       "revId": "af21128edc7e0779eb08ae3f1492cddd6f5f11f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
