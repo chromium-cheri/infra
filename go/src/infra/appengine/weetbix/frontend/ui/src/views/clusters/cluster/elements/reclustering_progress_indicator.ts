@@ -151,6 +151,7 @@ export class ReclusteringProgressIndicator extends LitElement {
 
         this.lastRefreshed = DateTime.now();
         this.progress = progress;
+        this.requestUpdate();
     }
 
     refreshAnalysis() {

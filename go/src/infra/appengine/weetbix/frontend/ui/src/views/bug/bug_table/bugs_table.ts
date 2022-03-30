@@ -29,6 +29,7 @@ export class BugsTable extends LitElement {
         }
         const response = await service.list(request);
         this.rules = response.rules;
+        this.requestUpdate();
     }
 
     render() {
