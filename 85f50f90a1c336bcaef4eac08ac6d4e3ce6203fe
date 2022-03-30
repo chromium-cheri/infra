@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "50b90c20_f4e28250",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-03-30T21:23:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "68bcead3_2faff603",
+      "range": {
+        "startLine": 7,
+        "startChar": 8,
+        "endLine": 7,
+        "endChar": 18
+      },
+      "revId": "85f50f90a1c336bcaef4eac08ac6d4e3ce6203fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9b93a3cc_93c855ed",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-03-29T20:01:37Z",
       "side": 1,
       "message": "Can you add an example with output for the commands here? If too verbose, can you link to a doc with sample command and output?",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 49
+      },
+      "revId": "85f50f90a1c336bcaef4eac08ac6d4e3ce6203fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64c03c98_aa6f275d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-03-30T21:23:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b93a3cc_93c855ed",
       "range": {
         "startLine": 9,
         "startChar": 0,
@@ -93,6 +141,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "67d19569_b3a6e209",
+        "filename": "go/src/infra/cmd/shivas/cmdhelp/description.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 2126,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-03-30T21:23:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c005a47c_71591235",
+      "range": {
+        "startLine": 2126,
+        "startChar": 15,
+        "endLine": 2126,
+        "endChar": 24
+      },
+      "revId": "85f50f90a1c336bcaef4eac08ac6d4e3ce6203fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a4dbd42_6747cc5a",
+        "filename": "go/src/infra/cmd/shivas/cmdhelp/description.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 2126,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-03-30T21:23:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "252869b3_bd5a1433",
+      "range": {
+        "startLine": 2126,
+        "startChar": 72,
+        "endLine": 2126,
+        "endChar": 82
+      },
+      "revId": "85f50f90a1c336bcaef4eac08ac6d4e3ce6203fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "93f77a1d_21595cc9",
@@ -128,6 +224,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "70ae03d6_f5703088",
+        "filename": "go/src/infra/cmd/shivas/cmdhelp/description.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 2135,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-03-30T21:23:35Z",
+      "side": 1,
+      "message": "added b/227504173 to track this along with csv file input options.",
+      "parentUuid": "d845e808_7b16d7dd",
+      "revId": "85f50f90a1c336bcaef4eac08ac6d4e3ce6203fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "306abccb_8a4a348e",
@@ -141,6 +255,30 @@
       "writtenOn": "2022-03-29T20:01:37Z",
       "side": 1,
       "message": "Suggest adding a json mode for adding or replacing a wifi peripheral. Could be in another CL in the future. It would be much less verbose than separating all the fields into their own params in a shivas command.",
+      "range": {
+        "startLine": 54,
+        "startChar": 5,
+        "endLine": 54,
+        "endChar": 18
+      },
+      "revId": "85f50f90a1c336bcaef4eac08ac6d4e3ce6203fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6a7caaa_679f80ff",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/peripherals/wifi.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-03-30T21:23:35Z",
+      "side": 1,
+      "message": "tracking in b/227504173",
+      "parentUuid": "306abccb_8a4a348e",
       "range": {
         "startLine": 54,
         "startChar": 5,
@@ -174,6 +312,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a03ce47_c295d2ce",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/peripherals/wifi.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-03-30T21:23:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "04e51f90_ffb2cbbc",
+      "range": {
+        "startLine": 108,
+        "startChar": 31,
+        "endLine": 108,
+        "endChar": 65
+      },
+      "revId": "85f50f90a1c336bcaef4eac08ac6d4e3ce6203fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f5942f9c_09baa23a",
@@ -187,6 +349,30 @@
       "writtenOn": "2022-03-29T20:01:37Z",
       "side": 1,
       "message": "The name newWifi is a bit confusing to me. Can we change this to be more descriptive? Maybe updatedWifiList or something?",
+      "range": {
+        "startLine": 133,
+        "startChar": 24,
+        "endLine": 133,
+        "endChar": 31
+      },
+      "revId": "85f50f90a1c336bcaef4eac08ac6d4e3ce6203fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5590112_c2da8b93",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/peripherals/wifi.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-03-30T21:23:35Z",
+      "side": 1,
+      "message": "changed to updateWifi",
+      "parentUuid": "f5942f9c_09baa23a",
       "range": {
         "startLine": 133,
         "startChar": 24,
@@ -220,6 +406,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1e83dbd_7d2d7ee7",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/peripherals/wifi.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-03-30T21:23:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b20e15c_13acf439",
+      "range": {
+        "startLine": 141,
+        "startChar": 33,
+        "endLine": 141,
+        "endChar": 36
+      },
+      "revId": "85f50f90a1c336bcaef4eac08ac6d4e3ce6203fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "65f0717c_335b0f5c",
@@ -233,6 +443,30 @@
       "writtenOn": "2022-03-29T20:01:37Z",
       "side": 1,
       "message": "Typo: \"routers\"",
+      "range": {
+        "startLine": 149,
+        "startChar": 68,
+        "endLine": 149,
+        "endChar": 76
+      },
+      "revId": "85f50f90a1c336bcaef4eac08ac6d4e3ce6203fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b90260ff_302415bd",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/peripherals/wifi.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-03-30T21:23:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65f0717c_335b0f5c",
       "range": {
         "startLine": 149,
         "startChar": 68,
@@ -266,6 +500,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9dafa81b_f7fa5ec1",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/peripherals/wifi.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-03-30T21:23:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c82e22c0_1e8d04e5",
+      "range": {
+        "startLine": 150,
+        "startChar": 0,
+        "endLine": 150,
+        "endChar": 66
+      },
+      "revId": "85f50f90a1c336bcaef4eac08ac6d4e3ce6203fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "72b7bf37_2398b0ae",
@@ -279,6 +537,30 @@
       "writtenOn": "2022-03-29T20:01:37Z",
       "side": 1,
       "message": "Typo: \"exist\"",
+      "range": {
+        "startLine": 201,
+        "startChar": 56,
+        "endLine": 201,
+        "endChar": 62
+      },
+      "revId": "85f50f90a1c336bcaef4eac08ac6d4e3ce6203fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55caec9b_d7ae5055",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/peripherals/wifi.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-03-30T21:23:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "72b7bf37_2398b0ae",
       "range": {
         "startLine": 201,
         "startChar": 56,
@@ -312,6 +594,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c35c924_34533253",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/peripherals/wifi.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-03-30T21:23:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d9365fe0_0d1e734a",
+      "range": {
+        "startLine": 207,
+        "startChar": 30,
+        "endLine": 207,
+        "endChar": 39
+      },
+      "revId": "85f50f90a1c336bcaef4eac08ac6d4e3ce6203fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8d739414_e875d021",
@@ -325,6 +631,24 @@
       "writtenOn": "2022-03-29T18:53:15Z",
       "side": 1,
       "message": "if not mistake, wifi features is combinatoin of features from routers? if yes, why not just collect from rest or router at the end?",
+      "revId": "85f50f90a1c336bcaef4eac08ac6d4e3ce6203fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c029fac_18934a8f",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/peripherals/wifi.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-03-30T21:23:35Z",
+      "side": 1,
+      "message": "wifi features is not strictly sum of all router features. We do not want to handle how they want to input from shivas.",
+      "parentUuid": "8d739414_e875d021",
       "revId": "85f50f90a1c336bcaef4eac08ac6d4e3ce6203fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -359,6 +683,24 @@
       "writtenOn": "2022-03-30T20:32:00Z",
       "side": 1,
       "message": "This is going to get tricky quickly for users. They\u0027ll have to surround the input with `\u0027` so `\"` is not escaped by the shell.\n\n```\n❯ go run /tmp/main.go -f {\"key\":\"value\"}\n{key:value}\n\n❯ go run /tmp/main.go -f \u0027{\"key\":\"value\"}\u0027\n{\"key\":\"value\"}\n```\n\nWe already support CSVs in Shivas.",
+      "parentUuid": "edd86e87_b9f4945b",
+      "revId": "85f50f90a1c336bcaef4eac08ac6d4e3ce6203fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77dc7030_275798fb",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/peripherals/wifi.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-03-30T21:23:35Z",
+      "side": 1,
+      "message": "c.Flags.Var(utils.CSVString(\u0026c.routers), \"router\", \"\") is returning a list of all comma separated values. i.e  shivas replace peripheral-wifi --router hostname:h3,model:m2 -router hostname:h4,model:m1,board:b1   returning c.routers \u003d [hostname:h3, model:m2, hostname:h4, board:b1]. \nWe need another util that can return c.routers \u003d [[hostname:h3,model:m2], [hostname:h4board:b1]]",
       "parentUuid": "edd86e87_b9f4945b",
       "revId": "85f50f90a1c336bcaef4eac08ac6d4e3ce6203fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
