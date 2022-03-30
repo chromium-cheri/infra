@@ -116,7 +116,7 @@ func mainRunInternal(ctx context.Context, input *steps.LabpackInput, state *buil
 		res.Success = false
 		if len(resultErrors) == 0 {
 			// We should not override runerror reason as it more important.
-			// If upload logs error is only exits then set it as reason.
+                        // If upload logs error is only exits then set it as reason.
 			res.FailReason = err.Error()
 		}
 		resultErrors = append(resultErrors, err)
@@ -136,6 +136,7 @@ func mainRunInternal(ctx context.Context, input *steps.LabpackInput, state *buil
 // TODO: Need collect metrics of success collected logs per run to Karte.
 func uploadLogs(ctx context.Context, state *build.State, lg logger.Logger) (rErr error) {
 	step, ctx := build.StartStep(ctx, "Upload logs")
+	lg.Infof("Beginning to upload logs")
 	defer func() { step.End(rErr) }()
 	// Construct the client that we will need to push the logs first.
 	// Eventually, we will make this error fatal. However, for right now, we will
@@ -171,12 +172,15 @@ func uploadLogs(ctx context.Context, state *build.State, lg logger.Logger) (rErr
 		//
 		// callFuncWithTimeout synchronously calls a function with a timeout and then unconditionally hands control
 		// back to its caller. The goroutine that's created in the background will not by itself keep the process alive.
+		gsURL := fmt.Sprintf("gs://chromeos-autotest-results/swarming-%s", swarmingTaskID)
+		lg.Infof("Swarming task %q is non-empty. Uploading to %q", swarmingTaskID, gsURL)
 		status, err := callFuncWithTimeout(ctx, 30*time.Second, func(ctx context.Context) error {
+                        lg.Infof("Beginning upload attempt. Starting 30 second timeout.")
 			return upload.Upload(ctx, client, &upload.Params{
 				// TODO(gregorynisbet): Change this to the log root.
 				SourceDir: ".",
 				// TODO(gregorynisbet): Allow this parameter to be overridden from outside.
-				GSURL:             fmt.Sprintf("gs://chromeos-autotest-results/swarming-%s", swarmingTaskID),
+				GSURL:             gsURL,
 				MaxConcurrentJobs: 10,
 			})
 		})
