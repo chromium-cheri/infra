@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bdb85d29_0cf7c18f",
+        "filename": "go/src/infra/rts/cmd/rts-chromium/ml_cli.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2022-03-30T20:56:29Z",
+      "side": 1,
+      "message": "You\u0027re not using this arg anywhere else, which is suspicious. Plus the line below appears to load train_data into the test_df.",
+      "revId": "4981bfd69ba46894600f11ec8973def1004a958d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
