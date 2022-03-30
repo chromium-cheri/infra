@@ -22,6 +22,30 @@
       },
       "revId": "a61f26efb3fe76630582e3c0533e3e23a505f543",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d2e8646_feea92a3",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/dutinfo/dutinfo.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2022-03-30T21:36:19Z",
+      "side": 1,
+      "message": "Great catch!",
+      "parentUuid": "d6740135_349f291b",
+      "range": {
+        "startLine": 185,
+        "startChar": 1,
+        "endLine": 187,
+        "endChar": 22
+      },
+      "revId": "a61f26efb3fe76630582e3c0533e3e23a505f543",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
