@@ -16,6 +16,24 @@
       "message": "You\u0027re not using this arg anywhere else, which is suspicious. Plus the line below appears to load train_data into the test_df.",
       "revId": "4981bfd69ba46894600f11ec8973def1004a958d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f859a503_61e2fb1b",
+        "filename": "go/src/infra/rts/cmd/rts-chromium/ml_cli.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2022-03-30T21:07:02Z",
+      "side": 1,
+      "message": "Yeah this is a bug, should be on 109. It shouldn\u0027t be related to the rts\u0027s eval though since I haven\u0027t been bothering with the test data here yet as this is the ability for the model to predict whether a test will pass or fail and doesn\u0027t say whether a CL will pass or fail. If you look at go/src/infra/rts/presubmit/eval/strategy.go that\u0027s where this model is actually being used. I do want to confirm that you agree, changing that file should not affect the rts filegraph model that\u0027s constructed right? Since it is used purely for eval, not any part of model construction",
+      "parentUuid": "bdb85d29_0cf7c18f",
+      "revId": "4981bfd69ba46894600f11ec8973def1004a958d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
