@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37c8ab76_87e0ebfb",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/testverdictingester/ingest_test_verdicts_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-03-30T22:46:14Z",
+      "side": 1,
+      "message": "Does this test pass? Normally you need a main_test.go with testutil.SpannerTestMain for this work.\n\nMake sure you are running with INTEGRATION_TESTS\u003d1",
+      "revId": "91996aba2caf6ed21c9e7e79e979db5756f7251e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
