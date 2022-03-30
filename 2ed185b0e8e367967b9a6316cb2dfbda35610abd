@@ -144,6 +144,24 @@
       "parentUuid": "9c10d0db_35c61944",
       "revId": "2ed185b0e8e367967b9a6316cb2dfbda35610abd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "507e26f5_d7b3df67",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/machine.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-03-30T00:18:47Z",
+      "side": 1,
+      "message": "We\u0027d have to add a separate field to distinguish the types IIUC\n\n string debug_type // can be enum: ultradebug vs hyperdebug\n string debug_serial\n\nvs\n\n string ultradebug_serial\n string hyperdebug_serial",
+      "parentUuid": "7c37d77f_affec365",
+      "revId": "2ed185b0e8e367967b9a6316cb2dfbda35610abd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
