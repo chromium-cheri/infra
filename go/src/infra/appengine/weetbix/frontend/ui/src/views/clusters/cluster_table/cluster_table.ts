@@ -41,7 +41,10 @@ export class ClusterTable extends LitElement {
         super.connectedCallback()
         fetch(`/api/projects/${encodeURIComponent(this.project)}/clusters`)
             .then(r => r.json())
-            .then(clusters => this.clusters = clusters);
+            .then(clusters => {
+                this.clusters = clusters;
+                this.requestUpdate();
+            });
     }
 
     onDaysChanged() {

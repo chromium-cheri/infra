@@ -9,6 +9,6 @@ import App from './App';
 
 ReactDOM.render(
     <BrowserRouter>
-    <App />
+        <App />
     </BrowserRouter>
-, document.getElementById('outlet'));
+, document.getElementById('app-root'));

@@ -76,7 +76,6 @@ export class NewRulePage extends LitElement {
         let rule = this.ruleString;
         if (rule) {
             this.defaultRule = rule;
-            console.log(rule);
         }
         let sourceClusterAlg = this.sourceAlg;
         let sourceClusterID = this.sourceId;
