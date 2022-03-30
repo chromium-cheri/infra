@@ -162,6 +162,24 @@
       "parentUuid": "7c37d77f_affec365",
       "revId": "2ed185b0e8e367967b9a6316cb2dfbda35610abd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10e75fe9_35589247",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/machine.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1202834
+      },
+      "writtenOn": "2022-03-30T00:29:56Z",
+      "side": 1,
+      "message": "ACK, thanks, this looks generally safe for a relatively low probability of needing to change in the future AFAICT.",
+      "parentUuid": "507e26f5_d7b3df67",
+      "revId": "2ed185b0e8e367967b9a6316cb2dfbda35610abd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
