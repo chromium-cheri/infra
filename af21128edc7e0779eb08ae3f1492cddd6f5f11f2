@@ -278,6 +278,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "880ba48e_db1efc7c",
+        "filename": "recipes/recipe_modules/virtualbox/api.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-03-30T22:35:54Z",
+      "side": 1,
+      "message": "IIUC virtualbox \u003e4.0 is always open source, so I think that should be fine?\n\nWhich builder is uploading this? It probably should be a 3pp builder, even if it\u0027s just a package containing the installer.",
+      "parentUuid": "63e62ad5_2f1d0f7e",
+      "revId": "af21128edc7e0779eb08ae3f1492cddd6f5f11f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "daef9add_301063db",
         "filename": "recipes/recipe_modules/virtualbox/api.py",
         "patchSetId": 10
@@ -289,6 +307,30 @@
       "writtenOn": "2022-03-25T23:40:25Z",
       "side": 1,
       "message": "I recommend using the ok_ret kwarg to allow this to fail without raising an exception, especially since there\u0027s a major code path where you _expect_ this to fail (the \"except StepFailure\" suite below)",
+      "range": {
+        "startLine": 54,
+        "startChar": 28,
+        "endLine": 54,
+        "endChar": 38
+      },
+      "revId": "af21128edc7e0779eb08ae3f1492cddd6f5f11f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "770b84b6_c518251e",
+        "filename": "recipes/recipe_modules/virtualbox/api.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-03-30T22:35:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "daef9add_301063db",
       "range": {
         "startLine": 54,
         "startChar": 28,

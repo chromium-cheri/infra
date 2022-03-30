@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b9e8788_0056afbe",
+        "filename": "recipes/recipe_modules/virtualbox/__init__.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-03-30T22:35:54Z",
+      "side": 1,
+      "message": "drop import",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 4,
+        "endChar": 45
+      },
+      "revId": "d9bd1960a66a204ea6418f14881782e2099a1db8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e23a4e58_4a3e2424",
+        "filename": "recipes/recipe_modules/virtualbox/api.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-03-30T22:35:54Z",
+      "side": 1,
+      "message": "\u0027latest\u0027 should be read as \"can break at any time without notice\".",
+      "range": {
+        "startLine": 22,
+        "startChar": 21,
+        "endLine": 22,
+        "endChar": 27
+      },
+      "revId": "d9bd1960a66a204ea6418f14881782e2099a1db8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a7544fb_82c68496",
+        "filename": "recipes/recipe_modules/virtualbox/api.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-03-30T22:35:54Z",
+      "side": 1,
+      "message": "I would drop the extra exception, unless you have a specific usecase for it (i.e. just let the default exceptions propagate with the original stack trace, instead of wrapping the error and generating a new stack trace)",
+      "revId": "d9bd1960a66a204ea6418f14881782e2099a1db8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
