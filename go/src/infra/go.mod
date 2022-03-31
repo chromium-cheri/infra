@@ -122,3 +122,4 @@ replace (
 	go.chromium.org/chromiumos/infra/proto/go => ../go.chromium.org/chromiumos/infra/proto/go
 	go.chromium.org/luci => ../go.chromium.org/luci
 )
+

@@ -1,4 +1,4 @@
 wheel: <
-  name: "infra/python/wheels/pyyaml/${vpython_platform}"
+  name: "infra/python/wheels/pyyaml/non-exist/${vpython_platform}"
   version: "version:3.12"
 >
