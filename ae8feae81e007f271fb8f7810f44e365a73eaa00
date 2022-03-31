@@ -109,6 +109,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4830d9e6_5d0d63cd",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/resultingester/ingest_test_results.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-03-31T00:59:20Z",
+      "side": 1,
+      "message": "Correct. We decided to always store entries for CV messages, because the CV run may be in a different project to the build (so we could not tell ahead of time if it might join to a project configured in Weetbix).",
+      "parentUuid": "6ec654e0_e6ea2e2a",
+      "revId": "ae8feae81e007f271fb8f7810f44e365a73eaa00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "47f534f6_65b3488e",
         "filename": "go/src/infra/appengine/weetbix/internal/services/testverdictingester/ingest_test_verdicts.go",
         "patchSetId": 4
