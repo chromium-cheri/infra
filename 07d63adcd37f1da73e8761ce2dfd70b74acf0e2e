@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bf0a54e_c17b8f8e",
+        "filename": "go/src/infra/appengine/gofindit/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-03-31T00:54:31Z",
+      "side": 1,
+      "message": "Ah ok, the generator needs to be updated but it is effectively unmaintained now.",
+      "parentUuid": "2de9895d_8f0339ea",
+      "range": {
+        "startLine": 18,
+        "startChar": 1,
+        "endLine": 18,
+        "endChar": 35
+      },
+      "revId": "07d63adcd37f1da73e8761ce2dfd70b74acf0e2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "90ae11a0_76b91d05",
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "No, I am not planning to. But the signature for Prelude is\n\n```\nfield Prelude func(ctx context.Context, methodName string, req protoiface.MessageV1) (context.Context, error)\n```\n\nSo I think I need to return the ctx",
       "parentUuid": "90ae11a0_76b91d05",
+      "range": {
+        "startLine": 53,
+        "startChar": 80,
+        "endLine": 53,
+        "endChar": 95
+      },
+      "revId": "07d63adcd37f1da73e8761ce2dfd70b74acf0e2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cf907c7_b3195a2d",
+        "filename": "go/src/infra/appengine/gofindit/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-03-31T00:54:31Z",
+      "side": 1,
+      "message": "Ack.",
+      "parentUuid": "f63f3c91_59648993",
       "range": {
         "startLine": 53,
         "startChar": 80,
@@ -261,6 +309,30 @@
       "side": 1,
       "message": "Mainly the service will be called from clients like SoM or Milo when they want to retrieve the culprits for failures or when they want to trigger an analysis. It will also be called from the UI of GoFindit as well.",
       "parentUuid": "ccc4d42e_25af5930",
+      "range": {
+        "startLine": 101,
+        "startChar": 8,
+        "endLine": 101,
+        "endChar": 37
+      },
+      "revId": "07d63adcd37f1da73e8761ce2dfd70b74acf0e2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73172e39_178f3356",
+        "filename": "go/src/infra/appengine/gofindit/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-03-31T00:54:31Z",
+      "side": 1,
+      "message": "\u003e It will also be called from the UI of GoFindit as well.\n\nThere\u0027ll be problems with that. pRPC authentication doesn\u0027t recognize session cookies by default (it is dangerous). There are workarounds, we can discuss them when you are ready to implement this functionality. But ideally if you plan to use React or whatever it is better to authenticate users on frontend and don\u0027t mix token-based and cookie-based authentication.",
+      "parentUuid": "efeebfd1_2ef8881b",
       "range": {
         "startLine": 101,
         "startChar": 8,
