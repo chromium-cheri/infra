@@ -194,22 +194,27 @@ func crosRepairActions() map[string]*Action {
 			},
 			ExecName: "sample_pass",
 		},
-		"cros is firmware in good state": {
+		"Firmware in in good state": {
 			RecoveryActions: []string{
-				"Install OS in recovery mode by booting from servo USB-drive",
+				"Cold reset DUT by servo",
 				"Quick provision OS",
+				"Fix FW on the DUT to match stable-version",
 				"Update FW from fw-image by servo",
+				"Install OS in recovery mode by booting from servo USB-drive",
 			},
 			ExecName: "cros_is_firmware_in_good_state",
 		},
 		"firmware_check": {
+			Docs: []string{
+				"Run all firmware check on the DUT.",
+			},
 			Conditions: []string{
 				"is_not_flex_board",
 			},
 			Dependencies: []string{
 				"cros_storage_writing",
-				"cros is firmware in good state",
-				"cros_rw_firmware_stable_verion",
+				"Firmware in in good state",
+				"RW firmware is match stable-version",
 			},
 			ExecName: "sample_pass",
 		},
@@ -334,13 +339,70 @@ func crosRepairActions() map[string]*Action {
 			},
 			ExecName: "sample_fail",
 		},
-		"cros_rw_firmware_stable_verion": {
+		"RW firmware is match stable-version": {
+			Docs: []string{
+				"Verify that RW firmware on the DUT match to stable-version",
+			},
+			Conditions: []string{
+				"Pools required to be in Secure mode",
+				"has_stable_version_fw_version",
+			},
 			Dependencies: []string{
 				"cros_storage_writing",
-				"cros_is_on_rw_firmware_stable_verion",
-				"cros_is_rw_firmware_stable_version_available",
 			},
-			ExecName: "sample_pass",
+			ExecName: "cros_is_on_rw_firmware_stable_version",
+			RecoveryActions: []string{
+				"Fix FW on the DUT to match stable-version",
+				"Cold reset DUT by servo",
+				"Simple reboot",
+			},
+		},
+		"Fix FW on the DUT to match stable-version": {
+			Docs: []string{
+				"Run Fw update from the DUT to set expected FW version on the DUT",
+				"Update FW required the DUT to be run on stable-version OS.",
+			},
+			Conditions: []string{
+				"has_stable_version_cros_image",
+				"has_stable_version_fw_version",
+			},
+			Dependencies: []string{
+				"Provision OS if needed",
+				"Check if stable version is availabe on installed OS",
+				"Disable software-controlled write-protect for 'host'",
+				"Disable software-controlled write-protect for 'ec'",
+			},
+			ExecTimeout: &durationpb.Duration{Seconds: 900},
+			ExecName:    "cros_run_firmware_update",
+			ExecExtraArgs: []string{
+				"mode:recovery",
+				"force:true",
+				"reboot:by_host",
+				"updater_timeout:600",
+			},
+		},
+		"Check if stable version is availabe on installed OS": {
+			Docs: []string{
+				"Check that firmware manifest in OS tells that expected version nis present.",
+			},
+			Dependencies: []string{
+				"has_stable_version_fw_version",
+			},
+			ExecName: "cros_is_rw_firmware_stable_version_available",
+		},
+		"Provision OS if needed": {
+			Docs: []string{
+				"Perfrom provision OS if device is not running on it.",
+			},
+			Conditions: []string{
+				"has_stable_version_cros_image",
+				"cros_not_on_stable_version",
+			},
+			Dependencies: []string{
+				"cros_ssh",
+			},
+			ExecName:    "cros_provision",
+			ExecTimeout: &durationpb.Duration{Seconds: 3600},
 		},
 		"cros_gsctool": {
 			Docs: []string{
