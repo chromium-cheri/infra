@@ -18,6 +18,7 @@ import (
 	"infra/appengine/weetbix/internal/ingestion/control"
 	ctlpb "infra/appengine/weetbix/internal/ingestion/control/proto"
 	"infra/appengine/weetbix/internal/services/resultingester"
+	"infra/appengine/weetbix/internal/services/testverdictingester"
 	"infra/appengine/weetbix/internal/tasks/taskspb"
 )
 
@@ -118,7 +119,8 @@ func JoinBuildResult(ctx context.Context, buildID, buildProject string, isPresub
 			return err
 		}
 		saved = true
-		taskCreated = createTaskIfNeeded(ctx, entry)
+		taskCreated = createIngestTRTaskIfNeeded(ctx, entry)
+		createIngestTVTaskIfNeeded(ctx, entry)
 
 		// Will only populated if IsPresubmit is not empty.
 		cvProject = entry.PresubmitProject
@@ -191,10 +193,11 @@ func JoinPresubmitResult(ctx context.Context, buildIDs []string, presubmitProjec
 			if err := control.SetPresubmitResult(ctx, entry); err != nil {
 				return err
 			}
-			created := createTaskIfNeeded(ctx, entry)
+			created := createIngestTRTaskIfNeeded(ctx, entry)
 			if created {
 				buildsOutputByBuildProject[entry.BuildProject]++
 			}
+			createIngestTVTaskIfNeeded(ctx, entry)
 		}
 		return nil
 	}
@@ -214,8 +217,10 @@ func JoinPresubmitResult(ctx context.Context, buildIDs []string, presubmitProjec
 	return nil
 }
 
-// createTaskIfNeeded creates the task if all necessary data for the ingestion is available.
-func createTaskIfNeeded(ctx context.Context, e *control.Entry) bool {
+// createIngestTRTaskIfNeeded creates the test-result-ingestion task if
+// 1. the project is configured in Weetbix, and
+// 2. all necessary data for the ingestion is available.
+func createIngestTRTaskIfNeeded(ctx context.Context, e *control.Entry) bool {
 	if e.BuildResult == nil || (e.IsPresubmit && e.PresubmitResult == nil) {
 		return false
 	}
@@ -240,5 +245,43 @@ func createTaskIfNeeded(ctx context.Context, e *control.Entry) bool {
 	task = proto.Clone(task).(*taskspb.IngestTestResults)
 
 	resultingester.Schedule(ctx, task)
+
 	return true
+}
+
+// createIngestTVTaskIfNeeded creates the test-verdict-ingestion task
+// 1. the project is fuchsia, and
+// 2. if all necessary data for the ingestion is available.
+func createIngestTVTaskIfNeeded(ctx context.Context, e *control.Entry) {
+	if e.BuildResult == nil || (e.IsPresubmit && e.PresubmitResult == nil) {
+		return
+	}
+
+	// Only ingest test verdicts from fuchsia to limit the amount the verdicts we
+	// ingest during development phase.
+	// TODO(crbug.com/1266759): remove this filter and update the function
+	// documentation once we are ready to ingest test verdicts from every project.
+	if e.BuildProject != "fuchsia" {
+		return
+	}
+
+	var task *taskspb.IngestTestVerdicts
+	if e.IsPresubmit {
+		task = &taskspb.IngestTestVerdicts{
+			PartitionTime: e.PresubmitResult.CreationTime,
+			Build:         e.BuildResult,
+			PresubmitRun:  e.PresubmitResult,
+		}
+	} else {
+		task = &taskspb.IngestTestVerdicts{
+			PartitionTime: e.BuildResult.CreationTime,
+			Build:         e.BuildResult,
+		}
+	}
+	// Copy the task to avoid aliasing issues if the caller ever
+	// decides the modify e.PresubmitResult or e.BuildResult
+	// after we return.
+	task = proto.Clone(task).(*taskspb.IngestTestVerdicts)
+
+	testverdictingester.Schedule(ctx, task)
 }

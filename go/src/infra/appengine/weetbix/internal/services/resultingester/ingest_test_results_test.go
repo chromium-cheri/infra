@@ -21,6 +21,7 @@ import (
 	"go.chromium.org/luci/server/caching"
 	"go.chromium.org/luci/server/span"
 	"go.chromium.org/luci/server/tq"
+	"go.chromium.org/luci/server/tq/tqtesting"
 	_ "go.chromium.org/luci/server/tq/txn/spanner"
 	"google.golang.org/genproto/protobuf/field_mask"
 	"google.golang.org/protobuf/proto"
@@ -139,11 +140,13 @@ func TestIngestTestResults(t *testing.T) {
 	testvariantupdator.RegisterTaskClass()
 
 	Convey(`TestIngestTestResults`, t, func() {
-		ctx := testutil.SpannerTestContext(t)
-		ctx = caching.WithEmptyProcessCache(ctx) // For failure association rules cache.
-		ctx, skdr := tq.TestingContext(ctx, nil)
-		ctx = memory.Use(ctx)
-		config.SetTestProjectConfig(ctx, createProjectsConfig())
+		prepareTestingCtx := func() (ctx context.Context, skdr *tqtesting.Scheduler) {
+			ctx = testutil.SpannerTestContext(t)
+			ctx = caching.WithEmptyProcessCache(ctx) // For failure association rules cache.
+			ctx, skdr = tq.TestingContext(ctx, nil)
+			ctx = memory.Use(ctx)
+			return
+		}
 
 		chunkStore := chunkstore.NewFakeClient()
 		clusteredFailures := clusteredfailures.NewFakeClient()
@@ -153,6 +156,7 @@ func TestIngestTestResults(t *testing.T) {
 		}
 
 		Convey(`partition time`, func() {
+			ctx, _ := prepareTestingCtx()
 			payload := &taskspb.IngestTestResults{
 				Build: &ctrlpb.BuildResult{
 					Host: "host",
@@ -172,6 +176,9 @@ func TestIngestTestResults(t *testing.T) {
 			})
 		})
 		Convey(`valid payload`, func() {
+			ctx, skdr := prepareTestingCtx()
+			config.SetTestProjectConfig(ctx, createProjectsConfig())
+
 			ctl := gomock.NewController(t)
 			defer ctl.Finish()
 
@@ -358,6 +365,115 @@ func TestIngestTestResults(t *testing.T) {
 				"ninja://test_has_unexpected":     1,
 			}
 			So(actualClusteredFailures, ShouldResemble, expectedClusteredFailures)
+		})
+		Convey(`no project config`, func() {
+			ctx, skdr := prepareTestingCtx()
+			ctl := gomock.NewController(t)
+			defer ctl.Finish()
+
+			mbc := buildbucket.NewMockedClient(ctx, ctl)
+			ctx = mbc.Ctx
+
+			bID := int64(87654321)
+			inv := "invocations/build-87654321"
+			realm := "proj:ci"
+
+			request := &bbpb.GetBuildRequest{
+				Id: bID,
+				Mask: &bbpb.BuildMask{
+					Fields: &field_mask.FieldMask{
+						Paths: []string{"builder", "infra.resultdb", "status"},
+					},
+				},
+			}
+			mbc.GetBuild(request, mockedGetBuildRsp(inv))
+
+			// Prepare some existing analyzed test variants to update.
+			ms := []*spanner.Mutation{
+				// Known flake's status should remain unchanged.
+				insert.AnalyzedTestVariant(realm, "ninja://test_known_flake", "hash", pb.AnalyzedTestVariantStatus_FLAKY, map[string]interface{}{
+					"Tags": pbutil.StringPairs("test_name", "test_known_flake", "monorail_component", "Monorail>OldComponent"),
+				}),
+				// Non-flake test variant's status will change when see a flaky occurrence.
+				insert.AnalyzedTestVariant(realm, "ninja://test_has_unexpected", "hash", pb.AnalyzedTestVariantStatus_HAS_UNEXPECTED_RESULTS, nil),
+				// Consistently failed test variant.
+				insert.AnalyzedTestVariant(realm, "ninja://test_consistent_failure", "hash", pb.AnalyzedTestVariantStatus_CONSISTENTLY_UNEXPECTED, nil),
+				// Stale test variant has new failure.
+				insert.AnalyzedTestVariant(realm, "ninja://test_no_new_results", "hash", pb.AnalyzedTestVariantStatus_NO_NEW_RESULTS, nil),
+			}
+			testutil.MustApply(ctx, ms...)
+
+			payload := &taskspb.IngestTestResults{
+				Build: &ctrlpb.BuildResult{
+					Host: "host",
+					Id:   bID,
+				},
+				PartitionTime: timestamppb.New(clock.Now(ctx).Add(-1 * time.Hour)),
+			}
+			err := ri.ingestTestResults(ctx, payload)
+			So(err, ShouldBeNil)
+
+			// Read rows from Spanner to confirm the analyzed test variants are not updated.
+			ctx, cancel := span.ReadOnlyTransaction(ctx)
+			defer cancel()
+
+			exp := map[string]pb.AnalyzedTestVariantStatus{
+				"ninja://test_known_flake":        pb.AnalyzedTestVariantStatus_FLAKY,
+				"ninja://test_consistent_failure": pb.AnalyzedTestVariantStatus_CONSISTENTLY_UNEXPECTED,
+				"ninja://test_no_new_results":     pb.AnalyzedTestVariantStatus_NO_NEW_RESULTS,
+				"ninja://test_has_unexpected":     pb.AnalyzedTestVariantStatus_HAS_UNEXPECTED_RESULTS,
+			}
+			act := make(map[string]pb.AnalyzedTestVariantStatus)
+			expProtos := map[string]*pb.AnalyzedTestVariant{
+				"ninja://test_known_flake": {
+					Realm:       realm,
+					TestId:      "ninja://test_known_flake",
+					VariantHash: "hash",
+					Status:      pb.AnalyzedTestVariantStatus_FLAKY,
+					Tags:        pbutil.StringPairs("test_name", "test_known_flake", "monorail_component", "Monorail>OldComponent"),
+				},
+			}
+
+			fields := []string{"Realm", "TestId", "VariantHash", "Status", "Variant", "Tags", "TestMetadata", "NextUpdateTaskEnqueueTime"}
+			actProtos := make(map[string]*pb.AnalyzedTestVariant, len(expProtos))
+			var b spanutil.Buffer
+			err = span.Read(ctx, "AnalyzedTestVariants", spanner.AllKeys(), fields).Do(
+				func(row *spanner.Row) error {
+					tv := &pb.AnalyzedTestVariant{}
+					var tmd spanutil.Compressed
+					var enqTime spanner.NullTime
+					err = b.FromSpanner(row, &tv.Realm, &tv.TestId, &tv.VariantHash, &tv.Status, &tv.Variant, &tv.Tags, &tmd, &enqTime)
+					So(err, ShouldBeNil)
+					So(tv.Realm, ShouldEqual, realm)
+
+					if len(tmd) > 0 {
+						tv.TestMetadata = &pb.TestMetadata{}
+						err = proto.Unmarshal(tmd, tv.TestMetadata)
+						So(err, ShouldBeNil)
+					}
+
+					act[tv.TestId] = tv.Status
+					if _, ok := expProtos[tv.TestId]; ok {
+						actProtos[tv.TestId] = tv
+					}
+
+					return nil
+				},
+			)
+			So(err, ShouldBeNil)
+			So(act, ShouldResemble, exp)
+			for k, actProto := range actProtos {
+				v, ok := expProtos[k]
+				So(ok, ShouldBeTrue)
+				So(actProto, ShouldResembleProto, v)
+			}
+
+			// Confrim no tasks have been scheduled.
+			So(len(skdr.Tasks().Payloads()), ShouldEqual, 0)
+			// Confirm no chunks have been written to GCS.
+			So(len(chunkStore.Contents), ShouldEqual, 0)
+			// Confirm no clustering has occurred.
+			So(clusteredFailures.InsertionsByProject, ShouldHaveLength, 0)
 		})
 	})
 }
