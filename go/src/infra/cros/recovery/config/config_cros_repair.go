@@ -196,9 +196,8 @@ func crosRepairActions() map[string]*Action {
 		},
 		"cros is firmware in good state": {
 			RecoveryActions: []string{
-				"Install OS in recovery mode by booting from servo USB-drive",
-				"Quick provision OS",
-				"Update FW from fw-image by servo",
+				"Quick provision OS if not on stable OS",
+				"Install OS in recovery mode by booting from servo USB-drive if not on stable OS",
 			},
 			ExecName: "cros_is_firmware_in_good_state",
 		},
@@ -209,6 +208,8 @@ func crosRepairActions() map[string]*Action {
 			Dependencies: []string{
 				"cros_storage_writing",
 				"cros is firmware in good state",
+				"fw update from DUT and Quick provision OS if not on stable OS",
+				"fw update from DUT and Install OS in recovery mode by booting from servo USB-drive if not on stable OS",
 				"cros_rw_firmware_stable_verion",
 			},
 			ExecName: "sample_pass",
@@ -1180,6 +1181,66 @@ func crosRepairActions() map[string]*Action {
 			Docs:        []string{"Perform install process"},
 			ExecName:    "cros_run_chromeos_install_command_after_boot_usbdrive",
 			ExecTimeout: &durationpb.Duration{Seconds: 1200},
+		},
+		"DUT not on stable version": {
+			Docs: []string{
+				"Confirm that DUT does not have stable version.",
+			},
+			Dependencies: []string{
+				"cros_is_on_stable_version",
+			},
+			ExecName: "sample_fail",
+		},
+		"Quick provision OS if not on stable OS": {
+			Docs: []string{
+				"Install stable OS on the device.",
+			},
+			Conditions: []string{
+				"DUT not on stable version",
+			},
+			Dependencies: []string{
+				"cros_ssh",
+			},
+			ExecName:    "cros_provision",
+			ExecTimeout: &durationpb.Duration{Seconds: 3600},
+		},
+		"Install OS in recovery mode by booting from servo USB-drive if not on stable OS": {
+			Docs: []string{
+				"This action installs the test image on DUT utilizing ",
+				"the features of servo, only if the DUT is not ",
+				"already on stable OS. DUT will be booted in recovery ",
+				"mode.",
+			},
+			Conditions: []string{
+				"DUT not on stable version",
+			},
+			Dependencies: []string{
+				"Servo has USB-key with require image",
+				"cros_update_provision_os_version",
+			},
+			ExecName:      "os_install_repair",
+			ExecExtraArgs: []string{"halt_timeout:120"},
+			ExecTimeout:   &durationpb.Duration{Seconds: 3600},
+		},
+		"fw update from DUT and Quick provision OS if not on stable OS": {
+			Dependencies: []string{
+				"Quick provision OS if not on stable OS",
+			},
+			ExecName: "cros_run_firmware_update",
+			ExecExtraArgs: []string{
+				"mode:recovery",
+				"reboot:by_host",
+			},
+		},
+		"fw update from DUT and Install OS in recovery mode by booting from servo USB-drive if not on stable OS": {
+			Dependencies: []string{
+				"Install OS in recovery mode by booting from servo USB-drive if not on stable OS",
+			},
+			ExecName: "cros_run_firmware_update",
+			ExecExtraArgs: []string{
+				"mode:recovery",
+				"reboot:by_host",
+			},
 		},
 	}
 }
