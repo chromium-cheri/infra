@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8064a0d1_f6990bc9",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/src/disable_button.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-03-31T02:12:48Z",
+      "side": 1,
+      "message": "That is only for lit, there is no connectedCallback on the raw DOM HTMLElement.\n\n(please correct me if I am wrong :) )",
+      "parentUuid": "f1ad5ba9_77691ca5",
+      "revId": "44331b15979a40ccd078a9beb789d752f7463926",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "95aef07f_304425cf",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-03-30T23:19:08Z",
       "side": 1,
       "message": "is this intended for update or rendering? I think `requestUpdate()` might work better for updates.",
+      "revId": "44331b15979a40ccd078a9beb789d752f7463926",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91de78b4_80aa0220",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/src/disable_button.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-03-31T02:12:48Z",
+      "side": 1,
+      "message": "requestUpdate is a lit construct, it doesn\u0027t exist in a raw web component.",
+      "parentUuid": "95aef07f_304425cf",
       "revId": "44331b15979a40ccd078a9beb789d752f7463926",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
