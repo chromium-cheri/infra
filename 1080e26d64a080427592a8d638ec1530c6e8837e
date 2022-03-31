@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2696a5c_1cb85764",
+        "filename": "go/src/infra/cros/recovery/internal/engine/engine.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-31T16:14:07Z",
+      "side": 1,
+      "message": "Thank you. I think i tested with created instance not interface. looks like if that is interface then i do not cast it also. :)",
+      "parentUuid": "82200b08_f71dfd09",
+      "revId": "1080e26d64a080427592a8d638ec1530c6e8837e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aa02e2f3_416cefc8",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "81936aa6_aa2846af",
+        "filename": "go/src/infra/cros/recovery/logger/interface.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-31T16:14:07Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "aa02e2f3_416cefc8",
+      "revId": "1080e26d64a080427592a8d638ec1530c6e8837e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "11d4f077_1385f51b",
@@ -48,6 +84,24 @@
       "writtenOn": "2022-03-31T03:27:09Z",
       "side": 1,
       "message": "Just like `io.Reader` and `io.ReadCloser` a more idiomatic name would be `LogIndenter`.",
+      "revId": "1080e26d64a080427592a8d638ec1530c6e8837e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6733f069_c3e801c4",
+        "filename": "go/src/infra/cros/recovery/logger/interface.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-31T16:14:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "11d4f077_1385f51b",
       "revId": "1080e26d64a080427592a8d638ec1530c6e8837e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
