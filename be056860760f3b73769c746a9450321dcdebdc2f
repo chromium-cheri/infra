@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd6cfa32_4fecc0aa",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/views/home/home_page.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-03-31T10:34:26Z",
+      "side": 1,
+      "message": "small nit: trailing whitespace, delete",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 4
+      },
+      "revId": "be056860760f3b73769c746a9450321dcdebdc2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
