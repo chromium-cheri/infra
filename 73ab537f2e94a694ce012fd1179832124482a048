@@ -3,6 +3,86 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e9863ddb_66a080a1",
+        "filename": "go/src/infra/appengine/weetbix/app/join.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-03-31T03:59:32Z",
+      "side": 1,
+      "message": "I don\u0027t see the corresponding deletion of logic from the buildbucket pub/sub handler.",
+      "revId": "73ab537f2e94a694ce012fd1179832124482a048",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7d6e5ce_9e5826d0",
+        "filename": "go/src/infra/appengine/weetbix/app/join.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-03-31T03:59:32Z",
+      "side": 1,
+      "message": "I believe there are some items missing:\n- I don\u0027t see the corresponding deletion of this check from the buildbucket pub/sub handler.\n- The global metrics reporting needs to be updated to export join performance metrics for all projects, not just those which are configured.\n- The tests for buildbucket \u0026 CV pub/subs should be updated to assert that test verdict ingestion tasks are being created.\n\nI also think it would be cleaner to do the \"is project configured\" check in the resultingester task rather than here.\n- For metrics: That will ensure bb_presubmit_builds_input continues to line up with bb_presubmit_builds_output, and bb_presubmit_builds_output + ci_builds_output lines up with the number of tasks actually created in the task queue. The former is important for SLO monitoring, the latter is mostly for system explainability.\n- And in general, I am not a big fan of doing complex operations like (possible) datastore lookups inside retriable Spanner transactions.",
+      "range": {
+        "startLine": 234,
+        "startChar": 0,
+        "endLine": 242,
+        "endChar": 2
+      },
+      "revId": "73ab537f2e94a694ce012fd1179832124482a048",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1071d3d_ae0971d8",
+        "filename": "go/src/infra/appengine/weetbix/app/join.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-03-31T03:59:32Z",
+      "side": 1,
+      "message": "aside: this method does not need to return bool, as you don\u0027t use it.",
+      "range": {
+        "startLine": 271,
+        "startChar": 71,
+        "endLine": 271,
+        "endChar": 75
+      },
+      "revId": "73ab537f2e94a694ce012fd1179832124482a048",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f13d4d8c_40d512d6",
+        "filename": "go/src/infra/appengine/weetbix/app/join.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-03-31T03:59:32Z",
+      "side": 1,
+      "message": "I think it would be cleaner to keep one createTasksIfNeeded() with this if-statement, and then to create both tasks in the body. That would avoid this logic being duplicated. You could also re-use some things, like the partitionTime calculation.",
+      "revId": "73ab537f2e94a694ce012fd1179832124482a048",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8dd43647_5b2c74da",
         "filename": "go/src/infra/appengine/weetbix/app/join.go",
         "patchSetId": 9
@@ -14,6 +94,30 @@
       "writtenOn": "2022-03-31T01:30:30Z",
       "side": 1,
       "message": "I picked fuchsia because\n1. it doesn\u0027t have a ton of test results and\n2. it has test history view enabled.",
+      "range": {
+        "startLine": 280,
+        "startChar": 23,
+        "endLine": 280,
+        "endChar": 30
+      },
+      "revId": "73ab537f2e94a694ce012fd1179832124482a048",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06a3da6e_10905ebf",
+        "filename": "go/src/infra/appengine/weetbix/app/join.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-03-31T03:59:32Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8dd43647_5b2c74da",
       "range": {
         "startLine": 280,
         "startChar": 23,
