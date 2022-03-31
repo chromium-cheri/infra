@@ -454,6 +454,12 @@ message Peripherals {
   enum WifiFeature {
     UNKNOWN = 0;
     // TODO add peripheral_wifi_features test in exporting_adapter_test.go when more enums are available
+    ROUTER = 1;
+    PCAP = 2;
+    LEGACY_ROUTER = 3;
+    LEGACY_PCAP = 4;
+    OPENWRT_ROUTER = 5;
+    OPENWRT_PCAP = 6;
   }
   // Feature collections from UFS peripheral.wifi and peripheral.wifi.wifiRouters.
   repeated WifiFeature peripheral_wifi_features = 32;

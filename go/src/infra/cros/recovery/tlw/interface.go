@@ -229,8 +229,10 @@ type Dut struct {
 	BluetoothPeerHosts []*BluetoothPeerHost
 	// Array of Wifi Router peripheral devices
 	WifiRouterHosts []*WifiRouterHost
-	// Peripehral Wifi state of testbed
+	// Peripheral Wifi state of testbed
 	PeripheralWifiState PeripheralWifiState
+	// Peripheral Wi-Fi features of testbed
+	PeripheralWifiFeatures []Wifi_Feature
 	// RPMOutlet of the DUT setup.
 	RPMOutlet *RPMOutlet
 	// ProvisionedInfo tells provisioned info for the DUT.
