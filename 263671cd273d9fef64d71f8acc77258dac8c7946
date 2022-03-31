@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a425d6df_eea2af49",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/peripherals/wifi.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-03-31T23:38:31Z",
+      "side": 1,
+      "message": "I hope to finish it by next week.",
+      "parentUuid": "b4107a00_da16996a",
+      "range": {
+        "startLine": 54,
+        "startChar": 3,
+        "endLine": 54,
+        "endChar": 21
+      },
+      "revId": "263671cd273d9fef64d71f8acc77258dac8c7946",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b95e2082_545a0635",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-03-31T22:37:24Z",
       "side": 1,
       "message": "Nit: It feels like it\u0027s another command like addWifi, replaceWifi, deleteWifi. Could there be an updateWifi command in the future?",
+      "range": {
+        "startLine": 134,
+        "startChar": 24,
+        "endLine": 134,
+        "endChar": 34
+      },
+      "revId": "263671cd273d9fef64d71f8acc77258dac8c7946",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6225f63b_4ac26f4d",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/peripherals/wifi.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-03-31T23:38:31Z",
+      "side": 1,
+      "message": "It does feel weird. I\u0027ve changed it to runWifiAction which I think",
+      "parentUuid": "b95e2082_545a0635",
       "range": {
         "startLine": 134,
         "startChar": 24,
