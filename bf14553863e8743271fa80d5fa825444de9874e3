@@ -1,0 +1,176 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c3c8c67_a6d8c0bc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-03-31T06:46:10Z",
+      "side": 1,
+      "message": "Looking good, just a few more things",
+      "revId": "bf14553863e8743271fa80d5fa825444de9874e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2008599e_0be6665e",
+        "filename": "go/src/infra/appengine/weetbix/app/buildbucket_test.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-03-31T06:46:10Z",
+      "side": 1,
+      "message": "Please delete, if we need to get it back we can use source control.",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 25
+      },
+      "revId": "bf14553863e8743271fa80d5fa825444de9874e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "953f6148_d71ac169",
+        "filename": "go/src/infra/appengine/weetbix/app/buildbucket_test.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-03-31T06:46:10Z",
+      "side": 1,
+      "message": "Please delete, if we need to get it back we can use source control.",
+      "revId": "bf14553863e8743271fa80d5fa825444de9874e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07daf893_27d4edfb",
+        "filename": "go/src/infra/appengine/weetbix/app/join.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-03-31T06:46:10Z",
+      "side": 1,
+      "message": "small nit: Naked returns should only be used in small functions.\nSee go/go-style/decisions#named-result-parameters (second last paragraph.)",
+      "range": {
+        "startLine": 246,
+        "startChar": 1,
+        "endLine": 246,
+        "endChar": 23
+      },
+      "revId": "bf14553863e8743271fa80d5fa825444de9874e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8656c3dd_1a6fde11",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/resultingester/ingest_test_results_test.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-03-31T06:46:10Z",
+      "side": 1,
+      "message": "I\u0027d delete this part, I think it distracts from what the test is testing.",
+      "range": {
+        "startLine": 390,
+        "startChar": 0,
+        "endLine": 405,
+        "endChar": 0
+      },
+      "revId": "bf14553863e8743271fa80d5fa825444de9874e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f123bcc_c12966d1",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/resultingester/ingest_test_results_test.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-03-31T06:46:10Z",
+      "side": 1,
+      "message": "I would delete this part, I think it distracts from the purpose of this test (if it did, it would probably be better to refactor the test to share this code).\n\nI think the main thing to check for is no error, nothing scheduled, no clusters written (since that is a one-line check), no call to ResultDB. The latter is probably verified in that the mock should explode if it gets called with unexpected arguments. The rest can be deleted.",
+      "range": {
+        "startLine": 416,
+        "startChar": 3,
+        "endLine": 469,
+        "endChar": 4
+      },
+      "revId": "bf14553863e8743271fa80d5fa825444de9874e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b2987e9_617501be",
+        "filename": "go/src/infra/appengine/weetbix/internal/tasks/taskspb/tasks.proto",
+        "patchSetId": 12
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-03-31T06:46:10Z",
+      "side": 1,
+      "message": "nit: why not 2?",
+      "range": {
+        "startLine": 150,
+        "startChar": 57,
+        "endLine": 150,
+        "endChar": 58
+      },
+      "revId": "bf14553863e8743271fa80d5fa825444de9874e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb667de0_ec7024ee",
+        "filename": "go/src/infra/appengine/weetbix/internal/tasks/taskspb/tasks.proto",
+        "patchSetId": 12
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-03-31T06:46:10Z",
+      "side": 1,
+      "message": "nit: why not 3?",
+      "range": {
+        "startLine": 154,
+        "startChar": 69,
+        "endLine": 154,
+        "endChar": 70
+      },
+      "revId": "bf14553863e8743271fa80d5fa825444de9874e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

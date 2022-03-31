@@ -85,6 +85,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a728ffdd_fde0d72f",
+        "filename": "go/src/infra/appengine/weetbix/app/join.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-03-31T06:46:10Z",
+      "side": 1,
+      "message": "\u003e How do I update this?\nGo to weetbix/internal/metrics/cron.go, line 119 (reportJoinStats).\n\nWe currently only report join statistics for configured projects.\nReplace `range projectConfigs` with `range resultsByProject` to report for all projects for which we have data. I think this is what we want.\n\nClean up accordingly (remove unused projectConfigs parameter, simplify loop body to remove the if-statement which is redundant.)",
+      "parentUuid": "af09d081_78c766f8",
+      "range": {
+        "startLine": 234,
+        "startChar": 0,
+        "endLine": 242,
+        "endChar": 2
+      },
+      "revId": "73ab537f2e94a694ce012fd1179832124482a048",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d1071d3d_ae0971d8",
         "filename": "go/src/infra/appengine/weetbix/app/join.go",
         "patchSetId": 9
