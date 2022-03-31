@@ -39,6 +39,30 @@
       },
       "revId": "4d1fc46d815b4984a8c4da425e13635c0fe16c73",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb3f09bc_28b75faa",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-03-31T22:14:49Z",
+      "side": 1,
+      "message": "Done. \n\nThe action \"cros is firmware in good state\" will quick provison the OS. I have created the new actions as suggested, and have included them to be executed right after the quick-provision. \n\nKindly let me know if this makes sense.",
+      "parentUuid": "c52bad0c_64e2aecc",
+      "range": {
+        "startLine": 198,
+        "startChar": 0,
+        "endLine": 199,
+        "endChar": 86
+      },
+      "revId": "4d1fc46d815b4984a8c4da425e13635c0fe16c73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
