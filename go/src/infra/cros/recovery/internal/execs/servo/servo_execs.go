@@ -239,6 +239,8 @@ func servoAuditUSBKeyExec(ctx context.Context, info *execs.ExecInfo) error {
 // Verify that the root servo is enumerated/present on the host.
 func isRootServoPresentExec(ctx context.Context, info *execs.ExecInfo) error {
 	runner := info.NewRunner(info.RunArgs.DUT.ServoHost.Name)
+	servoTopology, err := topology.RetrieveServoTopology(ctx, runner, info.RunArgs.DUT.ServoHost.Servo.SerialNumber)
+	info.RunArgs.DUT.ServoHost.ServoTopology = servoTopology
 	rootServo, err := topology.GetRootServo(ctx, runner, info.RunArgs.DUT.ServoHost.Servo.SerialNumber)
 	if err != nil {
 		return errors.Annotate(err, "is root servo present exec").Err()
