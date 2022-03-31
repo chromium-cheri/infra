@@ -704,6 +704,24 @@
       "parentUuid": "edd86e87_b9f4945b",
       "revId": "85f50f90a1c336bcaef4eac08ac6d4e3ce6203fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8a2ad7e_bcb9dcca",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/peripherals/wifi.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-03-31T16:59:52Z",
+      "side": 1,
+      "message": "i\u0027ve added flag CSVStringListFlag parser return list of list of comma separated values",
+      "parentUuid": "77dc7030_275798fb",
+      "revId": "85f50f90a1c336bcaef4eac08ac6d4e3ce6203fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
