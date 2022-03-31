@@ -127,6 +127,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c309a6dc_549043bd",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/resultingester/ingest_test_results.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-03-31T01:30:30Z",
+      "side": 1,
+      "message": "updated PTAL",
+      "parentUuid": "4830d9e6_5d0d63cd",
+      "revId": "ae8feae81e007f271fb8f7810f44e365a73eaa00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "47f534f6_65b3488e",
         "filename": "go/src/infra/appengine/weetbix/internal/services/testverdictingester/ingest_test_verdicts.go",
         "patchSetId": 4
@@ -138,6 +156,30 @@
       "writtenOn": "2022-03-30T06:13:22Z",
       "side": 1,
       "message": "If you take my suggestion of moving this to weetbix/app/join.go, line ~250, you should make this Transactional.",
+      "range": {
+        "startLine": 28,
+        "startChar": 16,
+        "endLine": 28,
+        "endChar": 32
+      },
+      "revId": "ae8feae81e007f271fb8f7810f44e365a73eaa00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a3a4026_e3cd3a15",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/testverdictingester/ingest_test_verdicts.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-03-31T01:30:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "47f534f6_65b3488e",
       "range": {
         "startLine": 28,
         "startChar": 16,
