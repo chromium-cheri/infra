@@ -30,6 +30,7 @@ func TestBasicLogging(t *testing.T) {
 	defer log.SetFlags(flags)
 
 	l := NewLogger()
+	li := l.(LoggerIndenter)
 
 	// No indent
 	// Empty first line to keep want string neat.
@@ -37,22 +38,22 @@ func TestBasicLogging(t *testing.T) {
 	l.Infof("Line 1")
 
 	// Single indent
-	l.IndentLogging()
+	li.IndentLogging()
 	l.Infof("Line 2")
 
 	// Multi-indent
-	l.IndentLogging()
-	l.IndentLogging()
+	li.IndentLogging()
+	li.IndentLogging()
 	l.Infof("Line 3")
 
 	// Dedent
-	l.DedentLogging()
+	li.DedentLogging()
 	l.Infof("Line 4")
 
 	// Negative indent safety check
-	l.DedentLogging()
-	l.DedentLogging()
-	l.DedentLogging()
+	li.DedentLogging()
+	li.DedentLogging()
+	li.DedentLogging()
 	l.Infof("Line 5")
 
 	assert.IntsEqual(t, int(l.(*logger).indentation), -1)
