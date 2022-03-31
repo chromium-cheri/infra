@@ -116,7 +116,7 @@ func TestPackageIndexWindows(t *testing.T) {
 			t.Fatal(err)
 		}
 
-		Convey("Parse and process GN/clang targets", func() {
+		Convey("Parse and process GN/clang targets", t, func() {
 			// Parse existing kzips.
 			existingKzipChannel := make(chan string, chanSize)
 			go func() {
