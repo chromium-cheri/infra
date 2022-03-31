@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d549ded_1b62abf9",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/dutinfo/dutinfo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-31T02:57:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "202726be_5b83c092",
+      "range": {
+        "startLine": 49,
+        "startChar": 1,
+        "endLine": 50,
+        "endChar": 30
+      },
+      "revId": "9699b0b84e9a0f3ba8a2d8040d5275f1ce643321",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b9588316_1e813c0e",
@@ -37,6 +61,24 @@
       "writtenOn": "2022-03-31T01:45:05Z",
       "side": 1,
       "message": "nit: Just do it below inline? Seems no need to create a variable here.",
+      "revId": "9699b0b84e9a0f3ba8a2d8040d5275f1ce643321",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d810a8fb_ef862150",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/dutinfo/dutinfo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-31T02:57:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9588316_1e813c0e",
       "revId": "9699b0b84e9a0f3ba8a2d8040d5275f1ce643321",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -58,6 +100,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "05c13f89_38c54931",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 670,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-31T02:57:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d48f5d7_3cead57e",
+      "revId": "9699b0b84e9a0f3ba8a2d8040d5275f1ce643321",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "32db977f_f7d1a7fc",
@@ -72,6 +132,30 @@
       "side": 1,
       "message": "\u003e \"resturn\" is a possible misspelling of \"return\" or \"returns\".\n\nPlease fix.",
       "parentUuid": "9713616e_89aaf6d0",
+      "range": {
+        "startLine": 673,
+        "startChar": 22,
+        "endLine": 673,
+        "endChar": 29
+      },
+      "revId": "9699b0b84e9a0f3ba8a2d8040d5275f1ce643321",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46273501_49298cf0",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 673,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-31T02:57:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "32db977f_f7d1a7fc",
       "range": {
         "startLine": 673,
         "startChar": 22,
@@ -105,6 +189,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "799426a2_d636f681",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 676,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-31T02:57:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e661ece_266525ae",
+      "range": {
+        "startLine": 676,
+        "startChar": 69,
+        "endLine": 676,
+        "endChar": 83
+      },
+      "revId": "9699b0b84e9a0f3ba8a2d8040d5275f1ce643321",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bc39fd8a_e3652be4",
@@ -118,6 +226,30 @@
       "writtenOn": "2022-03-31T01:45:05Z",
       "side": 1,
       "message": "I think this check is no longer needed since we don\u0027t need to prob SU anymore, not found can be handled like all other errors.",
+      "range": {
+        "startLine": 679,
+        "startChar": 2,
+        "endLine": 680,
+        "endChar": 90
+      },
+      "revId": "9699b0b84e9a0f3ba8a2d8040d5275f1ce643321",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9b64f52_e5fc435f",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 680,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-03-31T02:57:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc39fd8a_e3652be4",
       "range": {
         "startLine": 679,
         "startChar": 2,
