@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3b861dd_61622b4f",
+        "filename": "go/src/infra/appengine/weetbix/app/join.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-03-31T06:09:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e9863ddb_66a080a1",
+      "revId": "73ab537f2e94a694ce012fd1179832124482a048",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f7d6e5ce_9e5826d0",
@@ -31,6 +49,30 @@
       "writtenOn": "2022-03-31T03:59:32Z",
       "side": 1,
       "message": "I believe there are some items missing:\n- I don\u0027t see the corresponding deletion of this check from the buildbucket pub/sub handler.\n- The global metrics reporting needs to be updated to export join performance metrics for all projects, not just those which are configured.\n- The tests for buildbucket \u0026 CV pub/subs should be updated to assert that test verdict ingestion tasks are being created.\n\nI also think it would be cleaner to do the \"is project configured\" check in the resultingester task rather than here.\n- For metrics: That will ensure bb_presubmit_builds_input continues to line up with bb_presubmit_builds_output, and bb_presubmit_builds_output + ci_builds_output lines up with the number of tasks actually created in the task queue. The former is important for SLO monitoring, the latter is mostly for system explainability.\n- And in general, I am not a big fan of doing complex operations like (possible) datastore lookups inside retriable Spanner transactions.",
+      "range": {
+        "startLine": 234,
+        "startChar": 0,
+        "endLine": 242,
+        "endChar": 2
+      },
+      "revId": "73ab537f2e94a694ce012fd1179832124482a048",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af09d081_78c766f8",
+        "filename": "go/src/infra/appengine/weetbix/app/join.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-03-31T06:09:08Z",
+      "side": 1,
+      "message": "\u003e I don\u0027t see the corresponding deletion of this check from the buildbucket pub/sub handler.\nFixed.\n\n\u003e The global metrics reporting needs to be updated to export join performance metrics for all projects, not just those which are configured.\nHow do I update this? Is this automatically achieved after moving the \"is project configured\" check to resultingester task?\n\n\u003e The tests for buildbucket \u0026 CV pub/subs should be updated to assert that test verdict ingestion tasks are being created.\nUpdated",
+      "parentUuid": "f7d6e5ce_9e5826d0",
       "range": {
         "startLine": 234,
         "startChar": 0,
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "11dcc343_a5ccc5d9",
+        "filename": "go/src/infra/appengine/weetbix/app/join.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-03-31T06:09:08Z",
+      "side": 1,
+      "message": "Ack. I was trying to keep both functions consistent.",
+      "parentUuid": "d1071d3d_ae0971d8",
+      "range": {
+        "startLine": 271,
+        "startChar": 71,
+        "endLine": 271,
+        "endChar": 75
+      },
+      "revId": "73ab537f2e94a694ce012fd1179832124482a048",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f13d4d8c_40d512d6",
@@ -77,6 +143,24 @@
       "writtenOn": "2022-03-31T03:59:32Z",
       "side": 1,
       "message": "I think it would be cleaner to keep one createTasksIfNeeded() with this if-statement, and then to create both tasks in the body. That would avoid this logic being duplicated. You could also re-use some things, like the partitionTime calculation.",
+      "revId": "73ab537f2e94a694ce012fd1179832124482a048",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b46949a4_dbf9eaea",
+        "filename": "go/src/infra/appengine/weetbix/app/join.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-03-31T06:09:08Z",
+      "side": 1,
+      "message": "merged.",
+      "parentUuid": "f13d4d8c_40d512d6",
       "revId": "73ab537f2e94a694ce012fd1179832124482a048",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
