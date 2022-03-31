@@ -100,6 +100,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "46022734_799f203b",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/inventory.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 882,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2022-03-31T20:46:15Z",
+      "side": 1,
+      "message": "```\nfor i :\u003d 1; i \u003c\u003d int(btpN); i++ {\n```",
+      "revId": "686808954a1ef2c55da65eab24c5df106e0dff4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "de738f17_235d45b4",
