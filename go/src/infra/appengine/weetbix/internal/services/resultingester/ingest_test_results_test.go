@@ -21,6 +21,7 @@ import (
 	"go.chromium.org/luci/server/caching"
 	"go.chromium.org/luci/server/span"
 	"go.chromium.org/luci/server/tq"
+	"go.chromium.org/luci/server/tq/tqtesting"
 	_ "go.chromium.org/luci/server/tq/txn/spanner"
 	"google.golang.org/genproto/protobuf/field_mask"
 	"google.golang.org/protobuf/proto"
@@ -139,11 +140,13 @@ func TestIngestTestResults(t *testing.T) {
 	testvariantupdator.RegisterTaskClass()
 
 	Convey(`TestIngestTestResults`, t, func() {
-		ctx := testutil.SpannerTestContext(t)
-		ctx = caching.WithEmptyProcessCache(ctx) // For failure association rules cache.
-		ctx, skdr := tq.TestingContext(ctx, nil)
-		ctx = memory.Use(ctx)
-		config.SetTestProjectConfig(ctx, createProjectsConfig())
+		prepareTestingCtx := func() (ctx context.Context, skdr *tqtesting.Scheduler) {
+			ctx = testutil.SpannerTestContext(t)
+			ctx = caching.WithEmptyProcessCache(ctx) // For failure association rules cache.
+			ctx, skdr = tq.TestingContext(ctx, nil)
+			ctx = memory.Use(ctx)
+			return
+		}
 
 		chunkStore := chunkstore.NewFakeClient()
 		clusteredFailures := clusteredfailures.NewFakeClient()
@@ -153,6 +156,7 @@ func TestIngestTestResults(t *testing.T) {
 		}
 
 		Convey(`partition time`, func() {
+			ctx, _ := prepareTestingCtx()
 			payload := &taskspb.IngestTestResults{
 				Build: &ctrlpb.BuildResult{
 					Host: "host",
@@ -172,6 +176,9 @@ func TestIngestTestResults(t *testing.T) {
 			})
 		})
 		Convey(`valid payload`, func() {
+			ctx, skdr := prepareTestingCtx()
+			config.SetTestProjectConfig(ctx, createProjectsConfig())
+
 			ctl := gomock.NewController(t)
 			defer ctl.Finish()
 
@@ -358,6 +365,44 @@ func TestIngestTestResults(t *testing.T) {
 				"ninja://test_has_unexpected":     1,
 			}
 			So(actualClusteredFailures, ShouldResemble, expectedClusteredFailures)
+		})
+		Convey(`no project config`, func() {
+			ctx, skdr := prepareTestingCtx()
+			ctl := gomock.NewController(t)
+			defer ctl.Finish()
+
+			mbc := buildbucket.NewMockedClient(ctx, ctl)
+			ctx = mbc.Ctx
+
+			bID := int64(87654321)
+			inv := "invocations/build-87654321"
+
+			request := &bbpb.GetBuildRequest{
+				Id: bID,
+				Mask: &bbpb.BuildMask{
+					Fields: &field_mask.FieldMask{
+						Paths: []string{"builder", "infra.resultdb", "status"},
+					},
+				},
+			}
+			mbc.GetBuild(request, mockedGetBuildRsp(inv))
+
+			payload := &taskspb.IngestTestResults{
+				Build: &ctrlpb.BuildResult{
+					Host: "host",
+					Id:   bID,
+				},
+				PartitionTime: timestamppb.New(clock.Now(ctx).Add(-1 * time.Hour)),
+			}
+			err := ri.ingestTestResults(ctx, payload)
+			So(err, ShouldBeNil)
+
+			// Confirm no tasks have been scheduled.
+			So(len(skdr.Tasks().Payloads()), ShouldEqual, 0)
+			// Confirm no chunks have been written to GCS.
+			So(len(chunkStore.Contents), ShouldEqual, 0)
+			// Confirm no clustering has occurred.
+			So(clusteredFailures.InsertionsByProject, ShouldHaveLength, 0)
 		})
 	})
 }
