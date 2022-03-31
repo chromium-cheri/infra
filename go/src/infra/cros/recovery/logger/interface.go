@@ -10,6 +10,11 @@ type Logger interface {
 	Warningf(format string, args ...interface{})
 	// Errorf is like Debug, but logs at Errorf level.
 	Errorf(format string, args ...interface{})
+}
+
+// LoggerIndenter represents a simple interface to provide option to set indent logs.
+// Interface mostly used for local debugging and testing.
+type LoggerIndenter interface {
 	// IndentLogging increment indentation for logger.
 	IndentLogging()
 	// DedentLogging decrement indentation for logger.
