@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82200b08_f71dfd09",
+        "filename": "go/src/infra/cros/recovery/internal/engine/engine.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2022-03-31T03:27:09Z",
+      "side": 1,
+      "message": "1. I don\u0027t think you need the `nil` check.\n2. Why do the empty interface type casting?\n\nhttps://go.dev/play/p/gow2sNet9ss\n\n```\npackage main\n\nimport (\n\t\"fmt\"\n\t\"io\"\n\t\"io/ioutil\"\n)\n\nfunc main() {\n\tvar r io.ReadCloser\n\ts :\u003d ioutil.NopCloser(r)\n\t_, ok :\u003d s.(io.Reader)\n\tfmt.Println(ok)\n}\n```\n\n```\ntrue\n```",
+      "revId": "1080e26d64a080427592a8d638ec1530c6e8837e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa02e2f3_416cefc8",
+        "filename": "go/src/infra/cros/recovery/logger/interface.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2022-03-31T03:27:09Z",
+      "side": 1,
+      "message": "❤️",
+      "revId": "1080e26d64a080427592a8d638ec1530c6e8837e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11d4f077_1385f51b",
+        "filename": "go/src/infra/cros/recovery/logger/interface.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2022-03-31T03:27:09Z",
+      "side": 1,
+      "message": "Just like `io.Reader` and `io.ReadCloser` a more idiomatic name would be `LogIndenter`.",
+      "revId": "1080e26d64a080427592a8d638ec1530c6e8837e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
