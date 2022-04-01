@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "90da37f0_d615ae3f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-04-01T00:41:36Z",
+      "side": 1,
+      "message": "Where do we import the react components to the document?\nDoes esbuild include them automatically?\n",
+      "revId": "44331b15979a40ccd078a9beb789d752f7463926",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f1ad5ba9_77691ca5",
