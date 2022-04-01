@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "239ffd9f_87082eb7",
+        "filename": "go/test.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-04-01T01:23:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a32f570_9382541d",
+      "range": {
+        "startLine": 95,
+        "startChar": 2,
+        "endLine": 95,
+        "endChar": 16
+      },
+      "revId": "90adbb6c91659957e081154045c3f64f021c142a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bcc57941_c1a4cdf3",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-03-31T22:55:18Z",
       "side": 1,
       "message": "not necessary",
+      "range": {
+        "startLine": 103,
+        "startChar": 2,
+        "endLine": 104,
+        "endChar": 6
+      },
+      "revId": "90adbb6c91659957e081154045c3f64f021c142a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc700bdc_8dd412f9",
+        "filename": "go/test.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-04-01T01:23:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bcc57941_c1a4cdf3",
       "range": {
         "startLine": 103,
         "startChar": 2,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "653849eb_d24f7363",
+        "filename": "go/test.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-04-01T01:23:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e437c1f_4493f112",
+      "range": {
+        "startLine": 144,
+        "startChar": 31,
+        "endLine": 144,
+        "endChar": 33
+      },
+      "revId": "90adbb6c91659957e081154045c3f64f021c142a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c547399f_9d63f266",
@@ -83,6 +155,30 @@
       "writtenOn": "2022-03-31T22:55:18Z",
       "side": 1,
       "message": "this will execute for all infra_internal go code too: https://chrome-internal.googlesource.com/infra/infra_internal/+/refs/heads/main/go/test.py\n\nplease either verify it passes there or make govet check configurable and disable it for infra_internal",
+      "range": {
+        "startLine": 147,
+        "startChar": 4,
+        "endLine": 147,
+        "endChar": 8
+      },
+      "revId": "90adbb6c91659957e081154045c3f64f021c142a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3ccabed_0a942909",
+        "filename": "go/test.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-04-01T01:23:09Z",
+      "side": 1,
+      "message": "Done. There was only one problem in the internal repo. I have since fixed it. Both trees should be vet-clean now (with the exception of the copying lock issue).",
+      "parentUuid": "c547399f_9d63f266",
       "range": {
         "startLine": 147,
         "startChar": 4,
