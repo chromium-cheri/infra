@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a089c9d3_885b96fd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-04-01T17:28:42Z",
+      "side": 1,
+      "message": "\u003e \"channle\" is a possible misspelling of \"channel\".",
+      "parentUuid": "87316d95_1b26c30c",
+      "range": {
+        "startLine": 7,
+        "startChar": 21,
+        "endLine": 7,
+        "endChar": 28
+      },
+      "revId": "862ee4e4a3ee4f4be557cf74fbfd621e9492f1f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a42e34ec_2a2b055b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-04-01T17:28:42Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "862ee4e4a3ee4f4be557cf74fbfd621e9492f1f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
