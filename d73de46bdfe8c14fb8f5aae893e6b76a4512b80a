@@ -360,6 +360,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "53e3be1f_4fe4e2a6",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/components/bug_picker/bug_picker.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-04-01T04:10:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "35d5a8da_172d4e41",
+      "range": {
+        "startLine": 76,
+        "startChar": 17,
+        "endLine": 76,
+        "endChar": 19
+      },
+      "revId": "d73de46bdfe8c14fb8f5aae893e6b76a4512b80a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "de4024df_975a3a55",

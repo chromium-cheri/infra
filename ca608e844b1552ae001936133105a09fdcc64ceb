@@ -70,6 +70,42 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "53eb269e_92e16c67",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-04-01T04:10:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "40112eb9_514603dc",
+      "revId": "ca608e844b1552ae001936133105a09fdcc64ceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90263f23_ade10874",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-04-01T04:10:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "98028731_a3524b29",
+      "revId": "ca608e844b1552ae001936133105a09fdcc64ceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "00597c44_eab199e0",
@@ -188,6 +224,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ea517c6_70be61d6",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/components/bug_picker/bug_picker.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-04-01T04:10:40Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9ec6c669_b18c7a6a",
+      "range": {
+        "startLine": 106,
+        "startChar": 84,
+        "endLine": 106,
+        "endChar": 85
+      },
+      "revId": "ca608e844b1552ae001936133105a09fdcc64ceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ab40294d_8a23d536",
@@ -259,6 +319,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0909870a_31ed590e",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/components/rule/bug_edit_dialog/bug_edit_actions.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-04-01T04:10:40Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "78a3d455_c2e87de1",
+      "range": {
+        "startLine": 19,
+        "startChar": 13,
+        "endLine": 19,
+        "endChar": 27
+      },
+      "revId": "ca608e844b1552ae001936133105a09fdcc64ceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "236644c6_67113f26",
@@ -272,6 +356,30 @@
       "writtenOn": "2022-03-25T07:00:04Z",
       "side": 1,
       "message": "This concerns me a little (although I haven\u0027t reviewed ruleService)\n\nShouldn\u0027t we be refetching the latest version of the rule from the server every time we open the dialog rather than using the initial state from the first time we did so?  This minimises the chance of conflicts.",
+      "range": {
+        "startLine": 77,
+        "startChar": 21,
+        "endLine": 77,
+        "endChar": 36
+      },
+      "revId": "ca608e844b1552ae001936133105a09fdcc64ceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdc2657f_bd841467",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/components/rule/bug_edit_dialog/bug_edit_dialog.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-04-01T04:10:40Z",
+      "side": 1,
+      "message": "I have moved this to using reloading when loading the ui.",
+      "parentUuid": "236644c6_67113f26",
       "range": {
         "startLine": 77,
         "startChar": 21,
@@ -312,6 +420,24 @@
       "writtenOn": "2022-03-25T07:00:04Z",
       "side": 1,
       "message": "This probably needs some text as to what they are confirming, especially whether they are archiving or unarchiving the rule.",
+      "revId": "ca608e844b1552ae001936133105a09fdcc64ceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2324b91e_4e944b49",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/components/rule/rule_info/rule_info.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-04-01T04:10:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aa51090a_4586f3b7",
       "revId": "ca608e844b1552ae001936133105a09fdcc64ceb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -387,6 +513,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4204f40_d41c04d4",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/components/timestamp_info_bar/timestamp_info_bar.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-04-01T04:10:40Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "bf17d63a_f06c20e9",
+      "range": {
+        "startLine": 35,
+        "startChar": 44,
+        "endLine": 35,
+        "endChar": 48
+      },
+      "revId": "ca608e844b1552ae001936133105a09fdcc64ceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a8d7965f_da158313",
@@ -441,6 +591,24 @@
       "side": 1,
       "message": "yes as it currently stands.",
       "parentUuid": "7beac0eb_0f4bd69d",
+      "revId": "ca608e844b1552ae001936133105a09fdcc64ceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23fe8402_6b222555",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/views/rule/rule.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-04-01T04:10:40Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "fae671c8_9f27a9e5",
       "revId": "ca608e844b1552ae001936133105a09fdcc64ceb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
