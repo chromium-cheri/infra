@@ -218,7 +218,7 @@ class SomExtensionBuildFailure extends Polymer.mixinBehaviors(
     return testResultsURL + 'dashboards/' +
            'flakiness_dashboard.html#' +
            'tests=' + encodeURIComponent(testName) +
-           '&testType=' + encodeURIComponent(reason.step);
+           '&testType=' + encodeURIComponent(reason.step.split(' on ')[0]);
   }
 
   _linkToCSForTest(testName) {
