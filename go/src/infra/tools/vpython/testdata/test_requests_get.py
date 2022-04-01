@@ -7,6 +7,9 @@ import requests
 
 SITE = 'https://extended-validation.badssl.com'
 
+print('SKIPPED: crbug.com/1143145')
+
+"""
 print('Using requests version:', requests.__version__)
 print('Using cryptography version:', cryptography.__version__)
 print('Testing requests from:', SITE)
@@ -16,3 +19,4 @@ if len(r.text) == 0:
   print('Content length is zero!')
 else:
   print('Content length is non-zero.')
+"""
