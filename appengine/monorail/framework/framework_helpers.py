@@ -658,3 +658,6 @@ def GetUserAvailability(user, is_group=False):
   if secs_ago > 15 * framework_constants.SECS_PER_DAY:
     return ('Last visit %s' % last_visit_str), 'unsure'
   return None, None
+
+def GetLastVisitedTimestamp(user):
+  return user.last_visit_timestamp
