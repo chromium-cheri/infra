@@ -70,6 +70,24 @@
       "parentUuid": "2565823e_b3858bc5",
       "revId": "4981bfd69ba46894600f11ec8973def1004a958d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62719ac7_5429c3bf",
+        "filename": "go/src/infra/rts/cmd/rts-chromium/ml_cli.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2022-04-01T16:15:35Z",
+      "side": 1,
+      "message": "Like I was saying in the GVC, make a function to turn the training and testing data into human readable form, and then manually cross reference them to make sure there\u0027s no feedback.",
+      "parentUuid": "7aa7ff99_15d393f7",
+      "revId": "4981bfd69ba46894600f11ec8973def1004a958d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
