@@ -34,6 +34,23 @@
       "parentUuid": "b0e660bd_76ef5620",
       "revId": "d4c77dbe4bf9f9bb13b7974223fca5f2bfa4f837",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa968909_21d90909",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-04-01T03:12:08Z",
+      "side": 1,
+      "message": "lgtm if it works (my vague recollection of how gclient does cipd is that this should work)",
+      "revId": "d4c77dbe4bf9f9bb13b7974223fca5f2bfa4f837",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
