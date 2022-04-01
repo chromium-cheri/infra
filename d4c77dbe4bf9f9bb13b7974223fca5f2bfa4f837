@@ -16,6 +16,24 @@
       "message": "Does it actually correct upgrade gcloud from being standalone CIPD installation to be part of gclient CIPD installation? bot_update logs say it takes 00:00 sec to install, which doesn\u0027t look correct: https://screenshot.googleplex.com/AT7LzDSU9K94DUK",
       "revId": "d4c77dbe4bf9f9bb13b7974223fca5f2bfa4f837",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf6801c2_2b77553b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2022-04-01T02:34:02Z",
+      "side": 1,
+      "message": "I think gcloud is small enough to finish fetching in such a short amount of time.",
+      "parentUuid": "b0e660bd_76ef5620",
+      "revId": "d4c77dbe4bf9f9bb13b7974223fca5f2bfa4f837",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
