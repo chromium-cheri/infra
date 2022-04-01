@@ -20,8 +20,8 @@ func crosDeployPlan() *Plan {
 			"DUT has expected OS version",
 			"DUT has expected dev firmware",
 			"Switch to secure-mode and reboot",
-			"Collect DUT labels",
 			"Deployment checks",
+			"Collect DUT labels",
 			"DUT verify",
 		},
 		Actions: crosDeployAndRepairActions(),
@@ -129,13 +129,30 @@ func deployActions() map[string]*Action {
 				"updater_timeout:600",
 			},
 		},
+		"Need to run deployment checks": {
+			Docs: []string{
+				"Check if deployment check not need to be run.",
+				"If HWID or serial-number already collected from DUT then we already test it before.",
+			},
+			Conditions: []string{
+				"Is HWID known",
+				"Is serial-number known",
+			},
+			ExecName: "sample_fail",
+		},
 		"Deployment checks": {
-			Docs: []string{"Run some specif checks as part of deployment."},
+			Docs: []string{
+				"Run some special checks as part of deployment.",
+			},
+			Conditions: []string{
+				"Not Satlab device",
+				"Need to run deployment checks",
+			},
 			Dependencies: []string{
 				"Verify battery charging level",
-				"Verify RPM config (without battery)",
-				"Verify RPM with battery",
 				"Verify boot in recovery mode",
+				"Verify RPM config (without battery)",
+				"Verify RPM config with battery",
 			},
 			ExecName: "sample_pass",
 		},
@@ -175,49 +192,11 @@ func deployActions() map[string]*Action {
 				"halt_timeout:120",
 				"ignore_reboot_failure:false",
 			},
-			ExecTimeout: &durationpb.Duration{Seconds: 900},
+			ExecTimeout: &durationpb.Duration{Seconds: 1200},
 			RecoveryActions: []string{
 				// The only reason why it can fail on good DUT is that USB-key has not good image.
 				"Download stable image to USB-key",
 			},
-		},
-		"Verify RPM config (without battery)": {
-			Docs: []string{
-				"Verify RPM configs and set RPM state",
-				"Not applicable for cr50 servos based on b/205728276",
-				"Action is not critical as it updates own state.",
-			},
-			Conditions: []string{
-				"dut_servo_host_present",
-				"servo_state_is_working",
-				"is_servo_main_ccd_cr50",
-				"has_rpm_info",
-				"No Battery is present on device",
-			},
-			ExecName:               "rpm_audit_without_battery",
-			ExecTimeout:            &durationpb.Duration{Seconds: 600},
-			AllowFailAfterRecovery: true,
-		},
-		"Verify RPM with battery": {
-			Docs: []string{
-				"Verify RPM when battery is present",
-				"Not applicable for cr50 servos based on b/205728276",
-				"Action is not critical as it updates own state.",
-			},
-			Conditions: []string{
-				"dut_servo_host_present",
-				"servo_state_is_working",
-				"is_servo_main_ccd_cr50",
-				"has_rpm_info",
-				"Battery is present on device",
-			},
-			ExecName:    "rpm_audit_with_battery",
-			ExecTimeout: &durationpb.Duration{Seconds: 600},
-			ExecExtraArgs: []string{
-				"timeout:120",
-				"wait_interval:5",
-			},
-			AllowFailAfterRecovery: true,
 		},
 		"DUT verify": {
 			Docs:         []string{"Run all repair critcal actions."},
@@ -245,8 +224,10 @@ func deployActions() map[string]*Action {
 			Docs: []string{"Updating device info in inventory."},
 			Dependencies: []string{
 				"cros_ssh",
-				"cros_update_hwid_to_inventory",
-				"cros_update_serial_number_inventory",
+				"Read HWID from DUT",
+				"Read HWID from DUT (Satlab)",
+				"Read DUT serial-number from DUT",
+				"Read DUT serial-number from DUT (Satlab)",
 				"device_sku",
 				"servo_type_label",
 			},
