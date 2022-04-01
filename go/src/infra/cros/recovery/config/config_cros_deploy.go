@@ -20,8 +20,8 @@ func crosDeployPlan() *Plan {
 			"DUT has expected OS version",
 			"DUT has expected dev firmware",
 			"Switch to secure-mode and reboot",
-			"Collect DUT labels",
 			"Deployment checks",
+			"Collect DUT labels",
 			"DUT verify",
 		},
 		Actions: crosDeployAndRepairActions(),
@@ -129,8 +129,25 @@ func deployActions() map[string]*Action {
 				"updater_timeout:600",
 			},
 		},
+		"Need to run deployment checks": {
+			Docs: []string{
+				"Check if deployment check need to be run fro DUT.",
+				"If HWID or serial-number is collected from DUT then not need to run them.",
+			},
+			Conditions: []string{
+				"Is HWID known",
+				"Is serial-number known",
+			},
+			ExecName: "sample_fail",
+		},
 		"Deployment checks": {
-			Docs: []string{"Run some specif checks as part of deployment."},
+			Docs: []string{
+				"Run some special checks as part of deployment.",
+			},
+			Conditions: []string{
+				"Is Satlab device",
+				"Need to run deployment checks",
+			},
 			Dependencies: []string{
 				"Verify battery charging level",
 				"Verify RPM config (without battery)",
@@ -245,8 +262,10 @@ func deployActions() map[string]*Action {
 			Docs: []string{"Updating device info in inventory."},
 			Dependencies: []string{
 				"cros_ssh",
-				"cros_update_hwid_to_inventory",
-				"cros_update_serial_number_inventory",
+				"Read HWID from DUT",
+				"Read HWID from DUT (Satlab)",
+				"Read DUT serial-number from DUT",
+				"Read DUT serial-number from DUT (Satlab)",
 				"device_sku",
 				"servo_type_label",
 			},

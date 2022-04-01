@@ -85,8 +85,8 @@ func crosRepairActions() map[string]*Action {
 			Dependencies: []string{
 				"cros_default_boot",
 				"cros_boot_in_normal_mode",
-				"cros_hwid_info",
-				"cros_serial_number_info",
+				"Match HWID",
+				"Match serial-number",
 				"cros_tpm_fwver_match",
 				"cros_tpm_kernver_match",
 			},
@@ -465,36 +465,84 @@ func crosRepairActions() map[string]*Action {
 			},
 			ExecName: "cros_is_not_in_dev_mode",
 		},
-		"cros_hwid_info": {
+		"Match HWID": {
 			Conditions: []string{
 				"is_not_flex_board",
-				"dut_has_hwid",
+				"Not Satlab device",
+				"Is HWID known",
 			},
 			Dependencies: []string{
 				"cros_storage_writing",
 			},
 			ExecName: "cros_match_hwid_to_inventory",
 		},
-		"cros_serial_number_info": {
+		"Match serial-number": {
 			Conditions: []string{
 				"is_not_flex_board",
-				"dut_has_serial_number",
+				"Not Satlab device",
+				"Is serial-number known",
 			},
 			Dependencies: []string{
 				"cros_storage_writing",
 			},
 			ExecName: "cros_match_serial_number_inventory",
 		},
-		"dut_has_hwid": {
+		"Is HWID known": {
 			Docs: []string{
 				"Check whether the DUT information includes its HWID.",
 			},
+			ExecName: "dut_has_hwid",
 		},
-		"dut_has_serial_number": {
+		"Is serial-number known": {
 			Docs: []string{
 				"Check whether the DUT information includes its ",
 				"serial number.",
 			},
+			ExecName: "dut_has_serial_number",
+		},
+		"Not Satlab device": {
+			Docs: []string{
+				"Verify that DUT name is not belong Satlab.",
+			},
+			Conditions: []string{
+				"Is Satlab device",
+			},
+			ExecName: "sample_fail",
+		},
+		"Is Satlab device": {
+			Docs: []string{
+				"Verify that DUT name is belong Satlab.",
+			},
+			ExecName: "dut_regex_name_match",
+			ExecExtraArgs: []string{
+				"regex:^satlab",
+			},
+		},
+		"Read DUT serial-number from DUT": {
+			Conditions: []string{
+				"Not Satlab device",
+			},
+			ExecName: "cros_update_hwid_to_inventory",
+		},
+		"Read DUT serial-number from DUT (Satlab)": {
+			Conditions: []string{
+				"Is Satlab device",
+			},
+			ExecName:               "cros_update_hwid_to_inventory",
+			AllowFailAfterRecovery: true,
+		},
+		"Read HWID from DUT": {
+			Conditions: []string{
+				"Not Satlab device",
+			},
+			ExecName: "cros_update_hwid_to_inventory",
+		},
+		"Read HWID from DUT (Satlab)": {
+			Conditions: []string{
+				"Is Satlab device",
+			},
+			ExecName:               "cros_update_hwid_to_inventory",
+			AllowFailAfterRecovery: true,
 		},
 		"cros_storage_writing": {
 			Dependencies: []string{
