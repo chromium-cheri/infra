@@ -1,6 +1,5 @@
 <link rel="import" href="../../bower_components/polymer/polymer-element.html">
 
-<link rel="import" href="../../elements/som-disable-button/som-disable-button.html">
 <link rel="import" href="../../elements/som-rev-range/som-rev-range.html">
 <link rel="import" href="../../elements/som-layout-test-builder-configs-behavior.html">
 
@@ -84,7 +83,6 @@
           <ul>
             <template is="dom-repeat" items="[[extension.reason.tests]]" as="test" sort="_sortTests">
               <li id="test_results">
-                <som-disable-button bugs="[[bugs]]" test-name="[[test.test_name]]"></som-disable-button>
                 <a target="_blank" href$="[[_linkForTest(extension.reason, test.test_name)]]">
                   [[test.test_name]]
                 </a>
@@ -121,6 +119,7 @@
                     results: Flaky
                   </span>
                 </template>
+                <som-disable-button bugs="[[bugs]]" test-name="[[test.test_name]]"></som-disable-button>
               </li>
             </template>
           </ul>
