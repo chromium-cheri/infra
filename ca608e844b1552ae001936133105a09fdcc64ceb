@@ -560,6 +560,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "50724c8d_02d974f0",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/components/timestamp_info_bar/timestamp_info_bar.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-04-04T13:53:38Z",
+      "side": 1,
+      "message": "Lets do this in a later CL",
+      "parentUuid": "a8d7965f_da158313",
+      "range": {
+        "startLine": 50,
+        "startChar": 146,
+        "endLine": 50,
+        "endChar": 172
+      },
+      "revId": "ca608e844b1552ae001936133105a09fdcc64ceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7beac0eb_0f4bd69d",
