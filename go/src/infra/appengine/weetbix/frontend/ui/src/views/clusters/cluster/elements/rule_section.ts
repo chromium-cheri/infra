@@ -200,6 +200,7 @@ export class RuleSection extends LitElement {
         this.rule = rule;
         this.fireRuleChanged();
         this.fetchBug(rule);
+        this.requestUpdate();
     }
 
     async fetchBug(rule: Rule) {
@@ -222,6 +223,7 @@ export class RuleSection extends LitElement {
         } else {
             this.issue = null;
         }
+        this.requestUpdate();
     }
 
     editRule() {
@@ -282,6 +284,7 @@ export class RuleSection extends LitElement {
         } catch (e) {
             this.routeUpdateError(e);
         }
+        this.requestUpdate();
     }
 
     async saveBug() {
@@ -306,11 +309,12 @@ export class RuleSection extends LitElement {
             },
             updateMask: "bug",
             etag: this.rule.etag,
-        }
+        };
 
         try {
             await this.applyUpdate(request);
             this.editingBug = false;
+            this.requestUpdate();
         } catch (e) {
             this.routeUpdateError(e);
         }
@@ -343,6 +347,7 @@ export class RuleSection extends LitElement {
         }
         try {
             await this.applyUpdate(request);
+            this.requestUpdate();
         } catch (err) {
             this.showSnackbar(err as string);
         }
@@ -368,6 +373,7 @@ export class RuleSection extends LitElement {
         }
         try {
             await this.applyUpdate(request);
+            this.requestUpdate();
         } catch (err) {
             this.showSnackbar(err as string);
         }
@@ -382,6 +388,7 @@ export class RuleSection extends LitElement {
         this.rule = rule;
         this.fireRuleChanged();
         this.fetchBug(rule);
+        this.requestUpdate();
     }
 
     showSnackbar(error: string) {
