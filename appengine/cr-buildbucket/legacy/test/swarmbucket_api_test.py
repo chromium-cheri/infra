@@ -133,7 +133,6 @@ class SwarmbucketApiTest(testing.EndpointsTestCase):
         logdog=dict(hostname='logdog.example.com'),
         experiment=dict(
             experiments=[
-                dict(name=experiments.BBAGENT_GET_BUILD),
                 dict(name=experiments.CANARY),
                 dict(name=experiments.NON_PROD),
                 dict(name=experiments.USE_BBAGENT),
