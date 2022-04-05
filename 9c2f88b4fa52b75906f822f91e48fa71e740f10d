@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f376568_40727338",
+        "filename": "go/src/infra/cros/recovery/config/config_servo.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-04-05T00:57:17Z",
+      "side": 1,
+      "message": "i think that is basic data and we can check it at the beginning before we check ssh or ping. look to case when we have containers we will not have option to ping it as it required to started it and if serial missed it will not start.",
+      "range": {
+        "startLine": 30,
+        "startChar": 3,
+        "endLine": 31,
+        "endChar": 22
+      },
+      "revId": "9c2f88b4fa52b75906f822f91e48fa71e740f10d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98fd9948_e414409a",
+        "filename": "go/src/infra/cros/recovery/config/config_servo.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-04-05T00:57:17Z",
+      "side": 1,
+      "message": "i think we setting two states at the same time. do we miss something?",
+      "range": {
+        "startLine": 34,
+        "startChar": 4,
+        "endLine": 34,
+        "endChar": 31
+      },
+      "revId": "9c2f88b4fa52b75906f822f91e48fa71e740f10d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ce7a3e2_1287be57",
+        "filename": "go/src/infra/cros/recovery/config/config_servo.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 578,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-04-05T00:57:17Z",
+      "side": 1,
+      "message": "please move it to the next line to keep formating",
+      "range": {
+        "startLine": 578,
+        "startChar": 29,
+        "endLine": 578,
+        "endChar": 31
+      },
+      "revId": "9c2f88b4fa52b75906f822f91e48fa71e740f10d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
