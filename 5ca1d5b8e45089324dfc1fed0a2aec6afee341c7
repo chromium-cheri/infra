@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c0616b5_3173d4d3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-04-05T22:53:01Z",
+      "side": 1,
+      "message": "This is my main concern too... Currently we are querying Chrome, Fuchsia and ChromeOS. Adding Angle to the mixed would increase the cost by 1/3, but it\u0027s just an estimation.\n\nWe need to monitor the cost after deploying and see if it increase too much.",
+      "parentUuid": "b2233fb6_a2303b1c",
+      "revId": "5ca1d5b8e45089324dfc1fed0a2aec6afee341c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dae182f6_838a5f4f",
@@ -79,6 +97,30 @@
       "side": 1,
       "message": "Yes, thanks for the information.",
       "parentUuid": "df04b5b1_42a6df69",
+      "range": {
+        "startLine": 16,
+        "startChar": 96,
+        "endLine": 16,
+        "endChar": 191
+      },
+      "revId": "5ca1d5b8e45089324dfc1fed0a2aec6afee341c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78f6ad2e_6fea97fa",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/bigquery/create_views.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-04-05T22:53:01Z",
+      "side": 1,
+      "message": "Yup, this is just the initial filter. The actual list of alerts will be controlled by the \"sheriff_rotations\" property that the builders emit.",
+      "parentUuid": "df894ed4_7868b323",
       "range": {
         "startLine": 16,
         "startChar": 96,
