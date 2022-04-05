@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a51b1029_80c3f2dd",
+        "filename": "go/src/infra/cros/karte/internal/frontend/datastore.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-04-05T01:30:38Z",
+      "side": 1,
+      "message": "\u003e \"receieve\" is a possible misspelling of \"receive\".\n\nPlease fix.",
+      "parentUuid": "69c29793_0205fd98",
+      "range": {
+        "startLine": 256,
+        "startChar": 38,
+        "endLine": 256,
+        "endChar": 46
+      },
+      "revId": "a8dac680eb83ce277144de13c24c34af7d8b97b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

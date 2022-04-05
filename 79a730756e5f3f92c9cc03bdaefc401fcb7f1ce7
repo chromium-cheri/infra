@@ -126,6 +126,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d2216e3b_94ed53f2",
+        "filename": "go/src/infra/cros/karte/internal/frontend/frontend.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-04-05T01:30:38Z",
+      "side": 1,
+      "message": "not done",
+      "parentUuid": "8b570cb8_e45f9bc4",
+      "revId": "79a730756e5f3f92c9cc03bdaefc401fcb7f1ce7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "133f5158_5b378b83",
         "filename": "go/src/infra/cros/karte/internal/frontend/frontend.go",
         "patchSetId": 2
@@ -161,6 +179,30 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "133f5158_5b378b83",
+      "range": {
+        "startLine": 163,
+        "startChar": 5,
+        "endLine": 163,
+        "endChar": 13
+      },
+      "revId": "79a730756e5f3f92c9cc03bdaefc401fcb7f1ce7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c52f8d8_cc85c733",
+        "filename": "go/src/infra/cros/karte/internal/frontend/frontend.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-04-05T01:30:38Z",
+      "side": 1,
+      "message": "not done",
+      "parentUuid": "2b1342c9_4d5389ae",
       "range": {
         "startLine": 163,
         "startChar": 5,
