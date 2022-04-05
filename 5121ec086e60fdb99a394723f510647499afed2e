@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6855a82f_c31f4d92",
+        "filename": "go/src/infra/cros/internal/buildplan/buildplan_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2022-04-05T18:59:15Z",
+      "side": 1,
+      "message": "Why does this test config need to change? I think the new config specifies only running when some paths are in the CLs (and the test CLs don\u0027t have these paths), so why do the builder still run?",
+      "range": {
+        "startLine": 131,
+        "startChar": 121,
+        "endLine": 131,
+        "endChar": 166
+      },
+      "revId": "5121ec086e60fdb99a394723f510647499afed2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
