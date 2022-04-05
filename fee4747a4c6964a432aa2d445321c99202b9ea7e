@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a99136c_ad06ce26",
+        "filename": "go/src/infra/cros/karte/internal/frontend/datastore.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-04-05T17:33:12Z",
+      "side": 1,
+      "message": "I think this reads pretty well for a multiline TODO. The format where we don\u0027t justify the block of text describing the TODO makes the TODO stand out less.",
+      "parentUuid": "104a7694_835a0ead",
+      "revId": "fee4747a4c6964a432aa2d445321c99202b9ea7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dfcc61e8_851e3419",
