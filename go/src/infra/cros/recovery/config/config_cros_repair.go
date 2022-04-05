@@ -205,6 +205,7 @@ func crosRepairActions() map[string]*Action {
 		"firmware_check": {
 			Conditions: []string{
 				"is_not_flex_board",
+				"is_firmware_testing_device",
 			},
 			Dependencies: []string{
 				"cros_storage_writing",
@@ -212,6 +213,16 @@ func crosRepairActions() map[string]*Action {
 				"cros_rw_firmware_stable_verion",
 			},
 			ExecName: "sample_pass",
+		},
+		"is_firmware_testing_device": {
+			Docs: []string{
+				"Verify that DUT is in one these two pools so that the firmware check is applicable.",
+			},
+			ExecName: "dut_is_in_pool",
+			ExecExtraArgs: []string{
+				"CROS",
+				"faft-pools_support_firmware_repair",
+			},
 		},
 		"stop_start_ui": {
 			Docs: []string{
