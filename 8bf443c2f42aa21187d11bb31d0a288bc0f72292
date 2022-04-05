@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c598b0f_e34d4dad",
+        "filename": "go/src/infra/cmd/gaedeploy/cmdcapturestate.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-04-05T23:22:17Z",
+      "side": 1,
+      "message": "could this include the method name?\n\ne.g.,\n\n```\nretryOnErrors(methodName string) []gax.CallOption{...} {\n   ...\n}\n\nappsClientCallOptions.GetApplication \u003d retryOnErrors(\"GetApplication\")\n```",
+      "range": {
+        "startLine": 136,
+        "startChar": 5,
+        "endLine": 136,
+        "endChar": 49
+      },
+      "revId": "8bf443c2f42aa21187d11bb31d0a288bc0f72292",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cad7d65_efbe9403",
+        "filename": "go/src/infra/cmd/gaedeploy/cmdcapturestate.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-04-05T23:22:17Z",
+      "side": 1,
+      "message": "`append(appsClient.CallOptions.GetApplication, callOpts)`?",
+      "range": {
+        "startLine": 166,
+        "startChar": 1,
+        "endLine": 166,
+        "endChar": 49
+      },
+      "revId": "8bf443c2f42aa21187d11bb31d0a288bc0f72292",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
