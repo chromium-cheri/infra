@@ -144,6 +144,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "54f4ca7c_ae0ab425",
+        "filename": "go/src/infra/cros/karte/internal/frontend/frontend.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-04-05T01:39:05Z",
+      "side": 1,
+      "message": "The fake version of this API used for tests needs to keep some state. It\u0027s more straightforward to use a struct and an interface for this purpose than a function type.",
+      "parentUuid": "d2216e3b_94ed53f2",
+      "revId": "79a730756e5f3f92c9cc03bdaefc401fcb7f1ce7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "133f5158_5b378b83",
         "filename": "go/src/infra/cros/karte/internal/frontend/frontend.go",
         "patchSetId": 2
