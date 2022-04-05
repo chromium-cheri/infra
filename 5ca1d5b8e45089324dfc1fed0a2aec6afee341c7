@@ -39,6 +39,30 @@
       },
       "revId": "5ca1d5b8e45089324dfc1fed0a2aec6afee341c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df04b5b1_42a6df69",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/bigquery/create_views.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1329751
+      },
+      "writtenOn": "2022-04-05T12:56:08Z",
+      "side": 1,
+      "message": "We have https://ci.chromium.org/p/angle/g/ci/console and https://ci.chromium.org/p/chromium/g/chromium.angle/console\n\nThe first one is standalone ANGLE (just checking out ANGLE git repo) and the second is ANGLE-in-Chromium (checking out pinned Chromium tree and using tip-of-tree ANGLE for WebGL and other Chrome tests)\n\nDoes that answer the question?",
+      "parentUuid": "dae182f6_838a5f4f",
+      "range": {
+        "startLine": 16,
+        "startChar": 96,
+        "endLine": 16,
+        "endChar": 191
+      },
+      "revId": "5ca1d5b8e45089324dfc1fed0a2aec6afee341c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
