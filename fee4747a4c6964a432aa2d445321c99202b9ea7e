@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "104a7694_835a0ead",
+        "filename": "go/src/infra/cros/karte/internal/frontend/datastore.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2022-04-05T16:04:34Z",
+      "side": 1,
+      "message": "This indentation style seems unusual to me but I guess there is no recommendation against it AFAIK. In fact, IntelliJ folks support this out of the box https://www.jetbrains.com/help/go/using-todo.html.",
+      "revId": "fee4747a4c6964a432aa2d445321c99202b9ea7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfcc61e8_851e3419",
+        "filename": "go/src/infra/cros/karte/internal/frontend/datastore.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2022-04-05T16:04:34Z",
+      "side": 1,
+      "message": "You should just use `%v` formatting directive. Either way this would be very long. Would recommend printing the Unix timestamp instead (`t.Unix()`). That should yield very easy comparable numbers without the time zone, etc.",
+      "revId": "fee4747a4c6964a432aa2d445321c99202b9ea7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa6ecde2_00d30c0c",
+        "filename": "go/src/infra/cros/karte/internal/frontend/frontend.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2022-04-05T16:04:34Z",
+      "side": 1,
+      "message": "I would much prefer this condition to be in the `for` block instead of in here. I think it is very easy to end up with an infinite loop with an infinite loop condition. For the first entry you could have a flag like `started` that gets set in the first entry.",
+      "revId": "fee4747a4c6964a432aa2d445321c99202b9ea7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b1351bc_31b4c42e",
+        "filename": "go/src/infra/cros/karte/internal/frontend/frontend.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2022-04-05T16:04:34Z",
+      "side": 1,
+      "message": "Sentence case since this is a log line and not an error.",
+      "revId": "fee4747a4c6964a432aa2d445321c99202b9ea7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18e6a3bb_1b213300",
+        "filename": "go/src/infra/cros/karte/internal/frontend/frontend_test.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2022-04-05T16:04:34Z",
+      "side": 1,
+      "message": "Why not use the proto library that already has this?)\n\nhttps://pkg.go.dev/github.com/golang/protobuf/proto#Int64\n\n(Also elsewhere in the code.)",
+      "revId": "fee4747a4c6964a432aa2d445321c99202b9ea7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7eecb14e_0ca32c56",
+        "filename": "go/src/infra/cros/karte/internal/idserialize/idserialize.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2022-04-05T16:04:34Z",
+      "side": 1,
+      "message": "I don\u0027t understand. How does `time.Unix` produce a \"local\" time?",
+      "revId": "fee4747a4c6964a432aa2d445321c99202b9ea7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
