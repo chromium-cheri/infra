@@ -155,6 +155,24 @@
       "message": "I don\u0027t understand. How does `time.Unix` produce a \"local\" time?",
       "revId": "fee4747a4c6964a432aa2d445321c99202b9ea7e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9cbe589_e7d0e08b",
+        "filename": "go/src/infra/cros/karte/internal/idserialize/idserialize.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-04-05T17:30:48Z",
+      "side": 1,
+      "message": "If you apply the patch below, then the error `frontend_test.go:281: expected resp to be nil not persist action range: next action entity: after running query: time value has wrong Location: Local` will be produced.\n\nGo times are, from what I can gather, intrinsically associated with their time zone.\n\n```\ndiff --git a/go/src/infra/cros/karte/internal/idserialize/idserialize.go b/go/src/infra/cros/karte/internal/idserialize/idserialize.go\nindex ca14cd7667..9decf6a61c 100644\n--- a/go/src/infra/cros/karte/internal/idserialize/idserialize.go\n+++ b/go/src/infra/cros/karte/internal/idserialize/idserialize.go\n@@ -10,10 +10,10 @@ import (\n        \"fmt\"\n        \"time\"\n \n-       \"google.golang.org/protobuf/types/known/timestamppb\"\n+       // \"google.golang.org/protobuf/types/known/timestamppb\"\n \n        \"infra/cros/karte/internal/lex64\"\n-       \"infra/cros/karte/internal/scalars\"\n+       // \"infra/cros/karte/internal/scalars\"\n )\n \n // Further fields may be added after Disambiguation without breaking backward-compatibility.\n@@ -58,15 +58,5 @@ func (i *IDInfo) Encoded() (string, error) {\n \n // Time returns the time component associated with IDInfo.\n func (i *IDInfo) Time() time.Time {\n-       // Converting to a timestamp proto and then to a time.Time saves some trouble.\n-       // This makes sure that time conversions are the same throughout Karte and never produces\n-       // a local time the way time.Time or time.Unix would.\n-       var tpb *timestamppb.Timestamp\n-       if i !\u003d nil {\n-               tpb \u003d \u0026timestamppb.Timestamp{}\n-               // These casts are probably fine.\n-               tpb.Seconds \u003d int64(i.CoarseTime)\n-               tpb.Nanos \u003d int32(i.FineTime)\n-       }\n-       return scalars.ConvertTimestampPtrToTime(tpb)\n+        return time.Unix(int64(i.CoarseTime), int64(i.FineTime))\n }\n```",
+      "parentUuid": "7eecb14e_0ca32c56",
+      "revId": "fee4747a4c6964a432aa2d445321c99202b9ea7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
