@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "37b3a0be_c1d5f08f",
+        "filename": "go/src/infra/cmd/gaedeploy/cmdcapturestate.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-04-05T23:27:30Z",
+      "side": 1,
+      "message": "curious: I know it\u0027s a short list, but wouldn\u0027t a static map be fine, too?",
+      "revId": "8bf443c2f42aa21187d11bb31d0a288bc0f72292",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6c598b0f_e34d4dad",
         "filename": "go/src/infra/cmd/gaedeploy/cmdcapturestate.go",
         "patchSetId": 2
