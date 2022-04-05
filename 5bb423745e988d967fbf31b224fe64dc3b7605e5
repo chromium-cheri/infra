@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54d56bf3_f4d19694",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/bigquery_analyzer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-04-05T23:23:18Z",
+      "side": 1,
+      "message": "it would be great if we can have a consistent way to filter the failures for all projects. otherwise the behavior may become more obscure over time.",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 80,
+        "endChar": 35
+      },
+      "revId": "5bb423745e988d967fbf31b224fe64dc3b7605e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
