@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2233fb6_a2303b1c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-04-05T08:25:28Z",
+      "side": 1,
+      "message": "Any idea what this will do to cost?",
+      "revId": "5ca1d5b8e45089324dfc1fed0a2aec6afee341c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dae182f6_838a5f4f",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/bigquery/create_views.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-04-05T08:25:28Z",
+      "side": 1,
+      "message": "Angle tree is split across two projects?",
+      "range": {
+        "startLine": 16,
+        "startChar": 96,
+        "endLine": 16,
+        "endChar": 191
+      },
+      "revId": "5ca1d5b8e45089324dfc1fed0a2aec6afee341c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
