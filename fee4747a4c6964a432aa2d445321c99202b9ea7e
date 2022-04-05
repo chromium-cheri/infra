@@ -104,6 +104,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "71ef1376_c67c33a4",
+        "filename": "go/src/infra/cros/karte/internal/frontend/frontend_test.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-04-05T17:24:51Z",
+      "side": 1,
+      "message": "That is out of scope for this CL. I would prefer to keep consistency with the rest of Karte.",
+      "parentUuid": "18e6a3bb_1b213300",
+      "revId": "fee4747a4c6964a432aa2d445321c99202b9ea7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7eecb14e_0ca32c56",
