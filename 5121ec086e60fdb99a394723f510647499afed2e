@@ -22,6 +22,30 @@
       },
       "revId": "5121ec086e60fdb99a394723f510647499afed2e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a043d5f6_460fab14",
+        "filename": "go/src/infra/cros/internal/buildplan/buildplan_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2022-04-05T19:11:32Z",
+      "side": 1,
+      "message": "This is the test for hasManifestXMLChange. The logic is that if it has a manifest change, then we should run all child builders.\n\nI changed the configs from ALWAYS_RUN because otherwise the test would always pass even if there was not a manifest change.\n\nNow, the test will only run all children if there is a manifest change.",
+      "parentUuid": "6855a82f_c31f4d92",
+      "range": {
+        "startLine": 131,
+        "startChar": 121,
+        "endLine": 131,
+        "endChar": 166
+      },
+      "revId": "5121ec086e60fdb99a394723f510647499afed2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
