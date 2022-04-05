@@ -422,8 +422,14 @@ CREATE TABLE TestVerdicts (
   PassedAvgDurationUsec INT64,
 
   -- Whether the invocation was part of a build that has unsubmitted changes
-  -- applied (such as Gerrit changes).
+  -- applied (such as Gerrit changes). (This include unsubmitted changes 
+  -- that were later submitted, e.g. because of a successful presubmit run.)
   HasUnsubmittedChanges BOOL NOT NULL,
+
+  -- Whether the invocation was part of a build that has unsubmitted changes
+  -- applied (such as Gerrit changes) AND the changes were later submitted
+  -- because the build was part of a successful presubmit run.
+  HasContributedToClSubmission BOOL NOT NULL,
 ) PRIMARY KEY(Project, TestId, PartitionTime, VariantHash, IngestedInvocationId, SubRealm)
 -- The following DDL query needs to be uncommented when applied to real Spanner
 -- instances. But it is commented out for Cloud Spanner Emulator:
@@ -457,6 +463,11 @@ CREATE TABLE IngestedInvocations (
   -- Whether the invocation was part of a build that has unmerged changes
   -- applied (such as Gerrit changes).
   HasUnmergedChanges BOOL NOT NULL,
+
+  -- Whether the invocation was part of a build that has unsubmitted changes
+  -- applied (such as Gerrit changes) AND the changes were later submitted
+  -- because the build was part of a successful presubmit run.
+  HasContributedToClSubmission BOOL NOT NULL,
 ) PRIMARY KEY(Project, IngestedInvocationId)
 -- The following DDL query needs to be uncommented when applied to real Spanner
 -- instances. But it is commented out for Cloud Spanner Emulator:
