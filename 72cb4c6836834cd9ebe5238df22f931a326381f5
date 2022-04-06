@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6755e54_ed3ecc7e",
+        "filename": "recipes/recipes/update_submodules_mirror.expected/extra_branches.json",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1367998
+      },
+      "writtenOn": "2022-04-06T21:52:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "47f488e0_0c5d58ea",
+      "revId": "72cb4c6836834cd9ebe5238df22f931a326381f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b348b92f_16b4d516",
@@ -48,6 +66,24 @@
       "writtenOn": "2022-04-06T21:37:35Z",
       "side": 1,
       "message": "args \u003d []\n  if not with_tags:\n    args[\u0027--no_tags\u0027]\n  api.git(\u0027clone\u0027, source_repo, source_checkout_dir, *args)",
+      "revId": "72cb4c6836834cd9ebe5238df22f931a326381f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a430d0b9_d2220302",
+        "filename": "recipes/recipes/update_submodules_mirror.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1367998
+      },
+      "writtenOn": "2022-04-06T21:52:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b348b92f_16b4d516",
       "revId": "72cb4c6836834cd9ebe5238df22f931a326381f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
