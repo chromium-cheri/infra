@@ -16,6 +16,91 @@
       "message": "Otabek, this CL replaces the earlier CL https://crrev.com/c/3541526.\n\nI needed to address some merge conflicts since the upstream had changed a lot, and as a consequence, a new CL got created.\n\nCan you kindly have a look? This is the same set of changes as in the previous CL, and that we also discussed in-person. It needs a +1 for merge. ",
       "revId": "c682c0574fdb6fcce865dae1a45b8a1be2786255",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3aea513_922673f3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-04-06T00:58:01Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "c682c0574fdb6fcce865dae1a45b8a1be2786255",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1278153f_83597724",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1303,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-04-06T00:58:01Z",
+      "side": 1,
+      "message": "copy of `Provision OS if needed` let keep one from them.",
+      "revId": "c682c0574fdb6fcce865dae1a45b8a1be2786255",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94bb2743_c3664324",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1324,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-04-06T00:58:01Z",
+      "side": 1,
+      "message": "please add \"has_stable_version_cros_image\",",
+      "revId": "c682c0574fdb6fcce865dae1a45b8a1be2786255",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21b3d263_12ff48f0",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1344,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-04-06T00:58:01Z",
+      "side": 1,
+      "message": "looks like a duplicate of `Fix FW on the DUT to match stable-version\" , if so please remove one of them",
+      "revId": "c682c0574fdb6fcce865dae1a45b8a1be2786255",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a99e8f4c_e52dc930",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1366,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-04-06T00:58:01Z",
+      "side": 1,
+      "message": "please add docs.",
+      "revId": "c682c0574fdb6fcce865dae1a45b8a1be2786255",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
