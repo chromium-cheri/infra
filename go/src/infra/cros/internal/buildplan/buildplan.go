@@ -162,11 +162,6 @@ func eligibleForGlobalIrrelevance(b *cros_pb.BuilderConfig) bool {
 }
 
 func ignoreImageBuilders(affectedFiles []string, cfg *testplans_pb.BuildIrrelevanceCfg, changes []*bbproto.GerritChange) bool {
-	if len(changes) == 0 {
-		// This happens during postsubmit runs, for example.
-		log.Print("Cannot ignore image builders, since no changes were provided")
-		return false
-	}
 	// Filter out files that are irrelevant to Portage because of the config.
 	affectedFiles = filterByBuildIrrelevantPaths(affectedFiles, cfg)
 	if len(affectedFiles) == 0 {
