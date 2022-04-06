@@ -16,6 +16,40 @@
       "message": "FYI I don\u0027t have permissions to test w/ led for this builder",
       "revId": "72cb4c6836834cd9ebe5238df22f931a326381f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47f488e0_0c5d58ea",
+        "filename": "recipes/recipes/update_submodules_mirror.expected/extra_branches.json",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2022-04-06T21:37:35Z",
+      "side": 1,
+      "message": "this may cause problems with argparser, let\u0027s remove it.",
+      "revId": "72cb4c6836834cd9ebe5238df22f931a326381f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b348b92f_16b4d516",
+        "filename": "recipes/recipes/update_submodules_mirror.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2022-04-06T21:37:35Z",
+      "side": 1,
+      "message": "args \u003d []\n  if not with_tags:\n    args[\u0027--no_tags\u0027]\n  api.git(\u0027clone\u0027, source_repo, source_checkout_dir, *args)",
+      "revId": "72cb4c6836834cd9ebe5238df22f931a326381f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
