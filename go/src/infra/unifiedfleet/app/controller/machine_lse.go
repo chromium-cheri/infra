@@ -1782,6 +1782,7 @@ func editRecoveryPeripheralServo(servo *chromeosLab.Servo, labData *ufsAPI.Updat
 
 // editRecoveryPeripheralServo edits peripherals Wifi
 func editRecoveryPeripheralWifi(ctx context.Context, wifi *chromeosLab.Wifi, labData *ufsAPI.UpdateDeviceRecoveryDataRequest_LabData) error {
+	wifi.Features = labData.GetFeatures()
 	// labDataRouterMap is Wifirouters as hostname-> wifirouter hashmap for easier individual Wifirouter update
 	labDataRouterMap := make(map[string]*ufsAPI.UpdateDeviceRecoveryDataRequest_WifiRouter)
 	for _, labDataRouter := range labData.GetWifiRouters() {
@@ -1793,6 +1794,7 @@ func editRecoveryPeripheralWifi(ctx context.Context, wifi *chromeosLab.Wifi, lab
 		if labDataRouter, ok := labDataRouterMap[lseRouter.GetHostname()]; ok {
 			logging.Infof(ctx, "editRecoverPeripheralWifi - edit wifi router(%s), found in labdata.", lseRouter.GetHostname())
 			lseRouter.State = labDataRouter.GetState()
+			lseRouter.Features = labDataRouter.GetFeatures()
 			newRouters = append(newRouters, lseRouter)
 			delete(labDataRouterMap, lseRouter.GetHostname())
 		} else {
@@ -1806,6 +1808,7 @@ func editRecoveryPeripheralWifi(ctx context.Context, wifi *chromeosLab.Wifi, lab
 		newRouters = append(newRouters, &chromeosLab.WifiRouter{
 			Hostname: hostname,
 			State:    labDataRouterMap[hostname].GetState(),
+			Features: labDataRouterMap[hostname].GetFeatures(),
 		})
 	}
 	// assign updated routers to Wifi
