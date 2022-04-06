@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d4f8e2d_0a4f697a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-04-06T22:43:34Z",
+      "side": 1,
+      "message": "LGTM, with very minor request for clarification.",
+      "revId": "a5f201d47e18bd78dd07f4e60aa0459ddbe9f84c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "505fba09_94f70231",
+        "filename": "go/src/infra/cros/recovery/config/config_servo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-04-06T22:43:34Z",
+      "side": 1,
+      "message": "Very minor: Since the name of the action, and the exec are the same, should we drop the ExecName here?\n\nI am asking this because in some actions, if the ExecName is the same as action name, we drop the ExecName.",
+      "revId": "a5f201d47e18bd78dd07f4e60aa0459ddbe9f84c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "030dbc77_88fa9692",
+        "filename": "go/src/infra/cros/recovery/config/config_servo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-04-06T22:43:34Z",
+      "side": 1,
+      "message": "Same very minor question/comment, should this exec name be dropped?",
+      "revId": "a5f201d47e18bd78dd07f4e60aa0459ddbe9f84c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
