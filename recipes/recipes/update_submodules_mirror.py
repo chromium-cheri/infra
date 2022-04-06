@@ -46,6 +46,8 @@ PROPERTIES = {
             'mirror repo will have submodule baz.git in path bar.'),
     'internal':
         Property(default="", help="If should fetch internal source"),
+    'with_tags':
+        Property(default=True, help='Whether to clone, fetch and push tags.'),
 }
 
 COMMIT_USERNAME = 'Submodules bot'
@@ -56,7 +58,7 @@ SHA1_RE = re.compile(r'[0-9a-fA-F]{40}')
 
 
 def RunSteps(api, source_repo, target_repo, extra_submodules, refs, overlays,
-             internal):
+             internal, with_tags):
   _, source_project = api.gitiles.parse_repo_url(source_repo)
 
   # NOTE: This name must match the definition in cr-buildbucket.cfg. Do not
@@ -85,13 +87,14 @@ def RunSteps(api, source_repo, target_repo, extra_submodules, refs, overlays,
     # But we must supply *some* valid path, or it will fail to spawn the
     # process.
     with api.context(cwd=checkout_dir):
-      api.git('clone', source_repo, source_checkout_dir)
+      api.git('clone', source_repo, source_checkout_dir,
+              '-t' if with_tags else '--no-tags')
 
   # This is implicitly used as the cwd by all the git steps below.
   api.m.path['checkout'] = source_checkout_dir
 
   try:
-    api.git('fetch', '-t')
+    api.git('fetch', '-t' if with_tags else '-n')
     for ref in refs:
       if not ref.startswith('refs/heads'):
         api.git('fetch', 'origin', ref + ':' + RefToRemoteRef(ref))
@@ -165,10 +168,16 @@ def RunSteps(api, source_repo, target_repo, extra_submodules, refs, overlays,
   api.git('push', '-o', 'nokeycheck', target_repo,
           'refs/remotes/origin/main:refs/heads/main-original')
 
-  # You can't use --all and --tags at the same time for some reason.
-  # --mirror pushes both, but it also pushes remotes, which we don't want.
-  api.git(
-      'push', '-o', 'nokeycheck', '--tags', target_repo, name='git push --tags')
+  if with_tags:
+    # You can't use --all and --tags at the same time for some reason.
+    # --mirror pushes both, but it also pushes remotes, which we don't want.
+    api.git(
+        'push',
+        '-o',
+        'nokeycheck',
+        '--tags',
+        target_repo,
+        name='git push --tags')
 
 
 def RefToRemoteRef(ref):
