@@ -26,8 +26,8 @@ func servoRepairPlan() *Plan {
 			"lock_labstation",
 			"set_state_broken",
 			"has_enough_disk_space",
-			"set_state_not_connected",
 			"Cache latest servod start time",
+			"set_state_not_connected",
 			"servo_root_check",
 			"set_state_need_replacement",
 			"servo_fw_need_update",
@@ -171,7 +171,6 @@ func servoRepairPlan() *Plan {
 			"servo_root_check": {
 				Dependencies: []string{
 					"cros_ssh",
-					"set_state_need_replacement",
 					"servo_v3_root_present",
 					"servo_v4_root_present",
 				},
