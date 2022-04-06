@@ -25,14 +25,12 @@ var manifestFilePattern = testplans.FilePattern{Pattern: "{manifest,manifest-int
 
 // CheckBuildersInput is the input for a CheckBuilders call.
 type CheckBuildersInput struct {
-	Builders              []*cros_pb.BuilderConfig
-	Changes               []*bbproto.GerritChange
-	ChangeRevs            *gerrit.ChangeRevData
-	RepoToBranchToSrcRoot map[string]map[string]string
-	BuildIrrelevanceCfg   *testplans_pb.BuildIrrelevanceCfg
-	SlimBuildCfg          *testplans_pb.SlimBuildCfg
-	TestReqsCfg           *testplans_pb.TargetTestRequirementsCfg
-	BuilderConfigs        *cros_pb.BuilderConfigs
+	Builders            []*cros_pb.BuilderConfig
+	AffectedFiles       []string
+	BuildIrrelevanceCfg *testplans_pb.BuildIrrelevanceCfg
+	SlimBuildCfg        *testplans_pb.SlimBuildCfg
+	TestReqsCfg         *testplans_pb.TargetTestRequirementsCfg
+	BuilderConfigs      *cros_pb.BuilderConfigs
 }
 
 // CheckBuilders determines which builders can be skipped and which must be run.
@@ -40,16 +38,11 @@ func (c *CheckBuildersInput) CheckBuilders() (*cros_pb.GenerateBuildPlanResponse
 
 	response := &cros_pb.GenerateBuildPlanResponse{}
 
-	// Get all of the files referenced by each GerritCommit in the Build.
-	affectedFiles, err := extractAffectedFiles(c.Changes, c.ChangeRevs, c.RepoToBranchToSrcRoot)
-	if err != nil {
-		return nil, fmt.Errorf("error in extractAffectedFiles: %+v", err)
-	}
-	hasAffectedFiles := len(affectedFiles) > 0
+	hasAffectedFiles := len(c.AffectedFiles) > 0
 
 	// TODO(crbug/1169870): Be more selective once we have a way to know what source paths are
 	// relevant for each builder.
-	hasXMLChange, err := hasManifestXMLChange(affectedFiles)
+	hasXMLChange, err := hasManifestXMLChange(c.AffectedFiles)
 	if err != nil {
 		return nil, fmt.Errorf("error in hasManifestXMLChange: %+v", err)
 	}
@@ -62,8 +55,8 @@ func (c *CheckBuildersInput) CheckBuilders() (*cros_pb.GenerateBuildPlanResponse
 		return response, nil
 	}
 
-	ignoreImageBuilders := ignoreImageBuilders(affectedFiles, c.BuildIrrelevanceCfg, c.Changes)
-	allowSlimBuilds := allowSlimBuilds(affectedFiles, c.SlimBuildCfg)
+	ignoreImageBuilders := ignoreImageBuilders(c.AffectedFiles, c.BuildIrrelevanceCfg)
+	allowSlimBuilds := allowSlimBuilds(c.AffectedFiles, c.SlimBuildCfg)
 
 builderLoop:
 	for _, b := range c.Builders {
@@ -74,13 +67,13 @@ builderLoop:
 		}
 		switch b.GetGeneral().GetRunWhen().GetMode() {
 		case cros_pb.BuilderConfig_General_RunWhen_ONLY_RUN_ON_FILE_MATCH:
-			if hasAffectedFiles && ignoreByOnlyRunOnFileMatch(affectedFiles, b) {
+			if hasAffectedFiles && ignoreByOnlyRunOnFileMatch(c.AffectedFiles, b) {
 				log.Printf("For %v, no files match OnlyRunOnFileMatch rules", b.GetId().GetName())
 				response.SkipForRunWhenRules = append(response.SkipForRunWhenRules, b.GetId())
 				continue builderLoop
 			}
 		case cros_pb.BuilderConfig_General_RunWhen_NO_RUN_ON_FILE_MATCH:
-			if hasAffectedFiles && ignoreByNoRunOnFileMatch(affectedFiles, b) {
+			if hasAffectedFiles && ignoreByNoRunOnFileMatch(c.AffectedFiles, b) {
 				log.Printf("For %v, all files match NoRunOnFileMatch rules", b.GetId().GetName())
 				response.SkipForRunWhenRules = append(response.SkipForRunWhenRules, b.GetId())
 				continue builderLoop
@@ -161,7 +154,7 @@ func eligibleForGlobalIrrelevance(b *cros_pb.BuilderConfig) bool {
 	return true
 }
 
-func ignoreImageBuilders(affectedFiles []string, cfg *testplans_pb.BuildIrrelevanceCfg, changes []*bbproto.GerritChange) bool {
+func ignoreImageBuilders(affectedFiles []string, cfg *testplans_pb.BuildIrrelevanceCfg) bool {
 	// Filter out files that are irrelevant to Portage because of the config.
 	affectedFiles = filterByBuildIrrelevantPaths(affectedFiles, cfg)
 	if len(affectedFiles) == 0 {
@@ -253,7 +246,10 @@ func hasManifestXMLChange(files []string) (bool, error) {
 	return false, nil
 }
 
-func extractAffectedFiles(changes []*bbproto.GerritChange, changeRevs *gerrit.ChangeRevData, repoToSrcRoot map[string]map[string]string) ([]string, error) {
+// Get all of the files referenced by each Gerrit Change in the build.
+// File paths are prefixed by the source path for the Gerrit project as
+// specified in the manifest.
+func ExtractAffectedFiles(changes []*bbproto.GerritChange, changeRevs *gerrit.ChangeRevData, repoToSrcRoot map[string]map[string]string) ([]string, error) {
 	allAffectedFiles := make([]string, 0)
 changeLoop:
 	for _, gc := range changes {
