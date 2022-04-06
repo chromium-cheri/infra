@@ -58,6 +58,7 @@ func crosClosePlan() *Plan {
 	return &Plan{
 		CriticalActions: []string{
 			"Update peripheral wifi state",
+			"Update peripheral wifi features",
 			"Servo-host logs",
 			"Remove in-use flag on servo-host",
 			"Remove request to reboot is servo is good",
@@ -134,6 +135,13 @@ func crosClosePlan() *Plan {
 					"wifi_router_host_present",
 				},
 				ExecName:               "update_peripheral_wifi_state",
+				AllowFailAfterRecovery: true,
+			},
+			"Update peripheral wifi features": {
+				Docs: []string{
+					"Update peripheral wifi features list based on dut and peripherals",
+				},
+				ExecName:               "update_peripheral_wifi_features",
 				AllowFailAfterRecovery: true,
 			},
 		},

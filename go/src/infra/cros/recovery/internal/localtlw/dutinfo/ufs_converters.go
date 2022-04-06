@@ -189,6 +189,38 @@ func convertPeripheralWifiStateToUFS(s tlw.PeripheralWifiState) ufslab.Periphera
 	return ufslab.PeripheralState_UNKNOWN
 }
 
+func convertPeripheralWifiFeatures(features ...ufslab.Wifi_Feature) []tlw.Wifi_Feature {
+	results := make([]tlw.Wifi_Feature, len(features))
+	for i, feature := range features {
+		results[i] = tlw.Wifi_Feature(tlw.Wifi_Feature_value[feature.String()])
+	}
+	return results
+}
+
+func convertPeripheralWifiFeaturesToUFS(features ...tlw.Wifi_Feature) []ufslab.Wifi_Feature {
+	results := make([]ufslab.Wifi_Feature, len(features))
+	for i, feature := range features {
+		results[i] = ufslab.Wifi_Feature(ufslab.Wifi_Feature_value[feature.String()])
+	}
+	return results
+}
+
+func convertWifiRouterFeatures(features ...ufslab.WifiRouter_Feature) []tlw.WifiRouterHost_Feature {
+	results := make([]tlw.WifiRouterHost_Feature, len(features))
+	for i, feature := range features {
+		results[i] = tlw.WifiRouterHost_Feature(tlw.WifiRouterHost_Feature_value[feature.String()])
+	}
+	return results
+}
+
+func convertWifiRouterFeaturesToUFS(features ...tlw.WifiRouterHost_Feature) []ufslab.WifiRouter_Feature {
+	results := make([]ufslab.WifiRouter_Feature, len(features))
+	for i, feature := range features {
+		results[i] = ufslab.WifiRouter_Feature(ufslab.WifiRouter_Feature_value[feature.String()])
+	}
+	return results
+}
+
 var rpmStates = map[ufslab.PeripheralState]tlw.RPMOutlet_State{
 	ufslab.PeripheralState_WORKING:        tlw.RPMOutlet_WORKING,
 	ufslab.PeripheralState_MISSING_CONFIG: tlw.RPMOutlet_MISSING_CONFIG,
