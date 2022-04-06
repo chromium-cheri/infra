@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b169942d_d85081a7",
+        "filename": "go/src/infra/cros/karte/cmd/karteserver/cron.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-04-06T18:18:15Z",
+      "side": 1,
+      "message": "Is it expected to match with `/v1/tasks/persist-to-bigquery-request`?",
+      "revId": "fe7694a67f84a33ba5e5ad100cbde2798ded3631",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
