@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2818e7c6_226e0177",
+        "filename": "go/src/infra/cros/cmd/build_plan_generator/build_plan_generator.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2022-04-06T17:23:16Z",
+      "side": 1,
+      "message": "I think this code is almost the same as the parsing code in pointless_build_checker, http://cs/chromium_infra/go/src/infra/cros/cmd/pointless_build_checker/pointless_build_checker.go;l\u003d80;rcl\u003d5b8a264b4780597ccb53fa5ea0be1da042cd8ac2, would putting this logic into a helper function be possible?",
+      "revId": "5c8ec6127f2fcf9189b357c70db48b85e12e681e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
