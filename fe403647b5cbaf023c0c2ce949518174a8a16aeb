@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0913ce9_44d0a687",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2022-04-06T20:57:05Z",
+      "side": 1,
+      "message": "Awesome, great work following up here and investigating further to find a fix. 😄",
+      "revId": "fe403647b5cbaf023c0c2ce949518174a8a16aeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea776b76_5bf73f89",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/dialogs/mr-edit-description/mr-edit-description.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2022-04-06T20:57:05Z",
+      "side": 1,
+      "message": "Out of curiosity, where did you look to find that this was the right keyboard event to use?",
+      "revId": "fe403647b5cbaf023c0c2ce949518174a8a16aeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
