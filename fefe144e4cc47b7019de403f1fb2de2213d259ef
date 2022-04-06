@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc785be1_ff469624",
+        "filename": "appengine/monorail/framework/servlet_helpers.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2022-04-06T18:41:16Z",
+      "side": 1,
+      "message": "Let\u0027s add a TODO to get rid of the custom_issue_entry_url concept - That concept will be outdated once the new issue wizard is fully rolled out and we delete chromiumbugs.appspot.com.",
+      "revId": "fefe144e4cc47b7019de403f1fb2de2213d259ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
