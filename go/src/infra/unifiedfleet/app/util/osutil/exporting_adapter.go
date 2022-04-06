@@ -138,28 +138,10 @@ func setDutPeripherals(labels *inventory.SchedulableLabels, d *chromeosLab.Perip
 			p.Router_802_11Ax = &falseValue
 		}
 
-		uniqFeatures := make(map[inventory.Peripherals_WifiFeature]bool)
 		// Collect wifi features
 		for _, wifiFeature := range wifi.GetFeatures() {
-			if wifiFeature != chromeosLab.Wifi_UNKNOWN {
-				v1Feature := inventory.Peripherals_WifiFeature(inventory.Peripherals_WifiFeature_value[wifiFeature.String()])
-				if uniqFeatures[v1Feature] == false {
-					uniqFeatures[v1Feature] = true
-					p.PeripheralWifiFeatures = append(p.PeripheralWifiFeatures, v1Feature)
-				}
-			}
-		}
-		// Collect wifirouters features
-		for _, wifiRouter := range wifi.GetWifiRouters() {
-			for _, routerFeature := range wifiRouter.GetFeatures() {
-				if routerFeature != chromeosLab.WifiRouter_UNKNOWN {
-					v1Feature := inventory.Peripherals_WifiFeature(inventory.Peripherals_WifiFeature_value[routerFeature.String()])
-					if uniqFeatures[v1Feature] == false {
-						uniqFeatures[v1Feature] = true
-						p.PeripheralWifiFeatures = append(p.PeripheralWifiFeatures, v1Feature)
-					}
-				}
-			}
+			v1Feature := inventory.Peripherals_WifiFeature(inventory.Peripherals_WifiFeature_value[wifiFeature.String()])
+			p.PeripheralWifiFeatures = append(p.PeripheralWifiFeatures, v1Feature)
 		}
 	}
 
