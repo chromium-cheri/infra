@@ -22,6 +22,30 @@
       },
       "revId": "4113d43b419bc3456403125d78b7f189e05bf9ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2de9cf8a_b31bd9fd",
+        "filename": "go/src/infra/unifiedfleet/app/controller/asset.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-04-07T00:42:03Z",
+      "side": 1,
+      "message": "Updating what we return in line 119.\n\nThe expectation in line 97 from processAssetUpdateMask is that it returns the updated asset. In reality it modifies the updatableAsset and returns it. So, the old code used a shortcut\n\nasset, err :\u003d processAssetUpdateMask(asset, updatableAsset, mask)\n\nThis is equivalent to \n\nprocessAssetUpdateMask(asset, updatableAsset, mask)\n\nasset \u003d updatableAsset\n\nBut it is not evident for anyone looking, that\u0027s why I changed line 97. Which means I had to update asset to the updated value.",
+      "parentUuid": "5660d847_f20e6bb5",
+      "range": {
+        "startLine": 111,
+        "startChar": 2,
+        "endLine": 112,
+        "endChar": 14
+      },
+      "revId": "4113d43b419bc3456403125d78b7f189e05bf9ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
