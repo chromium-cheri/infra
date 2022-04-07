@@ -3,6 +3,108 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b7d34f4b_67f791d4",
+        "filename": "go/src/infra/cros/recovery/tlw/models.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-04-07T17:57:45Z",
+      "side": 1,
+      "message": "please add description.\nWhy do we need all this info?\n\ncan we call `PeripheralWifi`?",
+      "revId": "0bdc54c7e9b5cd795c1c4f28c249b3b3c7654a0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96054f3b_3812db85",
+        "filename": "go/src/infra/cros/recovery/tlw/models.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-04-07T17:57:45Z",
+      "side": 1,
+      "message": "please remove next tag as it can miss-lead.",
+      "revId": "0bdc54c7e9b5cd795c1c4f28c249b3b3c7654a0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "180288a3_73f5e7c0",
+        "filename": "go/src/infra/cros/recovery/tlw/models.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-04-07T17:57:45Z",
+      "side": 1,
+      "message": "same",
+      "revId": "0bdc54c7e9b5cd795c1c4f28c249b3b3c7654a0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b3e5593_d237c0e2",
+        "filename": "go/src/infra/libs/skylab/inventory/device.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-04-07T17:57:45Z",
+      "side": 1,
+      "message": "please add description for each value.",
+      "revId": "0bdc54c7e9b5cd795c1c4f28c249b3b3c7654a0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0dbb98cb_e44e0e46",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/peripherals.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-04-07T17:57:45Z",
+      "side": 1,
+      "message": "nit: to match style in the proto please locate them on top of the enum value and copy it to other protos.",
+      "revId": "0bdc54c7e9b5cd795c1c4f28c249b3b3c7654a0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2056ab6_2ca92b7d",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/peripherals.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-04-07T17:57:45Z",
+      "side": 1,
+      "message": "same",
+      "revId": "0bdc54c7e9b5cd795c1c4f28c249b3b3c7654a0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0d1e6b11_35e44d66",
         "filename": "go/src/infra/unifiedfleet/api/v1/rpc/fleet.proto",
         "patchSetId": 1
@@ -14,6 +116,24 @@
       "writtenOn": "2022-04-07T00:37:56Z",
       "side": 1,
       "message": "wifi_features is better name for this tag.",
+      "revId": "0bdc54c7e9b5cd795c1c4f28c249b3b3c7654a0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62dff3b3_d45a2a97",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/fleet.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 1825,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-04-07T17:57:45Z",
+      "side": 1,
+      "message": "can we call it `peripheral_wifi_feature` to avoid confusion with wifi inside DUT?",
+      "parentUuid": "0d1e6b11_35e44d66",
       "revId": "0bdc54c7e9b5cd795c1c4f28c249b3b3c7654a0c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
