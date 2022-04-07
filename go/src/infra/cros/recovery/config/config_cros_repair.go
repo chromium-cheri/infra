@@ -213,6 +213,7 @@ func crosRepairActions() map[string]*Action {
 			},
 			Conditions: []string{
 				"is_not_flex_board",
+				"is_firmware_testing_device",
 			},
 			Dependencies: []string{
 				"cros_storage_writing",
@@ -220,6 +221,24 @@ func crosRepairActions() map[string]*Action {
 				"Check if firmware version matches the stable-version",
 			},
 			ExecName: "sample_pass",
+		},
+		"is_firmware_testing_device": {
+			Docs: []string{
+				"Verify that DUT is in one these two pools so that the firmware check is applicable.",
+			},
+			ExecName: "dut_is_in_pool",
+			ExecExtraArgs: []string{
+				"faft-test",
+				"faft-test-tot",
+				"faft-test-experiment",
+				"faft_test_debug",
+				"faft-cr50",
+				"faft-cr50-debug",
+				"faft-cr50-experimental",
+				"faft-cr50-tot",
+				"faft-experimental",
+				"satlab_faft",
+			},
 		},
 		"stop_start_ui": {
 			Docs: []string{
