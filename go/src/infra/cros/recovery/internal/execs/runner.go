@@ -84,6 +84,8 @@ func (a *RunArgs) NewRunner(host string) Runner {
 		})
 		a.Logger.Debugf("Run %q completed with exit code %d", r.Command, r.ExitCode)
 		exitCode := r.ExitCode
+		out := strings.TrimSpace(r.Stdout)
+		log.Debugf(ctx, "Run output:\n%s", out)
 		if exitCode != 0 {
 			errAnnotator := errors.Reason("runner: command %q completed with exit code %d", r.Command, r.ExitCode)
 			errCodeTagValue := errors.TagValue{Key: ErrCodeTag, Value: exitCode}
@@ -106,10 +108,8 @@ func (a *RunArgs) NewRunner(host string) Runner {
 			} else {
 				errAnnotator.Tag(GeneralError)
 			}
-			return "", errAnnotator.Err()
+			return out, errAnnotator.Err()
 		}
-		out := strings.TrimSpace(r.Stdout)
-		log.Debugf(ctx, "Run output:\n%s", out)
 		return out, nil
 	}
 	return runner
