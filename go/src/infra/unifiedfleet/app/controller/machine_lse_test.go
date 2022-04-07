@@ -1621,12 +1621,13 @@ func TestUpdateRecoveryLabData(t *testing.T) {
 			So(err, ShouldBeNil)
 			So(req.GetChromeosMachineLse().GetDeviceLse().GetDut().GetPeripherals().GetSmartUsbhub(), ShouldBeFalse)
 			So(req.GetChromeosMachineLse().GetDeviceLse().GetDut().GetPeripherals().GetWifi().GetWifiRouters()[0].GetState(), ShouldEqual, chromeosLab.PeripheralState_BROKEN)
+			So(req.GetResourceState(), ShouldEqual, ufspb.State_STATE_UNSPECIFIED)
 			topology := &chromeosLab.ServoTopology{
 				Main: &chromeosLab.ServoTopologyItem{
 					Type: "v3",
 				},
 			}
-			err = updateRecoveryLabData(ctx, "machinelse-labdata-2", ufspb.State_STATE_UNSPECIFIED, &ufsAPI.UpdateDeviceRecoveryDataRequest_LabData{
+			err = updateRecoveryLabData(ctx, "machinelse-labdata-2", ufspb.State_STATE_REPAIR_FAILED, &ufsAPI.UpdateDeviceRecoveryDataRequest_LabData{
 				SmartUsbhub:   true,
 				ServoType:     "fake-type",
 				ServoTopology: topology,
@@ -1644,6 +1645,7 @@ func TestUpdateRecoveryLabData(t *testing.T) {
 			So(err, ShouldBeNil)
 			req, err = inventory.GetMachineLSE(ctx, "machinelse-labdata-2")
 			So(err, ShouldBeNil)
+			So(req.GetResourceState(), ShouldEqual, ufspb.State_STATE_REPAIR_FAILED)
 			peri := req.GetChromeosMachineLse().GetDeviceLse().GetDut().GetPeripherals()
 			So(peri.GetSmartUsbhub(), ShouldBeTrue)
 			So(peri.Servo.GetServoType(), ShouldEqual, "fake-type")
@@ -1676,7 +1678,7 @@ func TestUpdateRecoveryLabData(t *testing.T) {
 			So(req.GetChromeosMachineLse().GetDeviceLse().GetDut().GetPeripherals().GetSmartUsbhub(), ShouldBeFalse)
 
 			topology := &chromeosLab.ServoTopology{}
-			err = updateRecoveryLabData(ctx, "machinelse-labdata-3", ufspb.State_STATE_UNSPECIFIED, &ufsAPI.UpdateDeviceRecoveryDataRequest_LabData{
+			err = updateRecoveryLabData(ctx, "machinelse-labdata-3", ufspb.State_STATE_READY, &ufsAPI.UpdateDeviceRecoveryDataRequest_LabData{
 				SmartUsbhub:   true,
 				ServoType:     "fake-type",
 				ServoTopology: topology,
@@ -1694,6 +1696,7 @@ func TestUpdateRecoveryLabData(t *testing.T) {
 			So(err, ShouldBeNil)
 			req, err = inventory.GetMachineLSE(ctx, "machinelse-labdata-3")
 			So(err, ShouldBeNil)
+			So(req.GetResourceState(), ShouldEqual, ufspb.State_STATE_READY)
 			peri := req.GetChromeosMachineLse().GetDeviceLse().GetDut().GetPeripherals()
 			So(peri.GetSmartUsbhub(), ShouldBeTrue)
 			So(peri.Servo.GetServoType(), ShouldEqual, "fake-type")
@@ -1858,6 +1861,18 @@ func TestUpdateRecoveryLabData(t *testing.T) {
 			So(peri.GetWifi().GetWifiRouters()[0].GetState(), ShouldEqual, chromeosLab.PeripheralState_WORKING)
 			So(peri.GetWifi().GetWifiRouters()[1].GetHostname(), ShouldEqual, "machine-labdata-99-pcap")
 			So(peri.GetWifi().GetWifiRouters()[1].GetState(), ShouldEqual, chromeosLab.PeripheralState_WORKING)
+		})
+
+		Convey("Update a OS machine lse - labstation with no labdata", func() {
+			machineLSE := mockLabstationMachineLSE("machinelse-labdata-8")
+			req, err := inventory.CreateMachineLSE(ctx, machineLSE)
+			So(err, ShouldBeNil)
+			So(req.GetChromeosMachineLse().GetDeviceLse().GetDut(), ShouldBeNil)
+			err = updateRecoveryLabData(ctx, "machinelse-labdata-8", ufspb.State_STATE_SERVING, &ufsAPI.UpdateDeviceRecoveryDataRequest_LabData{})
+			So(err, ShouldBeNil)
+			req, err = inventory.GetMachineLSE(ctx, "machinelse-labdata-8")
+			So(err, ShouldBeNil)
+			So(req.GetResourceState(), ShouldEqual, ufspb.State_STATE_SERVING)
 		})
 	})
 }
