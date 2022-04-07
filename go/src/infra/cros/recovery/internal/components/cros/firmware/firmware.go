@@ -321,12 +321,12 @@ func extractFromTarball(ctx context.Context, tarballPath, destDirPath string, ca
 	// Generate a list of all tarball files
 	tarballFiles := make(map[string]bool, 50)
 	cmd := fmt.Sprintf(tarballListTheFileGlob, tarballPath, strings.Join(candidates, " "))
-	if out, err := run(ctx, extractFileTimeout, cmd); err != nil {
-		return "", errors.Annotate(err, "extract from tarball").Err()
-	} else {
-		for _, fn := range strings.Split(out, "\n") {
-			tarballFiles[fn] = true
-		}
+	out, err := run(ctx, extractFileTimeout, cmd)
+	if err != nil {
+		log.Infof("Fail with eror: %s", err)
+	}
+	for _, fn := range strings.Split(out, "\n") {
+		tarballFiles[fn] = true
 	}
 	// Check if image candidates are in the list of tarball files.
 	for _, cf := range candidates {
