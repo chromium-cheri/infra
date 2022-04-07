@@ -16,6 +16,24 @@
       "message": "i think we can just split it or manage separate or create actions to wrap them when we will set states.",
       "revId": "61123a35e28a337ff473be9176582def80ce1f69",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59b9b68e_ad8131a0",
+        "filename": "go/src/infra/cros/recovery/config/config_servo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-04-07T01:57:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "461f3437_2ec5b0cd",
+      "revId": "61123a35e28a337ff473be9176582def80ce1f69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
