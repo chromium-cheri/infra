@@ -29,7 +29,7 @@ const RuleTopPanel = ({ project, ruleId }: Props) => {
     if (isError) {
         return (
             <ErrorAlert
-                errorText={`An erro occured while fetching the rule: ${error}`}
+                errorText={`An error occured while fetching the rule: ${error}`}
                 errorTitle="Failed to load rule"
                 showError
             />
