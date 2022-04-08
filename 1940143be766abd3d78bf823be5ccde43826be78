@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41d851a0_58c0e54d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-04-08T18:04:04Z",
+      "side": 1,
+      "message": "LGTM + nits",
+      "revId": "1940143be766abd3d78bf823be5ccde43826be78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75ceba05_7e0b4297",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1699,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-04-08T18:04:04Z",
+      "side": 1,
+      "message": "Could you do a separate test case for ResourceState instead of reusing servo topology and multiple wifi routers. It will make it easier to debug if a commit fails",
+      "range": {
+        "startLine": 1699,
+        "startChar": 0,
+        "endLine": 1699,
+        "endChar": 67
+      },
+      "revId": "1940143be766abd3d78bf823be5ccde43826be78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
