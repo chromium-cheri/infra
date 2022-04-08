@@ -16,6 +16,24 @@
       "message": "\u003e Patch Set 2: Code-Review+1 Commit-Queue+2\n\nThank you! Is there an automatic rollout schedule for Sheriff-o-matic or is manual rollout required?",
       "revId": "390f872bec70ecc733a62bb93e72dae3ec93c2f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6cce7c87_246986c9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-04-08T03:52:43Z",
+      "side": 1,
+      "message": "It will required a manual rollout. However, we try to not roll out on Friday so I\u0027ll do it next Tuesday.",
+      "parentUuid": "055b655d_3f699ba1",
+      "revId": "390f872bec70ecc733a62bb93e72dae3ec93c2f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
