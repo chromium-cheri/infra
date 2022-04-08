@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96ec58ba_fd5586db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1414197
+      },
+      "writtenOn": "2022-04-08T03:06:19Z",
+      "side": 1,
+      "message": "First build succeeded with this config, is too permissive with filesystem mount, but good enough for now.",
+      "revId": "e8c02344cd7c662983a9f87b79154f7ded0a61f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
