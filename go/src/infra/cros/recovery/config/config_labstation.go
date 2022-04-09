@@ -28,7 +28,7 @@ func LabstationRepairConfig() *Configuration {
 				},
 				Actions: map[string]*Action{
 					"dut_state_repair_failed": {
-						RunControl: 2,
+						RunControl: RunControl_RUN_ONCE,
 					},
 					"check_host_info": {
 						Docs:     []string{"Check basic info for deployment."},
@@ -172,7 +172,7 @@ func LabstationRepairConfig() *Configuration {
 						},
 						ExecName:    "cros_reboot",
 						ExecTimeout: &durationpb.Duration{Seconds: 120},
-						RunControl:  1,
+						RunControl:  RunControl_ALWAYS_RUN,
 					},
 					"rpm_power_cycle": {
 						Docs: []string{
@@ -181,7 +181,7 @@ func LabstationRepairConfig() *Configuration {
 						Conditions: []string{
 							"has_rpm_info",
 						},
-						RunControl: 1,
+						RunControl: RunControl_ALWAYS_RUN,
 					},
 				},
 			},
@@ -204,7 +204,7 @@ func LabstationDeployConfig() *Configuration {
 					"update_inv_info",
 					"install_stable_os",
 					"remove_reboot_requests",
-					"update_provisioned_info",
+					"Update provisioned info",
 					"validate_rpm",
 					"dut_state_ready",
 				},
@@ -252,11 +252,12 @@ func LabstationDeployConfig() *Configuration {
 						ExecName:               "cros_remove_all_reboot_request",
 						AllowFailAfterRecovery: true,
 					},
-					"update_provisioned_info": {
+					"Update provisioned info": {
 						Docs: []string{
 							"Read and update cros-provision label.",
 						},
-						ExecName: "cros_update_provision_os_version",
+						ExecName:   "cros_update_provision_os_version",
+						RunControl: RunControl_ALWAYS_RUN,
 					},
 					"validate_rpm": {
 						Docs: []string{
