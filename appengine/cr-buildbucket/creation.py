@@ -318,6 +318,9 @@ class BuildRequest(_BuildRequestBase):
       )
 
     exps, exp_reasons = self.compute_experiments(sbr, builder_cfg, settings)
+    if experiments.BBAGENT_DOWNLOAD_CIPD in exps:
+      del exps[experiments.BBAGENT_DOWNLOAD_CIPD]
+      del exp_reasons[experiments.BBAGENT_DOWNLOAD_CIPD]
 
     build_proto = yield self.create_build_proto_async(
         build_id, settings, builder_cfg, created_by, exps, exp_reasons, now
