@@ -75,7 +75,7 @@ func ingestTestVerdicts(ctx context.Context, payload *taskspb.IngestTestVerdicts
 	}
 
 	// Buildbucket build only has input.gerrit_changes, infra.resultdb, status populated.
-	b, err := retrieveBuild(ctx, payload)
+	build, err := retrieveBuild(ctx, payload)
 	code := status.Code(err)
 	if code == codes.NotFound {
 		// Build not found, end the task gracefully.
@@ -86,15 +86,15 @@ func ingestTestVerdicts(ctx context.Context, payload *taskspb.IngestTestVerdicts
 		return err
 	}
 
-	if b.Infra.GetResultdb().GetInvocation() == "" {
+	if build.Infra.GetResultdb().GetInvocation() == "" {
 		// Build does not have a ResultDB invocation to ingest.
 		logging.Debugf(ctx, "Skipping ingestion of build %s-%d because it has no ResultDB invocation.",
 			payload.Build.Host, payload.Build.Id)
 		return nil
 	}
 
-	rdbHost := b.Infra.Resultdb.Hostname
-	invName := b.Infra.Resultdb.Invocation
+	rdbHost := build.Infra.Resultdb.Hostname
+	invName := build.Infra.Resultdb.Invocation
 	rc, err := resultdb.NewClient(ctx, rdbHost)
 	if err != nil {
 		return err
@@ -103,20 +103,25 @@ func ingestTestVerdicts(ctx context.Context, payload *taskspb.IngestTestVerdicts
 	if err != nil {
 		return err
 	}
-	project := utils.ProjectFromRealm(inv.Realm)
+	project, _ := utils.SplitRealm(inv.Realm)
 	if project == "" {
 		return fmt.Errorf("invocation has invalid realm: %q", inv.Realm)
 	}
 
+	allTVs := make([]*rdbpb.TestVariant, 0)
 	req := &rdbpb.QueryTestVariantsRequest{
 		Invocations: []string{invName},
 		PageSize:    1000,
 	}
-	return rc.QueryTestVariants(ctx, req, func(tv []*rdbpb.TestVariant) error {
-		// TODO(crbug.com/1266759): collects the test results to the TestVerdicts table.
-
+	err = rc.QueryTestVariants(ctx, req, func(tvs []*rdbpb.TestVariant) error {
+		allTVs = append(allTVs, tvs...)
 		return nil
 	}, maxResultDBPages)
+	if err != nil {
+		return err
+	}
+
+	return recordTestVerdicts(ctx, payload, build, inv, allTVs)
 }
 
 func validateRequest(ctx context.Context, payload *taskspb.IngestTestVerdicts) error {
