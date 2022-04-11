@@ -16,6 +16,52 @@
       "message": "clustering/rules/span_test.go is failing.\nIs this expected?",
       "revId": "dc726d66567b0be5edb9ed802bb88472eac7a4f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "717de97b_51b60ea8",
+        "filename": "go/src/infra/appengine/weetbix/internal/resultdb/resultdb.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-04-11T00:15:46Z",
+      "side": 1,
+      "message": "nit: This was confusing to me, an iterator should be returning this, not the thing consuming that iterator. I think this is a misuse of the existing error.\n\nSuggestions:\n- Define a new sentinel/error value to indicate stop. OR\n- Revert back to the existing approach (unless there was something wrong with it?)",
+      "range": {
+        "startLine": 73,
+        "startChar": 14,
+        "endLine": 73,
+        "endChar": 27
+      },
+      "revId": "dc726d66567b0be5edb9ed802bb88472eac7a4f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3067fd3_409c1cc9",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/testverdictingester/ingest_test_verdicts.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-04-11T00:15:46Z",
+      "side": 1,
+      "message": "As discussed, I don\u0027t think this is the maximum page size anymore. But the documentation is out of date :)",
+      "range": {
+        "startLine": 109,
+        "startChar": 15,
+        "endLine": 109,
+        "endChar": 42
+      },
+      "revId": "dc726d66567b0be5edb9ed802bb88472eac7a4f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
