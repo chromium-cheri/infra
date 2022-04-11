@@ -473,33 +473,67 @@ func TestIntegration(t *testing.T) {
 		})
 
 		Convey("succeeds when calling DownloadDiff", func() {
-			ctx := gitiles.UseGitilesClientFactory(ctx, Factory(map[string]*Host{
-				"fake-host": {
-					Projects: map[string]*Project{
-						"fake/project": {
-							Revisions: map[string]*Revision{
-								"fake-revision-1": {
-									Files: map[string]*string{
-										"fake/file": strPtr("fake-contents-1"),
+
+			Convey("with diff when called for modified path", func() {
+				ctx := gitiles.UseGitilesClientFactory(ctx, Factory(map[string]*Host{
+					"fake-host": {
+						Projects: map[string]*Project{
+							"fake/project": {
+								Revisions: map[string]*Revision{
+									"fake-revision-1": {
+										Files: map[string]*string{
+											"fake/file": strPtr("fake-contents-1"),
+										},
 									},
-								},
-								"fake-revision-2": {
-									Files: map[string]*string{
-										"fake/file": strPtr("fake-contents-2"),
+									"fake-revision-2": {
+										Files: map[string]*string{
+											"fake/file": strPtr("fake-contents-2"),
+										},
+										Parent: "fake-revision-1",
 									},
-									Parent: "fake-revision-1",
 								},
 							},
 						},
 					},
-				},
-			}))
-			client := gitiles.NewClient(ctx)
+				}))
+				client := gitiles.NewClient(ctx)
 
-			contents, err := client.DownloadDiff(ctx, "fake-host", "fake/project", "fake-revision-2")
+				contents, err := client.DownloadDiff(ctx, "fake-host", "fake/project", "fake-revision-2", "fake/file")
 
-			So(err, ShouldBeNil)
-			So(contents, ShouldNotBeEmpty)
+				So(err, ShouldBeNil)
+				So(contents, ShouldNotBeEmpty)
+			})
+
+			Convey("with no diff when called for unmodified path", func() {
+				ctx := gitiles.UseGitilesClientFactory(ctx, Factory(map[string]*Host{
+					"fake-host": {
+						Projects: map[string]*Project{
+							"fake/project": {
+								Revisions: map[string]*Revision{
+									"fake-revision-1": {
+										Files: map[string]*string{
+											"fake/file": strPtr("fake-contents-1"),
+										},
+									},
+									"fake-revision-2": {
+										Files: map[string]*string{
+											"fake/file": strPtr("fake-contents-2"),
+										},
+										Parent: "fake-revision-1",
+									},
+								},
+							},
+						},
+					},
+				}))
+				client := gitiles.NewClient(ctx)
+
+				contents, err := client.DownloadDiff(ctx, "fake-host", "fake/project", "fake-revision-2", "other/fake/file")
+
+				So(err, ShouldBeNil)
+				So(contents, ShouldBeEmpty)
+			})
+
 		})
 
 	})
