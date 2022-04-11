@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3301ac31_626c79d2",
+        "filename": "go/src/infra/appengine/gofindit/pubsub/buildbucket.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-04-11T01:11:44Z",
+      "side": 1,
+      "message": "I understand this is just a placeholder implementation.\nI think we should return an error when there\u0027s an error.\nOtherwise, we may forget to update this once the actual implementation is in place.\n\nIf we don\u0027t want pubsub retry even when the actual implementation is in place, maybe we should document why.",
+      "range": {
+        "startLine": 39,
+        "startChar": 1,
+        "endLine": 39,
+        "endChar": 38
+      },
+      "revId": "a23fcc55ee4a2d1ba7e4bd116c6b6df2d88e7554",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
