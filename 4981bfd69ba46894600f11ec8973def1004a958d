@@ -88,6 +88,24 @@
       "parentUuid": "7aa7ff99_15d393f7",
       "revId": "4981bfd69ba46894600f11ec8973def1004a958d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b1586c3_a9c63e7e",
+        "filename": "go/src/infra/rts/cmd/rts-chromium/ml_cli.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2022-04-11T18:37:23Z",
+      "side": 1,
+      "message": "Resolving this thread because the topic is no longer relevant to its location (and I think I\u0027ve fixed the issue)",
+      "parentUuid": "62719ac7_5429c3bf",
+      "revId": "4981bfd69ba46894600f11ec8973def1004a958d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
