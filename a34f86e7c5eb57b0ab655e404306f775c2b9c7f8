@@ -51,6 +51,24 @@
       "parentUuid": "600158c3_99509fb3",
       "revId": "a34f86e7c5eb57b0ab655e404306f775c2b9c7f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37fe03fb_c3f77c40",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/components/navbar/navbar.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-04-11T01:31:25Z",
+      "side": 1,
+      "message": "Delete, as in delete the TODO :)",
+      "parentUuid": "f84c5ac6_43e4a249",
+      "revId": "a34f86e7c5eb57b0ab655e404306f775c2b9c7f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
