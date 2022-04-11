@@ -16,6 +16,24 @@
       "message": "You need proper validation for this change.\n\nDoing `shivas update labstation -name ... -force-deploy` crashes with seg fault",
       "revId": "b58157a46726f61c8df023b0cb7ff82293dd7aae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fde56972_a4db9b41",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/labstation/update_labstation.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-04-11T23:03:18Z",
+      "side": 1,
+      "message": "we did not change anything here for long time. What issues do you see?",
+      "parentUuid": "9808eb96_67e4133f",
+      "revId": "b58157a46726f61c8df023b0cb7ff82293dd7aae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
