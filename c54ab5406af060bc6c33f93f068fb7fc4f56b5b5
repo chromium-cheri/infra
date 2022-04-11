@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa127b46_036c60bb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-04-11T20:03:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e9ec27b_8c5df74a",
+      "revId": "c54ab5406af060bc6c33f93f068fb7fc4f56b5b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fcf5cdd8_b1995345",
@@ -91,6 +109,30 @@
       "side": 1,
       "message": "I was thinking it\u0027s more like a special handling in `create_build_async()` function rather than in the scope of `compute_experiments()` where it\u0027s supposed to calculate the experiments based on whatever configs provide.  However,  I don\u0027t have a strong opinion where this logic should to be put.  After all, it\u0027s the code in depreciation.",
       "parentUuid": "fcf5cdd8_b1995345",
+      "range": {
+        "startLine": 321,
+        "startChar": 4,
+        "endLine": 323,
+        "endChar": 56
+      },
+      "revId": "c54ab5406af060bc6c33f93f068fb7fc4f56b5b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbd5a993_9767622a",
+        "filename": "appengine/cr-buildbucket/creation.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-04-11T20:03:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20216152_e32008f0",
       "range": {
         "startLine": 321,
         "startChar": 4,
