@@ -52,6 +52,24 @@
       "parentUuid": "eaf8d8fb_72ce1527",
       "revId": "fe7694a67f84a33ba5e5ad100cbde2798ded3631",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9292a035_3866e57b",
+        "filename": "go/src/infra/cros/karte/cmd/karteserver/cron.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-04-11T18:13:50Z",
+      "side": 1,
+      "message": "Yes. Fixed.",
+      "parentUuid": "18c6c7e5_64f5cedf",
+      "revId": "fe7694a67f84a33ba5e5ad100cbde2798ded3631",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
