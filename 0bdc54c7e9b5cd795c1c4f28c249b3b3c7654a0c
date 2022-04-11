@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cfe09ba9_23f71049",
+        "filename": "go/src/infra/cros/recovery/tlw/models.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2022-04-11T19:22:12Z",
+      "side": 1,
+      "message": "+1 on description and `PeripheralWifi`.\n\nAlso add `Next Tag` here",
+      "parentUuid": "b7d34f4b_67f791d4",
+      "revId": "0bdc54c7e9b5cd795c1c4f28c249b3b3c7654a0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "96054f3b_3812db85",
         "filename": "go/src/infra/cros/recovery/tlw/models.proto",
         "patchSetId": 1
@@ -151,6 +169,24 @@
       "side": 1,
       "message": "can we call it `peripheral_wifi_feature` to avoid confusion with wifi inside DUT?",
       "parentUuid": "0d1e6b11_35e44d66",
+      "revId": "0bdc54c7e9b5cd795c1c4f28c249b3b3c7654a0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb6dfbe4_5e5965a4",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/fleet.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 1825,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2022-04-11T19:22:12Z",
+      "side": 1,
+      "message": "+1 on either `peripheral_wifi_features` or `wifi_features`",
+      "parentUuid": "62dff3b3_d45a2a97",
       "revId": "0bdc54c7e9b5cd795c1c4f28c249b3b3c7654a0c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
