@@ -57,3 +57,11 @@ func (i *IDInfo) Encoded() (string, error) {
 func (i *IDInfo) Time() time.Time {
 	return time.Unix(int64(i.CoarseTime), int64(i.FineTime)).UTC()
 }
+
+// GetIDVersion gets the id version from a serialized ID.
+func GetIDVersion(serialized string) string {
+	if len(serialized) > 4 {
+		return serialized[:4]
+	}
+	return ""
+}
