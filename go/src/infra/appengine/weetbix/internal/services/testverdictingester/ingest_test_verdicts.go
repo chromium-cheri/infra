@@ -18,7 +18,7 @@ import (
 	bbpb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/logging"
-	resultpb "go.chromium.org/luci/resultdb/proto/v1"
+	rdbpb "go.chromium.org/luci/resultdb/proto/v1"
 	"go.chromium.org/luci/server/tq"
 
 	"infra/appengine/weetbix/internal/buildbucket"
@@ -40,10 +40,6 @@ const (
 	// This is an offset relative to the current time. It is designed to
 	// allow for clock drift.
 	ingestionLatest = 24 * time.Hour
-
-	// maxResultDBPages is the maximum number of pages of test verdicts to ingest
-	// from ResultDB, per build. The page size is 1000 test verdicts.
-	maxResultDBPages = int(^uint(0) >> 1) // set to max int
 )
 
 // RegisterTaskClass registers the task class for tq dispatcher.
@@ -108,11 +104,15 @@ func ingestTestVerdicts(ctx context.Context, payload *taskspb.IngestTestVerdicts
 		return fmt.Errorf("invocation has invalid realm: %q", inv.Realm)
 	}
 
-	return rc.QueryTestVariants(ctx, invName, func(tv []*resultpb.TestVariant) error {
+	req := &rdbpb.QueryTestVariantsRequest{
+		Invocations: []string{invName},
+		PageSize:    1000, // Maximum page size.
+	}
+	return rc.QueryTestVariants(ctx, req, func(tv []*rdbpb.TestVariant) error {
 		// TODO(crbug.com/1266759): collects the test results to the TestVerdicts table.
 
 		return nil
-	}, maxResultDBPages)
+	})
 }
 
 func validateRequest(ctx context.Context, payload *taskspb.IngestTestVerdicts) error {

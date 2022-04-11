@@ -9,6 +9,7 @@ import (
 	"testing"
 
 	"github.com/golang/mock/gomock"
+	"google.golang.org/api/iterator"
 
 	rdbpb "go.chromium.org/luci/resultdb/proto/v1"
 
@@ -51,12 +52,11 @@ func TestResultDB(t *testing.T) {
 			}
 			mc.QueryTestVariants(req, res)
 
-			maxPages := 1
 			var tvs []*rdbpb.TestVariant
-			err := rc.QueryTestVariants(mc.Ctx, inv, func(res []*rdbpb.TestVariant) error {
+			err := rc.QueryTestVariants(mc.Ctx, req, func(res []*rdbpb.TestVariant) error {
 				tvs = append(tvs, res...)
-				return nil
-			}, maxPages)
+				return iterator.Done
+			})
 			So(err, ShouldBeNil)
 			So(len(tvs), ShouldEqual, 2)
 		})

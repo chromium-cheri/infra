@@ -17,6 +17,7 @@ import (
 	rdbpb "go.chromium.org/luci/resultdb/proto/v1"
 	"go.chromium.org/luci/server"
 	"go.chromium.org/luci/server/tq"
+	"google.golang.org/api/iterator"
 	"google.golang.org/genproto/protobuf/field_mask"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
@@ -200,11 +201,16 @@ func (i *resultIngester) ingestTestResults(ctx context.Context, payload *taskspb
 	}
 	clusterIngestion := i.clustering.Open(opts)
 
+	remainingPages := maxResultDBPages
+
 	// Query test variants from ResultDB and save/update the corresponding
 	// AnalyzedTestVariant rows.
 	// We read test variants from ResultDB in pages, and the func will be called
-	// once per page of test variants.
+	// once per page of test variants until `maxResultDBPages` pages are returned
+	// or the last page is reached.
 	f := func(tvs []*rdbpb.TestVariant) error {
+		remainingPages -= 1
+
 		if ingestForTestVariantAnalysis {
 			if err := createOrUpdateAnalyzedTestVariants(ctx, inv.Realm, builder, tvs); err != nil {
 				return errors.Annotate(err, "ingesting for test variant analysis").Err()
@@ -217,9 +223,20 @@ func (i *resultIngester) ingestTestResults(ctx context.Context, payload *taskspb
 		if err := clusterIngestion.Put(ctx, tvs); err != nil {
 			return errors.Annotate(err, "ingesting for clustering").Err()
 		}
+
+		if remainingPages <= 0 {
+			return iterator.Done
+		}
 		return nil
 	}
-	err = rc.QueryTestVariants(ctx, invName, f, maxResultDBPages)
+	req := &rdbpb.QueryTestVariantsRequest{
+		Invocations: []string{invName},
+		Predicate: &rdbpb.TestVariantPredicate{
+			Status: rdbpb.TestVariantStatus_UNEXPECTED_MASK,
+		},
+		PageSize: 1000, // Maximum page size.
+	}
+	err = rc.QueryTestVariants(ctx, req, f)
 	if err != nil {
 		return err
 	}
