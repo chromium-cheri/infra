@@ -69,6 +69,24 @@
       "parentUuid": "f84c5ac6_43e4a249",
       "revId": "a34f86e7c5eb57b0ab655e404306f775c2b9c7f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fc37bdf_d98687ce",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/components/navbar/navbar.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-04-11T01:36:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "37fe03fb_c3f77c40",
+      "revId": "a34f86e7c5eb57b0ab655e404306f775c2b9c7f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
