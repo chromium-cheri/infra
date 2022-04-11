@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9e9ec27b_8c5df74a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-04-11T19:58:00Z",
+      "side": 1,
+      "message": "I think it\u0027s important to point out explicitly in the CL message here that this is a workaround for a deprecated workflow; when led switches to ScheduleBuild(dry_run) then this workaround and the whole get_task_def API will go away.\n\n(that was the context I was missing)",
+      "parentUuid": "ece1b8d0_7808c6b6",
+      "revId": "c54ab5406af060bc6c33f93f068fb7fc4f56b5b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fcf5cdd8_b1995345",
         "filename": "appengine/cr-buildbucket/creation.py",
         "patchSetId": 2
