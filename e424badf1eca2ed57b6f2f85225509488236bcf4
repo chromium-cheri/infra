@@ -1,0 +1,112 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0242377_fb53198b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-04-11T18:04:34Z",
+      "side": 1,
+      "message": "add recovery and ufs owners",
+      "revId": "e424badf1eca2ed57b6f2f85225509488236bcf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c719e55_09ed9609",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/wifirouter.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-04-11T18:04:34Z",
+      "side": 1,
+      "message": "errors message comes with formatter. Do not need fmt.\n \nerrors.Annotate(err, fmt.Sprintf(\"failed to check for the existence of file %q\", remoteFilePath)).Err()\n\n-\u003e \nerrors.Annotate(err, \"failed to check for the existence of file %q\", remoteFilePath).Err()",
+      "range": {
+        "startLine": 38,
+        "startChar": 16,
+        "endLine": 38,
+        "endChar": 119
+      },
+      "revId": "e424badf1eca2ed57b6f2f85225509488236bcf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6ab17e2_f93d0f39",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/wifirouter.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-04-11T18:04:34Z",
+      "side": 1,
+      "message": "remove fmt",
+      "revId": "e424badf1eca2ed57b6f2f85225509488236bcf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "819a8f9d_48252b56",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/wifirouter.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-04-11T18:04:34Z",
+      "side": 1,
+      "message": "remove fmt",
+      "revId": "e424badf1eca2ed57b6f2f85225509488236bcf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fd6cd60_547a518a",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/wifirouter_features.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-04-11T18:04:34Z",
+      "side": 1,
+      "message": "remove fmt.Sprintf",
+      "revId": "e424badf1eca2ed57b6f2f85225509488236bcf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e517a93_bc8e94a4",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/wifirouter_features.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-04-11T18:04:34Z",
+      "side": 1,
+      "message": "remove fmt.Sprintf",
+      "revId": "e424badf1eca2ed57b6f2f85225509488236bcf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
