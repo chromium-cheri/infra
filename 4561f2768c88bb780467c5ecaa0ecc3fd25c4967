@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fe362de_20b3bce0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-04-11T20:16:02Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "4561f2768c88bb780467c5ecaa0ecc3fd25c4967",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76e6150c_adb0af3a",
+        "filename": "go/src/infra/cros/karte/internal/frontend/datastore.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-04-11T20:16:02Z",
+      "side": 1,
+      "message": "can we log d always before check if error exist or not.",
+      "revId": "4561f2768c88bb780467c5ecaa0ecc3fd25c4967",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bb3e5da_63c01e4e",
+        "filename": "go/src/infra/cros/karte/internal/frontend/datastore.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-04-11T20:16:02Z",
+      "side": 1,
+      "message": "i think we can just return `d`",
+      "range": {
+        "startLine": 264,
+        "startChar": 14,
+        "endLine": 264,
+        "endChar": 40
+      },
+      "revId": "4561f2768c88bb780467c5ecaa0ecc3fd25c4967",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "428ae1a5_24a4be35",
+        "filename": "go/src/infra/cros/karte/internal/idserialize/idserialize.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-04-11T20:16:02Z",
+      "side": 1,
+      "message": "please add details about number 4.",
+      "revId": "4561f2768c88bb780467c5ecaa0ecc3fd25c4967",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
