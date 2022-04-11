@@ -16,6 +16,24 @@
       "message": "Shouldn\u0027t all of this be in the Build message though?",
       "revId": "c54ab5406af060bc6c33f93f068fb7fc4f56b5b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ece1b8d0_7808c6b6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-04-11T04:44:48Z",
+      "side": 1,
+      "message": "It\u0027s about PyBB flow. `led get-builder` doesn\u0027t create a task based on a Build. It uses get_task_def api.",
+      "parentUuid": "c7120562_e4057fff",
+      "revId": "c54ab5406af060bc6c33f93f068fb7fc4f56b5b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
