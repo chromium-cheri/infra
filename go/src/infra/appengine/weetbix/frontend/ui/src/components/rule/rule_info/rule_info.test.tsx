@@ -24,13 +24,13 @@ describe('Test RuleInfo component', () => {
     it('given a rule, then should display rule details', async () => {
         const mockRule = createDefaultMockRule();
         renderWithRouterAndClient(
-            <RuleInfo 
+            <RuleInfo
                 project="chromium"
                 rule={mockRule}
             />
         );
 
-        await screen.findByText('Details');
+        await screen.findByText('Rule Details');
 
         expect(screen.getByText(mockRule.ruleDefinition)).toBeInTheDocument();
         expect(screen.getByText(`${mockRule.sourceCluster.algorithm}/${mockRule.sourceCluster.id}`)).toBeInTheDocument();
@@ -40,14 +40,14 @@ describe('Test RuleInfo component', () => {
 
     it('when clicking on archived, then should show confirmation dialog', async () => {
         const mockRule = createDefaultMockRule();
-        
+
         renderWithRouterAndClient(
-            <RuleInfo 
+            <RuleInfo
                 project="chromium"
                 rule={mockRule}
             />
         );
-        await screen.findByText('Details');
+        await screen.findByText('Rule Details');
 
         fireEvent.click(screen.getByText('Archive'));
         await screen.findByText('Are you sure?');
@@ -59,12 +59,12 @@ describe('Test RuleInfo component', () => {
         mockFetchAuthState();
         const mockRule = createDefaultMockRule();
         renderWithRouterAndClient(
-            <RuleInfo 
+            <RuleInfo
                 project="chromium"
                 rule={mockRule}
             />
         );
-        await screen.findByText('Details');
+        await screen.findByText('Rule Details');
 
         fireEvent.click(screen.getByText('Archive'));
         await screen.findByText('Are you sure?');
@@ -82,14 +82,14 @@ describe('Test RuleInfo component', () => {
             body: ')]}\''+JSON.stringify(updatedRule)
         });
 
-        fireEvent.click(screen.getByText('Save'));
+        fireEvent.click(screen.getByText('Confirm'));
         // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
         await waitFor(() => fetchMock.lastCall() !== undefined && fetchMock.lastCall()![0] === 'http://localhost/prpc/weetbix.v1.Rules/Update');
 
         // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
         expect(fetchMock.lastCall()![1]!.body).toEqual('{"rule":{"name":"projects/chromium/rules/ce83f8395178a0f2edad59fc1a167818",' +
-        '"isActive":false},' + 
-        '"updateMask":"isActive","etag":"W/\\"2022-01-31T03:36:14.89643Z\\""' + 
+        '"isActive":false},' +
+        '"updateMask":"isActive","etag":"W/\\"2022-01-31T03:36:14.89643Z\\""' +
         '}');
     });
 });
