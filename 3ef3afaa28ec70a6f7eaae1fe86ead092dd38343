@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f30d2b8_b45fad2a",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-04-11T18:28:12Z",
+      "side": 1,
+      "message": "I think, `Ensure firmware is in good state` expecting to be applicable for `is_firmware_testing_device` and skipped in other cases.(https://source.corp.google.com/chromeos_public/src/third_party/labpack/files/server/hosts/cros_firmware.py;l\u003d128)",
+      "range": {
+        "startLine": 220,
+        "startChar": 4,
+        "endLine": 220,
+        "endChar": 39
+      },
+      "revId": "3ef3afaa28ec70a6f7eaae1fe86ead092dd38343",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "448b94df_403a002d",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-04-11T18:28:12Z",
+      "side": 1,
+      "message": "i think, `\"Check if firmware version matches the stable-version\"` is not applicable for `is_firmware_testing_device` and condition need to be applied.",
+      "range": {
+        "startLine": 221,
+        "startChar": 4,
+        "endLine": 221,
+        "endChar": 58
+      },
+      "revId": "3ef3afaa28ec70a6f7eaae1fe86ead092dd38343",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28143497_463460e1",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-04-11T18:28:12Z",
+      "side": 1,
+      "message": "please apply human readable way for actions to distinguish from exec function names.",
+      "range": {
+        "startLine": 225,
+        "startChar": 3,
+        "endLine": 225,
+        "endChar": 29
+      },
+      "revId": "3ef3afaa28ec70a6f7eaae1fe86ead092dd38343",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
