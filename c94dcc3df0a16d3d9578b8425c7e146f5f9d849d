@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa693113_28cab24e",
+        "filename": "go/src/infra/cros/karte/cli/cron_persist_to_bigquery.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-04-11T18:19:43Z",
+      "side": 1,
+      "message": "please provide it or just set copy of short one.",
+      "range": {
+        "startLine": 27,
+        "startChar": 12,
+        "endLine": 27,
+        "endChar": 14
+      },
+      "revId": "c94dcc3df0a16d3d9578b8425c7e146f5f9d849d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
