@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6653e5a1_06c254b9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-04-11T19:17:24Z",
+      "side": 1,
+      "message": "Can we split UFS and recovery changes so CL will be smaller and read will be easier.",
+      "revId": "e424badf1eca2ed57b6f2f85225509488236bcf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9c719e55_09ed9609",
@@ -77,6 +94,178 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0e8461d0_afdf3ac2",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/wifirouter.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-04-11T19:17:24Z",
+      "side": 1,
+      "message": "is 1 second is always enough? maybe set a t least 10-30 seconds.",
+      "range": {
+        "startLine": 49,
+        "startChar": 38,
+        "endLine": 49,
+        "endChar": 49
+      },
+      "revId": "e424badf1eca2ed57b6f2f85225509488236bcf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ec353a1_fa971da6",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/wifirouter.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-04-11T19:17:24Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 68,
+        "startChar": 37,
+        "endLine": 68,
+        "endChar": 48
+      },
+      "revId": "e424badf1eca2ed57b6f2f85225509488236bcf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a70c686f_e5b1d0ce",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/wifirouter_execs.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-04-11T19:17:24Z",
+      "side": 1,
+      "message": "please add description",
+      "revId": "e424badf1eca2ed57b6f2f85225509488236bcf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "159ecb4b_90e4d6f4",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/wifirouter_execs.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-04-11T19:17:24Z",
+      "side": 1,
+      "message": "annotate message need to match to the method, for example `update wifi router features` we do not need tell what we do here as calling own function which already set proper reason",
+      "range": {
+        "startLine": 73,
+        "startChar": 31,
+        "endLine": 73,
+        "endChar": 72
+      },
+      "revId": "e424badf1eca2ed57b6f2f85225509488236bcf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af15d014_9ee5d169",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/wifirouter_execs.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-04-11T19:17:24Z",
+      "side": 1,
+      "message": "please add description",
+      "revId": "e424badf1eca2ed57b6f2f85225509488236bcf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b310aef_9cb65129",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/wifirouter_features.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-04-11T19:17:24Z",
+      "side": 1,
+      "message": "the error messages better to treat as `where we annotate: additional message` in that case we do not need additional message as the function `hostIsLegacyRouter` set proper message and we just add annotate to add breadcrumbs like in this case that is `update wifi router features`.",
+      "range": {
+        "startLine": 30,
+        "startChar": 31,
+        "endLine": 30,
+        "endChar": 71
+      },
+      "revId": "e424badf1eca2ed57b6f2f85225509488236bcf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e3a5798_44c9b5cd",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/wifirouter_features.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-04-11T19:17:24Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 37,
+        "startChar": 32,
+        "endLine": 37,
+        "endChar": 35
+      },
+      "revId": "e424badf1eca2ed57b6f2f85225509488236bcf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7cb5f21_42f986a2",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/wifirouter_features.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-04-11T19:17:24Z",
+      "side": 1,
+      "message": "nit: `IsLegacyRouter` just idea as we always working with host",
+      "range": {
+        "startLine": 69,
+        "startChar": 5,
+        "endLine": 69,
+        "endChar": 23
+      },
+      "revId": "e424badf1eca2ed57b6f2f85225509488236bcf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8fd6cd60_547a518a",
         "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/wifirouter_features.go",
         "patchSetId": 8
@@ -94,6 +283,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d1931abe_84335e4b",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/wifirouter_features.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-04-11T19:17:24Z",
+      "side": 1,
+      "message": "nit: i think, if change name to `IsRouterWrtOpen` it will be clear and we can remove host from all functions as we always working with hosts.",
+      "range": {
+        "startLine": 80,
+        "startChar": 5,
+        "endLine": 80,
+        "endChar": 24
+      },
+      "revId": "e424badf1eca2ed57b6f2f85225509488236bcf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5e517a93_bc8e94a4",
         "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/wifirouter_features.go",
         "patchSetId": 8
@@ -105,6 +317,138 @@
       "writtenOn": "2022-04-11T18:04:34Z",
       "side": 1,
       "message": "remove fmt.Sprintf",
+      "revId": "e424badf1eca2ed57b6f2f85225509488236bcf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60c9764c_3ec75ef6",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/wifirouter_features.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-04-11T19:17:24Z",
+      "side": 1,
+      "message": "please add 2c here\n```\nreturn matches, errors.Annotate(err, \"is router wrt open: remote file %q contents is not match %q\", deviceInfoPath, deviceInfoMatchIfOpenWrt).Err()\n```\n\n1) Annotate is not create error if err is nil,\n2) I think annotate error with the name of the function will clear describe what we try to do.",
+      "range": {
+        "startLine": 84,
+        "startChar": 1,
+        "endLine": 87,
+        "endChar": 20
+      },
+      "revId": "e424badf1eca2ed57b6f2f85225509488236bcf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "180599db_cd507777",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/wifirouter_features.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-04-11T19:17:24Z",
+      "side": 1,
+      "message": "please add description for the function.",
+      "revId": "e424badf1eca2ed57b6f2f85225509488236bcf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4fadbd46_47b1c364",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/wifirouter_features.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-04-11T19:17:24Z",
+      "side": 1,
+      "message": "we do not need it as else block cover all of it.",
+      "range": {
+        "startLine": 92,
+        "startChar": 1,
+        "endLine": 94,
+        "endChar": 9
+      },
+      "revId": "e424badf1eca2ed57b6f2f85225509488236bcf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b62dc39b_0feb604e",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/wifirouter_features.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-04-11T19:17:24Z",
+      "side": 1,
+      "message": "false is default value if key is not present in that case. we can just create the map and not need to set any values\n```\nknownRouterFeatures :\u003d make(map[tlw.WifiRouterHost_Feature]bool)\n```",
+      "range": {
+        "startLine": 109,
+        "startChar": 2,
+        "endLine": 114,
+        "endChar": 3
+      },
+      "revId": "e424badf1eca2ed57b6f2f85225509488236bcf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0aab7ad7_a10dae5f",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/wifirouter_features.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-04-11T19:17:24Z",
+      "side": 1,
+      "message": "nit(q): wonder if creating new var with slice first and do all manipulation and then only assign it to the `testbed.PeripheralWifiFeatures` will be more readable?",
+      "range": {
+        "startLine": 133,
+        "startChar": 1,
+        "endLine": 141,
+        "endChar": 3
+      },
+      "revId": "e424badf1eca2ed57b6f2f85225509488236bcf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f71d9682_66c84ab1",
+        "filename": "go/src/infra/unifiedfleet/app/util/osutil/exporting_adapter.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-04-11T19:17:24Z",
+      "side": 1,
+      "message": "do we need clean value before we apply new one or just append? asking as we receiving updated data and if we append we will mix old and new data here",
+      "range": {
+        "startLine": 144,
+        "startChar": 5,
+        "endLine": 144,
+        "endChar": 27
+      },
       "revId": "e424badf1eca2ed57b6f2f85225509488236bcf4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
