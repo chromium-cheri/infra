@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4eec4099_30bac155",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/components/impact_table/impact_table.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-04-11T06:53:53Z",
+      "side": 1,
+      "message": "Changed to MUI table as it was easy.",
+      "parentUuid": "6c39ca41_795aa7f6",
+      "revId": "d160961d8fbd8594e064d4f1544a1c8f13cb7a80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c0a135c6_7cd0777f",
@@ -48,6 +66,30 @@
       "writtenOn": "2022-04-11T05:20:43Z",
       "side": 1,
       "message": "Builds is not a good term for this, as there is no building involved (especially for retries)",
+      "range": {
+        "startLine": 244,
+        "startChar": 28,
+        "endLine": 244,
+        "endChar": 34
+      },
+      "revId": "d160961d8fbd8594e064d4f1544a1c8f13cb7a80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1848b1a2_048fd1c0",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/shared_elements/failure_table.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-04-11T06:53:53Z",
+      "side": 1,
+      "message": "Changed to \"Tryjobs Failed\".\n\nThough I somewhat disagree -- I know they may not build much, but what we are counting here is buildbucket builds, and users of MILO would be familiar with them being referred to as \"builds\".",
+      "parentUuid": "c0a135c6_7cd0777f",
       "range": {
         "startLine": 244,
         "startChar": 28,
@@ -81,6 +123,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5a28521_590b3ab4",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/shared_elements/failure_table.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-04-11T06:53:53Z",
+      "side": 1,
+      "message": "Changed it to Weetbix exoneration. It might be nice to hide this option if the project hasn\u0027t configured it, but this requires additional configuration.",
+      "parentUuid": "8a56c207_1f7351d5",
+      "range": {
+        "startLine": 341,
+        "startChar": 23,
+        "endLine": 341,
+        "endChar": 29
+      },
+      "revId": "d160961d8fbd8594e064d4f1544a1c8f13cb7a80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "03f68c88_8ea0ef3a",
@@ -104,6 +170,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "57b59f90_4bf00104",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/views/clusters/cluster_table/cluster_table.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-04-11T06:53:53Z",
+      "side": 1,
+      "message": "See other comment.",
+      "parentUuid": "03f68c88_8ea0ef3a",
+      "range": {
+        "startLine": 134,
+        "startChar": 0,
+        "endLine": 134,
+        "endChar": 101
+      },
+      "revId": "d160961d8fbd8594e064d4f1544a1c8f13cb7a80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4f4155bc_33b89987",
@@ -117,6 +207,30 @@
       "writtenOn": "2022-04-11T05:20:43Z",
       "side": 1,
       "message": "Exclude impact counted already against bug clusters from suggested clusters?\n\nThe wording is a little unusual, although this is a difficult point to make succinctly.",
+      "range": {
+        "startLine": 137,
+        "startChar": 35,
+        "endLine": 137,
+        "endChar": 109
+      },
+      "revId": "d160961d8fbd8594e064d4f1544a1c8f13cb7a80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fb23721_460b3e45",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/views/clusters/cluster_table/cluster_table.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-04-11T06:53:53Z",
+      "side": 1,
+      "message": "Updated to \"Exclude impact already counted against Bug Clusters from Suggested Clusters\".",
+      "parentUuid": "4f4155bc_33b89987",
       "range": {
         "startLine": 137,
         "startChar": 35,

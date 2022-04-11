@@ -16,6 +16,24 @@
       "message": "Why this change?",
       "revId": "e6ecdbd2c28a6fe040da3a56640c702dd12ebd04",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2bba498_37582883",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/shared_elements/failure_table.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 456,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-04-11T06:53:53Z",
+      "side": 0,
+      "message": "Exoneration doesn\u0027t stop test runs from failing. It only stops the impact of the tryjob failing and/or CQ being rejected.\n\nThe machine time wasted happens regardless.",
+      "parentUuid": "cc13f233_41dd3e96",
+      "revId": "e6ecdbd2c28a6fe040da3a56640c702dd12ebd04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
