@@ -97,7 +97,7 @@ const RuleInfo = ({ project, rule }: Props) => {
                                     {rule.sourceCluster.algorithm}/{rule.sourceCluster.id}
                                 </Link>
                             ) : (
-                                "None"
+                                'None'
                             )
                         }
                         </Box>
