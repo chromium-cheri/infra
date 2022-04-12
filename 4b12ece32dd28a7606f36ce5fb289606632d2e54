@@ -16,6 +16,24 @@
       "message": "Unfortunately, the download labeled 3.20.0 for mac-arm64 is actually still compiled for x86-64. See https://b.corp.google.com/issues/213940943#comment22\n",
       "revId": "4b12ece32dd28a7606f36ce5fb289606632d2e54",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcf1dbcb_342b6db5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1541308
+      },
+      "writtenOn": "2022-04-12T17:57:03Z",
+      "side": 1,
+      "message": "Yikes. I was able to build it natively on an M1 Mac without problems so it didn\u0027t occur to me that the official release labeled as native wouldn\u0027t be.",
+      "parentUuid": "1f71d6cc_44e4f2c0",
+      "revId": "4b12ece32dd28a7606f36ce5fb289606632d2e54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
