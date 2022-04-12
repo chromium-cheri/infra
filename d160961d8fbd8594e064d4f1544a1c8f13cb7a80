@@ -100,6 +100,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "91241857_ae78ecdb",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/shared_elements/failure_table.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-04-12T01:23:24Z",
+      "side": 1,
+      "message": "As discussed, please change back to builds.",
+      "parentUuid": "1848b1a2_048fd1c0",
+      "range": {
+        "startLine": 244,
+        "startChar": 28,
+        "endLine": 244,
+        "endChar": 34
+      },
+      "revId": "d160961d8fbd8594e064d4f1544a1c8f13cb7a80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8a56c207_1f7351d5",
@@ -231,6 +255,30 @@
       "side": 1,
       "message": "Updated to \"Exclude impact already counted against Bug Clusters from Suggested Clusters\".",
       "parentUuid": "4f4155bc_33b89987",
+      "range": {
+        "startLine": 137,
+        "startChar": 35,
+        "endLine": 137,
+        "endChar": 109
+      },
+      "revId": "d160961d8fbd8594e064d4f1544a1c8f13cb7a80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a8f30b0_f7046bbe",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/views/clusters/cluster_table/cluster_table.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-04-12T01:23:24Z",
+      "side": 1,
+      "message": "doesn\n\u0027t seem to be done in this patchset?",
+      "parentUuid": "7fb23721_460b3e45",
       "range": {
         "startLine": 137,
         "startChar": 35,
