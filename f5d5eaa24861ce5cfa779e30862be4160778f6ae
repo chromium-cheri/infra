@@ -26,6 +26,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "73fe2b66_5be8262f",
+        "filename": "go/src/infra/appengine/weetbix/proto/v1/clusters.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1398317
+      },
+      "writtenOn": "2022-04-12T23:14:08Z",
+      "side": 1,
+      "message": "nit: for each list of test failures",
+      "revId": "f5d5eaa24861ce5cfa779e30862be4160778f6ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6c4a29d0_6ad6c631",
         "filename": "go/src/infra/appengine/weetbix/proto/v1/clusters.proto",
         "patchSetId": 2
@@ -66,6 +83,23 @@
         "endLine": 47,
         "endChar": 44
       },
+      "revId": "f5d5eaa24861ce5cfa779e30862be4160778f6ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4297c45_62ddd0b2",
+        "filename": "go/src/infra/appengine/weetbix/rpc/clusters.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1398317
+      },
+      "writtenOn": "2022-04-12T23:14:08Z",
+      "side": 1,
+      "message": "What\u0027s returned for failures that don\u0027t have an associated cluster?",
       "revId": "f5d5eaa24861ce5cfa779e30862be4160778f6ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
