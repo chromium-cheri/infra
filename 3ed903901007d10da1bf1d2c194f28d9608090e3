@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "189b233d_ec74e001",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2022-04-12T01:27:28Z",
+      "side": 1,
+      "message": "need to update go.sum?",
+      "revId": "3ed903901007d10da1bf1d2c194f28d9608090e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08afab66_572fd403",
+        "filename": "go/src/infra/cmd/build_profiler/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2022-04-12T01:27:28Z",
+      "side": 1,
+      "message": "might want to handle `ninja -t msvc` (for windows)?",
+      "revId": "3ed903901007d10da1bf1d2c194f28d9608090e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b36b5d2_bc38151c",
+        "filename": "go/src/infra/cmd/build_profiler/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2022-04-12T01:27:28Z",
+      "side": 1,
+      "message": "might want to know more detail for python [gn_run_binary.py|run.py|run_with_pythonpath.py] ?",
+      "revId": "3ed903901007d10da1bf1d2c194f28d9608090e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
