@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "933a264c_6cdc1244",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/testverdictingester/ingest_test_verdicts.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-04-12T10:49:13Z",
+      "side": 1,
+      "message": "updated. PTAL.",
+      "parentUuid": "e0b489d7_b1cc8a61",
+      "range": {
+        "startLine": 111,
+        "startChar": 1,
+        "endLine": 111,
+        "endChar": 40
+      },
+      "revId": "b0c7ae0450ead8b19b60f2d133fe4bda252f2916",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4bcc4fc8_c7b808ab",
@@ -61,6 +85,30 @@
       "writtenOn": "2022-04-12T00:57:56Z",
       "side": 1,
       "message": "Suggest writing a general method that reads IngestedInvocation(s) into a struct for an ingestedInvocation, and then using So(invocation, ShouldResemble, expectedInvocation).\n\nThis makes the test more readable, leads to less boilerplate as you add more tests, and reduces the chance of missing test coverage as you add more fields.",
+      "range": {
+        "startLine": 137,
+        "startChar": 8,
+        "endLine": 158,
+        "endChar": 0
+      },
+      "revId": "b0c7ae0450ead8b19b60f2d133fe4bda252f2916",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ce52582_c3b51c4e",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/testverdictingester/ingest_test_verdicts_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-04-12T10:49:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4bcc4fc8_c7b808ab",
       "range": {
         "startLine": 137,
         "startChar": 8,
@@ -94,6 +142,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c94d589_7ccf1976",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/testverdictingester/ingest_test_verdicts_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-04-12T10:49:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5be6fd28_405e7813",
+      "range": {
+        "startLine": 166,
+        "startChar": 8,
+        "endLine": 190,
+        "endChar": 4
+      },
+      "revId": "b0c7ae0450ead8b19b60f2d133fe4bda252f2916",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "665086a5_64439ad2",
@@ -107,6 +179,30 @@
       "writtenOn": "2022-04-12T00:57:56Z",
       "side": 1,
       "message": "Please define a builder pattern for testVerdictEntries. \nSee: https://source.chromium.org/chromium/infra/infra/+/main:go/src/infra/appengine/weetbix/internal/clustering/rules/testutils.go?q\u003dNewRule\u0026type\u003dcs\n\nThis makes the tests more readable and will emphasise any fields you are specifically setting for the test (e.g. TestID, Variant, Realm) as opposed to those that are just generated data.",
+      "range": {
+        "startLine": 192,
+        "startChar": 4,
+        "endLine": 206,
+        "endChar": 6
+      },
+      "revId": "b0c7ae0450ead8b19b60f2d133fe4bda252f2916",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79c244cf_e0265c84",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/testverdictingester/ingest_test_verdicts_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-04-12T10:49:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "665086a5_64439ad2",
       "range": {
         "startLine": 192,
         "startChar": 4,
@@ -140,6 +236,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "28339576_f2de8313",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/testverdictingester/span.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-04-12T10:49:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e5098bb5_6a730ade",
+      "range": {
+        "startLine": 27,
+        "startChar": 5,
+        "endLine": 27,
+        "endChar": 21
+      },
+      "revId": "b0c7ae0450ead8b19b60f2d133fe4bda252f2916",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0f6c52e7_e06c7458",
@@ -153,6 +273,30 @@
       "writtenOn": "2022-04-12T00:57:56Z",
       "side": 1,
       "message": "Same here, I\u0027d suggest calling it just \"TestVariantRealm\".",
+      "range": {
+        "startLine": 44,
+        "startChar": 5,
+        "endLine": 44,
+        "endChar": 26
+      },
+      "revId": "b0c7ae0450ead8b19b60f2d133fe4bda252f2916",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f99244bf_62891dd9",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/testverdictingester/span.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-04-12T10:49:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f6c52e7_e06c7458",
       "range": {
         "startLine": 44,
         "startChar": 5,
@@ -186,6 +330,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd3a931b_bd5299d9",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/testverdictingester/span.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-04-12T10:49:13Z",
+      "side": 1,
+      "message": "Added similar methods but with different names. PTAL.\nI feel adding performing verification unconditionally feels a bit wasteful, especially when saving an array of test verdicts when all test verdicts have the same values for fields that requires verification (e.g. Project, SubRealm, etc).\nBut I\u0027m happy to add them if you find them beneficial.",
+      "parentUuid": "383f2322_a825617c",
+      "range": {
+        "startLine": 68,
+        "startChar": 1,
+        "endLine": 78,
+        "endChar": 0
+      },
+      "revId": "b0c7ae0450ead8b19b60f2d133fe4bda252f2916",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "670cf794_e59c8149",
@@ -199,6 +367,30 @@
       "writtenOn": "2022-04-12T00:57:56Z",
       "side": 1,
       "message": "I would like to see a contention-reducing strategy implemented to reduce the number of writes to rows in this table. You can do this in a follow-up CL.",
+      "range": {
+        "startLine": 99,
+        "startChar": 2,
+        "endLine": 106,
+        "endChar": 3
+      },
+      "revId": "b0c7ae0450ead8b19b60f2d133fe4bda252f2916",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64b055ee_4bdf59ce",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/testverdictingester/span.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-04-12T10:49:13Z",
+      "side": 1,
+      "message": "I\u0027d love to try without implementing the contention-reducing strategy first.\nSince all writes are blind writes. I wonder if spanner would be able to handle this just fine.\nIn any case, we can do it in a follow-up CL if necessary.",
+      "parentUuid": "670cf794_e59c8149",
       "range": {
         "startLine": 99,
         "startChar": 2,
