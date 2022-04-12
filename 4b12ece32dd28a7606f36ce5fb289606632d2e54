@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f71d6cc_44e4f2c0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-04-12T16:45:15Z",
+      "side": 1,
+      "message": "Unfortunately, the download labeled 3.20.0 for mac-arm64 is actually still compiled for x86-64. See https://b.corp.google.com/issues/213940943#comment22\n",
+      "revId": "4b12ece32dd28a7606f36ce5fb289606632d2e54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
