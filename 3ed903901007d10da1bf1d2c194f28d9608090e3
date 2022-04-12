@@ -158,6 +158,24 @@
       "parentUuid": "c3a3cd31_06c85a59",
       "revId": "3ed903901007d10da1bf1d2c194f28d9608090e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de056c9e_4097a6a8",
+        "filename": "go/src/infra/cmd/build_profiler/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2022-04-12T02:21:54Z",
+      "side": 1,
+      "message": "I think we want to know binary invoked via `python gn_run_binary.py`\ne.g.\n\npython3 ../../build/gn_run_binary.py generate_colors_info\npython3 ../../build/gn_run_binary.py installer/debian/build.sh\npython3 ../../build/gn_run_binary.py flatc\n\n...",
+      "parentUuid": "4d091d94_d8e93bcf",
+      "revId": "3ed903901007d10da1bf1d2c194f28d9608090e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
