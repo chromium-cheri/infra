@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a4292cc_a801bfb0",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/testverdictingester/ingest_test_verdicts.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-04-12T00:31:27Z",
+      "side": 1,
+      "message": "This could cause OOM issues, because the number of test variants in a build can be very large.\n\nThere is also no way you will be able to insert all of them in one transaction due to the 20k mutation limit (with your schema, this is maybe ~1k rows):\nhttps://cloud.google.com/spanner/quotas#limits_for_creating_reading_updating_and_deleting_data\n\nI suggest inserting the data incrementally, e.g. in your QueryTestVariants loop.\nIf you run into timeout issues, you can look at cloud trace and figure out where your time is going. This may justify using channels and buffering a certain number of batches of inserts to do in parallel.",
+      "range": {
+        "startLine": 111,
+        "startChar": 1,
+        "endLine": 111,
+        "endChar": 40
+      },
+      "revId": "b0c7ae0450ead8b19b60f2d133fe4bda252f2916",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
