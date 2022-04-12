@@ -1,5 +1,23 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a7a2377_470e0ce5",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/components/rule/rule_top_panel/rule_top_panel.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-04-12T02:07:57Z",
+      "side": 1,
+      "message": "nit: extra space.",
+      "revId": "896f4f1e5e174b5803f537115a31cca4edc4f64b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {

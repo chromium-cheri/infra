@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7429a38e_dc0c62ed",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/components/rule/rule_top_panel/rule_top_panel.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-04-12T02:07:57Z",
+      "side": 0,
+      "message": "removing the display flex will make the bug panel not match the rule panel in height.",
+      "revId": "d8ace734550d78c41e17c068c2bb3437704192d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
