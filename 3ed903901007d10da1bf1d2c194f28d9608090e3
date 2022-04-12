@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e305371d_410489cd",
+        "filename": "go/src/infra/cmd/build_profiler/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2022-04-12T01:58:03Z",
+      "side": 1,
+      "message": "Currently no. As chromium doesn\u0027t support msvc now.",
+      "parentUuid": "08afab66_572fd403",
+      "revId": "3ed903901007d10da1bf1d2c194f28d9608090e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8b36b5d2_bc38151c",
@@ -48,6 +66,24 @@
       "writtenOn": "2022-04-12T01:27:28Z",
       "side": 1,
       "message": "might want to know more detail for python [gn_run_binary.py|run.py|run_with_pythonpath.py] ?",
+      "revId": "3ed903901007d10da1bf1d2c194f28d9608090e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9960f1f_05bea785",
+        "filename": "go/src/infra/cmd/build_profiler/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2022-04-12T01:58:03Z",
+      "side": 1,
+      "message": "I think this can catch processes invoked by those wrapper script?",
+      "parentUuid": "8b36b5d2_bc38151c",
       "revId": "3ed903901007d10da1bf1d2c194f28d9608090e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
