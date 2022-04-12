@@ -46,6 +46,167 @@
       },
       "revId": "b0c7ae0450ead8b19b60f2d133fe4bda252f2916",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4bcc4fc8_c7b808ab",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/testverdictingester/ingest_test_verdicts_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-04-12T00:57:56Z",
+      "side": 1,
+      "message": "Suggest writing a general method that reads IngestedInvocation(s) into a struct for an ingestedInvocation, and then using So(invocation, ShouldResemble, expectedInvocation).\n\nThis makes the test more readable, leads to less boilerplate as you add more tests, and reduces the chance of missing test coverage as you add more fields.",
+      "range": {
+        "startLine": 137,
+        "startChar": 8,
+        "endLine": 158,
+        "endChar": 0
+      },
+      "revId": "b0c7ae0450ead8b19b60f2d133fe4bda252f2916",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5be6fd28_405e7813",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/testverdictingester/ingest_test_verdicts_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-04-12T00:57:56Z",
+      "side": 1,
+      "message": "Extract this Read() into another method, so you can re-use it between your tests.",
+      "range": {
+        "startLine": 166,
+        "startChar": 8,
+        "endLine": 190,
+        "endChar": 4
+      },
+      "revId": "b0c7ae0450ead8b19b60f2d133fe4bda252f2916",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "665086a5_64439ad2",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/testverdictingester/ingest_test_verdicts_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-04-12T00:57:56Z",
+      "side": 1,
+      "message": "Please define a builder pattern for testVerdictEntries. \nSee: https://source.chromium.org/chromium/infra/infra/+/main:go/src/infra/appengine/weetbix/internal/clustering/rules/testutils.go?q\u003dNewRule\u0026type\u003dcs\n\nThis makes the tests more readable and will emphasise any fields you are specifically setting for the test (e.g. TestID, Variant, Realm) as opposed to those that are just generated data.",
+      "range": {
+        "startLine": 192,
+        "startChar": 4,
+        "endLine": 206,
+        "endChar": 6
+      },
+      "revId": "b0c7ae0450ead8b19b60f2d133fe4bda252f2916",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5098bb5_6a730ade",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/testverdictingester/span.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-04-12T00:57:56Z",
+      "side": 1,
+      "message": "You could probably get away with just calling it a \u0027TestVerdict\u0027 (like the table).\n\nGo generally prefers shorter names, especially for commonly used types.",
+      "range": {
+        "startLine": 27,
+        "startChar": 5,
+        "endLine": 27,
+        "endChar": 21
+      },
+      "revId": "b0c7ae0450ead8b19b60f2d133fe4bda252f2916",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f6c52e7_e06c7458",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/testverdictingester/span.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-04-12T00:57:56Z",
+      "side": 1,
+      "message": "Same here, I\u0027d suggest calling it just \"TestVariantRealm\".",
+      "range": {
+        "startLine": 44,
+        "startChar": 5,
+        "endLine": 44,
+        "endChar": 26
+      },
+      "revId": "b0c7ae0450ead8b19b60f2d133fe4bda252f2916",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "383f2322_a825617c",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/testverdictingester/span.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-04-12T00:57:56Z",
+      "side": 1,
+      "message": "Stylistic suggestion: I generally like having an abstraction over Spanner read/write code, to enable separation of concerns (data layer from service layer), and allow a clear point where any validation on the data stored can be performed (e.g. project non-empty and valid, ...).\n\nAlong these lines, I would extract these methods:\n\nCreateInvocation(context.Context, IngestedInvocation)\nCreateTestVerdicts(context.Context, []TestVerdict)\nCreateTestVariantRealms(context.Context, []TestVariantRealm)\n\nEach of these can call span.BufferWrite directly with their mutations. BufferWrite does not perform any Spanner RPC, it just appends it to a local list of mutations (as you are doing here anyway.)\n\nIn other parts of Weetbix, I also stick these into a separate file with tests separate from the application-layer logic:\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/infra/appengine/weetbix/internal/clustering/rules/span.go\nThis gives confidence that data integrity remains sound regardless of any bugs in higher-level (service-level) logic.",
+      "range": {
+        "startLine": 68,
+        "startChar": 1,
+        "endLine": 78,
+        "endChar": 0
+      },
+      "revId": "b0c7ae0450ead8b19b60f2d133fe4bda252f2916",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "670cf794_e59c8149",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/testverdictingester/span.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-04-12T00:57:56Z",
+      "side": 1,
+      "message": "I would like to see a contention-reducing strategy implemented to reduce the number of writes to rows in this table. You can do this in a follow-up CL.",
+      "range": {
+        "startLine": 99,
+        "startChar": 2,
+        "endLine": 106,
+        "endChar": 3
+      },
+      "revId": "b0c7ae0450ead8b19b60f2d133fe4bda252f2916",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
