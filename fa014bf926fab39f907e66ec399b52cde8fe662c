@@ -16,6 +16,108 @@
       "message": "For review here:\nhttps://meiring-dot-chops-weetbix-dev.appspot.com/",
       "revId": "fa014bf926fab39f907e66ec399b52cde8fe662c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b6c9d8c_05caa0ac",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/components/grid_label/grid_label.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-04-12T01:50:40Z",
+      "side": 1,
+      "message": "Are these changes for mobile?",
+      "revId": "fa014bf926fab39f907e66ec399b52cde8fe662c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0235a3b6_9f7748e5",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/components/rule/bug_edit_dialog/bug_edit_dialog.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-04-12T01:50:40Z",
+      "side": 1,
+      "message": "nit: `Change associated bug` no title case",
+      "revId": "fa014bf926fab39f907e66ec399b52cde8fe662c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "761b9617_5d07b836",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/components/rule/bug_info/bug_info.test.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-04-12T01:50:40Z",
+      "side": 1,
+      "message": "Modify the test name to indicate that it validates that it can still work even if loading fails.",
+      "revId": "fa014bf926fab39f907e66ec399b52cde8fe662c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bbf9743_baf612a5",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/components/rule/bug_info/bug_info.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-04-12T01:50:40Z",
+      "side": 1,
+      "message": "nit: extra space",
+      "revId": "fa014bf926fab39f907e66ec399b52cde8fe662c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e87416fa_81c6caa0",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/components/rule/bug_info/bug_info.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-04-12T01:50:40Z",
+      "side": 1,
+      "message": "nit: you can use `py` for top and bottom",
+      "revId": "fa014bf926fab39f907e66ec399b52cde8fe662c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4ff10ea_8eca45e4",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/components/rule/rule_info/rule_info.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-04-12T01:50:40Z",
+      "side": 1,
+      "message": "use single quotes for code (check the eslint rule).",
+      "revId": "fa014bf926fab39f907e66ec399b52cde8fe662c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

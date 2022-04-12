@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11a8af96_6ae89646",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/components/rule/bug_info/bug_info.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-04-12T01:50:40Z",
+      "side": 0,
+      "message": "early returning is actually recommended instead of having conditionals inside the return. https://react-query.tanstack.com/guides/queries",
+      "revId": "cf6931331d53340641c30b6bf965e781b12ee339",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
