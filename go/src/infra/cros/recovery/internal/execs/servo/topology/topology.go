@@ -47,6 +47,9 @@ const (
 	// File containing Configuration
 	configurationFileName = "configuration"
 
+	// File containing Manufacturer
+	manufacturerFileName = "manufacturer"
+
 	// Various servo-types
 	SERVO_V4_TYPE          = "servo_v4"
 	SERVO_V4P1_TYPE        = "servo_v4p1"
@@ -224,20 +227,60 @@ func RetrieveServoTopology(ctx context.Context, runner execs.Runner, servoSerial
 // represent all the servo devices connected to the servo host.
 func ListOfDevices(ctx context.Context, runner execs.Runner, servoSerial string) ([]*tlw.ServoTopologyItem, error) {
 	devices := []*tlw.ServoTopologyItem{}
+	allDevicePathSlice, err := allDevicePath(ctx, runner, servoSerial)
+	if err != nil {
+		return nil, errors.Annotate(err, "list of devices").Err()
+	}
+	for _, device := range allDevicePathSlice {
+		devices = append(devices, readDeviceInfo(ctx, runner, filepath.Dir(device)))
+	}
+	return devices, nil
+}
+
+// UsbkeyDevice reads the usbkey information that contains the serial and the manufacture.
+func UsbkeyDevice(ctx context.Context, runner execs.Runner, servoSerial string) (*tlw.UsbDevice, error) {
+	usbDevice := &tlw.UsbDevice{}
+	allDevicePathSlice, err := allDevicePath(ctx, runner, servoSerial)
+	if err != nil {
+		return nil, errors.Annotate(err, "usbkey device").Err()
+	}
+	for _, device := range allDevicePathSlice {
+		devicePath := filepath.Dir(device)
+		sysfsProduct, err := readServoFs(ctx, runner, devicePath, productFileName)
+		if err != nil {
+			log.Debugf(ctx, "Usbkey device: %q", err)
+		}
+		if !strings.Contains(strings.ToLower(sysfsProduct), "usb") {
+			continue
+		}
+		usbDevice.Serial, err = readServoFs(ctx, runner, devicePath, serialNumberFileName)
+		if err != nil {
+			log.Debugf(ctx, "Usbkey device: %q", err)
+		}
+		usbDevice.Manufacturer, err = readServoFs(ctx, runner, devicePath, manufacturerFileName)
+		if err != nil {
+			log.Debugf(ctx, "Usbkey device: %q", err)
+		}
+	}
+	if usbDevice.Serial == "" {
+		return nil, errors.Reason("usbkey device: didn't find the usbkey device").Err()
+	}
+	return usbDevice, nil
+}
+
+// allDevicesWithSerial returns all the path of the device that has the serial number.
+func allDevicePath(ctx context.Context, runner execs.Runner, servoSerial string) ([]string, error) {
 	servoHub, err := findServoHub(ctx, runner, servoSerial)
 	if err != nil {
-		return nil, errors.Annotate(err, "retrieve servo topology").Err()
+		return nil, errors.Annotate(err, "all device path").Err()
 	}
 	// Find all serial files of devices under servo-hub. Each device
 	// has to have a serial number.
 	v, err := runner(ctx, time.Minute, fmt.Sprintf(serialFindCMD, servoHub))
 	if err != nil {
-		return nil, errors.Annotate(err, "retrieve servo topology").Err()
+		return nil, errors.Annotate(err, "all device path").Err()
 	}
-	for _, device := range strings.Split(v, "\n") {
-		devices = append(devices, readDeviceInfo(ctx, runner, filepath.Dir(device)))
-	}
-	return devices, nil
+	return strings.Split(v, "\n"), nil
 }
 
 // Find the servo hub path. This is the directory that contains
