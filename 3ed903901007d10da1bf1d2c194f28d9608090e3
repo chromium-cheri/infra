@@ -176,6 +176,24 @@
       "parentUuid": "4d091d94_d8e93bcf",
       "revId": "3ed903901007d10da1bf1d2c194f28d9608090e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e8e83e5_392418d3",
+        "filename": "go/src/infra/cmd/build_profiler/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2022-04-12T02:28:51Z",
+      "side": 1,
+      "message": "Yes, this function is called for process running those binary too.\nAnd I don\u0027t think we are much interested in cpu time consumed by `python3 gn_run_binary.py` per invoked binary?",
+      "parentUuid": "de056c9e_4097a6a8",
+      "revId": "3ed903901007d10da1bf1d2c194f28d9608090e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
