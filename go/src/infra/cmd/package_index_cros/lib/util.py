@@ -152,8 +152,12 @@ class CrosSdk:
     features = ['noclean']
     if self.setup.with_tests:
       features.append('test')
+
+    use = ['compilation_database']
+
     cmd = ' '.join([
-        'sudo', f'FEATURES="{" ".join(features)}"', 'parallel_emerge',
+        'sudo', f'USE="{" ".join(use)}"',
+        f'FEATURES="{" ".join(features)}"', 'parallel_emerge',
         '--board', self.setup.board
     ] + package_names)
     CrosSdk._Exec(cmd)
