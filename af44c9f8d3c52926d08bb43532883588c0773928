@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4472fdf2_2419ed2c",
+        "filename": "appengine/monorail/create_py2_venv",
+        "patchSetId": 2
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-04-12T22:42:48Z",
+      "side": 1,
+      "message": "We don\u0027t use pylint here. Do we still need these dependencies?",
+      "revId": "af44c9f8d3c52926d08bb43532883588c0773928",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c034d20_3b1608db",
+        "filename": "appengine/monorail/create_py2_venv",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-04-12T22:42:48Z",
+      "side": 1,
+      "message": "nit: shebang is declared using vpython 2 but this is python 3 print statement syntax",
+      "revId": "af44c9f8d3c52926d08bb43532883588c0773928",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed4c00e2_d4055b4b",
+        "filename": "appengine/monorail/create_py2_venv",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-04-12T22:42:48Z",
+      "side": 1,
+      "message": "What\u0027s the purpose of this part?",
+      "revId": "af44c9f8d3c52926d08bb43532883588c0773928",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2062869f_29b4c865",
+        "filename": "appengine/monorail/create_py2_venv",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-04-12T22:42:48Z",
+      "side": 1,
+      "message": "Would it be easier to put virtualenv in the vpython spec rather than trying to pip install it?",
+      "revId": "af44c9f8d3c52926d08bb43532883588c0773928",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b445630_f0c24201",
+        "filename": "appengine/monorail/create_py2_venv",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-04-12T22:42:48Z",
+      "side": 1,
+      "message": "pip install is happening twice",
+      "revId": "af44c9f8d3c52926d08bb43532883588c0773928",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a5683da_8566b781",
+        "filename": "appengine/monorail/create_py2_venv",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-04-12T22:42:48Z",
+      "side": 1,
+      "message": "We didn\u0027t install vpython_dir in this script, does this mean we\u0027re deleting the user\u0027s vpython installation?",
+      "revId": "af44c9f8d3c52926d08bb43532883588c0773928",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
