@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "baccdb27_30fef8c7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2022-04-12T02:19:01Z",
+      "side": 1,
+      "message": "fixed by roll CL.",
+      "parentUuid": "189b233d_ec74e001",
+      "revId": "3ed903901007d10da1bf1d2c194f28d9608090e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "08afab66_572fd403",
@@ -120,6 +138,24 @@
       "side": 1,
       "message": "I think we want to know what binary is invoked via `python gn_run_binary.py` etc,\nnot just `python gn_run_binary.py` ?",
       "parentUuid": "b9960f1f_05bea785",
+      "revId": "3ed903901007d10da1bf1d2c194f28d9608090e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d091d94_d8e93bcf",
+        "filename": "go/src/infra/cmd/build_profiler/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2022-04-12T02:19:01Z",
+      "side": 1,
+      "message": "It is different process than python wrapper. And invoked binaries are processed in L118? That is what we want to know?",
+      "parentUuid": "c3a3cd31_06c85a59",
       "revId": "3ed903901007d10da1bf1d2c194f28d9608090e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
