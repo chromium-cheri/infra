@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e97183c_dd7e5b22",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/components/grid_label/grid_label.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-04-12T03:00:38Z",
+      "side": 1,
+      "message": "Resizing the window to a smaller size (e.g. snapped to half width) I noticed some things got crushed, especially after I made the bug details panel narrower. The UI is now more responsive to the window size.\n\n(For context, I use many pages at 125% zoom.)",
+      "parentUuid": "2b6c9d8c_05caa0ac",
+      "revId": "fa014bf926fab39f907e66ec399b52cde8fe662c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0235a3b6_9f7748e5",
@@ -48,6 +66,24 @@
       "writtenOn": "2022-04-12T01:50:40Z",
       "side": 1,
       "message": "nit: `Change associated bug` no title case",
+      "revId": "fa014bf926fab39f907e66ec399b52cde8fe662c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3db74b97_685f6e42",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/components/rule/bug_edit_dialog/bug_edit_dialog.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-04-12T03:00:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0235a3b6_9f7748e5",
       "revId": "fa014bf926fab39f907e66ec399b52cde8fe662c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e777537_86149a09",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/components/rule/bug_info/bug_info.test.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-04-12T03:00:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "761b9617_5d07b836",
+      "revId": "fa014bf926fab39f907e66ec399b52cde8fe662c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0bbf9743_baf612a5",
@@ -82,6 +136,24 @@
       "writtenOn": "2022-04-12T01:50:40Z",
       "side": 1,
       "message": "nit: extra space",
+      "revId": "fa014bf926fab39f907e66ec399b52cde8fe662c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d65dad3_2ad029eb",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/components/rule/bug_info/bug_info.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-04-12T03:00:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0bbf9743_baf612a5",
       "revId": "fa014bf926fab39f907e66ec399b52cde8fe662c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -103,6 +175,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d8ebdb1_645feded",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/components/rule/bug_info/bug_info.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-04-12T03:00:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e87416fa_81c6caa0",
+      "revId": "fa014bf926fab39f907e66ec399b52cde8fe662c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f4ff10ea_8eca45e4",
@@ -116,6 +206,24 @@
       "writtenOn": "2022-04-12T01:50:40Z",
       "side": 1,
       "message": "use single quotes for code (check the eslint rule).",
+      "revId": "fa014bf926fab39f907e66ec399b52cde8fe662c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a123486a_62a6c76d",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/components/rule/rule_info/rule_info.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-04-12T03:00:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f4ff10ea_8eca45e4",
       "revId": "fa014bf926fab39f907e66ec399b52cde8fe662c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

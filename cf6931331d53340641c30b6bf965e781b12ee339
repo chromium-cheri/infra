@@ -16,6 +16,24 @@
       "message": "early returning is actually recommended instead of having conditionals inside the return. https://react-query.tanstack.com/guides/queries",
       "revId": "cf6931331d53340641c30b6bf965e781b12ee339",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0f81ec8_4c950a63",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/components/rule/bug_info/bug_info.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-04-12T03:00:38Z",
+      "side": 0,
+      "message": "Previously a bug that did not exist or would not load would prohibit the user changing the associated bug. In my view, the loading/error state should only apply to the section of the panel dedicated to showing that (queried) information, to avoid this type of issue.",
+      "parentUuid": "11a8af96_6ae89646",
+      "revId": "cf6931331d53340641c30b6bf965e781b12ee339",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
