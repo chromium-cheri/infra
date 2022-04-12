@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e475dd39_6c34441f",
+        "filename": "go/src/infra/cmd/build_profiler/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2022-04-12T02:08:58Z",
+      "side": 1,
+      "message": "ah, it used to use it set environment variable.\nI didn\u0027t know it dropped `ninja -t msvc` usage.",
+      "parentUuid": "e305371d_410489cd",
+      "revId": "3ed903901007d10da1bf1d2c194f28d9608090e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8b36b5d2_bc38151c",
@@ -84,6 +102,24 @@
       "side": 1,
       "message": "I think this can catch processes invoked by those wrapper script?",
       "parentUuid": "8b36b5d2_bc38151c",
+      "revId": "3ed903901007d10da1bf1d2c194f28d9608090e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3a3cd31_06c85a59",
+        "filename": "go/src/infra/cmd/build_profiler/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2022-04-12T02:08:58Z",
+      "side": 1,
+      "message": "I think we want to know what binary is invoked via `python gn_run_binary.py` etc,\nnot just `python gn_run_binary.py` ?",
+      "parentUuid": "b9960f1f_05bea785",
       "revId": "3ed903901007d10da1bf1d2c194f28d9608090e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
