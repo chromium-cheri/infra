@@ -494,4 +494,16 @@ type Servo struct {
 	// Self representation of servo-setup by servod.
 	// Example: servo_v4_with_servo_micro, servo_v4_with_ccd_cr50.
 	Type string
+	// Usb device information.
+	UsbDevice *UsbDevice
+}
+
+// UsbDevice describes details of the servo's plugged usb stick.
+type UsbDevice struct {
+	// Serial provides the serial number of the usb device.
+	Serial string
+	// manufacturer provides the manufacturer name of the usb device.
+	Manufacturer string
+	// UpdateTime provides the last update/detect time of this usb device.
+	UpdateTime time.Time
 }
