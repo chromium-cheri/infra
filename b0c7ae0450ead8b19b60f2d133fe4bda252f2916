@@ -22,6 +22,30 @@
       },
       "revId": "b0c7ae0450ead8b19b60f2d133fe4bda252f2916",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0b489d7_b1cc8a61",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/testverdictingester/ingest_test_verdicts.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-04-12T00:33:13Z",
+      "side": 1,
+      "message": "For OOM considerations, keep in mind each instance has 1GB and has to share this between up to ~10 parallel requests.",
+      "parentUuid": "8a4292cc_a801bfb0",
+      "range": {
+        "startLine": 111,
+        "startChar": 1,
+        "endLine": 111,
+        "endChar": 40
+      },
+      "revId": "b0c7ae0450ead8b19b60f2d133fe4bda252f2916",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
