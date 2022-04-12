@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a58ea1d7_896a224e",
+        "filename": "go/src/infra/appengine/weetbix/proto/v1/clusters.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-04-12T23:58:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eaf876b0_74daf54b",
+      "range": {
+        "startLine": 19,
+        "startChar": 33,
+        "endLine": 19,
+        "endChar": 35
+      },
+      "revId": "f5d5eaa24861ce5cfa779e30862be4160778f6ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "73fe2b66_5be8262f",
@@ -37,6 +61,42 @@
       "writtenOn": "2022-04-12T23:14:08Z",
       "side": 1,
       "message": "nit: for each list of test failures",
+      "revId": "f5d5eaa24861ce5cfa779e30862be4160778f6ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac13d7f2_fbf9f759",
+        "filename": "go/src/infra/appengine/weetbix/proto/v1/clusters.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-04-12T23:58:47Z",
+      "side": 1,
+      "message": "Identifies the cluster(s) for one or more test failure(s).",
+      "parentUuid": "73fe2b66_5be8262f",
+      "revId": "f5d5eaa24861ce5cfa779e30862be4160778f6ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3836af50_6de9fdbd",
+        "filename": "go/src/infra/appengine/weetbix/proto/v1/clusters.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-04-12T23:58:47Z",
+      "side": 1,
+      "message": "Changed to \"Identifies the clusters for a list of test failures.\"",
+      "parentUuid": "73fe2b66_5be8262f",
       "revId": "f5d5eaa24861ce5cfa779e30862be4160778f6ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -87,6 +147,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a77640e9_cd508648",
+        "filename": "go/src/infra/appengine/weetbix/proto/v1/clusters.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-04-12T23:58:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c4a29d0_6ad6c631",
+      "range": {
+        "startLine": 47,
+        "startChar": 16,
+        "endLine": 47,
+        "endChar": 22
+      },
+      "revId": "f5d5eaa24861ce5cfa779e30862be4160778f6ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c25c1e42_43f223e2",
+        "filename": "go/src/infra/appengine/weetbix/proto/v1/clusters.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-04-12T23:58:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d69f705e_182202fc",
+      "range": {
+        "startLine": 47,
+        "startChar": 32,
+        "endLine": 47,
+        "endChar": 44
+      },
+      "revId": "f5d5eaa24861ce5cfa779e30862be4160778f6ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f4297c45_62ddd0b2",
@@ -100,6 +208,24 @@
       "writtenOn": "2022-04-12T23:14:08Z",
       "side": 1,
       "message": "What\u0027s returned for failures that don\u0027t have an associated cluster?",
+      "revId": "f5d5eaa24861ce5cfa779e30862be4160778f6ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e631146_dbac9794",
+        "filename": "go/src/infra/appengine/weetbix/rpc/clusters.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-04-12T23:58:47Z",
+      "side": 1,
+      "message": "This returns a list of (list of cluster), i.e. one list of cluster per test result.\nThe list of cluster for the test result would be empty in that case.\n\nBut in reality, with current algorithms, all test results will have at least a test name suggested cluster. They may not, however, have an associated bug cluster (which is what you care about).",
+      "parentUuid": "f4297c45_62ddd0b2",
       "revId": "f5d5eaa24861ce5cfa779e30862be4160778f6ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
