@@ -8,7 +8,6 @@
 import os
 import sys
 
-
 def _fix_sys_path_for_appengine(pretest_filename):
   infra_base_dir = os.path.abspath(pretest_filename)
   pos = infra_base_dir.rfind('/infra/appengine')
