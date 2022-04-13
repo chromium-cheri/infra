@@ -228,6 +228,24 @@
       "parentUuid": "f4297c45_62ddd0b2",
       "revId": "f5d5eaa24861ce5cfa779e30862be4160778f6ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ca1b3b2_ec414c3c",
+        "filename": "go/src/infra/appengine/weetbix/rpc/clusters.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1398317
+      },
+      "writtenOn": "2022-04-13T00:31:33Z",
+      "side": 1,
+      "message": "sounds good",
+      "parentUuid": "1e631146_dbac9794",
+      "revId": "f5d5eaa24861ce5cfa779e30862be4160778f6ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
