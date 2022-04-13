@@ -33,6 +33,24 @@
       "message": "This CL is kinda large to review. I have a few questions.\n\n1. Which file is the formatting scripts? \n2. Which files are generated? Shall we add them into gitgitnore as long as they can be generated with the same command.\n3. Most files starting with //Copyright 202, -\u003e 2022\n4. The ts files under api/common, what are their purpose? Are they copied from some stand lib or created by you?",
       "revId": "adf3d6a7b19a2c1ba23a1f7b895673f78fc225e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6642d2f_b5b7dc58",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518687
+      },
+      "writtenOn": "2022-04-13T16:17:14Z",
+      "side": 1,
+      "message": "Agree, I combined multiple things on the same CL... Let me break it out. I abandon this CL.",
+      "parentUuid": "b4fb3cb4_05eb4a32",
+      "revId": "adf3d6a7b19a2c1ba23a1f7b895673f78fc225e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
