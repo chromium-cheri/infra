@@ -273,6 +273,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cb205b67_30e03724",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/testverdictingester/span.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-04-13T06:03:36Z",
+      "side": 1,
+      "message": "Not that I\u0027m aware. \n\nIn some tests, if you have access to the ReadWriteTransaction, the commit time is returned upon commit, so you can verify it is correct:\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/infra/appengine/weetbix/internal/clustering/rules/span_test.go;l\u003d251?q\u003dspan_test%20rules%20weetbix\n\nIn this context that seems hard, so your approach seems okay. The main thing is probably to verify that is non-zero value.",
+      "parentUuid": "62f22ca3_225b2142",
+      "range": {
+        "startLine": 119,
+        "startChar": 26,
+        "endLine": 119,
+        "endChar": 29
+      },
+      "revId": "64cbe1782da83b58d5baa6a73ec141116c0d019f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "930253cd_cc8f37ea",
         "filename": "go/src/infra/appengine/weetbix/internal/services/testverdictingester/span.go",
         "patchSetId": 4

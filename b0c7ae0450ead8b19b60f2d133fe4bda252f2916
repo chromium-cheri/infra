@@ -447,6 +447,30 @@
       },
       "revId": "b0c7ae0450ead8b19b60f2d133fe4bda252f2916",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c185e0a_e1a8ca1d",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/testverdictingester/span.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-04-13T06:03:36Z",
+      "side": 1,
+      "message": "\u003e Is there anywhere I can find this limit?\nSo it depends on what operations you do on the row. Notionally blind-writes like these don\u0027t cause contention (between themselves, anyway, see https://cloud.google.com/spanner/docs/transactions#locking) and will scale up to the maximum of QPS a Spanner machine group can handle. (Which is a high number, much more than 1 QPS...)\n\nBut the moment you introduce another workload (maybe someone trying to do an atomic read-update on the row, for example, reading the row and then deleting it if it is old), one transaction cannot occur until after the other is finished. Updates to the row before that can cause the transaction to abort repeatedly. In general, the assumption a transaction will be much faster 1s seems tenuous...\n\n\u003e Didn\u0027t know that. Where can I find documentation about this? A quick google search didn\u0027t reveal anything.\nIt is mentioned in passing in documents like these:\n- https://cloud.google.com/spanner/docs/true-time-external-consistency#timestamps_and_multi-version_concurrency_control_mvcc\n- https://static.googleusercontent.com/media/research.google.com/en//pubs/archive/39966.pdf (see end of the introduction).\n\nSpanner is a multi-version database. You can request a read of the database at any timestamp within the database\u0027s version retention history. For ResultDB, this is currently configured to be 7 days. For Weetbix, IIRC, we are still using the default of 1 hour:\nhttps://cloud.google.com/spanner/docs/pitr#:~:text\u003dBy%20default%2C%20your%20database%20retains,days%20through%20the%20version_retention_period%20option.",
+      "parentUuid": "359f00e1_0162a334",
+      "range": {
+        "startLine": 99,
+        "startChar": 2,
+        "endLine": 106,
+        "endChar": 3
+      },
+      "revId": "b0c7ae0450ead8b19b60f2d133fe4bda252f2916",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
