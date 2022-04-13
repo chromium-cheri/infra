@@ -16,6 +16,52 @@
       "message": "Fixes existing broken test.",
       "revId": "0263432cb35fa3be7d7dde7029abcd0d619b7d95",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7fe36051_d39f5e04",
+        "filename": "go/src/infra/appengine/weetbix/rpc/clusters_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-04-13T21:57:38Z",
+      "side": 1,
+      "message": "Drop the \"not\"?",
+      "range": {
+        "startLine": 47,
+        "startChar": 5,
+        "endLine": 47,
+        "endChar": 37
+      },
+      "revId": "0263432cb35fa3be7d7dde7029abcd0d619b7d95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6429b9ef_6d4aa19c",
+        "filename": "go/src/infra/appengine/weetbix/rpc/errors.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-04-13T21:57:38Z",
+      "side": 1,
+      "message": "failedPrecondition",
+      "range": {
+        "startLine": 22,
+        "startChar": 3,
+        "endLine": 22,
+        "endChar": 23
+      },
+      "revId": "0263432cb35fa3be7d7dde7029abcd0d619b7d95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
