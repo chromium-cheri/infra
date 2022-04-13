@@ -16,6 +16,23 @@
       "message": "Here are the notes I\u0027ve been taking about this RTS framework eval:\nhttp://doc/1C0p4xGhcam37LclxVVHhIvD14WuNPz8On1ATF-ijqUY\n\nThe note at the bottom sums it up: \n```\nThe test recall looks like it could be caused by the large failures (where most tests fail in a single build) which makes sense, the model can’t train for a pattern that doesn’t exist, if there is no actual correlation between the failure and the features it should be bad at predicting the test. Savings still look overly generous at the 0 distance but I can’t see an issue with the code after stepping through it\n```\n\nUnless someone can see what could be causing the bizarre savings results I think it\u0027s time to move on to creating an experimental builder. The main thing blocking that and this CL from being landable still is getting the tfdf library onto the builder. I believe cipd was suggested? Do we have an example of another python package that does this?",
       "revId": "733e4869e598fba7b8db2a0fc69b095247cfc0e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c981c44_4a1f641b",
+        "filename": "go/src/infra/rts/cmd/rts-chromium/strategy.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2022-04-13T18:41:13Z",
+      "side": 1,
+      "message": "This is the problem. I never increment line_number. I\u0027m significantly refactoring/improving this but that\u0027ll do it",
+      "revId": "733e4869e598fba7b8db2a0fc69b095247cfc0e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
