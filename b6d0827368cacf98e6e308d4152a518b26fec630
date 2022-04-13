@@ -22,6 +22,30 @@
       },
       "revId": "b6d0827368cacf98e6e308d4152a518b26fec630",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d9874ef_81fa76e5",
+        "filename": "appengine/cr-buildbucket/config.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 550,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-04-13T20:49:41Z",
+      "side": 0,
+      "message": "BAH yeah probably. This is extremely sketchy... I wonder what else relies on this (it should be explicit in config instead). I\u0027ll revert this bit for now.",
+      "parentUuid": "ff14d16b_83ec0aa3",
+      "range": {
+        "startLine": 547,
+        "startChar": 8,
+        "endLine": 550,
+        "endChar": 11
+      },
+      "revId": "b6d0827368cacf98e6e308d4152a518b26fec630",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
