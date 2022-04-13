@@ -7,6 +7,37 @@
 import os
 import sys
 
+lib_path = os.path.join(
+    os.path.dirname(os.path.realpath(pretest_filename)), 'lib')
+
+import logging
+logging.critical("sys.path")
+logging.critical(sys.path)
+
+logging.critical("before insert")
+logging.critical(lib_path)
+sys.path.insert(0, lib_path)
+logging.critical("after insert")
+logging.critical(lib_path)
+
+import google
+logging.critical("google")
+logging.critical(google)
+logging.critical("google.__path__")
+logging.critical(google.__path__)
+import google.auth
+logging.critical("google.auth")
+logging.critical(google.auth)
+
+import google.auth.transport.requests
+logging.critical("expect_tests_pretest")
+logging.critical(google.auth.transport.requests)
+
+logging.critical("sys.path after everything")
+logging.critical(sys.path)
+logging.critical("google.__path__ after everything")
+logging.critical(google.__path__)
+
 
 def _fix_sys_path_for_appengine(pretest_filename):
   """Adds the App Engine built-in libraries to sys.path."""
