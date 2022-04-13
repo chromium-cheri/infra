@@ -399,6 +399,30 @@
       },
       "revId": "b0c7ae0450ead8b19b60f2d133fe4bda252f2916",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53bf9cdc_f4386954",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/testverdictingester/span.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-04-13T04:04:22Z",
+      "side": 1,
+      "message": "As discussed in the doc previously -- I think it is an item close to the contention limit (1 write/s is the danger zone).\n\nIt\u0027s something that I think is at risk of blowing up when we are trying to recover from an outage and get through a backlog of uningested test results, and relatively easy to fix (we had a solution in the ResultDB implementation), so I\u0027d prefer to just implement it and forget about the issue. But agree, it can be done in a follow-up.\n\nThe number of version history records stored for this table as a result could also end up adding to the size of this table significantly + slowing down queries in a hidden way.",
+      "parentUuid": "64b055ee_4bdf59ce",
+      "range": {
+        "startLine": 99,
+        "startChar": 2,
+        "endLine": 106,
+        "endChar": 3
+      },
+      "revId": "b0c7ae0450ead8b19b60f2d133fe4bda252f2916",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
