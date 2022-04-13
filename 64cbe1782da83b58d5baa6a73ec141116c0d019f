@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "14573f1c_7dfc467b",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/testverdictingester/ingest_test_verdicts.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-04-13T05:43:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "88f86dc3_579338f6",
+      "range": {
+        "startLine": 115,
+        "startChar": 1,
+        "endLine": 118,
+        "endChar": 3
+      },
+      "revId": "64cbe1782da83b58d5baa6a73ec141116c0d019f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c7409f14_6cab7ddd",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-04-13T04:04:22Z",
       "side": 1,
       "message": "maybe: workerCount or just workers ?\n\nnWorkers reads to me a bit like hungarian notation, specifying the type of the variable in the name.",
+      "range": {
+        "startLine": 54,
+        "startChar": 2,
+        "endLine": 54,
+        "endChar": 10
+      },
+      "revId": "64cbe1782da83b58d5baa6a73ec141116c0d019f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4df3d785_b4a43c98",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/testverdictingester/span.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-04-13T05:43:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c7409f14_6cab7ddd",
       "range": {
         "startLine": 54,
         "startChar": 2,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2edb42ae_ce064ea3",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/testverdictingester/span.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-04-13T05:43:28Z",
+      "side": 1,
+      "message": "oops. Fixed.",
+      "parentUuid": "95bffae5_03ce8853",
+      "range": {
+        "startLine": 75,
+        "startChar": 3,
+        "endLine": 75,
+        "endChar": 16
+      },
+      "revId": "64cbe1782da83b58d5baa6a73ec141116c0d019f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1512ff35_f6f9d2e9",
@@ -93,6 +165,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aee636af_d88476f8",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/testverdictingester/span.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-04-13T05:43:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1512ff35_f6f9d2e9",
+      "range": {
+        "startLine": 89,
+        "startChar": 3,
+        "endLine": 89,
+        "endChar": 17
+      },
+      "revId": "64cbe1782da83b58d5baa6a73ec141116c0d019f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "79c30370_7446aeea",
@@ -106,6 +202,24 @@
       "writtenOn": "2022-04-13T04:04:22Z",
       "side": 1,
       "message": "This is deeply nested. Can you refactor this out into a separate method for readability?\n\nAlso, for readability, in that method, can you assign the transaction function to a variable before using it?\n\n```\nf :\u003d func(ctx context.Context) error {\n   // Your transaction update function.\n}\n_, err :\u003d span.ReadWriteTransaction(ctx, f);\n```\n\nIt makes it easier to see what part is the transaction update function, and what is the ReadWriteTransaction call and error handling.",
+      "revId": "64cbe1782da83b58d5baa6a73ec141116c0d019f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b8d89d4_6659fa88",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/testverdictingester/span.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-04-13T05:43:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79c30370_7446aeea",
       "revId": "64cbe1782da83b58d5baa6a73ec141116c0d019f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -135,6 +249,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "62f22ca3_225b2142",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/testverdictingester/span.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-04-13T05:43:28Z",
+      "side": 1,
+      "message": "Fixed.\nIs there a way to mock the commit timestamp in a testing environment?",
+      "parentUuid": "81dcffa4_0f183737",
+      "range": {
+        "startLine": 119,
+        "startChar": 26,
+        "endLine": 119,
+        "endChar": 29
+      },
+      "revId": "64cbe1782da83b58d5baa6a73ec141116c0d019f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "930253cd_cc8f37ea",
         "filename": "go/src/infra/appengine/weetbix/internal/services/testverdictingester/span.go",
         "patchSetId": 4
@@ -146,6 +284,24 @@
       "writtenOn": "2022-04-13T04:04:22Z",
       "side": 1,
       "message": "I\u0027m not a fan of using zero when there is no average duration. See other comment, shouldn\u0027t we be saving NULL to the database if this is the case?",
+      "revId": "64cbe1782da83b58d5baa6a73ec141116c0d019f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5beda74b_e18fbcc6",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/testverdictingester/span.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-04-13T05:43:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "930253cd_cc8f37ea",
       "revId": "64cbe1782da83b58d5baa6a73ec141116c0d019f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -163,6 +319,30 @@
       "writtenOn": "2022-04-13T04:04:22Z",
       "side": 1,
       "message": "I think you should use a spanner.NullInt64 here and set it to null if there is no average.",
+      "range": {
+        "startLine": 138,
+        "startChar": 2,
+        "endLine": 138,
+        "endChar": 71
+      },
+      "revId": "64cbe1782da83b58d5baa6a73ec141116c0d019f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4340e821_f563a2ac",
+        "filename": "go/src/infra/appengine/weetbix/internal/testverdicts/span.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-04-13T05:43:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2cb3bdd3_785ebdd2",
       "range": {
         "startLine": 138,
         "startChar": 2,

@@ -423,6 +423,30 @@
       },
       "revId": "b0c7ae0450ead8b19b60f2d133fe4bda252f2916",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "359f00e1_0162a334",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/testverdictingester/span.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-04-13T05:43:28Z",
+      "side": 1,
+      "message": "\u003e  (1 write/s is the danger zone)\nIs there anywhere I can find this limit?\nIt\u0027s not documented in https://cloud.google.com/spanner/quotas\n\n\u003e it can be done in a follow-up\nwill do.\n\n\u003e The number of version history records stored for this table as a result\nDidn\u0027t know that. Where can I find documentation about this? A quick google search didn\u0027t reveal anything.",
+      "parentUuid": "53bf9cdc_f4386954",
+      "range": {
+        "startLine": 99,
+        "startChar": 2,
+        "endLine": 106,
+        "endChar": 3
+      },
+      "revId": "b0c7ae0450ead8b19b60f2d133fe4bda252f2916",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
