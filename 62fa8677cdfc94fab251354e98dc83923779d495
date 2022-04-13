@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a33e7fe_59997fac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-04-13T20:12:43Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "62fa8677cdfc94fab251354e98dc83923779d495",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e45c04bd_0c3dda7d",
+        "filename": "go/src/infra/cros/recovery/tlw/interface.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 502,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-04-13T20:12:43Z",
+      "side": 1,
+      "message": "please move it to to proto next to servo.",
+      "revId": "62fa8677cdfc94fab251354e98dc83923779d495",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0bfdd2c_6d1d9ba9",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/servo.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-04-13T20:12:43Z",
+      "side": 1,
+      "message": "please add description for the field",
+      "revId": "62fa8677cdfc94fab251354e98dc83923779d495",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
