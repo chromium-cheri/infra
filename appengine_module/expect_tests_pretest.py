@@ -7,6 +7,14 @@
 # Crazy hack, because of appengine.
 import os
 import sys
+lib_path = os.path.join(os.path.dirname(os.path.realpath(__file__)), 'lib')
+sys.path.insert(0, lib_path)
+
+import google.auth
+import google.auth.transport.requests
+import logging
+logging.critical("expect_tests_pretest")
+logging.critical(google.auth.transport.requests)
 
 
 def _fix_sys_path_for_appengine(pretest_filename):
