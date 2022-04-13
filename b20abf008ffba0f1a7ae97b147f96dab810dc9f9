@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "394b7189_8918facf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-04-13T06:40:50Z",
+      "side": 1,
+      "message": "Applied the schema changes to both dev and prod spanner instances.\nNow landing this CL.",
+      "revId": "b20abf008ffba0f1a7ae97b147f96dab810dc9f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

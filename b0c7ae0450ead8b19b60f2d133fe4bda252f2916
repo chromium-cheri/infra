@@ -471,6 +471,30 @@
       },
       "revId": "b0c7ae0450ead8b19b60f2d133fe4bda252f2916",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15dd7ed1_bd860ff5",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/testverdictingester/span.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-04-13T06:40:50Z",
+      "side": 1,
+      "message": "I see. Thanks for the explanation and links.",
+      "parentUuid": "9c185e0a_e1a8ca1d",
+      "range": {
+        "startLine": 99,
+        "startChar": 2,
+        "endLine": 106,
+        "endChar": 3
+      },
+      "revId": "b0c7ae0450ead8b19b60f2d133fe4bda252f2916",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
