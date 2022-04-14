@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "583eb403_035fc70e",
+        "filename": "go/src/infra/appengine/weetbix/rpc/clusters_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-04-14T02:26:59Z",
+      "side": 1,
+      "message": "Moved comment to the test case where it was supposed to be. (Copy-paste error.)",
+      "parentUuid": "7fe36051_d39f5e04",
+      "range": {
+        "startLine": 47,
+        "startChar": 5,
+        "endLine": 47,
+        "endChar": 37
+      },
+      "revId": "0263432cb35fa3be7d7dde7029abcd0d619b7d95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6429b9ef_6d4aa19c",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-04-13T21:57:38Z",
       "side": 1,
       "message": "failedPrecondition",
+      "range": {
+        "startLine": 22,
+        "startChar": 3,
+        "endLine": 22,
+        "endChar": 23
+      },
+      "revId": "0263432cb35fa3be7d7dde7029abcd0d619b7d95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1675a8c9_83095a83",
+        "filename": "go/src/infra/appengine/weetbix/rpc/errors.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-04-14T02:26:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6429b9ef_6d4aa19c",
       "range": {
         "startLine": 22,
         "startChar": 3,
