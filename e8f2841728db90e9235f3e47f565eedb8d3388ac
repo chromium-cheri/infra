@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8e90360_749353ad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-04-14T20:14:08Z",
+      "side": 1,
+      "message": "Looks like it works: https://luci-milo-dev.appspot.com/ui/p/chromium/builders/ci/linux-rel-swarming/25086/overview",
+      "revId": "e8f2841728db90e9235f3e47f565eedb8d3388ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
