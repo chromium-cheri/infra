@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76f744f2_d2ad84c9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-04-14T01:48:14Z",
+      "side": 1,
+      "message": "please specify what cases did you test to understand the scope.",
+      "revId": "64d583a66d58bfd443259bf55c6801c8a92cb66c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d71726e1_b24ce891",
+        "filename": "go/src/infra/cros/recovery/config/config_servo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1011,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-04-14T01:48:14Z",
+      "side": 1,
+      "message": "please do not use `inventory`.",
+      "range": {
+        "startLine": 1011,
+        "startChar": 59,
+        "endLine": 1011,
+        "endChar": 62
+      },
+      "revId": "64d583a66d58bfd443259bf55c6801c8a92cb66c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9911f4c_59c6d714",
+        "filename": "go/src/infra/cros/recovery/config/config_servo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1013,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-04-14T01:48:14Z",
+      "side": 1,
+      "message": "i think dependency use only on labstation. and only if we have servo serial.",
+      "revId": "64d583a66d58bfd443259bf55c6801c8a92cb66c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fac5f27e_51299545",
+        "filename": "go/src/infra/cros/recovery/config/config_servo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1019,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-04-14T01:48:14Z",
+      "side": 1,
+      "message": "I think that is action to point USB-drive to servo-host , to be sure that the host from which we are looking is detecting the device.",
+      "range": {
+        "startLine": 1019,
+        "startChar": 4,
+        "endLine": 1019,
+        "endChar": 36
+      },
+      "revId": "64d583a66d58bfd443259bf55c6801c8a92cb66c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6051b14_60b86c2b",
+        "filename": "go/src/infra/cros/recovery/config/config_servo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1021,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-04-14T01:48:14Z",
+      "side": 1,
+      "message": "please set dependency o servod echo to be sure wit working before we will try.",
+      "revId": "64d583a66d58bfd443259bf55c6801c8a92cb66c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
