@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fa952a7_443d03fb",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-04-14T18:05:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f30d2b8_b45fad2a",
+      "range": {
+        "startLine": 220,
+        "startChar": 4,
+        "endLine": 220,
+        "endChar": 39
+      },
+      "revId": "3ef3afaa28ec70a6f7eaae1fe86ead092dd38343",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "448b94df_403a002d",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1e5de6c_6ea8761b",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-04-14T18:05:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "448b94df_403a002d",
+      "range": {
+        "startLine": 221,
+        "startChar": 4,
+        "endLine": 221,
+        "endChar": 58
+      },
+      "revId": "3ef3afaa28ec70a6f7eaae1fe86ead092dd38343",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "28143497_463460e1",
@@ -60,6 +108,30 @@
       "writtenOn": "2022-04-11T18:28:12Z",
       "side": 1,
       "message": "please apply human readable way for actions to distinguish from exec function names.",
+      "range": {
+        "startLine": 225,
+        "startChar": 3,
+        "endLine": 225,
+        "endChar": 29
+      },
+      "revId": "3ef3afaa28ec70a6f7eaae1fe86ead092dd38343",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c0220f9_a4e8f23b",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-04-14T18:05:41Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "28143497_463460e1",
       "range": {
         "startLine": 225,
         "startChar": 3,
