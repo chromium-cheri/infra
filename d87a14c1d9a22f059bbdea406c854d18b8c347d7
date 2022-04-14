@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34b547bc_4b954d4f",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/testverdictingester/span.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-04-14T00:50:47Z",
+      "side": 1,
+      "message": "not sure why 500 doesn\u0027t work.\nwe are mutating 19 columns across two tables.\n19 * 500 \u003d 9500 \u003c\u003c 20k",
+      "range": {
+        "startLine": 55,
+        "startChar": 16,
+        "endLine": 55,
+        "endChar": 19
+      },
+      "revId": "d87a14c1d9a22f059bbdea406c854d18b8c347d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
