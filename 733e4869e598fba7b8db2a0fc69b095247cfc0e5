@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6be1e741_f8fee94c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2022-04-14T04:21:18Z",
+      "side": 1,
+      "message": "Found the actual issue and got the answer for the python module (https://crbug.com/1315409)",
+      "parentUuid": "43d61422_8cc06444",
+      "revId": "733e4869e598fba7b8db2a0fc69b095247cfc0e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2c981c44_4a1f641b",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-04-13T18:41:13Z",
       "side": 1,
       "message": "This is the problem. I never increment line_number. I\u0027m significantly refactoring/improving this but that\u0027ll do it",
+      "revId": "733e4869e598fba7b8db2a0fc69b095247cfc0e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90502308_e0eb7a0a",
+        "filename": "go/src/infra/rts/cmd/rts-chromium/strategy.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2022-04-14T04:21:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c981c44_4a1f641b",
       "revId": "733e4869e598fba7b8db2a0fc69b095247cfc0e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
