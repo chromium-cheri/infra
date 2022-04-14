@@ -102,6 +102,7 @@ message Audio {
   bool audio_cable = 3;
 }
 
+// Wifi contains information regarding the layout of the wifi testbed.
 // Next Tag: 6
 message Wifi {
   // Indicate if the device is inside a hermetic wifi cell.
@@ -128,10 +129,22 @@ message Wifi {
   // collections of routers used for wifi testing.
   repeated WifiRouter wifi_routers = 4;
 
-  // Feature for Wifi.
-  // Next Tag: 6
+  // Feature of the wifi testbed.
   enum Feature {
+    // The features have not yet been evaluated.
     UNKNOWN = 0;
+    // Has a router device.
+    ROUTER = 1;
+    // Has a pcap device.
+    PCAP = 2;
+    // Has a router device which has the Legacy OS.
+    LEGACY_ROUTER = 3;
+    // Has a pcap device which has the Legacy OS.
+    LEGACY_PCAP = 4;
+    // Has a router device which has the OpenWrt OS.
+    OPENWRT_ROUTER = 5;
+    // Has a pcap device which has the OpenWrt OS.
+    OPENWRT_PCAP = 6;
   }
   // Features this wifi testbed has.
   repeated Feature features = 5;
@@ -149,10 +162,18 @@ message WifiRouter {
   // RPM to perform remote power management. use OSRPM defined here.
   OSRPM rpm = 5;
 
-  // Feature for Wifi.
-  // Next Tag: 7
+  // Feature of the router.
   enum Feature {
+    // The router features have not yet been evaluated.
     UNKNOWN = 0;
+    // The router OS is the Legacy OS.
+    OS_LEGACY = 1;
+    // The router OS is the OpenWrt OS.
+    OS_OPENWRT = 2;
+    // This router is used as a router.
+    IS_ROUTER = 3;
+    // This router is used as a pcap.
+    IS_PCAP = 4;
   }
   // Features this router exhibits.
   repeated Feature features = 6;

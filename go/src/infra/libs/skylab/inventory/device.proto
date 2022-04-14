@@ -13,6 +13,7 @@ option go_package = "infra/libs/skylab/inventory;inventory";
 // relatively freely in the future.
 
 import "infra/libs/skylab/inventory/common.proto";
+import "infra/unifiedfleet/api/v1/models/chromeos/lab/peripherals.proto";
 
 // NEXT TAG: 4
 message Device {
@@ -449,14 +450,10 @@ message Peripherals {
 
 
   optional PeripheralState peripheral_wifi_state = 31;
-  // WifiFeature enums copy UFS peripherals.proto Wifi.Feature and WifiRouter.Feature
-  // Next Tag: 12
-  enum WifiFeature {
-    UNKNOWN = 0;
-    // TODO add peripheral_wifi_features test in exporting_adapter_test.go when more enums are available
-  }
-  // Feature collections from UFS peripheral.wifi and peripheral.wifi.wifiRouters.
-  repeated WifiFeature peripheral_wifi_features = 32;
+
+  // TODO add peripheral_wifi_features test in exporting_adapter_test.go when more enums are available
+  // Features from UFS peripheral.wifi.
+  repeated unifiedfleet.api.v1.models.chromeos.lab.Wifi.Feature peripheral_wifi_features = 32;
 }
 
 // Servo Firmware Channel describes the firmware expected to have on servos.
