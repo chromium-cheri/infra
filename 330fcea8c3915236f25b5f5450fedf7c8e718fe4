@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "907b1bd4_c2ae26b8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2022-04-14T20:12:07Z",
+      "side": 1,
+      "message": "I updated the enums to be imported rather than copied as having copies of these seems unnecessary. Please let me know if there is a reason to have copies rather than importing, I am new to proto usage.\n\nI believe this change would need to go with changes to the code itself so that it also uses the imported enum rather than the old enums which no longer exist. I can do that in this CL or in the next one, please let me know if that is okay.",
+      "revId": "330fcea8c3915236f25b5f5450fedf7c8e718fe4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

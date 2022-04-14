@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2a32274_e3884877",
+        "filename": "go/src/infra/cros/recovery/tlw/models.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2022-04-14T20:12:07Z",
+      "side": 1,
+      "message": "Ah I wasn\u0027t really sure how these protos worked and thought it had to have it all. I\u0027ve refactored it to include these suggestions.",
+      "parentUuid": "cfe09ba9_23f71049",
+      "revId": "0bdc54c7e9b5cd795c1c4f28c249b3b3c7654a0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "96054f3b_3812db85",
@@ -66,6 +84,24 @@
       "writtenOn": "2022-04-07T17:57:45Z",
       "side": 1,
       "message": "please remove next tag as it can miss-lead.",
+      "revId": "0bdc54c7e9b5cd795c1c4f28c249b3b3c7654a0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f6f08bf_2f92a5ce",
+        "filename": "go/src/infra/cros/recovery/tlw/models.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2022-04-14T20:12:07Z",
+      "side": 1,
+      "message": "I removed the tag and now the Next Tag comment is in the comment section of the message.",
+      "parentUuid": "96054f3b_3812db85",
       "revId": "0bdc54c7e9b5cd795c1c4f28c249b3b3c7654a0c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -87,6 +123,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "056e41f4_5032222f",
+        "filename": "go/src/infra/cros/recovery/tlw/models.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2022-04-14T20:12:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "180288a3_73f5e7c0",
+      "revId": "0bdc54c7e9b5cd795c1c4f28c249b3b3c7654a0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8b3e5593_d237c0e2",
@@ -100,6 +154,24 @@
       "writtenOn": "2022-04-07T17:57:45Z",
       "side": 1,
       "message": "please add description for each value.",
+      "revId": "0bdc54c7e9b5cd795c1c4f28c249b3b3c7654a0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51295e7c_e8c06a8e",
+        "filename": "go/src/infra/libs/skylab/inventory/device.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2022-04-14T20:12:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8b3e5593_d237c0e2",
       "revId": "0bdc54c7e9b5cd795c1c4f28c249b3b3c7654a0c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -121,6 +193,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e62695e5_5fb5d513",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/peripherals.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2022-04-14T20:12:07Z",
+      "side": 1,
+      "message": "Done.\n\nIs it not allowed to simply import these enums across these protos from UFS preripherals.proto?",
+      "parentUuid": "0dbb98cb_e44e0e46",
+      "revId": "0bdc54c7e9b5cd795c1c4f28c249b3b3c7654a0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c2056ab6_2ca92b7d",
@@ -134,6 +224,24 @@
       "writtenOn": "2022-04-07T17:57:45Z",
       "side": 1,
       "message": "same",
+      "revId": "0bdc54c7e9b5cd795c1c4f28c249b3b3c7654a0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff9227a8_d96b87d9",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/peripherals.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2022-04-14T20:12:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c2056ab6_2ca92b7d",
       "revId": "0bdc54c7e9b5cd795c1c4f28c249b3b3c7654a0c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -187,6 +295,24 @@
       "side": 1,
       "message": "+1 on either `peripheral_wifi_features` or `wifi_features`",
       "parentUuid": "62dff3b3_d45a2a97",
+      "revId": "0bdc54c7e9b5cd795c1c4f28c249b3b3c7654a0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d80984b_60457860",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/fleet.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 1825,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2022-04-14T20:12:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb6dfbe4_5e5965a4",
       "revId": "0bdc54c7e9b5cd795c1c4f28c249b3b3c7654a0c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
