@@ -45,6 +45,12 @@ func cmdCreateModel(authOpt *auth.Options) *subcommands.Command {
 				The rationale is that large commits provide a weak signal of file
 				relatedness and are expensive to process, O(N^2).
 			`))
+			r.Flags.StringVar(&r.mlModelDir, "ml-model-dir", "", text.Doc(`
+				Path to the directory with the tensorflow SavedModel.
+				Normally it is coming from CIPD package "chromium/rts/model"
+				and precomputed by "rts-chromium create-model" command. By
+				default an ml model will not be applied
+			`))
 
 			r.ev.LogProgressInterval = 100
 			r.ev.RegisterFlags(&r.Flags)
@@ -57,9 +63,13 @@ type createModelRun struct {
 	baseCommandRun
 	modelDir string
 
-	checkout    string
-	loadOptions git.LoadOptions
-	fg          *git.Graph
+	checkout     string
+	loadOptions  git.LoadOptions
+	fg           *git.Graph
+	mlModelDir   string
+	builder      string
+	testSuite    string
+	stabilityMap map[string]bqStabilityRow
 
 	ev eval.Eval
 
@@ -166,18 +176,18 @@ func (r *createModelRun) writeFileGraph(ctx context.Context, fileName string) er
 func (r *createModelRun) writeStrategyConfig(ctx context.Context, fileName string) error {
 	// Compute max distance for change-log-based strategy.
 	logging.Infof(ctx, "Computing stats for the change-log-based strategy...")
-	changeLogRes, err := r.ev.EvaluateSafety(ctx, r.evalStrategy(&git.EdgeReader{
+	changeLogRes, err := r.ev.EvaluateSafety(ctx, r.evalStrategy(ctx, &git.EdgeReader{
 		ChangeLogDistanceFactor: 1,
-	}))
+	}, true))
 	if err != nil {
 		return err
 	}
 
 	// Compute max distance for file-structured-based strategy.
 	logging.Infof(ctx, "Computing stats for the file-structure-based strategy...")
-	fsRes, err := r.ev.EvaluateSafety(ctx, r.evalStrategy(&git.EdgeReader{
+	fsRes, err := r.ev.EvaluateSafety(ctx, r.evalStrategy(ctx, &git.EdgeReader{
 		FileStructureDistanceFactor: 1,
-	}))
+	}, true))
 	if err != nil {
 		return err
 	}
@@ -189,12 +199,12 @@ func (r *createModelRun) writeStrategyConfig(ctx context.Context, fileName strin
 		ChangeLogDistanceFactor:     100 / float64(changeLogRes.RejectionClosestDistanceStats.MaxNonInf),
 		FileStructureDistanceFactor: 100 / float64(fsRes.RejectionClosestDistanceStats.MaxNonInf),
 	}
-	res, err := r.ev.Run(ctx, r.evalStrategy(er))
+	res, err := r.ev.Run(ctx, r.evalStrategy(ctx, er, false))
 	if err != nil {
 		return err
 	}
 
-	eval.PrintResults(res, os.Stdout, 0.97)
+	eval.PrintResults(res, os.Stdout, 0)
 	cfgBytes, err := protojson.Marshal(&GitBasedStrategyConfig{
 		ChangeLogDistanceFactor:     float32(er.ChangeLogDistanceFactor),
 		FileStructureDistanceFactor: float32(er.FileStructureDistanceFactor),
