@@ -4,4 +4,4 @@
 
 package tlw
 
-//go:generate cproto
+//go:generate cproto -verbose

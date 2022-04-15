@@ -8,6 +8,8 @@ package unifiedfleet.api.v1.models.chromeos.lab;
 
 option go_package = "infra/unifiedfleet/api/v1/models/chromeos/lab;ufspb";
 
+import "google/protobuf/timestamp.proto";
+
 // NEXT TAG: 12
 message Servo {
   reserved 6;
@@ -25,6 +27,8 @@ message Servo {
   repeated string servo_component = 11;
   // b/190538710 optional docker container name if servod is running in docker
   string docker_container_name = 10;
+  // usb_device contains details of the servo's plugged usb stick.
+  ServoUSBDevice servo_usb_device = 12;
 }
 
 // Servo Setup Type describes the capabilities of servos.
@@ -72,4 +76,14 @@ message ServoTopologyItem  {
   //   '2'    - port on servo hub (part of servo_v4 or servo_v4.1) connected to the smart-hub
   // The same path will look '1-6.2' if connected servo_v4 directly to the labstation.
   string usb_hub_port = 4;
+}
+
+// ServoUSBDevice describes details of the servo's plugged usb stick.
+message ServoUSBDevice {
+  // serial provides the serial number of the usb device.
+  string serial = 1;
+  // manufacturer provides the manufacturer name of the usb device.
+  string manufacturer = 2;
+  // update_time provides the last update/detect time of this usb device.
+  google.protobuf.Timestamp update_time = 3;
 }

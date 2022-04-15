@@ -4,4 +4,4 @@
 
 package bootstrap
 
-//go:generate cproto
+//go:generate cproto -verbose
