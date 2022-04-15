@@ -7,10 +7,12 @@ package metrics
 import (
 	"context"
 	"fmt"
+	"time"
 
 	"go.chromium.org/luci/common/errors"
 
 	"infra/cros/recovery/internal/execs"
+	"infra/cros/recovery/internal/log"
 	"infra/cros/recovery/logger/metrics"
 )
 
@@ -46,4 +48,33 @@ func CountFailedRepairFromMetrics(ctx context.Context, taskName string, info *ex
 		failedRepairCount += 1
 	}
 	return failedRepairCount, nil
+}
+
+// DurationUSBDeviceLast determines the time elapsed since last time the USB-Drive
+// on the current hostname being replaced.
+func DurationUSBDeviceLast(ctx context.Context, info *execs.ExecInfo) (time.Duration, error) {
+	metric := info.RunArgs.Metrics
+	if metric == nil {
+		return 0, errors.Reason("duration usb device last: karte metric has not been initialized").Err()
+	}
+	karteQuery := &metrics.Query{
+		//TODO(gregorynisbet): When karte's Search API is capable of taking in asset tag,
+		// change the query to use asset tag instead of using hostname.
+		Hostname:   info.RunArgs.DUT.Name,
+		ActionKind: metrics.USBkeyDetectionKind,
+	}
+	queryRes, err := metric.Search(ctx, karteQuery)
+	if err != nil {
+		return 0, errors.Annotate(err, "duration usb device last").Err()
+	}
+	matchedQueryResCount := len(queryRes.Actions)
+	if matchedQueryResCount == 0 {
+		return 0, errors.Reason("duration usb device last: no previous usb detection record found for this hostname: %q", info.RunArgs.DUT.Name).Err()
+	}
+	// Grabbing the most recent Karte response for the USB detection event.
+	karteAction := queryRes.Actions[0]
+	lastDetectionTime := karteAction.StopTime
+	timeElapsed := time.Now().Sub(lastDetectionTime)
+	log.Infof(ctx, "Time elapsed since last time USB-Drive replacement on hostname: %s: %v", info.RunArgs.DUT.Name, timeElapsed)
+	return timeElapsed, nil
 }
