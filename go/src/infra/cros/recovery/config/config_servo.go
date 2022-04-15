@@ -61,6 +61,7 @@ func servoRepairPlan() *Plan {
 			"servo_ec_check",
 			"set_state_broken",
 			"servo_detect_usbkey",
+			"servo_update_usbkey_history",
 			"update_servo_type_label",
 			"set_state_working",
 		},
@@ -1004,6 +1005,27 @@ func servoRepairPlan() *Plan {
 				ExecTimeout:   &durationpb.Duration{Seconds: 300},
 				ExecExtraArgs: []string{"reboot_timeout:10"},
 				RunControl:    RunControl_RUN_ONCE,
+			},
+			"servo_update_usbkey_history": {
+				Docs: []string{
+					"Try to update the information of the servo usbkey in inventory and karte.",
+				},
+				Dependencies: []string{
+					"servo_point_usb_drive_to_servo_host",
+				},
+				ExecName:               "servo_update_usbkey_history",
+				AllowFailAfterRecovery: true,
+			},
+			"servo_point_usb_drive_to_servo_host": {
+				Docs: []string{
+					"Try to use servod command to point USB-Drive to servo host",
+					"to be sure that the host from which we are looking is detecting the USB device.",
+				},
+				Dependencies: []string{
+					"servo_servod_echo_host",
+				},
+				ExecExtraArgs: []string{"command:image_usbkey_dev"},
+				ExecName:      "servo_check_servod_control",
 			},
 		},
 	}
