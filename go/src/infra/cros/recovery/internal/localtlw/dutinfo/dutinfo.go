@@ -249,6 +249,11 @@ func createServoHost(p *ufslab.Peripherals, ds *ufslab.DutState) *tlw.ServoHost 
 			SerialNumber:    p.GetServo().GetServoSerial(),
 			FirmwareChannel: convertFirmwareChannel(p.GetServo().GetServoFwChannel()),
 			Type:            p.GetServo().GetServoType(),
+			USBDevice: &tlw.ServoUSBDevice{
+				Serial:       p.GetServo().GetServoUsbDevice().GetSerial(),
+				Manufacturer: p.GetServo().GetServoUsbDevice().GetManufacturer(),
+				UpdateTime:   p.GetServo().GetServoUsbDevice().GetUpdateTime(),
+			},
 		},
 		SmartUsbhubPresent: p.GetSmartUsbhub(),
 		ServoTopology:      convertServoTopologyFromUFS(p.GetServo().GetServoTopology()),

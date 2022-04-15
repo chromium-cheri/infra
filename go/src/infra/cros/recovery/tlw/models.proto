@@ -11,6 +11,8 @@ option go_package = "infra/cros/recovery/tlw;tlw";
 import "google/protobuf/duration.proto";
 import "go.chromium.org/chromiumos/config/proto/chromiumos/config/api/test/xmlrpc/xmlrpc.proto";
 
+import "google/protobuf/timestamp.proto";
+
 // RunRequest represents result of executed command.
 message RunRequest {
   // Resource name
@@ -175,4 +177,14 @@ message ServodOptions {
 	bool use_cr50_config = 6;
   // Use recovery mode when start servod.
 	bool recovery_mode = 7;
+}
+
+// ServoUSBDevice describes details of the servo's plugged usb stick.
+message ServoUSBDevice {
+  // serial provides the serial number of the usb device.
+  string serial = 1;
+  // manufacturer provides the manufacturer name of the usb device.
+  string manufacturer = 2;
+  // update_time provides the last update/detect time of this usb device.
+  google.protobuf.Timestamp update_time = 3;
 }
