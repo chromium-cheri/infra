@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d541f84a_9dc06c28",
+        "filename": "go/src/infra/cros/recovery/config/config_servo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1011,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-04-15T23:34:34Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d71726e1_b24ce891",
+      "range": {
+        "startLine": 1011,
+        "startChar": 59,
+        "endLine": 1011,
+        "endChar": 62
+      },
+      "revId": "64d583a66d58bfd443259bf55c6801c8a92cb66c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d9911f4c_59c6d714",
@@ -54,6 +78,24 @@
       "writtenOn": "2022-04-14T01:48:14Z",
       "side": 1,
       "message": "i think dependency use only on labstation. and only if we have servo serial.",
+      "revId": "64d583a66d58bfd443259bf55c6801c8a92cb66c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "292f9128_6c58eb96",
+        "filename": "go/src/infra/cros/recovery/config/config_servo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1013,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-04-15T23:34:34Z",
+      "side": 1,
+      "message": "Make these two into condition block",
+      "parentUuid": "d9911f4c_59c6d714",
       "revId": "64d583a66d58bfd443259bf55c6801c8a92cb66c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -81,6 +123,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e415384_51d0de72",
+        "filename": "go/src/infra/cros/recovery/config/config_servo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1019,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-04-15T23:34:34Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "fac5f27e_51299545",
+      "range": {
+        "startLine": 1019,
+        "startChar": 4,
+        "endLine": 1019,
+        "endChar": 36
+      },
+      "revId": "64d583a66d58bfd443259bf55c6801c8a92cb66c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e6051b14_60b86c2b",
@@ -94,6 +160,24 @@
       "writtenOn": "2022-04-14T01:48:14Z",
       "side": 1,
       "message": "please set dependency o servod echo to be sure wit working before we will try.",
+      "revId": "64d583a66d58bfd443259bf55c6801c8a92cb66c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a69a0a1_73ef0c0e",
+        "filename": "go/src/infra/cros/recovery/config/config_servo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1021,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-04-15T23:34:34Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e6051b14_60b86c2b",
       "revId": "64d583a66d58bfd443259bf55c6801c8a92cb66c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
