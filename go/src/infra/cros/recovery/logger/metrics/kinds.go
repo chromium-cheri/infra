@@ -19,4 +19,10 @@ const (
 	// ServoEachDeviceFwUpdateKind is the actionkind for query the record for each
 	// of the servo device's fw update information.
 	ServoEachDeviceFwUpdateKind = "servo_firmware_update_%s"
+	// USBkeyDetectionKind is the actionKind for query the
+	// record for the DUT's servo's USB-drive.
+	USBkeyDetectionKind = "servo_usbkey_detection"
+	// USBKeyReplacedInfoKind is the actionKind for query the
+	// record for DUT's old/replaced USB-drive.
+	USBKeyReplacedKind = "servo_usbkey_replaced_detection"
 )
