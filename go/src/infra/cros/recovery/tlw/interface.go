@@ -345,7 +345,7 @@ const (
 	BluetoothPeerStateBroken BluetoothPeerState = "BROKEN"
 )
 
-// BluetoothPeer peer devices
+// A BluetoothPeerHost is a peer device
 type BluetoothPeerHost struct {
 	// Name is the resource name.
 	Name string
