@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b046510c_c9758220",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-04-17T22:45:36Z",
+      "side": 1,
+      "message": "LGTM, with a request for clarification about the goal for this change. \n\n",
+      "revId": "eebd9d50986699bb9a63df92ae336bdc7de2b3d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66706419_ac677c9e",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-04-17T22:45:36Z",
+      "side": 1,
+      "message": "Is the intent of the changes in this function to create a different variable name for each error? \n\nThat is fine by itself, but does not seem related to the intent of the check SA4006 that is un-suppressed in this CL: https://staticcheck.io/docs/checks/#SA4006",
+      "range": {
+        "startLine": 491,
+        "startChar": 0,
+        "endLine": 491,
+        "endChar": 1
+      },
+      "revId": "eebd9d50986699bb9a63df92ae336bdc7de2b3d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
