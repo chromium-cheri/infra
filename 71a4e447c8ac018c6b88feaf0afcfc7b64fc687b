@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "523d5954_33c0d07a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-04-17T23:09:42Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "71a4e447c8ac018c6b88feaf0afcfc7b64fc687b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16987739_6bf83bc1",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_usbkey_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-04-17T23:09:42Z",
+      "side": 1,
+      "message": "probably need to check if previous value is not empty.",
+      "range": {
+        "startLine": 90,
+        "startChar": 5,
+        "endLine": 90,
+        "endChar": 28
+      },
+      "revId": "71a4e447c8ac018c6b88feaf0afcfc7b64fc687b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b3cb04e_5bd094c1",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_usbkey_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-04-17T23:09:42Z",
+      "side": 1,
+      "message": "if the previous update time is nil then there is no previous data and probably we do not need to create metrics here.",
+      "range": {
+        "startLine": 92,
+        "startChar": 3,
+        "endLine": 92,
+        "endChar": 15
+      },
+      "revId": "71a4e447c8ac018c6b88feaf0afcfc7b64fc687b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
