@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "2b68789c_0f3efc23",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-04-18T19:07:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "128ec36b_6e539959",
+      "range": {
+        "startLine": 7,
+        "startChar": 28,
+        "endLine": 7,
+        "endChar": 35
+      },
+      "revId": "ed0b3b86e5af43e263010f0225db38c8177f6fd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "78e0e1be_5766342a",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -54,6 +78,30 @@
       "writtenOn": "2022-04-18T18:42:22Z",
       "side": 1,
       "message": "Seems like this method does not use paris anymore?",
+      "range": {
+        "startLine": 355,
+        "startChar": 0,
+        "endLine": 355,
+        "endChar": 106
+      },
+      "revId": "ed0b3b86e5af43e263010f0225db38c8177f6fd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "392c4bd1_9fe202cf",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/labstation/add_labstation.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-04-18T19:07:41Z",
+      "side": 1,
+      "message": "Yes, extracted logic as preparation for future removing the method.",
+      "parentUuid": "11a44639_abf8457b",
       "range": {
         "startLine": 355,
         "startChar": 0,
