@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9dc16b90_732b94fd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-04-18T17:11:54Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4dac7b82_b3ba40f7",
+      "revId": "0ac20b76a5fab3c84ac192524d8b505de5365b35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3114a44e_4873f538",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "87ba8596_8ed69f04",
+        "filename": "go/src/infra/cros/recovery/config/config_servo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 844,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-04-18T17:11:54Z",
+      "side": 1,
+      "message": "good catch.  I missed the case when it need to be used.",
+      "parentUuid": "3114a44e_4873f538",
+      "revId": "0ac20b76a5fab3c84ac192524d8b505de5365b35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "60ba084e_d6c85ed9",
@@ -48,6 +84,24 @@
       "writtenOn": "2022-04-18T16:36:52Z",
       "side": 1,
       "message": "Was set_state_servod_dut_controller missing moved?",
+      "revId": "0ac20b76a5fab3c84ac192524d8b505de5365b35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45eaab30_83972eaf",
+        "filename": "go/src/infra/cros/recovery/config/config_servo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 900,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-04-18T17:11:54Z",
+      "side": 1,
+      "message": "removed as duplicate",
+      "parentUuid": "60ba084e_d6c85ed9",
       "revId": "0ac20b76a5fab3c84ac192524d8b505de5365b35",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
