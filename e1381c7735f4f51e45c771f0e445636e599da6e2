@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d105676_d143ff79",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/io/io.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2022-04-18T19:08:45Z",
+      "side": 1,
+      "message": "This could be within the `if` statement.",
+      "revId": "e1381c7735f4f51e45c771f0e445636e599da6e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
