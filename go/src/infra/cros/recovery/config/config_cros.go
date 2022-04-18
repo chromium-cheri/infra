@@ -53,6 +53,18 @@ func CrosDeployConfig() *Configuration {
 	}
 }
 
+// CrosReserveConfig provides config for reserve cros setup in the lab task.
+func CroReserveConfig() *Configuration {
+	return &Configuration{
+		PlanNames: []string{
+			PlanCrOS,
+		},
+		Plans: map[string]*Plan{
+			PlanCrOS: setAllowFail(crosReservePlan(), false),
+		},
+	}
+}
+
 // crosClosePlan provides plan to close cros repair/deploy tasks.
 func crosClosePlan() *Plan {
 	return &Plan{

@@ -17,4 +17,6 @@ const (
 	// Task used to execute custom plans.
 	// Configuration has to be provided by the user.
 	Custom TaskName = "custom"
+	// Task used to reserve device in the lab.
+	Reserve TaskName = "reserve"
 )

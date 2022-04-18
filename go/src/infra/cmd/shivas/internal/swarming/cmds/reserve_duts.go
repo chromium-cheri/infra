@@ -5,6 +5,7 @@
 package tasks
 
 import (
+	"context"
 	"fmt"
 	"os/user"
 
@@ -15,6 +16,9 @@ import (
 	"go.chromium.org/luci/common/errors"
 
 	"infra/cmd/shivas/site"
+	"infra/cros/recovery/tasknames"
+	"infra/libs/skylab/buildbucket"
+	"infra/libs/skylab/buildbucket/labpack"
 	"infra/libs/swarming"
 )
 
@@ -24,6 +28,7 @@ type reserveDuts struct {
 	envFlags  site.EnvFlags
 
 	manualRepair   bool
+	paris          bool
 	expirationMins int
 }
 
@@ -41,6 +46,7 @@ var ReserveDutsCmd = &subcommands.Command{
 		c.envFlags.Register(&c.Flags)
 		c.Flags.BoolVar(&c.manualRepair, "manual-repair", false, "Reserve the dut for manual repair.")
 		c.Flags.IntVar(&c.expirationMins, "expiration-mins", 120, "The expiration minutes of the repair request.")
+		c.Flags.BoolVar(&c.paris, "paris", false, "Use PARIS rather than legacy flow (dogfood).")
 		return c
 	},
 }
@@ -71,13 +77,22 @@ func (c *reserveDuts) innerRun(a subcommands.Application, args []string, env sub
 
 	successMap := make(map[string]*swarming.TaskInfo)
 	errorMap := make(map[string]error)
+	var bc buildbucket.Client
 	for _, host := range args {
 		// TODO(crbug/1128496): update state directly in the UFS without creating the swarming task
 		var task *swarming.TaskInfo
-		if c.manualRepair {
-			task, err = creator.SetManualRepair(ctx, e.SwarmingServiceAccount, host, user.Username, c.expirationMins*60)
+		if c.paris {
+			// Use PARIS.
+			fmt.Fprintf(a.GetErr(), "Using PARIS for %q\n", host)
+			task, err = scheduleReserveBuilder(ctx, bc, e, host)
+
 		} else {
-			task, err = creator.ReserveDUT(ctx, e.SwarmingServiceAccount, host, user.Username, c.expirationMins*60)
+
+			if c.manualRepair {
+				task, err = creator.SetManualRepair(ctx, e.SwarmingServiceAccount, host, user.Username, c.expirationMins*60)
+			} else {
+				task, err = creator.ReserveDUT(ctx, e.SwarmingServiceAccount, host, user.Username, c.expirationMins*60)
+			}
 		}
 		if err != nil {
 			errorMap[host] = err
@@ -87,4 +102,31 @@ func (c *reserveDuts) innerRun(a subcommands.Application, args []string, env sub
 	}
 	creator.PrintResults(a.GetOut(), successMap, errorMap)
 	return nil
+}
+
+// ScheduleReserveBuilder schedules a labpack Buildbucket builder/recipe with the necessary arguments to run repair.
+func scheduleReserveBuilder(ctx context.Context, bc buildbucket.Client, e site.Environment, host string) (*swarming.TaskInfo, error) {
+	p := &labpack.Params{
+		UnitName:     host,
+		TaskName:     string(tasknames.Reserve),
+		AdminService: e.AdminService,
+		// NOTE: We use the UFS service, not the Inventory service here.
+		InventoryService: e.UnifiedFleetService,
+		NoStepper:        false,
+		NoMetrics:        false,
+		UpdateInventory:  true,
+		// TODO(gregorynisbet): Pass config file to labpack task.
+		Configuration: "",
+	}
+	taskID, err := labpack.ScheduleTask(ctx, bc, labpack.CIPDProd, p)
+	if err != nil {
+		return nil, err
+	}
+	taskInfo := &swarming.TaskInfo{
+		// Use an ID format that makes it extremely obvious that we're dealing with a
+		// buildbucket invocation number rather than a swarming task.
+		ID:      fmt.Sprintf("buildbucket:%d", taskID),
+		TaskURL: bc.BuildURL(taskID),
+	}
+	return taskInfo, nil
 }
