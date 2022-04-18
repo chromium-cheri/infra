@@ -11,13 +11,19 @@ import (
 	"regexp"
 	"strings"
 
+	"go.chromium.org/luci/auth"
+	"go.chromium.org/luci/common/api/gerrit"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
+	"go.chromium.org/luci/hardcoded/chromeinfra"
 
 	"infra/rts"
 	"infra/rts/filegraph/git"
 	"infra/rts/presubmit/eval"
 	evalpb "infra/rts/presubmit/eval/proto"
+
+	"cloud.google.com/go/bigquery"
+	"cloud.google.com/go/storage"
 )
 
 // The range of the number of changed files to enable RTS.
@@ -103,7 +109,81 @@ func (r *selectRun) selectTests(skipFile func(*TestFile) error) (err error) {
 	return
 }
 
-func (r *createModelRun) evalStrategy(er *git.EdgeReader) eval.Strategy {
+// selectTests calls skipFile for individual tests that should be skipped
+// additionally using the provided ML model to infer features.
+// May return an error annotated with disableRTS tag and the message explaining
+// why RTS was disabled.
+func (r *selectRun) selectIndividualTests(ctx context.Context, skipTest func(string, string) error) (err error) {
+	// Disable RTS if the number of files is unusual.
+	if len(r.changedFiles) < minChangedFiles || len(r.changedFiles) > maxChangedFiles {
+		return errors.Reason(
+			"%d files were changed, which is outside of [%d, %d] range",
+			len(r.changedFiles),
+			minChangedFiles,
+			maxChangedFiles,
+		).Tag(disableRTS).Err()
+	}
+
+	// Check if any of the changed files requires all tests.
+	if !r.ignoreExceptions {
+		for f := range r.changedFiles {
+			if requireAllTestsRegexp.MatchString(f) {
+				return errors.Reason(
+					"%q was changed, which matches regexp %s",
+					f,
+					requireAllTests,
+				).Tag(disableRTS).Err()
+			}
+		}
+	}
+
+	// Collect the stability info for this run if we're apply the ML features
+	authOpt := chromeinfra.DefaultAuthOptions()
+	authOpt.Scopes = append(authOpt.Scopes, bigquery.Scope, gerrit.OAuthScope, storage.ScopeReadOnly)
+	var bqClient *bigquery.Client
+	if bqClient, err = newBQClient(ctx, auth.NewAuthenticator(ctx, auth.InteractiveLogin, authOpt)); err != nil {
+		return errors.Annotate(err, "failed to create BigQuery client").Err()
+	}
+	stabilityMap, err := getFileToStabilityRowsMap(ctx, bqClient, r.builder, "")
+
+	if err != nil {
+		return err
+	}
+
+	r.strategy.RunQuery(r.changedFiles.ToSlice(), func(fileName string, af rts.Affectedness) bool {
+		if _, ok := stabilityMap[fileName]; ok {
+			// Set the distances for all rows that use this file
+			for i, row := range stabilityMap[fileName] {
+				tempRow := row
+				tempRow.Distance = af.Distance
+				stabilityMap[fileName][i] = tempRow
+			}
+		}
+		// This file too close to skip it.
+		return true
+	})
+
+	var allRows []bqStabilityRow
+	for _, fileRows := range stabilityMap {
+		for _, row := range fileRows {
+			allRows = append(allRows, row)
+		}
+	}
+
+	predictions, err := fileInferMlModel(0, allRows, r.mlModelDir)
+
+	for i := range predictions {
+		if predictions[i] > r.strategy.MaxDistance {
+			err = skipTest(allRows[i].TestSuite, allRows[i].TestId)
+			if err != nil {
+				return err
+			}
+		}
+	}
+	return
+}
+
+func (r *createModelRun) evalStrategy(ctx context.Context, er *git.EdgeReader, is_cal bool) eval.Strategy {
 	s := &git.SelectionStrategy{
 		Graph:      r.fg,
 		EdgeReader: er,
@@ -116,7 +196,7 @@ func (r *createModelRun) evalStrategy(er *git.EdgeReader) eval.Strategy {
 		},
 	}
 
-	return func(ctx context.Context, in eval.Input, out *eval.Output) error {
+	return func(ctx context.Context, in eval.Input, out *eval.Output, threadId int) error {
 		for _, f := range in.ChangedFiles {
 			switch {
 			case f.Repo != "https://chromium.googlesource.com/chromium/src":
@@ -126,8 +206,30 @@ func (r *createModelRun) evalStrategy(er *git.EdgeReader) eval.Strategy {
 			}
 		}
 
+		// Get the distance
 		if err := s.SelectEval(ctx, in, out); err != nil {
 			return err
+		}
+
+		// If we're generating a ML based model and not calibrating the
+		// edge reader we can modify the distance
+		if !is_cal && r.mlModelDir != "" {
+			var rows = make([]bqStabilityRow, len(in.TestVariants))
+			for i := range in.TestVariants {
+				row := r.stabilityMap[in.TestVariants[i].Id]
+				row.Distance = out.TestVariantAffectedness[i].Distance
+				row.UseDistance = out.TestVariantAffectedness[i].Distance != 0.0
+				rows[i] = row
+			}
+
+			predictions, err := fileInferMlModel(threadId, rows, r.mlModelDir)
+			if err != nil {
+				return err
+			}
+
+			for i := range out.TestVariantAffectedness {
+				out.TestVariantAffectedness[i] = rts.Affectedness{Distance: predictions[i]}
+			}
 		}
 
 		// No matter what filegraph said, never skip certain tests.

@@ -58,6 +58,16 @@ func cmdSelect() *subcommands.Command {
 				The target fraction of bad changes to be caught by the selection strategy.
 				It must be a value in (0.0, 1.0) range.
 			`))
+			r.Flags.StringVar(&r.mlModelDir, "ml-model-dir", "", text.Doc(`
+				Path to the directory with the tensorflow SavedModel.
+				Normally it is coming from CIPD package "chromium/rts/model"
+				and precomputed by "rts-chromium create-model" command. By
+				default an ml model will not be applied
+			`))
+			r.Flags.StringVar(&r.builder, "builder", "", text.Doc(`
+				The test builder being selected. Only applicable if ml-model-dir
+				was set.
+			`))
 			r.Flags.BoolVar(&r.ignoreExceptions, "ignore-exceptions", false, "For debugging. Whether we should ignore exceptions.")
 			return r
 		},
@@ -74,6 +84,8 @@ type selectRun struct {
 	out                string
 	targetChangeRecall float64
 	ignoreExceptions   bool
+	mlModelDir         string
+	builder            string
 
 	// Indirect input.
 
@@ -125,7 +137,7 @@ func (r *selectRun) Run(a subcommands.Application, args []string, env subcommand
 	logging.Infof(ctx, "chosen threshold: %f", r.strategy.MaxDistance)
 
 	// Select the tests and write .filter files.
-	err := r.writeFilterFiles()
+	err := r.writeFilterFiles(ctx)
 	if disableRTS.In(err) {
 		logging.Warningf(ctx, "disabling RTS: %s", err)
 		err = nil
@@ -134,17 +146,27 @@ func (r *selectRun) Run(a subcommands.Application, args []string, env subcommand
 }
 
 // writeFilterFiles writes filter files in r.filterFilesDir directory.
-func (r *selectRun) writeFilterFiles() error {
+func (r *selectRun) writeFilterFiles(ctx context.Context) error {
 	// Maps a test target to the list of tests to skip.
 	testsToSkip := map[string][]string{}
-	err := r.selectTests(func(testFileToSkip *TestFile) error {
-		for _, target := range testFileToSkip.TestTargets {
-			testsToSkip[target] = append(testsToSkip[target], testFileToSkip.TestNames...)
+	if r.mlModelDir == "" {
+		err := r.selectTests(func(testFileToSkip *TestFile) error {
+			for _, target := range testFileToSkip.TestTargets {
+				testsToSkip[target] = append(testsToSkip[target], testFileToSkip.TestNames...)
+			}
+			return nil
+		})
+		if err != nil {
+			return err
 		}
-		return nil
-	})
-	if err != nil {
-		return err
+	} else {
+		err := r.selectIndividualTests(ctx, func(target string, testToSkip string) error {
+			testsToSkip[target] = append(testsToSkip[target], testToSkip)
+			return nil
+		})
+		if err != nil {
+			return err
+		}
 	}
 
 	// Write the files.
