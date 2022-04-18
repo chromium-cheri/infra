@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4dac7b82_b3ba40f7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-04-18T16:36:52Z",
+      "side": 1,
+      "message": "Is this change a pure rename? If it isn\u0027t, please list in the commit message which actions are being changed (or removed) in addition to being renamed.",
+      "revId": "0ac20b76a5fab3c84ac192524d8b505de5365b35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3114a44e_4873f538",
+        "filename": "go/src/infra/cros/recovery/config/config_servo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 844,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-04-18T16:36:52Z",
+      "side": 1,
+      "message": "The conditions for `servo_has_serial` changed. Is that intentional?",
+      "revId": "0ac20b76a5fab3c84ac192524d8b505de5365b35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60ba084e_d6c85ed9",
+        "filename": "go/src/infra/cros/recovery/config/config_servo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 900,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-04-18T16:36:52Z",
+      "side": 1,
+      "message": "Was set_state_servod_dut_controller missing moved?",
+      "revId": "0ac20b76a5fab3c84ac192524d8b505de5365b35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
