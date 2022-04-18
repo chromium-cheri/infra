@@ -104,6 +104,24 @@
       "parentUuid": "60ba084e_d6c85ed9",
       "revId": "0ac20b76a5fab3c84ac192524d8b505de5365b35",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2590ccc5_5275ce65",
+        "filename": "go/src/infra/cros/recovery/config/config_servo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 900,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-04-18T17:35:27Z",
+      "side": 1,
+      "message": "Please include this in the commit message.\n\nI was thinking something like `We renamed all the servo actions. This change is a pure rename except for the following actions: ...`.\n\nI would slightly prefer it if you split the CL, but adding a note in the message is fine too.",
+      "parentUuid": "45eaab30_83972eaf",
+      "revId": "0ac20b76a5fab3c84ac192524d8b505de5365b35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
