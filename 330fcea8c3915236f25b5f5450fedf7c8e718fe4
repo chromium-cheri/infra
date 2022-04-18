@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "75af7afa_62b421fb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-04-18T19:34:18Z",
+      "side": 1,
+      "message": "Let me sync with lab-service to understand the vision and then come back with update.",
+      "revId": "330fcea8c3915236f25b5f5450fedf7c8e718fe4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d088aa22_01afd8dc",
@@ -36,6 +53,53 @@
         "startChar": 11,
         "endLine": 105,
         "endChar": 72
+      },
+      "revId": "330fcea8c3915236f25b5f5450fedf7c8e718fe4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "758a841c_7ac24fbe",
+        "filename": "go/src/infra/cros/recovery/tlw/models.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-04-18T19:34:18Z",
+      "side": 1,
+      "message": "I do not think we ok to use it outside UFS as we probably will not receive it from lab-services in future.\n\nProbably if that is belong public like go.chromium.org we can re0use it everywhere then?",
+      "parentUuid": "d088aa22_01afd8dc",
+      "range": {
+        "startLine": 105,
+        "startChar": 11,
+        "endLine": 105,
+        "endChar": 72
+      },
+      "revId": "330fcea8c3915236f25b5f5450fedf7c8e718fe4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9af4475a_c263d53d",
+        "filename": "go/src/infra/cros/recovery/tlw/models.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-04-18T19:34:18Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 134,
+        "startChar": 2,
+        "endLine": 134,
+        "endChar": 83
       },
       "revId": "330fcea8c3915236f25b5f5450fedf7c8e718fe4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
