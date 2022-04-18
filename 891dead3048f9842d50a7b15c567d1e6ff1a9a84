@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "affb0481_8763374c",
+        "filename": "go/src/infra/cros/recovery/internal/components/servo/servo_type.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-04-18T20:12:14Z",
+      "side": 1,
+      "message": "\"has\". since servo can have more than one component, same applies to below.",
+      "range": {
+        "startLine": 19,
+        "startChar": 33,
+        "endLine": 19,
+        "endChar": 35
+      },
+      "revId": "891dead3048f9842d50a7b15c567d1e6ff1a9a84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
