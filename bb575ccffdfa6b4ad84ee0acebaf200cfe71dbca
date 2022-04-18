@@ -87,6 +87,30 @@
       },
       "revId": "bb575ccffdfa6b4ad84ee0acebaf200cfe71dbca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c8b11a6_5e95ca1c",
+        "filename": "go/src/infra/cros/recovery/tlw/interface.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2022-04-18T19:46:47Z",
+      "side": 1,
+      "message": "But this is not correct English right now. Two indefinite articles in there. Also, StaticCheck might be okay but Effective Go recommends otherwise.",
+      "parentUuid": "03a01838_5a1536a0",
+      "range": {
+        "startLine": 348,
+        "startChar": 3,
+        "endLine": 348,
+        "endChar": 39
+      },
+      "revId": "bb575ccffdfa6b4ad84ee0acebaf200cfe71dbca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
