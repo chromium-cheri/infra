@@ -16,6 +16,29 @@
       "message": "I updated the enums to be imported rather than copied as having copies of these seems unnecessary. Please let me know if there is a reason to have copies rather than importing, I am new to proto usage.\n\nI believe this change would need to go with changes to the code itself so that it also uses the imported enum rather than the old enums which no longer exist. I can do that in this CL or in the next one, please let me know if that is okay.",
       "revId": "330fcea8c3915236f25b5f5450fedf7c8e718fe4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d088aa22_01afd8dc",
+        "filename": "go/src/infra/cros/recovery/tlw/models.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-04-18T17:19:22Z",
+      "side": 1,
+      "message": "this is nice. Reusing the same features, we only need to maintain one enum. I like it. I\u0027ll defer to Otabek to decide. I know he mentioned about decoupling the protos since recovery can also be used for other external customers who may not be using UFS. I wonder if we can do the same for wifi routerhost state as it is peripheral state.",
+      "range": {
+        "startLine": 105,
+        "startChar": 11,
+        "endLine": 105,
+        "endChar": 72
+      },
+      "revId": "330fcea8c3915236f25b5f5450fedf7c8e718fe4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
