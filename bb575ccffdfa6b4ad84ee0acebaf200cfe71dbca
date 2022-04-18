@@ -39,6 +39,30 @@
       },
       "revId": "bb575ccffdfa6b4ad84ee0acebaf200cfe71dbca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2cdefa7a_740ccb05",
+        "filename": "go/src/infra/cros/recovery/tlw/interface.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-04-18T19:15:25Z",
+      "side": 1,
+      "message": "Not necessarily. Extra articles are fine according to `staticcheck`.",
+      "parentUuid": "433accba_3a19217c",
+      "range": {
+        "startLine": 348,
+        "startChar": 3,
+        "endLine": 348,
+        "endChar": 39
+      },
+      "revId": "bb575ccffdfa6b4ad84ee0acebaf200cfe71dbca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
