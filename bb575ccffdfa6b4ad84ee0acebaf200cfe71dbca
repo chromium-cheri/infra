@@ -111,6 +111,30 @@
       },
       "revId": "bb575ccffdfa6b4ad84ee0acebaf200cfe71dbca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48453354_b4fd25bf",
+        "filename": "go/src/infra/cros/recovery/tlw/interface.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-04-18T20:38:06Z",
+      "side": 1,
+      "message": "Using indefinite articles generically is totally fine. `A cat is a type of animal` is a grammatical English sentence.\n\nWould folks prefer, like, `BluetoothPeerHost is a bluetooth peer device`?",
+      "parentUuid": "8c8b11a6_5e95ca1c",
+      "range": {
+        "startLine": 348,
+        "startChar": 3,
+        "endLine": 348,
+        "endChar": 39
+      },
+      "revId": "bb575ccffdfa6b4ad84ee0acebaf200cfe71dbca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
