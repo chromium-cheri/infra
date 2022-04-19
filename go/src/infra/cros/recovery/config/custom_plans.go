@@ -29,3 +29,24 @@ func DownloadImageToServoUSBDrive(gsImagePath, imageName string) *Configuration 
 	cp.GetActions()[targetAction].ExecExtraArgs = newArgs
 	return rc
 }
+
+// ReserveDutConfig creates configuration to reserve dut in UFS
+func ReserveDutConfig() *Configuration {
+	return &Configuration{
+		PlanNames: []string{
+			PlanCrOS,
+		},
+		Plans: map[string]*Plan{
+			PlanCrOS: setAllowFail(customReservePlan(), false),
+		},
+	}
+}
+
+// customeReservePlan creates plan to reserve dut
+func customReservePlan() *Plan {
+	return &Plan{
+		CriticalActions: []string{
+			"dut_state_reserved",
+		},
+	}
+}
