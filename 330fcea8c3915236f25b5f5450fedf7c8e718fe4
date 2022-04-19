@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "46c5c6e3_21be9813",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-04-19T20:07:15Z",
+      "side": 1,
+      "message": "I have talk with Xixuan and Allen and both are ok to extract it to chromiumos protos and then use them as like from go.chromium.org \n\nAs example of it:\n1) public https://pkg.go.dev/go.chromium.org/chromiumos/config/go/test/api?utm_source\u003dgodoc#ProvisionState\n2) internal in src/config/proto/chromiumos/test/api/provision_state.proto",
+      "parentUuid": "75af7afa_62b421fb",
+      "revId": "330fcea8c3915236f25b5f5450fedf7c8e718fe4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d088aa22_01afd8dc",
