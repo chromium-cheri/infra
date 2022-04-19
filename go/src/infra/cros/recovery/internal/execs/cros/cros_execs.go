@@ -13,8 +13,10 @@ import (
 
 	"go.chromium.org/luci/common/errors"
 
+	"infra/cros/dutstate"
 	"infra/cros/recovery/internal/components/cros"
 	"infra/cros/recovery/internal/execs"
+	"infra/cros/recovery/internal/execs/metrics"
 	"infra/cros/recovery/internal/log"
 	"infra/cros/recovery/internal/retry"
 )
@@ -366,6 +368,37 @@ func updateCrossystemExec(ctx context.Context, info *execs.ExecInfo) error {
 	return errors.Annotate(cros.UpdateCrossystem(ctx, run, command, val, checkAfterUpdate), "update crossystem").Err()
 }
 
+// checkTaskFailuresExec counts the number of times the task has
+// failed, and verifies if it is greater than a threshold number.
+func checkTaskFailuresExec(ctx context.Context, info *execs.ExecInfo) error {
+	argsMap := info.GetActionArgs(ctx)
+	taskName := argsMap.AsString(ctx, "task_name", "")
+	repairFailedCountTarget := argsMap.AsInt(ctx, "repair_failed_count", 49)
+	repairFailedCount, err := metrics.CountFailedRepairFromMetrics(ctx, taskName, info)
+	if err != nil {
+		return errors.Annotate(err, "check task failures").Err()
+	}
+	if repairFailedCount > repairFailedCountTarget {
+		log.Infof(ctx, "The number of repair attempts %d exceeded the threshold of %d", repairFailedCount, repairFailedCountTarget)
+		return nil
+	}
+	return errors.Reason("check failure count and set closing state: Fail count: %d", repairFailedCount).Err()
+}
+
+// setDutStateExec sets the state of the DUT to the value passed in
+// the action arguments.
+func setDutStateExec(ctx context.Context, info *execs.ExecInfo) error {
+	args := info.GetActionArgs(ctx)
+	newState := strings.ToUpper(args.AsString(ctx, "state", ""))
+	if newState == "" {
+		return errors.Reason("set dut state: state is not provided").Err()
+	}
+	log.Debugf(ctx, "Previous servo state: %s", info.RunArgs.DUT.State)
+	info.RunArgs.DUT.State = dutstate.State(newState)
+	log.Infof(ctx, "Set servo state to be: %s", newState)
+	return nil
+}
+
 func init() {
 	execs.Register("cros_ping", pingExec)
 	execs.Register("cros_ssh", sshExec)
@@ -387,4 +420,6 @@ func init() {
 	execs.Register("cros_switch_to_secure_mode", crosSwitchToSecureModeExec)
 	execs.Register("cros_enrollment_cleanup", enrollmentCleanupExec)
 	execs.Register("cros_update_crossystem", updateCrossystemExec)
+	execs.Register("cros_check_task_failures", checkTaskFailuresExec)
+	execs.Register("cros_set_dut_state", setDutStateExec)
 }
