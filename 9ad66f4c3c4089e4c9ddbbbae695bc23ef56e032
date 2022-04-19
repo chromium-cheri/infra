@@ -33,6 +33,24 @@
       "message": "just idea if we split it to actions:\n1) check if count reached 49 \n2) set dut-state\n\nthen we can re-use both actions in future and we can have (1) as conditions?\nAlso we can extend conditions for future.",
       "revId": "9ad66f4c3c4089e4c9ddbbbae695bc23ef56e032",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b1fb9eb_c8d0077d",
+        "filename": "go/src/infra/cros/recovery/config/config_cros.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-04-19T16:06:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8cf3efd1_9919802d",
+      "revId": "9ad66f4c3c4089e4c9ddbbbae695bc23ef56e032",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
