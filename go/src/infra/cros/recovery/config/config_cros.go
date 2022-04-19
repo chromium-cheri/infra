@@ -61,6 +61,7 @@ func crosClosePlan() *Plan {
 			"Servo-host logs",
 			"Remove in-use flag on servo-host",
 			"Remove request to reboot is servo is good",
+			"Check failure count and update closing state",
 		},
 		Actions: map[string]*Action{
 			"servo_state_is_working": {
@@ -134,6 +135,22 @@ func crosClosePlan() *Plan {
 					"wifi_router_host_present",
 				},
 				ExecName:               "update_peripheral_wifi_state",
+				AllowFailAfterRecovery: true,
+			},
+			"Check failure count and update closing state": {
+				Docs: []string{
+					"Check if the number of times the recovery task ",
+					"has failed is greater than a threshold value or ",
+					"not. If greater than the threshold, set the ",
+					"state for DUT to require manual repair. The ",
+					"typical value of the repair count threshold is ",
+					"49, following the conventions in LAPBACK.",
+				},
+				ExecName: "cros_check_failure_count_and_set_closing_state",
+				ExecExtraArgs: []string{
+					"task_name:recovery",
+					"repair_failed_count:49",
+				},
 				AllowFailAfterRecovery: true,
 			},
 		},

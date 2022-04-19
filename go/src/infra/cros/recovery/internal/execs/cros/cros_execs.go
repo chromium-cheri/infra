@@ -13,8 +13,10 @@ import (
 
 	"go.chromium.org/luci/common/errors"
 
+	"infra/cros/dutstate"
 	"infra/cros/recovery/internal/components/cros"
 	"infra/cros/recovery/internal/execs"
+	"infra/cros/recovery/internal/execs/metrics"
 	"infra/cros/recovery/internal/log"
 	"infra/cros/recovery/internal/retry"
 )
@@ -366,6 +368,25 @@ func updateCrossystemExec(ctx context.Context, info *execs.ExecInfo) error {
 	return errors.Annotate(cros.UpdateCrossystem(ctx, run, command, val, checkAfterUpdate), "update crossystem").Err()
 }
 
+// checkFailureCountAndSetClosingStateExec checks whether the
+// current task has failed more times than a threshold, and
+// accordingly, sets the state that manual repair is required.
+func checkFailureCountAndSetClosingStateExec(ctx context.Context, info *execs.ExecInfo) error {
+	argsMap := info.GetActionArgs(ctx)
+	taskName := argsMap.AsString(ctx, "task_name", "")
+	repairFailedCountTarget := argsMap.AsInt(ctx, "repair_failed_count", 49)
+	repairFailedCount, err := metrics.CountFailedRepairFromMetrics(ctx, taskName, info)
+	if err != nil {
+		return errors.Annotate(err, "check failure count and set closing state").Err()
+	}
+	if repairFailedCount > repairFailedCountTarget {
+		log.Infof(ctx, "Setting state to %q since number of repair attempts %d exceeded the threshold of %d", dutstate.NeedsManualRepair, repairFailedCount, repairFailedCountTarget)
+		info.RunArgs.DUT.State = dutstate.NeedsManualRepair
+		return nil
+	}
+	return errors.Reason("check failure count and set closing state: Fail count: %d", repairFailedCount).Err()
+}
+
 func init() {
 	execs.Register("cros_ping", pingExec)
 	execs.Register("cros_ssh", sshExec)
@@ -387,4 +408,5 @@ func init() {
 	execs.Register("cros_switch_to_secure_mode", crosSwitchToSecureModeExec)
 	execs.Register("cros_enrollment_cleanup", enrollmentCleanupExec)
 	execs.Register("cros_update_crossystem", updateCrossystemExec)
+	execs.Register("cros_check_failure_count_and_set_closing_state", checkFailureCountAndSetClosingStateExec)
 }
