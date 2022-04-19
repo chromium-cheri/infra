@@ -16,6 +16,57 @@
       "message": "this is cl with change id",
       "revId": "01f8d7e65ab023e619eab0b9a0bc68c23e705e17",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89137610_7ac82031",
+        "filename": "go/src/infra/cmd/shivas/internal/swarming/cmds/reserve_duts.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-04-19T20:11:26Z",
+      "side": 1,
+      "message": "Please do not rename this import.",
+      "revId": "01f8d7e65ab023e619eab0b9a0bc68c23e705e17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a03338c_ad9cef0e",
+        "filename": "go/src/infra/cmd/shivas/internal/swarming/cmds/reserve_duts_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-04-19T20:11:26Z",
+      "side": 1,
+      "message": "Please group the setup together.",
+      "revId": "01f8d7e65ab023e619eab0b9a0bc68c23e705e17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39dce86e_07e5944b",
+        "filename": "go/src/infra/cmd/shivas/internal/swarming/cmds/reserve_duts_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-04-19T20:11:26Z",
+      "side": 1,
+      "message": "Please check the state of the fake client in this test.",
+      "revId": "01f8d7e65ab023e619eab0b9a0bc68c23e705e17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
