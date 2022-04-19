@@ -151,6 +151,30 @@
       },
       "revId": "eebd9d50986699bb9a63df92ae336bdc7de2b3d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f27db8e_bf69445f",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-04-19T22:54:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "767661e9_f71ccff9",
+      "range": {
+        "startLine": 491,
+        "startChar": 77,
+        "endLine": 491,
+        "endChar": 84
+      },
+      "revId": "eebd9d50986699bb9a63df92ae336bdc7de2b3d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
