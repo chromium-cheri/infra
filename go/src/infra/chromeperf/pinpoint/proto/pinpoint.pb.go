@@ -915,6 +915,7 @@ type JobSpec struct {
 	// A batch identifier links multiple jobs together.
 	BatchId  string `protobuf:"bytes,11,opt,name=batch_id,json=batchId,proto3" json:"batch_id,omitempty"`
 	Priority int32  `protobuf:"varint,12,opt,name=priority,proto3" json:"priority,omitempty"`
+	InitialAttemptCount int32  `protobuf:"varint,13,opt,name=initial_attempt_count,proto3" json:"initial_attempt_count,omitempty"`
 }
 
 func (x *JobSpec) Reset() {
@@ -1043,6 +1044,13 @@ func (x *JobSpec) GetBatchId() string {
 func (x *JobSpec) GetPriority() int32 {
 	if x != nil {
 		return x.Priority
+	}
+	return 0
+}
+
+func (x *JobSpec) GetInitialAttemptCount() int32 {
+	if x != nil {
+		return x.InitialAttemptCount
 	}
 	return 0
 }
