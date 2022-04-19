@@ -103,6 +103,54 @@
       },
       "revId": "eebd9d50986699bb9a63df92ae336bdc7de2b3d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "767661e9_f71ccff9",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-04-19T22:22:08Z",
+      "side": 1,
+      "message": "We use the return name on line 521 to avoid duplicating error strings inside calls to `annotate`.",
+      "parentUuid": "edc46a89_e2781be4",
+      "range": {
+        "startLine": 491,
+        "startChar": 77,
+        "endLine": 491,
+        "endChar": 84
+      },
+      "revId": "eebd9d50986699bb9a63df92ae336bdc7de2b3d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed1251fa_022d0fc3",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-04-19T22:22:08Z",
+      "side": 1,
+      "message": "I am against naming it `err`.\n\nIf we have a case where the logic is complicated enough that we have to have separate error variables, I would prefer it if none of them get the default name.\n\nI am open to changing the name from `mainErr` to something else (except for `err` though).",
+      "parentUuid": "9c5017ad_9ce5c92d",
+      "range": {
+        "startLine": 491,
+        "startChar": 0,
+        "endLine": 491,
+        "endChar": 1
+      },
+      "revId": "eebd9d50986699bb9a63df92ae336bdc7de2b3d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
