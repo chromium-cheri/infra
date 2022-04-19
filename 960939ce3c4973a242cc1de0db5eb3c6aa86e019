@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "41151992_d7bc1f14",
+        "filename": "go/src/infra/cros/recovery/config/config_cros.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-04-19T18:11:31Z",
+      "side": 1,
+      "message": "Ack. \n\nThanks for explaining. I will keep this in mind for any future CLs. My understanding of the meaning of this flag was not correct.",
+      "parentUuid": "f6940954_7e25eea9",
+      "range": {
+        "startLine": 151,
+        "startChar": 4,
+        "endLine": 151,
+        "endChar": 33
+      },
+      "revId": "960939ce3c4973a242cc1de0db5eb3c6aa86e019",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d3d7fda8_2dca4045",
@@ -81,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e94b428_fe0d480e",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-04-19T18:11:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d3d7fda8_2dca4045",
+      "range": {
+        "startLine": 371,
+        "startChar": 0,
+        "endLine": 386,
+        "endChar": 1
+      },
+      "revId": "960939ce3c4973a242cc1de0db5eb3c6aa86e019",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ca7527fa_c638f8f8",
@@ -94,6 +142,30 @@
       "writtenOn": "2022-04-19T16:49:49Z",
       "side": 1,
       "message": "please more to internal/execs/dut/dut_execs.go with other states.",
+      "range": {
+        "startLine": 388,
+        "startChar": 0,
+        "endLine": 400,
+        "endChar": 1
+      },
+      "revId": "960939ce3c4973a242cc1de0db5eb3c6aa86e019",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb5242b2_3f73d6e6",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-04-19T18:11:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca7527fa_c638f8f8",
       "range": {
         "startLine": 388,
         "startChar": 0,
