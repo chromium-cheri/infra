@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7803dae_7170beea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-04-19T01:24:17Z",
+      "side": 1,
+      "message": "Otabek, this CL adds the final check to count if the number of repair failures is greater than the threshold, and based on that, sets the DUT state to need manual repair.\n\nCan you kindly review this? ",
+      "revId": "9ad66f4c3c4089e4c9ddbbbae695bc23ef56e032",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
