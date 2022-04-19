@@ -10,9 +10,9 @@ view.
 WITH
   latest_builds AS (
   SELECT
-    b.builder.project,
-    b.builder.bucket,
-    b.builder.builder,
+    project,
+    bucket,
+    builder,
     JSON_EXTRACT_SCALAR(input.properties, "$.builder_group") as buildergroup,
     ARRAY_AGG(b
     ORDER BY
@@ -23,9 +23,9 @@ WITH
   OFFSET
     (0)] latest
   FROM
-    `cr-buildbucket.PROJECT_NAME.builds` AS b
+    `sheriff-o-matic.materialized.buildbucket_completed_builds_prod` AS b
   WHERE
-    create_time > TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 7 DAY)
+    create_time > TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 7 DAY) AND project = 'PROJECT_NAME'
   GROUP BY
     1,
     2,

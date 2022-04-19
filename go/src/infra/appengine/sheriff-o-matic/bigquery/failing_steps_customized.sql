@@ -10,9 +10,9 @@ view.
 WITH
   latest_builds AS (
   SELECT
-    b.builder.project,
-    b.builder.bucket,
-    b.builder.builder,
+    project,
+    bucket,
+    builder,
     JSON_EXTRACT_SCALAR(input.properties, "$.builder_group") as buildergroup,
     ARRAY_AGG(b
     ORDER BY
@@ -23,7 +23,7 @@ WITH
   OFFSET
     (0)] latest
   FROM
-    `cr-buildbucket.raw.completed_builds_prod` AS b
+    `sheriff-o-matic.materialized.buildbucket_completed_builds_prod` AS b
   WHERE
     PROJECT_FILTER_CONDITIONS
   GROUP BY
@@ -33,21 +33,13 @@ WITH
     4),
   recent_tests AS (
     SELECT
-      SUBSTR(exported.id, 7) as build_id,
-      (SELECT value FROM UNNEST((ARRAY_CONCAT(tags, parent.tags))) WHERE key = "step_name" limit 1) as step_name,
-      (SELECT value FROM UNNEST(tags) WHERE key = "test_name") as test_name,
-    FROM
-      `RESULTDB_DATASET.ci_test_results`
-    WHERE
-      partition_time > TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 1 DAY)
-    GROUP BY
       build_id,
       step_name,
-      test_name
-    HAVING
-      # We do not care about unexpectedly passed tests.
-      LOGICAL_AND(not expected)
-      AND LOGICAL_AND(status != 'PASS')
+      test_name,
+    FROM
+      `sheriff-o-matic.materialized.chromium_ci_test_results`
+    WHERE
+      partition_time > TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 1 DAY)    
   )
 SELECT
   project,
