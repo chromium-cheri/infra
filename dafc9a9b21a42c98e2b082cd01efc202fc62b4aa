@@ -1,0 +1,85 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9923fdef_abdb9cbf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-04-19T02:25:29Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "dafc9a9b21a42c98e2b082cd01efc202fc62b4aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0af6ad7_cccc9303",
+        "filename": "go/src/infra/cros/recovery/config/custom_plans.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-04-19T02:25:29Z",
+      "side": 1,
+      "message": "that is just reserve the DUT. UFS is just specific inventory. we will not have it in moblab. please drop UFS from description like `...reserve a DUT.`",
+      "range": {
+        "startLine": 33,
+        "startChar": 45,
+        "endLine": 33,
+        "endChar": 63
+      },
+      "revId": "dafc9a9b21a42c98e2b082cd01efc202fc62b4aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a10d529_b881ed6a",
+        "filename": "go/src/infra/cros/recovery/config/custom_plans.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-04-19T02:25:29Z",
+      "side": 1,
+      "message": "\u003e \"custome\" is a possible misspelling of \"custom\", \"customs\", \"costume\", or \"customer\".\n\nPlease fix.",
+      "parentUuid": "7ff1367d_c91471e8",
+      "range": {
+        "startLine": 45,
+        "startChar": 3,
+        "endLine": 45,
+        "endChar": 10
+      },
+      "revId": "dafc9a9b21a42c98e2b082cd01efc202fc62b4aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "942b68c3_aaca8a5b",
+        "filename": "go/src/infra/cros/recovery/config/custom_plans.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-04-19T02:25:29Z",
+      "side": 1,
+      "message": "please merge it to the config creating method",
+      "revId": "dafc9a9b21a42c98e2b082cd01efc202fc62b4aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
