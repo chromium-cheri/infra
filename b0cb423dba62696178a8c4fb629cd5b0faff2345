@@ -34,6 +34,41 @@
       "parentUuid": "0ccf04b9_dc9c63f8",
       "revId": "b0cb423dba62696178a8c4fb629cd5b0faff2345",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73a3bb20_36aee7f8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2022-04-20T23:09:36Z",
+      "side": 1,
+      "message": "I just tested this on https://48445-c1d7d7e-tainted-zhangtiff-logging-dot-monorail-dev.appspot.com/ and it doesn\u0027t quite yet work - need to troubleshoot. ",
+      "revId": "b0cb423dba62696178a8c4fb629cd5b0faff2345",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28c79a02_771d3143",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2022-04-20T23:09:36Z",
+      "side": 1,
+      "message": "Yup, that\u0027s the right idea.\n\nTracking @chromium.org accounts isn\u0027t necessary since they won\u0027t have this same restriction within Buganizer - @chromium.org accounts are planned to be treated similarly to public accounts.",
+      "parentUuid": "29b8eecc_2f4fa912",
+      "revId": "b0cb423dba62696178a8c4fb629cd5b0faff2345",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
