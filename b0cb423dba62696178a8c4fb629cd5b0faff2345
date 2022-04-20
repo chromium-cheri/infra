@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ccf04b9_dc9c63f8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1377977
+      },
+      "writtenOn": "2022-04-20T14:58:05Z",
+      "side": 1,
+      "message": "Is there any background on why we chose to log this from the frontend? Some concerns with this approach:\n\n- There is an extra client request/round trip, though IIUC it is async\n- The request is sent to another service rather to our own service logs\n\nOne alternative would be to log this in the Monorail backend where our other logging is done.",
+      "revId": "b0cb423dba62696178a8c4fb629cd5b0faff2345",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
