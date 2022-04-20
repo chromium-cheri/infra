@@ -16,6 +16,24 @@
       "message": "Nit: Forgot to mention this earlier, but don\u0027t need the else since you return in the previous block.",
       "revId": "22ba21ba57c1477c41d493ee9e7db8615ab7c0ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79ae6410_87394e0d",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/io/io.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-04-20T21:15:59Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "293bf6b4_f1407e7e",
+      "revId": "22ba21ba57c1477c41d493ee9e7db8615ab7c0ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
