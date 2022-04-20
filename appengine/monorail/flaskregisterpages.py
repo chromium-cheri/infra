@@ -9,6 +9,7 @@ from __future__ import division
 from __future__ import absolute_import
 
 import logging
+from framework import flaskservlet
 import settings
 
 from project import project_constants
@@ -46,6 +47,9 @@ class ServletRegistry(object):
       post_uri = get_uri + ('edit.do' if get_uri.endswith('/') else '.do')
       self._AddRoute(base + post_uri, servlet_handler, 'POST',
                      does_write=post_does_write)
-  def Register(self):
+
+  def Register(self, service):
     """Register all the monorail request handlers."""
+    self._SetupServlets(
+        {'/test': flaskservlet.FlaskServlet(service).handler}, '/base')
     return self.routes
