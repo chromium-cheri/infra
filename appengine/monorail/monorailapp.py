@@ -14,11 +14,14 @@ from __future__ import absolute_import
 
 import logging
 import webapp2
+from flask import Flask
+from werkzeug.middleware import dispatcher
 
 from components import endpoints_webapp2
 
 import gae_ts_mon
 
+import flaskregisterpages
 import registerpages
 from framework import sorting
 from services import api_svc_v1
@@ -32,6 +35,23 @@ app_routes = registry.Register(services)
 app = webapp2.WSGIApplication(
     app_routes, config={'services': services})
 gae_ts_mon.initialize(app)
+
+flaskapp = Flask(__name__)
+
+
+@flaskapp.route("/")
+def hello():
+  return "Hello, World!"
+
+
+flaskRegist = flaskregisterpages.ServletRegistry()
+flask_rote = flaskRegist.Register(services)
+for rule in flask_rote:
+  flaskapp.add_url_rule(rule[0], view_func=rule[1], methods=rule[2])
+
+app = dispatcher.DispatcherMiddleware(app, {
+    '/f': flaskapp,
+})
 
 endpoints = endpoints_webapp2.api_server(
     [api_svc_v1.MonorailApi, api_svc_v1.ClientConfigApi])
