@@ -16,6 +16,24 @@
       "message": "Can we please use an `if false` instead?",
       "revId": "168a0716edf61cf4a5cfe9c15c620e2ddb81bbbb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cadeb36_512b77ce",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/tracker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-04-20T21:50:26Z",
+      "side": 1,
+      "message": "if else looks like fake code when comment directly tells that code blocked.",
+      "parentUuid": "eb1958b7_284f079d",
+      "revId": "168a0716edf61cf4a5cfe9c15c620e2ddb81bbbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
