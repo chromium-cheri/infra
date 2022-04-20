@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3771970_05dd61f0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2022-04-20T19:45:40Z",
+      "side": 1,
+      "message": "LGTM! All nit-y comments.",
+      "revId": "5b6986bf515ba3052c99ffe1413f73a34c2529e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aca71e58_48702317",
+        "filename": "go/src/infra/rts/cmd/rts-ml-data/gen_training_data.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2022-04-20T19:45:40Z",
+      "side": 1,
+      "message": "Confusing name: this should probably refer to the \"file graph\" instead of input.",
+      "revId": "5b6986bf515ba3052c99ffe1413f73a34c2529e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2325fa68_48b3f13b",
+        "filename": "go/src/infra/rts/cmd/rts-ml-data/gen_training_data.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2022-04-20T19:45:40Z",
+      "side": 1,
+      "message": "s/file/outfile/?",
+      "revId": "5b6986bf515ba3052c99ffe1413f73a34c2529e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34ba9c9f_f672fb83",
+        "filename": "go/src/infra/rts/cmd/rts-ml-data/gen_training_data.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2022-04-20T19:45:40Z",
+      "side": 1,
+      "message": "This often indicates a typo. Would be helpful to print a warning here to save a headache.",
+      "revId": "5b6986bf515ba3052c99ffe1413f73a34c2529e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
