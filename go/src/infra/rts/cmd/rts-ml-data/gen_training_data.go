@@ -7,6 +7,7 @@ package main
 import (
 	"bufio"
 	"context"
+	"encoding/csv"
 	"fmt"
 	"infra/rts"
 	"infra/rts/filegraph/git"
@@ -27,8 +28,6 @@ import (
 
 	"go.chromium.org/luci/common/cli"
 )
-
-const csvHeader = "ResultId,ChangeId,TestName,TestId,FileName,VariantHash,SixMonthRunCount,SixMonthFailCount,OneMonthRunCount,OneMonthFailCount,OneWeekRunCount,OneWeekFailCount,Distance,UseDistance,Failed"
 
 func cmdGenTrainingData(authOpt *auth.Options) *subcommands.Command {
 	return &subcommands.Command{
@@ -57,21 +56,25 @@ func cmdGenTrainingData(authOpt *auth.Options) *subcommands.Command {
 			r.Flags.StringVar(&r.builder, "builder", "", text.Doc(`
 				Builder to get training data for.
 			`))
-			r.Flags.Var(luciflag.Date(&r.runDate), "day", text.Doc(`
-				Fetch results for this date. Stability information will be
-				gathered based on this day.
+			r.Flags.Var(luciflag.Date(&r.startDate), "from", text.Doc(`
+				Fetch results starting on this day. Stability information will
+				be gathered based on this day.
 				format: yyyy-mm-dd
 			`))
-			r.Flags.IntVar(&r.queryLimit, "query-limit", 1000000, text.Doc(`
-				Max rows to get per query. This allows us to get around resource
-				limits
+			r.Flags.Var(luciflag.Date(&r.endDate), "to", text.Doc(`
+				Fetch results up to this date. By default only the start-day
+				will be gathered
+				format: yyyy-mm-dd
 			`))
 			r.Flags.IntVar(&r.downSample, "down-sample", 1000, text.Doc(`
 				The factor to down sample passes by to increase the number of
 				failures. A value less than or equal to 0 will result in no
 				down sampling
 			`))
-			r.Flags.BoolVar(&r.ignorePassedBuilds, "ignore-passed-jobs", false,
+			r.Flags.IntVar(&r.maxClFailures, "max-cl-failures", 100, text.Doc(`
+				The max failures in a single CL to include the CL.
+			`))
+			r.Flags.BoolVar(&r.ignorePassedBuilds, "ignore-passed-builds", false,
 				"Whether or not to ignore results from builds that passed")
 			r.Flags.BoolVar(&r.onlyTestFailures, "only-test-failures", false, text.Doc(`
 				"Only return failure entries (intended for creating test sets to
@@ -89,125 +92,126 @@ func (r *genTraingData) Run(a subcommands.Application, args []string, env subcom
 
 	ctx := cli.GetContext(a, r, env)
 
-	r.loadInput(ctx)
-	r.openCsv()
-	defer r.closeCsv()
-
-	bqClient, err := newBQClient(ctx, auth.NewAuthenticator(ctx, auth.InteractiveLogin, *r.authOpt))
-	if err != nil {
-		return r.done(errors.Annotate(err, "failed to create BigQuery client").Err())
-	}
-
-	rows, err := r.queryResults(ctx, bqClient)
-	if err != nil {
-		return r.done(errors.Annotate(err, "failed to retrieve query results").Err())
-	}
-
-	fmt.Printf("Calculating distances\n")
-	// Eventually we might want to restructure the query to group on CL for us.
-	// The row limit makes this less straight forward and would require limiting
-	// the agg like:
-	// ARRAY_AGG(testVariant LIMIT @failedVariantsLimit) as failedTestVariants
-	for len(rows) > 0 {
-		r.calcDistancesForRows(rows)
-
-		// If received the full buffer last time, query again
-		if len(rows) == r.queryLimit {
-			rows, err = r.queryResults(ctx, bqClient)
-			if err != nil {
-				return r.done(errors.Annotate(err, "failed to retrieve query results").Err())
-			}
-		}
+	if err := r.GenTrainData(ctx); err != nil {
+		return r.done(err)
 	}
 	return 0
 }
 
-func (r *genTraingData) calcDistancesForRows(rows []bqRow) {
-	lastChangeId := rows[0].ChangeId
-	var changeIdTestIdsToDistance = make(map[string]bqRow)
-	for i := 0; i < len(rows); i++ {
-		row := rows[i]
-		if row.ChangeId != lastChangeId {
-			// Find distances for the last patchset
-			r.calcDistances(row.AffectedFiles, changeIdTestIdsToDistance)
-			r.writeCsvRows(changeIdTestIdsToDistance)
-
-			lastChangeId = row.ChangeId
-			changeIdTestIdsToDistance = make(map[string]bqRow)
-			r.currentClCount += 1
-			if r.currentClCount%100 == 0 {
-				fmt.Printf("Processed %d patchsets\n", r.currentClCount)
-			}
-		}
-		changeIdTestIdsToDistance[row.FileName] = row
+func (r *genTraingData) GenTrainData(ctx context.Context) error {
+	r.loadInput(ctx)
+	file, err := os.Create(r.out)
+	if err != nil {
+		return err
 	}
-	r.calcDistances(rows[len(rows)-1].AffectedFiles, changeIdTestIdsToDistance)
-	r.writeCsvRows(changeIdTestIdsToDistance)
-}
+	csvWriter := csv.NewWriter(file)
+	defer file.Close()
+	r.writeCsvHeader(csvWriter)
 
-func (r *genTraingData) closeCsv() {
-	r.file.Close()
-}
+	bqClient, err := newBQClient(ctx, auth.NewAuthenticator(ctx, auth.InteractiveLogin, *r.authOpt))
+	if err != nil {
+		return errors.Annotate(err, "failed to create BigQuery client").Err()
+	}
 
-// Opens the file if there was an input or creates the file if an output was
-// provided
-func (r *genTraingData) openCsv() error {
-	// TODO(sshrimp): use encoding/csv instead
-	if _, err := os.Stat(r.out); os.IsNotExist(err) {
-		r.file, err = os.Create(r.out)
+	if r.endDate.Before(r.startDate) {
+		r.endDate = r.startDate
+	}
+
+	day := r.startDate
+	currentClCount := 0
+	fmt.Printf("Calculating distances\n")
+	for !day.After(r.endDate) {
+		changelists, err := r.queryResults(ctx, bqClient, day)
 		if err != nil {
-			return err
+			return errors.Annotate(err, "failed to retrieve query results").Err()
 		}
 
-		fmt.Fprintf(r.file, "%s\n", csvHeader)
-	} else {
-		// TODO(sshrimp): Check the header still matches
-		r.file, err = os.OpenFile(r.out, os.O_RDWR|os.O_APPEND, 0666)
-		if err != nil {
-			return err
+		for _, changelist := range changelists {
+			if changelist.FailedTestsCount > r.maxClFailures {
+				// Ignore CLs with too many failures
+				continue
+			}
+			r.calcChangelistDistances(changelist)
+
+			currentClCount += 1
+			if currentClCount%100 == 0 {
+				fmt.Printf("Processed %d patchsets\n", currentClCount)
+			}
+			r.writeCsvRows(changelist, csvWriter)
 		}
+		day = day.AddDate(0, 0, 1)
 	}
 	return nil
 }
 
-func (s *genTraingData) writeCsvRows(tests map[string]bqRow) {
-	for _, row := range tests {
-		s.writeCsv(row)
+func (r *genTraingData) calcChangelistDistances(cl bqChangelist) {
+	// Find distances for the last patchset
+	if cl.AffectedFilesCount > 100 {
+		for _, row := range cl.TestResults {
+			row.UseDistance = false
+		}
+		return
+	} else {
+		var testFileToResults = make(map[string][]*testResult)
+		for i := range cl.TestResults {
+			testFileToResults[cl.TestResults[i].Filename] = append(testFileToResults[cl.TestResults[i].Filename], &cl.TestResults[i])
+		}
+		foundFiles := 0
+		r.strategy.RunQuery(cl.AffectedFiles, func(name string, af rts.Affectedness) (keepGoing bool) {
+			if entry, ok := testFileToResults[name]; ok {
+				for _, result := range entry {
+					result.Distance = af.Distance
+					result.UseDistance = true
+				}
+				foundFiles += 1
+
+				if len(testFileToResults) == foundFiles {
+					return false
+				}
+			}
+			return true
+		})
 	}
 }
 
-func (r *genTraingData) writeCsv(row bqRow) {
-	fmt.Fprintf(r.file, "%v,", strings.ReplaceAll(row.ResultId, ",", ";"))
-	fmt.Fprintf(r.file, "%v,", strings.ReplaceAll(row.ChangeId, ",", ";"))
-	fmt.Fprintf(r.file, "%v,", strings.ReplaceAll(row.TestName, ",", ";"))
-	fmt.Fprintf(r.file, "%v,", strings.ReplaceAll(row.TestId, ",", ";"))
-	fmt.Fprintf(r.file, "%v,", strings.ReplaceAll(row.FileName, ",", ";"))
-	fmt.Fprintf(r.file, "%v,", strings.ReplaceAll(row.VariantHash, ",", ";"))
-	fmt.Fprintf(r.file, "%v,", row.SixMonthRunCount)
-	fmt.Fprintf(r.file, "%v,", row.SixMonthFailCount)
-	fmt.Fprintf(r.file, "%v,", row.OneMonthRunCount)
-	fmt.Fprintf(r.file, "%v,", row.OneMonthFailCount)
-	fmt.Fprintf(r.file, "%v,", row.OneWeekRunCount)
-	fmt.Fprintf(r.file, "%v,", row.OneWeekFailCount)
+func (r *genTraingData) writeCsvHeader(csvWriter *csv.Writer) error {
+	return csvWriter.Write([]string{
+		"ResultId",
+		"TestName",
+		"TestId",
+		"OneWeekFailCount",
+		"OneWeekRunCount",
+		"Distance",
+		"Failed",
+	})
+}
 
-	// Training will handle missing values. This lets us continuously append
-	// without having to keep track of any running values.
-	if row.UseDistance {
-		fmt.Fprintf(r.file, "%f,", row.Distance)
-	} else {
-		fmt.Fprintf(r.file, ",")
+func (s *genTraingData) writeCsvRows(changelist bqChangelist, csvWriter *csv.Writer) {
+	for _, testResult := range changelist.TestResults {
+		var distString string
+		if testResult.UseDistance {
+			distString = fmt.Sprintf("%v", testResult.Distance)
+		} else {
+			distString = ""
+		}
+		row := []string{
+			strings.ReplaceAll(testResult.ResultId, ",", ";"),
+			strings.ReplaceAll(testResult.TestName, ",", ";"),
+			strings.ReplaceAll(testResult.TestId, ",", ";"),
+			fmt.Sprintf("%v", testResult.OneWeekFailCount),
+			fmt.Sprintf("%v", testResult.OneWeekRunCount),
+			distString,
+			fmt.Sprintf("%v", testResult.Failed),
+		}
+		csvWriter.Write(row)
 	}
-
-	fmt.Fprintf(r.file, "%v,", row.UseDistance)
-	fmt.Fprintf(r.file, "%v", row.Failed)
-	fmt.Fprintf(r.file, "\n")
 }
 
 func (r *genTraingData) ValidateFlags() error {
 	switch {
 	case r.out == "":
 		return errors.New("-out is required")
-	case r.runDate.IsZero():
+	case r.startDate.IsZero():
 		return errors.New("-day is required")
 	case r.modelDir == "":
 		return errors.New("the -model-dir is required")
@@ -216,27 +220,25 @@ func (r *genTraingData) ValidateFlags() error {
 	}
 }
 
-func (r *genTraingData) queryResults(ctx context.Context, bqClient *bigquery.Client) ([]bqRow, error) {
+func (r *genTraingData) queryResults(ctx context.Context, bqClient *bigquery.Client, day time.Time) ([]bqChangelist, error) {
 	q := bqClient.Query(filtersQuery)
 	q.Parameters = []bigquery.QueryParameter{
-		{Name: "runDate", Value: r.runDate},
+		{Name: "runDate", Value: day},
 		{Name: "testSuite", Value: r.testSuite},
 		{Name: "builder", Value: r.builder},
-		{Name: "queryLimit", Value: r.queryLimit},
-		{Name: "limitOffset", Value: r.queryIndex},
 		{Name: "downSample", Value: r.downSample},
 		{Name: "ignorePassedBuilds", Value: r.ignorePassedBuilds},
 		{Name: "onlyTestFailures", Value: r.onlyTestFailures},
 	}
 
-	fmt.Printf("Querying for entries\n")
+	fmt.Printf("Querying for entries %s\n", day.String())
 	it, err := q.Read(ctx)
 	if err != nil {
 		return nil, err
 	}
 
-	rows := []bqRow{}
-	row := &bqRow{}
+	rows := []bqChangelist{}
+	row := &bqChangelist{}
 	for {
 		if ctx.Err() != nil {
 			return nil, ctx.Err()
@@ -244,7 +246,6 @@ func (r *genTraingData) queryResults(ctx context.Context, bqClient *bigquery.Cli
 		// Read the next row.
 		switch err := it.Next(row); {
 		case err == iterator.Done:
-			r.queryIndex += int64(len(rows))
 			return rows, ctx.Err()
 		case err != nil:
 			return nil, err
@@ -271,73 +272,46 @@ func (r *genTraingData) loadGraph(fileName string) error {
 	return r.strategy.Graph.Read(bufio.NewReader(f))
 }
 
-func (s *genTraingData) calcDistances(changedFiles []string, tests map[string]bqRow) {
-	if len(changedFiles) > 100 {
-		for _, row := range tests {
-			row.UseDistance = false
-		}
-		return
-	}
-
-	foundTests := 0
-	s.strategy.RunQuery(changedFiles, func(name string, af rts.Affectedness) (keepGoing bool) {
-		if entry, ok := tests[name]; ok {
-			entry.Distance = af.Distance
-			entry.UseDistance = true
-			tests[name] = entry
-			foundTests += 1
-
-			if len(tests) == foundTests {
-				return false
-			}
-		}
-		return true
-	})
-}
-
 type genTraingData struct {
 	baseCommandRun
 
-	runDate            time.Time
+	startDate          time.Time
+	endDate            time.Time
 	testSuite          string
 	builder            string
 	downSample         int
+	maxClFailures      int
 	ignorePassedBuilds bool
 	onlyTestFailures   bool
 
-	out            string
-	modelDir       string
-	strategy       git.SelectionStrategy
-	file           *os.File
-	queryLimit     int
-	queryIndex     int64
-	currentClCount int
+	out      string
+	modelDir string
+	strategy git.SelectionStrategy
+	file     *os.File
 
 	authOpt       *auth.Options
 	authenticator *auth.Authenticator
 	http          *http.Client
 }
 
-type bqRow struct {
-	ResultId           string   `bigquery:"result_id"`
-	ChangeId           string   `bigquery:"change_id"`
-	TestName           string   `bigquery:"test_name"`
-	TestId             string   `bigquery:"test_id"`
-	FileName           string   `bigquery:"file_name"`
-	VariantHash        string   `bigquery:"variant_hash"`
-	SixMonthFailCount  int64    `bigquery:"six_month_fail_count"`
-	SixMonthRunCount   int64    `bigquery:"six_month_run_count"`
-	OneMonthFailCount  int64    `bigquery:"one_month_fail_count"`
-	OneMonthRunCount   int64    `bigquery:"one_month_run_count"`
-	OneWeekFailCount   int64    `bigquery:"one_week_fail_count"`
-	OneWeekRunCount    int64    `bigquery:"one_week_run_count"`
-	AffectedFilesCount int64    `bigquery:"affected_files_count"`
-	AffectedFiles      []string `bigquery:"affected_files"`
-	Failed             bool     `bigquery:"failed"`
-	Distance           float64
-	// Feature for if the distance couldn't be found, might want to split into
-	// "InfiniteDistance" and "HasDistance" to better capture new tests
-	UseDistance bool
+type bqChangelist struct {
+	ChangeId           string       `bigquery:"change_id"`
+	FailedTestsCount   int          `bigquery:"failed_tests_count"`
+	AffectedFilesCount int64        `bigquery:"affected_files_count"`
+	AffectedFiles      []string     `bigquery:"affected_files"`
+	TestResults        []testResult `bigquery:"test_results"`
+}
+
+type testResult struct {
+	ResultId         string `bigquery:"result_id"`
+	TestName         string `bigquery:"test_name"`
+	TestId           string `bigquery:"test_id"`
+	OneWeekFailCount int64  `bigquery:"one_week_fail_count"`
+	OneWeekRunCount  int64  `bigquery:"one_week_run_count"`
+	Failed           bool   `bigquery:"failed"`
+	Filename         string `bigquery:"file_name"`
+	Distance         float64
+	UseDistance      bool
 }
 
 const filtersQuery = `
@@ -457,39 +431,57 @@ test_variants_per_ps AS (
 	JOIN test_results_base tr ON t.id = tr.build_id
 	WHERE not exonerated  AND tr.status != 'SKIP' -- not needed for RTS purposes
 	GROUP BY change, patchset, test_id, variant_hash
+),
+
+test_entries_w_stability AS (
+	SELECT
+		rdb.result_id,
+		FORMAT("https://crrev.com/c/%d/%d", rdb.change, rdb.patchset) as change_id,
+		test_name,
+		rdb.variant_hash,
+		rdb.test_id,
+		rdb.file_name,
+		affected_files,
+		affected_files_count,
+		fr.six_month_fail_count,
+		fr.six_month_run_count,
+		fr.one_month_fail_count,
+		fr.one_month_run_count,
+		fr.one_week_fail_count,
+		fr.one_week_run_count,
+		rdb.all_unexpected as failed,
+	FROM
+		test_variants_per_ps rdb
+		LEFT JOIN fail_rate fr
+		ON rdb.test_id = fr.test_id AND rdb.variant_hash = fr.variant_hash
+	WHERE
+		(@testSuite = "" OR rdb.test_suite = @testSuite)
+		AND (@builder = "" OR rdb.builder = @builder)
+		AND fr.six_month_run_count IS NOT NULL
+		AND fr.six_month_run_count > 0
+		# Remove passes if the option is set
+		AND (NOT @onlyTestFailures OR rdb.all_unexpected)
+		# Downsample the non-failures if enabled
+		AND (@downSample <= 0
+			OR rdb.all_unexpected
+			OR MOD(FARM_FINGERPRINT(rdb.result_id), @downSample) = 0)
 )
 
 SELECT
-	rdb.result_id,
-	FORMAT("https://crrev.com/c/%d/%d", rdb.change, rdb.patchset) as change_id,
-	test_name,
-	rdb.variant_hash,
-	rdb.test_id,
-	rdb.file_name,
-	affected_files,
-	affected_files_count,
-	fr.six_month_fail_count,
-	fr.six_month_run_count,
-	fr.one_month_fail_count,
-	fr.one_month_run_count,
-	fr.one_week_fail_count,
-	fr.one_week_run_count,
-	rdb.all_unexpected as failed,
-FROM
-	test_variants_per_ps rdb
-	LEFT JOIN fail_rate fr
-	ON rdb.test_id = fr.test_id AND rdb.variant_hash = fr.variant_hash
-WHERE
-	(@testSuite = "" OR rdb.test_suite = @testSuite)
-	AND (@builder = "" OR rdb.builder = @builder)
-	AND fr.six_month_run_count IS NOT NULL
-	AND fr.six_month_run_count > 0
-	# Remove passes if the option is set
-	AND (NOT @onlyTestFailures OR rdb.all_unexpected)
-	# Downsample the non-failures if enabled
-	AND (@downSample <= 0
-		OR rdb.all_unexpected
-		OR MOD(FARM_FINGERPRINT(rdb.result_id), @downSample) = 0)
-ORDER BY change_id
-LIMIT @queryLimit OFFSET @limitOffset
+	te.change_id,
+	COUNTIF(te.failed) as failed_tests_count,
+	ANY_VALUE(te.affected_files) as affected_files,
+	ANY_VALUE(te.affected_files_count) as affected_files_count,
+	ARRAY_AGG(STRUCT(
+		te.result_id as result_id,
+		te.test_name as test_name,
+		te.test_id as test_id,
+		te.one_week_fail_count as one_week_fail_count,
+		te.one_week_run_count as one_week_run_count,
+		te.failed as failed,
+		te.file_name as file_name
+	) LIMIT 1000) as test_results
+FROM test_entries_w_stability te
+GROUP BY change_id
+HAVING NOT @ignorePassedBuilds OR failed_tests_count > 0
 `
