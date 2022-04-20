@@ -16,6 +16,46 @@
       "message": "This is a patch for https://chromium-review.googlesource.com/c/infra/infra/+/3592292.  I cannot add it to that one. ",
       "revId": "2fa32e4a59d352779f379176fb466b75a50fb9ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d0f39f7_73f630aa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-04-20T00:10:08Z",
+      "side": 1,
+      "message": "LGTM % comment",
+      "revId": "2fa32e4a59d352779f379176fb466b75a50fb9ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67cbed60_a506a96e",
+        "filename": "go/src/infra/cros/recovery/config/custom_plans.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-04-20T00:10:08Z",
+      "side": 1,
+      "message": "we do not need to call this method as we create the plan in place.",
+      "range": {
+        "startLine": 40,
+        "startChar": 13,
+        "endLine": 40,
+        "endChar": 26
+      },
+      "revId": "2fa32e4a59d352779f379176fb466b75a50fb9ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
