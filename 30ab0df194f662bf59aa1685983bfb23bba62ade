@@ -16,6 +16,23 @@
       "message": "defer to Gregory",
       "revId": "30ab0df194f662bf59aa1685983bfb23bba62ade",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d41e910d_a3a2fa0c",
+        "filename": "go/src/infra/cmd/shivas/internal/swarming/cmds/reserve_duts.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-04-20T22:17:18Z",
+      "side": 1,
+      "message": "Why are we not setting the admin-session tag unconditionally?",
+      "revId": "30ab0df194f662bf59aa1685983bfb23bba62ade",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
