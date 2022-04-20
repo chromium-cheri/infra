@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "534e11d4_2ac97cd1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-04-20T22:18:21Z",
+      "side": 1,
+      "message": "LGTM % nit",
+      "revId": "30ab0df194f662bf59aa1685983bfb23bba62ade",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d41e910d_a3a2fa0c",
@@ -31,6 +48,40 @@
       "writtenOn": "2022-04-20T22:17:18Z",
       "side": 1,
       "message": "Why are we not setting the admin-session tag unconditionally?",
+      "revId": "30ab0df194f662bf59aa1685983bfb23bba62ade",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42376db0_46da2d0e",
+        "filename": "go/src/infra/cmd/shivas/internal/swarming/cmds/reserve_duts_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-04-20T22:18:21Z",
+      "side": 1,
+      "message": "Please remove.",
+      "revId": "30ab0df194f662bf59aa1685983bfb23bba62ade",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2b87c48_d27c065c",
+        "filename": "go/src/infra/cmd/shivas/internal/swarming/cmds/reserve_duts_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-04-20T22:18:21Z",
+      "side": 1,
+      "message": "Please remove.",
       "revId": "30ab0df194f662bf59aa1685983bfb23bba62ade",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
