@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bb77393_10521cfb",
+        "filename": "go/src/infra/cmd/shivas/internal/swarming/cmds/reserve_duts.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-04-20T20:16:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "89137610_7ac82031",
+      "revId": "01f8d7e65ab023e619eab0b9a0bc68c23e705e17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6a03338c_ad9cef0e",
@@ -48,6 +66,24 @@
       "writtenOn": "2022-04-19T20:11:26Z",
       "side": 1,
       "message": "Please group the setup together.",
+      "revId": "01f8d7e65ab023e619eab0b9a0bc68c23e705e17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8de4f0d2_7c0f4037",
+        "filename": "go/src/infra/cmd/shivas/internal/swarming/cmds/reserve_duts_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-04-20T20:16:57Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6a03338c_ad9cef0e",
       "revId": "01f8d7e65ab023e619eab0b9a0bc68c23e705e17",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
