@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6860234b_77fac20e",
+        "filename": "go/src/infra/cmd/shivas/internal/swarming/cmds/reserve_duts.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-04-21T00:13:08Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4e35a53e_4d870dff",
+      "range": {
+        "startLine": 51,
+        "startChar": 2,
+        "endLine": 51,
+        "endChar": 96
+      },
+      "revId": "52153a9deb26e99eff5570779b18728e718f1872",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c7cc8857_5e2082b6",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-04-20T21:42:02Z",
       "side": 1,
       "message": "let convert to legacy and by default use paris and legacy when used wants",
+      "range": {
+        "startLine": 53,
+        "startChar": 29,
+        "endLine": 53,
+        "endChar": 34
+      },
+      "revId": "52153a9deb26e99eff5570779b18728e718f1872",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ee8d384_28721531",
+        "filename": "go/src/infra/cmd/shivas/internal/swarming/cmds/reserve_duts.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-04-21T00:13:08Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c7cc8857_5e2082b6",
       "range": {
         "startLine": 53,
         "startChar": 29,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4af387a3_54be0ee8",
+        "filename": "go/src/infra/cmd/shivas/internal/swarming/cmds/reserve_duts.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-04-21T00:13:08Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e984fd64_9b59f48e",
+      "range": {
+        "startLine": 93,
+        "startChar": 2,
+        "endLine": 93,
+        "endChar": 12
+      },
+      "revId": "52153a9deb26e99eff5570779b18728e718f1872",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b9a55851_9cd4de30",
@@ -100,6 +172,30 @@
       "writtenOn": "2022-04-20T21:42:02Z",
       "side": 1,
       "message": "probably we need to create better way to schedule the task as we do not want to expose this structure everywhere. maybe separate Cl to addres s it. but please add TODO to address it and file a bug.",
+      "range": {
+        "startLine": 129,
+        "startChar": 1,
+        "endLine": 142,
+        "endChar": 2
+      },
+      "revId": "52153a9deb26e99eff5570779b18728e718f1872",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d65ccabe_e6c2f684",
+        "filename": "go/src/infra/cmd/shivas/internal/swarming/cmds/reserve_duts.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-04-21T00:13:08Z",
+      "side": 1,
+      "message": "b/229896419",
+      "parentUuid": "b9a55851_9cd4de30",
       "range": {
         "startLine": 129,
         "startChar": 1,
