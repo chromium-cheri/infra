@@ -16,6 +16,213 @@
       "message": "Could we see this in the servlet.py file to get a better idea of how it differs from that file?",
       "revId": "41aa0883c747bad218439f65ac506d391c4d56d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0b68ea0_abe8719d",
+        "filename": "appengine/monorail/framework/flaskservlet.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2022-04-21T22:44:12Z",
+      "side": 1,
+      "message": "Nit. Should we capitalize all `Flask` instances because it\u0027s a proper noun?",
+      "range": {
+        "startLine": 5,
+        "startChar": 29,
+        "endLine": 5,
+        "endChar": 34
+      },
+      "revId": "41aa0883c747bad218439f65ac506d391c4d56d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0f60145_b378ba15",
+        "filename": "appengine/monorail/framework/flaskservlet.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2022-04-21T22:44:12Z",
+      "side": 1,
+      "message": "It might be worth mentioning that this is derived from `servlet.py`",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 64
+      },
+      "revId": "41aa0883c747bad218439f65ac506d391c4d56d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eee6db47_c1de8645",
+        "filename": "appengine/monorail/framework/flaskservlet.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2022-04-21T22:44:12Z",
+      "side": 1,
+      "message": "Do we need this imports?",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 31
+      },
+      "revId": "41aa0883c747bad218439f65ac506d391c4d56d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b6a7440_2fbeaaee",
+        "filename": "appengine/monorail/framework/flaskservlet.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2022-04-21T22:44:12Z",
+      "side": 1,
+      "message": "It looks like we have some extra imports in here, can we limit these to the ones we\u0027ll use in the current iteration?",
+      "range": {
+        "startLine": 20,
+        "startChar": 1,
+        "endLine": 63,
+        "endChar": 0
+      },
+      "revId": "41aa0883c747bad218439f65ac506d391c4d56d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ee921cc_3035fd31",
+        "filename": "appengine/monorail/framework/flaskservlet.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2022-04-21T22:44:12Z",
+      "side": 1,
+      "message": "Lol looks like we never reenabled this",
+      "range": {
+        "startLine": 111,
+        "startChar": 4,
+        "endLine": 111,
+        "endChar": 51
+      },
+      "revId": "41aa0883c747bad218439f65ac506d391c4d56d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7e179bb_b154529b",
+        "filename": "appengine/monorail/framework/flaskservlet.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2022-04-21T22:44:12Z",
+      "side": 1,
+      "message": "Given that we\u0027re deriving from the existing servlet.py and it\u0027s been a long time since anyone updated it, would it be better to drop all of the previous `# TODO` comments that are older than a year? It would help differentiate from new comments that we intend to track and address vs legacy comments where we no longer have the context",
+      "range": {
+        "startLine": 116,
+        "startChar": 0,
+        "endLine": 116,
+        "endChar": 71
+      },
+      "revId": "41aa0883c747bad218439f65ac506d391c4d56d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2dbebe56_5c773a5a",
+        "filename": "appengine/monorail/framework/flaskservlet.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2022-04-21T22:44:12Z",
+      "side": 1,
+      "message": "I believe we could reduce all these `warning` to `info`. Some of them I would be willing to drop, but maybe now is the wrong time to delete the logs?",
+      "range": {
+        "startLine": 153,
+        "startChar": 0,
+        "endLine": 153,
+        "endChar": 58
+      },
+      "revId": "41aa0883c747bad218439f65ac506d391c4d56d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5880aa4e_abd86b76",
+        "filename": "appengine/monorail/framework/flaskservlet.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2022-04-21T22:44:12Z",
+      "side": 1,
+      "message": "Delete?",
+      "range": {
+        "startLine": 198,
+        "startChar": 4,
+        "endLine": 199,
+        "endChar": 37
+      },
+      "revId": "41aa0883c747bad218439f65ac506d391c4d56d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9a15127_7ca4ee01",
+        "filename": "appengine/monorail/framework/flaskservlet.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2022-04-21T22:44:12Z",
+      "side": 1,
+      "message": "s/implyment/implement/gi\nWould it be valuable to file an issue to track this work?",
+      "range": {
+        "startLine": 203,
+        "startChar": 11,
+        "endLine": 203,
+        "endChar": 20
+      },
+      "revId": "41aa0883c747bad218439f65ac506d391c4d56d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
