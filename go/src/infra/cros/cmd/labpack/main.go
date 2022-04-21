@@ -136,7 +136,7 @@ func mainRunInternal(ctx context.Context, input *steps.LabpackInput, state *buil
 // The function has to fail only if that is critical fro the process.
 // TODO: Need collect metrics of success collected logs per run to Karte.
 func uploadLogs(ctx context.Context, state *build.State, lg logger.Logger) (rErr error) {
-	step, ctx := build.StartStep(ctx, "Upload logs")
+	// TODO(gregorynisbet): Remove this log.
 	lg.Infof("Beginning to upload logs")
 	defer func() { step.End(rErr) }()
 	// Construct the client that we will need to push the logs first.
@@ -146,8 +146,16 @@ func uploadLogs(ctx context.Context, state *build.State, lg logger.Logger) (rErr
 	if authenticator != nil {
 		lg.Infof("NewAuthenticator(...): successfully authed!")
 	} else {
-		lg.Errorf("NewAuthenticator(...): did not successfully auth!")
+		return errors.Reason("NewAuthenticator(...): did not successfully auth!").Err()
 	}
+	email, err := authenticator.GetEmail()
+	if err == nil {
+		lg.Infof("Auth email is %q", email)
+	}
+	else {
+		return errors.Annotate(err, "upload logs").err()
+	}
+
 	rt, err := authenticator.Transport()
 	if err == nil {
 		lg.Infof("authenticator.Transport(): successfully authed!")
