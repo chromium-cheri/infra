@@ -2,7 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-import {assert} from 'chai';
+import {assert, cleanup} from 'chai';
 import sinon from 'sinon';
 import loadGapi, {fetchGapiEmail, getSigninInstance} from './gapi-loader.js';
 
@@ -23,9 +23,7 @@ describe('gapi-loader', () => {
     delete window.__gapiLoadPromise;
   });
 
-  afterEach(() => {
-    delete window.CS_env;
-  });
+  afterEach(cleanup);
 
   describe('loadGapi()', () => {
     it('errors out if no client_id', () => {
