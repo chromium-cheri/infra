@@ -23,10 +23,6 @@ describe('gapi-loader', () => {
     delete window.__gapiLoadPromise;
   });
 
-  afterEach(() => {
-    delete window.CS_env;
-  });
-
   describe('loadGapi()', () => {
     it('errors out if no client_id', () => {
       window.CS_env.gapi_client_id = undefined;
