@@ -12,8 +12,8 @@ if [ "$APP_ID" == "sheriff-o-matic" ]; then
   resultdb_dataset="chrome-luci-data.chromium"
 fi
 
-chrome_project_condition="create_time > TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 7 DAY) AND REGEXP_CONTAINS(b.builder.project, \"^((chrome|chromium)(-m[0-9]+(-.*)?)?)$\")"
-angle_project_condition="create_time > TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 7 DAY) AND ((b.builder.project = \"angle\" AND b.builder.bucket=\"ci\") OR (b.builder.project = \"chromium\" AND b.builder.bucket=\"ci\"))"
+chrome_project_condition="create_time > TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 7 DAY) AND (project IN ('chromium', 'chrome') OR STARTS_WITH(project, 'chromium-m') OR STARTS_WITH(project, 'chrome-m'))"
+angle_project_condition="create_time > TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 7 DAY) AND ((project = \"angle\" AND bucket=\"ci\") OR (project = \"chromium\" AND bucket=\"ci\"))"
 
 # Chrome
 project_name="chrome"

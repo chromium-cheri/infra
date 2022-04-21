@@ -10,22 +10,22 @@ view.
 WITH
   latest_builds AS (
   SELECT
-    b.builder.project,
-    b.builder.bucket,
-    b.builder.builder,
-    JSON_EXTRACT_SCALAR(input.properties, "$.builder_group") as buildergroup,
+    project,
+    bucket,
+    builder,
+    buildergroup,
     ARRAY_AGG(b
     ORDER BY
       # Latest, meaning sort by commit position if it exists, otherwise by the build id or number.
-      b.output.gitiles_commit.position DESC, id, number DESC
+      b.output_commit.position DESC, id, number DESC
     LIMIT
       1)[
   OFFSET
     (0)] latest
   FROM
-    `cr-buildbucket.PROJECT_NAME.builds` AS b
+    `sheriff-o-matic.materialized.buildbucket_completed_builds_prod` AS b
   WHERE
-    create_time > TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 7 DAY)
+    create_time > TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 7 DAY) AND project = 'PROJECT_NAME'
   GROUP BY
     1,
     2,
@@ -37,13 +37,13 @@ SELECT
   builder,
   latest.number,
   b.latest.id build_id,
-  JSON_EXTRACT_SCALAR(latest.input.properties, "$.builder_group") as buildergroup,
+  latest.buildergroup as buildergroup,
   s.name step,
-  ANY_VALUE(JSON_EXTRACT_STRING_ARRAY(b.latest.input.properties, "$.sheriff_rotations")) as sheriff_rotations,
+  ANY_VALUE(b.latest.sheriff_rotations) as sheriff_rotations,
   ANY_VALUE(b.latest.status) status,
   ANY_VALUE(b.latest.critical) critical,
-  ANY_VALUE(b.latest.output.gitiles_commit) output_commit,
-  ANY_VALUE(b.latest.input.gitiles_commit) input_commit,
+  ANY_VALUE(b.latest.output_commit) output_commit,
+  ANY_VALUE(b.latest.input_commit) input_commit,
   NULL AS test_names_fp,
   CAST(NULL as STRING) AS test_names_trunc,
   0 AS num_tests
