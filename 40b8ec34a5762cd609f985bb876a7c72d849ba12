@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "921feee3_0fc74092",
+        "filename": "recipes/recipe_modules/snoopy/api.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-04-22T17:33:26Z",
+      "side": 1,
+      "message": "I believe you need `getpid`. Also, getpgid is not something available on windows: https://docs.python.org/3/library/os.html#os.getpgid",
+      "range": {
+        "startLine": 33,
+        "startChar": 21,
+        "endLine": 33,
+        "endChar": 28
+      },
+      "revId": "40b8ec34a5762cd609f985bb876a7c72d849ba12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
