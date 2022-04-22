@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "60c7df64e5843f23df315e075ddecd1a48d7ac67",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5d39527_1cac4675",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-04-22T17:37:31Z",
+      "side": 1,
+      "message": "friendly ping as I saw you stamp the other CL: https://crrev.com/c/3601076. This one would need to land first so that landing the other CL won\u0027t break the roll.",
+      "revId": "60c7df64e5843f23df315e075ddecd1a48d7ac67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
