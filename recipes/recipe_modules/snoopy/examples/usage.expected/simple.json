@@ -34,7 +34,9 @@
       "-stage",
       "start",
       "-recipe",
-      "snoopy:examples/usage"
+      "snoopy:examples/usage",
+      "-pid",
+      "54321"
     ],
     "name": "report_stage"
   },
