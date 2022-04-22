@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71eb1d05_93eb052d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2022-04-22T23:50:42Z",
+      "side": 1,
+      "message": "It is fine. Just one nit comment.\n                \n```\numrsh :\u003d jsonpb.Unmarshaler { AllowUnknownFields: true }\n\n```",
+      "revId": "6bdf89f7db08cc3953c1011b6f355da29947235b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5003b3b3_184a9ffd",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/provision/provision.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2022-04-22T23:50:42Z",
+      "side": 1,
+      "message": "nit: can we do it this way?\n\n```\numrsh :\u003d jsonpb.Unmarshaler { AllowUnknownFields: true }\n\n```",
+      "revId": "6bdf89f7db08cc3953c1011b6f355da29947235b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
