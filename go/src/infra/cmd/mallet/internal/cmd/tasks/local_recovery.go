@@ -96,9 +96,10 @@ func (c *localRecoveryRun) innerRun(a subcommands.Application, args []string, en
 		return errors.New("unit is not specified")
 	}
 	ctx := cli.GetContext(a, c, env)
+	logLevel := logging.Info
 	if c.Verbose() {
 		// The logger level before create gologger.
-		ctx = logging.SetLevel(ctx, logging.Debug)
+		logLevel = logging.Debug
 	}
 
 	// React to user cancel.
@@ -121,7 +122,13 @@ func (c *localRecoveryRun) innerRun(a subcommands.Application, args []string, en
 	if c.deployTask {
 		tn = tasknames.Deploy
 	}
-	ctx, logger := createLogger(ctx)
+
+	// Created logger and log files.
+	ctx, logger, err := createLogger(ctx, logLevel)
+	if err != nil {
+		return errors.Annotate(err, "local recovery: create http client").Err()
+	}
+	defer logger.Close()
 	ctx = setupContextNamespace(ctx, ufsUtil.OSNamespace)
 	hc, err := cmdlib.NewHTTPClient(ctx, &c.authFlags)
 	if err != nil {
@@ -215,18 +222,64 @@ func setupContextNamespace(ctx context.Context, namespace string) context.Contex
 const StdFormat = `[%{level:.1s}%{time:2006-01-02T15:04:05:00} ` +
 	` %{shortfile:20s}] %{message}`
 
+var (
+	// Example format string. Everything except the message has a custom color
+	// which is dependent on the log level. Many fields have a custom output
+	// formatting too, eg. the time returns the hour down to the milli second.
+	format = gol.MustStringFormatter(
+		//`%{color}%{time:15:04:05.000} %{shortfunc} ▶ %{level:.4s} %{id:03x}%{color:reset} %{message}`,
+		`%{time:15:04:05.999} %{shortfile:.15s}	%{level:-8s}	%{message}`,
+	)
+)
+
 // Create custom logger config with custom formatter.
-func createLogger(ctx context.Context) (context.Context, *recoveryLogger) {
-	// Creating cutsom logger config to
-	logconfig := &gologger.LoggerConfig{
-		Out:    os.Stderr,
-		Format: StdFormat,
+func createLogger(ctx context.Context, stdLevel logging.Level) (newCtx context.Context, l *recoveryLogger, rErr error) {
+	defer func() {
+		if rErr != nil && l != nil {
+			l.Close()
+		}
+	}()
+	l = &recoveryLogger{callDepth: 2}
+	// For demo purposes, create two backend for os.Stderr.
+	wi, ic, err := createFile(ctx, dir, "logs.info")
+	if err != nil {
+		return ctx, l, errors.Annotate(err, "create logger").Err()
 	}
+	l.closers = append(l.closers, ic)
+	wd, dc, err := createFile(ctx, dir, "logs.debug")
+	if err != nil {
+		return ctx, l, errors.Annotate(err, "create logger").Err()
+	}
+	l.closers = append(l.closers, dc)
+
+	biFile := gol.AddModuleLevel(
+		gol.NewBackendFormatter(
+			gol.NewLogBackend(wi, "", 0),
+			format))
+	biFile.SetLevel(logging.INFO, "")
+
+	bdFile := gol.AddModuleLevel(
+		gol.NewBackendFormatter(
+			gol.NewLogBackend(wd, "", 0),
+			format))
+	bdFile.SetLevel(logging.DEBUG, "")
+
+	biStd := gol.AddModuleLevel(
+		gol.NewBackendFormatter(
+			gol.NewLogBackend(os.Stderr, "", 0),
+			format))
+	biStd.SetLevel(stdLevel, "")
+
+	logCfg := gologger.LoggerConfig{Out: logFileWriter}
+//   ctx = logCfg.Use(ctx)
+
+	// Create logger and set backends.
+	log := logging.MustGetLogger("")
+	log.SetBackend(logging.SetBackend(biFile, bdFile, biStd))
+	logconfig := gologger.LoggerConfig{Logger: log}
 	ctx = logconfig.Use(ctx)
-	return ctx, &recoveryLogger{
-		log:       logging.Get(ctx),
-		callDepth: 2,
-	}
+	l.log = logging.Get(ctx)
+	return ctx, l
 }
 
 // recoveryLogger represents local recovery logger implementation.
@@ -236,6 +289,16 @@ type recoveryLogger struct {
 	indentation int32
 	// callDepth sets desired stack depth (code line at which logging message is reported).
 	callDepth int
+	// closers to manage resource closing when logging is closing.
+	closers []closer
+}
+
+// Close log resources.
+func (l *recoveryLogger) Close() {
+	for i := len(l.closers) - 1; i >= 0; i-- {
+		l.closers[i]()
+	}
+	closers = nil
 }
 
 // Debugf log message at Debug level.
@@ -276,4 +339,31 @@ func (l *recoveryLogger) indentString(v string) string {
 	}
 	indent := strings.Repeat("  ", int(i))
 	return indent + v
+}
+
+// closer is function to close some resource.
+type closer func()
+
+// createFile creates the file and provide closer to close the file.
+func createFile(ctx context.Context, dir, name string) (io.Writer, closer, error) {
+	n := filepath.Join(dir, name)
+	var closers []closer
+	c := func() {
+		for i := len(closers) - 1; i >= 0; i-- {
+			closers[i]()
+		}
+		closers = nil
+	}
+	f, err := os.Create(n)
+	if err != nil {
+		return nil, nil, err
+	}
+	closers = append(closers, func() {
+		f.Close()
+	})
+	w := bufio.NewWriter(f)
+	closers = append(closers, func() {
+		w.Flush()
+	})
+	return w, c, nil
 }
