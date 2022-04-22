@@ -22,6 +22,30 @@
       },
       "revId": "40b8ec34a5762cd609f985bb876a7c72d849ba12",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eba4e249_3724568f",
+        "filename": "recipes/recipe_modules/snoopy/api.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2022-04-22T17:47:09Z",
+      "side": 1,
+      "message": "oops, fixed (swear it was autocomplete)",
+      "parentUuid": "921feee3_0fc74092",
+      "range": {
+        "startLine": 33,
+        "startChar": 21,
+        "endLine": 33,
+        "endChar": 28
+      },
+      "revId": "40b8ec34a5762cd609f985bb876a7c72d849ba12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
