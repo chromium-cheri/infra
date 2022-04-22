@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7adb3602_fcd1eceb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-04-22T23:42:15Z",
+      "side": 1,
+      "message": "LGTM % can i ask to verify that repair(PARIS) will not fail when we do not have all data and if not mistake it will set state broken for AP/PCAP, which is ok.",
+      "revId": "d91a559fc93d52dbb1d6246bfaa49379ccc7d9eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
