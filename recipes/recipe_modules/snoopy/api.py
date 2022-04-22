@@ -11,7 +11,7 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
-
+import os
 from recipe_engine import recipe_api
 
 # Usage of snoopy recipe_module will have significant downstream impact and to
@@ -65,8 +65,11 @@ class SnoopyApi(recipe_api.RecipeApi):
     if snoopy_url:
       args.extend(['-backend-url', snoopy_url])
 
+    # When task starts, they must report recipe name and recipe's process id.
     if stage == "start":
       args.extend(['-recipe', self.m.properties['recipe']])
+    if stage == "start":
+      args.extend(['-pid', os.getpid()])
 
     self.m.step('report_stage', args)
 
