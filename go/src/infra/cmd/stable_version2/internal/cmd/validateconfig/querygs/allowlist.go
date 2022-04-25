@@ -70,6 +70,7 @@ var failedToLookupAllowList map[string]bool = stringSliceToStringSet([]string{
 	"puff;unprovisioned_puff",
 	"zork;dalboz",
 	"zork;trembyle",
+	"kefka;sabin",
 })
 
 // These are the DUTs that are exempted from version mismatches.
