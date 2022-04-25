@@ -16,6 +16,24 @@
       "message": "I wonder if this can be moved to a subdirectory instead of \"top level\". (Going through your 35 CL stack quickly, haven\u0027t looked myself.)",
       "revId": "83f121e213966fe77158ede192e71ba984c11d4e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c105f68_4ee88933",
+        "filename": "go/src/infra/unifiedfleet/staticcheck.conf",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-04-25T19:41:34Z",
+      "side": 1,
+      "message": "I\u0027m trying to avoid having too many staticcheck.conf files that partially override each other, since that can very quickly get out of control. My current policy is to have one per project root for now, and eventually add one at the root of the infra tree.",
+      "parentUuid": "89c0a3dd_a03de8c8",
+      "revId": "83f121e213966fe77158ede192e71ba984c11d4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
