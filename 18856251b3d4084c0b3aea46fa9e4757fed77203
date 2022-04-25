@@ -22,6 +22,30 @@
       },
       "revId": "18856251b3d4084c0b3aea46fa9e4757fed77203",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52d3dca5_73c82241",
+        "filename": "go/src/infra/unifiedfleet/staticcheck.conf",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-04-25T22:08:40Z",
+      "side": 0,
+      "message": "The `checks` arguments say which tests that `staticcheck` knows about are in effect. The first CL in this stack turns all the checks on and forgives all of them that currently appear in trunk. Then I address a handful of them at a time and remove the exemption from the staticcheck.conf file as I address the error.",
+      "parentUuid": "0600858a_9a68f045",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 12
+      },
+      "revId": "18856251b3d4084c0b3aea46fa9e4757fed77203",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
