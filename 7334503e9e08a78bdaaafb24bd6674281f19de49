@@ -39,6 +39,48 @@
       },
       "revId": "7334503e9e08a78bdaaafb24bd6674281f19de49",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27a0a446_c22e142e",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/validateconfig/querygs/allowlist.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-04-25T17:03:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "064881e1_e39af122",
+      "range": {
+        "startLine": 73,
+        "startChar": 10,
+        "endLine": 73,
+        "endChar": 12
+      },
+      "revId": "7334503e9e08a78bdaaafb24bd6674281f19de49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "936ced18_93e1b71e",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/validateconfig/querygs/allowlist.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-04-25T17:03:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "76320361_90048de3",
+      "revId": "7334503e9e08a78bdaaafb24bd6674281f19de49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
