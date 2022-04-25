@@ -93,11 +93,11 @@ func (c *recoveryRun) innerRun(a subcommands.Application, args []string, env sub
 			}
 			configuration = b64.StdEncoding.EncodeToString(b)
 		}
+
 		task := string(tasknames.Recovery)
 		if c.deployTask {
 			task = string(tasknames.Deploy)
 		}
-
 		v := labpack.CIPDProd
 		if c.latest {
 			v = labpack.CIPDLatest
@@ -118,6 +118,9 @@ func (c *recoveryRun) innerRun(a subcommands.Application, args []string, env sub
 				Configuration:    configuration,
 				ExtraTags: []string{
 					sessionTag,
+					fmt.Sprintf("task:%s", task),
+					"client:mallet",
+					fmt.Sprintf("version:%s", v),
 				},
 			},
 		)
