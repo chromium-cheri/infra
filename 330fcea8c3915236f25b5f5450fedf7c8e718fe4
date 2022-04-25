@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "15d018f8_8c7d923b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2022-04-25T20:26:25Z",
+      "side": 1,
+      "message": "Would that change be in a different repository then? In which proto should I put these enums? In a new one somewhere? I\u0027m not too familiar with how these infra repos are organized.",
+      "parentUuid": "46c5c6e3_21be9813",
+      "revId": "330fcea8c3915236f25b5f5450fedf7c8e718fe4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d088aa22_01afd8dc",
         "filename": "go/src/infra/cros/recovery/tlw/models.proto",
         "patchSetId": 2
