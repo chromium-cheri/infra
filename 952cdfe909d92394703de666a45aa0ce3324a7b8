@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8cd4ceba_19363125",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2022-04-25T17:24:31Z",
+      "side": 1,
+      "message": "This may work now. But adding any future unmarshal may break if we do not check this everytime. WDYT about having a function in utils which will just return an unmarshaler with this flag set? And then using the unmarshaler throughout all files. At least someone who will be following already existing code will not have issue while introducing new unmarshaler.",
+      "revId": "952cdfe909d92394703de666a45aa0ce3324a7b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
