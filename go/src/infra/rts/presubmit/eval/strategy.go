@@ -13,7 +13,7 @@ import (
 )
 
 // Strategy evaluates how much a given test is affected by given changed files.
-type Strategy func(context.Context, Input, *Output) error
+type Strategy func(context.Context, Input, *Output, int) error
 
 // Input is input to a selection strategy.
 type Input struct {
