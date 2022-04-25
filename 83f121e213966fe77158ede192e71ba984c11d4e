@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89c0a3dd_a03de8c8",
+        "filename": "go/src/infra/unifiedfleet/staticcheck.conf",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2022-04-25T17:21:21Z",
+      "side": 1,
+      "message": "I wonder if this can be moved to a subdirectory instead of \"top level\". (Going through your 35 CL stack quickly, haven\u0027t looked myself.)",
+      "revId": "83f121e213966fe77158ede192e71ba984c11d4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
