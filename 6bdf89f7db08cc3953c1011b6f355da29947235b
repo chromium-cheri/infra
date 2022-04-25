@@ -33,6 +33,24 @@
       "message": "nit: can we do it this way?\n\n```\numrsh :\u003d jsonpb.Unmarshaler { AllowUnknownFields: true }\n\n```",
       "revId": "6bdf89f7db08cc3953c1011b6f355da29947235b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0915efd_dab32215",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/provision/provision.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2022-04-25T17:17:47Z",
+      "side": 1,
+      "message": "thank you! I tried the syntax and couldn\u0027t get it to work, but made a typo. Fixed in new patch",
+      "parentUuid": "5003b3b3_184a9ffd",
+      "revId": "6bdf89f7db08cc3953c1011b6f355da29947235b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
