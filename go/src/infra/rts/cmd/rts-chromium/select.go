@@ -24,6 +24,7 @@ import (
 	"go.chromium.org/luci/common/logging"
 
 	"infra/rts/filegraph/git"
+	"infra/rts/internal/chromium"
 	"infra/rts/internal/gitutil"
 	evalpb "infra/rts/presubmit/eval/proto"
 )
@@ -58,6 +59,16 @@ func cmdSelect() *subcommands.Command {
 				The target fraction of bad changes to be caught by the selection strategy.
 				It must be a value in (0.0, 1.0) range.
 			`))
+			r.Flags.StringVar(&r.mlModelDir, "ml-model-dir", "", text.Doc(`
+				Path to the directory with the tensorflow SavedModel.
+				Normally it is coming from CIPD package "chromium/rts/model"
+				and precomputed by "rts-chromium create-model" command. By
+				default an ml model will not be applied
+			`))
+			r.Flags.StringVar(&r.builder, "builder", "", text.Doc(`
+				The test builder being selected. Only applicable if ml-model-dir
+				was set.
+			`))
 			r.Flags.BoolVar(&r.ignoreExceptions, "ignore-exceptions", false, "For debugging. Whether we should ignore exceptions.")
 			return r
 		},
@@ -74,11 +85,13 @@ type selectRun struct {
 	out                string
 	targetChangeRecall float64
 	ignoreExceptions   bool
+	mlModelDir         string
+	builder            string
 
 	// Indirect input.
 
-	testFiles    map[string]*TestFile // indexed by source-absolute test file name
-	changedFiles stringset.Set        // files different between origin/main and the working tree
+	testFiles    map[string]*chromium.TestFile // indexed by source-absolute test file name
+	changedFiles stringset.Set                 // files different between origin/main and the working tree
 	strategy     git.SelectionStrategy
 }
 
@@ -111,7 +124,7 @@ func (r *selectRun) Run(a subcommands.Application, args []string, env subcommand
 		return r.done(err)
 	}
 
-	if err := prepareOutDir(r.out, "*.filter"); err != nil {
+	if err := chromium.PrepareOutDir(r.out, "*.filter"); err != nil {
 		return r.done(errors.Annotate(err, "failed to prepare filter file dir %q", r.out).Err())
 	}
 
@@ -125,7 +138,7 @@ func (r *selectRun) Run(a subcommands.Application, args []string, env subcommand
 	logging.Infof(ctx, "chosen threshold: %f", r.strategy.MaxDistance)
 
 	// Select the tests and write .filter files.
-	err := r.writeFilterFiles()
+	err := r.writeFilterFiles(ctx)
 	if disableRTS.In(err) {
 		logging.Warningf(ctx, "disabling RTS: %s", err)
 		err = nil
@@ -134,10 +147,10 @@ func (r *selectRun) Run(a subcommands.Application, args []string, env subcommand
 }
 
 // writeFilterFiles writes filter files in r.filterFilesDir directory.
-func (r *selectRun) writeFilterFiles() error {
+func (r *selectRun) writeFilterFiles(ctx context.Context) error {
 	// Maps a test target to the list of tests to skip.
 	testsToSkip := map[string][]string{}
-	err := r.selectTests(func(testFileToSkip *TestFile) error {
+	err := r.selectTests(func(testFileToSkip *chromium.TestFile) error {
 		for _, target := range testFileToSkip.TestTargets {
 			testsToSkip[target] = append(testsToSkip[target], testFileToSkip.TestNames...)
 		}
@@ -229,7 +242,7 @@ func (r *selectRun) loadStrategy(cfgFileName string) error {
 	if err != nil {
 		return err
 	}
-	cfg := &GitBasedStrategyConfig{}
+	cfg := &chromium.GitBasedStrategyConfig{}
 	if err := protojson.Unmarshal(cfgBytes, cfg); err != nil {
 		return err
 	}
@@ -269,8 +282,8 @@ func (r *selectRun) loadTestFileSet(fileName string) error {
 	}
 	defer f.Close()
 
-	r.testFiles = map[string]*TestFile{}
-	return readTestFiles(bufio.NewReader(f), func(file *TestFile) error {
+	r.testFiles = map[string]*chromium.TestFile{}
+	return chromium.ReadTestFiles(bufio.NewReader(f), func(file *chromium.TestFile) error {
 		r.testFiles[file.Path] = file
 		return nil
 	})
