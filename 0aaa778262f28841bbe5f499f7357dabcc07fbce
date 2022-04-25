@@ -3,6 +3,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "1b71e342_b847ed3a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-04-25T19:31:58Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "0aaa778262f28841bbe5f499f7357dabcc07fbce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "696ca232_501610ff",
         "filename": "go/src/infra/unifiedfleet/app/controller/helper.go",
         "patchSetId": 2
@@ -14,6 +31,24 @@
       "writtenOn": "2022-04-25T17:19:30Z",
       "side": 1,
       "message": "Could also just do `:\u003d`.",
+      "revId": "0aaa778262f28841bbe5f499f7357dabcc07fbce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f1204d5_493153f5",
+        "filename": "go/src/infra/unifiedfleet/app/controller/helper.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-04-25T19:31:58Z",
+      "side": 1,
+      "message": "The only advantage that long form way provides is to ensure that `NotFound` is not redeclared. Maybe the original author wanted to ensure that. Unless it was me, I\u0027ve no memory of this",
+      "parentUuid": "696ca232_501610ff",
       "revId": "0aaa778262f28841bbe5f499f7357dabcc07fbce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
