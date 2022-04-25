@@ -16,6 +16,24 @@
       "message": "Why is it a common issue?",
       "revId": "a693164ee9496f8dcc342e92f0d6c6e15a92d9f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb932b23_5758c967",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-04-25T17:18:02Z",
+      "side": 1,
+      "message": "`_kind` is consistently used in datastore types. We can probably get `staticcheck` to recognize them in some way or add line comments, but for the moment I\u0027m trying to avoid adding magic comments to direct staticcheck in source files.",
+      "parentUuid": "da8d9982_4e387c08",
+      "revId": "a693164ee9496f8dcc342e92f0d6c6e15a92d9f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
