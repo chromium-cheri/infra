@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cebcce41_dd8e6682",
+        "filename": "go/src/infra/unifiedfleet/app/model/configuration/service_configs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2022-04-25T17:14:49Z",
+      "side": 1,
+      "message": "Why not instead just skip the explicit type in both?",
+      "revId": "05fa286b66f8076400795e47d2f2dbf7e72bf3df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
