@@ -23,6 +23,7 @@ import (
 	"go.chromium.org/luci/common/logging"
 
 	"infra/rts/filegraph/git"
+	"infra/rts/internal/chromium"
 	"infra/rts/presubmit/eval"
 )
 
@@ -91,7 +92,7 @@ func (r *createModelRun) Run(a subcommands.Application, args []string, env subco
 	}
 
 	var err error
-	if r.bqClient, err = newBQClient(ctx, auth.NewAuthenticator(ctx, auth.InteractiveLogin, *r.authOpt)); err != nil {
+	if r.bqClient, err = chromium.NewBQClient(ctx, auth.NewAuthenticator(ctx, auth.InteractiveLogin, *r.authOpt)); err != nil {
 		return r.done(errors.Annotate(err, "failed to create BigQuery client").Err())
 	}
 
@@ -166,7 +167,7 @@ func (r *createModelRun) writeFileGraph(ctx context.Context, fileName string) er
 func (r *createModelRun) writeStrategyConfig(ctx context.Context, fileName string) error {
 	// Compute max distance for change-log-based strategy.
 	logging.Infof(ctx, "Computing stats for the change-log-based strategy...")
-	changeLogRes, err := r.ev.EvaluateSafety(ctx, r.evalStrategy(&git.EdgeReader{
+	changeLogRes, err := r.ev.EvaluateSafety(ctx, r.evalStrategy(ctx, &git.EdgeReader{
 		ChangeLogDistanceFactor: 1,
 	}))
 	if err != nil {
@@ -175,7 +176,7 @@ func (r *createModelRun) writeStrategyConfig(ctx context.Context, fileName strin
 
 	// Compute max distance for file-structured-based strategy.
 	logging.Infof(ctx, "Computing stats for the file-structure-based strategy...")
-	fsRes, err := r.ev.EvaluateSafety(ctx, r.evalStrategy(&git.EdgeReader{
+	fsRes, err := r.ev.EvaluateSafety(ctx, r.evalStrategy(ctx, &git.EdgeReader{
 		FileStructureDistanceFactor: 1,
 	}))
 	if err != nil {
@@ -189,13 +190,13 @@ func (r *createModelRun) writeStrategyConfig(ctx context.Context, fileName strin
 		ChangeLogDistanceFactor:     100 / float64(changeLogRes.RejectionClosestDistanceStats.MaxNonInf),
 		FileStructureDistanceFactor: 100 / float64(fsRes.RejectionClosestDistanceStats.MaxNonInf),
 	}
-	res, err := r.ev.Run(ctx, r.evalStrategy(er))
+	res, err := r.ev.Run(ctx, r.evalStrategy(ctx, er))
 	if err != nil {
 		return err
 	}
 
 	eval.PrintResults(res, os.Stdout, 0.97)
-	cfgBytes, err := protojson.Marshal(&GitBasedStrategyConfig{
+	cfgBytes, err := protojson.Marshal(&chromium.GitBasedStrategyConfig{
 		ChangeLogDistanceFactor:     float32(er.ChangeLogDistanceFactor),
 		FileStructureDistanceFactor: float32(er.FileStructureDistanceFactor),
 		Thresholds:                  res.Thresholds,
@@ -218,7 +219,7 @@ func (r *createModelRun) writeTestFileSet(ctx context.Context, fileName string) 
 	defer f.Close()
 	bufW := bufio.NewWriter(f)
 
-	if err := writeTestFiles(ctx, r.bqClient, bufW); err != nil {
+	if err := chromium.WriteTestFiles(ctx, r.bqClient, bufW); err != nil {
 		return err
 	}
 
