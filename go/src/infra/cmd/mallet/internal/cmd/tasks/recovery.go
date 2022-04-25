@@ -118,6 +118,9 @@ func (c *recoveryRun) innerRun(a subcommands.Application, args []string, env sub
 				Configuration:    configuration,
 				ExtraTags: []string{
 					sessionTag,
+					fmt.Sprintf("task:%s", task),
+					"client:mallet",
+					fmt.Sprintf("version:%s", v),
 				},
 			},
 		)
