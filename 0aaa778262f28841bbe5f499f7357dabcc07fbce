@@ -69,6 +69,24 @@
       "parentUuid": "9f1204d5_493153f5",
       "revId": "0aaa778262f28841bbe5f499f7357dabcc07fbce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac54ee40_813622d5",
+        "filename": "go/src/infra/unifiedfleet/app/controller/helper.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-04-25T22:00:16Z",
+      "side": 1,
+      "message": "Nope. https://go.dev/ref/spec#Short_variable_declarations",
+      "parentUuid": "1ba0cd4c_ea384c50",
+      "revId": "0aaa778262f28841bbe5f499f7357dabcc07fbce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
