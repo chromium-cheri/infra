@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2fd7603e_43cab614",
+        "filename": "appengine/monorail/framework/flaskservlet.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2022-04-26T18:25:51Z",
+      "side": 1,
+      "message": "I\u0027m thinking about shall we just have a helper class for all these function and the exception class.\nSo we can verify that they are working since servlet.py also use it.\nbut the con side is the modify of servlet.py",
+      "revId": "096e8f2810038cab00f0515514d12b9db717fdae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
