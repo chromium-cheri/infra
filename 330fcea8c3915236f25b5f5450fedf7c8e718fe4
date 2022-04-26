@@ -71,6 +71,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9177988d_a6afbb0a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2022-04-26T23:02:27Z",
+      "side": 1,
+      "message": "Handled in https://chromium-review.googlesource.com/c/chromiumos/config/+/3608820\n\nI\u0027ll update this CL to use those enums when it lands.",
+      "parentUuid": "15d018f8_8c7d923b",
+      "revId": "330fcea8c3915236f25b5f5450fedf7c8e718fe4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d088aa22_01afd8dc",
