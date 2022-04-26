@@ -34,6 +34,24 @@
       "parentUuid": "08340a6c_0daf54d4",
       "revId": "bc3fc6e9742332ae82767b632f8b7e2c1401eaa6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4a71c74_c5521138",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-04-26T19:10:20Z",
+      "side": 1,
+      "message": "This is my comment to myself. I periodically review my own code and comment on it as if I were a reviewer.",
+      "parentUuid": "af61ee68_0eed272a",
+      "revId": "bc3fc6e9742332ae82767b632f8b7e2c1401eaa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
