@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "572cef76_be3eaa46",
+        "filename": "appengine/monorail/framework/monorailrequest.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2022-04-26T18:57:52Z",
+      "side": 1,
+      "message": "Would it be valuable to add or change an existing log in this method to indicate that we\u0027re parsing a Flask request?",
+      "range": {
+        "startLine": 289,
+        "startChar": 0,
+        "endLine": 289,
+        "endChar": 71
+      },
+      "revId": "8948bb9e27dd3357bd5e8faa95020086f9e96244",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70723015_b11610f8",
+        "filename": "appengine/monorail/framework/monorailrequest.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2022-04-26T18:57:52Z",
+      "side": 1,
+      "message": "Just to double check, are the only differences between this method and `ParseRequest` that we are s/request.path/request.url and s/request.params/request.args?",
+      "range": {
+        "startLine": 289,
+        "startChar": 30,
+        "endLine": 289,
+        "endChar": 37
+      },
+      "revId": "8948bb9e27dd3357bd5e8faa95020086f9e96244",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b56a3828_f85d727b",
+        "filename": "appengine/monorail/framework/monorailrequest.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2022-04-26T18:57:52Z",
+      "side": 1,
+      "message": "I see that in webapp2 we refer to this as self.request.path. Does this map to Flask\u0027s request.url?",
+      "range": {
+        "startLine": 311,
+        "startChar": 55,
+        "endLine": 311,
+        "endChar": 66
+      },
+      "revId": "8948bb9e27dd3357bd5e8faa95020086f9e96244",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
