@@ -16,6 +16,24 @@
       "message": "Your test plan is wrong! Fix it!",
       "revId": "bc3fc6e9742332ae82767b632f8b7e2c1401eaa6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af61ee68_0eed272a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-04-26T19:08:26Z",
+      "side": 1,
+      "message": "??",
+      "parentUuid": "08340a6c_0daf54d4",
+      "revId": "bc3fc6e9742332ae82767b632f8b7e2c1401eaa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
