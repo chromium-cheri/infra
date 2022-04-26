@@ -33,6 +33,24 @@
       "message": "This import is in the wrong section. Should be in a separate section below the go.chromium.org block.",
       "revId": "5de12defdfcaa7fd954e7de5e4687cae4e492252",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33e28c0e_41753a41",
+        "filename": "go/src/infra/rts/cmd/rts-chromium/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2022-04-26T21:04:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d909750d_1440bc4a",
+      "revId": "5de12defdfcaa7fd954e7de5e4687cae4e492252",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
