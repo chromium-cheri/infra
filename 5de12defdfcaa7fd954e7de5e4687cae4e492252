@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9447ac12_bd076b24",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2022-04-26T19:50:19Z",
+      "side": 1,
+      "message": "LGTM.",
+      "revId": "5de12defdfcaa7fd954e7de5e4687cae4e492252",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d909750d_1440bc4a",
+        "filename": "go/src/infra/rts/cmd/rts-chromium/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2022-04-26T19:50:19Z",
+      "side": 1,
+      "message": "This import is in the wrong section. Should be in a separate section below the go.chromium.org block.",
+      "revId": "5de12defdfcaa7fd954e7de5e4687cae4e492252",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
