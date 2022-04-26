@@ -47,6 +47,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8bbc031e_213a7a48",
+        "filename": "appengine/monorail/framework/monorailrequest.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2022-04-26T20:46:55Z",
+      "side": 1,
+      "message": "yeap",
+      "parentUuid": "70723015_b11610f8",
+      "range": {
+        "startLine": 289,
+        "startChar": 30,
+        "endLine": 289,
+        "endChar": 37
+      },
+      "revId": "8948bb9e27dd3357bd5e8faa95020086f9e96244",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b770432d_93ef2f22",
+        "filename": "appengine/monorail/framework/monorailrequest.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2022-04-26T20:46:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "572cef76_be3eaa46",
+      "range": {
+        "startLine": 289,
+        "startChar": 0,
+        "endLine": 289,
+        "endChar": 71
+      },
+      "revId": "8948bb9e27dd3357bd5e8faa95020086f9e96244",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b56a3828_f85d727b",
@@ -60,6 +108,30 @@
       "writtenOn": "2022-04-26T18:57:52Z",
       "side": 1,
       "message": "I see that in webapp2 we refer to this as self.request.path. Does this map to Flask\u0027s request.url?",
+      "range": {
+        "startLine": 311,
+        "startChar": 55,
+        "endLine": 311,
+        "endChar": 66
+      },
+      "revId": "8948bb9e27dd3357bd5e8faa95020086f9e96244",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1ec26c8_fc2d585a",
+        "filename": "appengine/monorail/framework/monorailrequest.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2022-04-26T20:46:55Z",
+      "side": 1,
+      "message": "yeap",
+      "parentUuid": "b56a3828_f85d727b",
       "range": {
         "startLine": 311,
         "startChar": 55,
