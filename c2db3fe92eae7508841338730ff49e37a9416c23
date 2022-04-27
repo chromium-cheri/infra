@@ -34,6 +34,24 @@
       "parentUuid": "2b9757ad_81a993fc",
       "revId": "c2db3fe92eae7508841338730ff49e37a9416c23",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b87f57e9_7c5eb528",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/local_recovery.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-04-27T20:38:14Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "61655caf_c1319d57",
+      "revId": "c2db3fe92eae7508841338730ff49e37a9416c23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
