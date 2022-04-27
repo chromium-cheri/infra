@@ -39,6 +39,30 @@
       },
       "revId": "7f28488f80833c6551703aab0fad6c88ac71a1aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c36f2a2_044ecfbc",
+        "filename": "go/src/infra/chromium/bootstrapper/gclient/gclient.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2022-04-27T23:29:33Z",
+      "side": 1,
+      "message": "Now that I think about, I don\u0027t think so. That\u0027s the whole reason that I need to update the bootstrapper to download the depot_tools CIPD package. I\u0027ll have to rewrite this.",
+      "parentUuid": "a1283a73_f0776ffe",
+      "range": {
+        "startLine": 47,
+        "startChar": 57,
+        "endLine": 48,
+        "endChar": 18
+      },
+      "revId": "7f28488f80833c6551703aab0fad6c88ac71a1aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
