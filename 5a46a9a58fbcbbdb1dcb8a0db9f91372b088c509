@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "703e55ea_ef1a4e92",
+        "filename": "appengine/monorail/framework/flaskservlet.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2022-04-27T17:08:49Z",
+      "side": 0,
+      "message": "Would keeping some of this logic in a separate method help us maintain this in the future? I generally prefer smaller functions, but am open to reorganizing this as we need",
+      "range": {
+        "startLine": 74,
+        "startChar": 6,
+        "endLine": 74,
+        "endChar": 16
+      },
+      "revId": "5a46a9a58fbcbbdb1dcb8a0db9f91372b088c509",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
