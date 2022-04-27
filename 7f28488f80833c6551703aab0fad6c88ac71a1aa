@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8508e51_f1e9425e",
+        "filename": "go/src/infra/chromium/bootstrapper/gclient/gclient.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-04-27T22:04:56Z",
+      "side": 1,
+      "message": "nit: missing package doc.",
+      "revId": "7f28488f80833c6551703aab0fad6c88ac71a1aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1283a73_f0776ffe",
+        "filename": "go/src/infra/chromium/bootstrapper/gclient/gclient.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-04-27T22:04:56Z",
+      "side": 1,
+      "message": "This sounds a bit scary, is this guaranteed?",
+      "range": {
+        "startLine": 47,
+        "startChar": 57,
+        "endLine": 48,
+        "endChar": 18
+      },
+      "revId": "7f28488f80833c6551703aab0fad6c88ac71a1aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
