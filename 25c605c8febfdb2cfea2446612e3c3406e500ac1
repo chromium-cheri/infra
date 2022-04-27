@@ -34,6 +34,24 @@
       "parentUuid": "8c98c658_68d5ee67",
       "revId": "25c605c8febfdb2cfea2446612e3c3406e500ac1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5ec0adf_92423a98",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2022-04-27T03:10:26Z",
+      "side": 1,
+      "message": "It was moved to https://chrome-internal.googlesource.com/infradata/config/+/refs/heads/main/configs/cr-audit-commits/config.cfg at the end of 2020. Do you mind also adding your old config change there?",
+      "parentUuid": "190b7b48_345f1a31",
+      "revId": "25c605c8febfdb2cfea2446612e3c3406e500ac1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
