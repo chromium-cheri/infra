@@ -8,18 +8,15 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/google/uuid"
 	"github.com/maruel/subcommands"
 	"go.chromium.org/luci/auth/client/authcli"
 	"go.chromium.org/luci/common/cli"
 	"go.chromium.org/luci/common/errors"
 
 	"infra/cmd/shivas/site"
-	"infra/cmd/shivas/utils"
 	"infra/cros/recovery/tasknames"
 	"infra/libs/skylab/buildbucket"
 	"infra/libs/skylab/buildbucket/labpack"
-	"infra/libs/skylab/worker"
 	"infra/libs/swarming"
 )
 
@@ -67,56 +64,22 @@ func (c *repairDuts) innerRun(a subcommands.Application, args []string, env subc
 	}
 	ctx := cli.GetContext(a, c, env)
 	e := c.envFlags.Env()
-	creator, err := swarming.NewTaskCreator(ctx, &c.authFlags, e.SwarmingService)
-	if err != nil {
-		return err
-	}
-	creator.LogdogService = e.LogdogService
-	successMap := make(map[string]*swarming.TaskInfo)
-	errorMap := make(map[string]error)
-	var bc buildbucket.Client
-	var sessionTag string
-	if c.paris {
-		var err error
-		fmt.Fprintf(a.GetErr(), "Using PARIS flow for repair\n")
-		bc, err = buildbucket.NewClient(ctx, c.authFlags, site.DefaultPRPCOptions, "chromeos", "labpack", "labpack")
-		if err != nil {
-			return err
-		}
-		sessionTag = fmt.Sprintf("admin-session:%s", uuid.New().String())
-	}
-	for _, host := range args {
-		creator.GenerateLogdogTaskCode()
 
-		cmd := &worker.Command{TaskName: c.taskName()}
-		cmd.LogDogAnnotationURL = creator.LogdogURL()
-		var taskInfo *swarming.TaskInfo
-		var err error
-		if c.paris {
-			// Use PARIS.
-			fmt.Fprintf(a.GetErr(), "Using PARIS for %q\n", host)
-			taskInfo, err = scheduleRepairBuilder(ctx, bc, e, host, !c.onlyVerify, sessionTag)
-		} else {
-			// Legacy Flow, no PARIS.
-			if c.onlyVerify {
-				taskInfo, err = creator.VerifyTask(ctx, e.SwarmingServiceAccount, host, c.expirationMins*60, cmd.Args(), cmd.LogDogAnnotationURL)
-			} else {
-				taskInfo, err = creator.LegacyRepairTask(ctx, e.SwarmingServiceAccount, host, c.expirationMins*60, cmd.Args(), cmd.LogDogAnnotationURL)
-			}
-		}
-		if err != nil {
-			errorMap[host] = err
-		} else {
-			successMap[host] = taskInfo
-		}
-
-	}
-	if c.paris {
-		utils.PrintTasksBatchLink(a.GetOut(), e.SwarmingService, sessionTag)
-	} else {
-		creator.PrintResults(a.GetOut(), successMap, errorMap)
-	}
-	return nil
+	lErr := launchSession(
+		ctx,
+		launchSessionParams{
+			a.GetOut(),
+			a.GetErr(),
+			"repair",
+			c.paris,
+			c.onlyVerify,
+			c.expirationMins,
+			e,
+			c.authFlags,
+			args,
+		},
+	)
+	return errors.Annotate(lErr, "repair dur").Err()
 }
 
 func (c *repairDuts) taskName() string {
