@@ -22,6 +22,30 @@
       },
       "revId": "221a7721c22e5c7bd6eff21f8e18e1cf10b260ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc744ede_5dfe87cd",
+        "filename": "go/src/infra/appengine/weetbix/proto/v1/clusters.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-04-27T07:58:19Z",
+      "side": 1,
+      "message": "A little concerned how this might play with all those \"hidden flakes\" where the tests are all run in parallel and semi-expected to fail the first time but pass the second.  If it is a test name cluster, these tests would then pretty much always be eligible for exoneration.\n\nMaybe it\u0027s not a problem?  hard to say without data.",
+      "parentUuid": "6bf3231b_f2dc7b70",
+      "range": {
+        "startLine": 185,
+        "startChar": 48,
+        "endLine": 186,
+        "endChar": 11
+      },
+      "revId": "221a7721c22e5c7bd6eff21f8e18e1cf10b260ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
