@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf6a38ed_3cdce9a2",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/local_recovery.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-04-27T19:56:07Z",
+      "side": 1,
+      "message": "I moved the logic and add tests there.",
+      "parentUuid": "6f7c6765_97ad4c1e",
+      "revId": "24f5b6bcb6ddf18762c8ac063f81d3c5481f8b00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2884a2e7_cf66b2fa",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbb30c80_e53631cd",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/local_recovery.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-04-27T19:56:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2884a2e7_cf66b2fa",
+      "revId": "24f5b6bcb6ddf18762c8ac063f81d3c5481f8b00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5921c16b_b1c9c57f",
@@ -48,6 +84,24 @@
       "writtenOn": "2022-04-27T18:30:34Z",
       "side": 1,
       "message": "I think you can use `ctx, err :\u003d ...` in the if statement and not declare `err` explicitly like this.",
+      "revId": "24f5b6bcb6ddf18762c8ac063f81d3c5481f8b00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "766ee83b_3b18ca48",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/local_recovery.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-04-27T19:56:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5921c16b_b1c9c57f",
       "revId": "24f5b6bcb6ddf18762c8ac063f81d3c5481f8b00",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
