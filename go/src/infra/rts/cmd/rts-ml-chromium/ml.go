@@ -1,0 +1,368 @@
+package main
+
+import (
+	"bytes"
+	"context"
+	"encoding/csv"
+	"fmt"
+	"io/ioutil"
+	"os"
+	"os/exec"
+	"path/filepath"
+	"strconv"
+	"strings"
+	"time"
+
+	"cloud.google.com/go/bigquery"
+	"go.chromium.org/luci/common/errors"
+	"google.golang.org/api/iterator"
+	//timestamppb "google.golang.org/protobuf/types/known/timestamppb"
+)
+
+type bqStabilityRow struct {
+	TestId      string    `bigquery:"test_id"`
+	VariantHash string    `bigquery:"variant_hash"`
+	Stability   stability `bigquery:"stability"`
+	TestSuite   string    `bigquery:"test_suite"`
+	Timestamp   time.Time `bigquery:"day"`
+}
+
+type stability struct {
+	SixMonthFailCount int64 `bigquery:"six_month_fail_count"`
+	SixMonthRunCount  int64 `bigquery:"six_month_run_count"`
+	OneMonthFailCount int64 `bigquery:"one_month_fail_count"`
+	OneMonthRunCount  int64 `bigquery:"one_month_run_count"`
+	OneWeekFailCount  int64 `bigquery:"one_week_fail_count"`
+	OneWeekRunCount   int64 `bigquery:"one_week_run_count"`
+}
+
+type mlExample struct {
+	TestId            string
+	TestSuite         string
+	SixMonthFailCount int64
+	SixMonthRunCount  int64
+	OneMonthFailCount int64
+	OneMonthRunCount  int64
+	OneWeekFailCount  int64
+	OneWeekRunCount   int64
+	GitDistance       float64
+	UseGitDistance    bool
+	FileDistance      float64
+	UseFileDistance   bool
+}
+
+func (r bqStabilityRow) AsExample() mlExample {
+	return mlExample{
+		TestId:            r.TestId,
+		TestSuite:         r.TestSuite,
+		SixMonthFailCount: r.Stability.SixMonthFailCount,
+		SixMonthRunCount:  r.Stability.SixMonthRunCount,
+		OneMonthFailCount: r.Stability.OneMonthFailCount,
+		OneMonthRunCount:  r.Stability.OneMonthRunCount,
+		OneWeekFailCount:  r.Stability.OneWeekFailCount,
+		OneWeekRunCount:   r.Stability.OneWeekRunCount,
+		GitDistance:       0,
+		UseGitDistance:    false,
+		FileDistance:      0,
+		UseFileDistance:   false,
+	}
+}
+
+// Uses ml_cli.py to make predictions. Passes the dataframes to the cli through
+// a file to avoid command line argument limits
+func fileInferMlModel(threadId int, rows []mlExample, savedModelDir string) ([]float64, error) {
+	feature_file := filepath.Join("predictions", "PsFeatures_thread"+fmt.Sprint(threadId)+".csv")
+	predictions_file := filepath.Join("predictions", "PsFeatures_thread"+fmt.Sprint(threadId)+"_predict.csv")
+	err := os.MkdirAll("predictions", os.ModePerm)
+	if err != nil {
+		return nil, err
+	}
+	file, err := os.Create(feature_file)
+	if err != nil {
+		return nil, err
+	}
+	defer file.Close()
+
+	csvWriter := csv.NewWriter(file)
+
+	csvData := [][]string{
+		{"GitDistance", "FileDistance", "OneWeekFailCount", "OneWeekRunCount"},
+	}
+	for _, row := range rows {
+		gitDistance := ""
+		if row.UseGitDistance {
+			gitDistance = fmt.Sprintf("%v", row.GitDistance)
+		}
+		fileDistance := ""
+		if row.UseFileDistance {
+			fileDistance = fmt.Sprintf("%v", row.FileDistance)
+		}
+		csvData = append(csvData,
+			[]string{
+				gitDistance,
+				fileDistance,
+				fmt.Sprintf("%v", row.OneWeekFailCount),
+				fmt.Sprintf("%v", row.OneWeekRunCount),
+			})
+	}
+	csvWriter.WriteAll(csvData)
+
+	cmd := exec.Command("python3",
+		"ml_cli.py",
+		"predict",
+		"--file",
+		feature_file,
+		"--output",
+		predictions_file,
+		"--model",
+		savedModelDir,
+	)
+
+	buf := new(bytes.Buffer)
+	cmd.Stdout = buf
+	var errBuf bytes.Buffer
+	cmd.Stderr = &errBuf
+	if err := cmd.Run(); err != nil {
+		fmt.Print(err)
+		fmt.Print(string(errBuf.String()))
+		return nil, err
+	}
+
+	fileText, err := ioutil.ReadFile(predictions_file)
+	lines := strings.Split(string(fileText), "\n")
+	if lines[len(lines)-1] == "" {
+		lines = lines[:len(lines)-1]
+	}
+
+	if len(rows) != len(lines) {
+		fmt.Print("ML inference returned too many predictions\n")
+		return nil, errors.New("ML inference returned too many predictions")
+	}
+
+	outDistances := make([]float64, len(rows))
+	for i, line := range lines {
+
+		distance, err := strconv.ParseFloat(line, 64)
+		if err != nil {
+			return nil, err
+		}
+
+		// "Distance" and "Failure" have reverse meaning on whether to run
+		outDistances[i] = 1 - distance
+	}
+	return outDistances, nil
+}
+
+func inferMlModel(threadId int, rows []mlExample, savedModelDir string) ([]float64, error) {
+	buffer := new(bytes.Buffer)
+	csvWriter := csv.NewWriter(buffer)
+
+	csvData := [][]string{
+		{"GitDistance", "FileDistance", "OneWeekFailCount", "OneWeekRunCount"},
+	}
+	for _, row := range rows {
+		gitDistance := ""
+		if row.UseGitDistance {
+			gitDistance = fmt.Sprintf("%v", row.GitDistance)
+		}
+		fileDistance := ""
+		if row.UseFileDistance {
+			fileDistance = fmt.Sprintf("%v", row.FileDistance)
+		}
+		csvData = append(csvData,
+			[]string{
+				gitDistance,
+				fileDistance,
+				fmt.Sprintf("%v", row.OneWeekFailCount),
+				fmt.Sprintf("%v", row.OneWeekRunCount),
+			})
+		csvData = append(csvData,
+			[]string{
+				fmt.Sprintf("%v", row.GitDistance),
+				fmt.Sprintf("%v", row.FileDistance),
+				fmt.Sprintf("%v", row.OneWeekFailCount),
+			})
+	}
+	csvWriter.WriteAll(csvData)
+
+	cmd := exec.Command("python3",
+		"ml_cli.py",
+		"predict",
+		"--input",
+		buffer.String(),
+		"--model",
+		savedModelDir,
+	)
+
+	buf := new(bytes.Buffer)
+	cmd.Stdout = buf
+	var errBuf bytes.Buffer
+	cmd.Stderr = &errBuf
+	if err := cmd.Run(); err != nil {
+		fmt.Print(err)
+		fmt.Print(string(errBuf.String()))
+		return nil, err
+	}
+
+	lines := strings.Split(buf.String(), "\n")
+	lines = lines[:len(lines)-1]
+
+	if len(rows) != len(lines) {
+		fmt.Print("ML inference returned too many predictions\n")
+		return nil, errors.New("ML inference returned too many predictions")
+	}
+
+	outDistances := make([]float64, len(rows))
+	for i, line := range lines {
+
+		distance, err := strconv.ParseFloat(line, 64)
+		if err != nil {
+			return nil, err
+		}
+
+		outDistances[i] = distance
+	}
+	return outDistances, nil
+}
+
+// Returns the test fail rates as they were between the provided time period as a map of the day
+func getTestIdToStabilityRowMap(ctx context.Context, bqClient *bigquery.Client, builder string, testSuite string, start time.Time, stop time.Time) (map[time.Time]map[string]mlExample, error) {
+	testStability, err := queryStability(ctx, bqClient, builder, testSuite, start, stop)
+
+	if err != nil {
+		return nil, err
+	}
+
+	testStabilityMap := make(map[time.Time]map[string]mlExample)
+	for _, row := range testStability {
+		if _, ok := testStabilityMap[row.Timestamp]; ok {
+			testStabilityMap[row.Timestamp] = make(map[string]mlExample)
+		}
+		testStabilityMap[row.Timestamp][row.TestId] = row.AsExample()
+	}
+	return testStabilityMap, err
+}
+
+func queryCurrentStability(ctx context.Context, bqClient *bigquery.Client, builder string, testSuite string, day time.Time) ([]bqStabilityRow, error) {
+	q := bqClient.Query(evalStabilityQuery)
+	q.Parameters = []bigquery.QueryParameter{
+		{Name: "day", Value: day},
+		{Name: "query_builder", Value: builder},
+		{Name: "query_test_suite", Value: testSuite},
+	}
+
+	fmt.Printf("Querying for entries\n")
+	it, err := q.Read(ctx)
+	if err != nil {
+		return nil, err
+	}
+
+	rows := []bqStabilityRow{}
+	row := &bqStabilityRow{}
+	for {
+		if ctx.Err() != nil {
+			return nil, ctx.Err()
+		}
+		// Read the next row.
+		switch err := it.Next(row); {
+		case err == iterator.Done:
+			return rows, ctx.Err()
+		case err != nil:
+			return nil, err
+		}
+
+		rows = append(rows, *row)
+	}
+}
+
+func queryStability(ctx context.Context, bqClient *bigquery.Client, builder string, testSuite string, startTime time.Time, endTime time.Time) ([]bqStabilityRow, error) {
+	q := bqClient.Query(evalStabilityQuery)
+	q.Parameters = []bigquery.QueryParameter{
+		{Name: "start_day", Value: startTime},
+		{Name: "end_day", Value: endTime},
+		{Name: "query_builder", Value: builder},
+		{Name: "query_test_suite", Value: testSuite},
+	}
+
+	fmt.Printf("Querying for entries\n")
+	it, err := q.Read(ctx)
+	if err != nil {
+		return nil, err
+	}
+
+	rows := []bqStabilityRow{}
+	row := &bqStabilityRow{}
+	for {
+		if ctx.Err() != nil {
+			return nil, ctx.Err()
+		}
+		// Read the next row.
+		switch err := it.Next(row); {
+		case err == iterator.Done:
+			return rows, ctx.Err()
+		case err != nil:
+			return nil, err
+		}
+
+		rows = append(rows, *row)
+	}
+}
+
+const currentStabilityQuery = `
+SELECT
+	SUM(ARRAY_LENGTH(dds.patchsets_with_failures)) AS six_month_fail_count,
+	SUM(dds.run_count) AS six_month_run_count,
+	# Note the extra day is to account for lag between collecting the data and a new model being generated
+	SUM(IF(dds.day >= TIMESTAMP_SUB(TIMESTAMP_TRUNC(@day, DAY), INTERVAL 31 DAY), ARRAY_LENGTH(dds.patchsets_with_failures), 0)) AS one_month_fail_count,
+	SUM(IF(dds.day >= TIMESTAMP_SUB(TIMESTAMP_TRUNC(@day, DAY), INTERVAL 31 DAY), dds.run_count, 0)) AS one_month_run_count,
+	SUM(IF(dds.day >= TIMESTAMP_SUB(TIMESTAMP_TRUNC(@day, DAY), INTERVAL 8 DAY), ARRAY_LENGTH(dds.patchsets_with_failures), 0)) AS one_week_fail_count,
+	SUM(IF(dds.day >= TIMESTAMP_SUB(TIMESTAMP_TRUNC(@day, DAY), INTERVAL 8 DAY), dds.run_count, 0)) AS one_week_run_count,
+	FROM chrome-trooper-analytics.test_results.daily_summary dds
+WHERE day BETWEEN 
+	TIMESTAMP_SUB(TIMESTAMP_TRUNC(@day, DAY), INTERVAL 181 DAY) AND 
+	TIMESTAMP_SUB(TIMESTAMP_TRUNC(@day, DAY), INTERVAL 1 DAY)
+	AND dds.test_id = ds.test_id
+	AND dds.variant_hash = ds.variant_hash
+FROM chrome-trooper-analytics.test_results.daily_summary dds
+WHERE day BETWEEN 
+	TIMESTAMP_SUB(TIMESTAMP_TRUNC(@day, DAY), INTERVAL 181 DAY) AND 
+	TIMESTAMP_SUB(TIMESTAMP_TRUNC(@day, DAY), INTERVAL 1 DAY)
+	AND dds.test_id = ds.test_id
+	AND dds.variant_hash = ds.variant_hash
+`
+
+//TODO(sshrimp): Reduce the length and fields collected for this based on runtime/savings tradeoff
+const evalStabilityQuery = `
+SELECT
+	ds.day day,
+	ds.test_id test_id,
+	ds.variant_hash variant_hash,
+	ANY_VALUE(SUBSTR((SELECT v FROM ds.testVariant.variant v WHERE v LIKE 'builder:%'), 9)) as builder,
+	ANY_VALUE(SUBSTR((SELECT v FROM ds.testVariant.variant v WHERE v LIKE 'test_suite:%'), 12)) as test_suite,
+	(
+		SELECT AS STRUCT
+			SUM(ARRAY_LENGTH(dds.patchsets_with_failures)) AS six_month_fail_count,
+			SUM(dds.run_count) AS six_month_run_count,
+			# Note the extra day is to account for lag between collecting the data and a new model being generated
+			SUM(IF(dds.day >= TIMESTAMP_SUB(TIMESTAMP_TRUNC(ds.day, DAY), INTERVAL 31 DAY), ARRAY_LENGTH(dds.patchsets_with_failures), 0)) AS one_month_fail_count,
+			SUM(IF(dds.day >= TIMESTAMP_SUB(TIMESTAMP_TRUNC(ds.day, DAY), INTERVAL 31 DAY), dds.run_count, 0)) AS one_month_run_count,
+			SUM(IF(dds.day >= TIMESTAMP_SUB(TIMESTAMP_TRUNC(ds.day, DAY), INTERVAL 8 DAY), ARRAY_LENGTH(dds.patchsets_with_failures), 0)) AS one_week_fail_count,
+			SUM(IF(dds.day >= TIMESTAMP_SUB(TIMESTAMP_TRUNC(ds.day, DAY), INTERVAL 8 DAY), dds.run_count, 0)) AS one_week_run_count,
+		FROM chrome-trooper-analytics.test_results.daily_summary dds
+		WHERE day BETWEEN 
+			TIMESTAMP_SUB(TIMESTAMP_TRUNC(ds.day, DAY), INTERVAL 181 DAY) AND 
+			TIMESTAMP_SUB(TIMESTAMP_TRUNC(ds.day, DAY), INTERVAL 1 DAY)
+			AND dds.test_id = ds.test_id
+			AND dds.variant_hash = ds.variant_hash
+	) as stability,
+FROM
+	chrome-trooper-analytics.test_results.daily_summary ds
+WHERE
+	ds.day BETWEEN TIMESTAMP_TRUNC(@start_day, DAY) AND TIMESTAMP_TRUNC(@end_day, DAY)
+GROUP BY ds.test_id, ds.variant_hash, ds.day
+HAVING
+	(@query_test_suite = "" OR @query_test_suite = test_suite)
+	AND (@query_builder = "" OR @query_builder = builder)
+	AND stability.six_month_run_count IS NOT NULL
+	AND stability.six_month_run_count > 0
+`

@@ -6,6 +6,7 @@ package eval
 
 import (
 	"context"
+	"time"
 
 	"infra/rts"
 
@@ -13,7 +14,7 @@ import (
 )
 
 // Strategy evaluates how much a given test is affected by given changed files.
-type Strategy func(context.Context, Input, *Output) error
+type Strategy func(context.Context, Input, *Output, int) error
 
 // Input is input to a selection strategy.
 type Input struct {
@@ -23,6 +24,9 @@ type Input struct {
 	// The strategy needs to decide how much each of these test variants is
 	// affected by the changed files.
 	TestVariants []*evalpb.TestVariant
+
+	// The time the rejection occured
+	Timestamp time.Time
 }
 
 // ensureChangedFilesInclude ensures that in.ChangedFiles includes all changed
