@@ -22,6 +22,30 @@
       },
       "revId": "5a772e8ead1ff120180832a87e3be03ce1a1b22a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfc8a90f_9d55be65",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/goldeneye.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2022-04-27T19:36:01Z",
+      "side": 1,
+      "message": "I am not sure I am understanding the question correctly. If you looked at the json file that we are going to decode to this proto, at the top level there is a json object which contains an array of devices which is represented by this message. \"GoldenEyeDevice\" message represents each device in that array, \"Board\" represents the boards in each device object etc.",
+      "parentUuid": "db88034c_9d0b24b0",
+      "range": {
+        "startLine": 13,
+        "startChar": 8,
+        "endLine": 13,
+        "endChar": 24
+      },
+      "revId": "5a772e8ead1ff120180832a87e3be03ce1a1b22a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
