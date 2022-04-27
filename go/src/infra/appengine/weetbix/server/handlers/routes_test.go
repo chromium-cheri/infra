@@ -16,8 +16,7 @@ const testProject = "testproject"
 // handlers.
 func routerForTesting(ctx context.Context) *router.Router {
 	router := router.NewWithRootContext(ctx)
-	prod := true
-	h := NewHandlers("cloud-project", prod)
+	h := NewHandlers("cloud-project")
 	h.RegisterRoutes(router, nil)
 	return router
 }

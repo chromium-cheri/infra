@@ -61,6 +61,32 @@ func init() {
 	}, statusGauge, durationGauge)
 }
 
+// NewHandlers initialises a new Handler instance.
+func NewHandler(cloudProject string, prod bool) *Handler {
+	return &Handler{cloudProject: cloudProject, prod: prod}
+}
+
+// Handler handles update-analysis-and-bugs cron jobs.
+type Handler struct {
+	prod         bool
+	cloudProject string
+}
+
+// CronHandler handles the update-analysis-and-bugs cron job.
+func (h *Handler) CronHandler(ctx context.Context) error {
+	cfg, err := config.Get(ctx)
+	if err != nil {
+		return errors.Annotate(err, "get config").Err()
+	}
+	simulate := !h.prod
+	enabled := cfg.BugUpdatesEnabled
+	err = UpdateAnalysisAndBugs(ctx, cfg.MonorailHostname, h.cloudProject, simulate, enabled)
+	if err != nil {
+		return errors.Annotate(err, "update bugs").Err()
+	}
+	return nil
+}
+
 // UpdateAnalysisAndBugs updates BigQuery analysis, and then updates bugs
 // to reflect this analysis.
 // Simulate, if true, avoids any changes being applied to monorail and logs

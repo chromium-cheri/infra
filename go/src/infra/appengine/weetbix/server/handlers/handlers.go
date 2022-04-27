@@ -18,13 +18,11 @@ import (
 // Handlers provides methods servicing Weetbix HTTP routes.
 type Handlers struct {
 	cloudProject string
-	// prod is set when running in production (not a dev workstation).
-	prod bool
 }
 
 // NewHandlers initialises a new Handlers instance.
-func NewHandlers(cloudProject string, prod bool) *Handlers {
-	return &Handlers{cloudProject: cloudProject, prod: prod}
+func NewHandlers(cloudProject string) *Handlers {
+	return &Handlers{cloudProject: cloudProject}
 }
 
 func obtainProjectConfigOrError(ctx *router.Context) (project string, cfg *compiledcfg.ProjectConfig, ok bool) {

@@ -9,6 +9,11 @@ automatic_scaling:
   target_cpu_utilization: 0.90
   max_concurrent_requests: 50
 
+# Keep in sync with backend/service-backend.yaml. All services shall support
+# handling all requests except for rendering the index page, which will be
+# handled by default service only. dispatch.yaml will decide which requests
+# to route to which service.
+
 # Note: this is interpreted by gae.py, it maps the app ID being deployed to
 # values of ${...} vars.
 # Reference: https://chromium.googlesource.com/infra/luci/luci-go/+/HEAD/examples/appengine/helloworld_v2/app.yaml
@@ -30,6 +35,8 @@ luci_gae_vars:
     SPANNER_DB: projects/chops-weetbix-dev/instances/dev/databases/chops-weetbix-dev
 
 handlers:
+# The /static handler should only appear in app.yaml and not in the other
+# services. This is static content for the index page.
 - url: /static
   static_dir: ui/dist
   secure: always

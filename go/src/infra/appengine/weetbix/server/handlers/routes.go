@@ -16,5 +16,4 @@ func (h *Handlers) RegisterRoutes(r *router.Router, mw router.MiddlewareChain) {
 	r.GET("/api/projects/:project/config", mw, h.GetConfig)
 	r.GET("/api/projects/:project/reclusteringProgress", mw, h.GetReclusteringProgress)
 	r.GET("/api/authState", mw, h.GetAuthState)
-	r.GET("/", mw, h.IndexPage)
 }

@@ -29,6 +29,10 @@ go run main.go \
  -config-local-dir ../configs
 ```
 
+(If you prefer, you can also use `cd backend` to run the backend. Frontend and
+backend handle all of the same requests, except that backend does not support
+serving static files and UI rendering.)
+
 `-default-request-timeout` is needed if exercising cron jobs through the admin
 portal as cron jobs run through the /admin/ endpoint attract the default
 timeout of 1 minute, instead of the 10 minute timeout of the /internal/ endpoint
