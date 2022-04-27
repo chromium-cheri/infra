@@ -22,6 +22,30 @@
       },
       "revId": "5a46a9a58fbcbbdb1dcb8a0db9f91372b088c509",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "300bb71e_4fa3cf3c",
+        "filename": "appengine/monorail/framework/flaskservlet.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2022-04-27T17:28:45Z",
+      "side": 0,
+      "message": "I\u0027ve do some refactor about this function in later CL",
+      "parentUuid": "703e55ea_ef1a4e92",
+      "range": {
+        "startLine": 74,
+        "startChar": 6,
+        "endLine": 74,
+        "endChar": 16
+      },
+      "revId": "5a46a9a58fbcbbdb1dcb8a0db9f91372b088c509",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
