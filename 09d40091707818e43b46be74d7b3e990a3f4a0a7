@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ee24630c_9b1d2415",
+        "filename": "go/src/infra/cmd/metrics_get/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2022-04-27T02:39:34Z",
+      "side": 1,
+      "message": "better to have OWNERS file too?",
+      "revId": "09d40091707818e43b46be74d7b3e990a3f4a0a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "557a684c_1420703e",
         "filename": "go/src/infra/cmd/metrics_get/main.go",
         "patchSetId": 1
