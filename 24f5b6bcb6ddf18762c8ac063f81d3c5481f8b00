@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f7c6765_97ad4c1e",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/local_recovery.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-04-27T18:30:34Z",
+      "side": 1,
+      "message": "Please add some unit tests for this file.",
+      "revId": "24f5b6bcb6ddf18762c8ac063f81d3c5481f8b00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2884a2e7_cf66b2fa",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/local_recovery.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-04-27T18:30:34Z",
+      "side": 1,
+      "message": "Please make this a named helper function.",
+      "revId": "24f5b6bcb6ddf18762c8ac063f81d3c5481f8b00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5921c16b_b1c9c57f",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/local_recovery.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-04-27T18:30:34Z",
+      "side": 1,
+      "message": "I think you can use `ctx, err :\u003d ...` in the if statement and not declare `err` explicitly like this.",
+      "revId": "24f5b6bcb6ddf18762c8ac063f81d3c5481f8b00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
