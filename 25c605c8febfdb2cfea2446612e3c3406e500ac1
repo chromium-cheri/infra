@@ -52,6 +52,24 @@
       "parentUuid": "190b7b48_345f1a31",
       "revId": "25c605c8febfdb2cfea2446612e3c3406e500ac1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b62d7a7_90bf640b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1364448
+      },
+      "writtenOn": "2022-04-27T17:27:15Z",
+      "side": 1,
+      "message": "Done in https://crrev.com/i/4709595, I\u0027m not sure I understand if this old config change was not added before, how is our Fuchsia internal roller still working (e.g. https://crrev.com/c/3610268)?",
+      "parentUuid": "e5ec0adf_92423a98",
+      "revId": "25c605c8febfdb2cfea2446612e3c3406e500ac1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
