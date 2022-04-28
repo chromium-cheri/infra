@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16d92525_d070a322",
+        "filename": "appengine/monorail/framework/flaskservlet.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2022-04-28T15:36:38Z",
+      "side": 1,
+      "message": "Do we have any methods that use `_page_data` to return anything but the `self.template`? If not, I wonder if we can simplify this?",
+      "range": {
+        "startLine": 317,
+        "startChar": 0,
+        "endLine": 319,
+        "endChar": 0
+      },
+      "revId": "1f65ca694b14802559d64ac0c043fee517c34a5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
