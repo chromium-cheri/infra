@@ -46,6 +46,30 @@
       },
       "revId": "221a7721c22e5c7bd6eff21f8e18e1cf10b260ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f3ecd0e_a40ddcff",
+        "filename": "go/src/infra/appengine/weetbix/proto/v1/clusters.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-04-28T01:46:21Z",
+      "side": 1,
+      "message": "Fair point. I\u0027ll leave things are they are for now.",
+      "parentUuid": "bc744ede_5dfe87cd",
+      "range": {
+        "startLine": 185,
+        "startChar": 48,
+        "endLine": 186,
+        "endChar": 11
+      },
+      "revId": "221a7721c22e5c7bd6eff21f8e18e1cf10b260ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
