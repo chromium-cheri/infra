@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4b293fe0_674da86c",
+        "filename": "go/src/infra/cmd/shivas/internal/swarming/cmds/paris_utils.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-04-28T01:21:00Z",
+      "side": 1,
+      "message": "Is that is single place we can add it separate lib in cros like go/src/infra/libs/swarming/task_creator.go",
+      "parentUuid": "da5c68a5_e57918dd",
+      "revId": "3c6ee84a0f058d2926c4add90e27cd8cfdf56d3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0e2cef8c_69e4611c",
         "filename": "go/src/infra/cmd/shivas/internal/swarming/cmds/paris_utils.go",
         "patchSetId": 1
