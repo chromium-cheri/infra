@@ -34,6 +34,24 @@
       "parentUuid": "d3de3e1c_ff708dd9",
       "revId": "a49ebe02f663108774362eb5b557391b8304623d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d576af7_f5f38056",
+        "filename": "go/src/infra/staticcheck.conf",
+        "patchSetId": 4
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-04-28T22:51:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f458ec8_a5ccb972",
+      "revId": "a49ebe02f663108774362eb5b557391b8304623d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
