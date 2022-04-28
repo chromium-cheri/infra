@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79c6585e_f22d09c8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-04-28T21:37:38Z",
+      "side": 1,
+      "message": "LGTM % comments\n\nThank you for addressing the comments",
+      "revId": "15cc76741c9ea3dfc26453df5fd51fbce3e3023d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42bf724a_08f7350d",
+        "filename": "go/src/infra/cros/recovery/config/labstation_repair.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-04-28T21:37:38Z",
+      "side": 1,
+      "message": "please move them to the `Docs`",
+      "range": {
+        "startLine": 214,
+        "startChar": 6,
+        "endLine": 215,
+        "endChar": 62
+      },
+      "revId": "15cc76741c9ea3dfc26453df5fd51fbce3e3023d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2307783_6e065599",
+        "filename": "go/src/infra/cros/recovery/config/labstation_repair.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-04-28T21:37:38Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 247,
+        "startChar": 6,
+        "endLine": 248,
+        "endChar": 8
+      },
+      "revId": "15cc76741c9ea3dfc26453df5fd51fbce3e3023d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1330f0c_2751ecc7",
+        "filename": "go/src/infra/cros/recovery/config/labstation_repair.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-04-28T21:37:38Z",
+      "side": 1,
+      "message": "same.",
+      "range": {
+        "startLine": 266,
+        "startChar": 6,
+        "endLine": 266,
+        "endChar": 86
+      },
+      "revId": "15cc76741c9ea3dfc26453df5fd51fbce3e3023d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
