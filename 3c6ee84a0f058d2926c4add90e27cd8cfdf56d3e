@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ae2f32c6_5fd61c2a",
+        "filename": "go/src/infra/cmd/shivas/internal/swarming/cmds/paris_utils.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-04-28T01:23:26Z",
+      "side": 1,
+      "message": "I don\u0027t know how much functionality the \"common API\" will need in order to support all the commands.\n\nI\u0027d like to keep it an implementation detail in this directory for now and clean up the API as I move more commands over to it. Once every command is using it, then we can move it over to the common area.\n\nDoes that sound like a good plan?",
+      "parentUuid": "4b293fe0_674da86c",
+      "revId": "3c6ee84a0f058d2926c4add90e27cd8cfdf56d3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0e2cef8c_69e4611c",
         "filename": "go/src/infra/cmd/shivas/internal/swarming/cmds/paris_utils.go",
         "patchSetId": 1
