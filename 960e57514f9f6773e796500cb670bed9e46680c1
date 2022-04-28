@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37fe7b48_77d285b9",
+        "filename": "go/src/infra/cros/recovery/config/labstation_repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-04-28T15:32:51Z",
+      "side": 1,
+      "message": "please add detail why we using the condition. the same for another action.",
+      "revId": "960e57514f9f6773e796500cb670bed9e46680c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b852874_c10ed2f4",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/labstation_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-04-28T15:32:51Z",
+      "side": 1,
+      "message": "please call it `filesystemIoNotBlockedExec` to tell that is exec and not a help function.",
+      "range": {
+        "startLine": 71,
+        "startChar": 5,
+        "endLine": 71,
+        "endChar": 27
+      },
+      "revId": "960e57514f9f6773e796500cb670bed9e46680c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e996be4_46abaa82",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/labstation_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-04-28T15:32:51Z",
+      "side": 1,
+      "message": "please add details of exec, what it is detecting.",
+      "revId": "960e57514f9f6773e796500cb670bed9e46680c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "720151e7_64679fea",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/labstation_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-04-28T15:32:51Z",
+      "side": 1,
+      "message": "Please add message to explain output.",
+      "range": {
+        "startLine": 78,
+        "startChar": 1,
+        "endLine": 78,
+        "endChar": 24
+      },
+      "revId": "960e57514f9f6773e796500cb670bed9e46680c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e62a097b_036c96ee",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/labstation_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-04-28T15:32:51Z",
+      "side": 1,
+      "message": "all reason/annotation starting from naming the method in some way like `filesystem is not blocked: more than one processes in uninterruptible sleep state, I/O is likely blocked\"` so error message will work as bread cramps.",
+      "range": {
+        "startLine": 83,
+        "startChar": 23,
+        "endLine": 83,
+        "endChar": 113
+      },
+      "revId": "960e57514f9f6773e796500cb670bed9e46680c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
