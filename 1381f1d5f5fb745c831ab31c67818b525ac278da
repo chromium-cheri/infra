@@ -483,6 +483,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d75078fb_ba93746a",
+        "filename": "go/src/infra/appengine/weetbix/frontend/handlers/filter/filter_parser.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 502,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-04-28T02:19:10Z",
+      "side": 1,
+      "message": "Kept as the one TODO",
+      "parentUuid": "789e672b_51df4c41",
+      "range": {
+        "startLine": 502,
+        "startChar": 14,
+        "endLine": 502,
+        "endChar": 28
+      },
+      "revId": "1381f1d5f5fb745c831ab31c67818b525ac278da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9e4d064e_fd519c88",
