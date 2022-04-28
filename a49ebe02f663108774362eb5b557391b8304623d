@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3de3e1c_ff708dd9",
+        "filename": "go/src/infra/staticcheck.conf",
+        "patchSetId": 4
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-04-28T22:26:09Z",
+      "side": 1,
+      "message": "are there long-form names for these (i.e. pylint-style)?",
+      "revId": "a49ebe02f663108774362eb5b557391b8304623d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
