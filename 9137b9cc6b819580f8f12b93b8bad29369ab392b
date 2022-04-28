@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "06b8c40c_d5e43067",
+        "filename": "go/src/infra/cmd/gcp_metrics_get/OWNERS",
+        "patchSetId": 5
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2022-04-28T00:35:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c0dcac1_972b2f03",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 20
+      },
+      "revId": "9137b9cc6b819580f8f12b93b8bad29369ab392b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4525fe77_3fad623d",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-04-28T00:30:34Z",
       "side": 1,
       "message": "I use chromium.org account.",
+      "range": {
+        "startLine": 3,
+        "startChar": 7,
+        "endLine": 3,
+        "endChar": 13
+      },
+      "revId": "9137b9cc6b819580f8f12b93b8bad29369ab392b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3ab0820_a1871df0",
+        "filename": "go/src/infra/cmd/gcp_metrics_get/OWNERS",
+        "patchSetId": 5
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2022-04-28T00:35:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4525fe77_3fad623d",
       "range": {
         "startLine": 3,
         "startChar": 7,
