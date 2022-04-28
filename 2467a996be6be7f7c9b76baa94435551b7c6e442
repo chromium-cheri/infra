@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e59f98f0_4e93d529",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/testverdictingester/span.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-04-28T06:24:58Z",
+      "side": 1,
+      "message": "not sure how to catch this with a test.\nspanner emulator doesn\u0027t seems to have the 20k mutation limit.",
+      "range": {
+        "startLine": 124,
+        "startChar": 21,
+        "endLine": 124,
+        "endChar": 27
+      },
+      "revId": "2467a996be6be7f7c9b76baa94435551b7c6e442",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
