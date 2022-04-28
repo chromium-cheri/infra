@@ -713,6 +713,9 @@ func crosRepairActions() map[string]*Action {
 			AllowFailAfterRecovery: true,
 		},
 		"cros_is_cr50_firmware_exist": {
+			Conditions: []string{
+				"Is Cr50",
+			},
 			Docs: []string{
 				"Checks if the cr 50 firmware exists on the DUT by running the gsctool version command.",
 			},
@@ -720,6 +723,12 @@ func crosRepairActions() map[string]*Action {
 			ExecExtraArgs: []string{
 				"gsctool -a -f",
 			},
+		},
+		"Is Cr50": {
+			Docs: []string{
+				"Check if the DUT has Cr50.",
+			},
+			ExecName: "is_servo_cr50",
 		},
 		"device_sku": {
 			Docs: []string{

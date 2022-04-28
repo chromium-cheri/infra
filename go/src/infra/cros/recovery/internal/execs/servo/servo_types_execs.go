@@ -18,7 +18,7 @@ import (
 )
 
 // servoVerifyV3Exec verifies whether the servo attached to the servo
-// host if of type V3.
+// host is of type V3.
 func servoVerifyV3Exec(ctx context.Context, info *execs.ExecInfo) error {
 	// We first check that the servo host is not a labstation. The
 	// "-servo" suffix will exist only when the setup is for type V3,
@@ -43,7 +43,7 @@ func servoVerifyV3Exec(ctx context.Context, info *execs.ExecInfo) error {
 }
 
 // servoVerifyV4Exec verifies whether the servo attached to the servo
-// host if of type V4.
+// host is of type V4.
 func servoVerifyV4Exec(ctx context.Context, info *execs.ExecInfo) error {
 	sType, err := WrappedServoType(ctx, info)
 	if err != nil {
@@ -58,7 +58,7 @@ func servoVerifyV4Exec(ctx context.Context, info *execs.ExecInfo) error {
 }
 
 // servoVerifyServoMicroExec verifies whether the servo attached to
-// the servo host if of type servo micro.
+// the servo host is of type servo micro.
 func servoVerifyServoMicroExec(ctx context.Context, info *execs.ExecInfo) error {
 	sType, err := WrappedServoType(ctx, info)
 	if err != nil {
@@ -102,7 +102,7 @@ func servoVerifyDualSetupExec(ctx context.Context, info *execs.ExecInfo) error {
 }
 
 // servoVerifyServoCCDExec verifies whether the servo attached to
-// the servo host if of type servo ccd.
+// the servo host is of type servo ccd.
 func servoVerifyServoCCDExec(ctx context.Context, info *execs.ExecInfo) error {
 	sType, err := WrappedServoType(ctx, info)
 	if err != nil {
@@ -158,6 +158,21 @@ func servoTypeRegexMatchExec(ctx context.Context, info *execs.ExecInfo) error {
 	return nil
 }
 
+// servoVerifyCr50Exec verifies whether the servo attached to the
+// servo host is of type CR50.
+func servoVerifyCr50Exec(ctx context.Context, info *execs.ExecInfo) error {
+	sType, err := WrappedServoType(ctx, info)
+	if err != nil {
+		log.Debugf(ctx, "Servo Verify Cr50: could not determine the servo type")
+		return errors.Annotate(err, "servo verify cr50").Err()
+	}
+	if !sType.IsCr50() {
+		log.Debugf(ctx, "Servo Verify Cr50: servo type is not Cr50.")
+		return errors.Reason("servo verify cr50: servo type %q is not Cr50.", sType).Err()
+	}
+	return nil
+}
+
 func init() {
 	execs.Register("is_servo_v3", servoVerifyV3Exec)
 	execs.Register("is_servo_v4", servoVerifyV4Exec)
@@ -167,4 +182,5 @@ func init() {
 	execs.Register("is_servo_type_ccd", servoVerifyServoCCDExec)
 	execs.Register("servo_main_device_is_gcs", mainDeviceIsGSCExec)
 	execs.Register("servo_type_regex_match", servoTypeRegexMatchExec)
+	execs.Register("is_servo_cr50", servoVerifyCr50Exec)
 }
