@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da5c68a5_e57918dd",
+        "filename": "go/src/infra/cmd/shivas/internal/swarming/cmds/paris_utils.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-04-28T01:15:16Z",
+      "side": 1,
+      "message": "Hi Otabek, this is a fairly early stage CL.\n\nIn order to make it easier to manage the ~5 or so subcommands of shivas that *might* use paris, I want to collect the logic for choosing paris or non-paris in one place.\n\nThis refactor is part of that.",
+      "revId": "3c6ee84a0f058d2926c4add90e27cd8cfdf56d3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e2cef8c_69e4611c",
+        "filename": "go/src/infra/cmd/shivas/internal/swarming/cmds/paris_utils.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-04-28T01:15:16Z",
+      "side": 1,
+      "message": "Year is wrong!",
+      "revId": "3c6ee84a0f058d2926c4add90e27cd8cfdf56d3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
