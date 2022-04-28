@@ -305,6 +305,27 @@ class FlaskServlet(object):
     #TODO: implement basic data processing
     logging.info('process post request')
 
+  def _RenderResponse(self, page_data):
+    logging.info('rendering response len(page_data) is %r', len(page_data))
+    self.GetTemplate(page_data).WriteFlaskResponse(
+        self.response, page_data, content_type=self.content_type)
+
+  # pylint: disable=unused-argument
+  def GetTemplate(self, _page_data):
+    """Get the template to use for writing the http response.
+
+    Defaults to self.template.  This method can be overwritten in subclasses
+    to allow dynamic template selection based on page_data.
+
+    Args:
+      _page_data: A dict of data for ezt rendering, containing base ezt
+      data, page data, and debug data.
+
+    Returns:
+      The template to be used for writing the http response.
+    """
+    return self.template
+
   def _GatherFlagData(self, mr):
     page_data = {
         'project_stars_enabled':
@@ -331,7 +352,6 @@ class FlaskServlet(object):
       # self._MaybeRedirectToBrandedDomain(self.request, mr.project_name)
 
       page_data = self.GatherBaseData(mr, nonce)
-      page_data = {}
 
     with mr.profiler.Phase('page processing'):
       page_data.update(self.GatherPageData(mr))
