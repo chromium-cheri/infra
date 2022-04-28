@@ -16,6 +16,24 @@
       "message": "are there long-form names for these (i.e. pylint-style)?",
       "revId": "a49ebe02f663108774362eb5b557391b8304623d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f458ec8_a5ccb972",
+        "filename": "go/src/infra/staticcheck.conf",
+        "patchSetId": 4
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-04-28T22:38:19Z",
+      "side": 1,
+      "message": "So, I checked the docs and the source code and don\u0027t see any long form names for the rules.\n\nAnalyzers have a title in their documentation blob.\n\nhttps://github.com/dominikh/go-tools/blob/84471109f0e246b22c64606755861f439075b2d8/analysis/lint/lint.go#L18\n\nHowever, the title is a sentence not a more readable alternative to `SA9999`.\n\nhttps://github.com/dominikh/go-tools/blob/59d7a2877f833427c139c8b5c675fde8e4c5466b/staticcheck/doc.go#L146",
+      "parentUuid": "d3de3e1c_ff708dd9",
+      "revId": "a49ebe02f663108774362eb5b557391b8304623d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
