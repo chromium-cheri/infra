@@ -121,7 +121,7 @@ func recordTestVerdicts(ctx context.Context, task *taskspb.IngestTestVerdicts, b
 			return nil
 		}
 
-		for batch := range tvsC {
+		for batch := range batchC {
 			// Bind to a local variable so it can be used in a goroutine without being
 			// overwritten. See https://go.dev/doc/faq#closures_and_goroutines
 			batch := batch
