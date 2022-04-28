@@ -46,6 +46,30 @@
       },
       "revId": "2467a996be6be7f7c9b76baa94435551b7c6e442",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3eec3cd0_5a02e6d0",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/testverdictingester/span.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-04-28T06:38:53Z",
+      "side": 1,
+      "message": "Increase the batchSize to 1k.\nSo the total mutation should be 19k.",
+      "parentUuid": "36e957ce_cbac61a6",
+      "range": {
+        "startLine": 124,
+        "startChar": 21,
+        "endLine": 124,
+        "endChar": 27
+      },
+      "revId": "2467a996be6be7f7c9b76baa94435551b7c6e442",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
