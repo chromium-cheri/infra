@@ -22,6 +22,30 @@
       },
       "revId": "2467a996be6be7f7c9b76baa94435551b7c6e442",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36e957ce_cbac61a6",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/testverdictingester/span.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-04-28T06:32:57Z",
+      "side": 1,
+      "message": "Interesting. Glad we found it :)\n\nDoes that mean we will increase the batch size again?",
+      "parentUuid": "e59f98f0_4e93d529",
+      "range": {
+        "startLine": 124,
+        "startChar": 21,
+        "endLine": 124,
+        "endChar": 27
+      },
+      "revId": "2467a996be6be7f7c9b76baa94435551b7c6e442",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
