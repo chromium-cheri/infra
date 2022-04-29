@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4cd7923_a46a65a5",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/utilization.go",
+        "patchSetId": 27
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-04-29T00:25:12Z",
+      "side": 0,
+      "message": "In a previous patchset, I just deleted this check. However, it occurs to me that that potentially hides errors in cases where lse.GetMachines() does not have length 1.\n\nI changed the logic to report the name of the device in the event of an error.\n\nI also modified this to report an error if we get more than one device matching a name, which I\u0027m pretty sure should be impossible.",
+      "revId": "482af6f0e0faa86466190b7a14748f906a47303c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

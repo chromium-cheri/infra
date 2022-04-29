@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e38287d3_5c9a2be8",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/utilization.go",
+        "patchSetId": 27
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-04-29T00:25:12Z",
+      "side": 1,
+      "message": "Is this right? Do we want to bail and exit the whole for loop because we found one error?",
+      "revId": "c9c0bfefb9e41b9e6bbc2e7df1e845c3ecacad69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
