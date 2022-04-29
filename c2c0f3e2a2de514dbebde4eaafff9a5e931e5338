@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d80922e5_022ba6ba",
+        "filename": "go/src/infra/appengine/weetbix/proto/analyzedtestvariant/analyzed_test_variant.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-04-29T07:19:24Z",
+      "side": 1,
+      "message": "not quite sure about the name. it\u0027s probably a bit too long.\nwe can\n1. shorten this to atv, or\n2. keep this as is, and rename AnalyzedTestVariant(Status|Predicate) to just (Status|Predicate).\n\nWDYT?",
+      "range": {
+        "startLine": 7,
+        "startChar": 16,
+        "endLine": 7,
+        "endChar": 35
+      },
+      "revId": "c2c0f3e2a2de514dbebde4eaafff9a5e931e5338",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
