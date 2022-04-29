@@ -1,0 +1,131 @@
+// Copyright 2022 The Chromium OS Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+// Package main inplements the test_libs_service.proto (see proto for details)
+package libsserver
+
+import (
+	"context"
+	_ "embed"
+	"fmt"
+	"io"
+	"log"
+	"net/http"
+	"path"
+	"strings"
+	"time"
+
+	//build_api "go.chromium.org/chromiumos/config/go/build/api"
+
+	"infra/cros/cmd/cros-tool-runner/internal/docker"
+)
+
+// RunningLib represents a running docker container.
+type RunningLib struct {
+	info   *LibReg // Info as provided by the registration.
+	id     string  // Docker id of this running container
+	logger *log.Logger
+	port   string // Port through which to contact this container.
+	d      *docker.Docker
+}
+
+// newRunningLib starts a new docker container from the given info, and ensures
+// that it is up and running.
+func (s *TestLibsServer) newRunningLib(ctx context.Context, info *LibReg) (*RunningLib, error) {
+	s.logger.Println("Load request for", info.Name)
+
+	id := fmt.Sprintf("%v.%v", info.Name, s.cnts[info.Name])
+	outputDir := path.Join(s.outputDir, id)
+
+	d := &docker.Docker{
+		RequestedImageName: info.Image,
+		Registry:           info.Registry,
+		Name:               fmt.Sprintf("%v-%v-%v", s.uniquePrefix, info.Name, s.cnts[info.Name]),
+		Token:              s.token,
+		ExecCommand:        info.ExecCmd,
+		Volumes:            []string{fmt.Sprintf("%s:%s:", outputDir, info.LogDir)},
+		Detach:             true,
+	}
+
+	// Increase cnts so we don't use the same docker name over again.
+	s.cnts[info.Name]++
+
+	// Pull image.
+	err := d.PullImage(ctx)
+	if err != nil {
+		return nil, fmt.Errorf("could not pull container: %s", err)
+	}
+	s.logger.Printf("Sucessfully pulled %s; will run as %s.", d.RequestedImageName, d.Name)
+
+	// Start container.
+	err = d.Run(ctx, false)
+	if err != nil {
+		return nil, fmt.Errorf("could not start container: %s", err)
+	}
+
+	// Store the information about the running container.
+	rl := &RunningLib{
+		id:     id,
+		info:   info,
+		logger: s.logger,
+		//port:     port,
+		d: d,
+	}
+	s.running[rl.id] = rl
+
+	// Attempt to run a command on the service and poll for response.
+	ticker := time.NewTicker(1 * time.Second)
+	timeout := time.After(connectionTimeout * time.Second)
+	lastErr := error(nil)
+poll:
+	for {
+		select {
+		case <-timeout:
+			ticker.Stop()
+			rl.Kill(ctx)
+			delete(s.running, rl.id)
+			return nil, fmt.Errorf("could not ping lib %s: %s", rl.info.Name, lastErr)
+		case <-ticker.C:
+			resp, err := rl.Run(ctx, info.Ping, "")
+			if resp != nil && err == nil {
+				ticker.Stop()
+				break poll
+			}
+			s.logger.Printf("Failed poll!")
+			s.logger.Printf(string(resp))
+			lastErr = err
+		}
+	}
+
+	s.logger.Printf("Finished startup of %s (%s) on port %s\n", rl.info.Name, rl.id, rl.port)
+	return rl, nil
+}
+
+// Run runs the given command on this docker container.
+func (l *RunningLib) Run(ctx context.Context, cmd string, args string) ([]byte, error) {
+	var resp *http.Response
+	var err error
+	if args != "" {
+		resp, err = http.Get(fmt.Sprintf("http://localhost:%s/%s", l.port, cmd))
+	} else {
+		resp, err = http.Post(fmt.Sprintf("http://localhost:%s/%s", l.port, cmd), "application/json", strings.NewReader(args))
+	}
+	if err != nil {
+		return nil, err
+	}
+	if resp.Body != nil {
+		defer resp.Body.Close()
+	}
+	out, err := io.ReadAll(resp.Body)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// Kill stops and removes this docker container.
+func (l *RunningLib) Kill(ctx context.Context) error {
+	l.d.Remove(ctx)
+	return nil
+}

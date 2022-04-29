@@ -1,0 +1,2 @@
+[{"name":"example_rest_service","api_type":"REST","version":0,"image":"us-docker.pkg.dev/cros-registry/test-services/cros-callbox:latest","registry":"us-docker.pkg.dev/cros-registry/test-services/","exec_cmd":[],"port":1111,"ping":"ping","owners":["chromeos-frameworks@google.com"],"description":"asdf"}]
+
