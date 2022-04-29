@@ -7,6 +7,7 @@ package pbutil
 import (
 	"testing"
 
+	analyzedtestvariantpb "infra/appengine/weetbix/proto/analyzedtestvariant"
 	pb "infra/appengine/weetbix/proto/v1"
 
 	. "github.com/smartystreets/goconvey/convey"
@@ -16,13 +17,13 @@ import (
 func TestValidateAnalyzedTestVariantPredicate(t *testing.T) {
 	Convey(`TestValidateAnalyzedTestVariantPredicate`, t, func() {
 		Convey(`Empty`, func() {
-			err := ValidateAnalyzedTestVariantPredicate(&pb.AnalyzedTestVariantPredicate{})
+			err := ValidateAnalyzedTestVariantPredicate(&analyzedtestvariantpb.AnalyzedTestVariantPredicate{})
 			So(err, ShouldBeNil)
 		})
 
 		Convey(`TestID`, func() {
 			validate := func(TestIdRegexp string) error {
-				return ValidateAnalyzedTestVariantPredicate(&pb.AnalyzedTestVariantPredicate{
+				return ValidateAnalyzedTestVariantPredicate(&analyzedtestvariantpb.AnalyzedTestVariantPredicate{
 					TestIdRegexp: TestIdRegexp,
 				})
 			}
@@ -51,7 +52,7 @@ func TestValidateAnalyzedTestVariantPredicate(t *testing.T) {
 			invalidVariant := Variant("", "")
 
 			validate := func(p *pb.VariantPredicate) error {
-				return ValidateAnalyzedTestVariantPredicate(&pb.AnalyzedTestVariantPredicate{
+				return ValidateAnalyzedTestVariantPredicate(&analyzedtestvariantpb.AnalyzedTestVariantPredicate{
 					Variant: p,
 				})
 			}
@@ -93,21 +94,21 @@ func TestValidateAnalyzedTestVariantPredicate(t *testing.T) {
 		})
 
 		Convey(`Status`, func() {
-			validate := func(s pb.AnalyzedTestVariantStatus) error {
-				return ValidateAnalyzedTestVariantPredicate(&pb.AnalyzedTestVariantPredicate{
+			validate := func(s analyzedtestvariantpb.AnalyzedTestVariantStatus) error {
+				return ValidateAnalyzedTestVariantPredicate(&analyzedtestvariantpb.AnalyzedTestVariantPredicate{
 					Status: s,
 				})
 			}
 			Convey(`unspecified`, func() {
-				err := validate(pb.AnalyzedTestVariantStatus_STATUS_UNSPECIFIED)
+				err := validate(analyzedtestvariantpb.AnalyzedTestVariantStatus_STATUS_UNSPECIFIED)
 				So(err, ShouldBeNil)
 			})
 			Convey(`invalid`, func() {
-				err := validate(pb.AnalyzedTestVariantStatus(100))
+				err := validate(analyzedtestvariantpb.AnalyzedTestVariantStatus(100))
 				So(err, ShouldErrLike, `status: invalid value 100`)
 			})
 			Convey(`valid`, func() {
-				err := validate(pb.AnalyzedTestVariantStatus_FLAKY)
+				err := validate(analyzedtestvariantpb.AnalyzedTestVariantStatus_FLAKY)
 				So(err, ShouldBeNil)
 			})
 		})
