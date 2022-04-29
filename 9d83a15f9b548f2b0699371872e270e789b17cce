@@ -46,6 +46,30 @@
       },
       "revId": "9d83a15f9b548f2b0699371872e270e789b17cce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb3f14aa_b190127d",
+        "filename": "appengine_module/gae_ts_mon/handlers.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2022-04-29T20:43:01Z",
+      "side": 1,
+      "message": "Filed https://crbug.com/1301720",
+      "parentUuid": "0e19ad61_babf5296",
+      "range": {
+        "startLine": 276,
+        "startChar": 49,
+        "endLine": 276,
+        "endChar": 56
+      },
+      "revId": "9d83a15f9b548f2b0699371872e270e789b17cce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
