@@ -16,6 +16,24 @@
       "message": "I think that is ok, but it does not have value as whole task creator will be removed and any task created by it will be removed.\n\nDo we have plan to reuse it for new task scheduling? ",
       "revId": "d117f9e784593c72dec4b5776aff1247c3b0c2f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6353e973_97de973b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-04-29T19:12:24Z",
+      "side": 1,
+      "message": "I have a vague plan, not a concrete one.\n\nI\u0027m trying to make it obvious at a glance whether the client code is using the legacy or the paris flow and make the naming as consistent as possible.\n\nI want to redactor the common library somewhere in `infra/libs/` to understand both paris and legacy. This would mean that we can remove the `if c.Paris { ... }` in the body of our commands, for example.",
+      "parentUuid": "aace4ab1_cbe21566",
+      "revId": "d117f9e784593c72dec4b5776aff1247c3b0c2f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
