@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dab572ad_486f2098",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/utilization.go",
+        "patchSetId": 27
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2022-04-29T07:11:45Z",
+      "side": 1,
+      "message": "How about just checking if `len(machines) !\u003d 1` and then in your error including all machines that you did find. It\u0027d be easier to debug if you know right away what machines you found when it was expected to only get one. The error message already includes the count of machines found so you don\u0027t get much by special casing 0.",
+      "revId": "c9c0bfefb9e41b9e6bbc2e7df1e845c3ecacad69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e38287d3_5c9a2be8",
         "filename": "go/src/infra/unifiedfleet/app/dumper/utilization.go",
         "patchSetId": 27
