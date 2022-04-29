@@ -16,6 +16,23 @@
       "message": "Otabek, this CL introduces the fix for the issue of invoking the exec that runs gsctools even if the underlying DUT might not support gsctools. \n\nCan you kindly review this? ",
       "revId": "829882d7ed21fa1a9834eed32d3ba1b909ddcbbe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "952f7519_16a02865",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 716,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-04-29T19:00:23Z",
+      "side": 1,
+      "message": "legacy code \n```\n    def _is_applicable(self, host):\n        host_info \u003d host.host_info_store.get()\n        if host_info.get_label_value(\u0027cr50\u0027):\n            return True\n        logging.info(\u0027GSC is not on the host.\u0027)\n        return False\n ```\n \n Working on checking if we have cr50 on the board.\n \n \n cr50 can be presenton DUT even it connected by servo_micro or c2d2 and not used ccr_cr50 component.",
+      "revId": "829882d7ed21fa1a9834eed32d3ba1b909ddcbbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
