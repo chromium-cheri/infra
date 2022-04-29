@@ -16,6 +16,10 @@
 # Source for the frontend
 /frontend
 
+.vscode
+
+node_modules
+
 # Binaries for programs and plugins
 *.exe
 *.exe~

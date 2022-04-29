@@ -85,7 +85,7 @@ func (e *AssetHandler) List(ctx context.Context, in *ListAssetsRequest) (*ListAs
 	// TODO: crbug/1318606 - Implement Asset List functionality with filter & paging.
 	assets := []proto.AssetEntity{}
 	res := &ListAssetsResponse{}
-	query := datastore.NewQuery("AssetEntity").Order("created_at")
+	query := datastore.NewQuery("AssetEntity")
 	err := datastore.GetAll(ctx, query, &assets)
 	if err != nil {
 		return nil, err
