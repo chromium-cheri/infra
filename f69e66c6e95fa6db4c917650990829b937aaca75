@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b44f4fc3_5cf82106",
+        "filename": "go/src/infra/chromium/bootstrapper/gclient/gclient.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-04-29T18:32:13Z",
+      "side": 1,
+      "message": "nit-nit: It\u0027s probably better to check whether `gclient` exists on path. i.e.\n\n```\n\nif _, err :\u003d exec.LookPath(\"gclient\"); err !\u003d nil {\n  return errors.Annotate(err, \"gclient not on $PATH, please install depot_tools\").Err()\n}\n```\n\nSo that if for whatever reason gclient is not available on a developer workstation that runs this test, it gets clear instruction to fix the problem.",
+      "revId": "f69e66c6e95fa6db4c917650990829b937aaca75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
