@@ -9,6 +9,7 @@ import (
 	"flag"
 	"fmt"
 	"os"
+	"strconv"
 	"strings"
 
 	"github.com/golang/protobuf/proto"
@@ -78,6 +79,7 @@ const (
 	cameraFacingPath         = "dut.camerabox.facing"
 	cameraLightPath          = "dut.camerabox.light"
 	usbHubPath               = "dut.usb.smarthub"
+	modemInfoPath            = "dut.modeminfo"
 
 	// Operations string for Summary table.
 	ufsOp   = "Update to Database"
@@ -163,6 +165,7 @@ var UpdateDUTCmd = &subcommands.Command{
 		c.Flags.BoolVar(&c.chaos, "chaos", false, "adding this flag will specify if chaos is present")
 		c.Flags.BoolVar(&c.audioCable, "audiocable", false, "adding this flag will specify if audiocable is present")
 		c.Flags.BoolVar(&c.smartUSBHub, "smartusbhub", false, "adding this flag will specify if smartusbhub is present")
+		c.Flags.Var(utils.CSVString(&c.modemInfo), "modeminfo", cmdhelp.ModemInfoHelpText+". "+cmdhelp.ClearFieldHelpText)
 		return c
 	},
 }
@@ -221,6 +224,7 @@ type updateDUT struct {
 	chaos             bool
 	audioCable        bool
 	smartUSBHub       bool
+	modemInfo         []string
 
 	// For use in determining if a flag is set
 	flagInputs map[string]bool
@@ -430,6 +434,9 @@ func (c updateDUT) validateArgs() error {
 		}
 		if c.light != "" && !ufsUtil.IsLight(c.light) {
 			return cmdlib.NewQuietUsageError(c.Flags, "Wrong usage!!\n%s is not a valid light name, please check help info for '-light'.", c.light)
+		}
+		if c.modemInfo[0] != "" && !ufsUtil.IsModemType(c.modemInfo[0]) {
+			return cmdlib.NewQuietUsageError(c.Flags, "Wrong usage!!\n%s is not a valid modem type, please check help info for '-modeminfo'.", c.modemInfo)
 		}
 	}
 	if c.newSpecsFile != "" {
@@ -765,6 +772,24 @@ func (c *updateDUT) initializeLSEAndMask(recMap map[string]string) (*ufspb.Machi
 			}
 			peripherals.Cable = cables
 		}
+	}
+
+	if c.flagInputs["modeminfo"] && len(c.modemInfo) > 0 {
+		mask.Paths = append(mask.Paths, modemInfoPath)
+		newModeminfo := &chromeosLab.ModemInfo{}
+		for i, v := range c.modemInfo {
+			if i == 0 {
+				newModeminfo.Type = ufsUtil.ToModemType(v)
+			} else if i == 1 {
+				newModeminfo.Imei = v
+			} else if i == 2 {
+				newModeminfo.SupportedBands = v
+			} else if i == 3 {
+				simcount, _ := strconv.Atoi(v)
+				newModeminfo.SimCount = int32(simcount)
+			}
+		}
+		lse.GetChromeosMachineLse().GetDeviceLse().GetDut().Modeminfo = newModeminfo
 	}
 
 	// AntennaConn
