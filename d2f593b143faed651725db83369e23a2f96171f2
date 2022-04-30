@@ -33,6 +33,24 @@
       "message": "I think we should rename this function to `getScratchDir` rather than `getWorkingDir`. `getWorkingDir` sounds too much like `getwd` and is a misleading name.",
       "revId": "d2f593b143faed651725db83369e23a2f96171f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12c42cbb_7b58e9d7",
+        "filename": "go/src/infra/cros/cmd/labpack/utils.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-04-30T01:17:02Z",
+      "side": 1,
+      "message": "renamed to getTaskDir as it will be used for logs and other files related to the task.",
+      "parentUuid": "ff3ad871_812498a0",
+      "revId": "d2f593b143faed651725db83369e23a2f96171f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
