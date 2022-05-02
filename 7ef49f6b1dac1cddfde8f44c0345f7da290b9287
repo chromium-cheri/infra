@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "253528e0_f4476811",
+        "filename": "go/src/infra/cmd/shivas/internal/swarming/cmds/reserve_duts.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-05-02T23:55:59Z",
+      "side": 1,
+      "message": "please use switch with default.\nand maybe to do so in upper space so we do not need to pass more details here?",
+      "range": {
+        "startLine": 123,
+        "startChar": 1,
+        "endLine": 126,
+        "endChar": 2
+      },
+      "revId": "7ef49f6b1dac1cddfde8f44c0345f7da290b9287",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
