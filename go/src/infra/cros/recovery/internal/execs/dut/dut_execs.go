@@ -15,6 +15,7 @@ import (
 	"infra/cros/dutstate"
 	"infra/cros/recovery/internal/execs"
 	"infra/cros/recovery/internal/log"
+	"infra/cros/recovery/tlw"
 )
 
 // hasDutNameActionExec verifies that DUT provides name.
@@ -212,6 +213,15 @@ func setDutStateExec(ctx context.Context, info *execs.ExecInfo) error {
 	return nil
 }
 
+// verifyCr50Exec verifies whether the Cr50 firmware is present
+// on the DUT.
+func verifyCr50Exec(ctx context.Context, info *execs.ExecInfo) error {
+	if info.RunArgs.DUT == nil || info.RunArgs.DUT.Cr50Phase == "" || info.RunArgs.DUT.Cr50Phase == tlw.Cr50PhaseUnspecified {
+		return errors.Reason("verify Cr50: Cr50 firmware phase could not be determined").Err()
+	}
+	return nil
+}
+
 func init() {
 	execs.Register("dut_servo_host_present", servoHostPresentExec)
 	execs.Register("dut_has_name", hasDutNameActionExec)
@@ -228,4 +238,5 @@ func init() {
 	execs.Register("dut_has_hwid", hasDutHwidExec)
 	execs.Register("dut_has_serial_number", hasDutSerialNumberExec)
 	execs.Register("dut_set_state", setDutStateExec)
+	execs.Register("dut_has_cr50", verifyCr50Exec)
 }
