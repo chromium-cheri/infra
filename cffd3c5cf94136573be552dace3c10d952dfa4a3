@@ -16,6 +16,24 @@
       "message": "Nit: Can you please correct the typo here.",
       "revId": "cffd3c5cf94136573be552dace3c10d952dfa4a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b422b462_5ae9377f",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/validation.go",
+        "patchSetId": 27
+      },
+      "lineNbr": 1502,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-05-02T23:20:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a8a38d4e_36525bdf",
+      "revId": "cffd3c5cf94136573be552dace3c10d952dfa4a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
