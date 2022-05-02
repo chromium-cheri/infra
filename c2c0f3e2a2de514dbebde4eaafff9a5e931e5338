@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c53b3d0d_0e882f95",
+        "filename": "go/src/infra/appengine/weetbix/internal/admin/server_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-05-02T01:25:59Z",
+      "side": 1,
+      "message": "optional: maybe atvpb? ditto for other uses",
+      "range": {
+        "startLine": 24,
+        "startChar": 1,
+        "endLine": 24,
+        "endChar": 22
+      },
+      "revId": "c2c0f3e2a2de514dbebde4eaafff9a5e931e5338",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d80922e5_022ba6ba",
         "filename": "go/src/infra/appengine/weetbix/proto/analyzedtestvariant/analyzed_test_variant.proto",
         "patchSetId": 1
@@ -37,6 +60,47 @@
         "endLine": 7,
         "endChar": 35
       },
+      "revId": "c2c0f3e2a2de514dbebde4eaafff9a5e931e5338",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "505e281b_7983a2d5",
+        "filename": "go/src/infra/appengine/weetbix/proto/analyzedtestvariant/analyzed_test_variant.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-05-02T01:25:59Z",
+      "side": 1,
+      "message": "I\u0027d go for (2). Shortening the package name to \"atv\" loses meaning, but removing \"AnalyzedTestVariant\" from type names does not, as the package already has that name.\n\nAs per the suggestion in the other comment, you can rename the package to \"atvpb\" when importing it for brevity in code, if you like.",
+      "parentUuid": "d80922e5_022ba6ba",
+      "range": {
+        "startLine": 7,
+        "startChar": 16,
+        "endLine": 7,
+        "endChar": 35
+      },
+      "revId": "c2c0f3e2a2de514dbebde4eaafff9a5e931e5338",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55dcf3e2_f974930a",
+        "filename": "go/src/infra/appengine/weetbix/proto/config/project_config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-05-02T01:25:59Z",
+      "side": 1,
+      "message": "This file is referenced from luci-config/schemas.cfg. Once you land this change, you should also update that config.\n\nSee https://chrome-internal-review.googlesource.com/c/infradata/config/+/4446181",
       "revId": "c2c0f3e2a2de514dbebde4eaafff9a5e931e5338",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
