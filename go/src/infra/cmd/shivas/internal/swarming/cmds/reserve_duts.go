@@ -34,6 +34,7 @@ type reserveDuts struct {
 
 	legacy         bool
 	expirationMins int
+	durationMins   int
 }
 
 // ReserveDutsCmd contains reserve-dut command specification
@@ -49,6 +50,7 @@ var ReserveDutsCmd = &subcommands.Command{
 		c.authFlags.Register(&c.Flags, site.DefaultAuthOptions)
 		c.envFlags.Register(&c.Flags)
 		c.Flags.IntVar(&c.expirationMins, "expiration-mins", 120, "The expiration minutes of the repair request.")
+		c.Flags.IntVar(&c.durationMins, "duration-mins", 120, "The duration of reservation request in minutes.")
 		c.Flags.BoolVar(&c.legacy, "legacy", false, "Use legacy rather than paris flow.")
 		return c
 	},
@@ -100,7 +102,7 @@ func (c *reserveDuts) innerRun(a subcommands.Application, args []string, env sub
 		} else {
 			// Use PARIS.
 			fmt.Fprintf(a.GetErr(), "Using PARIS for %q\n", host)
-			task, err = scheduleReserveBuilder(ctx, bc, e, host, sessionTag)
+			task, err = scheduleReserveBuilder(ctx, bc, e, host, sessionTag, c.durationMins)
 		}
 		if err != nil {
 			errorMap[host] = err
@@ -117,8 +119,11 @@ func (c *reserveDuts) innerRun(a subcommands.Application, args []string, env sub
 }
 
 // ScheduleReserveBuilder schedules a labpack Buildbucket builder/recipe with the necessary arguments to run reserve.
-func scheduleReserveBuilder(ctx context.Context, bc buildbucket.Client, e site.Environment, host string, adminSession string) (*swarming.TaskInfo, error) {
+func scheduleReserveBuilder(ctx context.Context, bc buildbucket.Client, e site.Environment, host string, adminSession string, reserveDurationMins int) (*swarming.TaskInfo, error) {
 	rc := config.ReserveDutConfig()
+	if reserveDurationMins > 0 {
+		rc = config.ReserveDutTimedConfig(reserveDurationMins)
+	}
 	jsonByte, err := json.Marshal(rc)
 	if err != nil {
 		return nil, errors.Annotate(err, "scheduleReserveBuilder json err:").Err()

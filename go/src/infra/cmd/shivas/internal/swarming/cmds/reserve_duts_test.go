@@ -20,7 +20,7 @@ func TestScheduleReserveBuilder(t *testing.T) {
 	ctx := context.Background()
 	client := &fakeClient{}
 
-	taskInfo, err := scheduleReserveBuilder(ctx, client, site.Environment{}, "fake-labstation1", "admin-session:bla bla")
+	taskInfo, err := scheduleReserveBuilder(ctx, client, site.Environment{}, "fake-labstation1", "admin-session:bla bla", 0)
 	if err != nil {
 		t.Errorf("unexpected error: %s", err)
 	}
