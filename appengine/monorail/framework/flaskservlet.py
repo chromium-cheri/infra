@@ -317,8 +317,7 @@ class FlaskServlet(object):
     """Do common processing dependent on having the user and project pbs."""
     with mr.profiler.Phase('basic processing'):
       self._CheckForMovedProject(mr, request)
-      # TODO: (crbug.com/monorail/10878)
-      # self.AssertBasePermission(mr)
+      self.AssertBasePermission(mr)
 
   # pylint: disable=unused-argument
   def _DoPageProcessing(self, mr, nonce):
@@ -722,6 +721,22 @@ class FlaskServlet(object):
       url += '?redir=1'
     logging.info('branding redirect to url %r', url)
     self.redirect(url, abort=True)
+
+  def AssertBasePermission(self, mr):
+    """Make sure that the logged in user has permission to view this page.
+
+    Subclasses should call super, then check additional permissions
+    and raise a PermissionException if the user is not authorized to
+    do something.
+
+    Args:
+      mr: commonly used info parsed from the request.
+
+    Raises:
+      PermissionException: If the user does not have permisssion to view
+        the current page.
+    """
+    servlet_helpers.AssertBasePermission(mr)
 
   def redirect(self, url, abort=False):
     if abort:
