@@ -45,3 +45,31 @@ func ReserveDutConfig() *Configuration {
 		},
 	}
 }
+
+// ReserveDutTimedConfig create configuration to reserve a dut with time limit
+func ReserveDutTimedConfig(reserveTimeInMinute int) *Configuration {
+	return &Configuration{
+		PlanNames: []string{
+			PlanCrOS,
+		},
+		Plans: map[string]*Plan{
+			PlanCrOS: {
+				CriticalActions: []string{
+					"dut_state_needs_repair",
+					"sleep until time expired",
+				},
+				Actions: map[string]*Action{
+					"sleep until time expired": {
+						Docs: []string{
+							"sleep until time expired",
+						},
+						ExecName: "cros_run_shell_command",
+						ExecExtraArgs: []string{
+							fmt.Sprintf("sleep %d", reserveTimeInMinute*60),
+						},
+					},
+				},
+			},
+		},
+	}
+}
