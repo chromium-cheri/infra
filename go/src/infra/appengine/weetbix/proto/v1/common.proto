@@ -205,3 +205,14 @@ message TestLocation {
   // One-based line number where the test is defined.
   int32 line = 3;
 }
+
+// SubmittedFilter filters test verdicts based on whether they had unsubmitted
+// changes.
+enum SubmittedFilter {
+  // Only include test verdicts that don't have unsubmitted changes.
+  WITHOUT_SUBMITTED = 0;
+  // Only include test verdicts that have unsubmitted changes.
+  WITH_UNSUBMITTED = 1;
+  // Include all test verdicts.
+  ALL = 2;
+}
