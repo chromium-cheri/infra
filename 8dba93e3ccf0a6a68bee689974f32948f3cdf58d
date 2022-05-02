@@ -1,0 +1,291 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84dc3c36_abf9a050",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-05-02T05:11:59Z",
+      "side": 1,
+      "message": "Just a few very small nits.",
+      "revId": "8dba93e3ccf0a6a68bee689974f32948f3cdf58d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "915cbaf6_db5eaf43",
+        "filename": "go/src/infra/appengine/weetbix/proto/v1/test_history.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-05-02T05:11:59Z",
+      "side": 1,
+      "message": "update",
+      "range": {
+        "startLine": 22,
+        "startChar": 20,
+        "endLine": 22,
+        "endChar": 50
+      },
+      "revId": "8dba93e3ccf0a6a68bee689974f32948f3cdf58d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21895fef_c06a00a4",
+        "filename": "go/src/infra/appengine/weetbix/proto/v1/test_history.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-05-02T05:11:59Z",
+      "side": 1,
+      "message": "nit: insert \u0027a\u0027",
+      "range": {
+        "startLine": 23,
+        "startChar": 12,
+        "endLine": 23,
+        "endChar": 13
+      },
+      "revId": "8dba93e3ccf0a6a68bee689974f32948f3cdf58d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f298ec6_cb733a41",
+        "filename": "go/src/infra/appengine/weetbix/proto/v1/test_history.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-05-02T05:11:59Z",
+      "side": 1,
+      "message": "nit: ... statistical data about ... \nor ... a summary of ...",
+      "range": {
+        "startLine": 27,
+        "startChar": 15,
+        "endLine": 27,
+        "endChar": 23
+      },
+      "revId": "8dba93e3ccf0a6a68bee689974f32948f3cdf58d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f0c63e7_b545af6d",
+        "filename": "go/src/infra/appengine/weetbix/proto/v1/test_history.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-05-02T05:11:59Z",
+      "side": 1,
+      "message": "update",
+      "range": {
+        "startLine": 28,
+        "startChar": 25,
+        "endLine": 28,
+        "endChar": 55
+      },
+      "revId": "8dba93e3ccf0a6a68bee689974f32948f3cdf58d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a16188e6_a34c1920",
+        "filename": "go/src/infra/appengine/weetbix/proto/v1/test_history.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-05-02T05:11:59Z",
+      "side": 1,
+      "message": "nit: insert \u0027a\u0027",
+      "range": {
+        "startLine": 29,
+        "startChar": 12,
+        "endLine": 29,
+        "endChar": 13
+      },
+      "revId": "8dba93e3ccf0a6a68bee689974f32948f3cdf58d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e53bde2c_06e0957e",
+        "filename": "go/src/infra/appengine/weetbix/proto/v1/test_history.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-05-02T05:11:59Z",
+      "side": 1,
+      "message": "The meaning of this is a bit unclear, maybe remove this line or change to:\n\nIf no filter is specified, all verdicts are returned (regardless of submitted status).",
+      "revId": "8dba93e3ccf0a6a68bee689974f32948f3cdf58d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b01c42c_5b222097",
+        "filename": "go/src/infra/appengine/weetbix/proto/v1/test_history.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-05-02T05:11:59Z",
+      "side": 1,
+      "message": "nit: from newest to oldest? (or what order will you use?). Or drop entirely as you specify the order below.",
+      "range": {
+        "startLine": 89,
+        "startChar": 29,
+        "endLine": 89,
+        "endChar": 71
+      },
+      "revId": "8dba93e3ccf0a6a68bee689974f32948f3cdf58d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59d2f13a_b8afebf7",
+        "filename": "go/src/infra/appengine/weetbix/proto/v1/test_history.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-05-02T05:11:59Z",
+      "side": 1,
+      "message": "nit: The",
+      "range": {
+        "startLine": 89,
+        "startChar": 4,
+        "endLine": 89,
+        "endChar": 7
+      },
+      "revId": "8dba93e3ccf0a6a68bee689974f32948f3cdf58d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c142232_8cc13bee",
+        "filename": "go/src/infra/appengine/weetbix/proto/v1/test_history.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-05-02T05:11:59Z",
+      "side": 1,
+      "message": "Maybe specify the direction of the ordering as well",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 91,
+        "endChar": 21
+      },
+      "revId": "8dba93e3ccf0a6a68bee689974f32948f3cdf58d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1dc03cda_3942f0f4",
+        "filename": "go/src/infra/appengine/weetbix/proto/v1/test_history.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-05-02T05:11:59Z",
+      "side": 1,
+      "message": "Small detail, if they are grouped and sorted by date, does it make more sense to put this field first (before variant_hash)? Just a thought.",
+      "range": {
+        "startLine": 153,
+        "startChar": 0,
+        "endLine": 156,
+        "endChar": 49
+      },
+      "revId": "8dba93e3ccf0a6a68bee689974f32948f3cdf58d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6869f355_1f05a606",
+        "filename": "go/src/infra/appengine/weetbix/proto/v1/test_history.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-05-02T05:11:59Z",
+      "side": 1,
+      "message": "nit: partition date (?)",
+      "range": {
+        "startLine": 179,
+        "startChar": 5,
+        "endLine": 179,
+        "endChar": 9
+      },
+      "revId": "8dba93e3ccf0a6a68bee689974f32948f3cdf58d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04f67830_c1ee8837",
+        "filename": "go/src/infra/appengine/weetbix/proto/v1/test_history.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-05-02T05:11:59Z",
+      "side": 1,
+      "message": "specify the order as well",
+      "range": {
+        "startLine": 179,
+        "startChar": 6,
+        "endLine": 179,
+        "endChar": 10
+      },
+      "revId": "8dba93e3ccf0a6a68bee689974f32948f3cdf58d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
