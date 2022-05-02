@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a98de10a_e4416bc9",
+        "filename": "build/gae/infra/poros.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1518687
+      },
+      "writtenOn": "2022-05-02T19:58:48Z",
+      "side": 1,
+      "message": "frontend/build directory is linked to directory called ./static in the path where app.yaml exist. \n\nBelow go_gae_bundle taken care of including the static folder in the output.",
+      "parentUuid": "488f33be_807e0e64",
+      "range": {
+        "startLine": 7,
+        "startChar": 35,
+        "endLine": 7,
+        "endChar": 72
+      },
+      "revId": "8ac30a13ba8ba853329c909d02bb42ddb8176f6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ace13c28_8ee71a17",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-05-02T18:57:14Z",
       "side": 1,
       "message": "Note that if this results in non-reproducible output (i.e. if it changes depending on what machine it runs on, or just randomly each time), it will need to be fixed to be reproducible.",
+      "range": {
+        "startLine": 8,
+        "startChar": 9,
+        "endLine": 8,
+        "endChar": 28
+      },
+      "revId": "8ac30a13ba8ba853329c909d02bb42ddb8176f6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88efc707_aebc2e4a",
+        "filename": "build/gae/infra/poros.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1518687
+      },
+      "writtenOn": "2022-05-02T19:58:48Z",
+      "side": 1,
+      "message": "The above make commands executes \"cd frontend \u0026\u0026 npm ci \u0026\u0026 npm run build\" \nI am following the same way of other gae applications(eg: weetbix). Could you give more context what is the right way to do this?",
+      "parentUuid": "ace13c28_8ee71a17",
       "range": {
         "startLine": 8,
         "startChar": 9,
