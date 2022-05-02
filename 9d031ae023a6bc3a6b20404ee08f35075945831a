@@ -1,0 +1,280 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b70cc4c0_d4311d34",
+        "filename": "go/src/infra/appengine/weetbix/proto/v1/common.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-05-02T04:13:29Z",
+      "side": 1,
+      "message": "should this be WITHOUT_UNSUBMITTED?\n\nThough I tend to think:\nONLY_SUBMITTED\nONLY_UNSUBMITTED\n\nmight be clearer.",
+      "range": {
+        "startLine": 213,
+        "startChar": 2,
+        "endLine": 213,
+        "endChar": 19
+      },
+      "revId": "9d031ae023a6bc3a6b20404ee08f35075945831a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3bbafec9_47842ea2",
+        "filename": "go/src/infra/appengine/weetbix/proto/v1/common.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-05-02T04:13:29Z",
+      "side": 1,
+      "message": "I am concerned about the name \"ALL\", this seems likely to cause conflicts with other enumerations we might want to add to this namespace. (It\u0027s not a pattern we can repeat when we add another enum to this package.)\n\nIf we can\u0027t think of a better name, an option that AIP (https://google.aip.dev/126) suggests is prefixing all entries with the enumeration name.",
+      "range": {
+        "startLine": 217,
+        "startChar": 2,
+        "endLine": 217,
+        "endChar": 5
+      },
+      "revId": "9d031ae023a6bc3a6b20404ee08f35075945831a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fad7e855_c2ea289c",
+        "filename": "go/src/infra/appengine/weetbix/proto/v1/test_history.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-05-02T04:13:29Z",
+      "side": 1,
+      "message": "what about simply:\nThe LUCI Project of the test results.",
+      "range": {
+        "startLine": 40,
+        "startChar": 15,
+        "endLine": 41,
+        "endChar": 15
+      },
+      "revId": "9d031ae023a6bc3a6b20404ee08f35075945831a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1de650b_f5437474",
+        "filename": "go/src/infra/appengine/weetbix/proto/v1/test_history.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-05-02T04:13:29Z",
+      "side": 1,
+      "message": "nit: delete",
+      "range": {
+        "startLine": 58,
+        "startChar": 14,
+        "endLine": 58,
+        "endChar": 22
+      },
+      "revId": "9d031ae023a6bc3a6b20404ee08f35075945831a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c5d386d_05b5c394",
+        "filename": "go/src/infra/appengine/weetbix/proto/v1/test_history.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-05-02T04:13:29Z",
+      "side": 1,
+      "message": "Update",
+      "range": {
+        "startLine": 63,
+        "startChar": 16,
+        "endLine": 63,
+        "endChar": 33
+      },
+      "revId": "9d031ae023a6bc3a6b20404ee08f35075945831a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae2bf583_fa07cdf2",
+        "filename": "go/src/infra/appengine/weetbix/proto/v1/test_history.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-05-02T04:13:29Z",
+      "side": 1,
+      "message": "nit: Defaults",
+      "range": {
+        "startLine": 63,
+        "startChar": 5,
+        "endLine": 63,
+        "endChar": 12
+      },
+      "revId": "9d031ae023a6bc3a6b20404ee08f35075945831a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6354fc34_38a43515",
+        "filename": "go/src/infra/appengine/weetbix/proto/v1/test_history.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-05-02T04:13:29Z",
+      "side": 1,
+      "message": "what about simply:\nThe LUCI Project of the test results.",
+      "range": {
+        "startLine": 102,
+        "startChar": 14,
+        "endLine": 103,
+        "endChar": 15
+      },
+      "revId": "9d031ae023a6bc3a6b20404ee08f35075945831a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8048a3e8_96f94423",
+        "filename": "go/src/infra/appengine/weetbix/proto/v1/test_history.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-05-02T04:13:29Z",
+      "side": 1,
+      "message": "nit: Defaults",
+      "range": {
+        "startLine": 125,
+        "startChar": 5,
+        "endLine": 125,
+        "endChar": 12
+      },
+      "revId": "9d031ae023a6bc3a6b20404ee08f35075945831a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5694dc8_57b20c36",
+        "filename": "go/src/infra/appengine/weetbix/proto/v1/test_history.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-05-02T04:13:29Z",
+      "side": 1,
+      "message": "nit: returns",
+      "range": {
+        "startLine": 131,
+        "startChar": 19,
+        "endLine": 131,
+        "endChar": 25
+      },
+      "revId": "9d031ae023a6bc3a6b20404ee08f35075945831a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3629ce5_16ba029f",
+        "filename": "go/src/infra/appengine/weetbix/proto/v1/test_verdict.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-05-02T04:13:29Z",
+      "side": 1,
+      "message": "Do we accept this mask in our RPCs? Otherwise, maybe drop",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 23
+      },
+      "revId": "9d031ae023a6bc3a6b20404ee08f35075945831a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80c171bc_7257bbbe",
+        "filename": "go/src/infra/appengine/weetbix/proto/v1/test_verdict.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-05-02T04:13:29Z",
+      "side": 1,
+      "message": "Maybe better to put this comment on the enumeration, rather than the use of the enumeration.",
+      "range": {
+        "startLine": 46,
+        "startChar": 4,
+        "endLine": 47,
+        "endChar": 73
+      },
+      "revId": "9d031ae023a6bc3a6b20404ee08f35075945831a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a34e55f_ae0d9cfe",
+        "filename": "go/src/infra/appengine/weetbix/proto/v1/test_verdict.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-05-02T04:13:29Z",
+      "side": 1,
+      "message": "I think we discovered elsewhere that some things that are not part of a LUCI CV run are not postsubmit. E.g. tryjobs started from gerrit are not postsubmit, but also not part of a LUCI CV run.\n\nMaybe better to say:\n\nStart time of the presubmit run (for results that are part of a presubmit run) or start time of the buildbucket build (otherwise).",
+      "range": {
+        "startLine": 50,
+        "startChar": 43,
+        "endLine": 50,
+        "endChar": 61
+      },
+      "revId": "9d031ae023a6bc3a6b20404ee08f35075945831a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
