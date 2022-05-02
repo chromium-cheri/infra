@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dca5dd2c_8b794ab6",
+        "filename": "appengine/monorail/framework/flaskservlet.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 707,
+      "author": {
+        "id": 1434285
+      },
+      "writtenOn": "2022-05-02T23:29:16Z",
+      "side": 1,
+      "message": "This looks good, but maybe the method name could be a little shorter? Like _CheckBrandedDomainRedirect() or something?",
+      "range": {
+        "startLine": 707,
+        "startChar": 6,
+        "endLine": 707,
+        "endChar": 35
+      },
+      "revId": "63141192fb4d9d3fa20f055848672556efa9a98e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
