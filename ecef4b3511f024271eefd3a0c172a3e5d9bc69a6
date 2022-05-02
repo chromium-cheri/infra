@@ -16,6 +16,24 @@
       "message": "Don\u0027t you want to also include all the `machines` you got? Unless the list can be too large it\u0027ll help debug.",
       "revId": "ecef4b3511f024271eefd3a0c172a3e5d9bc69a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68014419_b6bf71d2",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/utilization.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-05-02T23:38:05Z",
+      "side": 1,
+      "message": "Hmm. You are correct. For some reason I thought that the machines were structured representations and that flattening them into strings would not be worth the added complexity.\n\nIt turns out that machines is just a list of strings and therefore we can just join them and add the result to the error string. Thanks.",
+      "parentUuid": "2b60e584_16ba32e7",
+      "revId": "ecef4b3511f024271eefd3a0c172a3e5d9bc69a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
