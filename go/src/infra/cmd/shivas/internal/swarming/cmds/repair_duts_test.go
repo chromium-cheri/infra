@@ -29,7 +29,7 @@ func TestScheduleRepairBuilder(t *testing.T) {
 		t.Errorf("unexpected error: %s", err)
 	}
 	expected := "buildbucket:1"
-	actual := taskInfo.ID
+	actual := taskInfo.GetID()
 	if diff := cmp.Diff(expected, actual); diff != "" {
 		t.Errorf("unexpected diff: %s", diff)
 	}
