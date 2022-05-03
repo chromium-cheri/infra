@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4aa23784_c53b8181",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-05-03T03:41:05Z",
+      "side": 1,
+      "message": "SGTM % one comment regarding timeout value.",
+      "revId": "46cb2698951094f19fa00bf17822e63d2105d1b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56e18c1a_ab4f92b7",
+        "filename": "go/src/infra/cros/tlslib/provision.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-05-03T03:41:05Z",
+      "side": 1,
+      "message": "Recommend still do 300 seconds here, as 120 may not enough for some boards.",
+      "range": {
+        "startLine": 128,
+        "startChar": 52,
+        "endLine": 128,
+        "endChar": 55
+      },
+      "revId": "46cb2698951094f19fa00bf17822e63d2105d1b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
