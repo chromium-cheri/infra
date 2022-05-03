@@ -138,7 +138,6 @@ func (c *repairDuts) innerRun(a subcommands.Application, args []string, env subc
 		} else {
 			successMap[host] = taskInfo
 		}
-
 	}
 	creator.PrintResults(a.GetOut(), successMap, errorMap)
 	return nil
