@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8df510d0_b262e14e",
+        "filename": "go/src/infra/cros/tlslib/provision.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2022-05-03T02:44:53Z",
+      "side": 1,
+      "message": "Fair point, adding check back + logging.\n\nSuccess case:\n```\n2022/05/03 02:35:10 sshpool GetContext: retrying connection to localhost:2222\n2022/05/03 02:35:12 DUT came up after provisioning the OS.\n2022/05/03 02:35:12 Running command with output: status system-services\nsystem-services start/running\n2022/05/03 02:35:12 waitForUIToStabilize: UI is running\n2022/05/03 02:35:12 provision: time to provision OS took 2m24.38967904s\n```",
+      "parentUuid": "9cf86e1a_332406a6",
+      "revId": "b1b5dc749cd1406a147c1191ad51fe6ff98703ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e5444b2a_f7bfcb44",
