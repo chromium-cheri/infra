@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9cf86e1a_332406a6",
+        "filename": "go/src/infra/cros/tlslib/provision.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-05-03T01:57:28Z",
+      "side": 1,
+      "message": "Right but it seems still hard to distinguish these two failures from current error message? It looks like right now we either return \"waitForUIToStabilize: timeout reached\" or \"waitForUIToStabilize: the UI did not come up, %w\" both may not clear enough to tell that DUT never boot up(after provision) unless we check detailed stdout.",
+      "parentUuid": "b733fea5_8cf46ecd",
+      "revId": "b1b5dc749cd1406a147c1191ad51fe6ff98703ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e5444b2a_f7bfcb44",
         "filename": "go/src/infra/cros/tlslib/provision_state.go",
         "patchSetId": 2
@@ -73,6 +91,30 @@
       "side": 1,
       "message": "Let a comment on line 245, what we want is to wait for UI to stabilize\n\nAnd we do so by waiting on a job what give that assurance.",
       "parentUuid": "e5444b2a_f7bfcb44",
+      "range": {
+        "startLine": 234,
+        "startChar": 32,
+        "endLine": 234,
+        "endChar": 34
+      },
+      "revId": "b1b5dc749cd1406a147c1191ad51fe6ff98703ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05eb2191_596d0917",
+        "filename": "go/src/infra/cros/tlslib/provision_state.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-05-03T01:57:28Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3816124d_98848d26",
       "range": {
         "startLine": 234,
         "startChar": 32,
