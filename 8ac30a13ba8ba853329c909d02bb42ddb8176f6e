@@ -89,6 +89,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8bcaf7e6_6be68e0c",
+        "filename": "build/gae/infra/poros.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1518687
+      },
+      "writtenOn": "2022-05-03T21:52:53Z",
+      "side": 1,
+      "message": "I noticed static/static/*... corrected that, now build generates only single static/*.",
+      "parentUuid": "ba7ddd17_c4dd1bcc",
+      "range": {
+        "startLine": 7,
+        "startChar": 35,
+        "endLine": 7,
+        "endChar": 72
+      },
+      "revId": "8ac30a13ba8ba853329c909d02bb42ddb8176f6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ace13c28_8ee71a17",
@@ -150,6 +174,30 @@
       "side": 1,
       "message": "It\u0027s about what `npm run build` does exactly. Some Javascript compilers/libraries produce non-deterministic outputs and may need workarounds (a recent example is https://chrome-internal.googlesource.com/infra/infra_internal/+/1847d9975224221fb279c8de275cf8c476f711f5%5E%21/#F0).",
       "parentUuid": "88efc707_aebc2e4a",
+      "range": {
+        "startLine": 8,
+        "startChar": 9,
+        "endLine": 8,
+        "endChar": 28
+      },
+      "revId": "8ac30a13ba8ba853329c909d02bb42ddb8176f6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3567dec3_b4d5b8cd",
+        "filename": "build/gae/infra/poros.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1518687
+      },
+      "writtenOn": "2022-05-03T21:52:53Z",
+      "side": 1,
+      "message": "Thanks for pointing this.. Now included the config override option(build.js) to disable the source-map generation and this option will help us to override default build behavior to avoid non deterministic outputs in the future.\n\nhttps://chromium-review.googlesource.com/c/infra/infra/+/3623701",
+      "parentUuid": "bcf2dd36_ac1b9d5e",
       "range": {
         "startLine": 8,
         "startChar": 9,
