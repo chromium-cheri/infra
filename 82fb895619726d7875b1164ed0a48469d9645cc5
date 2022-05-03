@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbe3ea0c_b5dcc466",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-05-03T22:15:11Z",
+      "side": 1,
+      "message": "LGTM % nit",
+      "revId": "82fb895619726d7875b1164ed0a48469d9645cc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fdee882_eef0312e",
+        "filename": "go/src/infra/cros/recovery/tasknames/tasknames.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-05-03T22:15:11Z",
+      "side": 1,
+      "message": "nit: i advice to create the vision how it will be used before create the task name here, as i think it will be not enough.",
+      "revId": "82fb895619726d7875b1164ed0a48469d9645cc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
