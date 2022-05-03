@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7be2ab1_37a9237d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-05-03T17:33:12Z",
+      "side": 1,
+      "message": "Thanks for address all comments!",
+      "revId": "46cb2698951094f19fa00bf17822e63d2105d1b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "56e18c1a_ab4f92b7",
@@ -55,6 +72,30 @@
       "side": 1,
       "message": "This should actually be less than 10 seconds (usual time we want CrOS devices to boot up in)\n\nDue to flaky nature, 300 was used, but we can definitely shorten it more than 5 minutes. WDYT?",
       "parentUuid": "56e18c1a_ab4f92b7",
+      "range": {
+        "startLine": 128,
+        "startChar": 52,
+        "endLine": 128,
+        "endChar": 55
+      },
+      "revId": "46cb2698951094f19fa00bf17822e63d2105d1b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a046170_cc5e0f76",
+        "filename": "go/src/infra/cros/tlslib/provision.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-05-03T17:33:12Z",
+      "side": 1,
+      "message": "I see, then 120 seconds SG.",
+      "parentUuid": "7b7b8590_d5bd55a5",
       "range": {
         "startLine": 128,
         "startChar": 52,
