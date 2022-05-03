@@ -54,16 +54,24 @@ const parisClientTag = "client:shivas"
 
 // Run represent runner for reserve command
 func (c *repairDuts) Run(a subcommands.Application, args []string, env subcommands.Env) int {
-	if err := c.innerRun(a, args, env); err != nil {
+	impl := c.innerRunLegacy
+	if c.paris {
+		impl = c.innerRunParis
+	}
+	if err := impl(a, args, env); err != nil {
 		fmt.Fprintf(a.GetErr(), "%s: %s\n", a.GetName(), err)
 		return 1
 	}
 	return 0
 }
 
-func (c *repairDuts) innerRun(a subcommands.Application, args []string, env subcommands.Env) (err error) {
+// innerRunParis runs the Paris task.
+func (c *repairDuts) innerRunParis(a subcommands.Application, args []string, env subcommands.Env) error {
 	if len(args) == 0 {
 		return errors.Reason("at least one hostname has to be provided").Err()
+	}
+	if !c.paris {
+		return errors.Reason("implementation error: non-paris task wanted in paris context").Err()
 	}
 	ctx := cli.GetContext(a, c, env)
 	e := c.envFlags.Env()
@@ -74,17 +82,52 @@ func (c *repairDuts) innerRun(a subcommands.Application, args []string, env subc
 	creator.LogdogService = e.LogdogService
 	successMap := make(map[string]*swarming.TaskInfo)
 	errorMap := make(map[string]error)
-	var bc buildbucket.Client
-	var sessionTag string
-	if c.paris {
-		var err error
-		fmt.Fprintf(a.GetErr(), "Using PARIS flow for repair\n")
-		bc, err = buildbucket.NewClient(ctx, c.authFlags, site.DefaultPRPCOptions, "chromeos", "labpack", "labpack")
-		if err != nil {
-			return err
-		}
-		sessionTag = fmt.Sprintf("admin-session:%s", uuid.New().String())
+	sessionTag := ""
+	fmt.Fprintf(a.GetErr(), "Using PARIS flow for repair\n")
+	bc, err := buildbucket.NewClient(ctx, c.authFlags, site.DefaultPRPCOptions, "chromeos", "labpack", "labpack")
+	if err != nil {
+		return err
 	}
+	sessionTag = fmt.Sprintf("admin-session:%s", uuid.New().String())
+	host := ""
+	for _, host = range args {
+		creator.GenerateLogdogTaskCode()
+
+		cmd := &worker.Command{TaskName: c.taskName()}
+		cmd.LogDogAnnotationURL = creator.LogdogURL()
+		var taskInfo *swarming.TaskInfo
+		var err error
+		// Use PARIS.
+		fmt.Fprintf(a.GetErr(), "Using PARIS for %q\n", host)
+		taskInfo, err = scheduleRepairBuilder(ctx, bc, e, host, !c.onlyVerify, sessionTag)
+		if err != nil {
+			errorMap[host] = err
+		} else {
+			successMap[host] = taskInfo
+		}
+	}
+	utils.PrintTasksBatchLink(a.GetOut(), e.SwarmingService, sessionTag)
+	creator.PrintResults(a.GetOut(), successMap, errorMap)
+	return nil
+}
+
+// innerRun is the main entrypoint to repairDuts.
+func (c *repairDuts) innerRunLegacy(a subcommands.Application, args []string, env subcommands.Env) (err error) {
+	if len(args) == 0 {
+		return errors.Reason("at least one hostname has to be provided").Err()
+	}
+	if c.paris {
+		return errors.Reason("implementation error: paris task wanted in non-paris context").Err()
+	}
+	ctx := cli.GetContext(a, c, env)
+	e := c.envFlags.Env()
+	creator, err := swarming.NewTaskCreator(ctx, &c.authFlags, e.SwarmingService)
+	if err != nil {
+		return err
+	}
+	creator.LogdogService = e.LogdogService
+	successMap := make(map[string]*swarming.TaskInfo)
+	errorMap := make(map[string]error)
 	for _, host := range args {
 		creator.GenerateLogdogTaskCode()
 
@@ -92,17 +135,11 @@ func (c *repairDuts) innerRun(a subcommands.Application, args []string, env subc
 		cmd.LogDogAnnotationURL = creator.LogdogURL()
 		var taskInfo *swarming.TaskInfo
 		var err error
-		if c.paris {
-			// Use PARIS.
-			fmt.Fprintf(a.GetErr(), "Using PARIS for %q\n", host)
-			taskInfo, err = scheduleRepairBuilder(ctx, bc, e, host, !c.onlyVerify, sessionTag)
+		// Legacy Flow, no PARIS.
+		if c.onlyVerify {
+			taskInfo, err = creator.VerifyTask(ctx, e.SwarmingServiceAccount, host, c.expirationMins*60, cmd.Args(), cmd.LogDogAnnotationURL)
 		} else {
-			// Legacy Flow, no PARIS.
-			if c.onlyVerify {
-				taskInfo, err = creator.VerifyTask(ctx, e.SwarmingServiceAccount, host, c.expirationMins*60, cmd.Args(), cmd.LogDogAnnotationURL)
-			} else {
-				taskInfo, err = creator.LegacyRepairTask(ctx, e.SwarmingServiceAccount, host, c.expirationMins*60, cmd.Args(), cmd.LogDogAnnotationURL)
-			}
+			taskInfo, err = creator.LegacyRepairTask(ctx, e.SwarmingServiceAccount, host, c.expirationMins*60, cmd.Args(), cmd.LogDogAnnotationURL)
 		}
 		if err != nil {
 			errorMap[host] = err
@@ -111,11 +148,7 @@ func (c *repairDuts) innerRun(a subcommands.Application, args []string, env subc
 		}
 
 	}
-	if c.paris {
-		utils.PrintTasksBatchLink(a.GetOut(), e.SwarmingService, sessionTag)
-	} else {
-		creator.PrintResults(a.GetOut(), successMap, errorMap)
-	}
+	creator.PrintResults(a.GetOut(), successMap, errorMap)
 	return nil
 }
 
