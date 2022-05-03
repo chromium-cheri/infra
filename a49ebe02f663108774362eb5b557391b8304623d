@@ -52,6 +52,24 @@
       "parentUuid": "3f458ec8_a5ccb972",
       "revId": "a49ebe02f663108774362eb5b557391b8304623d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e06795d7_abefd828",
+        "filename": "go/src/infra/staticcheck.conf",
+        "patchSetId": 4
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-05-03T19:11:52Z",
+      "side": 1,
+      "message": "I think you should link to the docs for the codes as a comment, to make it easier for readers trying to figure out what these are.\n\nhttps://staticcheck.io/docs/checks",
+      "parentUuid": "3d576af7_f5f38056",
+      "revId": "a49ebe02f663108774362eb5b557391b8304623d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
