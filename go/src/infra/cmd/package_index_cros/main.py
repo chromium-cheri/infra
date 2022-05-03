@@ -46,7 +46,7 @@ def _BuildParser():
   parser = argparse.ArgumentParser(
       formatter_class=argparse.RawTextHelpFormatter)
 
-  parser.usage = '%(prog)s [options] package [package ...]'
+  parser.usage = '%(prog)s [options] [package ...]'
 
   parser.description = textwrap.dedent("""\
     Generate compile commands and gn targets for given packages in current or
@@ -182,10 +182,8 @@ def _BuildParser():
     If --build-dir is specified, paths will refer to this
     directory."""))
 
-  parser.add_argument('packages',
-                      type=str,
-                      nargs='+',
-                      help='List of packages to generate')
+  parser.add_argument(
+      'packages', type=str, nargs='*', help='List of packages to generate')
 
   return parser
 
