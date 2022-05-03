@@ -16,6 +16,24 @@
       "message": "wonder if we can merge both method to one?",
       "revId": "32445682d41056713204d0d98315dfc31cd1a5d2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c8887ce_34586512",
+        "filename": "go/src/infra/cros/recovery/config/custom_plans.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-05-03T02:44:39Z",
+      "side": 1,
+      "message": "I think it\u0027s better to keep them separated. ReserveDutConfig only changes state to reserved. ReservedDutTimedConfig is changing to needs_repair, then sleep for a period of time. There may be more feature requests for timed reservation.",
+      "parentUuid": "f80844c9_8f9c101d",
+      "revId": "32445682d41056713204d0d98315dfc31cd1a5d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
