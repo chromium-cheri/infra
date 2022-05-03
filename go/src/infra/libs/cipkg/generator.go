@@ -1,0 +1,53 @@
+package cipkg
+
+import (
+	"errors"
+)
+
+type Generator interface {
+	Generate(ctx *BuildContext) (Derivation, error)
+}
+
+var (
+	ErrUnknowDependencyType = errors.New("unknown dependency type")
+)
+
+const (
+	DepsUnknown = iota
+	DepsBuildBuild
+	DepsBuildHost
+	DepsBuildTarget
+	DepsHostHost
+	DepsHostTarget
+	DepsTargetTarget
+)
+
+type Dependency struct {
+	Type      int
+	Generator Generator
+}
+
+func (dep *Dependency) Generate(ctx *BuildContext) (Derivation, error) {
+	var plat Platform
+	switch dep.Type {
+	case DepsBuildBuild:
+		plat = Platform{ctx.Platform.Build, ctx.Platform.Build, ctx.Platform.Build}
+	case DepsBuildHost:
+		plat = Platform{ctx.Platform.Build, ctx.Platform.Build, ctx.Platform.Host}
+	case DepsBuildTarget:
+		plat = Platform{ctx.Platform.Build, ctx.Platform.Build, ctx.Platform.Target}
+	case DepsHostHost:
+		plat = Platform{ctx.Platform.Build, ctx.Platform.Host, ctx.Platform.Host}
+	case DepsHostTarget:
+		plat = Platform{ctx.Platform.Build, ctx.Platform.Host, ctx.Platform.Target}
+	case DepsTargetTarget:
+		plat = Platform{ctx.Platform.Build, ctx.Platform.Target, ctx.Platform.Target}
+	default:
+		return Derivation{}, ErrUnknowDependencyType
+	}
+	drv, err := dep.Generator.Generate(ctx.WithPlatform(plat))
+	if err != nil {
+		return Derivation{}, err
+	}
+	return ctx.Storage.Add(drv).Derivation(), nil
+}
