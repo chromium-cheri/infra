@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e99bc92_1c3993e8",
+        "filename": "go/src/infra/appengine/weetbix/internal/bugs/thresholding.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-05-03T03:35:24Z",
+      "side": 1,
+      "message": "nit: down",
+      "range": {
+        "startLine": 19,
+        "startChar": 56,
+        "endLine": 19,
+        "endChar": 60
+      },
+      "revId": "32eed2868688e7022c76b4afb2cfc127423c4af9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80e6060b_d07e0fa7",
+        "filename": "go/src/infra/appengine/weetbix/internal/bugs/thresholding.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-05-03T03:35:24Z",
+      "side": 1,
+      "message": "It is not really necessary to deal with this negative case, as validation prevents anyone using a negative threshold.\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/infra/appengine/weetbix/internal/config/validate.go;l\u003d316?q\u003dvalidateMetricThreshold\u0026type\u003dcs\n\n(The scaling formulas also can\u0027t create one, even if inflationPercent is set to -200%.)",
+      "revId": "32eed2868688e7022c76b4afb2cfc127423c4af9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
