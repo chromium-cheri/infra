@@ -292,22 +292,24 @@ func (c *addDUT) innerRun(a subcommands.Application, args []string, env subcomma
 				c.deployDutToSwarming(ctx, tc, param.DUT)
 			}
 		}
-		if len(dutParams) > 1 {
-			fmt.Fprintf(a.GetOut(), "\nBatch tasks URL: %s\n\n", tc.SessionTasksURL())
+	} else {
+		// Run only deployment tasks.
+		for _, param := range dutParams {
+			if c.paris {
+				utils.ScheduleDeployTask(ctx, bc, e, param.DUT.GetName(), sessionTag)
+			} else {
+				c.deployDutToSwarming(ctx, tc, param.DUT)
+			}
 		}
-		return nil
 	}
-
-	// Run the deployment task
-	for _, param := range dutParams {
+	if len(dutParams) > 1 {
+		var link string
 		if c.paris {
-			utils.ScheduleDeployTask(ctx, bc, e, param.DUT.GetName(), sessionTag)
+			link = utils.TasksBatchLink(e.SwarmingService, sessionTag)
 		} else {
-			c.deployDutToSwarming(ctx, tc, param.DUT)
+			link = tc.SessionTasksURL()
 		}
-	}
-	if c.paris {
-		utils.PrintTasksBatchLink(a.GetOut(), e.SwarmingService, sessionTag)
+		fmt.Fprintf(a.GetOut(), "\nBatch tasks URL: %s\n\n", link)
 	}
 	return nil
 }
