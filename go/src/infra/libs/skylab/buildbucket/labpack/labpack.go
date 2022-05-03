@@ -9,6 +9,7 @@ import (
 	"fmt"
 	"log"
 	"sort"
+	"strings"
 
 	"go.chromium.org/luci/common/errors"
 	structbuilder "google.golang.org/protobuf/types/known/structpb"
@@ -23,6 +24,8 @@ type Params struct {
 	UnitName string
 	// TaskName is used to drive the recovery process, e.g. "labstation_deploy".
 	TaskName string
+	// AuditTasks are extra tasks for audit specifically.
+	AuditTasks []string
 	// Whether recovery actions are enabled or not.
 	EnableRecovery bool
 	// Hostname of the admin service.
@@ -50,6 +53,7 @@ func (p *Params) AsMap() map[string]interface{} {
 	out := map[string]interface{}{
 		"unit_name":         p.UnitName,
 		"task_name":         p.TaskName,
+		"audit_tasks":       strings.Join(p.AuditTasks, ","),
 		"enable_recovery":   p.EnableRecovery,
 		"admin_service":     p.AdminService,
 		"inventory_service": p.InventoryService,
