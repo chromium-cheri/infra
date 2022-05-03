@@ -291,8 +291,14 @@ class FlaskServlet(object):
             self.response, page_data, content_type=self.content_type)
 
   def post(self):
-    #TODO: implement basic data processing
     logging.info('process post request')
+    try:
+      # Page-specific work happens in this call.
+      self._DoFormProcessing(self.request, self.mr)
+
+    except permissions.PermissionException as e:
+      logging.warning('Trapped permission-related exception "%s".', e)
+      self.response.status_code = httplib.BAD_REQUEST
 
   def _RenderResponse(self, page_data):
     logging.info('rendering response len(page_data) is %r', len(page_data))
