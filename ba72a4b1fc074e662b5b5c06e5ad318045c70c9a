@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e70442eb_d29406b1",
+        "filename": "3pp/zstd/3pp.pb",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2022-05-03T06:44:42Z",
+      "side": 1,
+      "message": "maybe this should be `tools` ?  not sure what to pick here.  i just need to be able to run `zstd` ...",
+      "revId": "ba72a4b1fc074e662b5b5c06e5ad318045c70c9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
