@@ -146,7 +146,6 @@ func (c *repairDuts) innerRunLegacy(a subcommands.Application, args []string, en
 		} else {
 			successMap[host] = taskInfo
 		}
-
 	}
 	creator.PrintResults(a.GetOut(), successMap, errorMap)
 	return nil
