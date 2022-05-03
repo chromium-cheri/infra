@@ -171,6 +171,7 @@ func TestCreateWorker(t *testing.T) {
 			wi := w.Impl.(*admin.Worker_Recipe)
 			if wi == nil {
 				fail("Incorrect worker type")
+				panic("received incorrect worker type; cannot proceed")
 			}
 			So(wi.Recipe.Project, ShouldEqual, "chromium")
 		})
