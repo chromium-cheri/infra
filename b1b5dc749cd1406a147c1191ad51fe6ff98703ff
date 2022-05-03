@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1673ef28_37f1666a",
+        "filename": "go/src/infra/cros/tlslib/provision.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-05-03T01:16:00Z",
+      "side": 1,
+      "message": "I think we want to keep both old check and the new one here, so that we can distinguish `DUT don\u0027t boot after provision at all` and `Timeout to wait system-service up` failure.",
+      "revId": "b1b5dc749cd1406a147c1191ad51fe6ff98703ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5444b2a_f7bfcb44",
+        "filename": "go/src/infra/cros/tlslib/provision_state.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-05-03T01:16:00Z",
+      "side": 1,
+      "message": "Since we moved from `status ui` to `status system-services` should we also change it to wairForSystemService? Same as below error messages, as it more clear for people when debugging.",
+      "range": {
+        "startLine": 234,
+        "startChar": 32,
+        "endLine": 234,
+        "endChar": 34
+      },
+      "revId": "b1b5dc749cd1406a147c1191ad51fe6ff98703ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
