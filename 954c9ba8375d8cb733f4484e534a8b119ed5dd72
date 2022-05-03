@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a648ccdf_bbdbae6a",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/dut/add_dut.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2022-05-03T17:12:05Z",
+      "side": 1,
+      "message": "Can we get rid of this else and remove lines 289-293 to avoid duplicate code?",
+      "revId": "954c9ba8375d8cb733f4484e534a8b119ed5dd72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
