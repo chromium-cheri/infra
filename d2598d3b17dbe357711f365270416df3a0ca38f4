@@ -16,6 +16,86 @@
       "message": "Otabek, I have made the suggested change. Can you kindly review this?",
       "revId": "d2598d3b17dbe357711f365270416df3a0ca38f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "138a990c_7779e5b2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-05-03T00:03:11Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "d2598d3b17dbe357711f365270416df3a0ca38f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d525baae_b1d883f0",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 727,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-05-03T00:03:11Z",
+      "side": 1,
+      "message": "`DUT has cr50 phase label` to match the description?",
+      "range": {
+        "startLine": 727,
+        "startChar": 2,
+        "endLine": 727,
+        "endChar": 12
+      },
+      "revId": "d2598d3b17dbe357711f365270416df3a0ca38f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d760c487_c1db5e4d",
+        "filename": "go/src/infra/cros/recovery/internal/execs/dut/dut_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-05-03T00:03:11Z",
+      "side": 1,
+      "message": "`hasCr50PhaseExec` to match expectations?",
+      "range": {
+        "startLine": 218,
+        "startChar": 5,
+        "endLine": 218,
+        "endChar": 19
+      },
+      "revId": "d2598d3b17dbe357711f365270416df3a0ca38f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4814795e_baccfbc4",
+        "filename": "go/src/infra/cros/recovery/internal/execs/dut/dut_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-05-03T00:03:11Z",
+      "side": 1,
+      "message": "nit: just idea for quick reading \n```\nif d:\u003d info.RunArgs.DUT; d \u003d\u003d nil || d.Cr50Phase \u003d\u003d \"\" || d.Cr50Phase \u003d\u003d tlw.Cr50PhaseUnspecified {\n\n```",
+      "revId": "d2598d3b17dbe357711f365270416df3a0ca38f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
