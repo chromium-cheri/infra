@@ -47,6 +47,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d4248e9_e7b40e72",
+        "filename": "go/src/infra/cmd/shivas/internal/swarming/cmds/repair_duts.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-05-03T22:49:53Z",
+      "side": 1,
+      "message": "The logic to print the error maps is not legacy-specific, so I will call it in both places.",
+      "parentUuid": "f982f9af_502a3595",
+      "range": {
+        "startLine": 96,
+        "startChar": 2,
+        "endLine": 100,
+        "endChar": 3
+      },
+      "revId": "eddd786480cffb6514d49c057f09c91732220fce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "216f4ccd_3c1d6b29",
@@ -84,6 +108,30 @@
       "side": 1,
       "message": "+1",
       "parentUuid": "216f4ccd_3c1d6b29",
+      "range": {
+        "startLine": 111,
+        "startChar": 1,
+        "endLine": 113,
+        "endChar": 2
+      },
+      "revId": "eddd786480cffb6514d49c057f09c91732220fce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a6f5236_0181c92e",
+        "filename": "go/src/infra/cmd/shivas/internal/swarming/cmds/repair_duts.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-05-03T22:49:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f7b38bb2_5cf9b39a",
       "range": {
         "startLine": 111,
         "startChar": 1,
