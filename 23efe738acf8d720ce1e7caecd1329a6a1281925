@@ -16,6 +16,52 @@
       "message": "baby steps 😊\n\nThis doesn\u0027t show anything useful yet, just obvious things like the experiment arm\u0027s patch is different from the base\u0027s.\n\nThe output text could use some iteration as well, but here\u0027s an example run:\n\n```\n\u003e go run main.go diff -name\u003d13e35eb8ca0000      \nCommit diff results (-base, +experiment):                                                                             \n\nPatch diff results (-base, +experiment):\nprotocmp.Transform({*proto.GerritChange})[\"@invalid\"]:\n        -: true                      \n        +: \u003cinvalid reflect.Value\u003e      \n                                                           \nprotocmp.Transform({*proto.GerritChange})[\"change\"]:       \n        -: \u003cinvalid reflect.Value\u003e                   \n        +: 3623863                  \n                                                           \nprotocmp.Transform({*proto.GerritChange})[\"host\"]:       \n        -: \u003cinvalid reflect.Value\u003e\n        +: https://chromium-review.googlesource.com\n                                                           \nprotocmp.Transform({*proto.GerritChange})[\"patchset\"]:                                                                \n        -: \u003cinvalid reflect.Value\u003e\n        +: 1                                        \n                                                                                                                      \nprotocmp.Transform({*proto.GerritChange})[\"project\"]:                                                                 \n        -: \u003cinvalid reflect.Value\u003e\n        +: chromium\n\n```",
       "revId": "23efe738acf8d720ce1e7caecd1329a6a1281925",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "544f5623_5244fa0f",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/diff.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1451876
+      },
+      "writtenOn": "2022-05-04T16:23:58Z",
+      "side": 1,
+      "message": "unsupported",
+      "range": {
+        "startLine": 71,
+        "startChar": 24,
+        "endLine": 71,
+        "endChar": 34
+      },
+      "revId": "23efe738acf8d720ce1e7caecd1329a6a1281925",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33654b2e_ec282f29",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/diff.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1451876
+      },
+      "writtenOn": "2022-05-04T16:23:58Z",
+      "side": 1,
+      "message": "Break out + add a test",
+      "range": {
+        "startLine": 73,
+        "startChar": 1,
+        "endLine": 84,
+        "endChar": 2
+      },
+      "revId": "23efe738acf8d720ce1e7caecd1329a6a1281925",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
