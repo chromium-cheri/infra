@@ -98,6 +98,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fce2a760_73119861",
+        "filename": "go/src/infra/appengine/weetbix/proto/v1/test_history.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-05-04T08:38:41Z",
+      "side": 1,
+      "message": "I see. Let\u0027s land this as is.\nBut I think having to force users to supply `predicate: {}` doesn\u0027t feel great.\n\n\u003e then you don\u0027t have to worry about dealing with a possibly-nil predicate everywhere in your code.\n\nI don\u0027t feel that\u0027s a concern given that the auto-generated getters (e.g. `req.GetPredicate().GetVariantPredicate()`) take care of this already.",
+      "parentUuid": "445bda39_5548e23c",
+      "range": {
+        "startLine": 49,
+        "startChar": 5,
+        "endLine": 49,
+        "endChar": 16
+      },
+      "revId": "cb52df9fdd24c799ae9d018879fb9ddbdd55b0ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bae41786_65e38b21",
         "filename": "go/src/infra/appengine/weetbix/proto/v1/test_history.proto",
         "patchSetId": 2
