@@ -52,6 +52,24 @@
       "parentUuid": "03c32fc5_227a1e01",
       "revId": "e26ee077f07a6035321e12564e2d36278cf523dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "541bc902_42ce5e8d",
+        "filename": "go/src/infra/tricium/appengine/common/config/generate_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-05-04T22:32:37Z",
+      "side": 1,
+      "message": "So, `staticcheck` is unable to determine that that the call to `fail(...)` stops the test.\n\nI\u0027m trying to avoid introducing `//lint...` directives in order to make things staticcheck-clean since that seems a bit brittle.\n\n`panic` seemed like a reasonable option to make the dereference clearly-unreachable, but I\u0027m open to others.\n\nI can also opt tricium out of staticcheck.\n\nStaticcheck identified a few bugs in projects associated with the team I\u0027m on ... and longer term I want to add it to the infra-wide presubmit.\n\nMy immediate plan is to pick just the errors that were associated with observable errors in our projects and make the infra tree clean w.r.t these errors.",
+      "parentUuid": "687c4cca_bc4f44a4",
+      "revId": "e26ee077f07a6035321e12564e2d36278cf523dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
