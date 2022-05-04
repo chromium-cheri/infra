@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f916fa0_53bae765",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2022-05-04T22:31:56Z",
+      "side": 1,
+      "message": "LGTM % nits",
+      "revId": "79b4410942a1465ddafe6cd5a8ca9d8e9715d348",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1621e8be_5647cf13",
+        "filename": "go/src/infra/unifiedfleet/app/controller/fleet_tests_policy.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2022-05-04T22:31:56Z",
+      "side": 1,
+      "message": "Remove line",
+      "revId": "79b4410942a1465ddafe6cd5a8ca9d8e9715d348",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b5d2ea6_a7c1739d",
+        "filename": "go/src/infra/unifiedfleet/app/controller/fleet_tests_policy.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2022-05-04T22:31:56Z",
+      "side": 1,
+      "message": "Move to Ln 12-14 block. Following https://g3doc.corp.google.com/go/g3doc/style/best-practices.md?cl\u003dhead#import-order",
+      "revId": "79b4410942a1465ddafe6cd5a8ca9d8e9715d348",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
