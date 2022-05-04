@@ -22,6 +22,30 @@
       },
       "revId": "cf4b15d8e716d61ba8baa70de975d40ca1b24f10",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "212acebd_926b021d",
+        "filename": "appengine/monorail/framework/flaskservlet.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 671,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2022-05-04T21:44:01Z",
+      "side": 1,
+      "message": "I make the decision base on:1. weather this function is used in subclasses. (for this function it is used in jsonfeed.py) 2. is this function use any other variable from the servlet. (for this func it will call the redirect function)",
+      "parentUuid": "4c07c339_4cf9467f",
+      "range": {
+        "startLine": 671,
+        "startChar": 0,
+        "endLine": 671,
+        "endChar": 47
+      },
+      "revId": "cf4b15d8e716d61ba8baa70de975d40ca1b24f10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
