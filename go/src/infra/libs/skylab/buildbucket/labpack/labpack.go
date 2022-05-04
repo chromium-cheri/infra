@@ -6,7 +6,9 @@ package labpack
 
 import (
 	"context"
+	"fmt"
 	"log"
+	"sort"
 
 	"go.chromium.org/luci/common/errors"
 	structbuilder "google.golang.org/protobuf/types/known/structpb"
@@ -45,7 +47,7 @@ type Params struct {
 
 // AsMap takes the parameters and flattens it into a map with string keys.
 func (p *Params) AsMap() map[string]interface{} {
-	return map[string]interface{}{
+	out := map[string]interface{}{
 		"unit_name":         p.UnitName,
 		"task_name":         p.TaskName,
 		"enable_recovery":   p.EnableRecovery,
@@ -56,6 +58,28 @@ func (p *Params) AsMap() map[string]interface{} {
 		"no_metrics":        p.NoMetrics,
 		"configuration":     p.Configuration,
 	}
+	// Make sure that we only have keys of a type that structbuilder understands.
+	//
+	// We will be more conservative than structbuilder and reject everything that isn't
+	// a bool or a string.
+	//
+	// Keep the function deterministic by sorting the keys before we check for
+	// values that have an unsupported type.
+	keys := make([]string, 0, len(out))
+	for k, _ := range out {
+		keys = append(keys, k)
+	}
+	sort.Strings(keys)
+	for _, k := range keys {
+		v := out[k]
+		switch v := v.(type) {
+		case bool, string:
+			// do nothing
+		default:
+			panic(fmt.Sprintf("key %q has value %v with unsupported type %T", k, v, v))
+		}
+	}
+	return out
 }
 
 // CIPD version used for scheduling PARIS.
