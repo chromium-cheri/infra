@@ -22,6 +22,30 @@
       },
       "revId": "307a395d6adee633312b8d828e2b489af1350d92",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "217887dc_f3834979",
+        "filename": "appengine/monorail/project/projectsummary.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1434285
+      },
+      "writtenOn": "2022-05-04T20:08:31Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "fde53f48_ab4b4342",
+      "range": {
+        "startLine": 19,
+        "startChar": 24,
+        "endLine": 19,
+        "endChar": 32
+      },
+      "revId": "307a395d6adee633312b8d828e2b489af1350d92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
