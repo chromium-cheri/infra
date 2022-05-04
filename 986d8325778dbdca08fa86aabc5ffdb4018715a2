@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05ef50be_6a0a630a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1443943
+      },
+      "writtenOn": "2022-05-04T22:33:26Z",
+      "side": 1,
+      "message": "Checked to update on UFS dev env:\ncmd used for shivas:./shivas update dut -dev -name chromeos7-row6-rack4-host9  -modeminfo MODEM_TYPE_NL668,867580057823893,\"\",1 -siminfo SIM_PHYSICAL,1,\"23132131313\",false,8901260307726317311,0000,1234,NETWORK_TMOBILE\n\nand only modeminfo or only siminfo as needed:\n\n./shivas update dut -dev -name chromeos7-row5-rack2-host1 -modeminfo MODEM_TYPE_NL668,867580057823893,\"\",1\n\n-----------------\n\n./shivas update dut -dev -name chromeos7-row6-rack4-host9 -siminfo SIM_PHYSICAL,1,\"23132131313\",false,8901260307726317311,0000,1234,NETWORK_TMOBILE\n",
+      "revId": "986d8325778dbdca08fa86aabc5ffdb4018715a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56528920_04806ac3",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 775,
+      "author": {
+        "id": 1443943
+      },
+      "writtenOn": "2022-05-04T22:33:26Z",
+      "side": 1,
+      "message": "Adding condition to fill oldDut.Siminfo if needed,\n\n  if oldDut.Siminfo \u003d\u003d nil {\n      oldDut.Simifno \u003d newDut.GetSimInfo()\n  } else if newDut.GetSiminfo() !\u003d nil {\n           if newDut.GetSiminfo().GetType() !\u003d chromeosLab.SIMType_SIM_UNKNOWN {\n                oldDut.Siminfo.Type \u003d newDut.GetSiminfo.GetType()\n           }\n           // SlotId, Eid, TestEsim , ProfileInfo{Iccid, SimPin, SimPuk, Networktype}\n  } else {\n         oldDut.Siminfo \u003d nil\n  }",
+      "revId": "986d8325778dbdca08fa86aabc5ffdb4018715a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82ce03c7_3d9431a9",
+        "filename": "go/src/infra/unifiedfleet/app/util/input.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 977,
+      "author": {
+        "id": 1443943
+      },
+      "writtenOn": "2022-05-04T22:33:26Z",
+      "side": 1,
+      "message": "ValidSimTypeStr in comment.\n// ValidSimTypeStr returns a valid str list for SimType strings.",
+      "revId": "986d8325778dbdca08fa86aabc5ffdb4018715a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89e18cf1_8561b635",
+        "filename": "go/src/infra/unifiedfleet/app/util/input.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1019,
+      "author": {
+        "id": 1443943
+      },
+      "writtenOn": "2022-05-04T22:33:26Z",
+      "side": 1,
+      "message": "ValidModemTypeStr",
+      "revId": "986d8325778dbdca08fa86aabc5ffdb4018715a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
