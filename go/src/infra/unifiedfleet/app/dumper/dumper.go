@@ -71,6 +71,13 @@ var Jobs = []*cron.CronTab{
 		TrigType: cron.EVERY,
 		Job:      reportUFSInventoryCronHandler,
 	},
+	{
+		// Sync Goldeneye Data
+		Name: util.CronJobNames["goldeneyeDevicesSyncCron"],
+		Time:     20 * time.Minute,
+		TrigType: cron.DAILY,
+		Job:      getGoldenEyeData,
+	},
 }
 
 // InitServer initializes a cron server.
@@ -85,7 +92,7 @@ func InitServer(srv *server.Server) {
 	}
 }
 
-// TriggerJob triggers a job by name. Returns error if the job is not found.
+// Triggers a job by name. Returns error if the job is not found.
 func TriggerJob(name string) error {
 	for _, job := range Jobs {
 		if job.Name == name {
