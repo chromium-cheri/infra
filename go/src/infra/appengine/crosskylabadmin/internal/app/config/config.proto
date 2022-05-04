@@ -335,6 +335,8 @@ message Paris {
 //  "ufs_error_policy": "strict",
 // }
 message RolloutConfig {
+  reserved 4;
+  reserved "rollout_permille";
   // Enable is set to true when recovery is enabled at all. If it is set to false, the entire
   // DUT recovery flow for PARIS is skipped and the legacy flow is used instead.
   bool enable = 1;
@@ -345,9 +347,9 @@ message RolloutConfig {
   // Optin_dut_pool controls on a per-bool basis.
   repeated string optin_dut_pool = 3;
 
-  // Rollout_permille is the probability (multiplied by 1000) that we use the new flow for a DUT if
+  // prod_permille is the probability (multiplied by 1000) that we use the new flow for a DUT if
   // we are permitted to repair the device in question by the other settings in the config file.
-  int32 rollout_permille = 4;
+  int32 prod_permille = 6;
 
   // The UFS_error_policy controls what happens if we encounter a UFS error at the beginning of launching a task.
   // The valid values are:
