@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fde53f48_ab4b4342",
+        "filename": "appengine/monorail/project/projectsummary.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-05-04T20:06:48Z",
+      "side": 0,
+      "message": "Let\u0027s also delete the library from the third_party/ directory",
+      "range": {
+        "startLine": 19,
+        "startChar": 24,
+        "endLine": 19,
+        "endChar": 32
+      },
+      "revId": "307a395d6adee633312b8d828e2b489af1350d92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
