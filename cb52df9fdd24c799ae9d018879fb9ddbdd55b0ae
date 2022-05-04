@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bcc8808_34ad2737",
+        "filename": "go/src/infra/appengine/weetbix/proto/v1/test_history.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-05-04T05:13:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2990d1c4_d997a74c",
+      "range": {
+        "startLine": 49,
+        "startChar": 5,
+        "endLine": 49,
+        "endChar": 16
+      },
+      "revId": "cb52df9fdd24c799ae9d018879fb9ddbdd55b0ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bae41786_65e38b21",
@@ -49,6 +73,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "f6390aef_466cefd1",
+        "filename": "go/src/infra/appengine/weetbix/proto/v1/test_history.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-05-04T05:13:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bae41786_65e38b21",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 2
+      },
+      "revId": "cb52df9fdd24c799ae9d018879fb9ddbdd55b0ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "1a0ff902_134c50f0",
         "filename": "go/src/infra/appengine/weetbix/proto/v1/test_verdict.proto",
         "patchSetId": 2
@@ -60,6 +108,30 @@
       "writtenOn": "2022-05-04T04:52:42Z",
       "side": 1,
       "message": "I assumed we dropped this to reduce the transfer size given it was specified in the request.",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 21
+      },
+      "revId": "cb52df9fdd24c799ae9d018879fb9ddbdd55b0ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e510e887_acfe94a2",
+        "filename": "go/src/infra/appengine/weetbix/proto/v1/test_verdict.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-05-04T05:13:37Z",
+      "side": 1,
+      "message": "It makes sense when this message was a sub-message defined in the Response message.\nBut as a separate message it\u0027s better to include this for completeness.\nAlso we don\u0027t expect to return large array of verdicts since we have QueryStats RPC.",
+      "parentUuid": "1a0ff902_134c50f0",
       "range": {
         "startLine": 34,
         "startChar": 0,

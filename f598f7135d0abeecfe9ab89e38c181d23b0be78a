@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de4e124d_7f3099f4",
+        "filename": "go/src/infra/appengine/weetbix/proto/v1/test_history.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-05-04T05:13:37Z",
+      "side": 1,
+      "message": "would it be better to turn this into a predicate for consistency? (which will include sub_realm and variant_predicate).\n\nWDYT? @meiring",
+      "range": {
+        "startLine": 167,
+        "startChar": 2,
+        "endLine": 167,
+        "endChar": 23
+      },
+      "revId": "f598f7135d0abeecfe9ab89e38c181d23b0be78a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
