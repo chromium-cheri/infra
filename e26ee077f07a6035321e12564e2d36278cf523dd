@@ -34,6 +34,24 @@
       "parentUuid": "a1c9bfbb_2686381e",
       "revId": "e26ee077f07a6035321e12564e2d36278cf523dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "687c4cca_bc4f44a4",
+        "filename": "go/src/infra/tricium/appengine/common/config/generate_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2022-05-04T22:08:16Z",
+      "side": 1,
+      "message": "That doesn\u0027t answer the question of why `panic` is the right thing to do here instead of what it currently does.\n\nThe call to `fail(...)` does in fact stop the test and transfer control away from this function, regardless of what staticcheck has concluded.  The test does not dereference `wi.Recipe.Project`, even if `wi` is hardcoded to `nil`.",
+      "parentUuid": "03c32fc5_227a1e01",
+      "revId": "e26ee077f07a6035321e12564e2d36278cf523dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
