@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63ebd5e2_878924a5",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/dut/add_dut.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2022-05-04T17:36:45Z",
+      "side": 1,
+      "message": "I think this if will always be false as \"ic\" is never nil when c.ignoreUFS is false. I don\u0027t think \"ic\u003d\u003dnil\" check is needed.",
+      "revId": "579f5081867645ba33c62e5a25775ffd43a2a49b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
