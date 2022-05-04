@@ -1,0 +1,227 @@
+package application
+
+import (
+	"context"
+	"flag"
+	"fmt"
+	"os"
+	"os/exec"
+	"path/filepath"
+	"runtime"
+	"time"
+
+	"github.com/mitchellh/go-homedir"
+
+	"infra/libs/cipkg"
+	"infra/libs/cipkg/builtins"
+	"infra/libs/cipkg/utilities"
+
+	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/common/system/environ"
+	"go.chromium.org/luci/common/system/filesystem"
+	"go.chromium.org/luci/vpython"
+	vpythonAPI "go.chromium.org/luci/vpython/api/vpython"
+	"go.chromium.org/luci/vpython/python"
+	"go.chromium.org/luci/vpython/spec"
+)
+
+const (
+	// VirtualEnvRootENV is an environment variable that, if set, will be used
+	// as the default VirtualEnv root.
+	//
+	// This value overrides the default (~/.vpython-root), but can be overridden
+	// by the "-vpython-root" flag.
+	//
+	// Like "-vpython-root", if this value is present but empty, a tempdir will be
+	// used for the VirtualEnv root.
+	VirtualEnvRootENV = "VPYTHON_VIRTUALENV_ROOT"
+
+	// DefaultSpecENV is an environment variable that, if set, will be used as the
+	// default VirtualEnv spec file if none is provided or found through probing.
+	// DefaultSpecENV = "VPYTHON_DEFAULT_SPEC"
+
+	// LogTraceENV is an environment variable that, if set, will set the default
+	// log level to Debug.
+	//
+	// This is useful when debugging scripts that invoke "vpython" internally,
+	// where adding the "-vpython-log-level" flag is not straightforward. The
+	// flag is preferred when possible.
+	//LogTraceENV = "VPYTHON_LOG_TRACE"
+
+	// BypassENV is an environment variable that is used to detect if we shouldn't
+	// do any vpython stuff at all, but should instead directly invoke the next
+	// `python` on PATH.
+	BypassENV = "VPYTHON_BYPASS"
+
+	// BypassSentinel must be the BypassENV value (verbatim) in order to trigger
+	// vpython bypass.
+	BypassSentinel = "manually managed python not supported by chrome operations"
+)
+
+// Config is an application's default configuration.
+type Application struct {
+	// PruneThreshold, if > 0, is the maximum age of a VirtualEnv before it
+	// becomes candidate for pruning. If <= 0, no pruning will be performed.
+	PruneThreshold time.Duration
+
+	// MaxPrunesPerSweep, if > 0, is the maximum number of VirtualEnv that should
+	// be pruned passively. If <= 0, no limit will be applied.
+	MaxPrunesPerSweep int
+
+	// Bypass, if true, instructs vpython to completely bypass VirtualEnv
+	// bootstrapping and execute with the local system interpreter.
+	Bypass bool
+
+	// Path to environment specification file to load. Default probes for one.
+	SpecPath string
+
+	// Path to virtual environment root directory.
+	// If explicitly set to empty string, a temporary directory will be used and
+	// cleaned up on completion.
+	VpythonRoot string
+
+	PythonCommandLine *python.CommandLine
+
+	PythonExecutable string
+}
+
+func (a *Application) ParseEnvs(ctx context.Context) (err error) {
+	// Determine our VirtualEnv base directory.
+	if v, ok := os.LookupEnv(VirtualEnvRootENV); ok {
+		a.VpythonRoot = v
+	} else {
+		hdir, err := homedir.Dir()
+		if err != nil {
+			return errors.Annotate(err, "failed to get user home directory").Err()
+		}
+		a.VpythonRoot = filepath.Join(hdir, ".vpython-ng-root")
+	}
+
+	if os.Getenv(BypassENV) == BypassSentinel {
+		a.Bypass = true
+	}
+	return nil
+}
+
+func (a *Application) ParseArgs(ctx context.Context, args []string) (err error) {
+	var fs flag.FlagSet
+	fs.StringVar(&a.VpythonRoot, "vpython-root", a.VpythonRoot,
+		"Path to virtual environment root directory. "+
+			"If explicitly set to empty string, a temporary directory will be used and cleaned up "+
+			"on completion.")
+	fs.StringVar(&a.SpecPath, "vpython-spec", "",
+		"Path to environment specification file to load. Default probes for one.")
+
+	vpythonArgs, pythonArgs := extractFlagsForSet(args, &fs)
+	if err := fs.Parse(vpythonArgs); err != nil {
+		return errors.Annotate(err, "failed to parse flags").Err()
+	}
+
+	if a.PythonCommandLine, err = python.ParseCommandLine(pythonArgs); err != nil {
+		return errors.Annotate(err, "failed to parse python commandline").Err()
+	}
+	return nil
+}
+
+func (a *Application) LoadSpec(ctx context.Context) (*vpythonAPI.Spec, error) {
+	if a.SpecPath != "" {
+		var sp vpythonAPI.Spec
+		if err := spec.Load(a.SpecPath, &sp); err != nil {
+			return nil, err
+		}
+		return &sp, nil
+	}
+
+	opts := vpython.Options{
+		SpecLoader: spec.Loader{
+			CommonFilesystemBarriers: []string{
+				".gclient",
+			},
+			CommonSpecNames: []string{
+				".vpython3",
+			},
+			PartnerSuffix: ".vpython3",
+		},
+		CommandLine: a.PythonCommandLine,
+	}
+
+	if opts.WorkDir == "" {
+		wd, err := os.Getwd()
+		if err != nil {
+			return nil, errors.Annotate(err, "failed to get working directory").Err()
+		}
+		opts.WorkDir = wd
+	}
+	if err := filesystem.AbsPath(&opts.WorkDir); err != nil {
+		return nil, errors.Annotate(err, "failed to resolve absolute path of WorkDir").Err()
+	}
+
+	if err := opts.ResolveSpec(ctx); err != nil {
+		return nil, err
+	}
+	return opts.EnvConfig.Spec, nil
+}
+
+func (a *Application) BuildVENV(ctx context.Context, venv cipkg.Generator) error {
+	s, err := utilities.NewLocalStorage(a.VpythonRoot)
+	if err != nil {
+		return errors.Annotate(err, "failed to create storage").Err()
+	}
+
+	// Generate derivations
+	bctx := &cipkg.BuildContext{
+		Platform: cipkg.Platform{
+			Build:  fmt.Sprintf("%s_%s", runtime.GOOS, runtime.GOARCH),
+			Host:   fmt.Sprintf("%s_%s", runtime.GOOS, runtime.GOARCH),
+			Target: fmt.Sprintf("%s_%s", runtime.GOOS, runtime.GOARCH),
+		},
+		Storage: s,
+		Context: ctx,
+	}
+
+	drv, err := venv.Generate(bctx)
+	if err != nil {
+		return errors.Annotate(err, "failed to generate venv derivation").Err()
+	}
+	pkg := s.Add(drv)
+
+	// Build derivations
+	b := utilities.NewBuilder(s)
+	if err := b.Add(pkg); err != nil {
+		return errors.Annotate(err, "failed to add venv to builder").Err()
+	}
+
+	if err := b.BuildAll(func(p cipkg.Package) error {
+		cmd := utilities.CommandFromPackage(p)
+		// cmd.Dir = ...tmpdir
+		return builtins.Execute(ctx, cmd)
+	}); err != nil {
+		return errors.Annotate(err, "failed to build venv").Err()
+	}
+
+	// We don't return the package for (maybe) releasing the lock in the future.
+	// This lock is expected to be held during the lifetime of the process.
+	if err := pkg.RLock(); err != nil {
+		return errors.Annotate(err, "failed to acquire read lock for venv").Err()
+	}
+
+	if runtime.GOOS == "windows" {
+		a.PythonExecutable = filepath.Join(pkg.Directory(), "Scripts", "python3.exe")
+	} else {
+		a.PythonExecutable = filepath.Join(pkg.Directory(), "bin", "python3")
+	}
+	return nil
+}
+
+func (a *Application) ExecutePython(ctx context.Context) error {
+	if a.Bypass {
+		var err error
+		if a.PythonExecutable, err = exec.LookPath("python3"); err != nil {
+			return errors.Annotate(err, "failed to find python in path").Err()
+		}
+	}
+	if err := vpython.Exec(ctx, &python.Interpreter{Python: a.PythonExecutable}, a.PythonCommandLine, environ.System(), "", nil); err != nil {
+		return errors.Annotate(err, "failed to execute python").Err()
+	}
+	return nil
+}
