@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "621ccc24_2d640aab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-05-04T23:12:52Z",
+      "side": 1,
+      "message": "This is a combination of milo and resultdb\u0027s pagination approach.\nIt would be better to move it to luci/common or luci/server some day and migrate all our services to a single pagination solution.\nBut let\u0027s keep it in weetbix for now.",
+      "revId": "84b984c0f99aff573cd958c3d8e9a194b9459d38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
