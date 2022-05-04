@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e97c57c1_d34abeeb",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-05-04T19:08:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b14825b2_95d028a8",
+      "range": {
+        "startLine": 252,
+        "startChar": 0,
+        "endLine": 264,
+        "endChar": 2
+      },
+      "revId": "e07db72420edacd5029ac7d6f449766ff6a077f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b1c76bdd_44cb87cb",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "adbf1378_eb4e195a",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-05-04T19:08:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b1c76bdd_44cb87cb",
+      "range": {
+        "startLine": 326,
+        "startChar": 0,
+        "endLine": 342,
+        "endChar": 3
+      },
+      "revId": "e07db72420edacd5029ac7d6f449766ff6a077f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bdc97221_42ffca8f",
@@ -60,6 +108,30 @@
       "writtenOn": "2022-05-04T17:41:00Z",
       "side": 1,
       "message": "is there a reason to run Remove twice (previously and now).",
+      "range": {
+        "startLine": 344,
+        "startChar": 15,
+        "endLine": 344,
+        "endChar": 21
+      },
+      "revId": "e07db72420edacd5029ac7d6f449766ff6a077f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4884be8_ec850488",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-05-04T19:08:02Z",
+      "side": 1,
+      "message": "forgot to remove. Good catch!",
+      "parentUuid": "bdc97221_42ffca8f",
       "range": {
         "startLine": 344,
         "startChar": 15,
