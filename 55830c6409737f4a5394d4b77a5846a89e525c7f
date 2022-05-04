@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3ca2257_5e060bfe",
+        "filename": "appengine/monorail/framework/servlet_helpers.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2022-05-04T16:57:22Z",
+      "side": 1,
+      "message": "\u003e \"explaning\" is a possible misspelling of \"explaining\".\n\nPlease fix.",
+      "parentUuid": "b91056bf_ac1b1209",
+      "range": {
+        "startLine": 258,
+        "startChar": 45,
+        "endLine": 258,
+        "endChar": 54
+      },
+      "revId": "55830c6409737f4a5394d4b77a5846a89e525c7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
