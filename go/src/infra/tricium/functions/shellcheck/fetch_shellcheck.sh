@@ -2,8 +2,8 @@
 
 # When updating the version, you must update the SHA512 sum as well, e.g.:
 # shasum -a 512 "${ARCHIVE}" > "${ARCHIVE}.sum"
-VERSION=0.7.1-r44
-SDK_VERSION=2021.04.19.030644
+VERSION=0.7.1-r49
+SDK_VERSION=2022.05.02.091243
 ARCHIVE="shellcheck-${VERSION}.tbz2"
 URL="https://storage.googleapis.com/chromeos-prebuilt/host/amd64/amd64-host/chroot-${SDK_VERSION}/packages/dev-util/${ARCHIVE}"
 SUMFILE="${ARCHIVE}.sum"
@@ -26,7 +26,7 @@ echo
 
 echo "Extracting shellcheck binary..."
 # NOTE: Transforms tar paths into bin/shellcheck/.
-tar --bzip2 -xf "${ARCHIVE}" --wildcards \
+tar -I 'zstd -f' -xf "${ARCHIVE}" --wildcards \
 	--transform='s|.*/|bin/shellcheck/|' \
 	./usr/bin/shellcheck \
 	./usr/share/doc/*/LICENSE.bz2
