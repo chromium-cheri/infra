@@ -70,6 +70,24 @@
       "parentUuid": "3d576af7_f5f38056",
       "revId": "a49ebe02f663108774362eb5b557391b8304623d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57c45ed2_5b617da8",
+        "filename": "go/src/infra/staticcheck.conf",
+        "patchSetId": 4
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-05-04T01:36:32Z",
+      "side": 1,
+      "message": "Addressed in CL.\n\nhttps://chromium-review.googlesource.com/c/infra/infra/+/3625800",
+      "parentUuid": "e06795d7_abefd828",
+      "revId": "a49ebe02f663108774362eb5b557391b8304623d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
