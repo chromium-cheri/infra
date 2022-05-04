@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a1193b5_2afa4d4b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-05-04T13:07:26Z",
+      "side": 1,
+      "message": "LGTM with a very minor suggestion",
+      "revId": "e4c0327574dc3c9c39dc50f52b5f6511e45eb85a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61fee640_a3809ecc",
+        "filename": "go/src/infra/cros/recovery/recovery.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-05-04T13:07:26Z",
+      "side": 1,
+      "message": "Very small nit \"DUt\" --\u003e \"DUT\"",
+      "revId": "e4c0327574dc3c9c39dc50f52b5f6511e45eb85a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
