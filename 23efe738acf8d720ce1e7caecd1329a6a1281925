@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a865082_39566823",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2022-05-04T01:34:59Z",
+      "side": 1,
+      "message": "baby steps 😊\n\nThis doesn\u0027t show anything useful yet, just obvious things like the experiment arm\u0027s patch is different from the base\u0027s.\n\nThe output text could use some iteration as well, but here\u0027s an example run:\n\n```\n\u003e go run main.go diff -name\u003d13e35eb8ca0000      \nCommit diff results (-base, +experiment):                                                                             \n\nPatch diff results (-base, +experiment):\nprotocmp.Transform({*proto.GerritChange})[\"@invalid\"]:\n        -: true                      \n        +: \u003cinvalid reflect.Value\u003e      \n                                                           \nprotocmp.Transform({*proto.GerritChange})[\"change\"]:       \n        -: \u003cinvalid reflect.Value\u003e                   \n        +: 3623863                  \n                                                           \nprotocmp.Transform({*proto.GerritChange})[\"host\"]:       \n        -: \u003cinvalid reflect.Value\u003e\n        +: https://chromium-review.googlesource.com\n                                                           \nprotocmp.Transform({*proto.GerritChange})[\"patchset\"]:                                                                \n        -: \u003cinvalid reflect.Value\u003e\n        +: 1                                        \n                                                                                                                      \nprotocmp.Transform({*proto.GerritChange})[\"project\"]:                                                                 \n        -: \u003cinvalid reflect.Value\u003e\n        +: chromium\n\n```",
+      "revId": "23efe738acf8d720ce1e7caecd1329a6a1281925",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
