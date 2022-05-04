@@ -16,6 +16,24 @@
       "message": "This needs to wait for crrev.com/c/3627183 to land, right?",
       "revId": "bcad2923688fb46e3bf11852215f851d86036978",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c48f5537_cd54af50",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-05-04T22:40:25Z",
+      "side": 1,
+      "message": "Or I would guess that they both have to be landed before the next deploy, right? Btw don\u0027t forget to deploy after landing both.",
+      "parentUuid": "b805b4b8_30910dd6",
+      "revId": "bcad2923688fb46e3bf11852215f851d86036978",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
