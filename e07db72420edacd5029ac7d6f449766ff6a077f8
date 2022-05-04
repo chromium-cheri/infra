@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b14825b2_95d028a8",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-05-04T17:41:00Z",
+      "side": 1,
+      "message": "Can we refactor it to something like below?\n```\nif isServodContainer(dut) {\n    err :\u003d c.prepareServodContainer(ctx, dut, req.Options, !req.GetNoServod())\n    return errors.Annotate(err, \"init servod %q\", req.Resource).Err()\n}\n```",
+      "range": {
+        "startLine": 252,
+        "startChar": 0,
+        "endLine": 264,
+        "endChar": 2
+      },
+      "revId": "e07db72420edacd5029ac7d6f449766ff6a077f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1c76bdd_44cb87cb",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-05-04T17:41:00Z",
+      "side": 1,
+      "message": "can be shorteded to \nCan be shortened without nested if else if. \n\nerr :\u003d dockerVerifyServodDaemonIsUp(ctx, d, containerName, o.ServodPort, waitTime);\n// Container with incorrect servodd\nneedStopContainer \u003d (startServod \u0026\u0026 err !\u003d nil) || (!startServod \u0026\u0026 err \u003d\u003d nil) \nif needStopContainer {\n   if err :\u003d d.Remove(ctx, containerName, true); err !\u003d nil {\n        log.Debugf(ctx, \"Fail to remove container %q. Continue to try to start new \n        without servod.\", containerName)}\n}",
+      "range": {
+        "startLine": 326,
+        "startChar": 0,
+        "endLine": 342,
+        "endChar": 3
+      },
+      "revId": "e07db72420edacd5029ac7d6f449766ff6a077f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bdc97221_42ffca8f",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-05-04T17:41:00Z",
+      "side": 1,
+      "message": "is there a reason to run Remove twice (previously and now).",
+      "range": {
+        "startLine": 344,
+        "startChar": 15,
+        "endLine": 344,
+        "endChar": 21
+      },
+      "revId": "e07db72420edacd5029ac7d6f449766ff6a077f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
