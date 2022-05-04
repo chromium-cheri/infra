@@ -360,6 +360,20 @@ message RolloutConfig {
   // paris that has been build, as opposed to "prod" which is manually updated after validation.
   int32 latest_permille = 7;
 
+  // A Pattern associates a regex identifier to a prod_permille and latest_permille.
+  message Pattern {
+    // A pattern is a regex like "^satlab-555555".
+    string pattern = 1;
+
+    // prod_permille is the probability multipled by 1000 of using prod.
+    int32 prod_permille = 2;
+
+    // latest_permille is the probability multiplied by 1000 of using latest.
+    //
+    // In the event that latest + prod > 1000, latest is treated as if it were (1000 - prod).
+    int32 latest_permille = 3;
+  };
+
   // The UFS_error_policy controls what happens if we encounter a UFS error at the beginning of launching a task.
   // The valid values are:
   //  - "default" or "" or "fallback" -- Fall back to the legacy path in the event of a UFS error.
