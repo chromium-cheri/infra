@@ -254,7 +254,9 @@ func (c *tlwClient) InitServod(ctx context.Context, req *tlw.InitServodRequest) 
 			err := c.prepareServodContainer(ctx, dut, req.Options, false)
 			return errors.Annotate(err, "init servod %q", req.Resource).Err()
 		} else {
-			// Do nothing as other container is already are up.
+			if err := c.stopServodOnHardwareHost(ctx, dut); err != nil {
+				log.Debugf(ctx, "(Not critical) Fail to stop servod as requested to prepare servo-host without servod daemon: %s", err)
+			}
 			return nil
 		}
 	}
@@ -417,7 +419,14 @@ func (c *tlwClient) StopServod(ctx context.Context, resourceName string) error {
 			return errors.Annotate(err, "stop servod %q", resourceName).Err()
 		}
 	}
-	// TODO: Move options to stop request.
+	if err := c.stopServodOnHardwareHost(ctx, dut); err != nil {
+		return errors.Annotate(err, "stop servod %q", resourceName).Err()
+	}
+	return nil
+}
+
+// stopServodOnHardwareHost stops servod on labstation and servo_v3.
+func (c *tlwClient) stopServodOnHardwareHost(ctx context.Context, dut *tlw.Dut) error {
 	o := &tlw.ServodOptions{
 		ServodPort: int32(dut.ServoHost.ServodPort),
 	}
@@ -428,10 +437,10 @@ func (c *tlwClient) StopServod(ctx context.Context, resourceName string) error {
 			return servod.GenerateParams(o), nil
 		})
 	if err != nil {
-		return errors.Annotate(err, "stop servod %q", resourceName).Err()
+		return errors.Annotate(err, "stop servod on hardware host").Err()
 	}
 	if err := s.Stop(ctx, c.sshPool); err != nil {
-		return errors.Annotate(err, "stop servod %q", resourceName).Err()
+		return errors.Annotate(err, "stop servod on hardware host").Err()
 	}
 	return nil
 }
