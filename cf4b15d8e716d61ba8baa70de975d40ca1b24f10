@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c07c339_4cf9467f",
+        "filename": "appengine/monorail/framework/flaskservlet.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 671,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2022-05-04T16:59:48Z",
+      "side": 1,
+      "message": "For these types of methods that we copy over from servlet.py, how do we decide whether to put them in flaskservlet vs servlet_helper?",
+      "range": {
+        "startLine": 671,
+        "startChar": 0,
+        "endLine": 671,
+        "endChar": 47
+      },
+      "revId": "cf4b15d8e716d61ba8baa70de975d40ca1b24f10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
