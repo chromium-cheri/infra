@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fe56a08_09ec6fdf",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/config/config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-05-04T19:13:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53bece11_bcf84e6d",
+      "revId": "a31811536e6d5a17f0adbd637daededbd059284b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eb1608a6_e69ead0d",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-05-04T18:00:13Z",
       "side": 1,
       "message": "Please call this `dut_repair_on_needs_manual_repair`",
+      "revId": "a31811536e6d5a17f0adbd637daededbd059284b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ecbe7833_03d74667",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/config/config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-05-04T19:13:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb1608a6_e69ead0d",
       "revId": "a31811536e6d5a17f0adbd637daededbd059284b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
