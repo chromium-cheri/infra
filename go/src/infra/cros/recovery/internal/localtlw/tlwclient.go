@@ -249,8 +249,17 @@ func (c *tlwClient) InitServod(ctx context.Context, req *tlw.InitServodRequest) 
 	if dut.ServoHost == nil || dut.ServoHost.Name == "" {
 		return errors.Reason("init servod %q: servo is not found", req.Resource).Err()
 	}
+	if req.GetNoServod() {
+		if isServodContainer(dut) {
+			err := c.prepareServodContainer(ctx, dut, req.Options, false)
+			return errors.Annotate(err, "init servod %q", req.Resource).Err()
+		} else {
+			// Do nothing as other container is already are up.
+			return nil
+		}
+	}
 	if isServodContainer(dut) {
-		err := c.startServodContainer(ctx, dut, req.Options)
+		err := c.prepareServodContainer(ctx, dut, req.Options, true)
 		return errors.Annotate(err, "init servod %q", req.Resource).Err()
 	}
 	s, err := c.servodPool.Get(
@@ -299,8 +308,8 @@ func createServodContainerArgs(detached bool, envVar, cmd []string) *docker.Cont
 	}
 }
 
-// startServodContainer start servod container if required.
-func (c *tlwClient) startServodContainer(ctx context.Context, dut *tlw.Dut, o *tlw.ServodOptions) error {
+// prepareServodContainer prepares servod container and start servod if required.
+func (c *tlwClient) prepareServodContainer(ctx context.Context, dut *tlw.Dut, o *tlw.ServodOptions, startServod bool) error {
 	containerName := servoContainerName(dut)
 	d, err := c.dockerClient(ctx)
 	if err != nil {
@@ -311,30 +320,74 @@ func (c *tlwClient) startServodContainer(ctx context.Context, dut *tlw.Dut, o *t
 	if up, err := d.IsUp(ctx, containerName); err != nil {
 		return errors.Annotate(err, "start servod container").Err()
 	} else if up {
-		log.Debugf(ctx, "Servod container %s is already up!", containerName)
-		return nil
+		var needStopContainer bool
+		// Wait 2 second to detect servod as docker already running is expected to have it or not.
+		waitTime := 2
+		if startServod {
+			if err := dockerVerifyServodDeamonIsUp(ctx, d, containerName, o.ServodPort, waitTime); err != nil {
+				needStopContainer = true
+				// Container running without servod deamon. We need to stop it and start one with servod.
+				if err := d.Remove(ctx, containerName, true); err != nil {
+					log.Debugf(ctx, "Fail to remove container %q. Continue to try to start new with servod.", containerName)
+				}
+			}
+		} else {
+			if err := dockerVerifyServodDeamonIsUp(ctx, d, containerName, o.ServodPort, waitTime); err == nil {
+				// Container running with servod deamon. We need to stop it and start one without servod.
+				needStopContainer = true
+				if err := d.Remove(ctx, containerName, true); err != nil {
+					log.Debugf(ctx, "Fail to remove container %q. Continue to try to start new without servod.", containerName)
+				}
+			}
+		}
+		if needStopContainer {
+			if err := d.Remove(ctx, containerName, true); err != nil {
+				msq := "Continue to try to start new one without servod."
+				if startServod {
+					msq = "Continue to try to start new one with servod."
+				}
+				log.Debugf(ctx, "Fail to remove container %q. %s", containerName, msq)
+			}
+		} else {
+			log.Debugf(ctx, "Servod container %s is already up!", containerName)
+			return nil
+		}
 	}
 	envVar := servod.GenerateParams(o)
-	containerArgs := createServodContainerArgs(true, envVar, []string{"bash", "/start_servod.sh"})
+	var containerStartArgs []string
+	if startServod {
+		containerStartArgs = []string{"bash", "/start_servod.sh"}
+	} else {
+		containerStartArgs = []string{"tail", "-f", "/dev/null"}
+	}
+	containerArgs := createServodContainerArgs(true, envVar, containerStartArgs)
 	res, err := d.Start(ctx, containerName, containerArgs, time.Hour)
 	if err != nil {
 		return errors.Annotate(err, "start servod container").Err()
 	}
 	log.Debugf(ctx, "Container started with id:%s\n with errout: %s", res.Stdout, res.Stderr)
-	// Wait 3 seconds as sometimes container is not fully initialized and fail
-	// when start ing working with servod or tooling.
-	// TODO(otabek): Move to servod-container wrapper.
-	time.Sleep(3 * time.Second)
-	// Waiting to finish servod initialization.
-	eReq := &docker.ExecRequest{
-		Timeout: 2 * time.Minute,
-		Cmd:     []string{"servodtool", "instance", "wait-for-active", "-p", fmt.Sprintf("%d", o.ServodPort)},
-	}
-	if _, err := d.Exec(ctx, containerName, eReq); err != nil {
-		return errors.Annotate(err, "start servod container").Err()
+	if startServod {
+		// Wait 3 seconds as sometimes container is not fully initialized and fail
+		// when start ing working with servod or tooling.
+		// TODO(otabek): Move to servod-container wrapper.
+		time.Sleep(3 * time.Second)
+		// Waiting to finish servod initialization.
+		if err := dockerVerifyServodDeamonIsUp(ctx, d, containerName, o.ServodPort, 60); err != nil {
+			return errors.Annotate(err, "start servod container").Err()
+		}
 	}
 	log.Debugf(ctx, "Servod container %s started and up!", containerName)
 	return nil
+}
+
+// dockerVerifyServodDeamonIsUp verifies servod is running on servod deamon is up in container.
+func dockerVerifyServodDeamonIsUp(ctx context.Context, dc docker.Client, containerName string, servodPort int32, waitTime int) error {
+	eReq := &docker.ExecRequest{
+		Timeout: 2 * time.Minute,
+		Cmd:     []string{"servodtool", "instance", "wait-for-active", "-p", fmt.Sprintf("%d", servodPort), "--timeout", fmt.Sprintf("%d", waitTime)},
+	}
+	_, err := dc.Exec(ctx, containerName, eReq)
+	return errors.Annotate(err, "docker verify servod deamon is up").Err()
 }
 
 // defaultDockerNetwork provides network in which docker need to run.
