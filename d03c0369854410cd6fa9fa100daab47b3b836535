@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e19ecb9_fc43d390",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-05-05T00:36:10Z",
+      "side": 1,
+      "message": "It looks like we\u0027re not just checking keys, as we enforce values in string or bool here. Also couldn\u0027t we do this check in a unittest of AsMap instead of inside AsMap itself?",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 12
+      },
+      "revId": "d03c0369854410cd6fa9fa100daab47b3b836535",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
