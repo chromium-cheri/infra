@@ -26,7 +26,7 @@ from handlers.flake.reporting import generate_report
 # For appengine pipeline running on backend module.
 pipeline_backend_application = pipeline_handlers._APP
 if appengine_util.IsInProductionApp():
-  gae_ts_mon.initialize(pipeline_backend_application)
+  gae_ts_mon.initialize_old(pipeline_backend_application)
 
 # "waterfall-backend" module.
 waterfall_backend_web_pages_handler_mappings = [

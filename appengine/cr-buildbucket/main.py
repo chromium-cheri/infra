@@ -36,7 +36,7 @@ def create_frontend_app():  # pragma: no cover
   app = webapp2.WSGIApplication(
       handlers.get_frontend_routes(), debug=utils.is_local_dev_server()
   )
-  gae_ts_mon.initialize(app)
+  gae_ts_mon.initialize_old(app)
   return app
 
 
@@ -44,7 +44,7 @@ def create_backend_app():  # pragma: no cover
   """Returns WSGI app for backend."""
   routes = handlers.get_backend_routes() + swarming.get_backend_routes()
   app = webapp2.WSGIApplication(routes, debug=utils.is_local_dev_server())
-  gae_ts_mon.initialize(app, cron_module='backend')
+  gae_ts_mon.initialize_old(app, cron_module='backend')
   return app
 
 

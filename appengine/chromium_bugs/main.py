@@ -296,4 +296,4 @@ application = webapp2.WSGIApplication(
      ('/wizard.html', MainHandler),
      ('/wizard.do', MainHandler)],
     debug=True)
-gae_ts_mon.initialize(application)
+gae_ts_mon.initialize_old(application)
