@@ -961,9 +961,17 @@ SPECS.update({
         ),
         SourceOrPrebuilt(
             'typed-ast',
-            '1.4.2',
-            packaged=(),
-            only_plat=['manylinux-x64-py3', 'manylinux-x64-py3.9'],
+            '1.5.3',
+            packaged=(
+                'mac-x64',
+                'mac-x64-cp38',
+                'mac-arm64-cp38',
+                'manylinux-x64',
+                'manylinux-x64-py3',
+                'manylinux-x64-py3.9',
+                'windows-x64',
+                'windows-x64-py3',
+            ),
             pyversions=['py3'],
         ),
         SourceOrPrebuilt(
