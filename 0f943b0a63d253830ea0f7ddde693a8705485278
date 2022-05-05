@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ce63830_329d94b7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-05-05T00:59:05Z",
+      "side": 1,
+      "message": "LGTM, also i think we could just set `Update inventory info` to allowed to fail.",
+      "revId": "0f943b0a63d253830ea0f7ddde693a8705485278",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
