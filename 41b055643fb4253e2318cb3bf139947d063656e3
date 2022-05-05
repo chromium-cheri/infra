@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04f4f08f_c291d3ed",
+        "filename": "go/src/infra/rts/cmd/rts-ml-chromium/doc.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2022-05-05T19:44:39Z",
+      "side": 1,
+      "message": "I\u0027m not actually sure what this file is for. The rts-chromium seems to have an out of date version of this so I copied/updated it assuming there\u0027s a reason for it",
+      "revId": "41b055643fb4253e2318cb3bf139947d063656e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c90ece68_15402775",
+        "filename": "go/src/infra/rts/cmd/rts-ml-chromium/gen.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2022-05-05T19:44:39Z",
+      "side": 1,
+      "message": "I\u0027m not actually sure what this file is for. The rts-chromium seems to have an out of date version of this so I copied it assuming there\u0027s a reason for it. It looks like its for generating the protos?",
+      "revId": "41b055643fb4253e2318cb3bf139947d063656e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
