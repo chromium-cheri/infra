@@ -15,7 +15,7 @@ import (
 func main() {
 	ctx := context.Background()
 	rand.Seed(time.Now().Unix())
-	eval.Main(ctx, func(ctx context.Context, in eval.Input, out *eval.Output) error {
+	eval.Main(ctx, func(ctx context.Context, in eval.Input, out *eval.Output, i int) error {
 		for i := range in.TestVariants {
 			out.TestVariantAffectedness[i].Distance = rand.Float64()
 		}

@@ -7,17 +7,17 @@ package main
 import (
 	"context"
 	"fmt"
+	"infra/rts/internal/chromium"
 	"os"
 
 	"cloud.google.com/go/bigquery"
 	"cloud.google.com/go/storage"
 	"github.com/maruel/subcommands"
-	"google.golang.org/api/option"
 
-	"go.chromium.org/luci/auth"
 	"go.chromium.org/luci/auth/client/authcli"
 	"go.chromium.org/luci/common/api/gerrit"
 	"go.chromium.org/luci/common/cli"
+	"go.chromium.org/luci/common/data/rand/mathrand"
 	"go.chromium.org/luci/common/flag/fixflagpos"
 	"go.chromium.org/luci/common/logging/gologger"
 	"go.chromium.org/luci/hardcoded/chromeinfra"
@@ -29,17 +29,24 @@ var logCfg = gologger.LoggerConfig{
 }
 
 func main() {
+	mathrand.SeedRandomly()
 	authOpt := chromeinfra.DefaultAuthOptions()
 	authOpt.Scopes = append(authOpt.Scopes, bigquery.Scope, gerrit.OAuthScope, storage.ScopeReadOnly)
 
 	app := &cli.Application{
-		Name:  "rts-ml-data",
-		Title: "STE for Chromium.",
+		Name:  "rts-ml-chromium",
+		Title: "RTS for Chromium.",
 		Context: func(ctx context.Context) context.Context {
 			return logCfg.Use(ctx)
 		},
 		Commands: []*subcommands.Command{
+			cmdCreateModel(&authOpt),
+			cmdSelect(),
 			cmdGenTrainingData(&authOpt),
+
+			{}, // a separator
+			chromium.SubcommandCommandFetchRejections(&authOpt),
+			chromium.SubcommandCommandFetchDurations(&authOpt),
 
 			{}, // a separator
 			authcli.SubcommandLogin(authOpt, "auth-login", false),
@@ -64,12 +71,4 @@ func (r *baseCommandRun) done(err error) int {
 		return 1
 	}
 	return 0
-}
-
-func newBQClient(ctx context.Context, auth *auth.Authenticator) (*bigquery.Client, error) {
-	http, err := auth.Client()
-	if err != nil {
-		return nil, err
-	}
-	return bigquery.NewClient(ctx, "chrome-rts", option.WithHTTPClient(http))
 }
