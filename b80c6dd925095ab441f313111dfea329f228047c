@@ -16,6 +16,24 @@
       "message": "let\u0027s just keep old value so we will not need to change configs. +later we probably will remove it and keep only latest/canary permille",
       "revId": "b80c6dd925095ab441f313111dfea329f228047c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2dd057ea_b9aea9a8",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/config/config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-05-05T01:21:57Z",
+      "side": 1,
+      "message": "Naming them based on the channel will be more consistent. We need to be a little bit careful when pushing the CSA to prod to make sure that the config file is renamed first, but that is not too difficult.",
+      "parentUuid": "499c708c_17cf2124",
+      "revId": "b80c6dd925095ab441f313111dfea329f228047c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
