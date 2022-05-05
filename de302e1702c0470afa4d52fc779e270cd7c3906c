@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e41c0a12_52fe732d",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/libsserver/libsserver.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2022-05-05T20:42:24Z",
+      "side": 1,
+      "message": "intentional comment?",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 159
+      },
+      "revId": "de302e1702c0470afa4d52fc779e270cd7c3906c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cec9448a_b21bf313",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/libsserver/libsserver.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2022-05-05T20:42:24Z",
+      "side": 1,
+      "message": "mostly a question:\n\n\nIF I am follow this correctly, bytes here will be `[]` as `defaultRegisteredLibs` is `[]`?\nSo currently there will be no registered libs, correct?",
+      "range": {
+        "startLine": 63,
+        "startChar": 22,
+        "endLine": 63,
+        "endChar": 27
+      },
+      "revId": "de302e1702c0470afa4d52fc779e270cd7c3906c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "def2aaa9_453f6fbb",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/libsserver/libsserver.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2022-05-05T20:42:24Z",
+      "side": 1,
+      "message": "why do we need to defer this?",
+      "range": {
+        "startLine": 133,
+        "startChar": 2,
+        "endLine": 133,
+        "endChar": 7
+      },
+      "revId": "de302e1702c0470afa4d52fc779e270cd7c3906c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff3fdbe7_2715f4cc",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/libsserver/libsserver.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2022-05-05T20:42:24Z",
+      "side": 1,
+      "message": "do you think we should log each server stopped? (eg, L138 or so)",
+      "range": {
+        "startLine": 142,
+        "startChar": 0,
+        "endLine": 142,
+        "endChar": 53
+      },
+      "revId": "de302e1702c0470afa4d52fc779e270cd7c3906c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b15374c2_915d28ce",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/libsserver/registered_libs.json",
+        "patchSetId": 7
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2022-05-05T20:42:24Z",
+      "side": 1,
+      "message": "how is registration going to work when images are built at build time? AFAIK, we can\u0027t re-compile this code after the images are built",
+      "range": {
+        "startLine": 1,
+        "startChar": 63,
+        "endLine": 1,
+        "endChar": 68
+      },
+      "revId": "de302e1702c0470afa4d52fc779e270cd7c3906c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50c3099c_37affa59",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/libsserver/running_lib.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2022-05-05T20:42:24Z",
+      "side": 1,
+      "message": "this looks very custom to the example container you provided?",
+      "range": {
+        "startLine": 135,
+        "startChar": 0,
+        "endLine": 135,
+        "endChar": 43
+      },
+      "revId": "de302e1702c0470afa4d52fc779e270cd7c3906c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9651f4c_8f670201",
+        "filename": "go/src/infra/go.sum",
+        "patchSetId": 7
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2022-05-05T20:42:24Z",
+      "side": 1,
+      "message": "I don\u0027t think we check in these files. Seewai/Aziz can confirm",
+      "range": {
+        "startLine": 100,
+        "startChar": 0,
+        "endLine": 100,
+        "endChar": 5
+      },
+      "revId": "de302e1702c0470afa4d52fc779e270cd7c3906c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
