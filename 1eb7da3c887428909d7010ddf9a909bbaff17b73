@@ -16,6 +16,24 @@
       "message": "You don\u0027t even need the make. You can `append` to `nil` slices so this can just be a declaration.",
       "revId": "1eb7da3c887428909d7010ddf9a909bbaff17b73",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ca0e6a5_9293f860",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-05-05T22:47:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a9d5285_7cda0826",
+      "revId": "1eb7da3c887428909d7010ddf9a909bbaff17b73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
