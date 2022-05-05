@@ -69,6 +69,24 @@
       "parentUuid": "240db028_8986ceca",
       "revId": "e495637851b36a48e60e3704fcbede458a89785b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c387d6f_367239db",
+        "filename": "go/src/infra/tools/result_adapter/tast.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2022-05-05T17:54:14Z",
+      "side": 1,
+      "message": "If it\u0027s multi value technically it should be contacts. There\u0027s a way to map the BQ export if needed, no?",
+      "parentUuid": "5694bf50_e69718b8",
+      "revId": "e495637851b36a48e60e3704fcbede458a89785b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
