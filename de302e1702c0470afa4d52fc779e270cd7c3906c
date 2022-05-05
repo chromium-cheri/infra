@@ -1,6 +1,57 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a6d96fa_5e5c2ffa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2022-05-05T21:08:05Z",
+      "side": 1,
+      "message": "Here is the first round of my review. BTW, I think we should have a design review first. I don\u0027t really understand how it works. For example, published port will not work if we are using \"--network host\" which is currently used for cros-test.",
+      "revId": "de302e1702c0470afa4d52fc779e270cd7c3906c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c5ea3f1_17961562",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/docker/docker.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2022-05-05T21:08:05Z",
+      "side": 1,
+      "message": "I think docker port does not work with \"--network host\" which is used by cros-test.",
+      "revId": "de302e1702c0470afa4d52fc779e270cd7c3906c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b933be2d_9cb45a14",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/docker/docker.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2022-05-05T21:08:05Z",
+      "side": 1,
+      "message": "Publish port does not work with \"--network host\" which is used by cros-test.",
+      "revId": "de302e1702c0470afa4d52fc779e270cd7c3906c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e41c0a12_52fe732d",
@@ -26,6 +77,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e5906225_77a008ad",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/libsserver/libsserver.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2022-05-05T21:08:05Z",
+      "side": 1,
+      "message": "I don\u0027t see where libsListFilepath is set, so we always use defaultRegisterLibs?",
+      "revId": "de302e1702c0470afa4d52fc779e270cd7c3906c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cec9448a_b21bf313",
         "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/libsserver/libsserver.go",
         "patchSetId": 7
@@ -43,6 +111,57 @@
         "endLine": 63,
         "endChar": 27
       },
+      "revId": "de302e1702c0470afa4d52fc779e270cd7c3906c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1cd5b781_4152cc6d",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/libsserver/libsserver.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2022-05-05T21:08:05Z",
+      "side": 1,
+      "message": "We are not really parsing the req. All the data has already been set. Here is what I suggest;\n\ts :\u003d \u0026TestLibsServer{\n\t\tlogger:    logger,\n\t\toutputDir: outputDir,\n\t\tlibsList:  libsList,\n\t\trunning:   make(map[string]*RunningLib),\n\t\tcnts:      initialCnts,\n\t\ttoken:     token,\n\t\tperipherals: peripherals(req),\n\t\tuniquePrefix: req.PrimaryDut.Dut.Id.Value\n\t}",
+      "revId": "de302e1702c0470afa4d52fc779e270cd7c3906c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59d13cd5_4fa3770f",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/libsserver/libsserver.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2022-05-05T21:08:05Z",
+      "side": 1,
+      "message": "How is going work? So you don\u0027t care about the host name?",
+      "revId": "de302e1702c0470afa4d52fc779e270cd7c3906c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc93cbd8_70a6184e",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/libsserver/libsserver.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2022-05-05T21:08:05Z",
+      "side": 1,
+      "message": "Will it better to use 0 instead?",
       "revId": "de302e1702c0470afa4d52fc779e270cd7c3906c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -118,6 +237,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a780af87_610f46c5",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/libsserver/responses.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2022-05-05T21:08:05Z",
+      "side": 1,
+      "message": "We should not use getxxxx. See go/go-style/decisions#getters. Let\u0027s call this \"success\"",
+      "revId": "de302e1702c0470afa4d52fc779e270cd7c3906c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b597c76_07152e7a",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/libsserver/responses.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2022-05-05T21:08:05Z",
+      "side": 1,
+      "message": "We should use getxxxx. See go/go-style/decisions#getters. Let\u0027s call this \"failure\"",
+      "revId": "de302e1702c0470afa4d52fc779e270cd7c3906c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "50c3099c_37affa59",
         "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/libsserver/running_lib.go",
         "patchSetId": 7
@@ -152,6 +305,30 @@
       "writtenOn": "2022-05-05T20:42:24Z",
       "side": 1,
       "message": "I don\u0027t think we check in these files. Seewai/Aziz can confirm",
+      "range": {
+        "startLine": 100,
+        "startChar": 0,
+        "endLine": 100,
+        "endChar": 5
+      },
+      "revId": "de302e1702c0470afa4d52fc779e270cd7c3906c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfada8f7_a5a14c70",
+        "filename": "go/src/infra/go.sum",
+        "patchSetId": 7
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2022-05-05T21:08:05Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "a9651f4c_8f670201",
       "range": {
         "startLine": 100,
         "startChar": 0,
