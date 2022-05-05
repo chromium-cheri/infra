@@ -52,6 +52,24 @@
       "parentUuid": "89005d77_90f1ef84",
       "revId": "6d56d06a402b6258cf5e29fd7c36f84344a8d4e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1873eeaa_672dd82b",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/clients/taskqueue.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-05-05T01:33:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b982321_f0d90f99",
+      "revId": "6d56d06a402b6258cf5e29fd7c36f84344a8d4e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
