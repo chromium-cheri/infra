@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb5e4fce_22c0bffd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-05-05T01:25:10Z",
+      "side": 1,
+      "message": "LGTM % resolved offline",
+      "revId": "b80c6dd925095ab441f313111dfea329f228047c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "499c708c_17cf2124",
@@ -32,6 +49,24 @@
       "side": 1,
       "message": "Naming them based on the channel will be more consistent. We need to be a little bit careful when pushing the CSA to prod to make sure that the config file is renamed first, but that is not too difficult.",
       "parentUuid": "499c708c_17cf2124",
+      "revId": "b80c6dd925095ab441f313111dfea329f228047c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43c721e7_239bc1d6",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/config/config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-05-05T01:25:10Z",
+      "side": 1,
+      "message": "resolved offline. keep 2 names for some period of time will be done and monitor tin case we need rollback.",
+      "parentUuid": "2dd057ea_b9aea9a8",
       "revId": "b80c6dd925095ab441f313111dfea329f228047c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
