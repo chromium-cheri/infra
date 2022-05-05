@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9cd9b5c_9cbd2d75",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine.go",
+        "patchSetId": 37
+      },
+      "lineNbr": 777,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2022-05-05T21:30:11Z",
+      "side": 1,
+      "message": "Maybe just declare the type and no make since length is also 0?",
+      "revId": "9ff6fef3f7b0aa7b3c77e992bde85a1f1fa5024a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
