@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c8cebee_b661c314",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/tools/failures_tools.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-05-05T04:37:30Z",
+      "side": 1,
+      "message": "nit: a brief (meaningful) comment might be nice here. I was initially confused what the FailureVariants were.",
+      "revId": "ec807b6f7b43ca7d77acf9f8d1c553d2d80f0b34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6092209d_b501e8d2",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/tools/failures_tools.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-05-05T04:37:30Z",
+      "side": 1,
+      "message": "see below re: terminology",
+      "range": {
+        "startLine": 250,
+        "startChar": 4,
+        "endLine": 250,
+        "endChar": 12
+      },
+      "revId": "ec807b6f7b43ca7d77acf9f8d1c553d2d80f0b34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81fbea90_6efe1217",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/tools/failures_tools.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-05-05T04:37:30Z",
+      "side": 1,
+      "message": "nit: struct only has one key",
+      "range": {
+        "startLine": 428,
+        "startChar": 37,
+        "endLine": 428,
+        "endChar": 41
+      },
+      "revId": "ec807b6f7b43ca7d77acf9f8d1c553d2d80f0b34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c580c1a3_7ce657ab",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/tools/failures_tools.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-05-05T04:37:30Z",
+      "side": 1,
+      "message": "terminology: Variant usually has a specific meaning in our domain, which is the entire list of key-value pairs describing how a test is executed. See\nhttps://source.chromium.org/chromium/infra/infra/+/main:recipes-py/recipe_proto/go.chromium.org/luci/resultdb/proto/v1/common.proto?q\u003dmessage%20Variant%20lang:proto\n\nTo avoid overloading terminology and creating confusion, I would suggest changing the name to something like VariantGrouping. I would also suggest dropping the word \u0027Failure\u0027 as it does not add to the meaning.",
+      "range": {
+        "startLine": 429,
+        "startChar": 17,
+        "endLine": 429,
+        "endChar": 31
+      },
+      "revId": "ec807b6f7b43ca7d77acf9f8d1c553d2d80f0b34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32f49613_70a876c7",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/tools/failures_tools.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-05-05T04:37:30Z",
+      "side": 1,
+      "message": "Is this all values observed for the key for all failures, or just one failure?",
+      "revId": "ec807b6f7b43ca7d77acf9f8d1c553d2d80f0b34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
