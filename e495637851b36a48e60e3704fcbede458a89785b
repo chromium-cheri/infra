@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d3bd85d_e601ff38",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2022-05-05T04:44:31Z",
+      "side": 1,
+      "message": "Where is the Green Stainless? Do you mean CFT metadata has already provided this info or you expect them to provide in the future CFT integration?\n\nAccording to the discussion with Navil and Azizur, they are not aware of other places where we could get the contacts.",
+      "parentUuid": "1a3fe5f4_4bca8dd2",
+      "revId": "e495637851b36a48e60e3704fcbede458a89785b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "240db028_8986ceca",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-05-05T04:15:49Z",
       "side": 1,
       "message": "nit: contact -\u003e contacts?",
+      "revId": "e495637851b36a48e60e3704fcbede458a89785b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5694bf50_e69718b8",
+        "filename": "go/src/infra/tools/result_adapter/tast.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2022-05-05T04:44:31Z",
+      "side": 1,
+      "message": "It\u0027s intended because I think we want to use \"contact\" instead of \"contacts\" as the field/column name in our BQ table. Any preference?",
+      "parentUuid": "240db028_8986ceca",
       "revId": "e495637851b36a48e60e3704fcbede458a89785b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
