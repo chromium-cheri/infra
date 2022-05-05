@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eae6bf42_621d0746",
+        "filename": "go/src/infra/unifiedfleet/app/controller/fleet_tests_policy.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2022-05-05T23:07:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1621e8be_5647cf13",
+      "revId": "79b4410942a1465ddafe6cd5a8ca9d8e9715d348",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5b5d2ea6_a7c1739d",
@@ -48,6 +66,24 @@
       "writtenOn": "2022-05-04T22:31:56Z",
       "side": 1,
       "message": "Move to Ln 12-14 block. Following https://g3doc.corp.google.com/go/g3doc/style/best-practices.md?cl\u003dhead#import-order",
+      "revId": "79b4410942a1465ddafe6cd5a8ca9d8e9715d348",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "035e5806_1851474e",
+        "filename": "go/src/infra/unifiedfleet/app/controller/fleet_tests_policy.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2022-05-05T23:07:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b5d2ea6_a7c1739d",
       "revId": "79b4410942a1465ddafe6cd5a8ca9d8e9715d348",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
