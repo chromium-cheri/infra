@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "499c708c_17cf2124",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/config/config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-05-05T01:00:33Z",
+      "side": 1,
+      "message": "let\u0027s just keep old value so we will not need to change configs. +later we probably will remove it and keep only latest/canary permille",
+      "revId": "b80c6dd925095ab441f313111dfea329f228047c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
