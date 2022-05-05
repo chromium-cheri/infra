@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f94d6894_9b91956f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-05-05T22:35:42Z",
+      "side": 1,
+      "message": "Otabek, this CL includes the change we discussed in our meeting yesterday. We want to make sure that the repair actions in paris, and their triggers, are exactly like that in legacy. \n\nCan you kindly review this? ",
+      "revId": "ee0c92160f0fc7f115b2d873b0cd299bd026e0fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
