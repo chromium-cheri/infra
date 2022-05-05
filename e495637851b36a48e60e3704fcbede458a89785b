@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a3fe5f4_4bca8dd2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2022-05-05T04:15:49Z",
+      "side": 1,
+      "message": "The actual contact should come from Green Stainless as part of CFT metadata. But let\u0027s start with this for now and that one could come later. Adding Michael for FYI as this is related to the discussion with healthmon team.",
+      "revId": "e495637851b36a48e60e3704fcbede458a89785b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "240db028_8986ceca",
+        "filename": "go/src/infra/tools/result_adapter/tast.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2022-05-05T04:15:49Z",
+      "side": 1,
+      "message": "nit: contact -\u003e contacts?",
+      "revId": "e495637851b36a48e60e3704fcbede458a89785b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
