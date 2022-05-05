@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fee22612_2a270dc3",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/clients/taskqueue.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-05-05T01:05:38Z",
+      "side": 1,
+      "message": "can we verify the name here instead expecting the error?\nand keep else to add the task to the queue (right. now it will add nil to the slice.",
+      "revId": "6d56d06a402b6258cf5e29fd7c36f84344a8d4e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
