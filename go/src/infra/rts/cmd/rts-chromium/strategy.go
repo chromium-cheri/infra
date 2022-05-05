@@ -96,7 +96,7 @@ func (r *selectRun) selectTests(skipFile func(*chromium.TestFile) error) (err er
 	return
 }
 
-func (r *createModelRun) evalStrategy(er *git.EdgeReader) eval.Strategy {
+func (r *createModelRun) evalStrategy(ctx context.Context, er *git.EdgeReader, is_cal bool) eval.Strategy {
 	s := &git.SelectionStrategy{
 		Graph:      r.fg,
 		EdgeReader: er,
@@ -109,7 +109,7 @@ func (r *createModelRun) evalStrategy(er *git.EdgeReader) eval.Strategy {
 		},
 	}
 
-	return func(ctx context.Context, in eval.Input, out *eval.Output) error {
+	return func(ctx context.Context, in eval.Input, out *eval.Output, threadId int) error {
 		for _, f := range in.ChangedFiles {
 			switch {
 			case f.Repo != "https://chromium.googlesource.com/chromium/src":
@@ -119,6 +119,7 @@ func (r *createModelRun) evalStrategy(er *git.EdgeReader) eval.Strategy {
 			}
 		}
 
+		// Get the distance
 		if err := s.SelectEval(ctx, in, out); err != nil {
 			return err
 		}
