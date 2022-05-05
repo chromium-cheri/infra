@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b64437b5_d1841a76",
+        "filename": "go/src/infra/appengine/weetbix/rpc/test_history.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-05-05T02:02:04Z",
+      "side": 1,
+      "message": "removed.",
+      "parentUuid": "689012d7_a783fde0",
+      "range": {
+        "startLine": 23,
+        "startChar": 12,
+        "endLine": 23,
+        "endChar": 31
+      },
+      "revId": "373c5e8072df8c22810973f1488e7b959dbc2c8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "db30d024_ddf011b4",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "11a7d15c_589e79e3",
+        "filename": "go/src/infra/appengine/weetbix/rpc/test_history.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-05-05T02:02:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db30d024_ddf011b4",
+      "range": {
+        "startLine": 36,
+        "startChar": 27,
+        "endLine": 36,
+        "endChar": 32
+      },
+      "revId": "373c5e8072df8c22810973f1488e7b959dbc2c8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e5e325f8_cc5d3a5f",
@@ -60,6 +108,30 @@
       "writtenOn": "2022-05-05T01:38:02Z",
       "side": 1,
       "message": "nit: Retrieves",
+      "range": {
+        "startLine": 41,
+        "startChar": 3,
+        "endLine": 41,
+        "endChar": 12
+      },
+      "revId": "373c5e8072df8c22810973f1488e7b959dbc2c8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a58be3c8_bfb8a583",
+        "filename": "go/src/infra/appengine/weetbix/rpc/test_history.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-05-05T02:02:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e5e325f8_cc5d3a5f",
       "range": {
         "startLine": 41,
         "startChar": 3,
