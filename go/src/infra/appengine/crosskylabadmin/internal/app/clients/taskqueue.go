@@ -23,6 +23,7 @@ import (
 	"go.chromium.org/luci/common/logging"
 
 	"infra/appengine/crosskylabadmin/internal/tq"
+	"infra/libs/skylab/common/heuristics"
 )
 
 const repairBotsQueue = "repair-bots"
@@ -47,6 +48,10 @@ func PushAuditDUTs(ctx context.Context, botIDs, actions []string, taskname strin
 	actionsStr := strings.Join(actions, "-")
 	tasks := make([]*tq.Task, 0, len(botIDs))
 	for _, id := range botIDs {
+		if heuristics.LooksLikeSatlabDevice(id) {
+			logging.Infof(ctx, fmt.Sprintf("Skipping audit for satlab device %q", id))
+			continue
+		}
 		tasks = append(tasks, crosAuditTask(id, taskname, actionsCSV, actionsStr))
 	}
 	return pushDUTs(ctx, auditBotsQueue, tasks)
@@ -65,6 +70,8 @@ func labstationRepairTask(botID, expectedState string) *tq.Task {
 	return tq.NewPOSTTask(fmt.Sprintf("/internal/task/labstation_repair/%s", botID), values)
 }
 
+// crosAuditTask generates an audit task unless the bot is a satlab bot, which cannot receive
+// audit tasks. See b:229789712 for details.
 func crosAuditTask(botID, taskname, actionsCSV, actionsStr string) *tq.Task {
 	values := url.Values{}
 	values.Set("botID", botID)
