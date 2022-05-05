@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd515e80_67745115",
+        "filename": "go/src/infra/cros/cmd/caching-backend/nginx-access-log-metrics/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-05-05T00:07:26Z",
+      "side": 1,
+      "message": "This is a counter for bytes sent?  I believe the metric path should reflect the \"primary value\" of the metric.\n\nSo if this is a bytes sent counter, it should be \u0027.../response_bytes_sent\u0027",
+      "range": {
+        "startLine": 224,
+        "startChar": 69,
+        "endLine": 224,
+        "endChar": 85
+      },
+      "revId": "aed66526263647375cf42f71f021b032f485be2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e07af09c_7d8e6568",
+        "filename": "go/src/infra/cros/cmd/caching-backend/nginx-access-log-metrics/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-05-05T00:07:26Z",
+      "side": 1,
+      "message": "suggest \"unknown\" instead?\n\nthis might be a bug in which case \"unspecified\" is wrong, it is specified we just couldn\u0027t figure out.",
+      "range": {
+        "startLine": 238,
+        "startChar": 9,
+        "endLine": 238,
+        "endChar": 20
+      },
+      "revId": "aed66526263647375cf42f71f021b032f485be2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
