@@ -33,6 +33,24 @@
       "message": "Was field 5 in use at some point? Seems like we are jumping from 4 -\u003e 6. If it was used before let\u0027s make use of `reserved` to indicate that.",
       "revId": "2f45a7a35d9941ab4237159bd641975ebbb0771a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14f2dd1b_6b273c62",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/config/config.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-05-05T19:15:56Z",
+      "side": 1,
+      "message": "ufs_error_policy is number five. It\u0027s not in linear order because prod_permille is the thing that\u0027re replacing rollout permille.",
+      "parentUuid": "1b840962_b7ec1ded",
+      "revId": "2f45a7a35d9941ab4237159bd641975ebbb0771a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
