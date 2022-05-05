@@ -40,12 +40,16 @@ type Docker struct {
 	ServicePort int
 	// Run container in detach mode.
 	Detach bool
-	// Name set for assigned to the container.
+	// Name to be assigned to the container - should be unique.
 	Name string
 	// ExecCommand tells if we need run special command when we start container.
 	ExecCommand []string
 	// Attach volumes to the docker image.
 	Volumes []string
+	// AccessPort is a port inside the docker container to be mapped to a random external port.
+	AccessPort string
+	// PortMappings is a list of "host port:docker port" pairs to publish.
+	PortMappings []string
 
 	// Successful pulled docker image.
 	pulledImage string
@@ -53,6 +57,22 @@ type Docker struct {
 	containerID string
 	// Network used for running container.
 	Network string
+}
+
+// HostAccessPort returns the port which the AccessPort connects to for a running
+// docker container, if any.
+func (d *Docker) HostAccessPort(ctx context.Context) (string, error) {
+	cmd := exec.Command("docker", "port", d.Name, d.AccessPort)
+	stdout, stderr, err := common.RunWithTimeout(ctx, cmd, 2*time.Minute, true)
+	if err != nil {
+		log.Printf(fmt.Sprintf("Could not find port %v for %v: %v", d.AccessPort, d.Name, err), stdout, stderr)
+		return "", errors.Annotate(err, "find mapped port").Err()
+	}
+
+	// Expected stdout is of the form "0.0.0.0:12345\n".
+	port := strings.TrimPrefix(stdout, "0.0.0.0:")
+	port = strings.TrimSuffix(port, "\n")
+	return port, nil
 }
 
 // PullImage pulls docker image.
@@ -163,7 +183,20 @@ func (d *Docker) runDockerImage(ctx context.Context, block bool) (string, error)
 	}
 	// Set to automatically remove the container when it exits.
 	args = append(args, "--rm")
-	args = append(args, "--network", d.Network)
+	if d.Network != "" {
+		args = append(args, "--network", d.Network)
+	}
+
+	// Publish in-docker ports; the AccessPort's host port will need to be looked up later.
+	ports := d.PortMappings
+	if d.AccessPort != "" {
+		ports = append(ports, d.AccessPort)
+	}
+	if len(ports) != 0 {
+		args = append(args, "-p")
+		args = append(args, ports...)
+	}
+
 	args = append(args, d.pulledImage)
 	if len(d.ExecCommand) > 0 {
 		args = append(args, d.ExecCommand...)
@@ -172,7 +205,11 @@ func (d *Docker) runDockerImage(ctx context.Context, block bool) (string, error)
 	cmd := exec.Command("docker", args...)
 	so, se, err := common.RunWithTimeout(ctx, cmd, time.Hour, block)
 	common.PrintToLog(fmt.Sprintf("Run docker image %q", d.Name), so, se)
-	return so, errors.Annotate(err, "run docker image %q: %s", d.Name, se).Err()
+	if err != nil {
+		return so, errors.Annotate(err, "run docker image %q: %s", d.Name, se).Err()
+	}
+	log.Printf("RUNNING CONTAINER: %s, %s", d.Name, so)
+	return so, nil
 }
 
 // CreateImageName creates docker image name from repo-path and tag.
