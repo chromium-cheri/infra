@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2675c5d1_85e89428",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/tools/failures_tools.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-05-06T05:38:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c8cebee_b661c314",
+      "revId": "ec807b6f7b43ca7d77acf9f8d1c553d2d80f0b34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6092209d_b501e8d2",
@@ -31,6 +49,30 @@
       "writtenOn": "2022-05-05T04:37:30Z",
       "side": 1,
       "message": "see below re: terminology",
+      "range": {
+        "startLine": 250,
+        "startChar": 4,
+        "endLine": 250,
+        "endChar": 12
+      },
+      "revId": "ec807b6f7b43ca7d77acf9f8d1c553d2d80f0b34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a791bf1_5c1d81f5",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/tools/failures_tools.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-05-06T05:38:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6092209d_b501e8d2",
       "range": {
         "startLine": 250,
         "startChar": 4,
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e928a78_088ff31c",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/tools/failures_tools.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-05-06T05:38:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "81fbea90_6efe1217",
+      "range": {
+        "startLine": 428,
+        "startChar": 37,
+        "endLine": 428,
+        "endChar": 41
+      },
+      "revId": "ec807b6f7b43ca7d77acf9f8d1c553d2d80f0b34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c580c1a3_7ce657ab",
@@ -77,6 +143,30 @@
       "writtenOn": "2022-05-05T04:37:30Z",
       "side": 1,
       "message": "terminology: Variant usually has a specific meaning in our domain, which is the entire list of key-value pairs describing how a test is executed. See\nhttps://source.chromium.org/chromium/infra/infra/+/main:recipes-py/recipe_proto/go.chromium.org/luci/resultdb/proto/v1/common.proto?q\u003dmessage%20Variant%20lang:proto\n\nTo avoid overloading terminology and creating confusion, I would suggest changing the name to something like VariantGrouping. I would also suggest dropping the word \u0027Failure\u0027 as it does not add to the meaning.",
+      "range": {
+        "startLine": 429,
+        "startChar": 17,
+        "endLine": 429,
+        "endChar": 31
+      },
+      "revId": "ec807b6f7b43ca7d77acf9f8d1c553d2d80f0b34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6243817c_dc05967f",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/tools/failures_tools.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-05-06T05:38:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c580c1a3_7ce657ab",
       "range": {
         "startLine": 429,
         "startChar": 17,
@@ -118,6 +208,24 @@
       "side": 1,
       "message": "To be honest I am not sure, this was copied from previous functionality.",
       "parentUuid": "32f49613_70a876c7",
+      "revId": "ec807b6f7b43ca7d77acf9f8d1c553d2d80f0b34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "454e59ef_42f90d3f",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/tools/failures_tools.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-05-06T05:38:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c288f00e_8a02ddce",
       "revId": "ec807b6f7b43ca7d77acf9f8d1c553d2d80f0b34",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
