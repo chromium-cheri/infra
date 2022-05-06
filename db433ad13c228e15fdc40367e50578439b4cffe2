@@ -66,6 +66,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3b688af7_a528abe5",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/createrepair.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-05-06T21:54:58Z",
+      "side": 1,
+      "message": "If we apply the patch below, then we get a test failure.\n\n```\n--- a/go/src/infra/appengine/crosskylabadmin/internal/app/frontend/createrepair.go\n+++ b/go/src/infra/appengine/crosskylabadmin/internal/app/frontend/createrepair.go\n@@ -101,7 +101,7 @@ func getRolloutConfig(ctx context.Context, isLabstation bool, expectedState stri\n                return nil, errors.Reason(\"get rollout config: expectedState cannot be empty\").Err()\n        }\n        switch expectedState {\n-       case \"ready\", \"needs_repair\":\n+       case \"needs_repair\":\n                return config.Get(ctx).GetParis().GetDutRepair(), nil\n        case \"repair_failed\":\n                return config.Get(ctx).GetParis().GetDutRepairOnRepairFailed(), nil\n```\n\nproduces the following error.\n\n```\n--- FAIL: TestRouteRepairTask (0.00s)                                                                                                        \n    --- FAIL: TestRouteRepairTask/DUT_rollout_is_blocked (0.00s)                                                                             \n        createrepair_test.go:457: unexpected diff (-want +got) in subtest 5:   string(                                                       \n            -   \"legacy\",                                                                                                                    \n            +   \"\",                                                                                                                          \n              )                                                                                                                              \n        createrepair_test.go:465: unexpected error: route repair task: get rollout config: expected state \"ready\" is not recognized\n```\n\nI have two follow-up questions:\n\n1) Is the correct behavior in this case to not-schedule the test and complain that scheduling repair task for a ready DUT does not make sense?\n2) Is the right place to address this problem this CL?\n\nI am neutral on (1). On (2) I think this change should be deferred to a subsequent CL. This CL should be a pure refactor with no behavioral changes.",
+      "parentUuid": "6146f489_70f61695",
+      "range": {
+        "startLine": 104,
+        "startChar": 1,
+        "endLine": 105,
+        "endChar": 55
+      },
+      "revId": "db433ad13c228e15fdc40367e50578439b4cffe2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4814440d_5696f4be",
         "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/createrepair.go",
         "patchSetId": 4
