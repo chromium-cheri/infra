@@ -16,6 +16,29 @@
       "message": "We\u0027ll have to adjust the alerting in another CL.",
       "revId": "e0734b84b4c9cdf9f35d4db289e0ee5241a9ba9d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97d69a65_3f92e28e",
+        "filename": "go/src/infra/appengine/weetbix/internal/bugs/updater/cron.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-05-06T01:49:23Z",
+      "side": 1,
+      "message": "nit: why not inline the return?",
+      "range": {
+        "startLine": 157,
+        "startChar": 1,
+        "endLine": 158,
+        "endChar": 11
+      },
+      "revId": "e0734b84b4c9cdf9f35d4db289e0ee5241a9ba9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
