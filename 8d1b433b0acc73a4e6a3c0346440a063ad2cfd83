@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e62df60_83060a1f",
+        "filename": "go/src/infra/cmd/crosfleet/internal/common/cli.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2022-05-06T21:42:49Z",
+      "side": 0,
+      "message": "this wasn\u0027t being used.",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 76
+      },
+      "revId": "8d1b433b0acc73a4e6a3c0346440a063ad2cfd83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "69e44491_48d86321",
@@ -14,6 +37,24 @@
       "writtenOn": "2022-05-06T21:41:15Z",
       "side": 0,
       "message": "I don\u0027t know the codebase well so mostly looking for information.\n\nIs there a reason this was removed in this CL? it seems unrelated to the rest of the change.",
+      "revId": "8d1b433b0acc73a4e6a3c0346440a063ad2cfd83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fc4e232_e27e8ff0",
+        "filename": "go/src/infra/cmd/crosfleet/internal/common/cli.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2022-05-06T21:42:49Z",
+      "side": 0,
+      "message": "It\u0027s unrelated; should have been removed whenever it stopped being used but I forgot to do that. Was hoping to just sneakily slide it into this change.",
+      "parentUuid": "69e44491_48d86321",
       "revId": "8d1b433b0acc73a4e6a3c0346440a063ad2cfd83",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
