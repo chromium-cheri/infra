@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2aa7609b_dddef914",
+        "filename": "go/src/infra/cmd/crosfleet/internal/site/site.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2022-05-06T21:45:05Z",
+      "side": 1,
+      "message": "We formerly used this version number to force users to update by rejecting lower version numbers from the CTP/dut_leaser recipe side. We\u0027ll need to do one more such forced interruption to get everyone onto this newest version, then we\u0027ll have smooth auto-updates for everyone from there on out.",
+      "range": {
+        "startLine": 81,
+        "startChar": 22,
+        "endLine": 81,
+        "endChar": 23
+      },
+      "revId": "e86b6cdbaf48bb5f84e10dc6fa49a29d287b5976",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
