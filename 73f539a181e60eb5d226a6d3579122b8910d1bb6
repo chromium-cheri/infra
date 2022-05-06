@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b4b77f3_798834ac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-05-06T20:09:48Z",
+      "side": 1,
+      "message": "lgtm (though one of these comments is a bug 😊)",
+      "revId": "73f539a181e60eb5d226a6d3579122b8910d1bb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f975690_838c31dc",
+        "filename": "appengine/cr-buildbucket/main.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-05-06T20:09:48Z",
+      "side": 1,
+      "message": "(chanli FYI)",
+      "revId": "73f539a181e60eb5d226a6d3579122b8910d1bb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0c08192_abbfdac7",
+        "filename": "appengine_module/gae_ts_mon/README.md",
+        "patchSetId": 9
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-05-06T20:09:48Z",
+      "side": 1,
+      "message": "update to note initialize vs initialize_deprecated",
+      "revId": "73f539a181e60eb5d226a6d3579122b8910d1bb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7234a842_d4989258",
+        "filename": "appengine_module/gae_ts_mon/README.md",
+        "patchSetId": 9
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-05-06T20:09:48Z",
+      "side": 1,
+      "message": "I believe this is only needed for the deprecated flow?",
+      "revId": "73f539a181e60eb5d226a6d3579122b8910d1bb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d6fd4d1_d994006a",
+        "filename": "appengine_module/gae_ts_mon/config.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-05-06T20:09:48Z",
+      "side": 1,
+      "message": "I would add a docstring which says that this is like \u0027initialize\u0027 but\n1) uses the shared service account\n2) involves extra delegation credentials.\n\nand points at the deprecated setup process in the README",
+      "revId": "73f539a181e60eb5d226a6d3579122b8910d1bb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14259089_7154d42f",
+        "filename": "appengine_module/gae_ts_mon/config.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-05-06T20:09:48Z",
+      "side": 1,
+      "message": "shouldn\u0027t this specify the shared service account?",
+      "revId": "73f539a181e60eb5d226a6d3579122b8910d1bb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d814872c_c8168e21",
+        "filename": "appengine_module/gae_ts_mon/config.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-05-06T20:09:48Z",
+      "side": 1,
+      "message": "I would consider having this be `use_shared_prodxmon_account\u003dFalse`; We don\u0027t really want callers to be able to specify different accounts here, since we want to move everything in the direction of using the native appengine account.",
+      "revId": "73f539a181e60eb5d226a6d3579122b8910d1bb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
