@@ -22,6 +22,29 @@
       },
       "revId": "e86b6cdbaf48bb5f84e10dc6fa49a29d287b5976",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5a0d61a_0f15d7e8",
+        "filename": "go/src/infra/cmd/crosfleet/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2022-05-06T21:46:29Z",
+      "side": 1,
+      "message": "nit. I feel like it might be beneficial to add a flag to show this output, maybe something like a verbose flag. My reasoning being that if this is supposed to be the default way users stay up to it might help having a flag to show that the update is failing.",
+      "range": {
+        "startLine": 48,
+        "startChar": 1,
+        "endLine": 49,
+        "endChar": 59
+      },
+      "revId": "e86b6cdbaf48bb5f84e10dc6fa49a29d287b5976",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
