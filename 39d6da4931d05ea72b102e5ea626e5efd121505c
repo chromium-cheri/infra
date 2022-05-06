@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da4fe93c_11d895c7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1530772
+      },
+      "writtenOn": "2022-05-06T12:18:38Z",
+      "side": 1,
+      "message": "Potentially breaking changes to apps used gae_ts_mon. Please double check I\u0027ve renamed all methods.",
+      "revId": "39d6da4931d05ea72b102e5ea626e5efd121505c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
