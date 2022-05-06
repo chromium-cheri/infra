@@ -1,0 +1,176 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69391fd9_2626fe24",
+        "filename": "go/src/infra/appengine/weetbix/internal/testverdicts/span.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-05-06T01:50:33Z",
+      "side": 1,
+      "message": "nit: maybe call this afterTime for consistency",
+      "range": {
+        "startLine": 171,
+        "startChar": 1,
+        "endLine": 171,
+        "endChar": 8
+      },
+      "revId": "072d650711938944a43b2baea72894f3c0c55f1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "954901ba_3d6732df",
+        "filename": "go/src/infra/appengine/weetbix/internal/testverdicts/span.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-05-06T01:50:33Z",
+      "side": 1,
+      "message": "nit: as above",
+      "range": {
+        "startLine": 191,
+        "startChar": 3,
+        "endLine": 191,
+        "endChar": 10
+      },
+      "revId": "072d650711938944a43b2baea72894f3c0c55f1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ada0549_d5e98c50",
+        "filename": "go/src/infra/appengine/weetbix/internal/testverdicts/span.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-05-06T01:50:33Z",
+      "side": 1,
+      "message": "does not make a semantic difference, but is it worth putting a distinct here? (might shrink the result set of the subquery)",
+      "range": {
+        "startLine": 374,
+        "startChar": 10,
+        "endLine": 374,
+        "endChar": 11
+      },
+      "revId": "072d650711938944a43b2baea72894f3c0c55f1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30dabaa4_62981a56",
+        "filename": "go/src/infra/appengine/weetbix/internal/testverdicts/span.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-05-06T01:50:33Z",
+      "side": 1,
+      "message": "does this exist? I can only see subRealms passed to the template",
+      "range": {
+        "startLine": 380,
+        "startChar": 22,
+        "endLine": 380,
+        "endChar": 30
+      },
+      "revId": "072d650711938944a43b2baea72894f3c0c55f1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc4472ba_eade64cf",
+        "filename": "go/src/infra/appengine/weetbix/internal/testverdicts/span_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-05-06T01:50:33Z",
+      "side": 1,
+      "message": "As there are a lot of verdicts here, I wonder if you can represent this more concisely by adding a helper method, e.g.\n\nInsertVerdict(ctx, now.Add(-1 * time.Hour), var1, \"inv1\", false)\n\nMaybe you can comment what the parameters are above the method, as it is not clear what \"false\" means.\n\nI think this would help with readability given there is a lot of data being setup here.",
+      "range": {
+        "startLine": 77,
+        "startChar": 2,
+        "endLine": 82,
+        "endChar": 12
+      },
+      "revId": "072d650711938944a43b2baea72894f3c0c55f1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbd46af2_37f8b322",
+        "filename": "go/src/infra/appengine/weetbix/internal/testverdicts/span_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-05-06T01:50:33Z",
+      "side": 1,
+      "message": "maybe you should modify the test to check multiple key-value pairs is handled correctly.",
+      "range": {
+        "startLine": 234,
+        "startChar": 30,
+        "endLine": 234,
+        "endChar": 44
+      },
+      "revId": "072d650711938944a43b2baea72894f3c0c55f1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60482fc5_bd82d417",
+        "filename": "go/src/infra/appengine/weetbix/pbutil/predicate.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-05-06T01:50:33Z",
+      "side": 1,
+      "message": "This allows a nil predicate to pass validation.\n\nI\u0027m just going to state my opinion on nils and then move on (you can decide to agree or not):\n\nI\u0027m not a fan of allowing nil values to percolate. I find they lead to nil dereference errors and generally added complexity (because you need to check for nil everywhere). I prefer to check for nil in the input to RPCs, reject them (or if needed for backwards compatibility, replace them with valid empty protos), and then move on without having to worry about nils in the rest of the implementation.\n\nThe Get...() methods nominally allow nil values to continue without the appearance of adding complexity (because they hide the !\u003d nil check), but then one needs to worry about reviewing code to ensure they are used everywhere. (I\u0027ve had a few cases where they were omitted and then something blew up.)\n\nSometimes one wants to copy a proto and/or set a field, and then the complexity rears itself again.\n\nIn summary, I find allowing nil values adds complexity to the code, which leads to more mistakes. Best to eliminate them early on and then forget about them (except for fields which are clearly optional).",
+      "revId": "072d650711938944a43b2baea72894f3c0c55f1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec5c8e47_9babba6b",
+        "filename": "go/src/infra/appengine/weetbix/rpc/test_history_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-05-06T01:50:33Z",
+      "side": 1,
+      "message": "It would be good to have another test that checks invalid requests are rejected with an appropriate GRPC error code.\n\nYou don\u0027t have to test every invalid request here, as you do that in TestValidateQueryTestHistoryRequest already.",
+      "revId": "072d650711938944a43b2baea72894f3c0c55f1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
