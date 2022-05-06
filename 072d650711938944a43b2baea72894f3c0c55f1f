@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e744778a_1eb271b3",
+        "filename": "go/src/infra/appengine/weetbix/internal/testverdicts/span.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-05-06T03:14:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "69391fd9_2626fe24",
+      "range": {
+        "startLine": 171,
+        "startChar": 1,
+        "endLine": 171,
+        "endChar": 8
+      },
+      "revId": "072d650711938944a43b2baea72894f3c0c55f1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "954901ba_3d6732df",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-05-06T01:50:33Z",
       "side": 1,
       "message": "nit: as above",
+      "range": {
+        "startLine": 191,
+        "startChar": 3,
+        "endLine": 191,
+        "endChar": 10
+      },
+      "revId": "072d650711938944a43b2baea72894f3c0c55f1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82ddcf85_1909d0c5",
+        "filename": "go/src/infra/appengine/weetbix/internal/testverdicts/span.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-05-06T03:14:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "954901ba_3d6732df",
       "range": {
         "startLine": 191,
         "startChar": 3,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2eb073fa_d6b61e6c",
+        "filename": "go/src/infra/appengine/weetbix/internal/testverdicts/span.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-05-06T03:14:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ada0549_d5e98c50",
+      "range": {
+        "startLine": 374,
+        "startChar": 10,
+        "endLine": 374,
+        "endChar": 11
+      },
+      "revId": "072d650711938944a43b2baea72894f3c0c55f1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "30dabaa4_62981a56",
@@ -83,6 +155,30 @@
       "writtenOn": "2022-05-06T01:50:33Z",
       "side": 1,
       "message": "does this exist? I can only see subRealms passed to the template",
+      "range": {
+        "startLine": 380,
+        "startChar": 22,
+        "endLine": 380,
+        "endChar": 30
+      },
+      "revId": "072d650711938944a43b2baea72894f3c0c55f1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8384337d_94cd9c42",
+        "filename": "go/src/infra/appengine/weetbix/internal/testverdicts/span.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-05-06T03:14:32Z",
+      "side": 1,
+      "message": "fixed.",
+      "parentUuid": "30dabaa4_62981a56",
       "range": {
         "startLine": 380,
         "startChar": 22,
@@ -116,6 +212,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "14807037_4bd19407",
+        "filename": "go/src/infra/appengine/weetbix/internal/testverdicts/span_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-05-06T03:14:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc4472ba_eade64cf",
+      "range": {
+        "startLine": 77,
+        "startChar": 2,
+        "endLine": 82,
+        "endChar": 12
+      },
+      "revId": "072d650711938944a43b2baea72894f3c0c55f1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cbd46af2_37f8b322",
@@ -129,6 +249,30 @@
       "writtenOn": "2022-05-06T01:50:33Z",
       "side": 1,
       "message": "maybe you should modify the test to check multiple key-value pairs is handled correctly.",
+      "range": {
+        "startLine": 234,
+        "startChar": 30,
+        "endLine": 234,
+        "endChar": 44
+      },
+      "revId": "072d650711938944a43b2baea72894f3c0c55f1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e90486df_bb6c214f",
+        "filename": "go/src/infra/appengine/weetbix/internal/testverdicts/span_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-05-06T03:14:32Z",
+      "side": 1,
+      "message": "added another test case.",
+      "parentUuid": "cbd46af2_37f8b322",
       "range": {
         "startLine": 234,
         "startChar": 30,
@@ -156,6 +300,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f69cf497_4a183048",
+        "filename": "go/src/infra/appengine/weetbix/pbutil/predicate.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-05-06T03:14:32Z",
+      "side": 1,
+      "message": "SGTM. Fixed and added a test case for it.",
+      "parentUuid": "60482fc5_bd82d417",
+      "revId": "072d650711938944a43b2baea72894f3c0c55f1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ec5c8e47_9babba6b",
@@ -169,6 +331,24 @@
       "writtenOn": "2022-05-06T01:50:33Z",
       "side": 1,
       "message": "It would be good to have another test that checks invalid requests are rejected with an appropriate GRPC error code.\n\nYou don\u0027t have to test every invalid request here, as you do that in TestValidateQueryTestHistoryRequest already.",
+      "revId": "072d650711938944a43b2baea72894f3c0c55f1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4257c25c_b585dc3c",
+        "filename": "go/src/infra/appengine/weetbix/rpc/test_history_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-05-06T03:14:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ec5c8e47_9babba6b",
       "revId": "072d650711938944a43b2baea72894f3c0c55f1f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
