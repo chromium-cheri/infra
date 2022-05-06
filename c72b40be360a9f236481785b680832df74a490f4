@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0aaf1972_84830995",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-05-06T22:50:29Z",
+      "side": 1,
+      "message": "Otabek, this CL fixes the gaps in recovery actions for SSH verifier. \n\nCan you kindly review this? ",
+      "revId": "c72b40be360a9f236481785b680832df74a490f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
