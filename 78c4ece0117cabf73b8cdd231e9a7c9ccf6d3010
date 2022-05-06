@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "78c4ece0117cabf73b8cdd231e9a7c9ccf6d3010",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6ac3c78_87d0addc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-05-06T03:01:48Z",
+      "side": 1,
+      "message": "For better or worse, we typically leave the old wheel versions in wheels.py, which causes them to continue to exist in the generated documentation.",
+      "revId": "78c4ece0117cabf73b8cdd231e9a7c9ccf6d3010",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
