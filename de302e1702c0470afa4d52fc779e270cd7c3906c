@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a250bf57_e837434f",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/docker/docker.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1002858
+      },
+      "writtenOn": "2022-05-06T18:51:33Z",
+      "side": 1,
+      "message": "I don\u0027t want to add a test lib to the network since then they would have to be aware of the ports on the network and avoid using those ports.  Since cros-test is on the same network as the host, publishing a port on the lib exposes it to cros-test.",
+      "parentUuid": "6c5ea3f1_17961562",
+      "revId": "de302e1702c0470afa4d52fc779e270cd7c3906c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b933be2d_9cb45a14",
         "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/docker/docker.go",
         "patchSetId": 7
@@ -48,6 +66,24 @@
       "writtenOn": "2022-05-05T21:08:05Z",
       "side": 1,
       "message": "Publish port does not work with \"--network host\" which is used by cros-test.",
+      "revId": "de302e1702c0470afa4d52fc779e270cd7c3906c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93e05ccc_6e55538c",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/docker/docker.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1002858
+      },
+      "writtenOn": "2022-05-06T18:51:33Z",
+      "side": 1,
+      "message": "I don\u0027t expect that cros-test will have any port mappings.  If you prefer I could make port publishing dependent on not having a network listed?",
+      "parentUuid": "b933be2d_9cb45a14",
       "revId": "de302e1702c0470afa4d52fc779e270cd7c3906c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -75,6 +111,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "86f07e92_81a88f07",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/libsserver/libsserver.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1002858
+      },
+      "writtenOn": "2022-05-06T18:51:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e41c0a12_52fe732d",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 159
+      },
+      "revId": "de302e1702c0470afa4d52fc779e270cd7c3906c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e5906225_77a008ad",
@@ -88,6 +148,24 @@
       "writtenOn": "2022-05-05T21:08:05Z",
       "side": 1,
       "message": "I don\u0027t see where libsListFilepath is set, so we always use defaultRegisterLibs?",
+      "revId": "de302e1702c0470afa4d52fc779e270cd7c3906c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae45b05f_98814593",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/libsserver/libsserver.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1002858
+      },
+      "writtenOn": "2022-05-06T18:51:33Z",
+      "side": 1,
+      "message": "it\u0027s hardcoded as the file also in this CL for right now, but eventually will come from a file created during the build.  The TODO above references this",
+      "parentUuid": "e5906225_77a008ad",
       "revId": "de302e1702c0470afa4d52fc779e270cd7c3906c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -115,6 +193,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cdc7f5d_62957130",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/libsserver/libsserver.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1002858
+      },
+      "writtenOn": "2022-05-06T18:51:33Z",
+      "side": 1,
+      "message": "defaultRegisteredLibs is the contents of the registered_libs.json file in this CL (that\u0027s what the go:embed part does - it embeds the contents of that file into the variable below it)",
+      "parentUuid": "cec9448a_b21bf313",
+      "range": {
+        "startLine": 63,
+        "startChar": 22,
+        "endLine": 63,
+        "endChar": 27
+      },
+      "revId": "de302e1702c0470afa4d52fc779e270cd7c3906c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1cd5b781_4152cc6d",
@@ -128,6 +230,24 @@
       "writtenOn": "2022-05-05T21:08:05Z",
       "side": 1,
       "message": "We are not really parsing the req. All the data has already been set. Here is what I suggest;\n\ts :\u003d \u0026TestLibsServer{\n\t\tlogger:    logger,\n\t\toutputDir: outputDir,\n\t\tlibsList:  libsList,\n\t\trunning:   make(map[string]*RunningLib),\n\t\tcnts:      initialCnts,\n\t\ttoken:     token,\n\t\tperipherals: peripherals(req),\n\t\tuniquePrefix: req.PrimaryDut.Dut.Id.Value\n\t}",
+      "revId": "de302e1702c0470afa4d52fc779e270cd7c3906c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57bf929c_472ceab1",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/libsserver/libsserver.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1002858
+      },
+      "writtenOn": "2022-05-06T18:51:33Z",
+      "side": 1,
+      "message": "I\u0027ll change the name so we don\u0027t use \"parse\" - I still want the separate function to sort through matching which inputs this test request has.  Since there\u0027s no chance of failing out of this function from this updating I think it\u0027s fine to do it post struct creation.",
+      "parentUuid": "1cd5b781_4152cc6d",
       "revId": "de302e1702c0470afa4d52fc779e270cd7c3906c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -149,6 +269,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8026d01b_6400d7cb",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/libsserver/libsserver.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1002858
+      },
+      "writtenOn": "2022-05-06T18:51:33Z",
+      "side": 1,
+      "message": "isn\u0027t servod hosted locally so we wouldn\u0027t need it?  the current setup will map 0.0.0.0:servodPortOnHost to 0.0.0.0:servodPortOnLib.  Regardless, I\u0027ll go ahead and add the address also.",
+      "parentUuid": "59d13cd5_4fa3770f",
+      "revId": "de302e1702c0470afa4d52fc779e270cd7c3906c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cc93cbd8_70a6184e",
@@ -166,6 +304,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4ab5f07_1b7471e5",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/libsserver/libsserver.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1002858
+      },
+      "writtenOn": "2022-05-06T18:51:33Z",
+      "side": 1,
+      "message": "once we have a common file that can be written here and then read by cros-test I will switch to :0 (see above TODO)",
+      "parentUuid": "cc93cbd8_70a6184e",
+      "revId": "de302e1702c0470afa4d52fc779e270cd7c3906c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "def2aaa9_453f6fbb",
@@ -179,6 +335,30 @@
       "writtenOn": "2022-05-05T20:42:24Z",
       "side": 1,
       "message": "why do we need to defer this?",
+      "range": {
+        "startLine": 133,
+        "startChar": 2,
+        "endLine": 133,
+        "endChar": 7
+      },
+      "revId": "de302e1702c0470afa4d52fc779e270cd7c3906c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e291a83_6c9da796",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/libsserver/libsserver.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1002858
+      },
+      "writtenOn": "2022-05-06T18:51:33Z",
+      "side": 1,
+      "message": "not really, but I don\u0027t like editing a list while I\u0027m stepping over it and there\u0027s no harm",
+      "parentUuid": "def2aaa9_453f6fbb",
       "range": {
         "startLine": 133,
         "startChar": 2,
@@ -214,6 +394,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5962752e_57b0ac78",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/libsserver/libsserver.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1002858
+      },
+      "writtenOn": "2022-05-06T18:51:33Z",
+      "side": 1,
+      "message": "in practice the docker.go command logs that it is closing a container, but I could add another log print to the runningLib\u0027s kill command if you\u0027d prefer?",
+      "parentUuid": "ff3fdbe7_2715f4cc",
+      "range": {
+        "startLine": 142,
+        "startChar": 0,
+        "endLine": 142,
+        "endChar": 53
+      },
+      "revId": "de302e1702c0470afa4d52fc779e270cd7c3906c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b15374c2_915d28ce",
         "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/libsserver/registered_libs.json",
         "patchSetId": 7
@@ -225,6 +429,30 @@
       "writtenOn": "2022-05-05T20:42:24Z",
       "side": 1,
       "message": "how is registration going to work when images are built at build time? AFAIK, we can\u0027t re-compile this code after the images are built",
+      "range": {
+        "startLine": 1,
+        "startChar": 63,
+        "endLine": 1,
+        "endChar": 68
+      },
+      "revId": "de302e1702c0470afa4d52fc779e270cd7c3906c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa685229_7cf8ae62",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/libsserver/registered_libs.json",
+        "patchSetId": 7
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002858
+      },
+      "writtenOn": "2022-05-06T18:51:33Z",
+      "side": 1,
+      "message": "I\u0027ll set up some time for us to chat about lib image building offline",
+      "parentUuid": "b15374c2_915d28ce",
       "range": {
         "startLine": 1,
         "startChar": 63,
@@ -252,6 +480,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e93df5f0_428e39c9",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/libsserver/responses.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1002858
+      },
+      "writtenOn": "2022-05-06T18:51:33Z",
+      "side": 1,
+      "message": "I should know better, but it\u0027s so easy to forget :) I think success is a little to generic for package scope, but I\u0027ll use responseSuccess and responseFailure so they match",
+      "parentUuid": "a780af87_610f46c5",
+      "revId": "de302e1702c0470afa4d52fc779e270cd7c3906c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6b597c76_07152e7a",
@@ -269,6 +515,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8d81612_44929113",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/libsserver/responses.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1002858
+      },
+      "writtenOn": "2022-05-06T18:51:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b597c76_07152e7a",
+      "revId": "de302e1702c0470afa4d52fc779e270cd7c3906c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "50c3099c_37affa59",
@@ -282,6 +546,30 @@
       "writtenOn": "2022-05-05T20:42:24Z",
       "side": 1,
       "message": "this looks very custom to the example container you provided?",
+      "range": {
+        "startLine": 135,
+        "startChar": 0,
+        "endLine": 135,
+        "endChar": 43
+      },
+      "revId": "de302e1702c0470afa4d52fc779e270cd7c3906c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2d1bf66_e6e9abeb",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/libsserver/running_lib.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1002858
+      },
+      "writtenOn": "2022-05-06T18:51:33Z",
+      "side": 1,
+      "message": "if a test lib doesn\u0027t list a ping function this section won\u0027t execute.  But if they do, we just poll for any response and ignore the result - it\u0027s an optional way to ensure the lib is up and running before the test tries to use it, with a bonus of failing here if something goes wrong.",
+      "parentUuid": "50c3099c_37affa59",
       "range": {
         "startLine": 135,
         "startChar": 0,
@@ -329,6 +617,30 @@
       "side": 1,
       "message": "+1",
       "parentUuid": "a9651f4c_8f670201",
+      "range": {
+        "startLine": 100,
+        "startChar": 0,
+        "endLine": 100,
+        "endChar": 5
+      },
+      "revId": "de302e1702c0470afa4d52fc779e270cd7c3906c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "026e9e92_957903cf",
+        "filename": "go/src/infra/go.sum",
+        "patchSetId": 7
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1002858
+      },
+      "writtenOn": "2022-05-06T18:51:33Z",
+      "side": 1,
+      "message": "weird - I\u0027ve definitely had to in a different cl?  Whatever; removed",
+      "parentUuid": "bfada8f7_a5a14c70",
       "range": {
         "startLine": 100,
         "startChar": 0,
