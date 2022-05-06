@@ -43,6 +43,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a8cba4dd_ae06ce41",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 944,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-05-06T21:18:27Z",
+      "side": 1,
+      "message": "please add condition  `dut_servo_host_present`  as specified in http://b/231722502",
+      "revId": "66068919624734234ea45058603cea3b26f72fce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b8a6d5ee_e0a19f09",
         "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
         "patchSetId": 2
@@ -60,6 +77,23 @@
         "endLine": 946,
         "endChar": 5
       },
+      "revId": "66068919624734234ea45058603cea3b26f72fce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89f40e2e_bb4cd13c",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1379,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-05-06T21:18:27Z",
+      "side": 1,
+      "message": "please add condition `dut_servo_host_present` as specified in http://b/231722502",
       "revId": "66068919624734234ea45058603cea3b26f72fce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
