@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee880727_8d0c1d36",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2022-05-06T04:29:47Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "c843f252d8314c026d688478fc277ad483acab40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d6155a0_985c3aa1",
+        "filename": "go/src/infra/chromium/bootstrapper/bootstrap/build.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2022-05-06T04:29:47Z",
+      "side": 1,
+      "message": "nit: this block of imports should be in a separate section after the google imports.",
+      "revId": "c843f252d8314c026d688478fc277ad483acab40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2223ba2_8e2984e5",
+        "filename": "go/src/infra/chromium/bootstrapper/bootstrap/build.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2022-05-06T04:29:47Z",
+      "side": 1,
+      "message": "Maybe add a comment around the purpose of this function. It seems to fetch and patch in the dependency\u0027s DEPs file, and then determine if the builder properties changed as a result of a DEPs change?",
+      "revId": "c843f252d8314c026d688478fc277ad483acab40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
