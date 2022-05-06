@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dddca46a_0f882ebb",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/dumper.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2022-05-06T21:04:08Z",
+      "side": 1,
+      "message": "I don\u0027t think this is necessary if `TrigType: cron.DAILY`.",
+      "revId": "1a0592ba0cecbfd91129093e950497a827e07bf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
