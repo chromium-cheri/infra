@@ -140,6 +140,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0700ae0f_10c34277",
+        "filename": "appengine_module/gae_ts_mon/config.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-05-06T22:33:13Z",
+      "side": 1,
+      "message": "please add unit tests to verify that\n- initialize_deprecated() uses PRODXMON_SERVICE_ACCOUNT_EMAIL\n- initialize() uses the default service account, if the new param is not specified. \n- initialize() uses the given service account, if specified.",
+      "parentUuid": "14259089_7154d42f",
+      "revId": "73f539a181e60eb5d226a6d3579122b8910d1bb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d814872c_c8168e21",
         "filename": "appengine_module/gae_ts_mon/config.py",
         "patchSetId": 9
@@ -151,6 +169,52 @@
       "writtenOn": "2022-05-06T20:09:48Z",
       "side": 1,
       "message": "I would consider having this be `use_shared_prodxmon_account\u003dFalse`; We don\u0027t really want callers to be able to specify different accounts here, since we want to move everything in the direction of using the native appengine account.",
+      "revId": "73f539a181e60eb5d226a6d3579122b8910d1bb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abcd0434_3687ceac",
+        "filename": "appengine_module/gae_ts_mon/config.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-05-06T22:33:13Z",
+      "side": 1,
+      "message": "I\u0027d rename it as \"service_account\" or \"act_as\". In this level of abstraction, apps use gae_ts_mon for monitoring. It doesn\u0027t need to be aware of the underlying service that gae_ts_mon interacts with.\n\nSimilarly, if datastore.initialize() takes a param for the service account, the param wouldn\u0027t be named as datastore_service_account. It would be just \"service_account\".\n\nIf necessary, the doc string can mention prodx.\ne.g.,\n\n```\nArgs:\n   service_account: the credential to be used when sending buffered metric data to the metric storage service, ProdX.\n```\n\n(ProdX is just a proxy service, though.)",
+      "range": {
+        "startLine": 88,
+        "startChar": 4,
+        "endLine": 88,
+        "endChar": 28
+      },
+      "revId": "73f539a181e60eb5d226a6d3579122b8910d1bb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b5dea44_880fe42c",
+        "filename": "appengine_module/gae_ts_mon/config.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-05-06T22:33:13Z",
+      "side": 1,
+      "message": "This is a backward incompatible change. Apps that haven\u0027t been updated will break, unless the cloud project has been onboarded in ProdX. I can see that you have updated all the known apps to follow the backward incompatible change, but could it be done in a backward compatible way?\n\nFirst of all, this CL is missing a change in [catapult]. It\u0027s in a different repo, and you may have a separate CL for it, but this backward-incompatible change will make revert processes difficult. There can be other apps, not caught in the radar.\n\nSecondly, I don\u0027t see benefits. Sometimes, backward-incompatible changes are necessary, if there are reasons. However, in this case, I\u0027m not sure if there are benefits. Couldn\u0027t it be that\n- initialize() is kept as it is\n- apps that have been onboarded in ProdX can be individually updated to use initialize_with_service_account(). If something breaks, the service change can be reverted individually.\n\n[catapult]: https://source.corp.google.com/github/catapult-project/catapult/dashboard/dashboard/dispatcher.py;l\u003d144.",
+      "range": {
+        "startLine": 88,
+        "startChar": 4,
+        "endLine": 88,
+        "endChar": 34
+      },
       "revId": "73f539a181e60eb5d226a6d3579122b8910d1bb6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
