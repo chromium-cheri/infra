@@ -49,8 +49,15 @@ func crosRepairActions() map[string]*Action {
 				"dut_has_model_name",
 			},
 			RecoveryActions: []string{
-				"Restore AC detection by EC console",
+				"Power cycle DUT by RPM",
+				"cros_servo_power_reset_repair",
+				"cros_servo_cr50_reboot_repair",
+				"Trigger kernel panic by servod",
 				"Update FW from fw-image by servo",
+				"Restore AC detection by EC console",
+				"Install OS in recovery mode by booting from servo USB-drive",
+				"cros_servo_power_reset_repair",
+				"Ensure firmware is in good state",
 			},
 			ExecName: "cros_ping",
 			ExecTimeout: &durationpb.Duration{
