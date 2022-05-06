@@ -16,6 +16,40 @@
       "message": "Otabek, this CL fixes the gaps in recovery actions for SSH verifier. \n\nCan you kindly review this? ",
       "revId": "c72b40be360a9f236481785b680832df74a490f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a60a705_14c20f3b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-05-06T23:53:12Z",
+      "side": 1,
+      "message": "LGTM % comment",
+      "revId": "c72b40be360a9f236481785b680832df74a490f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5680c33b_b1f43019",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-05-06T23:53:12Z",
+      "side": 1,
+      "message": "please add \n```\n\"Restore AC detection by EC console\",\n```",
+      "revId": "c72b40be360a9f236481785b680832df74a490f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
