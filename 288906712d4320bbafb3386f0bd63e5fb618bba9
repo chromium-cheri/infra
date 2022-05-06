@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d92aafc7_c10215b4",
+        "filename": "go/src/infra/cros/karte/cli/persist_action_range.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2022-05-06T21:47:09Z",
+      "side": 1,
+      "message": "Don\u0027t you want to also indicate it is an auth error",
+      "revId": "288906712d4320bbafb3386f0bd63e5fb618bba9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
