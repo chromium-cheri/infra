@@ -34,6 +34,24 @@
       "parentUuid": "79ce3604_d55a0689",
       "revId": "b87a99e7967151bada70c80324f08ed8d1755cf2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf4381f2_cd58ddb8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2022-05-06T21:37:41Z",
+      "side": 1,
+      "message": "Thanks!\n\nIn broad categories so far it looks like slow CQ attempts are (in no particular order)\n1) ios-simulator and ios-simulator-full-configs\n2) Random builders included using Cq-Include-Trybots, mostly from autorolls but not always\n3) CQ-level retries\n4) Slow builders\n5) Tree closures",
+      "parentUuid": "d1154a2b_47680d1b",
+      "revId": "b87a99e7967151bada70c80324f08ed8d1755cf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
