@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e9193ee_39849de5",
+        "filename": "go/src/infra/cros/karte/cli/persist_single_action.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-05-06T23:56:02Z",
+      "side": 1,
+      "message": "`inner run`?",
+      "range": {
+        "startLine": 71,
+        "startChar": 31,
+        "endLine": 71,
+        "endChar": 52
+      },
+      "revId": "cc3076d132bcf93feee342401ec33cd4bbc38b0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

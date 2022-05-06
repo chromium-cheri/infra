@@ -34,6 +34,24 @@
       "parentUuid": "d92aafc7_c10215b4",
       "revId": "288906712d4320bbafb3386f0bd63e5fb618bba9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7faa33a9_fb3c99da",
+        "filename": "go/src/infra/cros/karte/cli/persist_action_range.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-05-06T23:56:02Z",
+      "side": 1,
+      "message": "`inner run` as error in InnierRun?",
+      "parentUuid": "e3e4696c_6358802f",
+      "revId": "288906712d4320bbafb3386f0bd63e5fb618bba9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
