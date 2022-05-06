@@ -45,6 +45,30 @@
       },
       "revId": "e86b6cdbaf48bb5f84e10dc6fa49a29d287b5976",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a350e218_d515799c",
+        "filename": "go/src/infra/cmd/crosfleet/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2022-05-06T21:57:58Z",
+      "side": 1,
+      "message": "I agree it would be better for this command not to be completely silent. Unfortunately there are a few architectural issues which I believe make other options impossible:\n\nAll other commands accept a -json flag so they can be used by automation; if this flag is passed, no text-based output is generated, only a single JSON object, designed to be consumable by any automation that might be calling crosfleet.\n\nWe can\u0027t access that -json flag from this application layer, since the update command has to run at a meta level i.e. affecting crosfleet itself. So we\u0027d risk breaking users\u0027 automated workflows if we printed an update error irrespective of that flag.\n\nAdditionally, failing all crosfleet commands on update failure doesn\u0027t make sense since we would then be 100% dependent on cipd being up.",
+      "parentUuid": "a5a0d61a_0f15d7e8",
+      "range": {
+        "startLine": 48,
+        "startChar": 1,
+        "endLine": 49,
+        "endChar": 59
+      },
+      "revId": "e86b6cdbaf48bb5f84e10dc6fa49a29d287b5976",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
