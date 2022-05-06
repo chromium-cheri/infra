@@ -16,6 +16,40 @@
       "message": "Something that came to mind as I was reading this; why don\u0027t we just have CQ tell us this information? I feel like it would be better positioned to calculate this, and I wonder if they already do. This might be easier for us to do though, since we have more information about the builds. But I\u0027m curious if they can give us some of it, like the tree closure time.",
       "revId": "9e35d324e8883684b97f265b51ed68e2cbdba98d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54640b90_4df83158",
+        "filename": "go/src/infra/appengine/statsui/sql/cq_builder_metrics/categorize.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2022-05-06T19:20:11Z",
+      "side": 1,
+      "message": "nit: I\u0027m not sure if this is the only reason; there might be other reasons. I haven\u0027t fully verified this is the only reason builds get delayed. But it\u0027s probably the case this is the only cause.",
+      "revId": "9e35d324e8883684b97f265b51ed68e2cbdba98d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd4d19a8_f6c98e60",
+        "filename": "go/src/infra/appengine/statsui/sql/cq_builder_metrics/categorize.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2022-05-06T19:20:11Z",
+      "side": 1,
+      "message": "I feel like it may be better to just always do this, and detect if the tree was closed another way. Although maybe it\u0027s too hard to detect that.",
+      "revId": "9e35d324e8883684b97f265b51ed68e2cbdba98d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
