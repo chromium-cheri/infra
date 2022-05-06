@@ -139,6 +139,24 @@
       "parentUuid": "f1516d21_482061e3",
       "revId": "61331697cb929efdff42de8ee904fbac5be63f63",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3711da3f_69fb5f0a",
+        "filename": "go/src/infra/appengine/statsui/frontend/src/features/metrics/MetricsTable.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2022-05-06T17:06:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ee58f84_e86a6566",
+      "revId": "61331697cb929efdff42de8ee904fbac5be63f63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
