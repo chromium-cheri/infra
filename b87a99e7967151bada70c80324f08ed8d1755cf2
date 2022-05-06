@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79ce3604_d55a0689",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2022-05-06T07:32:10Z",
+      "side": 1,
+      "message": "Proof-of-concept on a Javascript function to categorize CQ attempt slowness.\n\nWhile I\u0027ve only looked at 1 day of data, it does seem to be able to categorize every slow attempt except for the issue mentioned in https://crbug.com/1323143\n\nLet me know if this is what you were thinking.",
+      "revId": "b87a99e7967151bada70c80324f08ed8d1755cf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
