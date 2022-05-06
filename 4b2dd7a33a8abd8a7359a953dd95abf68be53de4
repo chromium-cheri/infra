@@ -18,6 +18,74 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b911542a_215cc4af",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2022-05-06T19:30:00Z",
+      "side": 1,
+      "message": "Looks good overall, but I\u0027ll make another pass over this.\n\nSome of the functions don\u0027t appear to be used. Could you add comments calling that out and explaining why they\u0027re there. Or maybe I missed something.\n\nFurther, while the SQL looks good, given that this is a XXXXXXL CL, it\u0027d help validate it if there were some sql queries in this CL, in a readme per se, that allow us to cross check the outputs of the query, as if it were a black box.\n\nRoughly something like this:\nSELECT COUNT(time) FROM rdb\nWHERE NOT flake AND all_unexpected\n  AND test_id \u003d X\n  AND date BETWEEN Y and Z.\n  \nThen, we\u0027d go run the big query (sans sampling) and as well as this smaller one for some date range and compare the results.",
+      "revId": "4b2dd7a33a8abd8a7359a953dd95abf68be53de4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a5f8832_1788b875",
+        "filename": "go/src/infra/rts/cmd/rts-ml-chromium/ml.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2022-05-06T19:30:00Z",
+      "side": 1,
+      "message": "Consider strings.TrimSpace here before the split to avoid the next if block.",
+      "revId": "4b2dd7a33a8abd8a7359a953dd95abf68be53de4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2380b07_d16d6769",
+        "filename": "go/src/infra/rts/cmd/rts-ml-chromium/ml.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2022-05-06T19:30:00Z",
+      "side": 1,
+      "message": "Nice sanity check.",
+      "revId": "4b2dd7a33a8abd8a7359a953dd95abf68be53de4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6dba4c4b_db084a49",
+        "filename": "go/src/infra/rts/cmd/rts-ml-chromium/ml.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2022-05-06T19:30:00Z",
+      "side": 1,
+      "message": "I would prefer if the error were wrapped in some more descriptive language, like fmt.Errorf(\"Predicted distance failed to parse as float: %w\", err)",
+      "revId": "4b2dd7a33a8abd8a7359a953dd95abf68be53de4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "675019aa_77f53521",
@@ -31,6 +99,40 @@
       "writtenOn": "2022-05-06T03:28:03Z",
       "side": 1,
       "message": "Can you add comments on what you expect each of these queries to do?",
+      "revId": "4b2dd7a33a8abd8a7359a953dd95abf68be53de4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c2c5158_886aa0a5",
+        "filename": "go/src/infra/rts/cmd/rts-ml-chromium/strategy.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2022-05-06T19:30:00Z",
+      "side": 1,
+      "message": "I\u0027m not sure how this relates to this function.",
+      "revId": "4b2dd7a33a8abd8a7359a953dd95abf68be53de4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "512f3171_0990f53a",
+        "filename": "go/src/infra/rts/presubmit/eval/util.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2022-05-06T19:30:00Z",
+      "side": 1,
+      "message": "Seems like this hides some thresholds with the same scores, which is nice unless you\u0027re looking at the builder and can\u0027t figure out why it\u0027s skipping certain thresholds.",
       "revId": "4b2dd7a33a8abd8a7359a953dd95abf68be53de4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
