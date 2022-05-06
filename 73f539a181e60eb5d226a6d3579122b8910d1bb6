@@ -217,6 +217,30 @@
       },
       "revId": "73f539a181e60eb5d226a6d3579122b8910d1bb6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c93e4c58_191221be",
+        "filename": "appengine_module/gae_ts_mon/config.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-05-06T23:29:02Z",
+      "side": 1,
+      "message": "How about this instead:\n\n* make an `initialize_prod` symbol which does the new flow\n* make an `initialize_adhoc` symbol which does the old flow\n* change `initialize` to print a warning \"Use initilize_adhoc or switch to the production flow with initilize_prod. See \u003clink\u003e \u0026 \u003ccl\u003e for details.\" and then exit.\n  \nThat way anything we miss (somehow) will have a very loud and clear signal that action is needed, and what the immediate remedy is (i.e. `s/initilize/initialize_adhoc/`).\n\n(we also should message this in a PSA, too, just for good measure.)",
+      "parentUuid": "5b5dea44_880fe42c",
+      "range": {
+        "startLine": 88,
+        "startChar": 4,
+        "endLine": 88,
+        "endChar": 34
+      },
+      "revId": "73f539a181e60eb5d226a6d3579122b8910d1bb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
