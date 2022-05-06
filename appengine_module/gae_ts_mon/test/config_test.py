@@ -48,7 +48,9 @@ class InitializeTest(test_case.TestCase):
   def test_infra_libs_version_check(self):
     delattr(interface.state, "default_proxy_zone")
     with self.assertRaises(Exception):
-      config.initialize(self.app, is_local_unittest=False)
+      # TODO(crbug.com/1322775) Migrate away from the shared
+      # prodx-mon-chrome-infra service account and change to gae_ts_mon.initialize()
+      config.initialize_deprecated(self.app, is_local_unittest=False)
 
   @mock.patch('gae_ts_mon.shared.is_python3_env', return_value=False)
   def test_sets_target(self, _mocked_py3_env):
