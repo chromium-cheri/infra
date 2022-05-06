@@ -16,6 +16,23 @@
       "message": "Erik, I updated the OWNERS file for the lkgr finder configs since the v8-infra team already took ownership of the lkgr finder.\n\nMichael, ptal on the behaviour change.",
       "revId": "5294bc5bfbf258d8a35c7cf5b32cfee5c4535ad7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0357887_8e3bc6db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-05-06T13:48:09Z",
+      "side": 1,
+      "message": "LGTM, but I think I don\u0027t own all files. Maybe we should just own the whole thing?",
+      "revId": "5294bc5bfbf258d8a35c7cf5b32cfee5c4535ad7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
