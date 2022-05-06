@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c3eeede_7055fb2b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-05-06T04:06:57Z",
+      "side": 1,
+      "message": "They seem to be doing it deliberately, and buildbucket seems to accept it, so I\u0027m inclined to work around it.",
+      "parentUuid": "e802434d_ef98fd10",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 51
+      },
+      "revId": "9d093b005c9cbcc897cdf505c7ab663d58c353b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7e40c31e_cd4b6f61",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b671ce0b_ea701232",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-05-06T04:06:57Z",
+      "side": 1,
+      "message": "Done, thanks.",
+      "parentUuid": "7e40c31e_cd4b6f61",
+      "range": {
+        "startLine": 15,
+        "startChar": 4,
+        "endLine": 15,
+        "endChar": 13
+      },
+      "revId": "9d093b005c9cbcc897cdf505c7ab663d58c353b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aa2250c1_5ab472bb",
@@ -60,6 +108,30 @@
       "writtenOn": "2022-05-06T01:41:24Z",
       "side": 1,
       "message": "should we log a warning?",
+      "range": {
+        "startLine": 144,
+        "startChar": 2,
+        "endLine": 147,
+        "endChar": 3
+      },
+      "revId": "9d093b005c9cbcc897cdf505c7ab663d58c353b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ac6e9fb_961034d9",
+        "filename": "go/src/infra/appengine/weetbix/app/buildbucket.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-05-06T04:06:57Z",
+      "side": 1,
+      "message": "If there were any, we would probably do nothing about it, so I\u0027m not sure we should worry about it.",
+      "parentUuid": "aa2250c1_5ab472bb",
       "range": {
         "startLine": 144,
         "startChar": 2,
