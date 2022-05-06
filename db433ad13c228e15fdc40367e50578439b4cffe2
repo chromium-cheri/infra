@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b75c504_f275020d",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/createrepair.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-05-06T21:58:00Z",
+      "side": 1,
+      "message": "This function is called RouteRepairTask. It only routes repair tasks. That is a good point though, I\u0027ll keep it in mind for when we generalize this to handle audit tasks too.",
+      "parentUuid": "0b1e1f16_6f5b5ad1",
+      "range": {
+        "startLine": 100,
+        "startChar": 1,
+        "endLine": 102,
+        "endChar": 2
+      },
+      "revId": "db433ad13c228e15fdc40367e50578439b4cffe2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6146f489_70f61695",
