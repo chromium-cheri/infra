@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "99396a49_9e056aa3",
+        "filename": "go/src/infra/cros/karte/cli/example_create_update_action.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-05-06T23:54:49Z",
+      "side": 1,
+      "message": "i think, auth has it in the error",
+      "parentUuid": "148bfdaf_85254cc7",
+      "revId": "6b8a06df76532fb98e4ad5eb5267177380128ad2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "436dc86e_4b2c9146",
         "filename": "go/src/infra/cros/karte/cli/example_create_update_action.go",
         "patchSetId": 3
@@ -31,6 +49,24 @@
       "writtenOn": "2022-05-06T21:48:11Z",
       "side": 1,
       "message": "Don\u0027t you want to mention it was an error when creating a client?",
+      "revId": "6b8a06df76532fb98e4ad5eb5267177380128ad2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "faabd575_3d197909",
+        "filename": "go/src/infra/cros/karte/cli/example_create_update_action.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-05-06T23:54:49Z",
+      "side": 1,
+      "message": "i think this details in err",
+      "parentUuid": "436dc86e_4b2c9146",
       "revId": "6b8a06df76532fb98e4ad5eb5267177380128ad2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
