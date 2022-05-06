@@ -16,6 +16,52 @@
       "message": "Hey folks, can you please recheck this? Otabek caught an interesting bug last review (not checking for labstationness early enough), so I added a test case. Thanks.",
       "revId": "db433ad13c228e15fdc40367e50578439b4cffe2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b1e1f16_6f5b5ad1",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/createrepair.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-05-06T21:23:30Z",
+      "side": 1,
+      "message": "i think audit is not specified state also so for them we need return just empty for now and not fail.",
+      "range": {
+        "startLine": 100,
+        "startChar": 1,
+        "endLine": 102,
+        "endChar": 2
+      },
+      "revId": "db433ad13c228e15fdc40367e50578439b4cffe2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6146f489_70f61695",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/createrepair.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-05-06T21:23:30Z",
+      "side": 1,
+      "message": "what is the task we scheduling for ready?",
+      "range": {
+        "startLine": 104,
+        "startChar": 1,
+        "endLine": 105,
+        "endChar": 55
+      },
+      "revId": "db433ad13c228e15fdc40367e50578439b4cffe2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
