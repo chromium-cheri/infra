@@ -50,6 +50,24 @@
       "message": "please add \n```\n\"Restore AC detection by EC console\",\n```",
       "revId": "c72b40be360a9f236481785b680832df74a490f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3b2119e_e19f931d",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-05-07T01:29:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5680c33b_b1f43019",
+      "revId": "c72b40be360a9f236481785b680832df74a490f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
