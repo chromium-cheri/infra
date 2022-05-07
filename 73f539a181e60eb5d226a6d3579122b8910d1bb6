@@ -265,6 +265,30 @@
       },
       "revId": "73f539a181e60eb5d226a6d3579122b8910d1bb6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3a5233b_0c0cac54",
+        "filename": "appengine_module/gae_ts_mon/config.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-05-07T00:10:00Z",
+      "side": 1,
+      "message": "jfyi, here is a list of GAE apps not written in Go. They are probably all py, and use gae_ts_mon - http://shortn/_2BMI15RZGu\n\nIt could include ancient go apps, running with a binary built before 2016 May, but I don\u0027t think there is any.",
+      "parentUuid": "27f673f6_3a752a63",
+      "range": {
+        "startLine": 88,
+        "startChar": 4,
+        "endLine": 88,
+        "endChar": 34
+      },
+      "revId": "73f539a181e60eb5d226a6d3579122b8910d1bb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
