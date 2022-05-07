@@ -662,7 +662,6 @@ func crosRepairActions() map[string]*Action {
 			},
 			RecoveryActions: []string{
 				"Install OS in recovery mode by booting from servo USB-drive",
-				"Quick provision OS",
 				"Repair by powerwash",
 			},
 			ExecName: "cros_has_critical_kernel_error",
