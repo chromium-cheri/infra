@@ -39,6 +39,30 @@
       },
       "revId": "2107ceefbe919f150fb1076172f2690e2b71dffe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37eacb41_4b4b914a",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/createrepair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-05-07T00:32:32Z",
+      "side": 1,
+      "message": "I think we should keep it as a special case.\n\nNot scheduling a task on a ready DUT is a different type of mistake. The catch-all case at the bottom means that we forgot to handle this state. I want the message that we return if we try to schedule a task on the ready DUT to more strongly imply that the caller made a mistake.",
+      "parentUuid": "21636e1c_ee7f2e5d",
+      "range": {
+        "startLine": 104,
+        "startChar": 1,
+        "endLine": 105,
+        "endChar": 102
+      },
+      "revId": "2107ceefbe919f150fb1076172f2690e2b71dffe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
