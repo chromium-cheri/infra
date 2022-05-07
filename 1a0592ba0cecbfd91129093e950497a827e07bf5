@@ -16,6 +16,24 @@
       "message": "I don\u0027t think this is necessary if `TrigType: cron.DAILY`.",
       "revId": "1a0592ba0cecbfd91129093e950497a827e07bf5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b064a51_98cdc445",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/dumper.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2022-05-07T00:05:32Z",
+      "side": 1,
+      "message": "You are probably right, but having that shouldn\u0027t effect anything. It only means that the job will run at 12:20am every day IIUC the code correctly.",
+      "parentUuid": "dddca46a_0f882ebb",
+      "revId": "1a0592ba0cecbfd91129093e950497a827e07bf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
