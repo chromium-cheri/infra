@@ -16,6 +16,24 @@
       "message": "Why not delete?",
       "revId": "75ca513e2ce66f1b1c36daee267c552c7ce567df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfdb4d95_2c193e16",
+        "filename": "go/src/infra/cros/karte/staticcheck.conf",
+        "patchSetId": 3
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-05-07T00:01:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df079df5_ac32ddf2",
+      "revId": "75ca513e2ce66f1b1c36daee267c552c7ce567df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
