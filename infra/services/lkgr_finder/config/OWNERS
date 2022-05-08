@@ -1,4 +1,3 @@
-per-file chromium_cfg.pyl=machenbach@chromium.org
-per-file chromium_cfg.pyl=tmrts@chromium.org
-per-file v8_cfg.pyl=machenbach@chromium.org
-per-file v8_cfg.pyl=tmrts@chromium.org
+per-file *=alexschulze@chromium.org
+per-file *=machenbach@chromium.org
+per-file *=tmrts@chromium.org
