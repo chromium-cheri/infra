@@ -52,6 +52,24 @@
       "parentUuid": "e3e4696c_6358802f",
       "revId": "288906712d4320bbafb3386f0bd63e5fb618bba9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b77938a5_73baf1de",
+        "filename": "go/src/infra/cros/karte/cli/persist_action_range.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-05-08T05:03:30Z",
+      "side": 1,
+      "message": "Wrapping the `inner run` error with the name of the current command rather than `inner run` is pretty standard in our own.",
+      "parentUuid": "7faa33a9_fb3c99da",
+      "revId": "288906712d4320bbafb3386f0bd63e5fb618bba9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
