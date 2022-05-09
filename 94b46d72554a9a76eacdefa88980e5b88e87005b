@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2d619c3_19d10eff",
+        "filename": "appengine_module/gae_ts_mon/README.md",
+        "patchSetId": 11
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-05-09T16:20:44Z",
+      "side": 1,
+      "message": "This doc is formatted in the markup language, and this line will be displayed as follows.\n\n```\nRecommended. You need to follow the go/mon........\n```\n\nIf the intent was to break the line, then you can add 2 trailing spaces to insert a \u003cbr\u003e. Also, highlighting *Recommended* in bold would be a good choice. If the intent was to continue the line, consider placing them as shown above so that the raw format gets closer to the rendered output in browser.\n\nSame for *Deprecated* below",
+      "range": {
+        "startLine": 69,
+        "startChar": 4,
+        "endLine": 69,
+        "endChar": 15
+      },
+      "revId": "94b46d72554a9a76eacdefa88980e5b88e87005b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
