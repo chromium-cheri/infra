@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d06fc04_56cb0ab5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-05-09T23:45:24Z",
+      "side": 1,
+      "message": "this is a k8s secret?  Should be documented somewhere, e.g. add to a readme in this repo.",
+      "range": {
+        "startLine": 11,
+        "startChar": 13,
+        "endLine": 11,
+        "endChar": 71
+      },
+      "revId": "dc61df7adc93064a7a68485187739a85d2188b1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
