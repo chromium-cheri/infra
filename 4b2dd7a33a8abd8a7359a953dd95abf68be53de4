@@ -140,6 +140,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e61aad07_425aef54",
+        "filename": "go/src/infra/rts/cmd/rts-ml-chromium/gen_training_data.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2022-05-09T23:28:36Z",
+      "side": 1,
+      "message": "Added as comment in code",
+      "parentUuid": "a0bb1559_72cdb65d",
+      "revId": "4b2dd7a33a8abd8a7359a953dd95abf68be53de4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "49a14a4b_bb621a33",
@@ -153,6 +171,24 @@
       "writtenOn": "2022-05-09T19:35:23Z",
       "side": 1,
       "message": "Like ml.go, this should just get the unique days for the period of interest (from 6 months before the earliest day to the day before the latest day)",
+      "revId": "4b2dd7a33a8abd8a7359a953dd95abf68be53de4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "169d75ad_a7117c4e",
+        "filename": "go/src/infra/rts/cmd/rts-ml-chromium/gen_training_data.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2022-05-09T23:28:36Z",
+      "side": 1,
+      "message": "Added as comment in code",
+      "parentUuid": "49a14a4b_bb621a33",
       "revId": "4b2dd7a33a8abd8a7359a953dd95abf68be53de4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -174,6 +210,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb40b3cd_f3751c67",
+        "filename": "go/src/infra/rts/cmd/rts-ml-chromium/gen_training_data.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2022-05-09T23:28:36Z",
+      "side": 1,
+      "message": "Added as comment in code",
+      "parentUuid": "c51e2791_74578ce1",
+      "revId": "4b2dd7a33a8abd8a7359a953dd95abf68be53de4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7e7e9ebe_d2de00bc",
@@ -187,6 +241,24 @@
       "writtenOn": "2022-05-09T19:35:23Z",
       "side": 1,
       "message": "This has been getting ripped almost directly from the rts history queries. This is the individual build ids that occurred in the time period, including the day they ran to combine the stability info and the change/ps for debugging and grouping (since the distance can be calculated per ps)",
+      "revId": "4b2dd7a33a8abd8a7359a953dd95abf68be53de4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eaad18d0_84427908",
+        "filename": "go/src/infra/rts/cmd/rts-ml-chromium/gen_training_data.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2022-05-09T23:28:36Z",
+      "side": 1,
+      "message": "Added as comment in code",
+      "parentUuid": "7e7e9ebe_d2de00bc",
       "revId": "4b2dd7a33a8abd8a7359a953dd95abf68be53de4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -208,6 +280,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4d149a6_bb09334b",
+        "filename": "go/src/infra/rts/cmd/rts-ml-chromium/gen_training_data.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2022-05-09T23:28:36Z",
+      "side": 1,
+      "message": "Added as comment in code",
+      "parentUuid": "3e156807_66495cd4",
+      "revId": "4b2dd7a33a8abd8a7359a953dd95abf68be53de4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f644e0b3_339783e1",
@@ -221,6 +311,24 @@
       "writtenOn": "2022-05-09T19:35:23Z",
       "side": 1,
       "message": "This query should just combine the builds for an attempt with the attempt",
+      "revId": "4b2dd7a33a8abd8a7359a953dd95abf68be53de4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5246c632_150b5378",
+        "filename": "go/src/infra/rts/cmd/rts-ml-chromium/gen_training_data.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2022-05-09T23:28:36Z",
+      "side": 1,
+      "message": "Added as comment in code",
+      "parentUuid": "f644e0b3_339783e1",
       "revId": "4b2dd7a33a8abd8a7359a953dd95abf68be53de4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -242,6 +350,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f646925_9cb3098e",
+        "filename": "go/src/infra/rts/cmd/rts-ml-chromium/gen_training_data.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 458,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2022-05-09T23:28:36Z",
+      "side": 1,
+      "message": "Added as comment in code",
+      "parentUuid": "78a15951_d7d26b2a",
+      "revId": "4b2dd7a33a8abd8a7359a953dd95abf68be53de4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0b8e814e_5d72428a",
@@ -255,6 +381,24 @@
       "writtenOn": "2022-05-09T19:35:23Z",
       "side": 1,
       "message": "This query combines the results with their builds. These are the unique tests for each build. Also critically this does the deflaking. If a single result was expected, we consider this test to have passed for this build",
+      "revId": "4b2dd7a33a8abd8a7359a953dd95abf68be53de4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6ac5d7a_56b4e4e0",
+        "filename": "go/src/infra/rts/cmd/rts-ml-chromium/gen_training_data.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 488,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2022-05-09T23:28:36Z",
+      "side": 1,
+      "message": "Added as comment in code",
+      "parentUuid": "0b8e814e_5d72428a",
       "revId": "4b2dd7a33a8abd8a7359a953dd95abf68be53de4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -276,6 +420,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c224c924_0e9696ae",
+        "filename": "go/src/infra/rts/cmd/rts-ml-chromium/gen_training_data.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 522,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2022-05-09T23:28:36Z",
+      "side": 1,
+      "message": "Added as comment in code",
+      "parentUuid": "7a998840_b1606641",
+      "revId": "4b2dd7a33a8abd8a7359a953dd95abf68be53de4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3d62fc77_37096c0c",
@@ -289,6 +451,24 @@
       "writtenOn": "2022-05-09T19:35:23Z",
       "side": 1,
       "message": "Finally we combine the entries into the cq attempt to avoid duplicate affected_files. The examples themselves are aggregated in an array, prioritizing the failures to ensure we capture as many as we can and limiting the entries to avoid the max row limit of bigquery",
+      "revId": "4b2dd7a33a8abd8a7359a953dd95abf68be53de4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10e5ba9d_f26ed30f",
+        "filename": "go/src/infra/rts/cmd/rts-ml-chromium/gen_training_data.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 557,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2022-05-09T23:28:36Z",
+      "side": 1,
+      "message": "Added as comment in code",
+      "parentUuid": "3d62fc77_37096c0c",
       "revId": "4b2dd7a33a8abd8a7359a953dd95abf68be53de4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -468,6 +648,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "95546e02_e2b08495",
+        "filename": "go/src/infra/rts/cmd/rts-ml-chromium/ml.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2022-05-09T23:28:36Z",
+      "side": 1,
+      "message": "Added as comment in code",
+      "parentUuid": "086a3563_65587352",
+      "revId": "4b2dd7a33a8abd8a7359a953dd95abf68be53de4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b1d8d9d3_d6425ab1",
@@ -481,6 +679,24 @@
       "writtenOn": "2022-05-09T19:35:23Z",
       "side": 1,
       "message": "This is all the distinct/unique tests that occurred during the period of interest, ignoring the day on which it happened. We can\u0027t just look at the tests in the summary on that day since if the test didn\u0027t run on a day, it wouldn\u0027t appear in the daily summary and we can get gaps",
+      "revId": "4b2dd7a33a8abd8a7359a953dd95abf68be53de4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68fc9afc_36a8aef1",
+        "filename": "go/src/infra/rts/cmd/rts-ml-chromium/ml.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2022-05-09T23:28:36Z",
+      "side": 1,
+      "message": "Added as comment in code",
+      "parentUuid": "b1d8d9d3_d6425ab1",
       "revId": "4b2dd7a33a8abd8a7359a953dd95abf68be53de4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -502,6 +718,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2300150_edc84cbf",
+        "filename": "go/src/infra/rts/cmd/rts-ml-chromium/ml.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2022-05-09T23:28:36Z",
+      "side": 1,
+      "message": "Added as comment in code",
+      "parentUuid": "91bc0b13_b8c5928c",
+      "revId": "4b2dd7a33a8abd8a7359a953dd95abf68be53de4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "be855917_bbf3ac78",
@@ -515,6 +749,24 @@
       "writtenOn": "2022-05-09T19:35:23Z",
       "side": 1,
       "message": "This is to aggregate the period leading up to the day of interest. For instance if we were looking for tests that failed 4/15, we want to get the test\u0027s fail/run counts for the days leading up to that day, we can\u0027t use todays or we\u0027d be telling the model that it will have failed",
+      "revId": "4b2dd7a33a8abd8a7359a953dd95abf68be53de4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "995b5879_a9661887",
+        "filename": "go/src/infra/rts/cmd/rts-ml-chromium/ml.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2022-05-09T23:28:36Z",
+      "side": 1,
+      "message": "Added as comment in code",
+      "parentUuid": "be855917_bbf3ac78",
       "revId": "4b2dd7a33a8abd8a7359a953dd95abf68be53de4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
