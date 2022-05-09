@@ -122,6 +122,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4beb5c2e_3158adca",
+        "filename": "appengine_module/gae_ts_mon/README.md",
+        "patchSetId": 9
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1530772
+      },
+      "writtenOn": "2022-05-09T12:18:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7234a842_d4989258",
+      "revId": "73f539a181e60eb5d226a6d3579122b8910d1bb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4d6fd4d1_d994006a",
@@ -188,6 +206,24 @@
       "side": 1,
       "message": "please add unit tests to verify that\n- initialize_deprecated() uses PRODXMON_SERVICE_ACCOUNT_EMAIL\n- initialize() uses the default service account, if the new param is not specified. \n- initialize() uses the given service account, if specified.",
       "parentUuid": "14259089_7154d42f",
+      "revId": "73f539a181e60eb5d226a6d3579122b8910d1bb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45fe5359_7ba63f4b",
+        "filename": "appengine_module/gae_ts_mon/config.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1530772
+      },
+      "writtenOn": "2022-05-09T12:18:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0700ae0f_10c34277",
       "revId": "73f539a181e60eb5d226a6d3579122b8910d1bb6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
