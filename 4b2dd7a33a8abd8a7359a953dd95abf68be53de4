@@ -71,6 +71,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7ede524d_fb7e0a51",
+        "filename": "go/src/infra/rts/cmd/rts-ml-chromium/gen_training_data.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2022-05-09T20:21:22Z",
+      "side": 1,
+      "message": "I\u0027m not sure what you\u0027re suggesting. How did you go about reviewing Nodir\u0027s queries? Large portions of these are still derived from those",
+      "parentUuid": "a05c0111_70d187b8",
+      "revId": "4b2dd7a33a8abd8a7359a953dd95abf68be53de4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a0bb1559_72cdb65d",
         "filename": "go/src/infra/rts/cmd/rts-ml-chromium/gen_training_data.go",
         "patchSetId": 16
@@ -464,6 +482,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1aee62a_93d1de90",
+        "filename": "go/src/infra/rts/cmd/rts-ml-chromium/ml_cli_logit.py",
+        "patchSetId": 16
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2022-05-09T20:21:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "51762694_9812633f",
+      "revId": "4b2dd7a33a8abd8a7359a953dd95abf68be53de4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9c2c5158_886aa0a5",
@@ -548,6 +584,24 @@
       "side": 1,
       "message": "When you\u0027re just looking for what the recall is for X savings or vice versa and you can\u0027t figure it out because it\u0027s missing, or you think something is plain wrong because seemlingly arbitrary thresholds are missing.",
       "parentUuid": "3029f8b1_3fdad946",
+      "revId": "4b2dd7a33a8abd8a7359a953dd95abf68be53de4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "466bb7dc_4d82c9f0",
+        "filename": "go/src/infra/rts/presubmit/eval/util.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2022-05-09T20:21:22Z",
+      "side": 1,
+      "message": "This will only not print identical thresholds though. Unless there\u0027s a reason the index of identical thresholds matters I don\u0027t think this should adversely affect anything",
+      "parentUuid": "49374658_07a0cd5a",
       "revId": "4b2dd7a33a8abd8a7359a953dd95abf68be53de4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
