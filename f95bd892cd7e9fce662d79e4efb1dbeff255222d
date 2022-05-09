@@ -45,6 +45,54 @@
       },
       "revId": "f95bd892cd7e9fce662d79e4efb1dbeff255222d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7bb3bfd_34f76a08",
+        "filename": "go/src/infra/appengine/weetbix/internal/span/init_db.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-05-09T23:53:24Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0891dd03_56711a74",
+      "range": {
+        "startLine": 422,
+        "startChar": 19,
+        "endLine": 422,
+        "endChar": 28
+      },
+      "revId": "f95bd892cd7e9fce662d79e4efb1dbeff255222d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a35fab35_eb72f5b3",
+        "filename": "go/src/infra/appengine/weetbix/internal/span/init_db.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-05-09T23:53:24Z",
+      "side": 1,
+      "message": "I see. Let\u0027s do an average-of-averages.",
+      "parentUuid": "615e44e8_5650ce68",
+      "range": {
+        "startLine": 421,
+        "startChar": 0,
+        "endLine": 422,
+        "endChar": 29
+      },
+      "revId": "f95bd892cd7e9fce662d79e4efb1dbeff255222d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
