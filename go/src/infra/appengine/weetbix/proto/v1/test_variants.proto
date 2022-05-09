@@ -1,0 +1,188 @@
+// Copyright 2022 The Chromium Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+syntax = "proto3";
+
+package weetbix.v1;
+
+option go_package = "infra/appengine/weetbix/proto/v1;weetbixpb";
+
+import "infra/appengine/weetbix/proto/v1/common.proto";
+
+// Provides methods to obtain statistics about test variants.
+service TestVariants {
+    // Reads test variant signals relevant to presubmit. Intended for
+    // use by recipes to inform exoneration decisions.
+    //
+    // TODO(crbug.com/1314194): This is an experimental RPC implemented for
+    // Chrome CQ exoneration and is subject to change or removal.
+    //
+    // Changes to this RPC should comply with https://google.aip.dev/231.
+    rpc QueryPresubmitSignals(QueryTestVariantPresubmitSignalsRequest)
+        returns (QueryTestVariantPresubmitSignalsResponse) {};
+}
+
+// This was designed as a google.aip.dev/136 custom method
+// instead of google.aip.dev/231 BatchGet as there were concerns
+// getting recipes to encode test names and variants into a resource
+// name may be error-prone.
+message QueryTestVariantPresubmitSignalsRequest {
+    // The LUCI Project for which test variants should be looked up.
+    string project = 1;
+
+    // The list of test variants to retrieve results for.
+    // At most 1,000 test variants may be specified in one request.
+    repeated TestVariantIdentifier test_variants = 2;
+}
+
+// The identity of a test variant.
+message TestVariantIdentifier {
+    // A unique identifier of the test in a LUCI project.
+    string test_id = 1;
+
+    // Description of one specific way of running the test,
+    // e.g. a specific bucket, builder and a test suite.
+    Variant variant = 2;
+}
+
+message QueryTestVariantPresubmitSignalsResponse {
+    // The test variant presubmit signals requested.
+    // Test variants are returned in the order they were requested.
+    repeated TestVariantPresubmitSignals signals = 1;
+}
+
+// Signals relevant to determining whether a test variant should be
+// exonerated in presubmit.
+message TestVariantPresubmitSignals {
+    // A unique identifier of the test in a LUCI project.
+    string test_id = 1;
+
+    // Description of one specific way of running the test,
+    // e.g. a specific bucket, builder and a test suite.
+    Variant variant = 2;
+
+    // Captures the number of verdicts for which the first test run failed,
+    // of the last 10 verdicts (or 24 hours, whichever is less).
+    //
+    // Example exoneration criteria:
+    //  Exonerate if value >= 5 (i.e. at least 5 verdicts had
+    //    the first test run fail).
+    //  Do not exonerate if (denominator - value) >= 6. (I.E. at least 6
+    //    verdicts had the first test run pass).
+    //  Otherwise, if denominator < 10 verdicts, determine if you prefer to
+    //   fail-open or fail-closed.
+    //
+    // This example criteria limits false exoneration occurances to an average
+    // of 1 CL per year, assuming:
+    // - a bad CL (CL that actually breaks a given test) rate of 0.1%,
+    // - 1,000 CLs tested per day,
+    // - 1,000,000 tests run per CL
+    // It results in ~5 CLs incorrectly not exonerated per deterministic test
+    // breakage (plus more depending on ingestion latency), absent other
+    // exoneration strategies.
+    //
+    // See HighFlakeSignal for more details about signal design and usage.
+    HighFlakeSignal high_flake = 3;
+
+    // Captures the number of verdicts which had the first test run fail
+    // and the second test run pass, using the last 12 hours of data.
+    //
+    // See LowFlakeSignal for more details about signal design and usage.
+    LowFlakeSignal low_flake_12h = 4;
+
+    // Captures the number of verdicts which had the first test run fail
+    // and the second test run pass, using the last 24 hours of data.
+    //
+    // Example criteria:
+    // - Exonerate if >= 3 CLs over long (24h) period and >= 1 CLs over
+    //   short period (12h).
+    // - Otherwise, consider retrying the test run a few times.
+    //
+    // See LowFlakeSignal for more details about signal design and usage.
+    LowFlakeSignal low_flake_24h = 5;
+}
+
+// LowFlakeSignal is a signal for the detection of test variants
+// whose test runs are failing in a less-flaky way, e.g. those with a
+// run-level failure rate of between 0 and ~90%.
+//
+// A run captures all test results in one lowest-level ResultDB invocation,
+// e.g. a single swarming task.
+// For the purposes of this signal, a run with one or more EXPECTED test
+// results is considered a pass, and a run with only UNEXPECTED test results
+// is considered a fail.
+//
+// This signal is only suitable for detecting tests with low to
+// moderate failure rates, as it only uses runs with passes to
+// identify flakiness.
+// This is to exclude the effect of bad CLs (CLs which break the test
+// by making it deterministically fail with an UNEXPECTED result).
+//
+// If runs with passes are not occuring (e.g. because the test
+// is broken and deterministically failing), there will be no signal.
+// There will also be no signal if builders are not configured to
+// retry failed test runs at least occasionally, so as to obtain
+// some passes upon retry for test runs that failed initially.
+// (And thereby demonstrate the test is flaky, not just broken by
+// the CL under test.)
+message LowFlakeSignal {
+    // The number of verdicts in which the first test run
+    // FAILED, and second test run PASSED. (See LowFlakeSignal
+    // for meaning of a failed and passed test run.)
+    //
+    // This signal is designed not to be affected by bad CLs
+    // (i.e. CLs which break the test such that is starts failing
+    // deterministically) and as such, the criteria for detecting
+    // flaky tests using this method can be made more sensitive than
+    // for HighFlakeSignal.
+    int64 signal = 1;
+
+    // The number of verdicts in in which the first or second
+    // test run PASSED.
+    // I.E. The verdict has test runs: (PASSED) or (FAILED, PASSED).
+    // Dividing flake_signal by flake_denominator will yield an estimate of
+    // the likelihood the test fails in a given independent test run.
+    int64 denominator = 2;
+}
+
+// HighFlakeSignal is a signal for the detection of test variants
+// whose test runs are failing in a highly-flaky way, e.g. from
+// ~80% up to 100% flaky (i.e. deterministically failing).
+//
+// A run captures all test results in one lowest-level ResultDB invocation,
+// e.g. a single swarming task.
+// For the purposes of this signal, a run with one or more EXPECTED test
+// results is considered a pass, and a run with only UNEXPECTED test results
+// is considered a fail.
+//
+// This signal is most appropriate for the detection of tests which are
+// failing at higher rates, with a focus on deterministically and
+// almost-deterministically failing tests.
+//
+// It is not suitable for detection of tests with lower levels of flakiness as
+// the signal is affected by bad CLs (CLs which break the test),
+// which means setting low thresholds could lead to falsely exonerating
+// test failures caused by bad CLs and thereby falsely accepting those CLs.
+message HighFlakeSignal {
+    // The number of verdicts in which the first run of the test failed.
+    //
+    // This signal is produced both:
+    // - test flakiness (and deterministic failures) on Good CLs
+    //   (the signal we wish to measure), and
+    // - bad CLs breaking the test.
+    //
+    // As this signal is designed to detect highly-flaky or
+    // deterministically failing tests, we cannot rely on only using runs
+    // with passes to measure flakiness (like LowFlakeSignal).
+    // As such, the detection criteria for this signal should be more
+    // onerous than for LowFlakeSignal to avoid falsely exonerating test
+    // failures only caused by some bad CLs.
+    int64 signal = 3;
+
+    // The total number of verdicts over the period that the signal was measured.
+    // Dividing signal by denominator will yield an estimate of the 
+    // likelihood ((the CL is bad) OR (the CL is good and the test failed in an
+    //             independent test run)).
+    int64 denominator = 4;
+}
