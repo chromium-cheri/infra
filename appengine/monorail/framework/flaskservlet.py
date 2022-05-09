@@ -159,7 +159,9 @@ class FlaskServlet(object):
 
     except permissions.BannedUserException as e:
       logging.warning('The user has been banned')
-      #TODO: reidrect to userbanned page
+      url = framework_helpers.FormatAbsoluteURL(
+          self.mr, urls.BANNED, include_project=False, copy_params=False)
+      self.redirect(url, abort=True)
 
     except ratelimiter.RateLimitExceeded as e:
       logging.info('RateLimitExceeded Exception %s', e)
@@ -339,7 +341,7 @@ class FlaskServlet(object):
       page_data.update(self.GatherPageData(mr))
       page_data.update(mr.form_overrides)
       template_helpers.ExpandLabels(page_data)
-      # self._RecordVisitTime(mr)
+      self._RecordVisitTime(mr)
 
     return page_data
 
@@ -380,6 +382,15 @@ class FlaskServlet(object):
       String URL to redirect the user to, or None if response was already sent.
     """
     raise servlet_helpers.MethodNotSupportedError()
+
+  def _FormHandlerURL(self, path):
+    """Return the form handler for the main form on a page."""
+    if path.endswith('/'):
+      return path + 'edit.do'
+    elif path.endswith('.do'):
+      return path  # This happens as part of PleaseCorrect().
+    else:
+      return path + '.do'
 
   # pylint: disable=unused-argument
   def GatherPageData(self, mr):
@@ -637,8 +648,7 @@ class FlaskServlet(object):
         mr.auth.user_id, xsrf.XHR_SERVLET_PATH)
     # Always add other anti-xsrf tokens when the user is logged in.
     if mr.auth.user_id:
-      # TODO: (crbug.com/monorail/10871)
-      # form_token_path = self._FormHandlerURL(mr.request.path)
+      form_token_path = self._FormHandlerURL(mr.request.path)
       form_token_path = '/'
       base_data['form_token'] = xsrf.GenerateToken(
           mr.auth.user_id, form_token_path)
@@ -818,3 +828,18 @@ class FlaskServlet(object):
       flask.abort(302)
     else:
       flask.redirect(url)
+
+  def PleaseCorrect(self, mr, **echo_data):
+    """Show the same form again so that the user can correct their input."""
+    mr.PrepareForReentry(echo_data)
+    self.get()
+
+  def _RecordVisitTime(self, mr, now=None):
+    """Record the signed in user's last visit time, if possible."""
+    now = now or int(time.time())
+    if not settings.read_only and mr.auth.user_id:
+      user_pb = mr.auth.user_pb
+      if (user_pb.last_visit_timestamp <
+          now - framework_constants.VISIT_RESOLUTION):
+        user_pb.last_visit_timestamp = now
+        self.services.user.UpdateUser(mr.cnxn, user_pb.user_id, user_pb)
