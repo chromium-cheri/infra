@@ -87,6 +87,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9a471e1_2ea102d5",
+        "filename": "appengine_module/gae_ts_mon/README.md",
+        "patchSetId": 9
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1530772
+      },
+      "writtenOn": "2022-05-09T12:08:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f0c08192_abbfdac7",
+      "revId": "73f539a181e60eb5d226a6d3579122b8910d1bb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7234a842_d4989258",
@@ -286,6 +304,72 @@
         "startChar": 4,
         "endLine": 88,
         "endChar": 34
+      },
+      "revId": "73f539a181e60eb5d226a6d3579122b8910d1bb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7b4d1b9_61f4b366",
+        "filename": "appengine_module/gae_ts_mon/config.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1530772
+      },
+      "writtenOn": "2022-05-09T12:08:37Z",
+      "side": 1,
+      "message": "I\u0027ve done the following: \n`initialize_adhoc`: Contains all logic, has a param \"use_service_account\" to flip between new and old flow. Defaults to use_service_account\u003dTrue\n`initialize_prod`: Invokes `initialize_adhoc` with use_service_account\u003dFalse \n`initialize`: Invokes `initialize_adhoc` with use_service_account\u003dTrue  \n\nI wanted to avoid copying the same logic otherwise the coverage tests will fail.\n  \nPSA, which email/group?",
+      "parentUuid": "b3a5233b_0c0cac54",
+      "range": {
+        "startLine": 88,
+        "startChar": 4,
+        "endLine": 88,
+        "endChar": 34
+      },
+      "revId": "73f539a181e60eb5d226a6d3579122b8910d1bb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2e5852b_abed8e02",
+        "filename": "appengine_module/gae_ts_mon/config.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1530772
+      },
+      "writtenOn": "2022-05-09T12:08:37Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d814872c_c8168e21",
+      "revId": "73f539a181e60eb5d226a6d3579122b8910d1bb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d68ff1f9_17775afa",
+        "filename": "appengine_module/gae_ts_mon/config.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1530772
+      },
+      "writtenOn": "2022-05-09T12:08:37Z",
+      "side": 1,
+      "message": "I\u0027ve gone with \"use_service_account\" seeing that it takes a bool now.",
+      "parentUuid": "abcd0434_3687ceac",
+      "range": {
+        "startLine": 88,
+        "startChar": 4,
+        "endLine": 88,
+        "endChar": 28
       },
       "revId": "73f539a181e60eb5d226a6d3579122b8910d1bb6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
