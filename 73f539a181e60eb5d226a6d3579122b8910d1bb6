@@ -139,6 +139,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8444394c_124ab1b1",
+        "filename": "appengine_module/gae_ts_mon/config.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1530772
+      },
+      "writtenOn": "2022-05-09T12:10:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d6fd4d1_d994006a",
+      "revId": "73f539a181e60eb5d226a6d3579122b8910d1bb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "14259089_7154d42f",
@@ -365,6 +383,30 @@
       "side": 1,
       "message": "I\u0027ve gone with \"use_service_account\" seeing that it takes a bool now.",
       "parentUuid": "abcd0434_3687ceac",
+      "range": {
+        "startLine": 88,
+        "startChar": 4,
+        "endLine": 88,
+        "endChar": 28
+      },
+      "revId": "73f539a181e60eb5d226a6d3579122b8910d1bb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbc6627c_129682e8",
+        "filename": "appengine_module/gae_ts_mon/config.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1530772
+      },
+      "writtenOn": "2022-05-09T12:10:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d68ff1f9_17775afa",
       "range": {
         "startLine": 88,
         "startChar": 4,
