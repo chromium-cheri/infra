@@ -175,6 +175,7 @@ func TestIngestTestVerdicts(t *testing.T) {
 					WithUnexpectedCount(1).
 					WithSkippedCount(0).
 					WithIsExonerated(false).
+					WithPassedCount(0).
 					WithoutPassedAvgDuration().
 					Build(),
 				tvBuilder.WithTestID("test_id_1").
@@ -183,6 +184,7 @@ func TestIngestTestVerdicts(t *testing.T) {
 					WithUnexpectedCount(1).
 					WithSkippedCount(0).
 					WithIsExonerated(false).
+					WithPassedCount(1).
 					WithPassedAvgDuration(time.Second).
 					Build(),
 				tvBuilder.WithTestID("test_id_2").
@@ -191,6 +193,7 @@ func TestIngestTestVerdicts(t *testing.T) {
 					WithUnexpectedCount(1).
 					WithSkippedCount(0).
 					WithIsExonerated(false).
+					WithPassedCount(2).
 					WithPassedAvgDuration(time.Second * 2).
 					Build(),
 				tvBuilder.WithTestID("test_id_2").
@@ -199,6 +202,7 @@ func TestIngestTestVerdicts(t *testing.T) {
 					WithUnexpectedCount(1).
 					WithSkippedCount(0).
 					WithIsExonerated(true).
+					WithPassedCount(2).
 					WithPassedAvgDuration(time.Second).
 					Build(),
 			})

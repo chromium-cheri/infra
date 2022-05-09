@@ -418,6 +418,9 @@ CREATE TABLE TestVerdicts (
   -- Whether the test verdict was exonerated.
   IsExonerated BOOL NOT NULL,
 
+  -- How many passed test results this verdict includes.
+  PassedCount INT64 NOT NULL,
+
   -- How long a passed test execution took on average, in microseconds.
   PassedAvgDurationUsec INT64,
 

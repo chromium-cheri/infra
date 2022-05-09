@@ -89,6 +89,7 @@ type TestVerdict struct {
 	UnexpectedCount              int64
 	SkippedCount                 int64
 	IsExonerated                 bool
+	PassedCount                  int64
 	PassedAvgDuration            *time.Duration
 	HasUnsubmittedChanges        bool
 	HasContributedToClSubmission bool
@@ -100,7 +101,7 @@ func ReadTestVerdicts(ctx context.Context, keys spanner.KeySet, fn func(tv *Test
 	var b spanutil.Buffer
 	fields := []string{
 		"Project", "TestId", "PartitionTime", "VariantHash", "IngestedInvocationId", "SubRealm", "ExpectedCount",
-		"UnexpectedCount", "SkippedCount", "IsExonerated", "PassedAvgDurationUsec", "HasUnsubmittedChanges",
+		"UnexpectedCount", "SkippedCount", "IsExonerated", "PassedCount", "PassedAvgDurationUsec", "HasUnsubmittedChanges",
 		"HasContributedToClSubmission",
 	}
 	return span.Read(ctx, "TestVerdicts", keys, fields).Do(
@@ -119,6 +120,7 @@ func ReadTestVerdicts(ctx context.Context, keys spanner.KeySet, fn func(tv *Test
 				&tv.UnexpectedCount,
 				&tv.SkippedCount,
 				&tv.IsExonerated,
+				&tv.PassedCount,
 				&passedAvgDurationUsec,
 				&tv.HasUnsubmittedChanges,
 				&tv.HasContributedToClSubmission,
@@ -288,6 +290,7 @@ func (tvr *TestVerdict) SaveUnverified(ctx context.Context) {
 		"UnexpectedCount":              tvr.UnexpectedCount,
 		"SkippedCount":                 tvr.SkippedCount,
 		"IsExonerated":                 tvr.IsExonerated,
+		"PassedCount":                  tvr.PassedCount,
 		"PassedAvgDurationUsec":        passedAvgDuration,
 		"HasUnsubmittedChanges":        tvr.HasUnsubmittedChanges,
 		"HasContributedToClSubmission": tvr.HasContributedToClSubmission,
