@@ -46,8 +46,8 @@ func PrintResults(res *evalpb.Results, w io.Writer, minChangeRecall float32) err
 
 	p.printf("ChangeRecall | Savings | TestRecall | Distance\n")
 	p.printf("----------------------------------------------\n")
-	for _, t := range res.Thresholds {
-		if t.ChangeRecall < minChangeRecall {
+	for i, t := range res.Thresholds {
+		if t.ChangeRecall < minChangeRecall || (i > 0 && t.ChangeRecall == res.Thresholds[i-1].ChangeRecall && t.Savings == res.Thresholds[i-1].Savings && t.TestRecall == res.Thresholds[i-1].TestRecall) {
 			continue
 		}
 		p.printf(
