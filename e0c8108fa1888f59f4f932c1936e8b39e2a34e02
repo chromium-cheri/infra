@@ -34,6 +34,24 @@
       "parentUuid": "8696ecdb_d1acaf80",
       "revId": "e0c8108fa1888f59f4f932c1936e8b39e2a34e02",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97a201ef_9bef948f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2022-05-09T15:18:35Z",
+      "side": 1,
+      "message": "They actually already do. This service is only used to query Swarming a few times to get information about leased DUTs, and isn\u0027t called from the test-launching commands.",
+      "parentUuid": "5c6d18da_cbc84cd0",
+      "revId": "e0c8108fa1888f59f4f932c1936e8b39e2a34e02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
