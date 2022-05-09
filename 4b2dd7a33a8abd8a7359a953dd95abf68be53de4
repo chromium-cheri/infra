@@ -35,6 +35,40 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbb1246a_e9adc1b7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2022-05-09T19:41:41Z",
+      "side": 1,
+      "message": "Still need to do a pass over some parts of logic.",
+      "revId": "4b2dd7a33a8abd8a7359a953dd95abf68be53de4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a05c0111_70d187b8",
+        "filename": "go/src/infra/rts/cmd/rts-ml-chromium/gen_training_data.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2022-05-09T19:41:41Z",
+      "side": 1,
+      "message": "Just going to put this here again so it\u0027s unresolved, since the last place I left it, it can only be in the resolved state.\n\nSome of the functions don\u0027t appear to be used. Could you add comments calling that out and explaining why they\u0027re there. Or maybe I missed something.\n\nFurther, while the SQL looks good, given that this is a XXXXXXL CL, it\u0027d help validate it if there were some sql queries in this CL, in a readme per se, that allow us to cross check the outputs of the query, as if it were a black box.\n\nRoughly something like this:\nSELECT COUNT(time) FROM rdb\nWHERE NOT flake AND all_unexpected\n  AND test_id \u003d X\n  AND date BETWEEN Y and Z.\n  \nThen, we\u0027d go run the big query (sans sampling) and as well as this smaller one for some date range and compare the results.",
+      "revId": "4b2dd7a33a8abd8a7359a953dd95abf68be53de4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a0bb1559_72cdb65d",
