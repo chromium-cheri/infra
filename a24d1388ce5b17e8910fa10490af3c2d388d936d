@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da62bd2e_3bc4bdfc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2022-05-09T22:18:05Z",
+      "side": 1,
+      "message": "It looks like this file is only covered by the root level OWNERS file.\n\nRobbie, could you figure out what a more accurately scoped owners file would be?",
+      "revId": "a24d1388ce5b17e8910fa10490af3c2d388d936d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
