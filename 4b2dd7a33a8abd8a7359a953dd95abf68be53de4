@@ -107,6 +107,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a3fb7448_68352bc7",
+        "filename": "go/src/infra/rts/cmd/rts-ml-chromium/gen_training_data.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2022-05-09T23:04:18Z",
+      "side": 1,
+      "message": "Here\u0027s a command line to run:\n`go run . gen-training-data -model-dir /path/to/your/afg-graph/ -from 2022-02-01 -to 2022-03-31 -out training_data.csv`\nI really think me writing more queries to validate my queries is extremely prone to enforcing any existing errors as well as a huge amount of work for a query that has largely already been approved (https://crrev.com/c/3597237). I was asking how Nodir\u0027s queries were reviewed so we can keep a consistent process since this doesn\u0027t seem right to me",
+      "parentUuid": "874f9545_c8fd0869",
+      "revId": "4b2dd7a33a8abd8a7359a953dd95abf68be53de4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a0bb1559_72cdb65d",
         "filename": "go/src/infra/rts/cmd/rts-ml-chromium/gen_training_data.go",
         "patchSetId": 16
@@ -411,6 +429,24 @@
       "side": 1,
       "message": "Done. Did the same for gen_training_data which could definitely use more eyes if you have bandwidth!",
       "parentUuid": "675019aa_77f53521",
+      "revId": "4b2dd7a33a8abd8a7359a953dd95abf68be53de4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7660569f_defa38e2",
+        "filename": "go/src/infra/rts/cmd/rts-ml-chromium/ml.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2022-05-09T23:04:18Z",
+      "side": 1,
+      "message": "Ah... You probably meant in the actual code. Moving those in now.",
+      "parentUuid": "5a59cb26_fa72389f",
       "revId": "4b2dd7a33a8abd8a7359a953dd95abf68be53de4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

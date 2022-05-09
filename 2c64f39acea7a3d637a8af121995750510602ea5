@@ -16,6 +16,24 @@
       "message": "Should we be using ML in this func or the one that calls it?",
       "revId": "2c64f39acea7a3d637a8af121995750510602ea5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08aa1a3d_95ef829f",
+        "filename": "go/src/infra/rts/cmd/rts-ml-chromium/strategy.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2022-05-09T23:04:18Z",
+      "side": 1,
+      "message": "See the calling function: src/infra/rts/cmd/rts-ml-chromium/select.go The todo is to use the below function instead.",
+      "parentUuid": "08887817_c4c42c0d",
+      "revId": "2c64f39acea7a3d637a8af121995750510602ea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
