@@ -415,6 +415,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "51762694_9812633f",
+        "filename": "go/src/infra/rts/cmd/rts-ml-chromium/ml_cli_logit.py",
+        "patchSetId": 16
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2022-05-09T19:39:08Z",
+      "side": 1,
+      "message": "Move up.",
+      "revId": "4b2dd7a33a8abd8a7359a953dd95abf68be53de4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9c2c5158_886aa0a5",
         "filename": "go/src/infra/rts/cmd/rts-ml-chromium/strategy.go",
         "patchSetId": 16
@@ -479,6 +496,24 @@
       "side": 1,
       "message": "I can undo this but that information is available in the json config file. When is seeing identical thresholds helpful?",
       "parentUuid": "512f3171_0990f53a",
+      "revId": "4b2dd7a33a8abd8a7359a953dd95abf68be53de4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49374658_07a0cd5a",
+        "filename": "go/src/infra/rts/presubmit/eval/util.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2022-05-09T19:39:08Z",
+      "side": 1,
+      "message": "When you\u0027re just looking for what the recall is for X savings or vice versa and you can\u0027t figure it out because it\u0027s missing, or you think something is plain wrong because seemlingly arbitrary thresholds are missing.",
+      "parentUuid": "3029f8b1_3fdad946",
       "revId": "4b2dd7a33a8abd8a7359a953dd95abf68be53de4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
