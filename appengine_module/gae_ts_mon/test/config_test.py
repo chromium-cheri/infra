@@ -33,7 +33,6 @@ class InitializeTest(test_case.TestCase):
     self.mock_state.metrics = copy.copy(interface.state.metrics)
     mock.patch('infra_libs.ts_mon.common.interface.state',
         new=self.mock_state).start()
-
     mock.patch('infra_libs.ts_mon.common.monitors.HttpsMonitor',
                autospec=True).start()
     self.app = webapp2.WSGIApplication()
@@ -45,7 +44,7 @@ class InitializeTest(test_case.TestCase):
 
   @mock.patch('gae_ts_mon.shared.is_python3_env', return_value=False)
   def test_sets_target(self, _mocked_py3_env):
-    config.initialize(self.app, is_local_unittest=False)
+    config.initialize_adhoc(self.app, is_local_unittest=False)
 
     self.assertEqual('sample-app', self.mock_state.target.service_name)
     self.assertEqual('default', self.mock_state.target.job_name)
@@ -60,7 +59,7 @@ class InitializeTest(test_case.TestCase):
             'GAE_SERVICE': 'default',
             'GAE_VERSION': 'v1a',
         }):
-      config.initialize(self.app, is_local_unittest=False)
+      config.initialize_adhoc(self.app, is_local_unittest=False)
 
       self.assertEqual('sample-app', self.mock_state.target.service_name)
       self.assertEqual('default', self.mock_state.target.job_name)
@@ -69,27 +68,27 @@ class InitializeTest(test_case.TestCase):
 
   def test_sets_monitor(self):
     os.environ['SERVER_SOFTWARE'] = 'Production'  # != 'Development'
-    config.initialize(self.app, is_local_unittest=False)
+    config.initialize_adhoc(self.app, is_local_unittest=False)
     self.assertEqual(1, monitors.HttpsMonitor.call_count)
 
   def test_initialize_disallow_None_app(self):
     with self.assertRaises(Exception):
-      config.initialize(app=None, is_local_unittest=False)
+      config.initialize_adhoc(app=None, is_local_unittest=False)
 
   def test_sets_monitor_dev(self):
-    config.initialize(self.app, is_local_unittest=False)
+    config.initialize_adhoc(self.app, is_local_unittest=False)
     self.assertFalse(monitors.HttpsMonitor.called)
     self.assertIsInstance(self.mock_state.global_monitor, monitors.DebugMonitor)
 
   def test_initialize_with_enabled_fn(self):
     is_enabled_fn = mock.Mock()
-    config.initialize(
+    config.initialize_adhoc(
         self.app, is_enabled_fn=is_enabled_fn, is_local_unittest=False)
     self.assertIs(is_enabled_fn, interface.state.flush_enabled_fn)
 
   @mock.patch('gae_ts_mon.config.instrument_wsgi_application')
   def test_initialize_with_local_unittest(self, mock_inst):
-    config.initialize(object(), is_local_unittest=True)
+    config.initialize_adhoc(object(), is_local_unittest=True)
     mock_inst.assert_called()
 
   @mock.patch('gae_ts_mon.exporter.flush_metrics_if_needed', return_value=True)
@@ -115,6 +114,30 @@ class InitializeTest(test_case.TestCase):
   def test_internal_callback(self):
     # Smoke test.
     config._internal_callback()
+
+  def test_initialize_delegates_service_account(self):
+    os.environ['SERVER_SOFTWARE'] = 'Production'  # != 'Development'
+    config.initialize(self.app, is_local_unittest=False)
+    args, _ = monitors.HttpsMonitor.call_args
+    self.assertTrue(
+        isinstance(args[1], monitors.DelegateServiceAccountCredentials))
+    self.assertEqual(args[1].service_account_email,
+                     shared.PRODXMON_SERVICE_ACCOUNT_EMAIL)
+
+  def test_initialize_adhoc_delegates_service_account(self):
+    os.environ['SERVER_SOFTWARE'] = 'Production'  # != 'Development'
+    config.initialize_adhoc(self.app, is_local_unittest=False)
+    args, _ = monitors.HttpsMonitor.call_args
+    self.assertTrue(
+        isinstance(args[1], monitors.DelegateServiceAccountCredentials))
+    self.assertEqual(args[1].service_account_email,
+                     shared.PRODXMON_SERVICE_ACCOUNT_EMAIL)
+
+  def test_initialize_prod_uses_default_account(self):
+    os.environ['SERVER_SOFTWARE'] = 'Production'  # != 'Development'
+    config.initialize_prod(self.app, is_local_unittest=False)
+    args, _ = monitors.HttpsMonitor.call_args
+    self.assertTrue(isinstance(args[1], monitors.AppengineCredentials))
 
 
 class InstrumentWSGIApplicationTest(test_case.TestCase):
