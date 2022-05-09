@@ -434,6 +434,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "203a86d9_2cff676e",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/libsserver/libsserver.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2022-05-09T23:32:16Z",
+      "side": 1,
+      "message": "ah yeah if docker.go is logging then there is no need here",
+      "parentUuid": "5962752e_57b0ac78",
+      "range": {
+        "startLine": 142,
+        "startChar": 0,
+        "endLine": 142,
+        "endChar": 53
+      },
+      "revId": "de302e1702c0470afa4d52fc779e270cd7c3906c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b15374c2_915d28ce",
