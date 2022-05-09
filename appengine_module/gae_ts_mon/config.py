@@ -67,6 +67,9 @@ def _internal_callback():
         modules.get_default_version(module_name), target_fields=target_fields)
 
 
+# TODO(crbug.com/1322775) This is maintained for backwards compatibility.
+# Make this method the same as intialize_prod() once there are no more
+# references.
 def initialize(
     app,
     is_enabled_fn=None,
@@ -74,7 +77,10 @@ def initialize(
     is_local_unittest=None):
   """Instruments webapp2 `app` with gae_ts_mon metrics.
 
-  Instruments all the endpoints in `app` with basic metrics.
+  Instruments all the endpoints in `app` with basic metrics. This method should 
+  not be used anymore. Please switch to initialize_adhoc(), or initialise_prod() 
+  if the App has migrated away from the shared prodx-mon-chrome-infra service 
+  account (crbug.com/1322775).
 
   Args:
     app (webapp2 app): the app to instrument.
@@ -84,19 +90,36 @@ def initialize(
     cron_module (str): DEPRECATED. This param is noop.
     is_local_unittest (bool or None): whether we are running in a unittest.
   """
-  # TODO(crbug.com/1246166): Remove this test after successful rollout
-  # of cr-buildbucket-* and monorail-*.
-  if not hasattr(interface.state, 'default_proxy_zone'):
-    raise Exception('gae_ts_mon requires infra_libs >= 2.2.1; '
-      'Did you forget to run gclient sync?')
+  logging.warning("Please switch to initialize_adhoc() or intialize_prod()."
+                  "The latter is recommended, please see crbug.com/1322775")
+  return initialize_adhoc(app, is_enabled_fn, cron_module, is_local_unittest)
 
+
+def initialize_prod(
+    app,
+    is_enabled_fn=None,
+    cron_module='default',  # pylint: disable=unused-argument
+    is_local_unittest=None):
+  """Instruments webapp2 `app` with gae_ts_mon metrics.
+
+  Instruments all the endpoints in `app` with basic metrics. 
+  Uses the default App Engine service account for authentication with 
+  Prod X Mon.
+
+  Args:
+    app (webapp2 app): the app to instrument.
+    is_enabled_fn (function or None): a function returning bool if ts_mon should
+      send the actual metrics. None (default) is equivalent to lambda: True.
+      This allows apps to turn monitoring on or off dynamically, per app.
+    cron_module (str): DEPRECATED. This param is noop.
+    is_local_unittest (bool or None): whether we are running in a unittest.
+  """
   if is_local_unittest is None:  # pragma: no cover
     # Since gae_ts_mon.initialize is called at module-scope by appengine apps,
     # AppengineTestCase.setUp() won't have run yet and none of the appengine
     # stubs will be initialized, so accessing Datastore or even getting the
     # application ID will fail.
-    is_local_unittest = ('expect_tests' in sys.argv[0]) or (
-        'unittest' in sys.argv[0])
+    is_local_unittest = ('expect_tests' in sys.argv[0])
 
   if is_enabled_fn is not None:
     interface.state.flush_enabled_fn = is_enabled_fn
@@ -138,14 +161,105 @@ def initialize(
     logging.debug('Using debug monitor')
     interface.state.global_monitor = monitors.DebugMonitor()
   else:
+    # AppengineCredentials uses default service account if not specified.
+    prodxmon_service_account = app_identity.get_service_account_name()
+    interface.state.global_monitor = monitors.HttpsMonitor(
+        shared.PRODXMON_ENDPOINT, monitors.AppengineCredentials())
     logging.debug('Using https monitor %s with %s', shared.PRODXMON_ENDPOINT,
-                  shared.PRODXMON_SERVICE_ACCOUNT_EMAIL)
+                  prodxmon_service_account)
+    interface.register_global_metrics([shared.appengine_default_version])
+  interface.register_global_metrics_callback(shared.INTERNAL_CALLBACK_NAME,
+                                             _internal_callback)
+
+  # We invoke global callbacks once for the whole application in the cron
+  # handler.  Leaving this set to True would invoke them once per task.
+  interface.state.invoke_global_callbacks_on_flush = False
+
+  standard_metrics.init()
+
+  logging.debug(
+      'Initialized ts_mon with service_name=%s, job_name=%s, '
+      'hostname=%s', service_name, job_name, hostname)
+
+
+# TODO(crbug.com/1322775) This is maintained for backwards compatibility.
+# Remove this method once all gae_ts_mon apps have migrated away from the shared
+# prodx-mon-chrome-infra service account.
+def initialize_adhoc(
+    app,
+    is_enabled_fn=None,
+    cron_module='default',  # pylint: disable=unused-argument
+    is_local_unittest=None):
+  """DEPRECATED: Instruments webapp2 `app` with gae_ts_mon metrics.
+
+  Instruments all the endpoints in `app` with basic metrics.
+  
+  It is recommended to migrate the app away from the shared 
+  prodx-mon-chrome-infra service account and use initialize_prod() see 
+  crbug.com/1322775.
+
+  Args:
+    app (webapp2 app): the app to instrument.
+    is_enabled_fn (function or None): a function returning bool if ts_mon should
+      send the actual metrics. None (default) is equivalent to lambda: True.
+      This allows apps to turn monitoring on or off dynamically, per app.
+    cron_module (str): DEPRECATED. This param is noop.
+    is_local_unittest (bool or None): whether we are running in a unittest.
+  """
+  if is_local_unittest is None:  # pragma: no cover
+    # Since gae_ts_mon.initialize is called at module-scope by appengine apps,
+    # AppengineTestCase.setUp() won't have run yet and none of the appengine
+    # stubs will be initialized, so accessing Datastore or even getting the
+    # application ID will fail.
+    is_local_unittest = ('expect_tests' in sys.argv[0])
+
+  if is_enabled_fn is not None:
+    interface.state.flush_enabled_fn = is_enabled_fn
+
+  if app is None:
+    raise Exception('app cannot be None')
+  instrument_wsgi_application(app)
+
+  # Use the application ID as the service name and the module name as the job
+  # name.
+  if is_local_unittest:  # pragma: no cover
+    service_name = 'unittest'
+    job_name = 'unittest'
+    hostname = 'unittest'
+  else:
+    if shared.is_python3_env():
+      service_name = os.getenv('GOOGLE_CLOUD_PROJECT', '')
+      job_name = os.getenv('GAE_SERVICE', '')
+      hostname = os.getenv('GAE_VERSION', '')
+    else:
+      service_name = app_identity.get_application_id()
+      job_name = modules.get_current_module_name()
+      hostname = modules.get_current_version_name()
+    # TODO(crbug.com/monorail/8841): follow up on whether
+    # runtime.set_shutdown_hook is supported in python 3 env.
+    runtime.set_shutdown_hook(_shutdown_hook)
+
+  interface.state.target = targets.TaskTarget(
+      service_name, job_name, shared.REGION, hostname, task_num=-1)
+  interface.state.flush_mode = 'manual'
+  interface.state.last_flushed = datetime.datetime.utcnow()
+
+  # pylint: disable=line-too-long
+  # Don't send metrics when running on the dev appserver.
+  # : https://cloud.google.com/appengine/docs/standard/python/tools/using-local-server#detecting_application_runtime_environment
+  # pylint: enable=line-too-long
+  if (is_local_unittest or
+      os.environ.get('SERVER_SOFTWARE', '').startswith('Development')):
+    logging.debug('Using debug monitor')
+    interface.state.global_monitor = monitors.DebugMonitor()
+  else:
     interface.state.global_monitor = monitors.HttpsMonitor(
         shared.PRODXMON_ENDPOINT,
         monitors.DelegateServiceAccountCredentials(
             shared.PRODXMON_SERVICE_ACCOUNT_EMAIL,
             monitors.AppengineCredentials()))
-
+    logging.debug('Using https monitor %s with %s', shared.PRODXMON_ENDPOINT,
+                  shared.PRODXMON_SERVICE_ACCOUNT_EMAIL)
   interface.register_global_metrics([shared.appengine_default_version])
   interface.register_global_metrics_callback(
       shared.INTERNAL_CALLBACK_NAME, _internal_callback)

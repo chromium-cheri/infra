@@ -33,7 +33,6 @@ class InitializeTest(test_case.TestCase):
     self.mock_state.metrics = copy.copy(interface.state.metrics)
     mock.patch('infra_libs.ts_mon.common.interface.state',
         new=self.mock_state).start()
-
     mock.patch('infra_libs.ts_mon.common.monitors.HttpsMonitor',
                autospec=True).start()
     self.app = webapp2.WSGIApplication()
@@ -48,7 +47,9 @@ class InitializeTest(test_case.TestCase):
   def test_infra_libs_version_check(self):
     delattr(interface.state, "default_proxy_zone")
     with self.assertRaises(Exception):
-      config.initialize(self.app, is_local_unittest=False)
+      # TODO(crbug.com/1322775) Migrate away from the shared
+      # prodx-mon-chrome-infra service account and change to gae_ts_mon.initialize()
+      config.initialize_adhoc(self.app, is_local_unittest=False)
 
   @mock.patch('gae_ts_mon.shared.is_python3_env', return_value=False)
   def test_sets_target(self, _mocked_py3_env):
@@ -122,6 +123,30 @@ class InitializeTest(test_case.TestCase):
   def test_internal_callback(self):
     # Smoke test.
     config._internal_callback()
+
+  def test_initialize_delegates_service_account(self):
+    os.environ['SERVER_SOFTWARE'] = 'Production'  # != 'Development'
+    config.initialize(self.app, is_local_unittest=False)
+    args, _ = monitors.HttpsMonitor.call_args
+    self.assertTrue(
+        isinstance(args[1], monitors.DelegateServiceAccountCredentials))
+    self.assertEqual(args[1].service_account_email,
+                     shared.PRODXMON_SERVICE_ACCOUNT_EMAIL)
+
+  def test_initialize_adhoc_delegates_service_account(self):
+    os.environ['SERVER_SOFTWARE'] = 'Production'  # != 'Development'
+    config.initialize_adhoc(self.app, is_local_unittest=False)
+    args, _ = monitors.HttpsMonitor.call_args
+    self.assertTrue(
+        isinstance(args[1], monitors.DelegateServiceAccountCredentials))
+    self.assertEqual(args[1].service_account_email,
+                     shared.PRODXMON_SERVICE_ACCOUNT_EMAIL)
+
+  def test_initialize_prod_uses_default_account(self):
+    os.environ['SERVER_SOFTWARE'] = 'Production'  # != 'Development'
+    config.initialize_prod(self.app, is_local_unittest=False)
+    args, _ = monitors.HttpsMonitor.call_args
+    self.assertTrue(isinstance(args[1], monitors.AppengineCredentials))
 
 
 class InstrumentWSGIApplicationTest(test_case.TestCase):
