@@ -33,6 +33,24 @@
       "message": "Maybe mention this in CL description.\n\nThere\u0027d also be the option of setting this to v8-infra:\nhttps://source.chromium.org/chromium/chromium/tools/build/+/main:recipes/recipes/lkgr_finder.expected/OWNERS",
       "revId": "6a7f45661cbeab7a27ff4cfd9b831880d58f9591",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5cc397b_58b01d81",
+        "filename": "infra/services/lkgr_finder/config/OWNERS",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2022-05-09T16:03:14Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2793ddf3_559999fa",
+      "revId": "6a7f45661cbeab7a27ff4cfd9b831880d58f9591",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
