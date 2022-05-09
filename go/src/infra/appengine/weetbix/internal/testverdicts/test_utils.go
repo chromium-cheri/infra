@@ -76,6 +76,11 @@ func (b *TestVerdictBuilder) WithIsExonerated(isExonerated bool) *TestVerdictBui
 	return b
 }
 
+func (b *TestVerdictBuilder) WithPassedCount(count int64) *TestVerdictBuilder {
+	b.verdict.PassedCount = count
+	return b
+}
+
 func (b *TestVerdictBuilder) WithPassedAvgDuration(duration time.Duration) *TestVerdictBuilder {
 	b.verdict.PassedAvgDuration = &duration
 	return b

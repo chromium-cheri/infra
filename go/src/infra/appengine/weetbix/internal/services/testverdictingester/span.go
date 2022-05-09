@@ -70,7 +70,7 @@ func recordTestVerdicts(ctx context.Context, task *taskspb.IngestTestVerdicts, b
 	recordBatch := func(ctx context.Context, batch []*rdbpb.TestVariant) error {
 		for _, tv := range batch {
 			// Record the test verdict.
-			expectedCount, unexpectedCount, skippedCount := countResults(tv)
+			expectedCount, unexpectedCount, passedCount, skippedCount := countResults(tv)
 			verdict := &testverdicts.TestVerdict{
 				Project:                      proj,
 				TestID:                       tv.TestId,
@@ -82,6 +82,7 @@ func recordTestVerdicts(ctx context.Context, task *taskspb.IngestTestVerdicts, b
 				UnexpectedCount:              unexpectedCount,
 				SkippedCount:                 skippedCount,
 				IsExonerated:                 tv.Status == rdbpb.TestVariantStatus_EXONERATED,
+				PassedCount:                  passedCount,
 				PassedAvgDuration:            calcPassedAvgDuration(tv),
 				HasUnsubmittedChanges:        hasUnsubmittedChanges,
 				HasContributedToClSubmission: contributedToCLSubmission,
@@ -136,10 +137,13 @@ func recordTestVerdicts(ctx context.Context, task *taskspb.IngestTestVerdicts, b
 	})
 }
 
-func countResults(tv *rdbpb.TestVariant) (expected, unexpected, skipped int64) {
+func countResults(tv *rdbpb.TestVariant) (expected, unexpected, passed, skipped int64) {
 	for _, trb := range tv.Results {
 		tr := trb.Result
-		if tr.Status == rdbpb.TestStatus_SKIP {
+		switch tr.Status {
+		case rdbpb.TestStatus_PASS:
+			passed++
+		case rdbpb.TestStatus_SKIP:
 			skipped++
 		}
 		if tr.Expected {
