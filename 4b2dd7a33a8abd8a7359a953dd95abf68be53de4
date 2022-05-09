@@ -89,6 +89,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "874f9545_c8fd0869",
+        "filename": "go/src/infra/rts/cmd/rts-ml-chromium/gen_training_data.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2022-05-09T21:44:31Z",
+      "side": 1,
+      "message": "The opposite is also true, large portions of this are not Nodir\u0027s query (\"derived from\" isn\u0027t very helpful as things have grown significantly).\n\nI\u0027m suggesting writing a smaller query to validate a couple of data points that your bigger query spits out. Let me know which parts you\u0027d like me to elaborate, like the high level reasoning behind this, or some specific part that isn\u0027t making sense.\n\nE.g. if your query says test id X had 10 runs between 5/9 and 5/10, the smaller query would query for run count on just that specific test id between those specific dates.\n\nI would also like a run-able command line I can give to your script to spit out data that I\u0027ll then cross reference with the smaller query.",
+      "parentUuid": "7ede524d_fb7e0a51",
+      "revId": "4b2dd7a33a8abd8a7359a953dd95abf68be53de4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a0bb1559_72cdb65d",
         "filename": "go/src/infra/rts/cmd/rts-ml-chromium/gen_training_data.go",
         "patchSetId": 16
