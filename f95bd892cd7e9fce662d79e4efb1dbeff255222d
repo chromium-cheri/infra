@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0891dd03_56711a74",
+        "filename": "go/src/infra/appengine/weetbix/internal/span/init_db.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-05-09T23:26:57Z",
+      "side": 1,
+      "message": "I guess you\u0027ll need to add this as nullable and then do a backfill operation.\nOr delete and recreate the table.",
+      "range": {
+        "startLine": 422,
+        "startChar": 19,
+        "endLine": 422,
+        "endChar": 28
+      },
+      "revId": "f95bd892cd7e9fce662d79e4efb1dbeff255222d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "615e44e8_5650ce68",
+        "filename": "go/src/infra/appengine/weetbix/internal/span/init_db.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-05-09T23:26:57Z",
+      "side": 1,
+      "message": "I know this is technically more accurate.\n\nThat said, in 99.9% of cases I believe there will only ever be one passed result.\nThis field may add on the order of 8% to our logical storage usage (+16 bytes on ~200). (Although less at the physical level...)\nI wonder if it is worth economising and just making PassedAvgDurationUsec the duration of the first pass, and doing a verdict-level average, or doing an average-of-average instead of a weighted average?\n\nAnyway, I will approve, you can decide what you prefer.",
+      "range": {
+        "startLine": 421,
+        "startChar": 0,
+        "endLine": 422,
+        "endChar": 29
+      },
+      "revId": "f95bd892cd7e9fce662d79e4efb1dbeff255222d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
