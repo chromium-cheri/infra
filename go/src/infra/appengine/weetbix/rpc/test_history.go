@@ -98,7 +98,58 @@ func validateQueryTestHistoryRequest(req *pb.QueryTestHistoryRequest) error {
 // Retrieves a summary of test verdicts for a given test ID in a given project
 // and in a given range of times.
 func (*testHistoryServer) QueryStats(ctx context.Context, req *pb.QueryTestHistoryStatsRequest) (*pb.QueryTestHistoryStatsResponse, error) {
-	return nil, appstatus.Errorf(codes.Unimplemented, "method QueryStats not implemented")
+	if err := validateQueryTestHistoryStatsRequest(req); err != nil {
+		return nil, invalidArgumentError(err)
+	}
+
+	if req.GetPredicate().GetSubRealm() == "" {
+		return nil, appstatus.Errorf(codes.Unimplemented, "multi-realm test history not implemented")
+	}
+	realm := req.GetProject() + ":" + req.GetPredicate().GetSubRealm()
+
+	requiredPerms := []realms.Permission{rdbperms.PermListTestResults, rdbperms.PermListTestExonerations}
+	if err := utils.HasPermissions(ctx, requiredPerms, realm, nil); err != nil {
+		return nil, err
+	}
+
+	pageSize := int(pageSizeLimiter.Adjust(req.GetPageSize()))
+	opts := testverdicts.ReadTestHistoryOptions{
+		SubRealms:        []string{req.GetPredicate().GetSubRealm()},
+		VariantPredicate: req.GetPredicate().GetVariantPredicate(),
+		SubmittedFilter:  req.GetPredicate().GetSubmittedFilter(),
+		TimeRange:        req.GetPredicate().GetPartitionTimeRange(),
+		PageSize:         pageSize,
+		PageToken:        req.GetPageToken(),
+	}
+
+	groups, nextPageToken, err := testverdicts.ReadTestHistoryStats(span.Single(ctx), req.GetProject(), req.GetTestId(), opts)
+	if err != nil {
+		return nil, err
+	}
+
+	return &pb.QueryTestHistoryStatsResponse{
+		Groups:        groups,
+		NextPageToken: nextPageToken,
+	}, nil
+}
+
+func validateQueryTestHistoryStatsRequest(req *pb.QueryTestHistoryStatsRequest) error {
+	switch {
+	case req.GetProject() == "":
+		return errors.Reason("project missing").Err()
+	case req.GetTestId() == "":
+		return errors.Reason("test_id missing").Err()
+	}
+
+	if err := pbutil.ValidateTestVerdictPredicate(req.GetPredicate()); err != nil {
+		return errors.Annotate(err, "predicate").Err()
+	}
+
+	if err := pagination.ValidatePageSize(req.GetPageSize()); err != nil {
+		return errors.Annotate(err, "page_size").Err()
+	}
+
+	return nil
 }
 
 // Retrieves variants for a given test ID in a given project that were recorded
