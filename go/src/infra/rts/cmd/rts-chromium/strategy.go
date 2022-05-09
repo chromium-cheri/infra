@@ -109,7 +109,7 @@ func (r *createModelRun) evalStrategy(er *git.EdgeReader) eval.Strategy {
 		},
 	}
 
-	return func(ctx context.Context, in eval.Input, out *eval.Output) error {
+	return func(ctx context.Context, in eval.Input, out *eval.Output, threadId int) error {
 		for _, f := range in.ChangedFiles {
 			switch {
 			case f.Repo != "https://chromium.googlesource.com/chromium/src":
