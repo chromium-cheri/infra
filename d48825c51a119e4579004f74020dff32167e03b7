@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "19a45de5_35b6364e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2022-05-09T08:17:17Z",
+      "side": 1,
+      "message": "Thanks. Sorry for the size of the change 😞.",
+      "parentUuid": "1e42a976_a5b1183d",
+      "revId": "d48825c51a119e4579004f74020dff32167e03b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "398d789b_b41658a5",
@@ -37,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "19af9df9_ef47b664",
+        "filename": "go/src/infra/libs/cipkg/builtins/commands.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2022-05-09T08:17:17Z",
+      "side": 1,
+      "message": "That\u0027s why I don\u0027t feel comfortable with it. It\u0027s used only because vpython doesn\u0027t assume having bash. I\u0027m testing if we can use a python script for vpython since it has python anyway.",
+      "parentUuid": "398d789b_b41658a5",
+      "revId": "d48825c51a119e4579004f74020dff32167e03b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f1aeb199_897008ed",
         "filename": "go/src/infra/libs/cipkg/builtins/udf.go",
         "patchSetId": 6
@@ -48,6 +84,30 @@
       "writtenOn": "2022-05-09T06:00:04Z",
       "side": 1,
       "message": "I\u0027m actually not sure how a user should do this. Perhaps we should recommend adding a version number to the function which is incremented each time?\n\n(I wonder if it\u0027s better to force use of a shell script instead, just so that everything is a hashable input)",
+      "range": {
+        "startLine": 13,
+        "startChar": 3,
+        "endLine": 13,
+        "endChar": 26
+      },
+      "revId": "d48825c51a119e4579004f74020dff32167e03b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2cbe6684_b4804857",
+        "filename": "go/src/infra/libs/cipkg/builtins/udf.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2022-05-09T08:17:17Z",
+      "side": 1,
+      "message": "Yes, adding a version number is preferred.\nIt\u0027s much better to use a shell script than udf. But we still want udf as a shortcut. For example, vpython is using udf to reuse the code for scanning wheels and generating requirements.txt, although it can be rewrited into a python script in the future. Maybe I should reword the comments to make it clear that udf shouldn\u0027t be used in almost any case.",
+      "parentUuid": "f1aeb199_897008ed",
       "range": {
         "startLine": 13,
         "startChar": 3,
@@ -89,6 +149,30 @@
       "side": 1,
       "message": "\u003e \"buit\" is a possible misspelling of \"built\".\n\nPlease fix.",
       "parentUuid": "4ca8d69f_cb61b97d",
+      "range": {
+        "startLine": 47,
+        "startChar": 25,
+        "endLine": 47,
+        "endChar": 29
+      },
+      "revId": "d48825c51a119e4579004f74020dff32167e03b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17dc457e_df96a39c",
+        "filename": "go/src/infra/libs/cipkg/utilities/builder.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2022-05-09T08:17:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f1e086a_abdb46ab",
       "range": {
         "startLine": 47,
         "startChar": 25,
