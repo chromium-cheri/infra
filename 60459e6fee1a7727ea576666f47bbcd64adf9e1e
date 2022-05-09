@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d06ae790_b613256a",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/dut/update_dut.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 443,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-05-09T22:13:33Z",
+      "side": 1,
+      "message": "Is this validation sufficient to ensure that the format is `modemtype,imei,supported_bands,sim_count`?",
+      "range": {
+        "startLine": 441,
+        "startChar": 2,
+        "endLine": 443,
+        "endChar": 3
+      },
+      "revId": "60459e6fee1a7727ea576666f47bbcd64adf9e1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
