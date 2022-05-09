@@ -1,0 +1,102 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e42a976_a5b1183d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-05-09T06:00:04Z",
+      "side": 1,
+      "message": "There is a lot here and I\u0027m still making my way through, but I wanted to send a few initial comments.",
+      "revId": "d48825c51a119e4579004f74020dff32167e03b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "398d789b_b41658a5",
+        "filename": "go/src/infra/libs/cipkg/builtins/commands.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-05-09T06:00:04Z",
+      "side": 1,
+      "message": "It seems like this could simply be an external shell script. Speaking of which, in this framework, how would we reference build scripts (like 3pp install.sh)?",
+      "revId": "d48825c51a119e4579004f74020dff32167e03b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1aeb199_897008ed",
+        "filename": "go/src/infra/libs/cipkg/builtins/udf.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-05-09T06:00:04Z",
+      "side": 1,
+      "message": "I\u0027m actually not sure how a user should do this. Perhaps we should recommend adding a version number to the function which is incremented each time?\n\n(I wonder if it\u0027s better to force use of a shell script instead, just so that everything is a hashable input)",
+      "range": {
+        "startLine": 13,
+        "startChar": 3,
+        "endLine": 13,
+        "endChar": 26
+      },
+      "revId": "d48825c51a119e4579004f74020dff32167e03b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d94d286_87b2bea9",
+        "filename": "go/src/infra/libs/cipkg/derivation.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-05-09T06:00:04Z",
+      "side": 1,
+      "message": "I think this should probably be a more detailed comment that mentions the built-in builder prefixes and how to use them.",
+      "revId": "d48825c51a119e4579004f74020dff32167e03b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f1e086a_abdb46ab",
+        "filename": "go/src/infra/libs/cipkg/utilities/builder.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-05-09T06:00:04Z",
+      "side": 1,
+      "message": "\u003e \"buit\" is a possible misspelling of \"built\".\n\nPlease fix.",
+      "parentUuid": "4ca8d69f_cb61b97d",
+      "range": {
+        "startLine": 47,
+        "startChar": 25,
+        "endLine": 47,
+        "endChar": 29
+      },
+      "revId": "d48825c51a119e4579004f74020dff32167e03b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
