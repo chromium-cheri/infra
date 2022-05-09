@@ -8,7 +8,6 @@ import 'node-fetch';
 
 import dayjs from 'dayjs';
 import fetchMock from 'fetch-mock-jest';
-import React from 'react';
 
 import {
     screen,
@@ -32,11 +31,10 @@ describe('Test ReclusteringProgressIndicator component', () => {
     it('given an finished progress, then should not display', async () => {
         fetchMock.get('/api/projects/chromium/reclusteringProgress', createMockDoneProgress());
         renderWithClient(
-            <ReclusteringProgressIndicator
-                project='chromium'
-                hasRule
-                rulePredicateLastUpdated={dayjs().subtract(5, 'minutes').toISOString()}
-            />
+          <ReclusteringProgressIndicator
+              project='chromium'
+              hasRule
+              rulePredicateLastUpdated={dayjs().subtract(5, 'minutes').toISOString()}/>
         );
 
         expect(screen.queryByRole('alert')).not.toBeInTheDocument();
@@ -45,11 +43,10 @@ describe('Test ReclusteringProgressIndicator component', () => {
     it('given a progress, then should display percentage', async () => {
         fetchMock.get('/api/projects/chromium/reclusteringProgress', createMockProgress(800));
         renderWithClient(
-            <ReclusteringProgressIndicator
-                project='chromium'
-                hasRule
-                rulePredicateLastUpdated={dayjs().subtract(5, 'minutes').toISOString()}
-            />
+          <ReclusteringProgressIndicator
+              project='chromium'
+              hasRule
+              rulePredicateLastUpdated={dayjs().subtract(5, 'minutes').toISOString()}/>
         );
 
         await screen.findByRole('alert');
@@ -61,11 +58,10 @@ describe('Test ReclusteringProgressIndicator component', () => {
     it('when progress is done after being on screen, then should display button to refresh analysis', async () => {
         fetchMock.getOnce('/api/projects/chromium/reclusteringProgress', createMockProgress(800));
         renderWithClient(
-            <ReclusteringProgressIndicator
-                project='chromium'
-                hasRule
-                rulePredicateLastUpdated={dayjs().subtract(5, 'minutes').toISOString()}
-            />
+          <ReclusteringProgressIndicator
+              project='chromium'
+              hasRule
+              rulePredicateLastUpdated={dayjs().subtract(5, 'minutes').toISOString()}/>
         );
         await screen.findByRole('alert');
         await screen.findByText('80%');

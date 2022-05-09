@@ -2,7 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { useQuery } from 'react-query';
 
 import Edit from '@mui/icons-material/Edit';
@@ -109,75 +109,72 @@ const BugInfo = ({
     };
 
     return (
-        <Paper elevation={3} sx={{ pt: 2, pb: 2, mt: 1 }}>
-            <Container maxWidth={false}>
-                <Typography sx={{
+      <Paper elevation={3} sx={{ pt: 2, pb: 2, mt: 1 }}>
+        <Container maxWidth={false}>
+          <Typography sx={{
                     fontWeight: 600,
                     fontSize: 20
-                }}>
-                    Associated Bug
-                </Typography>
-                <Grid container rowGap={0}>
-                    <GridLabel xs={4} lg={2} text="Bug">
-                    </GridLabel>
-                    <Grid container item xs={8} lg={5} alignItems="center" columnGap={1}>
-                        <Link target="_blank" href={rule.bug.url}>
-                            {rule.bug.linkText}
-                        </Link>
-                        <IconButton aria-label="edit" onClick={() => setEditDialogOpen(true)}>
-                            <Edit />
-                        </IconButton>
-                    </Grid>
-                    <GridLabel xs={4} lg={3} text="Update bug">
-                        <HelpTooltip text={bugUpdatesHelpText} />
-                    </GridLabel>
-                    <Grid container item xs={8} lg={2} alignItems="center">
-                        {mutateRule.isLoading && (<CircularProgress size="1rem" />)}
-                        <Switch
-                            aria-label="receive bug status"
-                            checked={rule.isManagingBug}
-                            onChange={handleToggleUpdateBug}
-                            disabled={mutateRule.isLoading}
-                        />
-                    </Grid>
-                </Grid>
-                <Box sx={{ py:2 }}>
-                    <Divider />
-                </Box>
-                {
+          }}>
+            Associated Bug
+          </Typography>
+          <Grid container rowGap={0}>
+            <GridLabel xs={4} lg={2} text="Bug">
+            </GridLabel>
+            <Grid container item xs={8} lg={5} alignItems="center" columnGap={1}>
+              <Link target="_blank" href={rule.bug.url}>
+                {rule.bug.linkText}
+              </Link>
+              <IconButton aria-label="edit" onClick={() => setEditDialogOpen(true)}>
+                <Edit />
+              </IconButton>
+            </Grid>
+            <GridLabel xs={4} lg={3} text="Update bug">
+              <HelpTooltip text={bugUpdatesHelpText} />
+            </GridLabel>
+            <Grid container item xs={8} lg={2} alignItems="center">
+              {mutateRule.isLoading && (<CircularProgress size="1rem" />)}
+              <Switch
+                  aria-label="receive bug status"
+                  checked={rule.isManagingBug}
+                  onChange={handleToggleUpdateBug}
+                  disabled={mutateRule.isLoading}/>
+            </Grid>
+          </Grid>
+          <Box sx={{ py:2 }}>
+            <Divider />
+          </Box>
+          {
                     isLoading && (
-                        <LinearProgress />
+                      <LinearProgress />
                     )
                 }
-                {
+          {
                     isError && (
-                        <Container>
-                            <ErrorAlert
-                                showError={true}
-                                errorTitle='Failed to load bug details.'
-                                errorText={`Failed to load bug details due to: ${error}`}
-                            />
-                        </Container>
+                      <Container>
+                        <ErrorAlert
+                            showError={true}
+                            errorTitle='Failed to load bug details.'
+                            errorText={`Failed to load bug details due to: ${error}`}/>
+                      </Container>
                     )
                 }
-                {
+          {
                     issue && (
-                        <Grid container rowGap={1}>
-                            <GridLabel xs={4} lg={2} text="Status" />
-                            <Grid container item xs={8} lg={10}>
-                                <Chip label={issue.status.status} color={bugStatusColor(issue.status.status)} />
-                            </Grid>
-                            <GridLabel xs={4} lg={2} text="Summary" />
-                            <GridLabel xs={8} lg={10} text={issue.summary} />
+                      <Grid container rowGap={1}>
+                        <GridLabel xs={4} lg={2} text="Status" />
+                        <Grid container item xs={8} lg={10}>
+                          <Chip label={issue.status.status} color={bugStatusColor(issue.status.status)} />
                         </Grid>
+                        <GridLabel xs={4} lg={2} text="Summary" />
+                        <GridLabel xs={8} lg={10} text={issue.summary} />
+                      </Grid>
                     )
                 }
-            </Container>
-            <BugEditDialog
-                open={editDialogOpen}
-                setOpen={setEditDialogOpen}
-            />
-        </Paper>
+        </Container>
+        <BugEditDialog
+            open={editDialogOpen}
+            setOpen={setEditDialogOpen}/>
+      </Paper>
     );
 };
 

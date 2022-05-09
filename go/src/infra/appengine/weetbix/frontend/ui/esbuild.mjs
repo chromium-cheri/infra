@@ -24,4 +24,4 @@ esbuild.build({
 }).catch((_) => {
     // eslint-disable-next-line no-undef
     process.exit(1);
-})
+});

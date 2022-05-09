@@ -2,7 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Link as RouterLink } from 'react-router-dom';
 
 import Archive from '@mui/icons-material/Archive';
@@ -66,72 +66,69 @@ const RuleInfo = ({ project, rule }: Props) => {
     };
 
     return (
-        <Paper elevation={3} sx={{ pt: 2, pb: 2, mt: 1 }} >
-            <Container  maxWidth={false}>
-                <Typography sx={{
+      <Paper elevation={3} sx={{ pt: 2, pb: 2, mt: 1 }} >
+        <Container  maxWidth={false}>
+          <Typography sx={{
                     fontWeight: 600,
                     fontSize: 20
-                }}>
-                    Rule Details
-                </Typography>
-                <Grid container rowGap={1}>
-                    <GridLabel text="Rule definition">
-                        <HelpTooltip text={definitionTooltipText} />
-                    </GridLabel>
-                    <Grid item xs={10} alignItems="center">
-                        <IconButton onClick={() => setEditDialogOpen(true)} aria-label="edit" sx={{ float: 'right' }}>
-                            <Edit />
-                        </IconButton>
-                        <Box sx={{ display: 'grid' }}>
-                            <CodeBlock code={rule.ruleDefinition} />
-                        </Box>
-                    </Grid>
-                    <GridLabel text="Source cluster">
-                        <HelpTooltip text={sourceClusterTooltipText} />
-                    </GridLabel>
-                    <Grid item xs={10} alignItems="center">
-                        <Box sx={{ display: 'inline-block' }} paddingTop={1}>
-                            {
+          }}>
+            Rule Details
+          </Typography>
+          <Grid container rowGap={1}>
+            <GridLabel text="Rule definition">
+              <HelpTooltip text={definitionTooltipText} />
+            </GridLabel>
+            <Grid item xs={10} alignItems="center">
+              <IconButton onClick={() => setEditDialogOpen(true)} aria-label="edit" sx={{ float: 'right' }}>
+                <Edit />
+              </IconButton>
+              <Box sx={{ display: 'grid' }}>
+                <CodeBlock code={rule.ruleDefinition} />
+              </Box>
+            </Grid>
+            <GridLabel text="Source cluster">
+              <HelpTooltip text={sourceClusterTooltipText} />
+            </GridLabel>
+            <Grid item xs={10} alignItems="center">
+              <Box sx={{ display: 'inline-block' }} paddingTop={1}>
+                {
                                 rule.sourceCluster.algorithm && rule.sourceCluster.id ? (
-                                    <Link aria-label='source cluster link' component={RouterLink} to={linkToCluster(project, rule.sourceCluster)}>
-                                        {rule.sourceCluster.algorithm}/{rule.sourceCluster.id}
-                                    </Link>
+                                  <Link aria-label='source cluster link' component={RouterLink} to={linkToCluster(project, rule.sourceCluster)}>
+                                    {rule.sourceCluster.algorithm}/{rule.sourceCluster.id}
+                                  </Link>
                                 ) : (
                                     'None'
                                 )
                             }
-                        </Box>
-                    </Grid>
-                    <GridLabel text="Archived">
-                        <HelpTooltip text={archivedTooltipText} />
-                    </GridLabel>
-                    <Grid item xs={10} alignItems="center" columnGap={1}>
-                        <Box sx={{ display: 'inline-block' }} paddingTop={1} paddingRight={1}>
-                            {rule.isActive ? 'No' : 'Yes'}
-                        </Box>
-                        <LoadingButton
-                            loading={mutateRule.isLoading}
-                            variant="outlined"
-                            startIcon={rule.isActive ? (<Archive />) : (<Unarchive />)}
-                            onClick={() => setConfirmDialogOpen(true)}
-                        >
-                            {rule.isActive ? 'Archive' : 'Restore'}
-                        </LoadingButton>
-                    </Grid>
-                </Grid>
-            </Container>
-            <ConfirmDialog
-                open={confirmDialogOpen}
-                message={`Are you sure you want to ${rule.isActive ? 'archive' : 'restore'} this rule?`}
-                onConfirm={onArchiveConfirm}
-                onCancel={onArchiveCancel}
-            />
-            <RuleEditDialog
-                open={editDialogOpen}
-                setOpen={setEditDialogOpen}
-                rule={rule}
-            />
-        </Paper>
+              </Box>
+            </Grid>
+            <GridLabel text="Archived">
+              <HelpTooltip text={archivedTooltipText} />
+            </GridLabel>
+            <Grid item xs={10} alignItems="center" columnGap={1}>
+              <Box sx={{ display: 'inline-block' }} paddingTop={1} paddingRight={1}>
+                {rule.isActive ? 'No' : 'Yes'}
+              </Box>
+              <LoadingButton
+                  loading={mutateRule.isLoading}
+                  variant="outlined"
+                  startIcon={rule.isActive ? (<Archive />) : (<Unarchive />)}
+                  onClick={() => setConfirmDialogOpen(true)}>
+                {rule.isActive ? 'Archive' : 'Restore'}
+              </LoadingButton>
+            </Grid>
+          </Grid>
+        </Container>
+        <ConfirmDialog
+            open={confirmDialogOpen}
+            message={`Are you sure you want to ${rule.isActive ? 'archive' : 'restore'} this rule?`}
+            onConfirm={onArchiveConfirm}
+            onCancel={onArchiveCancel}/>
+        <RuleEditDialog
+            open={editDialogOpen}
+            setOpen={setEditDialogOpen}
+            rule={rule}/>
+      </Paper>
     );
 };
 

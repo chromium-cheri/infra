@@ -6,7 +6,6 @@ import '@testing-library/jest-dom';
 import 'node-fetch';
 
 import fetchMock from 'fetch-mock-jest';
-import React from 'react';
 
 import { screen } from '@testing-library/react';
 
@@ -38,10 +37,9 @@ describe('Test RuleTopPanel component', () => {
         });
 
         renderWithRouterAndClient(
-            <RuleTopPanel
-                project="chromium"
-                ruleId='12345'
-            />,
+          <RuleTopPanel
+              project="chromium"
+              ruleId='12345'/>,
             '/p/chromium/rules/12345',
             '/p/:project/rules/:id'
         );

@@ -42,8 +42,8 @@ interface Props {
 export const SnackbarContextWrapper = ({ children }: Props) => {
     const [snack, setSnack] = useState<Snack>(snackContextDefaultState);
     return (
-        <SnackbarContext.Provider value={{ snack, setSnack }}>
-            {children}
-        </SnackbarContext.Provider>
+      <SnackbarContext.Provider value={{ snack, setSnack }}>
+        {children}
+      </SnackbarContext.Provider>
     );
 };

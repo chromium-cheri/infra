@@ -4,8 +4,6 @@
 
 import '@testing-library/jest-dom';
 
-import React from 'react';
-
 import {
     render,
     screen
@@ -26,12 +24,12 @@ describe('Test ErrorSnackbar component', () => {
             severity: 'error'
         };
         render(
-            <SnackbarContext.Provider value={{
+          <SnackbarContext.Provider value={{
                 snack: snack,
                 setSnack: identityFunction
-            }}>
-                <FeedbackSnackbar />
-            </SnackbarContext.Provider>
+          }}>
+            <FeedbackSnackbar />
+          </SnackbarContext.Provider>
         );
 
         await screen.findByTestId('snackbar');

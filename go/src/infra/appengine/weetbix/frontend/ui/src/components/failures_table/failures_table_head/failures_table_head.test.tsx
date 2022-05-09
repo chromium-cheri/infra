@@ -4,8 +4,6 @@
 
 import '@testing-library/jest-dom';
 
-import React from 'react';
-
 import {
     render,
     screen
@@ -17,13 +15,12 @@ import FailuresTableHead from './failures_table_head';
 describe('Test FailureTableHead', () => {
     it('should display sortable table head', async () => {
         render(
-            <table>
-                <FailuresTableHead
-                    isAscending={false}
-                    toggleSort={identityFunction}
-                    sortMetric={'latestFailureTime'}
-                />
-            </table>
+          <table>
+            <FailuresTableHead
+                isAscending={false}
+                toggleSort={identityFunction}
+                sortMetric={'latestFailureTime'}/>
+          </table>
         );
 
         await (screen.findByTestId('failure_table_head'));

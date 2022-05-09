@@ -4,8 +4,6 @@
 
 import '@testing-library/jest-dom';
 
-import React from 'react';
-
 import {
     render,
     screen,
@@ -22,8 +20,7 @@ describe('Test TimestampInfoBar component', () => {
             createUsername={rule.createUser}
             createTime={rule.createTime}
             updateUsername={rule.lastUpdateUser}
-            updateTime={rule.lastUpdateTime}
-        />);
+            updateTime={rule.lastUpdateTime}/>);
         await waitFor(() => screen.getByTestId('timestamp-info-bar-create'));
 
         expect(screen.getByTestId('timestamp-info-bar-create'))
@@ -39,8 +36,7 @@ describe('Test TimestampInfoBar component', () => {
             createUsername={rule.createUser}
             createTime={rule.createTime}
             updateUsername={rule.lastUpdateUser}
-            updateTime={rule.lastUpdateTime}
-        />);
+            updateTime={rule.lastUpdateTime}/>);
         await waitFor(() => screen.getByTestId('timestamp-info-bar-create'));
 
         expect(screen.getByTestId('timestamp-info-bar-create'))
@@ -56,8 +52,7 @@ describe('Test TimestampInfoBar component', () => {
             createUsername={rule.createUser}
             createTime={rule.createTime}
             updateUsername={rule.lastUpdateUser}
-            updateTime={rule.lastUpdateTime}
-        />);
+            updateTime={rule.lastUpdateTime}/>);
         await waitFor(() => screen.getByTestId('timestamp-info-bar-create'));
 
         expect(screen.getByTestId('timestamp-info-bar-create'))

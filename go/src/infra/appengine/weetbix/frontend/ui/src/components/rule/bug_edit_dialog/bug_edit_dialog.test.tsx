@@ -7,7 +7,6 @@ import '@testing-library/jest-dom';
 import 'node-fetch';
 
 import fetchMock from 'fetch-mock-jest';
-import React from 'react';
 
 import {
     fireEvent,
@@ -41,10 +40,9 @@ describe('Test BugEditDialog component', () => {
 
     it('given a bug, then should display details', async () => {
         renderWithRouterAndClient(
-            <BugEditDialog
-                open
-                setOpen={noopStateChanger}
-            />,
+          <BugEditDialog
+              open
+              setOpen={noopStateChanger}/>,
             '/p/chromium/rules/1234567',
             '/p/:project/rules/:id',
         );
@@ -58,10 +56,9 @@ describe('Test BugEditDialog component', () => {
 
     it('when cancelled, then should revert changes made', async () => {
         renderWithRouterAndClient(
-            <BugEditDialog
-                open
-                setOpen={noopStateChanger}
-            />,
+          <BugEditDialog
+              open
+              setOpen={noopStateChanger}/>,
             '/p/chromium/rules/1234567',
             '/p/:project/rules/:id',
         );
@@ -78,10 +75,9 @@ describe('Test BugEditDialog component', () => {
 
     it('when changing bug details, then should update rule', async () => {
         renderWithRouterAndClient(
-            <BugEditDialog
-                open
-                setOpen={noopStateChanger}
-            />,
+          <BugEditDialog
+              open
+              setOpen={noopStateChanger}/>,
             '/p/chromium/rules/1234567',
             '/p/:project/rules/:id',
         );

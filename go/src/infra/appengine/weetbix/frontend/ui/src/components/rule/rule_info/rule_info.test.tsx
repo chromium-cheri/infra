@@ -6,7 +6,6 @@ import '@testing-library/jest-dom';
 import 'node-fetch';
 
 import fetchMock from 'fetch-mock-jest';
-import React from 'react';
 
 import {
     fireEvent,
@@ -24,10 +23,9 @@ describe('Test RuleInfo component', () => {
     it('given a rule, then should display rule details', async () => {
         const mockRule = createDefaultMockRule();
         renderWithRouterAndClient(
-            <RuleInfo
-                project="chromium"
-                rule={mockRule}
-            />
+          <RuleInfo
+              project="chromium"
+              rule={mockRule}/>
         );
 
         await screen.findByText('Rule Details');
@@ -42,10 +40,9 @@ describe('Test RuleInfo component', () => {
         const mockRule = createDefaultMockRule();
 
         renderWithRouterAndClient(
-            <RuleInfo
-                project="chromium"
-                rule={mockRule}
-            />
+          <RuleInfo
+              project="chromium"
+              rule={mockRule}/>
         );
         await screen.findByText('Rule Details');
 
@@ -59,10 +56,9 @@ describe('Test RuleInfo component', () => {
         mockFetchAuthState();
         const mockRule = createDefaultMockRule();
         renderWithRouterAndClient(
-            <RuleInfo
-                project="chromium"
-                rule={mockRule}
-            />
+          <RuleInfo
+              project="chromium"
+              rule={mockRule}/>
         );
         await screen.findByText('Rule Details');
 

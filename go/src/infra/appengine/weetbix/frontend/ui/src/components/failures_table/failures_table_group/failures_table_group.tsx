@@ -3,7 +3,7 @@
 // found in the LICENSE file.
 
 // import { nanoid } from 'nanoid';
-import React, {
+import {
     Fragment,
     ReactNode
 } from 'react';
@@ -20,20 +20,19 @@ const renderGroup = (
 ): ReactNode => {
 
     return (
-        <Fragment>
-            <FailuresTableRows
-                group={group}
-                variantGroups={variantGroups}
-            >
-                {
+      <Fragment>
+        <FailuresTableRows
+            group={group}
+            variantGroups={variantGroups}>
+          {
                     group.children.map(childGroup => (
-                        <Fragment key={childGroup.id}>
-                            {renderGroup(childGroup, variantGroups)}
-                        </Fragment>
+                      <Fragment key={childGroup.id}>
+                        {renderGroup(childGroup, variantGroups)}
+                      </Fragment>
                     ))
                 }
-            </FailuresTableRows>
-        </Fragment>
+        </FailuresTableRows>
+      </Fragment>
     );
 };
 
@@ -47,7 +46,7 @@ const FailuresTableGroup = ({
     variantGroups
 }: Props) => {
     return (
-        <>{renderGroup(group, variantGroups)}</>
+      <>{renderGroup(group, variantGroups)}</>
     );
 };
 

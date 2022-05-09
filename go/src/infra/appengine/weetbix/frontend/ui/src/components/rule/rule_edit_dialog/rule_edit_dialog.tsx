@@ -2,7 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-import React, {
+import {
     ChangeEvent,
     Dispatch,
     SetStateAction,
@@ -63,46 +63,42 @@ const RuleEditDialog = ({
     };
 
     return (
-        <Dialog
-            open={open}
-            maxWidth="lg"
-            fullWidth
-        >
-            <DialogTitle>Edit rule definition</DialogTitle>
-            <DialogContent>
-                <TextField
-                    id="rule-definition-input"
-                    label="Definition"
-                    multiline
-                    margin="dense"
-                    rows={4}
-                    value={currentRuleDefinition}
-                    onChange={handleDefinitionChange}
-                    fullWidth
-                    variant="filled"
-                    autoFocus
-                    inputProps={{ 'data-testid':'rule-input' }}
-                />
-                <small>
-                    Supported is AND, OR, =,{'<>'}, NOT, IN, LIKE, parentheses and <a href="https://cloud.google.com/bigquery/docs/reference/standard-sql/functions-and-operators#regexp_contains">REGEXP_CONTAINS</a>.
-                    Valid identifiers are <em>test</em> and <em>reason</em>.
-                </small>
-            </DialogContent>
-            <DialogActions>
-                <Button
-                    variant="outlined"
-                    onClick={handleClose}>
-                    Cancel
-                </Button>
-                <LoadingButton
-                    variant="contained"
-                    onClick={handleSave}
-                    loading={mutateRule.isLoading}
-                >
-                    Save
-                </LoadingButton>
-            </DialogActions>
-        </Dialog>
+      <Dialog
+          open={open}
+          maxWidth="lg"
+          fullWidth>
+        <DialogTitle>Edit rule definition</DialogTitle>
+        <DialogContent>
+          <TextField
+              id="rule-definition-input"
+              label="Definition"
+              multiline
+              margin="dense"
+              rows={4}
+              value={currentRuleDefinition}
+              onChange={handleDefinitionChange}
+              fullWidth
+              variant="filled"
+              inputProps={{ 'data-testid':'rule-input' }}/>
+          <small>
+            Supported is AND, OR, =,{'<>'}, NOT, IN, LIKE, parentheses and <a href="https://cloud.google.com/bigquery/docs/reference/standard-sql/functions-and-operators#regexp_contains">REGEXP_CONTAINS</a>.
+            Valid identifiers are <em>test</em> and <em>reason</em>.
+          </small>
+        </DialogContent>
+        <DialogActions>
+          <Button
+              variant="outlined"
+              onClick={handleClose}>
+            Cancel
+          </Button>
+          <LoadingButton
+              variant="contained"
+              onClick={handleSave}
+              loading={mutateRule.isLoading}>
+            Save
+          </LoadingButton>
+        </DialogActions>
+      </Dialog>
     );
 };
 

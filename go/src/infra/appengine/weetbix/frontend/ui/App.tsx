@@ -45,29 +45,29 @@ const queryClient = new QueryClient(
 
 const App = () => {
     return (
-        <SnackbarContextWrapper>
-            <QueryClientProvider client={queryClient}>
-                <Routes>
-                    <Route path='/' element={<BaseLayout />}>
-                        <Route index element={<HomePageWrapper />} />
-                        <Route path='b/:bugTracker/:id' element={<BugPageWrapper />} />
-                        <Route path='p/:project'>
-                            <Route path='rules'>
-                                <Route path='new' element={<NewRulePageWrapper />} />
-                                <Route path=':id' element={<Rule />} />
-                            </Route>
-                            <Route path='clusters'>
-                                <Route index element={<ClusterTableWrapper />} />
-                                <Route path=':algorithm/:id' element={<ClusterPageWrapper />} />
-                            </Route>
-                            <Route path='bugs' element={<BugsTableWrapper />} />
-                        </Route>
-                        <Route path='*' element={<NotFoundPage />} />
-                    </Route>
-                </Routes>
-            </QueryClientProvider>
-            <FeedbackSnackbar />
-        </SnackbarContextWrapper>
+      <SnackbarContextWrapper>
+        <QueryClientProvider client={queryClient}>
+          <Routes>
+            <Route path='/' element={<BaseLayout />}>
+              <Route index element={<HomePageWrapper />} />
+              <Route path='b/:bugTracker/:id' element={<BugPageWrapper />} />
+              <Route path='p/:project'>
+                <Route path='rules'>
+                  <Route path='new' element={<NewRulePageWrapper />} />
+                  <Route path=':id' element={<Rule />} />
+                </Route>
+                <Route path='clusters'>
+                  <Route index element={<ClusterTableWrapper />} />
+                  <Route path=':algorithm/:id' element={<ClusterPageWrapper />} />
+                </Route>
+                <Route path='bugs' element={<BugsTableWrapper />} />
+              </Route>
+              <Route path='*' element={<NotFoundPage />} />
+            </Route>
+          </Routes>
+        </QueryClientProvider>
+        <FeedbackSnackbar />
+      </SnackbarContextWrapper>
     );
 };
 

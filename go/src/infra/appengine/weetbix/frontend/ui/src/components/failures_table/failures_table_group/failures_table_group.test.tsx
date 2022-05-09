@@ -4,8 +4,6 @@
 
 import '@testing-library/jest-dom';
 
-import React from 'react';
-
 import {
     fireEvent,
     render,
@@ -23,14 +21,13 @@ describe('Test FailureTableGroup component', () => {
     it('given a group without children then should display 1 row', async () => {
         const mockGroup = createDefaultMockFailureGroup();
         render(
-            <table>
-                <tbody>
-                    <FailuresTableGroup
-                        group={mockGroup}
-                        variantGroups={createMockVariantGroups()}
-                    />
-                </tbody>
-            </table>
+          <table>
+            <tbody>
+              <FailuresTableGroup
+                  group={mockGroup}
+                  variantGroups={createMockVariantGroups()}/>
+            </tbody>
+          </table>
         );
 
         await (screen.findByText(mockGroup.name));
@@ -41,14 +38,13 @@ describe('Test FailureTableGroup component', () => {
     it('given a group with children then should display just the group when not expanded', async () => {
         const mockGroup = createDefaultMockFailureGroupWithChildren();
         render(
-            <table>
-                <tbody>
-                    <FailuresTableGroup
-                        group={mockGroup}
-                        variantGroups={createMockVariantGroups()}
-                    />
-                </tbody>
-            </table>
+          <table>
+            <tbody>
+              <FailuresTableGroup
+                  group={mockGroup}
+                  variantGroups={createMockVariantGroups()}/>
+            </tbody>
+          </table>
         );
 
         await screen.findByText(mockGroup.name);
@@ -59,14 +55,13 @@ describe('Test FailureTableGroup component', () => {
     it('given a group with children then should display all when expanded', async () => {
         const mockGroup = createDefaultMockFailureGroupWithChildren();
         render(
-            <table>
-                <tbody>
-                    <FailuresTableGroup
-                        group={mockGroup}
-                        variantGroups={createMockVariantGroups()}
-                    />
-                </tbody>
-            </table>
+          <table>
+            <tbody>
+              <FailuresTableGroup
+                  group={mockGroup}
+                  variantGroups={createMockVariantGroups()}/>
+            </tbody>
+          </table>
         );
 
         await screen.findByText(mockGroup.name);

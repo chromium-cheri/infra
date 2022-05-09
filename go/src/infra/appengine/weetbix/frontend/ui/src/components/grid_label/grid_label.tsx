@@ -2,8 +2,6 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-import React from 'react';
-
 import Grid from '@mui/material/Grid';
 import Box from '@mui/material/Box';
 
@@ -21,18 +19,18 @@ const GridLabel = ({
     lg = xs,
 }: Props) => {
     return (
-        <Grid item xs={xs} lg={lg}>
-            <Box
-                sx={{
+      <Grid item xs={xs} lg={lg}>
+        <Box
+            sx={{
                     display: 'inline-block',
                     wordBreak:'break-all',
                     overflowWrap: 'break-word'
-                }}
-                paddingTop={1}>
-                {text}
-            </Box>
-            {children}
-        </Grid>
+            }}
+            paddingTop={1}>
+          {text}
+        </Box>
+        {children}
+      </Grid>
     );
 };
 

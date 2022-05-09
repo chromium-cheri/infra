@@ -2,7 +2,6 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-import React from 'react';
 import { useQuery } from 'react-query';
 import { useParams } from 'react-router-dom';
 
@@ -34,27 +33,25 @@ const ImpactSection = () => {
         return <ErrorAlert
             errorText={`Got an error while loading the cluster: ${error}`}
             errorTitle="Failed to load cluster"
-            showError
-        />;
+            showError/>;
     }
 
     return (
-        <Paper elevation={3} sx={{ pt: 1, pb: 4 }}>
-            <Container maxWidth={false}>
-                <h2>Impact</h2>
-                <ImpactTable cluster={cluster}></ImpactTable>
-                <h2>Recent Failures</h2>
-                {
+      <Paper elevation={3} sx={{ pt: 1, pb: 4 }}>
+        <Container maxWidth={false}>
+          <h2>Impact</h2>
+          <ImpactTable cluster={cluster}></ImpactTable>
+          <h2>Recent Failures</h2>
+          {
                     (id && project) && (
-                        <FailuresTable
-                            clusterAlgorithm={currentAlgorithm}
-                            clusterId={id}
-                            project={project}
-                        />
+                      <FailuresTable
+                          clusterAlgorithm={currentAlgorithm}
+                          clusterId={id}
+                          project={project}/>
                     )
                 }
-            </Container>
-        </Paper>
+        </Container>
+      </Paper>
     );
 };
 

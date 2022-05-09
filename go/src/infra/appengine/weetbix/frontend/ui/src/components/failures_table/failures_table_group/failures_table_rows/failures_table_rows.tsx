@@ -3,7 +3,10 @@
 // found in the LICENSE file.
 
 import dayjs from 'dayjs';
-import React, { ReactNode, useState } from 'react';
+import {
+    ReactNode,
+    useState
+} from 'react';
 
 import ArrowDropDownIcon from '@mui/icons-material/ArrowDropDown';
 import ArrowRightIcon from '@mui/icons-material/ArrowRight';
@@ -44,77 +47,75 @@ const FailuresTableRows = ({
     };
 
     return (
-        <>
-            <TableRow>
-                <TableCell
-                    key={group.id}
-                    sx={{
+      <>
+        <TableRow>
+          <TableCell
+              key={group.id}
+              sx={{
                         paddingLeft: `${20 * group.level}px`,
                         width: '60%'
-                    }}
-                    data-testid="failures_table_group_cell"
-                >
-                    {
+              }}
+              data-testid="failures_table_group_cell">
+            {
                         group.failure ? (
-                            <>
-                                <Link aria-label="Failure invocation id" sx={{ mr: 2 }} href={failureLink(group.failure)} target="_blank">
-                                    {group.failure.ingestedInvocationId}
-                                </Link>
-                                <small data-testid="ungrouped_variants">
-                                    {ungroupedVariants(group.failure).map(v => `${v.key}: ${v.value}`).join(', ')}
-                                </small>
-                            </>
+                          <>
+                            <Link aria-label="Failure invocation id" sx={{ mr: 2 }} href={failureLink(group.failure)} target="_blank">
+                              {group.failure.ingestedInvocationId}
+                            </Link>
+                            <small data-testid="ungrouped_variants">
+                              {ungroupedVariants(group.failure).map(v => `${v.key}: ${v.value}`).join(', ')}
+                            </small>
+                          </>
                         ) : (
-                            <Grid container justifyContent="start" alignItems="baseline" columnGap={2}>
-                                <Grid item>
-                                    <IconButton
-                                        aria-label="Expand group"
-                                        onClick={() => toggleExpand()}
-                                    >
-                                        {
+                          <Grid container justifyContent="start" alignItems="baseline" columnGap={2}>
+                            <Grid item>
+                              <IconButton
+                                  aria-label="Expand group"
+                                  onClick={() => toggleExpand()}>
+                                {
                                             expanded ? (
-                                                <ArrowDropDownIcon />
+                                              <ArrowDropDownIcon />
                                             ) : (
-                                                <ArrowRightIcon />
+                                              <ArrowRightIcon />
                                             )
                                         }
-                                    </IconButton>
-                                </Grid>
-                                <Grid item>
-                                    {group.name || 'none'}
-                                </Grid>
+                              </IconButton>
                             </Grid>
+                            <Grid item>
+                              {group.name || 'none'}
+                            </Grid>
+                          </Grid>
                         )
                     }
-                </TableCell>
-                <TableCell data-testid="failure_table_group_presubmitrejects">
-                    {
+          </TableCell>
+          <TableCell data-testid="failure_table_group_presubmitrejects">
+            {
                         group.failure ? (
-                            <>
-                                {
+                          <>
+                            {
                                     group.failure.presubmitRunId ? (
-                                        <Link
-                                            aria-label="Presubmit rejects link"
-                                            href={`https://luci-change-verifier.appspot.com/ui/run/${group.failure.presubmitRunId.id}`}
-                                            target="_blank">
-                                            {group.presubmitRejects}
-                                        </Link>
+                                      <Link
+                                          aria-label="Presubmit rejects link"
+                                          href={`https://luci-change-verifier.appspot.com/ui/run/${group.failure.presubmitRunId.id}`}
+                                          target="_blank">
+                                        {group.presubmitRejects}
+                                      </Link>
                                     ) : '-'
                                 }
-                            </>
+                          </>
                         ) : (
                             group.presubmitRejects
                         )
                     }
-                </TableCell>
-                <TableCell className="number">{group.invocationFailures}</TableCell>
-                <TableCell className="number">{group.testRunFailures}</TableCell>
-                <TableCell className="number">{group.failures}</TableCell>
-                <TableCell>{dayjs(group.latestFailureTime).fromNow()}</TableCell>
-            </TableRow>
-            {/** Render the remaining rows in the group */}
-            {expanded && children}
-        </>);
+          </TableCell>
+          <TableCell className="number">{group.invocationFailures}</TableCell>
+          <TableCell className="number">{group.testRunFailures}</TableCell>
+          <TableCell className="number">{group.failures}</TableCell>
+          <TableCell>{dayjs(group.latestFailureTime).fromNow()}</TableCell>
+        </TableRow>
+        {/** Render the remaining rows in the group */}
+        {expanded && children}
+      </>);
 };
 
 export default FailuresTableRows;

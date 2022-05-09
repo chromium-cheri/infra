@@ -4,8 +4,6 @@
 
 import '@testing-library/jest-dom';
 
-import React from 'react';
-
 import {
     render,
     screen
@@ -19,8 +17,7 @@ describe('Test ConfirmDialog component', () => {
         render(<ConfirmDialog
             onCancel={identityFunction}
             onConfirm={identityFunction}
-            open
-        />);
+            open/>);
         await screen.findByText('Are you sure?');
         expect(screen.getByText('Are you sure?')).toBeInTheDocument();
     });
@@ -30,8 +27,7 @@ describe('Test ConfirmDialog component', () => {
             onCancel={identityFunction}
             onConfirm={identityFunction}
             message="Test message"
-            open
-        />);
+            open/>);
         await screen.findByText('Test message');
         expect(screen.getByText('Test message')).toBeInTheDocument();
     });

@@ -4,8 +4,6 @@
 
 import '@testing-library/jest-dom';
 
-import React from 'react';
-
 import {
     render,
     screen
@@ -20,15 +18,14 @@ describe('Test FailureTableFilter component', () => {
 
     it('should display 3 filters.', async () => {
         render(
-            <FailuresTableFilter
-                failureFilter="All Failures"
-                onFailureFilterChanged={identityFunction}
-                impactFilter={defaultImpactFilter}
-                onImpactFilterChanged={identityFunction}
-                variantGroups={createMockVariantGroups()}
-                selectedVariantGroups={[]}
-                handleVariantGroupsChange={identityFunction}
-            />
+          <FailuresTableFilter
+              failureFilter="All Failures"
+              onFailureFilterChanged={identityFunction}
+              impactFilter={defaultImpactFilter}
+              onImpactFilterChanged={identityFunction}
+              variantGroups={createMockVariantGroups()}
+              selectedVariantGroups={[]}
+              handleVariantGroupsChange={identityFunction}/>
         );
 
         await screen.findByTestId('failure_table_filter');
@@ -40,15 +37,14 @@ describe('Test FailureTableFilter component', () => {
 
     it('given non default selected values then should display them', async () => {
         render(
-            <FailuresTableFilter
-                failureFilter="All Failures"
-                onFailureFilterChanged={identityFunction}
-                impactFilter={defaultImpactFilter}
-                onImpactFilterChanged={identityFunction}
-                variantGroups={createMockVariantGroups()}
-                selectedVariantGroups={['v1', 'v2']}
-                handleVariantGroupsChange={identityFunction}
-            />
+          <FailuresTableFilter
+              failureFilter="All Failures"
+              onFailureFilterChanged={identityFunction}
+              impactFilter={defaultImpactFilter}
+              onImpactFilterChanged={identityFunction}
+              variantGroups={createMockVariantGroups()}
+              selectedVariantGroups={['v1', 'v2']}
+              handleVariantGroupsChange={identityFunction}/>
         );
 
         await screen.findByTestId('failure_table_filter');

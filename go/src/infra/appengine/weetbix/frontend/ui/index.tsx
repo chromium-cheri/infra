@@ -17,7 +17,7 @@ dayjs.extend(UTC);
 dayjs.extend(localizedFormat);
 
 ReactDOM.render(
-    <BrowserRouter>
-        <App />
-    </BrowserRouter>
+  <BrowserRouter>
+    <App />
+  </BrowserRouter>
     , document.getElementById('app-root'));

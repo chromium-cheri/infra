@@ -5,7 +5,6 @@
 import '@testing-library/jest-dom';
 
 import fetchMock from 'fetch-mock-jest';
-import React from 'react';
 
 import { screen } from '@testing-library/react';
 
@@ -26,12 +25,11 @@ describe('Test BugPicker component', () => {
 
     it('given a bug and a project, should display select and a text box for writing the bug id', async () => {
         renderWithRouterAndClient(
-            <BugPicker
-                bugId="chromium/123456"
-                bugSystem="monorail"
-                handleBugSystemChanged={identityFunction}
-                handleBugIdChanged={identityFunction}
-            />, '/p/chromium', '/p/:project');
+          <BugPicker
+              bugId="chromium/123456"
+              bugSystem="monorail"
+              handleBugSystemChanged={identityFunction}
+              handleBugIdChanged={identityFunction}/>, '/p/chromium', '/p/:project');
         await screen.findByText('Bug tracker');
         expect(screen.getByTestId('bug-system')).toHaveValue('monorail');
         expect(screen.getByTestId('bug-number')).toHaveValue('123456');
@@ -39,12 +37,11 @@ describe('Test BugPicker component', () => {
 
     it('given a buganizer bug, should select the bug system correctly', async() => {
         renderWithRouterAndClient(
-            <BugPicker
-                bugId="123456"
-                bugSystem="buganizer"
-                handleBugSystemChanged={identityFunction}
-                handleBugIdChanged={identityFunction}
-            />, '/p/chromium', '/p/:project');
+          <BugPicker
+              bugId="123456"
+              bugSystem="buganizer"
+              handleBugSystemChanged={identityFunction}
+              handleBugIdChanged={identityFunction}/>, '/p/chromium', '/p/:project');
         await screen.findByText('Bug tracker');
         expect(screen.getByTestId('bug-system')).toHaveValue('buganizer');
         expect(screen.getByTestId('bug-number')).toHaveValue('123456');

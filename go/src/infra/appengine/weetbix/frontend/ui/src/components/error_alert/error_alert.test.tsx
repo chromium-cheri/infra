@@ -4,8 +4,6 @@
 
 import '@testing-library/jest-dom';
 
-import React from 'react';
-
 import {
     render,
     screen
@@ -18,8 +16,7 @@ describe('Test ErrorAlert component', () => {
         render(<ErrorAlert
             errorTitle="Test error title"
             errorText="Test error text"
-            showError={true}
-        />);
+            showError={true}/>);
         await screen.findByText('Test error title');
         expect(screen.getByText('Test error title')).toBeInTheDocument();
         expect(screen.getByText('Test error text')).toBeInTheDocument();

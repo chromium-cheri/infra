@@ -3,7 +3,7 @@
 // found in the LICENSE file.
 
 import dayjs from 'dayjs';
-import React, {
+import {
     useEffect,
     useState
 } from 'react';
@@ -83,7 +83,7 @@ const ReclusteringProgressIndicator = ({
             setReclusteringTarget(currentTarget);
             setProgressPerMille(currentProgressPerMille);
         }
-    }, [progress, rulePredicateLastUpdated]);
+    }, [progress, rulePredicateLastUpdated, hasRule]);
 
     useEffect(() => {
         if(progressPerMille >= progressNotYetStarted && progressPerMille < 1000) {
@@ -98,11 +98,10 @@ const ReclusteringProgressIndicator = ({
 
     if(isError || !progress) {
         return (
-            <ErrorAlert
-                errorText={`Failed to load reclustering progress${error ? ' due to ' + error : '.'}`}
-                errorTitle="Loading reclustering progress failed"
-                showError
-            />
+          <ErrorAlert
+              errorText={`Failed to load reclustering progress${error ? ' due to ' + error : '.'}`}
+              errorTitle="Loading reclustering progress failed"
+              showError/>
         );
     }
 
@@ -120,52 +119,49 @@ const ReclusteringProgressIndicator = ({
     const progressContent = () => {
         if(progressPerMille < 1000) {
             return (
-                <>
-                    <p>Weetbix is re-clustering test results to reflect {reclusteringTarget} ({progressText}). Cluster impact may be out-of-date.</p>
-                    <small> Last update {lastRefreshed.local().toString()}.</small>
-                </>
+              <>
+                <p>Weetbix is re-clustering test results to reflect {reclusteringTarget} ({progressText}). Cluster impact may be out-of-date.</p>
+                <small> Last update {lastRefreshed.local().toString()}.</small>
+              </>
             );
         } else  {
             return 'Weetbix has finished re-clustering test results. Updated cluster impact is now available.';
         }
     };
     return (
-        <>
-            { show &&
-                <Alert
-                    severity={progressPerMille >= 1000 ? 'success' : 'info'}
-                    icon={false}
-                    sx={{
+      <>
+        { show &&
+          <Alert
+              severity={progressPerMille >= 1000 ? 'success' : 'info'}
+              icon={false}
+              sx={{
                         mt:1
-                    }}
-                >
-                    <Grid container justifyContent="center" alignItems="center" columnSpacing={{ xs: 2 }}>
-                        <Grid item>
-                            <CircularProgressWithLabel
-                                variant="determinate"
-                                value={Math.max(0, progressPerMille / 10)}
-                            />
-                        </Grid>
-                        <Grid item>
-                            {progressContent()}
-                        </Grid>
-                        <Grid item>
-                            {
+              }}>
+            <Grid container justifyContent="center" alignItems="center" columnSpacing={{ xs: 2 }}>
+              <Grid item>
+                <CircularProgressWithLabel
+                    variant="determinate"
+                    value={Math.max(0, progressPerMille / 10)}/>
+              </Grid>
+              <Grid item>
+                {progressContent()}
+              </Grid>
+              <Grid item>
+                {
                                 progressPerMille >= 1000 && (
-                                    <Button
-                                        color="inherit"
-                                        size="small"
-                                        onClick={handleRefreshAnalysis}
-                                    >
-                                        View updated impact
-                                    </Button>
+                                  <Button
+                                      color="inherit"
+                                      size="small"
+                                      onClick={handleRefreshAnalysis}>
+                                    View updated impact
+                                  </Button>
                                 )
                             }
-                        </Grid>
-                    </Grid>
-                </Alert>
+              </Grid>
+            </Grid>
+          </Alert>
             }
-        </>
+      </>
     );
 };
 

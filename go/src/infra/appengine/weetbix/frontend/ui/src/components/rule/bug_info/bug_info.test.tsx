@@ -6,7 +6,6 @@ import '@testing-library/jest-dom';
 import 'node-fetch';
 
 import fetchMock from 'fetch-mock-jest';
-import React from 'react';
 
 import {
     fireEvent,
@@ -48,9 +47,8 @@ describe('Test BugInfo component', () => {
         });
 
         renderWithRouterAndClient(
-            <BugInfo
-                rule={mockRule}
-            />
+          <BugInfo
+              rule={mockRule}/>
         );
 
         expect(screen.getByText(mockRule.bug.linkText)).toBeInTheDocument();
@@ -69,9 +67,8 @@ describe('Test BugInfo component', () => {
         };
 
         renderWithRouterAndClient(
-            <BugInfo
-                rule={mockRule}
-            />
+          <BugInfo
+              rule={mockRule}/>
         );
 
         expect(screen.getByText(mockRule.bug.linkText)).toBeInTheDocument();
@@ -89,9 +86,8 @@ describe('Test BugInfo component', () => {
 
         mockFetchProjectConfig();
         renderWithRouterAndClient(
-            <BugInfo
-                rule={mockRule}
-            />,
+          <BugInfo
+              rule={mockRule}/>,
             '/p/chromium/rules/123456',
             '/p/:project/rules/:id'
         );

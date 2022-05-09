@@ -5,7 +5,6 @@
 import '@testing-library/jest-dom';
 
 import fetchMock from 'fetch-mock-jest';
-import React from 'react';
 
 import {
     fireEvent,
@@ -34,11 +33,10 @@ describe('Test FailureTable component', () => {
         fetchMock.get('/api/projects/chrome/clusters/rules-v2/rule-123345/failures', mockFailures);
 
         renderWithRouterAndClient(
-            <FailuresTable
-                clusterAlgorithm="rules-v2"
-                clusterId="rule-123345"
-                project="chrome"
-            />
+          <FailuresTable
+              clusterAlgorithm="rules-v2"
+              clusterId="rule-123345"
+              project="chrome"/>
         );
 
         await screen.findByRole('table');
@@ -60,11 +58,10 @@ describe('Test FailureTable component', () => {
         fetchMock.get('/api/projects/chrome/clusters/rules-v2/rule-123345/failures', mockFailures);
 
         renderWithRouterAndClient(
-            <FailuresTable
-                clusterAlgorithm="rules-v2"
-                clusterId="rule-123345"
-                project="chrome"
-            />
+          <FailuresTable
+              clusterAlgorithm="rules-v2"
+              clusterId="rule-123345"
+              project="chrome"/>
         );
 
         await screen.findByRole('table');
@@ -93,11 +90,10 @@ describe('Test FailureTable component', () => {
         fetchMock.get('/api/projects/chrome/clusters/rules-v2/rule-123345/failures', mockFailures);
 
         renderWithRouterAndClient(
-            <FailuresTable
-                clusterAlgorithm="rules-v2"
-                clusterId="rule-123345"
-                project="chrome"
-            />
+          <FailuresTable
+              clusterAlgorithm="rules-v2"
+              clusterId="rule-123345"
+              project="chrome"/>
         );
 
         await screen.findByRole('table');
@@ -121,11 +117,10 @@ describe('Test FailureTable component', () => {
         fetchMock.get('/api/projects/chrome/clusters/rules-v2/rule-123345/failures', mockFailures);
 
         renderWithRouterAndClient(
-            <FailuresTable
-                clusterAlgorithm="rules-v2"
-                clusterId="rule-123345"
-                project="chrome"
-            />
+          <FailuresTable
+              clusterAlgorithm="rules-v2"
+              clusterId="rule-123345"
+              project="chrome"/>
         );
 
         await screen.findByRole('table');
@@ -152,11 +147,10 @@ describe('Test FailureTable component', () => {
         fetchMock.get('/api/projects/chrome/clusters/rules-v2/rule-123345/failures', mockFailures);
 
         renderWithRouterAndClient(
-            <FailuresTable
-                clusterAlgorithm="rules-v2"
-                clusterId="rule-123345"
-                project="chrome"
-            />
+          <FailuresTable
+              clusterAlgorithm="rules-v2"
+              clusterId="rule-123345"
+              project="chrome"/>
         );
 
         await screen.findByRole('table');
@@ -182,11 +176,10 @@ describe('Test FailureTable component', () => {
         fetchMock.get('/api/projects/chrome/clusters/rules-v2/rule-123345/failures', mockFailures);
 
         renderWithRouterAndClient(
-            <FailuresTable
-                clusterAlgorithm="rules-v2"
-                clusterId="rule-123345"
-                project="chrome"
-            />
+          <FailuresTable
+              clusterAlgorithm="rules-v2"
+              clusterId="rule-123345"
+              project="chrome"/>
         );
 
         await screen.findByRole('table');

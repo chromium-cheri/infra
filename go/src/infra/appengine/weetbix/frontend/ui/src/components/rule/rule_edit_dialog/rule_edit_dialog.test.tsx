@@ -7,7 +7,6 @@ import '@testing-library/jest-dom';
 import 'node-fetch';
 
 import fetchMock from 'fetch-mock-jest';
-import React from 'react';
 
 import {
     fireEvent,
@@ -33,11 +32,10 @@ describe('Test RuleEditDialog component', () => {
         const mockRule = createDefaultMockRule();
 
         renderWithClient(
-            <RuleEditDialog
-                open
-                rule={mockRule}
-                setOpen={identityFunction}
-            />
+          <RuleEditDialog
+              open
+              rule={mockRule}
+              setOpen={identityFunction}/>
         );
         await screen.findByTestId('rule-input');
 
@@ -49,11 +47,10 @@ describe('Test RuleEditDialog component', () => {
         mockFetchAuthState();
 
         renderWithClient(
-            <RuleEditDialog
-                open
-                rule={mockRule}
-                setOpen={identityFunction}
-            />
+          <RuleEditDialog
+              open
+              rule={mockRule}
+              setOpen={identityFunction}/>
         );
 
         await screen.findByTestId('rule-input');
@@ -84,11 +81,10 @@ describe('Test RuleEditDialog component', () => {
         const mockRule = createDefaultMockRule();
 
         renderWithClient(
-            <RuleEditDialog
-                open
-                rule={mockRule}
-                setOpen={identityFunction}
-            />
+          <RuleEditDialog
+              open
+              rule={mockRule}
+              setOpen={identityFunction}/>
         );
         await screen.findByTestId('rule-input');
 

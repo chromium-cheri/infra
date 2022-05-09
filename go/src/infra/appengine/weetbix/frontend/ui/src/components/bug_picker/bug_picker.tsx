@@ -2,9 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-import React, {
-    ChangeEvent
-} from 'react';
+import { ChangeEvent } from 'react';
 import { useQuery } from 'react-query';
 import { useParams } from 'react-router-dom';
 
@@ -84,32 +82,34 @@ const BugPicker = ({
 }: Props) => {
     const { project } = useParams();
 
-    if(!project) {
-        return (
-            <ErrorAlert
-                showError
-                errorTitle="Project not defined"
-                errorText={'No project param detected.}'}
-            />
-        );
-    }
-
-    const selectedBugSystem = getStaticBugSystem(bugSystem);
-
     const {
         isLoading,
         isError,
         data: projectConfig,
         error
     } = useQuery(['project', project], async () => {
-        return await readProjectConfig(project);
+        // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
+        return await readProjectConfig(project!);
+    }, {
+        enabled: project !== null && project !== undefined
     });
+
+    if(!project) {
+        return (
+          <ErrorAlert
+              showError
+              errorTitle="Project not defined"
+              errorText={'No project param detected.}'}/>
+        );
+    }
+
+    const selectedBugSystem = getStaticBugSystem(bugSystem);
 
     if (isLoading) {
         return (
-            <Grid container justifyContent="center">
-                <CircularProgress data-testid="circle-loading" />
-            </Grid>
+          <Grid container justifyContent="center">
+            <CircularProgress data-testid="circle-loading" />
+          </Grid>
         );
     }
 
@@ -117,8 +117,7 @@ const BugPicker = ({
         return <ErrorAlert
             showError
             errorTitle="Failed to load project config"
-            errorText={`An error occured while fetching the project config: ${error}`}
-        />;
+            errorText={`An error occured while fetching the project config: ${error}`}/>;
     }
 
     const monorailSystem = getMonorailSystem(bugId);
@@ -145,37 +144,35 @@ const BugPicker = ({
     };
 
     return (
-        <Grid container item columnSpacing={1} sx={{ mt: 1 }}>
-            <Grid item xs={6}>
-                <FormControl variant="standard" fullWidth>
-                    <InputLabel id="bug-picker_select-bug-tracker-label">Bug tracker</InputLabel>
-                    <Select
-                        labelId="bug-picker_select-bug-tracker-label"
-                        id="bug-picker_select-bug-tracker"
-                        value={selectedBugSystem}
-                        onChange={onBugSystemChange}
-                        variant="standard"
-                        inputProps={{ 'data-testid': 'bug-system' }}
-                    >
-                        <MenuItem value={getStaticBugSystem('monorail')}>
-                            {projectConfig.monorail.displayPrefix}
-                        </MenuItem>
-                        <MenuItem value={getStaticBugSystem('buganizer')}>
-                            Buganizer
-                        </MenuItem>
-                    </Select>
-                </FormControl>
-            </Grid>
-            <Grid item xs={6}>
-                <TextField
-                    label="Bug number"
-                    variant="standard"
-                    inputProps={{ 'data-testid': 'bug-number' }}
-                    value={getBugNumber(bugId)}
-                    onChange={onBugNumberChange}
-                />
-            </Grid>
+      <Grid container item columnSpacing={1} sx={{ mt: 1 }}>
+        <Grid item xs={6}>
+          <FormControl variant="standard" fullWidth>
+            <InputLabel id="bug-picker_select-bug-tracker-label">Bug tracker</InputLabel>
+            <Select
+                labelId="bug-picker_select-bug-tracker-label"
+                id="bug-picker_select-bug-tracker"
+                value={selectedBugSystem}
+                onChange={onBugSystemChange}
+                variant="standard"
+                inputProps={{ 'data-testid': 'bug-system' }}>
+              <MenuItem value={getStaticBugSystem('monorail')}>
+                {projectConfig.monorail.displayPrefix}
+              </MenuItem>
+              <MenuItem value={getStaticBugSystem('buganizer')}>
+                Buganizer
+              </MenuItem>
+            </Select>
+          </FormControl>
         </Grid>
+        <Grid item xs={6}>
+          <TextField
+              label="Bug number"
+              variant="standard"
+              inputProps={{ 'data-testid': 'bug-number' }}
+              value={getBugNumber(bugId)}
+              onChange={onBugNumberChange}/>
+        </Grid>
+      </Grid>
     );
 };
 

@@ -2,7 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-import React, {
+import {
     Dispatch,
     SetStateAction,
     useEffect,
@@ -56,16 +56,14 @@ const BugEditDialog = ({
         return <ErrorAlert
             errorText={'Project and/or rule are not defined in the URL'}
             errorTitle="Project and/or rule are undefined"
-            showError
-        />;
+            showError/>;
     }
 
     if(isError || !rule) {
         return <ErrorAlert
             errorText={`An erro occured while fetching the rule: ${error}`}
             errorTitle="Failed to load rule"
-            showError
-        />;
+            showError/>;
     }
 
     const handleBugSystemChanged = (bugSystem: string) => {
@@ -102,33 +100,31 @@ const BugEditDialog = ({
     }
 
     return (
-        <>
-            <Dialog open={open} fullWidth>
-                <DialogTitle>Change associated bug</DialogTitle>
-                <DialogContent sx={{ mt: 1 }}>
-                    <BugPicker
-                        bugSystem={bugSystem}
-                        bugId={bugId}
-                        handleBugSystemChanged={handleBugSystemChanged}
-                        handleBugIdChanged={handleBugIdChanged}
-                    />
-                </DialogContent>
-                <DialogActions>
-                    <Button
-                        variant="outlined"
-                        onClick={handleClose}>
-                        Cancel
-                    </Button>
-                    <LoadingButton
-                        variant="contained"
-                        onClick={handleSave}
-                        loading={mutateRule.isLoading}
-                    >
-                        Save
-                    </LoadingButton>
-                </DialogActions>
-            </Dialog>
-        </>
+      <>
+        <Dialog open={open} fullWidth>
+          <DialogTitle>Change associated bug</DialogTitle>
+          <DialogContent sx={{ mt: 1 }}>
+            <BugPicker
+                bugSystem={bugSystem}
+                bugId={bugId}
+                handleBugSystemChanged={handleBugSystemChanged}
+                handleBugIdChanged={handleBugIdChanged}/>
+          </DialogContent>
+          <DialogActions>
+            <Button
+                variant="outlined"
+                onClick={handleClose}>
+              Cancel
+            </Button>
+            <LoadingButton
+                variant="contained"
+                onClick={handleSave}
+                loading={mutateRule.isLoading}>
+              Save
+            </LoadingButton>
+          </DialogActions>
+        </Dialog>
+      </>
     );
 };
 

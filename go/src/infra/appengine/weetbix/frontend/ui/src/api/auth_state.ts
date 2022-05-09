@@ -4,10 +4,11 @@
 
 let authState : AuthState | null = null;
 
+// eslint-disable-next-line valid-jsdoc
 /**
  * obtainAuthState obtains a current auth state, for interacting
  * with pRPC APIs.
- * @returns the current auth state.
+ * @return the current auth state.
  */
 export async function obtainAuthState(): Promise<AuthState> {
     if (authState != null &&

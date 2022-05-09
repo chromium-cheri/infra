@@ -4,7 +4,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-import React, { FC } from 'react';
+import { FC } from 'react';
 import {
     QueryClient,
     QueryClientProvider
@@ -15,7 +15,10 @@ import {
     Routes
 } from 'react-router-dom';
 
-import { render, RenderResult } from '@testing-library/react';
+import {
+    render,
+    RenderResult
+} from '@testing-library/react';
 
 /**
  * Renders a component wrapped with a mock Router.
@@ -51,14 +54,13 @@ export const renderWithRouterAndClient = (
 
     const wrapper: FC = ({ children }) => {
         return (
-            <Router >
-                <Routes>
-                    <Route
-                        path={routeDefinition ? routeDefinition : route}
-                        element={children}
-                    />
-                </Routes>
-            </Router>
+          <Router >
+            <Routes>
+              <Route
+                  path={routeDefinition ? routeDefinition : route}
+                  element={children}/>
+            </Routes>
+          </Router>
         );
     };
     window.history.pushState({}, 'Test page', route);
@@ -70,7 +72,7 @@ export const renderWithRouterAndClient = (
         },
     });
     return render(
-        <QueryClientProvider client={client}>{ui}</QueryClientProvider>,
+      <QueryClientProvider client={client}>{ui}</QueryClientProvider>,
         {
             wrapper
         });

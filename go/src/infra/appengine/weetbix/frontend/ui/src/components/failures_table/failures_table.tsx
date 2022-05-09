@@ -2,7 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-import React, {
+import {
     useEffect,
     useState
 } from 'react';
@@ -132,54 +132,50 @@ const FailuresTable = ({
 
     if(isLoading) {
         return (
-            <Grid container item alignItems="center" justifyContent="center">
-                <CircularProgress />
-            </Grid>
+          <Grid container item alignItems="center" justifyContent="center">
+            <CircularProgress />
+          </Grid>
         );
     }
 
     if(isError || !failures) {
         return (
-            <ErrorAlert
-                errorTitle="Failed to load failures"
-                errorText={`Loading cluster failures failed due to: ${error}`}
-                showError
-            />
+          <ErrorAlert
+              errorTitle="Failed to load failures"
+              errorText={`Loading cluster failures failed due to: ${error}`}
+              showError/>
         );
     }
 
     return (
-        <Grid container columnGap={2} rowGap={2}>
-            <FailuresTableFilter
-                failureFilter={failureFilter}
-                onFailureFilterChanged={onFailureFilterChanged}
-                impactFilter={impactFilter}
-                onImpactFilterChanged={onImpactFilterChanged}
-                variantGroups={variantGroups}
-                selectedVariantGroups={selectedVariantGroups}
-                handleVariantGroupsChange={handleVariantsChange}
-            />
-            <Grid item xs={12}>
-                <Table size="small">
-                    <FailuresTableHead
-                        toggleSort={toggleSort}
-                        sortMetric={sortMetric}
-                        isAscending={isAscending}
-                    />
-                    <TableBody>
-                        {
+      <Grid container columnGap={2} rowGap={2}>
+        <FailuresTableFilter
+            failureFilter={failureFilter}
+            onFailureFilterChanged={onFailureFilterChanged}
+            impactFilter={impactFilter}
+            onImpactFilterChanged={onImpactFilterChanged}
+            variantGroups={variantGroups}
+            selectedVariantGroups={selectedVariantGroups}
+            handleVariantGroupsChange={handleVariantsChange}/>
+        <Grid item xs={12}>
+          <Table size="small">
+            <FailuresTableHead
+                toggleSort={toggleSort}
+                sortMetric={sortMetric}
+                isAscending={isAscending}/>
+            <TableBody>
+              {
                             groups.map((group) => (
-                                <FailuresTableGroup
-                                    key={group.id}
-                                    group={group}
-                                    variantGroups={variantGroups}
-                                />
+                              <FailuresTableGroup
+                                  key={group.id}
+                                  group={group}
+                                  variantGroups={variantGroups}/>
                             ))
                         }
-                    </TableBody>
-                </Table>
-            </Grid>
+            </TableBody>
+          </Table>
         </Grid>
+      </Grid>
     );
 };
 

@@ -5,7 +5,6 @@
 import './styles.css';
 
 import dayjs from 'dayjs';
-import React from 'react';
 
 import Grid from '@mui/material/Grid';
 import Link from '@mui/material/Link';
@@ -44,24 +43,22 @@ const TimestampInfoBar = ({
     updateTime
 }: Props) => {
     return (
-        <Grid container>
-            <Grid item>
-                <small
-                    title={dayjs.utc(createTime).local().format(dateFormat)}
-                    data-testid="timestamp-info-bar-create"
-                    className='timestamp_text'
-                >
-                    Created by {<FormattedUsername username={createUsername} />} {dayjs.utc(createTime).local().fromNow()}. |
-                </small>
-                <small
-                    title={dayjs.utc(updateTime).local().format(dateFormat)}
-                    data-testid="timestamp-info-bar-update"
-                    className='timestamp_text'
-                >
-                    {' '}Last modified by {<FormattedUsername username={updateUsername} />} {dayjs.utc(updateTime).local().fromNow()}.
-                </small>
-            </Grid>
+      <Grid container>
+        <Grid item>
+          <small
+              title={dayjs.utc(createTime).local().format(dateFormat)}
+              data-testid="timestamp-info-bar-create"
+              className='timestamp-text'>
+            Created by {<FormattedUsername username={createUsername} />} {dayjs.utc(createTime).local().fromNow()}. |
+          </small>
+          <small
+              title={dayjs.utc(updateTime).local().format(dateFormat)}
+              data-testid="timestamp-info-bar-update"
+              className='timestamp-text'>
+            {' '}Last modified by {<FormattedUsername username={updateUsername} />} {dayjs.utc(updateTime).local().fromNow()}.
+          </small>
         </Grid>
+      </Grid>
     );
 };
 

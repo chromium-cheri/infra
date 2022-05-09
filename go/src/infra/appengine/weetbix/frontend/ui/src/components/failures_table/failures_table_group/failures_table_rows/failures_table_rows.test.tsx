@@ -5,7 +5,6 @@
 import '@testing-library/jest-dom';
 
 import dayjs from 'dayjs';
-import React from 'react';
 
 import {
     render,
@@ -28,14 +27,13 @@ describe('Test FailureTableRows component', () => {
             .withTestRunFailures(5)
             .build();
         render(
-            <table>
-                <tbody>
-                    <FailuresTableRows
-                        group={mockGroup}
-                        variantGroups={createMockVariantGroups()}
-                    />
-                </tbody>
-            </table>
+          <table>
+            <tbody>
+              <FailuresTableRows
+                  group={mockGroup}
+                  variantGroups={createMockVariantGroups()}/>
+            </tbody>
+          </table>
         );
 
         await screen.findByText(mockGroup.name);
@@ -56,14 +54,13 @@ describe('Test FailureTableRows component', () => {
             .withTestRunFailures(5)
             .build();
         render(
-            <table>
-                <tbody>
-                    <FailuresTableRows
-                        group={mockGroup}
-                        variantGroups={createMockVariantGroups()}
-                    />
-                </tbody>
-            </table>
+          <table>
+            <tbody>
+              <FailuresTableRows
+                  group={mockGroup}
+                  variantGroups={createMockVariantGroups()}/>
+            </tbody>
+          </table>
         );
 
         await screen.findByLabelText('Failure invocation id');
