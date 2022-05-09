@@ -16,6 +16,8 @@ import (
 
 const verdictPass = skylab_test_runner.Result_Autotest_TestCase_VERDICT_PASS
 const verdictFail = skylab_test_runner.Result_Autotest_TestCase_VERDICT_FAIL
+const verdictError = skylab_test_runner.Result_Autotest_TestCase_VERDICT_ERROR
+const verdictAbort = skylab_test_runner.Result_Autotest_TestCase_VERDICT_ABORT
 const verdictNoVerdict = skylab_test_runner.Result_Autotest_TestCase_VERDICT_NO_VERDICT
 
 // parseResultsFile tests
@@ -112,7 +114,7 @@ END ERROR	----	----
 		got := parseResultsFile(input)
 
 		want := []*skylab_test_runner.Result_Autotest_TestCase{
-			testCase("Error", verdictFail, "An error occured.\n"),
+			testCase("Error", verdictERROR, "An error occured.\n"),
 		}
 		So(got, ShouldResemble, want)
 	})
@@ -179,7 +181,7 @@ START	----	WithComments	START comments are ignored.
 	WARN	----	----	This comment is ignored because there's a string after it.	This is a warning.
 Comments can be anywhere.
 	WARN	----	----	There's more to say about the warning.
-	WARN	----	----	This comment is ignored because there's a tab after it.	
+	WARN	----	----	This comment is ignored because there's a tab after it.
 END WARN	----	----	END comments are ignored.
 	stderr:
 More logging that is ignored.
@@ -347,13 +349,22 @@ func TestExitedWithErrors(t *testing.T) {
 }
 
 func TestAborted(t *testing.T) {
-	Convey("When the server job was aborted, report exit error",
-		t, func() {
-			// 9 = Killed.
-			input := "42\n9\n0"
+	Convey("When status.log contains an ABORT status, a test failure with a comment is returned.", t, func() {
+		input := `
+START	tast	tast	timestamp=1650634411	localtime=Apr 22 06:33:31
+	START	----	reboot	timestamp=1650634415	localtime=Apr 22 06:33:35
+		GOOD	----	reboot.start	timestamp=1650634415	localtime=Apr 22 06:33:35
+		ABORT	----	reboot.verify	timestamp=1650634685	localtime=Apr 22 06:38:05	Host did not return from reboot
+	END FAIL	----	reboot	timestamp=1650634685	localtime=Apr 22 06:38:05	Host did not return from reboot
+END FAIL	tast	tast	timestamp=1650634953	localtime=Apr 22 06:42:33
+`
+		got := parseResultsFile(input)
 
-			So(exitedWithErrors(input), ShouldResemble, true)
-		})
+		want := []*skylab_test_runner.Result_Autotest_TestCase{
+			testCase("ABORT", verdictABORT, "Host did not return from reboot\n"),
+		}
+		So(got, ShouldResemble, want)
+	})
 }
 
 func TestFailedToParseExitCode(t *testing.T) {
