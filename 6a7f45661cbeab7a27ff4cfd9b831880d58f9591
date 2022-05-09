@@ -16,6 +16,23 @@
       "message": "Alright, I added us as owners for the whole directory.",
       "revId": "6a7f45661cbeab7a27ff4cfd9b831880d58f9591",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2793ddf3_559999fa",
+        "filename": "infra/services/lkgr_finder/config/OWNERS",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-05-09T07:48:42Z",
+      "side": 1,
+      "message": "Maybe mention this in CL description.\n\nThere\u0027d also be the option of setting this to v8-infra:\nhttps://source.chromium.org/chromium/chromium/tools/build/+/main:recipes/recipes/lkgr_finder.expected/OWNERS",
+      "revId": "6a7f45661cbeab7a27ff4cfd9b831880d58f9591",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
