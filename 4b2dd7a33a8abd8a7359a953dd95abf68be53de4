@@ -37,6 +37,176 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a0bb1559_72cdb65d",
+        "filename": "go/src/infra/rts/cmd/rts-ml-chromium/gen_training_data.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2022-05-09T19:35:23Z",
+      "side": 1,
+      "message": "This is the same as ml.go (I put a todo to use a common string):\n\nThis is all the distinct/unique tests that occurred during the period of interest, ignoring the day on which it happened. We can\u0027t just look at the tests in the summary on that day since if the test didn\u0027t run on a day, it wouldn\u0027t appear in the daily summary and we can get gaps",
+      "revId": "4b2dd7a33a8abd8a7359a953dd95abf68be53de4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49a14a4b_bb621a33",
+        "filename": "go/src/infra/rts/cmd/rts-ml-chromium/gen_training_data.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2022-05-09T19:35:23Z",
+      "side": 1,
+      "message": "Like ml.go, this should just get the unique days for the period of interest (from 6 months before the earliest day to the day before the latest day)",
+      "revId": "4b2dd7a33a8abd8a7359a953dd95abf68be53de4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c51e2791_74578ce1",
+        "filename": "go/src/infra/rts/cmd/rts-ml-chromium/gen_training_data.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2022-05-09T19:35:23Z",
+      "side": 1,
+      "message": "This is also very similar the ml.go query. It collects the stability info for each day to get how often the tests were failing up to that day",
+      "revId": "4b2dd7a33a8abd8a7359a953dd95abf68be53de4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e7e9ebe_d2de00bc",
+        "filename": "go/src/infra/rts/cmd/rts-ml-chromium/gen_training_data.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2022-05-09T19:35:23Z",
+      "side": 1,
+      "message": "This has been getting ripped almost directly from the rts history queries. This is the individual build ids that occurred in the time period, including the day they ran to combine the stability info and the change/ps for debugging and grouping (since the distance can be calculated per ps)",
+      "revId": "4b2dd7a33a8abd8a7359a953dd95abf68be53de4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e156807_66495cd4",
+        "filename": "go/src/infra/rts/cmd/rts-ml-chromium/gen_training_data.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2022-05-09T19:35:23Z",
+      "side": 1,
+      "message": "This is also very similar to the rts history queries, critically this includes the affected_files which is used to seed the filegraph query. This is to be combined with the IDs from the previous query since the changed files should be consistent across all builds for an attempt. This is also where ignore_passed_builds can be used to filter out builds that succeeded",
+      "revId": "4b2dd7a33a8abd8a7359a953dd95abf68be53de4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f644e0b3_339783e1",
+        "filename": "go/src/infra/rts/cmd/rts-ml-chromium/gen_training_data.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2022-05-09T19:35:23Z",
+      "side": 1,
+      "message": "This query should just combine the builds for an attempt with the attempt",
+      "revId": "4b2dd7a33a8abd8a7359a953dd95abf68be53de4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78a15951_d7d26b2a",
+        "filename": "go/src/infra/rts/cmd/rts-ml-chromium/gen_training_data.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 458,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2022-05-09T19:35:23Z",
+      "side": 1,
+      "message": "This another query adapted from RTS history queries. This should be getting the actual test results and their status with enough information to combine with the builds we care about from above. I\u0027m not actually excluding /third_party/ consistently but as the comment suggests, that shouldn\u0027t be a major impact to performance either way",
+      "revId": "4b2dd7a33a8abd8a7359a953dd95abf68be53de4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b8e814e_5d72428a",
+        "filename": "go/src/infra/rts/cmd/rts-ml-chromium/gen_training_data.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 488,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2022-05-09T19:35:23Z",
+      "side": 1,
+      "message": "This query combines the results with their builds. These are the unique tests for each build. Also critically this does the deflaking. If a single result was expected, we consider this test to have passed for this build",
+      "revId": "4b2dd7a33a8abd8a7359a953dd95abf68be53de4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a998840_b1606641",
+        "filename": "go/src/infra/rts/cmd/rts-ml-chromium/gen_training_data.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 522,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2022-05-09T19:35:23Z",
+      "side": 1,
+      "message": "This is where we first combine the stability information (features) with the test results (label). This should take the test\u0027s history up to the day it ran and combine it with the result for when it did run. Downsampling is also a configurable value to reduce the overwhelming number of passes",
+      "revId": "4b2dd7a33a8abd8a7359a953dd95abf68be53de4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d62fc77_37096c0c",
+        "filename": "go/src/infra/rts/cmd/rts-ml-chromium/gen_training_data.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 557,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2022-05-09T19:35:23Z",
+      "side": 1,
+      "message": "Finally we combine the entries into the cq attempt to avoid duplicate affected_files. The examples themselves are aggregated in an array, prioritizing the failures to ensure we capture as many as we can and limiting the entries to avoid the max row limit of bigquery",
+      "revId": "4b2dd7a33a8abd8a7359a953dd95abf68be53de4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1a5f8832_1788b875",
         "filename": "go/src/infra/rts/cmd/rts-ml-chromium/ml.go",
         "patchSetId": 16
@@ -48,6 +218,24 @@
       "writtenOn": "2022-05-06T19:30:00Z",
       "side": 1,
       "message": "Consider strings.TrimSpace here before the split to avoid the next if block.",
+      "revId": "4b2dd7a33a8abd8a7359a953dd95abf68be53de4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eafe9ac7_dee8f60a",
+        "filename": "go/src/infra/rts/cmd/rts-ml-chromium/ml.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2022-05-09T19:35:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a5f8832_1788b875",
       "revId": "4b2dd7a33a8abd8a7359a953dd95abf68be53de4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +257,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb5f50f0_d5773af5",
+        "filename": "go/src/infra/rts/cmd/rts-ml-chromium/ml.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2022-05-09T19:35:23Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e2380b07_d16d6769",
+      "revId": "4b2dd7a33a8abd8a7359a953dd95abf68be53de4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6dba4c4b_db084a49",
@@ -82,6 +288,24 @@
       "writtenOn": "2022-05-06T19:30:00Z",
       "side": 1,
       "message": "I would prefer if the error were wrapped in some more descriptive language, like fmt.Errorf(\"Predicted distance failed to parse as float: %w\", err)",
+      "revId": "4b2dd7a33a8abd8a7359a953dd95abf68be53de4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6f8a909_2d53635c",
+        "filename": "go/src/infra/rts/cmd/rts-ml-chromium/ml.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2022-05-09T19:35:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6dba4c4b_db084a49",
       "revId": "4b2dd7a33a8abd8a7359a953dd95abf68be53de4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -103,6 +327,92 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a59cb26_fa72389f",
+        "filename": "go/src/infra/rts/cmd/rts-ml-chromium/ml.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2022-05-09T19:35:23Z",
+      "side": 1,
+      "message": "Done. Did the same for gen_training_data which could definitely use more eyes if you have bandwidth!",
+      "parentUuid": "675019aa_77f53521",
+      "revId": "4b2dd7a33a8abd8a7359a953dd95abf68be53de4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "086a3563_65587352",
+        "filename": "go/src/infra/rts/cmd/rts-ml-chromium/ml.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2022-05-09T19:35:23Z",
+      "side": 1,
+      "message": "This should return the stability information for a single day. It\u0027s actually not being used yet but its intended for the select (before caching the stability info in some way)",
+      "revId": "4b2dd7a33a8abd8a7359a953dd95abf68be53de4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1d8d9d3_d6425ab1",
+        "filename": "go/src/infra/rts/cmd/rts-ml-chromium/ml.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2022-05-09T19:35:23Z",
+      "side": 1,
+      "message": "This is all the distinct/unique tests that occurred during the period of interest, ignoring the day on which it happened. We can\u0027t just look at the tests in the summary on that day since if the test didn\u0027t run on a day, it wouldn\u0027t appear in the daily summary and we can get gaps",
+      "revId": "4b2dd7a33a8abd8a7359a953dd95abf68be53de4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91bc0b13_b8c5928c",
+        "filename": "go/src/infra/rts/cmd/rts-ml-chromium/ml.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2022-05-09T19:35:23Z",
+      "side": 1,
+      "message": "This is the individual days where the rejects/durations occurred",
+      "revId": "4b2dd7a33a8abd8a7359a953dd95abf68be53de4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be855917_bbf3ac78",
+        "filename": "go/src/infra/rts/cmd/rts-ml-chromium/ml.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2022-05-09T19:35:23Z",
+      "side": 1,
+      "message": "This is to aggregate the period leading up to the day of interest. For instance if we were looking for tests that failed 4/15, we want to get the test\u0027s fail/run counts for the days leading up to that day, we can\u0027t use todays or we\u0027d be telling the model that it will have failed",
+      "revId": "4b2dd7a33a8abd8a7359a953dd95abf68be53de4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9c2c5158_886aa0a5",
@@ -120,6 +430,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "db5d4010_14ea9aa4",
+        "filename": "go/src/infra/rts/cmd/rts-ml-chromium/strategy.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2022-05-09T19:35:23Z",
+      "side": 1,
+      "message": "The \"selectTests\" is just a copy paste typo from when this was combined with rts-chromium. The select is going to be next on the list so I added a todo in select.go. rts-chromium is entirely based on the file whereas the model is based on the test so we need the callback to work on the test, not it\u0027s file",
+      "parentUuid": "9c2c5158_886aa0a5",
+      "revId": "4b2dd7a33a8abd8a7359a953dd95abf68be53de4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "512f3171_0990f53a",
@@ -133,6 +461,24 @@
       "writtenOn": "2022-05-06T19:30:00Z",
       "side": 1,
       "message": "Seems like this hides some thresholds with the same scores, which is nice unless you\u0027re looking at the builder and can\u0027t figure out why it\u0027s skipping certain thresholds.",
+      "revId": "4b2dd7a33a8abd8a7359a953dd95abf68be53de4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3029f8b1_3fdad946",
+        "filename": "go/src/infra/rts/presubmit/eval/util.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2022-05-09T19:35:23Z",
+      "side": 1,
+      "message": "I can undo this but that information is available in the json config file. When is seeing identical thresholds helpful?",
+      "parentUuid": "512f3171_0990f53a",
       "revId": "4b2dd7a33a8abd8a7359a953dd95abf68be53de4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

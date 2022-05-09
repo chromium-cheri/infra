@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5cc4dd8e_313eb873",
+        "filename": "go/src/infra/rts/cmd/rts-ml-chromium/doc.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2022-05-09T19:35:23Z",
+      "side": 1,
+      "message": "We might want to update rts-chromium at some point then",
+      "parentUuid": "60d7d7e1_cf7da7f6",
+      "revId": "41b055643fb4253e2318cb3bf139947d063656e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c90ece68_15402775",
