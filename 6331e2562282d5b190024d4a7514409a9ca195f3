@@ -16,6 +16,40 @@
       "message": "Otabek, this CL suppresses the check for smart-devices for satlab setup. \n\nCan you kindly review this? ",
       "revId": "6331e2562282d5b190024d4a7514409a9ca195f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f09a7491_0dea4ba5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-05-09T17:13:30Z",
+      "side": 1,
+      "message": "LGTM % nit",
+      "revId": "6331e2562282d5b190024d4a7514409a9ca195f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "941024fa_41c91c83",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-05-09T17:13:30Z",
+      "side": 1,
+      "message": "nit: can we set execName to `cros_audit_storage_smart` so later we can rename the action to something more readable for labtechs.",
+      "revId": "6331e2562282d5b190024d4a7514409a9ca195f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
