@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08ce3ca1_e74e6132",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/bigquery/gen.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-05-10T22:04:17Z",
+      "side": 1,
+      "message": "After updating the command line argument for generating the files, are there generated files exactly the same?",
+      "revId": "37420a26d023636e9ea0a0b161412e2540df097f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
