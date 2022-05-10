@@ -1254,6 +1254,9 @@ func crosRepairActions() map[string]*Action {
 			Docs: []string{
 				"Cold reset device by servo and wait for DUT to become ping-able.",
 			},
+			Conditions: []string{
+				"is_not_flex_board",
+			},
 			Dependencies: []string{
 				"dut_servo_host_present",
 				"servo_state_is_working",
