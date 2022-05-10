@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0c4c613_2e33acf5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-05-10T18:48:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d72eb1ff_a296ed39",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 3
+      },
+      "revId": "9020c43f69fbf204f606a661d17613cc6779ae86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "580b9bff_fddc687d",
@@ -37,6 +61,24 @@
       "writtenOn": "2022-05-10T18:28:36Z",
       "side": 1,
       "message": "Can we follow other naming? `labApi` or `labAPI`",
+      "revId": "9020c43f69fbf204f606a661d17613cc6779ae86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e92d2a6_af1d38fe",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-05-10T18:48:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "580b9bff_fddc687d",
       "revId": "9020c43f69fbf204f606a661d17613cc6779ae86",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
