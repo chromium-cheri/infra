@@ -89,6 +89,7 @@ func deployActions() map[string]*Action {
 				"Verify that FW on the DUT has dev keys.",
 			},
 			Conditions: []string{
+				//TODO(b:231627918): remove if actionable for flex board
 				"is_not_flex_board",
 			},
 			Dependencies: []string{

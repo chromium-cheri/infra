@@ -212,6 +212,7 @@ func crosRepairActions() map[string]*Action {
 		},
 		"tools_checks": {
 			Conditions: []string{
+				//TODO(b:231609148): remove if actionable for flex board
 				"is_not_flex_board",
 			},
 			Dependencies: []string{
@@ -442,6 +443,7 @@ func crosRepairActions() map[string]*Action {
 				"the DUT.",
 			},
 			Conditions: []string{
+				//TODO(b:231609148: remove if actionable for flex board
 				"is_not_flex_board",
 			},
 			RecoveryActions: []string{
@@ -1346,6 +1348,7 @@ func crosRepairActions() map[string]*Action {
 				"Verify that device was not booted from USB-drive.",
 			},
 			Conditions: []string{
+				//TODO(b:231627956): remove if actionable for flex board
 				"is_not_flex_board",
 				"Device booted from USB-drive",
 			},
