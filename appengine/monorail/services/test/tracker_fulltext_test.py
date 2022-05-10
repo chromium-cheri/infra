@@ -10,7 +10,7 @@ from __future__ import absolute_import
 
 import unittest
 
-import mox
+from mox3 import mox
 
 from google.appengine.api import search
 

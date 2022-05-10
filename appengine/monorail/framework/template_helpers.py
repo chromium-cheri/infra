@@ -11,7 +11,7 @@ from __future__ import absolute_import
 
 import cgi
 import cStringIO
-import httplib
+from six.moves import http_client
 import logging
 import time
 import types

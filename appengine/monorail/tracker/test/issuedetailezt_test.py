@@ -10,7 +10,7 @@ from __future__ import absolute_import
 
 import logging
 import mock
-import mox
+from mox3 import mox
 import time
 import unittest
 

@@ -15,7 +15,7 @@ import time
 import unittest
 from mock import patch, Mock, ANY
 
-import mox
+from mox3 import mox
 
 from google.appengine.api import search
 from google.appengine.ext import testbed
