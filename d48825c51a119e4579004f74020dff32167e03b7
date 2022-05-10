@@ -91,6 +91,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ee5d17fb_da49456c",
+        "filename": "go/src/infra/libs/cipkg/builtins/commands.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2022-05-10T01:10:56Z",
+      "side": 1,
+      "message": "```\npython3 virtualenv.py --no-download --always-copy ${out}\n${out}/bin/pip3 install ...\n```\n\nThese need to be happened in the same derivation because pip3 modifies the virtual environment.",
+      "parentUuid": "08ae90d9_0d775f0f",
+      "revId": "d48825c51a119e4579004f74020dff32167e03b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f1aeb199_897008ed",
         "filename": "go/src/infra/libs/cipkg/builtins/udf.go",
         "patchSetId": 6
