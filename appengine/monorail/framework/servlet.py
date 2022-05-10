@@ -21,7 +21,7 @@ from __future__ import division
 from __future__ import absolute_import
 
 import gc
-import httplib
+import http.client
 import json
 import logging
 import os

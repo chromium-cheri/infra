@@ -9,7 +9,7 @@ from __future__ import division
 from __future__ import absolute_import
 
 
-import httplib
+import http.client
 import logging
 
 import webapp2
