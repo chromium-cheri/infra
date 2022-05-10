@@ -39,6 +39,30 @@
       },
       "revId": "196fec26f0cd9b85656cb025bb144087312860a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "381a6039_d5d678fc",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1342,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-05-10T19:31:12Z",
+      "side": 1,
+      "message": "Will add bug number in another CL.  tracking bug b/232115792",
+      "parentUuid": "4da7c1b3_1f606f6b",
+      "range": {
+        "startLine": 1342,
+        "startChar": 4,
+        "endLine": 1342,
+        "endChar": 24
+      },
+      "revId": "196fec26f0cd9b85656cb025bb144087312860a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
