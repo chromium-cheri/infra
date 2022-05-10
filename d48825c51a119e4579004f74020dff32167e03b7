@@ -107,6 +107,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "23b7a0e6_a4abb700",
+        "filename": "go/src/infra/libs/cipkg/builtins/commands.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2022-05-10T06:39:50Z",
+      "side": 1,
+      "message": "Replaced the only use case of commands with a python script.",
+      "parentUuid": "ee5d17fb_da49456c",
+      "revId": "d48825c51a119e4579004f74020dff32167e03b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f1aeb199_897008ed",
