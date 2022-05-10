@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5ca0704_45ade836",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_deploy.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-05-10T23:43:54Z",
+      "side": 1,
+      "message": "`flex does not have own firmware for EC/AP`",
+      "range": {
+        "startLine": 92,
+        "startChar": 25,
+        "endLine": 92,
+        "endChar": 60
+      },
+      "revId": "49ffdcf28294183624222c493e903d9b5ac49e94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aaf9726b_056dcc01",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-05-10T23:43:54Z",
+      "side": 1,
+      "message": "i think we can remove this action",
+      "range": {
+        "startLine": 213,
+        "startChar": 2,
+        "endLine": 213,
+        "endChar": 18
+      },
+      "revId": "49ffdcf28294183624222c493e903d9b5ac49e94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05d78c90_7c780e29",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-05-10T23:43:54Z",
+      "side": 1,
+      "message": "`Flex device don\u0027t have security chip and gsctool.`",
+      "range": {
+        "startLine": 215,
+        "startChar": 25,
+        "endLine": 215,
+        "endChar": 60
+      },
+      "revId": "49ffdcf28294183624222c493e903d9b5ac49e94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf83b4d0_a06f3c32",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-05-10T23:43:54Z",
+      "side": 1,
+      "message": "`Flex device don\u0027t have security chip and gsctool.`",
+      "range": {
+        "startLine": 446,
+        "startChar": 24,
+        "endLine": 446,
+        "endChar": 59
+      },
+      "revId": "49ffdcf28294183624222c493e903d9b5ac49e94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
