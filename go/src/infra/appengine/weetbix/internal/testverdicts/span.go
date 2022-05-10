@@ -197,9 +197,12 @@ func parseReadTestHistoryPageToken(pageToken string) (beforeTime time.Time, afte
 func ReadTestHistory(ctx context.Context, project, testID string, opts ReadTestHistoryOptions) (verdicts []*pb.TestVerdict, nextPageToken string, err error) {
 	now := clock.Now(ctx)
 
-	afterTime := now.Add(-testVerdictTTL)
+	minTime, maxTime := now.Add(-testVerdictTTL), now
 	if opts.TimeRange.GetEarliest() != nil {
-		afterTime = opts.TimeRange.GetEarliest().AsTime()
+		minTime = opts.TimeRange.GetEarliest().AsTime()
+	}
+	if opts.TimeRange.GetLatest() != nil {
+		maxTime = opts.TimeRange.GetLatest().AsTime()
 	}
 
 	beforeTime, afterHash, afterInvID := now, "", ""
@@ -217,7 +220,8 @@ func ReadTestHistory(ctx context.Context, project, testID string, opts ReadTestH
 		"project":   project,
 		"testId":    testID,
 		"subRealms": opts.SubRealms,
-		"afterTime": afterTime,
+		"minTime":   minTime,
+		"maxTime":   maxTime,
 
 		// If the filter is unspecified, this param will be ignored during the
 		// statement generation step.
@@ -250,7 +254,7 @@ func ReadTestHistory(ctx context.Context, project, testID string, opts ReadTestH
 		panic(errors.Reason("unexpected variant predicate %q", opts.VariantPredicate).Err())
 	}
 
-	stmt, err := spanutil.GenerateStatement(testHistoryQueryTmpl, map[string]interface{}{
+	stmt, err := spanutil.GenerateStatement(queryTmpl, "testHistoryQuery", map[string]interface{}{
 		"submittedFilterSpecified": opts.SubmittedFilter != pb.SubmittedFilter_SUBMITTED_FILTER_UNSPECIFIED,
 		"params":                   params,
 	})
@@ -294,6 +298,144 @@ func ReadTestHistory(ctx context.Context, project, testID string, opts ReadTestH
 		nextPageToken = pagination.Token(lastTV.PartitionTime.AsTime().Format(pageTokenTimeFormat), lastTV.VariantHash, lastTV.InvocationId)
 	}
 	return verdicts, nextPageToken, nil
+}
+
+// parseQueryTestHistoryStatsPageToken parses the positions from the page token.
+func parseQueryTestHistoryStatsPageToken(pageToken string) (beforeTime time.Time, afterHash string, err error) {
+	tokens, err := pagination.ParseToken(pageToken)
+	if err != nil {
+		return time.Time{}, "", err
+	}
+
+	if len(tokens) != 2 {
+		return time.Time{}, "", pagination.InvalidToken(errors.Reason("expected 2 components, got %d", len(tokens)).Err())
+	}
+
+	beforeTimeStr, afterHash := tokens[0], tokens[1]
+	beforeTime, err = time.Parse(pageTokenTimeFormat, beforeTimeStr)
+	if err != nil {
+		return time.Time{}, "", pagination.InvalidToken(errors.Reason("invalid timestamp").Err())
+	}
+
+	return beforeTime, afterHash, nil
+}
+
+// ReadTestHistoryStats reads stats of verdicts grouped by UTC dates from the
+// spanner database.
+// Must be called in a spanner transactional context.
+func ReadTestHistoryStats(ctx context.Context, project, testID string, opts ReadTestHistoryOptions) (groups []*pb.QueryTestHistoryStatsResponse_Group, nextPageToken string, err error) {
+	now := clock.Now(ctx)
+
+	minTime, maxTime := now.Add(-testVerdictTTL), now
+	if opts.TimeRange.GetEarliest() != nil {
+		minTime = opts.TimeRange.GetEarliest().AsTime().Truncate(24 * time.Hour)
+	}
+	if opts.TimeRange.GetLatest() != nil {
+		maxTime = opts.TimeRange.GetLatest().AsTime().Truncate(24 * time.Hour)
+	}
+
+	beforeDate, afterHash := now.Truncate(24*time.Hour), ""
+	if opts.PageToken != "" {
+		beforeDate, afterHash, err = parseQueryTestHistoryStatsPageToken(opts.PageToken)
+		if err != nil {
+			return nil, "", err
+		}
+	}
+
+	params := map[string]interface{}{
+		"project":   project,
+		"testId":    testID,
+		"subRealms": opts.SubRealms,
+		"minTime":   minTime,
+		"maxTime":   maxTime,
+
+		// If the filter is unspecified, this param will be ignored during the
+		// statement generation step.
+		"hasUnsubmittedChanges": opts.SubmittedFilter == pb.SubmittedFilter_ONLY_UNSUBMITTED,
+
+		// Control pagination.
+		"limit":      opts.PageSize,
+		"beforeDate": beforeDate,
+		// beforeDate is inclusive. Add 24hrs to beforeTime so entries within 24hrs
+		// of the start of beforeDate will be included.
+		"beforeTime":        beforeDate.Add(24 * time.Hour),
+		"afterVariantHash":  afterHash,
+		"afterInvocationID": "",
+
+		// Status enum variants.
+		"unexpected":          int(pb.TestVerdictStatus_UNEXPECTED),
+		"unexpectedlySkipped": int(pb.TestVerdictStatus_UNEXPECTEDLY_SKIPPED),
+		"flaky":               int(pb.TestVerdictStatus_FLAKY),
+		"exonerated":          int(pb.TestVerdictStatus_EXONERATED),
+		"expected":            int(pb.TestVerdictStatus_EXPECTED),
+	}
+
+	switch p := opts.VariantPredicate.GetPredicate().(type) {
+	case *pb.VariantPredicate_Equals:
+		params["variantHash"] = pbutil.VariantHash(p.Equals)
+	case *pb.VariantPredicate_Contains:
+		if len(p.Contains.Def) > 0 {
+			params["variantKVs"] = pbutil.VariantToStrings(p.Contains)
+		}
+	case nil:
+		// No filter.
+	default:
+		panic(errors.Reason("unexpected variant predicate %q", opts.VariantPredicate).Err())
+	}
+
+	stmt, err := spanutil.GenerateStatement(queryTmpl, "testHistoryStatsQuery", map[string]interface{}{
+		"submittedFilterSpecified": opts.SubmittedFilter != pb.SubmittedFilter_SUBMITTED_FILTER_UNSPECIFIED,
+		"params":                   params,
+	})
+	if err != nil {
+		return nil, "", err
+	}
+	stmt.Params = params
+
+	var b spanutil.Buffer
+	groups = make([]*pb.QueryTestHistoryStatsResponse_Group, 0, opts.PageSize)
+	err = span.Query(ctx, stmt).Do(func(row *spanner.Row) error {
+		group := &pb.QueryTestHistoryStatsResponse_Group{}
+		var unexpectedCount spanner.NullInt64
+		var unexpectedlySkippedCount spanner.NullInt64
+		var flakyCount spanner.NullInt64
+		var exoneratedCount spanner.NullInt64
+		var expectedCount spanner.NullInt64
+		var passedAvgDurationUsec spanner.NullInt64
+		err := b.FromSpanner(
+			row,
+			&group.PartitionDate,
+			&group.VariantHash,
+			&unexpectedCount,
+			&unexpectedlySkippedCount,
+			&flakyCount,
+			&exoneratedCount,
+			&expectedCount,
+			&passedAvgDurationUsec,
+		)
+		if err != nil {
+			return err
+		}
+		group.UnexpectedCount = int32(unexpectedCount.Int64)
+		group.UnexpectedlySkippedCount = int32(unexpectedlySkippedCount.Int64)
+		group.FlakyCount = int32(flakyCount.Int64)
+		group.ExoneratedCount = int32(exoneratedCount.Int64)
+		group.ExpectedCount = int32(expectedCount.Int64)
+		if passedAvgDurationUsec.Valid {
+			group.AvgPassedAvgDuration = durationpb.New(time.Microsecond * time.Duration(passedAvgDurationUsec.Int64))
+		}
+		groups = append(groups, group)
+		return nil
+	})
+	if err != nil {
+		return nil, "", err
+	}
+
+	if opts.PageSize != 0 && len(groups) == opts.PageSize {
+		lastGroup := groups[len(groups)-1]
+		nextPageToken = pagination.Token(lastGroup.PartitionDate.AsTime().Format(pageTokenTimeFormat), lastGroup.VariantHash)
+	}
+	return groups, nextPageToken, nil
 }
 
 // TestVariantRealm represents a row in the TestVariantRealm table.
@@ -346,56 +488,99 @@ func (tvr *TestVariantRealm) SaveUnverified(ctx context.Context) {
 	span.BufferWrite(ctx, spanner.InsertOrUpdateMap("TestVariantRealms", spanutil.ToSpannerMap(row)))
 }
 
-var testHistoryQueryTmpl = template.Must(template.New("testHistorySQL").Parse(`
-	SELECT
-		IngestedInvocationId,
-		VariantHash,
+var queryTmpl = template.Must(template.New("").Parse(`
+	{{define "tvStatus"}}
 		CASE
 			WHEN IsExonerated THEN @exonerated
 			WHEN UnexpectedCount = 0 THEN @expected
 			WHEN SkippedCount = UnexpectedCount AND ExpectedCount = 0 THEN @unexpectedlySkipped
 			WHEN ExpectedCount = 0 THEN @unexpected
 			ELSE @flaky
-		END TvStatus,
-		PartitionTime,
-		PassedAvgDurationUsec
-	FROM TestVerdicts
-	WHERE
+		END TvStatus
+	{{end}}
+
+	{{define "testVerdictFilter"}}
 		Project = @project
-		AND TestId = @testId
-		AND PartitionTime > @afterTime
-		{{if .params.subRealms}}
-			AND SubRealm IN UNNEST(@subRealms)
-		{{end}}
-		{{if .params.variantHash}}
-			AND VariantHash = @variantHash
-		{{end}}
-		{{if .params.variantKVs}}
-			AND VariantHash IN (
-				SELECT DISTINCT VariantHash
-				FROM TestVariantRealms
-				WHERE
-					Project = @project
-					AND TestId = @testId
-					{{if .params.subRealms}}
-						AND SubRealm IN UNNEST(@subRealms)
-					{{end}}
-					AND (SELECT LOGICAL_AND(kv IN UNNEST(Variant)) FROM UNNEST(@variantKVs) kv)
+			AND TestId = @testId
+			AND PartitionTime >= @minTime
+			AND PartitionTime < @maxTime
+			{{if .params.subRealms}}
+				AND SubRealm IN UNNEST(@subRealms)
+			{{end}}
+			{{if .params.variantHash}}
+				AND VariantHash = @variantHash
+			{{end}}
+			{{if .params.variantKVs}}
+				AND VariantHash IN (
+					SELECT DISTINCT VariantHash
+					FROM TestVariantRealms
+					WHERE
+						Project = @project
+						AND TestId = @testId
+						{{if .params.subRealms}}
+							AND SubRealm IN UNNEST(@subRealms)
+						{{end}}
+						AND (SELECT LOGICAL_AND(kv IN UNNEST(Variant)) FROM UNNEST(@variantKVs) kv)
+				)
+			{{end}}
+			{{if .submittedFilterSpecified}}
+				AND HasUnsubmittedChanges = @hasUnsubmittedChanges
+			{{end}}
+			AND	(
+				PartitionTime < @beforeTime
+					OR (PartitionTime = @beforeTime AND VariantHash > @afterVariantHash)
+					OR (PartitionTime = @beforeTime AND VariantHash = @afterVariantHash AND IngestedInvocationId > @afterInvocationID)
 			)
+	{{end}}
+
+	{{define "testHistoryQuery"}}
+		SELECT
+			IngestedInvocationId,
+			VariantHash,
+			{{template "tvStatus" .}},
+			PartitionTime,
+			PassedAvgDurationUsec
+		FROM TestVerdicts
+		WHERE {{template "testVerdictFilter" .}}
+		ORDER BY
+			PartitionTime DESC,
+			VariantHash ASC,
+			IngestedInvocationId ASC
+		{{if .params.limit}}
+			LIMIT @limit
 		{{end}}
-		{{if .submittedFilterSpecified}}
-			AND HasUnsubmittedChanges = @hasUnsubmittedChanges
-		{{end}}
-		AND	(
-			PartitionTime < @beforeTime
-				OR (PartitionTime = @beforeTime AND VariantHash > @afterVariantHash)
-				OR (PartitionTime = @beforeTime AND VariantHash = @afterVariantHash AND IngestedInvocationId > @afterInvocationID)
+	{{end}}
+
+	{{define "testHistoryStatsQuery"}}
+		WITH tv as (
+			SELECT
+				IngestedInvocationId,
+				VariantHash,
+				{{template "tvStatus" .}},
+				PartitionTime,
+				PassedAvgDurationUsec
+			FROM TestVerdicts
+			WHERE {{template "testVerdictFilter" .}}
 		)
-	ORDER BY
-		PartitionTime DESC,
-		VariantHash ASC,
-		IngestedInvocationId ASC
-	{{if .params.limit}}
-		LIMIT @limit
+		SELECT
+			TIMESTAMP(DATE(PartitionTime, "UTC"), "UTC") AS PartitionDate,
+			VariantHash,
+			COUNTIF(TvStatus = @unexpected) AS UnexpectedCount,
+			COUNTIF(TvStatus = @unexpectedlySkipped) AS UnexpectedlySkippedCount,
+			COUNTIF(TvStatus = @flaky) AS FlakyCount,
+			COUNTIF(TvStatus = @exonerated) AS ExoneratedCount,
+			COUNTIF(TvStatus = @expected) AS ExpectedCount,
+			CAST(AVG(PassedAvgDurationUsec) AS INT64) AS AvgPassedAvgDurationUsec
+		FROM tv
+		GROUP BY PartitionDate, VariantHash
+		HAVING
+			PartitionDate < @beforeDate
+				OR (PartitionDate = @beforeDate AND VariantHash > @afterVariantHash)
+		ORDER BY
+			PartitionDate DESC,
+			VariantHash ASC
+		{{if .params.limit}}
+			LIMIT @limit
+		{{end}}
 	{{end}}
 `))
