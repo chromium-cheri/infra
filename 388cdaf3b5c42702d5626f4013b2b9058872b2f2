@@ -1,0 +1,348 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db1e9765_bcc05bc5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-05-10T06:16:20Z",
+      "side": 1,
+      "message": "Looks good.",
+      "revId": "388cdaf3b5c42702d5626f4013b2b9058872b2f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8e17316_69b76c80",
+        "filename": "go/src/infra/appengine/weetbix/internal/testverdicts/span.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-05-10T06:16:20Z",
+      "side": 1,
+      "message": "As commented elsewhere ... if it is was up to me, I\u0027d remove this truncation and tell the client to do it if that is what they wanted. This gives the nice property that the same predicate on the Stats query and the full history query gives the same number of test verdicts -- it is only the aggregation that is different.",
+      "range": {
+        "startLine": 331,
+        "startChar": 49,
+        "endLine": 331,
+        "endChar": 74
+      },
+      "revId": "388cdaf3b5c42702d5626f4013b2b9058872b2f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c12f04de_6d0ef727",
+        "filename": "go/src/infra/appengine/weetbix/internal/testverdicts/span.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-05-10T06:16:20Z",
+      "side": 1,
+      "message": "Because you have refactored your query generation to use (in large part) a common WHERE clause, maybe you can use common code to generate query parameters from the common Predicate object, only leaving the pagination-specific code here?",
+      "revId": "388cdaf3b5c42702d5626f4013b2b9058872b2f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8253958e_12873f95",
+        "filename": "go/src/infra/appengine/weetbix/internal/testverdicts/span.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-05-10T06:16:20Z",
+      "side": 1,
+      "message": "Maybe keep as beforeTime/afterTime but use \"filter\" and/or \"pagination\" to distinguish between the two uses if you must?",
+      "range": {
+        "startLine": 349,
+        "startChar": 0,
+        "endLine": 350,
+        "endChar": 23
+      },
+      "revId": "388cdaf3b5c42702d5626f4013b2b9058872b2f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "753cded8_ad3e3dd1",
+        "filename": "go/src/infra/appengine/weetbix/internal/testverdicts/span.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-05-10T06:16:20Z",
+      "side": 1,
+      "message": "As per below, it would be better to remove this -- this is an overlapping pagination mechanism that we don\u0027t need.",
+      "revId": "388cdaf3b5c42702d5626f4013b2b9058872b2f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e9828f5_038c4ed1",
+        "filename": "go/src/infra/appengine/weetbix/internal/testverdicts/span.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-05-10T06:16:20Z",
+      "side": 1,
+      "message": "nit: Maybe this error should be annotated?",
+      "range": {
+        "startLine": 391,
+        "startChar": 18,
+        "endLine": 391,
+        "endChar": 21
+      },
+      "revId": "388cdaf3b5c42702d5626f4013b2b9058872b2f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07702294_d148c739",
+        "filename": "go/src/infra/appengine/weetbix/internal/testverdicts/span.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-05-10T06:16:20Z",
+      "side": 1,
+      "message": "I believe a bunch of these are not Nullable, so you can make these int64",
+      "range": {
+        "startLine": 399,
+        "startChar": 22,
+        "endLine": 399,
+        "endChar": 39
+      },
+      "revId": "388cdaf3b5c42702d5626f4013b2b9058872b2f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5febaf67_7c55ee85",
+        "filename": "go/src/infra/appengine/weetbix/internal/testverdicts/span.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-05-10T06:16:20Z",
+      "side": 1,
+      "message": "For readability, it is slightly nicer to wrap these into a var block, e.g.\n```\nvar (\n   unexpectedlySkippedCount, flakyCount, exoneratedCount, expectedCount int64\n   passedAvgDurationUsec spanner.NullInt64\n)\n```\n\nPlease also declare the variables in the order you use them in FromSpanner.\n\nIf you do put multiple declarations on one line as I do above, prefer to also use them in one line in the FromSpanner(...) so that we can easily cross-reference the variables used in the FromSpanner against the declaration block.",
+      "range": {
+        "startLine": 400,
+        "startChar": 0,
+        "endLine": 404,
+        "endChar": 45
+      },
+      "revId": "388cdaf3b5c42702d5626f4013b2b9058872b2f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27a086c8_7417098b",
+        "filename": "go/src/infra/appengine/weetbix/internal/testverdicts/span.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-05-10T06:16:20Z",
+      "side": 1,
+      "message": "Ditto, maybe better to annotate.",
+      "range": {
+        "startLine": 431,
+        "startChar": 18,
+        "endLine": 431,
+        "endChar": 21
+      },
+      "revId": "388cdaf3b5c42702d5626f4013b2b9058872b2f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5426c95_e0fb7d89",
+        "filename": "go/src/infra/appengine/weetbix/internal/testverdicts/span.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 502,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-05-10T06:16:20Z",
+      "side": 1,
+      "message": "This is a nice refactoring.",
+      "revId": "388cdaf3b5c42702d5626f4013b2b9058872b2f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77ecfe1a_2d220e42",
+        "filename": "go/src/infra/appengine/weetbix/internal/testverdicts/span.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 533,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-05-10T06:16:20Z",
+      "side": 1,
+      "message": "This is controlling pagination, this should only occur in testHistoryQuery and not the stats query.",
+      "range": {
+        "startLine": 529,
+        "startChar": 3,
+        "endLine": 533,
+        "endChar": 3
+      },
+      "revId": "388cdaf3b5c42702d5626f4013b2b9058872b2f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8e29523_b3c9582f",
+        "filename": "go/src/infra/appengine/weetbix/internal/testverdicts/span.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 557,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-05-10T06:16:20Z",
+      "side": 1,
+      "message": "Not used/returned, remove?",
+      "range": {
+        "startLine": 557,
+        "startChar": 4,
+        "endLine": 557,
+        "endChar": 25
+      },
+      "revId": "388cdaf3b5c42702d5626f4013b2b9058872b2f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a71678ec_389a79d4",
+        "filename": "go/src/infra/appengine/weetbix/internal/testverdicts/span.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 566,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-05-10T06:16:20Z",
+      "side": 1,
+      "message": "What about TIMESTAMP_TRUNC(PartitionTime, DAY)?",
+      "range": {
+        "startLine": 566,
+        "startChar": 3,
+        "endLine": 566,
+        "endChar": 48
+      },
+      "revId": "388cdaf3b5c42702d5626f4013b2b9058872b2f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74a5f95a_dc13df2d",
+        "filename": "go/src/infra/appengine/weetbix/internal/testverdicts/span.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 573,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-05-10T06:16:20Z",
+      "side": 1,
+      "message": "Do we have to be concerned about floating point issues, or is that not a concern?",
+      "range": {
+        "startLine": 573,
+        "startChar": 3,
+        "endLine": 573,
+        "endChar": 44
+      },
+      "revId": "388cdaf3b5c42702d5626f4013b2b9058872b2f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0815008_2c2da3c1",
+        "filename": "go/src/infra/appengine/weetbix/proto/v1/test_history.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-05-10T06:16:20Z",
+      "side": 1,
+      "message": "clar: Why not still query the test results in the specified range, but only return the day aggregation?\n\nIf we continue down this path, maybe add \"This reflects the fact that test results in the response are grouped by day.\"\n\n(Aside: we may want to control this aggregation down the track, e.g. aligned to days as per the local timezone, or 8-hourly.)",
+      "range": {
+        "startLine": 94,
+        "startChar": 4,
+        "endLine": 94,
+        "endChar": 79
+      },
+      "revId": "388cdaf3b5c42702d5626f4013b2b9058872b2f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9216bce1_8893eab9",
+        "filename": "go/src/infra/appengine/weetbix/proto/v1/test_history.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-05-10T06:16:20Z",
+      "side": 1,
+      "message": "Maybe clarify that the Group captures the test results in the 24 hours following this timestamp?\n\nDate is IIRC a little bit of a vague concept as far as timestamps go, I think that only pops up when you convert them to a localised time.",
+      "range": {
+        "startLine": 117,
+        "startChar": 62,
+        "endLine": 117,
+        "endChar": 63
+      },
+      "revId": "388cdaf3b5c42702d5626f4013b2b9058872b2f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
