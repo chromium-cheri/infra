@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd4263da_35024a40",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/labels_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-05-10T20:55:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba2532a1_a740fe91",
+      "revId": "e00a6944edc179387af199efb7d16323c56bb6db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "22d7d369_e989ae3d",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-05-10T19:15:52Z",
       "side": 1,
       "message": "In another CL, consider adding a file like provisioned_info_validation.go or something that can validate a proto of this form (using regexes to check these fields or something).",
+      "revId": "e00a6944edc179387af199efb7d16323c56bb6db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16ddea2e_5ef3bc8e",
+        "filename": "go/src/infra/cros/recovery/tlw/models.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-05-10T20:55:07Z",
+      "side": 1,
+      "message": "I am not sure that we need write something to validate protos.",
+      "parentUuid": "22d7d369_e989ae3d",
       "revId": "e00a6944edc179387af199efb7d16323c56bb6db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
