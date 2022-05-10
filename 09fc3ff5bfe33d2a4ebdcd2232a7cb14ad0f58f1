@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd9c251b_e10d3e9e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-05-10T22:54:35Z",
+      "side": 1,
+      "message": "LGTM % nit",
+      "revId": "09fc3ff5bfe33d2a4ebdcd2232a7cb14ad0f58f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b282f3b2_1c8af920",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/dutinfo/dutinfo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-05-10T22:54:35Z",
+      "side": 1,
+      "message": "In another CL, if dutName is empty can we return nil?",
+      "revId": "09fc3ff5bfe33d2a4ebdcd2232a7cb14ad0f58f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
