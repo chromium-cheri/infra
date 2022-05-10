@@ -11,7 +11,7 @@ from __future__ import absolute_import
 import json
 import mock
 import unittest
-import mox
+from mox3 import mox
 
 from google.protobuf import wrappers_pb2
 

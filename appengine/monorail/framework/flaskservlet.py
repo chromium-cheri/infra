@@ -17,7 +17,7 @@ Summary of page classes:
 
 import gc
 import os
-import httplib
+from six.moves import http_client
 import logging
 import time
 from businesslogic import work_env

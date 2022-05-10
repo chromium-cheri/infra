@@ -15,7 +15,7 @@ import unittest
 from google.appengine.api import memcache
 from google.appengine.ext import testbed
 
-import mox
+from mox3 import mox
 import os
 import settings
 
