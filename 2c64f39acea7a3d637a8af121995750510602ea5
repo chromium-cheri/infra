@@ -34,6 +34,24 @@
       "parentUuid": "08887817_c4c42c0d",
       "revId": "2c64f39acea7a3d637a8af121995750510602ea5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66d44753_f4bf9c56",
+        "filename": "go/src/infra/rts/cmd/rts-ml-chromium/strategy.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2022-05-10T17:02:31Z",
+      "side": 1,
+      "message": "Maybe the size of this CL can be cut by removing the functions not used yet.",
+      "parentUuid": "08aa1a3d_95ef829f",
+      "revId": "2c64f39acea7a3d637a8af121995750510602ea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

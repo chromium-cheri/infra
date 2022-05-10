@@ -16,6 +16,24 @@
       "message": "Moving this to go/src/infra/rts/cmd/rts-ml-chromium/gen_training_data.go. It might deserve being its own command but it shouldn\u0027t be its own application",
       "revId": "c5b9b49ae14253ce0509f713c7a7c789fa4f6cb7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf5403c0_75f437b7",
+        "filename": "go/src/infra/rts/cmd/rts-ml-data/gen_training_data.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2022-05-10T17:02:31Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "9c1dc440_24dc4440",
+      "revId": "c5b9b49ae14253ce0509f713c7a7c789fa4f6cb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
