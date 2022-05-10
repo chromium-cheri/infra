@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fb8cbb9_572b8e09",
+        "filename": "appengine_module/gae_ts_mon/test/config_test.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2022-05-10T02:11:21Z",
+      "side": 1,
+      "message": "better to use mock instead of changing global state?",
+      "revId": "f32081e188d148a77a2ba8fbdd60043753c73d8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
