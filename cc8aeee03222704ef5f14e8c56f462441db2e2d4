@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2776c55d_e8d6b8d3",
+        "filename": "go/src/infra/appengine/weetbix/internal/testverdicts/span.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 681,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-05-10T06:28:29Z",
+      "side": 1,
+      "message": "optional: I think it would be more readable if this query was in a new template block. That makes it clear (from the structure) that it shares no code with the other queries, so if I modify one of the other queries, I don\u0027t have to look at this one (and vice-versa.)",
+      "range": {
+        "startLine": 664,
+        "startChar": 1,
+        "endLine": 681,
+        "endChar": 8
+      },
+      "revId": "cc8aeee03222704ef5f14e8c56f462441db2e2d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae4fb22e_257257b6",
+        "filename": "go/src/infra/appengine/weetbix/internal/testverdicts/span_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 648,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-05-10T06:28:29Z",
+      "side": 1,
+      "message": "Fix?",
+      "revId": "cc8aeee03222704ef5f14e8c56f462441db2e2d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
