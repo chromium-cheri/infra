@@ -52,6 +52,24 @@
       "parentUuid": "054efcba_ff113cb1",
       "revId": "1c2ec0d5d8a7079ef79b7442df58d29dd3f1af07",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1c50de9_174dfb50",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-05-10T02:54:03Z",
+      "side": 1,
+      "message": "Actually somewhat the reverse, due to BCID goals.",
+      "parentUuid": "a06940ec_fcb548c5",
+      "revId": "1c2ec0d5d8a7079ef79b7442df58d29dd3f1af07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
