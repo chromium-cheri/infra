@@ -383,6 +383,10 @@ func parseVerdict(verdict string) skylab_test_runner.Result_Autotest_TestCase_Ve
 	switch verdict[len(verdictStringPrefix):] {
 	case "GOOD", "WARN":
 		return skylab_test_runner.Result_Autotest_TestCase_VERDICT_PASS
+	case "ERROR":
+		return skylab_test_runner.Result_Autotest_TestCase_VERDICT_ERROR
+	case "ABORT":
+		return skylab_test_runner.Result_Autotest_TestCase_VERDICT_ABORT
 	case "TEST_NA":
 		return skylab_test_runner.Result_Autotest_TestCase_VERDICT_NO_VERDICT
 	}
