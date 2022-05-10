@@ -19,18 +19,29 @@ func TestSkylabTestRunnerConversions(t *testing.T) {
 	t.Parallel()
 	ctx := context.Background()
 
-	tc := []TestRunnerTestCase{{
-		Name:    "test1",
-		Verdict: "VERDICT_PASS",
-	},
+	tc := []TestRunnerTestCase{
+		{
+			Name:    "test1",
+			Verdict: "VERDICT_PASS",
+		},
 		{
 			Name:    "test2",
-			Verdict: "NO_VERDICT",
+			Verdict: "VERDICT_NO_VERDICT",
 		},
 		{
 			Name:                 "test3",
 			Verdict:              "VERDICT_FAIL",
 			HumanReadableSummary: "test failure",
+		},
+		{
+			Name:                 "test4",
+			Verdict:              "VERDICT_ERROR",
+			HumanReadableSummary: "test error",
+		},
+		{
+			Name:                 "test5",
+			Verdict:              "VERDICT_ABORT",
+			HumanReadableSummary: "test abort",
 		},
 	}
 
@@ -47,14 +58,24 @@ func TestSkylabTestRunnerConversions(t *testing.T) {
 				  "name": "test1"
 				},
 				{
-				  "verdict": "NO_VERDICT",
+				  "verdict": "VERDICT_NO_VERDICT",
 				  "name": "test2"
 				},
 				{
 				  "verdict": "VERDICT_FAIL",
 				  "name": "test3",
 				  "human_readable_summary": "test failure"
-				}
+                },
+                {
+                    "verdict": "VERDICT_ERROR",
+                    "name": "test4",
+                    "human_readable_summary": "test error"
+                },
+                {
+                    "verdict": "VERDICT_ABORT",
+                    "name": "test5",
+                    "human_readable_summary": "test abort"
+                }
 			  ]
 			}
 		  }`
@@ -80,7 +101,7 @@ func TestSkylabTestRunnerConversions(t *testing.T) {
 				{
 					TestId:   "test2",
 					Expected: false,
-					Status:   pb.TestStatus_FAIL,
+					Status:   pb.TestStatus_SKIP,
 				},
 				{
 					TestId:      "test3",
@@ -88,8 +109,20 @@ func TestSkylabTestRunnerConversions(t *testing.T) {
 					Status:      pb.TestStatus_FAIL,
 					SummaryHtml: "<pre>test failure</pre>",
 				},
+				{
+					TestId:      "test4",
+					Expected:    false,
+					Status:      pb.TestStatus_CRASH,
+					SummaryHtml: "<pre>test error</pre>",
+				},
+				{
+					TestId:      "test5",
+					Expected:    false,
+					Status:      pb.TestStatus_ABORT,
+					SummaryHtml: "<pre>test abort</pre>",
+				},
 			}
-			So(testResults, ShouldHaveLength, 3)
+			So(testResults, ShouldHaveLength, 5)
 			So(testResults, ShouldResemble, expected)
 		})
 	})
