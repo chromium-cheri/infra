@@ -1,5 +1,5 @@
 create {
-  platform_re: "linux-amd64|mac-.*"
+  platform_re: "linux-.*|mac-.*"
   source {
     script { name: "fetch.py" }
     unpack_archive: false
