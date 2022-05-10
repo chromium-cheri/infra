@@ -93,6 +93,30 @@
       },
       "revId": "f95bd892cd7e9fce662d79e4efb1dbeff255222d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed999caf_11b1bec8",
+        "filename": "go/src/infra/appengine/weetbix/internal/span/init_db.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-05-10T01:58:19Z",
+      "side": 1,
+      "message": "I don\u0027t see a difference to the CL, but okay.\n\n(To be clear, I am also okay with you adding this field -- it is up to you.)",
+      "parentUuid": "a35fab35_eb72f5b3",
+      "range": {
+        "startLine": 421,
+        "startChar": 0,
+        "endLine": 422,
+        "endChar": 29
+      },
+      "revId": "f95bd892cd7e9fce662d79e4efb1dbeff255222d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
