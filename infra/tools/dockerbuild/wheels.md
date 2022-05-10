@@ -1122,6 +1122,18 @@ wheel: <
 
 * *universal*
 
+### 22.3.0
+
+```protobuf
+wheel: <
+  name: "infra/python/wheels/black-py3"
+  version: "version:22.3.0"
+>
+```
+
+
+* *universal*
+
 ## **blessings-py2**
 
 ### 1.7
