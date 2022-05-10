@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d42c3ea9_40a04ac7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-05-10T18:52:13Z",
+      "side": 1,
+      "message": "LGTM % comment",
+      "revId": "196fec26f0cd9b85656cb025bb144087312860a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4da7c1b3_1f606f6b",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1342,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-05-10T18:52:13Z",
+      "side": 1,
+      "message": "please add details of reason",
+      "range": {
+        "startLine": 1342,
+        "startChar": 4,
+        "endLine": 1342,
+        "endChar": 24
+      },
+      "revId": "196fec26f0cd9b85656cb025bb144087312860a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
