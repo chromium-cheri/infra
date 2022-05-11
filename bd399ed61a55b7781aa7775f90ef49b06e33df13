@@ -34,6 +34,24 @@
       "parentUuid": "d986c8a4_e8080c3e",
       "revId": "bd399ed61a55b7781aa7775f90ef49b06e33df13",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28fb5f1f_062614be",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-05-11T22:05:47Z",
+      "side": 1,
+      "message": "(specifically the ScheduleBuild function is generic grpc generated client code; we\u0027d have to wrap the grpc client with a \u0027fat\u0027 client and then hide the bare grpc symbols; definitely something we can do, but like Chan said, non-trivial 😊. The \"svcdec\" Prelude stub is also something that applies on the server side of the RPC, not on the client side (though the generated documentation perhaps makes this non-obvious))",
+      "parentUuid": "7489a7ef_e07f1e79",
+      "revId": "bd399ed61a55b7781aa7775f90ef49b06e33df13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
