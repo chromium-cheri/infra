@@ -138,37 +138,6 @@ const (
 	DUTSetupTypeIOS DUTSetupType = "IOS"
 )
 
-// PowerSupplyType describes different power supply types for a DUT.
-type PowerSupplyType string
-
-const (
-	PowerSupplyTypeUnspecified PowerSupplyType = "UNSPECIFIED"
-	// Primary power source of the devices is wall-power. Devices does not have a battery.
-	PowerSupplyTypeACOnly PowerSupplyType = "AC_ONLY"
-	// Primary power source of the devices is battery. Devices still connected to wall-power to charge it.
-	PowerSupplyTypeBattery PowerSupplyType = "BATTERY"
-)
-
-// Cr50Phase describes different phases of CR50 firmware used on DUT.
-// Label indicating the cr50 image type.
-type Cr50Phase string
-
-const (
-	Cr50PhaseUnspecified Cr50Phase = "UNSPECIFIED"
-	Cr50PhasePVT         Cr50Phase = "CR50_PHASE_PVT"
-	Cr50PhasePREPVT      Cr50Phase = "CR50_PHASE_PREPVT"
-)
-
-// Cr50KeyEnv describes key env for cr50 RW version.
-// Label indicating the cr50 RW version.
-type Cr50KeyEnv string
-
-const (
-	Cr50KeyEnvUnspecified Cr50KeyEnv = "UNSPECIFIED"
-	Cr50KeyEnvProd        Cr50KeyEnv = "CR50_KEYENV_PROD"
-	Cr50KeyEnvDev         Cr50KeyEnv = "CR50_KEYENV_DEV"
-)
-
 const (
 	// Extra attributes for DUT to provide custom info.
 	ExtraAttributePools          = "POOLS"
@@ -183,30 +152,10 @@ type Dut struct {
 	Id string
 	// Name is the resource name for the DUT.
 	Name string
-	// Board name of the DUT.
-	Board string
-	// Model name of the DUT.
-	Model string
-	// Hardware identifier.
-	Hwid string
-	// Hardware phase.
-	Phase string
-	// Serial number of the DUT.
-	SerialNumber string
-	// SetupType describes the setup of the DUT, which affects how it is verified/repaired.
-	SetupType DUTSetupType
-	// PowerSupplyType describes the DUT's power supply type.
-	PowerSupplyType PowerSupplyType
-	// Cr50 firmware phase used on the DUT.
-	Cr50Phase Cr50Phase
-	// Key env for RW Cr50 firmware version.
-	Cr50KeyEnv Cr50KeyEnv
-	// Audio info.
-	Audio *DUTAudio
-	// Stock-keeping unit of the DUT.
-	DeviceSku string
 	// State of the DUT.
 	State dutstate.State
+	// SetupType describes the setup of the DUT, which affects how it is verified/repaired.
+	SetupType DUTSetupType
 
 	// Physical parts of DUT.
 	// Internal storage info.
@@ -238,6 +187,24 @@ type Dut struct {
 	// All values has to be converted to string.
 	// Example: pools, force_flashing, restrictions and special abilities.
 	ExtraAttributes map[string][]string
+}
+
+// Get DUT representation for ChromeOS devices.
+// That is temprorally function before move Dut to proto.
+func (x *Dut) GetChromeos() *Dut {
+	if x, ok := x.GetDutType().(*Dut1_Chromeos); ok {
+		return x.Chromeos
+	}
+	return nil
+}
+
+// Get DUT representation for Android devices.
+// That is temprorally function before move Dut to proto.
+func (x *Dut1) GetAndroid() *Dut1_Android {
+	if x, ok := x.GetDutType().(*Dut1_Android_); ok {
+		return x.Android
+	}
+	return nil
 }
 
 // PeripheralWifiState describes the state of peripheral wifi testbed.
