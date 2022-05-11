@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f34d3317_d09f3518",
+        "filename": "go/src/infra/cros/karte/api/bigquery/doc.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2022-05-11T06:59:52Z",
+      "side": 1,
+      "message": "s/should implement/implements/",
+      "revId": "4bc0794b9e8654639136612bf9cbf61e850f3abb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1639d03c_4dcc1a3b",
+        "filename": "go/src/infra/cros/karte/api/doc.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2022-05-11T06:59:52Z",
+      "side": 1,
+      "message": "Copyright notice.",
+      "revId": "4bc0794b9e8654639136612bf9cbf61e850f3abb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
