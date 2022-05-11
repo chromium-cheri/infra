@@ -166,15 +166,16 @@ class PackageDef(collections.namedtuple(
       return not is_cross_compiling()
     return get_package_vars()['platform'] in platforms
 
-  def preprocess(self, build_root, pkg_vars, sign_id=None):
+  def preprocess(self, build_root, pkg_vars, cipd_exe, sign_id=None):
     """Parses the definition and filters/extends it before passing to CIPD.
 
     This process may generate additional files that are put into the package.
 
     Args:
       build_root: root directory for building cipd package.
-      sign_id: identity used for Mac codesign.
       pkg_vars: dict with variables passed to cipd as -pkg-var.
+      cipd_exe: path to cipd executable.
+      sign_id: identity used for Mac codesign.
 
     Returns:
       Path to filtered package definition YAML.
@@ -237,6 +238,18 @@ class PackageDef(collections.namedtuple(
       path = d.get('file') or d.get('dir')
       if path:
         copy_if_not_exist(self.pkg_root, build_root, path, pkg_vars)
+      data_pkg = d.get('cipd_pkg')
+      if data_pkg:
+        installed_path = install_cipd_pkg(data_pkg, d.get('version_tag'),
+                                          build_root, cipd_exe)
+        pkg_def['data'].append({
+            'dir':
+                os.path.relpath(installed_path,
+                                build_root).replace(os.sep, '/')
+        })
+
+    # Filter out any cipd-package nodes now that we have installed them.
+    pkg_def['data'] = [d for d in pkg_def['data'] if not d.get('cipd_pkg')]
 
     if not is_targeting_windows(pkg_vars):
       for sym in pkg_def.get('posix_symlinks', ()):
@@ -353,6 +366,25 @@ def copy_if_not_exist(src_root, dst_root, path, pkg_vars):
       raise
 
   copy_tree(src_root, src, dst)
+
+
+def install_cipd_pkg(cipd_pkg, pkg_version, dst_root, cipd_exe):
+  """Installs cipd_pkg with the given version tag to dst_root."""
+  ensure_file = '%s %s' % (cipd_pkg, pkg_version)
+  pkg_parts = cipd_pkg.split('/')
+  if pkg_parts[-1] == '${platform}':
+    pkg_parts.pop()
+  pkg_dest = os.path.join(dst_root, *pkg_parts)
+  args = [cipd_exe, 'ensure', '-ensure-file', '-', '-root', pkg_dest]
+  cmd = subprocess.Popen(
+      args,
+      stdin=subprocess.PIPE,
+      stderr=subprocess.STDOUT,
+      executable=cipd_exe)
+  out, _ = cmd.communicate(ensure_file)
+  if cmd.returncode:
+    raise subprocess.CalledProcessError(cmd.returncode, args, output=out)
+  return pkg_dest
 
 
 def copy_tree(src_root, src, dst):
@@ -1011,7 +1043,7 @@ def build_pkg(cipd_exe, pkg_def, out_file, package_vars, sign_id=None):
     # Parse the definition and filter/extend it before passing to CIPD. This
     # process may generate additional files that are put into the package.
     processed_yaml = pkg_def.preprocess(
-        build_root, package_vars, sign_id=sign_id)
+        build_root, package_vars, cipd_exe, sign_id=sign_id)
 
     # Build the package.
     args = ['-pkg-def', processed_yaml]

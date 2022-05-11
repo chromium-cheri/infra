@@ -128,6 +128,12 @@ data:
   # other case only tag will be updated on the package with same set of tags.
   - file: vpython
     upload_on_change: true
+
+  # Like 'dir' but include the contents of the given CIPD package.
+  # In this case the package infra/example/package/${platform} will be
+  # copied to the infra/example/package directory of the package.
+  - cipd_pkg: infra/example/package/${platform}
+    version_tag: version:1.2.3
 ```
 
 Following features of the package definition are implemented by `build.py`
