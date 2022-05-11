@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d0d3921_1725a249",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1163624
+      },
+      "writtenOn": "2022-05-11T17:36:01Z",
+      "side": 1,
+      "message": "FYI: This CL seemed to be stuck on test failures. So I investigated, and uploaded 2 fixes here. The dry-run now passes.",
+      "revId": "de0bad4cdc3244fdfa4c8a2c74dcc9c9d77261fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
