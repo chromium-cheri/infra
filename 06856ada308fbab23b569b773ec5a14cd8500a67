@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc0ac738_6beef347",
+        "filename": "go/src/infra/cros/karte/internal/frontend/frontend.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-05-11T02:11:50Z",
+      "side": 1,
+      "message": "I\u0027m in the middle of a refactor to use `ValueSaver` pervasively. This is a remnant of the old API which uses a `[]*ActionEntity` ... it will go away soon.",
+      "parentUuid": "e0572bbb_11996c99",
+      "revId": "06856ada308fbab23b569b773ec5a14cd8500a67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cb78089b_23f6c7ee",
@@ -48,6 +66,30 @@
       "writtenOn": "2022-05-11T01:54:32Z",
       "side": 1,
       "message": "nit: just for readability please extract as separate row to explain what is expected to receive and what you call after that.",
+      "range": {
+        "startLine": 219,
+        "startChar": 25,
+        "endLine": 219,
+        "endChar": 65
+      },
+      "revId": "06856ada308fbab23b569b773ec5a14cd8500a67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a626ed49_8bd01294",
+        "filename": "go/src/infra/cros/karte/internal/frontend/frontend.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-05-11T02:11:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb78089b_23f6c7ee",
       "range": {
         "startLine": 219,
         "startChar": 25,
