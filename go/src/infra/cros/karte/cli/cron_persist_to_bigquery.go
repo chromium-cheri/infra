@@ -8,7 +8,6 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/golang/protobuf/jsonpb"
 	"github.com/maruel/subcommands"
 	"go.chromium.org/luci/auth/client/authcli"
 	"go.chromium.org/luci/common/cli"
@@ -16,6 +15,7 @@ import (
 	kartepb "infra/cros/karte/api"
 	"infra/cros/karte/client"
 	"infra/cros/karte/internal/errors"
+	"infra/cros/karte/internal/jsonpb"
 	"infra/cros/karte/internal/site"
 )
 
@@ -61,14 +61,11 @@ func (c *cronPersistToBigqueryRun) innerRun(ctx context.Context, a subcommands.A
 	if err != nil {
 		return errors.Annotate(err, "persist action range").Err()
 	}
-	marshalIndent := jsonpb.Marshaler{
-		Indent: "  ",
-	}
 	req := &kartepb.PersistToBigqueryRequest{}
-	marshalIndent.Marshal(a.GetErr(), req)
+	jsonpb.MarshalIndent(a.GetErr(), req)
 	res, err := kClient.PersistToBigquery(ctx, req)
 	if err != nil {
 		return errors.Annotate(err, "persist action range").Err()
 	}
-	return errors.Annotate(marshalIndent.Marshal(a.GetErr(), res), "marshal JSON").Err()
+	return errors.Annotate(jsonpb.MarshalIndent(a.GetErr(), res), "marshal JSON").Err()
 }

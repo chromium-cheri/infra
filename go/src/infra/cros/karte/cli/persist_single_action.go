@@ -8,7 +8,6 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/golang/protobuf/jsonpb"
 	"github.com/maruel/subcommands"
 	"go.chromium.org/luci/auth/client/authcli"
 	"go.chromium.org/luci/common/cli"
@@ -16,6 +15,7 @@ import (
 	kartepb "infra/cros/karte/api"
 	"infra/cros/karte/client"
 	"infra/cros/karte/internal/errors"
+	"infra/cros/karte/internal/jsonpb"
 	"infra/cros/karte/internal/site"
 )
 
@@ -70,8 +70,5 @@ func (c *persistSingleActionRun) innerRun(ctx context.Context, a subcommands.App
 	if err != nil {
 		return errors.Annotate(err, "persist single action").Err()
 	}
-	marshalIndent := jsonpb.Marshaler{
-		Indent: "  ",
-	}
-	return errors.Annotate(marshalIndent.Marshal(a.GetErr(), res), "marshal JSON").Err()
+	return errors.Annotate(jsonpb.MarshalIndent(a.GetErr(), res), "marshal JSON").Err()
 }

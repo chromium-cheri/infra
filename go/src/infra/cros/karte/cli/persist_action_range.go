@@ -9,7 +9,6 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/golang/protobuf/jsonpb"
 	"github.com/maruel/subcommands"
 	"go.chromium.org/luci/auth/client/authcli"
 	"go.chromium.org/luci/common/cli"
@@ -17,6 +16,7 @@ import (
 	kartepb "infra/cros/karte/api"
 	"infra/cros/karte/client"
 	"infra/cros/karte/internal/errors"
+	"infra/cros/karte/internal/jsonpb"
 	"infra/cros/karte/internal/scalars"
 	"infra/cros/karte/internal/site"
 )
@@ -66,9 +66,6 @@ func (c *persistActionRangeRun) innerRun(ctx context.Context, a subcommands.Appl
 	if err != nil {
 		return errors.Annotate(err, "persist action range").Err()
 	}
-	marshalIndent := jsonpb.Marshaler{
-		Indent: "  ",
-	}
 	now := time.Now()
 	req := &kartepb.PersistActionRangeRequest{
 		// Karte identifier version: see internal/idstrategy/interface.go for details.
@@ -77,10 +74,10 @@ func (c *persistActionRangeRun) innerRun(ctx context.Context, a subcommands.Appl
 		StopVersion:  "zzzz",
 		StopTime:     scalars.ConvertTimeToTimestampPtr(now),
 	}
-	marshalIndent.Marshal(a.GetErr(), req)
+	jsonpb.MarshalIndent(a.GetErr(), req)
 	res, err := kClient.PersistActionRange(ctx, req)
 	if err != nil {
 		return errors.Annotate(err, "persist action range").Err()
 	}
-	return errors.Annotate(marshalIndent.Marshal(a.GetErr(), res), "marshal JSON").Err()
+	return errors.Annotate(jsonpb.MarshalIndent(a.GetErr(), res), "marshal JSON").Err()
 }
