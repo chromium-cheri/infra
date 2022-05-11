@@ -108,6 +108,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "66dc3489_4f7d2395",
+        "filename": "go/src/infra/cmd/crosfleet/internal/buildbucket/buildbucket.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1520537
+      },
+      "writtenOn": "2022-05-11T21:21:53Z",
+      "side": 1,
+      "message": "So is this whole CL a no-op change ATM? IIUC, we\u0027ve got one change here that adds code we\u0027ll never hit, and another one in client.go that\u0027s just swapping nested ifs for \u0026\u0026. Are changes still being worked on so it\u0027s not ready for review currently? Or are we just doing cleanup and prep for the future? (No objections if so, just want to make sure I understand whether this is complete and ready.)",
+      "parentUuid": "81d7bcea_8b761ad7",
+      "range": {
+        "startLine": 110,
+        "startChar": 18,
+        "endLine": 110,
+        "endChar": 32
+      },
+      "revId": "6485de15688afd791ef83b2264189ca865a3d336",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bb3786b9_775fa1e8",
         "filename": "go/src/infra/cmd/crosfleet/internal/buildbucket/buildbucket.go",
         "patchSetId": 2
