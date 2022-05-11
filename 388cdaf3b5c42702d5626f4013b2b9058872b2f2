@@ -184,6 +184,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8bef63c3_3dfabd91",
+        "filename": "go/src/infra/appengine/weetbix/internal/testverdicts/span.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-05-11T03:58:00Z",
+      "side": 1,
+      "message": "Is spanner smart enough to know that it doesn\u0027t need to scan the entries with truncated partition time \u003e paginationDate?",
+      "parentUuid": "a703948c_c9adf842",
+      "revId": "388cdaf3b5c42702d5626f4013b2b9058872b2f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0e9828f5_038c4ed1",
         "filename": "go/src/infra/appengine/weetbix/internal/testverdicts/span.go",
         "patchSetId": 9
