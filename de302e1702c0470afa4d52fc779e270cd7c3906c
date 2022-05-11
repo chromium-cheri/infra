@@ -523,6 +523,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "74989960_379965da",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/libsserver/registered_libs.json",
+        "patchSetId": 7
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002858
+      },
+      "writtenOn": "2022-05-11T22:28:33Z",
+      "side": 1,
+      "message": "\u003cresolving\u003e",
+      "parentUuid": "aa685229_7cf8ae62",
+      "range": {
+        "startLine": 1,
+        "startChar": 63,
+        "endLine": 1,
+        "endChar": 68
+      },
+      "revId": "de302e1702c0470afa4d52fc779e270cd7c3906c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a780af87_610f46c5",
@@ -630,6 +654,30 @@
       "side": 1,
       "message": "if a test lib doesn\u0027t list a ping function this section won\u0027t execute.  But if they do, we just poll for any response and ignore the result - it\u0027s an optional way to ensure the lib is up and running before the test tries to use it, with a bonus of failing here if something goes wrong.",
       "parentUuid": "50c3099c_37affa59",
+      "range": {
+        "startLine": 135,
+        "startChar": 0,
+        "endLine": 135,
+        "endChar": 43
+      },
+      "revId": "de302e1702c0470afa4d52fc779e270cd7c3906c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb5393b3_adfc18bd",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/libsserver/running_lib.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1002858
+      },
+      "writtenOn": "2022-05-11T22:28:33Z",
+      "side": 1,
+      "message": "\u003cresolving\u003e",
+      "parentUuid": "b2d1bf66_e6e9abeb",
       "range": {
         "startLine": 135,
         "startChar": 0,
