@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c2a5aaf_964a21a4",
+        "filename": "go/src/infra/appengine/weetbix/internal/testverdicts/span.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 447,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-05-11T05:24:53Z",
+      "side": 1,
+      "message": "Because @paginationTime is a string not a time object. It\u0027s a string so that we don\u0027t need special logic in go code to handle different page tokens. It always decode to an array of strings, just with different param keys that can be supplied when calling (ReadTestHistoryOptions.statement)\n\nbefore/afterTime are time objects. So we don\u0027t need to convert them.\n\nAdded comments in the code.",
+      "parentUuid": "e312f913_b95c5567",
+      "range": {
+        "startLine": 447,
+        "startChar": 21,
+        "endLine": 447,
+        "endChar": 30
+      },
+      "revId": "1fabe717857356f51de4af817e64e2c613022c38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "96bf32d0_899c3aa8",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-05-11T04:45:01Z",
       "side": 1,
       "message": "I\u0027m wondering whether we should have made the PK on the table\nPRIMARY KEY(Project, TestId, PartitionTime DESC, VariantHash, IngestedInvocationId, SubRealm)\nrather than\nPRIMARY KEY(Project, TestId, PartitionTime, VariantHash, IngestedInvocationId, SubRealm)\n(default order is ASC).\n\nHaving the order the same as the order you query is probably a little bit beneficial, as it might avoid the query planner thinking it has to re-sort the data.\n\nIf you agree, maybe let\u0027s change this when we nuke the table to change how IsExonerated is dealt with.",
+      "range": {
+        "startLine": 452,
+        "startChar": 0,
+        "endLine": 455,
+        "endChar": 27
+      },
+      "revId": "1fabe717857356f51de4af817e64e2c613022c38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fa2cb39_dd3244d1",
+        "filename": "go/src/infra/appengine/weetbix/internal/testverdicts/span.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 455,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-05-11T05:24:53Z",
+      "side": 1,
+      "message": "Didn\u0027t know primary key can have ASC/DESC keywords. SGTM.",
+      "parentUuid": "96bf32d0_899c3aa8",
       "range": {
         "startLine": 452,
         "startChar": 0,
