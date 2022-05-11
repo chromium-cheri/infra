@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "796a3887164ec7a74faf81c3bb45b40710fba568",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca420f67_1209660b",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/testrunner/service/client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2022-05-11T22:40:11Z",
+      "side": 1,
+      "message": "Will this link work when content of this file changes in future?",
+      "range": {
+        "startLine": 222,
+        "startChar": 21,
+        "endLine": 222,
+        "endChar": 149
+      },
+      "revId": "796a3887164ec7a74faf81c3bb45b40710fba568",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
