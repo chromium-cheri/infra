@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d01e1f7b_5925434c",
+        "filename": "appengine/monorail/monorailapp.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2022-05-11T18:03:05Z",
+      "side": 1,
+      "message": "I think we\u0027ll want to document these maybe in a different way once we have several of them, but this is maybe handled by a later CL where we talked about separating these out from monorailapp?",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 20
+      },
+      "revId": "7f68d6df437995faa96b8a29c46b7daed12b688d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
