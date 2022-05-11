@@ -27,10 +27,11 @@ const (
 	resultsSummaryFile = "status.log"
 	exitStatusFile     = ".autoserv_execute"
 
-	verdictStringPrefix = "END "
-	undefinedName       = "----"
-	rebootTestName      = "reboot"
-	suspendTestName     = "suspend"
+	verdictStringPrefix  = "END "
+	undefinedName        = "----"
+	rebootTestName       = "reboot"
+	rebootVerifyTestName = "reboot.verify"
+	suspendTestName      = "suspend"
 
 	dutStateReady       = "ready"
 	dutStateNeedsRepair = "needs_repair"
@@ -220,6 +221,7 @@ func parseResultsFile(contents string) []*skylab_test_runner.Result_Autotest_Tes
 	lines := strings.Split(contents, "\n")
 	testCases := []*skylab_test_runner.Result_Autotest_TestCase{}
 
+	nestedAbortTestCases := []*skylab_test_runner.Result_Autotest_TestCase{}
 	for _, line := range lines {
 		stack.ParseLine(line)
 
@@ -230,7 +232,17 @@ func parseResultsFile(contents string) []*skylab_test_runner.Result_Autotest_Tes
 		}
 
 		if isLegalTestCaseName(testCase.Name) {
+			if len(nestedAbortTestCases) > 0 {
+				topAbortTestCase := nestedAbortTestCases[len(nestedAbortTestCases)-1]
+				nestedAbortTestCases = nestedAbortTestCases[:len(nestedAbortTestCases)-1]
+				testCase.Verdict = topAbortTestCase.Verdict
+				testCase.HumanReadableSummary = topAbortTestCase.HumanReadableSummary
+			}
 			testCases = append(testCases, testCase)
+		} else {
+			if testCase.Name == rebootTestName && testCase.Verdict == skylab_test_runner.Result_Autotest_TestCase_VERDICT_ABORT {
+				nestedAbortTestCases = append(nestedAbortTestCases, testCase)
+			}
 		}
 	}
 
@@ -265,10 +277,20 @@ func (s *testCaseStack) ParseLine(line string) {
 		s.push(testCaseName)
 
 	case isFinalEvent(parts[0]):
+		// ABORT status in the nested job overrides FAIL status in the
+		// outter final event statement.
+		if len(s.testCases) > 0 && s.testCases[len(s.testCases)-1].Verdict == skylab_test_runner.Result_Autotest_TestCase_VERDICT_ABORT {
+			return
+		}
 		s.setVerdict(parseVerdict(parts[0]))
 
 	case isStatusUpdateEvent(parts[0]):
 		s.addSummary(parts[len(parts)-1])
+
+		// ABORT status might be recorded in the nested reboot.verify job.
+		if parts[0] == "ABORT" && parts[2] == rebootVerifyTestName {
+			s.setVerdict(skylab_test_runner.Result_Autotest_TestCase_VERDICT_ABORT)
+		}
 	}
 }
 
@@ -280,6 +302,7 @@ func (s *testCaseStack) PopFullyParsedTestCase() *skylab_test_runner.Result_Auto
 		return nil
 	}
 
+	// s.VerifyNestedAbortTestCase()
 	r := s.testCases[len(s.testCases)-1]
 
 	// The test case is not fully parsed.
@@ -291,13 +314,34 @@ func (s *testCaseStack) PopFullyParsedTestCase() *skylab_test_runner.Result_Auto
 	return r
 }
 
+// // VerifyNestedAbortTestCase verifies if there is any nested aborted test case.
+// // If so, update the top test case with the abort status and error summary.
+// func (s *testCaseStack) VerifyNestedAbortTestCase() {
+// 	if len(s.testCases) == 0 {
+// 		return
+// 	}
+
+// 	testCaseSize := len(s.testCases)
+// 	topTestCase := s.testCases[testCaseSize - 1]
+// 	for i := 0; i < testCaseSize - 1; i++ {
+// 		curTestCase := s.testCases[i]
+// 		if curTestCase.Name == rebootVerifyTestName && curTestCase.Verdict == skylab_test_runner.Result_Autotest_TestCase_VERDICT_ABORT {
+// 			topTestCase.Verdict = curTestCase.Verdict
+// 			topTestCase.HumanReadableSummary = curTestCase.HumanReadableSummary
+// 			break
+// 		}
+// 	}
+// 	s.testCases[testCaseSize - 1] = topTestCase
+// }
+
 // Flush pops all the legal test cases currently in the stack, declares them
-// failed and returns them.
+// aborted and returns them.
 func (s *testCaseStack) FlushLegalTestCaseName() []*skylab_test_runner.Result_Autotest_TestCase {
 	r := []*skylab_test_runner.Result_Autotest_TestCase{}
 
 	for {
-		s.setVerdict(skylab_test_runner.Result_Autotest_TestCase_VERDICT_FAIL)
+		// Set the incomplete test case as ABORT
+		s.setVerdict(skylab_test_runner.Result_Autotest_TestCase_VERDICT_ABORT)
 
 		tc := s.PopFullyParsedTestCase()
 
@@ -383,6 +427,10 @@ func parseVerdict(verdict string) skylab_test_runner.Result_Autotest_TestCase_Ve
 	switch verdict[len(verdictStringPrefix):] {
 	case "GOOD", "WARN":
 		return skylab_test_runner.Result_Autotest_TestCase_VERDICT_PASS
+	case "ERROR":
+		return skylab_test_runner.Result_Autotest_TestCase_VERDICT_ERROR
+	case "ABORT":
+		return skylab_test_runner.Result_Autotest_TestCase_VERDICT_ABORT
 	case "TEST_NA":
 		return skylab_test_runner.Result_Autotest_TestCase_VERDICT_NO_VERDICT
 	}
