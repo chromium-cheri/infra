@@ -22,6 +22,30 @@
       },
       "revId": "ebf024bc361cf5a70f3c29606d04ac4c51bfde84",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aec74ec7_44468636",
+        "filename": "go/src/infra/appengine/gofindit/compilefailuredetection/failure_detection.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-05-11T06:37:55Z",
+      "side": 1,
+      "message": "I think the implication holds true for most of the cases (perhaps 100% of the cases), but I still prefer to leave the first check as a quick way to evaluate the condition (hasCompileStepStatus needs a for loop to go through all steps).",
+      "parentUuid": "e39c5332_ea745120",
+      "range": {
+        "startLine": 69,
+        "startChar": 5,
+        "endLine": 69,
+        "endChar": 52
+      },
+      "revId": "ebf024bc361cf5a70f3c29606d04ac4c51bfde84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
