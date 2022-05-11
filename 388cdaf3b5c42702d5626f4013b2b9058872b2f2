@@ -200,6 +200,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "856def1c_90e43b76",
+        "filename": "go/src/infra/appengine/weetbix/internal/testverdicts/span.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-05-11T04:45:01Z",
+      "side": 1,
+      "message": "I see. My guess is that the query planner won\u0027t be smart enough to push the (HAVING) predicate on the output of the GROUP BY through the TIMESTAMP_TRUNC to the underlying TestVariants table, so agree -- maybe you want to move/repeat that part of the pagination to the subquery. That said, I don\u0027t think you need this extra variable?\n\n(I believe this is already done.)",
+      "parentUuid": "8bef63c3_3dfabd91",
+      "revId": "388cdaf3b5c42702d5626f4013b2b9058872b2f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0e9828f5_038c4ed1",
@@ -583,6 +601,30 @@
       "side": 1,
       "message": "What floating point issues are you referring to here?\nI don\u0027t think we need to worry about overflowing since it\u0027s an average of INT64.\nDon\u0027t think we need to worry too much about losing precision.",
       "parentUuid": "74a5f95a_dc13df2d",
+      "range": {
+        "startLine": 573,
+        "startChar": 3,
+        "endLine": 573,
+        "endChar": 44
+      },
+      "revId": "388cdaf3b5c42702d5626f4013b2b9058872b2f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "512b862a_d3872080",
+        "filename": "go/src/infra/appengine/weetbix/internal/testverdicts/span.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 573,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-05-11T04:45:01Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "883ce9e5_8f065f3e",
       "range": {
         "startLine": 573,
         "startChar": 3,
