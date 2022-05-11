@@ -211,11 +211,17 @@ func (k *karteFrontend) persistActionRangeImpl(ctx context.Context, client bqPer
 
 	logging.Infof(ctx, "Beginning to insert record to bigquery")
 
-	insertCb := client.getInserter("entities", "actions")
+	insertCb := func(ctx context.Context, ents []*ActionEntity) error {
+		valueSavers := make([]cloudBQ.ValueSaver, 0, len(ents))
+		for _, ent := range ents {
+			valueSavers = append(valueSavers, ent.ConvertToBQAction())
+		}
+		return errors.Annotate(client.getInserter("entities", "actions")(ctx, valueSavers), "insert rows").Err()
+	}
 
 	tally := 0
 
-	for {
+	for q.Token != stopToken {
 		batch, _, err := q.Next(ctx, stride)
 		if err != nil {
 			return nil, errors.Annotate(err, "persist action range").Err()
