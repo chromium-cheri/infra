@@ -215,10 +215,8 @@ func (c *clientImpl) LaunchTask(ctx context.Context, args *request.Args) (TaskRe
 	// track the parent/child build relationship between the build with the token
 	// and this new build.
 	bbCtx := lucictx.GetBuildbucket(ctx)
-	if bbCtx != nil {
-		if bbCtx.GetScheduleBuildToken() != "" {
-			ctx = metadata.NewOutgoingContext(ctx, metadata.Pairs(buildbucket.BuildbucketTokenHeader, bbCtx.ScheduleBuildToken))
-		}
+	if bbCtx != nil && bbCtx.GetScheduleBuildToken() != "" {
+		ctx = metadata.NewOutgoingContext(ctx, metadata.Pairs(buildbucket.BuildbucketTokenHeader, bbCtx.ScheduleBuildToken))
 	}
 
 	resp, err := c.bbClient.ScheduleBuild(ctx, req)
