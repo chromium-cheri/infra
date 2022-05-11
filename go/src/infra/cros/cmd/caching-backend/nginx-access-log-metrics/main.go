@@ -40,11 +40,13 @@ type record struct {
 }
 
 var (
-	svcAcctJSONPath = flag.String("service-account-json", "", "Path to JSON file with service account credentials to use")
-	projectID       = flag.String("project-id", "cros-lab-servers", "ID of the cloud projecdt to upload metrics data to")
-	dataset         = flag.String("dataset", "caching_backend", "Dataset name of the BigQuery tables")
-	tableName       = flag.String("table", "access_log", "BigQuery table name")
-	inputLogFile    = flag.String("input-log-file", "/var/log/nginx/gs-cache.access.log", "Nginx access log for gs_cache")
+	svcAcctJSONPath     = flag.String("service-account-json", "", "Path to JSON file with service account credentials to use")
+	projectID           = flag.String("project-id", "cros-lab-servers", "ID of the cloud projecdt to upload metrics data to")
+	dataset             = flag.String("dataset", "caching_backend", "Dataset name of the BigQuery tables")
+	tableName           = flag.String("table", "access_log", "BigQuery table name")
+	inputLogFile        = flag.String("input-log-file", "/var/log/nginx/gs-cache.access.log", "Nginx access log for gs_cache")
+	tsmonCredentialPath = flag.String("ts-mon-credentials", "", "path to a pkcs8 json credential file")
+	tsmonEndpoint       = flag.String("ts-mon-endpoint", "", "url (including file://, https://, pubsub://project/topic) to post monitoring metrics to")
 )
 
 func main() {
@@ -231,6 +233,8 @@ func setupTsMon(ctx context.Context) {
 	defer cancel()
 
 	fl := tsmon.NewFlags()
+	fl.Endpoint = *tsmonEndpoint
+	fl.Credentials = *tsmonCredentialPath
 	fl.Flush = tsmon.FlushAuto
 	fl.Target.SetDefaultsFromHostname()
 	fl.Target.TargetType = target.TaskType
