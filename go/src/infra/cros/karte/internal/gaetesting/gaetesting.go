@@ -6,11 +6,25 @@ package gaetesting
 
 import (
 	"context"
+	"flag"
 
-	"go.chromium.org/luci/appengine/gaetesting"
+	"go.chromium.org/luci/common/logging/gologger"
+	"go.chromium.org/luci/gae/impl/memory"
+	"go.chromium.org/luci/server/caching"
+	"go.chromium.org/luci/server/secrets"
+	"go.chromium.org/luci/server/secrets/testsecrets"
 )
+
+var goLogger = flag.Bool("test.gologger", false, "Enable console logging during test.")
 
 // TestingContext sets up stuff for testing cloud things.
 func TestingContext() context.Context {
-	return gaetesting.TestingContext()
+	ctx := context.Background()
+	ctx = secrets.Use(ctx, &testsecrets.Store{})
+	ctx = caching.WithEmptyProcessCache(ctx)
+	ctx = memory.Use(ctx)
+	if *goLogger {
+		ctx = gologger.StdConfig.Use(ctx)
+	}
+	return ctx
 }
