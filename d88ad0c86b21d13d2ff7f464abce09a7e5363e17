@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "0b07dcef_fe2bf628",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-05-11T16:43:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a9200ccf_c943ae3d",
+      "range": {
+        "startLine": 7,
+        "startChar": 40,
+        "endLine": 7,
+        "endChar": 43
+      },
+      "revId": "d88ad0c86b21d13d2ff7f464abce09a7e5363e17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "ff70a891_a0bf0e21",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -60,6 +84,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a4d1da19_963d1055",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_usbkey_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-05-11T16:43:12Z",
+      "side": 1,
+      "message": "that is only for exec. and i hope later we can have better function for that as this one is not so good. added TODO.",
+      "parentUuid": "8989d352_1143d2eb",
+      "revId": "d88ad0c86b21d13d2ff7f464abce09a7e5363e17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0b038914_df1cf5d5",
         "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_usbkey_execs.go",
         "patchSetId": 1
@@ -71,6 +113,24 @@
       "writtenOn": "2022-05-11T16:29:09Z",
       "side": 1,
       "message": "Same, a thought: does this belong in the components package?",
+      "revId": "d88ad0c86b21d13d2ff7f464abce09a7e5363e17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b3c3156_d39f126d",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_usbkey_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-05-11T16:43:12Z",
+      "side": 1,
+      "message": "same +todo.",
+      "parentUuid": "0b038914_df1cf5d5",
       "revId": "d88ad0c86b21d13d2ff7f464abce09a7e5363e17",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
