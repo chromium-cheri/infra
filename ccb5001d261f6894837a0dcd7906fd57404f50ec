@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db479bbd_7f8cd7d2",
+        "filename": "appengine/monorail/flaskregisterpages.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2022-05-11T20:20:18Z",
+      "side": 1,
+      "message": "Does this spawn a new Flask app instance?",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 49
+      },
+      "revId": "ccb5001d261f6894837a0dcd7906fd57404f50ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "235c2543_d7756667",
+        "filename": "appengine/monorail/flaskregisterpages.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2022-05-11T20:20:18Z",
+      "side": 1,
+      "message": "https://flask.palletsprojects.com/en/2.1.x/api/#flask.Flask.add_url_rule seems to have a return type of None, do we still need to return this?",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 38
+      },
+      "revId": "ccb5001d261f6894837a0dcd7906fd57404f50ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbb18fb5_569a66fd",
+        "filename": "appengine/monorail/monorailapp.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2022-05-11T20:20:18Z",
+      "side": 1,
+      "message": "I might be mistaken, but is this value `None`? Does this still route the URL to the correct function?",
+      "range": {
+        "startLine": 45,
+        "startChar": 45,
+        "endLine": 45,
+        "endChar": 69
+      },
+      "revId": "ccb5001d261f6894837a0dcd7906fd57404f50ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
