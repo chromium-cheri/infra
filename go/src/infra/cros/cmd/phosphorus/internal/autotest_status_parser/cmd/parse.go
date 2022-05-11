@@ -265,10 +265,21 @@ func (s *testCaseStack) ParseLine(line string) {
 		s.push(testCaseName)
 
 	case isFinalEvent(parts[0]):
+		// ABORT status in the nested job overrides FAIL status in the
+		// outter final event statement.
+		if len(s.testCases) > 0 && s.testCases[len(s.testCases)-1].Verdict == skylab_test_runner.Result_Autotest_TestCase_VERDICT_ABORT {
+			return
+		}
 		s.setVerdict(parseVerdict(parts[0]))
 
 	case isStatusUpdateEvent(parts[0]):
 		s.addSummary(parts[len(parts)-1])
+
+		// ABORT status might be recorded in the nested job.
+		isAborted := parts[0] == "ABORT"
+		if isAborted {
+			s.setVerdict(skylab_test_runner.Result_Autotest_TestCase_VERDICT_ABORT)
+		}
 	}
 }
 
@@ -383,6 +394,10 @@ func parseVerdict(verdict string) skylab_test_runner.Result_Autotest_TestCase_Ve
 	switch verdict[len(verdictStringPrefix):] {
 	case "GOOD", "WARN":
 		return skylab_test_runner.Result_Autotest_TestCase_VERDICT_PASS
+	case "ERROR":
+		return skylab_test_runner.Result_Autotest_TestCase_VERDICT_ERROR
+	case "ABORT":
+		return skylab_test_runner.Result_Autotest_TestCase_VERDICT_ABORT
 	case "TEST_NA":
 		return skylab_test_runner.Result_Autotest_TestCase_VERDICT_NO_VERDICT
 	}
