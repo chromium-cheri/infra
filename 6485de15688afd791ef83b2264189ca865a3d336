@@ -56,6 +56,29 @@
       },
       "revId": "6485de15688afd791ef83b2264189ca865a3d336",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb3786b9_775fa1e8",
+        "filename": "go/src/infra/cmd/crosfleet/internal/buildbucket/buildbucket.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2022-05-11T19:38:26Z",
+      "side": 1,
+      "message": "Nit to reduce nesting:\n\n```\nif bbCtx !\u003d nil \u0026\u0026 bbCtx.GetScheduleBuildToken() !\u003d \"\" {\n...\n} \n```",
+      "range": {
+        "startLine": 111,
+        "startChar": 1,
+        "endLine": 112,
+        "endChar": 40
+      },
+      "revId": "6485de15688afd791ef83b2264189ca865a3d336",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
