@@ -39,6 +39,30 @@
       },
       "revId": "796a3887164ec7a74faf81c3bb45b40710fba568",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c68deffe_b6693133",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/testrunner/service/client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-05-11T22:46:01Z",
+      "side": 1,
+      "message": "The \"drc\u003d79232ce0a0af1f7ab9ae78efa9ab3931a520d2bc\" part point to that specific revision, so it should always work.",
+      "parentUuid": "ca420f67_1209660b",
+      "range": {
+        "startLine": 222,
+        "startChar": 21,
+        "endLine": 222,
+        "endChar": 149
+      },
+      "revId": "796a3887164ec7a74faf81c3bb45b40710fba568",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
