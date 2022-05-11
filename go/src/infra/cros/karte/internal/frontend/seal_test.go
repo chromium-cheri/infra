@@ -10,7 +10,6 @@ import (
 	"time"
 
 	"github.com/google/go-cmp/cmp"
-	"go.chromium.org/luci/appengine/gaetesting"
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/clock/testclock"
 	"go.chromium.org/luci/gae/service/datastore"
@@ -20,6 +19,7 @@ import (
 	_ "go.chromium.org/luci/gae/service/datastore/crbug1242998safeget"
 
 	kartepb "infra/cros/karte/api"
+	"infra/cros/karte/internal/gaetesting"
 	"infra/cros/karte/internal/idstrategy"
 	"infra/cros/karte/internal/scalars"
 )
