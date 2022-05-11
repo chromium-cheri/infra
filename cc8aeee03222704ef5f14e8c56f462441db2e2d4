@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "639644a3_da5946b3",
+        "filename": "go/src/infra/appengine/weetbix/internal/testverdicts/span.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 681,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-05-11T06:04:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2776c55d_e8d6b8d3",
+      "range": {
+        "startLine": 664,
+        "startChar": 1,
+        "endLine": 681,
+        "endChar": 8
+      },
+      "revId": "cc8aeee03222704ef5f14e8c56f462441db2e2d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ae4fb22e_257257b6",
@@ -37,6 +61,24 @@
       "writtenOn": "2022-05-10T06:28:29Z",
       "side": 1,
       "message": "Fix?",
+      "revId": "cc8aeee03222704ef5f14e8c56f462441db2e2d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f2c5224_a98f7c04",
+        "filename": "go/src/infra/appengine/weetbix/internal/testverdicts/span_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 648,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-05-11T06:04:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae4fb22e_257257b6",
       "revId": "cc8aeee03222704ef5f14e8c56f462441db2e2d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
