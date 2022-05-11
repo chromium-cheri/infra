@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e0572bbb_11996c99",
+        "filename": "go/src/infra/cros/karte/internal/frontend/frontend.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-05-11T01:55:30Z",
+      "side": 1,
+      "message": "is there is reason why the function inline? if yes, please add details, if no please extract.",
+      "revId": "06856ada308fbab23b569b773ec5a14cd8500a67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cb78089b_23f6c7ee",
         "filename": "go/src/infra/cros/karte/internal/frontend/frontend.go",
         "patchSetId": 2
