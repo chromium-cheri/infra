@@ -16,6 +16,23 @@
       "message": "tricium fixes have been resolved.",
       "revId": "87fa8ae155306bcb92ab11f9c05e7575f4f0bf69",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af470b25_d142baf7",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/config/config.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-05-11T16:22:34Z",
+      "side": 1,
+      "message": "any new field to use this type?",
+      "revId": "87fa8ae155306bcb92ab11f9c05e7575f4f0bf69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
