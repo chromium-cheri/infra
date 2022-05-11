@@ -64,8 +64,6 @@ func innerMain() error {
 		return err
 	}
 
-	ctx := cancelOnSignals(context.Background())
-
 	t := bquploader.TargetTable{
 		ProjectID: *projectID,
 		Dataset:   *dataset,
@@ -77,8 +75,9 @@ func innerMain() error {
 	}
 	defer uploader.Close()
 
+	ctx := context.Background()
 	setupTsMon(ctx)
-	defer shutdownTsMon()
+	defer shutdownTsMon(ctx)
 
 	tailer, err := filetailer.New(*inputLogFile)
 	if err != nil {
@@ -95,7 +94,7 @@ func innerMain() error {
 			}
 		}
 	}()
-	<-ctx.Done()
+	<-cancelOnSignals(ctx).Done()
 	return nil
 }
 
@@ -229,9 +228,6 @@ func (i *record) Save() (row map[string]bigquery.Value, insertID string, err err
 
 // setupTsMon set up tsmon.
 func setupTsMon(ctx context.Context) {
-	ctx, cancel := context.WithTimeout(ctx, 5*time.Second)
-	defer cancel()
-
 	fl := tsmon.NewFlags()
 	fl.Endpoint = *tsmonEndpoint
 	fl.Credentials = *tsmonCredentialPath
@@ -241,14 +237,16 @@ func setupTsMon(ctx context.Context) {
 	fl.Target.TaskServiceName = "caching_backend"
 	fl.Target.TaskJobName = "nginx"
 
+	// tsmon use the context in the subsequential flushing, so we cannot cancel
+	// the context after the setup.
 	if err := tsmon.InitializeFromFlags(ctx, &fl); err != nil {
 		log.Printf("Skipping tsmon setup: %s", err)
 	}
 }
 
 // shutdownTsMon shuts down tsmon.
-func shutdownTsMon() {
-	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+func shutdownTsMon(ctx context.Context) {
+	ctx, cancel := context.WithTimeout(ctx, 5*time.Second)
 	defer cancel()
 	log.Printf("Shutting down tsmon...")
 	tsmon.Shutdown(ctx)
