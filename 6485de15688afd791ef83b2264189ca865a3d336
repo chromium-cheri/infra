@@ -132,6 +132,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4f96418d_e0ba3465",
+        "filename": "go/src/infra/cmd/crosfleet/internal/buildbucket/buildbucket.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-05-11T22:02:06Z",
+      "side": 1,
+      "message": "Sorry I changed the wrong code in this Patchset and I\u0027ve fixed it in the next Patchset - so this one should only add a no-op change in crosfleet.",
+      "parentUuid": "66dc3489_4f7d2395",
+      "range": {
+        "startLine": 110,
+        "startChar": 18,
+        "endLine": 110,
+        "endChar": 32
+      },
+      "revId": "6485de15688afd791ef83b2264189ca865a3d336",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bb3786b9_775fa1e8",
         "filename": "go/src/infra/cmd/crosfleet/internal/buildbucket/buildbucket.go",
         "patchSetId": 2
@@ -191,6 +215,30 @@
       "side": 1,
       "message": "Looks like you implemented this in go/src/infra/cmd/cros_test_platform/internal/execution/testrunner/service/client.go, not here.",
       "parentUuid": "9a08d871_34edf044",
+      "range": {
+        "startLine": 111,
+        "startChar": 1,
+        "endLine": 112,
+        "endChar": 40
+      },
+      "revId": "6485de15688afd791ef83b2264189ca865a3d336",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e288fbf_d26af385",
+        "filename": "go/src/infra/cmd/crosfleet/internal/buildbucket/buildbucket.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-05-11T22:02:06Z",
+      "side": 1,
+      "message": "Ah yes... updated in the new patch",
+      "parentUuid": "5ec02eec_909971b4",
       "range": {
         "startLine": 111,
         "startChar": 1,

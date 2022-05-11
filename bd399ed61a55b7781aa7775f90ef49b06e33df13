@@ -16,6 +16,24 @@
       "message": "LGTM with the side-note that the code attaching the parent build\u0027s token could be written just once (and maintained more easily by Foundation) in the Buildbucket client itself, e.g. in the ScheduleBuild function.",
       "revId": "bd399ed61a55b7781aa7775f90ef49b06e33df13",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7489a7ef_e07f1e79",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-05-11T22:02:06Z",
+      "side": 1,
+      "message": "JFYI, I talked with my team about this and we think this is a good idea but it is non-trivial to support it right now.",
+      "parentUuid": "d986c8a4_e8080c3e",
+      "revId": "bd399ed61a55b7781aa7775f90ef49b06e33df13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
