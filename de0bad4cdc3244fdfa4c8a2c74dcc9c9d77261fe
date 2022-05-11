@@ -16,6 +16,24 @@
       "message": "FYI: This CL seemed to be stuck on test failures. So I investigated, and uploaded 2 fixes here. The dry-run now passes.",
       "revId": "de0bad4cdc3244fdfa4c8a2c74dcc9c9d77261fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0003b70c_cbdc5aaa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-05-11T23:43:28Z",
+      "side": 1,
+      "message": "Amazing, thank you!",
+      "parentUuid": "2d0d3921_1725a249",
+      "revId": "de0bad4cdc3244fdfa4c8a2c74dcc9c9d77261fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
