@@ -33,6 +33,24 @@
       "message": "please update how prod will be calculated, like prod+latest is permille for prod and level of latest is permille of latest.\n\nexamples \nprod\u003d50\nlatest\u003d 30\n\nwith `prod+latest`\n20-legacy\n50-prod\n20-latest\n\nwithout `prod+latest`\n50-legacy\n30-prod\n20-latest",
       "revId": "e51911079745f25fac2454c1dcd9b676bb57efeb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f35eab22_7572106a",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/config/config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-05-11T04:20:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e9104e7f_fb99326d",
+      "revId": "e51911079745f25fac2454c1dcd9b676bb57efeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
