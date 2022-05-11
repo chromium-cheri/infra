@@ -16,6 +16,8 @@ import (
 
 const verdictPass = skylab_test_runner.Result_Autotest_TestCase_VERDICT_PASS
 const verdictFail = skylab_test_runner.Result_Autotest_TestCase_VERDICT_FAIL
+const verdictError = skylab_test_runner.Result_Autotest_TestCase_VERDICT_ERROR
+const verdictAbort = skylab_test_runner.Result_Autotest_TestCase_VERDICT_ABORT
 const verdictNoVerdict = skylab_test_runner.Result_Autotest_TestCase_VERDICT_NO_VERDICT
 
 // parseResultsFile tests
@@ -112,7 +114,7 @@ END ERROR	----	----
 		got := parseResultsFile(input)
 
 		want := []*skylab_test_runner.Result_Autotest_TestCase{
-			testCase("Error", verdictFail, "An error occured.\n"),
+			testCase("Error", verdictError, "An error occured.\n"),
 		}
 		So(got, ShouldResemble, want)
 	})
@@ -256,7 +258,7 @@ END FAIL	----	----
 
 			want := []*skylab_test_runner.Result_Autotest_TestCase{
 				testCase("SubTest1", verdictPass, "A subtest warning.\n"),
-				testCase("SubSubTest", verdictFail, "The outer tests don't care about this error.\n"),
+				testCase("SubSubTest", verdictError, "The outer tests don't care about this error.\n"),
 				testCase("SubTest2", verdictPass, ""),
 				testCase("NestedTest", verdictFail, "A failure of the outer test.\n"),
 			}
@@ -302,7 +304,7 @@ END ERROR	----	----
 
 			want := []*skylab_test_runner.Result_Autotest_TestCase{
 				testCase("ActuallyPasses", verdictPass, "This test actually succeeds.\n"),
-				testCase("ActuallyFails", verdictFail, ""),
+				testCase("ActuallyFails", verdictError, ""),
 			}
 			So(got, ShouldResemble, want)
 		})
@@ -347,13 +349,22 @@ func TestExitedWithErrors(t *testing.T) {
 }
 
 func TestAborted(t *testing.T) {
-	Convey("When the server job was aborted, report exit error",
-		t, func() {
-			// 9 = Killed.
-			input := "42\n9\n0"
+	Convey("When status.log contains an ABORT status, a test failure with a comment is returned.", t, func() {
+		input := `
+START	tast	tast
+	START	----	reboot
+		GOOD	----	reboot.start
+		ABORT	----	reboot.verify	Host did not return from reboot
+	END FAIL	----	reboot	Host did not return from reboot
+END FAIL	tast
+`
+		got := parseResultsFile(input)
 
-			So(exitedWithErrors(input), ShouldResemble, true)
-		})
+		want := []*skylab_test_runner.Result_Autotest_TestCase{
+			testCase("ABORT", verdictAbort, "Host did not return from reboot\n"),
+		}
+		So(got, ShouldResemble, want)
+	})
 }
 
 func TestFailedToParseExitCode(t *testing.T) {
