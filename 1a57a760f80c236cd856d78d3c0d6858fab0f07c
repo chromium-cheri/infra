@@ -1,0 +1,52 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b6bf779_18f3e0a0",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/config/config.pb.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1457,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-05-11T04:21:48Z",
+      "side": 1,
+      "message": "\u003e \"multipled\" is a possible misspelling of \"multiplied\".\n\nPlease fix.",
+      "parentUuid": "1d37cb81_e1696aee",
+      "range": {
+        "startLine": 1457,
+        "startChar": 37,
+        "endLine": 1457,
+        "endChar": 46
+      },
+      "revId": "1a57a760f80c236cd856d78d3c0d6858fab0f07c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5a1c82b_220d56af",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/config/config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-05-11T04:21:48Z",
+      "side": 1,
+      "message": "\u003e \"multipled\" is a possible misspelling of \"multiplied\".\n\nPlease fix.",
+      "parentUuid": "d640c080_7002803d",
+      "range": {
+        "startLine": 368,
+        "startChar": 40,
+        "endLine": 368,
+        "endChar": 49
+      },
+      "revId": "1a57a760f80c236cd856d78d3c0d6858fab0f07c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
