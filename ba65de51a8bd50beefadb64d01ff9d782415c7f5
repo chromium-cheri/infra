@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d35f913_dce9052c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-05-11T15:50:19Z",
+      "side": 1,
+      "message": "Otabek, this CL adds the check for servo for verifiers and repairs that depend on servo.\n\nCan you kindly review this? ",
+      "revId": "ba65de51a8bd50beefadb64d01ff9d782415c7f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
