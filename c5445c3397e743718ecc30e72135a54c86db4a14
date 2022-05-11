@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bdec8c89_b5ca5063",
+        "filename": "build/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-05-11T18:55:03Z",
+      "side": 1,
+      "message": "This YAML format was initially meant to take an existing stuff on disk and grab a strict subset of it to put into the package, thus all \"source\" path match \"destination\" path.\n\nAll mutations to stuff on disk actually are defined outside of this section, like \"copies\" section above.\n\nMaybe it makes sense to define CIPD stuff there as well, e.g. \n\n```\nroot: ../..\n\ncopies:\n  ...\n  \ncipd_ensure: \u003e\n  @Subdir the/extraction/subdir\n  some/pkg/name version:1.2.3\n  \ndata:\n  - dir: the/extraction/subdir\n```\n\n(I also think it might make sense to use ensure files to specify what to install, but I don\u0027t have a strong opinion).\n\nbuild.py is a mess and we really need a real build system that supports dependencies and stuff :(",
+      "parentUuid": "32a450c1_efea1747",
+      "range": {
+        "startLine": 134,
+        "startChar": 14,
+        "endLine": 134,
+        "endChar": 64
+      },
+      "revId": "c5445c3397e743718ecc30e72135a54c86db4a14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "474fd315_e17dc0f1",
         "filename": "build/build.py",
         "patchSetId": 1
@@ -54,6 +78,24 @@
       "writtenOn": "2022-05-11T18:42:34Z",
       "side": 1,
       "message": "I just realized that unfortunately this has two issues:\n\n* there will be a cipd metadata folder created in pkg_dest\n* depending on how the original package was created, the actual files might be symlinks into the metadata folder.\n  \nI would recommend doing `cipd pkg-fetch the/pkg/name -version the:version -out /some/tmp/file.cipd` followed by `unzip /some/tmp/file.cipd`... Vadim do you have another alternative?\n\nI also think I should revive and land https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/3124202 which would let you do this with ensure...",
+      "revId": "c5445c3397e743718ecc30e72135a54c86db4a14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29129f34_6fd75621",
+        "filename": "build/build.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-05-11T18:55:03Z",
+      "side": 1,
+      "message": "There\u0027s `cipd pkg-deploy`, but IIRC it also creates .cipd guts and uses symlinks. Reviving -untracked and -install-mode is a good idea.",
+      "parentUuid": "9b78819a_4878ff62",
       "revId": "c5445c3397e743718ecc30e72135a54c86db4a14",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
