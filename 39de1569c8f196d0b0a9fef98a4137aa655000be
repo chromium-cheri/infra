@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "10f1fd75_5994e915",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/libsserver/libsserver.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2022-05-11T22:29:37Z",
+      "side": 1,
+      "message": "ACK",
+      "parentUuid": "7b7efc46_4efdc304",
+      "range": {
+        "startLine": 46,
+        "startChar": 54,
+        "endLine": 46,
+        "endChar": 57
+      },
+      "revId": "39de1569c8f196d0b0a9fef98a4137aa655000be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9789b6fc_cad4ffec",
