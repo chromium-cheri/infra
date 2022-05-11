@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32a450c1_efea1747",
+        "filename": "build/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-05-11T18:42:34Z",
+      "side": 1,
+      "message": "The package name doesn\u0027t necessarily have anything to do with a reasonable path. I would explicitly specify the subdirectory to place the package in:\n\n```\n- cipd_pkg: some/pkg/name/${platform}\n  version_tag: version:1.2.3\n  subdir: the/extraction/subdir\n```\n\nHowever... I see that other examples in data don\u0027t do this. Vadim wdyt?",
+      "range": {
+        "startLine": 134,
+        "startChar": 14,
+        "endLine": 134,
+        "endChar": 64
+      },
+      "revId": "c5445c3397e743718ecc30e72135a54c86db4a14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "474fd315_e17dc0f1",
+        "filename": "build/build.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-05-11T18:42:34Z",
+      "side": 1,
+      "message": "I would make sure that ${platform} (and other vars) are expanded to the _target_ values; Currently we generate some of these packages via cross-compilation so just passing ${platform} to ensure may get you the wrong thing.",
+      "revId": "c5445c3397e743718ecc30e72135a54c86db4a14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b78819a_4878ff62",
+        "filename": "build/build.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-05-11T18:42:34Z",
+      "side": 1,
+      "message": "I just realized that unfortunately this has two issues:\n\n* there will be a cipd metadata folder created in pkg_dest\n* depending on how the original package was created, the actual files might be symlinks into the metadata folder.\n  \nI would recommend doing `cipd pkg-fetch the/pkg/name -version the:version -out /some/tmp/file.cipd` followed by `unzip /some/tmp/file.cipd`... Vadim do you have another alternative?\n\nI also think I should revive and land https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/3124202 which would let you do this with ensure...",
+      "revId": "c5445c3397e743718ecc30e72135a54c86db4a14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
