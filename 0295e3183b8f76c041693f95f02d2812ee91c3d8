@@ -1,0 +1,79 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ebf5e21_449e4e83",
+        "filename": "go/src/infra/libs/cipkg/buildcontext.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-05-12T05:56:22Z",
+      "side": 1,
+      "message": "It\u0027s fairly clear (I think) what \u0027ttl\u0027 means, but not \u0027max\u0027. Probably best to describe both.",
+      "revId": "0295e3183b8f76c041693f95f02d2812ee91c3d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0dbee6d_f30340f8",
+        "filename": "go/src/infra/libs/cipkg/builtins/cipd.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-05-12T05:56:22Z",
+      "side": 1,
+      "message": "\u003e \"dynamicly\" is a possible misspelling of \"dynamically\".\n\nPlease fix.",
+      "parentUuid": "c6bdc016_9a31231f",
+      "range": {
+        "startLine": 58,
+        "startChar": 64,
+        "endLine": 58,
+        "endChar": 73
+      },
+      "revId": "0295e3183b8f76c041693f95f02d2812ee91c3d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04230b51_d37b1db8",
+        "filename": "go/src/infra/libs/cipkg/builtins/cipd.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-05-12T05:56:22Z",
+      "side": 1,
+      "message": "It is probably highly desirable to shell out to the \u0027cipd\u0027 command line tool rather than embed the client here. There\u0027s some background in https://crbug.com/1323147 on giving this a better interface, but I think for \u0027ensure\u0027 it may be fine to switch to this without waiting for a proto/golang interface.",
+      "revId": "0295e3183b8f76c041693f95f02d2812ee91c3d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4dd26c65_9ed300cc",
+        "filename": "go/src/infra/libs/cipkg/derivation.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-05-12T05:56:22Z",
+      "side": 1,
+      "message": "Moving this comment after file reorganization: There should be some more detailed comments/description about how to use the builtin builders.",
+      "revId": "0295e3183b8f76c041693f95f02d2812ee91c3d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
