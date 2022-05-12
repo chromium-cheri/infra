@@ -39,6 +39,30 @@
       },
       "revId": "7fbf4f5048b582b584c5d20f21957f0972285185",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4ddc1c1_1d69c18f",
+        "filename": "go/src/infra/cmd/crosfleet/internal/dut/leases.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2022-05-12T20:39:49Z",
+      "side": 1,
+      "message": "Caught me being lazy ;) the reason is that it\u0027s hard to check here with how I wrote the code generating that variable, and this isn\u0027t a commonly used command or common failure point. Not checking is an anti-pattern we should avoid though.\n\nI refactored the change to check for allVarsFound when we actually execute the UFS API calls rather than when we print the vars, which is better and allows us to check here too.",
+      "parentUuid": "69ebb4c6_9a9af57a",
+      "range": {
+        "startLine": 168,
+        "startChar": 11,
+        "endLine": 168,
+        "endChar": 12
+      },
+      "revId": "7fbf4f5048b582b584c5d20f21957f0972285185",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
