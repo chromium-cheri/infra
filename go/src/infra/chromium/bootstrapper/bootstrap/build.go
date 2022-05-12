@@ -72,6 +72,9 @@ type BootstrapConfig struct {
 
 	// buildProperties is the properties that were set on the build.
 	buildProperties *structpb.Struct
+	// buildRequestedProperties is the properties that were requested when the build was
+	// scheduled.
+	buildRequestedProperties *structpb.Struct
 	// builderProperties is the properties read from the builder's
 	// properties file.
 	builderProperties *structpb.Struct
@@ -118,6 +121,7 @@ func (b *BuildBootstrapper) GetBootstrapConfig(ctx context.Context, input *Input
 	}
 
 	config.buildProperties = input.buildProperties
+	config.buildRequestedProperties = input.buildRequestedProperties
 
 	return config, nil
 }
@@ -373,12 +377,17 @@ func convertGerritHostToGitilesHost(host string) string {
 //     $bootstrap/exe properties removed. Values specified in the build's
 //     properties override properties in the properties file.
 func (c *BootstrapConfig) UpdateBuild(build *buildbucketpb.Build, bootstrappedExe *BootstrappedExe) error {
-	var properties *structpb.Struct
-	if c.builderProperties != nil {
-		properties = proto.Clone(c.builderProperties).(*structpb.Struct)
-	} else {
-		properties = &structpb.Struct{}
+	properties := proto.Clone(c.buildProperties).(*structpb.Struct)
+
+	updateProperties := func(updates *structpb.Struct) {
+		if updates != nil {
+			for key, value := range updates.Fields {
+				properties.Fields[key] = value
+			}
+		}
 	}
+
+	updateProperties(c.builderProperties)
 
 	commits := []*buildbucketpb.GitilesCommit{}
 	if c.commit != nil {
@@ -398,12 +407,7 @@ func (c *BootstrapConfig) UpdateBuild(build *buildbucketpb.Build, bootstrappedEx
 		return errors.Annotate(err, "failed to write out properties for chromium_bootstrap module: {%s}", modProperties).Err()
 	}
 
-	for key := range c.buildProperties.Fields {
-		delete(properties.Fields, key)
-	}
-	if err := exe.WriteProperties(properties, c.buildProperties.AsMap()); err != nil {
-		return errors.Annotate(err, "failed to write out properties from the build: {%s}", c.buildProperties).Err()
-	}
+	updateProperties(c.buildRequestedProperties)
 
 	build.Input.Properties = properties
 	if shouldUpdateGitilesCommit(build, c.commit) {
