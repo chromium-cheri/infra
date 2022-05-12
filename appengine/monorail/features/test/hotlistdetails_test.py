@@ -9,7 +9,7 @@ from __future__ import division
 from __future__ import absolute_import
 
 import logging
-import mox
+from mox3 import mox
 import unittest
 import mock
 

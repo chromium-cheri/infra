@@ -10,7 +10,7 @@ from __future__ import absolute_import
 
 import unittest
 
-import mox
+from mox3 import mox
 
 from features import savedqueries_helpers
 from testing import fake

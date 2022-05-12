@@ -3,7 +3,7 @@
 # For hash-checking mode, all nested dependencies must be included.
 
 # Production packages.
-appengine-python-standard==0.1.1
+appengine-python-standard==1.0.0
 ezt==1.1
 google-api-python-client==2.11.0
 google-auth==1.34.0
