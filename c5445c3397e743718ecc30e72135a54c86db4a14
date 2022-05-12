@@ -127,6 +127,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "41faf5b4_40a763e9",
+        "filename": "build/build.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-05-12T05:15:28Z",
+      "side": 1,
+      "message": "\u003e Should we add something to the cipd client to allow this, or are you proposing that we do the expansion manually in build.py?\n\nYep, that\u0027s what I had in mind (swarming bot does something like this as well, fwiw). The variables are really just shortcuts to the full package name (which ends with e.g. \"linux-amd64\" or whatever), and substituted very early in the process.",
+      "parentUuid": "ecf9205e_17519103",
+      "revId": "c5445c3397e743718ecc30e72135a54c86db4a14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9b78819a_4878ff62",
         "filename": "build/build.py",
         "patchSetId": 1
