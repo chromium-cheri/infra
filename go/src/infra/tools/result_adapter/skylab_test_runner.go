@@ -10,9 +10,11 @@ import (
 	"fmt"
 	"html"
 	"io"
+	"time"
 
 	pb "go.chromium.org/luci/resultdb/proto/v1"
 	sinkpb "go.chromium.org/luci/resultdb/sink/proto/v1"
+	"google.golang.org/protobuf/types/known/timestamppb"
 )
 
 // Following CrOS test_runner's convention, test_case represents a single test
@@ -28,9 +30,11 @@ type TestRunnerAutotest struct {
 }
 
 type TestRunnerTestCase struct {
-	Name                 string `json:"name"`
-	Verdict              string `json:"verdict"`
-	HumanReadableSummary string `json:"human_readable_summary"`
+	Name                 string    `json:"name"`
+	Verdict              string    `json:"verdict"`
+	HumanReadableSummary string    `json:"human_readable_summary"`
+	StartTime            time.Time `json:"start_time"`
+	EndTime              time.Time `json:"end_time"`
 }
 
 // ConvertFromJSON reads the provided reader into the receiver.
@@ -53,8 +57,10 @@ func (r *TestRunnerResult) ToProtos(ctx context.Context) ([]*sinkpb.TestResult, 
 			TestId: c.Name,
 			// Phosphorus treats any status other than PASS as a failure.
 			// http://cs/chromeos_public/infra/recipes/recipe_modules/dut_interface/phosphorus_results.py?l=100
-			Expected: status == pb.TestStatus_PASS,
-			Status:   status,
+			Expected:  status == pb.TestStatus_PASS,
+			Status:    status,
+			StartTime: timestamppb.New(c.StartTime),
+			Duration:  msToDuration(float64(c.EndTime.Sub(c.StartTime).Milliseconds())),
 		}
 		if c.HumanReadableSummary != "" {
 			tr.SummaryHtml = fmt.Sprintf("<pre>%s</pre>", html.EscapeString(c.HumanReadableSummary))
