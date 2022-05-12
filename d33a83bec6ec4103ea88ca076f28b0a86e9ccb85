@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42165191_1cdb45d2",
+        "filename": "go/src/infra/appengine/poros/frontend/src/features/utility/App.Bar.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1518687
+      },
+      "writtenOn": "2022-05-12T21:49:40Z",
+      "side": 1,
+      "message": "rename the variable to meaningful... like userProfilePicture or userPicture",
+      "revId": "d33a83bec6ec4103ea88ca076f28b0a86e9ccb85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "568776a9_62050af4",
+        "filename": "go/src/infra/appengine/poros/frontend/src/features/utility/App.Bar.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1518687
+      },
+      "writtenOn": "2022-05-12T21:49:40Z",
+      "side": 1,
+      "message": "fetchUserPictureAsync is async function, next line will be executed before getting the data from server. we have to bind the state, not the return value.",
+      "revId": "d33a83bec6ec4103ea88ca076f28b0a86e9ccb85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90dfc97e_d10e7806",
+        "filename": "go/src/infra/appengine/poros/frontend/src/features/utility/App.Bar.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1518687
+      },
+      "writtenOn": "2022-05-12T21:49:40Z",
+      "side": 1,
+      "message": "src should be picture.",
+      "revId": "d33a83bec6ec4103ea88ca076f28b0a86e9ccb85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
