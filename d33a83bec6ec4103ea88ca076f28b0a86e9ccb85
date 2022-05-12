@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "275e6072_74ef81fb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344230
+      },
+      "writtenOn": "2022-05-12T21:57:28Z",
+      "side": 1,
+      "message": "Hi Eswar, QQ about the formatting, what does `npm run fix` do? The import order seems random to me in App.Bar.tsx.",
+      "revId": "d33a83bec6ec4103ea88ca076f28b0a86e9ccb85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "42165191_1cdb45d2",
