@@ -165,7 +165,8 @@ func leaseInfoAsBashVariables(info *dutinfopb.LeaseInfo, leasesBBClient *buildbu
 
 	dut := info.GetDUT()
 	if dut != nil {
-		bashVars = append(bashVars, dutInfoAsBashVariables(dut))
+		dutVars, _ := dutInfoAsBashVariables(dut)
+		bashVars = append(bashVars, dutVars)
 	}
 
 	return strings.Join(bashVars, "\n")

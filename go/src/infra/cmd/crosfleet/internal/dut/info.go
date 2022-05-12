@@ -12,6 +12,7 @@ import (
 	"infra/cmd/crosfleet/internal/site"
 	"infra/cmd/crosfleet/internal/ufs"
 	"infra/cmdsupport/cmdlib"
+	ufspb "infra/unifiedfleet/api/v1/models"
 	ufsapi "infra/unifiedfleet/api/v1/rpc"
 	ufsutil "infra/unifiedfleet/app/util"
 	"strings"
@@ -76,7 +77,11 @@ func (c *infoRun) innerRun(a subcommands.Application, args []string, env subcomm
 		// message first, then print together as one JSON object.
 		// Otherwise, just print each separately from this loop.
 		infoList.DUTs = append(infoList.DUTs, info)
-		c.printer.WriteTextStdout("%s\n", dutInfoAsBashVariables(info))
+		bashVars, allVarsFound := dutInfoAsBashVariables(info)
+		c.printer.WriteTextStdout("%s\n", bashVars)
+		if !allVarsFound {
+			c.printer.WriteTextStdout("Couldn't fetch complete DUT info for %s, possibly due to transient UFS RPC errors;\nrun `crosfleet dut %s %s` to try again\n", hostname, infoCmdName, hostname)
+		}
 	}
 	c.printer.WriteJSONStdout(&infoList)
 	return nil
@@ -92,11 +97,14 @@ func getDutInfo(ctx context.Context, ufsClient ufs.Client, hostname string) (*du
 	if err != nil {
 		return nil, err
 	}
-	machine, err := ufsClient.GetMachine(ctx, &ufsapi.GetMachineRequest{
-		Name: ufsutil.AddPrefix(ufsutil.MachineCollection, labSetup.GetMachines()[0]),
-	})
-	if err != nil {
-		return nil, err
+	var machine *ufspb.Machine
+	if names := labSetup.GetMachines(); len(names) > 0 || names[0] != "" {
+		machine, err = ufsClient.GetMachine(ctx, &ufsapi.GetMachineRequest{
+			Name: ufsutil.AddPrefix(ufsutil.MachineCollection, labSetup.GetMachines()[0]),
+		})
+		if err != nil {
+			return nil, err
+		}
 	}
 	return &dutinfopb.DUTInfo{
 		Hostname: correctedHostname,
@@ -106,15 +114,19 @@ func getDutInfo(ctx context.Context, ufsClient ufs.Client, hostname string) (*du
 }
 
 // dutInfoAsBashVariables returns a pretty-printed string containing info about
-// the given DUT formatted as bash variables. Only the variables that are found
-// in the DUT info proto message are printed.
-func dutInfoAsBashVariables(info *dutinfopb.DUTInfo) string {
+// the given DUT formatted as bash variables, and a bool indicating whether all
+// fields were successfully printed. (Only the variables that are found in the
+// DUT info proto message are printed.)
+func dutInfoAsBashVariables(info *dutinfopb.DUTInfo) (string, bool) {
 	var bashVars []string
+	allFieldsPrinted := true
 
 	hostname := info.GetHostname()
 	if hostname != "" {
 		bashVars = append(bashVars,
 			fmt.Sprintf("DUT_HOSTNAME=%s", hostname))
+	} else {
+		allFieldsPrinted = false
 	}
 
 	chromeOSMachine := info.GetMachine().GetChromeosMachine()
@@ -123,6 +135,8 @@ func dutInfoAsBashVariables(info *dutinfopb.DUTInfo) string {
 			fmt.Sprintf("MODEL=%s\nBOARD=%s",
 				chromeOSMachine.GetModel(),
 				chromeOSMachine.GetBuildTarget()))
+	} else {
+		allFieldsPrinted = false
 	}
 
 	servo := info.GetLabSetup().GetChromeosMachineLse().GetDeviceLse().GetDut().GetPeripherals().GetServo()
@@ -132,7 +146,9 @@ func dutInfoAsBashVariables(info *dutinfopb.DUTInfo) string {
 				servo.GetServoHostname(),
 				servo.GetServoPort(),
 				servo.GetServoSerial()))
+	} else {
+		allFieldsPrinted = false
 	}
 
-	return strings.Join(bashVars, "\n")
+	return strings.Join(bashVars, "\n"), allFieldsPrinted
 }

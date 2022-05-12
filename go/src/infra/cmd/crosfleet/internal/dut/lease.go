@@ -132,7 +132,11 @@ func (c *leaseRun) innerRun(a subcommands.Application, env subcommands.Env) erro
 			c.printer.WriteTextStderr("Unable to print DUT info: %v", err)
 			return nil
 		}
-		c.printer.WriteTextStderr("%s\n", dutInfoAsBashVariables(leaseInfo.DUT))
+		bashVars, allVarsFound := dutInfoAsBashVariables(leaseInfo.DUT)
+		c.printer.WriteTextStderr("%s\n", bashVars)
+		if !allVarsFound {
+			c.printer.WriteTextStderr("Couldn't fetch complete DUT info for %s, possibly due to transient UFS RPC errors;\nrun `crosfleet dut %s %s` to try again\n", host, infoCmdName, host)
+		}
 	}
 	c.printer.WriteJSONStdout(&leaseInfo)
 	c.printer.WriteTextStdout("Visit http://go/chromeos-lab-duts-ssh for up-to-date docs on SSHing to a leased DUT")
