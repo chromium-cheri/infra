@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3357a959_4bb24547",
+        "filename": "go/src/infra/appengine/weetbix/internal/span/init_db.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 515,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-05-12T03:55:39Z",
+      "side": 1,
+      "message": "do we need this when we have ChangelistHost?",
+      "range": {
+        "startLine": 515,
+        "startChar": 2,
+        "endLine": 515,
+        "endChar": 38
+      },
+      "revId": "7938b606b9806901b35932e64b7f80b0c24c36d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
