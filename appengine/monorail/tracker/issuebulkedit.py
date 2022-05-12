@@ -14,7 +14,7 @@ from __future__ import division
 from __future__ import absolute_import
 
 import collections
-import httplib
+from six.moves import http_client
 import itertools
 import logging
 import time

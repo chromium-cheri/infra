@@ -21,7 +21,7 @@ from __future__ import division
 from __future__ import absolute_import
 
 import gc
-import httplib
+from six.moves import http_client
 import json
 import logging
 import os

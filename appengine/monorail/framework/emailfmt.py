@@ -16,7 +16,7 @@ from __future__ import absolute_import
 import hmac
 import logging
 import re
-import rfc822
+import email
 
 import six
 
@@ -116,7 +116,7 @@ def ParseEmailMessage(msg):
 
 def _ExtractAddrs(header_value):
   """Given a message header value, return email address found there."""
-  friendly_addr_pairs = list(rfc822.AddressList(header_value))
+  friendly_addr_pairs = list(email.utils.getaddresses([header_value]))
   return [addr for _friendly, addr in friendly_addr_pairs]
 
 

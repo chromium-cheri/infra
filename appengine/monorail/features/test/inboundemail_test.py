@@ -12,7 +12,7 @@ import unittest
 import webapp2
 from mock import patch
 
-import mox
+from mox3 import mox
 import time
 
 from google.appengine.ext.webapp.mail_handlers import BounceNotificationHandler

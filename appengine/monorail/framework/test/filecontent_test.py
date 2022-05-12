@@ -101,7 +101,7 @@ class DecodeFileContentsTest(unittest.TestCase):
     lines.append(long_line)
 
     # High lower ratio - text
-    self.assertFalse(self.IsBinary('\n'.join(lines)))
+    self.assertFalse(self.IsBinary('\n'.encode('utf-8').join(lines)))
 
     lines.extend([long_line] * 99)
 

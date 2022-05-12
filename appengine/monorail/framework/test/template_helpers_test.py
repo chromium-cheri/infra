@@ -82,7 +82,6 @@ class HelpersUnitTest(unittest.TestCase):
     # pylint: disable=anomalous-unicode-escape-in-string
     test_data = (
         u'This is a short string.',
-
         u'This is a much longer string. '
         u'This is a much longer string. '
         u'This is a much longer string. '
@@ -95,7 +94,7 @@ class HelpersUnitTest(unittest.TestCase):
         u'This is a much longer string. ',
 
         # This is a short escaped i18n string
-        '\xd5\xa1\xd5\xba\xd5\xa1\xd5\xaf\xd5\xab'.decode('utf-8'),
+        '\xd5\xa1\xd5\xba\xd5\xa1\xd5\xaf\xd5\xab',
 
         # This is a longer i18n string
         '\xd5\xa1\xd5\xba\xd5\xa1\xd5\xaf\xd5\xab '
@@ -105,7 +104,7 @@ class HelpersUnitTest(unittest.TestCase):
         '\xd5\xa1\xd5\xba\xd5\xa1\xd5\xaf\xd5\xab '
         '\xe6\x88\x91\xe8\x83\xbd\xe5\x90\x9e '
         '\xd5\xa1\xd5\xba\xd5\xa1\xd5\xaf\xd5\xab '
-        '\xe6\x88\x91\xe8\x83\xbd\xe5\x90\x9e '.decode('utf-8'),
+        '\xe6\x88\x91\xe8\x83\xbd\xe5\x90\x9e ',
 
         # This is a longer i18n string that was causing trouble.
         '\u041d\u0430 \u0431\u0435\u0440\u0435\u0433\u0443'
@@ -140,7 +139,7 @@ class HelpersUnitTest(unittest.TestCase):
         ' \u0441\u043f\u0440\u044f\u0442\u0430\u043d\u043d\u043e'
         '\u0433\u043e \u0441\u043e\u043b\u043d\u0446\u0430,'
         ' \u041a\u0440\u0443\u0433\u043e\u043c'
-        ' \u0448\u0443\u043c\u0435\u043b.'.decode('utf-8'))
+        ' \u0448\u0443\u043c\u0435\u043b.')
 
     for unicode_s in test_data:
       # Get the length in characters, not bytes.

@@ -11,7 +11,7 @@ from __future__ import absolute_import
 import time
 import unittest
 import mock
-import mox
+from mox3 import mox
 
 from components.prpc import server
 from components.prpc import codes
