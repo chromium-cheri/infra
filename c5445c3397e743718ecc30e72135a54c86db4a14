@@ -98,6 +98,24 @@
       "parentUuid": "9b78819a_4878ff62",
       "revId": "c5445c3397e743718ecc30e72135a54c86db4a14",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56d43093_bd918282",
+        "filename": "build/build.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-05-12T00:20:03Z",
+      "side": 1,
+      "message": "I take it the issues you mention have some unwanted side-effects, but I\u0027m not sure what they are?",
+      "parentUuid": "29129f34_6fd75621",
+      "revId": "c5445c3397e743718ecc30e72135a54c86db4a14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
