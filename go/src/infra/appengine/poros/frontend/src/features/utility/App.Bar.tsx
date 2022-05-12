@@ -15,7 +15,6 @@ import ChevronRightIcon from '@mui/icons-material/ChevronRight';
 import ListItemButton from '@mui/material/ListItemButton';
 import ListItemIcon from '@mui/material/ListItemIcon';
 import ListItemText from '@mui/material/ListItemText';
-import AccountCircle from '@mui/icons-material/AccountCircle';
 import MenuItem from '@mui/material/MenuItem';
 import Menu from '@mui/material/Menu';
 import ScienceIcon from '@mui/icons-material/Science';
@@ -25,6 +24,9 @@ import { Route, Routes, Link } from 'react-router-dom';
 
 import { Asset } from '../asset/Asset';
 import { AssetList } from '../asset/AssetList';
+import { Avatar } from '@mui/material';
+import { useAppSelector, useAppDispatch } from '../../app/hooks';
+import { fetchUserPictureAsync, logoutAsync } from './utilitySlice';
 
 const drawerWidth = 240;
 
@@ -104,6 +106,8 @@ export default function SideDrawerWithAppBar() {
 
   const isMenuOpen = Boolean(anchorEl);
   const menuId = 'primary-search-account-menu';
+  const picture: string = useAppSelector((state) => state.utility.picture);
+  const dispatch = useAppDispatch();
 
   const routes = [
     {
@@ -136,6 +140,15 @@ export default function SideDrawerWithAppBar() {
     setAnchorEl(null);
   };
 
+  const handleLogout = () => {
+    dispatch(logoutAsync());
+  };
+
+  const handleProfilePic = () => {
+    dispatch(fetchUserPictureAsync());
+    return picture;
+  };
+
   const renderMenu = (
     <Menu
       anchorEl={anchorEl}
@@ -152,8 +165,7 @@ export default function SideDrawerWithAppBar() {
       open={isMenuOpen}
       onClose={handleMenuClose}
     >
-      <MenuItem onClick={handleMenuClose}>Profile</MenuItem>
-      <MenuItem onClick={handleMenuClose}>My account</MenuItem>
+      <MenuItem onClick={handleLogout}>Logout</MenuItem>
     </Menu>
   );
 
@@ -187,7 +199,7 @@ export default function SideDrawerWithAppBar() {
               onClick={handleProfileMenuOpen}
               color="inherit"
             >
-              <AccountCircle />
+              <Avatar src={handleProfilePic()}></Avatar>
             </IconButton>
           </Box>
         </Toolbar>
