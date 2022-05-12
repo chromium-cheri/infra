@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "44a53be3_0e265a07",
+        "filename": "go/src/infra/cros/cmd/caching-backend/nginx-access-log-metrics/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-05-12T23:56:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a5b627d_5dd993fc",
+      "range": {
+        "startLine": 48,
+        "startChar": 62,
+        "endLine": 48,
+        "endChar": 66
+      },
+      "revId": "b45a1180b36a834b6fe5621db7e8cf2fd62af167",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b49a5276_ecad0d4e",
@@ -71,6 +95,30 @@
       "writtenOn": "2022-05-12T23:50:16Z",
       "side": 1,
       "message": "s/url/URL/",
+      "range": {
+        "startLine": 49,
+        "startChar": 59,
+        "endLine": 49,
+        "endChar": 62
+      },
+      "revId": "b45a1180b36a834b6fe5621db7e8cf2fd62af167",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d24349c_695c42a6",
+        "filename": "go/src/infra/cros/cmd/caching-backend/nginx-access-log-metrics/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-05-12T23:56:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b49a5276_ecad0d4e",
       "range": {
         "startLine": 49,
         "startChar": 59,
