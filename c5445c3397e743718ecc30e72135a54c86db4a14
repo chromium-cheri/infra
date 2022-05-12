@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4945e806_cf8a6f75",
+        "filename": "build/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-05-12T05:37:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0709957c_507430ca",
+      "range": {
+        "startLine": 134,
+        "startChar": 14,
+        "endLine": 134,
+        "endChar": 64
+      },
+      "revId": "c5445c3397e743718ecc30e72135a54c86db4a14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "474fd315_e17dc0f1",
@@ -143,6 +167,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "db1dceb4_ef62475c",
+        "filename": "build/build.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-05-12T05:37:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "41faf5b4_40a763e9",
+      "revId": "c5445c3397e743718ecc30e72135a54c86db4a14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9b78819a_4878ff62",
@@ -210,6 +252,24 @@
       "side": 1,
       "message": "Specifically, you\u0027d end up with the cipd metdata files inside your finished package\u0027s hierarchy, but also the real files you intend may be symlinked into place, rather than copied, which could potentially cause other issues.\n\nI\u0027m going to revive that CL I posted which would let `cipd ensure` do what you want here, directly.",
       "parentUuid": "56d43093_bd918282",
+      "revId": "c5445c3397e743718ecc30e72135a54c86db4a14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30f67330_b402d75e",
+        "filename": "build/build.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-05-12T05:37:05Z",
+      "side": 1,
+      "message": "Ok, I\u0027ll await that. This CL should be ready to go other than plugging in the new flags.",
+      "parentUuid": "a7205bd9_89d330d3",
       "revId": "c5445c3397e743718ecc30e72135a54c86db4a14",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
