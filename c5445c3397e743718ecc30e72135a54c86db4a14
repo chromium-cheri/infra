@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0709957c_507430ca",
+        "filename": "build/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-05-12T00:38:59Z",
+      "side": 1,
+      "message": "(I like the `cipd_ensure: \u003e` proposal; this would be the most straightforward way to get cipd stuff into the package without inventing a new syntax. The contents of that string are the file format documented here https://pkg.go.dev/go.chromium.org/luci/cipd/client/cipd/ensure)",
+      "parentUuid": "bdec8c89_b5ca5063",
+      "range": {
+        "startLine": 134,
+        "startChar": 14,
+        "endLine": 134,
+        "endChar": 64
+      },
+      "revId": "c5445c3397e743718ecc30e72135a54c86db4a14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "474fd315_e17dc0f1",
         "filename": "build/build.py",
         "patchSetId": 1
@@ -114,6 +138,24 @@
       "side": 1,
       "message": "I take it the issues you mention have some unwanted side-effects, but I\u0027m not sure what they are?",
       "parentUuid": "29129f34_6fd75621",
+      "revId": "c5445c3397e743718ecc30e72135a54c86db4a14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7205bd9_89d330d3",
+        "filename": "build/build.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-05-12T00:38:59Z",
+      "side": 1,
+      "message": "Specifically, you\u0027d end up with the cipd metdata files inside your finished package\u0027s hierarchy, but also the real files you intend may be symlinked into place, rather than copied, which could potentially cause other issues.\n\nI\u0027m going to revive that CL I posted which would let `cipd ensure` do what you want here, directly.",
+      "parentUuid": "56d43093_bd918282",
       "revId": "c5445c3397e743718ecc30e72135a54c86db4a14",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
