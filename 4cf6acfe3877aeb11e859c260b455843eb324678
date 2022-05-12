@@ -16,6 +16,46 @@
       "message": "Otabek, this CL is for stopping servod as the part of closing plan. \n\nCan you kindly review this? ",
       "revId": "4cf6acfe3877aeb11e859c260b455843eb324678",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60c79335_7a325563",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-05-12T01:30:20Z",
+      "side": 1,
+      "message": "LGTM % nit",
+      "revId": "4cf6acfe3877aeb11e859c260b455843eb324678",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97ef8368_bb3de1b3",
+        "filename": "go/src/infra/cros/recovery/config/config_cros.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-05-12T01:30:20Z",
+      "side": 1,
+      "message": "nit: not need as it is closing plan already and bug to have it as expected here. reason is all task is closing used resources.",
+      "range": {
+        "startLine": 179,
+        "startChar": 4,
+        "endLine": 180,
+        "endChar": 53
+      },
+      "revId": "4cf6acfe3877aeb11e859c260b455843eb324678",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
