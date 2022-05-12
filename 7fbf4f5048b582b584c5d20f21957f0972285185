@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea409dc2_b14914a9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2022-05-12T17:24:03Z",
+      "side": 1,
+      "message": "LGTM just one clarification question",
+      "revId": "7fbf4f5048b582b584c5d20f21957f0972285185",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69ebb4c6_9a9af57a",
+        "filename": "go/src/infra/cmd/crosfleet/internal/dut/leases.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2022-05-12T17:24:03Z",
+      "side": 1,
+      "message": "Is there a specific reason we don\u0027t want to check for allVarsFound here also?",
+      "range": {
+        "startLine": 168,
+        "startChar": 11,
+        "endLine": 168,
+        "endChar": 12
+      },
+      "revId": "7fbf4f5048b582b584c5d20f21957f0972285185",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
