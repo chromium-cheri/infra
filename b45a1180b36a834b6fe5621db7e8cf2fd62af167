@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc7d1fb6_ce353aa8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-05-12T23:50:16Z",
+      "side": 1,
+      "message": "LGTM % typo fixes",
+      "revId": "b45a1180b36a834b6fe5621db7e8cf2fd62af167",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c175b8a_f7888732",
+        "filename": "go/src/infra/cros/cmd/caching-backend/nginx-access-log-metrics/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-05-12T23:50:16Z",
+      "side": 1,
+      "message": "Maybe not for this CL, but good to have at a minimum a README describing what this is.",
+      "revId": "b45a1180b36a834b6fe5621db7e8cf2fd62af167",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a5b627d_5dd993fc",
+        "filename": "go/src/infra/cros/cmd/caching-backend/nginx-access-log-metrics/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-05-12T23:50:16Z",
+      "side": 1,
+      "message": "s/path/Path/\n\nCapitalize, be consistent with the other flags",
+      "range": {
+        "startLine": 48,
+        "startChar": 62,
+        "endLine": 48,
+        "endChar": 66
+      },
+      "revId": "b45a1180b36a834b6fe5621db7e8cf2fd62af167",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b49a5276_ecad0d4e",
+        "filename": "go/src/infra/cros/cmd/caching-backend/nginx-access-log-metrics/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-05-12T23:50:16Z",
+      "side": 1,
+      "message": "s/url/URL/",
+      "range": {
+        "startLine": 49,
+        "startChar": 59,
+        "endLine": 49,
+        "endChar": 62
+      },
+      "revId": "b45a1180b36a834b6fe5621db7e8cf2fd62af167",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
