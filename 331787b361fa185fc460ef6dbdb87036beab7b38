@@ -16,6 +16,52 @@
       "message": "Failing build without change: https://ci.chromium.org/ui/p/chromium/builders/try/fuchsia-x64-cast/646159/overview\n\nled re-run: https://luci-milo.appspot.com/raw/build/logs.chromium.org/chromium/led/gbeaty_google.com/62c1b4bda785267987c19a8083de0e3a424d876adc61ab261445eb640d3b873a/+/build.proto",
       "revId": "331787b361fa185fc460ef6dbdb87036beab7b38",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6abcb7b_925aa33f",
+        "filename": "go/src/infra/chromium/bootstrapper/bootstrap/build.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-05-12T20:05:20Z",
+      "side": 1,
+      "message": "Probably worth updating the doc.",
+      "range": {
+        "startLine": 377,
+        "startChar": 42,
+        "endLine": 378,
+        "endChar": 18
+      },
+      "revId": "331787b361fa185fc460ef6dbdb87036beab7b38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bdb58819_10a31eff",
+        "filename": "go/src/infra/chromium/bootstrapper/bootstrap/build.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-05-12T20:05:20Z",
+      "side": 1,
+      "message": "nit-nit: Can avoid nil check if change this to `updates.GetField()`",
+      "range": {
+        "startLine": 384,
+        "startChar": 27,
+        "endLine": 384,
+        "endChar": 41
+      },
+      "revId": "331787b361fa185fc460ef6dbdb87036beab7b38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
