@@ -141,7 +141,11 @@ func (c *leasesRun) innerRun(a subcommands.Application, env subcommands.Env) err
 		// message first, then print together as one JSON object.
 		// Otherwise, just print each separately from this loop.
 		leaseInfoList.Leases = append(leaseInfoList.Leases, leaseInfo)
-		c.printer.WriteTextStdout("%s\n", leaseInfoAsBashVariables(leaseInfo, leasesBBClient))
+		bashVars, allVarsFound := leaseInfoAsBashVariables(leaseInfo, leasesBBClient)
+		c.printer.WriteTextStdout("%s\n", bashVars)
+		if !allVarsFound {
+			c.printer.WriteTextStdout("Couldn't fetch complete lease info for %s, possibly due to transient UFS RPC errors;\nrun `crosfleet dut %s` to try again\n", dutHostname, leasesCmd)
+		}
 	}
 	c.printer.WriteJSONStdout(&leaseInfoList)
 
@@ -149,10 +153,12 @@ func (c *leasesRun) innerRun(a subcommands.Application, env subcommands.Env) err
 }
 
 // leaseInfoAsBashVariables returns a pretty-printed string containing info
-// about the given lease formatted as bash variables. Only the variables that
-// are found in the lease info proto message are printed.
-func leaseInfoAsBashVariables(info *dutinfopb.LeaseInfo, leasesBBClient *buildbucket.Client) string {
+// about the given lease formatted as bash variables, and a bool indicating
+// whether all fields were successfully printed. Only the variables that are
+// found in the lease info proto message are printed.
+func leaseInfoAsBashVariables(info *dutinfopb.LeaseInfo, leasesBBClient *buildbucket.Client) (string, bool) {
 	var bashVars []string
+	allFieldsPrinted := true
 
 	build := info.GetBuild()
 	if build != nil {
@@ -161,14 +167,18 @@ func leaseInfoAsBashVariables(info *dutinfopb.LeaseInfo, leasesBBClient *buildbu
 				leasesBBClient.BuildURL(build.GetId()),
 				build.GetStatus(),
 				getRemainingMins(build)))
+	} else {
+		allFieldsPrinted = false
 	}
 
 	dut := info.GetDUT()
 	if dut != nil {
-		bashVars = append(bashVars, dutInfoAsBashVariables(dut))
+		dutVars, allDutFieldsPrinted := dutInfoAsBashVariables(dut)
+		bashVars = append(bashVars, dutVars)
+		allFieldsPrinted = allFieldsPrinted && allDutFieldsPrinted
 	}
 
-	return strings.Join(bashVars, "\n")
+	return strings.Join(bashVars, "\n"), allFieldsPrinted
 }
 
 // getRemainingMins gets the remaining minutes on a lease from a given
