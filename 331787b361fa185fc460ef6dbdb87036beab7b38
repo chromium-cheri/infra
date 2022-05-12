@@ -43,6 +43,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "e4873b76_30935fba",
+        "filename": "go/src/infra/chromium/bootstrapper/bootstrap/build.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2022-05-12T21:12:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e6abcb7b_925aa33f",
+      "range": {
+        "startLine": 377,
+        "startChar": 42,
+        "endLine": 378,
+        "endChar": 18
+      },
+      "revId": "331787b361fa185fc460ef6dbdb87036beab7b38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "bdb58819_10a31eff",
         "filename": "go/src/infra/chromium/bootstrapper/bootstrap/build.go",
         "patchSetId": 3
@@ -54,6 +78,30 @@
       "writtenOn": "2022-05-12T20:05:20Z",
       "side": 1,
       "message": "nit-nit: Can avoid nil check if change this to `updates.GetField()`",
+      "range": {
+        "startLine": 384,
+        "startChar": 27,
+        "endLine": 384,
+        "endChar": 41
+      },
+      "revId": "331787b361fa185fc460ef6dbdb87036beab7b38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a07f3a68_975ddd94",
+        "filename": "go/src/infra/chromium/bootstrapper/bootstrap/build.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2022-05-12T21:12:59Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "bdb58819_10a31eff",
       "range": {
         "startLine": 384,
         "startChar": 27,
