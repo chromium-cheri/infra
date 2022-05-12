@@ -91,6 +91,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "465c02a5_8e222cf7",
+        "filename": "build/build.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-05-12T01:03:35Z",
+      "side": 1,
+      "message": "As I understand it from https://pkg.go.dev/go.chromium.org/luci/cipd/client/cipd/ensure , ${platform} is constructed from ${os} and ${arch} which are set from GOOS and GOARCH, which are already set in the environment when cross-compiling. So won\u0027t this work as-is?",
+      "parentUuid": "474fd315_e17dc0f1",
+      "revId": "c5445c3397e743718ecc30e72135a54c86db4a14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9b78819a_4878ff62",
         "filename": "build/build.py",
         "patchSetId": 1
