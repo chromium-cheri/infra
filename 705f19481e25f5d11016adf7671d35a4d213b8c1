@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcee51cc_4953a153",
+        "filename": "go/src/infra/libs/cipkg/buildcontext.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2022-05-13T05:55:32Z",
+      "side": 1,
+      "message": "\u003e \"havn\u0027t\" is a possible misspelling of \"haven\u0027t\".\n\nDone",
+      "parentUuid": "903bc5ef_b7c2a631",
+      "range": {
+        "startLine": 47,
+        "startChar": 76,
+        "endLine": 47,
+        "endChar": 82
+      },
+      "revId": "705f19481e25f5d11016adf7671d35a4d213b8c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
