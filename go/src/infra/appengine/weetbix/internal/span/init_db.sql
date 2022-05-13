@@ -542,8 +542,9 @@ CREATE TABLE TestResults (
 --
 -- TODO(crbug.com/1266759):
 -- This forms part of an experiment embedded into the design.
--- If joining to this table is efficient, we may leave IsPresumbmit,
--- realm, commit position data here and drop it off the TestVerdicts table.
+-- If joining to this table is efficient, we may leave Changelist,
+-- Build Status, realm and commit position data here and drop it
+-- off the TestResults table.
 -- If not, we may decide to delete this table.
 CREATE TABLE IngestedInvocations (
   -- The LUCI Project the invocation is a part of.
@@ -569,11 +570,6 @@ CREATE TABLE IngestedInvocations (
   BuildStatus INT64,
 
   -- Whether the invocation was part of a build that has unsubmitted changes
-  -- applied (such as Gerrit changes). (This includes unsubmitted changes
-  -- that were later submitted, e.g. because of a successful presubmit run.)
-  HasUnsubmittedChanges BOOL NOT NULL,
-
-  -- Whether the invocation was part of a build that has unsubmitted changes
   -- applied (such as Gerrit changes) AND the changes were later submitted
   -- because the build was part of a successful presubmit run.
   HasContributedToClSubmission BOOL NOT NULL,
@@ -595,7 +591,7 @@ CREATE TABLE IngestedInvocations (
 -- instances. But it is commented out for Cloud Spanner Emulator:
 -- https://github.com/GoogleCloudPlatform/cloud-spanner-emulator/issues/32
 -- Use a slightly longer retention period to prevent the invocation being
--- dropped before the associated TestVerdicts.
+-- dropped before the associated TestResults.
 --, ROW DELETION POLICY (OLDER_THAN(PartitionTime, INTERVAL 100 DAY));
 
 -- Serves three purposes:
