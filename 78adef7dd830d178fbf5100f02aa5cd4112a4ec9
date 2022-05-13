@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e537493_0b0c9995",
+        "filename": "go/src/infra/appengine/weetbix/internal/testresults/span.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-05-13T05:06:37Z",
+      "side": 1,
+      "message": "These fields (here and elsewhere) are new.",
+      "revId": "78adef7dd830d178fbf5100f02aa5cd4112a4ec9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e81fea9_bde240f3",
+        "filename": "go/src/infra/appengine/weetbix/internal/testresults/span.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-05-13T05:06:37Z",
+      "side": 1,
+      "message": "This has changed -- I removed the dependency on the system clock of the GAE service, leaving all TTL application to Spanner. If TTL application is delayed, then the service will continue returning the old test results.\n\nI prefer limiting dependency on the system clock, it makes things easier to test.",
+      "revId": "78adef7dd830d178fbf5100f02aa5cd4112a4ec9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f6d6475_83262651",
+        "filename": "go/src/infra/appengine/weetbix/internal/testresults/span.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 501,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-05-13T05:06:37Z",
+      "side": 1,
+      "message": "These queries are new.",
+      "revId": "78adef7dd830d178fbf5100f02aa5cd4112a4ec9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d31f964_0e7314bb",
+        "filename": "go/src/infra/appengine/weetbix/internal/testresults/test_utils.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-05-13T05:06:37Z",
+      "side": 1,
+      "message": "This is new.",
+      "revId": "78adef7dd830d178fbf5100f02aa5cd4112a4ec9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
