@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "126b4671_1cf1a7ff",
+        "filename": "go/src/infra/libs/cipkg/buildcontext.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2022-05-13T05:39:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ebf5e21_449e4e83",
+      "revId": "0295e3183b8f76c041693f95f02d2812ee91c3d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d0dbee6d_f30340f8",
@@ -32,6 +50,30 @@
       "side": 1,
       "message": "\u003e \"dynamicly\" is a possible misspelling of \"dynamically\".\n\nPlease fix.",
       "parentUuid": "c6bdc016_9a31231f",
+      "range": {
+        "startLine": 58,
+        "startChar": 64,
+        "endLine": 58,
+        "endChar": 73
+      },
+      "revId": "0295e3183b8f76c041693f95f02d2812ee91c3d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35fe2983_b9daff06",
+        "filename": "go/src/infra/libs/cipkg/builtins/cipd.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2022-05-13T05:39:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d0dbee6d_f30340f8",
       "range": {
         "startLine": 58,
         "startChar": 64,
@@ -72,6 +114,24 @@
       "writtenOn": "2022-05-12T05:56:22Z",
       "side": 1,
       "message": "Moving this comment after file reorganization: There should be some more detailed comments/description about how to use the builtin builders.",
+      "revId": "0295e3183b8f76c041693f95f02d2812ee91c3d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1418920b_5599f813",
+        "filename": "go/src/infra/libs/cipkg/derivation.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2022-05-13T05:39:04Z",
+      "side": 1,
+      "message": "Updated. builtin builders should come with their own generators.",
+      "parentUuid": "4dd26c65_9ed300cc",
       "revId": "0295e3183b8f76c041693f95f02d2812ee91c3d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
