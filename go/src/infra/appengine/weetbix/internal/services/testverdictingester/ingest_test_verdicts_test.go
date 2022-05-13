@@ -151,9 +151,11 @@ func TestIngestTestVerdicts(t *testing.T) {
 					PartitionTime:                payload.PartitionTime.AsTime(),
 					BuildStatus:                  weetbixpb.BuildStatus_BUILD_STATUS_FAILURE,
 					HasContributedToClSubmission: false,
-					ChangelistHost:               spanner.NullString{StringVal: "mygerrit", Valid: true},
-					ChangelistChange:             spanner.NullInt64{Int64: 12345, Valid: true},
-					ChangelistPatch:              spanner.NullInt64{Int64: 5, Valid: true},
+					Changelist: &testresults.Changelist{
+						Host:     "mygerrit",
+						Change:   12345,
+						Patchset: 5,
+					},
 				})
 				return nil
 			})

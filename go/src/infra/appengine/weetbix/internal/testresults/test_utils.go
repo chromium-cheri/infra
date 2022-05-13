@@ -7,8 +7,6 @@ package testresults
 import (
 	"time"
 
-	"cloud.google.com/go/spanner"
-
 	pb "infra/appengine/weetbix/proto/v1"
 )
 
@@ -34,9 +32,11 @@ func NewTestResult() *TestResultBuilder {
 		SubRealm:                     "realm",
 		BuildStatus:                  pb.BuildStatus_BUILD_STATUS_SUCCESS,
 		HasContributedToClSubmission: true,
-		ChangelistHost:               spanner.NullString{Valid: true, StringVal: "mygerrit"},
-		ChangelistChange:             spanner.NullInt64{Valid: true, Int64: 12345678},
-		ChangelistPatch:              spanner.NullInt64{Valid: true, Int64: 9},
+		Changelist: &Changelist{
+			Host:     "mygerrit",
+			Change:   12345678,
+			Patchset: 9,
+		},
 	}
 	return &TestResultBuilder{
 		result: result,
@@ -118,17 +118,8 @@ func (b *TestResultBuilder) WithHasContributedToClSubmission(hasContributedToClS
 	return b
 }
 
-func (b *TestResultBuilder) WithChangelist(host string, change, patch int64) *TestResultBuilder {
-	b.result.ChangelistHost = spanner.NullString{Valid: true, StringVal: host}
-	b.result.ChangelistChange = spanner.NullInt64{Valid: true, Int64: change}
-	b.result.ChangelistPatch = spanner.NullInt64{Valid: true, Int64: patch}
-	return b
-}
-
-func (b *TestResultBuilder) WithoutChangelist() *TestResultBuilder {
-	b.result.ChangelistHost = spanner.NullString{}
-	b.result.ChangelistChange = spanner.NullInt64{}
-	b.result.ChangelistPatch = spanner.NullInt64{}
+func (b *TestResultBuilder) WithChangelist(changelist *Changelist) *TestResultBuilder {
+	b.result.Changelist = changelist
 	return b
 }
 

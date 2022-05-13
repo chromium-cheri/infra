@@ -57,9 +57,13 @@ func TestReadTestHistory(t *testing.T) {
 					WithSubRealm("realm").
 					WithStatus(pb.TestResultStatus_PASS)
 				if hasUnsubmittedChanges {
-					baseTestResult = baseTestResult.WithChangelist("mygerrit", 4321, 5)
+					baseTestResult = baseTestResult.WithChangelist(&Changelist{
+						Host:     "mygerrit",
+						Change:   4321,
+						Patchset: 5,
+					})
 				} else {
-					baseTestResult = baseTestResult.WithoutChangelist()
+					baseTestResult = baseTestResult.WithChangelist(nil)
 				}
 
 				trs := NewTestVariant().
@@ -409,9 +413,13 @@ func TestReadTestHistoryStats(t *testing.T) {
 					WithSubRealm("realm").
 					WithStatus(pb.TestResultStatus_PASS)
 				if hasUnsubmittedChanges {
-					baseTestResult = baseTestResult.WithChangelist("mygerrit", 4321, 5)
+					baseTestResult = baseTestResult.WithChangelist(&Changelist{
+						Host:     "mygerrit",
+						Change:   4321,
+						Patchset: 5,
+					})
 				} else {
-					baseTestResult = baseTestResult.WithoutChangelist()
+					baseTestResult = baseTestResult.WithChangelist(nil)
 				}
 
 				trs := NewTestVariant().

@@ -33,6 +33,14 @@ var (
 	maxSpannerTimestamp = time.Date(9999, time.December, 31, 23, 59, 59, 999999999, time.UTC)
 )
 
+// Changelist represents a gerrit changelist.
+type Changelist struct {
+	// Host is the gerrit hostname, excluding "-review.googlesource.com".
+	Host     string
+	Change   int64
+	Patchset int64
+}
+
 // IngestedInvocation represents a row in the IngestedInvocations table.
 type IngestedInvocation struct {
 	Project                      string
@@ -41,9 +49,7 @@ type IngestedInvocation struct {
 	PartitionTime                time.Time
 	BuildStatus                  pb.BuildStatus
 	HasContributedToClSubmission bool
-	ChangelistHost               spanner.NullString
-	ChangelistChange             spanner.NullInt64
-	ChangelistPatch              spanner.NullInt64
+	Changelist                   *Changelist
 }
 
 // ReadIngestedInvocations read ingested invocations from the
@@ -59,14 +65,27 @@ func ReadIngestedInvocations(ctx context.Context, keys spanner.KeySet, fn func(i
 	return span.Read(ctx, "IngestedInvocations", keys, fields).Do(
 		func(row *spanner.Row) error {
 			inv := &IngestedInvocation{}
+			var changelistHost spanner.NullString
+			var changelistChange spanner.NullInt64
+			var changelistPatchset spanner.NullInt64
+
 			err := b.FromSpanner(
 				row,
 				&inv.Project, &inv.IngestedInvocationID, &inv.SubRealm, &inv.PartitionTime,
 				&inv.BuildStatus, &inv.HasContributedToClSubmission,
-				&inv.ChangelistHost, &inv.ChangelistChange, &inv.ChangelistPatch,
+				&changelistHost, &changelistChange, &changelistPatchset,
 			)
 			if err != nil {
 				return err
+			}
+			// Data in spanner should be consistent, so changelistHost.Valid ==
+			//   changelistChange.Valid == changelistPatch.Valid.
+			if changelistHost.Valid {
+				inv.Changelist = &Changelist{
+					Host:     changelistHost.StringVal,
+					Change:   changelistChange.Int64,
+					Patchset: changelistPatchset.Int64,
+				}
 			}
 			return fn(inv)
 		})
@@ -76,6 +95,15 @@ func ReadIngestedInvocations(ctx context.Context, keys spanner.KeySet, fn func(i
 // table without verifying it.
 // Must be called in spanner RW transactional context.
 func (inv *IngestedInvocation) SaveUnverified(ctx context.Context) {
+	var changelistHost spanner.NullString
+	var changelistChange spanner.NullInt64
+	var changelistPatch spanner.NullInt64
+	if inv.Changelist != nil {
+		changelistHost = spanner.NullString{Valid: true, StringVal: inv.Changelist.Host}
+		changelistChange = spanner.NullInt64{Valid: true, Int64: inv.Changelist.Change}
+		changelistPatch = spanner.NullInt64{Valid: true, Int64: inv.Changelist.Patchset}
+	}
+
 	row := map[string]interface{}{
 		"Project":                      inv.Project,
 		"IngestedInvocationId":         inv.IngestedInvocationID,
@@ -83,9 +111,9 @@ func (inv *IngestedInvocation) SaveUnverified(ctx context.Context) {
 		"PartitionTime":                inv.PartitionTime,
 		"BuildStatus":                  inv.BuildStatus,
 		"HasContributedToClSubmission": inv.HasContributedToClSubmission,
-		"ChangelistHost":               inv.ChangelistHost,
-		"ChangelistChange":             inv.ChangelistChange,
-		"ChangelistPatch":              inv.ChangelistPatch,
+		"ChangelistHost":               changelistHost,
+		"ChangelistChange":             changelistChange,
+		"ChangelistPatch":              changelistPatch,
 	}
 	span.BufferWrite(ctx, spanner.InsertOrUpdateMap("IngestedInvocations", spanutil.ToSpannerMap(row)))
 }
@@ -108,9 +136,7 @@ type TestResult struct {
 	SubRealm                     string
 	BuildStatus                  pb.BuildStatus
 	HasContributedToClSubmission bool
-	ChangelistHost               spanner.NullString
-	ChangelistChange             spanner.NullInt64
-	ChangelistPatch              spanner.NullInt64
+	Changelist                   *Changelist
 }
 
 // ReadTestResults reads test results from the TestResults table.
@@ -129,6 +155,9 @@ func ReadTestResults(ctx context.Context, keys spanner.KeySet, fn func(tr *TestR
 		func(row *spanner.Row) error {
 			tr := &TestResult{}
 			var runDurationUsec spanner.NullInt64
+			var changelistHost spanner.NullString
+			var changelistChange spanner.NullInt64
+			var changelistPatchset spanner.NullInt64
 			err := b.FromSpanner(
 				row,
 				&tr.Project, &tr.TestID, &tr.PartitionTime, &tr.VariantHash, &tr.IngestedInvocationID,
@@ -136,7 +165,7 @@ func ReadTestResults(ctx context.Context, keys spanner.KeySet, fn func(tr *TestR
 				&tr.IsUnexpected, &runDurationUsec, &tr.Status,
 				&tr.ExonerationStatus,
 				&tr.SubRealm, &tr.BuildStatus, &tr.HasContributedToClSubmission,
-				&tr.ChangelistHost, &tr.ChangelistChange, &tr.ChangelistPatch,
+				&changelistHost, &changelistChange, &changelistPatchset,
 			)
 			if err != nil {
 				return err
@@ -144,6 +173,15 @@ func ReadTestResults(ctx context.Context, keys spanner.KeySet, fn func(tr *TestR
 			if runDurationUsec.Valid {
 				runDuration := time.Microsecond * time.Duration(runDurationUsec.Int64)
 				tr.RunDuration = &runDuration
+			}
+			// Data in spanner should be consistent, so changelistHost.Valid ==
+			//   changelistChange.Valid == changelistPatch.Valid.
+			if changelistHost.Valid {
+				tr.Changelist = &Changelist{
+					Host:     changelistHost.StringVal,
+					Change:   changelistChange.Int64,
+					Patchset: changelistPatchset.Int64,
+				}
 			}
 			return fn(tr)
 		})
@@ -157,6 +195,15 @@ func (tr *TestResult) SaveUnverified(ctx context.Context) {
 	if tr.RunDuration != nil {
 		runDurationUsec.Int64 = tr.RunDuration.Microseconds()
 		runDurationUsec.Valid = true
+	}
+
+	var changelistHost spanner.NullString
+	var changelistChange spanner.NullInt64
+	var changelistPatch spanner.NullInt64
+	if tr.Changelist != nil {
+		changelistHost = spanner.NullString{Valid: true, StringVal: tr.Changelist.Host}
+		changelistChange = spanner.NullInt64{Valid: true, Int64: tr.Changelist.Change}
+		changelistPatch = spanner.NullInt64{Valid: true, Int64: tr.Changelist.Patchset}
 	}
 
 	row := map[string]interface{}{
@@ -174,9 +221,9 @@ func (tr *TestResult) SaveUnverified(ctx context.Context) {
 		"SubRealm":                     tr.SubRealm,
 		"BuildStatus":                  tr.BuildStatus,
 		"HasContributedToClSubmission": tr.HasContributedToClSubmission,
-		"ChangelistHost":               tr.ChangelistHost,
-		"ChangelistChange":             tr.ChangelistChange,
-		"ChangelistPatch":              tr.ChangelistPatch,
+		"ChangelistHost":               changelistHost,
+		"ChangelistChange":             changelistChange,
+		"ChangelistPatch":              changelistPatch,
 	}
 	span.BufferWrite(ctx, spanner.InsertOrUpdateMap("TestResults", spanutil.ToSpannerMap(row)))
 }

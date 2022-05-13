@@ -10,18 +10,17 @@ import (
 	"fmt"
 	"time"
 
+	bbpb "go.chromium.org/luci/buildbucket/proto"
+	"go.chromium.org/luci/common/clock"
+	"go.chromium.org/luci/common/logging"
+	rdbpb "go.chromium.org/luci/resultdb/proto/v1"
+	"go.chromium.org/luci/server/tq"
 	"golang.org/x/sync/errgroup"
 	"google.golang.org/genproto/protobuf/field_mask"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 	"google.golang.org/protobuf/proto"
 	"google.golang.org/protobuf/types/known/fieldmaskpb"
-
-	bbpb "go.chromium.org/luci/buildbucket/proto"
-	"go.chromium.org/luci/common/clock"
-	"go.chromium.org/luci/common/logging"
-	rdbpb "go.chromium.org/luci/resultdb/proto/v1"
-	"go.chromium.org/luci/server/tq"
 
 	"infra/appengine/weetbix/internal/buildbucket"
 	"infra/appengine/weetbix/internal/resultdb"
@@ -111,7 +110,11 @@ func ingestTestVerdicts(ctx context.Context, payload *taskspb.IngestTestVerdicts
 		return fmt.Errorf("invocation has invalid realm: %q", inv.Realm)
 	}
 
-	err = recordIngestedInvocation(ctx, payload, build, inv)
+	opts, err := extractIngestionOptions(payload, build, inv)
+	if err != nil {
+		return err
+	}
+	err = recordIngestedInvocation(ctx, opts)
 	if err != nil {
 		return err
 	}
@@ -146,7 +149,7 @@ func ingestTestVerdicts(ctx context.Context, payload *taskspb.IngestTestVerdicts
 
 	// Record the test verdicts.
 	eg.Go(func() error {
-		return recordTestVerdicts(ctx, payload, build, inv, tvsC)
+		return recordTestVerdicts(ctx, opts, tvsC)
 	})
 
 	// If any transaction failed, the task will be retried and the tables will be
