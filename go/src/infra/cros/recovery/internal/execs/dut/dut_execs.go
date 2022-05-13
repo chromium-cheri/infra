@@ -222,6 +222,17 @@ func hasCr50PhaseExec(ctx context.Context, info *execs.ExecInfo) error {
 	return nil
 }
 
+// dutServoStateMandatesManualRepairExec checks whether the state of
+// the servo on the DUT makes it imperative to set the state of the
+// DUT to need manual repair.
+func dutServoStateMandatesManualRepairExec(ctx context.Context, info *execs.ExecInfo) error {
+	if sh := info.RunArgs.DUT.ServoHost; sh.State == tlw.ServoHost_NEED_REPLACEMENT || sh.State == tlw.ServoHost_DUT_NOT_CONNECTED {
+		log.Debugf(ctx, "DUT Servo State Mandates Manual Repair")
+		return nil
+	}
+	return errors.Reason("DUT Servo State Mandates Manual Repair: manual repair not required").Err()
+}
+
 func init() {
 	execs.Register("dut_servo_host_present", servoHostPresentExec)
 	execs.Register("dut_has_name", hasDutNameActionExec)
@@ -239,4 +250,5 @@ func init() {
 	execs.Register("dut_has_serial_number", hasDutSerialNumberExec)
 	execs.Register("dut_set_state", setDutStateExec)
 	execs.Register("dut_has_cr50", hasCr50PhaseExec)
+	execs.Register("dut_servo_state_mandates_manual_repair", dutServoStateMandatesManualRepairExec)
 }
