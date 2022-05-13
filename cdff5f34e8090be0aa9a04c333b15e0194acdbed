@@ -22,6 +22,30 @@
       },
       "revId": "cdff5f34e8090be0aa9a04c333b15e0194acdbed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7736fc9_b993d1d8",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 680,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-05-13T20:32:13Z",
+      "side": 1,
+      "message": "Right it is writable\n\nand main it is happaning when linux by some error lock the storage. first solution is always reboot https://source.corp.google.com/chromeos_public/src/third_party/labpack/files/server/hosts/cros_repair.py;l\u003d2008;rcl\u003d004985246fef7d0ff0d38e4ceccb3b7cf0fcc370\n\nthen after that we do perform usb-install.\n\nin that case i think we can try provision as it will replace issue with incorrect os and logic on device and if fail we can fallback to usb-install.",
+      "parentUuid": "06125f49_dbc502d4",
+      "range": {
+        "startLine": 680,
+        "startChar": 5,
+        "endLine": 680,
+        "endChar": 34
+      },
+      "revId": "cdff5f34e8090be0aa9a04c333b15e0194acdbed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
