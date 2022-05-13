@@ -22,6 +22,30 @@
       },
       "revId": "6e71244b9048b717c40c284d8237ad953b3badec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "719d2617_fdd36bff",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/dut/add_dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-05-13T20:21:05Z",
+      "side": 1,
+      "message": "Satlab is required prepare DUT before deployment and almost all steps skipped.\nHere 2 DUTs was scheduled and passed without any issue as DUt just verified to work with satlab enviroment\nhttps://chromeos-swarming.appspot.com/task?id\u003d5ad7d84c5622a410\nhttps://chromeos-swarming.appspot.com/task?id\u003d5ad7d88446358410",
+      "parentUuid": "13e48f00_81a0cf35",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 80
+      },
+      "revId": "6e71244b9048b717c40c284d8237ad953b3badec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
