@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06125f49_dbc502d4",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 680,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-05-13T20:21:53Z",
+      "side": 1,
+      "message": "Should this be \"Install OS in recovery mode by booting from servo USB-drive\" (which I think does ServoInstallRepair of the legacy repair).\n\nReason: \n- \"Internal storage is responsive\" is the same as \u0027writable\u0027 in legacy:\nhttp://cs/chromeos_public/src/third_party/labpack/files/server/hosts/cros_repair.py;l\u003d1852;rcl\u003d004985246fef7d0ff0d38e4ceccb3b7cf0fcc370\n\n- \u0027writable\u0027 is included in _CROS_USB_TRIGGERS:\nhttp://cs/chromeos_public/src/third_party/labpack/files/server/hosts/cros_repair.py;l\u003d112;rcl\u003d004985246fef7d0ff0d38e4ceccb3b7cf0fcc370\n\n- usb_triggers (same as _CROS_USB_TRIGGERS) cause ServoInstallRepair to be fired:\nhttp://cs/chromeos_public/src/third_party/labpack/files/server/hosts/cros_repair.py;l\u003d2032;rcl\u003d004985246fef7d0ff0d38e4ceccb3b7cf0fcc370",
+      "range": {
+        "startLine": 680,
+        "startChar": 5,
+        "endLine": 680,
+        "endChar": 34
+      },
+      "revId": "cdff5f34e8090be0aa9a04c333b15e0194acdbed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
