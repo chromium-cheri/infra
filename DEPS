@@ -26,7 +26,7 @@ deps = {
 
   "infra/luci":
      "{chromium_git}/infra/luci/luci-py@" +
-     "b3444535225103d89059b0c9dcb80e241945cd13",
+     "4295f874e2f31390d7f8c63c6f79442c16038a80",
 
   # This unpinned dependency is present because it is used by the trybots for
   # the recipes-py repo; They check out infra with this at HEAD, and then apply
