@@ -16,6 +16,7 @@ import (
 	"go.chromium.org/luci/common/data/rand/mathrand"
 	"go.chromium.org/luci/common/logging/gologger"
 
+	"infra/cmd/mallet/internal/cmd/cache"
 	"infra/cmd/mallet/internal/cmd/f20"
 	"infra/cmd/mallet/internal/cmd/inventory"
 	"infra/cmd/mallet/internal/cmd/meta"
@@ -49,6 +50,7 @@ func getApplication() *cli.Application {
 			tasks.RecoveryConfig,
 			tasks.CustomProvision,
 			tasks.DownloadToUsbDrive,
+			cache.Download,
 		},
 	}
 }
