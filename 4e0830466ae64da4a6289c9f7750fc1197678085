@@ -16,6 +16,24 @@
       "message": "So what is the expected sequence of operations?\n\n1) RLock\n2) Build\n3) \u003cuse package\u003e\n4) RUnlock\n\n?\n\nor should the read lock be acquired at a different time? I notice in vpython it seems to call Build without locking first, then RLock afterwards, but isn\u0027t this a race condition?",
       "revId": "4e0830466ae64da4a6289c9f7750fc1197678085",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "885a53ea_e880146e",
+        "filename": "go/src/infra/libs/cipkg/buildcontext.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2022-05-16T07:31:31Z",
+      "side": 1,
+      "message": "Build will WLock the package internally. So the expected sequencs is (see builder.BuildAll):\n\n```\n1. Check availability\n  a. If available, rlock\n  b. If not, call build (wlock internally); rlock after build\n3. \u003cuse package\u003e\n4. RUnlock\n```\n\nNote we need to rlock any dependencies of the package need to be built. Builder will somehow place the package in a topological order so rlock any available package appeared during the iteration is enough.\n\nThere is two race cases. One is package maybe deleted immediately after build. Another is the way we implement BuildAll, as documented in builder.BuildAll:\n\n// Release all locks. Leave it to the user to decide those of which packages\n// will be used at the runtime. There may be a chance that a package is\n// removed during the short amount of time. But since RLock will update the\n// last accessed timestamp and pruning is based on a reasonable TTL, this is\n// highly unlikely. And even if it\u0027s happened, we can retry the process.\n\nIt\u0027s same for the short amount of time between build and rlock. Although the race case is possible, it\u0027s unreasonable for any client pruning with maybe 1 or 2 second(s) TTL. Also it won\u0027t affect the correctness because RLock only successes when package is available (so it\u0027s not a real \"race\" in some way).\n\nThe reason for that is we don\u0027t need to lock all inputs at runtime. We only need to lock the package we want to use and its runtime dependencies.",
+      "parentUuid": "96d0692e_ff707ef0",
+      "revId": "4e0830466ae64da4a6289c9f7750fc1197678085",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
