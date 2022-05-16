@@ -14,12 +14,15 @@ from __future__ import absolute_import
 
 import logging
 import webapp2
+from flask import Flask
+from werkzeug.middleware import dispatcher
 
 from components import endpoints_webapp2
 import gae_ts_mon
 
+import flaskregisterpages
 import registerpages
-from framework import sorting
+from framework import sorting, urls
 from services import api_svc_v1
 from services import service_manager
 
@@ -33,6 +36,13 @@ app = webapp2.WSGIApplication(
 # TODO(crbug.com/1322775) Migrate away from the shared prodx-mon-chrome-infra
 # service account and change to gae_ts_mon.initialize_prod()
 gae_ts_mon.initialize_adhoc(app)
+
+flask_regist = flaskregisterpages.ServletRegistry()
+
+app = dispatcher.DispatcherMiddleware(
+    app, {
+        '/hosting': flask_regist.RegisterHostingUrl(services),
+    })
 
 endpoints = endpoints_webapp2.api_server(
     [api_svc_v1.MonorailApi, api_svc_v1.ClientConfigApi])

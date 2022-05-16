@@ -356,8 +356,6 @@ class ServletRegistry(object):
                 csp_report.CSPReportPage,
 
             # These are only shown to users if specific conditions are met.
-            urls.EXCESSIVE_ACTIVITY:
-                excessiveactivity.ExcessiveActivity,
             urls.BANNED:
                 banned.Banned,
             urls.PROJECT_MOVED:
@@ -391,7 +389,6 @@ class ServletRegistry(object):
     self._SetupServlets({
         urls.PROJECT_CREATE: projectcreate.ProjectCreate,
         # The user settings page is a site-wide servlet, not under /u/.
-        urls.USER_SETTINGS: usersettings.UserSettings,
         urls.HOSTING_HOME: hostinghome.HostingHome,
         urls.GROUP_CREATE: groupcreate.GroupCreate,
         urls.GROUP_LIST: grouplist.GroupList,
