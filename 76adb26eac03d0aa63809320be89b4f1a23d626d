@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a4059be8_4fd4eee7",
+        "filename": "3pp/ninja/3pp.pb",
+        "patchSetId": 8
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2022-05-16T08:53:28Z",
+      "side": 1,
+      "message": "\u003e New ninja is released today, and 3pp builder tries to use that even if it is not available from CIPD.\nhttps://github.com/ninja-build/ninja/releases/tag/v1.11.0\n\nOh, good find. Thanks.\n\n\u003e Or it is better to keep using bootstrap and drop cross compiled ninja package for config simplification.\n\nWould having --bootstrap affect the performance of the artifacts?\nOr it\u0027s just a preparation of the ninja for building ninja?",
+      "parentUuid": "4c21add9_d5d3bac8",
+      "revId": "76adb26eac03d0aa63809320be89b4f1a23d626d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "82568e5e_565a5f6a",
         "filename": "3pp/ninja/3pp.pb",
         "patchSetId": 8
