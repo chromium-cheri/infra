@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "499af9a8_ca80b763",
+        "filename": "go/src/infra/cros/cmd/caching-backend/nginx-access-log-metrics/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-05-16T22:14:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c31ba92_d07e80d0",
+      "revId": "0745dfea7df24bbe40d24569199d64e124afaefa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dae353d0_8975d461",
@@ -31,6 +49,30 @@
       "writtenOn": "2022-05-16T20:32:05Z",
       "side": 1,
       "message": "This is awkward:\n\n go blah()\n \u003c-ctx.Done()\n\nUsually should be:\n\n blah(ctx) // no need to use goroutine\n \nDon\u0027t use goroutine if the other thread is just waiting.\nAlso avoid letting goroutine randomly die (if main thread exits, all goroutines die immediately, ignoring any pending cleanup, etc.",
+      "range": {
+        "startLine": 97,
+        "startChar": 2,
+        "endLine": 97,
+        "endChar": 24
+      },
+      "revId": "0745dfea7df24bbe40d24569199d64e124afaefa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd2def6c_c356aba6",
+        "filename": "go/src/infra/cros/cmd/caching-backend/nginx-access-log-metrics/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-05-16T22:14:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dae353d0_8975d461",
       "range": {
         "startLine": 97,
         "startChar": 2,
