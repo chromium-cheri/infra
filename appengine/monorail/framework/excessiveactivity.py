@@ -20,6 +20,9 @@ class ExcessiveActivity(flaskservlet.FlaskServlet):
 
   _PAGE_TEMPLATE = 'framework/excessive-activity-page.ezt'
 
+  def GetExcessiveActivity(self, **kwargs):
+    return self.handler(**kwargs)
+
   def GatherPageData(self, _mr):
     """Build up a dictionary of data values to use when rendering the page."""
     return {}
