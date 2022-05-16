@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "83016bbc_fa5a52ae",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/testverdictingester/span.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-05-16T23:53:24Z",
+      "side": 1,
+      "message": "remove?",
+      "range": {
+        "startLine": 60,
+        "startChar": 2,
+        "endLine": 60,
+        "endChar": 50
+      },
+      "revId": "78adef7dd830d178fbf5100f02aa5cd4112a4ec9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d50bff36_697ecfc5",
         "filename": "go/src/infra/appengine/weetbix/internal/span/init_db.sql",
         "patchSetId": 2
@@ -14,6 +37,30 @@
       "writtenOn": "2022-05-13T07:42:08Z",
       "side": 1,
       "message": "Change to ChangelistPatchset",
+      "range": {
+        "startLine": 588,
+        "startChar": 2,
+        "endLine": 588,
+        "endChar": 17
+      },
+      "revId": "78adef7dd830d178fbf5100f02aa5cd4112a4ec9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6252c371_c0610bb5",
+        "filename": "go/src/infra/appengine/weetbix/internal/span/init_db.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 588,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-05-16T23:53:24Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d50bff36_697ecfc5",
       "range": {
         "startLine": 588,
         "startChar": 2,
