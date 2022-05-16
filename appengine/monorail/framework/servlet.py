@@ -21,6 +21,7 @@ from __future__ import division
 from __future__ import absolute_import
 
 import gc
+import httpagentparser
 import httplib
 import json
 import logging
@@ -30,7 +31,6 @@ import time
 import urllib
 
 import ezt
-from third_party import httpagentparser
 
 from google.appengine.api import app_identity
 from google.appengine.api import modules

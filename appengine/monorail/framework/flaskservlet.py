@@ -17,6 +17,7 @@ Summary of page classes:
 
 import gc
 import os
+import httpagentparser
 import httplib
 import logging
 import time
@@ -38,7 +39,6 @@ from framework import permissions
 from framework import ratelimiter
 from framework import template_helpers
 from framework import xsrf
-from third_party import httpagentparser
 
 from google.appengine.api import app_identity
 from google.appengine.api import modules
