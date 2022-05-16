@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "95706035_0348b285",
+        "filename": "go/src/infra/appengine/poros/frontend/src/features/utility/App.Bar.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1543957
+      },
+      "writtenOn": "2022-05-16T16:20:04Z",
+      "side": 1,
+      "message": "Fixed, see updated CL for detail",
+      "parentUuid": "42165191_1cdb45d2",
+      "revId": "d33a83bec6ec4103ea88ca076f28b0a86e9ccb85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "568776a9_62050af4",
@@ -70,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9146b9c4_3c5935b6",
+        "filename": "go/src/infra/appengine/poros/frontend/src/features/utility/App.Bar.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1543957
+      },
+      "writtenOn": "2022-05-16T16:20:04Z",
+      "side": 1,
+      "message": "Fixed, the updated Cl for detail",
+      "parentUuid": "568776a9_62050af4",
+      "revId": "d33a83bec6ec4103ea88ca076f28b0a86e9ccb85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "90dfc97e_d10e7806",
@@ -83,6 +119,24 @@
       "writtenOn": "2022-05-12T21:49:40Z",
       "side": 1,
       "message": "src should be picture.",
+      "revId": "d33a83bec6ec4103ea88ca076f28b0a86e9ccb85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0042b09_4f37410a",
+        "filename": "go/src/infra/appengine/poros/frontend/src/features/utility/App.Bar.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1543957
+      },
+      "writtenOn": "2022-05-16T16:20:04Z",
+      "side": 1,
+      "message": "Fixed, see updated CL for detail",
+      "parentUuid": "90dfc97e_d10e7806",
       "revId": "d33a83bec6ec4103ea88ca076f28b0a86e9ccb85",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
