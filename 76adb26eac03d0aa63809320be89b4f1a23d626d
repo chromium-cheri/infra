@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "67a865f4_fb57566e",
+        "filename": "3pp/ninja/3pp.pb",
+        "patchSetId": 8
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2022-05-16T08:59:22Z",
+      "side": 1,
+      "message": "--bootstrap builds ninja twice. But second build should be the same with build without --bootstrap. So I don\u0027t think there is performance difference.",
+      "parentUuid": "a4059be8_4fd4eee7",
+      "revId": "76adb26eac03d0aa63809320be89b4f1a23d626d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "82568e5e_565a5f6a",
         "filename": "3pp/ninja/3pp.pb",
         "patchSetId": 8
