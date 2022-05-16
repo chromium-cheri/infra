@@ -26,6 +26,17 @@ import (
 	"infra/appengine/weetbix/utils"
 )
 
+type ingestionOptions struct {
+	Project                      string
+	SubRealm                     string
+	PartitionTime                time.Time
+	InvocationID                 string
+	BuildStatus                  pb.BuildStatus
+	HasContributedToClSubmission bool
+	Changelist                   *testresults.Changelist
+	PresubmitRun                 *testresults.PresubmitRun
+}
+
 func extractIngestionOptions(task *taskspb.IngestTestVerdicts, build *bbpb.Build, inv *rdbpb.Invocation) (ingestionOptions, error) {
 	invID, err := rdbpbutil.ParseInvocationName(inv.Name)
 	if err != nil {
@@ -69,6 +80,14 @@ func extractIngestionOptions(task *taskspb.IngestTestVerdicts, build *bbpb.Build
 		}
 	}
 
+	var presubmitRun *testresults.PresubmitRun
+	if task.PresubmitRun != nil {
+		presubmitRun = &testresults.PresubmitRun{
+			Mode:  task.PresubmitRun.Mode,
+			Owner: task.PresubmitRun.Owner,
+		}
+	}
+
 	return ingestionOptions{
 		Project:                      proj,
 		SubRealm:                     subRealm,
@@ -77,6 +96,7 @@ func extractIngestionOptions(task *taskspb.IngestTestVerdicts, build *bbpb.Build
 		BuildStatus:                  buildStatus,
 		HasContributedToClSubmission: contributedToCLSubmission,
 		Changelist:                   changelist,
+		PresubmitRun:                 presubmitRun,
 	}, nil
 }
 
@@ -90,6 +110,7 @@ func recordIngestedInvocation(ctx context.Context, opts ingestionOptions) error 
 		BuildStatus:                  opts.BuildStatus,
 		HasContributedToClSubmission: opts.HasContributedToClSubmission,
 		Changelist:                   opts.Changelist,
+		PresubmitRun:                 opts.PresubmitRun,
 	}
 	m := ingestedInv.SaveUnverified()
 
@@ -98,16 +119,6 @@ func recordIngestedInvocation(ctx context.Context, opts ingestionOptions) error 
 		return nil
 	})
 	return err
-}
-
-type ingestionOptions struct {
-	Project                      string
-	SubRealm                     string
-	PartitionTime                time.Time
-	InvocationID                 string
-	BuildStatus                  pb.BuildStatus
-	HasContributedToClSubmission bool
-	Changelist                   *testresults.Changelist
 }
 
 type batch struct {
@@ -179,6 +190,7 @@ func batchTestResults(opts ingestionOptions, inputC chan []*rdbpb.TestVariant, o
 						BuildStatus:                  opts.BuildStatus,
 						HasContributedToClSubmission: opts.HasContributedToClSubmission,
 						Changelist:                   opts.Changelist,
+						PresubmitRun:                 opts.PresubmitRun,
 					}
 					if inputTR.Result.Duration != nil {
 						d := new(time.Duration)

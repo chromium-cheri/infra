@@ -141,6 +141,8 @@ func TestIngestTestVerdicts(t *testing.T) {
 				PartitionTime: timestamppb.New(clock.Now(ctx)),
 				PresubmitRun: &ctrlpb.PresubmitResult{
 					PresubmitRunSucceeded: true,
+					Mode:                  weetbixpb.PresubmitRunMode_FULL_RUN,
+					Owner:                 "automation",
 				},
 			}
 			err := ingestTestResults(ctx, payload)
@@ -160,6 +162,10 @@ func TestIngestTestVerdicts(t *testing.T) {
 						Change:   12345,
 						Patchset: 5,
 					},
+					PresubmitRun: &testresults.PresubmitRun{
+						Mode:  weetbixpb.PresubmitRunMode_FULL_RUN,
+						Owner: "automation",
+					},
 				})
 				return nil
 			})
@@ -171,6 +177,10 @@ func TestIngestTestVerdicts(t *testing.T) {
 				WithIngestedInvocationID("build-87654321").
 				WithSubRealm("ci").
 				WithBuildStatus(weetbixpb.BuildStatus_BUILD_STATUS_FAILURE).
+				WithPresubmitRun(&testresults.PresubmitRun{
+					Mode:  weetbixpb.PresubmitRunMode_FULL_RUN,
+					Owner: "automation",
+				}).
 				WithChangelist(&testresults.Changelist{
 					Host:     "mygerrit",
 					Change:   12345,

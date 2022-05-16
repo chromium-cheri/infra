@@ -118,6 +118,18 @@ func (b *TestResultBuilder) WithHasContributedToClSubmission(hasContributedToClS
 	return b
 }
 
+func (b *TestResultBuilder) WithPresubmitRun(run *PresubmitRun) *TestResultBuilder {
+	if run != nil {
+		// Copy run to stop changes the caller may make to run
+		// after this call propagating into the resultant test result.
+		r := new(PresubmitRun)
+		*r = *run
+		run = r
+	}
+	b.result.PresubmitRun = run
+	return b
+}
+
 func (b *TestResultBuilder) WithChangelist(changelist *Changelist) *TestResultBuilder {
 	if changelist != nil {
 		// Copy changelist to stop changes the caller may make to changelist
@@ -135,6 +147,11 @@ func (b *TestResultBuilder) Build() *TestResult {
 	// not change the returned test verdict.
 	result := new(TestResult)
 	*result = b.result
+	if b.result.PresubmitRun != nil {
+		run := new(PresubmitRun)
+		*run = *b.result.PresubmitRun
+		result.PresubmitRun = run
+	}
 	if b.result.Changelist != nil {
 		changelist := new(Changelist)
 		*changelist = *b.result.Changelist

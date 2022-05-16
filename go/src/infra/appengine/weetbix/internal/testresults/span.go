@@ -41,6 +41,12 @@ type Changelist struct {
 	Patchset int64
 }
 
+// PresubmitRun represents information about a presubmit run.
+type PresubmitRun struct {
+	Mode  pb.PresubmitRunMode
+	Owner string
+}
+
 // IngestedInvocation represents a row in the IngestedInvocations table.
 type IngestedInvocation struct {
 	Project                      string
@@ -49,6 +55,7 @@ type IngestedInvocation struct {
 	PartitionTime                time.Time
 	BuildStatus                  pb.BuildStatus
 	HasContributedToClSubmission bool
+	PresubmitRun                 *PresubmitRun
 	Changelist                   *Changelist
 }
 
@@ -60,12 +67,15 @@ func ReadIngestedInvocations(ctx context.Context, keys spanner.KeySet, fn func(i
 	fields := []string{
 		"Project", "IngestedInvocationId", "SubRealm", "PartitionTime",
 		"BuildStatus", "HasContributedToClSubmission",
+		"PresubmitRunMode", "PresubmitRunOwner",
 		"ChangelistHost", "ChangelistChange", "ChangelistPatchset",
 	}
 	return span.Read(ctx, "IngestedInvocations", keys, fields).Do(
 		func(row *spanner.Row) error {
 			inv := &IngestedInvocation{}
 			var hasContributedToClSubmission spanner.NullBool
+			var presubmitRunMode spanner.NullInt64
+			var presubmitRunOwner spanner.NullString
 			var changelistHost spanner.NullString
 			var changelistChange spanner.NullInt64
 			var changelistPatchset spanner.NullInt64
@@ -74,6 +84,7 @@ func ReadIngestedInvocations(ctx context.Context, keys spanner.KeySet, fn func(i
 				row,
 				&inv.Project, &inv.IngestedInvocationID, &inv.SubRealm, &inv.PartitionTime,
 				&inv.BuildStatus, &hasContributedToClSubmission,
+				&presubmitRunMode, &presubmitRunOwner,
 				&changelistHost, &changelistChange, &changelistPatchset,
 			)
 			if err != nil {
@@ -81,8 +92,16 @@ func ReadIngestedInvocations(ctx context.Context, keys spanner.KeySet, fn func(i
 			}
 			inv.HasContributedToClSubmission = hasContributedToClSubmission.Valid && hasContributedToClSubmission.Bool
 
+			// Data in spanner should be consistent, so presubmitRunMode.Valid ==
+			//   presubmitRunOwner.Valid.
+			if presubmitRunMode.Valid {
+				inv.PresubmitRun = &PresubmitRun{
+					Mode:  pb.PresubmitRunMode(presubmitRunMode.Int64),
+					Owner: presubmitRunOwner.StringVal,
+				}
+			}
 			// Data in spanner should be consistent, so changelistHost.Valid ==
-			//   changelistChange.Valid == changelistPatch.Valid.
+			//   changelistChange.Valid == changelistPatchset.Valid.
 			if changelistHost.Valid {
 				inv.Changelist = &Changelist{
 					Host:     changelistHost.StringVal,
@@ -97,6 +116,13 @@ func ReadIngestedInvocations(ctx context.Context, keys spanner.KeySet, fn func(i
 // SaveUnverified returns a mutation to insert the ingested invocation into
 // the IngestedInvocations table. The ingested invocation is not validated.
 func (inv *IngestedInvocation) SaveUnverified() *spanner.Mutation {
+	var presubmitRunMode spanner.NullInt64
+	var presubmitRunOwner spanner.NullString
+	if inv.PresubmitRun != nil {
+		presubmitRunMode = spanner.NullInt64{Valid: true, Int64: int64(inv.PresubmitRun.Mode)}
+		presubmitRunOwner = spanner.NullString{Valid: true, StringVal: inv.PresubmitRun.Owner}
+	}
+
 	var changelistHost spanner.NullString
 	var changelistChange spanner.NullInt64
 	var changelistPatchset spanner.NullInt64
@@ -113,6 +139,8 @@ func (inv *IngestedInvocation) SaveUnverified() *spanner.Mutation {
 		"PartitionTime":                inv.PartitionTime,
 		"BuildStatus":                  inv.BuildStatus,
 		"HasContributedToClSubmission": spanner.NullBool{Bool: inv.HasContributedToClSubmission, Valid: inv.HasContributedToClSubmission},
+		"PresubmitRunMode":             presubmitRunMode,
+		"PresubmitRunOwner":            presubmitRunOwner,
 		"ChangelistHost":               changelistHost,
 		"ChangelistChange":             changelistChange,
 		"ChangelistPatchset":           changelistPatchset,
@@ -138,6 +166,7 @@ type TestResult struct {
 	SubRealm                     string
 	BuildStatus                  pb.BuildStatus
 	HasContributedToClSubmission bool
+	PresubmitRun                 *PresubmitRun
 	Changelist                   *Changelist
 }
 
@@ -151,6 +180,7 @@ func ReadTestResults(ctx context.Context, keys spanner.KeySet, fn func(tr *TestR
 		"IsUnexpected", "RunDurationUsec", "Status",
 		"ExonerationStatus",
 		"SubRealm", "BuildStatus", "HasContributedToClSubmission",
+		"PresubmitRunMode", "PresubmitRunOwner",
 		"ChangelistHost", "ChangelistChange", "ChangelistPatchset",
 	}
 	return span.Read(ctx, "TestResults", keys, fields).Do(
@@ -159,6 +189,8 @@ func ReadTestResults(ctx context.Context, keys spanner.KeySet, fn func(tr *TestR
 			var runDurationUsec spanner.NullInt64
 			var isUnexpected spanner.NullBool
 			var hasContributedToClSubmission spanner.NullBool
+			var presubmitRunMode spanner.NullInt64
+			var presubmitRunOwner spanner.NullString
 			var changelistHost spanner.NullString
 			var changelistChange spanner.NullInt64
 			var changelistPatchset spanner.NullInt64
@@ -169,6 +201,7 @@ func ReadTestResults(ctx context.Context, keys spanner.KeySet, fn func(tr *TestR
 				&isUnexpected, &runDurationUsec, &tr.Status,
 				&tr.ExonerationStatus,
 				&tr.SubRealm, &tr.BuildStatus, &hasContributedToClSubmission,
+				&presubmitRunMode, &presubmitRunOwner,
 				&changelistHost, &changelistChange, &changelistPatchset,
 			)
 			if err != nil {
@@ -181,6 +214,14 @@ func ReadTestResults(ctx context.Context, keys spanner.KeySet, fn func(tr *TestR
 			tr.IsUnexpected = isUnexpected.Valid && isUnexpected.Bool
 			tr.HasContributedToClSubmission = hasContributedToClSubmission.Valid && hasContributedToClSubmission.Bool
 
+			// Data in spanner should be consistent, so presubmitRunMode.Valid ==
+			//   presubmitRunOwner.Valid.
+			if presubmitRunMode.Valid {
+				tr.PresubmitRun = &PresubmitRun{
+					Mode:  pb.PresubmitRunMode(presubmitRunMode.Int64),
+					Owner: presubmitRunOwner.StringVal,
+				}
+			}
 			// Data in spanner should be consistent, so changelistHost.Valid ==
 			//   changelistChange.Valid == changelistPatch.Valid.
 			if changelistHost.Valid {
@@ -201,6 +242,13 @@ func (tr *TestResult) SaveUnverified() *spanner.Mutation {
 	if tr.RunDuration != nil {
 		runDurationUsec.Int64 = tr.RunDuration.Microseconds()
 		runDurationUsec.Valid = true
+	}
+
+	var presubmitRunMode spanner.NullInt64
+	var presubmitRunOwner spanner.NullString
+	if tr.PresubmitRun != nil {
+		presubmitRunMode = spanner.NullInt64{Valid: true, Int64: int64(tr.PresubmitRun.Mode)}
+		presubmitRunOwner = spanner.NullString{Valid: true, StringVal: tr.PresubmitRun.Owner}
 	}
 
 	var changelistHost spanner.NullString
@@ -227,6 +275,8 @@ func (tr *TestResult) SaveUnverified() *spanner.Mutation {
 		"SubRealm":                     tr.SubRealm,
 		"BuildStatus":                  tr.BuildStatus,
 		"HasContributedToClSubmission": spanner.NullBool{Bool: tr.HasContributedToClSubmission, Valid: tr.HasContributedToClSubmission},
+		"PresubmitRunMode":             presubmitRunMode,
+		"PresubmitRunOwner":            presubmitRunOwner,
 		"ChangelistHost":               changelistHost,
 		"ChangelistChange":             changelistChange,
 		"ChangelistPatchset":           changelistPatchset,
