@@ -11,22 +11,13 @@ create {
 }
 
 create {
-  platform_re: "mac-.*|linux-amd64"
+  platform_re: "mac-.*|linux-.*"
   build {
     tool: "tools/re2c"
   }
 }
 
 create {
-  platform_re: "linux-arm.*|linux-mips.*"
-  build {
-    tool: "tools/ninja"  # Depend on the bootstrapped version when cross-compiling
-    tool: "tools/re2c"
-  }
-}
-
-create {
-  platform_re: "windows-.*|mac-.*|linux-amd64"
   build {
     install: "install_bootstrap.sh"
   }
