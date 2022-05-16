@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d60699e_c64f7821",
+        "filename": "appengine/monorail/framework/servlet.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-05-16T22:24:57Z",
+      "side": 1,
+      "message": "nit: not standard library, it goes in the second group",
+      "revId": "540a467bc85240037c218d6735e1deb2bd6e8994",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
