@@ -81,6 +81,30 @@
       },
       "revId": "d5e2d805bfc3bcae4a20ca5108be382567e48b16",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ccf0a375_cc0716f0",
+        "filename": "recipes/recipe_modules/qemu/api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-05-16T22:27:43Z",
+      "side": 1,
+      "message": "Note that the \u0027cache\u0027 directory shouldn\u0027t contain any files, just sub-directories (and those sub-directories need to be mapped in the builder\u0027s configuration as named caches for them to persist).\n\nThe usual convention is that individual modules set a subdirectory for themselves and then use that. It\u0027s fine to break that convention if there\u0027s a reason (but there _should_ actually be a reason other than \"just because we wrote it that way\")",
+      "parentUuid": "55b29c9a_bfd5535a",
+      "range": {
+        "startLine": 19,
+        "startChar": 26,
+        "endLine": 19,
+        "endChar": 37
+      },
+      "revId": "d5e2d805bfc3bcae4a20ca5108be382567e48b16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
