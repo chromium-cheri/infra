@@ -25,11 +25,4 @@ create {
   }
 }
 
-create {
-  platform_re: "windows-.*|mac-.*|linux-amd64"
-  build {
-    install: "install_bootstrap.sh"
-  }
-}
-
 upload { pkg_prefix: "tools" }
