@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84ec1ae2_b36a736a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-05-16T21:12:25Z",
+      "side": 1,
+      "message": "lgtm (though definitely the pkg needs to be built via a 3pp builder before anything uses this in production, +bryner fyi)",
+      "revId": "d5e2d805bfc3bcae4a20ca5108be382567e48b16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cea23c40_de644a67",
+        "filename": "recipes/recipe_modules/qemu/api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-05-16T21:12:25Z",
+      "side": 1,
+      "message": "why is it necessary to provide the install_dir? why not just document that this will install to e.g. \"cache/qemu\" and then return this path from `init` to the caller?",
+      "range": {
+        "startLine": 19,
+        "startChar": 26,
+        "endLine": 19,
+        "endChar": 37
+      },
+      "revId": "d5e2d805bfc3bcae4a20ca5108be382567e48b16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
