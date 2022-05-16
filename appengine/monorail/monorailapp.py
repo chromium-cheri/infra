@@ -41,8 +41,7 @@ flask_regist = flaskregisterpages.ServletRegistry()
 
 app = dispatcher.DispatcherMiddleware(
     app, {
-        urls.EXCESSIVE_ACTIVITY:
-            flask_regist.RegisterExcesiveActivity(services),
+        '/hosting': flask_regist.RegisterHostingUrl(services),
     })
 
 endpoints = endpoints_webapp2.api_server(
