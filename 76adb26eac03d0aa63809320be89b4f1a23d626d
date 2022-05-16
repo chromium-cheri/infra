@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4c21add9_d5d3bac8",
+        "filename": "3pp/ninja/3pp.pb",
+        "patchSetId": 8
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2022-05-16T08:39:34Z",
+      "side": 1,
+      "message": "Or it is better to keep using bootstrap and drop cross compiled ninja package for config simplification.\nI suspect there is no user of cross compiled ninja binary in CIPD.",
+      "parentUuid": "9bde08f2_fcd2d460",
+      "revId": "76adb26eac03d0aa63809320be89b4f1a23d626d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "82568e5e_565a5f6a",
         "filename": "3pp/ninja/3pp.pb",
         "patchSetId": 8
