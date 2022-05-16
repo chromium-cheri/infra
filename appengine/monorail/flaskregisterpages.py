@@ -54,6 +54,7 @@ class ServletRegistry(object):
     flaskapp_excessive_activity = Flask(__name__)
     flaskapp_excessive_activity.add_url_rule(
         '/',
-        view_func=excessiveactivity.ExcessiveActivity(services=service).handler,
+        view_func=excessiveactivity.ExcessiveActivity(
+            services=service).get_handler,
         methods=['GET'])
     return flaskapp_excessive_activity
