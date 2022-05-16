@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8609f86_3cf99164",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2022-05-16T07:49:25Z",
+      "side": 1,
+      "message": "Added a description.",
+      "parentUuid": "38c62aa3_f797ab55",
+      "revId": "74ca66a91e6701b3662c4e5280f285be18cb433a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9b4d7201_8547c659",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-05-16T07:39:24Z",
       "side": 1,
       "message": "This can be removed?\nhttps://source.chromium.org/chromium/infra/infra/+/main:recipes/recipe_modules/support_3pp/spec.proto;l\u003d111;drc\u003d60c68ce5ffa534b4ac3d96cb5e76c7156ed5bd53",
+      "revId": "74ca66a91e6701b3662c4e5280f285be18cb433a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "417d1cb0_6d1e9ca6",
+        "filename": "3pp/ninja/3pp.pb",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2022-05-16T07:49:25Z",
+      "side": 1,
+      "message": "Ah, I see. Thanks.",
+      "parentUuid": "9b4d7201_8547c659",
       "revId": "74ca66a91e6701b3662c4e5280f285be18cb433a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

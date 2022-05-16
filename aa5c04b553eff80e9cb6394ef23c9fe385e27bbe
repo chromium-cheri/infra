@@ -22,6 +22,30 @@
       },
       "revId": "aa5c04b553eff80e9cb6394ef23c9fe385e27bbe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f5099b2_b0f5313e",
+        "filename": "3pp/ninja/3pp.pb",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2022-05-16T07:49:25Z",
+      "side": 0,
+      "message": "Done.",
+      "parentUuid": "5ab48b60_3a8a094a",
+      "range": {
+        "startLine": 31,
+        "startChar": 14,
+        "endLine": 31,
+        "endChar": 31
+      },
+      "revId": "aa5c04b553eff80e9cb6394ef23c9fe385e27bbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
