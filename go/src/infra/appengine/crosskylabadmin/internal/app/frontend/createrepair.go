@@ -49,6 +49,8 @@ const (
 	malformedPolicy
 	nilArgument
 	notALabstation
+	errorExtractingProdPermille
+	errorExtractingLatestPermille
 )
 
 // ReasonMessageMap maps each reason to a readable description.
@@ -63,6 +65,8 @@ var reasonMessageMap = map[reason]string{
 	malformedPolicy:      "Unrecognized policy",
 	nilArgument:          "A required argument was unexpectedly nil",
 	notALabstation:       "Paris not enabled yet for non-labstations",
+	errorExtractingProdPermille: "Error extracting prod permille",
+	errorExtractingLatestPermille: "Error extracting latest permille",
 }
 
 // UFSErrorPolicy controls how UFS errors are handled.
@@ -182,9 +186,10 @@ func CreateRepairTask(ctx context.Context, botID string, expectedState string, p
 // DUTRoutingInfo is all the deterministic information about a DUT that is necessary to decide
 // whether to use a legacy task or a paris task.
 //
-// For example, we DO need to know whether a DUT is a labstation or not, but we DO NOT need to know
-// what the exact hostname is.
+// We need to know whether a DUT is a labstation or not.
+// We also need to know its hostname so we can choose the pattern stanza that applies to it.
 type dutRoutingInfo struct {
+	hostname   string
 	labstation bool
 	pools      []string
 }
@@ -218,10 +223,21 @@ func routeRepairTaskImpl(ctx context.Context, r *config.RolloutConfig, info *dut
 			return legacy, malformedPolicy
 		}
 	}
+
+	prodPermille, err := r.ComputeProdPermille(info.hostname)
+	if err != nil {
+		return legacy, errorExtractingProdPermille
+	}
+
+	latestPermille, err := r.ComputeLatestPermille(info.hostname)
+	if err != nil {
+		return legacy, errorExtractingLatestPermille
+	}
+
 	// threshold is the chance of using Paris at all, which is equal to prod + latest.
-	threshold := r.GetProdPermille() + r.GetLatestPermille()
+	threshold := prodPermille + latestPermille
 	// latestThreshold is a smaller threshold for using latest specifically.
-	latestThreshold := r.GetLatestPermille()
+	latestThreshold := latestPermille
 	myValue := math.Round(1000.0 * randFloat)
 	// If the threshold is zero, let's reject all possible values of myValue.
 	// This way a threshold of zero actually means 0.0% instead of 0.1%.
