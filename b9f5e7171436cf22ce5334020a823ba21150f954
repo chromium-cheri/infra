@@ -94,6 +94,30 @@
       },
       "revId": "b9f5e7171436cf22ce5334020a823ba21150f954",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd3cd1a7_489ebd55",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/createrepair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-05-16T23:59:11Z",
+      "side": 1,
+      "message": "I changed the value of the constant to \"latest\". I want to keep the name of the constant as `parisLatest` at least as long as paris is not the default. We can change the name of the constant to `latest` once `\"legacy\"` is removed.",
+      "parentUuid": "42a641ec_a61a4091",
+      "range": {
+        "startLine": 33,
+        "startChar": 6,
+        "endLine": 33,
+        "endChar": 17
+      },
+      "revId": "b9f5e7171436cf22ce5334020a823ba21150f954",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
