@@ -222,7 +222,7 @@ func routeRepairTaskImpl(ctx context.Context, r *config.RolloutConfig, info *dut
 		}
 	}
 
-	d, err := r.ComputePermilleData(info.hostname)
+	d, err := r.ComputePermilleData(ctx, info.hostname)
 	if err != nil {
 		return legacy, errorExtractingPermilleInfo
 	}
