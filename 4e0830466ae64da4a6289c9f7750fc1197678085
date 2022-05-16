@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96d0692e_ff707ef0",
+        "filename": "go/src/infra/libs/cipkg/buildcontext.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-05-16T05:39:56Z",
+      "side": 1,
+      "message": "So what is the expected sequence of operations?\n\n1) RLock\n2) Build\n3) \u003cuse package\u003e\n4) RUnlock\n\n?\n\nor should the read lock be acquired at a different time? I notice in vpython it seems to call Build without locking first, then RLock afterwards, but isn\u0027t this a race condition?",
+      "revId": "4e0830466ae64da4a6289c9f7750fc1197678085",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
