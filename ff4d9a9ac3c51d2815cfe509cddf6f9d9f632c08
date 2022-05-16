@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6948f572_11ff1232",
+        "filename": "3pp/ninja/3pp.pb",
+        "patchSetId": 6
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2022-05-16T07:57:41Z",
+      "side": 1,
+      "message": "You need to make ninja available to $PATH for all supported platforms?\nhttps://source.chromium.org/chromium/infra/infra/+/main:recipes/recipe_modules/support_3pp/spec.proto;l\u003d111;drc\u003d60c68ce5ffa534b4ac3d96cb5e76c7156ed5bd53",
+      "revId": "ff4d9a9ac3c51d2815cfe509cddf6f9d9f632c08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
