@@ -30,7 +30,7 @@ import (
 const paris = "paris"
 
 // parisLatest represents a decision to use the paris stack on the latest channel for this request.
-const parisLatest = "paris-latest"
+const parisLatest = "latest"
 
 // legacy represents a decision to use the legacy stack for this request.
 const legacy = "legacy"
