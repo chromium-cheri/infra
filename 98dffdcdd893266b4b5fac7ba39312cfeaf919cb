@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4b9ba9a_d6d76e24",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1163624
+      },
+      "writtenOn": "2022-05-16T20:16:09Z",
+      "side": 1,
+      "message": "Maybe the await/async added in https://chromium-review.googlesource.com/c/infra/infra/+/3597717/7/appengine/monorail/static_src/react/issue-wizard/SelectMenu.test.tsx\nno longer works after removing karma-parallel",
+      "revId": "98dffdcdd893266b4b5fac7ba39312cfeaf919cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
