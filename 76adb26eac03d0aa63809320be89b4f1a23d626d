@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9bde08f2_fcd2d460",
+        "filename": "3pp/ninja/3pp.pb",
+        "patchSetId": 8
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2022-05-16T08:32:00Z",
+      "side": 1,
+      "message": "New ninja is released today, and 3pp builder tries to use that even if it is not available from CIPD.\nhttps://github.com/ninja-build/ninja/releases/tag/v1.11.0\n\nCan we fix ninja version here?",
+      "revId": "76adb26eac03d0aa63809320be89b4f1a23d626d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82568e5e_565a5f6a",
+        "filename": "3pp/ninja/3pp.pb",
+        "patchSetId": 8
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2022-05-16T08:32:00Z",
+      "side": 1,
+      "message": "This can be removed?",
+      "revId": "76adb26eac03d0aa63809320be89b4f1a23d626d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
