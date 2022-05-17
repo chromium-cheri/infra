@@ -128,9 +128,31 @@ func crosRepairActions() map[string]*Action {
 				"Stateful partition has enough free index nodes",
 				"Stateful partition has enough free space",
 				"Stateful partition (encrypted) has enough free space",
-				"Quick internal storage audit (SMART)",
+				"Set dut state by storage state",
 			},
 			ExecName: "sample_pass",
+		},
+		"Set dut state by storage state": {
+			Docs: []string{
+				"If the hardware state of the storage indicates that ",
+				"replacement is required, we set the state of the ",
+				"dut to needs_replacement.",
+			},
+			Dependencies: []string{
+				"Quick internal storage has errors",
+			},
+			ExecName: "dut_set_state_by_storage_state",
+		},
+		"Quick internal storage has errors": {
+			Docs: []string{
+				"Quick audit internal storage by reading SMART data.",
+				"The check updates storage state.",
+				"The check is not critical as update storage state.",
+			},
+			Dependencies: []string{
+				"Quick internal storage audit (SMART)",
+			},
+			ExecName: "sample_fail",
 		},
 		"Quick internal storage audit (SMART)": {
 			Docs: []string{
@@ -239,7 +261,7 @@ func crosRepairActions() map[string]*Action {
 			Dependencies: []string{
 				"Power is recognized by DUT",
 				"Battery is changing or have accepted level",
-				"Audit battery",
+				"Set dut state by battery state",
 			},
 			ExecName: "sample_pass",
 		},
@@ -531,6 +553,17 @@ func crosRepairActions() map[string]*Action {
 				"Install OS in recovery mode by booting from servo USB-drive",
 				"Install OS in DEV mode by USB-drive (for special pools)",
 			},
+		},
+		"Set dut state by battery state": {
+			Docs: []string{
+				"If the hardware state of the battery indicates that ",
+				"replacement is required, we set the state of the ",
+				"dut to needs_replacement.",
+			},
+			Dependencies: []string{
+				"Audit battery",
+			},
+			ExecName: "dut_set_state_by_battery_state",
 		},
 		"Audit battery": {
 			Docs: []string{

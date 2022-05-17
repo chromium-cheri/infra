@@ -267,6 +267,33 @@ func dutServoStateMandatesManualRepairExec(ctx context.Context, info *execs.Exec
 	return errors.Reason("dut servo state mandates manual repair: manual repair not required").Err()
 }
 
+// setDutStateByBatteryStateExec sets the state of the DUT based on
+// the state of the battery on the DUT.
+func setDutStateByBatteryStateExec(ctx context.Context, info *execs.ExecInfo) error {
+	if info.RunArgs.DUT.Battery.State == tlw.HardwareState_HARDWARE_NEED_REPLACEMENT {
+		log.Debugf(ctx, "Set Dut State By Battery State: battery state is %s", info.RunArgs.DUT.Battery.State)
+		info.RunArgs.DUT.State = dutstate.NeedsReplacement
+		return errors.Reason("set dut state by battery state: dut needs replacement").Err()
+	}
+	return nil
+}
+
+// setDutStateByStorageStateExec sets the state of the DUT based on
+// the state of the storage on the DUT.
+func setDutStateByStorageStateExec(ctx context.Context, info *execs.ExecInfo) error {
+	if info.RunArgs.DUT.Storage.State == tlw.HardwareState_HARDWARE_NEED_REPLACEMENT {
+		log.Debugf(ctx, "Set Dut State By Storage State: storage state is %s", info.RunArgs.DUT.Storage.State)
+		info.RunArgs.DUT.State = dutstate.NeedsReplacement
+		return errors.Reason("set dut state by storage state: dut needs replacement").Err()
+	}
+	log.Debugf(ctx, "Set Dut State By Storage State: dut does not need replacement.")
+	// We return with error here because the dependency for this exec
+	// reflects an error, and we don't want to capture that error. The
+	// error in the dependency action should flow through this exect
+	// that is only intended to conditionally set the dut state.
+	return errors.Reason("set dut state by storage state: storage state is :%s", info.RunArgs.DUT.Storage.State).Err()
+}
+
 func init() {
 	execs.Register("dut_servo_host_present", servoHostPresentExec)
 	execs.Register("dut_has_name", hasDutNameActionExec)
@@ -286,4 +313,6 @@ func init() {
 	execs.Register("dut_set_state", setDutStateExec)
 	execs.Register("dut_has_cr50", hasCr50PhaseExec)
 	execs.Register("dut_servo_state_required_manual_attention", dutServoStateMandatesManualRepairExec)
+	execs.Register("dut_set_state_by_battery_state", setDutStateByBatteryStateExec)
+	execs.Register("dut_set_state_by_storage_state", setDutStateByStorageStateExec)
 }
