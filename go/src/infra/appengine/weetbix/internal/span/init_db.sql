@@ -518,11 +518,28 @@ CREATE TABLE TestResults (
   -- The value 'true' is used to encode true, and NULL encodes false.
   HasContributedToClSubmission BOOL,
 
+  -- The run mode of the presubmit run (e.g. DRY RUN, FULL RUN).
+  -- Only populated for builds part of presubmit runs orchestrated by LUCI CV.
+  PresubmitRunMode INT64,
+
+  -- The owner of the presubmit run.
+  -- This owner of the CL on which CQ+1/CQ+2 was clicked
+  -- (even in case of presubmit run with multiple CLs).
+  -- There is scope for this field to become an email address if privacy
+  -- approval is obtained, until then it is "automation" (for automation
+  -- service accounts) and "user" otherwise.
+  -- Unlike other Changelist fields, only populated for builds part of
+  -- presubmit runs orchestrated by LUCI CV.
+  PresubmitRunOwner STRING(320),
+
   -- The following fields capture information about any unsubmitted
   -- changelists that were tested by the test execution. The arrays
   -- are matched in length and correspond in index, i.e.
   -- ChangelistHosts[OFFSET(0)] corresponds with ChangelistChanges[OFFSET(0)]
   -- and ChangelistPatchsets[OFFSET(0)].
+  -- They will be set for all presubmit runs, and may be set for other
+  -- builds as well (even those outside a formal LUCI CV run) based on
+  -- buildbucket inputs.
 
   -- Hostname(s) of the gerrit instance of the changelist that was tested
   -- (if any). For storage efficiency, the suffix "-review.googlesource.com"
@@ -579,11 +596,28 @@ CREATE TABLE IngestedInvocations (
   -- The value 'true' is used to encode true, and NULL encodes false.
   HasContributedToClSubmission BOOL,
 
+  -- The run mode of the presubmit run (e.g. DRY RUN, FULL RUN).
+  -- Only populated for builds part of presubmit runs orchestrated by LUCI CV.
+  PresubmitRunMode INT64,
+
+  -- The owner of the presubmit run.
+  -- This owner of the CL on which CQ+1/CQ+2 was clicked
+  -- (even in case of presubmit run with multiple CLs).
+  -- There is scope for this field to become an email address if privacy
+  -- approval is obtained, until then it is "automation" (for automation
+  -- service accounts) and "user" otherwise.
+  -- Unlike other Changelist fields, only populated for builds part of
+  -- presubmit runs orchestrated by LUCI CV.
+  PresubmitRunOwner STRING(320),
+
   -- The following fields capture information about any unsubmitted
   -- changelists that were tested by the test execution. The arrays
   -- are matched in length and correspond in index, i.e.
   -- ChangelistHosts[OFFSET(0)] corresponds with ChangelistChanges[OFFSET(0)]
   -- and ChangelistPatchsets[OFFSET(0)].
+  -- They will be set for all presubmit runs, and may be set for other
+  -- builds as well (even those outside a formal LUCI CV run) based on
+  -- buildbucket inputs.
 
   -- Hostname(s) of the gerrit instance of the changelist that was tested
   -- (if any). For storage efficiency, the suffix "-review.googlesource.com"
