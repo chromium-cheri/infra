@@ -15,5 +15,6 @@ ninja -j $(nproc)
 if [[ $PLATFORM == windows* ]]; then
   cp ninja.exe "$PREFIX"
 else
+  strip ninja
   cp ninja "$PREFIX"
 fi
