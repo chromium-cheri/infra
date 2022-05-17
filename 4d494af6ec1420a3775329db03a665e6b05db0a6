@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9a1513e_2ef3e9b1",
+        "filename": "appengine/monorail/framework/monorailrequest.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2022-05-17T17:31:41Z",
+      "side": 1,
+      "message": "Is this request.root_path and request.path?\n\nLooking at https://flask.palletsprojects.com/en/2.1.x/api/#flask.Request.path",
+      "range": {
+        "startLine": 299,
+        "startChar": 0,
+        "endLine": 299,
+        "endChar": 70
+      },
+      "revId": "4d494af6ec1420a3775329db03a665e6b05db0a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
