@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1485dc0_63410aa7",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/testverdictingester/span.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-05-17T04:39:40Z",
+      "side": 1,
+      "message": "Deleted, was an artifact of a previous iteration of this code in which I had the testvariantrealm and testresult slices in this struct separately.",
+      "parentUuid": "8648404b_6997bdda",
+      "range": {
+        "startLine": 113,
+        "startChar": 0,
+        "endLine": 116,
+        "endChar": 0
+      },
+      "revId": "d9bf9f3afe8ce032d0043ad27d85825277d1657f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fa5cbf20_0740317d",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-05-17T02:59:51Z",
       "side": 1,
       "message": "maybe document that in the worst case (one result per test variant), this will lead to exactly 20k mutation, so we don\u0027t increase the batchSize by accident.",
+      "range": {
+        "startLine": 119,
+        "startChar": 2,
+        "endLine": 119,
+        "endChar": 18
+      },
+      "revId": "d9bf9f3afe8ce032d0043ad27d85825277d1657f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9374a6eb_25c56bbf",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/testverdictingester/span.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-05-17T04:39:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa5cbf20_0740317d",
       "range": {
         "startLine": 119,
         "startChar": 2,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f4eaa3d_0f24e352",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/testverdictingester/span.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-05-17T04:39:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7abc65a4_ef258938",
+      "range": {
+        "startLine": 204,
+        "startChar": 109,
+        "endLine": 204,
+        "endChar": 227
+      },
+      "revId": "d9bf9f3afe8ce032d0043ad27d85825277d1657f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "176b84ae_80ab4c2c",
@@ -83,6 +155,30 @@
       "writtenOn": "2022-05-17T02:59:51Z",
       "side": 1,
       "message": "no longer used?\nI wonder why go fails to build when there\u0027s an unused var but not when there\u0027s an unused const.",
+      "range": {
+        "startLine": 207,
+        "startChar": 2,
+        "endLine": 207,
+        "endChar": 20
+      },
+      "revId": "d9bf9f3afe8ce032d0043ad27d85825277d1657f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76320716_192ca79e",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/testverdictingester/span.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-05-17T04:39:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "176b84ae_80ab4c2c",
       "range": {
         "startLine": 207,
         "startChar": 2,
