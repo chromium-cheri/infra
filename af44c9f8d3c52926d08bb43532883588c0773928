@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4aa3505d_9b19a5d4",
+        "filename": "appengine/monorail/create_py2_venv",
+        "patchSetId": 2
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2022-05-17T16:48:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4eba36b8_78c1aca0",
+      "revId": "af44c9f8d3c52926d08bb43532883588c0773928",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7c034d20_3b1608db",
@@ -102,6 +120,24 @@
       "side": 1,
       "message": "I suggest to add the following comment:\n\n# When vpython is bootstrapping, it makes py library directory read only. Since updates are needed (pip install virualenv), we need to enable write permissions.",
       "parentUuid": "ed4c00e2_d4055b4b",
+      "revId": "af44c9f8d3c52926d08bb43532883588c0773928",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd1617eb_4b460127",
+        "filename": "appengine/monorail/create_py2_venv",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2022-05-17T16:48:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7673d1d7_047c88fa",
       "revId": "af44c9f8d3c52926d08bb43532883588c0773928",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -207,6 +243,24 @@
       "side": 1,
       "message": "vpython_dir is generated when this script is executed (vpython manages it). Since the script does modification in that directory (which is not recommended), this cleanup was introduced.",
       "parentUuid": "1a5683da_8566b781",
+      "revId": "af44c9f8d3c52926d08bb43532883588c0773928",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3b6dd10_5dfcf000",
+        "filename": "appengine/monorail/create_py2_venv",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2022-05-17T16:48:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c78c7065_1a27394f",
       "revId": "af44c9f8d3c52926d08bb43532883588c0773928",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
