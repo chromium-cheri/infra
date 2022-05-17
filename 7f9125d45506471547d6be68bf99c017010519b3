@@ -22,6 +22,30 @@
       },
       "revId": "7f9125d45506471547d6be68bf99c017010519b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "781c99e1_36c81277",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/components/dut/add_shivas_flags.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-05-17T21:37:23Z",
+      "side": 1,
+      "message": "the generator is always set boolean fields with space by parser is not accept it like that. that is the way we set it directly.",
+      "parentUuid": "edb4a9cb_3c1d8df2",
+      "range": {
+        "startLine": 165,
+        "startChar": 2,
+        "endLine": 165,
+        "endChar": 33
+      },
+      "revId": "7f9125d45506471547d6be68bf99c017010519b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
