@@ -16,6 +16,24 @@
       "message": "Should the revision be fixed?\nIt doesn\u0027t have auto roller. So we would need to update it manually.",
       "revId": "c1e5e57b606cc33847526eb38810acba7eb3734d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4621158b_14003a66",
+        "filename": "3pp/ninja/install_linux-amd64.sh",
+        "patchSetId": 9
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2022-05-17T08:39:39Z",
+      "side": 1,
+      "message": "I think it is fine to use HEAD for now, but better to have `--depth 1`?\n\nOr \n```\ncurl https://chromium.googlesource.com/chromium/src/+/main/build/linux/sysroot_scripts/install-sysroot.py?format\u003dTEXT | base64 -d \u003e install-sysroot.py\n```\nmight be sufficient here.",
+      "parentUuid": "ecb7af2a_c130a7bd",
+      "revId": "c1e5e57b606cc33847526eb38810acba7eb3734d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
