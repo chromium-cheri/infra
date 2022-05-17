@@ -52,6 +52,24 @@
       "parentUuid": "2f08e0ee_c6955471",
       "revId": "fbaa894349306f38655f01cc779830d17f16dd31",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5257141a_643a3088",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2022-05-17T04:16:42Z",
+      "side": 1,
+      "message": "I see. \n\nI don\u0027t know much about the impact of performance, but I found `thus potentially resulting in better performance` in https://en.wikipedia.org/wiki/Strip_(Unix).\nSo I thought it would be better for the CIPD to be as similar to the existing ones as possible.",
+      "parentUuid": "af748eed_b12e9c88",
+      "revId": "fbaa894349306f38655f01cc779830d17f16dd31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
