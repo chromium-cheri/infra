@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ccfefdf_388e4e1b",
+        "filename": "go/src/infra/cros/recovery/docker/docker.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-05-17T00:31:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "375b8009_094a2dec",
+      "range": {
+        "startLine": 99,
+        "startChar": 1,
+        "endLine": 99,
+        "endChar": 42
+      },
+      "revId": "071644c737db02453d0c3bdc84a8a04baf578bb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9c69d6a3_99906f25",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-05-17T00:25:32Z",
       "side": 1,
       "message": "Please include the timeout in the error.",
+      "range": {
+        "startLine": 101,
+        "startChar": 9,
+        "endLine": 101,
+        "endChar": 67
+      },
+      "revId": "071644c737db02453d0c3bdc84a8a04baf578bb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d3843a2_e0c7bdf5",
+        "filename": "go/src/infra/cros/recovery/docker/docker.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-05-17T00:31:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c69d6a3_99906f25",
       "range": {
         "startLine": 101,
         "startChar": 9,
@@ -83,6 +131,48 @@
       "writtenOn": "2022-05-17T00:25:32Z",
       "side": 1,
       "message": "Please change this to `\"docker\", \"pull\", \"--\", imageName`. This is more defensive and prevents docker from ever interpreting imageName as a flag.",
+      "revId": "071644c737db02453d0c3bdc84a8a04baf578bb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83197514_b328c0c8",
+        "filename": "go/src/infra/cros/recovery/docker/docker.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-05-17T00:31:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa685016_7f889e4e",
+      "revId": "071644c737db02453d0c3bdc84a8a04baf578bb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "096115cd_976ae1f7",
+        "filename": "go/src/infra/cros/recovery/docker/docker.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-05-17T00:31:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "602eddad_aa742939",
+      "range": {
+        "startLine": 103,
+        "startChar": 5,
+        "endLine": 103,
+        "endChar": 9
+      },
       "revId": "071644c737db02453d0c3bdc84a8a04baf578bb3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
