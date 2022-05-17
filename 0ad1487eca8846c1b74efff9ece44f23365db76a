@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "06551470_fba815b4",
+        "filename": "go/src/infra/cros/cmd/caching-backend/nginx-access-log-metrics/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-05-17T22:06:58Z",
+      "side": 1,
+      "message": "What I want here is to get a distribution of the \"downloading speed\", i.e. to check if most of the downloading is fast enough.\n\nJust check response_time doesn\u0027t make sense because it depends on the file size.\n\nRegarding go/streamz-guide#doing-work-better-suited-for-monarch, I think it\u0027s different because we don\u0027t want the overall downloading speed. Instead, we want the speed for each downloading.",
+      "parentUuid": "df2b4985_7bdb46fa",
+      "revId": "0ad1487eca8846c1b74efff9ece44f23365db76a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c0327dea_5b3ebd45",
         "filename": "go/src/infra/cros/cmd/caching-backend/nginx-access-log-metrics/main.go",
         "patchSetId": 3
@@ -31,6 +49,24 @@
       "writtenOn": "2022-05-17T21:28:13Z",
       "side": 1,
       "message": "When is requestTime zero?",
+      "revId": "0ad1487eca8846c1b74efff9ece44f23365db76a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e405708_97f6e26c",
+        "filename": "go/src/infra/cros/cmd/caching-backend/nginx-access-log-metrics/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-05-17T22:06:58Z",
+      "side": 1,
+      "message": "Theoretically it is always bigger than zero. But the value is parsed from logs, so I added the check here to prevent bad input.\n\n(Maybe I should add a comment to explain this.)",
+      "parentUuid": "c0327dea_5b3ebd45",
       "revId": "0ad1487eca8846c1b74efff9ece44f23365db76a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
