@@ -22,6 +22,30 @@
       },
       "revId": "4d494af6ec1420a3775329db03a665e6b05db0a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "231d25de_1045248c",
+        "filename": "appengine/monorail/framework/monorailrequest.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2022-05-17T20:13:01Z",
+      "side": 1,
+      "message": "The root_path is not working when i test lol...for \u0027/p/abc\u0027 it only return \u0027/abc\u0027",
+      "parentUuid": "d9a1513e_2ef3e9b1",
+      "range": {
+        "startLine": 299,
+        "startChar": 0,
+        "endLine": 299,
+        "endChar": 70
+      },
+      "revId": "4d494af6ec1420a3775329db03a665e6b05db0a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
