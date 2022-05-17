@@ -34,6 +34,24 @@
       "parentUuid": "96d0692e_ff707ef0",
       "revId": "4e0830466ae64da4a6289c9f7750fc1197678085",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab119171_48a21075",
+        "filename": "go/src/infra/libs/cipkg/buildcontext.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-05-17T06:04:44Z",
+      "side": 1,
+      "message": "Right, ok. So as long as RLock failure is handled, there won\u0027t be unexpected results at runtime.",
+      "parentUuid": "885a53ea_e880146e",
+      "revId": "4e0830466ae64da4a6289c9f7750fc1197678085",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
