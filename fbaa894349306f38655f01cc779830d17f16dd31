@@ -34,6 +34,24 @@
       "parentUuid": "094b1765_cd1af3bb",
       "revId": "fbaa894349306f38655f01cc779830d17f16dd31",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af748eed_b12e9c88",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2022-05-17T04:06:34Z",
+      "side": 1,
+      "message": "I meant we don\u0027t need to apply strip for CIPD package. I think size of ninja binary is not problematic if we distribute that via CIPD instead of git repository.",
+      "parentUuid": "2f08e0ee_c6955471",
+      "revId": "fbaa894349306f38655f01cc779830d17f16dd31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
