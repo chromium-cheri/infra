@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df2b4985_7bdb46fa",
+        "filename": "go/src/infra/cros/cmd/caching-backend/nginx-access-log-metrics/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-05-17T21:28:13Z",
+      "side": 1,
+      "message": "Have you considered using response_time for this?",
+      "revId": "0ad1487eca8846c1b74efff9ece44f23365db76a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0327dea_5b3ebd45",
+        "filename": "go/src/infra/cros/cmd/caching-backend/nginx-access-log-metrics/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-05-17T21:28:13Z",
+      "side": 1,
+      "message": "When is requestTime zero?",
+      "revId": "0ad1487eca8846c1b74efff9ece44f23365db76a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
