@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0488427c_c0aebddd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2022-05-17T20:50:56Z",
+      "side": 1,
+      "message": "lgtm with a question.",
+      "revId": "954fc2d6a53224a7d07bfefa9d6c20c309700acb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22f12f68_ae6abdca",
+        "filename": "go/src/infra/cros/recovery/docker/docker.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2022-05-17T20:50:56Z",
+      "side": 1,
+      "message": "\"--\" what is this for?",
+      "range": {
+        "startLine": 103,
+        "startChar": 59,
+        "endLine": 103,
+        "endChar": 65
+      },
+      "revId": "954fc2d6a53224a7d07bfefa9d6c20c309700acb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
