@@ -22,6 +22,30 @@
       },
       "revId": "02c8d63999676d4d69c38271354d2fd895aa8a1c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1655ac5_880afe03",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/auditor.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-05-17T02:00:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e7370df2_841ce649",
+      "range": {
+        "startLine": 242,
+        "startChar": 1,
+        "endLine": 242,
+        "endChar": 3
+      },
+      "revId": "02c8d63999676d4d69c38271354d2fd895aa8a1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
