@@ -34,6 +34,7 @@ import (
 	"infra/appengine/weetbix/internal/resultdb"
 	"infra/appengine/weetbix/internal/services/resultcollector"
 	"infra/appengine/weetbix/internal/tasks/taskspb"
+	weetbixpb "infra/appengine/weetbix/proto/v1"
 	"infra/appengine/weetbix/utils"
 )
 
@@ -161,7 +162,7 @@ func (i *resultIngester) ingestTestResults(ctx context.Context, payload *taskspb
 		taskCounter.Add(ctx, 1, payload.Build.Project, "ignored_no_invocation")
 		return nil
 	}
-	if payload.PresubmitRun != nil && payload.PresubmitRun.Mode != "FULL_RUN" {
+	if payload.PresubmitRun != nil && payload.PresubmitRun.Mode != weetbixpb.PresubmitRunMode_FULL_RUN {
 		// CQ Dry Runs currently add a lot of noise to the analysis, which
 		// the analysis is not yet set up to deal with. Skip for now.
 		logging.Debugf(ctx, "Skipping ingestion of build %s-%d because it was a CQ Dry Run.",
