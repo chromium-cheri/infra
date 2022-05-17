@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07e0a573_0fe4bd93",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-05-17T16:52:27Z",
+      "side": 1,
+      "message": "lgtm, but beware it uses nodejs from 2019",
+      "revId": "df4f7614fad25919af6bda6e0b497fc95fbe9a93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
