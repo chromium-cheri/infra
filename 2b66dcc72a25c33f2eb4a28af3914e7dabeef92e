@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4117cc5_122a71f1",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/testverdictingester/span.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-05-17T01:07:06Z",
+      "side": 1,
+      "message": "Done.\nI want to revise this to include all gerrit changes. I\u0027ll do this in the next CL to minimise conflicts.",
+      "parentUuid": "03a8cbd6_47e11bf4",
+      "range": {
+        "startLine": 64,
+        "startChar": 2,
+        "endLine": 64,
+        "endChar": 28
+      },
+      "revId": "2b66dcc72a25c33f2eb4a28af3914e7dabeef92e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "54caa820_935edfb4",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-05-16T23:53:24Z",
       "side": 1,
       "message": "I see the same pattern in RDB. What\u0027s the reason behind this?",
+      "range": {
+        "startLine": 577,
+        "startChar": 1,
+        "endLine": 577,
+        "endChar": 69
+      },
+      "revId": "2b66dcc72a25c33f2eb4a28af3914e7dabeef92e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "912c3d02_9790a2ed",
+        "filename": "go/src/infra/appengine/weetbix/internal/span/init_db.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 577,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-05-17T01:07:06Z",
+      "side": 1,
+      "message": "Means you can stick a NULL_FILTERED index on it more easily in future.\nAnd storing NULLs in non-key fields uses no space (after compaction), which is a bonus.\nAnyway, thought I would do it on all BOOL fields to be consistent about it.",
+      "parentUuid": "54caa820_935edfb4",
       "range": {
         "startLine": 577,
         "startChar": 1,
