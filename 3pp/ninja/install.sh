@@ -15,5 +15,6 @@ ninja -j $(nproc)
 if [[ $_3PP_PLATFORM == windows* ]]; then
   cp ninja.exe "$PREFIX"
 else
+  # strip command is not available for cross compiling.
   cp ninja "$PREFIX"
 fi
