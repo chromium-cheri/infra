@@ -21,8 +21,8 @@ from google.appengine.api import app_identity
 from google.appengine.api import images
 from google.appengine.api import memcache
 from google.appengine.api import urlfetch
-from third_party import cloudstorage
-from third_party.cloudstorage import errors
+import cloudstorage
+from cloudstorage import errors
 
 from framework import filecontent
 from framework import framework_constants
@@ -87,7 +87,7 @@ def StoreObjectInGCS(
       # Don't log the whole exception because we don't need to see
       # this on the Cloud Error Reporting page.
       logging.info('Got LargeImageError on image with %d bytes', len(content))
-    except Exception, e:
+    except Exception as e:
       # Do not raise exception for incorrectly formed images.
       # See https://bugs.chromium.org/p/monorail/issues/detail?id=597 for more
       # detail.

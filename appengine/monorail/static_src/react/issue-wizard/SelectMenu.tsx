@@ -38,6 +38,7 @@ const useStyles = makeStyles((theme: Theme) => ({
  *
  * @return ReactElement.
  */
+<<<<<<< Updated upstream
 type Props = {
   optionsList: SelectMenuOption[] | null,
   selectedOption: SelectMenuOption | null,
@@ -45,9 +46,11 @@ type Props = {
 };
 
 export default function SelectMenu(props: Props) {
-  const classes = useStyles();
+=======
 
-  const {optionsList, selectedOption, setOption} = props;
+export default function SelectMenu({option, setOption, categories}: {option: string, setOption: Function, categories: ListItem[]}) {
+>>>>>>> Stashed changes
+  const classes = useStyles();
 
   const handleChange = (event: React.ChangeEvent<{ value: unknown }>) => {
     setOption(event.target.value as string);
@@ -60,7 +63,7 @@ export default function SelectMenu(props: Props) {
         select
         label=''
         className={classes.textField}
-        value={selectedOption}
+        value={option}
         onChange={handleChange}
         InputLabelProps={{shrink: false}}
         SelectProps={{
@@ -72,6 +75,7 @@ export default function SelectMenu(props: Props) {
         variant="outlined"
         fullWidth={true}
       >
+<<<<<<< Updated upstream
       {
         optionsList?.map(option => (
           <MenuItem
@@ -90,6 +94,18 @@ export default function SelectMenu(props: Props) {
             </div>
           </MenuItem>))
       }
+=======
+      {categories?.map(option => (
+        <MenuItem
+          className={classes.menu}
+          key={option.value}
+          value={option.value}
+          data-testid="select-menu-item"
+        >
+           {option.label}
+        </MenuItem>
+       ))}
+>>>>>>> Stashed changes
       </TextField>
     </form>
   );

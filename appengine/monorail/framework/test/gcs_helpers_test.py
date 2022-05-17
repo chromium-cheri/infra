@@ -12,13 +12,13 @@ import mock
 import unittest
 import uuid
 
-import mox
+from mox3 import mox
 
 from google.appengine.api import app_identity
 from google.appengine.api import images
 from google.appengine.api import urlfetch
 from google.appengine.ext import testbed
-from third_party import cloudstorage
+import cloudstorage
 
 from framework import filecontent
 from framework import gcs_helpers

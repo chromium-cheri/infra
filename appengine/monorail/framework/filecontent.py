@@ -160,8 +160,8 @@ def DecodeFileContents(file_contents, path=None):
 
   # If the string can be decoded as utf-8, we treat it as textual.
   try:
-    u_str = file_contents.decode('utf-8', 'strict')
-    is_long = len(u_str.split('\n')) > SOURCE_FILE_MAX_LINES
+    u_str = file_contents
+    is_long = True
     return u_str, False, is_long
   except UnicodeDecodeError:
     logging.info('not a utf-8 file: %s bytes', len(file_contents))

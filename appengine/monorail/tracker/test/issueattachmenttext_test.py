@@ -14,7 +14,7 @@ from mock import patch
 
 from google.appengine.ext import testbed
 
-from third_party import cloudstorage
+import cloudstorage
 import ezt
 
 import webapp2

@@ -13,7 +13,7 @@ import unittest
 import logging
 import mock
 
-import mox
+from mox3 import mox
 
 from google.appengine.api import memcache
 from google.appengine.ext import testbed
