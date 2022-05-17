@@ -12,11 +12,6 @@ import (
 	"cloud.google.com/go/spanner"
 	"github.com/golang/mock/gomock"
 	. "github.com/smartystreets/goconvey/convey"
-	"google.golang.org/genproto/protobuf/field_mask"
-	"google.golang.org/protobuf/proto"
-	"google.golang.org/protobuf/types/known/fieldmaskpb"
-	"google.golang.org/protobuf/types/known/timestamppb"
-
 	bbpb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/common/clock"
 	. "go.chromium.org/luci/common/testing/assertions"
@@ -25,14 +20,19 @@ import (
 	"go.chromium.org/luci/server/span"
 	"go.chromium.org/luci/server/tq"
 	_ "go.chromium.org/luci/server/tq/txn/spanner"
+	"google.golang.org/genproto/protobuf/field_mask"
+	"google.golang.org/protobuf/proto"
+	"google.golang.org/protobuf/types/known/fieldmaskpb"
+	"google.golang.org/protobuf/types/known/timestamppb"
 
 	"infra/appengine/weetbix/internal/buildbucket"
 	ctrlpb "infra/appengine/weetbix/internal/ingestion/control/proto"
 	"infra/appengine/weetbix/internal/resultdb"
 	"infra/appengine/weetbix/internal/tasks/taskspb"
+	"infra/appengine/weetbix/internal/testresults"
 	"infra/appengine/weetbix/internal/testutil"
-	"infra/appengine/weetbix/internal/testverdicts"
 	"infra/appengine/weetbix/pbutil"
+	weetbixpb "infra/appengine/weetbix/proto/v1"
 )
 
 func init() {
@@ -73,12 +73,12 @@ func TestIngestTestVerdicts(t *testing.T) {
 			}
 			Convey(`too early`, func() {
 				payload.PartitionTime = timestamppb.New(clock.Now(ctx).Add(25 * time.Hour))
-				err := ingestTestVerdicts(ctx, payload)
+				err := ingestTestResults(ctx, payload)
 				So(err, ShouldErrLike, "too far in the future")
 			})
 			Convey(`too late`, func() {
 				payload.PartitionTime = timestamppb.New(clock.Now(ctx).Add(-91 * 24 * time.Hour))
-				err := ingestTestVerdicts(ctx, payload)
+				err := ingestTestResults(ctx, payload)
 				So(err, ShouldErrLike, "too long ago")
 			})
 		})
@@ -123,6 +123,8 @@ func TestIngestTestVerdicts(t *testing.T) {
 						"variant_hash",
 						"status",
 						"variant",
+						"results.*.result.name",
+						"results.*.result.start_time",
 						"results.*.result.status",
 						"results.*.result.expected",
 						"results.*.result.duration",
@@ -137,75 +139,151 @@ func TestIngestTestVerdicts(t *testing.T) {
 					Id:   bID,
 				},
 				PartitionTime: timestamppb.New(clock.Now(ctx)),
+				PresubmitRun: &ctrlpb.PresubmitResult{
+					PresubmitRunSucceeded: true,
+					Mode:                  weetbixpb.PresubmitRunMode_FULL_RUN,
+					Owner:                 "automation",
+				},
 			}
-			err := ingestTestVerdicts(ctx, payload)
+			err := ingestTestResults(ctx, payload)
 			So(err, ShouldBeNil)
 
 			// Validate IngestedInvocations table is populated.
-			err = testverdicts.ReadIngestedInvocations(span.Single(ctx), spanner.AllKeys(), func(inv *testverdicts.IngestedInvocation) error {
-				So(inv, ShouldResemble, &testverdicts.IngestedInvocation{
+			err = testresults.ReadIngestedInvocations(span.Single(ctx), spanner.AllKeys(), func(inv *testresults.IngestedInvocation) error {
+				So(inv, ShouldResemble, &testresults.IngestedInvocation{
 					Project:                      "chromium",
 					IngestedInvocationID:         "build-87654321",
 					SubRealm:                     "ci",
 					PartitionTime:                payload.PartitionTime.AsTime(),
-					HasUnsubmittedChanges:        false,
-					HasContributedToClSubmission: false,
+					BuildStatus:                  weetbixpb.BuildStatus_BUILD_STATUS_FAILURE,
+					HasContributedToClSubmission: true,
+					Changelist: &testresults.Changelist{
+						Host:     "mygerrit",
+						Change:   12345,
+						Patchset: 5,
+					},
+					PresubmitRun: &testresults.PresubmitRun{
+						Mode:  weetbixpb.PresubmitRunMode_FULL_RUN,
+						Owner: "automation",
+					},
 				})
 				return nil
 			})
 			So(err, ShouldBeNil)
 
-			// Validate TestVerdicts table is populated.
-			tvs := make([]*testverdicts.TestVerdict, 0)
-			err = testverdicts.ReadTestVerdicts(span.Single(ctx), spanner.AllKeys(), func(tv *testverdicts.TestVerdict) error {
-				tvs = append(tvs, tv)
+			trBuilder := testresults.NewTestResult().
+				WithProject("chromium").
+				WithPartitionTime(payload.PartitionTime.AsTime()).
+				WithIngestedInvocationID("build-87654321").
+				WithSubRealm("ci").
+				WithBuildStatus(weetbixpb.BuildStatus_BUILD_STATUS_FAILURE).
+				WithPresubmitRun(&testresults.PresubmitRun{
+					Mode:  weetbixpb.PresubmitRunMode_FULL_RUN,
+					Owner: "automation",
+				}).
+				WithChangelist(&testresults.Changelist{
+					Host:     "mygerrit",
+					Change:   12345,
+					Patchset: 5,
+				}).
+				WithHasContributedToClSubmission(true)
+			expectedTRs := []*testresults.TestResult{
+				trBuilder.WithTestID("test_id_1").
+					WithVariantHash("hash_1").
+					WithRunIndex(0).
+					WithResultIndex(0).
+					WithIsUnexpected(true).
+					WithStatus(weetbixpb.TestResultStatus_FAIL).
+					WithRunDuration(10 * time.Second).
+					WithExonerationStatus(weetbixpb.ExonerationStatus_NOT_EXONERATED).
+					Build(),
+				trBuilder.WithTestID("test_id_1").
+					WithVariantHash("hash_2").
+					WithRunIndex(0).
+					WithResultIndex(0).
+					WithIsUnexpected(false).
+					WithStatus(weetbixpb.TestResultStatus_PASS).
+					WithRunDuration(time.Second).
+					WithExonerationStatus(weetbixpb.ExonerationStatus_NOT_EXONERATED).
+					Build(),
+				trBuilder.WithTestID("test_id_1").
+					WithVariantHash("hash_2").
+					WithRunIndex(0).
+					WithResultIndex(1).
+					WithIsUnexpected(true).
+					WithStatus(weetbixpb.TestResultStatus_FAIL).
+					WithRunDuration(10 * time.Second).
+					WithExonerationStatus(weetbixpb.ExonerationStatus_NOT_EXONERATED).
+					Build(),
+				trBuilder.WithTestID("test_id_2").
+					WithVariantHash("hash_1").
+					WithRunIndex(0).
+					WithResultIndex(0).
+					WithIsUnexpected(false).
+					WithStatus(weetbixpb.TestResultStatus_PASS).
+					WithRunDuration(3 * time.Second).
+					WithExonerationStatus(weetbixpb.ExonerationStatus_NOT_EXONERATED).
+					Build(),
+				trBuilder.WithTestID("test_id_2").
+					WithVariantHash("hash_1").
+					WithRunIndex(0).
+					WithResultIndex(1).
+					WithIsUnexpected(false).
+					WithStatus(weetbixpb.TestResultStatus_PASS).
+					WithRunDuration(time.Second).
+					WithExonerationStatus(weetbixpb.ExonerationStatus_NOT_EXONERATED).
+					Build(),
+				trBuilder.WithTestID("test_id_2").
+					WithVariantHash("hash_1").
+					WithRunIndex(1).
+					WithResultIndex(0).
+					WithIsUnexpected(true).
+					WithStatus(weetbixpb.TestResultStatus_FAIL).
+					WithRunDuration(10 * time.Second).
+					WithExonerationStatus(weetbixpb.ExonerationStatus_NOT_EXONERATED).
+					Build(),
+				trBuilder.WithTestID("test_id_2").
+					WithVariantHash("hash_2").
+					WithRunIndex(0).
+					WithResultIndex(0).
+					WithIsUnexpected(true).
+					WithStatus(weetbixpb.TestResultStatus_FAIL).
+					WithRunDuration(10 * time.Second).
+					WithExonerationStatus(weetbixpb.ExonerationStatus_NOT_EXONERATED).
+					Build(),
+				trBuilder.WithTestID("test_id_2").
+					WithVariantHash("hash_2").
+					WithRunIndex(1).
+					WithResultIndex(0).
+					WithIsUnexpected(false).
+					WithStatus(weetbixpb.TestResultStatus_PASS).
+					WithRunDuration(time.Second).
+					WithExonerationStatus(weetbixpb.ExonerationStatus_NOT_EXONERATED).
+					Build(),
+				trBuilder.WithTestID("test_id_2").
+					WithVariantHash("hash_2").
+					WithRunIndex(1).
+					WithResultIndex(1).
+					WithIsUnexpected(false).
+					WithStatus(weetbixpb.TestResultStatus_PASS).
+					WithRunDuration(2 * time.Second).
+					WithExonerationStatus(weetbixpb.ExonerationStatus_NOT_EXONERATED).
+					Build(),
+			}
+
+			// Validate TestResults table is populated.
+			var actualTRs []*testresults.TestResult
+			err = testresults.ReadTestResults(span.Single(ctx), spanner.AllKeys(), func(tr *testresults.TestResult) error {
+				actualTRs = append(actualTRs, tr)
 				return nil
 			})
 			So(err, ShouldBeNil)
 
-			tvBuilder := testverdicts.NewTestVerdict().
-				WithProject("chromium").
-				WithPartitionTime(payload.PartitionTime.AsTime()).
-				WithIngestedInvocationID("build-87654321").
-				WithSubRealm("ci")
-			So(tvs, ShouldResemble, []*testverdicts.TestVerdict{
-				tvBuilder.WithTestID("test_id_1").
-					WithVariantHash("hash_1").
-					WithExpectedCount(0).
-					WithUnexpectedCount(1).
-					WithSkippedCount(0).
-					WithIsExonerated(false).
-					WithoutPassedAvgDuration().
-					Build(),
-				tvBuilder.WithTestID("test_id_1").
-					WithVariantHash("hash_2").
-					WithExpectedCount(1).
-					WithUnexpectedCount(1).
-					WithSkippedCount(0).
-					WithIsExonerated(false).
-					WithPassedAvgDuration(time.Second).
-					Build(),
-				tvBuilder.WithTestID("test_id_2").
-					WithVariantHash("hash_1").
-					WithExpectedCount(2).
-					WithUnexpectedCount(1).
-					WithSkippedCount(0).
-					WithIsExonerated(false).
-					WithPassedAvgDuration(time.Second * 2).
-					Build(),
-				tvBuilder.WithTestID("test_id_2").
-					WithVariantHash("hash_2").
-					WithExpectedCount(2).
-					WithUnexpectedCount(1).
-					WithSkippedCount(0).
-					WithIsExonerated(true).
-					WithPassedAvgDuration(time.Second).
-					Build(),
-			})
+			So(actualTRs, ShouldResemble, expectedTRs)
 
 			// Validate TestVariantRealms table is populated.
-			tvrs := make([]*testverdicts.TestVariantRealm, 0)
-			err = testverdicts.ReadTestVariantRealms(span.Single(ctx), spanner.AllKeys(), func(tvr *testverdicts.TestVariantRealm) error {
+			tvrs := make([]*testresults.TestVariantRealm, 0)
+			err = testresults.ReadTestVariantRealms(span.Single(ctx), spanner.AllKeys(), func(tvr *testresults.TestVariantRealm) error {
 				tvrs = append(tvrs, tvr)
 				return nil
 			})
@@ -214,7 +292,7 @@ func TestIngestTestVerdicts(t *testing.T) {
 			So(tvrs[1].LastIngestionTime, ShouldNotBeZeroValue)
 			So(tvrs[2].LastIngestionTime, ShouldNotBeZeroValue)
 			So(tvrs[3].LastIngestionTime, ShouldNotBeZeroValue)
-			So(tvrs, ShouldResemble, []*testverdicts.TestVariantRealm{
+			So(tvrs, ShouldResemble, []*testresults.TestVariantRealm{
 				{
 					Project:           "chromium",
 					TestID:            "test_id_1",

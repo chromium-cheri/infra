@@ -96,13 +96,13 @@ func TestShouldIngestForTestVariants(t *testing.T) {
 					Id:     "chromium/1111111111111-1-1111111111111111",
 				},
 				PresubmitRunSucceeded: true,
-				Mode:                  "FULL_RUN",
+				Mode:                  pb.PresubmitRunMode_FULL_RUN,
 			}
 			Convey(`Successful full run`, func() {
 				So(shouldIngestForTestVariants(realm, payload), ShouldBeTrue)
 			})
 			Convey(`Successful dry run`, func() {
-				payload.PresubmitRun.Mode = "DRY_RUN"
+				payload.PresubmitRun.Mode = pb.PresubmitRunMode_DRY_RUN
 				So(shouldIngestForTestVariants(realm, payload), ShouldBeFalse)
 			})
 			Convey(`Failed run`, func() {

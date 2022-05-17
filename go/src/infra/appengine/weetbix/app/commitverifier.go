@@ -111,6 +111,11 @@ func cvPubSubHandlerImpl(ctx context.Context, request *http.Request) (project st
 		owner = "automation"
 	}
 
+	mode, err := parseMode(run.Mode)
+	if err != nil {
+		return project, false, errors.Annotate(err, "failed to parse run mode").Err()
+	}
+
 	presubmitResultByBuildID := make(map[string]*ctlpb.PresubmitResult)
 	for _, tj := range run.Tryjobs {
 		b := tj.GetResult().GetBuildbucket()
@@ -143,7 +148,7 @@ func cvPubSubHandlerImpl(ctx context.Context, request *http.Request) (project st
 				Id:     fmt.Sprintf("%s/%s", project, runID),
 			},
 			PresubmitRunSucceeded: run.Status == cvv0.Run_SUCCEEDED,
-			Mode:                  run.GetMode(),
+			Mode:                  mode,
 			Owner:                 owner,
 			Cls:                   extractRunChangelists(run.Cls),
 			CreationTime:          run.CreateTime,
@@ -156,6 +161,18 @@ func cvPubSubHandlerImpl(ctx context.Context, request *http.Request) (project st
 	}
 
 	return project, true, nil
+}
+
+func parseMode(mode string) (pb.PresubmitRunMode, error) {
+	switch mode {
+	case "FULL_RUN":
+		return pb.PresubmitRunMode_FULL_RUN, nil
+	case "DRY_RUN":
+		return pb.PresubmitRunMode_DRY_RUN, nil
+	case "QUICK_DRY_RUN":
+		return pb.PresubmitRunMode_QUICK_DRY_RUN, nil
+	}
+	return pb.PresubmitRunMode_PRESUBMIT_RUN_MODE_UNSPECIFIED, fmt.Errorf("unknown run mode %q", mode)
 }
 
 func extractRunChangelists(cls []*cvv0.GerritChange) []*pb.Changelist {
