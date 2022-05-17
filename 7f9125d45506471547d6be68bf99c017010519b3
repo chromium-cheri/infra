@@ -70,6 +70,30 @@
       },
       "revId": "7f9125d45506471547d6be68bf99c017010519b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23de238c_2907c229",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/components/dut/add_shivas_flags.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-05-17T22:05:59Z",
+      "side": 1,
+      "message": "Resolving based on in-person chat. Please add a `TODO` here to think about boolean fields.",
+      "parentUuid": "68be694a_ffe1f0cc",
+      "range": {
+        "startLine": 165,
+        "startChar": 2,
+        "endLine": 165,
+        "endChar": 33
+      },
+      "revId": "7f9125d45506471547d6be68bf99c017010519b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
