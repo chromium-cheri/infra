@@ -50,6 +50,24 @@
       "message": "nit: please add test for latest version.",
       "revId": "9329a1f1d34f437b6a998fbeaf5863d439b892fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0daf3425_deb22c78",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/createrepair_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-05-17T01:06:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "18e1dffd_0582dc08",
+      "revId": "9329a1f1d34f437b6a998fbeaf5863d439b892fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
