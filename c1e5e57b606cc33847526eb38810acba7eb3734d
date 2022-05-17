@@ -34,6 +34,24 @@
       "parentUuid": "ecb7af2a_c130a7bd",
       "revId": "c1e5e57b606cc33847526eb38810acba7eb3734d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd23af45_fe14c48a",
+        "filename": "3pp/ninja/install_linux-amd64.sh",
+        "patchSetId": 9
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2022-05-17T08:57:32Z",
+      "side": 1,
+      "message": "https://chromium.googlesource.com/chromium/src/build/+log/refs/heads/main/linux/sysroot_scripts/install-sysroot.py is not changed so often, and when changed it will make binary that targets different version of distro, so I think it\u0027s safer to pin the build repo.",
+      "parentUuid": "4621158b_14003a66",
+      "revId": "c1e5e57b606cc33847526eb38810acba7eb3734d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
