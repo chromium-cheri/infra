@@ -47,6 +47,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c7396e3_f21c86d9",
+        "filename": "go/src/infra/cros/recovery/docker/docker.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-05-17T00:20:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4fd27df0_574c5b0c",
+      "range": {
+        "startLine": 95,
+        "startChar": 67,
+        "endLine": 95,
+        "endChar": 88
+      },
+      "revId": "a0a6dbb095c0e1f3cfc3367c2a4695f95c895fb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a38b0c64_c693dc52",
+        "filename": "go/src/infra/cros/recovery/docker/docker.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-05-17T00:20:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae113964_9ef179a6",
+      "range": {
+        "startLine": 95,
+        "startChar": 49,
+        "endLine": 95,
+        "endChar": 65
+      },
+      "revId": "a0a6dbb095c0e1f3cfc3367c2a4695f95c895fb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7f68efde_ae8f41ee",
@@ -60,6 +108,30 @@
       "writtenOn": "2022-05-17T00:07:13Z",
       "side": 1,
       "message": "Can this ever be nil?",
+      "range": {
+        "startLine": 352,
+        "startChar": 23,
+        "endLine": 352,
+        "endChar": 36
+      },
+      "revId": "a0a6dbb095c0e1f3cfc3367c2a4695f95c895fb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "068fa828_6cb104e4",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-05-17T00:20:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f68efde_ae8f41ee",
       "range": {
         "startLine": 352,
         "startChar": 23,
