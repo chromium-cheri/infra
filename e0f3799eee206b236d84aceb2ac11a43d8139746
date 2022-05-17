@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03e75c58_04985b2d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-05-17T10:11:52Z",
+      "side": 1,
+      "message": "Otabek, this CL is for setting the states needs_replacement based on the hardware state of storage and battery on the DUT.\n\nCan you kindly review this? ",
+      "revId": "e0f3799eee206b236d84aceb2ac11a43d8139746",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
