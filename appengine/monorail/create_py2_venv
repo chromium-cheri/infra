@@ -1,0 +1,31 @@
+#!/usr/bin/env vpython
+
+import os
+import shutil
+import subprocess
+import sys
+
+if len(sys.argv) != 2:
+  print('Usage: %s path', sys.argv[0])
+  sys.exit(1)
+
+print(sys.executable)
+# When vpython is bootstrapping, it makes the py library directory read only.
+# Since updates are needed (pip install virualenv), we need to enable write
+# permissions.
+vpython_dir = os.path.dirname(os.path.dirname(os.path.abspath(sys.executable)))
+for root, dirs, f in os.walk(vpython_dir):
+  for d in dirs:
+    os.chmod(os.path.join(root, d), 0o755)
+
+cmd = [sys.executable, '-m', 'pip', 'install', 'virtualenv']
+proc = subprocess.Popen(cmd)
+proc.communicate()
+
+cmd = [sys.executable, '-m', 'virtualenv', sys.argv[1]]
+proc = subprocess.Popen(cmd)
+proc.communicate()
+
+# We modified the vpython_dir permissions, which isn't recommended.
+# It's only used to bootstrpa venv, so clean it up.
+shutil.rmtree(vpython_dir)
