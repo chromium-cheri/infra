@@ -51,6 +51,24 @@
       "message": "wonder if we need combine computation to do it once for hostname and return both prod/latest values for that? instead do it twice.",
       "revId": "07494f3fafeb41253264195305235ec6f213b3ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c501384c_8e9371a2",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/createrepair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-05-17T01:38:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15a85475_14a64728",
+      "revId": "07494f3fafeb41253264195305235ec6f213b3ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
