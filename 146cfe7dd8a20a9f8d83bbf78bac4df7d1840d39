@@ -16,6 +16,24 @@
       "message": "I think this will block if we\u0027re waiting for a line and receive a signal.\n\nSorry for the goroutine comment.  It is better practice in Go, but it\u0027s harder to get right for this case and the previous version of this code is correct from what I see even if it\u0027s not recommended style.\n\nLet\u0027s solve one issue at a time and not fix the goroutine issue in this CL.\n\nYou can keep the\n\n\tctx :\u003d context.Background()\n\tsetupTsMon(ctx)\n\tdefer shutdownTsMon(ctx)\n\t// We set up context cancellation after tsmon setup because we want tsmon\n\t// to finish flushing.\n\tctx \u003d cancelOnSignals(ctx)\n\t\nAnd the\n\n go func() {...}\n \u003c-ctx.Done()",
       "revId": "146cfe7dd8a20a9f8d83bbf78bac4df7d1840d39",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02dfb87c_5e36fd45",
+        "filename": "go/src/infra/cros/cmd/caching-backend/nginx-access-log-metrics/main.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-05-17T21:54:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1feb91b3_b53770b0",
+      "revId": "146cfe7dd8a20a9f8d83bbf78bac4df7d1840d39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
