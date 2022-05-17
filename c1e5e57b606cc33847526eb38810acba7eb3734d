@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ecb7af2a_c130a7bd",
+        "filename": "3pp/ninja/install_linux-amd64.sh",
+        "patchSetId": 9
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2022-05-17T08:31:22Z",
+      "side": 1,
+      "message": "Should the revision be fixed?\nIt doesn\u0027t have auto roller. So we would need to update it manually.",
+      "revId": "c1e5e57b606cc33847526eb38810acba7eb3734d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
