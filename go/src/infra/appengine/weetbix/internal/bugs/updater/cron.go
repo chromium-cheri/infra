@@ -122,6 +122,9 @@ func UpdateAnalysisAndBugs(ctx context.Context, monorailHost, gcpProject string,
 				statusByProject.Store(project, "disabled")
 				continue
 			}
+			// Assign project to local variable to ensure it can be
+			// accessed correctly inside function closures.
+			project := project
 
 			opts := updateOptions{
 				appID:              gcpProject,
