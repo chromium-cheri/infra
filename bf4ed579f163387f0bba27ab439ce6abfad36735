@@ -1,0 +1,182 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "184625bb_3a7d3db0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-05-18T17:25:09Z",
+      "side": 1,
+      "message": "e log error ",
+      "revId": "bf4ed579f163387f0bba27ab439ce6abfad36735",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76bee704_917b45a5",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/config/config_helpers.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-05-18T17:25:09Z",
+      "side": 1,
+      "message": "nil?",
+      "range": {
+        "startLine": 50,
+        "startChar": 10,
+        "endLine": 50,
+        "endChar": 24
+      },
+      "revId": "bf4ed579f163387f0bba27ab439ce6abfad36735",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e57139e_78f1caea",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/config/config_helpers.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-05-18T17:25:09Z",
+      "side": 1,
+      "message": "not match to return structure",
+      "range": {
+        "startLine": 50,
+        "startChar": 26,
+        "endLine": 50,
+        "endChar": 29
+      },
+      "revId": "bf4ed579f163387f0bba27ab439ce6abfad36735",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2e60bf1_7efa42bd",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/config/config_helpers.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-05-18T17:25:09Z",
+      "side": 1,
+      "message": "`\u0026PermilleData{`?",
+      "range": {
+        "startLine": 54,
+        "startChar": 10,
+        "endLine": 54,
+        "endChar": 22
+      },
+      "revId": "bf4ed579f163387f0bba27ab439ce6abfad36735",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c56f0c84_191a49bf",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/config/config_helpers.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-05-18T17:25:09Z",
+      "side": 1,
+      "message": "please remove as not match to return option.",
+      "range": {
+        "startLine": 60,
+        "startChar": 24,
+        "endLine": 60,
+        "endChar": 32
+      },
+      "revId": "bf4ed579f163387f0bba27ab439ce6abfad36735",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9bfd5a44_abaed249",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/config/config_helpers.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-05-18T17:25:09Z",
+      "side": 1,
+      "message": "nil?",
+      "range": {
+        "startLine": 60,
+        "startChar": 8,
+        "endLine": 60,
+        "endChar": 22
+      },
+      "revId": "bf4ed579f163387f0bba27ab439ce6abfad36735",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07237cc5_0651526f",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/config/config_helpers.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-05-18T17:25:09Z",
+      "side": 1,
+      "message": "please log the error",
+      "range": {
+        "startLine": 67,
+        "startChar": 4,
+        "endLine": 67,
+        "endChar": 7
+      },
+      "revId": "bf4ed579f163387f0bba27ab439ce6abfad36735",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6e6f807_e65b97d8",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/config/config_helpers.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-05-18T17:25:09Z",
+      "side": 1,
+      "message": "nil?",
+      "range": {
+        "startLine": 73,
+        "startChar": 11,
+        "endLine": 73,
+        "endChar": 62
+      },
+      "revId": "bf4ed579f163387f0bba27ab439ce6abfad36735",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
