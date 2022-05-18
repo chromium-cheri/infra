@@ -10,6 +10,7 @@ import (
 	"testing"
 
 	"go.chromium.org/luci/gae/impl/memory"
+	"go.chromium.org/luci/server/auth"
 )
 
 func TestAssetCreateWithValidData(t *testing.T) {
@@ -25,7 +26,8 @@ func TestAssetCreateWithValidData(t *testing.T) {
 		t.Errorf("TestAssetCreateWithValidData error = %v", err)
 	}
 	if entity.GetName() != req.GetName() ||
-		entity.GetDescription() != req.GetDescription() {
+		entity.GetDescription() != req.GetDescription() ||
+		entity.GetCreatedBy() != auth.CurrentUser(ctx).Email {
 		t.Errorf("TestAssetCreateWithValidData() = recieved %v, send %v", entity, req)
 	}
 }
