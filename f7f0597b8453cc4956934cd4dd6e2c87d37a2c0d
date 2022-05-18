@@ -16,6 +16,24 @@
       "message": "lgtm, but there\u0027s a chance we\u0027ll need to revert that, because some never versions of packages it pulls may not work in Appengine environment",
       "revId": "f7f0597b8453cc4956934cd4dd6e2c87d37a2c0d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f78d949_391f69ab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1379860
+      },
+      "writtenOn": "2022-05-18T00:00:29Z",
+      "side": 1,
+      "message": "Ack, thanks for the heads up!",
+      "parentUuid": "64c8b2aa_2cace8f0",
+      "revId": "f7f0597b8453cc4956934cd4dd6e2c87d37a2c0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
