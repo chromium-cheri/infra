@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d6d1f53_f6b13eaa",
+        "filename": "go/src/infra/chromium/bootstrapper/gob/gob.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2022-05-18T18:27:58Z",
+      "side": 1,
+      "message": "I\u0027m just now recalling the custom git binary we put on all the bots that wraps the actual git binary. It has some backoffs too to avoid the same flakiness:\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/infra/tools/git/main.go;drc\u003de259f8f0d35641808133a60d586599e2c866f9e0;l\u003d169\n\nI\u0027m fine with this too, just FYI",
+      "revId": "d7ba076fbd4818423dfb0ea8735691d32c40c5e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
