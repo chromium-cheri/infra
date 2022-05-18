@@ -56,6 +56,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5535a42d_567dc5d7",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/config/config_helpers.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-05-18T21:31:35Z",
+      "side": 1,
+      "message": "This is WRONG! (Good catch, Ashish) The pattern must include \"^\" OR \"$\".",
+      "range": {
+        "startLine": 27,
+        "startChar": 1,
+        "endLine": 32,
+        "endChar": 2
+      },
+      "revId": "dcc6821f55de7afd6554e7b9a06c63f4d8fb4ff2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8bb0c102_2b5e7b26",
         "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/config/config_helpers.go",
         "patchSetId": 15
