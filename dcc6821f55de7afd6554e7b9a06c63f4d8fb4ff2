@@ -74,6 +74,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e4e04b6a_dd274acf",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/config/config_helpers.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-05-18T21:44:47Z",
+      "side": 1,
+      "message": "These errors will cause us to reject the *config* as invalid. Which is a little bit different than skipping over a match that simply doesn\u0027t apply.",
+      "parentUuid": "fe012b13_ec5ea5e8",
+      "revId": "dcc6821f55de7afd6554e7b9a06c63f4d8fb4ff2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5535a42d_567dc5d7",
         "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/config/config_helpers.go",
         "patchSetId": 15
