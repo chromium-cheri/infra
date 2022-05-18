@@ -25,6 +25,12 @@ SYSROOT="${BASEDIR}/chromium_build/linux/debian_bullseye_amd64-sysroot"
 LIB_PATH="${SYSROOT}/usr/lib/x86_64-linux-gnu"
 INCLUDE_PATH="${SYSROOT}/usr/include/x86_64-linux-gnu"
 
+# Fetch Chromium's clang
+git clone https://chromium.googlesource.com/chromium/src/tools/clang chromium_clang
+./chromium_clang/scripts/update.py --output-dir ./chromium_clang
+CLANG_PATH="${BASEDIR}/chromium_clang/bin/clang++"
+
+CXX="$CLANG_PATH" \
 CFLAGS="--sysroot=${SYSROOT} -I${INCLUDE_PATH}" \
 LDFLAGS="--sysroot=${SYSROOT} -B${LIB_PATH}" \
   ./configure.py --bootstrap
