@@ -347,8 +347,8 @@ class ServletRegistry(object):
             # These are only shown to users if specific conditions are met.
             urls.EXCESSIVE_ACTIVITY:
                 excessiveactivity.ExcessiveActivity,
-            urls.BANNED:
-                banned.Banned,
+            # urls.BANNED:
+            #     banned.Banned,
             urls.PROJECT_MOVED:
                 moved.ProjectMoved,
 

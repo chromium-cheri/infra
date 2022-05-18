@@ -18,11 +18,11 @@ import logging
 
 import ezt
 
-from framework import permissions
+from framework import flaskservlet, permissions
 from framework import servlet
 
 
-class Banned(servlet.Servlet):
+class Banned(flaskservlet.FlaskServlet):
   """The Banned page shows a message explaining that the user is banned."""
 
   _PAGE_TEMPLATE = 'framework/banned-page.ezt'
@@ -52,3 +52,6 @@ class Banned(servlet.Servlet):
         # user back to this page after they sign out.
         'currentPageURLEncoded': None,
         }
+
+  def GetNoAccessPage(self, **kwargs):
+    return self.handler(**kwargs)
