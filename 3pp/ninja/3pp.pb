@@ -34,6 +34,8 @@ create {
 
 create {
   platform_re: "linux-amd64"
+  # manylinux2014 is too old so that chromium's clang++ can't find GLIBC2.27.
+  no_docker_env: true
   build {
     install: "install_linux-amd64.sh"
   }
