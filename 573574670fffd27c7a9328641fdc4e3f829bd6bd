@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "732af870_2b3004f6",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/config/config_helpers.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-05-18T17:06:38Z",
+      "side": 1,
+      "message": "fixed in latest patchset.",
+      "parentUuid": "fe94e089_9cff86c4",
+      "revId": "573574670fffd27c7a9328641fdc4e3f829bd6bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "23891f82_ba15f4df",
@@ -66,6 +84,30 @@
       "writtenOn": "2022-05-17T22:46:16Z",
       "side": 1,
       "message": "what is it?",
+      "range": {
+        "startLine": 23,
+        "startChar": 1,
+        "endLine": 23,
+        "endChar": 24
+      },
+      "revId": "573574670fffd27c7a9328641fdc4e3f829bd6bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6b51c45_54e458f9",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/config/config_helpers.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-05-18T17:06:38Z",
+      "side": 1,
+      "message": "I got rid off this field.",
+      "parentUuid": "23891f82_ba15f4df",
       "range": {
         "startLine": 23,
         "startChar": 1,
@@ -99,6 +141,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb1dae64_b9b2d33a",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/config/config_helpers.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-05-18T17:06:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9523a048_683d3549",
+      "range": {
+        "startLine": 41,
+        "startChar": 55,
+        "endLine": 41,
+        "endChar": 82
+      },
+      "revId": "573574670fffd27c7a9328641fdc4e3f829bd6bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "64e8a0d4_369feb95",
@@ -112,6 +178,30 @@
       "writtenOn": "2022-05-17T22:46:16Z",
       "side": 1,
       "message": "please add detail and example why that is revers. \n\nhonestly i missed it in proto as it easy to look from top to down alwasy",
+      "range": {
+        "startLine": 43,
+        "startChar": 1,
+        "endLine": 43,
+        "endChar": 43
+      },
+      "revId": "573574670fffd27c7a9328641fdc4e3f829bd6bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ee75171_03ef717f",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/config/config_helpers.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-05-18T17:06:38Z",
+      "side": 1,
+      "message": "Added comment.",
+      "parentUuid": "64e8a0d4_369feb95",
       "range": {
         "startLine": 43,
         "startChar": 1,
