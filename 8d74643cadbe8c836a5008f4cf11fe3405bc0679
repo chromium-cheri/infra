@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0c289a5_d1d60104",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2022-05-18T20:01:46Z",
+      "side": 1,
+      "message": "What is the next step after this CL? I was curious because there\u0027s a lot of commented code",
+      "revId": "8d74643cadbe8c836a5008f4cf11fe3405bc0679",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec0eab5a_ea8d0a23",
+        "filename": "appengine/monorail/flaskregisterpages.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2022-05-18T20:01:46Z",
+      "side": 1,
+      "message": "Should this be commented out or deleted since it\u0027s not used yet?",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 33
+      },
+      "revId": "8d74643cadbe8c836a5008f4cf11fe3405bc0679",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
