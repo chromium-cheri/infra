@@ -20,6 +20,9 @@ create {
   }
 
   build {
+    # ninja is built without docker,
+    # and cmake also should be built in the same environment.
+    no_docker_env: true
     tool: "build_support/cmake_bootstrap"
     tool: "tools/ninja"
   }
