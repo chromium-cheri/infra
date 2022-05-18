@@ -33,6 +33,24 @@
       "message": "mkdir chromium_build\n (cd chromium_build \u0026\u0026\n  git init . \u0026\u0026\n  git remote add origin https://chromium.googlesource.com/chromium/src/build \u0026\u0026\n  git fetch --depth\u003d1 origin \"$CHROMIUM_BUILD_REVISION\" \u0026\u0026\n  git checkout \"$CHROMIUM_BUILD_REVISION\" \u0026\u0026\n  ./linux/sysroot_scripts/install-sysroot.py --arch\u003dx64\n )\n?",
       "revId": "56cc065b6267a9117d17fbec97576ce6265da642",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b2f0c76_2cb3c809",
+        "filename": "3pp/ninja/install_linux-amd64.sh",
+        "patchSetId": 11
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2022-05-18T07:20:34Z",
+      "side": 1,
+      "message": "Looks better. thanks.",
+      "parentUuid": "fe06c835_f6b14f35",
+      "revId": "56cc065b6267a9117d17fbec97576ce6265da642",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
