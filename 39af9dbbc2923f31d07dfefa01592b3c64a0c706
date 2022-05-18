@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4937a36_7f9e1a4a",
+        "filename": "go/src/infra/tools/vpython_ng/pkg/application/application.go",
+        "patchSetId": 23
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2022-05-18T01:27:14Z",
+      "side": 1,
+      "message": "\u003e \"userful\" is a possible misspelling of \"useful\".\n\nPlease fix.",
+      "parentUuid": "3acb7676_e708749f",
+      "range": {
+        "startLine": 90,
+        "startChar": 4,
+        "endLine": 90,
+        "endChar": 11
+      },
+      "revId": "39af9dbbc2923f31d07dfefa01592b3c64a0c706",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -52,6 +52,24 @@
       "parentUuid": "885a53ea_e880146e",
       "revId": "4e0830466ae64da4a6289c9f7750fc1197678085",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ae25d98_90b77e00",
+        "filename": "go/src/infra/libs/cipkg/buildcontext.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2022-05-18T01:27:14Z",
+      "side": 1,
+      "message": "Updated the comments for RLock interface to explicitly state \"RLock only succeeds if package is available\".",
+      "parentUuid": "ab119171_48a21075",
+      "revId": "4e0830466ae64da4a6289c9f7750fc1197678085",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
