@@ -12,6 +12,7 @@ import (
 
 	"github.com/google/uuid"
 	"go.chromium.org/luci/gae/service/datastore"
+	"go.chromium.org/luci/server/auth"
 	emptypb "google.golang.org/protobuf/types/known/emptypb"
 	timestamppb "google.golang.org/protobuf/types/known/timestamppb"
 )
@@ -33,6 +34,7 @@ func (e *AssetHandler) Create(ctx context.Context, req *CreateAssetRequest) (*pr
 		Name:        req.GetName(),
 		Description: req.GetDescription(),
 		CreatedAt:   currentTime,
+		CreatedBy:   auth.CurrentUser(ctx).Email,
 	})
 	if err != nil {
 		return nil, err
@@ -60,6 +62,7 @@ func (e *AssetHandler) Update(ctx context.Context, req *UpdateAssetRequest) (*pr
 			return err
 		}
 		asset.ModifiedAt = timestamppb.Now()
+		asset.ModifiedBy = auth.CurrentUser(ctx).Email
 		err := datastore.Put(ctx, id, &asset)
 		return err
 	}, nil)
