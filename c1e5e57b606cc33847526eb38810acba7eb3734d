@@ -70,6 +70,24 @@
       "parentUuid": "bd23af45_fe14c48a",
       "revId": "c1e5e57b606cc33847526eb38810acba7eb3734d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f45ee6e1_f187429f",
+        "filename": "3pp/ninja/install_linux-amd64.sh",
+        "patchSetId": 9
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2022-05-18T06:10:48Z",
+      "side": 1,
+      "message": "\u003e Let me fix the revision.\n\nDone.\n\n\u003e And thank you Takuto for the suggestion that downloads only the script.\n\u003e That should be faster.\n\nThe script also requires a json file in the repo.\nSo I keep cloning the repo.",
+      "parentUuid": "a7206520_802b261f",
+      "revId": "c1e5e57b606cc33847526eb38810acba7eb3734d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
