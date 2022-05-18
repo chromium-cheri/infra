@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ed3c511_4c2acdd7",
+        "filename": "go/src/infra/cros/cmd/caching-backend/nginx-access-log-metrics/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-05-18T17:24:46Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "06551470_fba815b4",
+      "revId": "0ad1487eca8846c1b74efff9ece44f23365db76a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c0327dea_5b3ebd45",
@@ -67,6 +85,24 @@
       "side": 1,
       "message": "Theoretically it is always bigger than zero. But the value is parsed from logs, so I added the check here to prevent bad input.\n\n(Maybe I should add a comment to explain this.)",
       "parentUuid": "c0327dea_5b3ebd45",
+      "revId": "0ad1487eca8846c1b74efff9ece44f23365db76a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7a755d5_245cde33",
+        "filename": "go/src/infra/cros/cmd/caching-backend/nginx-access-log-metrics/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-05-18T17:24:46Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0e405708_97f6e26c",
       "revId": "0ad1487eca8846c1b74efff9ece44f23365db76a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
