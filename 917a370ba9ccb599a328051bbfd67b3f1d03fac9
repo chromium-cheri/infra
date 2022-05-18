@@ -22,6 +22,30 @@
       },
       "revId": "917a370ba9ccb599a328051bbfd67b3f1d03fac9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "364c230a_65d569be",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-05-18T19:02:02Z",
+      "side": 1,
+      "message": "I was worried that it would end up doing a ton of extra work... though I guess tricium is going to filter the comments anyway? I\u0027ll start with that then.",
+      "parentUuid": "e42985a5_89f6472f",
+      "range": {
+        "startLine": 10,
+        "startChar": 14,
+        "endLine": 12,
+        "endChar": 7
+      },
+      "revId": "917a370ba9ccb599a328051bbfd67b3f1d03fac9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
