@@ -72,6 +72,12 @@ message ListAssetsRequest {
 
   // Page token from a previous page's ListAssetsResponse
   string page_token = 3;
+
+  // Filterings for the asset
+  string filter = 4;
+
+  // Fields to be sorted by
+  string order_by = 5;
 }
 
 // Response to ListAssetsRequest.

@@ -9,6 +9,7 @@ import (
 	"errors"
 	proto "infra/appengine/poros/api/proto"
 	"os"
+	"strings"
 
 	"github.com/google/uuid"
 	"go.chromium.org/luci/gae/service/datastore"
@@ -88,6 +89,10 @@ func (e *AssetHandler) List(ctx context.Context, in *ListAssetsRequest) (*ListAs
 	assets := []proto.AssetEntity{}
 	res := &ListAssetsResponse{}
 	query := datastore.NewQuery("AssetEntity")
+	filter := in.GetFilter()
+	query = AddQueryFilter(query, filter)
+	orderBy := in.GetOrderBy()
+	query = AddQueryOrderBy(query, orderBy)
 	err := datastore.GetAll(ctx, query, &assets)
 	if err != nil {
 		return nil, err
@@ -114,4 +119,40 @@ func getById(ctx context.Context, id string) (*proto.AssetEntity, error) {
 		return nil, err
 	}
 	return asset, nil
+}
+
+func AddQueryFilter(query *datastore.Query, filter string) *datastore.Query {
+	filterList := strings.Split(filter, " AND ")
+	for _, element := range filterList {
+		if element == "" {
+			continue
+		}
+		seg := strings.Split(element, " ")
+		field, operator, value := seg[0], seg[1], seg[2]
+		if operator == "=" {
+			query = query.Eq(field, value)
+		} else if operator == ">" {
+			query = query.Gt(field, value)
+		} else if operator == "<" {
+			query = query.Lt(field, value)
+		}
+	}
+	return query
+}
+
+func AddQueryOrderBy(query *datastore.Query, orderBy string) *datastore.Query {
+	orderList := strings.Split(orderBy, ",")
+	for _, element := range orderList {
+		if element == "" {
+			continue
+		}
+		seg := strings.Split(element, " ")
+		field, order := seg[0], seg[1]
+		if order == "desc" {
+			query = query.Order("-" + field)
+		} else if order == "asc" {
+			query = query.Order(field)
+		}
+	}
+	return query
 }

@@ -253,6 +253,10 @@ type ListAssetsRequest struct {
 	PageSize int32 `protobuf:"varint,2,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
 	// Page token from a previous page's ListAssetsResponse
 	PageToken string `protobuf:"bytes,3,opt,name=page_token,json=pageToken,proto3" json:"page_token,omitempty"`
+	// Filterings for the asset
+	Filter string
+	// Fields to be sorted by
+	OrderBy string
 }
 
 func (x *ListAssetsRequest) Reset() {
@@ -304,6 +308,20 @@ func (x *ListAssetsRequest) GetPageSize() int32 {
 func (x *ListAssetsRequest) GetPageToken() string {
 	if x != nil {
 		return x.PageToken
+	}
+	return ""
+}
+
+func (x *ListAssetsRequest) GetFilter() string {
+	if x != nil {
+		return x.Filter
+	}
+	return ""
+}
+
+func (x *ListAssetsRequest) GetOrderBy() string {
+	if x != nil {
+		return x.OrderBy
 	}
 	return ""
 }
