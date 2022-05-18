@@ -52,6 +52,24 @@
       "parentUuid": "4621158b_14003a66",
       "revId": "c1e5e57b606cc33847526eb38810acba7eb3734d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7206520_802b261f",
+        "filename": "3pp/ninja/install_linux-amd64.sh",
+        "patchSetId": 9
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2022-05-18T00:34:51Z",
+      "side": 1,
+      "message": "\u003e not changed so often\nTrue. It seems only once a year or so.\n\nLet me fix the revision.\n\nAnd thank you Takuto for the suggestion that downloads only the script.\nThat should be faster.",
+      "parentUuid": "bd23af45_fe14c48a",
+      "revId": "c1e5e57b606cc33847526eb38810acba7eb3734d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
