@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9954cf2_72cbc0b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-05-18T17:52:48Z",
+      "side": 1,
+      "message": "LGTM % question",
+      "revId": "d4a43a51019e6eadb0296681acbe82ac055b2c5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47b55d8f_2990882b",
+        "filename": "go/src/infra/cros/recovery/internal/execs/dut/dut_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-05-18T17:52:48Z",
+      "side": 1,
+      "message": "Why are we normalizing to lowercase here?",
+      "revId": "d4a43a51019e6eadb0296681acbe82ac055b2c5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
