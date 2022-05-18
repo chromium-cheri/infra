@@ -10,6 +10,7 @@ set -o pipefail
 PREFIX="$1"
 
 ./configure.py --bootstrap
+./ninja all
 if [[ $_3PP_PLATFORM == windows* ]]; then
   cp ninja.exe "$PREFIX"
 else
