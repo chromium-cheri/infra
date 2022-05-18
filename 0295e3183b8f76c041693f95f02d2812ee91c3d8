@@ -101,6 +101,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "75850c6b_73a2ad8c",
+        "filename": "go/src/infra/libs/cipkg/builtins/cipd.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2022-05-18T03:52:43Z",
+      "side": 1,
+      "message": "Ack. This requires adding support for runtime hooks in the framework. Will change it in a seperated CL.",
+      "parentUuid": "04230b51_d37b1db8",
+      "revId": "0295e3183b8f76c041693f95f02d2812ee91c3d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4dd26c65_9ed300cc",
@@ -132,6 +150,24 @@
       "side": 1,
       "message": "Updated. builtin builders should come with their own generators.",
       "parentUuid": "4dd26c65_9ed300cc",
+      "revId": "0295e3183b8f76c041693f95f02d2812ee91c3d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "449456da_d4418119",
+        "filename": "go/src/infra/libs/cipkg/derivation.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2022-05-18T03:52:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1418920b_5599f813",
       "revId": "0295e3183b8f76c041693f95f02d2812ee91c3d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
