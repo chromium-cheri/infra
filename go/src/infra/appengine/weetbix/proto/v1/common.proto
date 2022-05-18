@@ -284,3 +284,17 @@ enum SubmittedFilter {
   // Only include test verdicts that have unsubmitted changes.
   ONLY_UNSUBMITTED = 2;
 }
+
+enum PresubmitRunMode {
+  // A presubmit run must not have this status.
+  PRESUBMIT_RUN_MODE_UNSPECIFIED = 0;
+
+  // Run all tests but do not submit.
+  DRY_RUN = 1;
+
+  // Run all tests and potentially submit.
+  FULL_RUN = 2;
+
+  // Run some tests but do not submit. See crbug/1189817.
+  QUICK_DRY_RUN = 3;
+}

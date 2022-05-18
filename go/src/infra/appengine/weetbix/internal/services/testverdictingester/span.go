@@ -68,6 +68,14 @@ func extractIngestedInvocation(task *taskspb.IngestTestVerdicts, build *bbpb.Bui
 		})
 	}
 
+	var presubmitRun *testresults.PresubmitRun
+	if task.PresubmitRun != nil {
+		presubmitRun = &testresults.PresubmitRun{
+			Mode:  task.PresubmitRun.Mode,
+			Owner: task.PresubmitRun.Owner,
+		}
+	}
+
 	return &testresults.IngestedInvocation{
 		Project:                      proj,
 		IngestedInvocationID:         invID,
@@ -76,6 +84,7 @@ func extractIngestedInvocation(task *taskspb.IngestTestVerdicts, build *bbpb.Bui
 		BuildStatus:                  buildStatus,
 		HasContributedToClSubmission: contributedToCLSubmission,
 		Changelists:                  changelists,
+		PresubmitRun:                 presubmitRun,
 	}, nil
 }
 
@@ -152,6 +161,7 @@ func batchTestResults(inv *testresults.IngestedInvocation, inputC chan []*rdbpb.
 						BuildStatus:                  inv.BuildStatus,
 						HasContributedToClSubmission: inv.HasContributedToClSubmission,
 						Changelists:                  inv.Changelists,
+						PresubmitRun:                 inv.PresubmitRun,
 					}
 					if inputTR.Result.Duration != nil {
 						d := new(time.Duration)
