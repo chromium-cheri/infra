@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c719576a_d50e280c",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/config/config_helpers.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2022-05-18T20:57:21Z",
+      "side": 1,
+      "message": "If you always want the pattern to include `^` and `$` then why not just add it for the user instead and not ask them to pass it at all. (Depending on how you feel you can tolerate them being passed correctly.)",
+      "revId": "dcc6821f55de7afd6554e7b9a06c63f4d8fb4ff2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bb0c102_2b5e7b26",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/config/config_helpers.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2022-05-18T20:57:21Z",
+      "side": 1,
+      "message": "Why subtract this way? Seems unusual.",
+      "revId": "dcc6821f55de7afd6554e7b9a06c63f4d8fb4ff2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
