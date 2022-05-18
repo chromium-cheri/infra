@@ -33,6 +33,24 @@
       "message": "Why are we normalizing to lowercase here?",
       "revId": "d4a43a51019e6eadb0296681acbe82ac055b2c5f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "159bb359_85cf3afe",
+        "filename": "go/src/infra/cros/recovery/internal/execs/dut/dut_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-05-18T17:53:23Z",
+      "side": 1,
+      "message": "the state used from dutstate wher all of them in lower case.",
+      "parentUuid": "47b55d8f_2990882b",
+      "revId": "d4a43a51019e6eadb0296681acbe82ac055b2c5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
