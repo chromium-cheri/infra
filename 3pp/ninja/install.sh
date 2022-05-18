@@ -11,7 +11,8 @@ PREFIX="$1"
 
 # Cross compiling; rely on `ninja` in $PATH.
 ./configure.py
-ninja -j $(nproc)
+ninja -j $(nproc) all
+./ninja_test
 if [[ $_3PP_PLATFORM == windows* ]]; then
   cp ninja.exe "$PREFIX"
 else
