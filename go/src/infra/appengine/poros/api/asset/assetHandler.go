@@ -10,6 +10,8 @@ import (
 	proto "infra/appengine/poros/api/proto"
 	"os"
 
+	"strings"
+
 	"github.com/google/uuid"
 	"go.chromium.org/luci/gae/service/datastore"
 	emptypb "google.golang.org/protobuf/types/known/emptypb"
@@ -81,6 +83,42 @@ func (e *AssetHandler) Delete(ctx context.Context, req *DeleteAssetRequest) (*em
 	return &emptypb.Empty{}, nil
 }
 
+func AddQueryFilter(query *datastore.Query, filter string) *datastore.Query {
+	filterList := strings.Split(filter, " AND ")
+	for _, element := range filterList {
+		if element == "" {
+			continue
+		}
+		seg := strings.Split(element, " ")
+		field, operator, value := seg[0], seg[1], seg[2]
+		if operator == "=" {
+			query = query.Eq(field, value)
+		} else if operator == ">" {
+			query = query.Gt(field, value)
+		} else if operator == "<" {
+			query = query.Lt(field, value)
+		}
+	}
+	return query
+}
+
+func AddQueryOrderBy(query *datastore.Query, orderBy string) *datastore.Query {
+	orderList := strings.Split(orderBy, ",")
+	for _, element := range orderList {
+		if element == "" {
+			continue
+		}
+		seg := strings.Split(element, " ")
+		field, order := seg[0], seg[1]
+		if order == "desc" {
+			query = query.Order("-" + field)
+		} else if order == "asc" {
+			query = query.Order(field)
+		}
+	}
+	return query
+}
+
 // Lists all Assets.
 func (e *AssetHandler) List(ctx context.Context, in *ListAssetsRequest) (*ListAssetsResponse, error) {
 	// TODO: crbug/1318606 - Implement Asset List functionality with filter,
@@ -88,6 +126,10 @@ func (e *AssetHandler) List(ctx context.Context, in *ListAssetsRequest) (*ListAs
 	assets := []proto.AssetEntity{}
 	res := &ListAssetsResponse{}
 	query := datastore.NewQuery("AssetEntity")
+	filter := in.GetFilter()
+	query = AddQueryFilter(query, filter)
+	orderBy := in.GetOrderBy()
+	query = AddQueryOrderBy(query, orderBy)
 	err := datastore.GetAll(ctx, query, &assets)
 	if err != nil {
 		return nil, err

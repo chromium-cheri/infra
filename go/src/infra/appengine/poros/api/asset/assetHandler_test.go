@@ -82,3 +82,145 @@ func TestGetAssetWithValidData(t *testing.T) {
 		t.Errorf("TestGetAssetWithValidData() = recieved %v, send %v", readEntity, entity)
 	}
 }
+
+/* unit test commented out for now
+func TestListAssetWithValidFilter(t *testing.T) {
+	ctx := memory.Use(context.Background())
+	handler := &AssetHandler{}
+	createRequest1 := &CreateAssetRequest{
+		Name:        "Test Asset1",
+		Description: "Test Asset description1",
+	}
+	entity1, err1 := handler.Create(ctx, createRequest1)
+	if err1 != nil {
+		t.Errorf("TestListAssetWithValidFilter error = %v", err1)
+	}
+	createRequest2 := &CreateAssetRequest{
+		Name:        "Test Asset2",
+		Description: "Test Asset description2",
+	}
+	_, err2 := handler.Create(ctx, createRequest2)
+	if err2 != nil {
+		t.Errorf("TestListAssetWithValidFilter error = %v", err2)
+	}
+	filter := "Name = " + entity1.GetName() + " AND " + "Description = " + entity1.GetDescription()
+	listRequest := &ListAssetsRequest{
+		Filter: filter,
+	}
+	listResponse, err := handler.List(ctx, listRequest)
+	readEntity := listResponse.GetAssets()
+
+	if err != nil {
+		t.Errorf("TestListAssetWithValidFilter error = %v", err)
+	}
+	expected := [1]*proto.AssetEntity{entity1}
+	if !reflect.DeepEqual(expected, readEntity) {
+		t.Errorf("TestListAssetWithValidFilter() = recieved %v, expected %v", readEntity, expected)
+	}
+}
+
+func TestListAssetWithNoFilter(t *testing.T) {
+	ctx := memory.Use(context.Background())
+	handler := &AssetHandler{}
+	createRequest1 := &CreateAssetRequest{
+		Name:        "Test Asset1",
+		Description: "Test Asset description1",
+	}
+	entity1, err1 := handler.Create(ctx, createRequest1)
+	if err1 != nil {
+		t.Errorf("TestListAssetWithNoFilter error = %v", err1)
+	}
+	createRequest2 := &CreateAssetRequest{
+		Name:        "Test Asset2",
+		Description: "Test Asset description2",
+	}
+	entity2, err2 := handler.Create(ctx, createRequest2)
+	if err2 != nil {
+		t.Errorf("TestListAssetWithNoFilter error = %v", err2)
+	}
+	filter := ""
+	listRequest := &ListAssetsRequest{
+		Filter: filter,
+	}
+	listResponse, err := handler.List(ctx, listRequest)
+	readEntity := listResponse.GetAssets()
+
+	if err != nil {
+		t.Errorf("TestListAssetWithNoFilter error = %v", err)
+	}
+	expected := [2]*proto.AssetEntity{entity1, entity2}
+	if !reflect.DeepEqual(expected, readEntity) {
+		t.Errorf("TestListAssetWithNoFilter() = recieved %v, expected %v", readEntity, expected)
+	}
+}
+
+func TestListAssetWithValidOrderBy(t *testing.T) {
+	ctx := memory.Use(context.Background())
+	handler := &AssetHandler{}
+	createRequest1 := &CreateAssetRequest{
+		Name:        "Test Asset1",
+		Description: "Test Asset description1",
+	}
+	entity1, err1 := handler.Create(ctx, createRequest1)
+	if err1 != nil {
+		t.Errorf("TestListAssetWithValidOrderBy error = %v", err1)
+	}
+	createRequest2 := &CreateAssetRequest{
+		Name:        "Test Asset2",
+		Description: "Test Asset description2",
+	}
+	entity2, err2 := handler.Create(ctx, createRequest2)
+	if err2 != nil {
+		t.Errorf("TestListAssetWithValidOrderBy error = %v", err2)
+	}
+	orderBy := "Name desc"
+	listRequest := &ListAssetsRequest{
+		OrderBy: orderBy,
+	}
+	listResponse, err := handler.List(ctx, listRequest)
+	readEntity := listResponse.GetAssets()
+
+	if err != nil {
+		t.Errorf("TestListAssetWithValidOrderBy error = %v", err)
+	}
+	expected := [2]*proto.AssetEntity{entity2, entity1}
+	if !reflect.DeepEqual(expected, readEntity) {
+		t.Errorf("TestListAssetWithValidOrderBy() = recieved %v, expected %v", readEntity, expected)
+	}
+}
+
+func TestListAssetWithNoOrderBy(t *testing.T) {
+	ctx := memory.Use(context.Background())
+	handler := &AssetHandler{}
+	createRequest1 := &CreateAssetRequest{
+		Name:        "Test Asset1",
+		Description: "Test Asset description1",
+	}
+	entity1, err1 := handler.Create(ctx, createRequest1)
+	if err1 != nil {
+		t.Errorf("TestListAssetWithNoOrderBy error = %v", err1)
+	}
+	createRequest2 := &CreateAssetRequest{
+		Name:        "Test Asset2",
+		Description: "Test Asset description2",
+	}
+	entity2, err2 := handler.Create(ctx, createRequest2)
+	if err2 != nil {
+		t.Errorf("TestListAssetWithNoOrderBy error = %v", err2)
+	}
+	orderBy := ""
+	listRequest := &ListAssetsRequest{
+		OrderBy: orderBy,
+	}
+	listResponse, err := handler.List(ctx, listRequest)
+	readEntity := listResponse.GetAssets()
+
+	if err != nil {
+		t.Errorf("TestListAssetWithNoOrderBy error = %v", err)
+	}
+	expected := [2]*proto.AssetEntity{entity1, entity2}
+	if !reflect.DeepEqual(expected, readEntity) {
+		t.Errorf("TestListAssetWithNoOrderBy() = recieved %v, expected %v", readEntity, expected)
+	}
+}
+*/
