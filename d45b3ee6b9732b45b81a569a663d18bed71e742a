@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0181cff1_48ab3bd4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-05-18T03:17:42Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "d45b3ee6b9732b45b81a569a663d18bed71e742a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f14752dc_dd564c0b",
+        "filename": "go/src/infra/cros/recovery/internal/execs/dut/dut_state_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-05-18T03:17:42Z",
+      "side": 1,
+      "message": "nit: for readability to avoid to make levels\n```\nmatched :\u003d info.RunArgs.DUT.State \u003d\u003d dutstate.State(expectedState)\nif matched \u0026\u0026 invertResult {\n\treturn errors.Reason(\"dut state match: state %s matches the expected state\", info.RunArgs.DUT.State).Err()\n} else if !matched \u0026\u0026 !invertResult {\n\treturn errors.Reason(\"dut state match: state %s does not match the expected state %s.\", info.RunArgs.DUT.State, expectedState).Err()\n}\nreturn nil\n```",
+      "range": {
+        "startLine": 48,
+        "startChar": 1,
+        "endLine": 56,
+        "endChar": 2
+      },
+      "revId": "d45b3ee6b9732b45b81a569a663d18bed71e742a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a119281_403fc09d",
+        "filename": "go/src/infra/cros/recovery/internal/execs/dut/dut_state_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-05-18T03:17:42Z",
+      "side": 1,
+      "message": "nit: can i ask you to drop it.",
+      "revId": "d45b3ee6b9732b45b81a569a663d18bed71e742a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a66cfaf_5c45c900",
+        "filename": "go/src/infra/cros/recovery/internal/execs/dut/dut_state_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-05-18T03:17:42Z",
+      "side": 1,
+      "message": "just followed other execs `dut_state_match`?",
+      "range": {
+        "startLine": 67,
+        "startChar": 17,
+        "endLine": 67,
+        "endChar": 32
+      },
+      "revId": "d45b3ee6b9732b45b81a569a663d18bed71e742a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
