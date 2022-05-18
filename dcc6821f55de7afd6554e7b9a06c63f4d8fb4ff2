@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ca819076_e7958666",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/config/config_helpers.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-05-18T21:30:11Z",
+      "side": 1,
+      "message": "I prefer the explicit signal that the config file contains regular expressions. `^whatever` and `whatever$` are clearly regular expressions at a glance. I think this will make a difference if, for example, a pattern contains \".\".",
+      "parentUuid": "18754762_0cf3e21c",
+      "revId": "dcc6821f55de7afd6554e7b9a06c63f4d8fb4ff2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8bb0c102_2b5e7b26",
         "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/config/config_helpers.go",
         "patchSetId": 15
@@ -49,6 +67,24 @@
       "writtenOn": "2022-05-18T20:57:21Z",
       "side": 1,
       "message": "Why subtract this way? Seems unusual.",
+      "revId": "dcc6821f55de7afd6554e7b9a06c63f4d8fb4ff2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84789b52_de380a7c",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/config/config_helpers.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-05-18T21:30:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8bb0c102_2b5e7b26",
       "revId": "dcc6821f55de7afd6554e7b9a06c63f4d8fb4ff2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -66,6 +102,30 @@
       "writtenOn": "2022-05-18T21:00:39Z",
       "side": 1,
       "message": "why not just keep as nil or create default here like?\n```\nreturn \u0026PermilleData{\n\tSource: \"\",\n\tProd:   float64(x.GetProdPermille()),\n\tLatest: float64(x.GetLatestPermille()),\n}, nil\n```",
+      "range": {
+        "startLine": 83,
+        "startChar": 13,
+        "endLine": 83,
+        "endChar": 27
+      },
+      "revId": "dcc6821f55de7afd6554e7b9a06c63f4d8fb4ff2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b92675d_aa8c2fcc",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/config/config_helpers.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-05-18T21:30:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fce3955c_78105b2f",
       "range": {
         "startLine": 83,
         "startChar": 13,
