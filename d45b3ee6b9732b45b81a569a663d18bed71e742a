@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "62f877e9_0dd27664",
+        "filename": "go/src/infra/cros/recovery/internal/execs/dut/dut_state_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-05-18T04:31:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f14752dc_dd564c0b",
+      "range": {
+        "startLine": 48,
+        "startChar": 1,
+        "endLine": 56,
+        "endChar": 2
+      },
+      "revId": "d45b3ee6b9732b45b81a569a663d18bed71e742a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9a119281_403fc09d",
@@ -58,6 +82,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "339087dd_48d9059f",
+        "filename": "go/src/infra/cros/recovery/internal/execs/dut/dut_state_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-05-18T04:31:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a119281_403fc09d",
+      "revId": "d45b3ee6b9732b45b81a569a663d18bed71e742a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5a66cfaf_5c45c900",
@@ -71,6 +113,30 @@
       "writtenOn": "2022-05-18T03:17:42Z",
       "side": 1,
       "message": "just followed other execs `dut_state_match`?",
+      "range": {
+        "startLine": 67,
+        "startChar": 17,
+        "endLine": 67,
+        "endChar": 32
+      },
+      "revId": "d45b3ee6b9732b45b81a569a663d18bed71e742a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac273cb8_3a39fe18",
+        "filename": "go/src/infra/cros/recovery/internal/execs/dut/dut_state_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-05-18T04:31:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a66cfaf_5c45c900",
       "range": {
         "startLine": 67,
         "startChar": 17,
