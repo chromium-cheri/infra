@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f530970_ed52cd14",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001629
+      },
+      "writtenOn": "2022-05-19T12:53:20Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "54d82805d316c5ef2a86dff4e1c71815ba3c602b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8240ec98_8e04ce2a",
@@ -50,6 +67,24 @@
       "side": 1,
       "message": "Yeah, it would unintentionally build new ninja builds with the same version ref.\nWe can update the revision at ninja update. (once a year or so?)",
       "parentUuid": "5f139905_c8d76e10",
+      "revId": "54d82805d316c5ef2a86dff4e1c71815ba3c602b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b29ef24_0337b731",
+        "filename": "3pp/ninja/install_mac.sh",
+        "patchSetId": 6
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1001629
+      },
+      "writtenOn": "2022-05-19T12:53:20Z",
+      "side": 1,
+      "message": "Pinning this sounds fine to me.",
+      "parentUuid": "5546622a_c3a36ada",
       "revId": "54d82805d316c5ef2a86dff4e1c71815ba3c602b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
