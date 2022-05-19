@@ -16,6 +16,24 @@
       "message": "Do we need to validate the old name for the regex format? If for some reason the old name is incorrectly entered somewhere, not validating the old name will let us update to the valid format now.",
       "revId": "339a17a5a9cb381d6c95ad17fc78206f5a4abe03",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a201802_6a755ae1",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/validation.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-05-19T00:07:06Z",
+      "side": 1,
+      "message": "make sense. remove this.",
+      "parentUuid": "5beaa3f9_14049cc7",
+      "revId": "339a17a5a9cb381d6c95ad17fc78206f5a4abe03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
