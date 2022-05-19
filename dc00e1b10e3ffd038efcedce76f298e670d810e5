@@ -16,6 +16,57 @@
       "message": "Just FYI to Nico",
       "revId": "dc00e1b10e3ffd038efcedce76f298e670d810e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06ca8945_7e1ac144",
+        "filename": "3pp/ninja/install_linux-amd64.sh",
+        "patchSetId": 13
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1001629
+      },
+      "writtenOn": "2022-05-19T13:01:50Z",
+      "side": 1,
+      "message": "Can you paste `ldd -v` output on a ninja binary built with this sysroot?\n\nBy coincidence, I\u0027m currently trying to build clang against this sysroot and I\u0027m getting (https://logs.chromium.org/logs/chromium/buildbucket/cr-buildbucket/8813817126880548257/+/u/package_clang/stdout):\n\n /b/s/w/ir/cache/builder/src/third_party/llvm-bootstrap/unittests/Support/./SupportTests: /lib/x86_64-linux-gnu/libpthread.so.0: version `GLIBC_2.30\u0027 not found (required by /b/s/w/ir/cache/builder/src/third_party/llvm-bootstrap/unittests/Support/./SupportTests)\n\n\nthestig@ tells me that debian/calculate_package_deps.py / debian/dist_package_versions.json makes it so that things are supposed to run on sid / bionic even with the bullseye sysroot, but at least for me it doesn\u0027t work, apparently. I haven\u0027t figured out why yet. But I\u0027m vaguely worried that this binary might have the same problem.\n\n(You could also try copying it into a `docker run ubunut:bionic` env and seeing if it can run there.)",
+      "revId": "dc00e1b10e3ffd038efcedce76f298e670d810e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d6f8fa7_6d92abab",
+        "filename": "3pp/ninja/install_linux-amd64.sh",
+        "patchSetId": 13
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1001629
+      },
+      "writtenOn": "2022-05-19T13:01:50Z",
+      "side": 1,
+      "message": "--sysroot should imply the right `-I` I think. What goes wrong if you don\u0027t pass `-I` here?",
+      "revId": "dc00e1b10e3ffd038efcedce76f298e670d810e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b0e2b7c_5e2cf576",
+        "filename": "3pp/ninja/install_linux-amd64.sh",
+        "patchSetId": 13
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1001629
+      },
+      "writtenOn": "2022-05-19T13:01:50Z",
+      "side": 1,
+      "message": "-B isn\u0027t for passing a LIB_PATH, it\u0027s for passing the path to tools (like ld, as, etc), right?",
+      "revId": "dc00e1b10e3ffd038efcedce76f298e670d810e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
