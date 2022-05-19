@@ -16,6 +16,24 @@
       "message": "I believe this line can go? The implementation no longer uses the current system time.",
       "revId": "f53f7d34342ae693e2a42f8375878adb62a8bc07",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6c566e6_f14ca7d4",
+        "filename": "go/src/infra/appengine/weetbix/rpc/test_history_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-05-19T23:30:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c2c23ffd_3644f524",
+      "revId": "f53f7d34342ae693e2a42f8375878adb62a8bc07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
