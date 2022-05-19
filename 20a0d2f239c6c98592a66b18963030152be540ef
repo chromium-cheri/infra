@@ -49,6 +49,54 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "9b76a669_25c1fa9b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-05-19T05:13:05Z",
+      "side": 1,
+      "message": "It\u0027s possible this will make things worse, it really depends on variables I don\u0027t know right now.\n\nThe main element skipped by the current code is the serialisation/deserialisation of the Variant, which is an array of strings.",
+      "parentUuid": "24af852a_a304304d",
+      "range": {
+        "startLine": 13,
+        "startChar": 2,
+        "endLine": 13,
+        "endChar": 34
+      },
+      "revId": "20a0d2f239c6c98592a66b18963030152be540ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a8f62fd_6ea4384c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-05-19T05:13:05Z",
+      "side": 1,
+      "message": "IIRC, the variant can be quite big. So although there are some things roundtripping, _maybe_ we\u0027ll be better off.\n\nSerialisation and deserialisation probably do have different cost profiles, \ncurrently we are spending a bit more time serialising things to Spanner than deserialising them from QueryTestVariants.",
+      "parentUuid": "f4ad0239_a9e4f858",
+      "range": {
+        "startLine": 13,
+        "startChar": 39,
+        "endLine": 13,
+        "endChar": 66
+      },
+      "revId": "20a0d2f239c6c98592a66b18963030152be540ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "93266d63_0072aaff",
         "filename": "/COMMIT_MSG",
         "patchSetId": 8
