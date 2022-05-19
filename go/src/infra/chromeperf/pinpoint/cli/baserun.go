@@ -29,6 +29,7 @@ import (
 
 	"github.com/maruel/subcommands"
 	"go.chromium.org/luci/auth"
+	"go.chromium.org/luci/auth/client/authcli"
 	"go.chromium.org/luci/common/cli"
 	"go.chromium.org/luci/common/data/text"
 	"go.chromium.org/luci/common/errors"
@@ -40,14 +41,14 @@ import (
 
 type baseCommandRun struct {
 	subcommands.CommandRunBase
-	endpoint string
-	workDir  string
-
+	endpoint   string
+	workDir    string
 	json       bool
 	jsonIndent string
 	jsonPrefix string
 
 	clientFactory clientFactory
+	authFlags     authcli.Flags
 }
 
 func (r *baseCommandRun) RegisterFlags(p Param) userConfig {
@@ -67,6 +68,8 @@ func (r *baseCommandRun) RegisterFlags(p Param) userConfig {
 	r.Flags.StringVar(&r.jsonPrefix, "json-prefix", "", text.Doc(`
 		Optional prefix for json output format.
 	`))
+
+	r.authFlags.Register(&r.Flags, p.Auth)
 	return uc
 }
 
@@ -87,8 +90,18 @@ func (r *baseCommandRun) pinpointClient(ctx context.Context) (proto.PinpointClie
 
 func (r *baseCommandRun) httpClient(ctx context.Context) (*http.Client, error) {
 	r.clientFactory.init(ctx)
-
-	return r.clientFactory.http()
+	authOpts, err := r.authFlags.Options()
+	if err != nil {
+		return nil, err
+	}
+	httpClient, err := auth.NewAuthenticator(ctx, auth.SilentLogin, authOpts).Client()
+	switch {
+	case err == auth.ErrLoginRequired:
+		return nil, errors.New("Login required: run `<this cmd> auth-login`")
+	case err != nil:
+		return nil, err
+	}
+	return httpClient, nil
 }
 
 func (r *baseCommandRun) writeJSON(out io.Writer, data interface{}) error {
