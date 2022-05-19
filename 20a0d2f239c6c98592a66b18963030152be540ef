@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24af852a_a304304d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-05-19T02:54:06Z",
+      "side": 1,
+      "message": "won\u0027t the increase in deserialization costs outweighs the decrease in serialization cost since we need to perform deserialization for every entry yet only skip update on a subset of entries?",
+      "range": {
+        "startLine": 13,
+        "startChar": 2,
+        "endLine": 13,
+        "endChar": 34
+      },
+      "revId": "20a0d2f239c6c98592a66b18963030152be540ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4ad0239_a9e4f858",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-05-19T02:54:06Z",
+      "side": 1,
+      "message": "is the cost of sending data to spanner greater than the cost of receiving data from spanner?\nIf not, I don\u0027t see how this can help reducing data transfer cost.",
+      "range": {
+        "startLine": 13,
+        "startChar": 39,
+        "endLine": 13,
+        "endChar": 66
+      },
+      "revId": "20a0d2f239c6c98592a66b18963030152be540ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93266d63_0072aaff",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-05-19T02:54:06Z",
+      "side": 1,
+      "message": "LGTM. We can test the effect of this in staging rather than trying to come up with an estimate.",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 13
+      },
+      "revId": "20a0d2f239c6c98592a66b18963030152be540ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
