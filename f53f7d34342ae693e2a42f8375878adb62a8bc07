@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2c23ffd_3644f524",
+        "filename": "go/src/infra/appengine/weetbix/rpc/test_history_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-05-19T23:26:53Z",
+      "side": 1,
+      "message": "I believe this line can go? The implementation no longer uses the current system time.",
+      "revId": "f53f7d34342ae693e2a42f8375878adb62a8bc07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
