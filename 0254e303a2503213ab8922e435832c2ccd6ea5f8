@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20439ab8_f08e0633",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-05-19T21:10:29Z",
+      "side": 1,
+      "message": "\u003e \"haev\" is a possible misspelling of \"have\" or \"heave\".",
+      "parentUuid": "e9e70027_d0bc5942",
+      "range": {
+        "startLine": 7,
+        "startChar": 37,
+        "endLine": 7,
+        "endChar": 41
+      },
+      "revId": "0254e303a2503213ab8922e435832c2ccd6ea5f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fb5a866_f4c0e242",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-05-19T21:10:29Z",
+      "side": 1,
+      "message": "LGTM ",
+      "revId": "0254e303a2503213ab8922e435832c2ccd6ea5f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
