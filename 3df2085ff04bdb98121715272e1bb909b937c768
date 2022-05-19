@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "214d939b_d028665d",
+        "filename": "go/src/infra/appengine/weetbix/internal/bugs/updater/cron.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-05-19T03:00:10Z",
+      "side": 1,
+      "message": "nit: maybe move to L137 so it\u0027s closely located with the said closure?",
+      "range": {
+        "startLine": 125,
+        "startChar": 3,
+        "endLine": 127,
+        "endChar": 21
+      },
+      "revId": "3df2085ff04bdb98121715272e1bb909b937c768",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
