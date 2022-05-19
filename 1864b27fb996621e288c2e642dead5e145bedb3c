@@ -16,6 +16,46 @@
       "message": "Otabek, this is a work-in-progress change for the bug http://b/233111552.\n\nThus DUT is down, and even the legacy repair cannot fix it, for example, I attempted this repair, which still did not repair this DUT: https://luci-logdog.appspot.com/logs/chromeos/43f34b63-4431-45da-bdff-f90bfd5c3d36/+/steps/Repair_chromeos6-row18-rack12-host18/0/stdout\n\nThe logs mention that the servo was read fine at some point:\n--\nRead Device Info: servo \"deviceType \\\"servo_v4\\\", product \\\"Servo V4\\\", serial \\\"G1911051987\\\", hub \\\"4.1.4.1\\\", path \\\"/sys/bus/usb/devices/1-4.1.4.1\\\", version \\\"servo_v4_v2.4.58-c37246f9c\\\"\"\n--\n\nI think when we persist this, and re-read this, something went wrong. \n\nThis change adds a logic to check whether the re-read servo topology info is correct, or contains any nil references. Accordingly it will re-read the topology before using it. \n\nThis is work in progress, I thought I should share it with you in case you think this is not the correct diagnosis of this issue. ",
       "revId": "1864b27fb996621e288c2e642dead5e145bedb3c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3810b678_81dc4c61",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-05-19T16:36:34Z",
+      "side": 1,
+      "message": "LGTM % nit",
+      "revId": "1864b27fb996621e288c2e642dead5e145bedb3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "591b7ae0_e46b960e",
+        "filename": "go/src/infra/cros/recovery/internal/components/servo/servo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-05-19T16:36:34Z",
+      "side": 1,
+      "message": "nit: probably we need check device before try to add it to the collection",
+      "range": {
+        "startLine": 48,
+        "startChar": 2,
+        "endLine": 48,
+        "endChar": 15
+      },
+      "revId": "1864b27fb996621e288c2e642dead5e145bedb3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
