@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e5f8a04_69862bde",
+        "filename": "go/src/infra/appengine/gofindit/compilefailureanalysis/compile_failure_analysis.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-05-19T02:56:32Z",
+      "side": 1,
+      "message": "nit: maybe just\n`firstFailedBuild.GetInput().GetGitilesCommit() \u003d\u003d nil || lastPassedBuild.GetInput().GetGitilesCommit() \u003d\u003d nil`",
+      "range": {
+        "startLine": 98,
+        "startChar": 4,
+        "endLine": 98,
+        "endChar": 100
+      },
+      "revId": "c34f8a4b94dfc48736be447804caa55061260013",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
