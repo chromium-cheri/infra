@@ -129,6 +129,30 @@
       },
       "revId": "d5e2d805bfc3bcae4a20ca5108be382567e48b16",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfc0f5d6_6d500063",
+        "filename": "recipes/recipe_modules/qemu/api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-05-19T23:05:05Z",
+      "side": 1,
+      "message": "Ah, got it; probably you could prefix them all like \"img-\u003cimage name\u003e\"?",
+      "parentUuid": "65d3405e_1ef57e45",
+      "range": {
+        "startLine": 19,
+        "startChar": 26,
+        "endLine": 19,
+        "endChar": 37
+      },
+      "revId": "d5e2d805bfc3bcae4a20ca5108be382567e48b16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
