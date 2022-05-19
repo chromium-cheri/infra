@@ -14,4 +14,9 @@ create {
   build {}
 }
 
+create {
+  platform_re: "windows-amd64"
+  source { script { name: "fetch_win.py" } }
+}
+
 upload { pkg_prefix: "build_support" }
