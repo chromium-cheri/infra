@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe09ec23_81642775",
+        "filename": "go/src/infra/cmd/package_index_cros/lib/conductor.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1380654
+      },
+      "writtenOn": "2022-05-19T13:36:42Z",
+      "side": 1,
+      "message": "I think the reason to send all input packages was to catch as many dependencies as possible.\n\nIf we send all the packages, we get all the dependencies and filter unsupported later. E.g. package1 is unsupported and depends on package2 and package3 which are supported. In this case the script will build cdb for package2 and 3.\n\nIf we filter early, package2 and 3 are never fetched and cdb\u0027d be empty.\n\nThe idea of the script is to be as greedy as possible, at least for codesearch use case.\n\nMaybe wrap this check with another argparse option?",
+      "range": {
+        "startLine": 40,
+        "startChar": 4,
+        "endLine": 40,
+        "endChar": 22
+      },
+      "revId": "67f1019603c19fecafbdcb18e0efa3aef9041a01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
