@@ -153,6 +153,30 @@
       },
       "revId": "d5e2d805bfc3bcae4a20ca5108be382567e48b16",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce63c5fb_784beb4f",
+        "filename": "recipes/recipe_modules/qemu/api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-05-19T23:17:33Z",
+      "side": 1,
+      "message": "That\u0027s the plan",
+      "parentUuid": "cfc0f5d6_6d500063",
+      "range": {
+        "startLine": 19,
+        "startChar": 26,
+        "endLine": 19,
+        "endChar": 37
+      },
+      "revId": "d5e2d805bfc3bcae4a20ca5108be382567e48b16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
