@@ -11,6 +11,7 @@ import (
 
 	"infra/cros/recovery/internal/components"
 	"infra/cros/recovery/internal/log"
+	"infra/cros/recovery/tlw"
 )
 
 // ServoSupportsBuiltInPDControl checks whether or not the attached
@@ -35,4 +36,19 @@ func ServoSupportsBuiltInPDControl(ctx context.Context, servod components.Servod
 		log.Debugf(ctx, "Servo Supports Built in PD Control: Charger port voltage %f is at least equal to the thresohld %f", chgPortMv, chargerPortMinVoltage)
 	}
 	return true, nil
+}
+
+// VerifyServoTopologyItems verifies whether the servo topology items
+// are all valid and ready for use.
+func VerifyServoTopologyItems(ctx context.Context, devices []*tlw.ServoTopologyItem) error {
+	if devices == nil {
+		return errors.Reason("verify servo topology items: the servo topology items slice is nil").Err()
+	}
+	for _, d := range devices {
+		if d == nil {
+			return errors.Reason("verify servo topology items: a single servo topology item is nil").Err()
+		}
+	}
+	log.Debugf(ctx, "Verify Servo Topology Items: the topology is fine, count of topology items is :%d", len(devices))
+	return nil
 }
