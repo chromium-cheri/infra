@@ -105,6 +105,30 @@
       },
       "revId": "d5e2d805bfc3bcae4a20ca5108be382567e48b16",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65d3405e_1ef57e45",
+        "filename": "recipes/recipe_modules/qemu/api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-05-19T22:51:06Z",
+      "side": 1,
+      "message": "The reason is not because it was written that way. Idea was that we can delegate the file management to one module. Which can handle any clashes with the path names. This is important because some directories get created based on user config in Image builders.\n\nHowever, I think it would be a bad design to create those directories in `cache` and we should instead use something like `cache/workdir` to simplify debugging.\n\nI\u0027ve changed this module to use `cache/qemu` to install the tools and `install_dir` is no longer needed as an input. Will make changes to the directory structure in `windows_scripts_executor` later. Hopefully, no one creates an image config named `qemu` until then 😊.",
+      "parentUuid": "ccf0a375_cc0716f0",
+      "range": {
+        "startLine": 19,
+        "startChar": 26,
+        "endLine": 19,
+        "endChar": 37
+      },
+      "revId": "d5e2d805bfc3bcae4a20ca5108be382567e48b16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
