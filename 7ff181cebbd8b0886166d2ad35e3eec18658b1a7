@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a2c36d4_1769bddf",
+        "filename": "go/src/infra/tools/result_adapter/skylab_test_runner.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2022-05-19T21:54:01Z",
+      "side": 1,
+      "message": "In the unlikely event where start time is not recorded and end time is, do we not want to get the end time info? Will this break anything downstream?",
+      "range": {
+        "startLine": 69,
+        "startChar": 3,
+        "endLine": 71,
+        "endChar": 4
+      },
+      "revId": "7ff181cebbd8b0886166d2ad35e3eec18658b1a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
