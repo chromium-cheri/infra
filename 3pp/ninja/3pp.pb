@@ -26,9 +26,9 @@ create {
 }
 
 create {
-  platform_re: "windows-.*|mac-.*"
+  platform_re: "windows-.*"
   build {
-    install: "install_bootstrap.sh"
+    install: "install_win.sh"
   }
 }
 
