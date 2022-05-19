@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d8ddea4_28287909",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2022-05-19T17:59:49Z",
+      "side": 1,
+      "message": "please remove the unused. All other looks good to me",
+      "revId": "0960b0dcf03d572761f1fddf4ea51022d4742455",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "798bdfae_96fb3bbf",
