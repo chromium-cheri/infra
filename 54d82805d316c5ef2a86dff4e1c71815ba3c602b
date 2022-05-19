@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8240ec98_8e04ce2a",
+        "filename": "3pp/ninja/install_mac.sh",
+        "patchSetId": 6
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2022-05-19T02:13:14Z",
+      "side": 1,
+      "message": "different from linux sysroot, clang is updated often.\ndo we want to pin clang version, and manually roll up?",
+      "revId": "54d82805d316c5ef2a86dff4e1c71815ba3c602b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
