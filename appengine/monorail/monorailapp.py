@@ -42,6 +42,7 @@ gae_ts_mon.initialize_adhoc(app)
 # app = dispatcher.DispatcherMiddleware(
 #     app, {
 #         '/hosting': flask_regist.RegisterHostingUrl(services),
+#         '/_task': flask_regist.RegisterTaskUrl(services),
 #     })
 
 endpoints = endpoints_webapp2.api_server(

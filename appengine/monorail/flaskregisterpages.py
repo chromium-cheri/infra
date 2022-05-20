@@ -5,6 +5,7 @@
 """This file sets up all the urls for monorail pages."""
 
 import logging
+from features import banspammer
 from framework import banned, excessiveactivity
 import settings
 from flask import Flask
@@ -83,3 +84,23 @@ class ServletRegistry(object):
       return flask.redirect(url)
 
     return flaskapp_hosting
+
+
+  # pylint: disable=unused-argument
+  def RegisterTaskUrl(self, service):
+    flaskapp_task = Flask(__name__)
+    _TASK_URL = [
+        # (
+        #     '/banSpammer',
+        #     banspammer.BanSpammerTask(services=service).GetBanSpammer,
+        #     ['GET']),
+        # (
+        #     '/banSpammer.do',
+        #     banspammer.BanSpammerTask(services=service).PostBanSpammer,
+        #     ['POST']),
+    ]
+
+    for rule in _TASK_URL:
+      flaskapp_task.add_url_rule(rule[0], view_func=rule[1], methods=rule[2])
+
+    return flaskapp_task
