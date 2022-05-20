@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "382020e4_6b9ebfb8",
+        "filename": "go/src/infra/cros/karte/internal/commonflags/commonflags.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-05-20T21:52:29Z",
+      "side": 1,
+      "message": "i think we need only one and by default prod?\n\nif we need supportlocal/dev/prod then maybe specify as string `-mode dev`?",
+      "range": {
+        "startLine": 44,
+        "startChar": 28,
+        "endLine": 44,
+        "endChar": 33
+      },
+      "revId": "e8c1c8dcf7f508951772175fd9e0ef4de3c98375",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
