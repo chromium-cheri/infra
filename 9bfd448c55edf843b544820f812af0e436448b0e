@@ -33,6 +33,24 @@
       "message": "LGTM, assuming that all the changes are from the latest govanityurls, except for the changes on travis.yaml and app.yaml.  (correct me if not.)",
       "revId": "9bfd448c55edf843b544820f812af0e436448b0e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa207a99_5d67f2b2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-05-20T23:18:16Z",
+      "side": 1,
+      "message": "I copied all github code and applied following changes:\n\nLocal Modifications:\n  * Modified vanity.yaml to contain URL mappings for go.chromium.org.\n  * Removed go.mod, go.sum and vendor/...\n  * Switched to go1.16.",
+      "parentUuid": "51bc83e2_2b32600d",
+      "revId": "9bfd448c55edf843b544820f812af0e436448b0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
