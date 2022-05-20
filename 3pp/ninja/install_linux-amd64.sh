@@ -32,8 +32,10 @@ curl "https://chromium.googlesource.com/chromium/src/tools/clang/+/${CHROMIUM_CL
 CLANG_PATH="${BASEDIR}/chromium_clang/bin/clang++"
 
 CXX="$CLANG_PATH" \
-CFLAGS="--sysroot=${SYSROOT} -I${INCLUDE_PATH}" \
-LDFLAGS="--sysroot=${SYSROOT} -B${LIB_PATH}" \
+CFLAGS="--sysroot=${SYSROOT}" \
+LDFLAGS="--sysroot=${SYSROOT}" \
+# CFLAGS="--sysroot=${SYSROOT} -I${INCLUDE_PATH}" \
+# LDFLAGS="--sysroot=${SYSROOT} -B${LIB_PATH}" \
   ./configure.py --bootstrap
 ./ninja all
 ./ninja_test
