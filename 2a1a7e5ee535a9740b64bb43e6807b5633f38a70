@@ -113,6 +113,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6760c7d3_73367a59",
+        "filename": "go/src/infra/cros/recovery/internal/engine/engine.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-05-20T19:07:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c93dec81_f1656b7d",
+      "range": {
+        "startLine": 69,
+        "startChar": 1,
+        "endLine": 69,
+        "endChar": 18
+      },
+      "revId": "2a1a7e5ee535a9740b64bb43e6807b5633f38a70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "213a1216_2d9cf34a",
@@ -150,6 +174,30 @@
       "side": 1,
       "message": "it will complicate the logic. we have the same approach in other place.",
       "parentUuid": "213a1216_2d9cf34a",
+      "range": {
+        "startLine": 72,
+        "startChar": 3,
+        "endLine": 73,
+        "endChar": 75
+      },
+      "revId": "2a1a7e5ee535a9740b64bb43e6807b5633f38a70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e019035e_c4d214b4",
+        "filename": "go/src/infra/cros/recovery/internal/engine/engine.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-05-20T19:07:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c34cd8f_cc3571c8",
       "range": {
         "startLine": 72,
         "startChar": 3,
