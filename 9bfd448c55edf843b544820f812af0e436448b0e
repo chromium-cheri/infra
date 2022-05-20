@@ -51,6 +51,29 @@
       "parentUuid": "51bc83e2_2b32600d",
       "revId": "9bfd448c55edf843b544820f812af0e436448b0e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0573ca7_0def6319",
+        "filename": "go/src/infra/third_party/govanityurls/app.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-05-20T23:18:18Z",
+      "side": 1,
+      "message": "Q. couldn\u0027t this stay as the original, which is go112?\nhttps://github.com/GoogleCloudPlatform/govanityurls/blob/master/app.yaml\n\nOr, adding a comment to explain why this is go116 could be helpful for someone who reads this later.",
+      "range": {
+        "startLine": 1,
+        "startChar": 9,
+        "endLine": 1,
+        "endChar": 14
+      },
+      "revId": "9bfd448c55edf843b544820f812af0e436448b0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
