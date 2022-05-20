@@ -9,6 +9,7 @@ from framework import banned, excessiveactivity
 import settings
 from flask import Flask
 
+from project import peoplelist
 from project import project_constants
 from sitewide import usersettings
 
@@ -67,10 +68,28 @@ class ServletRegistry(object):
         #     '/settings.do',
         #     usersettings.UserSettings(services=service).PostUserSetting,
         #     ['POST']),
-        # ('/noAccess', banned.Banned(services=service).GetNoAccessPage,
-        #   ['GET'])
+        # (
+        #     '/noAccess',
+        #     banned.Banned(services=service).GetNoAccessPage, ['GET'])
     ]
 
     for rule in _HOSTING_URL:
       flaskapp_hosting.add_url_rule(rule[0], view_func=rule[1], methods=rule[2])
     return flaskapp_hosting
+
+  def RegisterProjectUrls(self, service):
+    flaskapp_project = Flask(__name__)
+    _PROJECT_URLS = [
+        # (
+        #     '/people/list',
+        #     peoplelist.PeopleList(services=service).GetPeopleListPage,
+        #     ['GET']),
+        # (
+        #     '/people/list.do',
+        #     peoplelist.PeopleList(services=service).PostPeopleListPage,
+        #     ['Post'])
+    ]
+
+    for rule in _PROJECT_URLS:
+      flaskapp_project.add_url_rule(rule[0], view_func=rule[1], methods=rule[2])
+    return flaskapp_project
