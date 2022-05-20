@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a65a6dd_28fa6184",
+        "filename": "appengine/monorail/features/hotlistcreate.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2022-05-20T17:36:59Z",
+      "side": 1,
+      "message": "Could we move `flaskservlet` to a separate line? per http://go/pystyle#s3.13-imports-formatting\n\nAlso applies to other modules in this CL",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 46
+      },
+      "revId": "facc5b32473edc1d3a0d8918ab72c55e90b3c558",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc0e4869_511ae536",
+        "filename": "appengine/monorail/flaskregisterpages.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2022-05-20T17:36:59Z",
+      "side": 1,
+      "message": "I wonder how these URLs should be ordered in this list? I suggest alphabetical for ease of finding later, but I do not feel strongly about this",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 76,
+        "endChar": 77
+      },
+      "revId": "facc5b32473edc1d3a0d8918ab72c55e90b3c558",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
