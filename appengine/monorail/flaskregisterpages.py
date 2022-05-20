@@ -11,6 +11,7 @@ import flask
 
 from framework import banned
 from framework import excessiveactivity
+from project import peopledetail
 from project import peoplelist
 from project import project_constants
 from sitewide import usersettings
@@ -89,14 +90,21 @@ class ServletRegistry(object):
   def RegisterProjectUrls(self, service):
     flaskapp_project = flask.Flask(__name__)
     _PROJECT_URLS = [
-        # (
-        #     '/people/list',
-        #     peoplelist.PeopleList(services=service).GetPeopleListPage,
-        #     ['GET']),
-        # (
-        #     '/people/list.do',
-        #     peoplelist.PeopleList(services=service).PostPeopleListPage,
-        #     ['Post'])
+        (
+            '/people/list',
+            peoplelist.PeopleList(services=service).GetPeopleListPage, ['GET']),
+        (
+            '/people/list.do',
+            peoplelist.PeopleList(services=service).PostPeopleListPage,
+            ['POST']),
+        (
+            '/people/detail',
+            peopledetail.PeopleDetail(services=service).GetPeopleDetailPage,
+            ['GET']),
+        (
+            '/people/detail.do',
+            peopledetail.PeopleDetail(services=service).PostPeopleDetailPage,
+            ['POST']),
     ]
 
     for rule in _PROJECT_URLS:
