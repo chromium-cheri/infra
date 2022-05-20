@@ -125,6 +125,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "841d9773_20723b77",
+        "filename": "3pp/cmake/3pp.pb",
+        "patchSetId": 12
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2022-05-20T02:55:01Z",
+      "side": 1,
+      "message": "I should have involved to the code reviews. Sorry.\n\nI thought manylinux2014 is a requirement for building python wheels.\nWould it be ok if the build environment is pinned? Is there a way to specify a docker image? e.g. dockercross/linux-x64.",
+      "parentUuid": "6ade24b9_d58dde59",
+      "revId": "f4727670bb15bbcb1f634d448a0a8ed32a17bef8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "113db49e_bc59f3ef",
         "filename": "3pp/ninja/install_linux-amd64.sh",
         "patchSetId": 12
