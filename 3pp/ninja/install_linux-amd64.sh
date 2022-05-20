@@ -22,8 +22,6 @@ mkdir chromium_build
   ./linux/sysroot_scripts/install-sysroot.py --arch=x64
 )
 SYSROOT="${BASEDIR}/chromium_build/linux/debian_bullseye_amd64-sysroot"
-LIB_PATH="${SYSROOT}/usr/lib/x86_64-linux-gnu"
-INCLUDE_PATH="${SYSROOT}/usr/include/x86_64-linux-gnu"
 
 # Fetch Chromium's clang
 CHROMIUM_CLANG_REVISION="6e492e7a5c4b7c7d8a59a5568d57d436e17c28e9"
@@ -32,9 +30,10 @@ curl "https://chromium.googlesource.com/chromium/src/tools/clang/+/${CHROMIUM_CL
 CLANG_PATH="${BASEDIR}/chromium_clang/bin/clang++"
 
 CXX="$CLANG_PATH" \
-CFLAGS="--sysroot=${SYSROOT} -I${INCLUDE_PATH}" \
-LDFLAGS="--sysroot=${SYSROOT} -B${LIB_PATH}" \
+CFLAGS="--sysroot=${SYSROOT}" \
+LDFLAGS="--sysroot=${SYSROOT}" \
   ./configure.py --bootstrap
 ./ninja all
+ldd -v ninja
 ./ninja_test
 cp ninja "$PREFIX"
