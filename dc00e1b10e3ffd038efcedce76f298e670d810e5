@@ -70,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9cd8a6ea_f5bdd99d",
+        "filename": "3pp/ninja/install_linux-amd64.sh",
+        "patchSetId": 13
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2022-05-20T02:14:36Z",
+      "side": 1,
+      "message": "I tried without -I which passes on a try builder.\nhttps://ci.chromium.org/ui/p/infra-internal/builders/try/3pp%20linux-amd64/b8813686326287864369/overview\n\nIt was failing because the build script was running in a very old linux docker container. But it works since it doesn\u0027t use the docker now.\n\nI will remove -I as well as -B.",
+      "parentUuid": "2d6f8fa7_6d92abab",
+      "revId": "dc00e1b10e3ffd038efcedce76f298e670d810e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2b0e2b7c_5e2cf576",
@@ -83,6 +101,24 @@
       "writtenOn": "2022-05-19T13:01:50Z",
       "side": 1,
       "message": "-B isn\u0027t for passing a LIB_PATH, it\u0027s for passing the path to tools (like ld, as, etc), right?",
+      "revId": "dc00e1b10e3ffd038efcedce76f298e670d810e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79a102af_e87b984f",
+        "filename": "3pp/ninja/install_linux-amd64.sh",
+        "patchSetId": 13
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2022-05-20T02:14:36Z",
+      "side": 1,
+      "message": "Same with -I. will remove it.",
+      "parentUuid": "2b0e2b7c_5e2cf576",
       "revId": "dc00e1b10e3ffd038efcedce76f298e670d810e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
