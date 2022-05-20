@@ -1,0 +1,91 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3ded3b5_c83ba406",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-05-20T19:03:35Z",
+      "side": 1,
+      "message": "\u003e \"paln\" is a possible misspelling of \"plan\", \"pain\", or \"palm\".\n\nPlease fix.",
+      "parentUuid": "42087306_66436aa9",
+      "range": {
+        "startLine": 7,
+        "startChar": 15,
+        "endLine": 7,
+        "endChar": 19
+      },
+      "revId": "2a1a7e5ee535a9740b64bb43e6807b5633f38a70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1e5ae23_50c7f9ad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-05-20T19:03:35Z",
+      "side": 1,
+      "message": "LGTM % nits",
+      "revId": "2a1a7e5ee535a9740b64bb43e6807b5633f38a70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98c8dbf0_2b63d274",
+        "filename": "go/src/infra/cros/recovery/internal/engine/engine.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-05-20T19:03:35Z",
+      "side": 1,
+      "message": "Should we instead return an error if r.args is nil?",
+      "range": {
+        "startLine": 69,
+        "startChar": 1,
+        "endLine": 69,
+        "endChar": 18
+      },
+      "revId": "2a1a7e5ee535a9740b64bb43e6807b5633f38a70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "213a1216_2d9cf34a",
+        "filename": "go/src/infra/cros/recovery/internal/engine/engine.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-05-20T19:03:35Z",
+      "side": 1,
+      "message": "What do you think of doing the following?\n\n```\nstep, newCtx :\u003d build.StartStep(...)\nctx \u003d newCtx\n```",
+      "range": {
+        "startLine": 72,
+        "startChar": 3,
+        "endLine": 73,
+        "endChar": 75
+      },
+      "revId": "2a1a7e5ee535a9740b64bb43e6807b5633f38a70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
