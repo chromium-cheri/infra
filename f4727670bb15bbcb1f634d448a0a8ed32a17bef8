@@ -107,6 +107,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6ade24b9_d58dde59",
+        "filename": "3pp/cmake/3pp.pb",
+        "patchSetId": 12
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-05-20T02:44:21Z",
+      "side": 1,
+      "message": "In fact I think we need to revert this part of the CL, this will break using the cmake binary to build other packages that do use the docker container.",
+      "parentUuid": "75f58a35_b30c9450",
+      "revId": "f4727670bb15bbcb1f634d448a0a8ed32a17bef8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "113db49e_bc59f3ef",
         "filename": "3pp/ninja/install_linux-amd64.sh",
         "patchSetId": 12
