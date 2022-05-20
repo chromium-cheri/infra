@@ -13,7 +13,7 @@ from flask import Flask
 import flask
 
 from project import project_constants
-from sitewide import moved, projectcreate, usersettings
+from sitewide import groupcreate, grouplist, moved, projectcreate, usersettings
 
 
 class ServletRegistry(object):
@@ -90,7 +90,23 @@ class ServletRegistry(object):
         # (
         #     '/createHotlist.do',
         #     hotlistcreate.HotlistCreate(services=service).PostCreateHotlist,
-        #     ['POST'])
+        #     ['POST']),
+        # (
+        #     '/createGroup',
+        #     groupcreate.GroupCreate(services=service).GetGroupCreate,
+        #     ['GET']),
+        # (
+        #     '/createGroup.do',
+        #     groupcreate.GroupCreate(services=service).PostGroupCreate,
+        #     ['POST']),
+        # (
+        #     '/deleteGroup',
+        #     grouplist.GroupDelete(services=service).GetGroupDelete,
+        #     ['GET']),
+        # (
+        #     '/deleteGroup.do',
+        #     grouplist.GroupDelete(services=service).PostGroupDelete,
+        #     ['POST']),
     ]
 
     for rule in _HOSTING_URL:
