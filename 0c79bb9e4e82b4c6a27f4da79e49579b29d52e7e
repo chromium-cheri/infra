@@ -1,0 +1,52 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74ba5ff5_fc06040e",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/autotest_status_parser/cmd/parse.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2022-05-20T12:40:54Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "87dbd719_32318aff",
+      "range": {
+        "startLine": 225,
+        "startChar": 42,
+        "endLine": 225,
+        "endChar": 48
+      },
+      "revId": "0c79bb9e4e82b4c6a27f4da79e49579b29d52e7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3385f70e_30342803",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/autotest_status_parser/cmd/parse.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2022-05-20T12:40:54Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "ac99a4ef_7f7f32e8",
+      "range": {
+        "startLine": 278,
+        "startChar": 5,
+        "endLine": 278,
+        "endChar": 11
+      },
+      "revId": "0c79bb9e4e82b4c6a27f4da79e49579b29d52e7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
