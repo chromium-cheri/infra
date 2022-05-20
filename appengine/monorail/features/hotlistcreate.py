@@ -14,7 +14,7 @@ import re
 
 from features import features_constants
 from features import hotlist_helpers
-from framework import exceptions
+from framework import exceptions, flaskservlet
 from framework import framework_bizobj
 from framework import framework_helpers
 from framework import permissions
@@ -115,3 +115,9 @@ class HotlistCreate(servlet.Servlet):
           mr, hotlist_helpers.GetURLOfHotlist(
               mr.cnxn, hotlist, self.services.user),
           include_project=False)
+
+  # def GetCreateHotlist(self, **kwargs):
+  #   return self.handler(**kwargs)
+
+  # def PostCreateHotlist(self, **kwargs):
+  #   return self.handler(**kwargs)

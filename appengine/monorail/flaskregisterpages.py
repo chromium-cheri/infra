@@ -5,6 +5,7 @@
 """This file sets up all the urls for monorail pages."""
 
 import logging
+from features import hotlistcreate
 from framework import banned, excessiveactivity
 import settings
 from flask import Flask
@@ -12,7 +13,7 @@ from flask import Flask
 import flask
 
 from project import project_constants
-from sitewide import usersettings
+from sitewide import moved, projectcreate, usersettings
 
 
 class ServletRegistry(object):
@@ -70,7 +71,26 @@ class ServletRegistry(object):
         #     usersettings.UserSettings(services=service).PostUserSetting,
         #     ['POST']),
         # ('/noAccess', banned.Banned(services=service).GetNoAccessPage,
-        #   ['GET'])
+        #   ['GET']),
+        # (
+        #     '/moved', moved.ProjectMoved(services=service).GetProjectMoved,
+        #     ['GET']),
+        # (
+        #     '/createProject',
+        #     projectcreate.ProjectCreate(services=service).GetCreateProject,
+        #     ['GET']),
+        # (
+        #     '/createProject.do',
+        #     projectcreate.ProjectCreate(services=service).PostCreateProject,
+        #     ['POST']),
+        # (
+        #     '/createHotlist',
+        #     hotlistcreate.HotlistCreate(services=service).GetCreateHotlist,
+        #     ['GET']),
+        # (
+        #     '/createHotlist.do',
+        #     hotlistcreate.HotlistCreate(services=service).PostCreateHotlist,
+        #     ['POST'])
     ]
 
     for rule in _HOSTING_URL:
