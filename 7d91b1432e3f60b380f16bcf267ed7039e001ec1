@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5aef22d_7c58ee27",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-05-20T18:21:22Z",
+      "side": 1,
+      "message": "PTAL. This is a reland of the original CL. The current plan is to land this again after the upgrade to go116 bakes over the weekend in CrOSSkylabAdmin, assuming of course that there are no problems. CL that did the upgrade: https://chromium-review.googlesource.com/c/infra/infra/+/3651529",
+      "revId": "7d91b1432e3f60b380f16bcf267ed7039e001ec1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
