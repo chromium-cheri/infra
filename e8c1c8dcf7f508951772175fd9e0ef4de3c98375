@@ -22,6 +22,30 @@
       },
       "revId": "e8c1c8dcf7f508951772175fd9e0ef4de3c98375",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e3ba0af_cd9d892c",
+        "filename": "go/src/infra/cros/karte/internal/commonflags/commonflags.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-05-20T21:56:55Z",
+      "side": 1,
+      "message": "It should definitely not be `*prod*` by default. Many of these commands will modify data on the service, so I want the user to need to opt in to `prod` specifically to use `prod`.\n\nI think the default should be \"local\" since that\u0027s what people should be using for development most of the time.\n\n`-mode dev` and `-mode prod` take longer to type and there isn\u0027t much benefit in my opinion.\n\nI think the odds are very low that we will need more than five environments (I can\u0027t think of a need for anything beyond `{local,dev, prod}`).",
+      "parentUuid": "382020e4_6b9ebfb8",
+      "range": {
+        "startLine": 44,
+        "startChar": 28,
+        "endLine": 44,
+        "endChar": 33
+      },
+      "revId": "e8c1c8dcf7f508951772175fd9e0ef4de3c98375",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
