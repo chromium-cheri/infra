@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be4356c2_6b4689ed",
+        "filename": "go/src/infra/appengine/gofindit/index.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-05-20T06:44:24Z",
+      "side": 1,
+      "message": "Just conveniently fixed this one (I forgot to change this in a previous CL).",
+      "revId": "d22fb4fce18edee8b4eba2e79c47b699b859ba2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
