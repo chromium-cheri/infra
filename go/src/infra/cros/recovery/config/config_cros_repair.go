@@ -489,6 +489,7 @@ func crosRepairActions() map[string]*Action {
 			RecoveryActions: []string{
 				"Fix FW on the DUT to match stable-version",
 				"Update FW from fw-image by servo",
+				"Update firmware from USB-Drive and when booted in recovery mode",
 			},
 		},
 		"Fix FW on the DUT to match stable-version": {
