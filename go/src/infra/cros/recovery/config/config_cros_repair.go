@@ -1219,7 +1219,7 @@ func crosRepairActions() map[string]*Action {
 			},
 			Dependencies: []string{
 				"dut_servo_host_present",
-				"sleep_1_second",
+				"Sleep 1s",
 			},
 			ExecName: "init_dut_for_servo",
 		},
@@ -1259,11 +1259,12 @@ func crosRepairActions() map[string]*Action {
 			ExecName:               "servo_set",
 			AllowFailAfterRecovery: true,
 		},
-		"sleep_1_second": {
+		"Sleep 1s": {
+			ExecName: "sample_sleep",
 			ExecExtraArgs: []string{
 				"sleep:1",
 			},
-			ExecName: "sample_sleep",
+			RunControl: RunControl_ALWAYS_RUN,
 		},
 		"Read BIOS from DUT by servo": {
 			Docs: []string{
