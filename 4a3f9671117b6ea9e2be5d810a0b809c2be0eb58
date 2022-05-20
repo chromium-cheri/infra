@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fefbeaf_b55a2fbd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-05-20T03:34:06Z",
+      "side": 1,
+      "message": "The code itself LGTM minus nits.\n\nBut I don\u0027t know much about the details of the failure analysis process.",
+      "revId": "4a3f9671117b6ea9e2be5d810a0b809c2be0eb58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbc6ea93_2c4f8c90",
+        "filename": "go/src/infra/appengine/gofindit/compilefailuredetection/failure_detection.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-05-20T03:34:06Z",
+      "side": 1,
+      "message": "nit: maybe rename to `analysisExists`",
+      "revId": "4a3f9671117b6ea9e2be5d810a0b809c2be0eb58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c4050f6_162dfedf",
+        "filename": "go/src/infra/appengine/gofindit/compilefailuredetection/failure_detection.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-05-20T03:34:06Z",
+      "side": 1,
+      "message": "don\u0027t we already have the nth-section analysis in `go/src/infra/appengine/gofindit/compilefailureanalysis/compile_failure_analysis.go:L55`?",
+      "range": {
+        "startLine": 62,
+        "startChar": 19,
+        "endLine": 62,
+        "endChar": 52
+      },
+      "revId": "4a3f9671117b6ea9e2be5d810a0b809c2be0eb58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53f2fdf3_90098185",
+        "filename": "go/src/infra/appengine/gofindit/compilefailuredetection/failure_detection.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-05-20T03:34:06Z",
+      "side": 1,
+      "message": "clar:\nwhen would this happen?\nIt seems like we only trigger analysis on finalized, failed build, and this should only happen when\n1. we receive duplicated message from pubsub, or\n2. the same message is retried due to a failure.\n\nIf that\u0027s the case, maybe add a comment explaining when this could happen.",
+      "range": {
+        "startLine": 141,
+        "startChar": 2,
+        "endLine": 141,
+        "endChar": 59
+      },
+      "revId": "4a3f9671117b6ea9e2be5d810a0b809c2be0eb58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
