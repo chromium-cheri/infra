@@ -37,6 +37,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "d1bb611f_4db05f0f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-05-20T02:42:38Z",
+      "side": 1,
+      "message": "Please have a 3pp engineer review these types of changes before submitting.",
+      "revId": "f4727670bb15bbcb1f634d448a0a8ed32a17bef8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "b1b70985_91831411",
         "filename": "3pp/cmake/3pp.pb",
         "patchSetId": 12
@@ -66,6 +83,47 @@
       "side": 1,
       "message": "FYI 3pp teams,\n\nI agree. It also would be good if we can specify docker image.\n\ne.g.\ndocker_env: \u0027dockcross/manylinux2014\u0027\ndocker_env: \u0027dockcross/linux-x64\u0027\ndocker_env: \u0027\u0027 // no container",
       "parentUuid": "b1b70985_91831411",
+      "revId": "f4727670bb15bbcb1f634d448a0a8ed32a17bef8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75f58a35_b30c9450",
+        "filename": "3pp/cmake/3pp.pb",
+        "patchSetId": 12
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-05-20T02:42:38Z",
+      "side": 1,
+      "message": "Note that this means that the resulting binary may not run on distributions older than what we are running on the builder. Currently, we don\u0027t pin to any specific Ubuntu version (precisely because we build most everything in a docker container), so this is subject to change without notice.\n\nIs there any way we can get a build of clang++ that works in manylinux2014?",
+      "parentUuid": "c461127a_6340be7a",
+      "revId": "f4727670bb15bbcb1f634d448a0a8ed32a17bef8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "113db49e_bc59f3ef",
+        "filename": "3pp/ninja/install_linux-amd64.sh",
+        "patchSetId": 12
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-05-20T02:42:38Z",
+      "side": 1,
+      "message": "We generally want to avoid having the install script download anything; it should only operate on the sources and declared dependencies.\n\nIf you can change this package to use a fetch.py script, it\u0027s possible to specify multiple sources for the package. Alternatively, clang could be its own package which is marked as a dependency.",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 4
+      },
       "revId": "f4727670bb15bbcb1f634d448a0a8ed32a17bef8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
