@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab021913_dadb8ea8",
+        "filename": "3pp/ninja/install_linux-amd64.sh",
+        "patchSetId": 13
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1001629
+      },
+      "writtenOn": "2022-05-20T00:58:55Z",
+      "side": 1,
+      "message": "This ended up being a bug in the sysroot\u0027s libstdc++\u0027s condition_variable: https://bugs.chromium.org/p/chromium/issues/detail?id\u003d1302636#c27\n\nSince ninja doesn\u0027t use threads, this shouldn\u0027t affect it after all.",
+      "parentUuid": "06ca8945_7e1ac144",
+      "revId": "dc00e1b10e3ffd038efcedce76f298e670d810e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2d6f8fa7_6d92abab",
