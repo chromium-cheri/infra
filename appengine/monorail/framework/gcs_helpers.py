@@ -12,7 +12,7 @@ import base64
 import logging
 import os
 import time
-import urllib
+from six.moves import urllib
 import uuid
 
 from datetime import datetime, timedelta

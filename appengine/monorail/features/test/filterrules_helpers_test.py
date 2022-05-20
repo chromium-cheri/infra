@@ -10,8 +10,8 @@ from __future__ import absolute_import
 
 import mock
 import unittest
-import urllib
-import urlparse
+from six.moves import urllib
+from six.moves.urllib.parse import urlparse
 
 import settings
 from features import filterrules_helpers

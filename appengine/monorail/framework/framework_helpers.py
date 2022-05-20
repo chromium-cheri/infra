@@ -17,8 +17,8 @@ import textwrap
 import threading
 import time
 import traceback
-import urllib
-import urlparse
+from six.moves import urllib
+from six.moves.urllib.parse import urlparse
 
 from google.appengine.api import app_identity
 

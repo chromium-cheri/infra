@@ -11,7 +11,7 @@ from __future__ import absolute_import
 import logging
 import mock
 import unittest
-import urllib
+from six.moves import urllib
 
 from framework import cloud_tasks_helpers
 from framework import deleteusers

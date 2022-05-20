@@ -9,7 +9,7 @@ from __future__ import division
 from __future__ import absolute_import
 
 import logging
-import urllib
+from six.moves import urllib
 
 import settings
 from framework import permissions
