@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "acaccc8c_93c67e74",
+        "filename": "appengine/monorail/flaskregisterpages.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2022-05-20T18:04:23Z",
+      "side": 1,
+      "message": "Could these imports be moved to separate lines?",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 79
+      },
+      "revId": "69f6b66559ecd658ed6d0d52593dbbed22ab6723",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ef2dd41_3085b500",
+        "filename": "appengine/monorail/sitewide/grouplist.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2022-05-20T18:04:23Z",
+      "side": 1,
+      "message": "Could this import be placed on a separate line?",
+      "range": {
+        "startLine": 16,
+        "startChar": 22,
+        "endLine": 16,
+        "endChar": 34
+      },
+      "revId": "69f6b66559ecd658ed6d0d52593dbbed22ab6723",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbec121a_e8c4b036",
+        "filename": "appengine/monorail/sitewide/grouplist.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2022-05-20T18:04:23Z",
+      "side": 1,
+      "message": "Did we create a new class here because https://source.chromium.org/chromium/infra/infra/+/main:appengine/monorail/registerpages.py;l\u003d384-385 has two unique URLs that point to the same class in the webapp2 version but in Flask, we need unique methods for each URL so we had to duplicate the class?",
+      "range": {
+        "startLine": 81,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 45
+      },
+      "revId": "69f6b66559ecd658ed6d0d52593dbbed22ab6723",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "108bd973_696322b5",
+        "filename": "appengine/monorail/sitewide/grouplist.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2022-05-20T18:04:23Z",
+      "side": 1,
+      "message": "Do we still need to include the group_views data in this return when we\u0027re only using this class to delete?\n\nhmm maybe too risky to modify the logic at this time?",
+      "range": {
+        "startLine": 109,
+        "startChar": 8,
+        "endLine": 110,
+        "endChar": 24
+      },
+      "revId": "69f6b66559ecd658ed6d0d52593dbbed22ab6723",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
