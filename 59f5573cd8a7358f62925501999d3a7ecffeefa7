@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d10eea47_a26527cd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-05-21T00:27:27Z",
+      "side": 1,
+      "message": "This CL reminds me of the fundamental problem of Arquebus.\n\n```\nQ: So once all go111 apps switch to go116 using this hack, we are\ndone with GAE migrations and can live happily ever after?\n\nA: No, this is a fragile hack and a dead end. Code that relies on it\nwill not be getting any real support (i.e. new features) and very\nlikely will break at some point. LUCI services should still migrate\nto Google Cloud APIs and go.chromium.org/luci/server framework.\n```\n\nI believe that Arquebus is taking an important role in the monorail ecosystem for chops infra teams. However, it\u0027s not owned by any team, and not monitored by any teams. If it\u0027s broken, engineers may not notice the breakage for x days/hours. Even worse, teams are planning to move away from Monorail, but it will likely take x years. I attempted to migrate Arquebus to luci/server, but it was written horribly such that I couldn\u0027t just migrate it to luci/server with simple mechanical changes. (It was my first Go app and first GCP app...)\n\nLGTM; and the above problem still exists whether this CL is landed or not. I will roll out a new binary with this change to staging first and then prod next week.",
+      "revId": "59f5573cd8a7358f62925501999d3a7ecffeefa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
