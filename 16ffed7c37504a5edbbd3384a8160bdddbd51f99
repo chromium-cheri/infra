@@ -16,6 +16,24 @@
       "message": "In general we purposely target 10.11 as there are still machines on this version in chromium-swarm. 10.12 machines exist in Swarming as well. Have you confirmed that we will never need to run ninja on these?\n",
       "revId": "16ffed7c37504a5edbbd3384a8160bdddbd51f99",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44d2d57f_033ea76b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2022-05-23T01:02:51Z",
+      "side": 1,
+      "message": "The Chromium\u0027s min target was updated to 10.13 from 10.11 last week.\nhttps://chromium.googlesource.com/chromium/src/+/51281438eec1872fd2cef2d8772dd224aa1c75f4%5E%21/#F0\n\nSo I thought ninja doesn\u0027t need to support 10.11, 10.12.\n\nI also checked the tasks targeting macOS10.11, 10.12.\nBut they don\u0027t seem not build tasks.\nhttp://screen/7Yt9pUREwqXZA8V\nhttp://screen/3ErxBveAAzZXiAD\n\nThose tasks are triggered from the parents tasks on Linux.\ne.g. https://chromium-swarm.appspot.com/task?id\u003d5b0543a09f960c10\n\nI can wait all mac10.11/12 bots to be removed. But when do you think is the best timing for 3pp packages to change min target?",
+      "parentUuid": "319aaa7b_afb844a3",
+      "revId": "16ffed7c37504a5edbbd3384a8160bdddbd51f99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
