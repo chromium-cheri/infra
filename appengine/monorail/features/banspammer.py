@@ -96,3 +96,14 @@ class BanSpammerTask(jsonfeed.InternalTask):
       'comments': len(comments),
       'issues': len(issues),
     })
+
+  #   self.response.response = json.dumps({
+  #     'comments': len(comments),
+  #     'issues': len(issues),
+  #   })
+
+  # def GetBanSpammer(self, **kwargs):
+  #   return self.handler(**kwargs)
+
+  # def PostBanSpammer(self, **kwargs):
+  #   return self.handler(**kwargs)
