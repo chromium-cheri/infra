@@ -70,6 +70,24 @@
       "parentUuid": "a9be0493_ba59a86a",
       "revId": "16ffed7c37504a5edbbd3384a8160bdddbd51f99",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31ceca30_2aff2315",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2022-05-23T02:35:44Z",
+      "side": 1,
+      "message": "\u003e Running try jobs with 10.11 in https://crrev.com/c/3656935\n\nThe try jobs passed with -mmacosx-version-min\u003d10.11.\nI want to follow 3pp package\u0027s policy. But I don\u0027t see other packages that specify `-mmacosx-version-min`. So please let me know your recommendation around this.",
+      "parentUuid": "7c16fff3_7bed4217",
+      "revId": "16ffed7c37504a5edbbd3384a8160bdddbd51f99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
