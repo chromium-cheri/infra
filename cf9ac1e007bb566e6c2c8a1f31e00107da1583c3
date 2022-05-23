@@ -16,6 +16,24 @@
       "message": "Oh no when I said 200 I meant there\u0027s a max of 200 test failures in a single build that we\u0027ll query for. If more than 200 tests fail in a build, the chromium recipe won\u0027t bother checking for flakiness. The number of variants will be low (like 3 or 4).",
       "revId": "cf9ac1e007bb566e6c2c8a1f31e00107da1583c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50cfea33_13b96dcf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-05-23T07:06:40Z",
+      "side": 1,
+      "message": "Dropped back down to 100.",
+      "parentUuid": "8f07556a_f68938f6",
+      "revId": "cf9ac1e007bb566e6c2c8a1f31e00107da1583c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
