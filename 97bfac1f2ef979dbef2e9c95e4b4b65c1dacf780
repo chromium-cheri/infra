@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "05e0dccd_3c0892be",
+        "filename": "go/src/infra/libs/cipkg/buildcontext.go",
+        "patchSetId": 27
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2022-05-23T07:35:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af1be0ae_88d3e0aa",
+      "revId": "97bfac1f2ef979dbef2e9c95e4b4b65c1dacf780",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "940d0d53_4da57c76",
@@ -48,6 +66,24 @@
       "writtenOn": "2022-05-23T06:14:24Z",
       "side": 1,
       "message": "Include a brief summary of what this does, before the warning.",
+      "revId": "97bfac1f2ef979dbef2e9c95e4b4b65c1dacf780",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47219d1a_5156a3e0",
+        "filename": "go/src/infra/libs/cipkg/builtins/udf.go",
+        "patchSetId": 27
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2022-05-23T07:35:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "940d0d53_4da57c76",
       "revId": "97bfac1f2ef979dbef2e9c95e4b4b65c1dacf780",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "11d9020f_89dfd737",
+        "filename": "go/src/infra/libs/cipkg/derivation.go",
+        "patchSetId": 27
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2022-05-23T07:35:07Z",
+      "side": 1,
+      "message": "It\u0027s not used in vpython so the format is still TBD in the meantime and probally won\u0027t use amd64_linux in the end. Will finalize it after we figured out how to generate cross compile derivations.",
+      "parentUuid": "65bc7cc4_521a0bae",
+      "revId": "97bfac1f2ef979dbef2e9c95e4b4b65c1dacf780",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0f2c307f_b03de1d8",
@@ -86,6 +140,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b7c6384_9f66d445",
+        "filename": "go/src/infra/libs/cipkg/derivation.go",
+        "patchSetId": 27
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2022-05-23T07:35:07Z",
+      "side": 1,
+      "message": "I\u0027m imaging anyone reading the code will be expecting all environment variables presented during the must will be in the derivation\u0027s definition. It\u0027s generally true except ${out}. I think you are right, this is not related to how we use Env so it shouldn\u0027t be sitted here. Moved this comment to Derivation struct level.",
+      "parentUuid": "0f2c307f_b03de1d8",
+      "revId": "97bfac1f2ef979dbef2e9c95e4b4b65c1dacf780",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "66abd603_2e1345c3",
@@ -99,6 +171,24 @@
       "writtenOn": "2022-05-23T06:14:24Z",
       "side": 1,
       "message": "Should this be updated to the current year?",
+      "revId": "97bfac1f2ef979dbef2e9c95e4b4b65c1dacf780",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ac948b8_5cd6cfd1",
+        "filename": "go/src/infra/tools/vpython_ng/pkg/application/flag.go",
+        "patchSetId": 27
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2022-05-23T07:35:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "66abd603_2e1345c3",
       "revId": "97bfac1f2ef979dbef2e9c95e4b4b65c1dacf780",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
