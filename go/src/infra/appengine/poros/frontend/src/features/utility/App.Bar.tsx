@@ -1,6 +1,6 @@
 import * as React from 'react';
 import { styled, useTheme, Theme, CSSObject } from '@mui/material/styles';
-import Box from '@mui/material/Box';
+import Box, { BoxProps as MuiBoxProps } from '@mui/material/Box';
 import MuiDrawer from '@mui/material/Drawer';
 import MuiAppBar, { AppBarProps as MuiAppBarProps } from '@mui/material/AppBar';
 import Toolbar from '@mui/material/Toolbar';
@@ -29,6 +29,7 @@ import { useAppSelector, useAppDispatch } from '../../app/hooks';
 import { fetchUserPictureAsync, logoutAsync } from './utilitySlice';
 
 const drawerWidth = 240;
+const assetDrawerWidth = 720;
 
 const openedMixin = (theme: Theme): CSSObject => ({
   width: drawerWidth,
@@ -64,6 +65,10 @@ interface AppBarProps extends MuiAppBarProps {
   open?: boolean;
 }
 
+interface BoxProps extends MuiBoxProps {
+  assetDrawerOpen?: boolean;
+}
+
 const AppBar = styled(MuiAppBar, {
   shouldForwardProp: (prop) => prop !== 'open',
 })<AppBarProps>(({ theme, open }) => ({
@@ -79,6 +84,25 @@ const AppBar = styled(MuiAppBar, {
       easing: theme.transitions.easing.sharp,
       duration: theme.transitions.duration.enteringScreen,
     }),
+  }),
+}));
+
+const AssetListBox = styled(Box, {
+  shouldForwardProp: (prop) => prop !== 'assetDrawerOpen',
+})<BoxProps>(({ theme, assetDrawerOpen }) => ({
+  flexGrow: 1,
+  padding: theme.spacing(3),
+  transition: theme.transitions.create('margin', {
+    easing: theme.transitions.easing.sharp,
+    duration: theme.transitions.duration.leavingScreen,
+  }),
+  marginRight: 0,
+  ...(assetDrawerOpen && {
+    transition: theme.transitions.create('margin', {
+      easing: theme.transitions.easing.easeOut,
+      duration: theme.transitions.duration.enteringScreen,
+    }),
+    marginRight: assetDrawerWidth,
   }),
 }));
 
@@ -110,6 +134,10 @@ export default function SideDrawerWithAppBar() {
   dispatch(fetchUserPictureAsync());
   const userPicture: string = useAppSelector(
     (state) => state.utility.userPicture
+  );
+
+  const assetDrawerOpen: boolean = useAppSelector(
+    (state) => state.utility.assetDrawerOpen
   );
 
   const routes = [
@@ -266,7 +294,7 @@ export default function SideDrawerWithAppBar() {
         </List>
       </Drawer>
       {renderMenu}
-      <Box component="main" sx={{ flexGrow: 1, p: 3 }}>
+      <AssetListBox assetDrawerOpen = {assetDrawerOpen} component="main"  >
         <DrawerHeader />
         <Routes>
           {routes.map((route) => (
@@ -277,7 +305,7 @@ export default function SideDrawerWithAppBar() {
             ></Route>
           ))}
         </Routes>
-      </Box>
+      </AssetListBox>
     </Box>
   );
 }
