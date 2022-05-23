@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b17db96_b0c18961",
+        "filename": "go/src/infra/appengine/poros/frontend/src/features/utility/App.Bar.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1518687
+      },
+      "writtenOn": "2022-05-23T21:28:24Z",
+      "side": 1,
+      "message": "App.Bar is common, we can not bring the business info here. Please remove asset from component name, function etc... \n\nCall those some thing with generic like \"rightSideBox\"...",
+      "revId": "b1395dd701d9ee4be2d58d034f268eaf6b6b6dd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "825fad53_c3fcfc9d",
+        "filename": "go/src/infra/appengine/poros/frontend/src/features/utility/App.Bar.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1518687
+      },
+      "writtenOn": "2022-05-23T21:28:24Z",
+      "side": 1,
+      "message": "Change the name of \"AssetListBox\"",
+      "revId": "b1395dd701d9ee4be2d58d034f268eaf6b6b6dd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48dcf1fe_572fd0be",
+        "filename": "go/src/infra/appengine/poros/frontend/src/features/utility/utilitySlice.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1518687
+      },
+      "writtenOn": "2022-05-23T21:28:24Z",
+      "side": 1,
+      "message": "This drawer will be used for other entity too, so we can not call it as \"assetDrawer\", Please rename something common like \"rightSideDrawer\"",
+      "revId": "b1395dd701d9ee4be2d58d034f268eaf6b6b6dd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0619ec29_2afb69e7",
+        "filename": "go/src/infra/appengine/poros/frontend/src/features/utility/utilitySlice.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1518687
+      },
+      "writtenOn": "2022-05-23T21:28:24Z",
+      "side": 1,
+      "message": "Same as above comment",
+      "revId": "b1395dd701d9ee4be2d58d034f268eaf6b6b6dd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
