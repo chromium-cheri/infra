@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c03a3845_3c750042",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344230
+      },
+      "writtenOn": "2022-05-23T22:28:05Z",
+      "side": 1,
+      "message": "FYI https://crrev.com/c/3653854, you might need to sync that change once landed, and do a rebase.",
+      "revId": "66fd64576c7c72bc4122f91a88ea42f043e5c443",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
