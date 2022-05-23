@@ -23,16 +23,18 @@ import EditIcon from '@mui/icons-material/Edit';
 import { Typography } from '@mui/material';
 import Grid from '@mui/material/Grid';
 import IconButton from '@mui/material/IconButton';
+import { styled } from '@mui/material/styles';
 import {
   clearSelectedRecord,
   onSelectRecord,
   queryAssetAsync,
 } from './assetSlice';
 import { useAppSelector, useAppDispatch } from '../../app/hooks';
-import { Asset } from './Asset';
+import { utilitySlice } from '../utility/utilitySlice';
 
 export function AssetList() {
   const dispatch = useAppDispatch();
+  const rightSideDrawerWidth = 720;
 
   const rows: GridRowsProp = useAppSelector((state) => state.asset.assets);
   const columns: GridColDef[] = [
@@ -58,15 +60,38 @@ export function AssetList() {
       },
     },
   ];
+
+  const DrawerHeader = styled('div')(({ theme }) => ({
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'flex-end',
+    padding: theme.spacing(0, 1),
+    ...theme.mixins.toolbar,
+  }));
+
+  const rightSideDrawerOpen: boolean = useAppSelector(
+    (state) => state.utility.rightSideDrawerOpen
+  );
+
   const handleEditClick = (cellValues: GridRenderCellParams) => {
     const selectedRow = cellValues.row;
+    handleRightSideDrawerOpen();
     dispatch(onSelectRecord({ assetId: selectedRow.assetId }));
     console.log(cellValues);
   };
 
   const handleCreateClick = () => {
     dispatch(clearSelectedRecord());
+    handleRightSideDrawerOpen();
   };
+
+  // const handleRightSideDrawerClose = () =>{
+  //   dispatch(utilitySlice.actions.setRightSideDrawerClose());
+  // }
+
+  const handleRightSideDrawerOpen = () =>{
+    dispatch(utilitySlice.actions.setRightSideDrawerOpen());
+  }
 
   const handleRefreshClick = () => {
     dispatch(queryAssetAsync({ pageSize: 100, pageToken: '' }));
@@ -80,9 +105,25 @@ export function AssetList() {
       </GridToolbarContainer>
     );
   }
-
   return (
     <div>
+
+      {/* <Drawer
+        sx={{ width: rightSideDrawerWidth }}
+        variant="persistent"
+        anchor="right"
+        open={rightSideDrawerOpen}
+      >
+        <DrawerHeader />
+        <DrawerHeader>
+          <IconButton onClick={handleRightSideDrawerClose}>
+          <ChevronRightIcon />
+          </IconButton>
+        </DrawerHeader>
+        <Divider />
+        <Asset />
+      </Drawer> */}
+
       <Grid container spacing={2} padding={1}>
         <Grid
           item
@@ -140,7 +181,6 @@ export function AssetList() {
           }}
         />
       </div>
-      <Asset />
     </div>
   );
 }
