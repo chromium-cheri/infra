@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "319aaa7b_afb844a3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-05-23T00:14:01Z",
+      "side": 1,
+      "message": "In general we purposely target 10.11 as there are still machines on this version in chromium-swarm. 10.12 machines exist in Swarming as well. Have you confirmed that we will never need to run ninja on these?\n",
+      "revId": "16ffed7c37504a5edbbd3384a8160bdddbd51f99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
