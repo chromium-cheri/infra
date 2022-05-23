@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b09695bb_5310daa4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-05-23T23:48:27Z",
+      "side": 1,
+      "message": "I just want to clarify: with this change, will all the AppEngine (v1) services (e.g. datastore, memcache...) still work, even with the new runtime?",
+      "revId": "b5ea5ffa093f9c0fd1c07dfc9f038de5fade7769",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
