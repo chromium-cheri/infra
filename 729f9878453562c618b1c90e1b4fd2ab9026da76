@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad21355e_86655094",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2022-05-23T23:50:28Z",
+      "side": 1,
+      "message": "The duplicated pieces of logic that we\u0027re going to keep using in ml, we should refactor. The parts that we\u0027re not going to use should not be in the CL.",
+      "revId": "729f9878453562c618b1c90e1b4fd2ab9026da76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd17bda4_93dfd2ae",
+        "filename": "go/src/infra/rts/cmd/rts-ml-chromium/create_model.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2022-05-23T23:50:28Z",
+      "side": 1,
+      "message": "This file seems to be a copy of the non-ml RTS. Lets refactor this to have them share the code.",
+      "revId": "729f9878453562c618b1c90e1b4fd2ab9026da76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c86f438_c04eb8b6",
+        "filename": "go/src/infra/rts/cmd/rts-ml-chromium/strategy.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2022-05-23T23:50:28Z",
+      "side": 1,
+      "message": "Let\u0027s refactor this and the rest to prevent duplicate code from causing issues later.",
+      "revId": "729f9878453562c618b1c90e1b4fd2ab9026da76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
