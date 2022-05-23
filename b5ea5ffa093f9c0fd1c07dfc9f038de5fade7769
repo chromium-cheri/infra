@@ -16,6 +16,24 @@
       "message": "I just want to clarify: with this change, will all the AppEngine (v1) services (e.g. datastore, memcache...) still work, even with the new runtime?",
       "revId": "b5ea5ffa093f9c0fd1c07dfc9f038de5fade7769",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "501a0094_54e9c816",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-05-23T23:52:44Z",
+      "side": 1,
+      "message": "Yes, for now. They are used using this mechanism: https://cloud.google.com/appengine/docs/standard/go/services/access",
+      "parentUuid": "b09695bb_5310daa4",
+      "revId": "b5ea5ffa093f9c0fd1c07dfc9f038de5fade7769",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
