@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "a2a34d8b_d44353d1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2022-05-23T19:24:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "51830aba_d690b644",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 11
+      },
+      "revId": "4253f0946e0ac095057a4719e531ba1fc9ca5460",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "5b109470_a8e868e1",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 4
@@ -54,6 +78,30 @@
       "writtenOn": "2022-05-23T15:22:42Z",
       "side": 1,
       "message": "TIL golang doesn\u0027t have sets.",
+      "range": {
+        "startLine": 151,
+        "startChar": 5,
+        "endLine": 151,
+        "endChar": 23
+      },
+      "revId": "4253f0946e0ac095057a4719e531ba1fc9ca5460",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e657a051_6a324421",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/diff.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2022-05-23T19:24:12Z",
+      "side": 1,
+      "message": "Yeah, I know that\u0027s a weird looking pattern. There are various \"Set\" implementations available, but I don\u0027t think they\u0027re worth the cost of extra dependencies. Additionally, generics in Go 1.18 should make most of those Set libraries redundant.",
+      "parentUuid": "e07e49db_8562496b",
       "range": {
         "startLine": 151,
         "startChar": 5,
