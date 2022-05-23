@@ -20,19 +20,23 @@ import Stack from '@mui/material/Stack';
 import RefreshIcon from '@mui/icons-material/Refresh';
 import DeleteIcon from '@mui/icons-material/Delete';
 import EditIcon from '@mui/icons-material/Edit';
-import { Typography } from '@mui/material';
+import { Divider, Drawer, Typography } from '@mui/material';
 import Grid from '@mui/material/Grid';
 import IconButton from '@mui/material/IconButton';
+import { styled } from '@mui/material/styles';
+import ChevronRightIcon from '@mui/icons-material/ChevronRight';
 import {
   clearSelectedRecord,
   onSelectRecord,
   queryAssetAsync,
 } from './assetSlice';
 import { useAppSelector, useAppDispatch } from '../../app/hooks';
+import { utilitySlice } from '../utility/utilitySlice';
 import { Asset } from './Asset';
 
 export function AssetList() {
   const dispatch = useAppDispatch();
+  const assetDrawerWidth = 720;
 
   const rows: GridRowsProp = useAppSelector((state) => state.asset.assets);
   const columns: GridColDef[] = [
@@ -58,15 +62,38 @@ export function AssetList() {
       },
     },
   ];
+
+  const DrawerHeader = styled('div')(({ theme }) => ({
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'flex-end',
+    padding: theme.spacing(0, 1),
+    ...theme.mixins.toolbar,
+  }));
+
+  const assetDrawerOpen: boolean = useAppSelector(
+    (state) => state.utility.assetDrawerOpen
+  );
+
   const handleEditClick = (cellValues: GridRenderCellParams) => {
     const selectedRow = cellValues.row;
+    handleAssetDrawerOpen();
     dispatch(onSelectRecord({ assetId: selectedRow.assetId }));
     console.log(cellValues);
   };
 
   const handleCreateClick = () => {
     dispatch(clearSelectedRecord());
+    dispatch(utilitySlice.actions.setAssetDrawerOpen())
   };
+
+  const handleAssetDrawerClose = () =>{
+    dispatch(utilitySlice.actions.setAssetDrawerClose());
+  }
+
+  const handleAssetDrawerOpen = () =>{
+    dispatch(utilitySlice.actions.setAssetDrawerOpen());
+  }
 
   const handleRefreshClick = () => {
     dispatch(queryAssetAsync({ pageSize: 100, pageToken: '' }));
@@ -80,9 +107,25 @@ export function AssetList() {
       </GridToolbarContainer>
     );
   }
-
   return (
     <div>
+
+      <Drawer
+        sx={{ width: assetDrawerWidth }}
+        variant="persistent"
+        anchor="right"
+        open={assetDrawerOpen}
+      >
+        <DrawerHeader />
+        <DrawerHeader>
+          <IconButton onClick={handleAssetDrawerClose}>
+          <ChevronRightIcon />
+          </IconButton>
+        </DrawerHeader>
+        <Divider />
+        <Asset />
+      </Drawer>
+
       <Grid container spacing={2} padding={1}>
         <Grid
           item
@@ -140,7 +183,6 @@ export function AssetList() {
           }}
         />
       </div>
-      <Asset />
     </div>
   );
 }
