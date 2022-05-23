@@ -34,7 +34,7 @@ from project import project_views
 MEMBERS_PER_PAGE = 50
 
 
-class PeopleList(servlet.Servlet):
+class PeopleList(flaskservlet.FlaskServlet):
   """People list page shows a paginatied list of project members."""
 
   _PAGE_TEMPLATE = 'project/people-list-page.ezt'
@@ -234,8 +234,8 @@ class PeopleList(servlet.Servlet):
     return framework_helpers.FormatAbsoluteURL(
         mr, urls.PEOPLE_LIST, saved=1, ts=int(time.time()))
 
-  # def GetPeopleListPage(self, **kwargs):
-  #   return self.handler(**kwargs)
+  def GetPeopleListPage(self, **kwargs):
+    return self.handler(**kwargs)
 
-  # def PostPeopleListPage(self, **kwargs):
-  #   return self.handler(**kwargs)
+  def PostPeopleListPage(self, **kwargs):
+    return self.handler(**kwargs)
