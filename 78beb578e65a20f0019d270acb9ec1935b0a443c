@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a326f84_e60f7c83",
+        "filename": "appengine/monorail/flaskregisterpages.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2022-05-23T21:57:12Z",
+      "side": 1,
+      "message": "I\u0027m beginning to wonder if we want a helper function for this loop since it\u0027s reused in each of the Register*Urls methods",
+      "range": {
+        "startLine": 168,
+        "startChar": 4,
+        "endLine": 169,
+        "endChar": 80
+      },
+      "revId": "78beb578e65a20f0019d270acb9ec1935b0a443c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
