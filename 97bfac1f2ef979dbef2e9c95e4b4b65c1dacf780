@@ -16,6 +16,91 @@
       "message": "(friendly ping if we can merge this before further work)",
       "revId": "97bfac1f2ef979dbef2e9c95e4b4b65c1dacf780",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af1be0ae_88d3e0aa",
+        "filename": "go/src/infra/libs/cipkg/buildcontext.go",
+        "patchSetId": 27
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-05-23T06:14:24Z",
+      "side": 1,
+      "message": "I think this comment should be reorganized a bit so that it is easier to follow. Perhaps:\n\nLock the package to prevent it from being pruned while in use. RLock() updates the last access time of the package as well.\n\nSucceeds only if the package is available.\n\nThe package should not be modified after build, so write locking is not provided.",
+      "revId": "97bfac1f2ef979dbef2e9c95e4b4b65c1dacf780",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "940d0d53_4da57c76",
+        "filename": "go/src/infra/libs/cipkg/builtins/udf.go",
+        "patchSetId": 27
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-05-23T06:14:24Z",
+      "side": 1,
+      "message": "Include a brief summary of what this does, before the warning.",
+      "revId": "97bfac1f2ef979dbef2e9c95e4b4b65c1dacf780",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65bc7cc4_521a0bae",
+        "filename": "go/src/infra/libs/cipkg/derivation.go",
+        "patchSetId": 27
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-05-23T06:14:24Z",
+      "side": 1,
+      "message": "Yes please, because this format is not what I would have guessed.",
+      "revId": "97bfac1f2ef979dbef2e9c95e4b4b65c1dacf780",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f2c307f_b03de1d8",
+        "filename": "go/src/infra/libs/cipkg/derivation.go",
+        "patchSetId": 27
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-05-23T06:14:24Z",
+      "side": 1,
+      "message": "What is the effect of this? Is this a warning to not use ${out} to set other environment variables?",
+      "revId": "97bfac1f2ef979dbef2e9c95e4b4b65c1dacf780",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66abd603_2e1345c3",
+        "filename": "go/src/infra/tools/vpython_ng/pkg/application/flag.go",
+        "patchSetId": 27
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-05-23T06:14:24Z",
+      "side": 1,
+      "message": "Should this be updated to the current year?",
+      "revId": "97bfac1f2ef979dbef2e9c95e4b4b65c1dacf780",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
