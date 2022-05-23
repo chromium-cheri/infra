@@ -52,6 +52,24 @@
       "parentUuid": "44d2d57f_033ea76b",
       "revId": "16ffed7c37504a5edbbd3384a8160bdddbd51f99",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c16fff3_7bed4217",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2022-05-23T01:35:35Z",
+      "side": 1,
+      "message": "Not really. I specified it just because I thought 10.13 is enough.\nRunning try jobs with 10.11 in https://crrev.com/c/3656935\n\nI found only this. https://stackoverflow.com/a/14285922\nAs the comment said, in general the compiler might be able to do some optimizations that are not available on older versions. I am not sure if that brings visible advantages to us, though.",
+      "parentUuid": "a9be0493_ba59a86a",
+      "revId": "16ffed7c37504a5edbbd3384a8160bdddbd51f99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
