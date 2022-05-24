@@ -32,7 +32,8 @@ message QueryTestVariantFailureRateRequest {
     string project = 1;
 
     // The list of test variants to retrieve results for.
-    // At most 100 test variants may be specified in one request.
+    // At most 200 test variants may be specified in one request.
+    // It is an error to request the same test variant twice.
     repeated TestVariantIdentifier test_variants = 2;
 }
 
@@ -112,6 +113,32 @@ message TestVariantFailureRateAnalysis {
     // If there are more than 10, only the 10 most recent examples are
     // returned. Entries are returned in descending partition_time order.
     repeated VerdictExample flaky_verdict_examples = 6;
+
+    // Sample describes the sample of verdicts used to generate the response.
+    // For debug use only - do not access in your code. This field may be
+    // modified or deleted in future.
+    message Sample {
+        // The number of verdicts included in the sample of verdicts that
+        // was used to calculate the statistics included in the response.
+        // Each of these verdicts is guaranteed to be for a unique
+        // changelist (if they tested a changelist) to avoid overrepresentation
+        // of any single CL in the sample.
+        // For multi-CL verdicts, only the first CL is considered for the
+        // purpose of uniqueness (this is usually the CL with the lowest
+        // changelist number).
+        // The implementation limits this to 1,000.
+        int64 verdicts = 1;
+        // The number of verdicts processed to obtain the sample, including
+        // verdicts that were excluded from the sample because they were
+        // for the same changelist as another verdict.
+        // The implementation limits this to 2,000.
+        int64 verdicts_pre_deduplication = 2;
+    }
+
+    // Describes the sample of verdicts used to generate the response.
+    // For debug use only - do not access in your code. This field may be
+    // modified or deleted in future.
+    Sample sample = 7;
 }
 
 // FlakyVerdictRatio counts the number of verdicts with both a failing
@@ -223,5 +250,5 @@ message VerdictExample {
     string ingested_invocation_id = 2;
 
     // The changelist(s) tested, if any.
-    repeated Changelist changelist = 3;
+    repeated Changelist changelists = 3;
 }
