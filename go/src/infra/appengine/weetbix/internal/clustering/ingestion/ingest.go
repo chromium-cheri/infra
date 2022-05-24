@@ -26,6 +26,13 @@ import (
 
 // Options represents parameters to the ingestion.
 type Options struct {
+	// // The invocation being ingested.
+	// Invocation *testresults.IngestedInvocation
+
+	// The task index identifying the unique partition of the invocation
+	// being ingested.
+	TaskIndex int64
+
 	// Project is the LUCI Project.
 	Project string
 	// PartitionTime is the start of the retention period of test results
@@ -176,7 +183,7 @@ func (i *Ingestion) writeChunk(ctx context.Context, chunk *cpb.Chunk) error {
 	// Derive a chunkID deterministically from the ingested root invocation
 	// ID and page number. In case of retry this avoids ingesting the same
 	// data twice.
-	id := chunkID(i.opts.InvocationID, i.page)
+	id := chunkID(i.opts.InvocationID, i.opts.TaskIndex, i.page)
 	i.page++
 
 	_, err := state.Read(span.Single(ctx), i.opts.Project, id)
@@ -231,8 +238,8 @@ func (i *Ingestion) writeChunk(ctx context.Context, chunk *cpb.Chunk) error {
 // The identifier will be 32 lowercase hexadecimal characters. Generated
 // identifiers will be approximately evenly distributed through
 // the keyspace.
-func chunkID(rootInvocationID string, seq int) string {
-	content := fmt.Sprintf("%q:%v", rootInvocationID, seq)
+func chunkID(rootInvocationID string, taskIndex int64, seq int) string {
+	content := fmt.Sprintf("%q:%v:%v", rootInvocationID, taskIndex, seq)
 	sha256 := sha256.Sum256([]byte(content))
 	return hex.EncodeToString(sha256[:16])
 }
