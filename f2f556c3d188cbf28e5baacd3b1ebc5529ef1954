@@ -177,6 +177,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fef7990_804e8ce0",
+        "filename": "go/src/infra/cros/karte/cli/cron_persist_to_bigquery.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-05-24T23:16:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b8ea05c_09f4b3f2",
+      "range": {
+        "startLine": 31,
+        "startChar": 28,
+        "endLine": 33,
+        "endChar": 0
+      },
+      "revId": "f2f556c3d188cbf28e5baacd3b1ebc5529ef1954",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e39159db_7f35558b",
