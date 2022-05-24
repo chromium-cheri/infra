@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24bafcb7_81c87b1d",
+        "filename": "go/src/infra/appengine/weetbix/internal/testresults/query_failure_rate.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-05-24T23:22:34Z",
+      "side": 1,
+      "message": "do we need to concern about the following case:\nA CL with an alphabetically large identifier is causing failures across multiple builds.\nAll those builds happen to have different CLs as the alphabetically smallest CLs.\nTherefore a single bad CL causes the test to be exonerated?",
+      "range": {
+        "startLine": 219,
+        "startChar": 29,
+        "endLine": 219,
+        "endChar": 38
+      },
+      "revId": "78852514e3313dee1d03c6b9decf635185a79af8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89cd5d3b_c289c77c",
+        "filename": "go/src/infra/appengine/weetbix/proto/v1/test_variants.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-05-24T23:22:34Z",
+      "side": 1,
+      "message": "why do we have this restriction?\ndoes the SQL query fail when it contains duplicated test variants?",
+      "range": {
+        "startLine": 36,
+        "startChar": 4,
+        "endLine": 36,
+        "endChar": 61
+      },
+      "revId": "78852514e3313dee1d03c6b9decf635185a79af8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "434f57ac_f09fbde8",
+        "filename": "go/src/infra/appengine/weetbix/rpc/test_variant.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-05-24T23:22:34Z",
+      "side": 1,
+      "message": "why not use a struct as the key rather than serializing it?",
+      "range": {
+        "startLine": 74,
+        "startChar": 32,
+        "endLine": 74,
+        "endChar": 38
+      },
+      "revId": "78852514e3313dee1d03c6b9decf635185a79af8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c1bb816_2f55b56f",
+        "filename": "go/src/infra/appengine/weetbix/rpc/test_variant.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-05-24T23:22:34Z",
+      "side": 1,
+      "message": "I find 12:00am confusing.\nMaybe 24:00 or 24:00am?",
+      "range": {
+        "startLine": 111,
+        "startChar": 33,
+        "endLine": 111,
+        "endChar": 41
+      },
+      "revId": "78852514e3313dee1d03c6b9decf635185a79af8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
