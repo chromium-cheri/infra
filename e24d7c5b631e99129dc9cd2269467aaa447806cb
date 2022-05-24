@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38b4495c_883700e3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-05-24T23:22:21Z",
+      "side": 1,
+      "message": "Until 21.0 is final, the downloads marked as mac-arm64 binaries are actually still mac-x86_64, so we shouldn\u0027t package them as arm64. More detail in b/213940943 . That said, it looks like v21 is getting very close, so I expect we can land this soon.\n\n",
+      "revId": "e24d7c5b631e99129dc9cd2269467aaa447806cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
