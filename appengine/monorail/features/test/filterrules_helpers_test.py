@@ -10,8 +10,8 @@ from __future__ import absolute_import
 
 import mock
 import unittest
-import urllib
-import urlparse
+from six.moves import urllib
+from six.moves.urllib.parse import urlparse
 
 import settings
 from features import filterrules_helpers
@@ -139,7 +139,7 @@ class RecomputeAllDerivedFieldsTest(unittest.TestCase):
           'app_engine_http_request':
               {
                   'relative_uri': urls.RECOMPUTE_DERIVED_FIELDS_TASK + '.do',
-                  'body': urllib.urlencode(params),
+                  'body': urllib.parse.urlencode(params),
                   'headers':
                       {
                           'Content-type': 'application/x-www-form-urlencoded'
