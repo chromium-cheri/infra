@@ -29,6 +29,10 @@ func (g *BaseGenerator) Generate(ctx *cipkg.BuildContext) (cipkg.Derivation, err
 		}
 		inputs = append(inputs, drv.ID())
 		pkg := ctx.Storage.Add(drv)
+
+		// TODO: We don't need to add the inputs here. Anyone wants to use the
+		// input can set the environment themselvs using xxx={{.xxx}} if we
+		// replace the template in Env.
 		envs = append(envs, fmt.Sprintf("%s=%s", drv.Name, pkg.Directory()))
 	}
 	envs = append(envs, g.Env...)
@@ -38,6 +42,10 @@ func (g *BaseGenerator) Generate(ctx *cipkg.BuildContext) (cipkg.Derivation, err
 		return cipkg.Derivation{}, nil
 	}
 
+	// Ideally, the template replacement shouldn't be happened here. It should be
+	// replaced when we written the string. But we are limited by the compiled
+	// nature of Golang, which prevent us from partially generate the derivation
+	// to have the ID for replacement.
 	tmpl := template.New(g.Name).Option("missingkey=error")
 	builder, err := render(tmpl.New("builder"), g.Builder, envMap)
 	if err != nil {
