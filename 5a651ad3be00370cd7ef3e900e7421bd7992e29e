@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75b529c9_cc33e02a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-05-24T20:35:09Z",
+      "side": 1,
+      "message": "This CL makes a backwards-incompatible change to a proto. Please don\u0027t do that.",
+      "revId": "5a651ad3be00370cd7ef3e900e7421bd7992e29e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11ef7d15_6676eb11",
+        "filename": "go/src/infra/cros/recovery/internal/execs/rpm/rpm_audit_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-05-24T20:35:09Z",
+      "side": 1,
+      "message": "This line might panic",
+      "revId": "5a651ad3be00370cd7ef3e900e7421bd7992e29e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4d05110_221a73b3",
+        "filename": "go/src/infra/cros/recovery/internal/execs/rpm/rpm_audit_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-05-24T20:35:09Z",
+      "side": 1,
+      "message": "This line might panic",
+      "revId": "5a651ad3be00370cd7ef3e900e7421bd7992e29e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23c3ee96_fb0c77ac",
+        "filename": "go/src/infra/cros/recovery/internal/execs/rpm/rpm_audit_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-05-24T20:35:09Z",
+      "side": 1,
+      "message": "This line might panic",
+      "revId": "5a651ad3be00370cd7ef3e900e7421bd7992e29e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6d4b1b8_c472067a",
+        "filename": "go/src/infra/cros/recovery/tlw/models.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 515,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-05-24T20:35:09Z",
+      "side": 1,
+      "message": "Please reserve the field `RPMOutlet` and the old name.",
+      "revId": "5a651ad3be00370cd7ef3e900e7421bd7992e29e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
