@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "38449d44_50f36449",
+        "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/btpeer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-05-24T22:38:26Z",
+      "side": 1,
+      "message": "duplicate name checked on UFS level. we do not expect duplicate names",
+      "parentUuid": "6492bd97_365a6eaf",
+      "revId": "b8fa1136d0ba60172aa50f4d906369ae24e6085f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "005af933_b6e394d7",
         "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/wifirouter.go",
         "patchSetId": 2
@@ -31,6 +49,24 @@
       "writtenOn": "2022-05-24T21:39:35Z",
       "side": 1,
       "message": "what happens if we have more than one matching wifi router host?",
+      "revId": "b8fa1136d0ba60172aa50f4d906369ae24e6085f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1cf07a3_1c402efe",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/wifirouter.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-05-24T22:38:26Z",
+      "side": 1,
+      "message": "duplicate name checked on UFS level. we do not expect duplicate names",
+      "parentUuid": "005af933_b6e394d7",
       "revId": "b8fa1136d0ba60172aa50f4d906369ae24e6085f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
