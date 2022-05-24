@@ -46,6 +46,30 @@
       },
       "revId": "cbd22fde9852b169b919c2dfeb2f240f682d53e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce8b7737_d5f9f4c3",
+        "filename": "appengine/monorail/sitewide/userprofile.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2022-05-24T21:42:58Z",
+      "side": 1,
+      "message": "I think I\u0027ve misunderstood something, if this is still running in webapp2, shouldn\u0027t we still be using `mr.request.path`?",
+      "parentUuid": "38b4a7ce_df719760",
+      "range": {
+        "startLine": 150,
+        "startChar": 6,
+        "endLine": 152,
+        "endChar": 57
+      },
+      "revId": "cbd22fde9852b169b919c2dfeb2f240f682d53e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
