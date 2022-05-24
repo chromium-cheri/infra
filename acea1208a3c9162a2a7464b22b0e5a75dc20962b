@@ -16,6 +16,24 @@
       "message": "use cipd ensure instead?\n\nhttps://bugs.chromium.org/p/chromium/issues/detail?id\u003d1245099#c6",
       "revId": "acea1208a3c9162a2a7464b22b0e5a75dc20962b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48921c76_6e762cd0",
+        "filename": "go/src/infra/cmd/build_profiler/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2022-05-24T08:28:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c51f0c1_a1eaeb14",
+      "revId": "acea1208a3c9162a2a7464b22b0e5a75dc20962b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
