@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6a6291b_fa4d0be7",
+        "filename": "go/src/infra/appengine/gofindit/index.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-05-24T06:57:32Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "be4356c2_6b4689ed",
+      "revId": "d22fb4fce18edee8b4eba2e79c47b699b859ba2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "30d63c67_28e64b45",
@@ -103,6 +121,30 @@
       "side": 1,
       "message": "Good catch. I think as the req itself is very simple, we can do the check here. Added a test.",
       "parentUuid": "2234c021_e42dbcba",
+      "range": {
+        "startLine": 44,
+        "startChar": 30,
+        "endLine": 44,
+        "endChar": 43
+      },
+      "revId": "d22fb4fce18edee8b4eba2e79c47b699b859ba2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a62f542a_fdb236ba",
+        "filename": "go/src/infra/appengine/gofindit/server/gofindit_server.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-05-24T06:57:32Z",
+      "side": 1,
+      "message": "I think we probably should verify that the build ID is not empty.\nTechnically speaking, you can treat it as build id \u003d 0 and return a not found for it.\nBut I feel InvalidArgument would be more correct.\nAlso I feel splitting the verification to a separate function would be cleaner and more consistent with other RPCs in our codebase.\nBut my opinion on that isn\u0027t strong. So up to you.",
+      "parentUuid": "b102018a_22d4f836",
       "range": {
         "startLine": 44,
         "startChar": 30,
