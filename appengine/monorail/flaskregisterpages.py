@@ -14,13 +14,14 @@ from framework import excessiveactivity
 from project import peoplelist
 from project import project_constants
 from sitewide import moved
+from sitewide import userprofile
 from sitewide import projectcreate
 from sitewide import usersettings
 from sitewide import groupcreate
 from sitewide import grouplist
 from features import hotlistcreate
-from sitewide import savedqueries
-from sitewide import userhotlists
+from features import savedqueries
+from features import userhotlists
 
 
 class ServletRegistry(object):
@@ -163,6 +164,18 @@ class ServletRegistry(object):
         #     '/<string:viewed_username>/hotlists.do',
         #     userhotlists.UserHotlists(services=service).PostUserHotlistsPage,
         #     ['Post']),
+        # (
+        #     '/<string:viewed_username>/',
+        #     userprofile.UserProfile(services=service).GetUserProfilePage,
+        #     ['GET']),
+        # (
+        #     '/<string:viewed_username>/edit.do',
+        #     userprofile.UserProfile(services=service).PostUserProfilePage,
+        #     ['POST']),
+        # (
+        #     '/<string:viewed_username>/ban.do',
+        #     userprofile.BanUser(services=service).PostBanUserPage,
+        #     ['POST']),
     ]
 
     for rule in _PROJECT_URLS:
