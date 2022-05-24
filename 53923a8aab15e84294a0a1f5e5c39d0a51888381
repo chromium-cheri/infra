@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ca989d1_8fc3600b",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 830,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-05-24T20:23:29Z",
+      "side": 1,
+      "message": "This check is unnecessary. .GetName() is nil-safe.",
+      "range": {
+        "startLine": 830,
+        "startChar": 50,
+        "endLine": 830,
+        "endChar": 70
+      },
+      "revId": "53923a8aab15e84294a0a1f5e5c39d0a51888381",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "397039a6_3441888e",
+        "filename": "go/src/infra/cros/recovery/recovery.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-05-24T20:23:29Z",
+      "side": 1,
+      "message": "Same. `GetName` is nil-safe.",
+      "range": {
+        "startLine": 466,
+        "startChar": 43,
+        "endLine": 466,
+        "endChar": 52
+      },
+      "revId": "53923a8aab15e84294a0a1f5e5c39d0a51888381",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
