@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b55d030_5fd20307",
+        "filename": "appengine/monorail/features/banspammer.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2022-05-24T18:14:31Z",
+      "side": 1,
+      "message": "yeap. when we do the convert",
+      "parentUuid": "d98e4e64_a3e18fff",
+      "range": {
+        "startLine": 61,
+        "startChar": 30,
+        "endLine": 61,
+        "endChar": 42
+      },
+      "revId": "52b50b5058e379a976ca0507a6a39ce64b9887d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0f2bc9b0_08316e36",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-05-23T23:12:16Z",
       "side": 1,
       "message": "Should we add a comment that this section is replaced by the one below?",
+      "range": {
+        "startLine": 95,
+        "startChar": 0,
+        "endLine": 95,
+        "endChar": 37
+      },
+      "revId": "52b50b5058e379a976ca0507a6a39ce64b9887d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1077d8f9_f1f1869b",
+        "filename": "appengine/monorail/features/banspammer.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2022-05-24T18:14:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f2bc9b0_08316e36",
       "range": {
         "startLine": 95,
         "startChar": 0,
