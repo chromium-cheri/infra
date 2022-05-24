@@ -88,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "54fd144a_26632896",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-05-24T21:51:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d418330_e062c32a",
+      "revId": "f2f556c3d188cbf28e5baacd3b1ebc5529ef1954",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0d272c4d_e6722188",
@@ -124,6 +142,24 @@
       "writtenOn": "2022-05-24T21:39:23Z",
       "side": 1,
       "message": "Seems like this should be a method on Flags.",
+      "revId": "f2f556c3d188cbf28e5baacd3b1ebc5529ef1954",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df64091e_37d0d887",
+        "filename": "go/src/infra/cros/karte/internal/commonflags/commonflags.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-05-24T21:51:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e39159db_7f35558b",
       "revId": "f2f556c3d188cbf28e5baacd3b1ebc5529ef1954",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
