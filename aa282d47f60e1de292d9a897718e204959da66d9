@@ -50,6 +50,24 @@
       "message": "Perfect for a `default` case.",
       "revId": "aa282d47f60e1de292d9a897718e204959da66d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bb26b67_a8957951",
+        "filename": "go/src/infra/cros/karte/internal/commonflags/commonflags.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-05-24T22:45:03Z",
+      "side": 1,
+      "message": "I disagree. subcommands-based CLIs have some DWIM-type features like autocorrect for subcommand arguments and argument names. Since we\u0027re not doing that with values here, I think it makes sense to fail as loudly as possible if the user passes us a environment that doesn\u0027t exist.",
+      "parentUuid": "dfcd6302_f0e10126",
+      "revId": "aa282d47f60e1de292d9a897718e204959da66d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
