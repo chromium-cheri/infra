@@ -14,6 +14,7 @@ import (
 	. "github.com/smartystreets/goconvey/convey"
 
 	"go.chromium.org/luci/gae/impl/memory"
+	"go.chromium.org/luci/server/auth"
 )
 
 func mockCreateAssetRequest(name string, description string) *proto.CreateAssetRequest {
@@ -31,8 +32,8 @@ func TestAssetCreateWithValidData(t *testing.T) {
 		handler := &AssetHandler{}
 		model, err := handler.Create(ctx, assetRequest)
 		So(err, ShouldBeNil)
-		want := []string{assetRequest.GetName(), assetRequest.GetDescription()}
-		get := []string{model.GetName(), model.GetDescription()}
+		want := []string{assetRequest.GetName(), assetRequest.GetDescription(), auth.CurrentUser(ctx).Email}
+		get := []string{model.GetName(), model.GetDescription(), model.GetCreatedBy()}
 		So(get, ShouldResemble, want)
 	})
 }
