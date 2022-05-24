@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e004352_e3c398fa",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/routetask.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-05-24T21:41:49Z",
+      "side": 1,
+      "message": "i think extract rolloutConfig can make it reusable for all types of tasks? then upper finction\u0027s switch will only pick the required config",
+      "range": {
+        "startLine": 52,
+        "startChar": 1,
+        "endLine": 52,
+        "endChar": 73
+      },
+      "revId": "d45aeddaaccfdaccef383d70b9b00ba3c91cb75e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
