@@ -21,6 +21,7 @@ import (
 	"go.chromium.org/luci/common/errors"
 	"golang.org/x/crypto/ssh/terminal"
 	"google.golang.org/protobuf/encoding/protojson"
+	"google.golang.org/protobuf/reflect/protoreflect"
 
 	ufspb "infra/unifiedfleet/api/v1/models"
 	chromeoslab "infra/unifiedfleet/api/v1/models/chromeos/lab"
@@ -59,6 +60,7 @@ var (
 	BrowserMachineTitle        = []string{"Machine Name", "Serial Number", "Zone", "Rack", "KVM", "KVM Port", "ChromePlatform", "DeploymentTicket", "Description", "State", "Realm", "UpdateTime"}
 	OSMachineTitle             = []string{"Machine Name", "Zone", "Rack", "Barcode", "Hardware ID", "Model", "DeviceType", "MacAddress", "SKU", "Phase", "Build Target", "State", "Realm", "UpdateTime"}
 	AttachedDeviceMachineTitle = []string{"Machine Name", "Serial Number", "Zone", "Rack", "Manufacturer", "DeviceType", "Model", "Build Target", "State", "Realm", "UpdateTime"}
+	DevboardMachineTitle       = []string{"Machine Name", "Serial Number", "Zone", "Rack", "Board Type", "State", "Realm", "UpdateTime"} // XXXXXXXXXx
 	MachinelseprototypeTitle   = []string{"Machine Prototype Name", "Occupied Capacity", "PeripheralTypes", "VirtualTypes", "Tags", "UpdateTime"}
 	RacklseprototypeTitle      = []string{"Rack Prototype Name", "PeripheralTypes", "Tags", "UpdateTime"}
 	ChromePlatformTitle        = []string{"Platform Name", "Manufacturer", "Description", "UpdateTime"}
@@ -956,6 +958,27 @@ func machineOutputStrs(pm proto.Message) []string {
 			ufsUtil.RemoveStatePrefix(m.GetResourceState().String()),
 			m.GetRealm(),
 			ts,
+		}
+	} else if m.GetDevboard() != nil {
+		var b protoreflect.ProtoMessage
+		if b2 := m.GetDevboard().GetAndreiboard(); b2 != nil {
+			b = b2
+		} else if b2 := m.GetDevboard().GetIcetower(); b2 != nil {
+			b = b2
+		}
+		if b != nil {
+			d := b.(protoreflect.ProtoMessage).ProtoReflect().Descriptor()
+			boardType := string(d.FullName())
+			return []string{
+				ufsUtil.RemovePrefix(m.GetName()),
+				m.GetSerialNumber(),
+				ufsUtil.RemoveZonePrefix(m.GetLocation().GetZone().String()),
+				m.GetLocation().GetRack(),
+				boardType,
+				ufsUtil.RemoveStatePrefix(m.GetResourceState().String()),
+				m.GetRealm(),
+				ts,
+			}
 		}
 	}
 	return []string{

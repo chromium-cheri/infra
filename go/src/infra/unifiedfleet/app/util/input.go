@@ -965,6 +965,27 @@ func ToUFSAttachedDeviceType(deviceType string) ufspb.AttachedDeviceType {
 	return ufspb.AttachedDeviceType(ufspb.AttachedDeviceType_value[v])
 }
 
+// StrToUFSDevboardType refers a map between a string to a UFS defined map.
+var StrToUFSDevboardType = map[string]string{
+	"andreiboard": "unifiedfleet.api.v1.models.Andreiboard",
+	"icetower":    "unifiedfleet.api.v1.models.Icetower",
+}
+
+// ValidDevboardTypeStr returns a valid str list for attached device type strings.
+func ValidDevboardTypeStr() []string {
+	ks := make([]string, 0, len(StrToUFSDevboardType))
+	for k := range StrToUFSDevboardType {
+		ks = append(ks, k)
+	}
+	return ks
+}
+
+// IsDevboardType checks if a string refers to a valid Devboard type.
+func IsDevboardType(deviceType string) bool {
+	_, ok := StrToUFSDevboardType[deviceType]
+	return ok
+}
+
 // StrToModemType refers a map between modem type and and enum value.
 var StrToModemType = map[string]int32{
 	"MODEM_TYPE_UNSPECIFIED":     0,
