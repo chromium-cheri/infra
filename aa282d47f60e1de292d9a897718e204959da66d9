@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f78064b8_b955ea9e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2022-05-24T21:55:23Z",
+      "side": 1,
+      "message": "💮 % comments",
+      "revId": "aa282d47f60e1de292d9a897718e204959da66d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5a39cf9_5ce035b6",
+        "filename": "go/src/infra/cros/karte/internal/commonflags/commonflags.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2022-05-24T21:55:23Z",
+      "side": 1,
+      "message": "The help text could be more informative.\n\n```\n\"environment to run Karte in, valid values are local|dev|prod\"\n```\n\nor something like that.\n\nAnd could have the default be `local` instead of empty so it\u0027s clear.",
+      "revId": "aa282d47f60e1de292d9a897718e204959da66d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfcd6302_f0e10126",
+        "filename": "go/src/infra/cros/karte/internal/commonflags/commonflags.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2022-05-24T21:55:23Z",
+      "side": 1,
+      "message": "Perfect for a `default` case.",
+      "revId": "aa282d47f60e1de292d9a897718e204959da66d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
