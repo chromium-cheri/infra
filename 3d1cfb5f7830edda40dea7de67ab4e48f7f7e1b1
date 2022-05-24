@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e77e5004_ed6b2946",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1380654
+      },
+      "writtenOn": "2022-05-24T12:00:23Z",
+      "side": 1,
+      "message": "LGTM with a nit.",
+      "revId": "3d1cfb5f7830edda40dea7de67ab4e48f7f7e1b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c1c5222_b974cfef",
+        "filename": "go/src/infra/cmd/package_index_cros/lib/conductor.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1380654
+      },
+      "writtenOn": "2022-05-24T12:00:23Z",
+      "side": 1,
+      "message": "Please, update the comment below with the new argument + mention that dependencies will also be skipped.",
+      "range": {
+        "startLine": 28,
+        "startChar": 14,
+        "endLine": 28,
+        "endChar": 32
+      },
+      "revId": "3d1cfb5f7830edda40dea7de67ab4e48f7f7e1b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
