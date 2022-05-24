@@ -2172,6 +2172,19 @@ Adds a devboard machine to UFS.
 
 For now, only used on Satlab.
 `
+
+	// GetDevboardMachineLongDescADHText description for GetDevboardMachine
+	GetDevboardMachineLongDesc string = `Get devboard machine details by filters.
+
+Example:
+
+shivas get devboard-machine {name1} {name2}
+shivas get devboard-machine -rack satlab-example-rack -zone satlab
+
+Gets the devboard machine and prints the output in user format.
+
+For now, only used on Satlab.
+`
 )
 
 func CronTriggerAvailableJobsString() string {
