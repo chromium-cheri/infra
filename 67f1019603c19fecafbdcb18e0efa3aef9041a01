@@ -46,6 +46,30 @@
       },
       "revId": "67f1019603c19fecafbdcb18e0efa3aef9041a01",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5903ebc9_da1be8e0",
+        "filename": "go/src/infra/cmd/package_index_cros/lib/conductor.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1540773
+      },
+      "writtenOn": "2022-05-24T11:54:04Z",
+      "side": 1,
+      "message": "I have added the argparse option without extending the temportary unsupported packages. I may send another follow up CL with this depending on other workload.",
+      "parentUuid": "365fa066_47341380",
+      "range": {
+        "startLine": 40,
+        "startChar": 4,
+        "endLine": 40,
+        "endChar": 22
+      },
+      "revId": "67f1019603c19fecafbdcb18e0efa3aef9041a01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
