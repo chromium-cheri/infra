@@ -15,6 +15,7 @@ from project import peopledetail
 from project import peoplelist
 from project import project_constants
 from sitewide import moved
+from sitewide import userprofile
 from sitewide import projectcreate
 from sitewide import usersettings
 from sitewide import groupcreate
@@ -197,3 +198,41 @@ class ServletRegistry(object):
       flaskapp_task.add_url_rule(rule[0], view_func=rule[1], methods=rule[2])
 
     return flaskapp_task
+
+  # pylint: disable=unused-argument
+  def RegisterUserUrls(self, service):
+    flaskapp_project = flask.Flask(__name__)
+    _PROJECT_URLS = [
+        # (
+        #     '/<string:viewed_username>/queries',
+        #     savedqueries.SavedQueries(services=service).GetSavedQueriesPage,
+        #     ['GET']),
+        # (
+        #     '/<string:viewed_username>/queries.do',
+        #     savedqueries.SavedQueries(services=service).PostSavedQueriesPage,
+        #     ['Post']),
+        # (
+        #     '/<string:viewed_username>/hotlists',
+        #     userhotlists.UserHotlists(services=service).GetUserHotlistsPage,
+        #     ['GET']),
+        # (
+        #     '/<string:viewed_username>/hotlists.do',
+        #     userhotlists.UserHotlists(services=service).PostUserHotlistsPage,
+        #     ['Post']),
+        # (
+        #     '/<string:viewed_username>/',
+        #     userprofile.UserProfile(services=service).GetUserProfilePage,
+        #     ['GET']),
+        # (
+        #     '/<string:viewed_username>/edit.do',
+        #     userprofile.UserProfile(services=service).PostUserProfilePage,
+        #     ['POST']),
+        # (
+        #     '/<string:viewed_username>/ban.do',
+        #     userprofile.BanUser(services=service).PostBanUserPage,
+        #     ['POST']),
+    ]
+
+    for rule in _PROJECT_URLS:
+      flaskapp_project.add_url_rule(rule[0], view_func=rule[1], methods=rule[2])
+    return flaskapp_project
