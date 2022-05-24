@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9c30c4a2_03475cca",
+        "filename": "go/src/infra/rts/cmd/rts-ml-chromium/create_model.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2022-05-24T00:35:29Z",
+      "side": 1,
+      "message": "It is very similar, however this one does not calibrate the edge reader, calls a different strategy and will diverge more as time goes on (the todo on 164, a bunch of extra parameters in the follow up CLs and eventually including the stability info in the model itself)",
+      "parentUuid": "bd17bda4_93dfd2ae",
+      "revId": "729f9878453562c618b1c90e1b4fd2ab9026da76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4c86f438_c04eb8b6",
         "filename": "go/src/infra/rts/cmd/rts-ml-chromium/strategy.go",
         "patchSetId": 3
@@ -48,6 +66,24 @@
       "writtenOn": "2022-05-23T23:50:28Z",
       "side": 1,
       "message": "Let\u0027s refactor this and the rest to prevent duplicate code from causing issues later.",
+      "revId": "729f9878453562c618b1c90e1b4fd2ab9026da76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "036b29f8_72cb487c",
+        "filename": "go/src/infra/rts/cmd/rts-ml-chromium/strategy.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2022-05-24T00:35:29Z",
+      "side": 1,
+      "message": "What\u0027s the rationale for never skipping these tests? I\u0027m skeptical that this won\u0027t diverge between strategies, particularly because the filename isn\u0027t required by this strategy we might find there\u0027s other characteristics we don\u0027t want to skip",
+      "parentUuid": "4c86f438_c04eb8b6",
       "revId": "729f9878453562c618b1c90e1b4fd2ab9026da76",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
