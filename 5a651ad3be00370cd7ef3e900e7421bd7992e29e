@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9659f834_cb470f67",
+        "filename": "go/src/infra/cros/recovery/internal/execs/rpm/rpm_audit_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-05-24T21:36:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "11ef7d15_6676eb11",
+      "revId": "5a651ad3be00370cd7ef3e900e7421bd7992e29e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a4d05110_221a73b3",
@@ -48,6 +66,24 @@
       "writtenOn": "2022-05-24T20:35:09Z",
       "side": 1,
       "message": "This line might panic",
+      "revId": "5a651ad3be00370cd7ef3e900e7421bd7992e29e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e9ed83e_d2edcaf6",
+        "filename": "go/src/infra/cros/recovery/internal/execs/rpm/rpm_audit_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-05-24T21:36:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a4d05110_221a73b3",
       "revId": "5a651ad3be00370cd7ef3e900e7421bd7992e29e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "95cde6ab_a905874e",
+        "filename": "go/src/infra/cros/recovery/internal/execs/rpm/rpm_audit_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-05-24T21:36:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "23c3ee96_fb0c77ac",
+      "revId": "5a651ad3be00370cd7ef3e900e7421bd7992e29e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d6d4b1b8_c472067a",
@@ -82,6 +136,24 @@
       "writtenOn": "2022-05-24T20:35:09Z",
       "side": 1,
       "message": "Please reserve the field `RPMOutlet` and the old name.",
+      "revId": "5a651ad3be00370cd7ef3e900e7421bd7992e29e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bff7658d_9bac24d8",
+        "filename": "go/src/infra/cros/recovery/tlw/models.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 515,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-05-24T21:36:54Z",
+      "side": 1,
+      "message": "the old code was not used yet and it is safe to rename",
+      "parentUuid": "d6d4b1b8_c472067a",
       "revId": "5a651ad3be00370cd7ef3e900e7421bd7992e29e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
