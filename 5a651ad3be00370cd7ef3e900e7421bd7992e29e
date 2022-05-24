@@ -156,6 +156,24 @@
       "parentUuid": "d6d4b1b8_c472067a",
       "revId": "5a651ad3be00370cd7ef3e900e7421bd7992e29e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc34ae76_dcf38436",
+        "filename": "go/src/infra/cros/recovery/tlw/models.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 515,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-05-24T21:40:36Z",
+      "side": 1,
+      "message": "I think we should be more conservative and assume that any code that has made it into main is potentially used. Reserving a few fields doesn\u0027t really cost us anything and makes a class of bugs impossible.",
+      "parentUuid": "bff7658d_9bac24d8",
+      "revId": "5a651ad3be00370cd7ef3e900e7421bd7992e29e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
