@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06f1ba13_3db1e944",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 461,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-05-24T16:36:45Z",
+      "side": 1,
+      "message": "This function is too big and complex. In another CL, please move this block into another function.",
+      "revId": "feea3093ecf128b80383c31324077dbc987b1002",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ccf9c62d_817df30b",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 480,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-05-24T16:36:45Z",
+      "side": 1,
+      "message": "Please move this block into another function too.",
+      "revId": "feea3093ecf128b80383c31324077dbc987b1002",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
