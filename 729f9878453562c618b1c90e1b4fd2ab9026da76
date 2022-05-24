@@ -121,6 +121,24 @@
       "parentUuid": "036b29f8_72cb487c",
       "revId": "729f9878453562c618b1c90e1b4fd2ab9026da76",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29d73003_4e2335b2",
+        "filename": "go/src/infra/rts/cmd/rts-ml-chromium/strategy.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2022-05-24T16:32:58Z",
+      "side": 1,
+      "message": "Ah that makes sense. Like tests that don\u0027t have filenames, this will now have features that we can use to make predictions on",
+      "parentUuid": "431f31d2_72c65274",
+      "revId": "729f9878453562c618b1c90e1b4fd2ab9026da76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
