@@ -26,6 +26,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "49147170_f9b770fa",
+        "filename": "go/src/infra/appengine/weetbix/internal/testresults/test_utils.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1398317
+      },
+      "writtenOn": "2022-05-24T23:27:10Z",
+      "side": 1,
+      "message": "why runs*2 and trs[i*2:(i+1)*2] in applyRunStatuses()?",
+      "revId": "78852514e3313dee1d03c6b9decf635185a79af8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a3549bd_40c07ff7",
+        "filename": "go/src/infra/appengine/weetbix/proto/v1/test_variants.pb.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1398317
+      },
+      "writtenOn": "2022-05-24T23:27:10Z",
+      "side": 1,
+      "message": "change back to 100",
+      "revId": "78852514e3313dee1d03c6b9decf635185a79af8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "89cd5d3b_c289c77c",
         "filename": "go/src/infra/appengine/weetbix/proto/v1/test_variants.proto",
         "patchSetId": 7
