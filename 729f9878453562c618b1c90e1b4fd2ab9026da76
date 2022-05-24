@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "39804d40_5d11f567",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2022-05-24T23:44:28Z",
+      "side": 1,
+      "message": "(talked offline) can you indicate which functions you expect to still be duplicated by the end of this chain? That way we can discuss whether it\u0027s worth it to refactor them.",
+      "revId": "729f9878453562c618b1c90e1b4fd2ab9026da76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bd17bda4_93dfd2ae",
