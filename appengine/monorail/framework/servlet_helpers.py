@@ -11,7 +11,8 @@ from __future__ import absolute_import
 import calendar
 import datetime
 import logging
-import urllib
+from six.moves import urllib
+import time
 
 from framework import framework_bizobj
 from framework import framework_helpers
@@ -23,13 +24,17 @@ from framework import xsrf
 _ZERO = datetime.timedelta(0)
 
 class _UTCTimeZone(datetime.tzinfo):
-    """UTC"""
-    def utcoffset(self, _dt):
-        return _ZERO
-    def tzname(self, _dt):
-        return "UTC"
-    def dst(self, _dt):
-        return _ZERO
+  """UTC"""
+
+  def utcoffset(self, _dt):
+    return _ZERO
+
+  def tzname(self, _dt):
+    return "UTC"
+
+  def dst(self, _dt):
+    return _ZERO
+
 
 _UTC = _UTCTimeZone()
 
@@ -141,12 +146,12 @@ def ComputeIssueEntryURL(mr, config):
     mr.auth.user_id, '/p/%s%s%s' % (mr.project_name, urls.ISSUE_ENTRY, '.do'))
   role_name = framework_helpers.GetRoleName(mr.auth.effective_ids, mr.project)
 
-  continue_url = urllib.quote(framework_helpers.FormatAbsoluteURL(
-      mr, urls.ISSUE_ENTRY + '.do'))
+  continue_url = urllib.parse.quote(
+      framework_helpers.FormatAbsoluteURL(mr, urls.ISSUE_ENTRY + '.do'))
 
   return '%s%stoken=%s&role=%s&continue=%s' % (
-      base_url, sep, urllib.quote(token),
-      urllib.quote(role_name or ''), continue_url)
+      base_url, sep, urllib.parse.quote(token),
+      urllib.parse.quote(role_name or ''), continue_url)
 
 
 def IssueListURL(mr, config, query_string=None):
@@ -156,5 +161,5 @@ def IssueListURL(mr, config, query_string=None):
     url += '?' + query_string
   elif framework_bizobj.UserIsInProject(mr.project, mr.auth.effective_ids):
     if config and config.member_default_query:
-      url += '?q=' + urllib.quote_plus(config.member_default_query)
+      url += '?q=' + urllib.parse.quote_plus(config.member_default_query)
   return url

@@ -17,8 +17,8 @@ import textwrap
 import threading
 import time
 import traceback
-import urllib
-import urlparse
+from six.moves import urllib
+from six.moves.urllib.parse import urlparse
 
 from google.appengine.api import app_identity
 
@@ -302,8 +302,10 @@ def _FormatQueryString(url, params):
     A URL with the specified query parameters.
   """
   param_string = '&'.join(
-      '%s=%s' % (name, urllib.quote(six.text_type(value).encode('utf-8')))
-      for name, value in params if value is not None)
+      '%s=%s' %
+      (name, urllib.parse.quote(six.text_type(value).encode('utf-8')))
+      for name, value in params
+      if value is not None)
   if not param_string:
     qs_start_char = ''
   elif '?' in url:

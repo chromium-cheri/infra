@@ -10,7 +10,7 @@ from __future__ import absolute_import
 
 import mock
 import unittest
-import urlparse
+from six.moves.urllib.parse import urlparse
 
 from features import send_notifications
 from framework import urls
