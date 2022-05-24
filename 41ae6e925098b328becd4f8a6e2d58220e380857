@@ -33,6 +33,24 @@
       "message": "Why is this reserved if the proto is new?",
       "revId": "41ae6e925098b328becd4f8a6e2d58220e380857",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "825f3a08_23cece4b",
+        "filename": "go/src/infra/cros/recovery/tlw/models.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-05-24T16:53:29Z",
+      "side": 1,
+      "message": "I think there can moved name of type. just keep 1 fro any case usage.",
+      "parentUuid": "634cdf0c_1aaf771b",
+      "revId": "41ae6e925098b328becd4f8a6e2d58220e380857",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
