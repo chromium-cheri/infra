@@ -1,0 +1,124 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2bb9c264_b90ec136",
+        "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/btpeer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-05-24T20:32:35Z",
+      "side": 1,
+      "message": "What do we do if there\u0027s more than one?",
+      "range": {
+        "startLine": 15,
+        "startChar": 1,
+        "endLine": 15,
+        "endChar": 51
+      },
+      "revId": "b9af99b410984eafc8c67bf1e309064de4daeb86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "896d09c1_2fd00829",
+        "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/btpeer_call.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-05-24T20:32:35Z",
+      "side": 1,
+      "message": "Please document this interface.",
+      "revId": "b9af99b410984eafc8c67bf1e309064de4daeb86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3555051f_3bad64b8",
+        "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/btpeer_call.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-05-24T20:32:35Z",
+      "side": 1,
+      "message": "Please document this function.",
+      "revId": "b9af99b410984eafc8c67bf1e309064de4daeb86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a118c4e5_0d5407db",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/wifirouter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-05-24T20:32:35Z",
+      "side": 1,
+      "message": "What do we do if there\u0027s more than one router?",
+      "range": {
+        "startLine": 15,
+        "startChar": 1,
+        "endLine": 15,
+        "endChar": 49
+      },
+      "revId": "b9af99b410984eafc8c67bf1e309064de4daeb86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b85ab15_992b614f",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 795,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-05-24T20:32:35Z",
+      "side": 1,
+      "message": "Just out of curiosity, why would we expect to see anonymous bluetooth peers in here?",
+      "range": {
+        "startLine": 795,
+        "startChar": 3,
+        "endLine": 795,
+        "endChar": 26
+      },
+      "revId": "b9af99b410984eafc8c67bf1e309064de4daeb86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "deb27642_00e521c1",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 801,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-05-24T20:32:35Z",
+      "side": 1,
+      "message": "Consider the following. This reduces the level of indentation in the happy path.\n\n```\nif router.GetName() \u003d\u003d \"\" {\n   continue\n}\n```",
+      "revId": "b9af99b410984eafc8c67bf1e309064de4daeb86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
