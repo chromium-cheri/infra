@@ -87,6 +87,30 @@
       },
       "revId": "d22fb4fce18edee8b4eba2e79c47b699b859ba2e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b102018a_22d4f836",
+        "filename": "go/src/infra/appengine/gofindit/server/gofindit_server.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-05-24T06:52:34Z",
+      "side": 1,
+      "message": "Good catch. I think as the req itself is very simple, we can do the check here. Added a test.",
+      "parentUuid": "2234c021_e42dbcba",
+      "range": {
+        "startLine": 44,
+        "startChar": 30,
+        "endLine": 44,
+        "endChar": 43
+      },
+      "revId": "d22fb4fce18edee8b4eba2e79c47b699b859ba2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
