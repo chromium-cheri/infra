@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "825f4994_4fb7e8a6",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_cr50_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-05-24T17:51:43Z",
+      "side": 1,
+      "message": "that is assign value not reading.",
+      "parentUuid": "5d361111_107deb9e",
+      "range": {
+        "startLine": 28,
+        "startChar": 21,
+        "endLine": 28,
+        "endChar": 31
+      },
+      "revId": "0a101217368a09f7d72a0aaf786fd334e5106889",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9fbde3ba_7f0846ca",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-05-24T17:49:30Z",
       "side": 1,
       "message": "Please use the Get method for all protos.",
+      "range": {
+        "startLine": 61,
+        "startChar": 22,
+        "endLine": 61,
+        "endChar": 30
+      },
+      "revId": "0a101217368a09f7d72a0aaf786fd334e5106889",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "002af077_cde59d60",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_cr50_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-05-24T17:51:43Z",
+      "side": 1,
+      "message": "all getter using getter. that is assign.",
+      "parentUuid": "9fbde3ba_7f0846ca",
       "range": {
         "startLine": 61,
         "startChar": 22,
