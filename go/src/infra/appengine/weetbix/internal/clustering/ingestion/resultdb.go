@@ -18,7 +18,13 @@ import (
 func failuresFromTestVariants(opts Options, tvs []*rdbpb.TestVariant) []*cpb.Failure {
 	var failures []*cpb.Failure
 	for _, tv := range tvs {
-		// Whether there were any passed or expected results.
+		if tv.Status == rdbpb.TestVariantStatus_EXPECTED {
+			// Shortcircuit: There will be nothing in the test variant to
+			// ingest, as everything is expected.
+			continue
+		}
+
+		// Whether there were any (non-skip) passed or expected results.
 		var hasPass bool
 		for _, tr := range tv.Results {
 			if tr.Result.Status != rdbpb.TestStatus_SKIP &&
