@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "223270ae_5175f49e",
+        "filename": "go/src/infra/appengine/poros/frontend/src/features/asset/AssetList.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1543957
+      },
+      "writtenOn": "2022-05-24T16:28:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fce501d8_878c0a3f",
+      "revId": "6aa7709d78c81945a4aa426521b4707932c8ba5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "37eb83d6_f23a4e2c",
@@ -48,6 +66,24 @@
       "writtenOn": "2022-05-24T14:57:45Z",
       "side": 1,
       "message": "Same comment as assetList...",
+      "revId": "6aa7709d78c81945a4aa426521b4707932c8ba5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a3c9782_5a5d43b7",
+        "filename": "go/src/infra/appengine/poros/frontend/src/features/utility/App.Bar.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1543957
+      },
+      "writtenOn": "2022-05-24T16:28:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "37eb83d6_f23a4e2c",
       "revId": "6aa7709d78c81945a4aa426521b4707932c8ba5b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
