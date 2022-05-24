@@ -68,6 +68,24 @@
       "parentUuid": "6ed0c687_7eb6b0df",
       "revId": "f2f556c3d188cbf28e5baacd3b1ebc5529ef1954",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d418330_e062c32a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2022-05-24T21:25:23Z",
+      "side": 1,
+      "message": "Nothing really prevents someone from passing a `-stage`, so it is as open-ended if you don\u0027t read `-h`. It does not save you any validation code either because now you are validating if multiple environments are not set (easier with 2 than 3+).",
+      "parentUuid": "dc158ec6_cec05428",
+      "revId": "f2f556c3d188cbf28e5baacd3b1ebc5529ef1954",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
