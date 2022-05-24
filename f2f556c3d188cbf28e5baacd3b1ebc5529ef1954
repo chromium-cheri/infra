@@ -131,6 +131,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "40a0e8a3_e17549db",
+        "filename": "go/src/infra/cros/karte/cli/cron_persist_to_bigquery.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-05-24T21:55:06Z",
+      "side": 1,
+      "message": "I think the way that the authflags.Register API works is misleading w.r.t where the side effects are. It is a method call of the form `a.F(b)` that mutates both `b` and `a`. I think it reads better as a free function.",
+      "parentUuid": "0d272c4d_e6722188",
+      "range": {
+        "startLine": 31,
+        "startChar": 28,
+        "endLine": 33,
+        "endChar": 0
+      },
+      "revId": "f2f556c3d188cbf28e5baacd3b1ebc5529ef1954",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e39159db_7f35558b",
         "filename": "go/src/infra/cros/karte/internal/commonflags/commonflags.go",
         "patchSetId": 3
