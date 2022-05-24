@@ -50,6 +50,24 @@
       "message": "Why not have a single flag for environment that is a string?",
       "revId": "f2f556c3d188cbf28e5baacd3b1ebc5529ef1954",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc158ec6_cec05428",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-05-24T21:18:13Z",
+      "side": 1,
+      "message": "It\u0027s easier to type and read `prod` and `dev` and there isn\u0027t an open-ended set of environments. You\u0027re limited to `prod`, `dev` and `local`.",
+      "parentUuid": "6ed0c687_7eb6b0df",
+      "revId": "f2f556c3d188cbf28e5baacd3b1ebc5529ef1954",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
