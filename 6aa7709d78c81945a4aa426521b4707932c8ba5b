@@ -16,6 +16,40 @@
       "message": "Addressed comments and restructured right side drawer component to make it part of App.Bar",
       "revId": "6aa7709d78c81945a4aa426521b4707932c8ba5b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fce501d8_878c0a3f",
+        "filename": "go/src/infra/appengine/poros/frontend/src/features/asset/AssetList.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1518687
+      },
+      "writtenOn": "2022-05-24T14:57:45Z",
+      "side": 1,
+      "message": "we are exporting the functions directly in the utilitySlice.. so use like below.\nimport { setRightSideDrawerOpen } from \u0027../utility/utilitySlice\u0027;",
+      "revId": "6aa7709d78c81945a4aa426521b4707932c8ba5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37eb83d6_f23a4e2c",
+        "filename": "go/src/infra/appengine/poros/frontend/src/features/utility/App.Bar.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1518687
+      },
+      "writtenOn": "2022-05-24T14:57:45Z",
+      "side": 1,
+      "message": "Same comment as assetList...",
+      "revId": "6aa7709d78c81945a4aa426521b4707932c8ba5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
