@@ -217,6 +217,13 @@ class ServletRegistry(object):
 
     for rule in _USER_URLS:
       flaskapp_user.add_url_rule(rule[0], view_func=rule[1], methods=rule[2])
+
+    # pylint: disable=unused-variable
+    @flaskapp_user.route('/')
+    def UserRedirectToMainPage():
+      url = flask.request.host_url
+      return flask.redirect(url)
+
     return flaskapp_user
 
   # pylint: disable=unused-argument
