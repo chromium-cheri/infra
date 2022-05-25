@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10f98481_6f56ebcd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-05-25T22:18:34Z",
+      "side": 1,
+      "message": "Looks like a truncated string. \n\nPerhaps the intent was to skip security switch if the device is already in secure mode?",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 40
+      },
+      "revId": "12c27686ebfb52009d03c87e5cfdaa548d959874",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94081a40_5d811d9c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-05-25T22:18:34Z",
+      "side": 1,
+      "message": "LGTM, with a couple of comments. ",
+      "revId": "12c27686ebfb52009d03c87e5cfdaa548d959874",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85aa44ce_f24b726e",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-05-25T22:18:34Z",
+      "side": 1,
+      "message": "If this regex compilation returns an error, it means an error in the regular expression. Not sure if this implies anything about the secure mode of the device. \n\nPerhaps error should indicate this in the message, instead of stating that the device is in secure mode?",
+      "revId": "12c27686ebfb52009d03c87e5cfdaa548d959874",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
