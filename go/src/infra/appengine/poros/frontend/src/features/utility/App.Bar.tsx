@@ -25,9 +25,12 @@ import { Drawer } from '@mui/material';
 import { Route, Routes, Link } from 'react-router-dom';
 
 import { Asset } from '../asset/Asset';
+import { Resource } from '../resource/Resource';
+
 import { AssetList } from '../asset/AssetList';
 import { useAppSelector, useAppDispatch } from '../../app/hooks';
 import { fetchUserPictureAsync, logoutAsync, setRightSideDrawerClose } from './utilitySlice';
+import { ResourceList } from '../resource/ResourceList';
 
 const drawerWidth = 240;
 const rightSideDrawerWidth = 720;
@@ -142,18 +145,24 @@ export default function SideDrawerWithAppBar() {
     (state) => state.utility.rightSideDrawerOpen
   );
 
+  const getActiveEntity: string = useAppSelector(
+    (state) => state.utility.activeEntity
+  );
+
   const routes = [
     {
       text: 'Enterprise Lab',
       icon: ScienceIcon,
       path: '/lab',
-      component: AssetList,
+      entityIdentifier: 'assets',
+      component: AssetList
     },
     {
-      text: 'Machines',
+      text: 'Resources',
       icon: AutoAwesomeMotionIcon,
-      path: '/machines',
-      component: Asset,
+      path: '/resources',
+      entityIdentifier: 'resources',
+      component: ResourceList
     },
   ];
 
@@ -200,6 +209,15 @@ export default function SideDrawerWithAppBar() {
       <MenuItem onClick={handleLogout}>Logout</MenuItem>
     </Menu>
   );
+
+  const renderRightSideDrawerContents = (activeEntity: string) => {
+    switch(activeEntity) {
+      case 'assets':
+        return <Asset />
+      case 'resources':
+        return <Resource />
+    }
+  }
 
   return (
     <Box sx={{ display: 'flex' }}>
@@ -306,17 +324,16 @@ export default function SideDrawerWithAppBar() {
         sx={{ width: rightSideDrawerWidth }}
         variant="persistent"
         anchor="right"
-        open={rightSideDrawerOpen}
-      >
-        <DrawerHeader />
-        <DrawerHeader>
-          <IconButton onClick={handleRightSideDrawerClose}>
-          <ChevronRightIcon />
-          </IconButton>
-        </DrawerHeader>
-        <Divider />
-        <Asset />
-      </Drawer>
+        open={rightSideDrawerOpen}>
+          <DrawerHeader />
+          <DrawerHeader>
+            <IconButton onClick={handleRightSideDrawerClose}>
+            <ChevronRightIcon />
+            </IconButton>
+          </DrawerHeader>
+          <Divider />
+          { renderRightSideDrawerContents(getActiveEntity) }
+        </Drawer>
         <Routes>
           {routes.map((route) => (
             <Route
