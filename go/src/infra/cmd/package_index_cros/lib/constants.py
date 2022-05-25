@@ -27,6 +27,9 @@ TEMPORARY_UNSUPPORTED_PACKAGES = {
     'chromeos-base/arc-sensor-service',
     'chromeos-base/arc-setup',
     'chromeos-base/arcvm-boot-notification-server',
+    # Reason: Required 'USE=arcpp' or 'USE=arcvm' fails builds
+    # Probably a perfectly fine package otherwise.
+    'chromeos-base/arc-base',
     # A bit strange package using files from platform2/vm_tools, but should be
     # buildable.
     'chromeos-base/arcvm-forward-pstore',
@@ -38,6 +41,16 @@ TEMPORARY_UNSUPPORTED_PACKAGES = {
     # If it can be built but has empty compile_commands, there should be no
     # harm, need to be NO_LOCAL_SOURCE otherwise.
     'chromeos-base/arc-sdcard',
+
+    # Reason: Cannot find temp dir
+    # Probably a perfectly fine package otherwise.
+    'chromeos-base/arc-myfiles',
+    'chromeos-base/arc-removable-media',
+    'chromeos-base/arcvm-common-scripts',
+
+    # Reason: Cannot find temp dir
+    # Probably a perfectly fine package otherwise.
+    'chromeos-base/arcvm-mount-media-dirs',
 
     # TODO: notify owners.
     # Reason: include path is misspelled vs actual dir: nNCache vs
@@ -52,10 +65,18 @@ TEMPORARY_UNSUPPORTED_PACKAGES = {
     # field which makes merge complicated.
     'chromeos-base/bootid-logger',
 
+    # Reason: Cannot find temp dir
+    # Probably a perfectly fine package otherwise.
+    'chromeos-base/cdm-oemcrypto',
+
     # Has cryptohome-flatbuffers-binding gn target which has sources field which
     # is almost the same as the target in chromeos-base/cryptohome except that
     # it uses paths generated for this package.
     'chromeos-base/cryptohome-dev-utils',
+
+    # Reason: Required 'USE=cheets' fails builds
+    # Probably a perfectly fine package otherwise.
+    'chromeos-base/demo_mode_resources',
 
     # Reason: sys-cluster/fcp dependency fails build.
     # Perfectly fine package otherwise.
@@ -86,9 +107,18 @@ TEMPORARY_UNSUPPORTED_PACKAGES = {
     # merge complicated.
     'chromeos-base/ml-cmdline',
 
+    # Reason: Mismatched proto versions in generated files
+    # and used.
+    # Probably a perfectly fine package otherwise.
+    'chromeos-base/modemfwd',
+
     # Reason: /etc/init/ocr_service.conf: missing 'oom score' line
     # Perfectly fine package otherwise.
     'chromeos-base/ocr',
+
+    # Reason: Cannot find temp dir
+    # Perfectly fine package otherwise.
+    'chromeos-base/smogcheck',
 
     # Reason: REQUIRED_USE="kvm_guest" fails build.
     # Perfectly fine package otherwise.
@@ -99,10 +129,18 @@ TEMPORARY_UNSUPPORTED_PACKAGES = {
     # another seccomp.
     'chromeos-base/touch_firmware_calibration',
 
+    # Reason: Given path does not exist: /build/hatch/usr/include/u2f/client vs /build/hatch/usr/include/u2f/client
+    # Perfectly fine package otherwise.
+    'chromeos-base/u2fd',
+
     # Reason: compilation errors because base::WriteFileDescriptor.
     # Should be solved by using older libchrome or updating the package.
     # Perfectly fine package otherwise.
     'chromeos-base/ureadahead-diff',
+
+    # Reason: Required 'USE=vulkan' fails build
+    # Probably a perfectly fine package otherwise.
+    'chromeos-base/vkbench',
 
     # Reason: REQUIRED_USE="kvm_guest" fails build.
     # Perfectly fine package otherwise.
@@ -113,6 +151,16 @@ TEMPORARY_UNSUPPORTED_PACKAGES = {
     # properly ignored.
     'dev-go/perfetto-protos',
 
+    # Reason: Masked packages for dependency ebuild x11-libs/arc-libdrm are missing keywords
+    # Probably a perfectly fine package otherwise.
+    'media-libs/arc-mesa-freedreno',
+    'media-libs/arc-mesa-virgl',
+    'media-libs/arcvm-mesa-freedreno',
+
+    # Reason: Required 'USE=cheets' fails builds
+    # Probably a perfectly fine package otherwise.
+    'media-libs/arc-mesa-iris',
+
     # Reason: Requires media-libs/intel-ipu6-camera-bins which is missing.
     # Perfectly fine package otherwise.
     'media-libs/cros-camera-hal-intel-ipu6',
@@ -120,6 +168,10 @@ TEMPORARY_UNSUPPORTED_PACKAGES = {
     # Reason: Compilation errors due to some script.
     # Perfectly fine package otherwise.
     'media-libs/cros-camera-libjda_test',
+
+    # Reason: Cannot find temp dir
+    # Perfectly fine package otherwise.
+    'net-print/brother_mlaser',
 }
 
 # Set of packages that are not currently supported when building with tests.
