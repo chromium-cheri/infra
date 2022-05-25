@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ab39bfa_c6a25da8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-05-25T05:01:18Z",
+      "side": 1,
+      "message": "LGTM overall.\nBut I don\u0027t know enough about the original test-verdict-ingestion task.\nYou may want mwarton@ should have another look.",
+      "revId": "7ee5f8399b33af32767219e19b7f1af52a4f92b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b42612f2_d923fa5b",
+        "filename": "go/src/infra/appengine/weetbix/internal/clustering/ingestion/ingest.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-05-25T05:01:18Z",
+      "side": 1,
+      "message": "nit: update",
+      "range": {
+        "startLine": 183,
+        "startChar": 48,
+        "endLine": 184,
+        "endChar": 22
+      },
+      "revId": "7ee5f8399b33af32767219e19b7f1af52a4f92b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f999c33f_8daa7f24",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/resultingester/ingest_test_results.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-05-25T05:01:18Z",
+      "side": 1,
+      "message": "nit: itrTask",
+      "range": {
+        "startLine": 312,
+        "startChar": 2,
+        "endLine": 312,
+        "endChar": 9
+      },
+      "revId": "7ee5f8399b33af32767219e19b7f1af52a4f92b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9dcc395_205ef8a6",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/resultingester/ingest_test_results.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-05-25T05:01:18Z",
+      "side": 1,
+      "message": "now we don\u0027t handle multiple pages in the same task, maybe merge `.Put()` and `.Flush()`, maybe consider merging them so their behavior is easier to understand the less likely to be misused.",
+      "range": {
+        "startLine": 376,
+        "startChar": 1,
+        "endLine": 384,
+        "endChar": 2
+      },
+      "revId": "7ee5f8399b33af32767219e19b7f1af52a4f92b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
