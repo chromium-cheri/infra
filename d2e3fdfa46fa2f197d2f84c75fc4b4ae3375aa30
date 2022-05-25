@@ -33,6 +33,24 @@
       "message": "you can remove auth.CurrentUser here, it always return empty.\n\nFor include the fake auth in the unit testing, you can use the below package but it might be little complicated, so we can remove it for now. https://pkg.go.dev/go.chromium.org/luci@v0.0.0-20220524182426-399a6877f59d/server/auth/authtest",
       "revId": "d2e3fdfa46fa2f197d2f84c75fc4b4ae3375aa30",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "393d6a1b_9c22ad5a",
+        "filename": "go/src/infra/appengine/poros/api/service/assetHandler_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1543957
+      },
+      "writtenOn": "2022-05-25T05:10:44Z",
+      "side": 1,
+      "message": "Done, I removed the change in this test file.",
+      "parentUuid": "1fb59dff_94ef630d",
+      "revId": "d2e3fdfa46fa2f197d2f84c75fc4b4ae3375aa30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
