@@ -70,6 +70,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9cb21b9b_3bcfb171",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2022-05-25T20:52:46Z",
+      "side": 1,
+      "message": "So, after some soul-searching, I realized that because this code isn\u0027t intended to live alongside the rts code in the long run (it\u0027s meant to supersede it), and because refactoring would risk breaking live rts unnecessarily, I\u0027m okay with this. And if you\u0027re going to address these 3 comments in future CLs, that\u0027s fine with me too.",
+      "revId": "729f9878453562c618b1c90e1b4fd2ab9026da76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bd17bda4_93dfd2ae",
@@ -119,6 +136,40 @@
       "side": 1,
       "message": "Ack",
       "parentUuid": "9c30c4a2_03475cca",
+      "revId": "729f9878453562c618b1c90e1b4fd2ab9026da76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44cacedf_e062b8c0",
+        "filename": "go/src/infra/rts/cmd/rts-ml-chromium/create_model.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2022-05-25T20:52:46Z",
+      "side": 1,
+      "message": "Why print results for 0% recall?",
+      "revId": "729f9878453562c618b1c90e1b4fd2ab9026da76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aeec2aad_a7664588",
+        "filename": "go/src/infra/rts/cmd/rts-ml-chromium/create_model.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2022-05-25T20:52:46Z",
+      "side": 1,
+      "message": "I don\u0027t think this config struct should be shared between the two strategies. Distance factors are no longer relevant.",
       "revId": "729f9878453562c618b1c90e1b4fd2ab9026da76",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -208,6 +259,23 @@
       "side": 1,
       "message": "Ack. Please reopen these if there\u0027s something critical from getting a +1",
       "parentUuid": "29d73003_4e2335b2",
+      "revId": "729f9878453562c618b1c90e1b4fd2ab9026da76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19133782_0eaae068",
+        "filename": "go/src/infra/rts/cmd/rts-ml-chromium/strategy.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2022-05-25T20:52:46Z",
+      "side": 1,
+      "message": "I don\u0027t think the bulk of this function is relevant to the new strategy.",
       "revId": "729f9878453562c618b1c90e1b4fd2ab9026da76",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
