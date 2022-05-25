@@ -29,7 +29,7 @@ func updateHWIDToInvExec(ctx context.Context, info *execs.ExecInfo) error {
 		return errors.Reason("update HWID in DUT-info: is empty").Err()
 	}
 	log.Debugf(ctx, "Update HWID %q in DUT-info.", hwid)
-	info.RunArgs.DUT.Hwid = hwid
+	info.GetChromeos().Hwid = hwid
 	return nil
 }
 
@@ -40,7 +40,7 @@ func matchHWIDToInvExec(ctx context.Context, info *execs.ExecInfo) error {
 	if err != nil {
 		return errors.Annotate(err, "match HWID to inventory").Err()
 	}
-	expectedHWID := info.RunArgs.DUT.Hwid
+	expectedHWID := info.GetChromeos().GetHwid()
 	if actualHWID != expectedHWID {
 		return errors.Reason("match HWID to inventory: failed, expected: %q, but got %q", expectedHWID, actualHWID).Err()
 	}
