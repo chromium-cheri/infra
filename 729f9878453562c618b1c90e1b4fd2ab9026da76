@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "34708f1e_e09b0a1c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2022-05-25T00:42:33Z",
+      "side": 1,
+      "message": "I think you\u0027re misunderstanding what I\u0027m saying. Take mustAlwaysRunTest for instance. This function is only applicable because the model is recreating the existing one but combining git and file distance with logistic regression. As soon as that changes this function is no longer reuseable and I\u0027ve factored it into a common library for no reason.\n\nmustAlwaysRunTest() - Going to quickly diverge when either additional features are included or logistic regression is replaced\nwriteTestFileSet() - This is a thin wrapper over an already shared function\nwriteStrategyConfig() - This already is significantly diverged\nvalidateFlags() - Going to have additional flags\nRun() - This seems necessary to work with the subcommands library\n\nSo we could only reuse writeModel() which is indirectly calling writeStrategyConfig() and writeFileGraph(). So really only writeFileGraph could be directly moved into a shared library.\n\nTo do so we\u0027d probably want to share a superclass of createModelRun, to share a bizarre subset of code (why would the parent class have the definition for writeTestFileSet but not writeStrategyConfig, that\u0027s a weird division right?) This is just going to become more maintenance as I try to add more features and create a more generic pipeline. imo this is work to create more work",
+      "parentUuid": "39804d40_5d11f567",
+      "revId": "729f9878453562c618b1c90e1b4fd2ab9026da76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bd17bda4_93dfd2ae",
@@ -83,6 +101,24 @@
       "side": 1,
       "message": "It is very similar, however this one does not calibrate the edge reader, calls a different strategy and will diverge more as time goes on (the todo on 164, a bunch of extra parameters in the follow up CLs and eventually including the stability info in the model itself)",
       "parentUuid": "bd17bda4_93dfd2ae",
+      "revId": "729f9878453562c618b1c90e1b4fd2ab9026da76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "995182cc_363a02b9",
+        "filename": "go/src/infra/rts/cmd/rts-ml-chromium/create_model.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2022-05-25T00:42:33Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9c30c4a2_03475cca",
       "revId": "729f9878453562c618b1c90e1b4fd2ab9026da76",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -154,6 +190,24 @@
       "side": 1,
       "message": "Ah that makes sense. Like tests that don\u0027t have filenames, this will now have features that we can use to make predictions on",
       "parentUuid": "431f31d2_72c65274",
+      "revId": "729f9878453562c618b1c90e1b4fd2ab9026da76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1b07281_70879554",
+        "filename": "go/src/infra/rts/cmd/rts-ml-chromium/strategy.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2022-05-25T00:42:33Z",
+      "side": 1,
+      "message": "Ack. Please reopen these if there\u0027s something critical from getting a +1",
+      "parentUuid": "29d73003_4e2335b2",
       "revId": "729f9878453562c618b1c90e1b4fd2ab9026da76",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
