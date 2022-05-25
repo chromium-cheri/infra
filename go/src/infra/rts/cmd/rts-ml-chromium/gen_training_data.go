@@ -86,7 +86,7 @@ func cmdGenTrainingData(authOpt *auth.Options) *subcommands.Command {
 }
 
 type genTraingData struct {
-	baseCommandRun
+	chromium.BaseCommandRun
 
 	startDate          time.Time
 	endDate            time.Time
@@ -109,13 +109,13 @@ type genTraingData struct {
 
 func (r *genTraingData) Run(a subcommands.Application, args []string, env subcommands.Env) int {
 	if err := r.ValidateFlags(); err != nil {
-		return r.done(err)
+		return r.Done(err)
 	}
 
 	ctx := cli.GetContext(a, r, env)
 
 	if err := r.GenTrainData(ctx); err != nil {
-		return r.done(err)
+		return r.Done(err)
 	}
 	return 0
 }

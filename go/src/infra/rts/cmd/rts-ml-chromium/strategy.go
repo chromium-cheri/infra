@@ -12,11 +12,17 @@ import (
 	"regexp"
 	"strings"
 
+	"cloud.google.com/go/bigquery"
+	"cloud.google.com/go/storage"
+	"go.chromium.org/luci/auth"
+	"go.chromium.org/luci/common/api/gerrit"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
+	"go.chromium.org/luci/hardcoded/chromeinfra"
 
 	"infra/rts"
 	"infra/rts/filegraph/git"
+	"infra/rts/internal/chromium"
 	"infra/rts/presubmit/eval"
 	evalpb "infra/rts/presubmit/eval/proto"
 )
@@ -58,6 +64,106 @@ var (
 
 	disableRTS = errors.BoolTag{Key: errors.NewTagKey("skip RTS")}
 )
+
+// selectIndividualTests calls skipFile for individual tests that should be
+// skipped additionally using the provided ML model to infer features.
+// May return an error annotated with disableRTS tag and the message explaining
+// why RTS was disabled.
+func (r *selectRun) selectTests(ctx context.Context, skipTest func(string, string) error) (err error) {
+	// Disable RTS if the number of files is unusual.
+	if len(r.ChangedFiles) < chromium.MinChangedFiles || len(r.ChangedFiles) > chromium.MaxChangedFiles {
+		return errors.Reason(
+			"%d files were changed, which is outside of [%d, %d] range",
+			len(r.ChangedFiles),
+			chromium.MinChangedFiles,
+			chromium.MaxChangedFiles,
+		).Tag(disableRTS).Err()
+	}
+
+	// Check if any of the changed files requires all tests.
+	if !r.IgnoreExceptions {
+		for f := range r.ChangedFiles {
+			if requireAllTestsRegexp.MatchString(f) {
+				return errors.Reason(
+					"%q was changed, which matches regexp %s",
+					f,
+					requireAllTests,
+				).Tag(disableRTS).Err()
+			}
+		}
+	}
+
+	// Collect the stability info for this run if we're apply the ML features
+	authOpt := chromeinfra.DefaultAuthOptions()
+	authOpt.Scopes = append(authOpt.Scopes, bigquery.Scope, gerrit.OAuthScope, storage.ScopeReadOnly)
+	var bqClient *bigquery.Client
+	if bqClient, err = chromium.NewBQClient(ctx, auth.NewAuthenticator(ctx, auth.InteractiveLogin, authOpt)); err != nil {
+		return errors.Annotate(err, "failed to create BigQuery client").Err()
+	}
+
+	// TODO(sshrimp): Get the test to ml examples to effectively select
+	logging.Warningf(ctx, "INCOMPLETE: %s", bqClient)
+	fileToExamples, err := make(map[string][]mlExample), nil
+
+	if err != nil {
+		return err
+	}
+
+	r.Strategy.EdgeReader = &git.EdgeReader{
+		ChangeLogDistanceFactor:     1,
+		FileStructureDistanceFactor: 0,
+	}
+	r.Strategy.RunQuery(r.ChangedFiles.ToSlice(), func(fileName string, af rts.Affectedness) bool {
+		if _, ok := fileToExamples[fileName]; ok {
+			// Set the distances for all rows that use this file
+			for i, row := range fileToExamples[fileName] {
+				temp_row := row
+				temp_row.UseGitDistance = true
+				temp_row.GitDistance = af.Distance
+				fileToExamples[fileName][i] = temp_row
+			}
+		}
+		// This file too close to skip it.
+		return true
+	})
+
+	r.Strategy.EdgeReader = &git.EdgeReader{
+		ChangeLogDistanceFactor:     0,
+		FileStructureDistanceFactor: 1,
+	}
+	r.Strategy.RunQuery(r.ChangedFiles.ToSlice(), func(fileName string, af rts.Affectedness) bool {
+		if _, ok := fileToExamples[fileName]; ok {
+			// Set the distances for all rows that use this file
+			for i, row := range fileToExamples[fileName] {
+				temp_row := row
+				temp_row.UseFileDistance = true
+				temp_row.FileDistance = af.Distance
+				fileToExamples[fileName][i] = temp_row
+			}
+		}
+		// This file too close to skip it.
+		return true
+	})
+
+	var allRows []mlExample
+	for _, fileRows := range fileToExamples {
+		for _, example := range fileRows {
+			allRows = append(allRows, example)
+		}
+	}
+
+	predictions, err := fileInferMlModel(allRows, r.mlModelDir, r.cli)
+
+	for i := range predictions {
+		if predictions[i] > r.Strategy.MaxDistance {
+			err = skipTest(allRows[i].TestSuite, allRows[i].TestId)
+			if err != nil {
+				return err
+			}
+		}
+	}
+	return
+}
 
 func (r *createModelRun) evalStrategy() eval.Strategy {
 	onTestNotFound := func(ctx context.Context, tv *evalpb.TestVariant) {
