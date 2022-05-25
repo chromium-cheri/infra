@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0485c80_3c775eec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2022-05-25T23:22:07Z",
+      "side": 1,
+      "message": "Looking good!",
+      "revId": "a28fb1417dfb4155ee17bc77d0b7c06819eb64e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be27548b_caa74b35",
+        "filename": "go/src/infra/rts/cmd/rts-ml-chromium/ml.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2022-05-25T23:22:07Z",
+      "side": 1,
+      "message": "Why store stdout in a buffer and do nothing with it?\n\nWe can set it to this process\u0027 stdout (os.Stdout I believe) so that the Python file can output debugging information.",
+      "revId": "a28fb1417dfb4155ee17bc77d0b7c06819eb64e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4b28444_ba583494",
+        "filename": "go/src/infra/rts/cmd/rts-ml-chromium/ml.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2022-05-25T23:22:07Z",
+      "side": 1,
+      "message": "Let\u0027s add some wrapping text here and below to disambiguate these errors from others.\nWe should also combine the two with some Printf magic.",
+      "revId": "a28fb1417dfb4155ee17bc77d0b7c06819eb64e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47dccfbb_aaae2cc5",
+        "filename": "go/src/infra/rts/cmd/rts-ml-chromium/strategy.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2022-05-25T23:22:07Z",
+      "side": 1,
+      "message": "I think you need an assertion / maybe even a graceful fallback if in.Timestamp is not in the stabilityMap.",
+      "revId": "a28fb1417dfb4155ee17bc77d0b7c06819eb64e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8ea475a_e80985ce",
+        "filename": "go/src/infra/rts/cmd/rts-ml-chromium/strategy.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2022-05-25T23:22:07Z",
+      "side": 1,
+      "message": "I don\u0027t think you need this whole else block at all. Just get rid of the whole if altogether, since r.stabilityMap[in.Timestamp][in.TestVariants[i].Id] will return an empty mlExample if the stablity data doesn\u0027t exist.",
+      "revId": "a28fb1417dfb4155ee17bc77d0b7c06819eb64e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
