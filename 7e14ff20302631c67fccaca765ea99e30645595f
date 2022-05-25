@@ -16,6 +16,24 @@
       "message": "Please quote the path. Also, please make this fix in another CL since it\u0027s not directly related to this refactor.",
       "revId": "7e14ff20302631c67fccaca765ea99e30645595f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05cc48bb_c8c55200",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-05-25T21:28:15Z",
+      "side": 1,
+      "message": "let do not change logic as part of this CL to avoid extra changes if possible, files b/233931721 to address it",
+      "parentUuid": "3ec8cb11_4c233f51",
+      "revId": "7e14ff20302631c67fccaca765ea99e30645595f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
