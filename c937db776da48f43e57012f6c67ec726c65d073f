@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6a2e27e_7ab85f6a",
+        "filename": "go/src/infra/rts/cmd/rts-ml-chromium/create_model.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2022-05-25T23:13:07Z",
+      "side": 1,
+      "message": "Nope, and this comment isn\u0027t correct since I separated the two applications anyway",
+      "parentUuid": "7ea4a16d_81295d8e",
+      "revId": "c937db776da48f43e57012f6c67ec726c65d073f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e9462c80_bac353ff",
@@ -48,6 +66,24 @@
       "writtenOn": "2022-05-25T22:47:43Z",
       "side": 1,
       "message": "Not sure what the exact style guidelines are here, but maybe this line should be indented, since it\u0027s part of last line\u0027s AND clause. This being on the same level as the next lines is confusing.",
+      "revId": "c937db776da48f43e57012f6c67ec726c65d073f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cb218d2_42205bc0",
+        "filename": "go/src/infra/rts/cmd/rts-ml-chromium/ml.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2022-05-25T23:13:07Z",
+      "side": 1,
+      "message": "I\u0027m not sure what the official guideline is here either but this should make it more readable",
+      "parentUuid": "e9462c80_bac353ff",
       "revId": "c937db776da48f43e57012f6c67ec726c65d073f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
