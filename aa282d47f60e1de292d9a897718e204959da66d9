@@ -104,6 +104,24 @@
       "parentUuid": "0bb26b67_a8957951",
       "revId": "aa282d47f60e1de292d9a897718e204959da66d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "319a0b6e_8f1427bb",
+        "filename": "go/src/infra/cros/karte/internal/commonflags/commonflags.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2022-05-25T00:31:08Z",
+      "side": 1,
+      "message": "Allen got what I was saying. It is clear what the behavior is if things do not match the cases listed with having a default — which panics.",
+      "parentUuid": "0c012442_42bf5bbd",
+      "revId": "aa282d47f60e1de292d9a897718e204959da66d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
