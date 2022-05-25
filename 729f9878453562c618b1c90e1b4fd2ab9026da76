@@ -157,6 +157,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8426e121_3789a823",
+        "filename": "go/src/infra/rts/cmd/rts-ml-chromium/create_model.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2022-05-25T21:47:59Z",
+      "side": 1,
+      "message": "When the underlying ml model is misbehaving it\u0027s helpful to see a wider range of thresholds. This is part of why I added the logic to not print duplicate thresholds",
+      "parentUuid": "44cacedf_e062b8c0",
+      "revId": "729f9878453562c618b1c90e1b4fd2ab9026da76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aeec2aad_a7664588",
@@ -170,6 +188,24 @@
       "writtenOn": "2022-05-25T20:52:46Z",
       "side": 1,
       "message": "I don\u0027t think this config struct should be shared between the two strategies. Distance factors are no longer relevant.",
+      "revId": "729f9878453562c618b1c90e1b4fd2ab9026da76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74fd91e5_8d182736",
+        "filename": "go/src/infra/rts/cmd/rts-ml-chromium/create_model.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2022-05-25T21:47:59Z",
+      "side": 1,
+      "message": "Yeah I agree. Decoupling this is is something we should do eventually",
+      "parentUuid": "aeec2aad_a7664588",
       "revId": "729f9878453562c618b1c90e1b4fd2ab9026da76",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -276,6 +312,24 @@
       "writtenOn": "2022-05-25T20:52:46Z",
       "side": 1,
       "message": "I don\u0027t think the bulk of this function is relevant to the new strategy.",
+      "revId": "729f9878453562c618b1c90e1b4fd2ab9026da76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd454308_55b03462",
+        "filename": "go/src/infra/rts/cmd/rts-ml-chromium/strategy.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2022-05-25T21:47:59Z",
+      "side": 1,
+      "message": "Right, but it\u0027s necessary for now. The query works with an edge reader that will default to values we don\u0027t want",
+      "parentUuid": "19133782_0eaae068",
       "revId": "729f9878453562c618b1c90e1b4fd2ab9026da76",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
