@@ -43,6 +43,7 @@ gae_ts_mon.initialize_adhoc(app)
 #         '/p': flask_regist.RegisterProjectUrls(services),
 #         '/u': flask_regist.RegisterUserUrls(services),
 #         '/_task': flask_regist.RegisterTaskUrl(services),
+#         '/_backend': flask_regist.RegisterBackendUrl(services),
 #     })
 
 endpoints = endpoints_webapp2.api_server(
