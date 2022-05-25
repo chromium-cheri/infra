@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58685000_815934c9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2022-05-25T21:51:21Z",
+      "side": 1,
+      "message": "I realize that stability struct should eventually be a protobuf. The select functions that are coming will use a protobuf and eventually I\u0027ll migrate this struct as well.\n\nAlso I\u0027m adding Gary since we reviewed a bulk of this query already",
+      "revId": "c937db776da48f43e57012f6c67ec726c65d073f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
