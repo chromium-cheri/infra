@@ -16,6 +16,40 @@
       "message": "I realize that stability struct should eventually be a protobuf. The select functions that are coming will use a protobuf and eventually I\u0027ll migrate this struct as well.\n\nAlso I\u0027m adding Gary since we reviewed a bulk of this query already",
       "revId": "c937db776da48f43e57012f6c67ec726c65d073f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ea4a16d_81295d8e",
+        "filename": "go/src/infra/rts/cmd/rts-ml-chromium/create_model.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2022-05-25T22:47:43Z",
+      "side": 1,
+      "message": "Is our executable rts-chromium or rts-ml-chromium?",
+      "revId": "c937db776da48f43e57012f6c67ec726c65d073f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9462c80_bac353ff",
+        "filename": "go/src/infra/rts/cmd/rts-ml-chromium/ml.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2022-05-25T22:47:43Z",
+      "side": 1,
+      "message": "Not sure what the exact style guidelines are here, but maybe this line should be indented, since it\u0027s part of last line\u0027s AND clause. This being on the same level as the next lines is confusing.",
+      "revId": "c937db776da48f43e57012f6c67ec726c65d073f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
