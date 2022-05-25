@@ -19,8 +19,8 @@ from services import features_svc
 from tracker import rerank_helpers
 
 
-# TODO(https://crbug.com/monorail/6511): Fork jsonfeed & extend flaskservlet?
-class RerankHotlistIssue(jsonfeed.JsonFeed):
+# convert to FLaskJsonFeed while conver to flask
+class RerankHotlistIssue(jsonfeed.FlaskJsonFeed):
   """Rerank an issue in a hotlist."""
 
   def AssertBasePermission(self, mr):
@@ -135,3 +135,9 @@ class RerankHotlistIssue(jsonfeed.JsonFeed):
     lower, higher = features_bizobj.SplitHotlistIssueRanks(
         mr.target_id, mr.split_above, untouched_items)
     return rerank_helpers.GetInsertRankings(lower, higher, mr.moved_ids)
+
+  # def GetRerankHotlistIssuePage(self, **kwargs):
+  #   return self.handler(**kwargs)
+
+  # def PostRerankHotlistIssuePage(self, **kwargs):
+  #   return self.handler(**kwargs)

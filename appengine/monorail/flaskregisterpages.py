@@ -23,6 +23,10 @@ from sitewide import usersettings
 from sitewide import groupcreate
 from sitewide import grouplist
 from features import banspammer
+from features import hotlistdetails
+from features import hotlistissues
+from features import hotlistissuescsv
+from features import hotlistpeople
 from features import hotlistcreate
 from features import savedqueries
 from features import userhotlists
@@ -213,6 +217,34 @@ class ServletRegistry(object):
         #     '/<string:viewed_username>/updates',
         #     userupdates.UserUpdatesIndividual(
         #         services=service).GetUserUpdatesPage, ['GET']),
+        (
+            '/<string:viewed_username>/hotlists/<string:hotlist_id>',
+            hotlistissues.HotlistIssues(services=service).GetHotlistIssuesPage,
+            ['GET']),
+        (
+            '/<string:viewed_username>/hotlists/<string:hotlist_id>.do',
+            hotlistissues.HotlistIssues(services=service).PostHotlistIssuesPage,
+            ['POST']),
+        (
+            '/<string:viewed_username>/hotlists/<string:hotlist_id>/csv',
+            hotlistissuescsv.HotlistIssuesCsv(
+                services=service).GetHotlistIssuesCsvPage, ['GET']),
+        (
+            '/<string:viewed_username>/hotlists/<string:hotlist_id>/people',
+            hotlistpeople.HotlistPeopleList(
+                services=service).GetHotlistPeoplePage, ['GET']),
+        (
+            '/<string:viewed_username>/hotlists/<string:hotlist_id>/people.do',
+            hotlistpeople.HotlistPeopleList(
+                services=service).PostHotlistPeoplePage, ['POST']),
+        (
+            '/<string:viewed_username>/hotlists/<string:hotlist_id>/details',
+            hotlistdetails.HotlistDetails(
+                services=service).GetHotlistDetailsPage, ['GET']),
+        (
+            '/<string:viewed_username>/hotlists/<string:hotlist_id>/details.do',
+            hotlistdetails.HotlistDetails(
+                services=service).PostHotlistDetailsPage, ['POST']),
     ]
 
     for rule in _USER_URLS:
