@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5e52f17_592b32d7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1347995
+      },
+      "writtenOn": "2022-05-26T14:32:50Z",
+      "side": 1,
+      "message": "If this actually is still useful for some people, I can come up with a hacky workaround like adding an OWNERS file just for the `infra/config` directory with only me in it, and then I\u0027d set up an email filter to ignore the review emails.\n\nBut I looked through the last few weeks of trivial roll CLs on crrev.com and it seems the vast majority get ignored by the reviewer, so I figured it was worth checking if we can fix the spam at its source :)",
+      "revId": "ed6ee754aa2c64b5e749b0cf7e0a04aa53aab662",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
