@@ -34,6 +34,24 @@
       "parentUuid": "a5e52f17_592b32d7",
       "revId": "ed6ee754aa2c64b5e749b0cf7e0a04aa53aab662",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b39b928c_c207ed2d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1347995
+      },
+      "writtenOn": "2022-05-26T15:53:42Z",
+      "side": 1,
+      "message": "You can add yourself to `tbr_emails` in recipes.cfg if you still want to be added to the CLs – I think that will be essentially equivalent to the current situation.",
+      "parentUuid": "31f166f4_59c78a56",
+      "revId": "ed6ee754aa2c64b5e749b0cf7e0a04aa53aab662",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
