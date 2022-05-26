@@ -39,6 +39,30 @@
       },
       "revId": "fe9d0a6f38fe6940c20a883df9a6ec9a01814e3b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1d278af_798f7d6b",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/audit.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-05-26T22:51:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b55b32bc_217165f5",
+      "range": {
+        "startLine": 53,
+        "startChar": 13,
+        "endLine": 53,
+        "endChar": 20
+      },
+      "revId": "fe9d0a6f38fe6940c20a883df9a6ec9a01814e3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
