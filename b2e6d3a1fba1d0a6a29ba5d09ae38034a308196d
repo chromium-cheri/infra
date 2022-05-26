@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9daae10f_ecfb8a98",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2022-05-26T21:47:54Z",
+      "side": 1,
+      "message": "Looks good!",
+      "revId": "b2e6d3a1fba1d0a6a29ba5d09ae38034a308196d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6e9486d_e8b29bfe",
+        "filename": "go/src/infra/rts/cmd/rts-ml-chromium/gen_training_data.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2022-05-26T21:47:54Z",
+      "side": 1,
+      "message": "Maybe afgModelDir, to disambiguate between ML and afg models? Unless they\u0027re goign to live in the same dir.",
+      "revId": "b2e6d3a1fba1d0a6a29ba5d09ae38034a308196d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5af23f2_17abe8c8",
+        "filename": "go/src/infra/rts/cmd/rts-ml-chromium/gen_training_data.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2022-05-26T21:47:54Z",
+      "side": 1,
+      "message": "In the event of an error, we should print it and return an appropriate error code.",
+      "revId": "b2e6d3a1fba1d0a6a29ba5d09ae38034a308196d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7df515af_05fe582a",
+        "filename": "go/src/infra/rts/cmd/rts-ml-chromium/gen_training_data.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2022-05-26T21:47:54Z",
+      "side": 1,
+      "message": "This will generally happen when there\u0027s a typo, so doing this silently is a bad idea.",
+      "revId": "b2e6d3a1fba1d0a6a29ba5d09ae38034a308196d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a38cb36_ddeef66b",
+        "filename": "go/src/infra/rts/cmd/rts-ml-chromium/gen_training_data.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2022-05-26T21:47:54Z",
+      "side": 1,
+      "message": "Let\u0027s dedent and take this block outside of the else.",
+      "revId": "b2e6d3a1fba1d0a6a29ba5d09ae38034a308196d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5d5289b_0f94c3df",
+        "filename": "go/src/infra/rts/cmd/rts-ml-chromium/gen_training_data.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2022-05-26T21:47:54Z",
+      "side": 1,
+      "message": "Later when we read this training data, can we add some code that checks for this same header row and lets us know if there\u0027s a mismatch?",
+      "revId": "b2e6d3a1fba1d0a6a29ba5d09ae38034a308196d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
