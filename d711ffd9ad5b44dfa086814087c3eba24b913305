@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfbab4ad_296a6c80",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-05-26T22:06:29Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "d711ffd9ad5b44dfa086814087c3eba24b913305",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c6349e0_c0197695",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/createrepair.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-05-26T22:06:29Z",
+      "side": 1,
+      "message": "nit: please add description fro the field to understand what is botid vs other hostname or something.",
+      "revId": "d711ffd9ad5b44dfa086814087c3eba24b913305",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
