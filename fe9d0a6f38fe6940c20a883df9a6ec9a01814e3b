@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fb48ad4_2bd6c788",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-05-26T22:45:44Z",
+      "side": 1,
+      "message": "LGTM % comment",
+      "revId": "fe9d0a6f38fe6940c20a883df9a6ec9a01814e3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b55b32bc_217165f5",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/audit.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-05-26T22:45:44Z",
+      "side": 1,
+      "message": "please fix a formatting issue?",
+      "range": {
+        "startLine": 53,
+        "startChar": 13,
+        "endLine": 53,
+        "endChar": 20
+      },
+      "revId": "fe9d0a6f38fe6940c20a883df9a6ec9a01814e3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
