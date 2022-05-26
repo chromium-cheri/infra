@@ -33,6 +33,24 @@
       "message": "Nits: I think you can just compare the object as a whole instead of comparing field-by-field, something like\n\n```\nSo(failedBuild, ShouldResemble, \u0026model.LuciFailedBuild{//...expected value here} )\n```",
       "revId": "cd28423a6757dea7facf3b421efb5dbc88b0fe91",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eef879e5_c0a23cd0",
+        "filename": "go/src/infra/appengine/gofindit/compilefailuredetection/failure_detection_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-05-26T06:38:31Z",
+      "side": 1,
+      "message": "Good point. Done, as suggested.",
+      "parentUuid": "4377c068_8113dfcd",
+      "revId": "cd28423a6757dea7facf3b421efb5dbc88b0fe91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
