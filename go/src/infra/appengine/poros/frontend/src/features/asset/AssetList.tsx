@@ -29,10 +29,18 @@ import {
   queryAssetAsync,
 } from './assetSlice';
 import { useAppSelector, useAppDispatch } from '../../app/hooks';
-import { setRightSideDrawerOpen } from '../utility/utilitySlice';
+import {
+  setRightSideDrawerOpen,
+  setActiveEntity,
+} from '../utility/utilitySlice';
 
 export function AssetList() {
   const dispatch = useAppDispatch();
+
+  // Calls only once when the component is loaded.
+  React.useEffect(() => {
+    dispatch(setActiveEntity('assets'));
+  }, []);
 
   const rows: GridRowsProp = useAppSelector((state) => state.asset.assets);
   const columns: GridColDef[] = [
@@ -70,9 +78,9 @@ export function AssetList() {
     handleRightSideDrawerOpen();
   };
 
-  const handleRightSideDrawerOpen = () =>{
+  const handleRightSideDrawerOpen = () => {
     dispatch(setRightSideDrawerOpen());
-  }
+  };
 
   const handleRefreshClick = () => {
     dispatch(queryAssetAsync({ pageSize: 100, pageToken: '' }));
