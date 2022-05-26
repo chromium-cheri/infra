@@ -158,6 +158,78 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aac7f6cf_43577064",
+        "filename": "docker/swarm_docker/start_swarm_bot.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1196069
+      },
+      "writtenOn": "2022-05-26T22:53:49Z",
+      "side": 1,
+      "message": "Three commands are needed now, so I keep the current way.",
+      "parentUuid": "9d7a1a64_c6dd9f2a",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 29
+      },
+      "revId": "18205e31d43daf3b0f27727f7d3175da760fd9cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2da8c65_b2b083ab",
+        "filename": "docker/swarm_docker/start_swarm_bot.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1196069
+      },
+      "writtenOn": "2022-05-26T22:53:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "242621be_4c329a65",
+      "range": {
+        "startLine": 15,
+        "startChar": 14,
+        "endLine": 15,
+        "endChar": 16
+      },
+      "revId": "18205e31d43daf3b0f27727f7d3175da760fd9cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78cb46af_6d880ca4",
+        "filename": "docker/swarm_docker/start_swarm_bot.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1196069
+      },
+      "writtenOn": "2022-05-26T22:53:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f82879f7_a3e6dfd3",
+      "range": {
+        "startLine": 15,
+        "startChar": 26,
+        "endLine": 15,
+        "endChar": 27
+      },
+      "revId": "18205e31d43daf3b0f27727f7d3175da760fd9cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7afde982_1a370332",
@@ -290,6 +362,54 @@
       "side": 1,
       "message": "`|| true` isn\u0027t needed, mostly because `-e` isn\u0027t on the shebang.  Since `-e` isn\u0027t on the shebang, if this fails the script will still progress.  We should probably be using `-e` on the shebang...",
       "parentUuid": "e988831c_42000292",
+      "range": {
+        "startLine": 16,
+        "startChar": 46,
+        "endLine": 16,
+        "endChar": 53
+      },
+      "revId": "18205e31d43daf3b0f27727f7d3175da760fd9cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e280316c_a3deda44",
+        "filename": "docker/swarm_docker/start_swarm_bot.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1196069
+      },
+      "writtenOn": "2022-05-26T22:53:49Z",
+      "side": 1,
+      "message": "The iproute2 package is already included in the base image AFAICT.\n\n```\nroot@build448-a9:(Linux 18.04):~$ docker exec -it 90f0a5fcb5e2 /bin/bash\nroot@build448-a9--013:/# apt install iproute2\nReading package lists... Done\nBuilding dependency tree       \nReading state information... Done\niproute2 is already the newest version (5.5.0-1ubuntu1).\n0 upgraded, 0 newly installed, 0 to remove and 0 not upgraded.\n```",
+      "parentUuid": "38061bab_77f14662",
+      "range": {
+        "startLine": 16,
+        "startChar": 5,
+        "endLine": 16,
+        "endChar": 11
+      },
+      "revId": "18205e31d43daf3b0f27727f7d3175da760fd9cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37518a03_c5b6e543",
+        "filename": "docker/swarm_docker/start_swarm_bot.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1196069
+      },
+      "writtenOn": "2022-05-26T22:53:49Z",
+      "side": 1,
+      "message": "I see, thank you for the explanation.",
+      "parentUuid": "79b901e0_5f8c3ada",
       "range": {
         "startLine": 16,
         "startChar": 46,

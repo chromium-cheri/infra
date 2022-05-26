@@ -56,6 +56,30 @@
       },
       "revId": "795f02f4370fac9df3b9d5eb53481b2659a64bc9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d34d4c58_acb25175",
+        "filename": "infra/services/swarm_docker/containers.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1196069
+      },
+      "writtenOn": "2022-05-26T22:53:49Z",
+      "side": 1,
+      "message": "I believe `/dev/net/tun` is also needed even if `mode tap` is used. Otherwise I received a \"failed to open file\" error when running `ip tuntap add qemu mode tap user chrome-bot` inside the docker instance.\nSo basically this change copies from what fuchsia-infra is doing:\n\nhttp://cs/fuchsia-infra/turquoise/salt/salt/swarm_docker/files/swarm_docker.json?rcl\u003d06a406e58500e73327e63b791a521a3077bc6ddc\u0026l\u003d224\n\nhttp://cs/fuchsia-infra/turquoise/infra/cmd/swarm_init/swarm_init.go?rcl\u003d86064523388d34697524433a14f654e3ee698f35\u0026l\u003d149",
+      "parentUuid": "35f50992_c6c25309",
+      "range": {
+        "startLine": 48,
+        "startChar": 14,
+        "endLine": 48,
+        "endChar": 17
+      },
+      "revId": "795f02f4370fac9df3b9d5eb53481b2659a64bc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
