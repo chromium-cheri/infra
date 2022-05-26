@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14b4260a_19716365",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/audit.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-05-26T22:15:20Z",
+      "side": 1,
+      "message": "i think it is good when we specify usage like `audit -type (usb|rpm|storage) [-no-steps] [-update-inv] [-latest]`",
+      "range": {
+        "startLine": 28,
+        "startChar": 13,
+        "endLine": 28,
+        "endChar": 18
+      },
+      "revId": "28fff40f8574e4de38a94e204e1dbd1f96e75eb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63f908f7_a6f8efc1",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/audit.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-05-26T22:15:20Z",
+      "side": 1,
+      "message": "for recovery i did mistake by set ufs as planned to tell just inventory. can i request to used `-update-inv` here?",
+      "range": {
+        "startLine": 38,
+        "startChar": 33,
+        "endLine": 38,
+        "endChar": 43
+      },
+      "revId": "28fff40f8574e4de38a94e204e1dbd1f96e75eb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a9307f4_1405725c",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/audit.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-05-26T22:15:20Z",
+      "side": 1,
+      "message": "maybe auditType or component or taskName? as typ is confused from reading.",
+      "range": {
+        "startLine": 53,
+        "startChar": 1,
+        "endLine": 53,
+        "endChar": 4
+      },
+      "revId": "28fff40f8574e4de38a94e204e1dbd1f96e75eb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "572f5c6a_97db8435",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/audit.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-05-26T22:15:20Z",
+      "side": 1,
+      "message": "nit: maybe always specify it as dev metrics?",
+      "range": {
+        "startLine": 132,
+        "startChar": 22,
+        "endLine": 132,
+        "endChar": 26
+      },
+      "revId": "28fff40f8574e4de38a94e204e1dbd1f96e75eb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bdaba3f6_090cf791",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/common.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-05-26T22:15:20Z",
+      "side": 1,
+      "message": "can we move it to site.go wheer we keep common data for tool?",
+      "revId": "28fff40f8574e4de38a94e204e1dbd1f96e75eb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
