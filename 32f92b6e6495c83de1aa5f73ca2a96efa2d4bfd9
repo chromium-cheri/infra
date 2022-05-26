@@ -90,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8525080e_0fe01a94",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/createrepair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-05-26T22:13:27Z",
+      "side": 1,
+      "message": "It isn\u0027t a request to an RPC service though. I would prefer to reserve `...Request` for cases where there\u0027s potentially a network boundary.",
+      "parentUuid": "35927f43_bc7e763c",
+      "revId": "32f92b6e6495c83de1aa5f73ca2a96efa2d4bfd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ba81da40_7ab40336",
         "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/createrepair.go",
         "patchSetId": 2
