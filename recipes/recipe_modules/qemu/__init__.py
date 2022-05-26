@@ -9,6 +9,7 @@ DEPS = [
     'recipe_engine/context',
     'recipe_engine/step',
     'recipe_engine/file',
+    'recipe_engine/json',
 ]
 
 PYTHON_VERSION_COMPATIBILITY = 'PY2+3'

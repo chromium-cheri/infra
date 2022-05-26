@@ -1,4 +1,4 @@
-# Copyright 2021 The Chromium Authors. All rights reserved.
+# Copyright 2022 The Chromium Authors. All rights reserved.
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
@@ -88,17 +88,19 @@ class QEMUAPI(recipe_api.RecipeApi):
             # if the given size is not enough, use the estimated size
             size = total_size
       self.create_empty_disk(disk_name, disk_format, size)
-      with self.m.step.nest(name='Copy files to disk'):
-        loop_file, mount_loc = self.mount_disk_image(disk_name)
-        for f in include:
-          if self.m.path.isdir(f):
-            self.m.file.copytree(
-                name='Copy {}'.format(f),
-                source=f,
-                dest='{}/{}'.format(mount_loc, self.m.path.basename(f)))
-          if self.m.path.isfile(f):
-            self.m.file.copy(name='Copy {}'.format(f), source=f, dest=mount_loc)
-        self.unmount_disk_image(loop_file)
+      if include:
+        with self.m.step.nest(name='Copy files to disk'):
+          loop_file, mount_loc = self.mount_disk_image(disk_name)
+          for f in include:
+            if self.m.path.isdir(f):
+              self.m.file.copytree(
+                  name='Copy {}'.format(f),
+                  source=f,
+                  dest='{}/{}'.format(mount_loc, self.m.path.basename(f)))
+            if self.m.path.isfile(f):
+              self.m.file.copy(
+                  name='Copy {}'.format(f), source=f, dest=mount_loc)
+          self.unmount_disk_image(loop_file)
 
   def create_empty_disk(self, disk_name, disk_format, size):
     """ create_empty_disk creates an empty disk image and formats it
@@ -159,3 +161,30 @@ class QEMUAPI(recipe_api.RecipeApi):
     # delete the loop device
     self.m.step(
         name='Unmount image', cmd=['udisksctl', 'loop-delete', '-b', loop_file])
+
+  def start_vm(self, name, arch, memory, disks):
+    """ start_vm starts a qemu vm with given disks attached
+
+        QEMU is started with qemu_monitor running a qmp service in a unix
+        domain socket at [QEMU_WORKDIR]/<name>-mon. This will allow us to
+        monitor and control the VM. VM is started as a daemon.
+
+        Args:
+          name: name of the new VM
+          arch: architecture to run the VM on
+          memory: RAM size on the VM
+          disks: list of disks to attach to the VM (except boot)
+    """
+    QMP_SOCK_FILE = '{}-mon'.format(name)
+    QMP_SOCKET = 'unix:{},server,nowait'.format(
+        self._workdir.join(QMP_SOCK_FILE))
+    cmd = [
+        'qemu-system-{}'.format(arch), '-qmp', QMP_SOCKET, '-daemonize', '-m',
+        memory
+    ]
+    for i, d in enumerate(disks):
+      cmd.append('-drive')
+      cmd.append('file={},format=raw,if=ide,media=disk,index={}'.format(
+          self._disks.join(d), i))
+    with self.m.context(env_prefixes={'PATH': [self._path]}):
+      self.m.step(name='Start vm {}'.format(name), cmd=cmd)
