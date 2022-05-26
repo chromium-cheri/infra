@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6906f44c_3cb4d66b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2022-05-26T00:07:01Z",
+      "side": 1,
+      "message": "lgtm % comments.",
+      "revId": "d31d6683a32a66835c2f49ef3b6407ea46be9cd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65dc2bc1_e3991d28",
+        "filename": "go/src/infra/rts/cmd/rts-ml-chromium/ml_cli_logit.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2022-05-26T00:07:01Z",
+      "side": 1,
+      "message": "Shouldn\u0027t we be filling in the means from the feature layer, since that\u0027s where they seem to be going?",
+      "revId": "d31d6683a32a66835c2f49ef3b6407ea46be9cd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4bb927d_0a1c483e",
+        "filename": "go/src/infra/rts/cmd/rts-ml-chromium/ml_cli_logit.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2022-05-26T00:07:01Z",
+      "side": 1,
+      "message": "```\ngit_average, file_average \u003d model.get_layer(\u0027normalization\u0027).adapt_mean.value().numpy() \n```\nwould make it more readable.",
+      "revId": "d31d6683a32a66835c2f49ef3b6407ea46be9cd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f61f643e_303d23bc",
+        "filename": "go/src/infra/rts/cmd/rts-ml-chromium/ml_cli_logit.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2022-05-26T00:07:01Z",
+      "side": 1,
+      "message": "Let\u0027s prepend this with a sentence about what the user is about to see.",
+      "revId": "d31d6683a32a66835c2f49ef3b6407ea46be9cd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07f28268_2d5ce704",
+        "filename": "go/src/infra/rts/cmd/rts-ml-chromium/ml_cli_logit.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2022-05-26T00:07:01Z",
+      "side": 1,
+      "message": "Our random state is not very random. If intentional, can you explain why you want to make this sampling deterministic?",
+      "revId": "d31d6683a32a66835c2f49ef3b6407ea46be9cd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5be65e4a_99b1140f",
+        "filename": "go/src/infra/rts/cmd/rts-ml-chromium/ml_cli_logit.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2022-05-26T00:07:01Z",
+      "side": 1,
+      "message": "I thought there were more features. Am I missing something?",
+      "revId": "d31d6683a32a66835c2f49ef3b6407ea46be9cd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d224ab0_aad2051f",
+        "filename": "go/src/infra/rts/cmd/rts-ml-chromium/ml_cli_logit.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2022-05-26T00:07:01Z",
+      "side": 1,
+      "message": "How does loss look over the course of these 10 epochs in your tests?",
+      "revId": "d31d6683a32a66835c2f49ef3b6407ea46be9cd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
