@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "37f6570d_9696463c",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/createrepair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-05-26T20:39:24Z",
+      "side": 1,
+      "message": "I use the `nameOfFunctionParams` for structs that only exist to organize the non-context parameters to a function in a sensible way.",
+      "parentUuid": "8d17ffa3_ef838229",
+      "revId": "32f92b6e6495c83de1aa5f73ca2a96efa2d4bfd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ba81da40_7ab40336",
         "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/createrepair.go",
         "patchSetId": 2
