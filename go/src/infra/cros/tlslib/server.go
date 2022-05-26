@@ -151,6 +151,14 @@ func (s *Server) ProvisionLacros(ctx context.Context, req *tls.ProvisionLacrosRe
 	return op, status.Error(codes.OK, "ProvisionLacros started")
 }
 
+// ProvisionAndroid implements TLS provision API for Android.
+func (s *Server) ProvisionAndroid(ctx context.Context, req *tls.ProvisionAndroidRequest) (*longrunning.Operation, error) {
+	op := s.lroMgr.NewOperation()
+	go s.provisionAndroid(req, op.Name)
+
+	return op, status.Error(codes.OK, "ProvisionAndroid started")
+}
+
 // ExecDutCommand implements TLS ExecDutCommand API.
 func (s *Server) ExecDutCommand(req *tls.ExecDutCommandRequest, stream tls.Common_ExecDutCommandServer) error {
 	// Batch size of stdout, stderr.
