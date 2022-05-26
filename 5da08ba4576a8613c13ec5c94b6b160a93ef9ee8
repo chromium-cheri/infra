@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6c59b28_3e62f52e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-05-26T05:54:18Z",
+      "side": 1,
+      "message": "Done, updated the title.",
+      "parentUuid": "54fe86b8_7ce72aa3",
+      "range": {
+        "startLine": 7,
+        "startChar": 59,
+        "endLine": 7,
+        "endChar": 119
+      },
+      "revId": "5da08ba4576a8613c13ec5c94b6b160a93ef9ee8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "36ed8d9a_31bb1e34",
@@ -37,6 +61,24 @@
       "writtenOn": "2022-05-25T04:46:43Z",
       "side": 1,
       "message": "Thank you. I think that will fix it.\n\nIt was my fault not to have a unit test for it at the beginning. But as we are here, I think it would be great to have a unit test for the function createCompileFailureModel, so we can be more confident that given buildbucket returns a build with enough information, we can create a LuciFailedBuild directly in datastore.",
+      "revId": "5da08ba4576a8613c13ec5c94b6b160a93ef9ee8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "629ae9ea_e74e4fa1",
+        "filename": "go/src/infra/appengine/gofindit/compilefailuredetection/failure_detection.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-05-26T05:54:18Z",
+      "side": 1,
+      "message": "Done; I have added a test for createCompileFailureModel, which gets the LuciFailedBuild from the datastore and checks it has the expected values.",
+      "parentUuid": "36ed8d9a_31bb1e34",
       "revId": "5da08ba4576a8613c13ec5c94b6b160a93ef9ee8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
