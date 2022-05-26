@@ -188,3 +188,24 @@ class QEMUAPI(recipe_api.RecipeApi):
           self._disks.join(d), i))
     with self.m.context(env_prefixes={'PATH': [self._path]}):
       self.m.step(name='Start vm {}'.format(name), cmd=cmd)
+
+  def powerdown_vm(self, name):
+    """ powerdown_vm sends a shutdown signal to the given VM. Similar to power
+        button on a physical device
+        Args:
+          name: name of the vm to shutdown
+    """
+    QMP_SOCK_FILE = '{}-mon'.format(name)
+    try:
+      res = self.m.step(
+          name='Powerdown {}'.format(name),
+          cmd=[
+              'python3',
+              self.resource('qmp.py'), '-c', 'system_powerdown', '-s',
+              self._workdir.join(QMP_SOCK_FILE)
+          ],
+          stdout=self.m.json.output())
+      return res.stdout
+    except Exception as e:
+      #Failed to power down. Is it already powered down?
+      return {'return': {'Error': '{}'.format(e)}}
