@@ -51,6 +51,70 @@
       "parentUuid": "10ca3213_2e20923d",
       "revId": "18205e31d43daf3b0f27727f7d3175da760fd9cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46822232_eb2926d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2022-05-26T21:02:13Z",
+      "side": 1,
+      "message": "This only runs on public, chromium test bots. So yeah, official/internal stuff will be excluded.",
+      "parentUuid": "a84c2355_b135b8ac",
+      "revId": "18205e31d43daf3b0f27727f7d3175da760fd9cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7afde982_1a370332",
+        "filename": "docker/swarm_docker/start_swarm_bot.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2022-05-26T21:02:13Z",
+      "side": 1,
+      "message": "Does tuntap need to be installed in the Dockerfile?",
+      "range": {
+        "startLine": 16,
+        "startChar": 5,
+        "endLine": 16,
+        "endChar": 11
+      },
+      "revId": "18205e31d43daf3b0f27727f7d3175da760fd9cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e988831c_42000292",
+        "filename": "docker/swarm_docker/start_swarm_bot.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2022-05-26T21:02:13Z",
+      "side": 1,
+      "message": "Think this bit is necessary? Ideally we exit with an error if something fails to get set-up properly.",
+      "range": {
+        "startLine": 16,
+        "startChar": 46,
+        "endLine": 16,
+        "endChar": 53
+      },
+      "revId": "18205e31d43daf3b0f27727f7d3175da760fd9cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
