@@ -195,4 +195,57 @@ func TestFailureDetection(t *testing.T) {
 			So(cf.MergedFailureKey.IntID(), ShouldEqual, 8001)
 		})
 	})
+
+	Convey("createCompileFailureModel", t, func() {
+		c := memory.Use(context.Background())
+
+		build := &buildbucketpb.Build{
+			Id: 8003,
+			Builder: &buildbucketpb.BuilderID{
+				Project: "chromium",
+				Bucket:  "ci",
+				Builder: "ios",
+			},
+			Number:     124,
+			Status:     buildbucketpb.Status_FAILURE,
+			StartTime:  &timestamppb.Timestamp{Seconds: 100},
+			EndTime:    &timestamppb.Timestamp{Seconds: 101},
+			CreateTime: &timestamppb.Timestamp{Seconds: 100},
+			Input: &buildbucketpb.Build_Input{
+				GitilesCommit: &buildbucketpb.GitilesCommit{
+					Host:    "chromium.googlesource.com",
+					Project: "chromium/src",
+					Id:      "refs/heads/gfiTest",
+					Ref:     "1",
+				},
+			},
+		}
+
+		// Create a CompileFailure record in datastore
+		compileFailure, err := createCompileFailureModel(c, build)
+		So(compileFailure, ShouldNotBeNil)
+		So(err, ShouldBeNil)
+
+		Convey("Can create LuciFailedBuild with same info", func() {
+			// Get the record from datastore
+			failedBuild := &model.LuciFailedBuild{Id: 8003}
+			err := datastore.Get(c, failedBuild)
+			So(err, ShouldBeNil)
+			// Check that the build information matches
+			So(failedBuild.Id, ShouldEqual, 8003)
+			So(failedBuild.BuildId, ShouldEqual, 8003)
+			So(failedBuild.Project, ShouldEqual, "chromium")
+			So(failedBuild.Bucket, ShouldEqual, "ci")
+			So(failedBuild.Builder, ShouldEqual, "ios")
+			So(failedBuild.BuildNumber, ShouldEqual, 124)
+			So(failedBuild.GitilesCommit.Host, ShouldEqual, "chromium.googlesource.com")
+			So(failedBuild.GitilesCommit.Project, ShouldEqual, "chromium/src")
+			So(failedBuild.GitilesCommit.Id, ShouldEqual, "refs/heads/gfiTest")
+			So(failedBuild.GitilesCommit.Ref, ShouldEqual, "1")
+			So(failedBuild.CreateTime, ShouldEqual, (&timestamppb.Timestamp{Seconds: 100}).AsTime())
+			So(failedBuild.EndTime, ShouldEqual, (&timestamppb.Timestamp{Seconds: 101}).AsTime())
+			So(failedBuild.StartTime, ShouldEqual, (&timestamppb.Timestamp{Seconds: 100}).AsTime())
+			So(failedBuild.Status, ShouldEqual, buildbucketpb.Status_FAILURE)
+		})
+	})
 }
