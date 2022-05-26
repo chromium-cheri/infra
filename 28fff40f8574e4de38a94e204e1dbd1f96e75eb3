@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b3944bd_6269ae8e",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/audit.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-05-26T22:42:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "14b4260a_19716365",
+      "range": {
+        "startLine": 28,
+        "startChar": 13,
+        "endLine": 28,
+        "endChar": 18
+      },
+      "revId": "28fff40f8574e4de38a94e204e1dbd1f96e75eb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "63f908f7_a6f8efc1",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-05-26T22:15:20Z",
       "side": 1,
       "message": "for recovery i did mistake by set ufs as planned to tell just inventory. can i request to used `-update-inv` here?",
+      "range": {
+        "startLine": 38,
+        "startChar": 33,
+        "endLine": 38,
+        "endChar": 43
+      },
+      "revId": "28fff40f8574e4de38a94e204e1dbd1f96e75eb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f716f70_b95ad199",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/audit.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-05-26T22:42:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "63f908f7_a6f8efc1",
       "range": {
         "startLine": 38,
         "startChar": 33,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6fcdd5c_6592c751",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/audit.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-05-26T22:42:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8a9307f4_1405725c",
+      "range": {
+        "startLine": 53,
+        "startChar": 1,
+        "endLine": 53,
+        "endChar": 4
+      },
+      "revId": "28fff40f8574e4de38a94e204e1dbd1f96e75eb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "572f5c6a_97db8435",
@@ -93,6 +165,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ca293c5_2f2f8800",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/audit.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-05-26T22:42:54Z",
+      "side": 1,
+      "message": "Added TODO.",
+      "parentUuid": "572f5c6a_97db8435",
+      "range": {
+        "startLine": 132,
+        "startChar": 22,
+        "endLine": 132,
+        "endChar": 26
+      },
+      "revId": "28fff40f8574e4de38a94e204e1dbd1f96e75eb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bdaba3f6_090cf791",
@@ -106,6 +202,24 @@
       "writtenOn": "2022-05-26T22:15:20Z",
       "side": 1,
       "message": "can we move it to site.go wheer we keep common data for tool?",
+      "revId": "28fff40f8574e4de38a94e204e1dbd1f96e75eb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56d2d9cf_e4f2c6c9",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/common.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-05-26T22:42:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bdaba3f6_090cf791",
       "revId": "28fff40f8574e4de38a94e204e1dbd1f96e75eb3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
