@@ -16,6 +16,23 @@
       "message": "Per discussion this morning, this is a simple approach to unconditionally initialize tuntap unconditionally in docker instances.\nI still added several safety protections, 1) only run it on arm64 / aarch64 hosts, 2) ignore the error with || true.\n\nCopy Jason Clinton if any security concerns of doing so.\n\nBackground: http://go/swarm-docker-bootstrap",
       "revId": "18205e31d43daf3b0f27727f7d3175da760fd9cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10ca3213_2e20923d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196209
+      },
+      "writtenOn": "2022-05-26T20:51:17Z",
+      "side": 1,
+      "message": "This doesn\u0027t sound right; this is an admin privilege and I can\u0027t think of a reason that a test would need access to this. That said, if you insist, please exclude this from official and infra-internal bots so that this doesn\u0027t violate our sandboxing principles.",
+      "revId": "18205e31d43daf3b0f27727f7d3175da760fd9cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
