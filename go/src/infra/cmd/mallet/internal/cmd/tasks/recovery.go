@@ -23,7 +23,7 @@ import (
 	"infra/libs/skylab/swarming"
 )
 
-// Recovery subcommand: Recovering the devices.
+// Recovery subcommand: recover the devices.
 var Recovery = &subcommands.Command{
 	UsageLine: "recovery",
 	ShortDesc: "Recovery the DUT",
@@ -42,9 +42,6 @@ var Recovery = &subcommands.Command{
 		return c
 	},
 }
-
-// Client tag used for PARIS tasks scheduling.
-const clientTag = "client:mallet"
 
 type recoveryRun struct {
 	subcommands.CommandRunBase
