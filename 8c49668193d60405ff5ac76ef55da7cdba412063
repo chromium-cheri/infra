@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "02c0db73_aa1cd3e8",
+        "filename": "recipes/recipe_modules/windows_scripts_executor/add_windows_driver.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1306133
+      },
+      "writtenOn": "2022-05-26T23:31:38Z",
+      "side": 1,
+      "message": "This is still used on lines 26 and 36. Would you like me to swap it out for INSTALL_DRIVER_SCRIPT in those locations?",
+      "parentUuid": "fb7c556f_36f120b5",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 40
+      },
+      "revId": "8c49668193d60405ff5ac76ef55da7cdba412063",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "83b1401b_c6f89fa1",
         "filename": "recipes/recipe_modules/windows_scripts_executor/resources/WindowsPowerShell/Scripts/Add-WindowsDriver.ps1",
         "patchSetId": 3
@@ -54,6 +78,30 @@
       "writtenOn": "2022-05-26T18:21:49Z",
       "side": 1,
       "message": "Can we have args list instead of a switch for Recurse. There are other options in Add-WindowsDriver command that can be supported",
+      "range": {
+        "startLine": 56,
+        "startChar": 2,
+        "endLine": 56,
+        "endChar": 18
+      },
+      "revId": "8c49668193d60405ff5ac76ef55da7cdba412063",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e0e5d9b_007a2846",
+        "filename": "recipes/recipe_modules/windows_scripts_executor/resources/WindowsPowerShell/Scripts/Add-WindowsDriver.ps1",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1306133
+      },
+      "writtenOn": "2022-05-26T23:31:38Z",
+      "side": 1,
+      "message": "yes",
+      "parentUuid": "83b1401b_c6f89fa1",
       "range": {
         "startLine": 56,
         "startChar": 2,
