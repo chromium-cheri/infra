@@ -5,6 +5,8 @@
 package config
 
 // List of known plans.
+//
+// Note that plans are named by the type of device that they are.
 const (
 	PlanAndroid       = "android"
 	PlanCrOS          = "cros"
@@ -16,4 +18,6 @@ const (
 	// The goal is execution final step to clean up stages if something left
 	// over in the devices.
 	PlanClosing = "close"
+	//
+	PlanAuditRPM = "audit_rpm"
 )
