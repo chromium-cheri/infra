@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7df9d6a1_364ef2a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1496803
+      },
+      "writtenOn": "2022-05-26T07:16:46Z",
+      "side": 1,
+      "message": "Hi Sergey, Garry,\nAs discussed in the meeting today, here is a quick gmscore provisioning prototype since our last meeting. \nIt is still quite rough around the edges, but hopefully it provides a basis for conversatino and highlights some potential hurdles (e.g. access to x20 and stubby) that we need to tackle. \nThanks,\nJonathan",
+      "revId": "3b26a26feccdf8a71d7d3711a71bd93b3d935d5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
