@@ -16,6 +16,29 @@
       "message": "Sorry I wrote all these up and forgot to send",
       "revId": "795f02f4370fac9df3b9d5eb53481b2659a64bc9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35f50992_c6c25309",
+        "filename": "infra/services/swarm_docker/containers.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2022-05-26T22:36:15Z",
+      "side": 1,
+      "message": "I thought you were using a tap, not a tun.  Is it really tun?  I think a tap would suffice and be easier. Assuming it would bridge the qemu and docker to the same internal IP in the container.\n\nI assume a tun would then need some iptables or routing from the container to get to the qemu unless docker will also give it an IP and you could port map from outside docker into the container and then to the qemu?",
+      "range": {
+        "startLine": 48,
+        "startChar": 14,
+        "endLine": 48,
+        "endChar": 17
+      },
+      "revId": "795f02f4370fac9df3b9d5eb53481b2659a64bc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
