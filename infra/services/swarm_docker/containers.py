@@ -44,6 +44,11 @@ _DOCKER_VOLUMES = {
       'bind': '/mmutex',
       'mode': 'rw',
     },
+    # Forward tuntap to the instance.
+    '/dev/net/tun': {
+      'bind': '/dev/net/tun',
+      'mode': 'rwm', # Read Write & Make node
+    },
 }
 
 _SWARMING_URL_ENV_VAR = 'SWARM_URL'
