@@ -16,6 +16,57 @@
       "message": "friendly ping",
       "revId": "32f92b6e6495c83de1aa5f73ca2a96efa2d4bfd9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ccba73e3_3bd85fe6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-05-26T20:18:58Z",
+      "side": 1,
+      "message": "LGTM ",
+      "revId": "32f92b6e6495c83de1aa5f73ca2a96efa2d4bfd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d17ffa3_ef838229",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/createrepair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-05-26T20:18:58Z",
+      "side": 1,
+      "message": "This is a structure. So convention-wise, should this be named with a noun? Because using verb would imply that this is a function and is going to do something.\n\nThis is a very minor nit-picking: When I read the place where this is being used above, looking at the name, I assumed this to be a function (only a nit because the brace gives away this not, in fact, a function).",
+      "revId": "32f92b6e6495c83de1aa5f73ca2a96efa2d4bfd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba81da40_7ab40336",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/createrepair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-05-26T20:18:58Z",
+      "side": 1,
+      "message": "Should we annotate this error before returning?",
+      "revId": "32f92b6e6495c83de1aa5f73ca2a96efa2d4bfd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
