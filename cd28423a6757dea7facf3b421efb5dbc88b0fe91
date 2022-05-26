@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6800cb4e_58523ca9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-05-26T06:06:40Z",
+      "side": 1,
+      "message": "Great job. I only have a small comment, otherwise LGTM.\n\nPlease feel free to commit after you resolve the comment.",
+      "revId": "cd28423a6757dea7facf3b421efb5dbc88b0fe91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4377c068_8113dfcd",
+        "filename": "go/src/infra/appengine/gofindit/compilefailuredetection/failure_detection_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-05-26T06:06:40Z",
+      "side": 1,
+      "message": "Nits: I think you can just compare the object as a whole instead of comparing field-by-field, something like\n\n```\nSo(failedBuild, ShouldResemble, \u0026model.LuciFailedBuild{//...expected value here} )\n```",
+      "revId": "cd28423a6757dea7facf3b421efb5dbc88b0fe91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
