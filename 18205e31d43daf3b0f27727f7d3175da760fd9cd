@@ -91,6 +91,75 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9d7a1a64_c6dd9f2a",
+        "filename": "docker/swarm_docker/start_swarm_bot.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2022-05-26T22:33:43Z",
+      "side": 1,
+      "message": "You could simplify this to 1 line with:\n\n`test \"$(arch)\" \u003d \"aarch64\" \u0026\u0026 ip tuntap add qemu mode tap user chrome-bot`",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 29
+      },
+      "revId": "18205e31d43daf3b0f27727f7d3175da760fd9cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f82879f7_a3e6dfd3",
+        "filename": "docker/swarm_docker/start_swarm_bot.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2022-05-26T22:33:43Z",
+      "side": 1,
+      "message": "Need a space here: `\"aarch64\" ]]`",
+      "range": {
+        "startLine": 15,
+        "startChar": 26,
+        "endLine": 15,
+        "endChar": 27
+      },
+      "revId": "18205e31d43daf3b0f27727f7d3175da760fd9cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "242621be_4c329a65",
+        "filename": "docker/swarm_docker/start_swarm_bot.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2022-05-26T22:33:43Z",
+      "side": 1,
+      "message": "nit: while this works, just 1 `\u003d` is the correct syntax.\n\n```\nroot@188ceed213bc:/# [[ $(arch) \u003d \"x86_64\" ]]\nroot@188ceed213bc:/# echo $?\n0\nroot@188ceed213bc:/# [[ $(arch) \u003d\u003d \"x86_64\" ]]\nroot@188ceed213bc:/# echo $?\n0\n```",
+      "range": {
+        "startLine": 15,
+        "startChar": 14,
+        "endLine": 15,
+        "endChar": 16
+      },
+      "revId": "18205e31d43daf3b0f27727f7d3175da760fd9cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7afde982_1a370332",
         "filename": "docker/swarm_docker/start_swarm_bot.sh",
         "patchSetId": 4
@@ -178,6 +247,54 @@
         "startChar": 5,
         "endLine": 16,
         "endChar": 11
+      },
+      "revId": "18205e31d43daf3b0f27727f7d3175da760fd9cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38061bab_77f14662",
+        "filename": "docker/swarm_docker/start_swarm_bot.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2022-05-26T22:33:43Z",
+      "side": 1,
+      "message": "yes, you\u0027ll need to include iproute2 package in the Dockerfile.",
+      "parentUuid": "7afde982_1a370332",
+      "range": {
+        "startLine": 16,
+        "startChar": 5,
+        "endLine": 16,
+        "endChar": 11
+      },
+      "revId": "18205e31d43daf3b0f27727f7d3175da760fd9cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79b901e0_5f8c3ada",
+        "filename": "docker/swarm_docker/start_swarm_bot.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2022-05-26T22:33:43Z",
+      "side": 1,
+      "message": "`|| true` isn\u0027t needed, mostly because `-e` isn\u0027t on the shebang.  Since `-e` isn\u0027t on the shebang, if this fails the script will still progress.  We should probably be using `-e` on the shebang...",
+      "parentUuid": "e988831c_42000292",
+      "range": {
+        "startLine": 16,
+        "startChar": 46,
+        "endLine": 16,
+        "endChar": 53
       },
       "revId": "18205e31d43daf3b0f27727f7d3175da760fd9cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
