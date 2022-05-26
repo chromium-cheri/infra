@@ -71,6 +71,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c41b81b_6e873521",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196069
+      },
+      "writtenOn": "2022-05-26T22:23:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "46822232_eb2926d1",
+      "revId": "18205e31d43daf3b0f27727f7d3175da760fd9cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7afde982_1a370332",
@@ -112,6 +130,54 @@
         "startChar": 46,
         "endLine": 16,
         "endChar": 53
+      },
+      "revId": "18205e31d43daf3b0f27727f7d3175da760fd9cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c5af51c_e3b2bbad",
+        "filename": "docker/swarm_docker/start_swarm_bot.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1196069
+      },
+      "writtenOn": "2022-05-26T22:23:44Z",
+      "side": 1,
+      "message": "I am a little bit cautious to avoid breaking existing use cases, but if you are OK to ignore \u0027|| true\u0027, I am happy to remove it.",
+      "parentUuid": "e988831c_42000292",
+      "range": {
+        "startLine": 16,
+        "startChar": 46,
+        "endLine": 16,
+        "endChar": 53
+      },
+      "revId": "18205e31d43daf3b0f27727f7d3175da760fd9cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5096b79_0c9495d8",
+        "filename": "docker/swarm_docker/start_swarm_bot.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1196069
+      },
+      "writtenOn": "2022-05-26T22:23:44Z",
+      "side": 1,
+      "message": "Oh, yes, sorry, I missed that part. tuntap is embedded in the kernel, but we need to map the device to the docker instance. See the change in containers.py.",
+      "parentUuid": "7afde982_1a370332",
+      "range": {
+        "startLine": 16,
+        "startChar": 5,
+        "endLine": 16,
+        "endChar": 11
       },
       "revId": "18205e31d43daf3b0f27727f7d3175da760fd9cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
