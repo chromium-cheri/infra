@@ -108,6 +108,11 @@ func ValidateTestVerdictPredicate(predicate *pb.TestVerdictPredicate) error {
 			return err
 		}
 	}
+
+	if predicate.GetVariantPredicate() != nil && predicate.GetVariantHash() != "" {
+		return errors.Reason("variant_predicate and variant_hash can't both be specified at the same time").Err()
+	}
+
 	return ValidateEnum(int32(predicate.GetSubmittedFilter()), pb.SubmittedFilter_name)
 }
 
