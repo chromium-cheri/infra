@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfb1a46b_11b511ce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-05-27T19:13:48Z",
+      "side": 1,
+      "message": "Does this project have unit tests?",
+      "revId": "3f25fde968cfc32d2b3776764f0c42e2158c79da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07a3ec41_73a37322",
+        "filename": "go/src/infra/rts/cmd/rts-ml-chromium/create_model.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-05-27T19:13:48Z",
+      "side": 1,
+      "message": "nit: clarify that this is UTC timezone (per https://pkg.go.dev/go.chromium.org/luci/common/flag#Date)\n\nsame for `-to`",
+      "range": {
+        "startLine": 64,
+        "startChar": 27,
+        "endLine": 64,
+        "endChar": 38
+      },
+      "revId": "3f25fde968cfc32d2b3776764f0c42e2158c79da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27137eec_fc3f5236",
+        "filename": "go/src/infra/rts/cmd/rts-ml-chromium/ml.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-05-27T19:13:48Z",
+      "side": 1,
+      "message": "this looks weird, consider\n\n  type stabilityMapKey struct {\n    date time.Time\n    testID string\n  }\n  \n  map[stabilityMapKey]mlExample\n  \nThat way meaning of keys is documented, and it should be overall faster and easier to use.\n\n(Except I\u0027m not sure Go is OK with time.Time as a key inside a struct. But using time.Time as a key is dangerous to begin with since time.Time struct contains various \"hidden\" fields like timezone and monotonic time: two visually identically time.Time may not hash to the same value. In this case it is probably fine, since time.Time all were deserialized using the same method so they internally should be identical too. In more general setting it might be safer to use t.UnixNano() as a key).",
+      "range": {
+        "startLine": 70,
+        "startChar": 148,
+        "endLine": 70,
+        "endChar": 182
+      },
+      "revId": "3f25fde968cfc32d2b3776764f0c42e2158c79da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1afcbbd_2a376da6",
+        "filename": "go/src/infra/rts/cmd/rts-ml-chromium/ml.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-05-27T19:13:48Z",
+      "side": 1,
+      "message": "a more \"go like\" way would be to allow the function to accept a callback:\n\n  func queryStability(...., visitor func(*bqStabilityRow)) error\n  \nIt will allow to avoid allocating memory for all results twice.",
+      "range": {
+        "startLine": 88,
+        "startChar": 5,
+        "endLine": 88,
+        "endChar": 19
+      },
+      "revId": "3f25fde968cfc32d2b3776764f0c42e2158c79da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0e3ec0e_2ab4eb15",
+        "filename": "go/src/infra/rts/cmd/rts-ml-chromium/ml.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-05-27T19:13:48Z",
+      "side": 1,
+      "message": "there\u0027s no benefit in having `row` be outside the loop (it in fact can lead to bugs if bqStabilityRow has pointers inside):\n\n  for {\n    ...\n    var row bqStabilityRow\n    switch err :\u003d it.Next(\u0026row); {\n      ...\n    }\n  }",
+      "range": {
+        "startLine": 108,
+        "startChar": 0,
+        "endLine": 109,
+        "endChar": 31
+      },
+      "revId": "3f25fde968cfc32d2b3776764f0c42e2158c79da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

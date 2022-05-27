@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dd9bddc3_6ac852ae",
+        "filename": "go/src/infra/rts/cmd/rts-ml-chromium/create_model.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-05-27T19:13:48Z",
+      "side": 1,
+      "message": "Not necessary.\n\nImport aliases should be used only if there are conflicts (e.g. if you also import \"flag\" package from stdlib) or package name doesn\u0027t match the import path.",
+      "range": {
+        "startLine": 24,
+        "startChar": 1,
+        "endLine": 24,
+        "endChar": 9
+      },
+      "revId": "899abfcda4f084236a9e9bf21a2f2b7d0c4f044a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8c34d58f_f13d634a",
         "filename": "go/src/infra/rts/cmd/rts-ml-chromium/ml.go",
         "patchSetId": 3
