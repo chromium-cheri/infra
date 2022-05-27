@@ -50,6 +50,9 @@ func cmdCreateModel(authOpt *auth.Options) *subcommands.Command {
 			`))
 			r.Flags.StringVar(&r.mlModelDir, "ml-model-dir", "", text.Doc(`
 				Path to the directory with the tensorflow SavedModel.
+				Normally it is coming from CIPD package "chromium/rts/model"
+				and precomputed by "rts-chromium create-model" command. By
+				default an ml model will not be applied
 			`))
 			r.Flags.StringVar(&r.cli, "cli", "", text.Doc(`
 				The python cli tool to interact with the model.
