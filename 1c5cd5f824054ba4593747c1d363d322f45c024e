@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c49cf3d5_8ec6a4a4",
+        "filename": "go/src/infra/cros/recovery/config/audit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-05-27T18:10:33Z",
+      "side": 1,
+      "message": "please add details that it is only for chromeos DUTs",
+      "revId": "1c5cd5f824054ba4593747c1d363d322f45c024e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ace7779c_22acdc27",
+        "filename": "go/src/infra/cros/recovery/config/audit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-05-27T18:10:33Z",
+      "side": 1,
+      "message": "please add comment that we set it for repair to revery host before return for testing.",
+      "range": {
+        "startLine": 21,
+        "startChar": 5,
+        "endLine": 21,
+        "endChar": 32
+      },
+      "revId": "1c5cd5f824054ba4593747c1d363d322f45c024e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aab93049_dca9ed74",
+        "filename": "go/src/infra/cros/recovery/config/audit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-05-27T18:10:33Z",
+      "side": 1,
+      "message": "Probably we can copy the plan from repair for that one.",
+      "range": {
+        "startLine": 29,
+        "startChar": 3,
+        "endLine": 29,
+        "endChar": 19
+      },
+      "revId": "1c5cd5f824054ba4593747c1d363d322f45c024e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "568939e0_60d78279",
+        "filename": "go/src/infra/cros/recovery/config/plans.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-05-27T18:10:33Z",
+      "side": 1,
+      "message": "please remove",
+      "range": {
+        "startLine": 21,
+        "startChar": 1,
+        "endLine": 22,
+        "endChar": 27
+      },
+      "revId": "1c5cd5f824054ba4593747c1d363d322f45c024e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
