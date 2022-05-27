@@ -4,16 +4,22 @@
 # https://developers.google.com/open-source/licenses/bsd
 """This file sets up all the urls for monorail pages."""
 
+import imp
 import logging
 import settings
 
 import flask
 
 from framework import banned
+from framework import reap
+from framework import deleteusers
 from framework import excessiveactivity
+from framework import trimvisitedpages
 from project import peopledetail
 from project import peoplelist
 from project import project_constants
+from services import cachemanager_svc
+from services import client_config_svc
 from sitewide import moved
 from sitewide import userclearbouncing
 from sitewide import userupdates
@@ -23,6 +29,8 @@ from sitewide import usersettings
 from sitewide import groupcreate
 from sitewide import grouplist
 from features import banspammer
+from features import dateaction
+from features import filterrules
 from features import hotlistcreate
 from features import savedqueries
 from features import userhotlists
@@ -237,3 +245,62 @@ class ServletRegistry(object):
       flaskapp_task.add_url_rule(rule[0], view_func=rule[1], methods=rule[2])
 
     return flaskapp_task
+
+  # pylint: disable=unused-argument
+  def RegisterCronUrl(self, service):
+    flaskapp_cron = flask.Flask(__name__)
+    _CRON_URL = [
+        # (
+        #     '/wipeoutSync',
+        #     deleteusers.WipeoutSyncCron(services=service).GetWipeoutSyncCron,
+        #     ['GET']),
+        # (
+        #     '/wipeoutSync.do',
+        #     deleteusers.WipeoutSyncCron(services=service).PostWipeoutSyncCron,
+        #     ['POST']),
+        # (
+        #     '/reindexQueue',
+        #     filterrules.ReindexQueueCron(
+        #       services=service).GetReindexQueueCron,
+        #     ['GET']),
+        # (
+        #     '/reindexQueue.do',
+        #     filterrules.ReindexQueueCron(
+        #       services=service).PostReindexQueueCron,
+        #     ['POST']),
+        # (
+        #     '/dateAction',
+        #     dateaction.DateActionCron(services=service).GetDateActionCron,
+        #     ['GET']),
+        # (
+        #     '/dateAction.do',
+        #     dateaction.DateActionCron(services=service).PostDateActionCron,
+        #     ['POST']),
+        # (
+        #     '/ramCacheConsolidate',
+        #     cachemanager_svc.RamCacheConsolidate(
+        #         services=service).GetRamCacheConsolidate, ['GET']),
+        # (
+        #     '/ramCacheConsolidate.do',
+        #     cachemanager_svc.RamCacheConsolidate(
+        #         services=service).PostRamCacheConsolidate, ['POST']),
+        # ('/reap', reap.Reap(services=service).GetReap, ['GET']),
+        # ('/reap.do', reap.Reap(services=service).PostReap, ['POST']),
+        # (
+        #     '/loadApiClientConfigs',
+        #     client_config_svc.LoadApiClientConfigs().GetLoadApiClientConfigs,
+        #     ['GET']),
+        # (
+        #     '/trimVisitedPages',
+        #     trimvisitedpages.TrimVisitedPages(
+        #         services=service).GetTrimVisitedPages, ['GET']),
+        # (
+        #     '/trimVisitedPages.do',
+        #     trimvisitedpages.TrimVisitedPages(
+        #         services=service).PostTrimVisitedPages, ['POST']),
+    ]
+
+    for rule in _CRON_URL:
+      flaskapp_cron.add_url_rule(rule[0], view_func=rule[1], methods=rule[2])
+
+    return flaskapp_cron
