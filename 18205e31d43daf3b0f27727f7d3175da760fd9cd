@@ -418,6 +418,30 @@
       },
       "revId": "18205e31d43daf3b0f27727f7d3175da760fd9cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45be2fcd_10358570",
+        "filename": "docker/swarm_docker/start_swarm_bot.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2022-05-27T01:27:07Z",
+      "side": 1,
+      "message": "I did some spelunking on my own just to validate...\n\n```\nchrome-bot@build447-a9:(Linux 18.04):~$ docker exec -it 0515348ebcae dpkg --list iproute2\nDesired\u003dUnknown/Install/Remove/Purge/Hold\n| Status\u003dNot/Inst/Conf-files/Unpacked/halF-conf/Half-inst/trig-aWait/Trig-pend\n|/ Err?\u003d(none)/Reinst-required (Status,Err: uppercase\u003dbad)\n||/ Name           Version        Architecture Description\n+++-\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d-\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d-\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d-\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n\u003d\u003d\u003d\nii  iproute2       5.5.0-1ubuntu1 arm64        networking and traffic control to\nols\n```\n\nThe builder is passing in iproute2 as $KVM_PACKAGES as noted from the most recent green build: https://ci.chromium.org/ui/p/infra/builders/ci/swarm-docker-arm64-image-builder/18/overview\nwith log: https://logs.chromium.org/logs/infra/buildbucket/cr-buildbucket/8821965144031634721/+/u/build_image/stdout",
+      "parentUuid": "e280316c_a3deda44",
+      "range": {
+        "startLine": 16,
+        "startChar": 5,
+        "endLine": 16,
+        "endChar": 11
+      },
+      "revId": "18205e31d43daf3b0f27727f7d3175da760fd9cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
