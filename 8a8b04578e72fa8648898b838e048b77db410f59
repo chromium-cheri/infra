@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5751eb1f_734e3e7a",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/resultingester/ingest_test_results.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-05-27T03:46:00Z",
+      "side": 1,
+      "message": "since tasks may have to wait for up to 3 to finish before them, we need to bound task execution at 2 minutes (30 seconds for overheads/margin).  Aer the tasks currently completing in less than this?",
+      "range": {
+        "startLine": 128,
+        "startChar": 43,
+        "endLine": 128,
+        "endChar": 44
+      },
+      "revId": "8a8b04578e72fa8648898b838e048b77db410f59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
