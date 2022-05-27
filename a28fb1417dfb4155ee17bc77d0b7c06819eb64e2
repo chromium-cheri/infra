@@ -90,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "747a5d90_cf8a0e22",
+        "filename": "go/src/infra/rts/cmd/rts-ml-chromium/ml.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2022-05-27T18:44:47Z",
+      "side": 1,
+      "message": "Why not expose it to help with future debugging?",
+      "parentUuid": "7c2af5f7_59fdaa85",
+      "revId": "a28fb1417dfb4155ee17bc77d0b7c06819eb64e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0d762803_a8868c8b",
         "filename": "go/src/infra/rts/cmd/rts-ml-chromium/ml.go",
         "patchSetId": 4
