@@ -284,6 +284,7 @@ type ReadTestHistoryOptions struct {
 	TestID           string
 	SubRealms        []string
 	VariantPredicate *pb.VariantPredicate
+	VariantHash      string
 	SubmittedFilter  pb.SubmittedFilter
 	TimeRange        *pb.TimeRange
 	PageSize         int
@@ -292,11 +293,16 @@ type ReadTestHistoryOptions struct {
 
 // statement generats a spanner statement for the specified query template.
 func (opts ReadTestHistoryOptions) statement(ctx context.Context, tmpl string, paginationParams []string) (spanner.Statement, error) {
+	if opts.VariantHash != "" && opts.VariantPredicate != nil {
+		return spanner.Statement{}, errors.Reason("VariantPredicate and VariantHash can't both be specified at the same time").Err()
+	}
+
 	params := map[string]interface{}{
-		"project":   opts.Project,
-		"testId":    opts.TestID,
-		"subRealms": opts.SubRealms,
-		"limit":     opts.PageSize,
+		"project":     opts.Project,
+		"testId":      opts.TestID,
+		"subRealms":   opts.SubRealms,
+		"variantHash": opts.VariantHash,
+		"limit":       opts.PageSize,
 
 		// If the filter is unspecified, this param will be ignored during the
 		// statement generation step.
@@ -523,9 +529,11 @@ func (tvr *TestVariantRealm) SaveUnverified() *spanner.Mutation {
 
 // ReadVariantsOptions specifies options for ReadVariants().
 type ReadVariantsOptions struct {
-	SubRealms []string
-	PageSize  int
-	PageToken string
+	SubRealms        []string
+	VariantPredicate *pb.VariantPredicate
+	VariantHash      string
+	PageSize         int
+	PageToken        string
 }
 
 // parseQueryVariantsPageToken parses the positions from the page token.
@@ -546,6 +554,10 @@ func parseQueryVariantsPageToken(pageToken string) (afterHash string, err error)
 // spanner database.
 // Must be called in a spanner transactional context.
 func ReadVariants(ctx context.Context, project, testID string, opts ReadVariantsOptions) (variants []*pb.QueryVariantsResponse_VariantInfo, nextPageToken string, err error) {
+	if opts.VariantHash != "" && opts.VariantPredicate != nil {
+		return nil, "", errors.Reason("VariantPredicate and VariantHash can't both be specified at the same time").Err()
+	}
+
 	paginationVariantHash := ""
 	if opts.PageToken != "" {
 		paginationVariantHash, err = parseQueryVariantsPageToken(opts.PageToken)
@@ -555,13 +567,27 @@ func ReadVariants(ctx context.Context, project, testID string, opts ReadVariants
 	}
 
 	params := map[string]interface{}{
-		"project":   project,
-		"testId":    testID,
-		"subRealms": opts.SubRealms,
+		"project":     project,
+		"testId":      testID,
+		"subRealms":   opts.SubRealms,
+		"variantHash": opts.VariantHash,
 
 		// Control pagination.
 		"limit":                 opts.PageSize,
 		"paginationVariantHash": paginationVariantHash,
+	}
+
+	switch p := opts.VariantPredicate.GetPredicate().(type) {
+	case *pb.VariantPredicate_Equals:
+		params["variantHash"] = pbutil.VariantHash(p.Equals)
+	case *pb.VariantPredicate_Contains:
+		if len(p.Contains.Def) > 0 {
+			params["variantKVs"] = pbutil.VariantToStrings(p.Contains)
+		}
+	case nil:
+		// No filter.
+	default:
+		panic(errors.Reason("unexpected variant predicate %q", opts.VariantPredicate).Err())
 	}
 
 	stmt, err := spanutil.GenerateStatement(variantsQueryTmpl, variantsQueryTmpl.Name(), map[string]interface{}{
@@ -719,6 +745,12 @@ var variantsQueryTmpl = template.Must(template.New("variantsQuery").Parse(`
 			AND TestId = @testId
 			{{if .params.subRealms}}
 				AND SubRealm IN UNNEST(@subRealms)
+			{{end}}
+			{{if .params.variantHash}}
+				AND VariantHash = @variantHash
+			{{end}}
+			{{if .params.variantKVs}}
+				AND (SELECT LOGICAL_AND(kv IN UNNEST(Variant)) FROM UNNEST(@variantKVs) kv)
 			{{end}}
 			AND VariantHash > @paginationVariantHash
 	GROUP BY VariantHash

@@ -61,6 +61,7 @@ func (*testHistoryServer) Query(ctx context.Context, req *pb.QueryTestHistoryReq
 		TestID:           req.GetTestId(),
 		SubRealms:        []string{req.GetPredicate().GetSubRealm()},
 		VariantPredicate: req.GetPredicate().GetVariantPredicate(),
+		VariantHash:      req.GetPredicate().GetVariantHash(),
 		SubmittedFilter:  req.GetPredicate().GetSubmittedFilter(),
 		TimeRange:        req.GetPredicate().GetPartitionTimeRange(),
 		PageSize:         pageSize,
@@ -120,6 +121,7 @@ func (*testHistoryServer) QueryStats(ctx context.Context, req *pb.QueryTestHisto
 		TestID:           req.GetTestId(),
 		SubRealms:        []string{req.GetPredicate().GetSubRealm()},
 		VariantPredicate: req.GetPredicate().GetVariantPredicate(),
+		VariantHash:      req.GetPredicate().GetVariantHash(),
 		SubmittedFilter:  req.GetPredicate().GetSubmittedFilter(),
 		TimeRange:        req.GetPredicate().GetPartitionTimeRange(),
 		PageSize:         pageSize,
@@ -175,9 +177,11 @@ func (*testHistoryServer) QueryVariants(ctx context.Context, req *pb.QueryVarian
 
 	pageSize := int(pageSizeLimiter.Adjust(req.GetPageSize()))
 	opts := testresults.ReadVariantsOptions{
-		SubRealms: []string{req.GetSubRealm()},
-		PageSize:  pageSize,
-		PageToken: req.GetPageToken(),
+		SubRealms:        []string{req.GetSubRealm()},
+		VariantPredicate: req.GetVariantPredicate(),
+		VariantHash:      req.GetVariantHash(),
+		PageSize:         pageSize,
+		PageToken:        req.GetPageToken(),
 	}
 
 	variants, nextPageToken, err := testresults.ReadVariants(span.Single(ctx), req.GetProject(), req.GetTestId(), opts)
@@ -201,6 +205,10 @@ func validateQueryVariantsRequest(req *pb.QueryVariantsRequest) error {
 
 	if err := pagination.ValidatePageSize(req.GetPageSize()); err != nil {
 		return errors.Annotate(err, "page_size").Err()
+	}
+
+	if req.GetVariantPredicate() != nil && req.GetVariantHash() != "" {
+		return errors.Reason("variant_predicate and variant_hash can't both be specified at the same time").Err()
 	}
 
 	return nil

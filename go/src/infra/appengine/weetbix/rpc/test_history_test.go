@@ -459,6 +459,17 @@ func TestValidateQueryTestHistoryRequest(t *testing.T) {
 			So(err, ShouldErrLike, "predicate", "unspecified")
 		})
 
+		Convey("with both variant_hash and variant_predicate", func() {
+			req.Predicate.VariantPredicate = &pb.VariantPredicate{
+				Predicate: &pb.VariantPredicate_Equals{
+					Equals: pbutil.Variant("key", "val"),
+				},
+			}
+			req.Predicate.VariantHash = pbutil.VariantHash(pbutil.Variant("key", "val"))
+			err := validateQueryTestHistoryRequest(req)
+			So(err, ShouldErrLike, "variant_hash", "variant_predicate", "specified at the same time")
+		})
+
 		Convey("no page size", func() {
 			req.PageSize = 0
 			err := validateQueryTestHistoryRequest(req)
@@ -509,6 +520,17 @@ func TestValidateQueryTestHistoryStatsRequest(t *testing.T) {
 			So(err, ShouldErrLike, "predicate", "unspecified")
 		})
 
+		Convey("with both variant_hash and variant_predicate", func() {
+			req.Predicate.VariantPredicate = &pb.VariantPredicate{
+				Predicate: &pb.VariantPredicate_Equals{
+					Equals: pbutil.Variant("key", "val"),
+				},
+			}
+			req.Predicate.VariantHash = pbutil.VariantHash(pbutil.Variant("key", "val"))
+			err := validateQueryTestHistoryStatsRequest(req)
+			So(err, ShouldErrLike, "variant_hash", "variant_predicate", "specified at the same time")
+		})
+
 		Convey("no page size", func() {
 			req.PageSize = 0
 			err := validateQueryTestHistoryStatsRequest(req)
@@ -548,6 +570,17 @@ func TestValidateQueryVariantsRequest(t *testing.T) {
 			req.TestId = ""
 			err := validateQueryVariantsRequest(req)
 			So(err, ShouldErrLike, "test_id missing")
+		})
+
+		Convey("with both variant_hash and variant_predicate", func() {
+			req.VariantPredicate = &pb.VariantPredicate{
+				Predicate: &pb.VariantPredicate_Equals{
+					Equals: pbutil.Variant("key", "val"),
+				},
+			}
+			req.VariantHash = pbutil.VariantHash(pbutil.Variant("key", "val"))
+			err := validateQueryVariantsRequest(req)
+			So(err, ShouldErrLike, "variant_hash", "variant_predicate", "specified at the same time")
 		})
 
 		Convey("no page size", func() {
