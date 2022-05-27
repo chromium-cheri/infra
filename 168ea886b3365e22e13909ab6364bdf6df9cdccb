@@ -16,6 +16,166 @@
       "message": "Note: This can\u0027t be submitted until Weetbix tracking test tags is rolled to prod, but the code can be reviewed in the meantime.\n\nThis is already uploaded to the staging views and is live in the staging site.",
       "revId": "168ea886b3365e22e13909ab6364bdf6df9cdccb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "697f8470_7fb9f6c4",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/bigquery/buildbucket_completed_builds_prod.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-05-27T04:35:26Z",
+      "side": 1,
+      "message": "If it needs to be manually updated via Pantheon, I wonder if we need to keep the file here. Or do you plan that to update the view, we would send a CL with the change first for review, and copy-paste the SQL statement to Pantheon?",
+      "revId": "168ea886b3365e22e13909ab6364bdf6df9cdccb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2388490_2c4f75f1",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/bigquery/buildbucket_completed_builds_prod.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-05-27T04:35:26Z",
+      "side": 1,
+      "message": "Perhaps add a link here? https://cloud.google.com/bigquery/docs/materialized-views-create#query_limitations",
+      "range": {
+        "startLine": 8,
+        "startChar": 82,
+        "endLine": 8,
+        "endChar": 89
+      },
+      "revId": "168ea886b3365e22e13909ab6364bdf6df9cdccb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40b87e5a_2a6a5125",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/bigquery/buildbucket_completed_builds_prod.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-05-27T04:35:26Z",
+      "side": 1,
+      "message": "Is there a reason why `project` is quoted?",
+      "range": {
+        "startLine": 15,
+        "startChar": 2,
+        "endLine": 15,
+        "endChar": 11
+      },
+      "revId": "168ea886b3365e22e13909ab6364bdf6df9cdccb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5cc395d_ba60e9b8",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/bigquery/create_views.sh",
+        "patchSetId": 5
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-05-27T04:35:26Z",
+      "side": 1,
+      "message": "Is there a reason why you don\u0027t use the regex \"^((chrome|chromium)(-m[0-9]+(-.*)?)?)$\" here?",
+      "range": {
+        "startLine": 21,
+        "startChar": 92,
+        "endLine": 21,
+        "endChar": 200
+      },
+      "revId": "168ea886b3365e22e13909ab6364bdf6df9cdccb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4910d723_1082e53d",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/bigquery/failing_steps_customized.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-05-27T04:35:26Z",
+      "side": 1,
+      "message": "I just wonder if we should use \"INTERVAL 1 DAY\" instead of 7 days, as the build failures go back to 7 days. I understand the the current logic is INTERVAL 1 DAY, but I am not sure if it makes sense.",
+      "revId": "168ea886b3365e22e13909ab6364bdf6df9cdccb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3fe15aa_84d6e287",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/bigquery/failing_steps_customized.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-05-27T04:35:26Z",
+      "side": 1,
+      "message": "Nits: Is the indentation a bit off here?",
+      "revId": "168ea886b3365e22e13909ab6364bdf6df9cdccb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bca1f38d_0c36d190",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/bigquery/failing_steps_customized.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-05-27T04:35:26Z",
+      "side": 1,
+      "message": "Are we going to use those new fields somewhere?",
+      "revId": "168ea886b3365e22e13909ab6364bdf6df9cdccb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16e4d48f_637d34ec",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/bigquery/failing_steps_customized.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-05-27T04:35:26Z",
+      "side": 1,
+      "message": "I am not sure if I understand this condition. When will tr.step_name be null, and why do we want to LEFT_OUTER_JOIN on that condition?",
+      "range": {
+        "startLine": 135,
+        "startChar": 7,
+        "endLine": 135,
+        "endChar": 31
+      },
+      "revId": "168ea886b3365e22e13909ab6364bdf6df9cdccb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
