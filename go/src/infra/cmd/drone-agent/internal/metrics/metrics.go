@@ -26,6 +26,16 @@ var (
 	cpuTimeSecond = metric.NewFloat("chromeos/skylab/drone_agent/cpu/time",
 		"The total time duration (in seconds) spent by drone CPUs in user+sys state.",
 		&types.MetricMetadata{Units: types.Seconds})
+
+	memLimitBytes = metric.NewInt("chromeos/skylab/drone_agent/memory/limit_in_bytes",
+		"The memory limit of a drone (in Bytes). '-1' means no limit.",
+		&types.MetricMetadata{Units: types.Bytes})
+	memFailCount = metric.NewInt("chromeos/skylab/drone_agent/memory/fail_count",
+		"The count of memory usage hits limits.",
+		nil)
+	memUsageBytes = metric.NewInt("chromeos/skylab/drone_agent/memory/usage_in_bytes",
+		"The memory usage of a drone (in Bytes).",
+		&types.MetricMetadata{Units: types.Bytes})
 )
 
 // cpuStat is the CPU performance data we are interested in.
@@ -33,6 +43,13 @@ type cpuStat struct {
 	limit           float64
 	throttledCount  int64
 	usageTimeSecond float64
+}
+
+// memoryStat is the memory performance data we are interested in.
+type memoryStat struct {
+	limitBytes int64
+	failCount  int64
+	usageBytes int64
 }
 
 // Setup sets up the metrics.
@@ -53,6 +70,9 @@ func Setup(ctx context.Context, tsmonEndpoint, tsmonCredentialPath string) error
 	tsmon.RegisterCallback(func(c context.Context) {
 		if err := updateCPUMetrics(c); err != nil {
 			log.Printf("Failed to update drone CPU metrics: %s", err)
+		}
+		if err := updateMemoryMetric(c); err != nil {
+			log.Printf("Failed to update drone memory metrics: %s", err)
 		}
 	})
 	return nil
@@ -75,5 +95,17 @@ func updateCPUMetrics(c context.Context) error {
 	cpuLimit.Set(c, cpu.limit)
 	cpuThrottledCount.Set(c, cpu.throttledCount)
 	cpuTimeSecond.Set(c, cpu.usageTimeSecond)
+	return nil
+}
+
+// updateMemoryMetric updates the drone memory metrics.
+func updateMemoryMetric(c context.Context) error {
+	mem, err := cgroupMemoryStat()
+	if err != nil {
+		return fmt.Errorf("update memory metrics: %s", err)
+	}
+	memLimitBytes.Set(c, mem.limitBytes)
+	memFailCount.Set(c, mem.failCount)
+	memUsageBytes.Set(c, mem.usageBytes)
 	return nil
 }

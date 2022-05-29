@@ -49,6 +49,32 @@ func cgroupCPUStat() (*cpuStat, error) {
 	return &result, nil
 }
 
+// cgroupMemoryStat returns the memory performance data of the drone cgroup.
+// See https://www.kernel.org/doc/html/latest/admin-guide/cgroup-v1/memory.html
+// for the details of the cgroup control files used here.
+func cgroupMemoryStat() (*memoryStat, error) {
+	result := memoryStat{}
+
+	limit, err := parseOneLineFileToInt("memory", "memory.limit_in_bytes")
+	if err != nil {
+		return nil, fmt.Errorf("cgroup memory stat: %s", err)
+	}
+	result.limitBytes = limit
+
+	cnt, err := parseOneLineFileToInt("memory", "memory.failcnt")
+	if err != nil {
+		return nil, fmt.Errorf("cgroup memory stat: %s", err)
+	}
+	result.failCount = cnt
+
+	usage, err := cgroupMemoryUsage()
+	if err != nil {
+		return nil, fmt.Errorf("cgroup memory stat: %s", err)
+	}
+	result.usageBytes = usage
+	return &result, nil
+}
+
 // cgroupCPULimit gets the CPU limit.
 // The limit value is the ratio of quota / period.
 // It returns -1 to indicate there's no limit.
@@ -85,6 +111,25 @@ func parseFieldFromFileToInt(controller, controlFile, fieldName string) (value i
 		}
 	}
 	return 0, false, nil
+}
+
+// cgroupMemoryUsage returns the cgroup memory usage.
+// We need to subtract the cache memory size from the total usage to get the
+// working set memory usage. This is also how 'docker stat' and K8s metrics
+// does.
+func cgroupMemoryUsage() (int64, error) {
+	roughUsage, err := parseOneLineFileToInt("memory", "memory.usage_in_bytes")
+	if err != nil {
+		return 0, fmt.Errorf("cgroup memory usage: %s", err)
+	}
+	cacheSize, ok, err := parseFieldFromFileToInt("memory", "memory.stat", "total_inactive_file")
+	if err != nil {
+		return 0, fmt.Errorf("cgroup memory usage: %s", err)
+	}
+	if !ok {
+		cacheSize = 0
+	}
+	return roughUsage - cacheSize, nil
 }
 
 // parseOneLineFileToInt parses a file has only one line to an integer.
