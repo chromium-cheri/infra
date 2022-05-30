@@ -92,9 +92,21 @@ class GitWrapper(object):
       return False
     return bool(self._GIT_HASH_RE.match(r))
 
+  def _retrieve_positions_for_revs(self, revs):
+    """If one of the revs is not part of the history yet, update the local
+    repository and retry."""
+
+    try:
+      return self._git.number(*unknown_revs)
+    except subprocess.CalledProcessError as e:
+      if not e.returncode == 128:
+        raise
+      self._git('fetch', 'origin')
+      return self._git.number(*unknown_revs)
+
   def _cache(self, *revs):  # pragma: no cover
     unknown_revs = [r for r in revs if r not in self._position_cache]
-    positions = self._git.number(*unknown_revs)
+    positions = self._retrieve_positions_for_revs(unknown_revs)
     # We know we only care about revisions along a single branch.
     keys = []
     for pos in positions:
