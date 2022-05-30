@@ -39,6 +39,30 @@
       },
       "revId": "e53b07c6fa898ae7f06f82a333d28c470d6afab2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "658632b4_26d48c3f",
+        "filename": "go/src/infra/cmd/package_index_cros/lib/conductor.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1540773
+      },
+      "writtenOn": "2022-05-30T09:02:59Z",
+      "side": 1,
+      "message": "Done. Thank you, good catch!",
+      "parentUuid": "1f4d99d4_5f3a4df0",
+      "range": {
+        "startLine": 28,
+        "startChar": 14,
+        "endLine": 28,
+        "endChar": 32
+      },
+      "revId": "e53b07c6fa898ae7f06f82a333d28c470d6afab2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
