@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32c08fe4_bbd5bc7f",
+        "filename": "3pp/ninja/install_bootstrap.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-05-30T02:55:50Z",
+      "side": 1,
+      "message": "For both CFLAGS and LDFLAGS, it is better (on Linux, at least) to append to the existing values rather than replace them. The docker images have some pre-set values for these that should normally be preserved.",
+      "revId": "16e78c1a926a9089da65828e1301097e276e5d03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
