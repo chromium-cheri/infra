@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "66716f85_fcfbb07b",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/bigquery/buildbucket_completed_builds_prod.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-05-30T02:42:33Z",
+      "side": 1,
+      "message": "I think it is useful to keep it here as documentation of how it works.  I don\u0027t imagine we will change this very much, but if it does diverge, I guess the live view should be the source of truth.\n\nWithout this here though, people need to have the knowledge and permissions to try to see how this works, so I would rather check this in.",
+      "parentUuid": "697f8470_7fb9f6c4",
+      "revId": "168ea886b3365e22e13909ab6364bdf6df9cdccb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d2388490_2c4f75f1",
@@ -48,6 +66,30 @@
       "writtenOn": "2022-05-27T04:35:26Z",
       "side": 1,
       "message": "Perhaps add a link here? https://cloud.google.com/bigquery/docs/materialized-views-create#query_limitations",
+      "range": {
+        "startLine": 8,
+        "startChar": 82,
+        "endLine": 8,
+        "endChar": 89
+      },
+      "revId": "168ea886b3365e22e13909ab6364bdf6df9cdccb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70a6fb52_de70a3b8",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/bigquery/buildbucket_completed_builds_prod.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-05-30T02:42:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d2388490_2c4f75f1",
       "range": {
         "startLine": 8,
         "startChar": 82,
@@ -81,6 +123,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b687c62_fe496e37",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/bigquery/buildbucket_completed_builds_prod.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-05-30T02:42:33Z",
+      "side": 1,
+      "message": "no",
+      "parentUuid": "40b87e5a_2a6a5125",
+      "range": {
+        "startLine": 15,
+        "startChar": 2,
+        "endLine": 15,
+        "endChar": 11
+      },
+      "revId": "168ea886b3365e22e13909ab6364bdf6df9cdccb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b5cc395d_ba60e9b8",
@@ -94,6 +160,30 @@
       "writtenOn": "2022-05-27T04:35:26Z",
       "side": 1,
       "message": "Is there a reason why you don\u0027t use the regex \"^((chrome|chromium)(-m[0-9]+(-.*)?)?)$\" here?",
+      "range": {
+        "startLine": 21,
+        "startChar": 92,
+        "endLine": 21,
+        "endChar": 200
+      },
+      "revId": "168ea886b3365e22e13909ab6364bdf6df9cdccb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49819d4c_993a4f69",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/bigquery/create_views.sh",
+        "patchSetId": 5
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-05-30T02:42:33Z",
+      "side": 1,
+      "message": "BQ clustering stores things sorted, so we need to do a prefix match to use the clustering \u0027index\u0027.  In theory you could make a prefix match from a regex, but it doesn\u0027t seem to actually do that.\n\nIn summary, this reduces the cost and execution time of the query.",
+      "parentUuid": "b5cc395d_ba60e9b8",
       "range": {
         "startLine": 21,
         "startChar": 92,
@@ -121,6 +211,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a572f166_edf2dc66",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/bigquery/failing_steps_customized.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-05-30T02:42:33Z",
+      "side": 1,
+      "message": "the build failures go back 7 days because it is looking for the first step failure.  Currently the logic only looks for the test failures in the latest build, so 1 day is sufficient.  When we start trying to look at consistent _test_ failures rather than just step failures (a major current request) we will probably need to modify more than just this lookback interval, so I will leave it as is for now.",
+      "parentUuid": "4910d723_1082e53d",
+      "revId": "168ea886b3365e22e13909ab6364bdf6df9cdccb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e3fe15aa_84d6e287",
@@ -134,6 +242,24 @@
       "writtenOn": "2022-05-27T04:35:26Z",
       "side": 1,
       "message": "Nits: Is the indentation a bit off here?",
+      "revId": "168ea886b3365e22e13909ab6364bdf6df9cdccb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4f227dd_931b34e3",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/bigquery/failing_steps_customized.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-05-30T02:42:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e3fe15aa_84d6e287",
       "revId": "168ea886b3365e22e13909ab6364bdf6df9cdccb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -155,6 +281,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "82ed44fa_ceff2402",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/bigquery/failing_steps_customized.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-05-30T02:42:33Z",
+      "side": 1,
+      "message": "yes, we need realm + variant hash for linking to test history view, and we need cluster name for linking to weetbix.  Both can be added to the UI fairly easily after this change.",
+      "parentUuid": "bca1f38d_0c36d190",
+      "revId": "168ea886b3365e22e13909ab6364bdf6df9cdccb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "16e4d48f_637d34ec",
@@ -168,6 +312,30 @@
       "writtenOn": "2022-05-27T04:35:26Z",
       "side": 1,
       "message": "I am not sure if I understand this condition. When will tr.step_name be null, and why do we want to LEFT_OUTER_JOIN on that condition?",
+      "range": {
+        "startLine": 135,
+        "startChar": 7,
+        "endLine": 135,
+        "endChar": 31
+      },
+      "revId": "168ea886b3365e22e13909ab6364bdf6df9cdccb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6cebac0f_43e5711b",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/bigquery/failing_steps_customized.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-05-30T02:42:33Z",
+      "side": 1,
+      "message": "tr.step_name will be null if the recipe doesn\u0027t set that as a tag (eg. ChromeOS tests, there may even be some chromium tests that don\u0027t).  If we omit the NULL case we will never see test failures that are not tagged with a step name, including it as an outer join means we will see them (possibly as duplicates) on every step that failed, which seems better to me than omitting them and forcing the user to go through links on buildbucket.",
+      "parentUuid": "16e4d48f_637d34ec",
       "range": {
         "startLine": 135,
         "startChar": 7,
