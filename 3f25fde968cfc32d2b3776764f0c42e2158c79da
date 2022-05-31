@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "726040c6_f19f04cf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2022-05-31T17:07:40Z",
+      "side": 1,
+      "message": "It doesn\u0027t at the moment. There are unit tests for some of the shared framework like go/src/infra/rts/presubmit/eval. This project is imitating go/src/infra/rts/cmd/rts-chromium/ which doesn\u0027t have any. I was told the reason for that was SQL queries make it difficult to add unit tests and that\u0027s a large portion of the uncovered code. Any chance you have a solution to that? I definitely should at least add some unit tests for the parts that can be though. I\u0027ll plan to add some for the ml portion at least.",
+      "parentUuid": "bfb1a46b_11b511ce",
+      "revId": "3f25fde968cfc32d2b3776764f0c42e2158c79da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "07a3ec41_73a37322",
@@ -31,6 +49,30 @@
       "writtenOn": "2022-05-27T19:13:48Z",
       "side": 1,
       "message": "nit: clarify that this is UTC timezone (per https://pkg.go.dev/go.chromium.org/luci/common/flag#Date)\n\nsame for `-to`",
+      "range": {
+        "startLine": 64,
+        "startChar": 27,
+        "endLine": 64,
+        "endChar": 38
+      },
+      "revId": "3f25fde968cfc32d2b3776764f0c42e2158c79da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3844a07a_cee9d557",
+        "filename": "go/src/infra/rts/cmd/rts-ml-chromium/create_model.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2022-05-31T17:07:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "07a3ec41_73a37322",
       "range": {
         "startLine": 64,
         "startChar": 27,
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "16dbc733_c34fa492",
+        "filename": "go/src/infra/rts/cmd/rts-ml-chromium/ml.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2022-05-31T17:07:40Z",
+      "side": 1,
+      "message": "Good point about time.Time. I\u0027ll have to keep an eye out for that causing problems. Implemented the struct idea",
+      "parentUuid": "27137eec_fc3f5236",
+      "range": {
+        "startLine": 70,
+        "startChar": 148,
+        "endLine": 70,
+        "endChar": 182
+      },
+      "revId": "3f25fde968cfc32d2b3776764f0c42e2158c79da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e1afcbbd_2a376da6",
@@ -87,6 +153,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "986c7e70_c8d15e00",
+        "filename": "go/src/infra/rts/cmd/rts-ml-chromium/ml.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2022-05-31T17:07:40Z",
+      "side": 1,
+      "message": "Added a todo for this for now",
+      "parentUuid": "e1afcbbd_2a376da6",
+      "range": {
+        "startLine": 88,
+        "startChar": 5,
+        "endLine": 88,
+        "endChar": 19
+      },
+      "revId": "3f25fde968cfc32d2b3776764f0c42e2158c79da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a0e3ec0e_2ab4eb15",
@@ -100,6 +190,30 @@
       "writtenOn": "2022-05-27T19:13:48Z",
       "side": 1,
       "message": "there\u0027s no benefit in having `row` be outside the loop (it in fact can lead to bugs if bqStabilityRow has pointers inside):\n\n  for {\n    ...\n    var row bqStabilityRow\n    switch err :\u003d it.Next(\u0026row); {\n      ...\n    }\n  }",
+      "range": {
+        "startLine": 108,
+        "startChar": 0,
+        "endLine": 109,
+        "endChar": 31
+      },
+      "revId": "3f25fde968cfc32d2b3776764f0c42e2158c79da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28b44559_91739b4f",
+        "filename": "go/src/infra/rts/cmd/rts-ml-chromium/ml.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2022-05-31T17:07:40Z",
+      "side": 1,
+      "message": "Done. Out of curiosity what would those bugs be? Would this be assuming Next() only assigns some of the fields?",
+      "parentUuid": "a0e3ec0e_2ab4eb15",
       "range": {
         "startLine": 108,
         "startChar": 0,
