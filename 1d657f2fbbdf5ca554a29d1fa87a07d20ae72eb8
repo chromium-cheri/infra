@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f501879a_686a3c25",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-05-31T00:05:38Z",
+      "side": 1,
+      "message": "Otabek, this change sets paris as the default repair mechanism. Legacy will be used only if the user explicitly requests so using the \"-legacy\" cli flag.\n\nCan you please review this? ",
+      "revId": "1d657f2fbbdf5ca554a29d1fa87a07d20ae72eb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
