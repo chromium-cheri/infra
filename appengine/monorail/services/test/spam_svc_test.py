@@ -11,7 +11,7 @@ from __future__ import absolute_import
 import mock
 import unittest
 
-import mox
+from mox3 import mox
 
 from google.appengine.ext import testbed
 

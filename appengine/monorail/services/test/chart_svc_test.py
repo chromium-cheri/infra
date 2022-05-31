@@ -10,7 +10,7 @@ from __future__ import division
 from __future__ import absolute_import
 
 import datetime
-import mox
+from mox3 import mox
 import re
 import settings
 import unittest

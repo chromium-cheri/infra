@@ -39,7 +39,7 @@ def _fix_sys_path_for_appengine(pretest_filename):
   sys.path.remove(pretest_APPENGINE_ENV_PATH)
 
   # This is not added by fix_sys_path.
-  sys.path.append(os.path.join(pretest_APPENGINE_ENV_PATH, 'lib', 'mox'))
+  sys.path.append(os.path.join(pretest_APPENGINE_ENV_PATH, 'lib', 'mox3'))
 
 
 def _load_appengine_config(pretest_filename):

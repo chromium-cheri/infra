@@ -13,7 +13,7 @@ import unittest
 from google.appengine.api import images
 from google.appengine.ext import testbed
 
-import mox
+from mox3 import mox
 import webapp2
 
 from framework import gcs_helpers

@@ -13,7 +13,7 @@ import mock
 import re
 import unittest
 
-import mox
+from mox3 import mox
 import six
 
 from google.appengine.api import oauth

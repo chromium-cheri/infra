@@ -12,7 +12,7 @@ import unittest
 
 from mock import Mock, patch
 
-import mox
+from mox3 import mox
 
 from features import filterrules_helpers
 from framework import permissions
