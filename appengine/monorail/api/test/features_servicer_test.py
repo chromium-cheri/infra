@@ -9,7 +9,7 @@ from __future__ import division
 from __future__ import absolute_import
 
 import unittest
-import mox
+from mox3 import mox
 
 from components.prpc import codes
 from components.prpc import context

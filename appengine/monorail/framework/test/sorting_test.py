@@ -12,7 +12,7 @@ import unittest
 # For convenient debugging
 import logging
 
-import mox
+from mox3 import mox
 
 from framework import sorting
 from framework import framework_views
