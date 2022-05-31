@@ -101,3 +101,16 @@ func ParseParisTaskType(name string) TaskType {
 	}
 	return LegacyTaskType
 }
+
+// GetCIPDVersion returns the cipd version associated with a given task.
+func GetCIPDVersion(taskType TaskType) (string, error) {
+	switch taskType {
+	case LegacyTaskType:
+		return "", errors.Reason("get cipd version: legacy has no cipd version").Err()
+	case ProdTaskType:
+		return "paris", nil
+	case LatestTaskType:
+		return "latest", nil
+	}
+	return "", errors.Reason("get cipd version: %d is not valid", taskType).Err()
+}
