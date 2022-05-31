@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1132651_8ee9379d",
+        "filename": "go/src/infra/appengine/gofindit/compilefailuredetection/failure_detection.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-05-31T23:46:19Z",
+      "side": 1,
+      "message": "nits: Do we need to declare the err variable here (same for pageToken)? I see that they are not used anywhere outside the for block, so can we just create them there?",
+      "revId": "a570ced74784cdb208e1d68a67e41b780241ac4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65938727_ca10e922",
+        "filename": "go/src/infra/appengine/gofindit/compilefailuredetection/failure_detection.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-05-31T23:46:19Z",
+      "side": 1,
+      "message": "Like olderBuilds, pageToken, err :\u003d buildbucket.SearchOlderBuilds(c, refBuild, buildMask, batchSize, pageToken)",
+      "range": {
+        "startLine": 99,
+        "startChar": 2,
+        "endLine": 99,
+        "endChar": 107
+      },
+      "revId": "a570ced74784cdb208e1d68a67e41b780241ac4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9083d4e_6e751ddb",
+        "filename": "go/src/infra/appengine/gofindit/compilefailuredetection/failure_detection.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-05-31T23:46:19Z",
+      "side": 1,
+      "message": "Would this just break from the inner for loop, but are we still in the outer for loop? I think we want a return here.",
+      "range": {
+        "startLine": 110,
+        "startChar": 4,
+        "endLine": 110,
+        "endChar": 9
+      },
+      "revId": "a570ced74784cdb208e1d68a67e41b780241ac4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "087dddfb_ac2366a9",
+        "filename": "go/src/infra/appengine/gofindit/internal/buildbucket/buildbucket.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-05-31T23:46:19Z",
+      "side": 1,
+      "message": "Maybe we can put a comment explaining what is the string returned here, since it is not super obvious",
+      "range": {
+        "startLine": 84,
+        "startChar": 141,
+        "endLine": 84,
+        "endChar": 147
+      },
+      "revId": "a570ced74784cdb208e1d68a67e41b780241ac4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
