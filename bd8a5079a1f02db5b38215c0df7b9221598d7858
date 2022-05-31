@@ -22,6 +22,76 @@
       },
       "revId": "bd8a5079a1f02db5b38215c0df7b9221598d7858",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5e8735a_f406b393",
+        "filename": "go/src/infra/appengine/weetbix/internal/testresults/span_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-05-31T06:38:26Z",
+      "side": 1,
+      "message": "I think better to reject it, as it might indicate the caller did not pass the hash value to the correct field.",
+      "parentUuid": "5f1f2f12_b34f3fa3",
+      "range": {
+        "startLine": 333,
+        "startChar": 10,
+        "endLine": 333,
+        "endChar": 50
+      },
+      "revId": "bd8a5079a1f02db5b38215c0df7b9221598d7858",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9b71964_aa06bb28",
+        "filename": "go/src/infra/appengine/weetbix/pbutil/predicate.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-05-31T06:38:26Z",
+      "side": 1,
+      "message": "as above, should probably check that the hash is non-empty.\nOr better yet, is 16 lowercase hexadecimal characters. This would also detect someone passing an uppercase hexadecimal string.",
+      "range": {
+        "startLine": 93,
+        "startChar": 9,
+        "endLine": 93,
+        "endChar": 12
+      },
+      "revId": "bd8a5079a1f02db5b38215c0df7b9221598d7858",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "179cbd8a_bbc26b06",
+        "filename": "go/src/infra/appengine/weetbix/proto/v1/predicate.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-05-31T06:38:26Z",
+      "side": 1,
+      "message": "nit: equal",
+      "range": {
+        "startLine": 22,
+        "startChar": 29,
+        "endLine": 22,
+        "endChar": 35
+      },
+      "revId": "bd8a5079a1f02db5b38215c0df7b9221598d7858",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
