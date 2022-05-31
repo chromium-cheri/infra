@@ -211,7 +211,7 @@ def ProjectIsRestricted(mr):
 
 def SafeCreateLoginURL(mr, continue_url=None):
   """Make a login URL w/ a detailed continue URL, otherwise use a short one."""
-  continue_url = continue_url or mr.current_page_url
+  continue_url = continue_url or mr.current_page_url_encoded
   try:
     # Check the URL length
     users.create_login_url(continue_url)
