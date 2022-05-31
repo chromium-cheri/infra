@@ -106,6 +106,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fc834a8_bb3675e1",
+        "filename": "go/src/infra/rts/cmd/rts-ml-chromium/ml.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2022-05-31T17:41:58Z",
+      "side": 1,
+      "message": "TensorFlow does a bunch of prints when being imported that aren\u0027t particularly helpful and I don\u0027t really want to see that noise when I\u0027m trying to debug the framework. There\u0027s probably going to be a time where it\u0027s useful to have so I\u0027ll add it back in",
+      "parentUuid": "747a5d90_cf8a0e22",
+      "revId": "a28fb1417dfb4155ee17bc77d0b7c06819eb64e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0d762803_a8868c8b",
@@ -158,6 +176,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "40ba7695_09fe86fd",
+        "filename": "go/src/infra/rts/cmd/rts-ml-chromium/strategy.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2022-05-31T17:41:58Z",
+      "side": 1,
+      "message": "A new test shouldn\u0027t have stability info (since this pulls the days prior to the rejections) so it\u0027s expected some of the time. It\u0027s likely that there\u0027s cases where it\u0027s in error. We could check that it\u0027s in the next days stability info but I don\u0027t think that\u0027s necessary yet (the next day won\u0027t exist for the last day of rejections at the moment either)",
+      "parentUuid": "47dccfbb_aaae2cc5",
+      "revId": "a28fb1417dfb4155ee17bc77d0b7c06819eb64e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b8ea475a_e80985ce",
@@ -171,6 +207,24 @@
       "writtenOn": "2022-05-25T23:22:07Z",
       "side": 1,
       "message": "I don\u0027t think you need this whole else block at all. Just get rid of the whole if altogether, since r.stabilityMap[in.Timestamp][in.TestVariants[i].Id] will return an empty mlExample if the stablity data doesn\u0027t exist.",
+      "revId": "a28fb1417dfb4155ee17bc77d0b7c06819eb64e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "461d8f82_af77f745",
+        "filename": "go/src/infra/rts/cmd/rts-ml-chromium/strategy.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2022-05-31T17:41:58Z",
+      "side": 1,
+      "message": "Like mentioned above these are supposed to be new tests and I just want a sense of how many there are. If the console gets flooded with unique test IDs there\u0027s probably an issue. Eventually we might want to add a threshold to generate an error in case there\u0027s an unexpected number of new tests, I\u0027ll have to figure out what that threshold should be though",
+      "parentUuid": "b8ea475a_e80985ce",
       "revId": "a28fb1417dfb4155ee17bc77d0b7c06819eb64e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
