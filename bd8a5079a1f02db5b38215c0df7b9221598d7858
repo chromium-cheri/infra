@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f1f2f12_b34f3fa3",
+        "filename": "go/src/infra/appengine/weetbix/internal/testresults/span_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-05-31T05:44:21Z",
+      "side": 1,
+      "message": "not sure what we should do with empty hash.\nFor now, I treat them as valid hash that needs to be matched (therefore will match nothing).\nWe can also reject empty hashEquals.",
+      "range": {
+        "startLine": 333,
+        "startChar": 10,
+        "endLine": 333,
+        "endChar": 50
+      },
+      "revId": "bd8a5079a1f02db5b38215c0df7b9221598d7858",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
