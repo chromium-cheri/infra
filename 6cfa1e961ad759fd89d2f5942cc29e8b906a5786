@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b23e248_59f27c3f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2022-05-31T21:57:17Z",
+      "side": 1,
+      "message": "Could we fix the typo/duplicate commit message?",
+      "revId": "6cfa1e961ad759fd89d2f5942cc29e8b906a5786",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06b62e18_8809a979",
+        "filename": "appengine/monorail/features/hotlistpeople.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2022-05-31T21:57:17Z",
+      "side": 1,
+      "message": "Should we track these instructions with a common TODO pattern across all files?",
+      "range": {
+        "startLine": 222,
+        "startChar": 4,
+        "endLine": 222,
+        "endChar": 9
+      },
+      "revId": "6cfa1e961ad759fd89d2f5942cc29e8b906a5786",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4aa57155_07708b57",
+        "filename": "appengine/monorail/features/hotlistpeople.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2022-05-31T21:57:17Z",
+      "side": 1,
+      "message": "s/convet/convert",
+      "range": {
+        "startLine": 222,
+        "startChar": 11,
+        "endLine": 222,
+        "endChar": 17
+      },
+      "revId": "6cfa1e961ad759fd89d2f5942cc29e8b906a5786",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ee09578_60bf4812",
+        "filename": "appengine/monorail/features/rerankhotlist.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2022-05-31T21:57:17Z",
+      "side": 1,
+      "message": "TODO?",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 48
+      },
+      "revId": "6cfa1e961ad759fd89d2f5942cc29e8b906a5786",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
