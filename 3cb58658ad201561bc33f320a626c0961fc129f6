@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3553560_c5868777",
+        "filename": "go/src/infra/appengine/gofindit/compilefailuredetection/failure_detection.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-05-31T06:52:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e69bbdb_33a3febd",
+      "range": {
+        "startLine": 84,
+        "startChar": 5,
+        "endLine": 84,
+        "endChar": 18
+      },
+      "revId": "3cb58658ad201561bc33f320a626c0961fc129f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8bf1743a_9ad5afcf",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-05-31T06:05:10Z",
       "side": 1,
       "message": "it\u0027s probably better to check whether the `nextPageToken` is empty.\nThe RPC doesn\u0027t necessarily need to return a full page even though there are more pages.\nSee: https://google.aip.dev/158\n\u003e The API may return fewer results than the number requested (including zero results), even if not at the end of the collection.",
+      "range": {
+        "startLine": 120,
+        "startChar": 5,
+        "endLine": 120,
+        "endChar": 30
+      },
+      "revId": "3cb58658ad201561bc33f320a626c0961fc129f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88c335d4_8505292e",
+        "filename": "go/src/infra/appengine/gofindit/compilefailuredetection/failure_detection.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-05-31T06:52:52Z",
+      "side": 1,
+      "message": "Thanks for this! Updated to check if `pageToken` (renamed) is an empty string after calling `SearchOlderBuilds`",
+      "parentUuid": "8bf1743a_9ad5afcf",
       "range": {
         "startLine": 120,
         "startChar": 5,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec8bb365_5b003db4",
+        "filename": "go/src/infra/appengine/gofindit/compilefailuredetection/failure_detection_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-05-31T06:52:52Z",
+      "side": 1,
+      "message": "Done. Added a new test where the last passed build is not in the first batch.",
+      "parentUuid": "d893c4fc_9e435e19",
+      "range": {
+        "startLine": 102,
+        "startChar": 94,
+        "endLine": 102,
+        "endChar": 102
+      },
+      "revId": "3cb58658ad201561bc33f320a626c0961fc129f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "401335bf_8813bb7a",
@@ -83,6 +155,30 @@
       "writtenOn": "2022-05-31T06:05:10Z",
       "side": 1,
       "message": "nit: just `pageToken`. `nextPageToken` is what get returned from the function.",
+      "range": {
+        "startLine": 84,
+        "startChar": 107,
+        "endLine": 84,
+        "endChar": 120
+      },
+      "revId": "3cb58658ad201561bc33f320a626c0961fc129f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac9ec43c_65b4749a",
+        "filename": "go/src/infra/appengine/gofindit/internal/buildbucket/buildbucket.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-05-31T06:52:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "401335bf_8813bb7a",
       "range": {
         "startLine": 84,
         "startChar": 107,
