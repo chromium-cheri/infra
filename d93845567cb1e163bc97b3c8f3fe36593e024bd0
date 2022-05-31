@@ -16,6 +16,24 @@
       "message": "I think maybe we should not rely on the cipd template library either, I don\u0027t think this is part of what the cipd team wants to provide as an interface.\n\nCan we do this simply using our own string substitutions?\n",
       "revId": "d93845567cb1e163bc97b3c8f3fe36593e024bd0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db3e5e99_b3c47985",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2022-05-31T05:17:22Z",
+      "side": 1,
+      "message": "We can write our own parser or copy paste one from cipd template library, although I think iannucci@ implies it\u0027s fine to rely on the cipd template library if I understand it correctly https://bugs.chromium.org/p/chromium/issues/detail?id\u003d1323147#c6",
+      "parentUuid": "4643bbf3_60d41001",
+      "revId": "d93845567cb1e163bc97b3c8f3fe36593e024bd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
