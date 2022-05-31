@@ -26,7 +26,8 @@ import (
 
 	"infra/appengine/poros/api/handlers"
 	"infra/appengine/poros/api/proto"
-	"infra/appengine/poros/api/service"
+	"infra/appengine/poros/api/service/asset"
+	"infra/appengine/poros/api/service/resource"
 )
 
 // authGroup is the name of the LUCI Auth group that controls whether the user
@@ -132,7 +133,8 @@ func main() {
 		// TODO(crbug/1082369): Remove this workaround once field masks can be decoded.
 		srv.PRPC.HackFixFieldMasksForJSON = true
 
-		proto.RegisterAssetServer(srv.PRPC, &service.AssetHandler{})
+		proto.RegisterAssetServer(srv.PRPC, &asset.AssetHandler{})
+		proto.RegisterResourceServer(srv.PRPC, &resource.ResourceHandler{})
 
 		return nil
 	})
