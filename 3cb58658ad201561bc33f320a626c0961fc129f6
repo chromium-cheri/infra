@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e69bbdb_33a3febd",
+        "filename": "go/src/infra/appengine/gofindit/compilefailuredetection/failure_detection.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-05-31T06:05:10Z",
+      "side": 1,
+      "message": "nit: maybe just `pageToken`",
+      "range": {
+        "startLine": 84,
+        "startChar": 5,
+        "endLine": 84,
+        "endChar": 18
+      },
+      "revId": "3cb58658ad201561bc33f320a626c0961fc129f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bf1743a_9ad5afcf",
+        "filename": "go/src/infra/appengine/gofindit/compilefailuredetection/failure_detection.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-05-31T06:05:10Z",
+      "side": 1,
+      "message": "it\u0027s probably better to check whether the `nextPageToken` is empty.\nThe RPC doesn\u0027t necessarily need to return a full page even though there are more pages.\nSee: https://google.aip.dev/158\n\u003e The API may return fewer results than the number requested (including zero results), even if not at the end of the collection.",
+      "range": {
+        "startLine": 120,
+        "startChar": 5,
+        "endLine": 120,
+        "endChar": 30
+      },
+      "revId": "3cb58658ad201561bc33f320a626c0961fc129f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d893c4fc_9e435e19",
+        "filename": "go/src/infra/appengine/gofindit/compilefailuredetection/failure_detection_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-05-31T06:05:10Z",
+      "side": 1,
+      "message": "maybe also add a test case for successful search (i.e. found the lassPassedBuild/firstFailedBuild) but the searchBuild was called multiple times.",
+      "range": {
+        "startLine": 102,
+        "startChar": 94,
+        "endLine": 102,
+        "endChar": 102
+      },
+      "revId": "3cb58658ad201561bc33f320a626c0961fc129f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "401335bf_8813bb7a",
+        "filename": "go/src/infra/appengine/gofindit/internal/buildbucket/buildbucket.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-05-31T06:05:10Z",
+      "side": 1,
+      "message": "nit: just `pageToken`. `nextPageToken` is what get returned from the function.",
+      "range": {
+        "startLine": 84,
+        "startChar": 107,
+        "endLine": 84,
+        "endChar": 120
+      },
+      "revId": "3cb58658ad201561bc33f320a626c0961fc129f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
