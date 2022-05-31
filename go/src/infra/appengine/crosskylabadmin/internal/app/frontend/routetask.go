@@ -8,11 +8,11 @@ import (
 	"context"
 	"fmt"
 
-	"infra/appengine/crosskylabadmin/internal/app/frontend/routing"
-	"infra/libs/skylab/common/heuristics"
-
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
+
+	"infra/appengine/crosskylabadmin/internal/app/frontend/routing"
+	"infra/libs/skylab/common/heuristics"
 )
 
 // RouteTask routes a task for a given bot.
