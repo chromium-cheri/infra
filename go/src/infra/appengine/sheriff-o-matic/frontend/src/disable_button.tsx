@@ -1,11 +1,12 @@
 import React from 'react';
 
-import { Alert, Button } from '@mui/material';
+import { Alert, Button, Dialog, DialogTitle, Typography } from '@mui/material';
 import ContentCopyIcon from '@mui/icons-material/ContentCopy';
 import CheckIcon from '@mui/icons-material/Check';
 import { render } from 'react-dom';
 import { CacheProvider } from '@emotion/react';
 import createCache, { EmotionCache } from '@emotion/cache';
+import { SomReactPortal } from './portal';
 
 interface DisableTestButtonProps {
   testName: string;
@@ -19,6 +20,7 @@ interface Bug {
 export const DisableTestButton = (props: DisableTestButtonProps) => {
   const [wasCopied, setWasCopied] = React.useState(false);
   const [error, setError] = React.useState('');
+  const portal = document.querySelector<SomReactPortal>('som-react-portal')?.getPortal();
   const onClick = () => {
     let command = "tools/disable_tests/disable '" + props.testName + "'";
     if (props.bugs && props.bugs.length === 1) {
@@ -44,6 +46,11 @@ export const DisableTestButton = (props: DisableTestButtonProps) => {
     {error ?
       <Alert severity='error' onClose={() => setError('')}>{error}</Alert> :
       null}
+     <Dialog open={wasCopied} container={portal}>
+      <DialogTitle>Style Test Dialog</DialogTitle>
+      <Typography>Here is some content</Typography>
+      <Button>Here is a component</Button>
+    </Dialog>
   </>
 }
 

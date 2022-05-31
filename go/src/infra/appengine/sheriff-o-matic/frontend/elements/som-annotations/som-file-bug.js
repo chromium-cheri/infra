@@ -62,6 +62,8 @@ Polymer.Element) {
       },
       /** The bug's labels. */
       labels: Array,
+      /** The bug's components. */
+      components: Array,
       /** The bug's cc list. */
       cc: Array,
       /** The bug's priority. */
@@ -133,6 +135,7 @@ Polymer.Element) {
       if (this.priority) {
         labels.push(this.priority);
       }
+      let components = this._stringToArray(this.$.components.value);
 
       let selectedUsers = this.$.cc.selectedUsers.map((u) => {
         return u.email;
@@ -144,6 +147,7 @@ Polymer.Element) {
         ProjectId: this.$.projectId.value,
         Cc: selectedUsers,
         Labels: labels,
+        Components: components,
       }
       this._isFilingBug = true;
       return this.fileBugRequest(bugData);
