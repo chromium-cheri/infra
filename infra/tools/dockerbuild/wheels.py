@@ -84,6 +84,11 @@ _NUMPY_MAC_ARM = [
 # These samples are not required for building opencv.
 _OPENCV_SRC_RE = re.compile('opencv-python-[0-9.]+/opencv/samples/.*')
 
+# Large wheels can be built on this queue so that they are always
+# started near the beginning of the build process, in paralllel with
+# other wheels.
+WORK_QUEUE_LARGE = 'LARGE:4'
+
 
 def assert_sorted(section_type, *builders):
   name_vers = []
@@ -722,6 +727,7 @@ SPECS.update({
             patch_version='chromium.4',
             pyversions=['py3'],
             src_filter=lambda path: not _OPENCV_SRC_RE.match(path),
+            work_queue=WORK_QUEUE_LARGE,
         ),
         SourceOrPrebuilt(
             'pandas',
@@ -735,6 +741,7 @@ SPECS.update({
                 'windows-x64-py3',
             ],
             pyversions=['py3'],
+            work_queue=WORK_QUEUE_LARGE,
         ),
         SourceOrPrebuilt(
             'pandas',
@@ -761,6 +768,7 @@ SPECS.update({
             ],
             patch_version='chromium.1',
             pyversions=['py3'],
+            work_queue=WORK_QUEUE_LARGE,
         ),
         SourceOrPrebuilt(
             'psutil',
