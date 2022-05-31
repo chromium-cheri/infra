@@ -215,20 +215,29 @@ class System(object):
 
       proc = subprocess.Popen(args, **kwargs)
 
+    #if kwargs['stdout'] is subprocess.PIPE:
+    #  for stdout_line in iter(proc.stdout.readline, b""):
+    #  # TODO: Once ported fully to Python 3 we can specify the encoding in the
+    #    # Popen constructor instead.
+    #    stdout_line = stdout_line.decode('utf-8').rstrip()
+    #    util.LOGGER.debug('STDOUT: "%s"', stdout_line)
+    #    stdout_lines.append(stdout_line)
+
+    #returncode = proc.wait()
+    output, _ = proc.communicate()
+    stdout_lines = []
     if kwargs['stdout'] is subprocess.PIPE:
-      for stdout_line in iter(proc.stdout.readline, b""):
+      for stdout_line in output.splitlines():
         # TODO: Once ported fully to Python 3 we can specify the encoding in the
         # Popen constructor instead.
         stdout_line = stdout_line.decode('utf-8').rstrip()
         util.LOGGER.debug('STDOUT: "%s"', stdout_line)
         stdout_lines.append(stdout_line)
-
-    returncode = proc.wait()
-
     stdout = '\n'.join(stdout_lines)
 
+    returncode = proc.returncode
     util.LOGGER.debug('Command finished with return code %d.', returncode)
-    if retcodes is not None and proc.returncode not in retcodes:
+    if retcodes is not None and returncode not in retcodes:
       if not util.LOGGER.isEnabledFor(logging.DEBUG):
         util.LOGGER.error('Command failed: %s (rc=%d):\n%s', args, returncode,
                           stdout)
