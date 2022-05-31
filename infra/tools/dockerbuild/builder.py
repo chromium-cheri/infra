@@ -25,8 +25,13 @@ class PlatformNotSupported(Exception):
 
 class Builder(object):
 
-  def __init__(self, spec, arch_map=None, abi_map=None,
-               only_plat=None, skip_plat=None):
+  def __init__(self,
+               spec,
+               arch_map=None,
+               abi_map=None,
+               only_plat=None,
+               skip_plat=None,
+               work_queue=None):
     """Initializes a new wheel Builder.
 
     spec (Spec): The wheel specification.
@@ -42,6 +47,9 @@ class Builder(object):
         that it can build for the named platforms.
     version_fn (callable or None): If not None, and spec.version is None, this
         function will be used to set the spec version at runtime.
+    work_queue (str or None): If not None, set a custom work queue name for
+        building this wheel. Can be used to mark large wheels so that they
+        can be eagerly started.
     """
     if arch_map:
       assert not any(isinstance(v, str) for v in arch_map.values()), (
@@ -52,6 +60,7 @@ class Builder(object):
     self._abi_map = abi_map or {}
     self._only_plat = frozenset(only_plat or ())
     self._skip_plat = frozenset(skip_plat or ())
+    self._work_queue = work_queue
 
   def build_fn(self, system, wheel):
     """Must be overridden by the subclass.
@@ -89,6 +98,10 @@ class Builder(object):
   @property
   def spec(self):
     return self._spec
+
+  @property
+  def work_queue(self):
+    return self._work_queue
 
   def wheel(self, system, plat):
     spec = self.spec._replace(version=self.version_fn(system))

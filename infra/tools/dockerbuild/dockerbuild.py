@@ -4,6 +4,7 @@
 
 import argparse
 import base64
+import concurrent.futures
 import distutils.version
 import json
 import os
@@ -96,10 +97,18 @@ def _main_wheel_build(args, system):
 
   # Create a pool to run multiple wheel builds in parallel. Target level of
   # concurrency is determined via '-j'.
+  work_queues = dict()
   work_queue = concurrency.Pool(args.processes)
 
   for spec_name in specs:
     build = wheels.SPECS[spec_name]
+    work_queue_name = build.work_queue or 'default:%d' % args.processes
+    work_queue_name, work_queue_size = work_queue_name.split(':')
+    if work_queue_name in work_queues:
+      work_queue = work_queues[work_queue_name]
+    else:
+      work_queue = concurrency.Pool(work_queue_size)
+      work_queues[work_queue_name] = work_queue
 
     for plat in platforms:
       work_queue.apply(_build_one_wheel, [
@@ -108,7 +117,11 @@ def _main_wheel_build(args, system):
 
   # This will block until all tasks have finished, or raise an exception if any
   # fail.
-  work_queue.run_all()
+  executor = concurrent.futures.ThreadPoolExecutor(
+      max_workers=work_queues.size())
+  for work_queue in work_queues.items():
+    executor.submit(work_queue.run_all)
+  executor.shutdown()
 
   # Now that we've registered all our packages, update all the refs.
   # We first create a reverse mapping for the cipd name to wheels.
