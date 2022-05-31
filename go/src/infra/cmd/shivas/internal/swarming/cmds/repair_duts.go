@@ -29,7 +29,7 @@ type repairDuts struct {
 	envFlags       site.EnvFlags
 	expirationMins int
 	onlyVerify     bool
-	paris          bool
+	legacyRepair   bool
 }
 
 // RepairDutsCmd contains repair-duts command specification
@@ -45,7 +45,7 @@ var RepairDutsCmd = &subcommands.Command{
 		c.envFlags.Register(&c.Flags)
 		c.Flags.BoolVar(&c.onlyVerify, "verify", false, "Run only verify actions.")
 		c.Flags.IntVar(&c.expirationMins, "expiration-mins", 10, "The expiration minutes of the repair request.")
-		c.Flags.BoolVar(&c.paris, "paris", false, "Use PARIS rather than legacy flow (dogfood).")
+		c.Flags.BoolVar(&c.legacyRepair, "legacy", false, "Use legacy repair flow instead of PARIS.")
 		return c
 	},
 }
@@ -76,7 +76,9 @@ func (c *repairDuts) innerRun(a subcommands.Application, args []string, env subc
 	errorMap := make(map[string]error)
 	var bc buildbucket.Client
 	var sessionTag string
-	if c.paris {
+	if c.legacyRepair {
+		fmt.Fprintf(a.GetErr(), "Using legacy flow for repair\n")
+	} else {
 		var err error
 		fmt.Fprintf(a.GetErr(), "Using PARIS flow for repair\n")
 		bc, err = buildbucket.NewClient(ctx, c.authFlags, site.DefaultPRPCOptions, "chromeos", "labpack", "labpack")
@@ -92,29 +94,28 @@ func (c *repairDuts) innerRun(a subcommands.Application, args []string, env subc
 		cmd.LogDogAnnotationURL = creator.LogdogURL()
 		var taskInfo *swarming.TaskInfo
 		var err error
-		if c.paris {
-			// Use PARIS.
-			fmt.Fprintf(a.GetErr(), "Using PARIS for %q\n", host)
-			taskInfo, err = scheduleRepairBuilder(ctx, bc, e, host, !c.onlyVerify, sessionTag)
-		} else {
+		if c.legacyRepair {
 			// Legacy Flow, no PARIS.
 			if c.onlyVerify {
 				taskInfo, err = creator.VerifyTask(ctx, e.SwarmingServiceAccount, host, c.expirationMins*60, cmd.Args(), cmd.LogDogAnnotationURL)
 			} else {
 				taskInfo, err = creator.LegacyRepairTask(ctx, e.SwarmingServiceAccount, host, c.expirationMins*60, cmd.Args(), cmd.LogDogAnnotationURL)
 			}
+		} else {
+			// Use PARIS.
+			fmt.Fprintf(a.GetErr(), "Using PARIS for %q\n", host)
+			taskInfo, err = scheduleRepairBuilder(ctx, bc, e, host, !c.onlyVerify, sessionTag)
 		}
 		if err != nil {
 			errorMap[host] = err
 		} else {
 			successMap[host] = taskInfo
 		}
-
 	}
-	if c.paris {
-		utils.PrintTasksBatchLink(a.GetOut(), e.SwarmingService, sessionTag)
-	} else {
+	if c.legacyRepair {
 		creator.PrintResults(a.GetOut(), successMap, errorMap)
+	} else {
+		utils.PrintTasksBatchLink(a.GetOut(), e.SwarmingService, sessionTag)
 	}
 	return nil
 }
