@@ -16,6 +16,24 @@
       "message": "Are you creating the portal for use with MUI\u0027s dialogue to be attached to the `\u003cbody\u003e` rather than the container here? From what I know MUI already creates a portal for it\u0027s Modal components https://mui.com/material-ui/api/modal/.\nOr do we want to have a `ShadowDOM` for the dialogue?",
       "revId": "44f2d6bfd1a493d88cb55c32fe9cb9b02226725b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2af93331_f15f3861",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/src/disable_button.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-05-31T03:06:44Z",
+      "side": 1,
+      "message": "We need the CSS styles applied otherwise nothing works.  Pretty sure I tried it directly on the body before and couldn\u0027t get it to work...",
+      "parentUuid": "bae01112_99bb7a06",
+      "revId": "44f2d6bfd1a493d88cb55c32fe9cb9b02226725b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
