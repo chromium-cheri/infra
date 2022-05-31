@@ -52,6 +52,42 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "613c6a9b_8b13ddc9",
+        "filename": "go/src/infra/rts/cmd/rts-ml-chromium/ml_cli_logit.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2022-05-31T18:36:15Z",
+      "side": 1,
+      "message": "If we used the mean from the incoming data it would be the mean distance of these predictions but we want the mean of all values of this feature which is saved in this normalization preprocessing layer during training (in the adapt function below)",
+      "parentUuid": "65dc2bc1_e3991d28",
+      "revId": "d31d6683a32a66835c2f49ef3b6407ea46be9cd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4b2cd99_15393105",
+        "filename": "go/src/infra/rts/cmd/rts-ml-chromium/ml_cli_logit.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2022-05-31T18:36:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d4bb927d_0a1c483e",
+      "revId": "d31d6683a32a66835c2f49ef3b6407ea46be9cd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f61f643e_303d23bc",
@@ -65,6 +101,24 @@
       "writtenOn": "2022-05-26T00:07:01Z",
       "side": 1,
       "message": "Let\u0027s prepend this with a sentence about what the user is about to see.",
+      "revId": "d31d6683a32a66835c2f49ef3b6407ea46be9cd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f086d1af_2b4adeaa",
+        "filename": "go/src/infra/rts/cmd/rts-ml-chromium/ml_cli_logit.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2022-05-31T18:36:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f61f643e_303d23bc",
       "revId": "d31d6683a32a66835c2f49ef3b6407ea46be9cd1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +140,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a06385b_28d58453",
+        "filename": "go/src/infra/rts/cmd/rts-ml-chromium/ml_cli_logit.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2022-05-31T18:36:15Z",
+      "side": 1,
+      "message": "It\u0027s unintentional but slightly preferable to be able to recreate the model for verification. The fewer moving variable between tests the better, but this could eventually be tested to see if it has a significant affect",
+      "parentUuid": "07f28268_2d5ce704",
+      "revId": "d31d6683a32a66835c2f49ef3b6407ea46be9cd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5be65e4a_99b1140f",
@@ -103,6 +175,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "69c8bd76_5d57996f",
+        "filename": "go/src/infra/rts/cmd/rts-ml-chromium/ml_cli_logit.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2022-05-31T18:36:15Z",
+      "side": 1,
+      "message": "I\u0027m trying to get the simplest possible model running in the initial builder. This should have very close (hopefully slightly better) performance to the current RTS. Moving as few variable as I can at a time.",
+      "parentUuid": "5be65e4a_99b1140f",
+      "revId": "d31d6683a32a66835c2f49ef3b6407ea46be9cd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0d224ab0_aad2051f",
@@ -116,6 +206,24 @@
       "writtenOn": "2022-05-26T00:07:01Z",
       "side": 1,
       "message": "How does loss look over the course of these 10 epochs in your tests?",
+      "revId": "d31d6683a32a66835c2f49ef3b6407ea46be9cd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab408fc2_f35b5f3f",
+        "filename": "go/src/infra/rts/cmd/rts-ml-chromium/ml_cli_logit.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2022-05-31T18:36:15Z",
+      "side": 1,
+      "message": "It converges almost immediately. 10 is excessive but not costly for this model. I would parameterize this but I\u0027m eager to get away from logit regression and get gbt working",
+      "parentUuid": "0d224ab0_aad2051f",
       "revId": "d31d6683a32a66835c2f49ef3b6407ea46be9cd1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
