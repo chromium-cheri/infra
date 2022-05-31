@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c74c947e_234cfbb9",
+        "filename": "appengine/monorail/flaskregisterpages.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2022-05-31T21:46:29Z",
+      "side": 1,
+      "message": "Seeing these makes me wonder whether we should comment on the flaskapp_* creation to explain what part of the monorail URL path this app is serving?",
+      "range": {
+        "startLine": 222,
+        "startChar": 0,
+        "endLine": 222,
+        "endChar": 29
+      },
+      "revId": "c0af10d857e422856da68d29b77c214b4757485e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
