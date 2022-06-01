@@ -88,6 +88,24 @@
       "parentUuid": "5521c9b5_448f3d32",
       "revId": "c127124ef1b129d6ef85e7ecd06117087c3a9a60",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21f7a1a3_5c39db53",
+        "filename": "infra/services/lkgr_finder/lkgr_lib.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2022-06-01T13:49:39Z",
+      "side": 1,
+      "message": "Locally it takes around 15s if there is any change, and 30s for a few changes after a couple of days. If there is no change, `fetch` finishes in a few seconds.\n\nGiven that the overall runtime [1] is between 2 and 80 minutes, that should be an acceptable overhead.\n\n\n[1] https://ci.chromium.org/p/infra/builders/cron/chromium-lkgr-finder",
+      "parentUuid": "143e46c0_34f780de",
+      "revId": "c127124ef1b129d6ef85e7ecd06117087c3a9a60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
