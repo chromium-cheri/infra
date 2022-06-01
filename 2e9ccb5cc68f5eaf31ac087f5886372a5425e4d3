@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a883b869_31af1fa0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-06-01T04:31:38Z",
+      "side": 1,
+      "message": "Great work. Let\u0027s do a deployment of your fix after your CL landed.",
+      "revId": "2e9ccb5cc68f5eaf31ac087f5886372a5425e4d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "979f9888_98ae6250",
+        "filename": "go/src/infra/appengine/gofindit/compilefailuredetection/failure_detection.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-06-01T04:31:38Z",
+      "side": 1,
+      "message": "nits: I think we can return (oldBuild, firstFailedBuild, nil) here without the assignment in line 106.",
+      "revId": "2e9ccb5cc68f5eaf31ac087f5886372a5425e4d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
