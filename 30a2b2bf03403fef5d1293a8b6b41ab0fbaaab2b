@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a46e8c31_49c34bff",
+        "filename": "go/src/infra/libs/skylab/common/heuristics/heuristics.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-06-01T18:25:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "891a5657_35e056f8",
+      "revId": "30a2b2bf03403fef5d1293a8b6b41ab0fbaaab2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "74b490ca_93bcc061",
@@ -41,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0abbc662_4c8a546f",
+        "filename": "go/src/infra/libs/skylab/common/heuristics/heuristics.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-06-01T18:25:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "74b490ca_93bcc061",
+      "range": {
+        "startLine": 77,
+        "startChar": 1,
+        "endLine": 79,
+        "endChar": 26
+      },
+      "revId": "30a2b2bf03403fef5d1293a8b6b41ab0fbaaab2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7999fa32_e209b362",
@@ -54,6 +96,30 @@
       "writtenOn": "2022-06-01T17:37:14Z",
       "side": 1,
       "message": "please convert to default.\n\nprobably we need just log error and not return error. as when error is present the values is not expected to be correct.",
+      "range": {
+        "startLine": 100,
+        "startChar": 1,
+        "endLine": 100,
+        "endChar": 20
+      },
+      "revId": "30a2b2bf03403fef5d1293a8b6b41ab0fbaaab2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "798822ea_01bbcb1b",
+        "filename": "go/src/infra/libs/skylab/common/heuristics/heuristics.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-06-01T18:25:01Z",
+      "side": 1,
+      "message": "I can\u0027t log here. The heuristics library is supposed to make few assumptions about its caller (it could be a command line tool, could be a service, etc.)\n\nHow do you feel about silently falling back to legacy?",
+      "parentUuid": "7999fa32_e209b362",
       "range": {
         "startLine": 100,
         "startChar": 1,
