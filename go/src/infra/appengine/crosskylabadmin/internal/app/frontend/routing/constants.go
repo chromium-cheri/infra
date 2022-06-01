@@ -4,14 +4,16 @@
 
 package routing
 
+import "infra/libs/skylab/common/heuristics"
+
 // Paris represents a decision to use the paris stack for this request.
-const Paris = "paris"
+const Paris = heuristics.ParisProdTaskType
 
 // ParisLatest represents a decision to use the paris stack on the latest channel for this request.
-const ParisLatest = "latest"
+const ParisLatest = heuristics.ParisLatestTaskType
 
 // legacy represents a decision to use the legacy stack for this request.
-const Legacy = "legacy"
+const Legacy = heuristics.LegacyTaskType
 
 // Reason is a rationale for why we made the decision that we made.
 type Reason int
