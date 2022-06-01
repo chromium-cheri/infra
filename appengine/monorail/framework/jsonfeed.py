@@ -162,7 +162,7 @@ class FlaskJsonFeed(flaskservlet.FlaskServlet):
     try:
       if self.CHECK_SECURITY_TOKEN and mr.auth.user_id:
         try:
-          logging.info('request in jsonfeed is %r', request)
+          logging.info('request in flaskjsonfeed is %r', request)
           xsrf.ValidateToken(mr.token, mr.auth.user_id, request.path)
         except xsrf.TokenIncorrect:
           logging.info('using token path "xhr"')
