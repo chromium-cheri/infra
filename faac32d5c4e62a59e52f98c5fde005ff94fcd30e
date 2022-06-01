@@ -16,6 +16,24 @@
       "message": "move ctx inside convey section. and do the same other test cases too.",
       "revId": "faac32d5c4e62a59e52f98c5fde005ff94fcd30e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d122cbd_c2339b4f",
+        "filename": "go/src/infra/appengine/poros/api/service/assetResourceHandler_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1543957
+      },
+      "writtenOn": "2022-06-01T18:17:27Z",
+      "side": 1,
+      "message": "Done; see updated file for the change",
+      "parentUuid": "82dc0034_37aeaedc",
+      "revId": "faac32d5c4e62a59e52f98c5fde005ff94fcd30e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
