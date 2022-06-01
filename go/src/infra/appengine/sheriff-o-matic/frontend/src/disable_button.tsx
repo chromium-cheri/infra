@@ -1,11 +1,12 @@
 import React from 'react';
 
-import { Alert, Button } from '@mui/material';
+import { Alert, Button, Dialog, DialogTitle, Typography } from '@mui/material';
 import ContentCopyIcon from '@mui/icons-material/ContentCopy';
 import CheckIcon from '@mui/icons-material/Check';
 import { render } from 'react-dom';
 import { CacheProvider } from '@emotion/react';
 import createCache, { EmotionCache } from '@emotion/cache';
+import { globalStyleCache} from './style_cache';
 
 interface DisableTestButtonProps {
   testName: string;
@@ -18,7 +19,9 @@ interface Bug {
 
 export const DisableTestButton = (props: DisableTestButtonProps) => {
   const [wasCopied, setWasCopied] = React.useState(false);
+  const [open, setOpen] = React.useState(false);
   const [error, setError] = React.useState('');
+  // const portal = document.querySelector<SomReactPortal>('som-react-portal')?.getPortal();
   const onClick = () => {
     let command = "tools/disable_tests/disable '" + props.testName + "'";
     if (props.bugs && props.bugs.length === 1) {
@@ -33,6 +36,7 @@ export const DisableTestButton = (props: DisableTestButtonProps) => {
     });
 
     setWasCopied(true);
+    setOpen(true);
     setTimeout(() => setWasCopied(false), 1500);
   }
   return <>
@@ -44,6 +48,13 @@ export const DisableTestButton = (props: DisableTestButtonProps) => {
     {error ?
       <Alert severity='error' onClose={() => setError('')}>{error}</Alert> :
       null}
+    <CacheProvider value={globalStyleCache}>
+      <Dialog open={open} onClose={() => setOpen(false)}>
+        <DialogTitle>Style Test Dialog</DialogTitle>
+        <Typography>Here is some content</Typography>
+        <Button>Here is a component</Button>
+      </Dialog>
+    </CacheProvider>
   </>
 }
 
