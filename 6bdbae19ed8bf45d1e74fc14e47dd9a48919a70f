@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1dcbe390_aa593a17",
+        "filename": "go/src/infra/appengine/poros/api/service/asset/assetHandler.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1518687
+      },
+      "writtenOn": "2022-06-01T16:52:18Z",
+      "side": 1,
+      "message": "Remove the folder and keep the handlers under service",
+      "revId": "6bdbae19ed8bf45d1e74fc14e47dd9a48919a70f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67e0fed0_b0b06add",
+        "filename": "go/src/infra/appengine/poros/api/service/resource/resourceHandler_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1518687
+      },
+      "writtenOn": "2022-06-01T16:52:18Z",
+      "side": 1,
+      "message": "move ctx inside convey section",
+      "revId": "6bdbae19ed8bf45d1e74fc14e47dd9a48919a70f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e691da2_66caeb82",
+        "filename": "go/src/infra/appengine/poros/api/service/resource/resourceHandler_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1518687
+      },
+      "writtenOn": "2022-06-01T16:52:18Z",
+      "side": 1,
+      "message": "same \u0026 do it on other test cases too",
+      "revId": "6bdbae19ed8bf45d1e74fc14e47dd9a48919a70f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43be1ecc_34fe3f07",
+        "filename": "go/src/infra/appengine/poros/api/service/resource/resourceHandler_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1518687
+      },
+      "writtenOn": "2022-06-01T16:52:18Z",
+      "side": 1,
+      "message": "move ctx \u0026 next line inside convey section",
+      "revId": "6bdbae19ed8bf45d1e74fc14e47dd9a48919a70f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
