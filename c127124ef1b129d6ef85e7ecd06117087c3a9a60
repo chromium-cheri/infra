@@ -52,6 +52,24 @@
       "parentUuid": "20840508_e020375e",
       "revId": "c127124ef1b129d6ef85e7ecd06117087c3a9a60",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5521c9b5_448f3d32",
+        "filename": "infra/services/lkgr_finder/lkgr_lib.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2022-06-01T13:23:41Z",
+      "side": 1,
+      "message": "Moved it to be the first action in CollateRevisionHistory",
+      "parentUuid": "1feecc8a_2a6ee43f",
+      "revId": "c127124ef1b129d6ef85e7ecd06117087c3a9a60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
