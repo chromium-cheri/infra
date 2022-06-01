@@ -16,6 +16,24 @@
       "message": "```\n% sudo docker run --rm -it -v /dev/net/tun:/dev/net/tun:rwm ubuntu:focal\ndocker: Error response from daemon: invalid mode: rwm.\nSee \u0027docker run --help\u0027.\n```\n\nI think mode `rw` should work?  It doesn\u0027t need to create the node because /den/net/tun already exists.  It will use that to create the tap node though.",
       "revId": "b29854d9925a744e0322c8372a0e0cf80c43c1d2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49d09515_4c959da8",
+        "filename": "infra/services/swarm_docker/containers.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1196069
+      },
+      "writtenOn": "2022-06-01T20:35:54Z",
+      "side": 1,
+      "message": "Yes, I am trying it, the original \"rwm\" idea was coming from fuchsia infra (http://cs/fuchsia-infra/turquoise/salt/salt/swarm_docker/files/swarm_docker.json?rcl\u003d06a406e58500e73327e63b791a521a3077bc6ddc\u0026l\u003d170), but they are using a different way to manage the docker instance.",
+      "parentUuid": "406ea0fb_395913ef",
+      "revId": "b29854d9925a744e0322c8372a0e0cf80c43c1d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
