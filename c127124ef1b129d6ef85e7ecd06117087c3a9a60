@@ -70,6 +70,24 @@
       "parentUuid": "1feecc8a_2a6ee43f",
       "revId": "c127124ef1b129d6ef85e7ecd06117087c3a9a60",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "143e46c0_34f780de",
+        "filename": "infra/services/lkgr_finder/lkgr_lib.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-06-01T13:30:10Z",
+      "side": 1,
+      "message": "Thanks, we can have an eye on how long this takes, but I assume it should be quite fast on a freshly synced repo.",
+      "parentUuid": "5521c9b5_448f3d32",
+      "revId": "c127124ef1b129d6ef85e7ecd06117087c3a9a60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
