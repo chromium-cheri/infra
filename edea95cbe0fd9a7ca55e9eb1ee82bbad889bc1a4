@@ -97,6 +97,24 @@
       "message": "please add small description for each value and type.",
       "revId": "edea95cbe0fd9a7ca55e9eb1ee82bbad889bc1a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c7f30c8_99485408",
+        "filename": "go/src/infra/libs/skylab/common/heuristics/heuristics.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-06-01T21:25:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8135c5a3_db70759d",
+      "revId": "edea95cbe0fd9a7ca55e9eb1ee82bbad889bc1a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
