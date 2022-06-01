@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8ce393a_442a79ac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2022-06-01T20:54:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b23e248_59f27c3f",
+      "revId": "6cfa1e961ad759fd89d2f5942cc29e8b906a5786",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "06b62e18_8809a979",
@@ -64,6 +82,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d0689dc_ae5fa42e",
+        "filename": "appengine/monorail/features/hotlistpeople.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2022-06-01T20:54:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "06b62e18_8809a979",
+      "range": {
+        "startLine": 222,
+        "startChar": 4,
+        "endLine": 222,
+        "endChar": 9
+      },
+      "revId": "6cfa1e961ad759fd89d2f5942cc29e8b906a5786",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7742a7fc_f18dc97a",
+        "filename": "appengine/monorail/features/hotlistpeople.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2022-06-01T20:54:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4aa57155_07708b57",
+      "range": {
+        "startLine": 222,
+        "startChar": 11,
+        "endLine": 222,
+        "endChar": 17
+      },
+      "revId": "6cfa1e961ad759fd89d2f5942cc29e8b906a5786",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1ee09578_60bf4812",
@@ -77,6 +143,30 @@
       "writtenOn": "2022-05-31T21:57:17Z",
       "side": 1,
       "message": "TODO?",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 48
+      },
+      "revId": "6cfa1e961ad759fd89d2f5942cc29e8b906a5786",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84e382f5_496d3c11",
+        "filename": "appengine/monorail/features/rerankhotlist.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2022-06-01T20:54:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ee09578_60bf4812",
       "range": {
         "startLine": 22,
         "startChar": 0,
