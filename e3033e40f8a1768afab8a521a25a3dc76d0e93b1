@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "456c5f60_ebbd557b",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/createrepair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-06-01T17:53:52Z",
+      "side": 1,
+      "message": "please include bot id in the error message",
+      "range": {
+        "startLine": 115,
+        "startChar": 46,
+        "endLine": 115,
+        "endChar": 50
+      },
+      "revId": "e3033e40f8a1768afab8a521a25a3dc76d0e93b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb053958_4077c740",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/createrepair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-06-01T17:53:52Z",
+      "side": 1,
+      "message": "we miss `ExpectedState` here",
+      "revId": "e3033e40f8a1768afab8a521a25a3dc76d0e93b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
