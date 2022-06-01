@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b15b429_44a0d801",
+        "filename": "go/src/infra/libs/skylab/buildbucket/labpack/labpack.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-06-01T19:08:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "625fefae_fa11a8d3",
+      "revId": "ca9de88dd034dd9859166dcb0d6ad9ee31cf8a81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8fea3f5f_69ffce72",
@@ -41,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7b4c5ac_a30349e5",
+        "filename": "go/src/infra/libs/skylab/buildbucket/labpack/labpack.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-06-01T19:08:54Z",
+      "side": 1,
+      "message": "I\u0027m dropping this map. This, however, is actually correct, though. This is a map from the task name (\"paris\", \"latest\", etc.) to the cipd label (\"prod\", \"latest\", etc.). This mapping is confusing, which is part of the reason for this stack of CLs.",
+      "parentUuid": "8fea3f5f_69ffce72",
+      "range": {
+        "startLine": 73,
+        "startChar": 2,
+        "endLine": 73,
+        "endChar": 7
+      },
+      "revId": "ca9de88dd034dd9859166dcb0d6ad9ee31cf8a81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f3139d80_aaa42ee4",
@@ -54,6 +96,30 @@
       "writtenOn": "2022-06-01T18:59:47Z",
       "side": 1,
       "message": "not needed as will be caught by default case",
+      "range": {
+        "startLine": 80,
+        "startChar": 1,
+        "endLine": 81,
+        "endChar": 78
+      },
+      "revId": "ca9de88dd034dd9859166dcb0d6ad9ee31cf8a81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "682b4742_60aac74b",
+        "filename": "go/src/infra/libs/skylab/buildbucket/labpack/labpack.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-06-01T19:08:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f3139d80_aaa42ee4",
       "range": {
         "startLine": 80,
         "startChar": 1,
