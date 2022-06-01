@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "891a5657_35e056f8",
+        "filename": "go/src/infra/libs/skylab/common/heuristics/heuristics.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-06-01T17:40:52Z",
+      "side": 1,
+      "message": "please introduce the  type `TaskType` instead using the int",
+      "revId": "30a2b2bf03403fef5d1293a8b6b41ab0fbaaab2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7999fa32_e209b362",
         "filename": "go/src/infra/libs/skylab/common/heuristics/heuristics.go",
         "patchSetId": 1
