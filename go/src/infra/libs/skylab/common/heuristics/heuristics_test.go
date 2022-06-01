@@ -170,3 +170,76 @@ func TestNormalizeTextualData(t *testing.T) {
 		})
 	}
 }
+
+// TestParseParisTaskName tests that ParseParisTaskType correctly handles
+// various human-readable strings and the nil-ness of the error matches expectations.
+// It doesn't check the contents of the error message.
+func TestParseParisTaskName(t *testing.T) {
+	t.Parallel()
+	cases := []struct {
+		in  string
+		out int
+		ok  bool
+	}{
+		{
+			in:  "paris",
+			out: ParisProdTaskType,
+			ok:  true,
+		},
+		{
+			in:  "prod",
+			out: ParisProdTaskType,
+			ok:  true,
+		},
+		{
+			in:  "Prod",
+			out: ParisProdTaskType,
+			ok:  true,
+		},
+		{
+			in:  "PROD",
+			out: ParisProdTaskType,
+			ok:  true,
+		},
+		{
+			in:  "latest",
+			out: ParisLatestTaskType,
+			ok:  true,
+		},
+		{
+			in:  "canary",
+			out: ParisLatestTaskType,
+			ok:  true,
+		},
+		{
+			in:  "",
+			out: LegacyTaskType,
+			ok:  true,
+		},
+		{
+			in:  "legacy",
+			out: LegacyTaskType,
+			ok:  true,
+		},
+		{
+			in:  "63a4c477-e20f-4fce-8f58-f0bbf97ec139",
+			out: LegacyTaskType,
+			ok:  false,
+		},
+	}
+
+	for _, tt := range cases {
+		tt := tt
+		t.Run(tt.in, func(t *testing.T) {
+			t.Parallel()
+			expected := tt.out
+			actual, e := ParseParisTaskType(tt.in)
+			if diff := cmp.Diff(expected, actual); diff != "" {
+				t.Errorf("unexpected diff (-want +got): %s", diff)
+			}
+			if diff := cmp.Diff(tt.ok, (e == nil)); diff != "" {
+				t.Errorf("unexpected diff (-want +got): %s", diff)
+			}
+		})
+	}
+}
