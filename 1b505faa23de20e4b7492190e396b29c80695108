@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "beba2fe3_bbacf8a4",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/bigquery/failing_steps_customized.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-06-01T04:55:13Z",
+      "side": 1,
+      "message": "Actually not related to this change, but I think we may want to remove the output_commit.position from the sorting criteria (crbug.com/1176085). I remember a few times when SoM failed to get the latest build because the commit position changed.",
+      "range": {
+        "startLine": 20,
+        "startChar": 6,
+        "endLine": 20,
+        "endChar": 35
+      },
+      "revId": "1b505faa23de20e4b7492190e396b29c80695108",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
