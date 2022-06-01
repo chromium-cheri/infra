@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "030811ce_3bf482e3",
+        "filename": "go/src/infra/appengine/gofindit/compilefailuredetection/failure_detection.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-06-01T03:16:52Z",
+      "side": 1,
+      "message": "Done\n\nFor the initial call to `SearchOlderBuilds`, we will need a page token, but yes, `olderBuilds` and `err` aren\u0027t required outside the loop so have been removed from here. I have added `nextPageToken` within the loop so there is no scope confusion. `nextPageToken` is used when checking to stop due to no more builds, then `pageToken` is updated to `nextPageToken` at the end of the outer searching loop.",
+      "parentUuid": "c1132651_8ee9379d",
+      "revId": "a570ced74784cdb208e1d68a67e41b780241ac4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "65938727_ca10e922",
@@ -31,6 +49,30 @@
       "writtenOn": "2022-05-31T23:46:19Z",
       "side": 1,
       "message": "Like olderBuilds, pageToken, err :\u003d buildbucket.SearchOlderBuilds(c, refBuild, buildMask, batchSize, pageToken)",
+      "range": {
+        "startLine": 99,
+        "startChar": 2,
+        "endLine": 99,
+        "endChar": 107
+      },
+      "revId": "a570ced74784cdb208e1d68a67e41b780241ac4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "595a6862_b75a307c",
+        "filename": "go/src/infra/appengine/gofindit/compilefailuredetection/failure_detection.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-06-01T03:16:52Z",
+      "side": 1,
+      "message": "Done (see response to declaring `err`)",
+      "parentUuid": "65938727_ca10e922",
       "range": {
         "startLine": 99,
         "startChar": 2,
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f1efdf0_1dcde06b",
+        "filename": "go/src/infra/appengine/gofindit/compilefailuredetection/failure_detection.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-06-01T03:16:52Z",
+      "side": 1,
+      "message": "Done\n\nThe outer `for` loop had a condition on `lastPassedBuild` being `nil`, so it would not have looped again. However, since we don\u0027t do anything to `lastPassedBuild` once it has been found, I have made it a return statement here. I think it\u0027s more clear that way - once the last passed build is found, we return that and the first failed build. This also means if we have exited the outer `for` loop and reached the end of the function, there is no need to check whether `lastPassedBuild` is `nil`; it must be the case that it was not found.",
+      "parentUuid": "a9083d4e_6e751ddb",
+      "range": {
+        "startLine": 110,
+        "startChar": 4,
+        "endLine": 110,
+        "endChar": 9
+      },
+      "revId": "a570ced74784cdb208e1d68a67e41b780241ac4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "087dddfb_ac2366a9",
@@ -77,6 +143,30 @@
       "writtenOn": "2022-05-31T23:46:19Z",
       "side": 1,
       "message": "Maybe we can put a comment explaining what is the string returned here, since it is not super obvious",
+      "range": {
+        "startLine": 84,
+        "startChar": 141,
+        "endLine": 84,
+        "endChar": 147
+      },
+      "revId": "a570ced74784cdb208e1d68a67e41b780241ac4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c061a32d_a7e9b1bd",
+        "filename": "go/src/infra/appengine/gofindit/internal/buildbucket/buildbucket.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-06-01T03:16:52Z",
+      "side": 1,
+      "message": "Done. Modified the comment for `SearchOlderBuilds`.",
+      "parentUuid": "087dddfb_ac2366a9",
       "range": {
         "startLine": 84,
         "startChar": 141,
