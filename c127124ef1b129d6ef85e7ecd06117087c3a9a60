@@ -34,6 +34,24 @@
       "parentUuid": "3350e743_3e81ffcb",
       "revId": "c127124ef1b129d6ef85e7ecd06117087c3a9a60",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1feecc8a_2a6ee43f",
+        "filename": "infra/services/lkgr_finder/lkgr_lib.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-06-01T12:22:36Z",
+      "side": 1,
+      "message": "OK, I don\u0027t have a strong opinion...",
+      "parentUuid": "20840508_e020375e",
+      "revId": "c127124ef1b129d6ef85e7ecd06117087c3a9a60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
