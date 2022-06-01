@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd83b1e3_93b8eaae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2022-06-01T06:13:14Z",
+      "side": 1,
+      "message": "I don\u0027t have a clear idea of how to test it without mocking cipd cli. But mocking cipd cli some how makes the test doesn\u0027t make a lot of sense...",
+      "revId": "2ea2821e7fb4de53cb8657bb73638d881b4e9a63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
