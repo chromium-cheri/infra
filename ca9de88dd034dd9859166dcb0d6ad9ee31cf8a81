@@ -151,6 +151,30 @@
       },
       "revId": "ca9de88dd034dd9859166dcb0d6ad9ee31cf8a81",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d96361d0_f1d62bfb",
+        "filename": "go/src/infra/libs/skylab/common/heuristics/heuristics.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-06-01T19:09:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a2f3877_ecd39f64",
+      "range": {
+        "startLine": 103,
+        "startChar": 10,
+        "endLine": 103,
+        "endChar": 15
+      },
+      "revId": "ca9de88dd034dd9859166dcb0d6ad9ee31cf8a81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
