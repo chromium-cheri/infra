@@ -33,6 +33,24 @@
       "message": "nits: I think we can return (oldBuild, firstFailedBuild, nil) here without the assignment in line 106.",
       "revId": "2e9ccb5cc68f5eaf31ac087f5886372a5425e4d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5add13e0_904cac4a",
+        "filename": "go/src/infra/appengine/gofindit/compilefailuredetection/failure_detection.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-06-01T04:46:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "979f9888_98ae6250",
+      "revId": "2e9ccb5cc68f5eaf31ac087f5886372a5425e4d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
