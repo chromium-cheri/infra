@@ -72,3 +72,32 @@ var LooksLikeValidPool = regexp.MustCompile(`\A[A-Za-z_][-A-Za-z0-9_]*\z`).Match
 func NormalizeTextualData(data string) string {
 	return strings.ToLower(strings.TrimSpace(data))
 }
+
+type TaskType int
+
+const (
+	LegacyTaskType TaskType = 0
+	ProdTaskType   TaskType = 100
+	LatestTaskType TaskType = 200
+)
+
+// ParseParisTaskType takes a human readable name and converts it to the
+// enum value representing that task type.
+//
+// This function exists so that we use the same logic for parsing names of paris
+// tasks everywhere, see b:234485542 for an example of the issues caused by distributing
+// this logic throughout the code.
+//
+// ParseParisTaskType always returns a usable value (legacy by default) even
+// if the error is non-nil.
+func ParseParisTaskType(name string) TaskType {
+	switch strings.ToLower(name) {
+	case "", "legacy":
+		return LegacyTaskType
+	case "prod", "paris":
+		return ProdTaskType
+	case "latest", "canary":
+		return LatestTaskType
+	}
+	return LegacyTaskType
+}
