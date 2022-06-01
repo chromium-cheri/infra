@@ -296,3 +296,81 @@ func addPEP425CIPDTemplateForTag(expander template.Expander, tag *vpython.PEP425
 
 	return nil
 }
+
+// PlatformForPEP425Tag returns the CIPD platform inferred from a given Python
+// PEP425 tag.
+//
+// If the platform could not be determined, an empty string will be returned.
+func PlatformForPEP425Tag(t *vpython.PEP425Tag) template.Platform {
+	switch platSplit := strings.SplitN(t.Platform, "_", 2); platSplit[0] {
+	case "linux", "manylinux1":
+		// Grab the remainder.
+		//
+		// Examples:
+		// - linux_i686
+		// - manylinux1_x86_64
+		// - linux_arm64
+		cpu := ""
+		if len(platSplit) > 1 {
+			cpu = platSplit[1]
+		}
+		switch cpu {
+		case "i686":
+			return template.Platform{OS: "linux", Arch: "386"}
+		case "x86_64":
+			return template.Platform{OS: "linux", Arch: "amd64"}
+		case "arm64", "aarch64":
+			return template.Platform{OS: "linux", Arch: "arm64"}
+		case "mipsel", "mips":
+			return template.Platform{OS: "linux", Arch: "mips32"}
+		case "mips64":
+			return template.Platform{OS: "linux", Arch: "mips64"}
+		default:
+			// All remaining "arm*" get the "armv6l" CIPD platform.
+			if strings.HasPrefix(cpu, "arm") {
+				return template.Platform{OS: "linux", Arch: "armv6l"}
+			}
+			return template.Platform{}
+		}
+
+	case "macosx":
+		// Grab the last token.
+		//
+		// Examples:
+		// - macosx_10_10_intel
+		// - macosx_10_10_i386
+		if len(platSplit) == 1 {
+			return template.Platform{}
+		}
+		suffixSplit := strings.SplitN(platSplit[1], "_", -1)
+		switch suffixSplit[len(suffixSplit)-1] {
+		case "intel", "x86_64", "fat64", "universal":
+			return template.Platform{OS: "mac", Arch: "amd64"}
+		case "arm64":
+			return template.Platform{OS: "mac", Arch: "arm64"}
+		case "i386", "fat32":
+			return template.Platform{OS: "mac", Arch: "386"}
+		default:
+			return template.Platform{}
+		}
+
+	case "win32":
+		// win32
+		return template.Platform{OS: "windows", Arch: "386"}
+	case "win":
+		// Examples:
+		// - win_amd64
+		if len(platSplit) == 1 {
+			return template.Platform{}
+		}
+		switch platSplit[1] {
+		case "amd64":
+			return template.Platform{OS: "windows", Arch: "amd64"}
+		default:
+			return template.Platform{}
+		}
+
+	default:
+		return template.Platform{}
+	}
+}
