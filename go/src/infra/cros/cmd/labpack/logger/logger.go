@@ -11,6 +11,7 @@ import (
 	"io"
 	"os"
 	"path/filepath"
+	"sync"
 
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
@@ -40,8 +41,14 @@ type loggerImpl struct {
 	logDir string
 	// Format used for logging.
 	format string
+	// Step loggers
+	steps []*stepLogger
+	// Logger from latest step.
+	// If there are no steps then logger will set to logging.Null.
+	stepLogger logging.Logger
 	// closers to manage resource closing when logging is closing.
 	closers []closer
+	mu      sync.Mutex
 }
 
 // Create custom logger config with custom formatter.
@@ -50,9 +57,10 @@ func NewLogger(ctx context.Context, callDepth int, logDir string, stdLevel loggi
 		return ctx, nil, errors.Reason("create logger: format not specified").Err()
 	}
 	l := &loggerImpl{
-		logDir:    logDir,
-		callDepth: callDepth,
-		format:    format,
+		logDir:     logDir,
+		callDepth:  callDepth,
+		format:     format,
+		stepLogger: logging.Null,
 	}
 	defer func() {
 		if rErr != nil && l != nil {
@@ -118,21 +126,90 @@ func (l *loggerImpl) Close() {
 // Debugf log message at Debug level.
 func (l *loggerImpl) Debugf(format string, args ...interface{}) {
 	l.log.LogCall(logging.Debug, l.callDepth, format, args)
+	l.stepLogger.LogCall(logging.Debug, l.callDepth, format, args)
 }
 
 // Infof is like Debugf, but logs at Info level.
 func (l *loggerImpl) Infof(format string, args ...interface{}) {
 	l.log.LogCall(logging.Info, l.callDepth, format, args)
+	l.stepLogger.LogCall(logging.Info, l.callDepth, format, args)
 }
 
 // Warningf is like Debugf, but logs at Warning level.
 func (l *loggerImpl) Warningf(format string, args ...interface{}) {
 	l.log.LogCall(logging.Warning, l.callDepth, format, args)
+	l.stepLogger.LogCall(logging.Warning, l.callDepth, format, args)
 }
 
 // Errorf is like Debug, but logs at Error level.
 func (l *loggerImpl) Errorf(format string, args ...interface{}) {
 	l.log.LogCall(logging.Error, l.callDepth, format, args)
+	l.stepLogger.LogCall(logging.Error, l.callDepth, format, args)
+}
+
+// stepLogger holds information of step and logger creates for that.
+type stepLogger struct {
+	name string
+	log  logging.Logger
+}
+
+// Register add logger to the stack of steps as last step.
+//
+// The logger will write only to the last logger only and un-register a step has to go the same ways.
+func (l *loggerImpl) Register(ctx context.Context, name string, w io.Writer) error {
+	for _, s := range l.steps {
+		if s.name == name {
+			return errors.Reason("register: step %q already registered", name).Err()
+		}
+	}
+	lc := &gologger.LoggerConfig{
+		Out:    w,
+		Format: l.format,
+	}
+	sl := &stepLogger{
+		name: name,
+		log:  lc.NewLogger(ctx),
+	}
+	l.mu.Lock()
+	defer l.mu.Unlock()
+	l.steps = append(l.steps, sl)
+	// Always update stepLogger after update steps.
+	l.updateStepLogger()
+	return nil
+}
+
+// When we unregister we can only unregister the last step.
+func (l *loggerImpl) UnRegister(ctx context.Context, name string) error {
+	if len(l.steps) > 0 {
+		l.mu.Lock()
+		defer l.mu.Unlock()
+		var newSteps []*stepLogger
+		stepFound := false
+		for _, step := range l.steps {
+			if step.name == name {
+				l.Debugf("step logger %q: found in steps", name)
+				stepFound = true
+			} else {
+				newSteps = append(newSteps, step)
+			}
+		}
+		if !stepFound {
+			return errors.Reason("un-register: step %q not found", name).Err()
+		}
+		l.steps = newSteps
+		// Always update stepLogger after update steps.
+		l.updateStepLogger()
+	}
+	return nil
+}
+
+// updateStepLogger sets logger from last step or Null logger.
+func (l *loggerImpl) updateStepLogger() {
+	if len(l.steps) > 0 {
+		l.stepLogger = l.steps[len(l.steps)-1].log
+	} else if l.stepLogger != logging.Null {
+		l.stepLogger = logging.Null
+	}
 }
 
 // closer is function to close some resource.
