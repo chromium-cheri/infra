@@ -16,6 +16,24 @@
       "message": "If we anticipate that sometimes the checkout is too old, wouldn\u0027t it be simpler to just do one additional git fetch after fetching the buildbucket data in https://source.chromium.org/chromium/infra/infra/+/main:infra/services/lkgr_finder/__main__.py;l\u003d207 ? And before CollateRevisionHistory is called... I assume that\u0027s where the errors come from? Or just in the beginning of CollateRevisionHistory?\n\nAdditionally there is Gerrit\u0027s eventual-consistency problem. I don\u0027t know if just one additional fetch solves it. But here there is indeed a large time difference. So doing another fetch would probably solve most of the cases.",
       "revId": "c127124ef1b129d6ef85e7ecd06117087c3a9a60",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20840508_e020375e",
+        "filename": "infra/services/lkgr_finder/lkgr_lib.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2022-06-01T10:43:25Z",
+      "side": 1,
+      "message": "Yes, we could also add it there. My preference has been to add it as a last act of recovery so that we can avoid unnecessary fetches.\n\nAnother thought was to first retrieve the buildbucket builds, and checkout afterwards. Though, this would delay our the freshness of the lkgr branch by the duration of the checkout.",
+      "parentUuid": "3350e743_3e81ffcb",
+      "revId": "c127124ef1b129d6ef85e7ecd06117087c3a9a60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
