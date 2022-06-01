@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8614cabe_3e515f80",
+        "filename": "infra/services/swarm_docker/containers.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2022-06-01T22:55:57Z",
+      "side": 1,
+      "message": "Should this be nested inside the \"os.path.exists(_KVM_DEVICE)\" conditional? In other words, would it make sense to add _TUN_DEVICE even if _KVM_DEVICE doesn\u0027t exist?\n\nAlso, a test case to cover these couple lines would be good, something around here:\nhttps://source.corp.google.com/chromium_infra/infra/services/swarm_docker/test/containers_test.py;rcl\u003d4301a980bc28c166f4eb712671d56104b515a4dc;l\u003d361",
+      "revId": "7e4ad19702d6bb9cbe6ad1c14b46c787dd238981",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
