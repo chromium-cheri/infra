@@ -63,6 +63,24 @@
       "message": "we miss `ExpectedState` here",
       "revId": "e3033e40f8a1768afab8a521a25a3dc76d0e93b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "597e0532_6e211eda",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/createrepair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-06-01T19:03:39Z",
+      "side": 1,
+      "message": "Fixed in other CL: https://chromium-review.googlesource.com/c/infra/infra/+/3682576",
+      "parentUuid": "fb053958_4077c740",
+      "revId": "e3033e40f8a1768afab8a521a25a3dc76d0e93b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
