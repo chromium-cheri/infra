@@ -93,6 +93,30 @@
       },
       "revId": "eca23089e97d6a376a53eb58950ff49aa8a8766a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8af31a0b_dd792b5d",
+        "filename": "go/src/infra/libs/skylab/common/heuristics/heuristics.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-06-01T18:59:47Z",
+      "side": 1,
+      "message": "if not then please do not create method and include switch where we call the method with todo to extract it later, if needed.",
+      "parentUuid": "833264f7_0017de00",
+      "range": {
+        "startLine": 106,
+        "startChar": 40,
+        "endLine": 106,
+        "endChar": 46
+      },
+      "revId": "eca23089e97d6a376a53eb58950ff49aa8a8766a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
