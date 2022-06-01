@@ -69,6 +69,30 @@
       },
       "revId": "eca23089e97d6a376a53eb58950ff49aa8a8766a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "833264f7_0017de00",
+        "filename": "go/src/infra/libs/skylab/common/heuristics/heuristics.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-06-01T18:50:50Z",
+      "side": 1,
+      "message": "I can\u0027t. That leads to a circular import. It\u0027s sort of unfortunate. In later CLs, I want to move the standard CIPD labels like \"prod\" and \"latest\" into `heuristics` as well.",
+      "parentUuid": "3c415fd1_0f68fbef",
+      "range": {
+        "startLine": 106,
+        "startChar": 40,
+        "endLine": 106,
+        "endChar": 46
+      },
+      "revId": "eca23089e97d6a376a53eb58950ff49aa8a8766a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
