@@ -63,7 +63,7 @@ def RunSteps(api, source_repo, target_repo, extra_submodules, refs, overlays,
 
   # NOTE: This name must match the definition in cr-buildbucket.cfg. Do not
   # change without adjusting that config to match.
-  checkout_dir = api.m.path['cache'].join('codesearch_update_submodules_mirror')
+  checkout_dir = api.m.path['cache'].join('codesearch_update_submodules_mirror_bar')
   api.m.file.ensure_directory('Create checkout parent dir', checkout_dir)
 
   # We assume here that we won't have a mirror for two repos with the same name.
@@ -79,17 +79,37 @@ def RunSteps(api, source_repo, target_repo, extra_submodules, refs, overlays,
   source_checkout_name = source_project[source_project.rfind('/') + 1:] + '/'
   source_checkout_dir = checkout_dir.join(source_checkout_name)
 
+
   # TODO: less hacky way of checking if the dir exists?
-  glob = api.m.file.glob_paths('Check for existing source checkout dir',
+  """glob = api.m.file.glob_paths('Check for existing source checkout dir',
                                checkout_dir, source_checkout_name)
-  if not glob:
+  if glob:
     # We don't depend on any particular cwd, as source_checkout_dir is absolute.
     # But we must supply *some* valid path, or it will fail to spawn the
-    # process.
-    with api.context(cwd=checkout_dir):
-      # Don't use --no-tags even if with_tags is False here since clones may
-      # time out.
-      api.git('clone', source_repo, source_checkout_dir)
+    # process."""
+
+  with api.context(cwd=checkout_dir):
+    api.git('config', '--global', 'fetch.uriprotocols', 'https')
+    # Don't use --no-tags even if with_tags is False here since clones may
+    # time out.
+    api.git('version', '--build-options')
+    api.git('config', '-l')
+
+    e = {
+      'GIT_TRACE': 1,
+      'GIT_TRACE2_EVENT': 1,
+      'GIT_DAPPER_TRACE': 1,
+      'GIT_TRACE_CURL': 1,
+      'GIT_TRACE_CURL_NO_DATA': 1,
+      'GIT_TRACE_PACKET': '/tmp/packet.trace',
+      'GIT_BACKENDINFO': 1,
+      'GIT_SSH_COMMAND' : 'ssh -o SendEnv=GIT_DAPPER_TRACE -o SendEnv=GIT_BACKENDINFO',
+    }
+    with api.context(env=e):
+      try:
+        api.git('clone', source_repo, source_checkout_dir, '--no-tags')
+      finally:
+        api.step('cat /tmp/packet.trace', ['cat', '/tmp/packet.trace'])
 
   # This is implicitly used as the cwd by all the git steps below.
   api.m.path['checkout'] = source_checkout_dir
