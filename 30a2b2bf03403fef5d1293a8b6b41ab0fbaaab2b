@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "74b490ca_93bcc061",
+        "filename": "go/src/infra/libs/skylab/common/heuristics/heuristics.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-06-01T17:46:28Z",
+      "side": 1,
+      "message": "can we rename to to remove paris as that is name of project and later we will have another project \n```\n TaskTypeLegacy TaskType      \u003d 0\n TaskTypeProd TaskType   \u003d 100\n TaskTypeLatest TaskType \u003d 200\n```",
+      "range": {
+        "startLine": 77,
+        "startChar": 1,
+        "endLine": 79,
+        "endChar": 26
+      },
+      "revId": "30a2b2bf03403fef5d1293a8b6b41ab0fbaaab2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7999fa32_e209b362",
         "filename": "go/src/infra/libs/skylab/common/heuristics/heuristics.go",
         "patchSetId": 1
