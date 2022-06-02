@@ -458,6 +458,47 @@ func TestReadFile(t *testing.T) {
 	assert.Assert(t, err != nil)
 }
 
+func TestReadCheckoutFile(t *testing.T) {
+	t.Parallel()
+	harnessConfig := simpleHarnessConfig
+	harness := &RepoHarness{}
+	defer harness.Teardown()
+	assert.NilError(t, harness.Initialize(&harnessConfig))
+	project := harness.manifest.Projects[0]
+
+	// Write manifest file to appropriate ref/path.
+	proj, err := harnessConfig.Manifest.GetProjectByName("manifest")
+	assert.NilError(t, err)
+	manifestProject := GetRemoteProject(*proj)
+
+	manifestData, err := harnessConfig.Manifest.ToBytes()
+	assert.NilError(t, err)
+
+	remoteRef := git.RemoteRef{
+		Remote: manifestProject.RemoteName,
+		Ref:    "main",
+	}
+	file := File{Name: "default.xml", Contents: manifestData}
+	_, err = harness.AddFile(manifestProject, remoteRef.Ref, file)
+	assert.NilError(t, err)
+
+	// Write test file to remote.
+	file = File{Name: "docs/README", Contents: []byte("foo1")}
+	_, err = harness.AddFile(GetRemoteProject(project), remoteRef.Ref, file)
+	assert.NilError(t, err)
+
+	// Create a checkout.
+	_, err = harness.Checkout(manifestProject, "main", "default.xml")
+	assert.NilError(t, err)
+
+	contents, err := harness.ReadCheckoutFile(&project, remoteRef.Ref, "docs/README")
+	assert.NilError(t, err)
+	assert.StringsEqual(t, string(contents), "foo1")
+
+	_, err = harness.ReadCheckoutFile(&project, remoteRef.Ref, "docs/MISSING")
+	assert.Assert(t, err != nil)
+}
+
 func TestTeardown(t *testing.T) {
 	t.Parallel()
 	// Pretend that harness has been initialized and harness root has been created.
