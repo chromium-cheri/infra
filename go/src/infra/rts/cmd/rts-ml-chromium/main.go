@@ -6,7 +6,6 @@ package main
 
 import (
 	"context"
-	"fmt"
 	"infra/rts/internal/chromium"
 	"os"
 
@@ -41,6 +40,8 @@ func main() {
 		},
 		Commands: []*subcommands.Command{
 			cmdCreateModel(&authOpt),
+			cmdGenTrainingData(&authOpt),
+			cmdSelect(),
 
 			{}, // a separator
 			chromium.SubcommandCommandFetchRejections(&authOpt),
@@ -57,16 +58,4 @@ func main() {
 	}
 
 	os.Exit(subcommands.Run(app, fixflagpos.FixSubcommands(os.Args[1:])))
-}
-
-type baseCommandRun struct {
-	subcommands.CommandRunBase
-}
-
-func (r *baseCommandRun) done(err error) int {
-	if err != nil {
-		fmt.Fprintln(os.Stderr, err)
-		return 1
-	}
-	return 0
 }
