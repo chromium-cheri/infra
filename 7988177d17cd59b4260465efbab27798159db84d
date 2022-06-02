@@ -107,6 +107,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "87014090_64dc5973",
+        "filename": "go/src/infra/cros/cmd/labpack/logger/logger.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-06-02T01:17:04Z",
+      "side": 1,
+      "message": "good idea. applied.",
+      "parentUuid": "7b19e6af_0807f701",
+      "range": {
+        "startLine": 181,
+        "startChar": 3,
+        "endLine": 181,
+        "endChar": 59
+      },
+      "revId": "7988177d17cd59b4260465efbab27798159db84d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "43ba8a46_3ab7b3e6",
