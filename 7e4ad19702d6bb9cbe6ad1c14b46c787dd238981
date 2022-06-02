@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5cd32a0c_dde1416c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2022-06-02T20:42:51Z",
+      "side": 1,
+      "message": "It\u0027s a systemd service that creates temporary files for you.  All it\u0027s doing is the same mknod that I listed, but since theres no systemd in the container it wont do it for you there and you have to do it yourself, or you can map it in from the host.",
+      "parentUuid": "5b721425_befd59ac",
+      "revId": "7e4ad19702d6bb9cbe6ad1c14b46c787dd238981",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "43c775cd_789f0de1",
