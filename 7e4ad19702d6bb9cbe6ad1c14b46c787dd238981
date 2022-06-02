@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b721425_befd59ac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196069
+      },
+      "writtenOn": "2022-06-02T19:46:31Z",
+      "side": 1,
+      "message": "Thank you Elliott, I tried it before and got the same error. I assume the /dev/net/tun is managed by a module not included in the base docker image but only the underlying host kernel (https://www.kernel.org/doc/Documentation/networking/tuntap.txt). I do not know if including the module would help inside the docker instance or have any negative impact.",
+      "parentUuid": "1be6fa48_e3c67466",
+      "revId": "7e4ad19702d6bb9cbe6ad1c14b46c787dd238981",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "43c775cd_789f0de1",
@@ -41,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7162a768_0661921b",
+        "filename": "infra/services/swarm_docker/containers.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1196069
+      },
+      "writtenOn": "2022-06-02T19:46:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "43c775cd_789f0de1",
+      "range": {
+        "startLine": 269,
+        "startChar": 23,
+        "endLine": 269,
+        "endChar": 27
+      },
+      "revId": "7e4ad19702d6bb9cbe6ad1c14b46c787dd238981",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8614cabe_3e515f80",
@@ -54,6 +96,24 @@
       "writtenOn": "2022-06-01T22:55:57Z",
       "side": 1,
       "message": "Should this be nested inside the \"os.path.exists(_KVM_DEVICE)\" conditional? In other words, would it make sense to add _TUN_DEVICE even if _KVM_DEVICE doesn\u0027t exist?\n\nAlso, a test case to cover these couple lines would be good, something around here:\nhttps://source.corp.google.com/chromium_infra/infra/services/swarm_docker/test/containers_test.py;rcl\u003d4301a980bc28c166f4eb712671d56104b515a4dc;l\u003d361",
+      "revId": "7e4ad19702d6bb9cbe6ad1c14b46c787dd238981",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "110d9461_eb0cf06a",
+        "filename": "infra/services/swarm_docker/containers.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1196069
+      },
+      "writtenOn": "2022-06-02T19:46:31Z",
+      "side": 1,
+      "message": "I do not see a reason to forward /dev/net/tun to docker instances if no kvm is enabled, which is the only use case for now. We can definitely revise the decision later if it\u0027s used by other scenarios.\n\nA test has been added.",
+      "parentUuid": "8614cabe_3e515f80",
       "revId": "7e4ad19702d6bb9cbe6ad1c14b46c787dd238981",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
