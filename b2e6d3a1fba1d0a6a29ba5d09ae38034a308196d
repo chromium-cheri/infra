@@ -140,6 +140,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d20bb0d6_b8e4a619",
+        "filename": "go/src/infra/rts/cmd/rts-ml-chromium/gen_training_data.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2022-06-02T21:59:00Z",
+      "side": 1,
+      "message": "Ah yep, right.",
+      "parentUuid": "f46120d4_7de36b8e",
+      "revId": "b2e6d3a1fba1d0a6a29ba5d09ae38034a308196d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7df515af_05fe582a",
