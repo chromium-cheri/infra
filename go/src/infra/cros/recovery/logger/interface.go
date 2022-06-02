@@ -1,5 +1,10 @@
 package logger
 
+import (
+	"context"
+	"io"
+)
+
 // Logger represents a simple interface for logging data.
 type Logger interface {
 	// Debugf log message at Debugf level.
@@ -19,4 +24,12 @@ type LogIndenter interface {
 	Indent()
 	// Dedent decrement indentation for logger.
 	Dedent()
+}
+
+// StepLogManager represents a simple interface to provide option to add/remove step's writer.
+type StepLogManager interface {
+	// Register add step's io.Writer as new logger.
+	Register(ctx context.Context, name string, wr io.Writer) error
+	// Unregister removes step's io.Writer.
+	Unregister(ctx context.Context, name string) error
 }

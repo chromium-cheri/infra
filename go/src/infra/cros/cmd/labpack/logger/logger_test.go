@@ -25,7 +25,8 @@ func TestBasic(t *testing.T) {
 		l := &loggerImpl{
 			log: ml,
 			// Expected that logger will increase it for +1
-			callDepth: 2,
+			callDepth:  2,
+			stepLogger: logging.Null,
 		}
 		for _, entry := range []struct {
 			L logging.Level
@@ -53,8 +54,9 @@ func TestCreateFileLogger(t *testing.T) {
 	Convey(`A new file logger`, t, func() {
 		l := &loggerImpl{
 			// Expected that logger will increase it for +1
-			callDepth: 2,
-			logDir:    "my_dir",
+			callDepth:  2,
+			logDir:     "my_dir",
+			stepLogger: logging.Null,
 		}
 		buf := new(bytes.Buffer)
 		fc := func(ctx context.Context, dir, name string) (io.Writer, closer, error) {
