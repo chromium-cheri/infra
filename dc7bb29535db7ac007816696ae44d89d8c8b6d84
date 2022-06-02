@@ -22,6 +22,30 @@
       },
       "revId": "dc7bb29535db7ac007816696ae44d89d8c8b6d84",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53678f85_8d8077d4",
+        "filename": "appengine/monorail/framework/deleteusers.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2022-06-02T02:03:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "34b9732e_52e6c655",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 39
+      },
+      "revId": "dc7bb29535db7ac007816696ae44d89d8c8b6d84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
