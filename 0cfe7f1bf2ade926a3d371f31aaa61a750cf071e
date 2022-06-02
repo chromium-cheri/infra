@@ -145,6 +145,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b25a8238_ea21c82c",
+        "filename": "recipes/recipe_modules/qemu/api.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-06-02T00:50:56Z",
+      "side": 1,
+      "message": "Ah, nvm about the file trees bit; I\u0027d still consider a single \"estimate_size.py [path list]\" script though.",
+      "parentUuid": "c5d91fce_0de94edf",
+      "revId": "0cfe7f1bf2ade926a3d371f31aaa61a750cf071e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f72478bb_81ef4087",
         "filename": "recipes/recipe_modules/qemu/api.py",
         "patchSetId": 5
