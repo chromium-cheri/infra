@@ -1,6 +1,46 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1be6fa48_e3c67466",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2022-06-02T02:39:21Z",
+      "side": 1,
+      "message": "I\u0027m curious if you could get away with not mapping a tun device, and just create one inside the container?  These aren\u0027t special, they\u0027re just node files that are used to communicate with the kernel.  tun device is major 10 minor 200, so you could probably get away with just making it within the container:\n\n```\n% sudo docker run --rm -it --hostname tun_test ubuntu:focal\nroot@tun_test:/# mkdir /dev/net\nroot@tun_test:/# chmod 0755 /dev/net\nroot@tun_test:/# mknod -m 666 /dev/net/tun c 10 200\nroot@tun_test:/# ls -l /dev/net/tun\ncrw-rw-rw- 1 root root 10, 200 Jun  2 02:20 /dev/net/tun\n```\n\nvs the same thing on the host:\n```\n% ls -l /dev/net/tun\ncrw-rw-rw- 1 root root 10, 200 Jun 17  2021 /dev/net/tun\n```\n\nAlso FWIW when I originally tried to `ip tuntap add qemu mode tap`, I got `ioctl(TUNSETIFF): Operation not permitted` since I didn\u0027t start the container in privileged mode.  Is this running in privileged mode?\n\nI got it to work with privileged mode (`--cap-add\u003dNET_ADMIN`) using these commands:\n```\n% sudo docker run --rm -it --hostname tun_test --cap-add\u003dNET_ADMIN ubuntu:focal\nroot@tun_test:/# apt-get update -qqq \u0026\u0026 apt-get install -y iproute2 \u003e/dev/null 2\u003e\u00261\nroot@tun_test:/# mkdir /dev/net\nroot@tun_test:/# chmod 0755 /dev/net\nroot@tun_test:/# mknod -m 666 /dev/net/tun c 10 200\nroot@tun_test:/# ls -l /dev/net/tun\ncrw-rw-rw- 1 root root 10, 200 Jun  2 02:24 /dev/net/tun\nroot@tun_test:/# ip tuntap add qemu mode tap\nroot@tun_test:/# ip link set dev qemu up\nroot@tun_test:/# ip addr flush qemu\nroot@tun_test:/# ip link show\n1: lo: \u003cLOOPBACK,UP,LOWER_UP\u003e mtu 65536 qdisc noqueue state UNKNOWN mode DEFAULT group default qlen 1\n    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00\n2: qemu: \u003cNO-CARRIER,BROADCAST,MULTICAST,UP\u003e mtu 1500 qdisc pfifo_fast state DOWN mode DEFAULT group default qlen 1000\n    link/ether 0e:38:af:b7:2e:c6 brd ff:ff:ff:ff:ff:ff\n1229: eth0@if1230: \u003cBROADCAST,MULTICAST,UP,LOWER_UP\u003e mtu 1500 qdisc noqueue state UP mode DEFAULT group default\n    link/ether 02:42:ac:11:00:05 brd ff:ff:ff:ff:ff:ff link-netnsid 0\n```\n\nIMO it makes more sense to keep all this within the container than to map it in, but I don\u0027t really care either way.",
+      "revId": "7e4ad19702d6bb9cbe6ad1c14b46c787dd238981",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43c775cd_789f0de1",
+        "filename": "infra/services/swarm_docker/containers.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2022-06-02T02:39:21Z",
+      "side": 1,
+      "message": "nit: remove to avoid confusion, this is just the tun.  Maybe note that it\u0027s used in tap device creation, which is why its mapped?  Explanation here https://stackoverflow.com/a/42069894/18114306",
+      "range": {
+        "startLine": 269,
+        "startChar": 23,
+        "endLine": 269,
+        "endChar": 27
+      },
+      "revId": "7e4ad19702d6bb9cbe6ad1c14b46c787dd238981",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8614cabe_3e515f80",
