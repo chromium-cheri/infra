@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f68c549_bf5d8e15",
+        "filename": "go/src/infra/rts/cmd/rts-ml-chromium/ml_cli_logit.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2022-06-02T19:28:36Z",
+      "side": 1,
+      "message": "What I meant in my other comment is you\u0027re putting the normalization layer avg into what appears to be the feature layer here. This feature layer ends up going through the normalization layer, right?",
+      "revId": "f0d3a0e04b6c724c2e0d4b2100b138935ded20ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -158,6 +158,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "97204ba3_0fa3287d",
+        "filename": "go/src/infra/rts/cmd/rts-ml-chromium/ml_cli_logit.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2022-06-02T19:28:36Z",
+      "side": 1,
+      "message": "The benefit would be resilience against being misled by \"a good seed\" during the experimentation phase. That said, I feel your point is also valid, so I guess it stays.",
+      "parentUuid": "0a06385b_28d58453",
+      "revId": "d31d6683a32a66835c2f49ef3b6407ea46be9cd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5be65e4a_99b1140f",
@@ -193,6 +211,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "142dcfc6_4162a3f0",
+        "filename": "go/src/infra/rts/cmd/rts-ml-chromium/ml_cli_logit.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2022-06-02T19:28:36Z",
+      "side": 1,
+      "message": ":+1:",
+      "parentUuid": "69c8bd76_5d57996f",
+      "revId": "d31d6683a32a66835c2f49ef3b6407ea46be9cd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0d224ab0_aad2051f",
@@ -224,6 +260,24 @@
       "side": 1,
       "message": "It converges almost immediately. 10 is excessive but not costly for this model. I would parameterize this but I\u0027m eager to get away from logit regression and get gbt working",
       "parentUuid": "0d224ab0_aad2051f",
+      "revId": "d31d6683a32a66835c2f49ef3b6407ea46be9cd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96298ea2_5c25b42d",
+        "filename": "go/src/infra/rts/cmd/rts-ml-chromium/ml_cli_logit.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2022-06-02T19:28:36Z",
+      "side": 1,
+      "message": ":+1:",
+      "parentUuid": "ab408fc2_f35b5f3f",
       "revId": "d31d6683a32a66835c2f49ef3b6407ea46be9cd1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
