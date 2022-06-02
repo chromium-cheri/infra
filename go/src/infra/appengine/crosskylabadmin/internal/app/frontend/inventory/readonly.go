@@ -140,9 +140,19 @@ func (is *ServerImpl) UpdateCachedInventory(ctx context.Context, req *fleet.Upda
 		return nil, err
 	}
 	duts := dutsInCurrentEnvironment(ctx, store.Lab.GetDuts())
-	if err := dsinventory.UpdateDUTs(ctx, duts); err != nil {
-		return nil, err
+
+	uErr := errors.New("poison pill")
+	for i := 0; i < 10; i++ {
+		uErr = dsinventory.UpdateDUTs(ctx, duts)
+		if uErr == nil {
+			break
+		}
+		time.Sleep(1 * time.Second)
 	}
+	if uErr != nil {
+		return nil, uErr
+	}
+
 	es := makeDroneConfigs(ctx, store.Infrastructure, store.Lab)
 	if err := dronecfg.Update(ctx, es); err != nil {
 		return nil, err
