@@ -16,6 +16,131 @@
       "message": "ping!",
       "revId": "0cfe7f1bf2ade926a3d371f31aaa61a750cf071e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36949c3e_18ca516e",
+        "filename": "recipes/recipe_modules/qemu/api.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-06-02T00:43:59Z",
+      "side": 1,
+      "message": "nit: frozenset",
+      "revId": "0cfe7f1bf2ade926a3d371f31aaa61a750cf071e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0717e568_c708548d",
+        "filename": "recipes/recipe_modules/qemu/api.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-06-02T00:43:59Z",
+      "side": 1,
+      "message": "I\u0027d use None for these (since they\u0027ll actually be Path later, not str)",
+      "revId": "0cfe7f1bf2ade926a3d371f31aaa61a750cf071e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a89f4a62_d29043ab",
+        "filename": "recipes/recipe_modules/qemu/api.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-06-02T00:43:59Z",
+      "side": 1,
+      "message": "imo, have a @property for this; Otherwise if \u0027workdir\u0027 changes somehow, _disks would currently be stuck.",
+      "revId": "0cfe7f1bf2ade926a3d371f31aaa61a750cf071e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0c54237_258a4809",
+        "filename": "recipes/recipe_modules/qemu/api.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-06-02T00:43:59Z",
+      "side": 1,
+      "message": "nit: docstrings are typically formatted like\n\n  def func(....):\n     \"\"\"This is the first sentence of the docstring which could\n     span multiple lines.\n\n     Here is the next line of the documentation.\n\n     Args:\n       * something: ....\n       * something else: ....\n\n     Returns blah blah\n     \"\"\"\n     # code",
+      "revId": "0cfe7f1bf2ade926a3d371f31aaa61a750cf071e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0b97f95_b5ebafb8",
+        "filename": "recipes/recipe_modules/qemu/api.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-06-02T00:43:59Z",
+      "side": 1,
+      "message": "make the default value be `()` (which is immutable and iterable) instead of None.\n\nI would use \u0027sequence\u0027 rather than \u0027list\u0027 (since tuples, sets, frozensets, generators, etc. would also work)",
+      "range": {
+        "startLine": 63,
+        "startChar": 19,
+        "endLine": 63,
+        "endChar": 23
+      },
+      "revId": "0cfe7f1bf2ade926a3d371f31aaa61a750cf071e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5d91fce_0de94edf",
+        "filename": "recipes/recipe_modules/qemu/api.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-06-02T00:43:59Z",
+      "side": 1,
+      "message": "IMO I would use a resource script for this, rather than doing it directly inside the recipe. Easier to test, likely faster, can easily support file trees instead of single files, etc.",
+      "revId": "0cfe7f1bf2ade926a3d371f31aaa61a750cf071e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3db4e33b_f4d51a05",
+        "filename": "recipes/recipe_modules/qemu/api.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-06-02T00:43:59Z",
+      "side": 1,
+      "message": "is it going to be a problem when the build crashes after mount but before unmount?",
+      "revId": "0cfe7f1bf2ade926a3d371f31aaa61a750cf071e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
