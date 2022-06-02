@@ -34,6 +34,24 @@
       "parentUuid": "fe1962be_7fe9ded5",
       "revId": "33f98c34b798283742deb1ea52d15116c2dd036a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dcc47f2f_76ae776d",
+        "filename": "go/src/infra/appengine/test-results/frontend/upload.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2022-06-02T03:08:38Z",
+      "side": 1,
+      "message": "Ah, I think so.\nBut why do you see the error from this function then?",
+      "parentUuid": "584524c5_52897b10",
+      "revId": "33f98c34b798283742deb1ea52d15116c2dd036a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
