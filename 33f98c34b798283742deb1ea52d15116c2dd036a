@@ -16,6 +16,24 @@
       "message": "No need to have this function?\nThis just returns true.",
       "revId": "33f98c34b798283742deb1ea52d15116c2dd036a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "584524c5_52897b10",
+        "filename": "go/src/infra/appengine/test-results/frontend/upload.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1476473
+      },
+      "writtenOn": "2022-06-02T02:32:13Z",
+      "side": 1,
+      "message": "I am not familiar with this module. I did not find where this function is called. Doing a global search only find this one. Does this mean I only need delete this function?",
+      "parentUuid": "fe1962be_7fe9ded5",
+      "revId": "33f98c34b798283742deb1ea52d15116c2dd036a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
