@@ -40,6 +40,7 @@ flask_regist = flaskregisterpages.ServletRegistry()
 app = dispatcher.DispatcherMiddleware(
     app,
     {
+        # '/_': flask_regist.RegisterMONSetUrl(services),
         '/hosting_old': flask_regist.RegisterOldHostUrl(services)
         # '/hosting': flask_regist.RegisterHostingUrl(services),
         # '/p': flask_regist.RegisterProjectUrls(services),
