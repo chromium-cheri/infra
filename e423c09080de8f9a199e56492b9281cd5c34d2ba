@@ -16,6 +16,24 @@
       "message": "Uh oh there\u0027s a typo in all these: \"genTraingDataRun\" should be \"*Training*\"",
       "revId": "e423c09080de8f9a199e56492b9281cd5c34d2ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de3c42e0_a39fc758",
+        "filename": "go/src/infra/rts/cmd/rts-ml-chromium/gen_training_data.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2022-06-02T21:56:51Z",
+      "side": 1,
+      "message": "Ah Gary already pointed this out. Must\u0027ve gotten lost between the cracks.",
+      "parentUuid": "42093442_a38ee6bb",
+      "revId": "e423c09080de8f9a199e56492b9281cd5c34d2ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
