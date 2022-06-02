@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fca10a12_306ec5d3",
+        "filename": "go/src/infra/cros/cmd/labpack/logger/logger.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-06-02T00:21:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "baa2fe54_3226bf0c",
+      "revId": "7988177d17cd59b4260465efbab27798159db84d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "47ac054c_cc0426a2",
@@ -31,6 +49,30 @@
       "writtenOn": "2022-06-02T00:13:20Z",
       "side": 1,
       "message": "What does this mean? It looks like we\u0027re unregistering a step by name.",
+      "range": {
+        "startLine": 181,
+        "startChar": 3,
+        "endLine": 181,
+        "endChar": 59
+      },
+      "revId": "7988177d17cd59b4260465efbab27798159db84d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "febf976c_4826b2aa",
+        "filename": "go/src/infra/cros/cmd/labpack/logger/logger.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-06-02T00:21:46Z",
+      "side": 1,
+      "message": "yes, we remove the step from the stack of steps.",
+      "parentUuid": "47ac054c_cc0426a2",
       "range": {
         "startLine": 181,
         "startChar": 3,
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "db99d161_73c5e52e",
+        "filename": "go/src/infra/cros/cmd/labpack/logger/logger.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-06-02T00:21:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "43ba8a46_3ab7b3e6",
+      "range": {
+        "startLine": 182,
+        "startChar": 20,
+        "endLine": 182,
+        "endChar": 31
+      },
+      "revId": "7988177d17cd59b4260465efbab27798159db84d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f6ae5ef3_e3c4d872",
@@ -77,6 +143,30 @@
       "writtenOn": "2022-06-02T00:13:20Z",
       "side": 1,
       "message": "Consider renaming this interface to something like `StepLogManager`.",
+      "range": {
+        "startLine": 31,
+        "startChar": 5,
+        "endLine": 31,
+        "endChar": 20
+      },
+      "revId": "7988177d17cd59b4260465efbab27798159db84d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47d3a211_f0e142fd",
+        "filename": "go/src/infra/cros/recovery/logger/interface.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-06-02T00:21:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f6ae5ef3_e3c4d872",
       "range": {
         "startLine": 31,
         "startChar": 5,
