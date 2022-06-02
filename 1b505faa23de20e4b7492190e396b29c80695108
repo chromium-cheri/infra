@@ -22,6 +22,30 @@
       },
       "revId": "1b505faa23de20e4b7492190e396b29c80695108",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1621e41_b54316da",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/bigquery/failing_steps_customized.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-06-02T01:23:53Z",
+      "side": 1,
+      "message": "ok, lets do that as a separate CL.",
+      "parentUuid": "beba2fe3_bbacf8a4",
+      "range": {
+        "startLine": 20,
+        "startChar": 6,
+        "endLine": 20,
+        "endChar": 35
+      },
+      "revId": "1b505faa23de20e4b7492190e396b29c80695108",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
