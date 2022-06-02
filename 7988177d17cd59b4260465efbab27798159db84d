@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "baa2fe54_3226bf0c",
+        "filename": "go/src/infra/cros/cmd/labpack/logger/logger.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-06-02T00:13:20Z",
+      "side": 1,
+      "message": "Consider renaming this var `cfg` or `loggerConfig`.",
+      "revId": "7988177d17cd59b4260465efbab27798159db84d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47ac054c_cc0426a2",
+        "filename": "go/src/infra/cros/cmd/labpack/logger/logger.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-06-02T00:13:20Z",
+      "side": 1,
+      "message": "What does this mean? It looks like we\u0027re unregistering a step by name.",
+      "range": {
+        "startLine": 181,
+        "startChar": 3,
+        "endLine": 181,
+        "endChar": 59
+      },
+      "revId": "7988177d17cd59b4260465efbab27798159db84d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43ba8a46_3ab7b3e6",
+        "filename": "go/src/infra/cros/cmd/labpack/logger/logger.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-06-02T00:13:20Z",
+      "side": 1,
+      "message": "Please rename this method `Unregister`.",
+      "range": {
+        "startLine": 182,
+        "startChar": 20,
+        "endLine": 182,
+        "endChar": 31
+      },
+      "revId": "7988177d17cd59b4260465efbab27798159db84d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6ae5ef3_e3c4d872",
+        "filename": "go/src/infra/cros/recovery/logger/interface.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-06-02T00:13:20Z",
+      "side": 1,
+      "message": "Consider renaming this interface to something like `StepLogManager`.",
+      "range": {
+        "startLine": 31,
+        "startChar": 5,
+        "endLine": 31,
+        "endChar": 20
+      },
+      "revId": "7988177d17cd59b4260465efbab27798159db84d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
