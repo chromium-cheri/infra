@@ -227,6 +227,24 @@
       "parentUuid": "b8ea475a_e80985ce",
       "revId": "a28fb1417dfb4155ee17bc77d0b7c06819eb64e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b9c318f_217a4348",
+        "filename": "go/src/infra/rts/cmd/rts-ml-chromium/strategy.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2022-06-02T19:22:48Z",
+      "side": 1,
+      "message": ":+1:",
+      "parentUuid": "461d8f82_af77f745",
+      "revId": "a28fb1417dfb4155ee17bc77d0b7c06819eb64e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
