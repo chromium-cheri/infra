@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c05f43e_93834a1b",
+        "filename": "recipes/recipe_modules/qemu/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-06-02T00:49:11Z",
+      "side": 1,
+      "message": "this looks unrelated?",
+      "revId": "b3385f11dd733f0a59f561d37fe708de0784699c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3b7d182_e6f0e023",
+        "filename": "recipes/recipe_modules/qemu/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-06-02T00:49:11Z",
+      "side": 1,
+      "message": "is \u0027name\u0027 always going to be filepath-safe?",
+      "revId": "b3385f11dd733f0a59f561d37fe708de0784699c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0316ecc5_9f66cf61",
+        "filename": "recipes/recipe_modules/qemu/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-06-02T00:49:11Z",
+      "side": 1,
+      "message": "note that unix domain sockets have very strict path length requirements; self._workdir isn\u0027t guaranteed to fit inside there. Could you use a tcp socket instead?\n\nOtherwise maybe just hard-code \"/tmp/qemu-recipe-module-socket\" and hope for the best?",
+      "revId": "b3385f11dd733f0a59f561d37fe708de0784699c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29bd55d3_44930652",
+        "filename": "recipes/recipe_modules/qemu/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-06-02T00:49:11Z",
+      "side": 1,
+      "message": "same question re: context",
+      "revId": "b3385f11dd733f0a59f561d37fe708de0784699c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
