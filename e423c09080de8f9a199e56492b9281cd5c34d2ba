@@ -34,6 +34,24 @@
       "parentUuid": "42093442_a38ee6bb",
       "revId": "e423c09080de8f9a199e56492b9281cd5c34d2ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83ef7bd0_20ab29c3",
+        "filename": "go/src/infra/rts/cmd/rts-ml-chromium/gen_training_data.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2022-06-03T16:57:33Z",
+      "side": 1,
+      "message": "Ah, I misunderstood his comment. I\u0027ll fix this typo",
+      "parentUuid": "de3c42e0_a39fc758",
+      "revId": "e423c09080de8f9a199e56492b9281cd5c34d2ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
