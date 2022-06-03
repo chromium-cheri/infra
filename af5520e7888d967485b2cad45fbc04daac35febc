@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73649940_c7c0c8a0",
+        "filename": "recipes/recipe_modules/qemu/api.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-06-03T19:24:53Z",
+      "side": 1,
+      "message": "note: this is likely going to have a lot of whitespace which the actual tool does not. You could use `textwrap.dedent` though. I would test the actual string in the python CLI to make sure it 1:1 matches with the output of du.\n\nI also assume that `du`\u0027s output here is meant to be parsed?",
+      "revId": "af5520e7888d967485b2cad45fbc04daac35febc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4bf7b6da_1c8608e2",
+        "filename": "recipes/recipe_modules/qemu/api.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-06-03T19:24:53Z",
+      "side": 1,
+      "message": "`size \u003d max(total_size, size)`\n\nShould the `size` argument to this function be renamed to `min_size` to more clearly communicate its intent?",
+      "revId": "af5520e7888d967485b2cad45fbc04daac35febc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9aaeee4_ad9adc62",
+        "filename": "recipes/recipe_modules/qemu/api.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-06-03T19:24:53Z",
+      "side": 1,
+      "message": "note that in recipes each step is a subprocess; in this case, each copy or copytree is going to be a new python interpreter. Using a resource script for this could be worth it if \u0027include\u0027 is large. Alternately, a new method on `file` like `bulk_copy` which accepted a list of files+dirs and did them all in one go.",
+      "revId": "af5520e7888d967485b2cad45fbc04daac35febc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "042c0183_9f9565ff",
+        "filename": "recipes/recipe_modules/qemu/api.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-06-03T19:24:53Z",
+      "side": 1,
+      "message": "this partially solves the problem, but if `mount_disk_image` succeeds, but then the recipe crashes, these will still be left dangling.\n\nI usually try to assume that the build can crash at any point, without running any exception handlers.",
+      "revId": "af5520e7888d967485b2cad45fbc04daac35febc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
