@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c70a3c08_9cf48cd3",
+        "filename": "recipes/recipe_modules/qemu/api.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2022-06-03T22:14:22Z",
+      "side": 1,
+      "message": "... something from jurassic park just because you can, doesnt mean you should...\n\nThese formats are really dependent on the bot that this will be running on, the OS, kernel, packages, etc.\n\nWhat formats do you expect to be used here?  If someone sent me a CL asking for a disk formatted for 90% of these I\u0027d raise eyebrows.  Is this just going to be NTFS?\n\nAlso, why is linux going to format it?  This is part of windows image build right?  I\u0027d rather that the windows installer format it, or is this going to be a pre-configured disk with stuff on it that the windows image build system uses?  Either way I expect just NTFS since windows is pretty embarrassingly weak on the filesystem support front.",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 2
+      },
+      "revId": "9cfe05f0dcf375127d88fd6006ceb5b3393f108e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5776c0d8_b0d5ece9",
+        "filename": "recipes/recipe_modules/qemu/api.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2022-06-03T22:14:22Z",
+      "side": 1,
+      "message": "nit:\n\n`* size: min size of the disk in bytes (unless more space is required)`\n\nmaybe rename it min_size?\n\nIf the point of this function is to create a disk and copy files into it then maybe rename it to something more appropriate and require include, skip size and have that be calculated?",
+      "range": {
+        "startLine": 67,
+        "startChar": 6,
+        "endLine": 67,
+        "endChar": 70
+      },
+      "revId": "9cfe05f0dcf375127d88fd6006ceb5b3393f108e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "728d6a72_e701a4f7",
+        "filename": "recipes/recipe_modules/qemu/api.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2022-06-03T22:14:22Z",
+      "side": 1,
+      "message": "What size disk do you expect this to be making?  5% can be pretty big depending.  It depends on disk block size during format and how the files will fit into inodes.  Also you might want to verify that this disk will fit on the bot before trying to create it.",
+      "range": {
+        "startLine": 87,
+        "startChar": 6,
+        "endLine": 87,
+        "endChar": 69
+      },
+      "revId": "9cfe05f0dcf375127d88fd6006ceb5b3393f108e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11cb2bda_2ab0f267",
+        "filename": "recipes/recipe_modules/qemu/api.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2022-06-03T22:14:22Z",
+      "side": 1,
+      "message": "Can you check that there is enough space for this on the bot first + some room to grow for logs etc?",
+      "range": {
+        "startLine": 130,
+        "startChar": 12,
+        "endLine": 130,
+        "endChar": 21
+      },
+      "revId": "9cfe05f0dcf375127d88fd6006ceb5b3393f108e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f69bc8c5_a5add48f",
+        "filename": "recipes/recipe_modules/qemu/api.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2022-06-03T22:14:22Z",
+      "side": 1,
+      "message": "Does this need root or sudo?\n\nAlso `udisksctl` is part of udisks2 which isn\u0027t guaranteed to be installed.\n\nManipulating loop devices can be done with losetup which is part of the mount package which will always be installed.",
+      "range": {
+        "startLine": 149,
+        "startChar": 14,
+        "endLine": 149,
+        "endChar": 23
+      },
+      "revId": "9cfe05f0dcf375127d88fd6006ceb5b3393f108e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47e496c6_75dd9661",
+        "filename": "recipes/recipe_modules/qemu/api.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2022-06-03T22:14:22Z",
+      "side": 1,
+      "message": "Does this need root or sudo?",
+      "range": {
+        "startLine": 158,
+        "startChar": 16,
+        "endLine": 158,
+        "endChar": 25
+      },
+      "revId": "9cfe05f0dcf375127d88fd6006ceb5b3393f108e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f916a31_b74080aa",
+        "filename": "recipes/recipe_modules/qemu/api.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2022-06-03T22:14:22Z",
+      "side": 1,
+      "message": "Does this need root or sudo?",
+      "range": {
+        "startLine": 163,
+        "startChar": 36,
+        "endLine": 163,
+        "endChar": 78
+      },
+      "revId": "9cfe05f0dcf375127d88fd6006ceb5b3393f108e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c305eb0d_9b4bb632",
+        "filename": "recipes/recipe_modules/qemu/api.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2022-06-03T22:14:22Z",
+      "side": 1,
+      "message": "Does this need root or sudo?",
+      "range": {
+        "startLine": 178,
+        "startChar": 35,
+        "endLine": 178,
+        "endChar": 73
+      },
+      "revId": "9cfe05f0dcf375127d88fd6006ceb5b3393f108e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "365fc5d2_748253ba",
+        "filename": "recipes/recipe_modules/qemu/api.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2022-06-03T22:14:22Z",
+      "side": 1,
+      "message": "Does this need root or sudo?",
+      "range": {
+        "startLine": 181,
+        "startChar": 34,
+        "endLine": 181,
+        "endChar": 76
+      },
+      "revId": "9cfe05f0dcf375127d88fd6006ceb5b3393f108e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
