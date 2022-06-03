@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6bb5d8d6_8030cb9d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-06-03T18:57:58Z",
+      "side": 1,
+      "message": "I\u0027m not sure who would be familiar with qemu. This is not the final version either, this might change a lot based on how the bots react. Adding friedman@ based on a python [script](https://source.corp.google.com/chops_infra_internal/infra_internal/ccompute/images/win10/create_and_run_vm.py) I found.",
+      "parentUuid": "9a650b39_2b4f266f",
+      "revId": "0cfe7f1bf2ade926a3d371f31aaa61a750cf071e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "36949c3e_18ca516e",
@@ -48,6 +66,24 @@
       "writtenOn": "2022-06-02T00:43:59Z",
       "side": 1,
       "message": "nit: frozenset",
+      "revId": "0cfe7f1bf2ade926a3d371f31aaa61a750cf071e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5940b37b_8a2948ef",
+        "filename": "recipes/recipe_modules/qemu/api.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-06-03T18:57:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "36949c3e_18ca516e",
       "revId": "0cfe7f1bf2ade926a3d371f31aaa61a750cf071e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "261faaa3_c1533786",
+        "filename": "recipes/recipe_modules/qemu/api.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-06-03T18:57:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0717e568_c708548d",
+      "revId": "0cfe7f1bf2ade926a3d371f31aaa61a750cf071e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a89f4a62_d29043ab",
@@ -82,6 +136,42 @@
       "writtenOn": "2022-06-02T00:43:59Z",
       "side": 1,
       "message": "imo, have a @property for this; Otherwise if \u0027workdir\u0027 changes somehow, _disks would currently be stuck.",
+      "revId": "0cfe7f1bf2ade926a3d371f31aaa61a750cf071e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77b8d6b2_1c4a156b",
+        "filename": "recipes/recipe_modules/qemu/api.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-06-03T18:57:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a89f4a62_d29043ab",
+      "revId": "0cfe7f1bf2ade926a3d371f31aaa61a750cf071e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7eb4b17a_ff86ba91",
+        "filename": "recipes/recipe_modules/qemu/api.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-06-03T18:57:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a89f4a62_d29043ab",
       "revId": "0cfe7f1bf2ade926a3d371f31aaa61a750cf071e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -103,6 +193,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7b2e7ee_77f9bf0d",
+        "filename": "recipes/recipe_modules/qemu/api.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-06-03T18:57:58Z",
+      "side": 1,
+      "message": "Thanks",
+      "parentUuid": "c0c54237_258a4809",
+      "revId": "0cfe7f1bf2ade926a3d371f31aaa61a750cf071e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a0b97f95_b5ebafb8",
@@ -116,6 +224,30 @@
       "writtenOn": "2022-06-02T00:43:59Z",
       "side": 1,
       "message": "make the default value be `()` (which is immutable and iterable) instead of None.\n\nI would use \u0027sequence\u0027 rather than \u0027list\u0027 (since tuples, sets, frozensets, generators, etc. would also work)",
+      "range": {
+        "startLine": 63,
+        "startChar": 19,
+        "endLine": 63,
+        "endChar": 23
+      },
+      "revId": "0cfe7f1bf2ade926a3d371f31aaa61a750cf071e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63b1c356_070f8e8d",
+        "filename": "recipes/recipe_modules/qemu/api.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-06-03T18:57:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a0b97f95_b5ebafb8",
       "range": {
         "startLine": 63,
         "startChar": 19,
@@ -163,6 +295,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "30dfd169_3136acf4",
+        "filename": "recipes/recipe_modules/qemu/api.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-06-03T18:57:58Z",
+      "side": 1,
+      "message": "I gave this a try. I\u0027d have to make the python script call `du` again. Every python solution I tried is off from the estimate provided by `du` (It is less than the `du` estimate). This is probably because it is desirable to have the size on disk for all the things that we want to copy to new disk. The size on disk for a file is not equal to the size of the file and can be slightly bigger.\n\nI realized that du can accept multiple paths as input and this simplifies things a bit. I don\u0027t think the new solution requires a resource script. Lemme know what you think",
+      "parentUuid": "b25a8238_ea21c82c",
+      "revId": "0cfe7f1bf2ade926a3d371f31aaa61a750cf071e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f72478bb_81ef4087",
         "filename": "recipes/recipe_modules/qemu/api.py",
         "patchSetId": 5
@@ -180,6 +330,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "47c4f22d_36dccb6f",
+        "filename": "recipes/recipe_modules/qemu/api.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-06-03T18:57:58Z",
+      "side": 1,
+      "message": "I\u0027m not sure. changed to use path",
+      "parentUuid": "f72478bb_81ef4087",
+      "revId": "0cfe7f1bf2ade926a3d371f31aaa61a750cf071e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3db4e33b_f4d51a05",
         "filename": "recipes/recipe_modules/qemu/api.py",
         "patchSetId": 5
@@ -191,6 +359,24 @@
       "writtenOn": "2022-06-02T00:43:59Z",
       "side": 1,
       "message": "is it going to be a problem when the build crashes after mount but before unmount?",
+      "revId": "0cfe7f1bf2ade926a3d371f31aaa61a750cf071e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "621005a1_66be7183",
+        "filename": "recipes/recipe_modules/qemu/api.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-06-03T18:57:58Z",
+      "side": 1,
+      "message": "Yeah. I added some `try catch finally` blocks to avoid this",
+      "parentUuid": "3db4e33b_f4d51a05",
       "revId": "0cfe7f1bf2ade926a3d371f31aaa61a750cf071e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
