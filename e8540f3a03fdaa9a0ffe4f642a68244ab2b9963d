@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "06b11817_8605ee6a",
+        "filename": "appengine/monorail/flaskregisterpages.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2022-06-03T20:54:53Z",
+      "side": 1,
+      "message": "It looks like https://source.chromium.org/chromium/infra/infra/+/main:appengine/monorail/project/projectexport.py;l\u003d24 extends `servlet` and doesn\u0027t seem to have a `ProcessFormData` method?\n\nI\u0027ve added the jsonFeed post function, but I\u0027m not sure it\u0027s used. Visiting https://monorail-dev.uc.r.appspot.com/p/monkeyrail/projectExport doesn\u0027t ever access a .do",
+      "parentUuid": "46ee179c_50bdfa73",
+      "revId": "e8540f3a03fdaa9a0ffe4f642a68244ab2b9963d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fc19a3ef_afcb1efc",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-06-02T22:48:53Z",
       "side": 1,
       "message": "nit: should we change this one?",
+      "revId": "e8540f3a03fdaa9a0ffe4f642a68244ab2b9963d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bdf76db_14bd39e4",
+        "filename": "appengine/monorail/framework/jsonfeed.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2022-06-03T20:54:53Z",
+      "side": 1,
+      "message": "I did it so make logs easier to read, but happy to revert.",
+      "parentUuid": "fc19a3ef_afcb1efc",
       "revId": "e8540f3a03fdaa9a0ffe4f642a68244ab2b9963d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
