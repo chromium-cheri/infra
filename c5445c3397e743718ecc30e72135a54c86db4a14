@@ -290,6 +290,24 @@
       "parentUuid": "30f67330_b402d75e",
       "revId": "c5445c3397e743718ecc30e72135a54c86db4a14",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c9aa913_1c01c076",
+        "filename": "build/build.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-06-03T02:30:06Z",
+      "side": 1,
+      "message": "Switched to use the new \u0027cipd export\u0027.",
+      "parentUuid": "5254b07b_f4fa0685",
+      "revId": "c5445c3397e743718ecc30e72135a54c86db4a14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
