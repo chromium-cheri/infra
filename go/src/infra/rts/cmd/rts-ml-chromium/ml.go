@@ -24,6 +24,8 @@ import (
 	"google.golang.org/protobuf/encoding/protojson"
 )
 
+var mlCli string = "ml_cli_logit.py"
+
 // A single test's stability for a day (Timestamp) including its identify
 // information
 type bqStabilityRow struct {
@@ -78,9 +80,39 @@ func (r bqStabilityRow) mlExample() mlExample {
 	}
 }
 
+// Trains a model by calling the cli with the provided file
+func trainMlModel(traingDataFile string, savedModelDir string) error {
+	cmd := exec.Command("python3",
+		mlCli,
+		"train",
+		"--train-data",
+		traingDataFile,
+		"--output",
+		savedModelDir,
+	)
+
+	var stdoutBuf bytes.Buffer
+	cmd.Stdout = &stdoutBuf
+	var errBuf bytes.Buffer
+	cmd.Stderr = &errBuf
+
+	err := cmd.Run()
+
+	fmt.Print("stdout from cli:\n")
+	fmt.Print(string(stdoutBuf.String()))
+
+	if err != nil {
+		fmt.Print("stderr from cli:\n")
+		fmt.Print(string(errBuf.String()))
+		return err
+	}
+
+	return nil
+}
+
 // Uses the ml cli to make predictions. Passes the dataframes to the cli through
 // a file to avoid command line argument limits
-func fileInferMlModel(rows []mlExample, savedModelDir string, cli string) ([]float64, error) {
+func fileInferMlModel(rows []mlExample, savedModelDir string) ([]float64, error) {
 	featuresFile, err := ioutil.TempFile("predictions", "PsFeatures_thread*.csv")
 	if err != nil {
 		return nil, err
@@ -131,7 +163,7 @@ func fileInferMlModel(rows []mlExample, savedModelDir string, cli string) ([]flo
 	csvWriter.WriteAll(csvData)
 
 	cmd := exec.Command("python3",
-		cli,
+		mlCli,
 		"predict",
 		"--file",
 		featureFileName,
