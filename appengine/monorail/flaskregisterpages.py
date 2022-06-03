@@ -9,11 +9,11 @@ import settings
 
 import flask
 
-from features import banspammer
+from features import banspammer, inboundemail
 from features import hotlistcreate
 from features import savedqueries
 from features import userhotlists
-from framework import banned
+from framework import banned, warmup
 from framework import reap
 from framework import deleteusers
 from framework import excessiveactivity
@@ -551,3 +551,27 @@ class ServletRegistry(object):
       flaskapp_backend.add_url_rule(rule[0], view_func=rule[1], methods=rule[2])
 
     return flaskapp_backend
+
+  # pylint: disable=unused-argument
+  def RegisterAHUrl(self, service):
+    flaskapp_ah = flask.Flask(__name__)
+    _AH_URL = [
+        ('/warmup', warmup.Warmup(services=service).GetWarmup, ['GET']),
+        ('/warmup.do', warmup.Warmup(services=service).PostWarmup, ['POST']),
+        ('/start', warmup.Start(services=service).GetStart, ['GET']),
+        ('/start.do', warmup.Start(services=service).PostStart, ['POST']),
+        ('/start', warmup.Stop(services=service).GetStop, ['GET']),
+        ('/start.do', warmup.Stop(services=service).PostStop, ['POST']),
+        (
+            '/bounce',
+            inboundemail.BouncedEmail(services=service).postBouncedEmail,
+            ['POST']),
+        (
+            '/mail/<string:project_addr>',
+            inboundemail.InboundEmail(services=service).HandleInboundEmail,
+            ['GET', 'POST'])
+    ]
+
+    flaskapp_ah = self._AddFlaskUrlRules(flaskapp_ah, _AH_URL)
+
+    return flaskapp_ah
