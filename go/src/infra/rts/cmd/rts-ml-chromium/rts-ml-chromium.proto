@@ -1,0 +1,26 @@
+
+// Copyright 2022 The Chromium Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+syntax = "proto3";
+
+package main;
+
+option go_package = "main.rts;main";
+
+message Stability {
+	int64 six_month_fail_count = 1;
+	int64 six_month_run_count = 2;
+	int64 one_month_fail_count = 3;
+	int64 one_month_run_count = 4;
+	int64 oneWeek_fail_count = 5;
+	int64 oneWeek_run_count = 6;
+}
+
+message TestStability {
+  string test_id = 1;
+  string builder = 2;
+  string test_suite = 3;
+  Stability stability = 4;
+}
