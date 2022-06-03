@@ -498,11 +498,11 @@ CREATE TABLE TestResults (
   -- The test result status.
   Status INT64 NOT NULL,
 
-  -- Whether the test verdict was exonerated, and if so, for what reason it
-  -- was exonerated.
+  -- The reasons (if any) the test verdict was exonerated.
+  -- If this array is empty, the test verdict was not exonerated.
   -- This field is stored denormalised. It is guaranteed to be the same for
   -- all results for a test variant in an ingested invocation.
-  ExonerationStatus INT64 NOT NULL,
+  ExonerationReasons ARRAY<INT64>,
 
   -- The following data is stored denormalised. It is guaranteed to be
   -- the same for all results for the ingested invocation.
