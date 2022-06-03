@@ -33,6 +33,24 @@
       "message": "I\u0027d recommend adding --disable-shared since we do not want to use the shared libraries for 3pp package builds.",
       "revId": "8bbc628f2e9dcc9718051e479cfa90d016a70bf1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06ee7a21_55fa0d12",
+        "filename": "3pp/pixman/install.sh",
+        "patchSetId": 60
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-06-03T04:55:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9fd1b152_f282d07b",
+      "revId": "8bbc628f2e9dcc9718051e479cfa90d016a70bf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
