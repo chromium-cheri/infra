@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a143ff77_d3601f5d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-06-03T00:15:03Z",
+      "side": 1,
+      "message": "@Yuxuan: Do we plan on merging GroupList and GroupDelete back into one class later, or fully separating them into two classes and removing the duplicate code?",
+      "revId": "92702d7e85fe10cd1349cecb4ae827e6a34856ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
