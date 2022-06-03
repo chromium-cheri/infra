@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "990595b9_11b8dd77",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2022-06-03T03:06:38Z",
+      "side": 1,
+      "message": "No, I guess nqmtuan@ is current owner of this service and better to ask for help from him.",
+      "parentUuid": "fffd8647_35638fdc",
+      "revId": "33f98c34b798283742deb1ea52d15116c2dd036a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fe1962be_7fe9ded5",
         "filename": "go/src/infra/appengine/test-results/frontend/upload.go",
         "patchSetId": 1
