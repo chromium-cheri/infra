@@ -11,6 +11,8 @@ import (
 	"fmt"
 	"os"
 	"testing"
+
+	"go.chromium.org/luci/common/api/gerrit"
 )
 
 type ExpectedFetch struct {
@@ -36,6 +38,7 @@ type MockClient struct {
 	ExpectedProjects map[string][]string
 	ExpectedLists    map[ExpectedPathParams][]string
 	ExpectedFileLogs map[ExpectedPathParams][]Commit
+	ExpectedQuery    map[string][]*gerrit.Change
 }
 
 func contains(arr []string, str string) bool {
@@ -156,4 +159,13 @@ func (c *MockClient) GetFileLog(ctx context.Context, host, project, ref, filepat
 		c.T.Fatalf("unexpected GetFileLog for %+v", expectedLog)
 	}
 	return commits, nil
+}
+
+// QueryChanges queries a gerrit host for changes matching the supplied query.
+func (c *MockClient) QueryChanges(ctx context.Context, host, query gerrit.ChangeQueryParams) ([]*gerrit.Change, error) {
+	changes, ok := c.ExpectedQuery[query.Query]
+	if !ok {
+		c.T.Fatalf("unexpected QueryChanges for %+v", query.Query)
+	}
+	return changes, nil
 }

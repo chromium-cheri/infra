@@ -5,8 +5,11 @@ package gerrit
 
 import (
 	"context"
+	"crypto/tls"
 	"encoding/base64"
+	"fmt"
 	"io/ioutil"
+	"net"
 	"net/http"
 	"net/http/httptest"
 	"path/filepath"
@@ -17,6 +20,7 @@ import (
 	"infra/cros/internal/assert"
 
 	"github.com/golang/mock/gomock"
+	"go.chromium.org/luci/common/api/gerrit"
 	gitpb "go.chromium.org/luci/common/proto/git"
 	gitilespb "go.chromium.org/luci/common/proto/gitiles"
 	"go.chromium.org/luci/common/proto/gitiles/mock_gitiles"
