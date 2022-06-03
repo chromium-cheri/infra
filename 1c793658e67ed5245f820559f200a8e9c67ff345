@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fcde5806_7760fbf6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-06-03T06:53:00Z",
+      "side": 1,
+      "message": "We might want to consider a strategy that detects this error and queries the 10,000 over a larger number of pages, as there is no guarantee the 10k test variants will be provided in less than 100 MiB (e.g. if each has 10 failures with a 1K failure reason each).",
+      "revId": "1c793658e67ed5245f820559f200a8e9c67ff345",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
