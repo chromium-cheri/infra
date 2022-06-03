@@ -105,6 +105,24 @@
       "parentUuid": "a20bc05f_4dbbaf84",
       "revId": "2ea2821e7fb4de53cb8657bb73638d881b4e9a63",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83bb1712_f01014a1",
+        "filename": "go/src/infra/tools/vpython_ng/pkg/wheels/pep425.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2022-06-03T04:32:54Z",
+      "side": 1,
+      "message": "We select intel on mac if multiple arch presented becuase before arm that must be power. But for universal2 we should prefer arm instead of intel (see pep425IsBetterMacPlatform).",
+      "parentUuid": "14507a20_e760d626",
+      "revId": "2ea2821e7fb4de53cb8657bb73638d881b4e9a63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
