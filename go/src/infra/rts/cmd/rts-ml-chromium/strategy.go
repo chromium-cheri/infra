@@ -9,6 +9,7 @@ import (
 	"fmt"
 	"math"
 	"path"
+	"path/filepath"
 	"regexp"
 	"strings"
 
@@ -113,7 +114,7 @@ func (r *selectRun) selectTests(ctx context.Context, skipTest func(string, strin
 		allRows = append(allRows, example)
 	}
 
-	predictions, err := fileInferMlModel(allRows, r.mlModelDir, r.cli)
+	predictions, err := fileInferMlModel(allRows, filepath.Join(r.ModelDir, "ml_model"))
 
 	for i := range predictions {
 		if predictions[i] > r.Strategy.MaxDistance {
@@ -280,7 +281,7 @@ func (r *createModelRun) evalStrategy() eval.Strategy {
 			examples[i] = example
 		}
 
-		predictions, err := fileInferMlModel(examples, r.mlModelDir, r.cli)
+		predictions, err := fileInferMlModel(examples, filepath.Join(r.modelDir, "ml_model"))
 
 		if err != nil {
 			return err
