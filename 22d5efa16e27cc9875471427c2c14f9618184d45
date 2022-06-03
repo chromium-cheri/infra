@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18e8f737_3b3efd29",
+        "filename": "appengine/monorail/flaskregisterpages.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 634,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2022-06-03T19:05:19Z",
+      "side": 1,
+      "message": "why are we creating a new function here ?\nIt looks like should be merge to the RegisterProjectUrl since they are under /p",
+      "revId": "22d5efa16e27cc9875471427c2c14f9618184d45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b531c88_6d8ffac5",
+        "filename": "appengine/monorail/tracker/issueoriginal.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2022-06-03T19:05:19Z",
+      "side": 1,
+      "message": "This PostIssueOriginal function is not necessary since we dont have the ProcessFormData func",
+      "revId": "22d5efa16e27cc9875471427c2c14f9618184d45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
