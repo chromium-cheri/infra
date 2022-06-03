@@ -141,6 +141,24 @@
       "parentUuid": "e87d36b8_cbf21342",
       "revId": "33f98c34b798283742deb1ea52d15116c2dd036a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cdbf1426_35542cb9",
+        "filename": "go/src/infra/appengine/test-results/frontend/upload.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-06-03T03:54:49Z",
+      "side": 1,
+      "message": "I am not familiar with the code either,but it looks like the error was coming from https://source.corp.google.com/chromium_infra/go/src/infra/appengine/test-results/frontend/upload.go;l\u003d180",
+      "parentUuid": "0aded8d1_e35aa0cd",
+      "revId": "33f98c34b798283742deb1ea52d15116c2dd036a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
