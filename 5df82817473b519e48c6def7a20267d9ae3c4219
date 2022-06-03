@@ -22,6 +22,30 @@
       },
       "revId": "5df82817473b519e48c6def7a20267d9ae3c4219",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e4e2482_24616c09",
+        "filename": "go/src/infra/appengine/weetbix/internal/testresults/span.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-06-03T04:03:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "38ba99e1_9066c9f0",
+      "range": {
+        "startLine": 316,
+        "startChar": 39,
+        "endLine": 316,
+        "endChar": 50
+      },
+      "revId": "5df82817473b519e48c6def7a20267d9ae3c4219",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
