@@ -96,3 +96,9 @@ class IssueOriginal(servlet.Servlet):
       self.abort(404, 'comment not found')
 
     return issue, comment
+
+  # def GetIssueOriginal(self, **kwargs):
+  #   return self.handler(**kwargs)
+
+  # def PostIssueOriginal(self, **kwargs):
+  #   return self.handler(**kwargs)
