@@ -52,15 +52,6 @@ func cmdSelect() *subcommands.Command {
 				The target fraction of bad changes to be caught by the selection strategy.
 				It must be a value in (0.0, 1.0) range.
 			`))
-			r.Flags.StringVar(&r.mlModelDir, "ml-model-dir", "", text.Doc(`
-				Path to the directory with the tensorflow SavedModel.
-				Normally it is coming from CIPD package "chromium/rts/model"
-				and precomputed by "rts-chromium create-model" command. By
-				default an ml model will not be applied
-			`))
-			r.Flags.StringVar(&r.cli, "cli", "", text.Doc(`
-				The python cli tool to interact with the model.
-			`))
 			r.Flags.BoolVar(&r.IgnoreExceptions, "ignore-exceptions", false, "For debugging. Whether we should ignore exceptions.")
 			return r
 		},
@@ -70,8 +61,6 @@ func cmdSelect() *subcommands.Command {
 type selectRun struct {
 	chromium.BaseSelectRun
 
-	mlModelDir     string
-	cli            string
 	stability      map[string]*TestStability
 	testToExamples map[string]*mlExample
 }
@@ -82,7 +71,7 @@ func (r *selectRun) Run(a subcommands.Application, args []string, env subcommand
 		return r.Done(errors.New("unexpected positional arguments"))
 	}
 
-	if err := r.mlValidateFlags(); err != nil {
+	if err := r.ValidateFlags(); err != nil {
 		return r.Done(err)
 	}
 
@@ -110,19 +99,6 @@ func (r *selectRun) Run(a subcommands.Application, args []string, env subcommand
 		err = nil
 	}
 	return r.Done(err)
-}
-
-func (r *selectRun) mlValidateFlags() error {
-	if err := r.ValidateFlags(); err != nil {
-		return err
-	}
-
-	switch {
-	case r.mlModelDir == "":
-		return errors.New("-ml-model-dir is required")
-	default:
-		return nil
-	}
 }
 
 // writeFilterFiles writes filter files in r.filterFilesDir directory.
@@ -175,7 +151,7 @@ func (r *selectRun) loadInput(ctx context.Context) error {
 	})
 
 	eg.Go(func() (err error) {
-		err = r.loadStability(filepath.Join(r.ModelDir, "stability.json"))
+		err = r.loadStability(filepath.Join(r.ModelDir, "test-stability.jsonl"))
 		return errors.Annotate(err, "failed to load stability info").Err()
 	})
 
