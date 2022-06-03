@@ -22,6 +22,30 @@
       },
       "revId": "57b876adfdd5f5f6dd10df66f2fd7ec88aa94748",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f7c4cff_95d0d4a7",
+        "filename": "recipes/recipes/infra_continuous.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-06-03T18:46:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f1b67c61_bd7864b0",
+      "range": {
+        "startLine": 247,
+        "startChar": 13,
+        "endLine": 247,
+        "endChar": 84
+      },
+      "revId": "57b876adfdd5f5f6dd10df66f2fd7ec88aa94748",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
