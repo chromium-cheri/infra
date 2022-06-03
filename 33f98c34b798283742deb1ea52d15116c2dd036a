@@ -159,6 +159,24 @@
       "parentUuid": "0aded8d1_e35aa0cd",
       "revId": "33f98c34b798283742deb1ea52d15116c2dd036a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d4384eb_a99e5593",
+        "filename": "go/src/infra/appengine/test-results/frontend/upload.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1476473
+      },
+      "writtenOn": "2022-06-03T15:52:48Z",
+      "side": 1,
+      "message": "Thanks! Do you think if it will be ok to remove the check? Or do you know who is maintaining the whitelist, and can that be updated?",
+      "parentUuid": "cdbf1426_35542cb9",
+      "revId": "33f98c34b798283742deb1ea52d15116c2dd036a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
