@@ -55,6 +55,9 @@ from search import backendsearch
 from tracker import componentcreate
 from tracker import fltconversion
 from tracker import issueadmin
+from tracker import issueentry
+from tracker import issuereindex
+from tracker import webcomponentspage
 
 
 class ServletRegistry(object):
@@ -296,6 +299,61 @@ class ServletRegistry(object):
         #     '/<string:project_name>/updates/list',
         #     projectupdates.ProjectUpdates(
         #         services=service).GetProjectUpdatesPage, ['GET']),
+        # (
+        #     '/<string:project_name>/issues/list',
+        #     webcomponentspage.WebComponentsPage(
+        #       services=service).GetIssueList,
+        #     ['GET']),
+        # (
+        #     '/<string:project_name>/issues/list',
+        #     webcomponentspage.WebComponentsPage(
+        #         services=service).PostIssueList, ['POST']),
+        # (
+        #     '/<string:project_name>/issues/reindex',
+        #     issuereindex.IssueReindex(services=service).GetIssueReindex,
+        #     ['GET']),
+        # (
+        #     '/<string:project_name>/issues/reindex',
+        #     issuereindex.IssueReindex(
+        #         services=service).PostIssueReindex, ['POST']),
+        # (
+        #     '/<string:project_name>/issues/detail/list',
+        #     issuedetailezt.FlipperList(services=service).GetFlipperList,
+        #     ['GET']),
+        # (
+        #     '/<string:project_name>/issues/detail/list',
+        #     issuedetailezt.FlipperList(
+        #         services=service).PostFlipperList, ['POST']),
+        # (
+        #     '/<string:project_name>/issues/detail/flipper',
+        #     issuedetailezt.FlipperIndex(services=service).GetFlipperIndex,
+        #     ['GET']),
+        # (
+        #     '/<string:project_name>/issues/detail/flipper',
+        #     issuedetailezt.FlipperList(
+        #         services=service).PostFlipperIndex, ['POST']),
+        # (
+        #     '/<string:project_name>/issues/wizard',
+        #     webcomponentspage.WebComponentsPage(
+        #         services=service).GetIssueWizard, ['GET']),
+        # (
+        #     '/<string:project_name>/issues/wizard',
+        #     webcomponentspage.WebComponentsPage(
+        #         services=service).PostIssueWizard, ['POST']),
+        # (
+        #     '/<string:project_name>/issues/entry',
+        #     issueentry.IssueEntry(services=service).GetIssueEntry, ['GET']),
+        # (
+        #     '/<string:project_name>/issues/entry',
+        #     issueentry.IssueEntry(services=service).PostIssueEntry, ['POST']),
+        # (
+        #     '/<string:project_name>/issues/entry_new',
+        #     webcomponentspage.WebComponentsPage(
+        #         services=service).GetIssueEntryNew, ['GET']),
+        # (
+        #     '/<string:project_name>/issues/entry_new',
+        #     webcomponentspage.WebComponentsPage(
+        #         services=service).PostIssueEntryNew, ['POST']),
     ]
     return self._AddFlaskUrlRules(flaskapp_project, _PROJECT_URLS)
 

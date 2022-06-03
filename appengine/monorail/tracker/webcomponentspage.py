@@ -60,6 +60,24 @@ class WebComponentsPage(servlet.Servlet):
        'old_ui_url': old_ui_url,
       }
 
+  # def GetIssueList(self, **kwargs):
+  #   return self.handler(**kwargs)
+
+  # def PostIssueList(self, **kwargs):
+  #   return self.handler(**kwargs)
+
+  # def GetIssueWizard(self, **kwargs):
+  #   return self.handler(**kwargs)
+
+  # def PostIssueWizard(self, **kwargs):
+  #   return self.handler(**kwargs)
+
+  # def GetIssueEntryNew(self, **kwargs):
+  #   return self.handler(**kwargs)
+
+  # def PostIssueEntryNew(self, **kwargs):
+  #   return self.handler(**kwargs)
+
 
 class ProjectListPage(WebComponentsPage):
 
