@@ -16,6 +16,23 @@
       "message": "I don\u0027t have a clear idea of how to test it without mocking cipd cli. But mocking cipd cli some how makes the test doesn\u0027t make a lot of sense...",
       "revId": "2ea2821e7fb4de53cb8657bb73638d881b4e9a63",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "594dd8c2_ed4001fa",
+        "filename": "go/src/infra/tools/vpython_ng/pkg/wheels/pep425.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-06-03T03:16:37Z",
+      "side": 1,
+      "message": "\"universal2\" is now also returned on both x86_64 and arm64. Will this confuse the implementation?",
+      "revId": "2ea2821e7fb4de53cb8657bb73638d881b4e9a63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
