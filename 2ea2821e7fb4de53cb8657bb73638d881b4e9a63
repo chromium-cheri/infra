@@ -87,6 +87,24 @@
       "parentUuid": "39451ddf_a9393802",
       "revId": "2ea2821e7fb4de53cb8657bb73638d881b4e9a63",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14507a20_e760d626",
+        "filename": "go/src/infra/tools/vpython_ng/pkg/wheels/pep425.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-06-03T04:27:01Z",
+      "side": 1,
+      "message": "I don\u0027t think it matters whether python was built as univeral2 or single-architecture. It will return both universal2 and the current architecture as compatible tags.\n\n(current architecture \u003d\u003d native architecture, except when running under rosetta)",
+      "parentUuid": "a20bc05f_4dbbaf84",
+      "revId": "2ea2821e7fb4de53cb8657bb73638d881b4e9a63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
