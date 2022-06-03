@@ -51,6 +51,24 @@
       "parentUuid": "594dd8c2_ed4001fa",
       "revId": "2ea2821e7fb4de53cb8657bb73638d881b4e9a63",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39451ddf_a9393802",
+        "filename": "go/src/infra/tools/vpython_ng/pkg/wheels/pep425.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-06-03T04:05:15Z",
+      "side": 1,
+      "message": "Yeah, it seems like for our purposes we can ignore universal2, because we don\u0027t build any universal2 wheels. Will returning the empty Platform() accomplish that?",
+      "parentUuid": "e2fa0db0_5283b2b8",
+      "revId": "2ea2821e7fb4de53cb8657bb73638d881b4e9a63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
