@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0482629_b7a80520",
+        "filename": "appengine/monorail/flaskregisterpages.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 634,
+      "author": {
+        "id": 1434285
+      },
+      "writtenOn": "2022-06-03T20:17:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "18e8f737_3b3efd29",
+      "revId": "22d5efa16e27cc9875471427c2c14f9618184d45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7b531c88_6d8ffac5",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-06-03T19:05:19Z",
       "side": 1,
       "message": "This PostIssueOriginal function is not necessary since we dont have the ProcessFormData func",
+      "revId": "22d5efa16e27cc9875471427c2c14f9618184d45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57a4d75a_66f34078",
+        "filename": "appengine/monorail/tracker/issueoriginal.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1434285
+      },
+      "writtenOn": "2022-06-03T20:17:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b531c88_6d8ffac5",
       "revId": "22d5efa16e27cc9875471427c2c14f9618184d45",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
