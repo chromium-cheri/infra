@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52e5577c_c46148e7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-06-03T03:33:55Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "2ec5ed37d5c377e7e300d8a5e412526dfac59bd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80b0f44e_4eed1fcb",
+        "filename": "go/src/infra/appengine/weetbix/internal/testresults/span.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-06-03T03:33:55Z",
+      "side": 1,
+      "message": "nit: duplicated \"directly\"",
+      "range": {
+        "startLine": 306,
+        "startChar": 19,
+        "endLine": 306,
+        "endChar": 47
+      },
+      "revId": "2ec5ed37d5c377e7e300d8a5e412526dfac59bd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
