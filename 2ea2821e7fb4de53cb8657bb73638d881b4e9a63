@@ -69,6 +69,24 @@
       "parentUuid": "e2fa0db0_5283b2b8",
       "revId": "2ea2821e7fb4de53cb8657bb73638d881b4e9a63",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a20bc05f_4dbbaf84",
+        "filename": "go/src/infra/tools/vpython_ng/pkg/wheels/pep425.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2022-06-03T04:16:39Z",
+      "side": 1,
+      "message": "PlatformForPEP425Tag in both old \u0026 new vpython implementation is only used for converting pep425tags from what we get and selected from venv to cipd platform. So it doesn\u0027t matter what pep425tags wheels have in vpython if I understand correctly. At the same time I realize we didn\u0027t update pep425IsBetterMacPlatform for mac arm. For a universal2 python will it return both arm and intel pep425tag as compatible tags?",
+      "parentUuid": "39451ddf_a9393802",
+      "revId": "2ea2821e7fb4de53cb8657bb73638d881b4e9a63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
