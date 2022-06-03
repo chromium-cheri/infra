@@ -55,6 +55,9 @@ from search import backendsearch
 from tracker import componentcreate
 from tracker import fltconversion
 from tracker import issueadmin
+from tracker import issueoriginal
+from tracker import issueexport
+from tracker import issueimport
 
 
 class ServletRegistry(object):
@@ -296,6 +299,34 @@ class ServletRegistry(object):
         #     '/<string:project_name>/updates/list',
         #     projectupdates.ProjectUpdates(
         #         services=service).GetProjectUpdatesPage, ['GET']),
+        # (
+        #     '/issues/original',
+        #     issueoriginal.IssueOriginal(services=service).GetIssueOriginal,
+        #     ['GET']),
+        # (
+        #     '/issues/export',
+        #     issueexport.IssueExport(services=service).GetIssueExport,
+        #     ['GET']),
+        # (
+        #     '/issues/export',
+        #     issueexport.IssueExport(services=service).PostIssueExport,
+        #     ['POST']),
+        # (
+        #     '/issues/export/json',
+        #     issueexport.IssueExportJSON(services=service).GetIssueExportJSON,
+        #     ['GET']),
+        # (
+        #     '/issues/export/json',
+        #     issueexport.IssueExport(services=service).PostIssueExportJSON,
+        #     ['POST']),
+        # (
+        #     '/issues/import',
+        #     issueimport.IssueImport(services=service).GetIssueImport,
+        #     ['GET']),
+        # (
+        #     '/issues/import',
+        #     issueimport.IssueImport(services=service).PostIssueImport,
+        #     ['POST']),
     ]
     return self._AddFlaskUrlRules(flaskapp_project, _PROJECT_URLS)
 
