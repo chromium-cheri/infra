@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8d16efb_f817fa60",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-06-03T03:59:58Z",
+      "side": 1,
+      "message": "Sorry for the big CL. If you don\u0027t feel comfortable reviewing it, please send to mwarton@ instead.",
+      "revId": "39870572ba2935843030a76e06049c68626060f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0be9d96d_24b67d5b",
+        "filename": "go/src/infra/appengine/weetbix/internal/clustering/proto/failure.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-06-03T03:59:58Z",
+      "side": 1,
+      "message": "I use a message here rather than a repeated ExonerationReason so that if we ever decide to ingest more details about each exoneration, we can add them to the message.",
+      "revId": "39870572ba2935843030a76e06049c68626060f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d58cb53_76e8465a",
+        "filename": "go/src/infra/appengine/weetbix/internal/clustering/proto/failure.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-06-03T03:59:58Z",
+      "side": 1,
+      "message": "I refactor these fields into their own message as this representation seems cleaner. Either the message is present and all the fields are populated, or presubmit_run is nil and none of the fields are there. This avoids having four optional fields which can each independently be null.",
+      "revId": "39870572ba2935843030a76e06049c68626060f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f835e580_b7d97257",
+        "filename": "go/src/infra/appengine/weetbix/proto/bq/clustered_failure_row.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-06-03T03:59:58Z",
+      "side": 1,
+      "message": "Changing the type of a proto field is normally not valid, but this one is not stored, it just defines the BigQuery schema. Our schema mapping tool maps an enum type to a string, so this should remain compatible. I use a string so that I don\u0027t need to keep the old enum, which had values with the same name as the new enum (OCCURS_ON_MAINLINE, etc.).",
+      "revId": "39870572ba2935843030a76e06049c68626060f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
