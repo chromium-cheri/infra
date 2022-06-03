@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f9d8455_f060313d",
+        "filename": "recipes/recipe_modules/qemu/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-06-03T21:35:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c05f43e_93834a1b",
+      "revId": "b3385f11dd733f0a59f561d37fe708de0784699c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b3b7d182_e6f0e023",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-06-02T00:49:11Z",
       "side": 1,
       "message": "is \u0027name\u0027 always going to be filepath-safe?",
+      "revId": "b3385f11dd733f0a59f561d37fe708de0784699c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04d588a8_3225bafc",
+        "filename": "recipes/recipe_modules/qemu/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-06-03T21:35:11Z",
+      "side": 1,
+      "message": "Yeah. That\u0027s the idea. A lot of things will fail if it is not",
+      "parentUuid": "b3b7d182_e6f0e023",
       "revId": "b3385f11dd733f0a59f561d37fe708de0784699c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "44c9e2ba_9c49ae85",
+        "filename": "recipes/recipe_modules/qemu/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-06-03T21:35:11Z",
+      "side": 1,
+      "message": "Looks like its limited to 108. TCP looks to be a better alternative. Changed to use tcp",
+      "parentUuid": "0316ecc5_9f66cf61",
+      "revId": "b3385f11dd733f0a59f561d37fe708de0784699c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "29bd55d3_44930652",
@@ -65,6 +119,24 @@
       "writtenOn": "2022-06-02T00:49:11Z",
       "side": 1,
       "message": "same question re: context",
+      "revId": "b3385f11dd733f0a59f561d37fe708de0784699c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38f2ea26_d54fb584",
+        "filename": "recipes/recipe_modules/qemu/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-06-03T21:35:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "29bd55d3_44930652",
       "revId": "b3385f11dd733f0a59f561d37fe708de0784699c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
