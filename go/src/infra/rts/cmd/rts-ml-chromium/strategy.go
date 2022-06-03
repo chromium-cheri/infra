@@ -17,6 +17,7 @@ import (
 
 	"infra/rts"
 	"infra/rts/filegraph/git"
+	"infra/rts/internal/chromium"
 	"infra/rts/presubmit/eval"
 	evalpb "infra/rts/presubmit/eval/proto"
 )
@@ -58,6 +59,157 @@ var (
 
 	disableRTS = errors.BoolTag{Key: errors.NewTagKey("skip RTS")}
 )
+
+// selectIndividualTests calls skipFile for individual tests that should be
+// skipped additionally using the provided ML model to infer features.
+// May return an error annotated with disableRTS tag and the message explaining
+// why RTS was disabled.
+func (r *selectRun) selectTests(ctx context.Context, skipTest func(string, string) error) (err error) {
+	// Disable RTS if the number of files is unusual.
+	if len(r.ChangedFiles) < chromium.MinChangedFiles || len(r.ChangedFiles) > chromium.MaxChangedFiles {
+		return errors.Reason(
+			"%d files were changed, which is outside of [%d, %d] range",
+			len(r.ChangedFiles),
+			chromium.MinChangedFiles,
+			chromium.MaxChangedFiles,
+		).Tag(disableRTS).Err()
+	}
+
+	// Check if any of the changed files requires all tests.
+	if !r.IgnoreExceptions {
+		for f := range r.ChangedFiles {
+			if requireAllTestsRegexp.MatchString(f) {
+				return errors.Reason(
+					"%q was changed, which matches regexp %s",
+					f,
+					requireAllTests,
+				).Tag(disableRTS).Err()
+			}
+		}
+	}
+
+	testToExamples, err := make(map[string]mlExample), nil
+	if err != nil {
+		return err
+	}
+
+	err = r.addGitDistanceFeatures()
+	if err != nil {
+		return err
+	}
+
+	err = r.addFileDistanceFeatures()
+	if err != nil {
+		return err
+	}
+
+	err = r.addStabilityFeatures()
+	if err != nil {
+		return err
+	}
+
+	var allRows []mlExample
+	for _, example := range testToExamples {
+		allRows = append(allRows, example)
+	}
+
+	predictions, err := fileInferMlModel(allRows, r.mlModelDir, r.cli)
+
+	for i := range predictions {
+		if predictions[i] > r.Strategy.MaxDistance {
+			err = skipTest(allRows[i].TestSuite, allRows[i].TestId)
+			if err != nil {
+				return err
+			}
+		}
+	}
+	return
+}
+
+func (r *selectRun) addStabilityFeatures() error {
+	for testName, testStability := range r.stability {
+		if _, ok := r.testToExamples[testName]; ok {
+			r.testToExamples[testName].SixMonthFailCount = testStability.Stability.SixMonthFailCount
+			r.testToExamples[testName].SixMonthRunCount = testStability.Stability.SixMonthRunCount
+			r.testToExamples[testName].OneMonthFailCount = testStability.Stability.OneMonthFailCount
+			r.testToExamples[testName].OneMonthRunCount = testStability.Stability.OneMonthRunCount
+			r.testToExamples[testName].OneWeekFailCount = testStability.Stability.OneWeekFailCount
+			r.testToExamples[testName].OneWeekRunCount = testStability.Stability.OneWeekRunCount
+		} else {
+			r.testToExamples[testName] = &mlExample{
+				SixMonthFailCount: testStability.Stability.SixMonthFailCount,
+				SixMonthRunCount:  testStability.Stability.SixMonthRunCount,
+				OneMonthFailCount: testStability.Stability.OneMonthFailCount,
+				OneMonthRunCount:  testStability.Stability.OneMonthRunCount,
+				OneWeekFailCount:  testStability.Stability.OneWeekFailCount,
+				OneWeekRunCount:   testStability.Stability.OneWeekRunCount,
+			}
+		}
+	}
+	return nil
+}
+
+func (r *selectRun) addGitDistanceFeatures() error {
+	r.Strategy.EdgeReader = &git.EdgeReader{
+		ChangeLogDistanceFactor:     1,
+		FileStructureDistanceFactor: 0,
+	}
+
+	r.Strategy.RunQuery(r.ChangedFiles.ToSlice(), func(fileName string, af rts.Affectedness) bool {
+		file, ok := r.TestFiles[fileName]
+		if !ok {
+
+			return true
+		}
+
+		for _, testName := range file.TestNames {
+
+			if _, ok := r.testToExamples[testName]; ok {
+				r.testToExamples[testName].UseGitDistance = true
+				r.testToExamples[testName].GitDistance = af.Distance
+			} else {
+				r.testToExamples[testName] = &mlExample{
+					UseGitDistance: true,
+					GitDistance:    af.Distance,
+				}
+			}
+		}
+
+		return true
+	})
+	return nil
+}
+
+func (r *selectRun) addFileDistanceFeatures() error {
+	r.Strategy.EdgeReader = &git.EdgeReader{
+		ChangeLogDistanceFactor:     0,
+		FileStructureDistanceFactor: 1,
+	}
+
+	r.Strategy.RunQuery(r.ChangedFiles.ToSlice(), func(fileName string, af rts.Affectedness) bool {
+		file, ok := r.TestFiles[fileName]
+		if !ok {
+			// We don't have test file info for the test, skip it
+			return true
+		}
+
+		for _, test_name := range file.TestNames {
+			// Set the distances for all rows that use this file
+			if _, ok := r.testToExamples[test_name]; ok {
+				r.testToExamples[test_name].UseFileDistance = true
+				r.testToExamples[test_name].FileDistance = af.Distance
+			} else {
+				r.testToExamples[test_name] = &mlExample{
+					UseFileDistance: true,
+					FileDistance:    af.Distance,
+				}
+			}
+		}
+		// This file too close to skip it.
+		return true
+	})
+	return nil
+}
 
 func (r *createModelRun) evalStrategy() eval.Strategy {
 	onTestNotFound := func(ctx context.Context, tv *evalpb.TestVariant) {
