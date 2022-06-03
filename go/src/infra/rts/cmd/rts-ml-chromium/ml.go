@@ -5,10 +5,12 @@
 package main
 
 import (
+	"bufio"
 	"bytes"
 	"context"
 	"encoding/csv"
 	"fmt"
+	"io"
 	"io/ioutil"
 	"os"
 	"os/exec"
@@ -19,6 +21,7 @@ import (
 	"cloud.google.com/go/bigquery"
 	"go.chromium.org/luci/common/errors"
 	"google.golang.org/api/iterator"
+	"google.golang.org/protobuf/encoding/protojson"
 )
 
 // A single test's stability for a day (Timestamp) including its identify
@@ -230,6 +233,103 @@ func queryStability(ctx context.Context, bqClient *bigquery.Client, builder stri
 		}
 
 		rows = append(rows, *row)
+	}
+}
+
+// ReadCurrentStability reads TestStability written by writeTestFilesFrom().
+func ReadCurrentStability(r io.Reader, callback func(*TestStability) error) error {
+	scan := bufio.NewScanner(r)
+	scan.Buffer(nil, 1e7) // 10 MB.
+	for scan.Scan() {
+		testStability := &TestStability{}
+		if err := protojson.Unmarshal(scan.Bytes(), testStability); err != nil {
+			return err
+		}
+		if err := callback(testStability); err != nil {
+			return err
+		}
+	}
+	return scan.Err()
+}
+
+// WriteCurrentStability writes TestStability protobuf messages to w in JSON Lines format.
+func WriteCurrentStability(ctx context.Context, builder string, testSuite string, bqClient *bigquery.Client, w io.Writer) error {
+	// Grab all tests in the past 1 week.
+	q := bqClient.Query(`
+	WITH test_ids as (
+		SELECT
+			ds.test_id test_id,
+			ds.variant_hash variant_hash,
+			ANY_VALUE(SUBSTR((SELECT v FROM ds.testVariant.variant v WHERE v LIKE 'builder:%'), 9)) as builder,
+			ANY_VALUE(SUBSTR((SELECT v FROM ds.testVariant.variant v WHERE v LIKE 'test_suite:%'), 12)) as test_suite,
+		FROM chrome-trooper-analytics.test_results.daily_summary ds
+		WHERE day BETWEEN
+		  TIMESTAMP_SUB(TIMESTAMP_TRUNC(CURRENT_TIMESTAMP(), DAY), INTERVAL 181 DAY) AND
+		  TIMESTAMP_SUB(TIMESTAMP_TRUNC(CURRENT_TIMESTAMP(), DAY), INTERVAL 1 DAY)
+		GROUP BY ds.test_id, variant_hash
+		HAVING
+			("" = @query_test_suite OR test_suite = @query_test_suite)
+			AND ("" = @query_builder OR builder = @query_builder)
+	)
+
+	SELECT
+		tid.test_id TestId,
+		tid.builder as Builder,
+		tid.test_suite as TestSuite,
+		(
+		SELECT AS STRUCT
+			IFNULL(SUM(ARRAY_LENGTH(dds.patchsets_with_failures)), 0) AS SixMonthFailCount,
+			IFNULL(SUM(dds.run_count), 0) AS SixMonthRunCount,
+			# Note the extra day is to account for lag between collecting the data and a new model being generated
+			IFNULL(SUM(IF(dds.day >= TIMESTAMP_SUB(TIMESTAMP_TRUNC(CURRENT_TIMESTAMP(), DAY), INTERVAL 31 DAY), ARRAY_LENGTH(dds.patchsets_with_failures), 0)), 0) AS OneMonthFailCount,
+			IFNULL(SUM(IF(dds.day >= TIMESTAMP_SUB(TIMESTAMP_TRUNC(CURRENT_TIMESTAMP(), DAY), INTERVAL 31 DAY), dds.run_count, 0)), 0) AS OneMonthRunCount,
+			IFNULL(SUM(IF(dds.day >= TIMESTAMP_SUB(TIMESTAMP_TRUNC(CURRENT_TIMESTAMP(), DAY), INTERVAL 8 DAY), ARRAY_LENGTH(dds.patchsets_with_failures), 0)), 0) AS OneWeekFailCount,
+			IFNULL(SUM(IF(dds.day >= TIMESTAMP_SUB(TIMESTAMP_TRUNC(CURRENT_TIMESTAMP(), DAY), INTERVAL 8 DAY), dds.run_count, 0)), 0) AS OneWeekRunCount,
+		FROM chrome-trooper-analytics.test_results.daily_summary dds
+		WHERE day BETWEEN
+			TIMESTAMP_SUB(TIMESTAMP_TRUNC(CURRENT_TIMESTAMP(), DAY), INTERVAL 181 DAY) AND
+			TIMESTAMP_SUB(TIMESTAMP_TRUNC(CURRENT_TIMESTAMP(), DAY), INTERVAL 1 DAY)
+			AND dds.test_id = tid.test_id
+			AND dds.variant_hash = tid.variant_hash
+		) as Stability,
+	FROM test_ids tid
+	`)
+	q.Parameters = []bigquery.QueryParameter{
+		{Name: "query_builder", Value: builder},
+		{Name: "query_test_suite", Value: testSuite},
+	}
+
+	it, err := q.Read(ctx)
+	if err != nil {
+		return err
+	}
+	return writeStabilityFrom(ctx, w, it.Next)
+}
+
+func writeStabilityFrom(ctx context.Context, w io.Writer, source func(dest interface{}) error) error {
+	test := &TestStability{}
+	for {
+		if ctx.Err() != nil {
+			return ctx.Err()
+		}
+		// Read the next row.
+		switch err := source(test); {
+		case err == iterator.Done:
+			return ctx.Err()
+		case err != nil:
+			return err
+		}
+
+		jsonBytes, err := protojson.Marshal(test)
+		if err != nil {
+			return err
+		}
+		if _, err := w.Write(jsonBytes); err != nil {
+			return err
+		}
+		if _, err := fmt.Fprintln(w); err != nil {
+			return err
+		}
 	}
 }
 
