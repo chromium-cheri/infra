@@ -79,7 +79,7 @@ func cmdCreateModel(authOpt *auth.Options) *subcommands.Command {
 }
 
 type createModelRun struct {
-	baseCommandRun
+	chromium.BaseCommandRun
 	modelDir string
 
 	checkout    string
@@ -126,18 +126,18 @@ func (r *createModelRun) validateFlags() error {
 func (r *createModelRun) Run(a subcommands.Application, args []string, env subcommands.Env) int {
 	ctx := cli.GetContext(a, r, env)
 	if len(args) != 0 {
-		return r.done(errors.New("unexpected positional arguments"))
+		return r.Done(errors.New("unexpected positional arguments"))
 	}
 	if err := r.validateFlags(); err != nil {
-		return r.done(err)
+		return r.Done(err)
 	}
 
 	var err error
 	if r.bqClient, err = chromium.NewBQClient(ctx, auth.NewAuthenticator(ctx, auth.InteractiveLogin, *r.authOpt)); err != nil {
-		return r.done(errors.Annotate(err, "failed to create BigQuery client").Err())
+		return r.Done(errors.Annotate(err, "failed to create BigQuery client").Err())
 	}
 
-	return r.done(r.writeModel(ctx, r.modelDir))
+	return r.Done(r.writeModel(ctx, r.modelDir))
 }
 
 // writeModel writes the model files to the directory.
@@ -179,6 +179,10 @@ func (r *createModelRun) writeFileGraphModel(ctx context.Context, dir string) er
 
 	}
 
+	if err := r.writeCurrentStability(ctx, dir); err != nil {
+		return errors.Annotate(err, "failed to write strategy config").Err()
+	}
+
 	if err := r.writeStrategyConfig(ctx, dir); err != nil {
 		return errors.Annotate(err, "failed to write strategy config").Err()
 	}
@@ -198,6 +202,17 @@ func (r *createModelRun) writeFileGraph(ctx context.Context, fileName string) er
 		return err
 	}
 	return bufW.Flush()
+}
+
+// writeStrategyConfig computes and writes the GitBasedStrategyConfig.
+func (r *createModelRun) writeCurrentStability(ctx context.Context, dir string) error {
+	f, err := os.Create(filepath.Join(dir, "stability.json"))
+	if err != nil {
+		return err
+	}
+	defer f.Close()
+	bufW := bufio.NewWriter(f)
+	return WriteCurrentStability(ctx, r.builder, r.testSuite, r.bqClient, bufW)
 }
 
 // writeStrategyConfig computes and writes the GitBasedStrategyConfig.
