@@ -16,6 +16,24 @@
       "message": "Do we need update inventory to in CSA? was it deprocated?",
       "revId": "8dd3c5db8c9f65d79d2df2c105567e8c1194fb97",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5d49dca_5608a7dd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-06-03T18:04:07Z",
+      "side": 1,
+      "message": "I\u0027m not sure. Xixuan, can this functionality just be removed?",
+      "parentUuid": "d18b378c_81584d19",
+      "revId": "8dd3c5db8c9f65d79d2df2c105567e8c1194fb97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
