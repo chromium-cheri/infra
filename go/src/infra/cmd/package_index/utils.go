@@ -195,6 +195,11 @@ func setVnameForFile(vnameProto *kpb.VName, filepath, defaultCorpus string) {
 		filepath = filepath[4:]
 	}
 
+	// For chromiumos, generated files are stored in different folder. blah blah
+	if *projectFlag == "chromiumos" && (strings.HasPrefix(filepath, "chroot/") || strings.HasPrefix(filepath, "src/out/")) {
+		filepath = "gen/amd64-generic/" + filepath
+	}
+
 	vnameProto.Corpus = defaultCorpus
 	vnameProto.Path = filepath
 	for _, prefix := range rootModifiers {

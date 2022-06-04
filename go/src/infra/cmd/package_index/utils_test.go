@@ -335,6 +335,24 @@ func TestSetVname(t *testing.T) {
 		Convey("With ChromiumOS", func() {
 			*projectFlag = "chromiumos"
 
+			Convey("Filepath has chroot prefix", func() {
+				p := "chroot/rest/of/path"
+				setVnameForFile(&vnameProto, p, defaultCorpus)
+
+				Convey("Should modify vnameProto with special/external settings", func() {
+					So(vnameProto.Path, ShouldEqual, "gen/amd64-generic/chroot/rest/of/path")
+				})
+			})
+
+			Convey("Filepath has out dir prefix", func() {
+				p := "src/out/rest/of/path"
+				setVnameForFile(&vnameProto, p, defaultCorpus)
+
+				Convey("Should modify vnameProto with special/external settings", func() {
+					So(vnameProto.Path, ShouldEqual, "gen/amd64-generic/src/out/rest/of/path")
+				})
+			})
+
 			Convey("Filepath has no special corpus with src prefix", func() {
 				p := "src/build/rest/of/path"
 				setVnameForFile(&vnameProto, p, defaultCorpus)
