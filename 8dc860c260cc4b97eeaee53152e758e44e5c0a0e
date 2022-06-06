@@ -16,6 +16,24 @@
       "message": "typo: candidatePLatform -\u003e candidatePlatform",
       "revId": "8dc860c260cc4b97eeaee53152e758e44e5c0a0e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b311cad9_5385b7d8",
+        "filename": "go/src/infra/tools/vpython_ng/pkg/wheels/pep425.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2022-06-06T01:09:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f1964df2_866f32ba",
+      "revId": "8dc860c260cc4b97eeaee53152e758e44e5c0a0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
