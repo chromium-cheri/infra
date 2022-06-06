@@ -55,6 +55,9 @@ from search import backendsearch
 from tracker import componentcreate
 from tracker import fltconversion
 from tracker import issueadmin
+from tracker import issueoriginal
+from tracker import issueexport
+from tracker import issueimport
 
 
 class ServletRegistry(object):
@@ -276,6 +279,30 @@ class ServletRegistry(object):
         #     '/<string:project_name>/components/create.do',
         #     componentcreate.ComponentCreate(
         #         services=service).PostComponentCreatePage, ['POST']),
+        # (
+        #     '<string:project_name>/issues/export',
+        #     issueexport.IssueExport(services=service).GetIssueExport,
+        #     ['GET']),
+        # (
+        #     '<string:project_name>/issues/export/json',
+        #     issueexport.IssueExportJSON(services=service).GetIssueExportJSON,
+        #     ['GET']),
+        # (
+        #     '<string:project_name>/issues/export/json.do',
+        #     issueexport.IssueExport(services=service).PostIssueExportJSON,
+        #     ['POST']),
+        # (
+        #     '<string:project_name>/issues/import',
+        #     issueimport.IssueImport(services=service).GetIssueImport,
+        #     ['GET']),
+        # (
+        #     '<string:project_name>/issues/import.do',
+        #     issueimport.IssueImport(services=service).PostIssueImport,
+        #     ['POST']),
+        # (
+        #     '<string:project_name>/issues/original',
+        #     issueoriginal.IssueOriginal(services=service).GetIssueOriginal,
+        #     ['GET']),
         # (
         #     '/<string:project_name>/people/list',
         #     peoplelist.PeopleList(services=service).GetPeopleListPage,
