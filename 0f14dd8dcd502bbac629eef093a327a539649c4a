@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa2a1891_8a8523ad",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-06-06T03:34:05Z",
+      "side": 1,
+      "message": "I think it is confusing for users of the table that there are columns which are not being populated (note: those columns will continue to exist in newer partitions, not just old ones).\n\nI am okay if you want to defer the deletion, but with the changes proposed in previous CLs, the old columns won\u0027t be populated during re-clustering either.\n\n(Overall, my judgement was hard data break with column deletion will get us to the desired end state with the least effort. Given external uses of clustered_failures is minimal and only 7 days of data is exposed on the UI, the customer impact seems acceptable.)",
+      "parentUuid": "409884dd_7d3720bd",
+      "revId": "0f14dd8dcd502bbac629eef093a327a539649c4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4135dad1_e0370393",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-06-06T03:20:06Z",
       "side": 1,
       "message": "This CL doesn\u0027t touch presubmit_run_cls and is_exonerated columns, are these left over from previous CLs?",
+      "revId": "0f14dd8dcd502bbac629eef093a327a539649c4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47ca0aeb_b9dbb441",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-06-06T03:34:05Z",
+      "side": 1,
+      "message": "https://chromium-review.googlesource.com/c/infra/infra/+/3689090/6 deals with presubmit_run_cls.\n\nBut we can\u0027t delete it until the previous CL (which switches the usage from presubmit_run_cls to changelists, and exoneration_status to exonerations) lands:\nhttps://chromium-review.googlesource.com/c/infra/infra/+/3691212\n\nis_exoneration is an old column that predates exoneration_status. It hasn\u0027t been populated for a while. We\u0027ll clean that one up too.",
+      "parentUuid": "4135dad1_e0370393",
       "revId": "0f14dd8dcd502bbac629eef093a327a539649c4a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
