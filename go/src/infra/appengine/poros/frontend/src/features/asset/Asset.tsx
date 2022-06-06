@@ -32,6 +32,8 @@ import {
 } from './assetSlice';
 import { useAppSelector, useAppDispatch } from '../../app/hooks';
 import { AssetResourceModel } from '../../api/asset_resource_service';
+import { ResourceModel } from '../../api/resource_service';
+import { queryResourceAsync } from '../resource/resourceSlice';
 
 export const Asset = () => {
   const name: string = useAppSelector((state) => state.asset.record.name);
@@ -43,7 +45,9 @@ export const Asset = () => {
   const assetResources: AssetResourceModel[] = useAppSelector(
     (state) => state.asset.assetResources
   );
+  const resources: ResourceModel[] = useAppSelector((state) => state.asset.resources);
   const dispatch = useAppDispatch();
+  dispatch(queryResourceAsync({ pageSize: 100, pageToken: '' }));
 
   const handleSaveClick = (
     name: string,
@@ -89,8 +93,7 @@ export const Asset = () => {
               variant="outlined"
               placeholder="Type"
             >
-              <MenuItem value={'dummy1'}> Dummy1 </MenuItem>
-              <MenuItem value={'dummy2'}> Dummy2 </MenuItem>
+              {resources.map((resource) => renderMenuItem(resource.name, resource.resourceId))}
             </Select>
           </FormControl>
         </Grid>
