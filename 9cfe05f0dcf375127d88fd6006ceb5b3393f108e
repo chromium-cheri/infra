@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c8b6c43c_7637615c",
+        "filename": "recipes/recipe_modules/qemu/api.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1306133
+      },
+      "writtenOn": "2022-06-06T16:32:52Z",
+      "side": 1,
+      "message": "WinPE can and I beleive will format the virtual drive created for installing the OS.\n\nThe online builder has to create a dynamic dependencies ISO to attach to the VM giving it access to remote resources during its build.\n\nI think anush is just providing options to prevent code changes down the road but I would agree we will most likely not need most or all but ntfs at the moment.",
+      "parentUuid": "c70a3c08_9cf48cd3",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 2
+      },
+      "revId": "9cfe05f0dcf375127d88fd6006ceb5b3393f108e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5776c0d8_b0d5ece9",
         "filename": "recipes/recipe_modules/qemu/api.py",
         "patchSetId": 8
