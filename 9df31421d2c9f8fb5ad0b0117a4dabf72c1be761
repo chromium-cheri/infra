@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "400ee92b_54f5a6a4",
+        "filename": "appengine/monorail/flaskregisterpages.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2022-06-06T17:13:28Z",
+      "side": 1,
+      "message": "maybe we should reorder it. put the /export/json and /export/json.do together to make it easy track",
+      "revId": "9df31421d2c9f8fb5ad0b0117a4dabf72c1be761",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2edea838_5fd313ba",
+        "filename": "appengine/monorail/tracker/issueexport.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2022-06-06T17:13:28Z",
+      "side": 1,
+      "message": "Update the TODO comment",
+      "revId": "9df31421d2c9f8fb5ad0b0117a4dabf72c1be761",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d511dd26_fb85fd21",
+        "filename": "appengine/monorail/tracker/issueoriginal.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2022-06-06T17:13:28Z",
+      "side": 1,
+      "message": "from framework import flaskServlet",
+      "revId": "9df31421d2c9f8fb5ad0b0117a4dabf72c1be761",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
