@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a60e987_a4b9a95d",
+        "filename": "go/src/infra/appengine/weetbix/internal/clustering/ingestion/ingest.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-06-06T06:37:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "051a8fe3_adf4e228",
+      "range": {
+        "startLine": 45,
+        "startChar": 57,
+        "endLine": 46,
+        "endChar": 38
+      },
+      "revId": "c6e546ce38401899e4f295a63f2b668f2aec7150",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ccfb2658_dea44912",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-06-06T04:36:39Z",
       "side": 1,
       "message": "where\u0027s 30?",
+      "range": {
+        "startLine": 25,
+        "startChar": 12,
+        "endLine": 25,
+        "endChar": 14
+      },
+      "revId": "c6e546ce38401899e4f295a63f2b668f2aec7150",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de095f6d_942fea8a",
+        "filename": "go/src/infra/appengine/weetbix/internal/clustering/proto/failure.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-06-06T06:37:02Z",
+      "side": 1,
+      "message": "Good catch. Done.",
+      "parentUuid": "ccfb2658_dea44912",
       "range": {
         "startLine": 25,
         "startChar": 12,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0944c8d_53e6bc3f",
+        "filename": "go/src/infra/appengine/weetbix/internal/clustering/proto/failure.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-06-06T06:37:02Z",
+      "side": 1,
+      "message": "This was the main reason:\ngo/apidosdonts#use-different-messages\n\nFor the purposes of this, the BigQuery proto is similiar to an API proto in that clients may depend on it (i.e. clients may depend on the BigQuery schema). The storage proto is designed to be internal to allow evolution of the internal stored representation.\nHowever, although convenient (?) it is not strictly necessary at lower levels like this -- it is the top-level protos that must be different.\n\nIf you feel strongly about this, reopen this and I\u0027ll change this message to a weetbix.v1.TestExoneration that I use from both.",
+      "parentUuid": "1a1f0331_e97aa871",
+      "range": {
+        "startLine": 168,
+        "startChar": 8,
+        "endLine": 168,
+        "endChar": 23
+      },
+      "revId": "c6e546ce38401899e4f295a63f2b668f2aec7150",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6333ab47_70bc7a3e",
@@ -89,6 +161,47 @@
         "endLine": 398,
         "endChar": 36
       },
+      "revId": "c6e546ce38401899e4f295a63f2b668f2aec7150",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4343ea26_3923d1b6",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/resultingester/ingest_test_results.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-06-06T06:37:02Z",
+      "side": 1,
+      "message": "This was just a note to remind me to apply this cap that I forgot to delete.\nAs you\u0027ve spotted, I\u0027ve done it, so I\u0027m going to delete it.\n\nAdded the comment you suggested.",
+      "parentUuid": "6333ab47_70bc7a3e",
+      "range": {
+        "startLine": 398,
+        "startChar": 33,
+        "endLine": 398,
+        "endChar": 36
+      },
+      "revId": "c6e546ce38401899e4f295a63f2b668f2aec7150",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74201bc9_4fb8c532",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/resultingester/ingest_test_results.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-06-06T06:37:02Z",
+      "side": 1,
+      "message": "Oops, meant to delete all this.",
       "revId": "c6e546ce38401899e4f295a63f2b668f2aec7150",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -116,6 +229,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9580c2b5_10131e18",
+        "filename": "go/src/infra/appengine/weetbix/pbutil/resultdb.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-06-06T06:37:02Z",
+      "side": 1,
+      "message": "Thank you, I\u0027m glad we caught this. Weetbix *clustering* only ingests unexpected failures but Weetbix *test history* ingests everything. So we need this status.\n\nAlong these lines, the existing exoneration reasons populated into TestResults probably had some EXONERATION_STATUS_UNSPECIFIED values for the unexpected passes. I guess the migration should try and deal with this -- I have updated the migration DML in the commit description.",
+      "parentUuid": "b6b53950_53d5532c",
+      "range": {
+        "startLine": 120,
+        "startChar": 2,
+        "endLine": 121,
+        "endChar": 25
+      },
+      "revId": "c6e546ce38401899e4f295a63f2b668f2aec7150",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "223cd0de_d9329b53",
@@ -129,6 +266,30 @@
       "writtenOn": "2022-06-06T04:36:39Z",
       "side": 1,
       "message": "Maybe: PresubmitRunTerminalStatus?",
+      "range": {
+        "startLine": 253,
+        "startChar": 5,
+        "endLine": 253,
+        "endChar": 23
+      },
+      "revId": "c6e546ce38401899e4f295a63f2b668f2aec7150",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fb296d1_c184c6de",
+        "filename": "go/src/infra/appengine/weetbix/proto/v1/common.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-06-06T06:37:02Z",
+      "side": 1,
+      "message": "We named the one for builds BuildStatus, it also has only the ending statuses.\n\nI think it is probably okay to use only the suffix \"Status\" for both as we won\u0027t need to have both a terminal status and an all status enum, and it will just add extra verbosity? WDYT?",
+      "parentUuid": "223cd0de_d9329b53",
       "range": {
         "startLine": 253,
         "startChar": 5,
