@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d68300c2_99e74246",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2022-06-06T18:24:09Z",
+      "side": 1,
+      "message": "Were we able to test this change locally?",
+      "revId": "235a4f9da06e16fed0dec395dabec3598e66e07f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc427506_e6500db0",
+        "filename": "appengine/monorail/features/inboundemail.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2022-06-06T18:24:09Z",
+      "side": 1,
+      "message": "Why do we need to extend object here and in BouncedEmail? I may have missed what object method we were using?",
+      "range": {
+        "startLine": 53,
+        "startChar": 19,
+        "endLine": 53,
+        "endChar": 25
+      },
+      "revId": "235a4f9da06e16fed0dec395dabec3598e66e07f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e759db3_ec8a136f",
+        "filename": "appengine/monorail/features/inboundemail.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2022-06-06T18:24:09Z",
+      "side": 1,
+      "message": "Is InboundEmail ever instantiated without services?",
+      "range": {
+        "startLine": 56,
+        "startChar": 21,
+        "endLine": 56,
+        "endChar": 34
+      },
+      "revId": "235a4f9da06e16fed0dec395dabec3598e66e07f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

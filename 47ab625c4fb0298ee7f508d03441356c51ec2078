@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c9863ef_fa54dd07",
+        "filename": "appengine/monorail/features/test/inboundemail_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2022-06-06T18:24:09Z",
+      "side": 0,
+      "message": "Do we have any replacements for these tests?",
+      "range": {
+        "startLine": 361,
+        "startChar": 0,
+        "endLine": 361,
+        "endChar": 28
+      },
+      "revId": "47ab625c4fb0298ee7f508d03441356c51ec2078",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
