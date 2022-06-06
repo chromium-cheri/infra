@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc724f05_c6ded83f",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/testrunner/service/client_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2022-06-06T16:52:36Z",
+      "side": 1,
+      "message": "Can you make this an actual Go comment on the preceeding line, with a tracking bug?",
+      "range": {
+        "startLine": 63,
+        "startChar": 53,
+        "endLine": 63,
+        "endChar": 64
+      },
+      "revId": "90e72501df8a464c60b1c5ca5a30ae3cc6916dff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
