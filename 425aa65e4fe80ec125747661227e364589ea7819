@@ -20,6 +20,75 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f9654a74_092217fe",
+        "filename": "appengine/monorail/flaskregisterpages.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-06-06T19:36:18Z",
+      "side": 1,
+      "message": "Missing the `.do`s for the `POST` requests",
+      "range": {
+        "startLine": 339,
+        "startChar": 45,
+        "endLine": 339,
+        "endChar": 50
+      },
+      "revId": "425aa65e4fe80ec125747661227e364589ea7819",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc1dec3c_3599adc4",
+        "filename": "appengine/monorail/tracker/issuedetailezt.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-06-06T19:36:18Z",
+      "side": 1,
+      "message": "Index",
+      "range": {
+        "startLine": 270,
+        "startChar": 18,
+        "endLine": 270,
+        "endChar": 22
+      },
+      "revId": "425aa65e4fe80ec125747661227e364589ea7819",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fafa24ab_b357188c",
+        "filename": "appengine/monorail/tracker/issuedetailezt.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-06-06T19:36:18Z",
+      "side": 1,
+      "message": "Index",
+      "range": {
+        "startLine": 273,
+        "startChar": 19,
+        "endLine": 273,
+        "endChar": 23
+      },
+      "revId": "425aa65e4fe80ec125747661227e364589ea7819",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0baaccf1_7b7b842c",
         "filename": "appengine/monorail/tracker/webcomponentspage.py",
         "patchSetId": 2
@@ -31,6 +100,30 @@
       "writtenOn": "2022-06-06T18:34:54Z",
       "side": 1,
       "message": "I am a little confused, how does the WebComponentsPage class differentiate between multiple Get and multiple Post methods here?\n\nIt looks like it might notice if hotlists are there, but it kind of seems like some of these methods should go in other classes?",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 76,
+        "endChar": 35
+      },
+      "revId": "425aa65e4fe80ec125747661227e364589ea7819",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ecbf9c6_45899555",
+        "filename": "appengine/monorail/tracker/webcomponentspage.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-06-06T19:36:18Z",
+      "side": 1,
+      "message": "WebComponentsPage is a special because the routing is handled on the client side. From the server\u0027s perspective, it\u0027s just serving essentially a static page, which is the lit-element app shell. The app shell then determines what page to serve based on the browser\u0027s URL. On the server side, we only need one method to handle all the pages.",
+      "parentUuid": "0baaccf1_7b7b842c",
       "range": {
         "startLine": 63,
         "startChar": 0,
