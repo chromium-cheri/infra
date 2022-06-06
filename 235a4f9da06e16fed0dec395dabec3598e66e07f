@@ -62,6 +62,30 @@
       },
       "revId": "235a4f9da06e16fed0dec395dabec3598e66e07f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a040e14_28e6d0e7",
+        "filename": "appengine/monorail/features/inboundemail.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2022-06-06T22:03:12Z",
+      "side": 1,
+      "message": "yeah. we can either pass in the services or set the flask config to get the services",
+      "parentUuid": "4e759db3_ec8a136f",
+      "range": {
+        "startLine": 56,
+        "startChar": 21,
+        "endLine": 56,
+        "endChar": 34
+      },
+      "revId": "235a4f9da06e16fed0dec395dabec3598e66e07f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
