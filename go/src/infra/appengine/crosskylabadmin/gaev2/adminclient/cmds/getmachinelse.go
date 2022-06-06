@@ -26,7 +26,7 @@ var GetMachineLSE = &subcommands.Command{
 	CommandRun: func() subcommands.CommandRun {
 		r := &getMachineLSERun{}
 		r.authFlags.Register(&r.Flags, site.DefaultAuthOptions)
-		r.Flags.StringVar(&r.ufs, "ufs", "", "the UFS server")
+		r.Flags.StringVar(&r.ufs, "ufs", site.ProdUFS, "the UFS server")
 		r.Flags.StringVar(&r.name, "name", "", "the device name")
 		return r
 	},
