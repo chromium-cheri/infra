@@ -33,6 +33,24 @@
       "message": "1. It appears `func requestOK` is dead code and can be remove entirely.\n\n2. There\u0027s IP list check directly in uploadHandler. It appears to be the only form of authorization in this handler. Removing it would allow anyone from the internet to upload test results. \n\n3. There\u0027s OAuth2 authentication middleware installed, but the result of the authentication is never checked. It is just authentication. If no tokens are provided, it still succeeds, but with outcome \"request is anonymous\" (and this outcome is never checked after that). It is also not clear if bots are sending OAuth2 tokens at all (probably not). If they don\u0027t send any tokens, then replacing IP list check with OAuth2 token check will obviously not work.\n\n4. \"bots\" list is defined here https://chrome-internal.googlesource.com/infradata/config/+/refs/heads/main/configs/chrome-infra-auth/ip_allowlist.cfg#17. Maybe the simplest workaround would be to update it to include new subnets that are currently missing. We probably added more GCE subnets recently?",
       "revId": "c93e7aea669bfd3ee40aa58b755aaa26401823b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60f85a4b_6ff6e400",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1476473
+      },
+      "writtenOn": "2022-06-06T21:23:48Z",
+      "side": 1,
+      "message": "Thank you, Vadim! Yeah looks #4 is what we should do. Do you know who should I talk to get this fixed?\n\nCan I get a +1 to land this as `requestOK` is dead code?",
+      "parentUuid": "7ac3bad9_39f14ea7",
+      "revId": "c93e7aea669bfd3ee40aa58b755aaa26401823b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
