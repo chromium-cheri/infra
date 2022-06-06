@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "409884dd_7d3720bd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-06-06T03:20:06Z",
+      "side": 1,
+      "message": "These are BQ, is there any need to drop the columns?  We can just leave it in the old data right?",
+      "revId": "0f14dd8dcd502bbac629eef093a327a539649c4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4135dad1_e0370393",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-06-06T03:20:06Z",
+      "side": 1,
+      "message": "This CL doesn\u0027t touch presubmit_run_cls and is_exonerated columns, are these left over from previous CLs?",
+      "revId": "0f14dd8dcd502bbac629eef093a327a539649c4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
