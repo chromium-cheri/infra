@@ -21,6 +21,7 @@ import {
 } from '../../api/asset_service';
 import { ResourceModel } from '../../api/resource_service';
 import { RootState } from '../../app/store';
+import { queryResourceAsync } from '../resource/resourceSlice';
 
 export interface AssetState {
   assets: AssetModel[];
@@ -229,6 +230,9 @@ export const assetSlice = createSlice({
       .addCase(deleteAssetAsync.fulfilled, (state) => {
         state.deletingStatus = 'idle';
         state.record = AssetModel.defaultEntity();
+      })
+      .addCase(queryResourceAsync.fulfilled, (state, action) => {
+        state.resources = action.payload.resources;
       });
   },
 });
