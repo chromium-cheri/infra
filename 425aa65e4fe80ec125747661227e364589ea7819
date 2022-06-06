@@ -132,6 +132,30 @@
       },
       "revId": "425aa65e4fe80ec125747661227e364589ea7819",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8d82438_029258e7",
+        "filename": "appengine/monorail/tracker/webcomponentspage.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-06-06T19:37:08Z",
+      "side": 1,
+      "message": "We only need the routes specified here for linking from server-side pages to client-side pages. Links inside the SPA are all routed client-side.",
+      "parentUuid": "7ecbf9c6_45899555",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 76,
+        "endChar": 35
+      },
+      "revId": "425aa65e4fe80ec125747661227e364589ea7819",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
