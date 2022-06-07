@@ -142,6 +142,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ecae234_45e283c5",
+        "filename": "go/src/infra/appengine/weetbix/internal/clustering/proto/failure.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-06-07T00:02:01Z",
+      "side": 1,
+      "message": "I see. That makes sense. Let\u0027s keep it as is.",
+      "parentUuid": "b0944c8d_53e6bc3f",
+      "range": {
+        "startLine": 168,
+        "startChar": 8,
+        "endLine": 168,
+        "endChar": 23
+      },
+      "revId": "c6e546ce38401899e4f295a63f2b668f2aec7150",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6333ab47_70bc7a3e",
@@ -290,6 +314,30 @@
       "side": 1,
       "message": "We named the one for builds BuildStatus, it also has only the ending statuses.\n\nI think it is probably okay to use only the suffix \"Status\" for both as we won\u0027t need to have both a terminal status and an all status enum, and it will just add extra verbosity? WDYT?",
       "parentUuid": "223cd0de_d9329b53",
+      "range": {
+        "startLine": 253,
+        "startChar": 5,
+        "endLine": 253,
+        "endChar": 23
+      },
+      "revId": "c6e546ce38401899e4f295a63f2b668f2aec7150",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b95ab6d_b3d19feb",
+        "filename": "go/src/infra/appengine/weetbix/proto/v1/common.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-06-07T00:02:01Z",
+      "side": 1,
+      "message": "SGTM",
+      "parentUuid": "1fb296d1_c184c6de",
       "range": {
         "startLine": 253,
         "startChar": 5,
