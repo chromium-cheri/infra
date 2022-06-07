@@ -48,13 +48,25 @@ cipd_version_to_githash() {
     jq -r '.result.tags|map(.tag|select(startswith("git_revision:")))[0]|sub(".*:";"")'
 }
 
+get_affected_paths() {
+  for package in "${packages[@]}"
+  do
+    echo $package
+    pkg_name=$(echo $package | awk '{split($0,a,"/"); print a[3]}')
+    echo $pkg_name
+    pkg_def=$(grep infra/cros/cmd ${cros_golang_root}/../../../../build/packages/$pkg_name.yaml | sed 's#- infra/cros/##g')
+    echo $pkg_def
+    exit
+  done
+}
+
 # Print CrOS golang commits pending release to production.
 cros_golang_pending() {
   log_fmt="%C(bold blue)%h %C(bold green)[%al]%C(auto)%d %C(reset)%s"
   cmd=(git -C "${cros_golang_root}" log --color --graph --decorate \
       --pretty=format:"${log_fmt}" "${latest_prod_sha}".."${earliest_staging_sha}")
   if  [[ "$verbose" == "no" ]]; then
-    cmd+=(-- "${cros_golang_root}")
+    cmd+=(-- "${cros_golang_root}/internal")
   else
     cmd+=(-- "${cros_golang_root}"/../../..)
   fi
@@ -147,6 +159,9 @@ do
     latest_prod_sha=$sha
   fi
 done
+
+get_affected_paths
+exit
 
 echo "CIPD versions for various packages can be found here: https://chrome-infra-packages.appspot.com/p/chromiumos/infra"
 echo
