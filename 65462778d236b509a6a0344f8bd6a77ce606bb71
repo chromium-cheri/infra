@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "237c05d3_ee3fc4a5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1414197
+      },
+      "writtenOn": "2022-06-07T23:36:23Z",
+      "side": 1,
+      "message": "https://luci-milo.appspot.com/raw/build/logs.chromium.org/chrome/led/yulanlin_google.com/03909c0964b525bdcc61764762673f7902fbe5d884f7a39afc7725035f1ffa51/+/build.proto?server\u003dchrome-swarming.appspot.com -\u003e will add seccomp policy back after more testing",
+      "revId": "65462778d236b509a6a0344f8bd6a77ce606bb71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
