@@ -16,6 +16,46 @@
       "message": "https://ci.chromium.org/raw/build/logs.chromium.org/chromeos/led/jackneus_google.com/c6e5a0498a0c893b5ec1d517ec8cb118a2491f5e039ec0df9c1c5b25a6c09582/+/build.proto?server\u003dchromeos-swarming.appspot.com",
       "revId": "573b927501d4ead03eb6b094f7795e9a876ed55f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a44bff7_6c18b494",
+        "filename": "go/src/infra/cros/cmd/manifest_doctor/branch_local_manifest.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1524007
+      },
+      "writtenOn": "2022-06-07T21:01:38Z",
+      "side": 1,
+      "message": "for readability want to make this \"lucigerrit\"?",
+      "range": {
+        "startLine": 27,
+        "startChar": 1,
+        "endLine": 27,
+        "endChar": 8
+      },
+      "revId": "573b927501d4ead03eb6b094f7795e9a876ed55f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e01990f7_ed754a61",
+        "filename": "go/src/infra/cros/cmd/manifest_doctor/branch_local_manifest.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1524007
+      },
+      "writtenOn": "2022-06-07T21:01:38Z",
+      "side": 1,
+      "message": "should this be a prop up above like the bot user?",
+      "revId": "573b927501d4ead03eb6b094f7795e9a876ed55f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
