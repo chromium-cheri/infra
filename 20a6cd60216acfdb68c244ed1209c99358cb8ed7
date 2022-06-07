@@ -374,6 +374,30 @@
       },
       "revId": "20a6cd60216acfdb68c244ed1209c99358cb8ed7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4150aa50_0cfc55ad",
+        "filename": "go/src/infra/cmd/drone-agent/internal/metrics/metrics.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-06-07T22:41:42Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8c3813a8_ea47a9c1",
+      "range": {
+        "startLine": 53,
+        "startChar": 1,
+        "endLine": 53,
+        "endChar": 23
+      },
+      "revId": "20a6cd60216acfdb68c244ed1209c99358cb8ed7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
