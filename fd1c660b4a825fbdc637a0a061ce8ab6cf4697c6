@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5214b1cd_9dfc90b5",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/ufs/ufs_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2022-06-07T19:59:24Z",
+      "side": 1,
+      "message": "Should it be `expected error not to be nil`?",
+      "revId": "fd1c660b4a825fbdc637a0a061ce8ab6cf4697c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
