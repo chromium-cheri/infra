@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67123e22_d1db3c44",
+        "filename": "go/src/infra/cros/internal/gerrit/client.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1516607
+      },
+      "writtenOn": "2022-06-07T21:18:43Z",
+      "side": 1,
+      "message": "nit: Maybe add a comment here explaining why revisionID\u003d\"current\" is the desired behavior",
+      "revId": "b822baa0528bed26703e0b773fe67770e23e44e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
