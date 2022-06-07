@@ -19,6 +19,7 @@ from framework import reap
 from framework import deleteusers
 from framework import excessiveactivity
 from framework import trimvisitedpages
+from framework import ts_mon_js
 from project import peopledetail
 from project import peoplelist
 from project import projectadmin
@@ -623,6 +624,12 @@ class ServletRegistry(object):
         #     '/clientmon.do',
         #     clientmon.ClientMonitor(services=service).PostClientMonitor,
         #     ['POST']),
+        # (
+        #     '/jstsmon.do',
+        #     ts_mon_js.FlaskMonorailTSMonJSHandler(
+        #         services=service).PostMonorailTSMonJSHandler,
+        #     ['POST'],
+        # )
     ]
 
     flaskapp_mon = self._AddFlaskUrlRules(flaskapp_mon, _MON_URL)
