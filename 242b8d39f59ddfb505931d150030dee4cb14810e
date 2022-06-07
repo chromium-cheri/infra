@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7987183_2ccd2db7",
+        "filename": "appengine/monorail/framework/ts_mon_js.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2022-06-07T23:44:06Z",
+      "side": 1,
+      "message": "This looks like we are lifting directly from https://crsrc.org/i/appengine_module/gae_ts_mon/handlers.py;l\u003d93 and it makes me wonder whether it would be better to fork or update that module to be flask compatible instead of copying a version into Monorail. dtu@ what do you think?",
+      "range": {
+        "startLine": 135,
+        "startChar": 0,
+        "endLine": 135,
+        "endChar": 43
+      },
+      "revId": "242b8d39f59ddfb505931d150030dee4cb14810e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
