@@ -20,6 +20,7 @@ from businesslogic import work_env
 from framework import filecontent
 from framework import permissions
 from framework import servlet
+from framework import flaskservlet
 from services import issue_svc
 
 
@@ -96,3 +97,6 @@ class IssueOriginal(servlet.Servlet):
       self.abort(404, 'comment not found')
 
     return issue, comment
+
+  # def GetIssueOriginal(self, **kwargs):
+  #   return self.handler(**kwargs)

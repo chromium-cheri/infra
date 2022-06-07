@@ -19,6 +19,7 @@ from features import savedqueries_helpers
 from framework import permissions
 from framework import jsonfeed
 from framework import servlet
+from framework import flaskservlet
 from tracker import tracker_bizobj
 
 
@@ -26,7 +27,7 @@ class IssueExport(servlet.Servlet):
   """IssueExportControls let's an admin choose how to export issues."""
 
   _PAGE_TEMPLATE = 'tracker/issue-export-page.ezt'
-  _MAIN_TAB_MODE = servlet.Servlet.MAIN_TAB_ISSUES
+  _MAIN_TAB_MODE = flaskservlet.FlaskServlet.MAIN_TAB_ISSUES
 
   def AssertBasePermission(self, mr):
     """Make sure that the logged in user has permission to view this page."""
@@ -68,10 +69,11 @@ class IssueExport(servlet.Servlet):
         'canned_queries': canned_query_views,
         'saved_queries': saved_query_views,
     }
+  # def GetIssueExport(self, **kwargs):
+  #   return self.handler(**kwargs)
 
 
-# TODO(https://crbug.com/monorail/6511): Fork jsonfeed & extend flaskservlet?
-class IssueExportJSON(jsonfeed.JsonFeed):
+class IssueExportJSON(flaskservlet.FlaskServlet):
   """IssueExport shows a range of issues in JSON format."""
 
   # Pretty-print the JSON output.
@@ -278,3 +280,9 @@ class IssueExportJSON(jsonfeed.JsonFeed):
       if merge.project_id == mr.project.project_id:
         issue_json['merged_into'] = merge.local_id
     return issue_json
+
+  # def GetIssueExportJSON(self, **kwargs):
+  #   return self.handler(**kwargs)
+
+  # def PostIssueExportJSON(self, **kwargs):
+  #   return self.handler(**kwargs)
