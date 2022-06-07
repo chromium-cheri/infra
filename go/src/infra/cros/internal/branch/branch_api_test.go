@@ -78,7 +78,7 @@ func TestCreateRemoteBranchesAPI_success(t *testing.T) {
 
 	c := &Client{}
 	if err := c.CreateRemoteBranchesAPI(httpClient,
-		branchesToCreate, false, largeQPS); err != nil {
+		branchesToCreate, false, largeQPS, true); err != nil {
 		t.Error(err)
 	}
 	close(branchesCreated)
@@ -112,7 +112,7 @@ func TestCreateRemoteBranchesAPI_apiError(t *testing.T) {
 
 	c := &Client{}
 	if err := c.CreateRemoteBranchesAPI(httpClient,
-		branchesToCreate, false, largeQPS); err != nil {
+		branchesToCreate, false, largeQPS, true); err != nil {
 	} else {
 		t.Errorf("expected an error, instead nil")
 	}
