@@ -68,6 +68,53 @@
       },
       "revId": "b82e1659765634752dab54f9b3ac440932b8a143",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92ade6ae_178c30aa",
+        "filename": "go/src/infra/cmd/drone-agent/internal/metrics/metrics.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-06-07T22:49:44Z",
+      "side": 1,
+      "message": "Alternatively, you could have both a gauge (non-cumulative) and a counter (cumulative) type.  i.e., add a counter later.\n\nI suggest using a different name for the gauges since `_count` is usually counter.  Maybe add \"current\"?  `current_fail_count`.",
+      "parentUuid": "b0604acd_ab099e3b",
+      "range": {
+        "startLine": 40,
+        "startChar": 23,
+        "endLine": 40,
+        "endChar": 29
+      },
+      "revId": "b82e1659765634752dab54f9b3ac440932b8a143",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a082a3d_a1750c6f",
+        "filename": "go/src/infra/cmd/drone-agent/internal/metrics/metrics.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-06-07T22:49:44Z",
+      "side": 1,
+      "message": "Don\u0027t put units in metric name.",
+      "range": {
+        "startLine": 43,
+        "startChar": 72,
+        "endLine": 43,
+        "endChar": 81
+      },
+      "revId": "b82e1659765634752dab54f9b3ac440932b8a143",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
