@@ -28,7 +28,7 @@ import (
 )
 
 func FromSpec(spec *vpython.Spec, tags cipkg.Generator) (cipkg.Generator, error) {
-	raw, err := prototext.Marshal(spec)
+	raw, err := prototext.MarshalOptions{Indent: " "}.Marshal(spec)
 	if err != nil {
 		return nil, errors.Annotate(err, "failed to marshal vpython spec").Err()
 	}
@@ -37,7 +37,7 @@ func FromSpec(spec *vpython.Spec, tags cipkg.Generator) (cipkg.Generator, error)
 		Name:    "wheels",
 		Builder: "builtin:udf:ensureWheels",
 		Args:    []string{"v1", string(raw)},
-		Dependencies: []cipkg.Dependency{
+		Dependencies: []utilities.BaseDependency{
 			{Type: cipkg.DepsHostTarget, Generator: tags},
 		},
 	}, nil
