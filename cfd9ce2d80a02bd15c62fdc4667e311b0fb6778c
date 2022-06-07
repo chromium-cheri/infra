@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ed57dcf_31b90a00",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2022-06-07T00:17:01Z",
+      "side": 1,
+      "message": "Not sure if the error code should be FailedPrecondition or InvalidArgument or something else.\n\nhttps://pkg.go.dev/google.golang.org/grpc/codes",
+      "revId": "cfd9ce2d80a02bd15c62fdc4667e311b0fb6778c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
