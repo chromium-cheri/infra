@@ -7,6 +7,7 @@ package service
 import (
 	"context"
 	"errors"
+	"fmt"
 	"reflect"
 	"time"
 
@@ -24,7 +25,7 @@ type AssetResourceHandler struct {
 	proto.UnimplementedAssetResourceServer
 }
 
-func toAssetResourceEntity(model *proto.AssetResourceModel, ancestorKey *datastore.Key) *AssetResourceEntity {
+func toAssetResourceEntity(model *proto.AssetResourceModel) *AssetResourceEntity {
 	if model != nil {
 		return &AssetResourceEntity{
 			AssetResourceId: model.AssetResourceId,
@@ -108,6 +109,7 @@ func (e *AssetResourceHandler) Get(ctx context.Context, req *proto.GetAssetResou
 
 // Update a single ssetResource entity.
 func (e *AssetResourceHandler) Update(ctx context.Context, req *proto.UpdateAssetResourceRequest) (*proto.AssetResourceModel, error) {
+	fmt.Println("here")
 	id := req.GetAssetResource().GetAssetResourceId()
 	mask := req.GetUpdateMask()
 	asset_resource := &AssetResourceEntity{}
@@ -115,6 +117,7 @@ func (e *AssetResourceHandler) Update(ctx context.Context, req *proto.UpdateAsse
 	if mask == nil || len(mask.GetPaths()) == 0 || !mask.IsValid(req.GetAssetResource()) {
 		return nil, errors.New("Update Mask can't be empty or invalid")
 	}
+	fmt.Println(mask.GetPaths())
 	// In a transaction load asset resource, set fields based on field mask.
 	err := datastore.RunInTransaction(ctx, func(ctx context.Context) error {
 		asset_resource, err := getByAssetResourceId(ctx, id)

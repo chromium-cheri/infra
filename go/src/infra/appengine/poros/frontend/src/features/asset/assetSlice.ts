@@ -8,6 +8,8 @@ import {
   AssetResourceService,
   CreateAssetResourceRequest,
   IAssetResourceService,
+  ListAssetResourcesRequest,
+  UpdateAssetResourceRequest,
 } from '../../api/asset_resource_service';
 import {
   CreateAssetRequest,
@@ -71,11 +73,11 @@ export const createAssetAsync = createAsyncThunk(
   async ({
     name,
     description,
-    assetResources,
+    // assetResources,
   }: {
     name: string;
     description: string;
-    assetResources: AssetResourceModel[];
+    // assetResources: AssetResourceModel[];
   }) => {
     const request: CreateAssetRequest = {
       name: name,
@@ -83,7 +85,7 @@ export const createAssetAsync = createAsyncThunk(
     };
     const service: IAssetService = new AssetService();
     const response = await service.create(request);
-    createAssetResourceAsync(response.assetId, assetResources);
+    // createAssetResourceAsync(response.assetId, assetResources);
     return response;
   }
 );
@@ -133,20 +135,89 @@ export const deleteAssetAsync = createAsyncThunk(
   }
 );
 
-const createAssetResourceAsync = async (
-  assetId: string,
-  assetResource: AssetResourceModel[]
-) => {
-  assetResource.forEach(function (entity) {
-    const request: CreateAssetResourceRequest = {
-      assetId: assetId,
-      resourceId: entity.resourceId,
-      aliasName: entity.aliasName,
+export const queryAssetResourceAsync = createAsyncThunk(
+  'asset/queryAssetResource',
+  async () => {
+    const request: ListAssetResourcesRequest = {
+      readMask: undefined,
+      pageSize: 100,
+      pageToken: '',
     };
     const service: IAssetResourceService = new AssetResourceService();
-    service.create(request);
-  });
-};
+    const response = await service.list(request);
+    return response;
+  }
+);
+
+export const deleleAssetResourceAsync = createAsyncThunk(
+  'asset/queryAssetResource',
+  async () => {
+    const request: ListAssetResourcesRequest = {
+      readMask: undefined,
+      pageSize: 100,
+      pageToken: '',
+    };
+    const service: IAssetResourceService = new AssetResourceService();
+    const response = await service.list(request);
+    return response;
+  }
+);
+
+// export const createAssetResourceAsync = createAsyncThunk(
+//   'asset/queryAssetResource', async (
+//     { assetId, resourceId, aliasName, }: 
+//     { assetId: string; resourceId: string; aliasName: string; }) => {
+//     const request: CreateAssetResourceRequest = {
+//       assetId: assetId,
+//       resourceId: resourceId,
+//       aliasName: aliasName,
+//     };
+//     const service: IAssetResourceService = new AssetResourceService();
+//     const response = await service.create(request);
+//     return response;
+// }
+// );
+
+// export const updateAssetResourceAsync = createAsyncThunk(
+//   'asset/saveAssetResource', async (
+//     { assetResource,updateMask, }: 
+//     { assetResource: AssetResourceModel; updateMask: string[];}) => {
+//     const request: UpdateAssetResourceRequest = {
+//       assetResource: assetResource,
+//       updateMask: updateMask,
+//     };
+//     const service: IAssetResourceService = new AssetResourceService();
+//     const response = await service.update(request);
+//     return response;
+//   }
+// );
+
+export const saveAssetResourceAsync = createAsyncThunk(
+  'asset/updateAssetResource', async ({assetResources, assetId}: {assetResources: AssetResourceModel[]; assetId: string}) => {
+    const assetResourcesResponse: AssetResourceModel[] = [];
+    const service: IAssetResourceService = new AssetResourceService();
+    assetResources.forEach(async function(assetResource) {
+      if(assetResource.assetResourceId === ''){
+        const request: CreateAssetResourceRequest = {
+          assetId: assetId,
+          resourceId: assetResource.resourceId,
+          aliasName: assetResource.aliasName,
+        };
+        const response = await service.create(request);
+        assetResourcesResponse.push(response);
+      }
+      else{
+        const request: UpdateAssetResourceRequest = {
+          assetResource: assetResource,
+          updateMask: [],
+        };
+        const response = await service.update(request);
+        assetResourcesResponse.push(response);
+      }
+    });
+    return assetResourcesResponse;
+  }
+);
 
 export const assetSlice = createSlice({
   name: 'asset',
@@ -229,6 +300,28 @@ export const assetSlice = createSlice({
       .addCase(deleteAssetAsync.fulfilled, (state) => {
         state.deletingStatus = 'idle';
         state.record = AssetModel.defaultEntity();
+      })
+      .addCase(queryAssetResourceAsync.fulfilled, (state, action) => {
+        state.assetResources = [...action.payload.assetResources.filter((entity) => entity.assetId === state.record.assetId),
+          AssetResourceModel.defaultEntity()];
+      })
+      .addCase(saveAssetResourceAsync.fulfilled, (state, action) => {
+        state.assetResources = action.payload;
+      // .addCase(createAssetResourceAsync.fulfilled, (state, action) => {
+      //   state.assetResources = [...state.assetResources,
+      //     action.payload,
+      //     AssetResourceModel.defaultEntity()];
+      // })
+      // .addCase(updateAssetResourceAsync.fulfilled, (state, action) => {
+      //   const temp: AssetResourceModel[] = []
+      //   state.assetResources.forEach(function(assetResource) {
+      //     if(assetResource.assetResourceId !== action.payload.assetResourceId){
+      //       temp.push(assetResource);
+      //     } else {
+      //       temp.push(action.payload);
+      //     }
+      //   });
+      //   state.assetResources = temp;
       });
   },
 });

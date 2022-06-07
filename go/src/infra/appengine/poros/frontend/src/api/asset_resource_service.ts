@@ -2,6 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+import { FmdBadTwoTone } from '@mui/icons-material';
 import { Empty } from './common/empty';
 import { FieldMask } from './common/field_mask';
 import { rpcClient } from './common/rpc_client';
@@ -48,7 +49,9 @@ export class AssetResourceService implements IAssetResourceService {
     request: UpdateAssetResourceRequest
   ): Promise<AssetResourceModel> => {
     const data = UpdateAssetResourceRequest.toJSON(request);
+    console.log("here");
     const promise = rpcClient.request('poros.AssetResource', 'Update', data);
+    console.log("!!!");
     return promise.then((data) => AssetResourceModel.fromJSON(data));
   };
 

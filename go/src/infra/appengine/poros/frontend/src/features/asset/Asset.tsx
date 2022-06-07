@@ -29,6 +29,9 @@ import {
   setName,
   setResourceId,
   updateAssetAsync,
+  // createAssetResourceAsync,
+  // updateAssetResourceAsync,
+  saveAssetResourceAsync,
 } from './assetSlice';
 import { useAppSelector, useAppDispatch } from '../../app/hooks';
 import { AssetResourceModel } from '../../api/asset_resource_service';
@@ -48,15 +51,27 @@ export const Asset = () => {
   const handleSaveClick = (
     name: string,
     description: string,
-    assetId: string
+    assetId: string,
+    assetResources: AssetResourceModel[],
   ) => {
     if (assetId === '') {
-      dispatch(createAssetAsync({ name, description, assetResources }));
+      dispatch(createAssetAsync({ name, description }));
     } else {
       dispatch(
         updateAssetAsync({ asset, updateMask: ['name', 'description'] })
       );
     }
+    dispatch(saveAssetResourceAsync({ assetResources, assetId }));
+    // assetResources.forEach(function(assetResource) {
+    //   const resourceId = assetResource.resourceId;
+    //   const aliasName = assetResource.aliasName;
+    //   if(assetResource.assetResourceId === ''){
+    //     dispatch(createAssetResourceAsync({assetId, resourceId, aliasName}));
+    //   }});
+      // else {
+    //     dispatch(updateAssetResourceAsync({ assetResource, updateMask: ['resourceId', 'aliasName'] }))
+    //   }
+    // });
   };
 
   const handleCancelClick = () => {
@@ -241,7 +256,8 @@ export const Asset = () => {
             </Button>
             <Button
               variant="contained"
-              onClick={() => handleSaveClick(name, description, assetId)}
+              onClick={() => handleSaveClick(name, description, assetId, assetResources)}
+              // onClick={() => handleSaveClick(name, description, assetId)}
               endIcon={<DeleteIcon />}
             >
               Save
