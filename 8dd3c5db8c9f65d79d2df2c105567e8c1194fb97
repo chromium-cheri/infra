@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1e65b8be_456ed216",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-06-07T20:29:14Z",
+      "side": 1,
+      "message": "Oh we can remove it :). let\u0027s remove it",
+      "parentUuid": "b1655d5c_8e283b99",
+      "revId": "8dd3c5db8c9f65d79d2df2c105567e8c1194fb97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "842bc8c5_fe9a257e",
         "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/inventory/readonly.go",
         "patchSetId": 1
