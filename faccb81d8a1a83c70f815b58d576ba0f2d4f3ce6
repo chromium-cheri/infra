@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c13999b4_efff7329",
+        "filename": "go/src/infra/cros/internal/branch/branch_api.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1541237
+      },
+      "writtenOn": "2022-06-07T12:14:15Z",
+      "side": 1,
+      "message": "Could we add test coverage for skipRetries\u003dfalse?",
+      "range": {
+        "startLine": 102,
+        "startChar": 5,
+        "endLine": 102,
+        "endChar": 9
+      },
+      "revId": "faccb81d8a1a83c70f815b58d576ba0f2d4f3ce6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
