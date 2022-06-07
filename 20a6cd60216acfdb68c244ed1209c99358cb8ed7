@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "de981d2a_4ea983bf",
+        "filename": "go/src/infra/cmd/drone-agent/internal/metrics/cgroup.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-06-07T00:02:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a042a2d0_8156f8e4",
+      "range": {
+        "startLine": 16,
+        "startChar": 3,
+        "endLine": 16,
+        "endChar": 31
+      },
+      "revId": "20a6cd60216acfdb68c244ed1209c99358cb8ed7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "49a6214a_6151786f",
@@ -37,6 +61,24 @@
       "writtenOn": "2022-06-01T00:23:51Z",
       "side": 1,
       "message": "usually the type is next to the constructor, so recommend move cpuStat to before this.",
+      "revId": "20a6cd60216acfdb68c244ed1209c99358cb8ed7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ceb8b38_0fd94874",
+        "filename": "go/src/infra/cmd/drone-agent/internal/metrics/cgroup.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-06-07T00:02:11Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "49a6214a_6151786f",
       "revId": "20a6cd60216acfdb68c244ed1209c99358cb8ed7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -58,6 +100,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "77c0e8f4_58ddeaa9",
+        "filename": "go/src/infra/cmd/drone-agent/internal/metrics/cgroup.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-06-07T00:02:11Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c60dd174_5c830279",
+      "revId": "20a6cd60216acfdb68c244ed1209c99358cb8ed7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8f5e2b30_81c0e24f",
@@ -71,6 +131,24 @@
       "writtenOn": "2022-06-01T00:23:51Z",
       "side": 1,
       "message": "This logic should have unit tests so I don\u0027t need to try to prove it\u0027s right by reading it.  Maybe break out the logic into a helper",
+      "revId": "20a6cd60216acfdb68c244ed1209c99358cb8ed7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02de26b4_59b82c97",
+        "filename": "go/src/infra/cmd/drone-agent/internal/metrics/cgroup.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-06-07T00:02:11Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8f5e2b30_81c0e24f",
       "revId": "20a6cd60216acfdb68c244ed1209c99358cb8ed7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -92,6 +170,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2a12896_6b06300a",
+        "filename": "go/src/infra/cmd/drone-agent/internal/metrics/cgroup.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-06-07T00:02:11Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9b473213_6ec7f545",
+      "revId": "20a6cd60216acfdb68c244ed1209c99358cb8ed7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "95213938_296e19ac",
@@ -105,6 +201,30 @@
       "writtenOn": "2022-06-01T00:23:51Z",
       "side": 1,
       "message": "use https://pkg.go.dev/os#ReadFile\n\nioutil is deprecated",
+      "range": {
+        "startLine": 109,
+        "startChar": 11,
+        "endLine": 109,
+        "endChar": 17
+      },
+      "revId": "20a6cd60216acfdb68c244ed1209c99358cb8ed7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d780f28_a8ed4dc5",
+        "filename": "go/src/infra/cmd/drone-agent/internal/metrics/cgroup.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-06-07T00:02:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "95213938_296e19ac",
       "range": {
         "startLine": 109,
         "startChar": 11,
@@ -140,6 +260,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "48f5aa64_73e96a20",
+        "filename": "go/src/infra/cmd/drone-agent/internal/metrics/cgroup.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-06-07T00:02:11Z",
+      "side": 1,
+      "message": "I rewrote the code using containerd/cgroups (it lacks a small feature, i.e. cpu limit, so I still need to parse the raw files manually).\n\nRegarding v1 \u0026 v2: on drones, it has v1 and v2. But for the drone (root cgroup) cpu/memory stats, they are only available in v1, i.e. /sys/fs/cgroup/{cpu,memory}/...",
+      "parentUuid": "dff27470_2a6fa299",
+      "range": {
+        "startLine": 120,
+        "startChar": 12,
+        "endLine": 120,
+        "endChar": 49
+      },
+      "revId": "20a6cd60216acfdb68c244ed1209c99358cb8ed7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "69bab6c6_7be5b248",
         "filename": "go/src/infra/cmd/drone-agent/internal/metrics/metrics.go",
         "patchSetId": 4
@@ -151,6 +295,30 @@
       "writtenOn": "2022-06-01T00:23:51Z",
       "side": 1,
       "message": "s/metric/metrics/\n\nmissing s compared to package name",
+      "range": {
+        "startLine": 48,
+        "startChar": 21,
+        "endLine": 48,
+        "endChar": 27
+      },
+      "revId": "20a6cd60216acfdb68c244ed1209c99358cb8ed7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a59b5fe_39a938e5",
+        "filename": "go/src/infra/cmd/drone-agent/internal/metrics/metrics.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-06-07T00:02:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "69bab6c6_7be5b248",
       "range": {
         "startLine": 48,
         "startChar": 21,
@@ -174,6 +342,30 @@
       "writtenOn": "2022-06-01T00:23:51Z",
       "side": 1,
       "message": "I don\u0027t think we\u0027re calling Flush currently, so this is not called?",
+      "range": {
+        "startLine": 53,
+        "startChar": 1,
+        "endLine": 53,
+        "endChar": 23
+      },
+      "revId": "20a6cd60216acfdb68c244ed1209c99358cb8ed7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c3813a8_ea47a9c1",
+        "filename": "go/src/infra/cmd/drone-agent/internal/metrics/metrics.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-06-07T00:02:11Z",
+      "side": 1,
+      "message": "Flush is called automatically (every 1 min).\n\n\u003e fl.Flush \u003d tsmon.FlushAuto",
+      "parentUuid": "9d25835a_12903d6b",
       "range": {
         "startLine": 53,
         "startChar": 1,
