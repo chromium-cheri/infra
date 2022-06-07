@@ -52,6 +52,69 @@
       "parentUuid": "f5d49dca_5608a7dd",
       "revId": "8dd3c5db8c9f65d79d2df2c105567e8c1194fb97",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "842bc8c5_fe9a257e",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/inventory/readonly.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-06-07T20:28:42Z",
+      "side": 1,
+      "message": "please just use `var uErr error`",
+      "range": {
+        "startLine": 144,
+        "startChar": 1,
+        "endLine": 144,
+        "endChar": 34
+      },
+      "revId": "8dd3c5db8c9f65d79d2df2c105567e8c1194fb97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42b84cdd_8dd91ed9",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/inventory/readonly.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-06-07T20:28:42Z",
+      "side": 1,
+      "message": "please log when you success",
+      "range": {
+        "startLine": 148,
+        "startChar": 3,
+        "endLine": 148,
+        "endChar": 8
+      },
+      "revId": "8dd3c5db8c9f65d79d2df2c105567e8c1194fb97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6eaeec6c_833eb7d3",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/inventory/readonly.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-06-07T20:28:42Z",
+      "side": 1,
+      "message": "please print when fail",
+      "revId": "8dd3c5db8c9f65d79d2df2c105567e8c1194fb97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
