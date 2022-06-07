@@ -13,7 +13,7 @@ from features import banspammer
 from features import hotlistcreate
 from features import savedqueries
 from features import userhotlists
-from framework import banned
+from framework import banned, ts_mon_js
 from framework import clientmon
 from framework import reap
 from framework import deleteusers
@@ -623,6 +623,12 @@ class ServletRegistry(object):
         #     '/clientmon.do',
         #     clientmon.ClientMonitor(services=service).PostClientMonitor,
         #     ['POST']),
+        # (
+        #     '/jstsmon.do',
+        #     ts_mon_js.FlaskMonorailTSMonJSHandler(
+        #         services=service).PostMonorailTSMonJSHandler,
+        #     ['POST'],
+        # )
     ]
 
     flaskapp_mon = self._AddFlaskUrlRules(flaskapp_mon, _MON_URL)
