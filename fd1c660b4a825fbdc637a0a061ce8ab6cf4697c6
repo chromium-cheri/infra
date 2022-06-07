@@ -16,6 +16,24 @@
       "message": "Should it be `expected error not to be nil`?",
       "revId": "fd1c660b4a825fbdc637a0a061ce8ab6cf4697c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4c17350_c6392cfc",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/ufs/ufs_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-06-07T20:25:03Z",
+      "side": 1,
+      "message": "Good catch",
+      "parentUuid": "5214b1cd_9dfc90b5",
+      "revId": "fd1c660b4a825fbdc637a0a061ce8ab6cf4697c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
