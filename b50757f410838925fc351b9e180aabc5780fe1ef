@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d49cc9e4_ec84954a",
+        "filename": "go/src/infra/unifiedfleet/app/controller/rack.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 489,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2022-06-08T17:25:01Z",
+      "side": 1,
+      "message": "Is there a convention to be followed for importing using a name vs just importing?",
+      "revId": "b50757f410838925fc351b9e180aabc5780fe1ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
