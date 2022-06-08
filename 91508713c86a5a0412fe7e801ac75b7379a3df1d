@@ -16,6 +16,23 @@
       "message": "Note that tryjobs might fail at the moment since I have not uploaded the new images yet. I\u0027ll do that once you have LGTM\u0027d.",
       "revId": "91508713c86a5a0412fe7e801ac75b7379a3df1d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7faa4b4_06ea1648",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-06-08T01:52:01Z",
+      "side": 1,
+      "message": "New images are uploaded to the container registry.",
+      "revId": "91508713c86a5a0412fe7e801ac75b7379a3df1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
