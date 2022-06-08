@@ -1,6 +1,46 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2239c88_38db51c2",
+        "filename": "go/src/infra/appengine/weetbix/rpc/test_history.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-06-08T01:43:07Z",
+      "side": 1,
+      "message": "What is the purpose of this metric? We already have API latency SLO-based monitoring, perhaps it would be better to configure those?",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 64
+      },
+      "revId": "d868f6ffbfaa8ded31ba810a898b08dd527fd4c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e562351_ef5f6df2",
+        "filename": "go/src/infra/appengine/weetbix/rpc/test_history.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-06-08T01:43:07Z",
+      "side": 1,
+      "message": "This is going to produce extremely high cardinality results, exceeding cardinality limit of 5000. If you need to track this down, maybe just log it?",
+      "revId": "d868f6ffbfaa8ded31ba810a898b08dd527fd4c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "c7914c9b_483394a7",
@@ -14,6 +54,30 @@
       "writtenOn": "2022-06-08T00:19:31Z",
       "side": 1,
       "message": "this is added because we have this in other parts of weetbix.\nDoesn\u0027t appear to be necessary however.",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 1
+      },
+      "revId": "d868f6ffbfaa8ded31ba810a898b08dd527fd4c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22169608_906adfeb",
+        "filename": "go/src/infra/appengine/weetbix/rpc/test_history.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-06-08T01:43:07Z",
+      "side": 1,
+      "message": "For this type of metric, it should not be required.\nOnly for global metrics (e.g. metric values reporting the entire application state every minute).",
+      "parentUuid": "c7914c9b_483394a7",
       "range": {
         "startLine": 39,
         "startChar": 0,
