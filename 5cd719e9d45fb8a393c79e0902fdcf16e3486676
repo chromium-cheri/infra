@@ -91,6 +91,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8414d393_7f2c07c8",
+        "filename": "go/src/infra/libs/cipkg/utilities/storage.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2022-06-08T07:11:59Z",
+      "side": 1,
+      "message": "For RLockRecursive it needs to call pkg.RLock() on line 242.",
+      "parentUuid": "0352228a_1e91f93b",
+      "revId": "5cd719e9d45fb8a393c79e0902fdcf16e3486676",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f0b672bb_773e9da1",
         "filename": "go/src/infra/libs/cipkg/utilities/storage.go",
         "patchSetId": 6
@@ -226,6 +244,24 @@
       "side": 1,
       "message": "This is true, but we have also run into problems with this in the past because CIPD does not preserve modification times and always thinks the pyc files are too old and need to be regenerated.",
       "parentUuid": "457e46dd_56d8cc09",
+      "revId": "5cd719e9d45fb8a393c79e0902fdcf16e3486676",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7533c6ec_dca3eed8",
+        "filename": "go/src/infra/tools/vpython_ng/pkg/python/bootstrap.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2022-06-08T07:11:59Z",
+      "side": 1,
+      "message": "For general cases, I think you are correct. We shouldn\u0027t precompile and package .pyc or we should update their timestamp in the postInstall step.\n\nThis script is only used for bootstraping local virtual environment and the environment never leaves the machine, in which case this won\u0027t be affected by CIPD if I understand correctly?",
+      "parentUuid": "b6b87423_066795d9",
       "revId": "5cd719e9d45fb8a393c79e0902fdcf16e3486676",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
