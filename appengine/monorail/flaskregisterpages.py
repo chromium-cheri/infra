@@ -58,6 +58,7 @@ from search import backendsearch
 from tracker import componentcreate
 from tracker import fltconversion
 from tracker import issueadmin
+from tracker import issueadvsearch
 
 
 class ServletRegistry(object):
@@ -302,6 +303,14 @@ class ServletRegistry(object):
         #     '/<string:project_name>/components/create.do',
         #     componentcreate.ComponentCreate(
         #         services=service).PostComponentCreatePage, ['POST']),
+        # (
+        #     '/<string:project_name>/issues/advsearch',
+        #     issueadvsearch.IssueAdvancedSearch(
+        #         services=service).GetIssueAdvSearchPage, ['GET']),
+        # (
+        #     '/<string:project_name>/issues/advsearch.do',
+        #     issueadvsearch.IssueAdvancedSearch(
+        #         services=service).PostIssueAdvSearchPage, ['POST']),
         # (
         #     '/<string:project_name>/people/list',
         #     peoplelist.PeopleList(services=service).GetPeopleListPage,
