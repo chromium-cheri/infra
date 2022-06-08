@@ -7,7 +7,12 @@ package rpc
 import (
 	"context"
 
+	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/common/tsmon"
+	"go.chromium.org/luci/common/tsmon/field"
+	"go.chromium.org/luci/common/tsmon/metric"
+	"go.chromium.org/luci/common/tsmon/types"
 	"go.chromium.org/luci/grpc/appstatus"
 	"go.chromium.org/luci/resultdb/rdbperms"
 	"go.chromium.org/luci/server/auth/realms"
@@ -20,6 +25,25 @@ import (
 	pb "infra/appengine/weetbix/proto/v1"
 	"infra/appengine/weetbix/utils"
 )
+
+var queryStatsDurationGauge = metric.NewFloat(
+	"weetbix/rpc/test_history/query_stats/duration",
+	"How long it takes the process the TestHistory.QueryStats RPC",
+	&types.MetricMetadata{Units: types.Seconds},
+	field.String("project"),
+	field.String("test_id"),
+	field.String("realm"),
+	field.Int("page_size"),
+)
+
+func init() {
+	// Register metrics as global metrics, which has the effort of
+	// resetting them after every flush.
+	tsmon.RegisterGlobalCallback(func(ctx context.Context) {
+		// Do nothing -- the metrics will be populated by the cron
+		// job itself and does not need to be triggered externally.
+	}, queryStatsDurationGauge)
+}
 
 var pageSizeLimiter = pagination.PageSizeLimiter{
 	Default: 100,
@@ -100,6 +124,8 @@ func validateQueryTestHistoryRequest(req *pb.QueryTestHistoryRequest) error {
 // Retrieves a summary of test verdicts for a given test ID in a given project
 // and in a given range of times.
 func (*testHistoryServer) QueryStats(ctx context.Context, req *pb.QueryTestHistoryStatsRequest) (*pb.QueryTestHistoryStatsResponse, error) {
+	now := clock.Now(ctx)
+
 	if err := validateQueryTestHistoryStatsRequest(req); err != nil {
 		return nil, invalidArgumentError(err)
 	}
@@ -130,6 +156,15 @@ func (*testHistoryServer) QueryStats(ctx context.Context, req *pb.QueryTestHisto
 	if err != nil {
 		return nil, err
 	}
+
+	queryStatsDurationGauge.Set(
+		ctx,
+		clock.Since(ctx, now).Seconds(),
+		req.GetProject(),
+		req.GetTestId(),
+		req.GetPredicate().GetSubRealm(),
+		req.GetPageSize(),
+	)
 
 	return &pb.QueryTestHistoryStatsResponse{
 		Groups:        groups,
