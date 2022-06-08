@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f73aa79_38e41bb3",
+        "filename": "go/src/infra/appengine/poros/frontend/src/features/asset/Asset.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1518687
+      },
+      "writtenOn": "2022-06-08T14:52:32Z",
+      "side": 1,
+      "message": "Use this \"useEffect(() \u003d\u003e { dispatch(queryResourceAsync({ pageSize: 100, pageToken: \u0027\u0027 }))},[]);\"",
+      "revId": "daab8e2b8d93940d995c80a389374cc79a24ce0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
