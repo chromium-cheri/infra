@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbad4873_8804f50d",
+        "filename": "go/src/infra/appengine/poros/api/service/assetResourceHandler.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1518687
+      },
+      "writtenOn": "2022-06-08T14:51:16Z",
+      "side": 1,
+      "message": "I believe that print statement added for debugging purpose. Could you please remove it",
+      "revId": "76bb01709286212287ea58314ae294fcd9ed9243",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
