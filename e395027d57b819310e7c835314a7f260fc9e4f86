@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6c479e9_03556004",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-06-08T19:22:21Z",
+      "side": 1,
+      "message": "I\u0027m not a particularly good reviewer for this, but it _seems_ ok; How often does this process start/stop?\n\nJustin could you give this an eyeball from the SRE side of things?",
+      "revId": "e395027d57b819310e7c835314a7f260fc9e4f86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7b3746b_56fee55a",
+        "filename": "go/src/infra/cmd/drone-agent/main.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-06-08T19:22:21Z",
+      "side": 1,
+      "message": "nit; these defers should be directly after their respective creation. defers registered in a function body will replay in reverse order, so right now this will\n\n  * stop metrics\n  * cancel the context\n  * wait for the wait group\n  \nBut I think you actually want:\n\n  * wait for the wait group (which may use ctx or publish metrics)\n  * stop the metrics\n  * cancel the context\n\n?",
+      "revId": "e395027d57b819310e7c835314a7f260fc9e4f86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
