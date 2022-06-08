@@ -56,6 +56,10 @@ from features import banspammer
 from search import backendnonviewable
 from search import backendsearch
 from tracker import componentcreate
+from tracker import fieldcreate
+from tracker import fielddetail
+from tracker import templatecreate
+from tracker import templatedetail
 from tracker import fltconversion
 from tracker import issueadmin
 
@@ -302,6 +306,38 @@ class ServletRegistry(object):
         #     '/<string:project_name>/components/create.do',
         #     componentcreate.ComponentCreate(
         #         services=service).PostComponentCreatePage, ['POST']),
+        # (
+        #     '/<string:project_name>/fields/create',
+        #     fieldcreate.FieldCreate(
+        #         services=service).GetFieldCreate, ['GET']),
+        # (
+        #     '/<string:project_name>/fields/create.do',
+        #     fieldcreate.FieldCreate(
+        #         services=service).PostFieldCreate, ['POST']),
+        # (
+        #     '/<string:project_name>/fields/detail',
+        #     fielddetail.FieldDetail(
+        #         services=service).GetFieldDetail, ['GET']),
+        # (
+        #     '/<string:project_name>/fields/detail.do',
+        #     fielddetail.FieldDetail(
+        #         services=service).PostFieldDetail, ['POST']),
+        # (
+        #     '/<string:project_name>/templates/create',
+        #     templatecreate.TemplateCreate(
+        #         services=service).GetTemplateCreate, ['GET']),
+        # (
+        #     '/<string:project_name>/templates/create.do',
+        #     templatecreate.TemplateCreate(
+        #         services=service).PostTemplateCreate, ['POST']),
+        # (
+        #     '/<string:project_name>/templates/detail',
+        #     templatedetail.TemplateDetail(
+        #         services=service).GetTemplateDetail, ['GET']),
+        # (
+        #     '/<string:project_name>/templates/detail.do',
+        #     templatedetail.TemplateDetail(
+        #         services=service).PostTemplateDetail, ['POST']),
         # (
         #     '/<string:project_name>/people/list',
         #     peoplelist.PeopleList(services=service).GetPeopleListPage,
