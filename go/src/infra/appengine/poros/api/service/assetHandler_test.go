@@ -6,10 +6,13 @@ package service
 
 import (
 	"context"
+	"os"
 	"sort"
 	"testing"
 
 	proto "infra/appengine/poros/api/proto"
+
+	"go.chromium.org/luci/gae/service/datastore"
 
 	. "github.com/smartystreets/goconvey/convey"
 	"google.golang.org/protobuf/types/known/fieldmaskpb"
@@ -22,6 +25,10 @@ func mockCreateAssetRequest(name string, description string) *proto.CreateAssetR
 		Name:        name,
 		Description: description,
 	}
+}
+
+func mockGetAssetConfigRequest(assetId string) *proto.GetAssetConfigurationRequest {
+	return &proto.GetAssetConfigurationRequest{AssetId: assetId}
 }
 
 func TestAssetCreateWithValidData(t *testing.T) {
@@ -172,5 +179,54 @@ func TestListAssets(t *testing.T) {
 		get := []string{assets[0].GetName(), assets[1].GetName()}
 		sort.Strings(get)
 		So(get, ShouldResemble, want)
+	})
+}
+
+func TestAssetConfigWithValidDetails(t *testing.T) {
+	t.Parallel()
+
+	Convey("Test Generated Asset Configuration with valid data", t, func() {
+		ctx := memory.Use(context.Background())
+		datastore.GetTestable(ctx).Consistent(true)
+
+		os.Chdir("../..")
+
+		resHandler := &ResourceHandler{}
+		resourceRequest := mockCreateResourceRequest("win2016mock", "mock windows machine", "machine", "windows_machine", "win-image-1")
+		resource1, err := resHandler.Create(ctx, resourceRequest)
+		So(err, ShouldBeNil)
+
+		resourceRequest = mockCreateResourceRequest("linux2016mock", "mock linux machine", "machine", "linux_machine", "ubuntu-image-1")
+		resource2, err := resHandler.Create(ctx, resourceRequest)
+		So(err, ShouldBeNil)
+
+		assetHandler := &AssetHandler{}
+		assetRequest := mockCreateAssetRequest("Test Asset Name", "Test Asset description")
+		asset, _ := assetHandler.Create(ctx, assetRequest)
+
+		assetResHandler := &AssetResourceHandler{}
+		assetResourceRequest := mockCreateAssetResourceRequest(asset.AssetId, resource1.ResourceId, "win-1")
+		ar1, err := assetResHandler.Create(ctx, assetResourceRequest)
+		_, err = getByAssetResourceId(ctx, ar1.AssetResourceId)
+		So(err, ShouldBeNil)
+
+		assetResourceRequest = mockCreateAssetResourceRequest(asset.AssetId, resource1.ResourceId, "win-2")
+		ar2, err := assetResHandler.Create(ctx, assetResourceRequest)
+		_, err = getByAssetResourceId(ctx, ar2.AssetResourceId)
+		So(err, ShouldBeNil)
+
+		assetResourceRequest = mockCreateAssetResourceRequest(asset.AssetId, resource2.ResourceId, "lin-1")
+		ar3, err := assetResHandler.Create(ctx, assetResourceRequest)
+		_, err = getByAssetResourceId(ctx, ar3.AssetResourceId)
+		So(err, ShouldBeNil)
+
+		handler := &AssetHandler{}
+		mockRequest := mockGetAssetConfigRequest(asset.AssetId)
+
+		res, err := handler.GetAssetConfiguration(ctx, mockRequest)
+		So(err, ShouldBeNil)
+		fileData, err := os.ReadFile("./templates/test.asset.textpb")
+		So(res.Config, ShouldResemble, string(fileData))
+		os.Chdir("api/service")
 	})
 }
