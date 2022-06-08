@@ -24,6 +24,8 @@ import (
 	"google.golang.org/protobuf/encoding/protojson"
 )
 
+var mlCli string = "ml_cli_logit.py"
+
 // A single test's stability for a day (Timestamp) including its identify
 // information
 type bqStabilityRow struct {
@@ -78,9 +80,38 @@ func (r bqStabilityRow) mlExample() mlExample {
 	}
 }
 
+// Trains a model by calling the cli with the provided file
+func trainMlModel(traingDataFile string, savedModelDir string) error {
+	cmd := exec.Command("python3",
+		mlCli,
+		"train",
+		"--train-data",
+		traingDataFile,
+		"--output",
+		savedModelDir,
+	)
+
+	var stdoutBuf bytes.Buffer
+	cmd.Stdout = &stdoutBuf
+	var errBuf bytes.Buffer
+	cmd.Stderr = &errBuf
+
+	err := cmd.Run()
+
+	if err != nil {
+		fmt.Print("stdout from cli:\n")
+		fmt.Print(string(stdoutBuf.String()))
+		fmt.Print("stderr from cli:\n")
+		fmt.Print(string(errBuf.String()))
+		return err
+	}
+
+	return nil
+}
+
 // Uses the ml cli to make predictions. Passes the dataframes to the cli through
 // a file to avoid command line argument limits
-func fileInferMlModel(rows []mlExample, savedModelDir string, cli string) ([]float64, error) {
+func fileInferMlModel(rows []mlExample, savedModelDir string) ([]float64, error) {
 	featuresFile, err := ioutil.TempFile("predictions", "PsFeatures_thread*.csv")
 	if err != nil {
 		return nil, err
@@ -131,7 +162,7 @@ func fileInferMlModel(rows []mlExample, savedModelDir string, cli string) ([]flo
 	csvWriter.WriteAll(csvData)
 
 	cmd := exec.Command("python3",
-		cli,
+		mlCli,
 		"predict",
 		"--file",
 		featureFileName,
@@ -188,23 +219,21 @@ type stabilityMapKey struct {
 // Returns the test fail rates as they were between the provided time period
 // as a map of the day
 func getTestIdToStabilityRowMap(ctx context.Context, bqClient *bigquery.Client, builder string, testSuite string, start time.Time, stop time.Time) (map[stabilityMapKey]mlExample, error) {
-	testStability, err := queryStability(ctx, bqClient, builder, testSuite, start, stop)
+	testStabilityMap := make(map[stabilityMapKey]mlExample)
 
+	err := queryStability(ctx, bqClient, builder, testSuite, start, stop, func(row *bqStabilityRow) {
+		key := stabilityMapKey{date: row.Timestamp, testID: row.TestId}
+		testStabilityMap[key] = row.mlExample()
+	})
 	if err != nil {
 		return nil, err
 	}
 
-	testStabilityMap := make(map[stabilityMapKey]mlExample)
-	for _, row := range testStability {
-		key := stabilityMapKey{date: row.Timestamp, testID: row.TestId}
-		testStabilityMap[key] = row.mlExample()
-	}
 	return testStabilityMap, err
 }
 
 // Get the historic stability for the given time range
-// TODO(sshrimp): Use a callback to avoid duplicate memory allocationg
-func queryStability(ctx context.Context, bqClient *bigquery.Client, builder string, testSuite string, startTime time.Time, endTime time.Time) ([]bqStabilityRow, error) {
+func queryStability(ctx context.Context, bqClient *bigquery.Client, builder string, testSuite string, startTime time.Time, endTime time.Time, visitor func(*bqStabilityRow)) error {
 	q := bqClient.Query(evalStabilityQuery)
 	q.Parameters = []bigquery.QueryParameter{
 		{Name: "start_day", Value: startTime},
@@ -215,24 +244,22 @@ func queryStability(ctx context.Context, bqClient *bigquery.Client, builder stri
 
 	it, err := q.Read(ctx)
 	if err != nil {
-		return nil, err
+		return err
 	}
 
-	rows := []bqStabilityRow{}
 	for {
 		if ctx.Err() != nil {
-			return nil, ctx.Err()
+			return ctx.Err()
 		}
 		// Read the next row.
 		row := &bqStabilityRow{}
 		switch err := it.Next(row); {
 		case err == iterator.Done:
-			return rows, ctx.Err()
+			return ctx.Err()
 		case err != nil:
-			return nil, err
+			return err
 		}
-
-		rows = append(rows, *row)
+		visitor(row)
 	}
 }
 
@@ -274,8 +301,8 @@ func WriteCurrentStability(ctx context.Context, builder string, testSuite string
 
 	SELECT
 		tid.test_id TestId,
-		tid.builder as Builder,
-		tid.test_suite as TestSuite,
+		IFNULL(tid.builder, "") as Builder,
+		IFNULL(tid.test_suite, "") as TestSuite,
 		(
 		SELECT AS STRUCT
 			IFNULL(SUM(ARRAY_LENGTH(dds.patchsets_with_failures)), 0) AS SixMonthFailCount,
@@ -365,8 +392,8 @@ SELECT
 	dt.day day,
 	tid.test_id test_id,
 	tid.variant_hash variant_hash,
-	tid.builder as builder,
-	tid.test_suite as test_suite,
+	IFNULL(tid.builder, "") as Builder,
+	IFNULL(tid.test_suite, "") as TestSuite,
 	(
 		# Aggregate the daily summary leading up to the day in the outer query (dt.day)
 		SELECT AS STRUCT
