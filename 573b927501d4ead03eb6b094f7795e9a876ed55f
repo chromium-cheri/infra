@@ -88,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "44db91a9_ce04bfd0",
+        "filename": "go/src/infra/cros/cmd/manifest_doctor/branch_local_manifest.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2022-06-08T20:42:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b488ce89_54fb3d8b",
+      "range": {
+        "startLine": 107,
+        "startChar": 32,
+        "endLine": 107,
+        "endChar": 45
+      },
+      "revId": "573b927501d4ead03eb6b094f7795e9a876ed55f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0a81a947_fc603c2a",
@@ -101,6 +125,24 @@
       "writtenOn": "2022-06-08T16:20:11Z",
       "side": 1,
       "message": "*shakes fist* MAGIC NUMBERS\n\nCan you please make these constants at the top of the file? Maybe via `iota`, or maybe explicitly numbered.",
+      "revId": "573b927501d4ead03eb6b094f7795e9a876ed55f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1da1409b_f96f1f40",
+        "filename": "go/src/infra/cros/cmd/manifest_doctor/branch_local_manifest.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2022-06-08T20:42:06Z",
+      "side": 1,
+      "message": "I\u0027d like to get this change out to fix manifest-doctor. Let\u0027s work on codifying error codes for all manifest doctor subcommands in a follow on CL, as part of fixit week.",
+      "parentUuid": "0a81a947_fc603c2a",
       "revId": "573b927501d4ead03eb6b094f7795e9a876ed55f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
