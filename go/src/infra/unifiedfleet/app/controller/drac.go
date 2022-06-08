@@ -503,6 +503,10 @@ func validateDracUpdateMask(ctx context.Context, drac *ufspb.Drac, mask *field_m
 			switch path {
 			case "name":
 				return status.Error(codes.InvalidArgument, "validateDracUpdateMask - name cannot be updated, delete and create a new drac instead")
+			case "display_name":
+				if drac.GetDisplayName() == "" {
+					return status.Error(codes.InvalidArgument, "validateDracUpdateMask - display name cannot be empty")
+				}
 			case "update_time":
 				return status.Error(codes.InvalidArgument, "validateDracUpdateMask - update_time cannot be updated, it is a Output only field")
 			case "switch":
