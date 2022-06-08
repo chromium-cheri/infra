@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c54bea23_e9c67466",
+        "filename": "3pp/ninja/3pp.pb",
+        "patchSetId": 5
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2022-06-08T05:28:30Z",
+      "side": 1,
+      "message": "I think it is fine to remove this.",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 7
+      },
+      "revId": "7d244460ebae70368c5da00f5b6ab5cf4c81ba2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffe5cb3b_c324edc7",
+        "filename": "3pp/ninja/3pp.pb",
+        "patchSetId": 5
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2022-06-08T05:28:30Z",
+      "side": 1,
+      "message": "4.\nI think we don\u0027t decrease this.",
+      "range": {
+        "startLine": 16,
+        "startChar": 29,
+        "endLine": 16,
+        "endChar": 30
+      },
+      "revId": "7d244460ebae70368c5da00f5b6ab5cf4c81ba2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
