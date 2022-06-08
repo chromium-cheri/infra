@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e54c8190_aa3b6aa3",
+        "filename": "go/src/infra/libs/cipkg/utilities/storage.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2022-06-08T06:36:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8b750f05_1a5b2b9f",
+      "revId": "5cd719e9d45fb8a393c79e0902fdcf16e3486676",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5f12cd6e_fcc72899",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-06-08T04:37:57Z",
       "side": 1,
       "message": "I\u0027m not sure I understand why we need the level of indirection (function parameter) rather than just call the Package methods directly?",
+      "revId": "5cd719e9d45fb8a393c79e0902fdcf16e3486676",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7113b04c_f4eba542",
+        "filename": "go/src/infra/libs/cipkg/utilities/storage.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2022-06-08T06:36:25Z",
+      "side": 1,
+      "message": "I\u0027m not sure I understand your question but I agree doPackageRecursive is awful anyway 😞. This exists because we have RLockRecursive and RUnlockRecursive. They are doing same work except calling RLock or RUnlock. Both of them need a helper function for creating a visited map so I end up with merging two helper function into a single function. I don\u0027t know if there is a better way or copy pasting RLockRecursive, rLockRecursive, RUnlockRecursive, rUnlockRecursive is more readable.",
+      "parentUuid": "5f12cd6e_fcc72899",
       "revId": "5cd719e9d45fb8a393c79e0902fdcf16e3486676",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -54,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5143a9fa_aa2ff857",
+        "filename": "go/src/infra/libs/cipkg/utilities/storage.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2022-06-08T06:36:25Z",
+      "side": 1,
+      "message": "`map[]struct{}` used to be the recommended way for set in golang but I think nowadays both `map[]bool` and `map[]struct{}` are fine. Using `struct{}` is to prevent someone accidentally writes `visited[key] \u003d false` or `for k :\u003d range visited`. Some random related disscussion I found: https://yaqs.corp.google.com/eng/q/4443992903005503488.\n\nI don\u0027t have any strong opinion here. Do you feel map[]bool is better for understanding?",
+      "parentUuid": "f0b672bb_773e9da1",
+      "revId": "5cd719e9d45fb8a393c79e0902fdcf16e3486676",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0d8124f8_50b73ba9",
         "filename": "go/src/infra/tools/vpython_ng/pkg/application/application.go",
         "patchSetId": 6
@@ -65,6 +119,24 @@
       "writtenOn": "2022-06-08T04:37:57Z",
       "side": 1,
       "message": "suggestion: \"unnecessary in almost any case\" -\u003e \"usually unnecessary\"",
+      "revId": "5cd719e9d45fb8a393c79e0902fdcf16e3486676",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e08f5518_ee09827a",
+        "filename": "go/src/infra/tools/vpython_ng/pkg/application/application.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2022-06-08T06:36:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d8124f8_50b73ba9",
       "revId": "5cd719e9d45fb8a393c79e0902fdcf16e3486676",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -82,6 +154,24 @@
       "writtenOn": "2022-06-08T04:37:57Z",
       "side": 1,
       "message": "Can you explain what this is for?",
+      "revId": "5cd719e9d45fb8a393c79e0902fdcf16e3486676",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "457e46dd_56d8cc09",
+        "filename": "go/src/infra/tools/vpython_ng/pkg/python/bootstrap.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2022-06-08T06:36:25Z",
+      "side": 1,
+      "message": "Precompiling python files can prevent generating .pyc on the fly, which will modify derivation output after the build. Added a comment.",
+      "parentUuid": "2b586a98_27ec4b0d",
       "revId": "5cd719e9d45fb8a393c79e0902fdcf16e3486676",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
