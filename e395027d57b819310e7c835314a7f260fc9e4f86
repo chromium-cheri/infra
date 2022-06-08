@@ -37,6 +37,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f46b5508_aa229fc9",
+        "filename": "go/src/infra/cmd/drone-agent/internal/metrics/metrics.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-06-08T22:50:28Z",
+      "side": 1,
+      "message": "L113 uses Throttling.ThrottledPeriods but is it a count? Could you elaborate more about what \"the count\" means in this context? e.g., # of seconds.",
+      "range": {
+        "startLine": 31,
+        "startChar": 3,
+        "endLine": 31,
+        "endChar": 51
+      },
+      "revId": "e395027d57b819310e7c835314a7f260fc9e4f86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "292892de_61e82ebd",
+        "filename": "go/src/infra/cmd/drone-agent/internal/metrics/metrics.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-06-08T22:50:28Z",
+      "side": 1,
+      "message": "I looked up the kernel doc to find details, and here is the description.\nhttps://www.kernel.org/doc/html/latest/admin-guide/cgroup-v1/hugetlb.html#hugetlb-controller\n\n```\n# show the number of allocation failure due to HugeTLB usage limit\n```\n\n\"# of memory allocation failure due to hugetlb limit\" could be more intuitive than \"# of memory usage hits limits.\"",
+      "range": {
+        "startLine": 41,
+        "startChar": 2,
+        "endLine": 41,
+        "endChar": 42
+      },
+      "revId": "e395027d57b819310e7c835314a7f260fc9e4f86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5dd5b761_2f7e76d7",
         "filename": "go/src/infra/cmd/drone-agent/internal/metrics/metrics.go",
         "patchSetId": 7
@@ -53,6 +99,190 @@
         "startChar": 35,
         "endLine": 44,
         "endChar": 40
+      },
+      "revId": "e395027d57b819310e7c835314a7f260fc9e4f86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f26b52b_d4a55c59",
+        "filename": "go/src/infra/cmd/drone-agent/internal/metrics/metrics.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-06-08T22:50:28Z",
+      "side": 1,
+      "message": "tsmon will still report the data previously reported. If the intent is to report no data, then this needs to remove the existing streams.\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/common/tsmon/store/inmemory.go;l\u003d258",
+      "range": {
+        "startLine": 72,
+        "startChar": 3,
+        "endLine": 72,
+        "endChar": 60
+      },
+      "revId": "e395027d57b819310e7c835314a7f260fc9e4f86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3496ca9a_f768c643",
+        "filename": "go/src/infra/cmd/drone-agent/internal/metrics/metrics.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-06-08T22:50:28Z",
+      "side": 1,
+      "message": "Metrics",
+      "range": {
+        "startLine": 74,
+        "startChar": 24,
+        "endLine": 74,
+        "endChar": 30
+      },
+      "revId": "e395027d57b819310e7c835314a7f260fc9e4f86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ede5994_c3427788",
+        "filename": "go/src/infra/cmd/drone-agent/internal/metrics/metrics.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-06-08T22:50:28Z",
+      "side": 1,
+      "message": "Can updateCPUMetrics() and updateMemoryMetric() be error free?\n\ni.e.,\n```\ntype dronMetric {\n  failCount int64 \n  memUsage int64\n  ...\n}\n\nfunc collect() (dronMetric, error) {\n  control, err :\u003d cgroups.Load(...)\n  if err !\u003d nil {\n      ...\n  }\n  parseIntFromConfigFile(...)\n  ...\n  \n  return dronMetric{\n    failCount: ...,\n    memUsage: ...,\n    foo: ...,\n    bar: \n  }\n}\n\ntsmon.RegisterCallback(func(...) {\n    data, err :\u003d collect()\n    if err !\u003d nil {\n       // skip reporting all, if anything failed.\n       ...\n    }\n    \n    updateMetrics(data)\n}\n```",
+      "range": {
+        "startLine": 71,
+        "startChar": 2,
+        "endLine": 76,
+        "endChar": 3
+      },
+      "revId": "e395027d57b819310e7c835314a7f260fc9e4f86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe8accec_eb1cadcb",
+        "filename": "go/src/infra/cmd/drone-agent/internal/metrics/metrics.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-06-08T22:50:28Z",
+      "side": 1,
+      "message": "I\u0027d change this to `loading cgroup(\"/\"):` or something similar.\n\nError string is to pass such information that the parent doesn\u0027t know. Here, \"update CPU metrics\" is what the parent call does, not this call does.\n\nSame for L97, L106, and L110.",
+      "range": {
+        "startLine": 93,
+        "startChar": 26,
+        "endLine": 93,
+        "endChar": 32
+      },
+      "revId": "e395027d57b819310e7c835314a7f260fc9e4f86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02e46a2c_dff47319",
+        "filename": "go/src/infra/cmd/drone-agent/internal/metrics/metrics.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-06-08T22:50:28Z",
+      "side": 1,
+      "message": "remove; time.Duration itself represents an elapsed time in nanosecond.  https://pkg.go.dev/time#Duration",
+      "range": {
+        "startLine": 114,
+        "startChar": 53,
+        "endLine": 114,
+        "endChar": 71
+      },
+      "revId": "e395027d57b819310e7c835314a7f260fc9e4f86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2346b434_7c772996",
+        "filename": "go/src/infra/cmd/drone-agent/internal/metrics/metrics.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-06-08T22:50:28Z",
+      "side": 1,
+      "message": "It may be helpful to see user and sys separately? Then, you can add a metric field at L34, and report them all.\n\ne.g.,\n```\ncpuTimeSecond.Set(c, time.Duration(cpu.Usage.Total).Seconds(), \"total\")\ncpuTimeSecond.Set(c, time.Duration(cpu.Usage.Kernel).Seconds(), \"kernel\")\ncpuTimeSecond.Set(c, time.Duration(cpu.Usage.User).Seconds(), \"user\")\n```\n\nYou can skip reporting \"total\", if it\u0027s guaranteed that \"total\" is always sum of \"user\" and \"kernel\".",
+      "range": {
+        "startLine": 114,
+        "startChar": 22,
+        "endLine": 114,
+        "endChar": 52
+      },
+      "revId": "e395027d57b819310e7c835314a7f260fc9e4f86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0cf63acf_be98c0aa",
+        "filename": "go/src/infra/cmd/drone-agent/internal/metrics/metrics.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-06-08T22:50:28Z",
+      "side": 1,
+      "message": "I\u0027d change this to  loading cgroup(\"/\"):  or something similar. Error string is to pass such information that the parent doesn\u0027t know. \"cgroup CPU limit\" doesn\u0027t provide any info that the parent doesn\u0027t know.\n\nideally, the error string flows would be like below\n\n```\nfunc main() {\n    if err :\u003d updateCPULimitMetrics() {\n        log.Println(\"Failed to update CPU Limit Metrics: %s\", err)\n    }\n    ...\n}\n    \nfunc updateCPULimitMetrics() error\n   if err :\u003d cgroupCPULimit() !\u003d nil {\n       return fmt.Errorf(\"cgroupCPULimit: %s\", err)\n   }\n   ...\n}\n\nfunc cgroupCPULimit() error {\n   if err :\u003d cgroup.Load(...) {\n       return fmt.Errorf(\"cgroup.Load(%s): %s\", the_cgroup, err)\n   }\n}\n\n```",
+      "range": {
+        "startLine": 128,
+        "startChar": 24,
+        "endLine": 128,
+        "endChar": 40
+      },
+      "revId": "e395027d57b819310e7c835314a7f260fc9e4f86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d264460_3b5c3902",
+        "filename": "go/src/infra/cmd/drone-agent/internal/metrics/metrics.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-06-08T22:50:28Z",
+      "side": 1,
+      "message": "Could you share a link to the K8s or docker stat implementation performing the same calculation?\n\nI tried to understand the meaning of total_inactive_file at https://lwn.net/Articles/432224/, and I\u0027m curious `total_cache` would be the field for the cache memory size?",
+      "range": {
+        "startLine": 168,
+        "startChar": 24,
+        "endLine": 169,
+        "endChar": 28
       },
       "revId": "e395027d57b819310e7c835314a7f260fc9e4f86",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
