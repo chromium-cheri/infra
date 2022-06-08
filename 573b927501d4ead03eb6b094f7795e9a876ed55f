@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f6aee1f_fb0d67dc",
+        "filename": "go/src/infra/cros/cmd/manifest_doctor/branch_local_manifest.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2022-06-08T15:47:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a44bff7_6c18b494",
+      "range": {
+        "startLine": 27,
+        "startChar": 1,
+        "endLine": 27,
+        "endChar": 8
+      },
+      "revId": "573b927501d4ead03eb6b094f7795e9a876ed55f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e01990f7_ed754a61",
@@ -54,6 +78,24 @@
       "writtenOn": "2022-06-07T21:01:38Z",
       "side": 1,
       "message": "should this be a prop up above like the bot user?",
+      "revId": "573b927501d4ead03eb6b094f7795e9a876ed55f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbe4ce61_41e67136",
+        "filename": "go/src/infra/cros/cmd/manifest_doctor/branch_local_manifest.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2022-06-08T15:47:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e01990f7_ed754a61",
       "revId": "573b927501d4ead03eb6b094f7795e9a876ed55f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
