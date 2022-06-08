@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63973107_ca6c4e67",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2022-06-08T21:43:16Z",
+      "side": 1,
+      "message": "You have to update the mask: https://source.corp.google.com/chromium_infra/go/src/infra/unifiedfleet/app/controller/drac.go;l\u003d499",
+      "revId": "46435b2ced62b185f680ee7ceb0c7db1cc4eb138",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
