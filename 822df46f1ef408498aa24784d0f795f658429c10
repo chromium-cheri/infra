@@ -45,6 +45,54 @@
       },
       "revId": "822df46f1ef408498aa24784d0f795f658429c10",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd8da721_0a9832b0",
+        "filename": "go/src/infra/cros/internal/branch/branch_api_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1516607
+      },
+      "writtenOn": "2022-06-08T20:54:53Z",
+      "side": 1,
+      "message": "`\"failed after $n retries\"` (message source: http://cs/chromium_infra/go/src/infra/cros/internal/shared/retry.go?cl\u003dc675b694a3122490e6e085214ddaf52a6a95a19f\u0026l\u003d54)",
+      "parentUuid": "f67a6125_87c095fa",
+      "range": {
+        "startLine": 140,
+        "startChar": 41,
+        "endLine": 140,
+        "endChar": 48
+      },
+      "revId": "822df46f1ef408498aa24784d0f795f658429c10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2eb9d4f_59561eb0",
+        "filename": "go/src/infra/cros/internal/branch/branch_api_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1516607
+      },
+      "writtenOn": "2022-06-08T20:54:53Z",
+      "side": 1,
+      "message": "Thanks for the tip!",
+      "parentUuid": "4a27381c_6dda21bf",
+      "range": {
+        "startLine": 140,
+        "startChar": 23,
+        "endLine": 140,
+        "endChar": 38
+      },
+      "revId": "822df46f1ef408498aa24784d0f795f658429c10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
