@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "407bdd65_206ef227",
+        "filename": "appengine/monorail/features/inboundemail.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-06-08T16:49:11Z",
+      "side": 1,
+      "message": "Should still extend `object`\nhttps://stackoverflow.com/questions/54867/what-is-the-difference-between-old-style-and-new-style-classes-in-python",
+      "revId": "4604f518e22c7bddb6eed49e51ba082db3a5b336",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

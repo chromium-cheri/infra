@@ -125,6 +125,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1485c9b_bc5be74d",
+        "filename": "appengine/monorail/features/inboundemail.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-06-08T16:49:11Z",
+      "side": 1,
+      "message": "Sorry, it should still extend `object` to be a new-style Python class in Python 2.",
+      "parentUuid": "17e71afe_5ee72cd3",
+      "range": {
+        "startLine": 53,
+        "startChar": 19,
+        "endLine": 53,
+        "endChar": 25
+      },
+      "revId": "235a4f9da06e16fed0dec395dabec3598e66e07f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4e759db3_ec8a136f",
