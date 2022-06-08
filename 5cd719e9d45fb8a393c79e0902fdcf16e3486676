@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b750f05_1a5b2b9f",
+        "filename": "go/src/infra/libs/cipkg/utilities/storage.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-06-08T04:37:57Z",
+      "side": 1,
+      "message": "typo: Recursive",
+      "revId": "5cd719e9d45fb8a393c79e0902fdcf16e3486676",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f12cd6e_fcc72899",
+        "filename": "go/src/infra/libs/cipkg/utilities/storage.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-06-08T04:37:57Z",
+      "side": 1,
+      "message": "I\u0027m not sure I understand why we need the level of indirection (function parameter) rather than just call the Package methods directly?",
+      "revId": "5cd719e9d45fb8a393c79e0902fdcf16e3486676",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0b672bb_773e9da1",
+        "filename": "go/src/infra/libs/cipkg/utilities/storage.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-06-08T04:37:57Z",
+      "side": 1,
+      "message": "Maybe my lack of golang knowledge, why is this a map of empty structs rather than just \u0027bool\u0027?",
+      "revId": "5cd719e9d45fb8a393c79e0902fdcf16e3486676",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d8124f8_50b73ba9",
+        "filename": "go/src/infra/tools/vpython_ng/pkg/application/application.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-06-08T04:37:57Z",
+      "side": 1,
+      "message": "suggestion: \"unnecessary in almost any case\" -\u003e \"usually unnecessary\"",
+      "revId": "5cd719e9d45fb8a393c79e0902fdcf16e3486676",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b586a98_27ec4b0d",
+        "filename": "go/src/infra/tools/vpython_ng/pkg/python/bootstrap.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-06-08T04:37:57Z",
+      "side": 1,
+      "message": "Can you explain what this is for?",
+      "revId": "5cd719e9d45fb8a393c79e0902fdcf16e3486676",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
