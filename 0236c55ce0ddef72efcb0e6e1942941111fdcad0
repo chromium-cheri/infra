@@ -16,6 +16,24 @@
       "message": "IMO this would be better as a README.md file in this directory (or up at vpython_ng, your choice)",
       "revId": "0236c55ce0ddef72efcb0e6e1942941111fdcad0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e078f043_4a05e469",
+        "filename": "go/src/infra/tools/vpython_ng/cmd/vpython3.8/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2022-06-08T06:56:16Z",
+      "side": 1,
+      "message": "Moved to vpython3.8/.",
+      "parentUuid": "869a605d_63fc10e0",
+      "revId": "0236c55ce0ddef72efcb0e6e1942941111fdcad0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
