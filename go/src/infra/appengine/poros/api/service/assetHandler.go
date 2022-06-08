@@ -7,9 +7,10 @@ package service
 import (
 	"context"
 	"errors"
+	"fmt"
 	"os"
 	"reflect"
-	"strings"
+	"sort"
 	"time"
 
 	. "infra/appengine/poros/api/entities"
@@ -120,8 +121,8 @@ func (e *AssetHandler) Update(ctx context.Context, req *proto.UpdateAssetRequest
 		}
 		// Set updated values for fields specified in Update Mask
 		for _, field := range mask.GetPaths() {
-			newValue := reflect.ValueOf(req.GetAsset()).Elem().FieldByName(strings.Title(field))
-			reflect.ValueOf(asset).Elem().FieldByName(strings.Title(field)).Set(newValue)
+			newValue := reflect.ValueOf(req.GetAsset()).Elem().FieldByName(snakeToPascalCase(field))
+			reflect.ValueOf(asset).Elem().FieldByName(snakeToPascalCase(field)).Set(newValue)
 		}
 
 		asset.ModifiedBy = auth.CurrentUser(ctx).Email
@@ -170,11 +171,45 @@ func (e *AssetHandler) List(ctx context.Context, in *proto.ListAssetsRequest) (*
 func (c *AssetHandler) GetAssetConfiguration(ctx context.Context, in *proto.GetAssetConfigurationRequest) (*proto.GetAssetConfigurationResponse, error) {
 	// TODO: crbug/1322948 - Static file used for implementing & testing the auth
 	// in go binary, this method will be replaced by actual asset config from db
-	data, err := os.ReadFile("./connector_test.asset.textpb")
+	fileData, err := os.ReadFile("./templates/template.asset.textpb")
 	if err != nil {
 		return nil, err
 	}
-	return &proto.GetAssetConfigurationResponse{Config: string(data)}, nil
+	data := string(fileData)
+
+	// fetch the resources required by an asset
+	assetId := in.GetAssetId()
+	query := datastore.NewQuery("AssetResourceEntity").Eq("AssetId", assetId)
+	var assetResourceEntites []*AssetResourceEntity
+	if err := datastore.GetAll(ctx, query, &assetResourceEntites); err != nil {
+		return nil, err
+	}
+
+	// This is done to make sure that the asseresources are sorted according to their creation date.
+	// Done to pass the test cases which involves a test asset config file having resources in a specific format.
+	sort.Slice(assetResourceEntites, func(i, j int) bool {
+		return assetResourceEntites[i].CreatedAt.Before(assetResourceEntites[j].CreatedAt)
+	})
+
+	for _, assetResource := range assetResourceEntites {
+		resource, err := getResourceById(ctx, assetResource.ResourceId)
+		if err != nil {
+			return nil, err
+		}
+
+		machine := fmt.Sprintf(`
+%s {
+  name: '%s'
+  machine_type: '%s'
+  network_interface { network: 'primary' }
+}
+`, resource.OperatingSystem, assetResource.AliasName, resource.Image)
+
+		// add the resource to asset config
+		data += machine
+	}
+
+	return &proto.GetAssetConfigurationResponse{Config: data}, nil
 }
 
 func getById(ctx context.Context, id string) (*AssetEntity, error) {
