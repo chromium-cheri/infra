@@ -22,6 +22,30 @@
       },
       "revId": "d625bad84085fbb47c5d069c6430f61711b32514",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd78220e_9f672ddc",
+        "filename": "go/src/infra/appengine/weetbix/rpc/test_history.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-06-08T03:18:13Z",
+      "side": 1,
+      "message": "stupid me 😞\nAlso moved the logging after request validation.",
+      "parentUuid": "deb76caa_f18708f6",
+      "range": {
+        "startLine": 104,
+        "startChar": 19,
+        "endLine": 104,
+        "endChar": 60
+      },
+      "revId": "d625bad84085fbb47c5d069c6430f61711b32514",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
