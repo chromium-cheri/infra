@@ -16,6 +16,47 @@
       "message": "Currently blocked on https://crrev.com/c/3688841",
       "revId": "8baa68ed1e1f2bfb9ab9b2a46b3f5becf1bb37b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b91d6919_9bdf80dd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2022-06-08T23:11:59Z",
+      "side": 1,
+      "message": "Oh hm, I did a branch from https://crrev.com/c/3688841 but the diff doesn\u0027t appear to show that",
+      "parentUuid": "7c121766_7e93d3ad",
+      "revId": "8baa68ed1e1f2bfb9ab9b2a46b3f5becf1bb37b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13a51a86_ff0fe404",
+        "filename": "appengine/monorail/flaskregisterpages.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2022-06-08T23:11:59Z",
+      "side": 1,
+      "message": "Is this the preferred way for us to do redirects?",
+      "range": {
+        "startLine": 363,
+        "startChar": 0,
+        "endLine": 363,
+        "endChar": 69
+      },
+      "revId": "8baa68ed1e1f2bfb9ab9b2a46b3f5becf1bb37b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
