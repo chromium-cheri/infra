@@ -67,6 +67,46 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b488ce89_54fb3d8b",
+        "filename": "go/src/infra/cros/cmd/manifest_doctor/branch_local_manifest.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1326157
+      },
+      "writtenOn": "2022-06-08T16:20:11Z",
+      "side": 1,
+      "message": "nit/style: newAuthenticator plz",
+      "range": {
+        "startLine": 107,
+        "startChar": 32,
+        "endLine": 107,
+        "endChar": 45
+      },
+      "revId": "573b927501d4ead03eb6b094f7795e9a876ed55f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a81a947_fc603c2a",
+        "filename": "go/src/infra/cros/cmd/manifest_doctor/branch_local_manifest.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1326157
+      },
+      "writtenOn": "2022-06-08T16:20:11Z",
+      "side": 1,
+      "message": "*shakes fist* MAGIC NUMBERS\n\nCan you please make these constants at the top of the file? Maybe via `iota`, or maybe explicitly numbered.",
+      "revId": "573b927501d4ead03eb6b094f7795e9a876ed55f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e01990f7_ed754a61",
         "filename": "go/src/infra/cros/cmd/manifest_doctor/branch_local_manifest.go",
         "patchSetId": 8
