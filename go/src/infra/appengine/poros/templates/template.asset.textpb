@@ -1,0 +1,24 @@
+network {
+  name: 'primary'
+}
+
+ad_domain {
+  name: 'test1.com'
+  netbios_name: 'example'
+
+  domain_controller {
+    windows_machine: 'win2016-dc'
+  }
+}
+
+windows_machine {
+  name: 'win2016-dc'
+  machine_type: 'win2016'
+  network_interface { network: 'primary' }
+}
+
+windows_user {
+  name: 'joe'
+  description: 'Joe The User'
+  container { ad_domain: 'foo.example' }
+}
