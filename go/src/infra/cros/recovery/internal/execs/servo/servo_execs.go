@@ -179,6 +179,28 @@ func runCheckOnHost(ctx context.Context, run execs.Runner, usbPath string, timeo
 	}
 }
 
+// Run an audit of a USB key from the DUT side. We still use the servo host internally to
+// change the direction of the USB key, but we initiate the audit (really a badblocks check)
+// from the DUT side.
+func dutAuditUSBKeyExec(ctx context.Context, info *execs.ExecInfo) error {
+	sh := info.GetChromeos().GetServo()
+	if sh.GetName() == "" {
+		return errors.Reason("dut audit usb key: servo is not present as part of dut info").Err()
+	}
+	dutRunner := info.NewRunner(info.RunArgs.DUT.Name)
+	dutUsb, err := GetUSBDrivePathOnDut(ctx, dutRunner, info.NewServod())
+	if err != nil {
+		return errors.Annotate(err, "dut sees usb key exec").Err()
+	}
+	// DUT is reachable, and we found a USB drive on it.
+	state, err := runCheckOnHost(ctx, dutRunner, dutUsb, 2*time.Hour)
+	if err != nil {
+		return errors.Reason("dut audit usb key exec: could not check DUT usb path %q", dutUsb).Err()
+	}
+	sh.UsbkeyState = state
+	return nil
+}
+
 func servoAuditUSBKeyExec(ctx context.Context, info *execs.ExecInfo) error {
 	sh := info.GetChromeos().GetServo()
 	if sh.GetName() == "" {
@@ -963,6 +985,7 @@ func init() {
 	execs.Register("servo_host_servod_stop", servodStopActionExec)
 	execs.Register("servo_detect_usbkey", servoDetectUSBKeyExec)
 	execs.Register("servo_audit_usbkey", servoAuditUSBKeyExec)
+	execs.Register("dut_audit_usbkey", dutAuditUSBKeyExec)
 	execs.Register("servo_v4_root_present", isRootServoPresentExec)
 	execs.Register("servo_topology_update", servoTopologyUpdateExec)
 	execs.Register("servo_servod_echo_host", servoServodEchoHostExec)
