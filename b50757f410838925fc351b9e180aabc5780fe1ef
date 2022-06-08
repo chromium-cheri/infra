@@ -16,6 +16,24 @@
       "message": "Is there a convention to be followed for importing using a name vs just importing?",
       "revId": "b50757f410838925fc351b9e180aabc5780fe1ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4992b072_8431d5ca",
+        "filename": "go/src/infra/unifiedfleet/app/controller/rack.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 489,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-06-08T18:26:34Z",
+      "side": 1,
+      "message": "I think the idea is to rename imports sparingly except if the name is generic like `v1` or `api`. I don\u0027t know what names are considered generic enough for this purpose, though.",
+      "parentUuid": "d49cc9e4_ec84954a",
+      "revId": "b50757f410838925fc351b9e180aabc5780fe1ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
