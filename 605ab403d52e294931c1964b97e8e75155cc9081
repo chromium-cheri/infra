@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cc58117_a2bd7296",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2022-06-08T05:26:32Z",
+      "side": 1,
+      "message": "\u003e \"bulid\" is a possible misspelling of \"build\".\n\nfixed",
+      "parentUuid": "f1cde307_60939fa5",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 5
+      },
+      "revId": "605ab403d52e294931c1964b97e8e75155cc9081",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
