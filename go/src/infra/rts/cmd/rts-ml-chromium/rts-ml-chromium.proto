@@ -18,7 +18,7 @@ message Stability {
 
   // The number of times the test failed in one month
   int64 one_month_fail_count = 3;
-  
+
   // The number of times the ran in one month
   int64 one_month_run_count = 4;
 
