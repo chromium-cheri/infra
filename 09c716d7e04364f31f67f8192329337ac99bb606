@@ -16,6 +16,40 @@
       "message": "friendly ping",
       "revId": "09c716d7e04364f31f67f8192329337ac99bb606",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47dd6820_b57e3e35",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-06-08T18:06:13Z",
+      "side": 1,
+      "message": "LGTM ",
+      "revId": "09c716d7e04364f31f67f8192329337ac99bb606",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbf03fa2_1e6229ef",
+        "filename": "go/src/infra/cmd/shivas/utils/output.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1375,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-06-08T18:06:13Z",
+      "side": 1,
+      "message": "Do we also need to worry about the case when the slice res is empty, i.e. len(res) \u003d\u003d 0?",
+      "revId": "09c716d7e04364f31f67f8192329337ac99bb606",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
