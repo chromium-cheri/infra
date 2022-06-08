@@ -23,7 +23,7 @@ fresh version of the image. This [builder](https://ci.chromium.org/p/infra-inter
 essentially runs `./build.sh` and uploads the resultant images to a docker
 [container registry](https://docs.docker.com/registry/). The registry, hosted
 by gcloud, is located at
-[chromium-container-registry](https://console.cloud.google.com/gcr/images/chromium-container-registry/GLOBAL/).
+[chops-public-images-prod](https://console.cloud.google.com/gcr/images/chops-public-images-prod/global/swarm_docker).
 
 ### Bumping src-rev for install-build-deps.sh
 Many of the packages and dependencies needed to build and test chromium are
