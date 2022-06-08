@@ -47,6 +47,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "722ca8ca_3c8077c8",
+        "filename": "appengine/monorail/framework/monorailrequest.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2022-06-08T19:08:24Z",
+      "side": 1,
+      "message": "this function is for flask only",
+      "parentUuid": "debede95_a642af31",
+      "range": {
+        "startLine": 341,
+        "startChar": 0,
+        "endLine": 341,
+        "endChar": 39
+      },
+      "revId": "88a8c179b6d0ee1872ebccb59af00857d1df85e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6a53ee23_1c59355f",
