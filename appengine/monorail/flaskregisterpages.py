@@ -65,6 +65,7 @@ from tracker import fltconversion
 from tracker import templatecreate
 from tracker import templatedetail
 from tracker import issueadmin
+from tracker import issueadvsearch
 
 
 class ServletRegistry(object):
@@ -325,6 +326,14 @@ class ServletRegistry(object):
         #     '/<string:project_name>/fields/detail.do',
         #     fielddetail.FieldDetail(
         #         services=service).PostFieldDetail, ['POST']),
+        # (
+        #     '/<string:project_name>/issues/advsearch',
+        #     issueadvsearch.IssueAdvancedSearch(
+        #         services=service).GetIssueAdvSearchPage, ['GET']),
+        # (
+        #     '/<string:project_name>/issues/advsearch.do',
+        #     issueadvsearch.IssueAdvancedSearch(
+        #         services=service).PostIssueAdvSearchPage, ['POST']),
         # (
         #     '/<string:project_name>/templates/create',
         #     templatecreate.TemplateCreate(
