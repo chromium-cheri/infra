@@ -8,6 +8,7 @@ import (
 	"context"
 
 	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/grpc/appstatus"
 	"go.chromium.org/luci/resultdb/rdbperms"
 	"go.chromium.org/luci/server/auth/realms"
@@ -100,6 +101,8 @@ func validateQueryTestHistoryRequest(req *pb.QueryTestHistoryRequest) error {
 // Retrieves a summary of test verdicts for a given test ID in a given project
 // and in a given range of times.
 func (*testHistoryServer) QueryStats(ctx context.Context, req *pb.QueryTestHistoryStatsRequest) (*pb.QueryTestHistoryStatsResponse, error) {
+	logging.Infof(ctx, "project: %s test_id: %s sub_realm: %s")
+
 	if err := validateQueryTestHistoryStatsRequest(req); err != nil {
 		return nil, invalidArgumentError(err)
 	}
