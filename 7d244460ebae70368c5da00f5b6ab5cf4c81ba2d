@@ -69,6 +69,30 @@
       },
       "revId": "7d244460ebae70368c5da00f5b6ab5cf4c81ba2d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1d6272d_37c2bc10",
+        "filename": "3pp/ninja/3pp.pb",
+        "patchSetId": 5
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2022-06-08T06:03:33Z",
+      "side": 1,
+      "message": "I think so\ne.g. https://source.chromium.org/chromium/infra/infra/+/main:3pp/cpython38/3pp.pb;l\u003d3;drc\u003ddafc90ec6710e268596cc56def48391a3c2464fa\n\nThen we don\u0027t need to take care whether current patch_version is already used by existing CIPD package when there is back and forth of package version.",
+      "parentUuid": "724389a3_5ce8caa4",
+      "range": {
+        "startLine": 16,
+        "startChar": 29,
+        "endLine": 16,
+        "endChar": 30
+      },
+      "revId": "7d244460ebae70368c5da00f5b6ab5cf4c81ba2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
