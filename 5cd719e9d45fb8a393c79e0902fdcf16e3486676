@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0352228a_1e91f93b",
+        "filename": "go/src/infra/libs/cipkg/utilities/storage.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-06-08T06:56:48Z",
+      "side": 1,
+      "message": "My question is just why we need to pass a function \u0027f\u0027 here, instead of directly calling pkg.RUnlock() at line 242.",
+      "parentUuid": "7113b04c_f4eba542",
+      "revId": "5cd719e9d45fb8a393c79e0902fdcf16e3486676",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f0b672bb_773e9da1",
         "filename": "go/src/infra/libs/cipkg/utilities/storage.go",
         "patchSetId": 6
@@ -102,6 +120,24 @@
       "side": 1,
       "message": "`map[]struct{}` used to be the recommended way for set in golang but I think nowadays both `map[]bool` and `map[]struct{}` are fine. Using `struct{}` is to prevent someone accidentally writes `visited[key] \u003d false` or `for k :\u003d range visited`. Some random related disscussion I found: https://yaqs.corp.google.com/eng/q/4443992903005503488.\n\nI don\u0027t have any strong opinion here. Do you feel map[]bool is better for understanding?",
       "parentUuid": "f0b672bb_773e9da1",
+      "revId": "5cd719e9d45fb8a393c79e0902fdcf16e3486676",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa551b9a_e6a13f97",
+        "filename": "go/src/infra/libs/cipkg/utilities/storage.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-06-08T06:56:48Z",
+      "side": 1,
+      "message": "Makes sense, I think it can stay as-is.",
+      "parentUuid": "5143a9fa_aa2ff857",
       "revId": "5cd719e9d45fb8a393c79e0902fdcf16e3486676",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -172,6 +208,24 @@
       "side": 1,
       "message": "Precompiling python files can prevent generating .pyc on the fly, which will modify derivation output after the build. Added a comment.",
       "parentUuid": "2b586a98_27ec4b0d",
+      "revId": "5cd719e9d45fb8a393c79e0902fdcf16e3486676",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6b87423_066795d9",
+        "filename": "go/src/infra/tools/vpython_ng/pkg/python/bootstrap.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-06-08T06:56:48Z",
+      "side": 1,
+      "message": "This is true, but we have also run into problems with this in the past because CIPD does not preserve modification times and always thinks the pyc files are too old and need to be regenerated.",
+      "parentUuid": "457e46dd_56d8cc09",
       "revId": "5cd719e9d45fb8a393c79e0902fdcf16e3486676",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
