@@ -22,6 +22,30 @@
       },
       "revId": "faccb81d8a1a83c70f815b58d576ba0f2d4f3ce6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1728cdf6_e0e37e55",
+        "filename": "go/src/infra/cros/internal/branch/branch_api.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1516607
+      },
+      "writtenOn": "2022-06-08T16:42:02Z",
+      "side": 1,
+      "message": "Done. I may want to do a follow up CL to add the opton to skip logging for `DoWithRetry`. Current test output is below.\n\n```\nhardtmad@hardtmad-dev:~/chrome_infra/infra/go/src/infra/cros/internal/branch$ go test\n2022/06/08 16:40:13 DoWithRetry [0]: failed to create branch. Got response my-branch-1\n and branch info \u003cnil\u003e: API call to http://127.0.0.1:43731/projects/my-project/branches/my-branch-1 failed: 400 Bad Request\n2022/06/08 16:40:13 Sleeping for 1ns before trying again\n2022/06/08 16:40:13 DoWithRetry [1]: failed to create branch. Got response my-branch-1\n and branch info \u003cnil\u003e: API call to http://127.0.0.1:43731/projects/my-project/branches/my-branch-1 failed: 400 Bad Request\nPASS\nok      infra/cros/internal/branch      0.070s\n```",
+      "parentUuid": "c13999b4_efff7329",
+      "range": {
+        "startLine": 102,
+        "startChar": 5,
+        "endLine": 102,
+        "endChar": 9
+      },
+      "revId": "faccb81d8a1a83c70f815b58d576ba0f2d4f3ce6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
