@@ -55,3 +55,26 @@ func CrosAuditUSBConfig() *Configuration {
 		},
 	}
 }
+
+// CrosAuditStorageConfig audits the internal storage for a ChromeOS DUT.
+func CrosAuditStorageConfig() *Configuration {
+	// In order to audit a servo USB, we will start by repairing the servo, and then
+	// add detecting the USB drive and auditing the USB drive as additional required steps.
+	servoPlan := servoRepairPlan()
+	servoPlan.CriticalActions = append(
+		servoPlan.CriticalActions,
+		"Verify that USB drive is detectable",
+		"Audit of USB drive",
+	)
+	return &Configuration{
+		PlanNames: []string{
+			PlanServo,
+			PlanCros,
+			PlanClosing,
+		},
+		Plans: map[string]*Plan{
+			PlanServo:   setAllowFail(servoRepairPlan(), false),
+			PlanClosing: setAllowFail(crosClosePlan(), true),
+		},
+	}
+}
