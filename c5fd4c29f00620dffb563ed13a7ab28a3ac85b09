@@ -22,6 +22,30 @@
       },
       "revId": "c5fd4c29f00620dffb563ed13a7ab28a3ac85b09",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a078343_1347261c",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/cmd/prejob.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-06-08T19:35:33Z",
+      "side": 1,
+      "message": "Yep, that\u0027s the plan, once all changes are landed I\u0027ll start to add board/model to https://chrome-internal.googlesource.com/chromeos/infra/config/+/HEAD/testplatform/test_runner/firmware_update_filter_list.star#10",
+      "parentUuid": "70643fc7_de4dbb76",
+      "range": {
+        "startLine": 391,
+        "startChar": 3,
+        "endLine": 391,
+        "endChar": 35
+      },
+      "revId": "c5fd4c29f00620dffb563ed13a7ab28a3ac85b09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
