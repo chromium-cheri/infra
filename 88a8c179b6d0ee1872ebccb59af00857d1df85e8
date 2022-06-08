@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7731dccd_681fbb19",
+        "filename": "appengine/monorail/flaskregisterpages.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2022-06-08T19:12:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b299847_de744722",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 34
+      },
+      "revId": "88a8c179b6d0ee1872ebccb59af00857d1df85e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "debede95_a642af31",
@@ -84,6 +108,30 @@
       "writtenOn": "2022-06-08T18:31:11Z",
       "side": 1,
       "message": "Maybe `# TODO(crbug.com/monorail/10936): getall in Flask is getlist`?",
+      "range": {
+        "startLine": 50,
+        "startChar": 4,
+        "endLine": 50,
+        "endChar": 8
+      },
+      "revId": "88a8c179b6d0ee1872ebccb59af00857d1df85e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70d3e55c_b79f1e93",
+        "filename": "appengine/monorail/tracker/template_helpers.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2022-06-08T19:12:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a53ee23_1c59355f",
       "range": {
         "startLine": 50,
         "startChar": 4,
