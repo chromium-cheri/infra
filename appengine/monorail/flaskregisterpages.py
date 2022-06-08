@@ -55,6 +55,10 @@ from search import backendsearch
 from tracker import componentcreate
 from tracker import fltconversion
 from tracker import issueadmin
+from tracker import issuedetailezt
+from tracker import issueentry
+from tracker import issuereindex
+from tracker import webcomponentspage
 
 
 class ServletRegistry(object):
@@ -296,8 +300,76 @@ class ServletRegistry(object):
         #     '/<string:project_name>/updates/list',
         #     projectupdates.ProjectUpdates(
         #         services=service).GetProjectUpdatesPage, ['GET']),
+        # (
+        #     '/<string:project_name>/issues/list',
+        #     webcomponentspage.WebComponentsPage(
+        #       services=service).GetIssueList,
+        #     ['GET']),
+        # (
+        #     '/<string:project_name>/issues/reindex',
+        #     issuereindex.IssueReindex(services=service).GetIssueReindex,
+        #     ['GET']),
+        # (
+        #     '/<string:project_name>/issues/detail/list',
+        #     issuedetailezt.FlipperList(services=service).GetFlipperList,
+        #     ['GET']),
+        # (
+        #     '/<string:project_name>/issues/detail/list',
+        #     issuedetailezt.FlipperList(
+        #         services=service).PostFlipperList, ['POST']),
+        # (
+        #     '/<string:project_name>/issues/detail/flipper',
+        #     issuedetailezt.FlipperIndex(services=service).GetFlipperIndex,
+        #     ['GET']),
+        # (
+        #     '/<string:project_name>/issues/detail/flipper',
+        #     issuedetailezt.FlipperList(
+        #         services=service).PostFlipperIndex, ['POST']),
+        # (
+        #     '/<string:project_name>/issues/detail/next',
+        #     issuedetailezt.FlipperNext(
+        #         services=service).GetFlipperNextRedirectPage, ['GET']),
+        # (
+        #     '/<string:project_name>/issues/detail/previous',
+        #     issuedetailezt.FlipperPrev(
+        #         services=service).GetFlipperPrevRedirectPage, ['GET']),
+        # (
+        #     '/<string:project_name>/issues/wizard',
+        #     webcomponentspage.WebComponentsPage(
+        #         services=service).GetIssueWizard, ['GET']),
+        # (
+        #     '/<string:project_name>/issues/wizard',
+        #     webcomponentspage.WebComponentsPage(
+        #         services=service).PostIssueWizard, ['POST']),
+        # (
+        #     '/<string:project_name>/issues/entry',
+        #     issueentry.IssueEntry(services=service).GetIssueEntry, ['GET']),
+        # (
+        #     '/<string:project_name>/issues/entry.do',
+        #     issueentry.IssueEntry(services=service).PostIssueEntry, ['POST']),
+        # (
+        #     '/<string:project_name>/issues/entry_new',
+        #     webcomponentspage.WebComponentsPage(
+        #         services=service).GetIssueEntryNew, ['GET']),
+        # (
+        #     '/<string:project_name>/issues/entry_new',
+        #     webcomponentspage.WebComponentsPage(
+        #         services=service).PostIssueEntryNew, ['POST']),
     ]
-    return self._AddFlaskUrlRules(flaskapp_project, _PROJECT_URLS)
+    flaskapp_project = self._AddFlaskUrlRules(flaskapp_project, _PROJECT_URLS)
+
+    # pylint: disable=unused-variable
+    # for url /issues/list_new
+    @flaskapp_project.route('/<string:project_name>/issues/list_new')
+    def _ProjectRedirectToIssueListPage(**kwargs):
+      base_url = flask.request.base_url
+      url = base_url[:-4]
+      query_string = flask.request.query_string
+      if query_string:
+        url = '%s?%s' % (url, query_string)
+      return flask.redirect(url)
+
+    return flaskapp_project
 
 
   def RegisterUserUrls(self, service):

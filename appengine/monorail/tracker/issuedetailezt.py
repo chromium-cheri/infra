@@ -27,6 +27,7 @@ from features import send_notifications
 from features import hotlist_helpers
 from features import hotlist_views
 from framework import exceptions
+from framework import flaskservlet
 from framework import framework_bizobj
 from framework import framework_constants
 from framework import framework_helpers
@@ -158,9 +159,17 @@ class FlipperRedirectBase(servlet.Servlet):
 class FlipperNext(FlipperRedirectBase):
   next_handler = True
 
+  # def GetFlipperNextRedirectPage(self, **kwargs):
+  #   self.next_handler = True
+  #   return self.handler(**kwargs)
+
 
 class FlipperPrev(FlipperRedirectBase):
   next_handler = False
+
+  # def GetFlipperPrevRedirectPage(self, **kwargs):
+  #   self.next_handler = False
+  #   return self.handler(**kwargs)
 
 
 class FlipperList(servlet.Servlet):
@@ -188,6 +197,12 @@ class FlipperList(servlet.Servlet):
       url = _ComputeBackToListURL(self.mr, current_issue, config,
                                                hotlist, self.services)
     self.redirect(url)
+
+  # def GetFlipperList(self, **kwargs):
+  #   return self.handler(**kwargs)
+
+  # def PostFlipperList(self, **kwargs):
+  #   return self.handler(**kwargs)
 
 
 # TODO(https://crbug.com/monorail/6511): Fork jsonfeed & extend flaskservlet?
@@ -260,6 +275,12 @@ class FlipperIndex(jsonfeed.JsonFeed):
       'list_url': list_url,
       'total_count': total_count,
     }
+
+  # def GetFlipperIndex(self, **kwargs):
+  #   return self.handler(**kwargs)
+
+  # def PostFlipperIndex(self, **kwargs):
+  #   return self.handler(**kwargs)
 
 
 def _ShouldShowFlipper(mr, services):
