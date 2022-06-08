@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "caff9b54_d3bcf2f3",
+        "filename": "3pp/ninja/3pp.pb",
+        "patchSetId": 5
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2022-06-08T06:34:54Z",
+      "side": 1,
+      "message": "removed.",
+      "parentUuid": "c54bea23_e9c67466",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 7
+      },
+      "revId": "7d244460ebae70368c5da00f5b6ab5cf4c81ba2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ffe5cb3b_c324edc7",
@@ -109,6 +133,30 @@
       "side": 1,
       "message": "We typically do not decrease this value, for the reason Takuto gave. It would be ok in this case, since the version is changing at the same time, but also doesn\u0027t provide much benefit.",
       "parentUuid": "c1d6272d_37c2bc10",
+      "range": {
+        "startLine": 16,
+        "startChar": 29,
+        "endLine": 16,
+        "endChar": 30
+      },
+      "revId": "7d244460ebae70368c5da00f5b6ab5cf4c81ba2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2079856_77e7aa11",
+        "filename": "3pp/ninja/3pp.pb",
+        "patchSetId": 5
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2022-06-08T06:34:54Z",
+      "side": 1,
+      "message": "Ack. I changed it to increment.",
+      "parentUuid": "b757e363_da28f9f6",
       "range": {
         "startLine": 16,
         "startChar": 29,
