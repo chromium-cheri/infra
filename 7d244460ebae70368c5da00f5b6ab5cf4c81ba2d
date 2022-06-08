@@ -45,6 +45,30 @@
       },
       "revId": "7d244460ebae70368c5da00f5b6ab5cf4c81ba2d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "724389a3_5ce8caa4",
+        "filename": "3pp/ninja/3pp.pb",
+        "patchSetId": 5
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2022-06-08T05:55:30Z",
+      "side": 1,
+      "message": "It\u0027s first patch for v1.11.0. but we still don\u0027t reset the count?",
+      "parentUuid": "ffe5cb3b_c324edc7",
+      "range": {
+        "startLine": 16,
+        "startChar": 29,
+        "endLine": 16,
+        "endChar": 30
+      },
+      "revId": "7d244460ebae70368c5da00f5b6ab5cf4c81ba2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
