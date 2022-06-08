@@ -836,6 +836,17 @@ func servoRepairPlan() *Plan {
 				ExecTimeout:            &durationpb.Duration{Seconds: 7300},
 				AllowFailAfterRecovery: true,
 			},
+			"Strict audit of USB drive": {
+				Docs: []string{
+					"This action will detect whether or not the USB drive is in working condition and fail the task if it isn't",
+				},
+				Dependencies: []string{
+					"Verify that USB drive is detectable",
+				},
+				ExecName:               "servo_audit_usbkey",
+				ExecTimeout:            &durationpb.Duration{Seconds: 7300},
+				AllowFailAfterRecovery: false,
+			},
 			"is_servo_v4": {
 				Docs: []string{
 					"This action will detect whether or not the attached servo device is of type V4.",
