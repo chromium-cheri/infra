@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3f4e90b_1bcf4f04",
+        "filename": "go/src/infra/appengine/weetbix/rpc/test_history.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-06-08T02:09:39Z",
+      "side": 1,
+      "message": "Wasn\u0027t aware of the cardinality limit.\nUpdated to log the test ID instead.",
+      "parentUuid": "d2239c88_38db51c2",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 64
+      },
+      "revId": "d868f6ffbfaa8ded31ba810a898b08dd527fd4c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0e562351_ef5f6df2",
@@ -37,6 +61,24 @@
       "writtenOn": "2022-06-08T01:43:07Z",
       "side": 1,
       "message": "This is going to produce extremely high cardinality results, exceeding cardinality limit of 5000. If you need to track this down, maybe just log it?",
+      "revId": "d868f6ffbfaa8ded31ba810a898b08dd527fd4c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21a19a8d_d09b837f",
+        "filename": "go/src/infra/appengine/weetbix/rpc/test_history.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-06-08T02:09:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e562351_ef5f6df2",
       "revId": "d868f6ffbfaa8ded31ba810a898b08dd527fd4c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
