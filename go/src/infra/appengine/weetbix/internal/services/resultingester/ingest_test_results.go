@@ -203,6 +203,7 @@ func (i *resultIngester) ingestTestResults(ctx context.Context, payload *taskspb
 	req := &rdbpb.QueryTestVariantsRequest{
 		Invocations: []string{inv.Name},
 		PageSize:    10000,
+		ResultLimit: 100,
 		ReadMask: &fieldmaskpb.FieldMask{
 			Paths: []string{
 				"test_id",
