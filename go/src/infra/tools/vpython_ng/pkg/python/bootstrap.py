@@ -29,3 +29,7 @@ if 'wheels' in os.environ:
       '--requirement',
       os.path.join(os.environ['wheels'], 'requirements.txt'),
   ])
+
+subprocess.check_call([
+    sys.executable, '-m', 'compileall', os.environ['out']
+])
