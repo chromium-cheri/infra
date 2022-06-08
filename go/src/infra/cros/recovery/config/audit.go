@@ -5,6 +5,7 @@
 package config
 
 // CrosAuditRPMConfig is only for ChromeOS DUTs.
+// CrosAuditRPMConfig audits the RPM information.
 func CrosAuditRPMConfig() *Configuration {
 	return &Configuration{
 		PlanNames: []string{
@@ -28,6 +29,31 @@ func CrosAuditRPMConfig() *Configuration {
 				Actions:   crosRepairActions(),
 				AllowFail: false,
 			},
+			PlanClosing: setAllowFail(crosClosePlan(), true),
+		},
+	}
+}
+
+// CrosAuditUSBConfig audits the USB storage for a servo associated with a ChromeOS DUT.
+func CrosAuditUSBConfig() *Configuration {
+	// In order to audit a servo USB, we will start by repairing the servo, and then
+	// add detecting the USB drive and auditing the USB drive as additional required steps.
+	servoPlan := servoRepairPlan()
+	servoPlan.CriticalActions = []string{
+		"Set state: repair_failed",
+		// Check for an SSHable device. In the future we will initiate the badblocks check
+		// from the device itself and not from the labstation.
+		"Device is SSHable",
+		"Verify that USB drive is detectable",
+		"Audit of USB drive",
+	}
+	return &Configuration{
+		PlanNames: []string{
+			PlanServo,
+			PlanClosing,
+		},
+		Plans: map[string]*Plan{
+			PlanServo:   setAllowFail(servoPlan, true),
 			PlanClosing: setAllowFail(crosClosePlan(), true),
 		},
 	}
