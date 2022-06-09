@@ -38,6 +38,57 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9a76029b_4f26e86d",
+        "filename": "appengine/monorail/flaskregisterpages.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2022-06-09T15:28:34Z",
+      "side": 1,
+      "message": "I\u0027ve take care of this func in https://chromium-review.googlesource.com/c/infra/infra/+/3696630",
+      "revId": "8baa68ed1e1f2bfb9ab9b2a46b3f5becf1bb37b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "026db84d_ca53ae12",
+        "filename": "appengine/monorail/flaskregisterpages.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2022-06-09T15:28:34Z",
+      "side": 1,
+      "message": "no post needed",
+      "revId": "8baa68ed1e1f2bfb9ab9b2a46b3f5becf1bb37b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4780624_130279e4",
+        "filename": "appengine/monorail/flaskregisterpages.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2022-06-09T15:28:34Z",
+      "side": 1,
+      "message": "I don\u0027t think we need POST function for this url",
+      "revId": "8baa68ed1e1f2bfb9ab9b2a46b3f5becf1bb37b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "13a51a86_ff0fe404",
         "filename": "appengine/monorail/flaskregisterpages.py",
         "patchSetId": 1
@@ -55,6 +106,81 @@
         "endLine": 363,
         "endChar": 69
       },
+      "revId": "8baa68ed1e1f2bfb9ab9b2a46b3f5becf1bb37b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad057adc_685e8415",
+        "filename": "appengine/monorail/flaskregisterpages.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2022-06-09T15:28:34Z",
+      "side": 1,
+      "message": "I\u0027ve take care of the redirect in https://chromium-review.googlesource.com/c/infra/infra/+/3696630",
+      "parentUuid": "13a51a86_ff0fe404",
+      "range": {
+        "startLine": 363,
+        "startChar": 0,
+        "endLine": 363,
+        "endChar": 69
+      },
+      "revId": "8baa68ed1e1f2bfb9ab9b2a46b3f5becf1bb37b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec7285ba_a7aa49b5",
+        "filename": "appengine/monorail/tracker/issuedetailezt.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2022-06-09T15:28:34Z",
+      "side": 1,
+      "message": "no post neeeded",
+      "revId": "8baa68ed1e1f2bfb9ab9b2a46b3f5becf1bb37b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14e3031e_823e47b8",
+        "filename": "appengine/monorail/tracker/webcomponentspage.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2022-06-09T15:28:34Z",
+      "side": 1,
+      "message": "no need post",
+      "revId": "8baa68ed1e1f2bfb9ab9b2a46b3f5becf1bb37b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6b89cb8_476fe24a",
+        "filename": "appengine/monorail/tracker/webcomponentspage.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2022-06-09T15:28:34Z",
+      "side": 1,
+      "message": "no need post",
       "revId": "8baa68ed1e1f2bfb9ab9b2a46b3f5becf1bb37b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
