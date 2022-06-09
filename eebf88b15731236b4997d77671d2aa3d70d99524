@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf9a5c73_676c03b5",
+        "filename": "go/src/infra/libs/cipkg/buildcontext.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-06-09T05:54:28Z",
+      "side": 1,
+      "message": "nit: maybe simpler to just write Add here, so we don\u0027t have to update this comment anytime the Add function signature changes.",
+      "range": {
+        "startLine": 42,
+        "startChar": 27,
+        "endLine": 42,
+        "endChar": 45
+      },
+      "revId": "eebf88b15731236b4997d77671d2aa3d70d99524",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17f7127c_17e8c0d1",
+        "filename": "go/src/infra/libs/cipkg/builtins/cipd.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-06-09T05:54:28Z",
+      "side": 1,
+      "message": "Just so I understand, this will be filled in once we have figured out how we\u0027ll store the package metadata in CIPD?",
+      "range": {
+        "startLine": 41,
+        "startChar": 4,
+        "endLine": 41,
+        "endChar": 27
+      },
+      "revId": "eebf88b15731236b4997d77671d2aa3d70d99524",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e12e938a_dc6c108e",
+        "filename": "go/src/infra/libs/cipkg/utilities/generator.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-06-09T05:54:28Z",
+      "side": 1,
+      "message": "Do we need to worry about duplicate dependencies here, i.e. if A depends on B and C, and B also depends directly on C?",
+      "range": {
+        "startLine": 45,
+        "startChar": 32,
+        "endLine": 45,
+        "endChar": 33
+      },
+      "revId": "eebf88b15731236b4997d77671d2aa3d70d99524",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

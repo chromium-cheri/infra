@@ -107,6 +107,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f9bf2c0_54c1d006",
+        "filename": "go/src/infra/libs/cipkg/utilities/storage.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-06-09T05:54:28Z",
+      "side": 1,
+      "message": "Clearly I wasn\u0027t reading this very well yesterday. Seems fine.",
+      "parentUuid": "8414d393_7f2c07c8",
+      "revId": "5cd719e9d45fb8a393c79e0902fdcf16e3486676",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f0b672bb_773e9da1",
@@ -262,6 +280,24 @@
       "side": 1,
       "message": "For general cases, I think you are correct. We shouldn\u0027t precompile and package .pyc or we should update their timestamp in the postInstall step.\n\nThis script is only used for bootstraping local virtual environment and the environment never leaves the machine, in which case this won\u0027t be affected by CIPD if I understand correctly?",
       "parentUuid": "b6b87423_066795d9",
+      "revId": "5cd719e9d45fb8a393c79e0902fdcf16e3486676",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "566749f8_35c9ffc3",
+        "filename": "go/src/infra/tools/vpython_ng/pkg/python/bootstrap.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-06-09T05:54:28Z",
+      "side": 1,
+      "message": "Ah, right. Makes sense.",
+      "parentUuid": "7533c6ec_dca3eed8",
       "revId": "5cd719e9d45fb8a393c79e0902fdcf16e3486676",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
