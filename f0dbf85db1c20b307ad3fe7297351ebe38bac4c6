@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2c9e53d_37cbf32c",
+        "filename": "go/src/infra/qscheduler/service/app/config/config.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-06-09T23:34:06Z",
+      "side": 1,
+      "message": "note that the configs currently don\u0027t set this at all: \nhttps://chrome-internal.googlesource.com/infradata/config/+/main/configs/qscheduler-swarming/config.cfg\nhttps://chrome-internal.googlesource.com/infradata/config/+/main/configs/qscheduler-swarming-dev/config.cfg",
+      "revId": "f0dbf85db1c20b307ad3fe7297351ebe38bac4c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
