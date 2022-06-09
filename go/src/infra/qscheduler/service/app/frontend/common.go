@@ -18,20 +18,15 @@ import (
 	"context"
 	"time"
 
-	"github.com/golang/protobuf/ptypes"
-
 	"infra/qscheduler/service/app/config"
 )
 
 // get the config-defined handler timeout if it exists, or 0.
-func getHandlerTimeout(ctx context.Context) time.Duration {
-	config := config.Get(ctx)
-	if config == nil || config.QuotaScheduler == nil || config.QuotaScheduler.HandlerTimeout == nil {
-		return 0
+func getHandlerTimeout(ctx context.Context) (ret time.Duration) {
+	// Our GCLB has a 30s timeout, so set the default to 29s
+	ret = 29 * time.Second
+	if ht := config.Get(ctx).GetQuotaScheduler().GetHandlerTimeout().AsDuration(); ht > 0 && ht < ret {
+		ret = ht
 	}
-	dur, err := ptypes.Duration(config.QuotaScheduler.HandlerTimeout)
-	if err != nil {
-		return 0
-	}
-	return dur
+	return
 }
