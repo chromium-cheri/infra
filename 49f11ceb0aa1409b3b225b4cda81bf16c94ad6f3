@@ -118,6 +118,30 @@
       },
       "revId": "49f11ceb0aa1409b3b225b4cda81bf16c94ad6f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a237ebe0_a1da83f9",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/execution.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2022-06-09T19:49:40Z",
+      "side": 1,
+      "message": "If the service account(read from \"created_by\" field in the build proto) that triggers this code is marked as Public Service account through membership in a LUCI Auth group then all the tests requested by that account will be considered public and will need to be validated. \n\nI don\u0027t think release testing will ever be run with a public service account and if by CQ you mean ChromeOS CQ then I don\u0027t think those tests will be considered public either so UFS will just return a valid test response.",
+      "parentUuid": "35e42c8b_eb3e2efb",
+      "range": {
+        "startLine": 92,
+        "startChar": 2,
+        "endLine": 92,
+        "endChar": 14
+      },
+      "revId": "49f11ceb0aa1409b3b225b4cda81bf16c94ad6f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
