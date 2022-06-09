@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a826ee1_ebd1e94d",
+        "filename": "go/src/infra/libs/cipkg/buildcontext.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2022-06-09T06:40:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf9a5c73_676c03b5",
+      "range": {
+        "startLine": 42,
+        "startChar": 27,
+        "endLine": 42,
+        "endChar": 45
+      },
+      "revId": "eebf88b15731236b4997d77671d2aa3d70d99524",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "17f7127c_17e8c0d1",
@@ -49,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "54fd67f9_af59fda1",
+        "filename": "go/src/infra/libs/cipkg/builtins/cipd.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2022-06-09T06:40:41Z",
+      "side": 1,
+      "message": "Yes, e.g. version can be used for tagging CIPD package, although dependencies and other metadata we used in storage implementation will be stored seperately. Currently it is empty because we don\u0027t expect cipd ensure has any dependency.\n\nFor this particular case because it\u0027s cipd ensure and the content is from CIPD. We don\u0027t want to (re)upload it to CIPD so I don\u0027t think we will fill it anyway? Or maybe only URL (CIPD path) to annotate where the thing comes from.",
+      "parentUuid": "17f7127c_17e8c0d1",
+      "range": {
+        "startLine": 41,
+        "startChar": 4,
+        "endLine": 41,
+        "endChar": 27
+      },
+      "revId": "eebf88b15731236b4997d77671d2aa3d70d99524",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e12e938a_dc6c108e",
         "filename": "go/src/infra/libs/cipkg/utilities/generator.go",
         "patchSetId": 7
@@ -60,6 +108,30 @@
       "writtenOn": "2022-06-09T05:54:28Z",
       "side": 1,
       "message": "Do we need to worry about duplicate dependencies here, i.e. if A depends on B and C, and B also depends directly on C?",
+      "range": {
+        "startLine": 45,
+        "startChar": 32,
+        "endLine": 45,
+        "endChar": 33
+      },
+      "revId": "eebf88b15731236b4997d77671d2aa3d70d99524",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a5d6c7f_bd71935f",
+        "filename": "go/src/infra/libs/cipkg/utilities/generator.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2022-06-09T06:40:41Z",
+      "side": 1,
+      "message": "We only include direct dependency here so it should be fine unless the definition itself is broken - including same dependency multiple times.\n\nAt the same time the system may generates same derivation for multiple times (e.g. your example will generate C twice), which have some performance impact. I don\u0027t know whether it can be an issue but we can cache the generated result in memory if it become an issue. My assumtion is compiling or running other commands are much more expensive than pure memory computation.",
+      "parentUuid": "e12e938a_dc6c108e",
       "range": {
         "startLine": 45,
         "startChar": 32,
