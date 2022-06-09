@@ -101,6 +101,10 @@ func (c *addAsset) innerRun(a subcommands.Application, args []string, env subcom
 		return err
 	}
 	ctx := cli.GetContext(a, c, env)
+	n := utils.GetActiveNamespace(ctx)
+	if len(n) == 0 && n[0] != ufsUtil.OSNamespace {
+		return fmt.Errorf("refusing to override explicitly set namespace %q", n[0])
+	}
 	ctx = utils.SetupContext(ctx, ufsUtil.OSNamespace)
 	hc, err := cmdlib.NewHTTPClient(ctx, &c.authFlags)
 	if err != nil {
