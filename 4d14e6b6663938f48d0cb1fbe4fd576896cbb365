@@ -39,6 +39,30 @@
       },
       "revId": "4d14e6b6663938f48d0cb1fbe4fd576896cbb365",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e36b8f2_afa849b7",
+        "filename": "go/src/infra/qscheduler/service/app/state/batchrunner.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-06-09T22:44:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a2b0ddd_12931c5d",
+      "range": {
+        "startLine": 232,
+        "startChar": 12,
+        "endLine": 232,
+        "endChar": 47
+      },
+      "revId": "4d14e6b6663938f48d0cb1fbe4fd576896cbb365",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
