@@ -94,6 +94,30 @@
       },
       "revId": "49f11ceb0aa1409b3b225b4cda81bf16c94ad6f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35e42c8b_eb3e2efb",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/execution.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2022-06-09T19:37:05Z",
+      "side": 1,
+      "message": "What is the expected behavior when this code is executed from a non-crosfleet caller, e.g. CQ or release testing?",
+      "parentUuid": "67241937_7f2f7fa6",
+      "range": {
+        "startLine": 92,
+        "startChar": 2,
+        "endLine": 92,
+        "endChar": 14
+      },
+      "revId": "49f11ceb0aa1409b3b225b4cda81bf16c94ad6f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
