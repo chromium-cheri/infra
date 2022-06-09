@@ -16,6 +16,24 @@
       "message": "Rebased and trying a dry run again",
       "revId": "4dfca792b007d325e033ba5488120ce22b2145a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f989d31_2d4f942e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1516607
+      },
+      "writtenOn": "2022-06-09T15:19:46Z",
+      "side": 1,
+      "message": "Still failing. It seems like all the tests are passing on the failing builds (http://screen/BiMFSDxefqXLkwa, http://screen/3CosDXt7ysXQG5T, http://screen/6WDR7mTCzii7siA). In each case, the stdout ends with `[I2022-06-09T07:57:34.999653-07:00 8992 0 cmd_stream.go:263] rdb-stream: exiting with 2`",
+      "parentUuid": "7e6d5a1b_64a946cd",
+      "revId": "4dfca792b007d325e033ba5488120ce22b2145a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
