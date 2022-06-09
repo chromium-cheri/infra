@@ -119,6 +119,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "32314d57_d6f9464c",
+        "filename": "go/src/infra/libs/cipkg/builtins/cipd.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2022-06-09T13:13:51Z",
+      "side": 1,
+      "message": "Yes. The version in storage isn\u0027t useful for content downloaded using builtin cipd builder.",
+      "parentUuid": "5a9149f6_8a5d6fde",
+      "range": {
+        "startLine": 41,
+        "startChar": 4,
+        "endLine": 41,
+        "endChar": 27
+      },
+      "revId": "eebf88b15731236b4997d77671d2aa3d70d99524",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e12e938a_dc6c108e",
