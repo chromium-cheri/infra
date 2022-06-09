@@ -16,6 +16,29 @@
       "message": "this was incorrect before",
       "revId": "4d14e6b6663938f48d0cb1fbe4fd576896cbb365",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a2b0ddd_12931c5d",
+        "filename": "go/src/infra/qscheduler/service/app/state/batchrunner.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-06-09T22:15:39Z",
+      "side": 1,
+      "message": "it is probably wiser to move this outside the loop",
+      "range": {
+        "startLine": 232,
+        "startChar": 12,
+        "endLine": 232,
+        "endChar": 47
+      },
+      "revId": "4d14e6b6663938f48d0cb1fbe4fd576896cbb365",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
