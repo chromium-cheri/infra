@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04c10b3b_15646755",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-06-09T01:05:57Z",
+      "side": 1,
+      "message": " pla",
+      "revId": "63b2b419fe512258bae2506a70bd0f5be7bd9efb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d95622b_44e9f813",
+        "filename": "go/src/infra/cros/recovery/config/audit.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-06-09T01:05:57Z",
+      "side": 1,
+      "message": "you do not need critical action from repair.\n\nplease do the same as in RPM \n1) set need_repair so repair will verify DUT after audit\n2) verify that device is detectable. if fail then stop. i think `Verify that USB drive is detectable` is failable so we need create another action to not fail.\n3) run audit usb-drive, good to go to use `Audit of USB drive`, just need to make it not failable.",
+      "range": {
+        "startLine": 43,
+        "startChar": 2,
+        "endLine": 43,
+        "endChar": 28
+      },
+      "revId": "63b2b419fe512258bae2506a70bd0f5be7bd9efb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
