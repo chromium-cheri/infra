@@ -68,6 +68,24 @@
       "parentUuid": "fbf03fa2_1e6229ef",
       "revId": "09c716d7e04364f31f67f8192329337ac99bb606",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0993053a_89b1f6eb",
+        "filename": "go/src/infra/cmd/shivas/utils/output.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1375,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-06-09T18:06:17Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "37fd02f2_9540a30d",
+      "revId": "09c716d7e04364f31f67f8192329337ac99bb606",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
