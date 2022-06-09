@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "067ac039_2cb2bde3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-06-09T20:38:48Z",
+      "side": 1,
+      "message": "PTAL. I tested the CL and caught an issue with parameter validation in `shivas`.",
+      "revId": "1b87af9973bd330cc5dd57667af2f48d11c00a16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
