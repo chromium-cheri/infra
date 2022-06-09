@@ -16,6 +16,24 @@
       "message": "Please include test efforts in commit message as well. E.g. in this case I\u0027d expect unittest and probably run PARIS locally to make sure update inventory WAI.",
       "revId": "1791287cc300980a3ac05e99700f2b24d49bf78e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82bbd40a_3f74883b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2022-06-09T22:27:52Z",
+      "side": 1,
+      "message": "+1 to this as well. Everything else looks good.",
+      "parentUuid": "ffbfe353_157c7557",
+      "revId": "1791287cc300980a3ac05e99700f2b24d49bf78e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
