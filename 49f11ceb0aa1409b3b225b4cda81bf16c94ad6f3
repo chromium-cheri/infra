@@ -70,6 +70,30 @@
       },
       "revId": "49f11ceb0aa1409b3b225b4cda81bf16c94ad6f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67241937_7f2f7fa6",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/execution.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2022-06-09T19:33:10Z",
+      "side": 1,
+      "message": "Ok. Makes sense, I was thinking of failing safe and not making too much noise if a test fails but thinking again this check should only fail if somehow the crosfleet layer checks were not run which can be a big problem. I will make the changes to fail the run.",
+      "parentUuid": "4087da2d_eee9b052",
+      "range": {
+        "startLine": 92,
+        "startChar": 2,
+        "endLine": 92,
+        "endChar": 14
+      },
+      "revId": "49f11ceb0aa1409b3b225b4cda81bf16c94ad6f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
