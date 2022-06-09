@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c43ed00_8b440ad7",
+        "filename": "go/src/infra/qscheduler/service/app/state/batchrunner.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-06-09T22:58:47Z",
+      "side": 1,
+      "message": "Yeah I guess so, I figured the timeout here was short enough to not matter (300ms by default, 50ms as configured). I can use context deadline as the timeout though.",
+      "parentUuid": "7487a94f_1cda5349",
+      "range": {
+        "startLine": 97,
+        "startChar": 1,
+        "endLine": 97,
+        "endChar": 9
+      },
+      "revId": "fb3e6b05641f33d62391c08350d5d229ac3aa7ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "320a2174_50196835",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-06-09T22:53:41Z",
       "side": 1,
       "message": "same here",
+      "range": {
+        "startLine": 123,
+        "startChar": 1,
+        "endLine": 123,
+        "endChar": 7
+      },
+      "revId": "fb3e6b05641f33d62391c08350d5d229ac3aa7ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a8a4da5_87b76e9c",
+        "filename": "go/src/infra/qscheduler/service/app/state/batchrunner.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-06-09T22:58:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "320a2174_50196835",
       "range": {
         "startLine": 123,
         "startChar": 1,
