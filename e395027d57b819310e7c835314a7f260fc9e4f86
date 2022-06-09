@@ -70,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "024e419d_929e9511",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-06-09T06:10:06Z",
+      "side": 1,
+      "message": "Oh... Ha :D\n\nI thought you were asking me to review the metric code... 😅",
+      "parentUuid": "4d424da3_14467909",
+      "revId": "e395027d57b819310e7c835314a7f260fc9e4f86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9bd33643_63706581",
@@ -515,6 +533,24 @@
       "side": 1,
       "message": "I think this is a problem with the original code, not this CL. (because the waiting group depends on ctx, it\u0027s impossible to wait for wg before we cancel the context. In order to fix this, I think we should declare wg before ctx. But it\u0027s also weird).",
       "parentUuid": "cfae79f5_801d4bd4",
+      "revId": "e395027d57b819310e7c835314a7f260fc9e4f86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f536684d_2b00aa3d",
+        "filename": "go/src/infra/cmd/drone-agent/main.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-06-09T06:10:06Z",
+      "side": 1,
+      "message": "Sure, I only commented on it because `defer metrics.Shutdown(ctx)` is far away from `metrics.Setup`, which is quite weird and a potential bug.\n\nI wouldn\u0027t generally recommend relying on `defer cancel()` to tear down background goroutines though; it would be better to have an explicit context for the purpose of canceling these so that you can have an orderly teardown without a lot of action happening in defer\u0027d functions.",
+      "parentUuid": "cedc887f_ec69829d",
       "revId": "e395027d57b819310e7c835314a7f260fc9e4f86",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
