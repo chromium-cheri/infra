@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26842676_52008592",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1543957
+      },
+      "writtenOn": "2022-06-09T22:54:30Z",
+      "side": 1,
+      "message": "Changed Create and Update function in assetHandler to write asset \u0026 asset_resource in one single transaction",
+      "revId": "c70c68351e6f47b454150f4de8e7a535e10b97a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
