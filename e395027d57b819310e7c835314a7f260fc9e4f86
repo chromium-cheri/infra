@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d424da3_14467909",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-06-09T06:04:15Z",
+      "side": 1,
+      "message": "Hi Robbie, I added you as a reviewer because you won `go.mod` (I added a new go module to it). I don\u0027t fully understand why we need some SREs to review this CL? The code is part of chromeOS lab drone agent which only runs in chromeOS lab. It has nothing to do with SRE.",
+      "parentUuid": "d6c479e9_03556004",
+      "revId": "e395027d57b819310e7c835314a7f260fc9e4f86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9bd33643_63706581",
@@ -123,6 +141,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "874613c5_3f633c6a",
+        "filename": "go/src/infra/cmd/drone-agent/internal/metrics/metrics.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-06-09T06:04:15Z",
+      "side": 1,
+      "message": "Please look up in this link https://www.kernel.org/doc/html/latest/admin-guide/cgroup-v1/memory.html",
+      "parentUuid": "292892de_61e82ebd",
+      "range": {
+        "startLine": 41,
+        "startChar": 2,
+        "endLine": 41,
+        "endChar": 42
+      },
+      "revId": "e395027d57b819310e7c835314a7f260fc9e4f86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5dd5b761_2f7e76d7",
         "filename": "go/src/infra/cmd/drone-agent/internal/metrics/metrics.go",
         "patchSetId": 7
@@ -134,6 +176,30 @@
       "writtenOn": "2022-06-08T21:20:55Z",
       "side": 1,
       "message": "nit: lowercase",
+      "range": {
+        "startLine": 44,
+        "startChar": 35,
+        "endLine": 44,
+        "endChar": 40
+      },
+      "revId": "e395027d57b819310e7c835314a7f260fc9e4f86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c0759b9_fbd1de0c",
+        "filename": "go/src/infra/cmd/drone-agent/internal/metrics/metrics.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-06-09T06:04:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5dd5b761_2f7e76d7",
       "range": {
         "startLine": 44,
         "startChar": 35,
@@ -180,6 +246,30 @@
       "writtenOn": "2022-06-08T22:50:28Z",
       "side": 1,
       "message": "Metrics",
+      "range": {
+        "startLine": 74,
+        "startChar": 24,
+        "endLine": 74,
+        "endChar": 30
+      },
+      "revId": "e395027d57b819310e7c835314a7f260fc9e4f86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "635a4711_10c775e4",
+        "filename": "go/src/infra/cmd/drone-agent/internal/metrics/metrics.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-06-09T06:04:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3496ca9a_f768c643",
       "range": {
         "startLine": 74,
         "startChar": 24,
@@ -407,6 +497,24 @@
       "side": 1,
       "message": "+1, would elevate this beyond a nit",
       "parentUuid": "e7b3746b_56fee55a",
+      "revId": "e395027d57b819310e7c835314a7f260fc9e4f86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cedc887f_ec69829d",
+        "filename": "go/src/infra/cmd/drone-agent/main.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-06-09T06:04:15Z",
+      "side": 1,
+      "message": "I think this is a problem with the original code, not this CL. (because the waiting group depends on ctx, it\u0027s impossible to wait for wg before we cancel the context. In order to fix this, I think we should declare wg before ctx. But it\u0027s also weird).",
+      "parentUuid": "cfae79f5_801d4bd4",
       "revId": "e395027d57b819310e7c835314a7f260fc9e4f86",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
