@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3a59eef_4abeabab",
+        "filename": "appengine_module/gae_ts_mon/handlers.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2022-06-09T20:59:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13c91506_e9261bca",
+      "revId": "a86103509302263141b7266f5a2675c9f7b4a927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0514ff99_508bf93b",
@@ -95,6 +113,30 @@
       "writtenOn": "2022-06-09T18:50:45Z",
       "side": 1,
       "message": "The original for loop defaulted the entity to be `[]` but this one would return a None, which might error out. Could we add the default `[]` back in or change the behavior?",
+      "range": {
+        "startLine": 375,
+        "startChar": 30,
+        "endLine": 375,
+        "endChar": 49
+      },
+      "revId": "a86103509302263141b7266f5a2675c9f7b4a927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f96f7fcd_d716d216",
+        "filename": "appengine_module/gae_ts_mon/handlers.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2022-06-09T20:59:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9cab8ef_681458de",
       "range": {
         "startLine": 375,
         "startChar": 30,
