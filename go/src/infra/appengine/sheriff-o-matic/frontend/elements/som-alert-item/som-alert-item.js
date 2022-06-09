@@ -209,10 +209,11 @@ class SomAlertItem extends Polymer.mixinBehaviors(
   }
 
   _fileBug(evt) {
-    this.dispatchEvent(new CustomEvent('file-bug', {
-      bubbles: true,
-      composed: true,
-    }));
+    let alerts = [this.alert];
+    if (this.alert.alerts && this.alert.alerts.length) {
+      alerts = this.alert.alerts;
+    }
+    this.shadowRoot.querySelector('som-file-bug-dialog').open(this.treeName, alerts);
   }
 
   _formatTimestamp(timestamp) {
