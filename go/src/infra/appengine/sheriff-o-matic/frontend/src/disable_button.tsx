@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { Alert, Button } from '@mui/material';
+import { Alert, Button, Dialog, DialogTitle, Typography } from '@mui/material';
 import ContentCopyIcon from '@mui/icons-material/ContentCopy';
 import CheckIcon from '@mui/icons-material/Check';
 import { render } from 'react-dom';
