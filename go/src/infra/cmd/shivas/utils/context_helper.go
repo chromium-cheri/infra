@@ -16,3 +16,12 @@ func SetupContext(ctx context.Context, namespace string) context.Context {
 	md := metadata.Pairs(ufsUtil.Namespace, namespace)
 	return metadata.NewOutgoingContext(ctx, md)
 }
+
+// GetActiveNamespace returns the currently active UFS namespace.
+func GetActiveNamespace(ctx context.Context) []string {
+	md, ok := metadata.FromIncomingContext(ctx)
+	if !ok {
+		return nil
+	}
+	return md[ufsUtil.Namespace]
+}
