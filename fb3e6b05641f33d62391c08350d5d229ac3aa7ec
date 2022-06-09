@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d66d2c71_9d666f28",
+        "filename": "go/src/infra/qscheduler/service/app/state/batchrunner.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-06-09T23:03:25Z",
+      "side": 1,
+      "message": "I didn\u0027t realize it is so short. Anyway, waiting on context is more correct.",
+      "parentUuid": "3c43ed00_8b440ad7",
+      "range": {
+        "startLine": 97,
+        "startChar": 1,
+        "endLine": 97,
+        "endChar": 9
+      },
+      "revId": "fb3e6b05641f33d62391c08350d5d229ac3aa7ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "320a2174_50196835",
