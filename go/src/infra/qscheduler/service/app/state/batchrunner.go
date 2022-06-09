@@ -16,6 +16,7 @@ package state
 
 import (
 	"context"
+	"errors"
 	"sync"
 	"time"
 
@@ -85,11 +86,18 @@ func (b *BatchRunner) Start(store *nodestore.NodeStore) {
 	})
 }
 
-// Notify runs the given notify request in a batch.
-func (b *BatchRunner) Notify(ctx context.Context, req *swarming.NotifyTasksRequest) (*swarming.NotifyTasksResponse, error) {
-	ba := newBatchedNotify(ctx, req)
-	if err := b.tryJoin(ctx, ba); err != nil {
-		return nil, err
+// TryNotify runs the given notify request in a batch.
+//
+// Returns ErrBatchFull if adding to the batch would block.
+func (b *BatchRunner) TryNotify(ctx context.Context, req *swarming.NotifyTasksRequest) (*swarming.NotifyTasksResponse, error) {
+	ba := &batchedNotify{
+		batchedRequest: newBatchedRequest(ctx),
+		req:            req,
+	}
+	select {
+	case b.requests <- ba:
+	case <-time.After(waitToCollect(ctx)):
+		return nil, ErrBatchFull
 	}
 	select {
 	case <-ctx.Done():
@@ -101,11 +109,21 @@ func (b *BatchRunner) Notify(ctx context.Context, req *swarming.NotifyTasksReque
 	}
 }
 
-// Assign runs the given assign request in a batch.
-func (b *BatchRunner) Assign(ctx context.Context, req *swarming.AssignTasksRequest) (*swarming.AssignTasksResponse, error) {
-	ba := newBatchedAssign(ctx, req)
-	if err := b.tryJoin(ctx, ba); err != nil {
-		return nil, err
+// ErrBatchFull is returned from TryAssign when the batch is full.
+var ErrBatchFull = errors.New("batch is full")
+
+// TryAssign runs the given assign request in a batch.
+//
+// Returns ErrBatchFull if adding to the batch would block.
+func (b *BatchRunner) TryAssign(ctx context.Context, req *swarming.AssignTasksRequest) (*swarming.AssignTasksResponse, error) {
+	ba := &batchedAssign{
+		batchedRequest: newBatchedRequest(ctx),
+		req:            req,
+	}
+	select {
+	case b.requests <- ba:
+	case <-time.After(waitToCollect(ctx)):
+		return nil, ErrBatchFull
 	}
 	select {
 	case <-ctx.Done():
@@ -118,17 +136,6 @@ func (b *BatchRunner) Assign(ctx context.Context, req *swarming.AssignTasksReque
 		return nil, ctx.Err()
 	case <-ba.Done():
 		return ba.resp, ba.Err()
-	}
-}
-
-// tryJoin attempts to include bo in a batch, until that succeeds or context
-// is cancelled.
-func (b *BatchRunner) tryJoin(ctx context.Context, bo batchable) error {
-	select {
-	case <-ctx.Done():
-		return ctx.Err()
-	case b.requests <- bo:
-		return nil
 	}
 }
 
@@ -200,8 +207,11 @@ func (b *BatchRunner) collectForBatch(ctx context.Context, nb *batch) error {
 			// In production, this channel is closed so the read returns immediately.
 			<-b.testonlyBatchWait
 
-			// Limit batch size at 1000.
-			if nb.numOperations() >= 1000 {
+			batchSize := int64(1000)
+			if bs := config.Get(ctx).GetQuotaScheduler().GetBatchMaxSize(); bs > 0 {
+				batchSize = bs
+			}
+			if int64(nb.numOperations()) >= batchSize {
 				return nil
 			}
 		case <-ctx.Done():
@@ -320,20 +330,6 @@ type batchedAssign struct {
 
 	req  *swarming.AssignTasksRequest
 	resp *swarming.AssignTasksResponse
-}
-
-func newBatchedNotify(ctx context.Context, req *swarming.NotifyTasksRequest) *batchedNotify {
-	return &batchedNotify{
-		batchedRequest: newBatchedRequest(ctx),
-		req:            req,
-	}
-}
-
-func newBatchedAssign(ctx context.Context, req *swarming.AssignTasksRequest) *batchedAssign {
-	return &batchedAssign{
-		batchedRequest: newBatchedRequest(ctx),
-		req:            req,
-	}
 }
 
 // batch encapsulates a batch of operations.
