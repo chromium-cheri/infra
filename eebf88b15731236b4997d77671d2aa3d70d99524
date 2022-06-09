@@ -97,6 +97,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5a9149f6_8a5d6fde",
+        "filename": "go/src/infra/libs/cipkg/builtins/cipd.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-06-09T06:48:49Z",
+      "side": 1,
+      "message": "Right, makes sense there are no dependencies, and I guess these are \"version-less\" as well?",
+      "parentUuid": "54fd67f9_af59fda1",
+      "range": {
+        "startLine": 41,
+        "startChar": 4,
+        "endLine": 41,
+        "endChar": 27
+      },
+      "revId": "eebf88b15731236b4997d77671d2aa3d70d99524",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e12e938a_dc6c108e",
         "filename": "go/src/infra/libs/cipkg/utilities/generator.go",
         "patchSetId": 7
@@ -132,6 +156,30 @@
       "side": 1,
       "message": "We only include direct dependency here so it should be fine unless the definition itself is broken - including same dependency multiple times.\n\nAt the same time the system may generates same derivation for multiple times (e.g. your example will generate C twice), which have some performance impact. I don\u0027t know whether it can be an issue but we can cache the generated result in memory if it become an issue. My assumtion is compiling or running other commands are much more expensive than pure memory computation.",
       "parentUuid": "e12e938a_dc6c108e",
+      "range": {
+        "startLine": 45,
+        "startChar": 32,
+        "endLine": 45,
+        "endChar": 33
+      },
+      "revId": "eebf88b15731236b4997d77671d2aa3d70d99524",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61e54f9c_92b4e633",
+        "filename": "go/src/infra/libs/cipkg/utilities/generator.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-06-09T06:48:49Z",
+      "side": 1,
+      "message": "Ah, my mistake, I was reading this as a recursive expansion of dependencies but see now that it\u0027s not.",
+      "parentUuid": "9a5d6c7f_bd71935f",
       "range": {
         "startLine": 45,
         "startChar": 32,
