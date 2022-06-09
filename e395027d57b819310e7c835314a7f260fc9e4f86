@@ -35,6 +35,46 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "03d3ac3e_b4582dd0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1530772
+      },
+      "writtenOn": "2022-06-09T03:38:43Z",
+      "side": 1,
+      "message": "Probably not experienced enough SRE to review this. Adding mkiedys.",
+      "revId": "e395027d57b819310e7c835314a7f260fc9e4f86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9bd33643_63706581",
+        "filename": "go/src/infra/cmd/drone-agent/internal/metrics/metrics.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1530772
+      },
+      "writtenOn": "2022-06-09T03:38:43Z",
+      "side": 1,
+      "message": "Nit: Should this be \"the max CPU count\" since its a limit?",
+      "range": {
+        "startLine": 28,
+        "startChar": 7,
+        "endLine": 28,
+        "endChar": 10
+      },
+      "revId": "e395027d57b819310e7c835314a7f260fc9e4f86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f46b5508_aa229fc9",
@@ -278,6 +318,30 @@
       "writtenOn": "2022-06-08T22:50:28Z",
       "side": 1,
       "message": "Could you share a link to the K8s or docker stat implementation performing the same calculation?\n\nI tried to understand the meaning of total_inactive_file at https://lwn.net/Articles/432224/, and I\u0027m curious `total_cache` would be the field for the cache memory size?",
+      "range": {
+        "startLine": 168,
+        "startChar": 24,
+        "endLine": 169,
+        "endChar": 28
+      },
+      "revId": "e395027d57b819310e7c835314a7f260fc9e4f86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4ac1c65_26324baa",
+        "filename": "go/src/infra/cmd/drone-agent/internal/metrics/metrics.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1530772
+      },
+      "writtenOn": "2022-06-09T03:38:43Z",
+      "side": 1,
+      "message": "https://docs.docker.com/engine/reference/commandline/stats/\n\nCode is here: https://github.com/docker/cli/blob/a32cd16160f1b41c1c4ae7bee4dac929d1484e59/cli/command/container/stats_helpers.go#L239",
+      "parentUuid": "7d264460_3b5c3902",
       "range": {
         "startLine": 168,
         "startChar": 24,
