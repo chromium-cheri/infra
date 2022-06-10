@@ -16,6 +16,24 @@
       "message": "I feel that we should have used protobuf.json_format.Parse() instead of the json format documented in the method docstring. 😞\nhttps://googleapis.dev/python/protobuf/latest/google/protobuf/json_format.html#google.protobuf.json_format.Parse\n\nThat said, this CL lgtm, assuming that the existing logic w/ dangerously_enable_cumulative_set() somehow has worked well. ",
       "revId": "f1cd3f5d458c3f04021afcb10a76cf38d7e3694f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac358ccb_6de727af",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2022-06-10T17:21:15Z",
+      "side": 1,
+      "message": "These seem like reasonable improvements for another CL. Filed https://crbug.com/monorail/10992\n\nYuxuanch: Could you add a TODO comment linking to that crbug somewhere near where JSON format is documented?",
+      "parentUuid": "c0b8b427_0968d19e",
+      "revId": "f1cd3f5d458c3f04021afcb10a76cf38d7e3694f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
