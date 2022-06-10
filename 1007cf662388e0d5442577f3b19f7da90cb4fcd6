@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3a107f0_42d5962c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-06-10T23:19:01Z",
+      "side": 1,
+      "message": "Gregory,\n\nI made my suggestions inline with the changes here. \n\nBut apart from the \"how\" regarding this change, I am curious about the \"why\", since \"make clean dev shivas\" will do all of this. \n\nIs the intent to have the plain \"make\" command do all this?\n\nJust wanted to understand this before I do a +1.",
+      "revId": "1007cf662388e0d5442577f3b19f7da90cb4fcd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9d44278_b39b03ac",
+        "filename": "go/src/infra/cmd/shivas/GNUmakefile",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-06-10T23:19:01Z",
+      "side": 1,
+      "message": "How about changing rule to \"shivas: dev\" instead? \n\nReason: we have a \"dev\" rule in this makefile that already builds the dev version.\n\n\nUpon further thought, what do you think about this set of rules:\n\nshivas: dev\n\u003cremove go test from this clause\u003e\n\ndev: test\n\u003cremove go test from this clause\u003e\n\nThen user can just use \"make\" and build both dev and non-dev shivas. This suppresses the execution of tests twice. \n\nBut more fundamentally, do we want the default build to necessarily create the dev version too? Asking this because the user always can execute \"make dev shivas\" to get both. Is your intent to eliminate the need for the longer command, and just have \"make\" do all of this?",
+      "revId": "1007cf662388e0d5442577f3b19f7da90cb4fcd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19f6115c_4cd3c17e",
+        "filename": "go/src/infra/cmd/shivas/GNUmakefile",
+        "patchSetId": 3
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-06-10T23:19:01Z",
+      "side": 1,
+      "message": "If any of the source files change, the binary will be re-built anyway. Should we still explicitly delete these here? \n\nAsking this because if an explicit delete is required, the user has an option to execute the build command \"make clean shivas\" or such.\n\nThis is just an inquiry about why we are linking the deletion explicitly with the build since that is generally not the convention. \n\nBut even if we want to explicitly delete, I think a cleaner way would be to reuse the existing \"clean\" rule like this: \"shivas: clean\"\n\nBut again, are we sure we want this to be the default behavior?",
+      "revId": "1007cf662388e0d5442577f3b19f7da90cb4fcd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
