@@ -14,6 +14,7 @@ import (
 	"go.chromium.org/luci/server/router"
 	"go.chromium.org/luci/server/span"
 
+	"infra/appengine/weetbix/frontend/handlers/filter"
 	"infra/appengine/weetbix/internal/analysis"
 	"infra/appengine/weetbix/internal/clustering"
 	"infra/appengine/weetbix/internal/clustering/algorithms"
@@ -93,7 +94,7 @@ func (h *Handlers) listClustersInternal(ctx context.Context, projectID string, p
 	}
 	var ruleIndex int
 
-	var result []*ClusterSummary
+	result := []*ClusterSummary{}
 	for _, c := range clusters {
 		cs := &ClusterSummary{}
 		cs.ClusterCommon = newClusterCommon(c)
@@ -104,7 +105,7 @@ func (h *Handlers) listClustersInternal(ctx context.Context, projectID string, p
 			ruleIndex++
 		} else {
 			// Suggested cluster.
-			cs.Title = suggestedClusterTitle(c, projectCfg)
+			cs.Title = suggestedClusterSummaryTitle(c, projectCfg)
 		}
 
 		result = append(result, cs)
@@ -127,7 +128,102 @@ func newClusterCommon(cs *analysis.ClusterSummary) ClusterCommon {
 	}
 }
 
-func suggestedClusterTitle(cs *analysis.ClusterSummary, cfg *compiledcfg.ProjectConfig) string {
+// ClusterMetrics provides a summary of a Weetbix cluster in a defined time period.
+// It is used in the QueryClustersForFailures response.
+type ClusterMetrics struct {
+	ClusterID               clustering.ClusterID `json:"clusterId"`
+	PresubmitRejects        int64                `json:"presubmitRejects"`
+	IngestedInvocationFails int64                `json:"ingestedInvocationFailures"`
+	TestRunFails            int64                `json:"testRunFailures"`
+	Failures                int64                `json:"failures"`
+	// Title is a one-line description of the cluster.
+	Title string `json:"title"`
+	// BugLink is the link to the bug associated with the cluster.
+	// Set only for rule-based clusters.
+	BugLink *BugLink `json:"bugLink"`
+}
+
+func newClusterMetrics(cm *analysis.ClusterMetrics) *ClusterMetrics {
+	return &ClusterMetrics{
+		ClusterID:               cm.ClusterID,
+		PresubmitRejects:        cm.PresubmitRejects,
+		IngestedInvocationFails: cm.IngestedInvocationFails,
+		TestRunFails:            cm.TestRunFails,
+		Failures:                cm.Failures,
+	}
+}
+
+// QueryClustersForFailures serves a GET request for /api/projects/:project/queryclusters.
+func (h *Handlers) QueryClustersForFailures(ctx *router.Context) {
+	projectID, projectCfg, ok := obtainProjectConfigOrError(ctx)
+	if !ok {
+		return
+	}
+	opts := analysis.DefaultClusterQueryOptions()
+	var err error
+	opts.Filter, err = filter.Parse(ctx.Request.URL.Query().Get("q"))
+	if err != nil {
+		http.Error(ctx.Writer, fmt.Sprintf("400: error parsing query string: %s", err), http.StatusBadRequest)
+		return
+	}
+	opts.SortBy = ctx.Request.URL.Query().Get("sortBy")
+	if opts.SortBy == "" {
+		opts.SortBy = "presubmitRejects"
+	}
+	opts.SortAscending = ctx.Request.URL.Query().Get("sortAscending") != ""
+	cs, err := h.queryClustersForFailuresInternal(ctx.Context, projectID, projectCfg, opts)
+	if err != nil {
+		logging.Errorf(ctx.Context, "Listing Clusters: %s", err)
+		http.Error(ctx.Writer, "Internal server error.", http.StatusInternalServerError)
+		return
+	}
+	respondWithJSON(ctx, cs)
+}
+
+func (h *Handlers) queryClustersForFailuresInternal(ctx context.Context, projectID string, projectCfg *compiledcfg.ProjectConfig, opts *analysis.ClusterQueryOptions) ([]*ClusterMetrics, error) {
+	ac, err := analysis.NewClient(ctx, h.cloudProject)
+	if err != nil {
+		return nil, err
+	}
+	defer func() {
+		if err := ac.Close(); err != nil {
+			logging.Warningf(ctx, "Closing analysis client: %v", err)
+		}
+	}()
+	clusters, err := ac.QueryClusters(ctx, projectID, opts)
+	if err != nil {
+		return nil, errors.Annotate(err, "query clusters for failures").Err()
+	}
+	var ids []string
+	for _, c := range clusters {
+		if c.ClusterID.IsBugCluster() {
+			ids = append(ids, c.ClusterID.ID)
+		}
+	}
+	rules, err := rules.ReadMany(span.Single(ctx), projectID, ids)
+	if err != nil {
+		return nil, errors.Annotate(err, "read rules").Err()
+	}
+	var ruleIndex int
+
+	result := []*ClusterMetrics{}
+	for _, c := range clusters {
+		cm := newClusterMetrics(c)
+		if c.ClusterID.IsBugCluster() {
+			rule := rules[ruleIndex]
+			cm.Title = rule.RuleDefinition
+			cm.BugLink = createBugLink(rule.BugID, projectCfg.Config)
+			ruleIndex++
+		} else {
+			cm.Title = suggestedClusterMetricsTitle(c, projectCfg)
+		}
+
+		result = append(result, cm)
+	}
+	return result, nil
+}
+
+func suggestedClusterSummaryTitle(cs *analysis.ClusterSummary, cfg *compiledcfg.ProjectConfig) string {
 	var title string
 
 	// Ignore error, it is only returned if algorithm cannot be found.
@@ -154,6 +250,33 @@ func suggestedClusterTitle(cs *analysis.ClusterSummary, cfg *compiledcfg.Project
 	return title
 }
 
+func suggestedClusterMetricsTitle(cm *analysis.ClusterMetrics, cfg *compiledcfg.ProjectConfig) string {
+	var title string
+
+	// Ignore error, it is only returned if algorithm cannot be found.
+	alg, _ := algorithms.SuggestingAlgorithm(cm.ClusterID.Algorithm)
+	switch {
+	case alg != nil:
+		example := &clustering.Failure{
+			TestID: cm.ExampleTestID,
+			Reason: &weetbixpb.FailureReason{
+				PrimaryErrorMessage: cm.ExampleFailureReason.StringVal,
+			},
+		}
+		title = alg.ClusterTitle(cfg, example)
+	case cm.ClusterID.IsTestNameCluster():
+		// Fallback for old test name clusters.
+		title = cm.ExampleTestID
+	case cm.ClusterID.IsFailureReasonCluster():
+		// Fallback for old reason-based clusters.
+		title = cm.ExampleFailureReason.StringVal
+	default:
+		// Fallback for all other cases.
+		title = fmt.Sprintf("%s/%s", cm.ClusterID.Algorithm, cm.ClusterID.ID)
+	}
+	return title
+}
+
 // Cluster is the type provided by the GetCluster response.
 type Cluster struct {
 	ClusterCommon
@@ -170,7 +293,7 @@ func newCluster(cs *analysis.ClusterSummary, cfg *compiledcfg.ProjectConfig) *Cl
 	result := &Cluster{}
 	result.ClusterCommon = newClusterCommon(cs)
 	if !cs.ClusterID.IsBugCluster() {
-		result.Title = suggestedClusterTitle(cs, cfg)
+		result.Title = suggestedClusterSummaryTitle(cs, cfg)
 
 		// Ignore error, it is only returned if algorithm cannot be found.
 		alg, _ := algorithms.SuggestingAlgorithm(cs.ClusterID.Algorithm)
