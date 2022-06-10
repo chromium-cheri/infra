@@ -110,6 +110,30 @@
       },
       "revId": "fb3708e39b64a42b8378ed0e7c5108f909c4e3e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c64848b6_044d3548",
+        "filename": "go/src/infra/cros/release.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1326157
+      },
+      "writtenOn": "2022-06-10T16:09:26Z",
+      "side": 1,
+      "message": "Found it by crawling that answer\u0027s links. From https://unix.stackexchange.com/a/184867:\n\n    As for IFS\u003d$\u0027\\n\u0027, that is a ksh93 syntax also supported by bash, zsh, mksh and FreeBSD sh (with variations between all shells). Quoting the bash manpage:\n    \n        Words of the form $\u0027string\u0027 are treated specially. The word expands to \"string\", with backslash-escaped characters replaced as specified by the ANSI C standard.\n    \n    \\n is the escape sequence for a newline, so IFS ends up being set to a single newline character.",
+      "parentUuid": "bb58a183_d20f1fe2",
+      "range": {
+        "startLine": 62,
+        "startChar": 8,
+        "endLine": 62,
+        "endChar": 9
+      },
+      "revId": "fb3708e39b64a42b8378ed0e7c5108f909c4e3e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
