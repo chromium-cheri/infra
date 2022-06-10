@@ -49,15 +49,35 @@ cipd_version_to_githash() {
 }
 
 get_affected_paths() {
+  paths=()
   for package in "${packages[@]}"
   do
-    echo $package
-    pkg_name=$(echo $package | awk '{split($0,a,"/"); print a[3]}')
-    echo $pkg_name
-    pkg_def=$(grep infra/cros/cmd ${cros_golang_root}/../../../../build/packages/$pkg_name.yaml | sed 's#- infra/cros/##g')
-    echo $pkg_def
-    exit
+    if [ "$package" = "$recipes_bundle" ]; then
+      continue
+    fi
+    pkg_name=$(echo ${package} | awk '{split($0,a,"/"); print a[3]}')
+    pkgs=$()
+
+    # We want to parse everything under the `go_packages:` header.
+    IFS=$'\n';
+    pkg_def=($(cat ${cros_golang_root}/../../../../build/packages/$pkg_name.yaml))
+    unset IFS;
+    found_go_packages_section=0
+    for line in "${pkg_def[@]}"
+    do
+      if [ "$line" = "go_packages:" ]; then
+        found_go_packages_section=1
+      elif [ $found_go_packages_section -eq 1 ]; then
+        if [ "${line:0:3}" != "  -" ]; then
+          # On to the next section.
+          break
+        else
+          paths+=("${cros_golang_root}/../$(echo $line | sed 's#- infra/##g')")
+        fi
+      fi
+    done
   done
+  echo "${paths[@]}"
 }
 
 # Print CrOS golang commits pending release to production.
@@ -66,10 +86,11 @@ cros_golang_pending() {
   cmd=(git -C "${cros_golang_root}" log --color --graph --decorate \
       --pretty=format:"${log_fmt}" "${latest_prod_sha}".."${earliest_staging_sha}")
   if  [[ "$verbose" == "no" ]]; then
-    cmd+=(-- "${cros_golang_root}/internal")
+    cmd+=(-- "${cros_golang_root}/internal" "$(get_affected_paths)")
   else
     cmd+=(-- "${cros_golang_root}"/../../..)
   fi
+  echo "${cmd[@]}"
   changes=$("${cmd[@]}")
 
   if [ -z "${changes}" ]; then
@@ -160,9 +181,6 @@ do
   fi
 done
 
-get_affected_paths
-exit
-
 echo "CIPD versions for various packages can be found here: https://chrome-infra-packages.appspot.com/p/chromiumos/infra"
 echo
 
@@ -194,7 +212,7 @@ uprev_build=$(echo $output | head -n1 | awk '{printf $1}')
 packages=$(grep package_name <<< $output | awk '{printf "%s\n", substr($NF, 2, length($NF)-3)}')
 
 email_subject="ChromeOS ${which_golang} Golang Release - $(TZ='America/Los_Angeles' date)"
-email_message="We've yeeted ${which_golang} Golang to prod!
+email_message="We've released ${which_golang} Golang to prod!
 
 Uprev build: ${uprev_build}
 
