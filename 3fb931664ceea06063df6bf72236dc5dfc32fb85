@@ -16,6 +16,24 @@
       "message": "So, this case is interesting because `updateTime` does not appear inside the map used in `shivas`",
       "revId": "3fb931664ceea06063df6bf72236dc5dfc32fb85",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2d9817a_bc43d139",
+        "filename": "go/src/infra/unifiedfleet/app/controller/drac.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 512,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2022-06-10T19:12:32Z",
+      "side": 1,
+      "message": "Yeah we cannot actually update `update_time` manually. So this mask path is actually never supposed to be used. It just returns an error by default. I\u0027m not really sure why it\u0027s included since we have a default case already. I guess it\u0027s just to explicitly call out the fact that we cannot update it manually.",
+      "parentUuid": "c86e0e6c_c3c4a49b",
+      "revId": "3fb931664ceea06063df6bf72236dc5dfc32fb85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
