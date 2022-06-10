@@ -62,6 +62,54 @@
       },
       "revId": "fb3708e39b64a42b8378ed0e7c5108f909c4e3e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb58a183_d20f1fe2",
+        "filename": "go/src/infra/cros/release.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2022-06-10T16:03:29Z",
+      "side": 1,
+      "message": "I found this solution on https://stackoverflow.com/questions/918886/how-do-i-split-a-string-on-a-delimiter-in-bash.\n\nI tried removing this \u0027$\u0027 and the script broke ¯\\_(ツ)_/¯",
+      "parentUuid": "ed215824_fcbbba43",
+      "range": {
+        "startLine": 62,
+        "startChar": 8,
+        "endLine": 62,
+        "endChar": 9
+      },
+      "revId": "fb3708e39b64a42b8378ed0e7c5108f909c4e3e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f779e46f_5e292377",
+        "filename": "go/src/infra/cros/release.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2022-06-10T16:03:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c360948_9fb1b2e7",
+      "range": {
+        "startLine": 62,
+        "startChar": 13,
+        "endLine": 62,
+        "endChar": 14
+      },
+      "revId": "fb3708e39b64a42b8378ed0e7c5108f909c4e3e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
