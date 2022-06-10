@@ -21,7 +21,8 @@ from google.appengine.api import app_identity
 from google.appengine.api import images
 from google.appengine.api import memcache
 from google.appengine.api import urlfetch
-from third_party import cloudstorage
+from google.cloud import storage
+
 from third_party.cloudstorage import errors
 
 from framework import filecontent
@@ -57,26 +58,33 @@ class UnsupportedMimeType(Exception):
 
 
 def DeleteObjectFromGCS(object_id):
-  object_path = ('/' + app_identity.get_default_gcs_bucket_name() + object_id)
-  cloudstorage.delete(object_path)
+  storage_client = storage.Client()
+  bucket_name = app_identity.get_default_gcs_bucket_name()
+  bucket = storage_client.bucket(bucket_name)
+  blob = bucket.get_blob(object_id)
+  blob.delete()
 
 
 def StoreObjectInGCS(
     content, mime_type, project_id, thumb_width=DEFAULT_THUMB_WIDTH,
     thumb_height=DEFAULT_THUMB_HEIGHT, filename=None):
+  storage_client = storage.Client()
   bucket_name = app_identity.get_default_gcs_bucket_name()
+  bucket = storage_client.bucket(bucket_name)
   guid = uuid.uuid4()
-  object_id = '/%s/attachments/%s' % (project_id, guid)
-  object_path = '/' + bucket_name + object_id
-  options = {}
+  # TODO(andrewjc): Do we need the `/` prefix to be returned?
+  blob_name = '%s/attachments/%s' % (project_id, guid)
+
+  blob = bucket.blob(blob_name)
+  blob.upload_from_string(content, content_type=mime_type)
   if filename:
     if not framework_constants.FILENAME_RE.match(filename):
       logging.info('bad file name: %s' % filename)
       filename = 'attachment.dat'
-    options['Content-Disposition'] = 'inline; filename="%s"' % filename
-  logging.info('Writing with options %r', options)
-  with cloudstorage.open(object_path, 'w', mime_type, options=options) as f:
-    f.write(content)
+    content_disposition = 'inline; filename="%s"' % filename
+    blob.content_disposition = content_disposition
+    logging.info('Writing with content_disposition %r', content_disposition)
+    blob.patch()
 
   if mime_type in RESIZABLE_MIME_TYPES:
     # Create and save a thumbnail too.
@@ -93,11 +101,11 @@ def StoreObjectInGCS(
       # detail.
       logging.exception(e)
     if thumb_content:
-      thumb_path = '%s-thumbnail' % object_path
-      with cloudstorage.open(thumb_path, 'w', 'image/png') as f:
-        f.write(thumb_content)
+      thumb_blob_name = '%s-thumbnail' % blob_name
+      thumb_blob = bucket.blob(thumb_blob_name)
+      thumb_blob.upload_from_string(thumb_content, content_type='image/png')
 
-  return object_id
+  return blob_name
 
 
 def CheckMimeTypeResizable(mime_type):
@@ -166,13 +174,26 @@ def SignUrl(bucket, object_id):
     return '/missing-gcs-url'
 
 
-def MaybeCreateDownload(bucket_name, object_id, filename):
+def MaybeCreateDownload(bucket_name, blob_name, filename):
   """If the obj is not huge, and no download version exists, create it."""
-  src = '/%s%s' % (bucket_name, object_id)
-  dst = '/%s%s-download' % (bucket_name, object_id)
-  cloudstorage.validate_file_path(src)
-  cloudstorage.validate_file_path(dst)
-  logging.info('Maybe create %r from %r', dst, src)
+  dst_blob_name = '%s-download' % blob_name
+  logging.info('Maybe create %r from %r', dst_blob_name, blob_name)
+
+  storage_client = storage.Client()
+  bucket = storage_client.bucket(bucket_name)
+  dst_blob = bucket.blob(dst_blob_name)
+  if dst_blob.exists():
+    return True
+
+  # TODO(andrejwc): CONTINUE HERE:
+  #   rework this method to with the blob paradigm
+
+  # src_blob = bucket.blob(blob_name)
+  # if not src_blob.exists():
+  #   return False
+  # dst_blob = bucket.blob(dst_blob_name)
+  # if dst_blob.exists():
+  #   return True
 
   if IS_DEV_APPSERVER:
     logging.info('dev environment never makes download copies.')
@@ -180,6 +201,8 @@ def MaybeCreateDownload(bucket_name, object_id, filename):
 
   # If "Download" object already exists, we are done.
   try:
+    # pylint: disable=line-too-long
+    # TODO(andrewjc): Update using http://cloud/storage/docs/viewing-editing-metadata#storage-view-object-metadata-python
     cloudstorage.stat(dst)
     logging.info('Download version of attachment already exists')
     return True
