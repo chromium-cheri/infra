@@ -238,9 +238,14 @@ func (run *schedulerRun) computeIdleWorkerMatches(priority Priority) map[WorkerI
 	}
 	mChan := make(chan widAndItem, len(run.idleWorkers))
 	candidates := run.matchableRequestsPerPriority[priority]
+	// Safety valve for when we develop a huge backlog of candidate tasks and then fail to
+	// make any forward progress due to comparing them all against all workers. We consider
+	// some of them and schedule those, even if suboptimally, to get out of the hole.
+	maxCandidatesToConsider := 10000
+	filteredCandidates := candidates[:maxCandidatesToConsider]
 	for wid, w := range run.idleWorkers {
 		go func(wid WorkerID, w *Worker) {
-			matches := computeMatchList(w, candidates)
+			matches := computeMatchList(w, filteredCandidates)
 			mChan <- widAndItem{wid: wid, matches: matches}
 		}(wid, w)
 	}
