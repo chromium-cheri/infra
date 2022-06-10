@@ -16,6 +16,24 @@
       "message": "There\u0027s no way in cherrypy to catch the exception and return 404?",
       "revId": "0c87c4719def8f556ee545b1c413f065eea963da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56fcbec3_40dc54cd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-06-10T20:13:11Z",
+      "side": 1,
+      "message": "The problem is not in cherrypy. It\u0027s in the GSA server side which, in one case, doesn\u0027t handle the 404 raised from upstream.\n\nBecause it\u0027s hard to change code of GSA server right now, so I\u0027d prefer to change nginx to workaround the issue.",
+      "parentUuid": "36a5bcac_9a36c21d",
+      "revId": "0c87c4719def8f556ee545b1c413f065eea963da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
