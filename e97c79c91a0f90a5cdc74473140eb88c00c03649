@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c129f774_338dae2f",
+        "filename": "go/src/infra/unifiedfleet/app/controller/nic.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 485,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-06-10T21:32:52Z",
+      "side": 1,
+      "message": "Can the resource state be empty?",
+      "revId": "e97c79c91a0f90a5cdc74473140eb88c00c03649",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e0c858e_62109da7",
+        "filename": "go/src/infra/unifiedfleet/app/controller/nic_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-06-10T21:32:52Z",
+      "side": 1,
+      "message": "Can you add another test for updating just the state?",
+      "revId": "e97c79c91a0f90a5cdc74473140eb88c00c03649",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
