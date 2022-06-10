@@ -16,6 +16,24 @@
       "message": "Maybe add a todo for figuring out how to control the version from vpython code base or other ways to match version assumption in implementation?",
       "revId": "661185ad7dbc69017759126f8cea6144541a8fc5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2eb92e82_d7ed73aa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-06-10T00:45:45Z",
+      "side": 1,
+      "message": "I was hoping the directory naming would be sufficient for that. vpython knows the python minor version it is looking for, and so the exact version can be controlled by the package definition. I don\u0027t anticipate we would need different vpython behavior within the same python minor version.",
+      "parentUuid": "4f8fb8ba_b5bf4076",
+      "revId": "661185ad7dbc69017759126f8cea6144541a8fc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
