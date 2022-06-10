@@ -30,7 +30,7 @@ import (
 // Within a priority bucket, items are sorted in ascending examinedTime order.
 //
 // This function does not modify state or config.
-func (s *Scheduler) prioritizeRequests(fanoutCounter *fanoutCounter) [NumPriorities + 1]matchableRequestList {
+func (s *Scheduler) prioritizeRequests() [NumPriorities + 1]matchableRequestList {
 	state := s.state
 
 	var prioritized [NumPriorities + 1]matchableRequestList
@@ -39,12 +39,7 @@ func (s *Scheduler) prioritizeRequests(fanoutCounter *fanoutCounter) [NumPriorit
 		if req.ID == "" {
 			panic("empty request ID")
 		}
-		var p Priority
-		if fanoutCounter.getRemaining(req) <= 0 {
-			p = FreeBucket
-		} else {
-			p = BestPriorityFor(state.balances[req.AccountID])
-		}
+		p := BestPriorityFor(state.balances[req.AccountID])
 
 		disableIfFree := false
 		if c, ok := s.config.AccountConfigs[req.AccountID]; ok {
