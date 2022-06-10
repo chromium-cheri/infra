@@ -33,6 +33,7 @@ func getApplication() *cli.Application {
 			subcommands.CmdHelp,
 			subcommands.Section("Experiments"),
 			downloader.Download,
+			downloader.Extract,
 		},
 	}
 }

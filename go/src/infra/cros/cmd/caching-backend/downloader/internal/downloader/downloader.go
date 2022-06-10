@@ -5,6 +5,7 @@
 package downloader
 
 import (
+	"archive/tar"
 	"context"
 	"fmt"
 	"io"
@@ -88,4 +89,64 @@ func downloadGS(ctx context.Context, bucket string, object string, destPath stri
 		return fmt.Errorf("f.Close: %v", err)
 	}
 	return nil
+}
+
+var Extract = &subcommands.Command{
+	UsageLine: "extract-tar",
+	ShortDesc: "Extract ",
+	LongDesc:  "Download image",
+	CommandRun: func() subcommands.CommandRun {
+		c := &tarExtract{}
+		c.Flags.StringVar(&c.tarPath, "tar-path", "", "tar file path")
+		c.Flags.StringVar(&c.fileName, "extract-file", "", "file to be extract")
+		c.Flags.StringVar(&c.destPath, "dest-path", "", "destination file name of extracted file")
+		return c
+	},
+}
+
+type tarExtract struct {
+	subcommands.CommandRunBase
+	tarPath  string
+	fileName string
+	destPath string
+}
+
+func (c *tarExtract) Run(a subcommands.Application, args []string, env subcommands.Env) int {
+	if err := c.innerRun(a, args, env); err != nil {
+		cmdlib.PrintError(a, err)
+		return 1
+	}
+	return 0
+}
+func (c *tarExtract) innerRun(a subcommands.Application, args []string, env subcommands.Env) error {
+	ctx := context.Background()
+	err := extractFileFromTar(ctx, c.tarPath, c.fileName, c.destPath)
+	return errors.Annotate(err, "extract file failed").Err()
+}
+
+// extractFileFromTar: given tarPath, fileName. only fileName data is extracted and saved to destPath
+func extractFileFromTar(ctx context.Context, tarPath string, fileName string, destPath string) error {
+	tarF, err := os.Open(tarPath)
+	if err != nil {
+		return errors.Annotate(err, "getFileFromTar fail to open file").Err()
+	}
+	defer tarF.Close()
+	tarReader := tar.NewReader(tarF)
+	for {
+		header, err := tarReader.Next()
+		if err != nil {
+			return errors.Annotate(err, "getFileFromeTar reader failed next").Err()
+		}
+		if header.Name == fileName && header.Typeflag == tar.TypeReg {
+			destF, err := os.Create(destPath)
+			if err != nil {
+				return errors.Annotate(err, "getFileFromTar create file failed").Err()
+			}
+			defer destF.Close()
+			if _, err := io.Copy(destF, tarReader); err != nil {
+				return errors.Annotate(err, "getFileFromTar copy file failed").Err()
+			}
+			return nil
+		}
+	}
 }
