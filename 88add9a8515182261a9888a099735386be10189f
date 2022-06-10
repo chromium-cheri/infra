@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7e3eae2_afb0668f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2022-06-10T01:29:51Z",
+      "side": 1,
+      "message": "This broke\nhttps://ci.chromium.org/ui/p/infra/builders/ci/infra-continuous-bionic-64/15202/blamelist",
+      "revId": "88add9a8515182261a9888a099735386be10189f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
