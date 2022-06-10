@@ -9,6 +9,7 @@ import (
 	"fmt"
 	"math"
 	"path"
+	"path/filepath"
 	"regexp"
 	"strings"
 
@@ -88,12 +89,8 @@ func (r *selectRun) selectTests(ctx context.Context, skipTest func(string, strin
 		}
 	}
 
-	testToExamples, err := make(map[string]mlExample), nil
-	if err != nil {
-		return err
-	}
-
-	err = r.addGitDistanceFeatures()
+	r.testToExamples = map[string]*mlExample{}
+	err = r.addGitDistanceFeatures(ctx)
 	if err != nil {
 		return err
 	}
@@ -108,16 +105,18 @@ func (r *selectRun) selectTests(ctx context.Context, skipTest func(string, strin
 		return err
 	}
 
-	var allRows []mlExample
-	for _, example := range testToExamples {
+	var allRows []*mlExample
+	var test_names []*string
+	for test_name, example := range r.testToExamples {
 		allRows = append(allRows, example)
+		test_names = append(test_names, &test_name)
 	}
 
-	predictions, err := fileInferMlModel(allRows, r.mlModelDir, r.cli)
+	predictions, err := fileInferMlModel(allRows, filepath.Join(r.ModelDir, "saved_model"))
 
 	for i := range predictions {
 		if predictions[i] > r.Strategy.MaxDistance {
-			err = skipTest(allRows[i].TestSuite, allRows[i].TestId)
+			err = skipTest(allRows[i].TestSuite, *test_names[i])
 			if err != nil {
 				return err
 			}
@@ -149,21 +148,20 @@ func (r *selectRun) addStabilityFeatures() error {
 	return nil
 }
 
-func (r *selectRun) addGitDistanceFeatures() error {
+func (r *selectRun) addGitDistanceFeatures(ctx context.Context) error {
 	r.Strategy.EdgeReader = &git.EdgeReader{
 		ChangeLogDistanceFactor:     1,
 		FileStructureDistanceFactor: 0,
 	}
-
+	missingFileCount := 0
 	r.Strategy.RunQuery(r.ChangedFiles.ToSlice(), func(fileName string, af rts.Affectedness) bool {
 		file, ok := r.TestFiles[fileName]
 		if !ok {
-
+			missingFileCount++
 			return true
 		}
 
 		for _, testName := range file.TestNames {
-
 			if _, ok := r.testToExamples[testName]; ok {
 				r.testToExamples[testName].UseGitDistance = true
 				r.testToExamples[testName].GitDistance = af.Distance
@@ -177,6 +175,7 @@ func (r *selectRun) addGitDistanceFeatures() error {
 
 		return true
 	})
+	logging.Warningf(ctx, "files not found: %d", missingFileCount)
 	return nil
 }
 
@@ -265,12 +264,12 @@ func (r *createModelRun) evalStrategy() eval.Strategy {
 		}
 
 		// Create the examples to be inferred, using the appropriate day
-		var examples = make([]mlExample, len(in.TestVariants))
+		var examples = make([]*mlExample, len(in.TestVariants))
 		for i := range in.TestVariants {
 
 			example, ok := r.stabilityMap[stabilityMapKey{testID: in.TestVariants[i].Id, date: in.Timestamp}]
 			if !ok {
-				example = mlExample{}
+				example = &mlExample{}
 				logging.Warningf(ctx, "Stability info not found: %s for %s", in.TestVariants[i].Id, in.Timestamp)
 			}
 			example.GitDistance = gitDistances[i]
@@ -280,7 +279,7 @@ func (r *createModelRun) evalStrategy() eval.Strategy {
 			examples[i] = example
 		}
 
-		predictions, err := fileInferMlModel(examples, r.mlModelDir, r.cli)
+		predictions, err := fileInferMlModel(examples, filepath.Join(r.modelDir, "saved_model"))
 
 		if err != nil {
 			return err
