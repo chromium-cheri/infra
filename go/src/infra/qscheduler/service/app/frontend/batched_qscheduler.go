@@ -22,9 +22,11 @@ import (
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 
+	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/grpc/grpcutil"
 	swarming "go.chromium.org/luci/swarming/proto/api"
 
+	"infra/qscheduler/service/app/config"
 	"infra/qscheduler/service/app/state"
 	"infra/qscheduler/service/app/state/nodestore"
 )
@@ -39,6 +41,8 @@ type BatchedQSchedulerServer struct {
 
 	// batchersLock governs access to batchers.
 	batchersLock sync.RWMutex
+
+	dummy DummyQSchedulerServer
 }
 
 // NewBatchedServer initializes a new BatchedQSchedulerServer
@@ -82,6 +86,18 @@ func (s *BatchedQSchedulerServer) getBatcher(schedulerID string) (*state.BatchRu
 	return batcher, ok
 }
 
+// Rolls the dice on config.dummy_impl_chance, returning if we picked dummy
+// mode, and if dummy mode is always (100%) enabled.
+func rollDummyDice(ctx context.Context) (picked, always bool) {
+	dummyChance := config.Get(ctx).GetDummyImplChance()
+	if dummyChance <= 0 {
+		return false, false
+	} else if dummyChance >= 1000 {
+		return true, true
+	}
+	return rand.Intn(1001) < int(dummyChance), false
+}
+
 // AssignTasks implements QSchedulerServer.
 func (s *BatchedQSchedulerServer) AssignTasks(ctx context.Context, r *swarming.AssignTasksRequest) (resp *swarming.AssignTasksResponse, err error) {
 	defer func() {
@@ -89,6 +105,16 @@ func (s *BatchedQSchedulerServer) AssignTasks(ctx context.Context, r *swarming.A
 	}()
 	if err := r.Validate(); err != nil {
 		return nil, status.Errorf(codes.InvalidArgument, err.Error())
+	}
+
+	if picked, always := rollDummyDice(ctx); picked {
+		logging.Debugf(ctx, "picked dummy AssignTasks")
+		resp, err = s.dummy.AssignTasks(ctx, r)
+		if always {
+			return
+		}
+		logging.Debugf(ctx, "TODO: update qscheduler state to remove dummy tasks")
+		return
 	}
 
 	batcher := s.getOrCreateBatcher(r.SchedulerId)
@@ -128,6 +154,17 @@ func (s *BatchedQSchedulerServer) NotifyTasks(ctx context.Context, r *swarming.N
 	}()
 	if err := r.Validate(); err != nil {
 		return nil, status.Errorf(codes.InvalidArgument, err.Error())
+	}
+
+	resp, err = s.dummy.NotifyTasks(ctx, r)
+	if config.Get(ctx).GetDummyImplChance() >= 1000 {
+		// we're fully dummy-mode, don't pass-through to qscheduler
+		return
+	}
+	// otherwise, let the notifications flow
+	if err != nil {
+		logging.Warningf(ctx, "dummy.NotifyTasks returned error (ignored):", err)
+		err = nil
 	}
 
 	batcher := s.getOrCreateBatcher(r.SchedulerId)

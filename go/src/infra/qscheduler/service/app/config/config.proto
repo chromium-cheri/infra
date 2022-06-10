@@ -21,6 +21,16 @@ message Config {
 
   // Auth describes which access levels are granted to which groups.
   Auth auth = 3;
+
+  // Percentage chance to select the dummy implementation of AssignTask
+  // in .1% increments.
+  //
+  // The dummy implementation just does simple priority assignment for tasks
+  // without quota enforcement.
+  //
+  // 0:    no chance
+  // 1000: 100% chance
+  int64 dummy_impl_chance = 4;
 }
 
 message Auth {
