@@ -22,12 +22,12 @@ import (
 
 func cmdSelect() *subcommands.Command {
 	return &subcommands.Command{
-		UsageLine: `select -changed-files <path> -model-dir <path> -out <path>`,
+		UsageLine: `select -checkout <path> -model-dir <path> -out <path>`,
 		ShortDesc: "compute the set of test files to skip",
 		LongDesc: text.Doc(`
 			Compute the set of test files to skip.
 
-			Flags -changed-files, -model-dir and -out are required.
+			Flags -checkout, -model-dir and -out are required.
 		`),
 		CommandRun: func() subcommands.CommandRun {
 			r := &selectRun{}

@@ -24,12 +24,12 @@ import (
 
 func cmdSelect() *subcommands.Command {
 	return &subcommands.Command{
-		UsageLine: `select -changed-files <path> -model-dir <path> -out <path>`,
+		UsageLine: `select -checkout <path> -model-dir <path> -out <path>`,
 		ShortDesc: "compute the set of test files to skip",
 		LongDesc: text.Doc(`
 			Compute the set of test files to skip.
 
-			Flags -changed-files, -model-dir and -out are required.
+			Flags -checkout, -model-dir and -out are required.
 		`),
 		CommandRun: func() subcommands.CommandRun {
 			r := &selectRun{}
@@ -37,7 +37,7 @@ func cmdSelect() *subcommands.Command {
 			r.Flags.StringVar(&r.ModelDir, "model-dir", "", text.Doc(`
 				Path to the directory with the model files.
 				Normally it is coming from CIPD package "chromium/rts/model"
-				and precomputed by "rts-chromium create-model" command.
+				and precomputed by "rts-ml-chromium create-model" command.
 			`))
 			r.Flags.StringVar(&r.Out, "out", "", text.Doc(`
 				Path to a directory where to write test filter files.
@@ -52,15 +52,6 @@ func cmdSelect() *subcommands.Command {
 				The target fraction of bad changes to be caught by the selection strategy.
 				It must be a value in (0.0, 1.0) range.
 			`))
-			r.Flags.StringVar(&r.mlModelDir, "ml-model-dir", "", text.Doc(`
-				Path to the directory with the tensorflow SavedModel.
-				Normally it is coming from CIPD package "chromium/rts/model"
-				and precomputed by "rts-chromium create-model" command. By
-				default an ml model will not be applied
-			`))
-			r.Flags.StringVar(&r.cli, "cli", "", text.Doc(`
-				The python cli tool to interact with the model.
-			`))
 			r.Flags.BoolVar(&r.IgnoreExceptions, "ignore-exceptions", false, "For debugging. Whether we should ignore exceptions.")
 			return r
 		},
@@ -70,10 +61,13 @@ func cmdSelect() *subcommands.Command {
 type selectRun struct {
 	chromium.BaseSelectRun
 
-	mlModelDir     string
-	cli            string
 	stability      map[string]*TestStability
-	testToExamples map[string]*mlExample
+	testToExamples map[testFilterTarget]*mlExample
+}
+
+type testFilterTarget struct {
+	testName  string
+	testSuite string
 }
 
 func (r *selectRun) Run(a subcommands.Application, args []string, env subcommands.Env) int {
@@ -82,7 +76,7 @@ func (r *selectRun) Run(a subcommands.Application, args []string, env subcommand
 		return r.Done(errors.New("unexpected positional arguments"))
 	}
 
-	if err := r.mlValidateFlags(); err != nil {
+	if err := r.ValidateFlags(); err != nil {
 		return r.Done(err)
 	}
 
@@ -110,19 +104,6 @@ func (r *selectRun) Run(a subcommands.Application, args []string, env subcommand
 		err = nil
 	}
 	return r.Done(err)
-}
-
-func (r *selectRun) mlValidateFlags() error {
-	if err := r.ValidateFlags(); err != nil {
-		return err
-	}
-
-	switch {
-	case r.mlModelDir == "":
-		return errors.New("-ml-model-dir is required")
-	default:
-		return nil
-	}
 }
 
 // writeFilterFiles writes filter files in r.filterFilesDir directory.
@@ -191,7 +172,7 @@ func (r *selectRun) loadStability(fileName string) error {
 
 	r.stability = map[string]*TestStability{}
 	return ReadCurrentStability(bufio.NewReader(f), func(testStability *TestStability) error {
-		r.stability[testStability.TestId] = testStability
+		r.stability[testStability.TestName] = testStability
 		return nil
 	})
 }
