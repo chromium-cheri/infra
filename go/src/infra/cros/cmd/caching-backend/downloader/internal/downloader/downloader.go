@@ -10,6 +10,7 @@ import (
 	"fmt"
 	"io"
 	"os"
+	"path"
 	"time"
 
 	"infra/cmdsupport/cmdlib"
@@ -120,7 +121,12 @@ func (c *tarExtract) Run(a subcommands.Application, args []string, env subcomman
 }
 func (c *tarExtract) innerRun(a subcommands.Application, args []string, env subcommands.Env) error {
 	ctx := context.Background()
-	err := extractFileFromTar(ctx, c.tarPath, c.fileName, c.destPath)
+	var err error
+	if c.fileName == "" {
+		err = unTar(ctx, c.tarPath, c.destPath)
+	} else {
+		err = extractFileFromTar(ctx, c.tarPath, c.fileName, c.destPath)
+	}
 	return errors.Annotate(err, "extract file failed").Err()
 }
 
@@ -147,6 +153,40 @@ func extractFileFromTar(ctx context.Context, tarPath string, fileName string, de
 				return errors.Annotate(err, "getFileFromTar copy file failed").Err()
 			}
 			return nil
+		}
+	}
+}
+
+// unTar: given tarPath, fileName. only fileName data is extracted and saved to destDir
+func unTar(ctx context.Context, tarPath string, destDir string) error {
+	tarF, err := os.Open(tarPath)
+	if err != nil {
+		return errors.Annotate(err, "unTar fail to open tar").Err()
+	}
+	defer tarF.Close()
+	tarReader := tar.NewReader(tarF)
+	for {
+		header, err := tarReader.Next()
+		if err == io.EOF {
+			return nil
+		} else if err != nil {
+			return errors.Annotate(err, "unTar reader failed next").Err()
+		}
+		destPath := path.Join(destDir, header.Name)
+		info := header.FileInfo()
+		if info.IsDir() {
+			if err = os.MkdirAll(destPath, info.Mode()); err != nil {
+				return errors.Annotate(err, "unTar failed mkdir").Err()
+			}
+		} else {
+			destF, err := os.Create(destPath)
+			if err != nil {
+				return errors.Annotate(err, "getFileFromTar create file failed").Err()
+			}
+			defer destF.Close()
+			if _, err := io.Copy(destF, tarReader); err != nil {
+				return errors.Annotate(err, "getFileFromTar copy file failed").Err()
+			}
 		}
 	}
 }
