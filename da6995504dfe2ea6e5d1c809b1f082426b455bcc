@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4833bade_48803cfd",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler_run.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-06-10T02:22:40Z",
+      "side": 1,
+      "message": "In Go this will panic with out of bounds error if len(candidates) \u003c maxCandidatesToConsider maxCandidatesToConsider: https://go.dev/play/p/Dj0beZMmiWn",
+      "range": {
+        "startLine": 244,
+        "startChar": 0,
+        "endLine": 245,
+        "endChar": 59
+      },
+      "revId": "da6995504dfe2ea6e5d1c809b1f082426b455bcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
