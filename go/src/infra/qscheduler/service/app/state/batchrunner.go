@@ -135,15 +135,21 @@ func (b *BatchRunner) TryAssign(ctx context.Context, req *swarming.AssignTasksRe
 	}
 }
 
-// trySend attempts to include ba in a batch, until that succeeds, context
-// is cancelled, or waitToCollect duration elapses.
+// trySend attempts to include `bo` in a batch, until that succeeds, context
+// is cancelled, or RequestInsertionWait duration elapses.
 func (b *BatchRunner) trySend(ctx context.Context, bo batchable) error {
+	qsCfg := config.Get(ctx).GetQuotaScheduler()
+	toWait := qsCfg.GetBatchConstructionWait().AsDuration()
+	if waitTime := qsCfg.GetRequestInsertionWait().AsDuration(); waitTime > 0 {
+		toWait = waitTime
+	}
+
 	select {
 	case <-ctx.Done():
 		return ctx.Err()
 	case b.requests <- bo:
 		return nil
-	case <-time.After(waitToCollect(ctx)):
+	case <-time.After(toWait):
 		return ErrBatchFull
 	}
 }
