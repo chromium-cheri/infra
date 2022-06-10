@@ -9,6 +9,7 @@ import (
 	"fmt"
 	"math"
 	"path"
+	"path/filepath"
 	"regexp"
 	"strings"
 
@@ -88,12 +89,8 @@ func (r *selectRun) selectTests(ctx context.Context, skipTest func(string, strin
 		}
 	}
 
-	testToExamples, err := make(map[string]mlExample), nil
-	if err != nil {
-		return err
-	}
-
-	err = r.addGitDistanceFeatures()
+	r.testToExamples = map[testFilterTarget]*mlExample{}
+	err = r.addGitDistanceFeatures(ctx)
 	if err != nil {
 		return err
 	}
@@ -108,16 +105,18 @@ func (r *selectRun) selectTests(ctx context.Context, skipTest func(string, strin
 		return err
 	}
 
-	var allRows []mlExample
-	for _, example := range testToExamples {
+	var allRows []*mlExample
+	var testFilterTargets []testFilterTarget
+	for filterTarget, example := range r.testToExamples {
 		allRows = append(allRows, example)
+		testFilterTargets = append(testFilterTargets, filterTarget)
 	}
 
-	predictions, err := fileInferMlModel(allRows, r.mlModelDir, r.cli)
+	predictions, err := fileInferMlModel(allRows, filepath.Join(r.ModelDir, "saved_model"))
 
 	for i := range predictions {
 		if predictions[i] > r.Strategy.MaxDistance {
-			err = skipTest(allRows[i].TestSuite, allRows[i].TestId)
+			err = skipTest(testFilterTargets[i].testSuite, testFilterTargets[i].testName)
 			if err != nil {
 				return err
 			}
@@ -128,15 +127,16 @@ func (r *selectRun) selectTests(ctx context.Context, skipTest func(string, strin
 
 func (r *selectRun) addStabilityFeatures() error {
 	for testName, testStability := range r.stability {
-		if _, ok := r.testToExamples[testName]; ok {
-			r.testToExamples[testName].SixMonthFailCount = testStability.Stability.SixMonthFailCount
-			r.testToExamples[testName].SixMonthRunCount = testStability.Stability.SixMonthRunCount
-			r.testToExamples[testName].OneMonthFailCount = testStability.Stability.OneMonthFailCount
-			r.testToExamples[testName].OneMonthRunCount = testStability.Stability.OneMonthRunCount
-			r.testToExamples[testName].OneWeekFailCount = testStability.Stability.OneWeekFailCount
-			r.testToExamples[testName].OneWeekRunCount = testStability.Stability.OneWeekRunCount
+		filterTarget := testFilterTarget{testSuite: testStability.TestSuite, testName: testName}
+		if _, ok := r.testToExamples[filterTarget]; ok {
+			r.testToExamples[filterTarget].SixMonthFailCount = testStability.Stability.SixMonthFailCount
+			r.testToExamples[filterTarget].SixMonthRunCount = testStability.Stability.SixMonthRunCount
+			r.testToExamples[filterTarget].OneMonthFailCount = testStability.Stability.OneMonthFailCount
+			r.testToExamples[filterTarget].OneMonthRunCount = testStability.Stability.OneMonthRunCount
+			r.testToExamples[filterTarget].OneWeekFailCount = testStability.Stability.OneWeekFailCount
+			r.testToExamples[filterTarget].OneWeekRunCount = testStability.Stability.OneWeekRunCount
 		} else {
-			r.testToExamples[testName] = &mlExample{
+			r.testToExamples[filterTarget] = &mlExample{
 				SixMonthFailCount: testStability.Stability.SixMonthFailCount,
 				SixMonthRunCount:  testStability.Stability.SixMonthRunCount,
 				OneMonthFailCount: testStability.Stability.OneMonthFailCount,
@@ -149,34 +149,37 @@ func (r *selectRun) addStabilityFeatures() error {
 	return nil
 }
 
-func (r *selectRun) addGitDistanceFeatures() error {
+func (r *selectRun) addGitDistanceFeatures(ctx context.Context) error {
 	r.Strategy.EdgeReader = &git.EdgeReader{
 		ChangeLogDistanceFactor:     1,
 		FileStructureDistanceFactor: 0,
 	}
-
+	missingFileCount := 0
 	r.Strategy.RunQuery(r.ChangedFiles.ToSlice(), func(fileName string, af rts.Affectedness) bool {
 		file, ok := r.TestFiles[fileName]
 		if !ok {
-
+			missingFileCount++
 			return true
 		}
 
 		for _, testName := range file.TestNames {
-
-			if _, ok := r.testToExamples[testName]; ok {
-				r.testToExamples[testName].UseGitDistance = true
-				r.testToExamples[testName].GitDistance = af.Distance
-			} else {
-				r.testToExamples[testName] = &mlExample{
-					UseGitDistance: true,
-					GitDistance:    af.Distance,
+			for _, testTarget := range file.TestTargets {
+				filterTarget := testFilterTarget{testSuite: testTarget, testName: testName}
+				if _, ok := r.testToExamples[filterTarget]; ok {
+					r.testToExamples[filterTarget].UseGitDistance = true
+					r.testToExamples[filterTarget].GitDistance = af.Distance
+				} else {
+					r.testToExamples[filterTarget] = &mlExample{
+						UseGitDistance: true,
+						GitDistance:    af.Distance,
+					}
 				}
 			}
 		}
 
 		return true
 	})
+	logging.Warningf(ctx, "files not found: %d", missingFileCount)
 	return nil
 }
 
@@ -193,15 +196,18 @@ func (r *selectRun) addFileDistanceFeatures() error {
 			return true
 		}
 
-		for _, test_name := range file.TestNames {
-			// Set the distances for all rows that use this file
-			if _, ok := r.testToExamples[test_name]; ok {
-				r.testToExamples[test_name].UseFileDistance = true
-				r.testToExamples[test_name].FileDistance = af.Distance
-			} else {
-				r.testToExamples[test_name] = &mlExample{
-					UseFileDistance: true,
-					FileDistance:    af.Distance,
+		for _, testName := range file.TestNames {
+			for _, testTarget := range file.TestTargets {
+				filterTarget := testFilterTarget{testSuite: testTarget, testName: testName}
+				// Set the distances for all rows that use this file
+				if _, ok := r.testToExamples[filterTarget]; ok {
+					r.testToExamples[filterTarget].UseFileDistance = true
+					r.testToExamples[filterTarget].FileDistance = af.Distance
+				} else {
+					r.testToExamples[filterTarget] = &mlExample{
+						UseFileDistance: true,
+						FileDistance:    af.Distance,
+					}
 				}
 			}
 		}
@@ -265,12 +271,12 @@ func (r *createModelRun) evalStrategy() eval.Strategy {
 		}
 
 		// Create the examples to be inferred, using the appropriate day
-		var examples = make([]mlExample, len(in.TestVariants))
+		var examples = make([]*mlExample, len(in.TestVariants))
 		for i := range in.TestVariants {
 
 			example, ok := r.stabilityMap[stabilityMapKey{testID: in.TestVariants[i].Id, date: in.Timestamp}]
 			if !ok {
-				example = mlExample{}
+				example = &mlExample{}
 				logging.Warningf(ctx, "Stability info not found: %s for %s", in.TestVariants[i].Id, in.Timestamp)
 			}
 			example.GitDistance = gitDistances[i]
@@ -280,7 +286,7 @@ func (r *createModelRun) evalStrategy() eval.Strategy {
 			examples[i] = example
 		}
 
-		predictions, err := fileInferMlModel(examples, r.mlModelDir, r.cli)
+		predictions, err := fileInferMlModel(examples, filepath.Join(r.modelDir, "saved_model"))
 
 		if err != nil {
 			return err
