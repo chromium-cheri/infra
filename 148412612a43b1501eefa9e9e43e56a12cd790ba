@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "630ad2a2_f0478764",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-06-10T01:25:24Z",
+      "side": 1,
+      "message": "lgtm w/ doc",
+      "revId": "148412612a43b1501eefa9e9e43e56a12cd790ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ebeced4_78ffb85f",
+        "filename": "go/src/infra/qscheduler/service/app/config/config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-06-10T01:25:24Z",
+      "side": 1,
+      "message": "default to 300ms?",
+      "revId": "148412612a43b1501eefa9e9e43e56a12cd790ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
