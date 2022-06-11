@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d53cb620_3210af7a",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/internal/downloader/downloader.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-06-11T00:48:57Z",
+      "side": 1,
+      "message": "Package comment, please. go/go-style/decisions#package-comments",
+      "range": {
+        "startLine": 5,
+        "startChar": 8,
+        "endLine": 5,
+        "endChar": 18
+      },
+      "revId": "dcb06043b33a24915a2f896a3bd62b1356700f23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48420ed9_9c231491",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/internal/downloader/downloader.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-06-11T00:48:57Z",
+      "side": 1,
+      "message": "Usually, for all structs, functions, etc. we should have comments about what they are, as long as they are not super simple/straightforward.",
+      "revId": "dcb06043b33a24915a2f896a3bd62b1356700f23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70a2a4a5_7a401f4d",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/internal/downloader/downloader.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-06-11T00:48:57Z",
+      "side": 1,
+      "message": "in our use case, we don\u0027t have to use the `errors` module. We can only use, e.g. `fmt.Errorf` to create an error. e.g.\n\n    return fmt.Errorf(\"some error message\")\nor\n    err :\u003d foo()\n    return fmt.Errorf(\"\u003chigher level information\u003e: %s\", err)",
+      "range": {
+        "startLine": 57,
+        "startChar": 8,
+        "endLine": 57,
+        "endChar": 23
+      },
+      "revId": "dcb06043b33a24915a2f896a3bd62b1356700f23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "271c405b_6eb52d62",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-06-11T00:48:57Z",
+      "side": 1,
+      "message": "Thanks for the code. However, the downloader itself should be an HTTP server which handles (in the first iteration) requests like `/download/\u003cbucket\u003e/path/to/file`. Can you please use, e.g. net/http, to rewrite your code as an http server?",
+      "revId": "dcb06043b33a24915a2f896a3bd62b1356700f23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1ab83e4_58966472",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-06-11T00:48:57Z",
+      "side": 1,
+      "message": "We should have package comment. \ngo/go-style/decisions#package-comments",
+      "range": {
+        "startLine": 5,
+        "startChar": 8,
+        "endLine": 5,
+        "endChar": 12
+      },
+      "revId": "dcb06043b33a24915a2f896a3bd62b1356700f23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
