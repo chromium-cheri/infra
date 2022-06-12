@@ -46,6 +46,30 @@
       },
       "revId": "846e8f8c6324a534b2975e89de34f66b06648c12",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "308b3329_ba6a2f87",
+        "filename": "go/src/infra/unifiedfleet/app/controller/drac.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-06-12T05:34:19Z",
+      "side": 1,
+      "message": "Why this isn\u0027t catched in your manual test with local UFS?",
+      "parentUuid": "5992b710_ac93b3b0",
+      "range": {
+        "startLine": 508,
+        "startChar": 9,
+        "endLine": 508,
+        "endChar": 21
+      },
+      "revId": "846e8f8c6324a534b2975e89de34f66b06648c12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
