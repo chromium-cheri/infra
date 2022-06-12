@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce5591a8_609cb30a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-06-12T05:32:41Z",
+      "side": 1,
+      "message": "it\u0027s not clear to me why you want to add this library as no use case is involved in this CL. If you want to introduce jsonutil, add it function by function and also involve the usage of the function you added into the same CL.",
+      "revId": "2c5e34c70dd42cf48792c51fa78836a4e3dc7677",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
