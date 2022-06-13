@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e19599f3_9680fe5b",
+        "filename": "recipes/recipe_modules/qemu/api.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-06-13T22:16:21Z",
+      "side": 1,
+      "message": "Regd formats. Yes that is a straight copy of all the available tools on our linux bot. I did not make any effort to clean it up. I\u0027ve reduced them to what I think we might require for windows.\n\nThis is meant to be a QEMU recipe_module. Even if windows image builder is the only use case, that doesn\u0027t mean it cannot be used for anything else. \n\nThis is like the chicken and egg problem. We need to have a stable windows image to do the image formatting, which is the end product of the image builders.\n\nThe justification for having these set of filesystems is that, We are attempting to support AArch64 Windows images (which is quite messy at the moment) and linux (in future).",
+      "parentUuid": "c8b6c43c_7637615c",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 2
+      },
+      "revId": "9cfe05f0dcf375127d88fd6006ceb5b3393f108e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5776c0d8_b0d5ece9",
         "filename": "recipes/recipe_modules/qemu/api.py",
         "patchSetId": 8
@@ -61,6 +85,30 @@
       "writtenOn": "2022-06-03T22:14:22Z",
       "side": 1,
       "message": "nit:\n\n`* size: min size of the disk in bytes (unless more space is required)`\n\nmaybe rename it min_size?\n\nIf the point of this function is to create a disk and copy files into it then maybe rename it to something more appropriate and require include, skip size and have that be calculated?",
+      "range": {
+        "startLine": 67,
+        "startChar": 6,
+        "endLine": 67,
+        "endChar": 70
+      },
+      "revId": "9cfe05f0dcf375127d88fd6006ceb5b3393f108e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fb4b56d_fc24e4d6",
+        "filename": "recipes/recipe_modules/qemu/api.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-06-13T22:16:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5776c0d8_b0d5ece9",
       "range": {
         "startLine": 67,
         "startChar": 6,
@@ -94,6 +142,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3938ed19_bb78e4c4",
+        "filename": "recipes/recipe_modules/qemu/api.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-06-13T22:16:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "728d6a72_e701a4f7",
+      "range": {
+        "startLine": 87,
+        "startChar": 6,
+        "endLine": 87,
+        "endChar": 69
+      },
+      "revId": "9cfe05f0dcf375127d88fd6006ceb5b3393f108e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "11cb2bda_2ab0f267",
@@ -107,6 +179,30 @@
       "writtenOn": "2022-06-03T22:14:22Z",
       "side": 1,
       "message": "Can you check that there is enough space for this on the bot first + some room to grow for logs etc?",
+      "range": {
+        "startLine": 130,
+        "startChar": 12,
+        "endLine": 130,
+        "endChar": 21
+      },
+      "revId": "9cfe05f0dcf375127d88fd6006ceb5b3393f108e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9386ff16_c7716198",
+        "filename": "recipes/recipe_modules/qemu/api.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-06-13T22:16:21Z",
+      "side": 1,
+      "message": "I can\u0027t do that right now as I need this CL to merge. Then write the actual bot recipe and then test with real windows images to see the impact",
+      "parentUuid": "11cb2bda_2ab0f267",
       "range": {
         "startLine": 130,
         "startChar": 12,
@@ -140,6 +236,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "17a25eee_f5a6e7f4",
+        "filename": "recipes/recipe_modules/qemu/api.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-06-13T22:16:21Z",
+      "side": 1,
+      "message": "Hey. This was part of crrev.com/i/4746106",
+      "parentUuid": "f69bc8c5_a5add48f",
+      "range": {
+        "startLine": 149,
+        "startChar": 14,
+        "endLine": 149,
+        "endChar": 23
+      },
+      "revId": "9cfe05f0dcf375127d88fd6006ceb5b3393f108e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "47e496c6_75dd9661",
@@ -153,6 +273,30 @@
       "writtenOn": "2022-06-03T22:14:22Z",
       "side": 1,
       "message": "Does this need root or sudo?",
+      "range": {
+        "startLine": 158,
+        "startChar": 16,
+        "endLine": 158,
+        "endChar": 25
+      },
+      "revId": "9cfe05f0dcf375127d88fd6006ceb5b3393f108e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98a98430_b00772db",
+        "filename": "recipes/recipe_modules/qemu/api.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-06-13T22:16:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "47e496c6_75dd9661",
       "range": {
         "startLine": 158,
         "startChar": 16,
@@ -186,6 +330,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "973d4dc8_5a74412a",
+        "filename": "recipes/recipe_modules/qemu/api.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-06-13T22:16:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f916a31_b74080aa",
+      "range": {
+        "startLine": 163,
+        "startChar": 36,
+        "endLine": 163,
+        "endChar": 78
+      },
+      "revId": "9cfe05f0dcf375127d88fd6006ceb5b3393f108e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c305eb0d_9b4bb632",
@@ -209,6 +377,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "90055a19_e2c82a7f",
+        "filename": "recipes/recipe_modules/qemu/api.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-06-13T22:16:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c305eb0d_9b4bb632",
+      "range": {
+        "startLine": 178,
+        "startChar": 35,
+        "endLine": 178,
+        "endChar": 73
+      },
+      "revId": "9cfe05f0dcf375127d88fd6006ceb5b3393f108e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "365fc5d2_748253ba",
@@ -222,6 +414,30 @@
       "writtenOn": "2022-06-03T22:14:22Z",
       "side": 1,
       "message": "Does this need root or sudo?",
+      "range": {
+        "startLine": 181,
+        "startChar": 34,
+        "endLine": 181,
+        "endChar": 76
+      },
+      "revId": "9cfe05f0dcf375127d88fd6006ceb5b3393f108e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e83c6c89_4fee4af0",
+        "filename": "recipes/recipe_modules/qemu/api.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-06-13T22:16:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "365fc5d2_748253ba",
       "range": {
         "startLine": 181,
         "startChar": 34,
