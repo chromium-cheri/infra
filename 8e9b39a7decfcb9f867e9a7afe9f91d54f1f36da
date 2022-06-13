@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fcc79279_218acc95",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-06-13T21:35:46Z",
+      "side": 1,
+      "message": "This won\u0027t actually remove the early exit, it will just change the error code to Internal (because TryAssign still returns an error, but it doesn\u0027t have a grpc code attached to it)",
+      "revId": "8e9b39a7decfcb9f867e9a7afe9f91d54f1f36da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
