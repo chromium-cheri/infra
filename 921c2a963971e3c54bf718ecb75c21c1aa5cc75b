@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5098a1b1_ff5398ea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-06-13T05:11:40Z",
+      "side": 1,
+      "message": "LGTM % a minor suggestion. ",
+      "revId": "921c2a963971e3c54bf718ecb75c21c1aa5cc75b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21c38d9b_95ab2dfc",
+        "filename": "go/src/infra/unifiedfleet/app/model/configuration/ip.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-06-13T05:11:40Z",
+      "side": 1,
+      "message": "Very minor: It would be good to place this constant near its place of use, just before the function \"BatchUpdateIPs\" later in this file.",
+      "revId": "921c2a963971e3c54bf718ecb75c21c1aa5cc75b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
