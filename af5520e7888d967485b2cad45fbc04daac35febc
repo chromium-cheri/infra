@@ -88,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "536eccde_fdd8991b",
+        "filename": "recipes/recipe_modules/qemu/api.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-06-13T22:43:12Z",
+      "side": 1,
+      "message": "Tech debt. Will attempt to do it",
+      "parentUuid": "c9aaeee4_ad9adc62",
+      "revId": "af5520e7888d967485b2cad45fbc04daac35febc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "042c0183_9f9565ff",
