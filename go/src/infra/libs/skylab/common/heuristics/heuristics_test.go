@@ -170,3 +170,41 @@ func TestNormalizeTextualData(t *testing.T) {
 		})
 	}
 }
+
+// TestLooksLikeFieldMask checks whether strings look like field masks or not.
+func TestLooksLikeFieldMask(t *testing.T) {
+	t.Parallel()
+	cases := []struct {
+		name string
+		in   string
+		out  bool
+	}{
+		{
+			name: "empty",
+			in:   "",
+			out:  false,
+		},
+		{
+			name: "a",
+			in:   "a",
+			out:  true,
+		},
+		{
+			name: "A",
+			in:   "A",
+			out:  false,
+		},
+	}
+
+	for _, tt := range cases {
+		tt := tt
+		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
+			expected := tt.out
+			actual := LooksLikeFieldMask(tt.in)
+			if diff := cmp.Diff(expected, actual); diff != "" {
+				t.Errorf("unexpected diff (-want +got): %s", diff)
+			}
+		})
+	}
+}
