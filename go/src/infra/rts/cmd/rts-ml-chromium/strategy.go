@@ -119,11 +119,7 @@ func (r *selectRun) selectTests(ctx context.Context, skipTest func(string, strin
 			err = skipTest(testFilterTargets[i].testSuite, testFilterTargets[i].testName)
 			if err != nil {
 				return err
-			}
 		}
-	}
-	return
-}
 
 func (r *selectRun) addStabilityFeatures() error {
 	for testName, testStability := range r.stability {
