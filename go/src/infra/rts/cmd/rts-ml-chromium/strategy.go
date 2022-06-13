@@ -125,6 +125,7 @@ func (r *selectRun) selectTests(ctx context.Context, skipTest func(string, strin
 	return
 }
 
+
 func (r *selectRun) addStabilityFeatures() error {
 	for testName, testStability := range r.stability {
 		filterTarget := testFilterTarget{testSuite: testStability.TestSuite, testName: testName}
