@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35178eed_a9960dd5",
+        "filename": "go/src/infra/cros/recovery/config/config_servo.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 1483403
+      },
+      "writtenOn": "2022-06-13T22:56:12Z",
+      "side": 1,
+      "message": "This step isn\u0027t actually checking if the cr50 is enumerated. Also I don\u0027t think that it should fail if there is no voltage issue.",
+      "range": {
+        "startLine": 510,
+        "startChar": 3,
+        "endLine": 521,
+        "endChar": 5
+      },
+      "revId": "c4485d0c9a8b4c266745faa601b9a8b39bcaa37d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
