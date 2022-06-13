@@ -16,6 +16,47 @@
       "message": "I uncovered this perhaps-bug when testing the CL below.\n\nhttps://chromium-review.googlesource.com/c/infra/infra/+/3704181\n\nIt might not be a bug.",
       "revId": "c438b4913a16f3a53cdb09633bf4121b7299f786",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec855551_3e8c6eff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2022-06-13T22:45:15Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0cf57f9c_c453d68e",
+      "revId": "c438b4913a16f3a53cdb09633bf4121b7299f786",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63642f0d_a609ccfb",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2022-06-13T22:45:15Z",
+      "side": 1,
+      "message": "I think all the gRPC error returns should be `status.Errorf` to show more detail. Maybe open a new bug to fix all the error returns?",
+      "range": {
+        "startLine": 151,
+        "startChar": 10,
+        "endLine": 151,
+        "endChar": 26
+      },
+      "revId": "c438b4913a16f3a53cdb09633bf4121b7299f786",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
