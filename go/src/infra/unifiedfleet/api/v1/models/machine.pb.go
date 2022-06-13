@@ -1115,6 +1115,7 @@ func file_infra_unifiedfleet_api_v1_models_machine_proto_init() {
 	file_infra_unifiedfleet_api_v1_models_peripherals_proto_init()
 	file_infra_unifiedfleet_api_v1_models_network_proto_init()
 	file_infra_unifiedfleet_api_v1_models_state_proto_init()
+	file_infra_unifiedfleet_api_v1_models_ownership_proto_init()
 	if !protoimpl.UnsafeEnabled {
 		file_infra_unifiedfleet_api_v1_models_machine_proto_msgTypes[0].Exporter = func(v interface{}, i int) interface{} {
 			switch v := v.(*Machine); i {

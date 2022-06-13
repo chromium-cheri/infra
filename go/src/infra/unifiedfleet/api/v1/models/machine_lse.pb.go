@@ -362,6 +362,7 @@ func (x *ChromeBrowserMachineLSE) GetVirtualDatacenter() string {
 	return ""
 }
 
+// Next ID: 17
 type VM struct {
 	state         protoimpl.MessageState
 	sizeCache     protoimpl.SizeCache
@@ -389,6 +390,8 @@ type VM struct {
 	ResourceState State `protobuf:"varint,13,opt,name=resource_state,json=resourceState,proto3,enum=unifiedfleet.api.v1.models.State" json:"resource_state,omitempty"`
 	// The deployment ticket associated with this vm.
 	DeploymentTicket string `protobuf:"bytes,14,opt,name=deployment_ticket,json=deploymentTicket,proto3" json:"deployment_ticket,omitempty"`
+	// Ownership information of the host like ResourceGroup, Security level etc.
+	Ownership *OwnershipData `protobuf:"bytes,16,opt,name=ownership,proto3" json:"ownership,omitempty"`
 }
 
 func (x *VM) Reset() {
@@ -512,6 +515,13 @@ func (x *VM) GetDeploymentTicket() string {
 		return x.DeploymentTicket
 	}
 	return ""
+}
+
+func (x *VM) GetOwnership() *OwnershipData {
+	if x != nil {
+		return x.Ownership
+	}
+	return nil
 }
 
 // OSVersion refers to the version of Operating System
@@ -1698,6 +1708,7 @@ func file_infra_unifiedfleet_api_v1_models_machine_lse_proto_init() {
 	file_infra_unifiedfleet_api_v1_models_peripherals_proto_init()
 	file_infra_unifiedfleet_api_v1_models_state_proto_init()
 	file_infra_unifiedfleet_api_v1_models_machine_proto_init()
+	file_infra_unifiedfleet_api_v1_models_ownership_proto_init()
 	if !protoimpl.UnsafeEnabled {
 		file_infra_unifiedfleet_api_v1_models_machine_lse_proto_msgTypes[0].Exporter = func(v interface{}, i int) interface{} {
 			switch v := v.(*MachineLSE); i {
