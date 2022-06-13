@@ -34,6 +34,23 @@
       "parentUuid": "ffbfe353_157c7557",
       "revId": "1791287cc300980a3ac05e99700f2b24d49bf78e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36c21f70_70803c75",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-06-13T20:06:56Z",
+      "side": 1,
+      "message": "I would advice to place changes with several changes\n1) change proto\n2) pass both data by paris\n3) apply changes in the UFS \n4) push changes of UFS to prod\n5) drop old value in Paris",
+      "revId": "1791287cc300980a3ac05e99700f2b24d49bf78e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
