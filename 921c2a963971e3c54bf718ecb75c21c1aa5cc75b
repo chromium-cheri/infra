@@ -33,6 +33,24 @@
       "message": "Very minor: It would be good to place this constant near its place of use, just before the function \"BatchUpdateIPs\" later in this file.",
       "revId": "921c2a963971e3c54bf718ecb75c21c1aa5cc75b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe9ebafa_22ec8045",
+        "filename": "go/src/infra/unifiedfleet/app/model/configuration/ip.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2022-06-13T20:56:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "21c38d9b_95ab2dfc",
+      "revId": "921c2a963971e3c54bf718ecb75c21c1aa5cc75b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
