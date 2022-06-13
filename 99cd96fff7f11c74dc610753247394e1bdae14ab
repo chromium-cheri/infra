@@ -46,6 +46,30 @@
       },
       "revId": "99cd96fff7f11c74dc610753247394e1bdae14ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13bb7b81_a3864aca",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/nic/add_nic.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2022-06-13T22:42:03Z",
+      "side": 1,
+      "message": "Current implementation sets it to unspecified state.",
+      "parentUuid": "34d1d814_8c84b3a8",
+      "range": {
+        "startLine": 136,
+        "startChar": 1,
+        "endLine": 136,
+        "endChar": 48
+      },
+      "revId": "99cd96fff7f11c74dc610753247394e1bdae14ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
