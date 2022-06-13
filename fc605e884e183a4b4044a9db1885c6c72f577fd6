@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b56ffc9_f8351086",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/src/gofindit_result.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-06-13T00:48:39Z",
+      "side": 1,
+      "message": "@mwarton: Is there any extra step I need to do in order to set the style? React does not seem to apply the styles I set (this and the align\u003d\"left\" below). I think I may be missing something here.",
+      "range": {
+        "startLine": 73,
+        "startChar": 13,
+        "endLine": 73,
+        "endChar": 47
+      },
+      "revId": "fc605e884e183a4b4044a9db1885c6c72f577fd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
