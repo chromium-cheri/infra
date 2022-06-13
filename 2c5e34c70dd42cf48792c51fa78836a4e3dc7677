@@ -16,6 +16,24 @@
       "message": "it\u0027s not clear to me why you want to add this library as no use case is involved in this CL. If you want to introduce jsonutil, add it function by function and also involve the usage of the function you added into the same CL.",
       "revId": "2c5e34c70dd42cf48792c51fa78836a4e3dc7677",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6d8a2c5_863fd8d2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-06-13T17:42:50Z",
+      "side": 1,
+      "message": "Sorry for the confusion. I\u0027m (now (after patchset 4 I think)) using it here, in this CL higher in the stack, https://chromium-review.googlesource.com/c/infra/infra/+/3700314\n\nI put this functionality in its own library because I want to use the parse something that may be a single JSON object or may be a list of them in other tools besides shivas.\n\nAlso, after doing a little bit of digging, I could not find a cleaner way to do this than determining whether the object that I have is an array or not, and then either parsing it directly or splitting it up into an array of strings first.\n\nI also want to put this change in its own CL since otherwise the CL combined CL would be too big in my opinion.",
+      "parentUuid": "ce5591a8_609cb30a",
+      "revId": "2c5e34c70dd42cf48792c51fa78836a4e3dc7677",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
