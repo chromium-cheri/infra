@@ -23,13 +23,14 @@ import "infra/unifiedfleet/api/v1/models/chromeos/lab/dut_state.proto";
 import "infra/unifiedfleet/api/v1/models/chromeos/device/config.proto";
 import "infra/unifiedfleet/api/v1/models/chromeos/manufacturing/config.proto";
 import "infra/unifiedfleet/api/v1/models/machine.proto";
+import "infra/unifiedfleet/api/v1/models/ownership.proto";
 import "infra/libs/skylab/inventory/device.proto";
 
 // MachineLSE is the Machine Lab Setup Environment.
 // It refers to the entity in the lab which has Machine(s) associated
 // with it. It also has other components associated with it.
 //
-// Next tag: 18
+// Next tag: 23
 message MachineLSE {
     option (google.api.resource) = {
         type: "unified-fleet-system.appspot.com/MachineLSE"
@@ -118,6 +119,13 @@ message MachineLSE {
 
     // State of the host resource
     State resource_state = 17;
+
+    // Schedulable field will determine if a MachineLSE should be exposed to the
+    // scheduling layer (currently Swarming) or not.
+    bool schedulable = 21;
+
+     // Ownership information of the host like ResourceGroup, Security level etc.
+    OwnershipData ownership = 22;
 }
 
 // ChromeBrowserMachineLSE refers to the entity
@@ -134,6 +142,7 @@ message ChromeBrowserMachineLSE {
    string virtual_datacenter = 4;
 }
 
+// Next ID: 17
 message VM {
     // A unique vm name
     string name = 1;
@@ -181,6 +190,9 @@ message VM {
 
     // The deployment ticket associated with this vm.
     string deployment_ticket = 14;
+
+    // Ownership information of the host like ResourceGroup, Security level etc.
+    OwnershipData ownership = 16;
 }
 
 // OSVersion refers to the version of Operating System
