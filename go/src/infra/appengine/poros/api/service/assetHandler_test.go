@@ -34,6 +34,10 @@ func mockAssetResource(assetResourceId string, assetId string, resourceId string
 	}
 }
 
+func mockGetAssetConfigRequest(assetId string) *proto.GetAssetConfigurationRequest {
+	return &proto.GetAssetConfigurationRequest{AssetId: assetId}
+}
+
 func TestAssetCreateWithValidData(t *testing.T) {
 	t.Parallel()
 	ctx := memory.Use(context.Background())
