@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0cf57f9c_c453d68e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-06-13T22:33:35Z",
+      "side": 1,
+      "message": "I uncovered this perhaps-bug when testing the CL below.\n\nhttps://chromium-review.googlesource.com/c/infra/infra/+/3704181\n\nIt might not be a bug.",
+      "revId": "c438b4913a16f3a53cdb09633bf4121b7299f786",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
