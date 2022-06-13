@@ -5,12 +5,14 @@
 from __future__ import absolute_import
 import datetime
 import json
+import logging
 import unittest
 import os
 
 import gae_ts_mon
 import mock
 import webapp2
+import flask
 
 from google.appengine.api.runtime import runtime
 from .test_support import test_case
@@ -452,3 +454,71 @@ class ReportMemoryTest(test_case.TestCase):
       with mock.patch.object(runtime, 'memory_usage') as m:
         handler('input params')
         m.assert_called()
+
+class FlaskTSMonJSHandlerTest(test_case.TestCase):
+  def setUp(self):
+    super(FlaskTSMonJSHandlerTest, self).setUp()
+
+    config.reset_for_unittest()
+    target = targets.TaskTarget(
+        'test_service', 'test_job', 'test_region', 'test_host')
+    self.mock_state = interface.State(target=target)
+    mock.patch('infra_libs.ts_mon.common.interface.state',
+        new=self.mock_state).start()
+
+    self.ts_mon_handler = handlers.TSMonJSFlaskHandler()
+    self.ts_mon_handler.register_metrics([
+      metrics.BooleanMetric(
+          'frontend/boolean_test', 'Boolean metric test',
+          field_spec=[metrics.StringField('client_id')]),
+    ])
+    self.ts_mon_handler.xsrf_is_valid = mock.Mock(return_value=True)
+    self.mock_timestamp = 1537821859
+    def time_fn():
+      return self.mock_timestamp
+    self.ts_mon_handler.time_fn = time_fn
+
+    self.app = flask.Flask('test_app')
+    self.app.config['TESTING'] = True
+    self.app.add_url_rule(
+        '/_/ts_mon_js.do',
+        view_func=self.ts_mon_handler.post,
+        methods=['POST'])
+
+  def tearDown(self):
+    mock.patch.stopall()
+    config.reset_for_unittest()
+    super(FlaskTSMonJSHandlerTest, self).tearDown()
+
+  def test_time_fn(self):
+    time_fn_res = self.ts_mon_handler.time_fn()
+    logging.info(type(time_fn_res))
+    self.assertTrue(isinstance(self.ts_mon_handler.time_fn(), int))
+
+  def test_post_metrics_no_metrics(self):
+    res = self.app.test_client().post('/_/ts_mon_js.do')
+    self.assertEqual(res.status_code, 400)
+
+  def test_post_metrics_invalid_json(self):
+    """Test case when JSON request body is invalid."""
+    res = self.app.test_client().post('/_/ts_mon_js.do', data='rutabaga')
+    self.assertEqual(res.status_code, 400)
+
+  def test_post_metrics_invalid_xsrf(self):
+    """Test case when XSRF token is invalid."""
+    self.ts_mon_handler.xsrf_is_valid = mock.Mock(return_value=False)
+
+    res = self.app.test_client().post('/_/ts_mon_js.do', data={})
+    self.assertEqual(res.status_code, 403)
+
+    self.ts_mon_handler.xsrf_is_valid.assert_called_once_with({})
+
+  def test_post_metrics_must_be_dict(self):
+    """Test case when body is not a dict."""
+    res = self.app.test_client().post('/_/ts_mon_js.do', data={[]})
+    self.assertEqual(self.response.status_code, 400)
+
+  def test_post_no_metrics_key(self):
+    """Test case when body is not a dict."""
+    res = self.app.test_client().post('/_/ts_mon_js.do', data={})
+    self.assertEqual(self.response.status_code, 400)
