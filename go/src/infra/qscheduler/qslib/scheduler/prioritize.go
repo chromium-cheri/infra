@@ -30,12 +30,12 @@ import (
 // Within a priority bucket, items are sorted in ascending examinedTime order.
 //
 // This function does not modify state or config.
-func (s *Scheduler) prioritizeRequests(fanoutCounter *fanoutCounter) [NumPriorities + 1]matchableRequestList {
+func (s *Scheduler) prioritizeRequests(fanoutCounter *fanoutCounter, queuedRequests map[RequestID]*TaskRequest) [NumPriorities + 1]matchableRequestList {
 	state := s.state
 
 	var prioritized [NumPriorities + 1]matchableRequestList
 
-	for _, req := range state.queuedRequests {
+	for _, req := range queuedRequests {
 		if req.ID == "" {
 			panic("empty request ID")
 		}

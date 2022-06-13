@@ -91,6 +91,8 @@ func labelCorpus(size int) []string {
 	for i := range labelCorpus {
 		labelCorpus[i] = randomString()
 	}
+	// Make that last value a simulated constrained label such as "label-board: X".
+	labelCorpus[size-1] = "label-board:" + randomNString(1)
 	return labelCorpus
 }
 
@@ -163,7 +165,11 @@ var letters = []byte("abcdefghijklmnopqsrtuvwxyz")
 // randomString returns a string of similar entropy and size as
 // a swarming task id, a bot id, or a label.
 func randomString() string {
-	bytes := make([]byte, 16)
+	return randomNString(16)
+}
+
+func randomNString(str_len int) string {
+	bytes := make([]byte, str_len)
 	for i := range bytes {
 		bytes[i] = letters[rand.Intn(len(letters))]
 	}

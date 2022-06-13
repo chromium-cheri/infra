@@ -20,6 +20,8 @@ import (
 	"sort"
 
 	"infra/qscheduler/qslib/protos/metrics"
+
+	"go.chromium.org/luci/common/data/stringset"
 )
 
 // matchableRequest describes a task request, and attributes related to matching
@@ -94,17 +96,14 @@ func (run *schedulerRun) Run(e EventSink) []*Assignment {
 		// Step 3: Demote (out of this level) or promote (into this level) any
 		// already running tasks that qualify.
 		run.reprioritizeRunningTasks(p, e)
-		// Step 4: Preempt any lower priority running tasks.
-		if !run.scheduler.config.DisablePreemption {
-			output = append(output, run.preemptRunningTasks(p, e)...)
-		}
-		// Step 5: Give any requests that were throttled in this pass a chance to be scheduled
+
+		// Step 4: Give any requests that were throttled in this pass a chance to be scheduled
 		// during the final FreeBucket pass.
 		run.moveThrottledRequests(p)
 	}
 
 	// A final pass matches free jobs (in the FreeBucket) to any remaining
-	// idle workers. The reprioritize and preempt stages do not apply here.
+	// idle workers. The reprioritize stage dors not apply here.
 	workerMatches := run.computeIdleWorkerMatches(FreeBucket)
 	output = append(output, run.assignToIdleWorkers(FreeBucket, workerMatches, true, e)...)
 	output = append(output, run.assignToIdleWorkers(FreeBucket, workerMatches, false, e)...)
@@ -145,31 +144,62 @@ func (run *schedulerRun) updateExaminedTimes() {
 }
 
 // newRun initializes a scheduler pass.
-func (s *Scheduler) newRun() *schedulerRun {
+func (s *Scheduler) newRuns() []*schedulerRun {
 	// Note: We are using len(s.state.workers) as a capacity hint for this map. In reality,
 	// that is the upper bound, and in normal workload (in which fleet is highly utilized) most
 	// scheduler passes will have only a few idle workers.
-	idleWorkers := make(map[WorkerID]*Worker, len(s.state.workers))
+
+	var schedulerRuns []*schedulerRun
+
+	// These are counted globally, not per board and the totals are assigned to the run.
 	fanoutCounter := newFanoutCounter(s.config)
 	perLabelTaskCounter := newPerLabelTaskCounter(s.config)
 
-	for wid, w := range s.state.workers {
+	// Use the fact that every worker and request should have a `label-board` set
+	// and return multiple schedulerRun requests. These will be executed as goroutines.
+	idleWorkersPerBoard := make(map[string]map[WorkerID]*Worker)
+	for _, w := range s.state.workers {
 		if w.IsIdle() {
-			idleWorkers[wid] = w
-		} else {
-			r := w.runningTask.request
-			fanoutCounter.count(r)
-			perLabelTaskCounter.count(w.Labels, r.AccountID)
+			// Also include a null label-board which will schedule anything that
+			// doesn't have the label. This is why we don't check the found return.
+			b, _ := findLabelVal(w.Labels, "label-board")
+			if _, ok := idleWorkersPerBoard[b]; !ok {
+				idleWorkersPerBoard[b] = make(map[WorkerID]*Worker)
+			}
+			idleWorkersPerBoard[b][w.ID] = w
 		}
+		// else {
+		//r := w.runningTask.request
+		// TODO not considering the impls here.
+		// fanoutCounter.count(r)
+		//perLabelTaskCounter.count(w.Labels, r.AccountID)
+		//}
 	}
 
-	return &schedulerRun{
-		idleWorkers:                  idleWorkers,
-		matchableRequestsPerPriority: s.prioritizeRequests(fanoutCounter),
-		fanoutCounter:                fanoutCounter,
-		perLabelTaskCounter:          perLabelTaskCounter,
-		scheduler:                    s,
+	requestsPerBoard := make(map[string]map[RequestID]*TaskRequest)
+	for req_id, r := range s.state.queuedRequests {
+		b, _ := findLabelVal(stringset.NewFromSlice(r.BaseLabels...), "label-board")
+		if _, ok := requestsPerBoard[b]; !ok {
+			requestsPerBoard[b] = make(map[RequestID]*TaskRequest)
+		}
+		requestsPerBoard[b][req_id] = r
 	}
+
+	matchableRequestsPerBoardPerPrio := make(map[string][NumPriorities + 1]matchableRequestList)
+	for b, v := range requestsPerBoard {
+		matchableRequestsPerBoardPerPrio[b] = s.prioritizeRequests(fanoutCounter, v)
+	}
+
+	for b := range idleWorkersPerBoard {
+		schedulerRuns = append(schedulerRuns, &schedulerRun{
+			idleWorkers:                  idleWorkersPerBoard[b],
+			matchableRequestsPerPriority: matchableRequestsPerBoardPerPrio[b],
+			fanoutCounter:                fanoutCounter,
+			perLabelTaskCounter:          perLabelTaskCounter,
+			scheduler:                    s,
+		})
+	}
+	return schedulerRuns
 }
 
 // match describes whether a request matches a worker and how good of a match it is.
@@ -441,90 +471,6 @@ func workersBelow(ws map[WorkerID]*Worker, priority Priority, accountID AccountI
 		}
 	}
 	return ans
-}
-
-// preemptRunningTasks interrupts lower priority already-running tasks, and
-// replaces them with higher priority tasks. When doing so, it also reimburses
-// the account that had been charged for the task.
-func (run *schedulerRun) preemptRunningTasks(priority Priority, events EventSink) []*Assignment {
-	state := run.scheduler.state
-	var output []*Assignment
-	candidates := make([]*Worker, 0, len(state.workers))
-	// Accounts that are already running a lower priority job are not
-	// permitted to preempt jobs at this priority. This is to prevent a type
-	// of thrashing that may occur if an account is unable to promote jobs to
-	// this priority (because that would push it over its charge rate)
-	// but still has positive quota at this priority.
-	bannedAccounts := make(map[AccountID]bool)
-	for _, worker := range state.workers {
-		if !worker.IsIdle() && worker.runningTask.priority > priority {
-			candidates = append(candidates, worker)
-			bannedAccounts[worker.runningTask.request.AccountID] = true
-		}
-	}
-
-	sortAscendingCost(candidates)
-
-	for _, worker := range candidates {
-		candidateRequests := run.matchableRequestsPerPriority[priority]
-		matches := computeMatchList(worker, candidateRequests)
-
-		// Select first matching request from an account that is:
-		// - non-throttled
-		// - non-banned
-		// - not already matched
-		// - has sufficient balance to refund cost of preempted job
-		// - not at any per-label task limits for the worker's label keyvals
-		for _, m := range matches {
-			r := m.matchableRequest.req
-
-			if m.matchableRequest.alreadyMatched {
-				continue
-			}
-			if bannedAccounts[r.AccountID] {
-				continue
-			}
-			if run.fanoutCounter.getRemaining(r) <= 0 {
-				continue
-			}
-			if !worker.runningTask.cost.Less(state.balances[r.AccountID]) {
-				continue
-			}
-			if run.perLabelTaskCounter.isAtAnyLimit(worker.Labels, r.AccountID) {
-				continue
-			}
-
-			mut := &Assignment{
-				Type:        AssignmentPreemptWorker,
-				Priority:    priority,
-				RequestID:   r.ID,
-				TaskToAbort: worker.runningTask.request.ID,
-				WorkerID:    worker.ID,
-				Time:        state.lastUpdateTime,
-			}
-			run.assignRequestToWorker(worker, m.matchableRequest)
-			events.AddEvent(
-				eventAssigned(r, worker, state, state.lastUpdateTime,
-					&metrics.TaskEvent_AssignedDetails{
-						Preempting:        true,
-						PreemptionCost:    worker.runningTask.cost[:],
-						PreemptedTaskId:   string(worker.runningTask.request.ID),
-						Priority:          int32(priority),
-						ProvisionRequired: !worker.Labels.HasAll(r.ProvisionableLabels...),
-					}))
-			events.AddEvent(
-				eventPreempted(worker.runningTask.request, worker, state, state.lastUpdateTime,
-					&metrics.TaskEvent_PreemptedDetails{
-						PreemptingAccountId: string(r.AccountID),
-						PreemptingPriority:  int32(priority),
-						PreemptingTaskId:    string(r.ID),
-						Priority:            int32(worker.runningTask.priority),
-					}))
-			state.applyAssignment(mut)
-			output = append(output, mut)
-		}
-	}
-	return output
 }
 
 // moveThrottledRequests moves jobs that got throttled at a given prioty level to the FreeBucket priority level

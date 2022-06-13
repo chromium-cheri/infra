@@ -74,59 +74,6 @@ func TestSchedulerReprioritize(t *testing.T) {
 	})
 }
 
-// TestPreempt tests that the scheduler correctly preempts lower priority jobs
-// running on a worker, when a higher priority job appears to take its place.
-func TestSchedulerPreempt(t *testing.T) {
-	Convey("Given a state with two running P1 tasks", t, func() {
-		ctx := context.Background()
-		tm0 := time.Unix(0, 0)
-		s := New(tm0)
-		s.AddAccount(ctx, "a1", NewAccountConfig(0, nil, 0, []float32{1, 1, 1}, false, ""), []float32{0.5 * PromoteThreshold, 1})
-		for _, i := range []int{1, 2} {
-			rid := RequestID(fmt.Sprintf("r%d", i))
-			wid := WorkerID(fmt.Sprintf("w%d", i))
-			s.AddRequest(ctx, NewTaskRequest(rid, "a1", nil, nil, tm0), tm0, nil, NullEventSink)
-			s.MarkIdle(ctx, wid, stringset.New(0), tm0, NullEventSink)
-			s.state.applyAssignment(&Assignment{RequestID: rid, WorkerID: wid, Type: AssignmentIdleWorker, Priority: 1})
-		}
-		s.state.workers["w1"].runningTask.cost = Balance{0, 1, 0}
-		Convey("given a new P0 request from a different account", func() {
-			s.AddAccount(ctx, "a2", NewAccountConfig(0, nil, 0, nil, false, ""), nil)
-			s.AddRequest(ctx, NewTaskRequest("r3", "a2", nil, nil, tm0), tm0, nil, NullEventSink)
-			Convey("given sufficient balance", func() {
-				s.state.balances["a2"] = Balance{1}
-				Convey("when scheduling", func() {
-					tm1 := time.Unix(1, 0)
-					s.UpdateTime(ctx, tm1)
-					got := s.RunOnce(ctx, NullEventSink)
-					Convey("then the cheaper running job is preempted.", func() {
-						want := &Assignment{Type: AssignmentPreemptWorker, Priority: 0, WorkerID: "w2", RequestID: "r3", TaskToAbort: "r2", Time: tm1}
-						So(got, ShouldResemble, []*Assignment{want})
-					})
-				})
-			})
-			Convey("given insufficient balance", func() {
-				Convey("when scheduling", func() {
-					got := s.RunOnce(ctx, NullEventSink)
-					Convey("then nothing happens.", func() {
-						So(got, ShouldBeEmpty)
-					})
-				})
-			})
-		})
-
-		Convey("given a new P0 request from the same account", func() {
-			s.AddRequest(ctx, NewTaskRequest("r3", "a1", nil, nil, tm0), tm0, nil, NullEventSink)
-			Convey("when scheduling", func() {
-				got := s.RunOnce(ctx, NullEventSink)
-				Convey("then nothing happens.", func() {
-					So(got, ShouldBeEmpty)
-				})
-			})
-		})
-	})
-}
-
 // TestDisableFreeTasks tests that the DisableFreeTasks account config behaves
 // as expected.
 func TestDisableFreeTasks(t *testing.T) {
