@@ -46,7 +46,7 @@ const (
 
 	// DefaultSpecENV is an environment variable that, if set, will be used as the
 	// default VirtualEnv spec file if none is provided or found through probing.
-	// DefaultSpecENV = "VPYTHON_DEFAULT_SPEC"
+	DefaultSpecENV = "VPYTHON_DEFAULT_SPEC"
 
 	// LogTraceENV is an environment variable that, if set, will set the default
 	// log level to Debug.
@@ -83,6 +83,9 @@ type Application struct {
 	// Path to environment specification file to load. Default probes for one.
 	SpecPath string
 
+	// Path to default specification file to load if no specification is found.
+	DefaultSpecPath string
+
 	// Path to virtual environment root directory.
 	// If explicitly set to empty string, a temporary directory will be used and
 	// cleaned up on completion.
@@ -105,7 +108,10 @@ type Application struct {
 	VpythonSpec       *vpythonAPI.Spec
 	PythonCommandLine *python.CommandLine
 	PythonExecutable  string
-	VENVPackage       cipkg.Package
+
+	// Close() is usually unnecessary since resources will be released after
+	// process exited. However we need to release them manually in the tests.
+	Close func()
 }
 
 func (a *Application) Must(err error) {
@@ -131,6 +137,7 @@ func (a *Application) Initialize() {
 	}
 	ctx := gologger.StdConfig.Use(a.Context)
 	a.Context = logging.SetLevel(ctx, defaultLogLevel)
+	a.Close = func() {}
 }
 
 func (a *Application) ParseEnvs() (err error) {
@@ -146,6 +153,9 @@ func (a *Application) ParseEnvs() (err error) {
 		}
 		a.VpythonRoot = filepath.Join(hdir, ".vpython-ng-root")
 	}
+
+	// Get default spec path
+	a.DefaultSpecPath = e.GetEmpty(DefaultSpecENV)
 
 	// Check if it's in bypass mode
 	if e.GetEmpty(BypassENV) == BypassSentinel {
@@ -204,6 +214,12 @@ func (a *Application) LoadSpec() error {
 		WorkDir:     a.WorkDir,
 	}
 
+	if a.DefaultSpecPath != "" {
+		if err := spec.Load(a.DefaultSpecPath, &opts.DefaultSpec); err != nil {
+			return errors.Annotate(err, "failed to load default spec: %#v", a.DefaultSpecPath).Err()
+		}
+	}
+
 	if opts.WorkDir == "" {
 		wd, err := os.Getwd()
 		if err != nil {
@@ -250,11 +266,11 @@ func (a *Application) BuildVENV(venv cipkg.Generator) error {
 		Context: ctx,
 	}
 
-	drv, err := venv.Generate(bctx)
+	drv, meta, err := venv.Generate(bctx)
 	if err != nil {
 		return errors.Annotate(err, "failed to generate venv derivation").Err()
 	}
-	pkg := s.Add(drv)
+	pkg := s.Add(drv, meta)
 
 	// Build derivations
 	b := utilities.NewBuilder(s)
@@ -279,12 +295,12 @@ func (a *Application) BuildVENV(venv cipkg.Generator) error {
 		return errors.Annotate(err, "failed to build venv").Err()
 	}
 
-	// This lock is expected to be held during the lifetime of the process.
-	// TODO: cpython need to be locked here
-	if err := pkg.RLock(); err != nil {
+	if err := utilities.RLockRecursive(s, pkg); err != nil {
 		return errors.Annotate(err, "failed to acquire read lock for venv").Err()
 	}
-	a.VENVPackage = pkg
+	a.Close = func() {
+		a.Must(utilities.RUnlockRecursive(s, pkg))
+	}
 
 	a.PythonExecutable = common.Python3VENV(pkg.Directory())
 
@@ -306,7 +322,7 @@ func (a *Application) ExecutePython() error {
 	}
 
 	env := environ.New(a.Environments)
-	python.IsolateEnvironment(&env, false)
+	python.IsolateEnvironment(&env, true)
 
 	// TODO: Pass exec.Cmd instead. exec.Cmd should includes enough information
 	// for execution.

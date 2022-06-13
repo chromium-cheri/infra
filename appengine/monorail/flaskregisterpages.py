@@ -32,6 +32,7 @@ from project import project_constants
 from project import redirects
 from services import cachemanager_svc
 from services import client_config_svc
+from sitewide import custom_404
 from sitewide import hostinghome
 from sitewide import moved
 from sitewide import userclearbouncing
@@ -69,8 +70,10 @@ from tracker import issueadvsearch
 from tracker import issueattachment
 from tracker import issueattachmenttext
 from tracker import issuebulkedit
+from tracker import issuedetailezt
 from tracker import issueentryafterlogin
 from tracker import issuetips
+from tracker import webcomponentspage
 
 
 class ServletRegistry(object):
@@ -240,6 +243,11 @@ class ServletRegistry(object):
     flaskapp_project = flask.Flask(__name__)
     _PROJECT_URLS = [
         # (
+        #     '/<string:project_name>/<string:unrecognized>',
+        #     custom_404.ErrorPage(services=service).Get404Page,
+        #     ['GET'],
+        # ),
+        # (
         #     '/<string:project_name>/adminComponents',
         #     issueadmin.AdminComponents(
         #         services=service).GetAdminComponentsPage, ['GET']),
@@ -340,6 +348,14 @@ class ServletRegistry(object):
         #     issueadvsearch.IssueAdvancedSearch(
         #         services=service).PostIssueAdvSearchPage, ['POST']),
         # (
+        #     '/<string:project_name>/issues/detail',
+        #     webcomponentspage.WebComponentsPage(
+        #         services=service).GetWebComponentsIssueDetail, ['GET']),
+        # (
+        #     '/<string:project_name>/issues/list',
+        #     webcomponentspage.WebComponentsPage(
+        #         services=service).GetWebComponentsIssueList, ['GET']),
+        # (
         #     '/<string:project_name>/templates/create',
         #     templatecreate.TemplateCreate(
         #         services=service).GetTemplateCreate, ['GET']),
@@ -428,9 +444,54 @@ class ServletRegistry(object):
         #     '/<string:project_name>/issues/bulkedit.do',
         #     issuebulkedit.IssueBulkEdit(
         #         services=service).PostIssueBulkEdit, ['POST']),
+        # (
+        #     '/<string:project_name>/issues/detail/next',
+        #     issuedetailezt.FlipperNext(
+        #         services=service).GetFlipperNextRedirectPage, ['GET']),
+        # (
+        #     '/<string:project_name>/issues/detail/previous',
+        #     issuedetailezt.FlipperPrev(
+        #         services=service).GetFlipperPrevRedirectPage, ['GET']),
     ]
-    return self._AddFlaskUrlRules(flaskapp_project, _PROJECT_URLS)
+    flaskapp_project = self._AddFlaskUrlRules(flaskapp_project, _PROJECT_URLS)
 
+    # pylint: disable=unused-variable
+    @flaskapp_project.route('/<string:project_name>/issues/approval')
+    @flaskapp_project.route('/<string:project_name>/issues/detail_ezt')
+    def ProjectRedirectToIssueDetail(project_name):
+      host_url = flask.request.host_url
+      url = host_url + 'p/' + project_name + '/issues/detail'
+      query_string = flask.request.query_string
+      if query_string:
+        url = '%s?%s' % (url, query_string)
+      return flask.redirect(url)
+
+    # pylint: disable=unused-variable
+    @flaskapp_project.route('/<string:project_name>/issues/list_new')
+    @flaskapp_project.route('/<string:project_name>/')
+    @flaskapp_project.route('/<string:project_name>/issues/')
+    def ProjectRedirectToIssueList(project_name):
+      host_url = flask.request.host_url
+      url = host_url + 'p/' + project_name + '/issues/list'
+      query_string = flask.request.query_string
+      if query_string:
+        url = '%s?%s' % (url, query_string)
+      return flask.redirect(url)
+
+    # pylint: disable=unused-variable
+    @flaskapp_project.route('/')
+    def ProjectRedirectToMainPage():
+      url = flask.request.host_url
+      return flask.redirect(url)
+
+    # pylint: disable=unused-variable
+    @flaskapp_project.route('/<string:project_name>/people/')
+    def ProjectRedirectToPeopleList(project_name):
+      host_url = flask.request.host_url
+      url = host_url + 'p/' + project_name + '/people/list'
+      return flask.redirect(url)
+
+    return flaskapp_project
 
   def RegisterUserUrls(self, service):
     flaskapp_user = flask.Flask(__name__)
