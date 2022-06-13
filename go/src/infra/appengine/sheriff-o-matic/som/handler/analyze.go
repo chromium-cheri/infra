@@ -248,7 +248,9 @@ func attachGoFinditResults(c context.Context, failures []*messages.BuildFailure,
 				continue
 			}
 
-			bbid := builder.LatestFailure
+			// bbid := builder.LatestFailure
+			// Hard code this bbid for testing
+			var bbid int64 = 8813240306830502945
 			res, err := goFinditClient.QueryGoFinditResults(c, bbid, stepName)
 			if err != nil {
 				errs = append(errs, errors.Annotate(err, "failed getting GoFindit result for build %d", bbid).Err())

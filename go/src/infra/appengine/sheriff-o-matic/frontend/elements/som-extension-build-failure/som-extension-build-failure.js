@@ -297,6 +297,38 @@ class SomExtensionBuildFailure extends Polymer.mixinBehaviors(
   _hasSuspect(test) {
     return test && test.suspected_cls;
   }
+
+  _getGoFinditHeuristicSuspects(extension) {
+    if (!extension || !extension.gofindit_result) {
+      return []
+    }
+    var suspects = []
+    extension.gofindit_result.forEach((result) => {
+      if (result.heuristic_result && result.heuristic_result.suspects) {
+        suspects.push(...result.heuristic_result.suspects)
+      }
+    });
+
+    return suspects
+  }
+
+  _haveGoFinditResults(extension) {
+    // We just check the heuristic results for now, since we don't have n-section results.
+    // suspects is a short array, so it's ok to call _getGoFinditHeuristicSuspects here.
+    suspects = _getGoFinditHeuristicSuspects(extension)
+    return suspects.len > 0
+  }
+
+  _getHeuristicResult(gofindit_result) {
+    if (!gofindit_result.heuristic_result) {
+      return false
+    }
+    if (gofindit_result.heuristic_result.suspects) {
+      return true
+    }
+    return false
+  }
+
 }
 
 customElements.define(SomExtensionBuildFailure.is, SomExtensionBuildFailure);
