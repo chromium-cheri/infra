@@ -22,6 +22,30 @@
       },
       "revId": "df8f3aed6b2f0ddc313d32bb8020bee23089b102",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e6e8c01_a2588e41",
+        "filename": "go/src/infra/libs/skylab/common/heuristics/heuristics.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-06-13T20:28:22Z",
+      "side": 1,
+      "message": "Interesting. `case \"dut.servo.docker_container\":` also doesn\u0027t confirm to this naming convention. I am still going to block underscores for now, and rename this field to correspond to the common convention in a later CL.",
+      "parentUuid": "11401a88_3db1cbe9",
+      "range": {
+        "startLine": 77,
+        "startChar": 45,
+        "endLine": 77,
+        "endChar": 64
+      },
+      "revId": "df8f3aed6b2f0ddc313d32bb8020bee23089b102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
