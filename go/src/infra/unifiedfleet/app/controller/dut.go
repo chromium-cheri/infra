@@ -1090,10 +1090,10 @@ func GetDUTConnectedToServo(ctx context.Context, servo *chromeosLab.Servo) (*ufs
 //
 // It updates machine/asset, Peripherals(servo, wifirouter,...) and Dut's resourceState
 func UpdateRecoveryData(ctx context.Context, req *ufsAPI.UpdateDeviceRecoveryDataRequest) error {
-	if err := checkDutIdAndHostnameAreAssociated(ctx, req.GetChromeosDeviceId(), req.GetHostname()); err != nil {
+	if err := checkDutIdAndHostnameAreAssociated(ctx, req.GetDeviceId(), req.GetHostname()); err != nil {
 		logging.Errorf(ctx, "updateRecoveryData chrome device id and hostname are not associated", err.Error())
 	}
-	if err := updateRecoveryDutData(ctx, req.GetChromeosDeviceId(), req.GetDutData()); err != nil {
+	if err := updateRecoveryDutData(ctx, req.GetDeviceId(), req.GetDutData()); err != nil {
 		logging.Errorf(ctx, "updateRecoveryData unable to update dut data", err.Error())
 		return err
 	}
