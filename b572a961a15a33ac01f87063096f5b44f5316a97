@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a13aa06f_8beaf4f1",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/fleet.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 1749,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-06-14T21:05:22Z",
+      "side": 1,
+      "message": "IIUC, (google.api.field_behavior) \u003d REQUIRED will still requires us push UFS and PARIS in sync, otherwise it may cause INVALID_ARGUMENT since PARIS still only sending request with chromeos_device_id.",
+      "revId": "b572a961a15a33ac01f87063096f5b44f5316a97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1c305ebe_cce882b2",
         "filename": "go/src/infra/unifiedfleet/api/v1/rpc/fleet.proto",
         "patchSetId": 4
