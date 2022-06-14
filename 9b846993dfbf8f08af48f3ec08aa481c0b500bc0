@@ -34,6 +34,154 @@
       "parentUuid": "472375f6_9550947e",
       "revId": "9b846993dfbf8f08af48f3ec08aa481c0b500bc0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0e3656b_63bc1ffb",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/Makefile",
+        "patchSetId": 8
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-06-14T05:38:41Z",
+      "side": 1,
+      "message": "I think python2 is not installed in GLinux by default. Do you need to install it separately?",
+      "range": {
+        "startLine": 4,
+        "startChar": 15,
+        "endLine": 4,
+        "endChar": 22
+      },
+      "revId": "9b846993dfbf8f08af48f3ec08aa481c0b500bc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4109f13_5f10784f",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-alert-item/som-alert-item.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-06-14T05:38:41Z",
+      "side": 1,
+      "message": "Actually I got a bit confused about this. Does it handle the case of grouped alerts vs non-group alerts? Maybe better put a comment here.",
+      "revId": "9b846993dfbf8f08af48f3ec08aa481c0b500bc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74e03501_2447e8ad",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/src/alert_types.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-06-14T05:38:41Z",
+      "side": 1,
+      "message": "Nits: look like it\u0027s not used?",
+      "revId": "9b846993dfbf8f08af48f3ec08aa481c0b500bc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8358b67a_2acedd92",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/src/file_bug_dialog.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-06-14T05:38:41Z",
+      "side": 1,
+      "message": "Nits: Maybe use a \u003cLink\u003e here? https://mui.com/material-ui/react-link/#main-content",
+      "range": {
+        "startLine": 42,
+        "startChar": 35,
+        "endLine": 42,
+        "endChar": 128
+      },
+      "revId": "9b846993dfbf8f08af48f3ec08aa481c0b500bc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1280c7cc_8e5ee4d2",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/src/file_bug_dialog.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-06-14T05:38:41Z",
+      "side": 1,
+      "message": "Let\u0027s not add zhangtiff here :P",
+      "revId": "9b846993dfbf8f08af48f3ec08aa481c0b500bc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0ab6c39_7b922678",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/src/file_bug_dialog.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-06-14T05:38:41Z",
+      "side": 1,
+      "message": "I think this will limit the bug creation to the only the project that is set to the current tree?\n\nI think the user can potentially create a bug for a different project and link it to the alert (and I think it was supported in the old UI as well).",
+      "revId": "9b846993dfbf8f08af48f3ec08aa481c0b500bc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c10f48e8_d486705e",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/src/file_bug_dialog.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-06-14T05:38:41Z",
+      "side": 1,
+      "message": "Nits: is it used anywhere?",
+      "revId": "9b846993dfbf8f08af48f3ec08aa481c0b500bc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90c3f44b_fd065a28",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/src/style_cache.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-06-14T05:38:41Z",
+      "side": 1,
+      "message": "Just for my information. Do we need this? It looks like globalStyleCache is not referred to anywhere else.",
+      "revId": "9b846993dfbf8f08af48f3ec08aa481c0b500bc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
