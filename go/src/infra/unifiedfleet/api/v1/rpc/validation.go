@@ -804,8 +804,12 @@ func (r *UpdateDeviceRecoveryDataRequest) validateDutId() error {
 	dutID := strings.TrimSpace(r.GetDutState().GetId().GetValue())
 	if dutID == "" {
 		return status.Errorf(codes.InvalidArgument, "Empty dut state id. %s", EmptyID)
-	} else if dutID != r.GetChromeosDeviceId() {
-		return status.Errorf(codes.InvalidArgument, "Mismatched chromeos device id(%q) with dut state id: %q", r.GetChromeosDeviceId(), dutID)
+	} else if dutID != r.GetDeviceId() && dutID != r.GetChromeosDeviceId() {
+		// TODO(sfetisov): clean up GetChromeosDeviceId
+		if r.GetDeviceId() != "" {
+			return status.Errorf(codes.InvalidArgument, "Mismatched device id(%q) with dut state id: %q", r.GetDeviceId(), dutID)
+		}
+		return status.Errorf(codes.InvalidArgument, "Mismatched device id(%q) with dut state id: %q", r.GetChromeosDeviceId(), dutID)
 	}
 	if !IDRegex.MatchString(dutID) {
 		return status.Errorf(codes.InvalidArgument, "Invalid dut state id(%q). %s ", dutID, InvalidCharacters)
