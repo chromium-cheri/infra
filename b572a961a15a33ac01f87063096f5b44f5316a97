@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c305ebe_cce882b2",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/fleet.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 1750,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-06-14T02:13:32Z",
+      "side": 1,
+      "message": "can you deprecate it now as UFS is still using it?",
+      "range": {
+        "startLine": 1750,
+        "startChar": 33,
+        "endLine": 1750,
+        "endChar": 43
+      },
+      "revId": "b572a961a15a33ac01f87063096f5b44f5316a97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
