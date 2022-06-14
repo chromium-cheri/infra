@@ -170,6 +170,30 @@
       },
       "revId": "fc605e884e183a4b4044a9db1885c6c72f577fd6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73d25b59_7c97d7de",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/src/gofindit_result.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-06-14T22:51:10Z",
+      "side": 1,
+      "message": "From the screenshot it looks like none of the MUI styles are getting applied.  There must be something wrong with the CacheProvider code in the wrapping web component.\n\nIt looks like you modified the way the styles are applied in the web component wrapper, see the comment below.\n\nSorry this is a bit fiddly at the moment, this will all go away once we can convert the whole app to React.",
+      "parentUuid": "6ad2c67e_d198a41a",
+      "range": {
+        "startLine": 73,
+        "startChar": 13,
+        "endLine": 73,
+        "endChar": 47
+      },
+      "revId": "fc605e884e183a4b4044a9db1885c6c72f577fd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
