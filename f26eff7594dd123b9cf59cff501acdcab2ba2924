@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6cbe44b5_bf1c5c31",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/components/ufs/ufs_client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-06-14T18:05:02Z",
+      "side": 1,
+      "message": "At a high level, this code looks like it was borrowed from CrOSSkylabAdmin.\n\nCrOSSkylabAdmin uses an interface here instead of using the client directly to make it easier to write unit tests that stub out calls to CrOSSkylabAdmin.\n\nAre we planning to use this extra flexibility in tests?",
+      "revId": "f26eff7594dd123b9cf59cff501acdcab2ba2924",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef9e4294_c9195dda",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/components/ufs/ufs_client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-06-14T18:05:02Z",
+      "side": 1,
+      "message": "Please add a copyright notice.",
+      "revId": "f26eff7594dd123b9cf59cff501acdcab2ba2924",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f23805a5_084ffbae",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/components/ufs/ufs_client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-06-14T18:05:02Z",
+      "side": 1,
+      "message": "Please add a unit test even if the test is simple.",
+      "revId": "f26eff7594dd123b9cf59cff501acdcab2ba2924",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "001232a2_2cb85a0b",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/components/ufs/ufs_client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-06-14T18:05:02Z",
+      "side": 1,
+      "message": "Please document the public functions.",
+      "revId": "f26eff7594dd123b9cf59cff501acdcab2ba2924",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
