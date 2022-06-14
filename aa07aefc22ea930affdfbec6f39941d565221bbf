@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cc0c565_83d1d319",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-06-14T23:36:40Z",
+      "side": 1,
+      "message": "No problem :-)",
+      "parentUuid": "41f74657_9e914912",
+      "revId": "aa07aefc22ea930affdfbec6f39941d565221bbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c0ce0e5e_673d1733",
@@ -43,6 +61,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9eb8054b_5c651102",
+        "filename": "infra/config/main.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-06-14T23:36:40Z",
+      "side": 1,
+      "message": "Got it - I\u0027m planning to wait until that release is out before making any changes.",
+      "parentUuid": "c0ce0e5e_673d1733",
+      "range": {
+        "startLine": 28,
+        "startChar": 23,
+        "endLine": 28,
+        "endChar": 30
+      },
+      "revId": "aa07aefc22ea930affdfbec6f39941d565221bbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "74e94219_47d345f1",
         "filename": "infra/config/main.star",
         "patchSetId": 1
@@ -54,6 +96,30 @@
       "writtenOn": "2022-06-14T21:08:50Z",
       "side": 1,
       "message": "is this new unreleased experiment and we are sure to keep location_filters going forward? \n\nIf so, can you please switch it to use this logic: https://chromium.googlesource.com/infra/luci/luci-go/+/bc0c8ccbc0c3ede93d2b40207c949d2dfafdd65b\n\ni.e. change https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/lucicfg/starlark/stdlib/internal/luci/generators.star;l\u003d878?q\u003d%22crbug.com%2F1171945%22\u0026ss\u003dchromium to\n\n```\n_cq_generate_location_filters \u003d experiments.register(\"crbug.com/1171945\", \"1.31.0\")\n```\n\nThen lucicfg.enable_experiment(\"crbug.com/1171945\") call won\u0027t be needed. Just changing lucicfg.check_version(...) would be sufficient to enable this functionality.",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 46
+      },
+      "revId": "aa07aefc22ea930affdfbec6f39941d565221bbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09b5ef57_cb55c67a",
+        "filename": "infra/config/main.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-06-14T23:36:40Z",
+      "side": 1,
+      "message": "Oh, thanks!\n\nYes, we\u0027re planning to keep location_filters going forwards, so enabling at a particular version makes sense.",
+      "parentUuid": "74e94219_47d345f1",
       "range": {
         "startLine": 34,
         "startChar": 0,
