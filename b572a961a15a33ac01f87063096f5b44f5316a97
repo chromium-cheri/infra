@@ -22,6 +22,30 @@
       },
       "revId": "b572a961a15a33ac01f87063096f5b44f5316a97",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09a6fa6d_fadb2653",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/fleet.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 1750,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2022-06-14T20:05:16Z",
+      "side": 1,
+      "message": "Yes, this is 100% safe. GetChromeOsDeviceId() is still in the generated fleet.pb.go file. The next CL https://chromium-review.googlesource.com/c/infra/infra/+/3704697/5 updates UFS to read the new device_id field and use chromeos_device_id field as a fallback option.",
+      "parentUuid": "1c305ebe_cce882b2",
+      "range": {
+        "startLine": 1750,
+        "startChar": 33,
+        "endLine": 1750,
+        "endChar": 43
+      },
+      "revId": "b572a961a15a33ac01f87063096f5b44f5316a97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
