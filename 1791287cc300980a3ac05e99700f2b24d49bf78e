@@ -51,6 +51,24 @@
       "message": "I would advice to place changes with several changes\n1) change proto\n2) pass both data by paris\n3) apply changes in the UFS \n4) push changes of UFS to prod\n5) drop old value in Paris",
       "revId": "1791287cc300980a3ac05e99700f2b24d49bf78e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d06cc22a_2c0bc6b1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2022-06-14T20:22:45Z",
+      "side": 1,
+      "message": "Done. I have split the Cl into 3 parts to decouple UFS changes from Paris. I will make sure that the Paris changes will be committed after UFS changes got deployed.",
+      "parentUuid": "36c21f70_70803c75",
+      "revId": "1791287cc300980a3ac05e99700f2b24d49bf78e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
