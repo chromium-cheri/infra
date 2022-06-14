@@ -1,0 +1,261 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0676ae73_ba6da98e",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/internal/downloader/downloader.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-06-14T22:06:29Z",
+      "side": 1,
+      "message": "`ioutil` is deprecating. Use `os` if possible.",
+      "revId": "016bce91f30fcaa2cc0e44552d795dda04534db3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3faf9c7e_927ba236",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/internal/downloader/downloader.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-06-14T22:06:29Z",
+      "side": 1,
+      "message": "In https://g3doc.corp.google.com/go/g3doc/style/decisions.md?cl\u003dhead#import-grouping, it doesn\u0027t require how we group 3rd parties imports. However, usually I suggest we group them in below order:\n\n  import (\n    \u003cstd packages\u003e\n  \n    \u003cpackages from github.com, go.chromium.org, etc.\u003e # You could create subgroups if you like.\n  \n    \u003clocal packages\u003e\n  )",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 31
+      },
+      "revId": "016bce91f30fcaa2cc0e44552d795dda04534db3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6128f0e3_c2f826cc",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/internal/downloader/downloader.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-06-14T22:06:29Z",
+      "side": 1,
+      "message": "Use https://pkg.go.dev/log please.",
+      "range": {
+        "startLine": 60,
+        "startChar": 1,
+        "endLine": 60,
+        "endChar": 4
+      },
+      "revId": "016bce91f30fcaa2cc0e44552d795dda04534db3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b25f83e8_8777f024",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/internal/downloader/downloader.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-06-14T22:06:29Z",
+      "side": 1,
+      "message": "Should be BadRequest.",
+      "range": {
+        "startLine": 69,
+        "startChar": 21,
+        "endLine": 69,
+        "endChar": 35
+      },
+      "revId": "016bce91f30fcaa2cc0e44552d795dda04534db3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35df2e35_cf101379",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/internal/downloader/downloader.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-06-14T22:06:29Z",
+      "side": 1,
+      "message": "As we discussed, we don\u0027t use query string for file name. File name is the part of the request path, i.e. \u0027GET /download/\u003cbucket\u003e/\u003cpath\u003e\u0027.",
+      "revId": "016bce91f30fcaa2cc0e44552d795dda04534db3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af08163e_285dcbf0",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/internal/downloader/downloader.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-06-14T22:06:29Z",
+      "side": 1,
+      "message": "err.Error() should return the error message as string directly, so no need to use fmt.",
+      "range": {
+        "startLine": 84,
+        "startChar": 22,
+        "endLine": 84,
+        "endChar": 44
+      },
+      "revId": "016bce91f30fcaa2cc0e44552d795dda04534db3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b3aad99_00b9c275",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/internal/downloader/downloader.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-06-14T22:06:29Z",
+      "side": 1,
+      "message": "Should be BadRequest.",
+      "range": {
+        "startLine": 92,
+        "startChar": 21,
+        "endLine": 92,
+        "endChar": 35
+      },
+      "revId": "016bce91f30fcaa2cc0e44552d795dda04534db3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "720407bc_54da0739",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/internal/downloader/downloader.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-06-14T22:06:29Z",
+      "side": 1,
+      "message": "ReadAll() reads all content in memory, which isn\u0027t what we want (imagine we download a GB size file).\nPlease checkout https://pkg.go.dev/io#Copy which can connect a reader and a writer directly.",
+      "range": {
+        "startLine": 111,
+        "startChar": 26,
+        "endLine": 111,
+        "endChar": 33
+      },
+      "revId": "016bce91f30fcaa2cc0e44552d795dda04534db3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5456f97_f1ac4c21",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/internal/downloader/downloader.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-06-14T22:06:29Z",
+      "side": 1,
+      "message": "We also need to set `content-length` and content hash (crc32c or md4, or both). You could define the header name for the hash, e.g. content-hash-{crc32c,md5}.",
+      "revId": "016bce91f30fcaa2cc0e44552d795dda04534db3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7c37b33_6381c4c1",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/internal/downloader/downloader.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-06-14T22:06:29Z",
+      "side": 1,
+      "message": "Some general guide on comment:\n1. Ensure there\u0027s a space in between `//` and the first word.\n2. The comment should be a complete sentence, i.e. start with a capital letter (if possible) and end with a period (`.`).",
+      "revId": "016bce91f30fcaa2cc0e44552d795dda04534db3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c45df8d3_80832257",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/internal/downloader/downloader.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-06-14T22:06:29Z",
+      "side": 1,
+      "message": "We don\u0027t need to download to local file.",
+      "revId": "016bce91f30fcaa2cc0e44552d795dda04534db3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f548eab_8a4820ee",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-06-14T22:06:29Z",
+      "side": 1,
+      "message": "So far I don\u0027t think we have to create an package for the implementation. You could use another file (e.g. download.go, extract.go), or even keep everything in main.go should be OK as it\u0027s not that complex.",
+      "revId": "016bce91f30fcaa2cc0e44552d795dda04534db3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60c498fb_6f9c2aa0",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-06-14T22:06:29Z",
+      "side": 1,
+      "message": "Since we are working on a server, instead of a command line tool, there\u0027s no need to use `subcommands`. Thus in the main() function, we just parse the options (e.g. the port of Nginx server) and then call http.ListenAndServe(). That is all we need.",
+      "revId": "016bce91f30fcaa2cc0e44552d795dda04534db3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
