@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "56de2cc2_2b8d22f8",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/fleet.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 1749,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2022-06-14T21:22:13Z",
+      "side": 1,
+      "message": "Good catch. I updated the definition and made the field optional. The field will be made required in a downstream CL.",
+      "parentUuid": "a13aa06f_8beaf4f1",
+      "revId": "b572a961a15a33ac01f87063096f5b44f5316a97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1c305ebe_cce882b2",
