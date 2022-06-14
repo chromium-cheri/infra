@@ -25,10 +25,13 @@ Includes CI configs for the following subprojects:
   * https://chromium.googlesource.com/infra/testing/expect_tests
 """
 
-lucicfg.check_version("1.30.9", "Please update depot_tools")
+lucicfg.check_version("1.30.14", "Please update depot_tools")
 
 # LUCI Scheduler BBv2 names and realms configs.
 lucicfg.enable_experiment("crbug.com/1182002")
+
+# Generate the location_filters field in commit-queue.cfg.
+lucicfg.enable_experiment("crbug.com/1171945")
 
 # Tell lucicfg what files it is allowed to touch.
 lucicfg.config(
