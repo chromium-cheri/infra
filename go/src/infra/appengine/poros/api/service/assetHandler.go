@@ -7,6 +7,7 @@ package service
 import (
 	"context"
 	"errors"
+	"fmt"
 	"os"
 	"reflect"
 	"strings"
@@ -14,10 +15,13 @@ import (
 
 	. "infra/appengine/poros/api/entities"
 	proto "infra/appengine/poros/api/proto"
+	"infra/appengine/poros/taskspb"
 
 	"github.com/google/uuid"
 	"go.chromium.org/luci/gae/service/datastore"
 	"go.chromium.org/luci/server/auth"
+	"go.chromium.org/luci/server/tq"
+
 	emptypb "google.golang.org/protobuf/types/known/emptypb"
 	timestamppb "google.golang.org/protobuf/types/known/timestamppb"
 )
@@ -256,6 +260,18 @@ func (c *AssetHandler) GetAssetConfiguration(ctx context.Context, in *proto.GetA
 		return nil, err
 	}
 	return &proto.GetAssetConfigurationResponse{Config: string(data)}, nil
+}
+
+func (c *AssetHandler) AddCloudTask(ctx context.Context, in *proto.AddCloudTaskRequest) (*emptypb.Empty, error) {
+	err := tq.AddTask(ctx, &tq.Task{
+		// The body of the task. Also identifies what TaskClass to use.
+		Payload: &taskspb.CreateAssetTask{AssetId: in.AssetId},
+		// Title appears in logs and URLs, useful for debugging.
+		Title: fmt.Sprintf(in.AssetId),
+		// How long to wait before executing this task. Not super precise.
+		Delay: 100 * time.Millisecond,
+	})
+	return &emptypb.Empty{}, err
 }
 
 func getById(ctx context.Context, id string) (*AssetEntity, error) {

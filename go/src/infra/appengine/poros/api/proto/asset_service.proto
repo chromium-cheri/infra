@@ -32,6 +32,9 @@ service Asset {
   // Get AssetConfiguration
   rpc GetAssetConfiguration(GetAssetConfigurationRequest)
       returns (GetAssetConfigurationResponse);
+
+  // Test function to check the cloud task
+  rpc AddCloudTask(AddCloudTaskRequest) returns (.google.protobuf.Empty);
 }
 // Request to create a single asset in AssetServ
 message CreateAssetRequest {
@@ -114,4 +117,10 @@ message GetAssetConfigurationRequest {
 message GetAssetConfigurationResponse {
   // The configuration for the asset.
   string config = 1;
+}
+
+// Add a Cloud Task .
+message AddCloudTaskRequest {
+  // The unique identifier of the asset.
+  string asset_id = 1;
 }
