@@ -22,6 +22,30 @@
       },
       "revId": "6b9d609af391aca89289b3797fd4e1ccd09b076e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "929e10dc_38738776",
+        "filename": "go/src/infra/rts/internal/chromium/select.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2022-06-14T20:06:52Z",
+      "side": 1,
+      "message": "Ah TIL. Thanks!",
+      "parentUuid": "1889ae6f_8988ccf2",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 48
+      },
+      "revId": "6b9d609af391aca89289b3797fd4e1ccd09b076e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
