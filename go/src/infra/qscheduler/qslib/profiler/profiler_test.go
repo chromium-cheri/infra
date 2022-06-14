@@ -24,14 +24,14 @@ import (
 )
 
 var params = StateParams{
-	LabelCorpusSize:     1000,
-	ProvisionableLabels: 20,
+	LabelCorpusSize:     100,
+	ProvisionableLabels: 50,
 
 	LabelsPerWorker: 50,
-	Workers:         5000,
+	LabelsPerTask:   4,
 
-	LabelsPerTask: 5,
-	Tasks:         100000,
+	Tasks:   1000,
+	Workers: 50,
 
 	Accounts: 20,
 }
@@ -85,7 +85,7 @@ func BenchmarkSchedulerSimulation(b *testing.B) {
 	params := SimulationParams{
 		Iterations: 100,
 		StateParams: StateParams{
-			LabelCorpusSize:     1000,
+			LabelCorpusSize:     100,
 			ProvisionableLabels: 50,
 
 			LabelsPerWorker: 50,
