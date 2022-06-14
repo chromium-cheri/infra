@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd3539aa_96ba04de",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-06-14T21:47:06Z",
+      "side": 1,
+      "message": "Same as another CL \"TEST\u003d\" section is required, even if it\u0027s just unittest. So it helps reviewer to understand what kind of test efforts has been done.",
+      "revId": "c6f7ab9066bdf6dbc99318362b40a62d6ee4abb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
