@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d35dd832_ea68dc81",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/src/gofindit_result.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-06-14T06:25:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bdb6b30f_283dfc28",
+      "range": {
+        "startLine": 50,
+        "startChar": 2,
+        "endLine": 54,
+        "endChar": 5
+      },
+      "revId": "fc605e884e183a4b4044a9db1885c6c72f577fd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5fce176c_ef166b33",
@@ -37,6 +61,24 @@
       "writtenOn": "2022-06-14T02:38:53Z",
       "side": 1,
       "message": "Why do you map into a new array here rather than just using suspects directly?",
+      "revId": "fc605e884e183a4b4044a9db1885c6c72f577fd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ada2d163_072f4bff",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/src/gofindit_result.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-06-14T06:25:21Z",
+      "side": 1,
+      "message": "My bad. I copied it from an example and forgot to change it.",
+      "parentUuid": "5fce176c_ef166b33",
       "revId": "fc605e884e183a4b4044a9db1885c6c72f577fd6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -78,6 +120,30 @@
       "side": 1,
       "message": "For this there seems to be a documented exception: https://mui.com/system/the-sx-prop/#borders\n\nThe table cells seem like they should work, what is happening with them?\nhttps://mui.com/material-ui/api/table-cell/#props",
       "parentUuid": "0b56ffc9_f8351086",
+      "range": {
+        "startLine": 73,
+        "startChar": 13,
+        "endLine": 73,
+        "endChar": 47
+      },
+      "revId": "fc605e884e183a4b4044a9db1885c6c72f577fd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ad2c67e_d198a41a",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/src/gofindit_result.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-06-14T06:25:21Z",
+      "side": 1,
+      "message": "I am not so sure, but it looks like the styles did not get applied. https://screenshot.googleplex.com/86F3UUkkuVLpfUE. I think I need to dig deeper to see why.",
+      "parentUuid": "7529ff45_b5b055bd",
       "range": {
         "startLine": 73,
         "startChar": 13,
