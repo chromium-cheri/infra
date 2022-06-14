@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a919f63a_85dbe71e",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/components/ufs/ufs_client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2022-06-14T21:13:38Z",
+      "side": 1,
+      "message": "Yes, motivated by similar reasoning. When we need to access UFS in live code it will be easier to test by stubbing `UFSClient` here rather than the full GRPC client",
+      "parentUuid": "6cbe44b5_bf1c5c31",
+      "revId": "f26eff7594dd123b9cf59cff501acdcab2ba2924",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ef9e4294_c9195dda",
         "filename": "go/src/infra/cros/cmd/satlab/internal/components/ufs/ufs_client.go",
         "patchSetId": 1
@@ -52,6 +70,42 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3517186_5af811db",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/components/ufs/ufs_client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2022-06-14T21:13:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f23805a5_084ffbae",
+      "revId": "f26eff7594dd123b9cf59cff501acdcab2ba2924",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aca49b7d_ea6e04c8",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/components/ufs/ufs_client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2022-06-14T21:13:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef9e4294_c9195dda",
+      "revId": "f26eff7594dd123b9cf59cff501acdcab2ba2924",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "001232a2_2cb85a0b",
@@ -65,6 +119,24 @@
       "writtenOn": "2022-06-14T18:05:02Z",
       "side": 1,
       "message": "Please document the public functions.",
+      "revId": "f26eff7594dd123b9cf59cff501acdcab2ba2924",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00c6e5e8_d2b53c7d",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/components/ufs/ufs_client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2022-06-14T21:13:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "001232a2_2cb85a0b",
       "revId": "f26eff7594dd123b9cf59cff501acdcab2ba2924",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
