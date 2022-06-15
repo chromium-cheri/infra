@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b97cb58f_554574c5",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/validation.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 808,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2022-06-15T08:26:05Z",
+      "side": 1,
+      "message": "Can we track these with a bug as TODO(b/xxxxxxx) instead?",
+      "range": {
+        "startLine": 808,
+        "startChar": 5,
+        "endLine": 808,
+        "endChar": 19
+      },
+      "revId": "a34f903c7fc00114fc804f29d4abbf12644a13d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4429a68f_f5d2f201",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 1093,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2022-06-15T08:26:05Z",
+      "side": 1,
+      "message": "Can we track these with a bug as TODO(b/xxxxxxx) instead?",
+      "range": {
+        "startLine": 1093,
+        "startChar": 4,
+        "endLine": 1093,
+        "endChar": 18
+      },
+      "revId": "a34f903c7fc00114fc804f29d4abbf12644a13d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79a44e3c_e6902b57",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2022-06-15T08:26:05Z",
+      "side": 1,
+      "message": "Prefer using `status.Error` or `status.Errorf`",
+      "range": {
+        "startLine": 327,
+        "startChar": 9,
+        "endLine": 327,
+        "endChar": 24
+      },
+      "revId": "a34f903c7fc00114fc804f29d4abbf12644a13d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
