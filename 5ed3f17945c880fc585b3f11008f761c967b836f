@@ -72,6 +72,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "058ad866_50fdba0d",
+        "filename": "go/src/infra/rts/cmd/rts-ml-chromium/create_model.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-06-15T21:12:11Z",
+      "side": 1,
+      "message": "Double-close is \"safe\", in a sense that nothing bad happens in the second Close (at most it will error-out).\n\nThis pattern is used when the function wants to make sure the data is flushed correctly when everything works out (thus checking Close() error in the end), but also doesn\u0027t want to leak the file if something fails earlier (thus defer Close). It\u0027s not ideal, but better than ignoring Close errors or leaking the file.",
+      "parentUuid": "e43acc90_6eaac21e",
+      "revId": "5ed3f17945c880fc585b3f11008f761c967b836f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "85b80e8d_a188a75f",
@@ -156,6 +174,30 @@
       "side": 1,
       "message": "Just so I\u0027m understanding this correctly does that mean that the way rts-chromium.proto was being done was bad practice: http://shortn/_ykDSrOekjj And I\u0027m little unclear on what the package on line 7 is defining vs the option on line 9. The package I\u0027m guessing is a proto concept whereas the go_package is where the compiled .pb.go file should be packaged. But the go_package is like folder/location;package_alias?",
       "parentUuid": "a619fec3_25ac6fe3",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 36
+      },
+      "revId": "5ed3f17945c880fc585b3f11008f761c967b836f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "300e9f6c_bbfb1311",
+        "filename": "go/src/infra/rts/cmd/rts-ml-chromium/rts-ml-chromium.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-06-15T21:12:11Z",
+      "side": 1,
+      "message": "\u003e Just so I\u0027m understanding this correctly does that mean that the way rts-chromium.proto was being done was bad practice: http://shortn/_ykDSrOekjj \n\nYes. It also has weird go_package that works \"coincidentally\".\n\n\u003e And I\u0027m little unclear on what the package on line 7 is defining vs the option on line 9. The package I\u0027m guessing is a proto concept whereas the go_package is where the compiled .pb.go file should be packaged. \n\nCorrect.\n\n\u003e But the go_package is like folder/location;package_alias?\n\nYeah, kind of. Go package in go have location in the package tree (where they are in the file system) and a name (whats in \"package \u003cname\u003e\" definition in the code). The location is \"import path\": how the package should be referred to in an `import` statement. The package name is what symbol will represent the package after it is imported.\n\nBy very-very popular convention, \u003cname\u003e in \"package \u003cname\u003e\" matches the last component of the package path. So package in `a/b/c` usually has `package \"c\"` in its code and after it is imported via `import \"a/b/c\"` its stuff can be accessed via `c.\u003csomething\u003e`.\n\nUsually go_package in proto is just path to the Go package directory, and its last component is used a package name by default, e.g. `go_package\u003d\"a/b/c\"`. \";\u003cname\u003e\" suffix can be used in case the package name doesn\u0027t follow the convention. It should be rare.\n\nNow why \"main\" is weird in go_package. Code that goes into a Go executable (living in \"main\" package) is not importable by any other package. In go_package\u003d\"\u003cimport path\u003e;\u003cname\u003e\" \u003cimport path\u003e makes no sense, nothing can import code in `main` package. Right now Go proto compiler doesn\u0027t depend on this in any way, but it can theoretically start depend on correct \"importability\" of proto code in the future.",
+      "parentUuid": "97f415c6_e3287e84",
       "range": {
         "startLine": 9,
         "startChar": 0,
