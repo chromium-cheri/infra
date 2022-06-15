@@ -68,6 +68,24 @@
       "message": "If any of the source files change, the binary will be re-built anyway. Should we still explicitly delete these here? \n\nAsking this because if an explicit delete is required, the user has an option to execute the build command \"make clean shivas\" or such.\n\nThis is just an inquiry about why we are linking the deletion explicitly with the build since that is generally not the convention. \n\nBut even if we want to explicitly delete, I think a cleaner way would be to reuse the existing \"clean\" rule like this: \"shivas: clean\"\n\nBut again, are we sure we want this to be the default behavior?",
       "revId": "1007cf662388e0d5442577f3b19f7da90cb4fcd6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f05fd613_1f48d6c1",
+        "filename": "go/src/infra/cmd/shivas/GNUmakefile",
+        "patchSetId": 3
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-06-15T21:05:02Z",
+      "side": 1,
+      "message": "Yes, I think this should be the default. The idea here is to make the core development loop for a shivas developer (assuming they use make) as conservative as is practical.\n\nIn the core development loop, it\u0027s common to build shivas and to build dev-shivas (to talk to the local UFS instance). The shivas unit tests also run very quickly, so building them first is also convenient.\n\nRemoving the binaries first as a defensive step means that it is always correct for a developer to build shivas via `make` and then scroll up through their history to find a `dev-shivas` command and run it. If TOT doesn\u0027t build or fails a test or something, they will be left with no binary rather than a binary from a previous working version.",
+      "parentUuid": "19f6115c_4cd3c17e",
+      "revId": "1007cf662388e0d5442577f3b19f7da90cb4fcd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
