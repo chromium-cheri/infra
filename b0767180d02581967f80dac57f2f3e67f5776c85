@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d5336eb_e40d9689",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/fleet.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 1815,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-06-15T21:27:24Z",
+      "side": 1,
+      "message": "Could you add a TODO above below to be deprecated messages, assuming they will get deleted once PARIS started to use new `device_recovery_data`.",
+      "revId": "b0767180d02581967f80dac57f2f3e67f5776c85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
