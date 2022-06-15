@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "49873396_0ec7ef01",
+        "filename": "go/src/infra/rts/cmd/rts-ml-chromium/create_model.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2022-06-15T19:42:55Z",
+      "side": 1,
+      "message": "I don\u0027t think it makes sense to close twice. Who knows what weirdness the OS might do? Please do show the example you copied.",
+      "parentUuid": "d9d5d8ff_1eaa4f8c",
+      "revId": "5ed3f17945c880fc585b3f11008f761c967b836f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "85b80e8d_a188a75f",
         "filename": "go/src/infra/rts/cmd/rts-ml-chromium/ml.go",
         "patchSetId": 9
@@ -208,6 +226,24 @@
       "side": 1,
       "message": "We definitely can\u0027t close it here. I restructured it like the above to catch issues with Close though",
       "parentUuid": "cc4ce243_2e46b041",
+      "revId": "5ed3f17945c880fc585b3f11008f761c967b836f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e37c3a3_ce64139f",
+        "filename": "go/src/infra/rts/cmd/rts-ml-chromium/select.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2022-06-15T19:42:55Z",
+      "side": 1,
+      "message": "Is that in a future patch? I don\u0027t see it yet? I didn\u0027t mean here on this very line. I meant we should return f.Close() in this function.",
+      "parentUuid": "522853a6_91d60b0b",
       "revId": "5ed3f17945c880fc585b3f11008f761c967b836f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
