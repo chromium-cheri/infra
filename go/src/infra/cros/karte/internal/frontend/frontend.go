@@ -345,7 +345,7 @@ func (k *karteFrontend) PersistToBigquery(ctx context.Context, req *kartepb.Pers
 }
 
 // InstallServices takes a Karte frontend and exposes it to a LUCI prpc.Server.
-func InstallServices(srv *prpc.Server) {
-	kartepb.RegisterKarteServer(srv, NewKarteFrontend())
-	kartepb.RegisterKarteCronServer(srv, NewKarteFrontend())
+func InstallServices(k KarteFrontend, srv *prpc.Server) {
+	kartepb.RegisterKarteServer(srv, k)
+	kartepb.RegisterKarteCronServer(srv, k)
 }

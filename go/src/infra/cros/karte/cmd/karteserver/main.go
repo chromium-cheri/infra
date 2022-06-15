@@ -31,7 +31,8 @@ func main() {
 		srv.Context = idstrategy.Use(srv.Context, idstrategy.NewDefault())
 		logging.Infof(srv.Context, "Starting server.")
 		logging.Infof(srv.Context, "Installing Services.")
-		frontend.InstallServices(srv.PRPC)
+		k := frontend.NewKarteFrontend()
+		frontend.InstallServices(k, srv.PRPC)
 
 		logging.Infof(srv.Context, "Initialization finished.")
 		return nil
