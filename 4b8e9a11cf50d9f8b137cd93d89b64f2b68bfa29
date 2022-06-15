@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "568ae9e9_7ece2b23",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2022-06-15T08:13:18Z",
+      "side": 1,
+      "message": "LGTM. Can you include TEST tag for the commit message even if \"untestable\"?",
+      "revId": "4b8e9a11cf50d9f8b137cd93d89b64f2b68bfa29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
