@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ac626e0_5b5ebf8b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-06-15T22:36:57Z",
+      "side": 1,
+      "message": "LGTM with very minor suggestion. ",
+      "revId": "f4864d05631ff306901c2e74a53b0b44ef5c99fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0a6e4a4_8c2edba3",
+        "filename": "go/src/infra/cros/recovery/recovery.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-06-15T22:36:57Z",
+      "side": 1,
+      "message": "Nit: \"stepLogClosser\" --\u003e \"stepLogCloser\"",
+      "range": {
+        "startLine": 148,
+        "startChar": 0,
+        "endLine": 150,
+        "endChar": 0
+      },
+      "revId": "f4864d05631ff306901c2e74a53b0b44ef5c99fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d312e873_d513f512",
+        "filename": "go/src/infra/cros/recovery/recovery.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-06-15T22:36:57Z",
+      "side": 1,
+      "message": "Nit: \"stepLogClosser\" --\u003e \"stepLogCloser\"",
+      "range": {
+        "startLine": 180,
+        "startChar": 0,
+        "endLine": 182,
+        "endChar": 0
+      },
+      "revId": "f4864d05631ff306901c2e74a53b0b44ef5c99fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "636b4a84_957bfc62",
+        "filename": "go/src/infra/cros/recovery/recovery.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-06-15T22:36:57Z",
+      "side": 1,
+      "message": "Nit: \"stepLogClosser\" --\u003e \"stepLogCloser\"",
+      "range": {
+        "startLine": 198,
+        "startChar": 0,
+        "endLine": 200,
+        "endChar": 0
+      },
+      "revId": "f4864d05631ff306901c2e74a53b0b44ef5c99fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "968966a0_b01441af",
+        "filename": "go/src/infra/cros/recovery/recovery.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-06-15T22:36:57Z",
+      "side": 1,
+      "message": "Nit: \"stepLogClosser\" --\u003e \"stepLogCloser\"",
+      "range": {
+        "startLine": 297,
+        "startChar": 0,
+        "endLine": 299,
+        "endChar": 0
+      },
+      "revId": "f4864d05631ff306901c2e74a53b0b44ef5c99fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cada9db7_67c78dab",
+        "filename": "go/src/infra/cros/recovery/recovery.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-06-15T22:36:57Z",
+      "side": 1,
+      "message": "Nit: \"stepLogClosser\" --\u003e \"stepLogCloser\"",
+      "range": {
+        "startLine": 327,
+        "startChar": 0,
+        "endLine": 329,
+        "endChar": 0
+      },
+      "revId": "f4864d05631ff306901c2e74a53b0b44ef5c99fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
