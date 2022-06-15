@@ -16,6 +16,24 @@
       "message": "This CL is currently work in progress, I encountered an unexpected issue testing `update-dut` locally that I am currently investigating.",
       "revId": "369d24fed0412b7c727d3e5e73203b7018965729",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c821a5ac_51df9949",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-06-15T21:50:23Z",
+      "side": 1,
+      "message": "This is no longer relevant to this CL.",
+      "parentUuid": "3aee8a90_2606ef1d",
+      "revId": "369d24fed0412b7c727d3e5e73203b7018965729",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
