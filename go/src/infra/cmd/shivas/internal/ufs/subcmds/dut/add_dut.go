@@ -620,8 +620,16 @@ func (c *addDUT) initializeLSEAndAsset(recMap map[string]string) (*dutDeployUFSP
 	peripherals.SmartUsbhub = c.smartUSBHub
 	if c.appcap {
 		peripherals.GetWifi().WifiRouters = []*chromeosLab.WifiRouter{
-			{Hostname: fmt.Sprintf("%s-router", name)},
-			{Hostname: fmt.Sprintf("%s-pcap", name)},
+			{
+				Hostname:    fmt.Sprintf("%s-router", name),
+				BuildTarget: "gale",
+				Model:       "gale",
+			},
+			{
+				Hostname:    fmt.Sprintf("%s-pcap", name),
+				BuildTarget: "gale",
+				Model:       "gale",
+			},
 		}
 	}
 	// Get the updated asset and update paths
