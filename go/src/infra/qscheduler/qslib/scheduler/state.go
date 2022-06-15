@@ -19,6 +19,7 @@ import (
 	"fmt"
 	"hash/fnv"
 	"sort"
+	"strings"
 	"time"
 
 	"infra/qscheduler/qslib/protos"
@@ -66,6 +67,19 @@ type state struct {
 // the entire fanout group descriptor string.
 type fanoutGroup uint64
 
+// hashLabels takes a slice of labels, sorts it alphabetically, and hashes it to
+// an integer using the FNV-1a hash function.
+func hashLabels(labels []string) uint32 {
+	sortedLabels := sortLabels(labels)
+	joinedLabels := strings.Join(sortedLabels, ",")
+	h := fnv.New32a()
+	h.Write([]byte(joinedLabels))
+	return h.Sum32()
+}
+
+// requestLabelsHash is an uint32 hash created using the hash/fnv library.
+type requestLabelsHash uint32
+
 // TaskRequest represents a queued or running task TaskRequest.
 type TaskRequest struct {
 	// ID is the ID of this request.
@@ -80,8 +94,15 @@ type TaskRequest struct {
 	// ProvisionableLabels is the set of Provisionable Labels for this task.
 	ProvisionableLabels []string
 
+	// provisionableLabelsHash is the hashed identifier for the request's
+	// ProvisionableLabels set.
+	provisionableLabelsHash requestLabelsHash
+
 	// BaseLabels is the set of base labels for this task.
 	BaseLabels []string
+
+	// baseLabelsHash is the hashed identifier for the request's baseLabels set.
+	baseLabelsHash requestLabelsHash
 
 	// confirmedTime is the most recent time at which the Request state was
 	// provided or confirmed by external authority (via a call to Enforce or
@@ -97,6 +118,20 @@ type TaskRequest struct {
 	memoizedFanoutGroup   fanoutGroup
 }
 
+func (t *TaskRequest) setBaseLabelsHash() {
+	if t.baseLabelsHash == 0 {
+		hashedLabels := hashLabels(t.BaseLabels)
+		t.baseLabelsHash = requestLabelsHash(hashedLabels)
+	}
+}
+
+func (t *TaskRequest) setProvisionableLabelsHash() {
+	if t.provisionableLabelsHash == 0 {
+		hashedLabels := hashLabels(t.ProvisionableLabels)
+		t.provisionableLabelsHash = requestLabelsHash(hashedLabels)
+	}
+}
+
 // ConfirmedTime returns the latest time at which the task request's state was
 // confirmed by source of truth (swarming).
 func (t *TaskRequest) ConfirmedTime() time.Time {
@@ -107,12 +142,14 @@ func (t *TaskRequest) ConfirmedTime() time.Time {
 // Note: TaskRequest does not include the request's ID, so this conversion is lossy.
 func requestProto(r *TaskRequest, mb *mapBuilder) *protos.TaskRequest {
 	return &protos.TaskRequest{
-		AccountId:             string(r.AccountID),
-		ConfirmedTime:         tutils.TimestampProto(r.confirmedTime),
-		ExaminedTime:          tutils.TimestampProto(r.examinedTime),
-		EnqueueTime:           tutils.TimestampProto(r.EnqueueTime),
-		ProvisionableLabelIds: mb.ForSlice(r.ProvisionableLabels),
-		BaseLabelIds:          mb.ForSlice(r.BaseLabels),
+		AccountId:               string(r.AccountID),
+		ConfirmedTime:           tutils.TimestampProto(r.confirmedTime),
+		ExaminedTime:            tutils.TimestampProto(r.examinedTime),
+		EnqueueTime:             tutils.TimestampProto(r.EnqueueTime),
+		ProvisionableLabelIds:   mb.ForSlice(r.ProvisionableLabels),
+		ProvisionableLabelsHash: uint32(r.provisionableLabelsHash),
+		BaseLabelIds:            mb.ForSlice(r.BaseLabels),
+		BaseLabelsHash:          uint32(r.baseLabelsHash),
 	}
 }
 
@@ -165,6 +202,10 @@ type Worker struct {
 	// Labels represents the set of Labels that this worker possesses.
 	Labels stringset.Set
 
+	// labelMatchMatrix is a map indicating which unique request label sets
+	// match with the worker.
+	labelMatchMap map[requestLabelsHash]bool
+
 	// runningTask is, if non-nil, the task that is currently running on the
 	// worker.
 	runningTask *taskRun
@@ -184,6 +225,9 @@ type Worker struct {
 func (w *Worker) ConfirmedTime() time.Time {
 	return w.latestConfirmedTime()
 }
+
+// TODO match with labels
+func (w *Worker, )
 
 // addRequest enqueues a new task request with the given time, (or if the task
 // exists already, notifies that the task was idle at the given time).

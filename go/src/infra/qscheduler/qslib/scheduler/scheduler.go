@@ -40,8 +40,9 @@ import (
 // quotascheduler for a single pool, and its methods provide an implementation
 // of the quotascheduler algorithm.
 type Scheduler struct {
-	state  *state
-	config *Config
+	state       *state
+	config      *Config
+	matchMatrix *labelMatchMatrix
 }
 
 // AccountID (a string) identifies an account.
@@ -105,7 +106,7 @@ func NewWithConfig(t time.Time, c *Config) *Scheduler {
 
 // NewFromProto returns a new Scheduler from proto representation.
 func NewFromProto(s *protos.Scheduler) *Scheduler {
-	return &Scheduler{newStateFromProto(s.State), NewConfigFromProto(s.Config)}
+	return &Scheduler{newStateFromProto(s.State), NewConfigFromProto(s.Config), &labelMatchMatrix{}}
 }
 
 // ToProto returns a proto representation of the state and configuration of Scheduler.
@@ -266,7 +267,8 @@ func (s *Scheduler) Unassign(ctx context.Context, requestID RequestID, workerID 
 }
 
 // RunOnce performs a single round of the quota scheduler algorithm
-// on a given state and config, and returns a slice of state mutations.
+// on a given state and config, and returns a slice of state mutations and a
+// matrix of worker-to-request label matches.
 func (s *Scheduler) RunOnce(ctx context.Context, e EventSink) []*Assignment {
 	pass := s.newRun()
 	return pass.Run(e)

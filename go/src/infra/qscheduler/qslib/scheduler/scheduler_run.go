@@ -65,6 +65,8 @@ type schedulerRun struct {
 }
 
 func (run *schedulerRun) Run(e EventSink) []*Assignment {
+	run.precomputeRequestLabelHashes()
+
 	var output []*Assignment
 	// Proceed through multiple passes of the scheduling algorithm, from highest
 	// to lowest priority requests (high priority = low p).
@@ -97,6 +99,47 @@ func (run *schedulerRun) Run(e EventSink) []*Assignment {
 	return output
 }
 
+// precomputeLabelMatches builds or adds to the cache of worker-label/
+// request-label matches, to avoid re-calculating each match in the main Run()
+// loop.
+func (run *schedulerRun) precomputeLabelMatches() {
+	uniqueRequestLabels := map[requestLabelsHash][]string{}
+	for _, requestList := range run.matchableRequestsPerPriority {
+		for _, r := range requestList {
+			if uniqueRequestLabels[r.req.getBaseLabelsHash()] == nil {
+				uniqueRequestLabels[r.req.getBaseLabelsHash()] = r.req.BaseLabels
+			}
+			if uniqueRequestLabels[r.req.getProvisionableLabelsHash()] == nil {
+				uniqueRequestLabels[r.req.getProvisionableLabelsHash()] = r.req.ProvisionableLabels
+			}
+		}
+	}
+
+	for wHash, wLabels := range uniqueWorkerLabels {
+		if existingMatches[wHash] == nil {
+			existingMatches[wHash] = map[requestLabelsHash]bool{}
+		}
+		for rHash, rLabels := range uniqueRequestLabels {
+			_, alreadyComputed := existingMatches[wHash][rHash]
+			if !alreadyComputed {
+				existingMatches[wHash][rHash] = wLabels.HasAll(rLabels...)
+			}
+		}
+	}
+}
+
+// precomputeRequestLabelMatches sets each request's baseLabelsHash and
+// provisionableLabelsHash field. This must be done outside of any concurrent
+// goroutines to avoid race conditions.
+func (run *schedulerRun) precomputeRequestLabelHashes() {
+	for _, requestList := range run.matchableRequestsPerPriority {
+		for _, r := range requestList {
+			r.req.setBaseLabelsHash()
+			r.req.setProvisionableLabelsHash()
+		}
+	}
+}
+
 // assignRequestToWorker updates the information in scheduler pass to show that
 // the given request was assigned to a worker.
 func (run *schedulerRun) assignRequestToWorker(w *Worker, item *matchableRequest) {
@@ -124,6 +167,10 @@ func (s *Scheduler) newRun() *schedulerRun {
 	// that is the upper bound, and in normal workload (in which fleet is highly utilized) most
 	// scheduler passes will have only a few idle workers.
 	idleWorkers := make(map[WorkerID]*Worker, len(s.state.workers))
+
+	if s.matchMatrix == nil || *s.matchMatrix == nil {
+		s.matchMatrix = &labelMatchMatrix{}
+	}
 
 	for wid, w := range s.state.workers {
 		if w.IsIdle() {
@@ -182,10 +229,13 @@ func (m matchList) Swap(i, j int) {
 // computeMatch determines whether a request can run on a worker, and the quality
 // of the match.
 func computeMatch(w *Worker, r *TaskRequest) match {
-	if !w.Labels.HasAll(r.BaseLabels...) {
+	requestBaseLabels := r.baseLabelsHash
+	requestProvisionableLabels := r.provisionableLabelsHash
+
+	if !w.labelMatchMap[requestBaseLabels] {
 		return match{match: false}
 	}
-	provisionMatch := w.Labels.HasAll(r.ProvisionableLabels...)
+	provisionMatch := (*matchMatrix)[workerLabels][requestProvisionableLabels]
 	quality := len(r.BaseLabels)
 	return match{
 		match:          true,
@@ -237,6 +287,7 @@ func computeMatchList(w *Worker, items matchableRequestList) matchList {
 // assignToIdleWorkers assigns requests to idle workers.
 func (run *schedulerRun) assignToIdleWorkers(priority Priority, matchesPerWorker map[WorkerID]matchList, requireProvisionMatch bool, events EventSink) []*Assignment {
 	var output []*Assignment
+	matchMatrix := *run.scheduler.matchMatrix
 
 	for wid, w := range run.idleWorkers {
 		matches := matchesPerWorker[wid]
@@ -266,12 +317,13 @@ func (run *schedulerRun) assignToIdleWorkers(priority Priority, matchesPerWorker
 			run.assignRequestToWorker(w, match.matchableRequest)
 			run.scheduler.state.applyAssignment(m)
 			output = append(output, m)
+			provisionRequired := !matchMatrix[w.GetLabelsHash()][r.getProvisionableLabelsHash()]
 			events.AddEvent(
 				eventAssigned(r, w, run.scheduler.state, run.scheduler.state.lastUpdateTime,
 					&metrics.TaskEvent_AssignedDetails{
 						Preempting:        false,
 						Priority:          int32(priority),
-						ProvisionRequired: !w.Labels.HasAll(r.ProvisionableLabels...),
+						ProvisionRequired: provisionRequired,
 					}))
 			break
 		}
@@ -415,9 +467,10 @@ func (run *schedulerRun) preemptRunningTasks(priority Priority, events EventSink
 
 	sortAscendingCost(candidates)
 
+	matchMatrix := run.scheduler.matchMatrix
 	for _, worker := range candidates {
 		candidateRequests := run.matchableRequestsPerPriority[priority]
-		matches := computeMatchList(worker, candidateRequests)
+		matches := computeMatchList(worker, candidateRequests, matchMatrix)
 
 		// Select first matching request from an account that is:
 		// - non-banned
@@ -452,7 +505,7 @@ func (run *schedulerRun) preemptRunningTasks(priority Priority, events EventSink
 						PreemptionCost:    worker.runningTask.cost[:],
 						PreemptedTaskId:   string(worker.runningTask.request.ID),
 						Priority:          int32(priority),
-						ProvisionRequired: !worker.Labels.HasAll(r.ProvisionableLabels...),
+						ProvisionRequired: !(*matchMatrix)[worker.GetLabelsHash()][r.getProvisionableLabelsHash()],
 					}))
 			events.AddEvent(
 				eventPreempted(worker.runningTask.request, worker, state, state.lastUpdateTime,
