@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "90ffc6a1_9f2e7cf5",
+        "filename": "go/src/infra/rts/cmd/rts-ml-chromium/create_model.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2022-06-15T18:53:01Z",
+      "side": 1,
+      "message": "This + the return below looks like we\u0027re going to close twice. Why don\u0027t we put f.Close in each of the error bodies before we return err instead of this defer, and then leave the f.Close at the bottom?",
+      "revId": "5ed3f17945c880fc585b3f11008f761c967b836f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "85b80e8d_a188a75f",
         "filename": "go/src/infra/rts/cmd/rts-ml-chromium/ml.go",
         "patchSetId": 9
@@ -138,6 +155,23 @@
         "endLine": 1,
         "endChar": 17
       },
+      "revId": "5ed3f17945c880fc585b3f11008f761c967b836f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc4ce243_2e46b041",
+        "filename": "go/src/infra/rts/cmd/rts-ml-chromium/select.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2022-06-15T18:53:01Z",
+      "side": 1,
+      "message": "Same as other comment: we should return f.Close() here, and not defer.",
       "revId": "5ed3f17945c880fc585b3f11008f761c967b836f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
