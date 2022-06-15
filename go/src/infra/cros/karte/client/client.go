@@ -6,6 +6,7 @@ package client
 
 import (
 	"context"
+	"time"
 
 	"go.chromium.org/luci/auth"
 	prpc "go.chromium.org/luci/grpc/prpc"
@@ -116,7 +117,8 @@ func NewCronClient(ctx context.Context, c *Config, o ...Option) (kartepb.KarteCr
 		C:    hc,
 		Host: c.karteService,
 		Options: &prpc.Options{
-			UserAgent: c.userAgent,
+			UserAgent:     c.userAgent,
+			PerRPCTimeout: 10 * time.Minute,
 		},
 	}), nil
 }
