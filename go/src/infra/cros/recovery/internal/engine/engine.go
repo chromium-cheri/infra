@@ -375,7 +375,7 @@ func (r *recoveryEngine) runDependencies(ctx context.Context, actionName string,
 	if r.args != nil {
 		if r.args.ShowSteps {
 			var step *build.Step
-			step, ctx = build.StartStep(ctx, "Run dependencies")
+			step, ctx = build.StartStep(ctx, "Dependencies")
 			defer func() { step.End(rErr) }()
 		}
 		if i, ok := r.args.Logger.(logger.LogIndenter); ok {
@@ -384,7 +384,7 @@ func (r *recoveryEngine) runDependencies(ctx context.Context, actionName string,
 		}
 	}
 	err := r.runActions(ctx, a.GetDependencies(), enableRecovery)
-	return errors.Annotate(err, "run dependencies").Err()
+	return errors.Annotate(err, "dependencies").Err()
 }
 
 // runRecoveries runs action's recoveries.
