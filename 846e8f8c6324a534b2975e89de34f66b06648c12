@@ -70,6 +70,30 @@
       },
       "revId": "846e8f8c6324a534b2975e89de34f66b06648c12",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c29df1c_a0cd6f85",
+        "filename": "go/src/infra/unifiedfleet/app/controller/drac.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-06-15T21:14:01Z",
+      "side": 1,
+      "message": "I think I checked this with the wrong version of the shivas command ... maybe I checked a version I built in an intermediate state that I didn\u0027t upload. Or maybe I rebuilt `shivas` but NOT `dev-shivas` (this is one possible problem that I\u0027m trying to fix in this CL over here (https://chromium-review.googlesource.com/c/infra/infra/+/3699079)).\n\nI\u0027m not sure exactly what happened. The text in the commit message is verbatim output of a command that I ran locally, though.",
+      "parentUuid": "308b3329_ba6a2f87",
+      "range": {
+        "startLine": 508,
+        "startChar": 9,
+        "endLine": 508,
+        "endChar": 21
+      },
+      "revId": "846e8f8c6324a534b2975e89de34f66b06648c12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
