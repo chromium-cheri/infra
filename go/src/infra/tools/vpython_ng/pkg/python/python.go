@@ -6,6 +6,9 @@ package python
 
 import (
 	_ "embed"
+	"io"
+	"os"
+	"path/filepath"
 
 	"infra/libs/cipkg"
 	"infra/libs/cipkg/builtins"
@@ -13,6 +16,7 @@ import (
 	"infra/tools/vpython_ng/pkg/common"
 
 	"go.chromium.org/luci/cipd/client/cipd/ensure"
+	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/hardcoded/chromeinfra"
 )
 
@@ -22,13 +26,13 @@ type Versions struct {
 }
 
 type Environment struct {
-	cpython    cipkg.Generator
-	virtualenv cipkg.Generator
+	CPython    cipkg.Generator
+	Virtualenv cipkg.Generator
 }
 
 func NewEnvironment(v Versions) *Environment {
 	return &Environment{
-		cpython: &builtins.CIPDEnsure{
+		CPython: &builtins.CIPDEnsure{
 			Name: "cpython",
 			Ensure: ensure.File{
 				ServiceURL: chromeinfra.CIPDServiceURL,
@@ -39,7 +43,7 @@ func NewEnvironment(v Versions) *Environment {
 				},
 			},
 		},
-		virtualenv: &builtins.CIPDEnsure{
+		Virtualenv: &builtins.CIPDEnsure{
 			Name: "virtualenv",
 			Ensure: ensure.File{
 				ServiceURL: chromeinfra.CIPDServiceURL,
@@ -63,8 +67,8 @@ func (e *Environment) Pep425Tags() cipkg.Generator {
 		Builder: common.Python3("{{.cpython}}"),
 		Args:    []string{"-c", pythonVenvBootstrapScript},
 		Dependencies: []utilities.BaseDependency{
-			{Type: cipkg.DepsHostTarget, Generator: e.cpython, Runtime: true},
-			{Type: cipkg.DepsHostTarget, Generator: e.virtualenv},
+			{Type: cipkg.DepsHostTarget, Generator: e.CPython, Runtime: true},
+			{Type: cipkg.DepsHostTarget, Generator: e.Virtualenv},
 		},
 	}
 	return &utilities.BaseGenerator{
@@ -86,9 +90,35 @@ func (e *Environment) WithWheels(wheels cipkg.Generator) cipkg.Generator {
 		Builder: common.Python3("{{.cpython}}"),
 		Args:    []string{"-c", pythonVenvBootstrapScript},
 		Dependencies: []utilities.BaseDependency{
-			{Type: cipkg.DepsHostTarget, Generator: e.cpython, Runtime: true},
-			{Type: cipkg.DepsHostTarget, Generator: e.virtualenv},
+			{Type: cipkg.DepsHostTarget, Generator: e.CPython, Runtime: true},
+			{Type: cipkg.DepsHostTarget, Generator: e.Virtualenv},
 			{Type: cipkg.DepsHostTarget, Generator: wheels},
 		},
 	}
+}
+
+func ImportCPython(subdir string) (cipkg.Generator, error) {
+	path, err := os.Executable()
+	if err != nil {
+		return nil, errors.Annotate(err, "failed to get executable").Err()
+	}
+	cpythonDir := filepath.Join(filepath.Dir(path), subdir)
+	v, err := os.Open(filepath.Join(cpythonDir, ".versions", "cpython3.cipd_version"))
+	if err != nil {
+		if os.IsNotExist(err) {
+			return nil, nil
+		}
+		return nil, errors.Annotate(err, "failed to open version file").Err()
+	}
+	defer v.Close()
+	version, err := io.ReadAll(v)
+	if err != nil {
+		return nil, errors.Annotate(err, "failed to read version file").Err()
+	}
+	return &builtins.Import{
+		Name:    "cpython",
+		Path:    cpythonDir,
+		Version: string(version),
+		Type:    builtins.ImportDirectory,
+	}, nil
 }
