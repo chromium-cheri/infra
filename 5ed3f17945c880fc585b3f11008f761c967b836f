@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bddcd3f0_1c2516a5",
+        "filename": "go/src/infra/rts/cmd/rts-ml-chromium/ml.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2022-06-15T01:09:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "85b80e8d_a188a75f",
+      "range": {
+        "startLine": 246,
+        "startChar": 10,
+        "endLine": 246,
+        "endChar": 13
+      },
+      "revId": "5ed3f17945c880fc585b3f11008f761c967b836f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a619fec3_25ac6fe3",
@@ -49,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "97f415c6_e3287e84",
+        "filename": "go/src/infra/rts/cmd/rts-ml-chromium/rts-ml-chromium.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2022-06-15T01:09:59Z",
+      "side": 1,
+      "message": "Just so I\u0027m understanding this correctly does that mean that the way rts-chromium.proto was being done was bad practice: http://shortn/_ykDSrOekjj And I\u0027m little unclear on what the package on line 7 is defining vs the option on line 9. The package I\u0027m guessing is a proto concept whereas the go_package is where the compiled .pb.go file should be packaged. But the go_package is like folder/location;package_alias?",
+      "parentUuid": "a619fec3_25ac6fe3",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 36
+      },
+      "revId": "5ed3f17945c880fc585b3f11008f761c967b836f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ab7c177b_a55ac0b6",
         "filename": "go/src/infra/rts/cmd/rts-ml-chromium/select.go",
         "patchSetId": 9
@@ -60,6 +108,30 @@
       "writtenOn": "2022-06-14T17:26:02Z",
       "side": 1,
       "message": "2022",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "5ed3f17945c880fc585b3f11008f761c967b836f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5cfa904d_8ee02a3c",
+        "filename": "go/src/infra/rts/cmd/rts-ml-chromium/select.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2022-06-15T01:09:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab7c177b_a55ac0b6",
       "range": {
         "startLine": 1,
         "startChar": 13,
