@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce99c017_98baaf50",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-06-15T23:32:44Z",
+      "side": 1,
+      "message": "this also looks like recipe code",
+      "revId": "c9038abc39a8d4657d6ecfca3b7c013c7b1484cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b568fa0_30d0e05a",
+        "filename": "recipes/recipe_modules/qemu/api.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-06-15T23:32:44Z",
+      "side": 1,
+      "message": "should use const from previous CL?",
+      "revId": "c9038abc39a8d4657d6ecfca3b7c013c7b1484cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
