@@ -346,7 +346,7 @@ func (r *recoveryEngine) runActionConditions(ctx context.Context, actionName str
 	if r.args != nil {
 		if r.args.ShowSteps {
 			var step *build.Step
-			step, ctx = build.StartStep(ctx, "Run conditions")
+			step, ctx = build.StartStep(ctx, "Conditions")
 			defer func() { step.End(err) }()
 		}
 		if i, ok := r.args.Logger.(logger.LogIndenter); ok {
@@ -359,7 +359,7 @@ func (r *recoveryEngine) runActionConditions(ctx context.Context, actionName str
 	for _, condition := range a.GetConditions() {
 		if err := r.runAction(ctx, condition, enableRecovery); err != nil {
 			log.Debugf(ctx, "Action %q: condition %q fails. Error: %s", actionName, condition, err)
-			return condition, errors.Annotate(err, "run conditions").Err()
+			return condition, errors.Annotate(err, "conditions").Err()
 		}
 	}
 	log.Debugf(ctx, "Action %q: all conditions passed.", actionName)
