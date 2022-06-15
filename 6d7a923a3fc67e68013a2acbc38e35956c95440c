@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b5fe04a_daf17d2d",
+        "filename": "go/src/infra/rts/cmd/rts-ml-chromium/create_model.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2022-06-15T18:59:09Z",
+      "side": 1,
+      "message": "Training*",
+      "revId": "6d7a923a3fc67e68013a2acbc38e35956c95440c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b9e6f27_5664cb81",
+        "filename": "go/src/infra/rts/cmd/rts-ml-chromium/ml.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2022-06-15T18:59:09Z",
+      "side": 1,
+      "message": "Is our stdout still not useful to display for debugging purposes? Too spammy was it?",
+      "revId": "6d7a923a3fc67e68013a2acbc38e35956c95440c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
