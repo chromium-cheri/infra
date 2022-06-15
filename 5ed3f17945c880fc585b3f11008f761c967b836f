@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e43acc90_6eaac21e",
+        "filename": "go/src/infra/rts/cmd/rts-ml-chromium/create_model.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2022-06-15T20:21:46Z",
+      "side": 1,
+      "message": "https://source.chromium.org/chromium/infra/infra/+/main:go/src/infra/rts/cmd/rts-chromium/create_model.go;drc\u003d7de717ee98c820c9746ed18a0c61260081cc1adb;l\u003d219\n\nThe defered return which would be expected to generate an error if the return is hit isn\u0027t used. I don\u0027t think it\u0027s the best pattern but it works and is consistent. I\u0027m going to leave it as is for now and keep it in mind",
+      "parentUuid": "49873396_0ec7ef01",
+      "revId": "5ed3f17945c880fc585b3f11008f761c967b836f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "85b80e8d_a188a75f",
@@ -244,6 +262,24 @@
       "side": 1,
       "message": "Is that in a future patch? I don\u0027t see it yet? I didn\u0027t mean here on this very line. I meant we should return f.Close() in this function.",
       "parentUuid": "522853a6_91d60b0b",
+      "revId": "5ed3f17945c880fc585b3f11008f761c967b836f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf8ba912_ca056134",
+        "filename": "go/src/infra/rts/cmd/rts-ml-chromium/select.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2022-06-15T20:21:46Z",
+      "side": 1,
+      "message": "Ah the upload failed because the upstream is closed. Should be good",
+      "parentUuid": "1e37c3a3_ce64139f",
       "revId": "5ed3f17945c880fc585b3f11008f761c967b836f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
