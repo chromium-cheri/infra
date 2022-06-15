@@ -33,6 +33,23 @@
       "message": "should use const from previous CL?",
       "revId": "c9038abc39a8d4657d6ecfca3b7c013c7b1484cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbb339b5_e7065e27",
+        "filename": "recipes/recipe_modules/qemu/api.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-06-15T23:34:13Z",
+      "side": 1,
+      "message": "see next CL for comments on this and `res`",
+      "revId": "c9038abc39a8d4657d6ecfca3b7c013c7b1484cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
