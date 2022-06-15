@@ -22,6 +22,30 @@
       },
       "revId": "ac68b6a6d9f91a1cb8a644160277218a826539d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4965a5cb_568f1fcc",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/asset/add_asset.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-06-15T20:56:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4161d025_436df791",
+      "range": {
+        "startLine": 103,
+        "startChar": 0,
+        "endLine": 107,
+        "endChar": 2
+      },
+      "revId": "ac68b6a6d9f91a1cb8a644160277218a826539d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
