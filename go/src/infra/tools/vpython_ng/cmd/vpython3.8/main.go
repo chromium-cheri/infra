@@ -38,10 +38,20 @@ func main() {
 	}
 
 	app.Must(app.LoadSpec())
+
+	// Default versions
 	env := python.NewEnvironment(python.Versions{
 		CPython:    "version:2@3.8.10.chromium.24",
 		VirtualENV: "version:2@16.7.10.chromium.7",
 	})
+
+	// Override the default cpython generator if cpython is imported
+	if cpython, err := python.ImportCPython("cpython"); err != nil {
+		app.Fatal(err)
+	} else if cpython != nil {
+		env.CPython = cpython
+	}
+
 	wheel, err := wheels.FromSpec(app.VpythonSpec, env.Pep425Tags())
 	if err != nil {
 		app.Fatal(err)
