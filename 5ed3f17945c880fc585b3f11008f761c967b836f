@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9d5d8ff_1eaa4f8c",
+        "filename": "go/src/infra/rts/cmd/rts-ml-chromium/create_model.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2022-06-15T19:12:57Z",
+      "side": 1,
+      "message": "I think this is intentional? Its copied from the existing framework and as I understand it the defer\u0027d call will ensure it closes but doesn\u0027t overwrite the returned error if there\u0027s an error before the return while the return f.Close() will let us know if there was a issue with closing the file",
+      "parentUuid": "90ffc6a1_9f2e7cf5",
+      "revId": "5ed3f17945c880fc585b3f11008f761c967b836f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "85b80e8d_a188a75f",
@@ -172,6 +190,24 @@
       "writtenOn": "2022-06-15T18:53:01Z",
       "side": 1,
       "message": "Same as other comment: we should return f.Close() here, and not defer.",
+      "revId": "5ed3f17945c880fc585b3f11008f761c967b836f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "522853a6_91d60b0b",
+        "filename": "go/src/infra/rts/cmd/rts-ml-chromium/select.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2022-06-15T19:12:57Z",
+      "side": 1,
+      "message": "We definitely can\u0027t close it here. I restructured it like the above to catch issues with Close though",
+      "parentUuid": "cc4ce243_2e46b041",
       "revId": "5ed3f17945c880fc585b3f11008f761c967b836f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
