@@ -33,6 +33,23 @@
       "message": "friendly ping",
       "revId": "032f2db27fbac9d90ea095f8febf850c80422921",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f88b43e9_071e60ec",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/host/add_host.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2022-06-15T22:03:56Z",
+      "side": 1,
+      "message": "I don\u0027t think this is the right place to use this new util as it is adding more code than before for almost the same functionality, except returning custom error message for batch add. IMO it makes sense to use the existing util for cases where we don\u0027t allow batch additions. Thoughts?",
+      "revId": "032f2db27fbac9d90ea095f8febf850c80422921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
