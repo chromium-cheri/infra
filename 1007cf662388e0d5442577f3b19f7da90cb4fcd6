@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "704afce9_e8e21dca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-06-15T22:38:09Z",
+      "side": 1,
+      "message": "LGTM ",
+      "revId": "1007cf662388e0d5442577f3b19f7da90cb4fcd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b9d44278_b39b03ac",
@@ -53,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "30632ac9_accee3d7",
+        "filename": "go/src/infra/cmd/shivas/GNUmakefile",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-06-15T22:38:09Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "73d9040d_9ddecadb",
+      "revId": "1007cf662388e0d5442577f3b19f7da90cb4fcd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "19f6115c_4cd3c17e",
@@ -84,6 +119,24 @@
       "side": 1,
       "message": "Yes, I think this should be the default. The idea here is to make the core development loop for a shivas developer (assuming they use make) as conservative as is practical.\n\nIn the core development loop, it\u0027s common to build shivas and to build dev-shivas (to talk to the local UFS instance). The shivas unit tests also run very quickly, so building them first is also convenient.\n\nRemoving the binaries first as a defensive step means that it is always correct for a developer to build shivas via `make` and then scroll up through their history to find a `dev-shivas` command and run it. If TOT doesn\u0027t build or fails a test or something, they will be left with no binary rather than a binary from a previous working version.",
       "parentUuid": "19f6115c_4cd3c17e",
+      "revId": "1007cf662388e0d5442577f3b19f7da90cb4fcd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8d37426_9b14120e",
+        "filename": "go/src/infra/cmd/shivas/GNUmakefile",
+        "patchSetId": 3
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-06-15T22:38:09Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f05fd613_1f48d6c1",
       "revId": "1007cf662388e0d5442577f3b19f7da90cb4fcd6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
