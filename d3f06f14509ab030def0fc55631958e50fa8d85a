@@ -1,0 +1,52 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a65c99b1_1d53877a",
+        "filename": "go/src/infra/appengine/poros/api/proto/asset_service.pb.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 780,
+      "author": {
+        "id": 1545038
+      },
+      "writtenOn": "2022-06-15T23:42:43Z",
+      "side": 1,
+      "message": "\u003e \"resoure\" is a possible misspelling of \"resource\".\n\nPlease fix.",
+      "parentUuid": "75b3a29e_12c03e0a",
+      "range": {
+        "startLine": 780,
+        "startChar": 44,
+        "endLine": 780,
+        "endChar": 51
+      },
+      "revId": "d3f06f14509ab030def0fc55631958e50fa8d85a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9bbd36b5_e02e8fff",
+        "filename": "go/src/infra/appengine/poros/api/proto/asset_service.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1545038
+      },
+      "writtenOn": "2022-06-15T23:42:43Z",
+      "side": 1,
+      "message": "\u003e \"resoure\" is a possible misspelling of \"resource\".\n\nPlease fix.",
+      "parentUuid": "a1c76cfa_bc5480fa",
+      "range": {
+        "startLine": 149,
+        "startChar": 44,
+        "endLine": 149,
+        "endChar": 51
+      },
+      "revId": "d3f06f14509ab030def0fc55631958e50fa8d85a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
