@@ -50,6 +50,24 @@
       "message": "I don\u0027t think this is the right place to use this new util as it is adding more code than before for almost the same functionality, except returning custom error message for batch add. IMO it makes sense to use the existing util for cases where we don\u0027t allow batch additions. Thoughts?",
       "revId": "032f2db27fbac9d90ea095f8febf850c80422921",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a46748e_5406c915",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/host/add_host.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-06-15T22:18:45Z",
+      "side": 1,
+      "message": "The original request in the bug b:193566796 is to make the workflow `$ shivas get dut -json /tmp/a.json`, edit `/tmp/a.json`, and then `$ shivas update dut -f /tmp/a.json` work.\n\nWe need to keep the output of shivas backwards compatible, so that means we have to continue to output an array.\n\nGiven that constraint, the most direct way to make this round trip is to use the array-or-object-parser here.\n\nI\u0027m not sure what the alternatives are.",
+      "parentUuid": "f88b43e9_071e60ec",
+      "revId": "032f2db27fbac9d90ea095f8febf850c80422921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
