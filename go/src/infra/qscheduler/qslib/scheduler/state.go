@@ -28,6 +28,36 @@ import (
 	"go.chromium.org/luci/common/data/stringset"
 )
 
+// match describes whether a request matches a worker and how good of a match it is.
+type match struct {
+	// match indicates if the request can run on the worker.
+	match bool
+
+	// provisionMatch indicates if the request's provisionable labels are
+	// matched by the worker
+	provisionMatch bool
+
+	// quality is a heuristic for the quality a match, used to break ties between multiple
+	// requests that can match a worker.
+	//
+	// A higher number is a better quality.
+	quality int
+}
+
+// requestAndMatch describes a matchableRequest and it's match to a particular worker.
+type requestAndMatch struct {
+	match
+	
+	matchableRequest *matchableRequest
+}
+
+type taskMatch struct {
+	taskID RequestID
+	
+	match requestAndMatch
+}
+
+
 // state represents the state of quota scheduler.
 type state struct {
 	// queuedRequests is the set of Requests that are waiting to be assigned to a
@@ -46,6 +76,9 @@ type state struct {
 	// to worker id for running tasks. This is used to optimize certain lookups, however
 	// workers is the authoritative source.
 	runningRequestsCache map[RequestID]WorkerID
+
+	// TODO(juahurta): move to state 
+	matched map[WorkerID][]taskMatch
 }
 
 // fanoutGroup identifies the group (for a given request) over which per-account

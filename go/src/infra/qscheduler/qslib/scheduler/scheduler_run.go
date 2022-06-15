@@ -138,29 +138,6 @@ func (s *Scheduler) newRun() *schedulerRun {
 	}
 }
 
-// match describes whether a request matches a worker and how good of a match it is.
-type match struct {
-	// match indicates if the request can run on the worker.
-	match bool
-
-	// provisionMatch indicates if the request's provisionable labels are
-	// matched by the worker
-	provisionMatch bool
-
-	// quality is a heuristic for the quality a match, used to break ties between multiple
-	// requests that can match a worker.
-	//
-	// A higher number is a better quality.
-	quality int
-}
-
-// requestAndMatch describes a matchableRequest and it's match to a particular worker.
-type requestAndMatch struct {
-	match
-
-	matchableRequest *matchableRequest
-}
-
 // matchList is a list a request-worker matches, that sorts by descending
 // match quality.
 type matchList []requestAndMatch
@@ -185,12 +162,12 @@ func computeMatch(w *Worker, r *TaskRequest) match {
 	if !w.Labels.HasAll(r.BaseLabels...) {
 		return match{match: false}
 	}
-	provisionMatch := w.Labels.HasAll(r.ProvisionableLabels...)
+	// provisionMatch := w.Labels.HasAll(r.ProvisionableLabels...)
 	quality := len(r.BaseLabels)
 	return match{
 		match:          true,
 		quality:        quality,
-		provisionMatch: provisionMatch,
+		provisionMatch: false,
 	}
 }
 
@@ -205,7 +182,9 @@ func (run *schedulerRun) computeIdleWorkerMatches(priority Priority) map[WorkerI
 	mChan := make(chan widAndItem, len(run.idleWorkers))
 	candidates := run.matchableRequestsPerPriority[priority]
 	for wid, w := range run.idleWorkers {
+		// Get or make []taskMatch in state
 		go func(wid WorkerID, w *Worker) {
+			// Send pointer to []taskMatch for worker.
 			matches := computeMatchList(w, candidates)
 			mChan <- widAndItem{wid: wid, matches: matches}
 		}(wid, w)
@@ -219,18 +198,34 @@ func (run *schedulerRun) computeIdleWorkerMatches(priority Priority) map[WorkerI
 
 // computeMatchList computes the match level for all given requests against a
 // single worker, and returns the matchable requests sorted by match quality.
-func computeMatchList(w *Worker, items matchableRequestList) matchList {
+// TODO(juahurta): start using workerMatchedList
+func computeMatchList(w *Worker, items matchableRequestList, workerMatchedList *[]taskMatch) matchList {
 	var matches matchList
 	end := sort.Search(len(items), func(i int) bool {
 		return items[i].req.examinedTime.After(w.modifiedTime)
 	})
 	for _, item := range items[:end] {
-		m := computeMatch(w, item.req)
-		if m.match {
-			matches = append(matches, requestAndMatch{match: m, matchableRequest: item})
+		if item.alreadyMatched{
+			continue
 		}
+		_, ok := w.matched[item.req.ID]
+		if !ok {
+			m := computeMatch(w, item.req)
+			w.matched[item.req.ID] = requestAndMatch{match: m, matchableRequest: item}
+		}
+		
+		// If it's a match and the worker isn't already running a task add it to
+		// the list.
+		if w.matched[item.req.ID].match.match{
+			matches = append(matches, w.matched[item.req.ID])
+			break
+			}
 	}
-	sort.Sort(matches)
+
+	// To keep latency down only sort if list isn't too big.
+	if len(matches) < 10000 {
+		sort.Sort(matches)
+	}
 	return matches
 }
 
@@ -246,6 +241,7 @@ func (run *schedulerRun) assignToIdleWorkers(priority Priority, matchesPerWorker
 		for _, match := range matches {
 			r := match.matchableRequest.req
 
+			// TODO(juhaurta): Remove if we pre-filter these out.
 			if match.matchableRequest.alreadyMatched {
 				continue
 			}

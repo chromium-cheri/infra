@@ -34,6 +34,7 @@ func newState(t time.Time) *state {
 		workers:              map[WorkerID]*Worker{},
 		runningRequestsCache: map[RequestID]WorkerID{},
 		lastUpdateTime:       t,
+		matched: make(map[WorkerID][]taskMatch),
 	}
 }
 
@@ -55,6 +56,7 @@ func toLabelsSlice(IDs []uint64, m map[uint64]string) []string {
 
 func newStateFromProto(sp *protos.SchedulerState) *state {
 	s := &state{}
+	s.matched = make(map[WorkerID][]taskMatch)
 	s.lastUpdateTime = tutils.Timestamp(sp.LastUpdateTime)
 	s.queuedRequests = make(map[RequestID]*TaskRequest, len(sp.QueuedRequests))
 	for rid, req := range sp.QueuedRequests {

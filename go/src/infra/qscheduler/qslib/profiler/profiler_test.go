@@ -83,7 +83,7 @@ func BenchmarkSchedulerSimulation(b *testing.B) {
 	// - is due to a combination of the limited maximum charge rate and the
 	//   fanout limit.
 	params := SimulationParams{
-		Iterations: 100,
+		Iterations: 600,
 		StateParams: StateParams{
 			LabelCorpusSize:     1000,
 			ProvisionableLabels: 50,
