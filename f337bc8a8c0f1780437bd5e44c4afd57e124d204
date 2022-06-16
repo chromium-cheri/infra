@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5a9b8af_821353f7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2022-06-16T01:50:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "43b8515a_7535e3cf",
+      "revId": "f337bc8a8c0f1780437bd5e44c4afd57e124d204",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2b10d8a5_bfde3bee",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-06-16T01:46:32Z",
       "side": 1,
       "message": "Are you also planning to add support for bluetooth peers in update dut? If so, please do it in a separate CL.",
+      "revId": "f337bc8a8c0f1780437bd5e44c4afd57e124d204",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "175db033_678878cb",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/dut/add_dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2022-06-16T01:50:31Z",
+      "side": 1,
+      "message": "Not planning on that. This is just for initial setup where we can be sure that all BTPs from 1 through n are attached. After that you may have holes in the series and such assumptions can\u0027t be made.",
+      "parentUuid": "2b10d8a5_bfde3bee",
       "revId": "f337bc8a8c0f1780437bd5e44c4afd57e124d204",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -58,6 +94,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "44f723d4_0da36602",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/dut/add_dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 618,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2022-06-16T01:50:31Z",
+      "side": 1,
+      "message": "Because `c.bluetoothPeersCount` is `unit`. Automatic enforcement of non-negative numbers.",
+      "parentUuid": "a1934d8c_33d2edab",
+      "range": {
+        "startLine": 618,
+        "startChar": 11,
+        "endLine": 618,
+        "endChar": 18
+      },
+      "revId": "f337bc8a8c0f1780437bd5e44c4afd57e124d204",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ef90962a_b293e4f0",
@@ -71,6 +131,30 @@
       "writtenOn": "2022-06-16T01:46:32Z",
       "side": 1,
       "message": "Consider validating the hostname (to check that it isn\u0027t empty, for example)",
+      "range": {
+        "startLine": 620,
+        "startChar": 41,
+        "endLine": 620,
+        "endChar": 51
+      },
+      "revId": "f337bc8a8c0f1780437bd5e44c4afd57e124d204",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "348806dc_e230207d",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/dut/add_dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 620,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2022-06-16T01:50:31Z",
+      "side": 1,
+      "message": "That already happens before here — by the time it comes here it valid.",
+      "parentUuid": "ef90962a_b293e4f0",
       "range": {
         "startLine": 620,
         "startChar": 41,
