@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cedf50c7_bda83e63",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-06-16T23:19:14Z",
+      "side": 1,
+      "message": "Not done reviewing. Some initial questions.",
+      "revId": "7f0bb992d44454bb88627b3dc68e1efec018cadf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e015586_504d87ce",
+        "filename": "go/src/infra/unifiedfleet/app/controller/tle_converter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-06-16T23:19:14Z",
+      "side": 1,
+      "message": "What kind of paths are these paths? Are they ultimately going to be used in an update mask?",
+      "range": {
+        "startLine": 36,
+        "startChar": 71,
+        "endLine": 36,
+        "endChar": 117
+      },
+      "revId": "7f0bb992d44454bb88627b3dc68e1efec018cadf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6326e436_acbcc935",
+        "filename": "go/src/infra/unifiedfleet/app/controller/tle_converter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-06-16T23:19:14Z",
+      "side": 1,
+      "message": "Why are unimplemented paths unimplemented rather than empty?",
+      "range": {
+        "startLine": 37,
+        "startChar": 72,
+        "endLine": 37,
+        "endChar": 85
+      },
+      "revId": "7f0bb992d44454bb88627b3dc68e1efec018cadf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

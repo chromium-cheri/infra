@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ea6f132_908cbf2b",
+        "filename": "go/src/infra/unifiedfleet/app/controller/tle_converter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-06-16T23:19:14Z",
+      "side": 0,
+      "message": "Was this thing with the two consecutive dots a typo originally?",
+      "range": {
+        "startLine": 35,
+        "startChar": 97,
+        "endLine": 35,
+        "endChar": 111
+      },
+      "revId": "883191158fd52de0eec0869b8d6927b161d426b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
