@@ -7,6 +7,7 @@ package main
 
 import (
 	"archive/tar"
+	"compress/gzip"
 	"context"
 	"encoding/base64"
 	"encoding/binary"
@@ -140,7 +141,18 @@ func (c *archiveServer) downloadGSToBody(ctx context.Context, bucket string, obj
 
 // extractResponseToBody extract tar from res responding body and save target file to w response body.
 func (c *archiveServer) extractResponseToBody(ctx context.Context, res *http.Response, filename string, w http.ResponseWriter) error {
-	tarReader := tar.NewReader(res.Body)
+	var tarReader *tar.Reader
+	switch res.Header.Get("Content-Type") {
+	case "application/gzip":
+		log.Println("decompress gzip:", res.Header.Get("Content-Type"))
+		inputBody, err := gzip.NewReader(res.Body)
+		if err != nil {
+			return fmt.Errorf("gzip reader failed %s", err)
+		}
+		tarReader = tar.NewReader(inputBody)
+	default:
+		tarReader = tar.NewReader(res.Body)
+	}
 	for {
 		header, err := tarReader.Next()
 		if err != nil {
