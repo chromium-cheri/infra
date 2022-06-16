@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "99ea825b_91317fbb",
+        "filename": "go/src/infra/appengine/weetbix/internal/span/init_db.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-06-16T05:17:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "75c25708_5a643f6a",
+      "revId": "3f96c77c169c6bcf6ec8020c553ede27cf9e9a72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5da9ce43_4e1e262b",
@@ -31,6 +49,30 @@
       "writtenOn": "2022-06-16T04:33:28Z",
       "side": 1,
       "message": "or inputs?",
+      "range": {
+        "startLine": 475,
+        "startChar": 11,
+        "endLine": 475,
+        "endChar": 18
+      },
+      "revId": "3f96c77c169c6bcf6ec8020c553ede27cf9e9a72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84e34d37_7bc1537c",
+        "filename": "go/src/infra/appengine/weetbix/internal/span/init_db.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-06-16T05:17:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5da9ce43_4e1e262b",
       "range": {
         "startLine": 475,
         "startChar": 11,
@@ -107,6 +149,24 @@
       "side": 1,
       "message": "This all sounds reasonable to me.  On q4 I guess you decided not to store the commit hash.  I think this makes sense for now,",
       "parentUuid": "db3f8d83_2b50ff72",
+      "revId": "3f96c77c169c6bcf6ec8020c553ede27cf9e9a72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f6e764f_8ab054f2",
+        "filename": "go/src/infra/appengine/weetbix/internal/span/init_db.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-06-16T05:17:52Z",
+      "side": 1,
+      "message": "The commit hash was an afterthought after I uploaded the CL. I have added it now.",
+      "parentUuid": "268a773c_18a9945b",
       "revId": "3f96c77c169c6bcf6ec8020c553ede27cf9e9a72",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

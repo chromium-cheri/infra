@@ -16,6 +16,24 @@
       "message": "Is this commenting not required anymore?",
       "revId": "c44dc172b331bcbdd5be9b81d665c406546bff54",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b755608_10d54a70",
+        "filename": "go/src/infra/appengine/weetbix/internal/span/init_db.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 485,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-06-16T05:17:52Z",
+      "side": 0,
+      "message": "Yes, see https://github.com/GoogleCloudPlatform/cloud-spanner-emulator/issues/32.\nIt seems to work on my machine.",
+      "parentUuid": "455d7c34_e2976041",
+      "revId": "c44dc172b331bcbdd5be9b81d665c406546bff54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
