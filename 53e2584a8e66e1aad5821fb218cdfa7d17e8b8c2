@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "363c7550_c25f3633",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/state.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2022-06-16T16:23:25Z",
+      "side": 1,
+      "message": "Note: if the worker\u0027s labels have changed since running its last request (i.e. it was provisioned with a different image), we will lose the labelMatchMap calculated from last time. However, if I\u0027m understanding this right, in the case of widespread DUT crashes and repairs (e.g. what we suspect caused Quotamageddon 2), the worker\u0027s labels should be the same for each of the many times we add it after each crash, in which case we will not have to rebuild the labelMatchMap repeatedly. This should help us scale better if many workers crash and keep bouncing back onto the scheduler.",
+      "revId": "53e2584a8e66e1aad5821fb218cdfa7d17e8b8c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
