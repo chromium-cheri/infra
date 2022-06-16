@@ -33,6 +33,24 @@
       "message": "Is our stdout still not useful to display for debugging purposes? Too spammy was it?",
       "revId": "6d7a923a3fc67e68013a2acbc38e35956c95440c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21f5954d_ec5d9ade",
+        "filename": "go/src/infra/rts/cmd/rts-ml-chromium/ml.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2022-06-16T17:08:06Z",
+      "side": 1,
+      "message": "Yeah, 10\u0027s of thousands of tests printing to the console did not help performance lol",
+      "parentUuid": "1b9e6f27_5664cb81",
+      "revId": "6d7a923a3fc67e68013a2acbc38e35956c95440c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
