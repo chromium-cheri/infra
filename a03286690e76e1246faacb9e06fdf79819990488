@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "91de20a3_3d657b47",
+        "filename": "recipes/recipe_modules/qemu/api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-06-16T22:15:30Z",
+      "side": 1,
+      "message": "The status response is a bit more complex to define the exact return type. I want it to be this way until I can figure out a python return type for it. I haven\u0027t tested in that many scenarios to be able to determine all the return types we should be expecting. And the documentation for QMP is very poor.",
+      "parentUuid": "e94fe4f9_479f41d2",
+      "revId": "a03286690e76e1246faacb9e06fdf79819990488",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8987034f_5a8d35e9",
