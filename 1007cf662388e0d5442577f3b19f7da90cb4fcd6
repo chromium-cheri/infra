@@ -244,6 +244,30 @@
       },
       "revId": "1007cf662388e0d5442577f3b19f7da90cb4fcd6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88a76aa6_0fe2afa9",
+        "filename": "go/src/infra/cmd/shivas/GNUmakefile",
+        "patchSetId": 3
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-06-16T21:59:36Z",
+      "side": 1,
+      "message": "I am not strong owner of shivas and cc @Anu to get opinion on that.",
+      "parentUuid": "f357f98e_4c39678f",
+      "range": {
+        "startLine": 6,
+        "startChar": 1,
+        "endLine": 6,
+        "endChar": 41
+      },
+      "revId": "1007cf662388e0d5442577f3b19f7da90cb4fcd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
