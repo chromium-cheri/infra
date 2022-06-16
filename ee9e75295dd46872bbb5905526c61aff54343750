@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0de2c90_3cb3a99c",
+        "filename": "appengine/monorail/tracker/issueexport.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2022-06-16T23:41:31Z",
+      "side": 1,
+      "message": "Can we link to monorail:6511?",
+      "range": {
+        "startLine": 77,
+        "startChar": 2,
+        "endLine": 77,
+        "endChar": 6
+      },
+      "revId": "ee9e75295dd46872bbb5905526c61aff54343750",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
