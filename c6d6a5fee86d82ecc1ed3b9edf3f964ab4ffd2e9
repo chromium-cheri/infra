@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6c4c139_05294c42",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2022-06-16T06:26:56Z",
+      "side": 1,
+      "message": "As discussed offline:\n1. We no longer download cpython if it\u0027s not bundled. Now it will fail with error.\n2. Update the code to make where cpython comes from very explicit.\n3. We do want to bundle the cpython in a more general way (e.g. as a package cache), but that require changing the build system, which is out of scope for this CL.",
+      "revId": "c6d6a5fee86d82ecc1ed3b9edf3f964ab4ffd2e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
