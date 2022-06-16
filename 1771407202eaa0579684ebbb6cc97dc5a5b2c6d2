@@ -68,6 +68,40 @@
       "message": "Code comments resolved. Also pulled patch and tested CL, see above comment for details.",
       "revId": "1771407202eaa0579684ebbb6cc97dc5a5b2c6d2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ae9ac54_06bddc3e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2022-06-16T04:14:28Z",
+      "side": 1,
+      "message": "LGTM % question",
+      "revId": "1771407202eaa0579684ebbb6cc97dc5a5b2c6d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4802c44_8d33d0cb",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/dut/add_dut.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 619,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2022-06-16T04:14:28Z",
+      "side": 1,
+      "message": "Is this an example? Or can it be documented elsewhere?",
+      "revId": "1771407202eaa0579684ebbb6cc97dc5a5b2c6d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
