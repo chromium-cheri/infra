@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eae4c58a_7143a47f",
+        "filename": "recipes/recipe_modules/qemu/api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-06-16T21:44:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a761260_d54f8af7",
+      "range": {
+        "startLine": 238,
+        "startChar": 6,
+        "endLine": 238,
+        "endChar": 9
+      },
+      "revId": "bf69698447222be60bdb4286d83c5704ff520976",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "adaf444f_53c919af",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3511e760_78746ed5",
+        "filename": "recipes/recipe_modules/qemu/api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-06-16T21:44:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "adaf444f_53c919af",
+      "range": {
+        "startLine": 242,
+        "startChar": 69,
+        "endLine": 242,
+        "endChar": 70
+      },
+      "revId": "bf69698447222be60bdb4286d83c5704ff520976",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "654622d2_e2fc962f",
@@ -60,6 +108,24 @@
       "writtenOn": "2022-06-15T23:33:53Z",
       "side": 1,
       "message": "what is this return type supposed to be? Why not use a python object of some sort?",
+      "revId": "bf69698447222be60bdb4286d83c5704ff520976",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "802060e5_a3dab5a2",
+        "filename": "recipes/recipe_modules/qemu/api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-06-16T21:44:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "654622d2_e2fc962f",
       "revId": "bf69698447222be60bdb4286d83c5704ff520976",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
