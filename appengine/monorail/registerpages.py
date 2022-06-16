@@ -284,14 +284,6 @@ class ServletRegistry(object):
                 issueadmin.AdminComponents,
             urls.ADMIN_VIEWS:
                 issueadmin.AdminViews,
-            urls.ISSUE_ORIGINAL:
-                issueoriginal.IssueOriginal,
-            urls.ISSUE_EXPORT:
-                issueexport.IssueExport,
-            urls.ISSUE_EXPORT_JSON:
-                issueexport.IssueExportJSON,
-            urls.ISSUE_IMPORT:
-                issueimport.IssueImport,
         })
 
     # GETs for /issues/detail are now handled by the web components page.

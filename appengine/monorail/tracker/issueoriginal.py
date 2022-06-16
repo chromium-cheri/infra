@@ -17,13 +17,14 @@ import logging
 import ezt
 
 from businesslogic import work_env
+from framework import flaskservlet
 from framework import filecontent
 from framework import permissions
 from framework import servlet
 from services import issue_svc
 
 
-class IssueOriginal(servlet.Servlet):
+class IssueOriginal(flaskservlet.FlaskServlet):
   """IssueOriginal shows an inbound email that caused an issue comment."""
 
   _PAGE_TEMPLATE = 'tracker/issue-original-page.ezt'
@@ -96,3 +97,6 @@ class IssueOriginal(servlet.Servlet):
       self.abort(404, 'comment not found')
 
     return issue, comment
+
+  def GetIssueOriginal(self, **kwargs):
+    return self.handler(**kwargs)
