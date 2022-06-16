@@ -16,6 +16,224 @@
       "message": "still need to write tests, but everything else should be done.",
       "revId": "8770263cc7695036aa316d442b9437da65cfbc0a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4cf5274b_16116f4f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-06-16T08:19:59Z",
+      "side": 1,
+      "message": "Haven\u0027t had a chance to review the full CL yet, just giving some early feedback on the proto definition.",
+      "revId": "8770263cc7695036aa316d442b9437da65cfbc0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eaa64b39_a68b33e8",
+        "filename": "go/src/infra/appengine/weetbix/proto/v1/clusters.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-06-16T08:19:59Z",
+      "side": 1,
+      "message": "nit: https://google.aip.dev/136 The name must not contain prepositions (\"for\", \"with\", etc.).\n\nThe motivation for this recommendation (I believe) is to prefer general purpose methods over purpose-specific methods, because they are easier to extend and age better.\n\nSuggestion: Name this QueryClusterMetrics or QueryClusters (depending on the name of the repeated message in the response ... see comment below).",
+      "range": {
+        "startLine": 85,
+        "startChar": 8,
+        "endLine": 85,
+        "endChar": 32
+      },
+      "revId": "8770263cc7695036aa316d442b9437da65cfbc0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eecdb643_17042c9b",
+        "filename": "go/src/infra/appengine/weetbix/proto/v1/clusters.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-06-16T08:19:59Z",
+      "side": 1,
+      "message": "nit: a comment about what this method does would be useful.",
+      "revId": "8770263cc7695036aa316d442b9437da65cfbc0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "708d9a2c_a0179449",
+        "filename": "go/src/infra/appengine/weetbix/proto/v1/clusters.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-06-16T08:19:59Z",
+      "side": 1,
+      "message": "nit: rename request and response to match updated method name as suggested above",
+      "range": {
+        "startLine": 213,
+        "startChar": 7,
+        "endLine": 213,
+        "endChar": 32
+      },
+      "revId": "8770263cc7695036aa316d442b9437da65cfbc0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "037e2b43_ba888701",
+        "filename": "go/src/infra/appengine/weetbix/proto/v1/clusters.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-06-16T08:19:59Z",
+      "side": 1,
+      "message": "The semantics of this filter field is I believe not over the response object (as would a standard AIP-160 filter be over a AIP-132 list method), but on the underlying failures.\n\nTo reflect this non-standard function, I recommend naming the field differently, e.g. failure_filter.\n\nPlease also add a comment about the expected input to this field, e.g. by referring to AIP-160.",
+      "range": {
+        "startLine": 215,
+        "startChar": 11,
+        "endLine": 215,
+        "endChar": 17
+      },
+      "revId": "8770263cc7695036aa316d442b9437da65cfbc0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac4f203e_2501ab9f",
+        "filename": "go/src/infra/appengine/weetbix/proto/v1/clusters.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-06-16T08:19:59Z",
+      "side": 1,
+      "message": "Suggest using the standard defined by AIP-132 (List methods), order_by.\nhttps://google.aip.dev/132\n\nTotally fine if we are not going to support the full feature set (e.g. multi-column sort), I would just document the limitation.\n\nPlease also add a comment about the expected input to this field, e.g. by referring to AIP-132.",
+      "range": {
+        "startLine": 216,
+        "startChar": 11,
+        "endLine": 216,
+        "endChar": 18
+      },
+      "revId": "8770263cc7695036aa316d442b9437da65cfbc0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d089e5d1_0d5b6530",
+        "filename": "go/src/infra/appengine/weetbix/proto/v1/clusters.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-06-16T08:19:59Z",
+      "side": 1,
+      "message": "nit: odd indentation",
+      "range": {
+        "startLine": 217,
+        "startChar": 0,
+        "endLine": 217,
+        "endChar": 1
+      },
+      "revId": "8770263cc7695036aa316d442b9437da65cfbc0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60bd2725_428af246",
+        "filename": "go/src/infra/appengine/weetbix/proto/v1/clusters.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-06-16T08:19:59Z",
+      "side": 1,
+      "message": "See above, the AIP-132 order_by field discusses how sort orders can be handled.",
+      "range": {
+        "startLine": 217,
+        "startChar": 6,
+        "endLine": 217,
+        "endChar": 20
+      },
+      "revId": "8770263cc7695036aa316d442b9437da65cfbc0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0218834d_4571dd80",
+        "filename": "go/src/infra/appengine/weetbix/proto/v1/clusters.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-06-16T08:19:59Z",
+      "side": 1,
+      "message": "optional: This is fine as-is as I don\u0027t see a need for a Query method that returns the full cluster.\n\nThat said, there is an option to name this simply \"message Cluster\", and populate only this limited set of fields by adding a view enumeration to QueryClusters that only allows selection of the basic view for the time being.\nSee https://google.aip.dev/157 (partial responses).",
+      "range": {
+        "startLine": 224,
+        "startChar": 8,
+        "endLine": 224,
+        "endChar": 22
+      },
+      "revId": "8770263cc7695036aa316d442b9437da65cfbc0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "661e3024_ecec9fd7",
+        "filename": "go/src/infra/appengine/weetbix/proto/v1/clusters.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-06-16T08:19:59Z",
+      "side": 1,
+      "message": "nit: odd indentation",
+      "range": {
+        "startLine": 227,
+        "startChar": 0,
+        "endLine": 227,
+        "endChar": 1
+      },
+      "revId": "8770263cc7695036aa316d442b9437da65cfbc0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
