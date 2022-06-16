@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ef3b65b_3b42a7df",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/invalid_input_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2022-06-16T22:07:23Z",
+      "side": 0,
+      "message": "I removed this since using a numeric index seems pretty unreliable if we have more default labels. `ShouldContainKey` seems to verify the key existence already. Is there a reason we need `freeform-key` to be the second key in the index?",
+      "range": {
+        "startLine": 62,
+        "startChar": 6,
+        "endLine": 62,
+        "endChar": 30
+      },
+      "revId": "b3f3fa121cc956fcd89e4dc2455bcce16cbcdc1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
