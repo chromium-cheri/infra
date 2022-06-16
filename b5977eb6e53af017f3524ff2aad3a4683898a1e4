@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "86f9dede_74444829",
+        "filename": "go/src/infra/cros/karte/client/client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-06-16T21:47:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc34a1ea_3e2519b1",
+      "range": {
+        "startLine": 121,
+        "startChar": 3,
+        "endLine": 121,
+        "endChar": 35
+      },
+      "revId": "b5977eb6e53af017f3524ff2aad3a4683898a1e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4abca910_852ced01",
@@ -54,6 +78,24 @@
       "writtenOn": "2022-06-16T21:31:21Z",
       "side": 1,
       "message": "same",
+      "revId": "b5977eb6e53af017f3524ff2aad3a4683898a1e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "783a50d3_a88ddda6",
+        "filename": "go/src/infra/cros/karte/cmd/karteserver/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-06-16T21:47:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4abca910_852ced01",
       "revId": "b5977eb6e53af017f3524ff2aad3a4683898a1e4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
