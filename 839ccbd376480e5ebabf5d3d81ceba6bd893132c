@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6e91221_7f66c1bb",
+        "filename": "go/src/infra/cros/karte/internal/frontend/frontend.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-06-16T18:07:20Z",
+      "side": 1,
+      "message": "You may want to apply https://pkg.go.dev/go.chromium.org/luci/grpc/grpcutil#WrapIfTransient if you want the cron engine to retry the request if it fails with e.g. Internal grpc error.",
+      "range": {
+        "startLine": 355,
+        "startChar": 6,
+        "endLine": 355,
+        "endChar": 9
+      },
+      "revId": "839ccbd376480e5ebabf5d3d81ceba6bd893132c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
