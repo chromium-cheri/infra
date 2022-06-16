@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61a9606d_3ae9d41e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-06-16T15:43:05Z",
+      "side": 1,
+      "message": "Re +1 modulo comments",
+      "revId": "3663eb79070bcc6c635c3622e7bdec9745f3725f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6c5aa82_db29ff73",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/components/ufs/ufs_client_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-06-16T15:43:05Z",
+      "side": 1,
+      "message": "Please remove this blank line",
+      "revId": "3663eb79070bcc6c635c3622e7bdec9745f3725f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee59ac9d_317c6df6",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/components/ufs/ufs_client_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-06-16T15:43:05Z",
+      "side": 1,
+      "message": "Please move this next to the place where the error was generated.",
+      "revId": "3663eb79070bcc6c635c3622e7bdec9745f3725f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66b04317_a4b6b6cf",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/components/ufs/ufs_client_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-06-16T15:43:05Z",
+      "side": 1,
+      "message": "Please use GetName.",
+      "range": {
+        "startLine": 78,
+        "startChar": 12,
+        "endLine": 78,
+        "endChar": 17
+      },
+      "revId": "3663eb79070bcc6c635c3622e7bdec9745f3725f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0102033b_febde390",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/components/ufs/ufs_client_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-06-16T15:43:05Z",
+      "side": 1,
+      "message": "Please use GetName.",
+      "range": {
+        "startLine": 86,
+        "startChar": 12,
+        "endLine": 86,
+        "endChar": 15
+      },
+      "revId": "3663eb79070bcc6c635c3622e7bdec9745f3725f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
