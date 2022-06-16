@@ -41,9 +41,6 @@ func boolPeripheralsConverter(dims Dimensions, ls *inventory.SchedulableLabels) 
 	if p.GetChameleon() {
 		dims["label-chameleon"] = []string{"True"}
 	}
-	if p.GetConductive() {
-		dims["label-conductive"] = []string{"True"}
-	}
 	if p.GetHuddly() {
 		dims["label-huddly"] = []string{"True"}
 	}
@@ -61,6 +58,12 @@ func boolPeripheralsConverter(dims Dimensions, ls *inventory.SchedulableLabels) 
 	}
 	if p.GetRouter_802_11Ax() {
 		dims["label-router_802_11ax"] = []string{"True"}
+	}
+
+	if p.GetConductive() {
+		dims["label-conductive"] = []string{"True"}
+	} else {
+		dims["label-conductive"] = []string{"False"}
 	}
 }
 

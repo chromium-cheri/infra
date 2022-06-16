@@ -36,6 +36,17 @@ var prettyConfig = &pretty.Config{
 	TrackCycles: true,
 }
 
+var baseExpectedLabels = []string{
+	"label-conductive:False",
+}
+
+var baseBBDims = []*buildbucket_pb.RequestedDimension{
+	{
+		Key:   "label-conductive",
+		Value: "False",
+	},
+}
+
 func TestBuilderID(t *testing.T) {
 	Convey("Given request arguments that specify a builder ID", t, func() {
 		id := buildbucket_pb.BuilderID{
@@ -75,9 +86,9 @@ func TestDimensionsBB(t *testing.T) {
 			So(err, ShouldBeNil)
 			So(req, ShouldNotBeNil)
 			Convey("then request should have correct dimensions.", func() {
-				So(req.Dimensions, ShouldHaveLength, 5)
+				So(req.Dimensions, ShouldHaveLength, 6)
 
-				want := []*buildbucket_pb.RequestedDimension{
+				want := append(baseBBDims, []*buildbucket_pb.RequestedDimension{
 					{
 						Key:        "provisionable-k2",
 						Value:      "v2",
@@ -100,7 +111,8 @@ func TestDimensionsBB(t *testing.T) {
 						Key:   "label-model",
 						Value: "foo-model_2",
 					},
-				}
+				}...,
+				)
 
 				So(sortBBDimensions(req.Dimensions), ShouldResembleProto, sortBBDimensions(want))
 			})
@@ -419,15 +431,15 @@ func TestProvisionableDimensions(t *testing.T) {
 				// Second slice (fallback) requires only non-provisionable dimensions.
 				s0 := req.TaskSlices[0]
 				s1 := req.TaskSlices[1]
-				So(s0.Properties.Dimensions, ShouldHaveLength, 6)
-				So(s1.Properties.Dimensions, ShouldHaveLength, 4)
+				So(s0.Properties.Dimensions, ShouldHaveLength, 7)
+				So(s1.Properties.Dimensions, ShouldHaveLength, 5)
 
-				s1Expect := toStringPairs([]string{
+				s1Expect := toStringPairs(append(baseExpectedLabels, []string{
 					"pool:ChromeOSSkylab",
 					"dut_state:ready",
 					fmt.Sprintf("label-model:%s", model),
 					"k1:v1",
-				})
+				}...))
 				diff := prettyConfig.Compare(sortDimensions(s1.Properties.Dimensions), sortDimensions(s1Expect))
 				So(diff, ShouldBeEmpty)
 
@@ -502,7 +514,7 @@ func TestStaticDimensions(t *testing.T) {
 		{
 			Tag:  "empty args",
 			Args: &request.Args{},
-			Want: toStringPairs([]string{"pool:ChromeOSSkylab"}),
+			Want: toStringPairs(append(baseExpectedLabels, []string{"pool:ChromeOSSkylab"}...)),
 		},
 		{
 			Tag: "one schedulable label",
@@ -511,21 +523,27 @@ func TestStaticDimensions(t *testing.T) {
 					Model: stringPtr("some_model"),
 				},
 			},
-			Want: toStringPairs([]string{"pool:ChromeOSSkylab", "label-model:some_model"}),
+			Want: toStringPairs(append(baseExpectedLabels,
+				[]string{"pool:ChromeOSSkylab", "label-model:some_model"}...,
+			)),
 		},
 		{
 			Tag: "one dimension",
 			Args: &request.Args{
 				Dimensions: []string{"some:value"},
 			},
-			Want: toStringPairs([]string{"pool:ChromeOSSkylab", "some:value"}),
+			Want: toStringPairs(append(baseExpectedLabels,
+				[]string{"pool:ChromeOSSkylab", "some:value"}...,
+			)),
 		},
 		{
 			Tag: "one provisionable dimension",
 			Args: &request.Args{
 				ProvisionableDimensions: []string{"cros-version:value"},
 			},
-			Want: toStringPairs([]string{"pool:ChromeOSSkylab"}),
+			Want: toStringPairs(append(baseExpectedLabels,
+				[]string{"pool:ChromeOSSkylab"}...,
+			)),
 		},
 		{
 			Tag: "one of each",
@@ -536,7 +554,9 @@ func TestStaticDimensions(t *testing.T) {
 				Dimensions:              []string{"some:value"},
 				ProvisionableDimensions: []string{"cros-version:value"},
 			},
-			Want: toStringPairs([]string{"pool:ChromeOSSkylab", "label-model:some_model", "some:value"}),
+			Want: toStringPairs(append(baseExpectedLabels,
+				[]string{"pool:ChromeOSSkylab", "label-model:some_model", "some:value"}...,
+			)),
 		},
 		{
 			Tag: "Multi-DUTs without duplicate board/model",
@@ -554,7 +574,9 @@ func TestStaticDimensions(t *testing.T) {
 					},
 				},
 			},
-			Want: toStringPairs([]string{"pool:ChromeOSSkylab", "label-board:coral", "label-model:babytiger", "some:value", "label-board:eve", "label-model:eve"}),
+			Want: toStringPairs(append(baseExpectedLabels,
+				[]string{"pool:ChromeOSSkylab", "label-board:coral", "label-model:babytiger", "some:value", "label-board:eve", "label-model:eve"}...,
+			)),
 		},
 		{
 			Tag: "Multi-DUTs with duplicate board/model",
@@ -572,7 +594,9 @@ func TestStaticDimensions(t *testing.T) {
 					},
 				},
 			},
-			Want: toStringPairs([]string{"pool:ChromeOSSkylab", "label-board:coral", "label-model:babytiger", "some:value", "label-board:coral_2", "label-model:babytiger_2"}),
+			Want: toStringPairs(append(baseExpectedLabels,
+				[]string{"pool:ChromeOSSkylab", "label-board:coral", "label-model:babytiger", "some:value", "label-board:coral_2", "label-model:babytiger_2"}...,
+			)),
 		},
 	}
 
