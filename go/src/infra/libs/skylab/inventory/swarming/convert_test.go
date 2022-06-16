@@ -418,12 +418,22 @@ var fullDimensions = Dimensions{
 	"label-working_bluetooth_btpeer": {"1", "2", "3"},
 }
 
+// getBaseExpectedDims returns the base case dims for when calling Convert.
+func getBaseExpectedDims() Dimensions {
+	return Dimensions{
+		"label-conductive": {"False"},
+	}
+}
+
 func TestConvertEmpty(t *testing.T) {
 	t.Parallel()
 	ls := inventory.SchedulableLabels{}
 	got := Convert(&ls)
-	if len(got) > 0 {
-		t.Errorf("Got nonempty dimensions %#v", got)
+	if diff := prettyConfig.Compare(getBaseExpectedDims(), got); diff != "" {
+		t.Errorf(
+			"Convert base labels %#v got labels differ -want +got, %s",
+			getBaseExpectedDims(),
+			diff)
 	}
 }
 
@@ -456,15 +466,13 @@ func TestConvertServoStateWorking(t *testing.T) {
 	for _, testCase := range servoStateConvertStateCases {
 		t.Run("State value is "+string(testCase.stateValue), func(t *testing.T) {
 			var ls inventory.SchedulableLabels
-			var dims Dimensions
+			dims := getBaseExpectedDims()
 			protoText := fmt.Sprintf(`peripherals: { servo_state: %v}`, testCase.stateValue)
 			if err := proto.UnmarshalText(protoText, &ls); err != nil {
 				t.Fatalf("Error unmarshalling example text: %s", err)
 			}
-			if testCase.expectedEmpty {
-				dims = Dimensions{}
-			} else {
-				dims = Dimensions{"label-servo_state": {testCase.expectValue}}
+			if !testCase.expectedEmpty {
+				dims["label-servo_state"] = []string{testCase.expectValue}
 			}
 			got := Convert(&ls)
 			if diff := prettyConfig.Compare(dims, got); diff != "" {
@@ -547,7 +555,7 @@ const fullTextProtoSpecial = `
 variant: ""
 `
 
-var fullDimensionsSpecial = Dimensions{}
+var fullDimensionsSpecial = getBaseExpectedDims()
 
 func TestConvertSpecial(t *testing.T) {
 	t.Parallel()

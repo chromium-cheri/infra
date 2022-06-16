@@ -9,6 +9,7 @@ import (
 	"compress/zlib"
 	"context"
 	"encoding/base64"
+	"sort"
 	"testing"
 
 	"github.com/golang/mock/gomock"
@@ -59,6 +60,17 @@ func (f *fakeSwarming) addBot(board string) {
 	f.botsByBoard[board] = true
 }
 
+var baseExpectedLabels = []types.TaskDimKeyVal{
+	{Key: "label-conductive", Val: "False"},
+}
+
+func sortTaskDims(dims []types.TaskDimKeyVal) []types.TaskDimKeyVal {
+	sort.SliceStable(dims, func(i, j int) bool {
+		return dims[i].Key < dims[j].Key || (dims[i].Key == dims[j].Key && dims[i].Val < dims[j].Val)
+	})
+	return dims
+}
+
 func TestNonExistentBot(t *testing.T) {
 	Convey("When arguments ask for a non-existent bot", t, func() {
 		swarming := newFakeSwarming()
@@ -71,14 +83,16 @@ func TestNonExistentBot(t *testing.T) {
 		var args request.Args
 		args.SchedulableLabels = &inventory.SchedulableLabels{}
 		addBoard(&args, "nonexistent-board")
-		expectedRejectedTaskDims := []types.TaskDimKeyVal{
-			{Key: "label-board", Val: "nonexistent-board"},
-			{Key: "pool", Val: "ChromeOSSkylab"},
-		}
+		expectedRejectedTaskDims := append(baseExpectedLabels,
+			[]types.TaskDimKeyVal{
+				{Key: "label-board", Val: "nonexistent-board"},
+				{Key: "pool", Val: "ChromeOSSkylab"},
+			}...,
+		)
 		Convey("the validation fails.", func() {
 			botExists, rejectedTaskDims, err := skylab.ValidateArgs(ctx, &args)
 			So(err, ShouldBeNil)
-			So(rejectedTaskDims, ShouldResemble, expectedRejectedTaskDims)
+			So(sortTaskDims(rejectedTaskDims), ShouldResemble, sortTaskDims(expectedRejectedTaskDims))
 			So(botExists, ShouldBeFalse)
 			So(loggerOutput(ml, logging.Warning), ShouldContainSubstring, "nonexistent-board")
 		})

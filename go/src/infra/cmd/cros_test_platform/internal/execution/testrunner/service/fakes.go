@@ -92,6 +92,7 @@ func NewBotsAwareFakeClient(bots ...stringset.Set) BotsAwareFakeClient {
 	// Required on all test_runner bots.
 	for _, b := range bots {
 		b.Add("pool:ChromeOSSkylab")
+		b.Add("label-conductive:False")
 	}
 	return BotsAwareFakeClient{
 		Bots: bots,
