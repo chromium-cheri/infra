@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "94d8d1d6_9250caeb",
+        "filename": "recipes/recipe_modules/qemu/api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-06-16T22:25:27Z",
+      "side": 1,
+      "message": "Oh, I see you\u0027re returning stdout; that\u0027s better than returning `res`... however the exception case returns a dict. How do you plan for calling code to actually handle this?",
+      "parentUuid": "91de20a3_3d657b47",
+      "revId": "a03286690e76e1246faacb9e06fdf79819990488",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8987034f_5a8d35e9",
