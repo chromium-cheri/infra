@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "811948d1_f1c1e3ec",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/components/ufs/ufs_client.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2022-06-16T15:32:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a22d89d8_99e08d95",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 2
+      },
+      "revId": "cede57eb49e2665b5b98aae7a6b6c0934d273856",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bfb52a37_218b9f88",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1842e71_b0ac1b65",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/components/ufs/ufs_client.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2022-06-16T15:32:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bfb52a37_218b9f88",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 2
+      },
+      "revId": "cede57eb49e2665b5b98aae7a6b6c0934d273856",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b1f16fb6_e22a1c72",
@@ -77,6 +125,30 @@
       "writtenOn": "2022-06-16T15:23:52Z",
       "side": 1,
       "message": "Inside protos pleasse use `.GetName()` instead of `Name` unless you\u0027re assigning to a field.",
+      "range": {
+        "startLine": 62,
+        "startChar": 35,
+        "endLine": 62,
+        "endChar": 39
+      },
+      "revId": "cede57eb49e2665b5b98aae7a6b6c0934d273856",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a71241d_1813b094",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/components/ufs/ufs_client_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2022-06-16T15:32:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b1f16fb6_e22a1c72",
       "range": {
         "startLine": 62,
         "startChar": 35,
