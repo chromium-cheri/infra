@@ -111,6 +111,30 @@
       },
       "revId": "63b2b419fe512258bae2506a70bd0f5be7bd9efb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2bd3fca_add18c3d",
+        "filename": "go/src/infra/cros/recovery/config/audit.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-06-16T21:27:07Z",
+      "side": 1,
+      "message": "please point to the CL which made it as in code it is still fail-able",
+      "parentUuid": "78cabc3e_09d94e79",
+      "range": {
+        "startLine": 43,
+        "startChar": 2,
+        "endLine": 43,
+        "endChar": 28
+      },
+      "revId": "63b2b419fe512258bae2506a70bd0f5be7bd9efb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
