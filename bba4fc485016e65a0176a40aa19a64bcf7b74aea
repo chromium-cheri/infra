@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "555aaaa0_22622593",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/testrunner/service/client_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-06-16T15:47:54Z",
+      "side": 1,
+      "message": "Are there any circumstances under which a bot is expected not to have a value for `label-conductive`?",
+      "revId": "bba4fc485016e65a0176a40aa19a64bcf7b74aea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
