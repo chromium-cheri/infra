@@ -1,0 +1,113 @@
+// Copyright 2022 The Chromium Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+// cacheserver command is fleetware cache service tool
+package main
+
+import (
+	"context"
+	"encoding/base64"
+	"encoding/binary"
+	"flag"
+	"fmt"
+	"io"
+	"log"
+	"net/http"
+	"strconv"
+	"strings"
+	"time"
+
+	"cloud.google.com/go/storage"
+	"google.golang.org/api/option"
+)
+
+type archiveServer struct {
+	credentialFile string
+	url            string
+	cacheServerURL string
+}
+
+func main() {
+	if err := innerMain(); err != nil {
+		log.Fatalf("Exiting due to an error: %s", err)
+	}
+	log.Printf("Exiting successfully")
+}
+
+func innerMain() error {
+	c := &archiveServer{
+		credentialFile: *flag.String("credential-file", "", "credential json file. Example: ./service-credential.json"),
+		url:            *flag.String("url", "127.0.0.1:8080", "archive server url e.g http://localhost:8080"),
+		cacheServerURL: *flag.String("cache-server-url", "127.0.0.1:8082", "cache-server url e.g http://localhost:8082"),
+	}
+	flag.Parse()
+	mux := http.NewServeMux()
+	mux.HandleFunc("/", c.downloadHandler)
+	log.Println("starting archive-server:")
+	err := http.ListenAndServe(c.url, mux)
+	return err
+}
+
+func (c *archiveServer) downloadHandler(w http.ResponseWriter, r *http.Request) {
+	log.Printf("Run request: %s", r.URL.Path)
+	fields := strings.Split(r.URL.Path, "/")
+	if len(fields) < 2 {
+		w.WriteHeader(http.StatusBadRequest)
+		return
+	}
+	action := fields[1]
+	bucket := fields[2]
+	object := strings.Join(fields[3:], "/")
+	query := r.URL.RawQuery
+	queryFile := r.URL.Query().Get("file")
+	log.Println("query:", query, "bucket:", bucket, "object:", object, "file:", queryFile)
+	switch action {
+	case "download":
+		if queryFile == "" {
+			if err := c.downloadGSToBody(r.Context(), bucket, object, w); err != nil {
+				//TODO(bniche): handle object do not exist case.
+				w.WriteHeader(http.StatusInternalServerError)
+				io.WriteString(w, err.Error())
+
+			}
+		} else {
+			w.WriteHeader(http.StatusBadRequest)
+			io.WriteString(w, fmt.Sprintf("download does not support file query. %s", query))
+		}
+	default:
+		w.WriteHeader(http.StatusBadRequest)
+	}
+	return
+}
+
+// downloadGSToBody download gs object and write to http response body.
+func (c *archiveServer) downloadGSToBody(ctx context.Context, bucket string, object string, w http.ResponseWriter) error {
+	client, err := storage.NewClient(ctx, option.WithCredentialsFile(c.credentialFile))
+	if err != nil {
+		return fmt.Errorf("storage client failed: %v", err)
+	}
+	defer client.Close()
+	ctx, cancel := context.WithTimeout(ctx, time.Second*30)
+	defer cancel()
+	rc, err := client.Bucket(bucket).Object(object).NewReader(ctx)
+	if err != nil {
+		return fmt.Errorf("reader failed: %v", err)
+	}
+	defer rc.Close()
+	objAttr, err := client.Bucket(bucket).Object(object).Attrs(ctx)
+	if err != nil {
+		return fmt.Errorf("object attribute failed: %v", err)
+	}
+	w.Header().Set("Content-Type", rc.Attrs.ContentType)
+	w.Header().Set("Content-Hash-MD5", base64.StdEncoding.EncodeToString(objAttr.MD5))
+	b := make([]byte, 4)
+	binary.BigEndian.PutUint32(b, objAttr.CRC32C)
+	w.Header().Set("Content-Hash-CRC32C", base64.StdEncoding.EncodeToString(b))
+	w.Header().Set("Content-Length", strconv.FormatInt(rc.Attrs.Size, 10))
+	w.WriteHeader(http.StatusOK)
+	if _, err := io.Copy(w, rc); err != nil {
+		return fmt.Errorf("copy to body failed: %s", err)
+	}
+	return nil
+}
