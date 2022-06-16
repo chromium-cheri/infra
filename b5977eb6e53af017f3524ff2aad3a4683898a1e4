@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc34a1ea_3e2519b1",
+        "filename": "go/src/infra/cros/karte/client/client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-06-16T21:31:21Z",
+      "side": 1,
+      "message": "please add small local detail why 10 minutes. even if that is just experimental value,\nIs the plan to extract it to configs of service?",
+      "range": {
+        "startLine": 121,
+        "startChar": 3,
+        "endLine": 121,
+        "endChar": 35
+      },
+      "revId": "b5977eb6e53af017f3524ff2aad3a4683898a1e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4abca910_852ced01",
+        "filename": "go/src/infra/cros/karte/cmd/karteserver/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-06-16T21:31:21Z",
+      "side": 1,
+      "message": "same",
+      "revId": "b5977eb6e53af017f3524ff2aad3a4683898a1e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
