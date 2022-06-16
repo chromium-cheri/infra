@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "2c7ad16e_cfd72555",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-06-16T03:00:08Z",
+      "side": 1,
+      "message": "Resolving based on in-person conversation. Added comments in a comment explaining how the CL was tested.",
+      "parentUuid": "ac15c181_771400f0",
+      "revId": "1771407202eaa0579684ebbb6cc97dc5a5b2c6d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "aeb4ec0d_205e3d07",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -31,6 +49,23 @@
       "writtenOn": "2022-06-16T02:59:17Z",
       "side": 1,
       "message": "The following script validates Ashish\u0027s change:\n\n```\n(./dev-shivas delete asset -name aaa 2\u003e/dev/null; ./dev-shivas add asset -name aaa -rack aaa -type dut -zone chromeos1) \u0026\u0026 ./dev-shivas add dut -name bbb -asset aaa -model eve -board eve -btpn 3\n```\n\nIt produces the following output.\n\nThis change worked end to end and produced raspberry pi bluetooth peers with the expected names.\n\n```\nSuccessfully added the asset:  aaa\nUsing PARIS flow for repair\n{\n        \"name\": \"bbb\",\n        \"machineLsePrototype\": \"\",\n        \"hostname\": \"bbb\",\n        \"chromeosMachineLse\": {\n                \"deviceLse\": {\n                        \"config\": null,\n                        \"rpmInterface\": null,\n                        \"networkDeviceInterface\": null,\n                        \"dut\": {\n                                \"hostname\": \"bbb\",\n                                \"peripherals\": {\n                                        \"servo\": {\n                                                \"servoHostname\": \"\",\n                                                \"servoPort\": 0,\n                                                \"servoSerial\": \"\",\n                                                \"servoType\": \"\",\n                                                \"servoSetup\": \"SERVO_SETUP_REGULAR\",\n                                                \"servoTopology\": null,\n                                                \"servoFwChannel\": \"SERVO_FW_STABLE\",\n                                                \"servoComponent\": [],\n                                                \"dockerContainerName\": \"\",\n                                                \"usbDrive\": null\n                                        },\n                                        \"chameleon\": {\n                                                \"chameleonPeripherals\": [],\n                                                \"audioBoard\": false\n                                        },\n                                        \"rpm\": {\n                                                \"powerunitName\": \"\",\n                                                \"powerunitOutlet\": \"\"\n                                        },\n                                        \"connectedCamera\": [],\n                                        \"audio\": {\n                                                \"audioBox\": false,\n                                                \"atrus\": false,\n                                                \"audioCable\": false\n                                        },\n                                        \"wifi\": {\n                                                \"wificell\": false,\n                                                \"antennaConn\": \"CONN_UNKNOWN\",\n                                                \"router\": \"ROUTER_UNSPECIFIED\",\n                                                \"wifiRouters\": [],\n                                                \"features\": []\n                                        },\n                                        \"touch\": {\n                                                \"mimo\": false\n                                        },\n                                        \"carrier\": \"\",\n                                        \"camerabox\": false,\n                                        \"chaos\": false,\n                                        \"cable\": [],\n                                        \"cameraboxInfo\": {\n                                                \"facing\": \"FACING_UNKNOWN\",\n                                                \"light\": \"LIGHT_UNKNOWN\"\n                                        },\n                                        \"smartUsbhub\": false,\n                                        \"cameraRoiBack\": false,\n                                        \"cameraRoiFront\": false,\n                                        \"bluetoothPeers\": [\n                                                {\n                                                        \"raspberryPi\": {\n                                                                \"hostname\": \"bbb-btpeer1\",\n                                                                \"state\": \"UNKNOWN\"\n                                                        }\n                                                },\n                                                {\n                                                        \"raspberryPi\": {\n                                                                \"hostname\": \"bbb-btpeer2\",\n                                                                \"state\": \"UNKNOWN\"\n                                                        }\n                                                },\n                                                {\n                                                        \"raspberryPi\": {\n                                                                \"hostname\": \"bbb-btpeer3\",\n                                                                \"state\": \"UNKNOWN\"\n                                                        }\n                                                }\n                                        ]\n                                },\n                                \"criticalPools\": [],\n                                \"pools\": [\n                                        \"DUT_POOL_QUOTA\"\n                                ],\n                                \"licenses\": [],\n                                \"modeminfo\": null,\n                                \"siminfo\": []\n                        }\n                }\n        },\n        \"machines\": [\n                \"aaa\"\n        ],\n        \"updateTime\": \"2022-06-16T02:57:41.720330275Z\",\n        \"nic\": \"\",\n        \"vlan\": \"\",\n        \"ip\": \"\",\n        \"rack\": \"aaa\",\n        \"manufacturer\": \"\",\n        \"tags\": [],\n        \"zone\": \"ZONE_CHROMEOS1\",\n        \"deploymentTicket\": \"\",\n        \"description\": \"\",\n        \"resourceState\": \"STATE_REGISTERED\",\n        \"schedulable\": false,\n        \"ownership\": null\n}\n```",
+      "revId": "1771407202eaa0579684ebbb6cc97dc5a5b2c6d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b419987c_5cff51ba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-06-16T03:00:08Z",
+      "side": 1,
+      "message": "Code comments resolved. Also pulled patch and tested CL, see above comment for details.",
       "revId": "1771407202eaa0579684ebbb6cc97dc5a5b2c6d2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
