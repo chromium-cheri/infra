@@ -327,9 +327,11 @@ func TestAssetConfigWithValidDetails(t *testing.T) {
 		So(len(assetConfig.Resources), ShouldEqual, 1)
 
 		So(assetConfig.Resources[0].ResourceId, ShouldEqual, resource.ResourceId)
+		So(assetConfig.Resources[0].Description, ShouldEqual, resource.Description)
 		So(assetConfig.Resources[0].OperatingSystem, ShouldEqual, resource.OperatingSystem)
 		So(assetConfig.Resources[0].AliasName, ShouldEqual, assetResource.AliasName)
-		So(assetConfig.Resources[0].MachineType, ShouldEqual, resource.Name)
+		So(assetConfig.Resources[0].ResourceName, ShouldEqual, resource.Name)
+		So(assetConfig.Resources[0].ResourceType, ShouldEqual, resource.Type)
 	})
 }
 
@@ -385,4 +387,21 @@ func generateAssetAndResources(ctx context.Context) (*proto.AssetModel, *proto.A
 	}
 
 	return asset.Asset, assetResource, resource, nil
+}
+
+func TestGetAssetType(t *testing.T) {
+	ctx := memory.Use(context.Background())
+	assetRequest := mockCreateAssetRequest("Test Asset", "Test Asset description", "active_directory", []*proto.AssetResourceModel{})
+	Convey("Get Asset Type", t, func() {
+		handler := &AssetHandler{}
+		response, err := handler.Create(ctx, assetRequest)
+		So(err, ShouldBeNil)
+		getRequest := &proto.GetAssetRequest{
+			AssetId: response.GetAsset().GetAssetId(),
+		}
+		readEntity, err := handler.Get(ctx, getRequest)
+		So(err, ShouldBeNil)
+
+		So(response.Asset.GetAssetType(), ShouldEqual, readEntity.GetAssetType())
+	})
 }
