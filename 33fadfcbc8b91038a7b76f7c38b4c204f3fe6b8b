@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9477be12_a3397e67",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler_run.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2022-06-16T19:27:30Z",
+      "side": 1,
+      "message": "major facepalm moment, why hasn\u0027t it always been that way? Nice catch.",
+      "parentUuid": "2262fb60_6076692d",
+      "range": {
+        "startLine": 287,
+        "startChar": 25,
+        "endLine": 287,
+        "endChar": 57
+      },
+      "revId": "33fadfcbc8b91038a7b76f7c38b4c204f3fe6b8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a3057b7b_eaa76e24",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-06-16T17:31:35Z",
       "side": 1,
       "message": "same as above:\n\nYou should use the `provisionMatch` field in `match` since `matchesProvisionableLabels()` has been used already to calculate the value.",
+      "range": {
+        "startLine": 468,
+        "startChar": 25,
+        "endLine": 468,
+        "endChar": 62
+      },
+      "revId": "33fadfcbc8b91038a7b76f7c38b4c204f3fe6b8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55e37f0d_f5fbf9b9",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler_run.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2022-06-16T19:27:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a3057b7b_eaa76e24",
       "range": {
         "startLine": 468,
         "startChar": 25,
