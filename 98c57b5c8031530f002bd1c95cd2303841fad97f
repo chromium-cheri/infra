@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "35e064ac_dae8a3bd",
+        "filename": "recipes/recipe_modules/qemu/api.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-06-16T01:52:59Z",
+      "side": 1,
+      "message": "Made it a global var. I don\u0027t think we\u0027ll end up having to run more than one VM at any given time on a bot.",
+      "parentUuid": "6dc867cc_5980cd14",
+      "revId": "98c57b5c8031530f002bd1c95cd2303841fad97f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0845e29b_24d1b9ee",
@@ -48,6 +66,24 @@
       "writtenOn": "2022-06-15T23:32:14Z",
       "side": 1,
       "message": "this looks like it\u0027s the same as the default json assertion but with more steps 😄",
+      "revId": "98c57b5c8031530f002bd1c95cd2303841fad97f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffb25672_20da2b54",
+        "filename": "recipes/recipe_modules/qemu/examples/start_vm.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-06-16T01:52:59Z",
+      "side": 1,
+      "message": "TBH I wanted to note down the exact order of args somewhere. Will be of help when trying to read the code later.",
+      "parentUuid": "0845e29b_24d1b9ee",
       "revId": "98c57b5c8031530f002bd1c95cd2303841fad97f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
