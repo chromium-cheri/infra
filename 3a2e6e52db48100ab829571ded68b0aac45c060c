@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9820574_295e999b",
+        "filename": "appengine_module/gae_ts_mon/handlers.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-06-16T19:18:22Z",
+      "side": 1,
+      "message": "This causes py2 apps with gae_ts_mon to be broken.\n\nCan we revert this CL, and then make a patch to move TSMonJSFlaskHandler to a separate python module?",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 12
+      },
+      "revId": "3a2e6e52db48100ab829571ded68b0aac45c060c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
