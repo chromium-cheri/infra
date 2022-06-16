@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "13a3559b_fe5ad171",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-06-16T16:12:34Z",
+      "side": 1,
+      "message": "ok from our side, but you need to add CTP owner to review the CTP changes",
+      "revId": "bba4fc485016e65a0176a40aa19a64bcf7b74aea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "555aaaa0_22622593",
         "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/testrunner/service/client_test.go",
         "patchSetId": 3
