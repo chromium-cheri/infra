@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "13d3d72a_3f762dfa",
+        "filename": "go/src/infra/appengine/weetbix/internal/analysis/bqfilter/where_clause.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-06-16T07:39:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c7bfe8d3_332b0380",
+      "revId": "8ed2714ba1fc07c6bfbc7b793738fa6db8799a58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "345e9ca9_732c58c8",
@@ -65,6 +83,24 @@
       "writtenOn": "2022-06-10T05:25:29Z",
       "side": 1,
       "message": "Do we need some sort of error handling if the column corresponding to the restriction.Comparable.Member.Value does not exist in the list of columns?",
+      "revId": "8ed2714ba1fc07c6bfbc7b793738fa6db8799a58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "deb10cd4_ddd22103",
+        "filename": "go/src/infra/appengine/weetbix/internal/analysis/bqfilter/where_clause.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-06-16T07:39:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "345e9ca9_732c58c8",
       "revId": "8ed2714ba1fc07c6bfbc7b793738fa6db8799a58",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +122,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b23f9311_cb98f256",
+        "filename": "go/src/infra/appengine/weetbix/internal/analysis/cluster_summaries.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 432,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-06-16T07:39:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d70214e0_7e47288c",
+      "revId": "8ed2714ba1fc07c6bfbc7b793738fa6db8799a58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "46a0a5a5_26019744",
@@ -99,6 +153,30 @@
       "writtenOn": "2022-06-10T05:19:09Z",
       "side": 1,
       "message": "The indentation here looks a bit odd.",
+      "range": {
+        "startLine": 488,
+        "startChar": 1,
+        "endLine": 488,
+        "endChar": 2
+      },
+      "revId": "8ed2714ba1fc07c6bfbc7b793738fa6db8799a58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e275cada_93544694",
+        "filename": "go/src/infra/appengine/weetbix/internal/analysis/cluster_summaries.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 488,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-06-16T07:39:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "46a0a5a5_26019744",
       "range": {
         "startLine": 488,
         "startChar": 1,
@@ -132,6 +210,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5c44e45_a1908462",
+        "filename": "go/src/infra/appengine/weetbix/internal/analysis/cluster_summaries.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-06-16T07:39:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d3f1558_6be5f57c",
+      "range": {
+        "startLine": 508,
+        "startChar": 13,
+        "endLine": 508,
+        "endChar": 15
+      },
+      "revId": "8ed2714ba1fc07c6bfbc7b793738fa6db8799a58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "97113f98_6cbc98e2",
@@ -145,6 +247,30 @@
       "writtenOn": "2022-06-10T05:19:09Z",
       "side": 1,
       "message": "nit: clean up comment?",
+      "range": {
+        "startLine": 528,
+        "startChar": 5,
+        "endLine": 528,
+        "endChar": 6
+      },
+      "revId": "8ed2714ba1fc07c6bfbc7b793738fa6db8799a58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bec301c7_b77a9206",
+        "filename": "go/src/infra/appengine/weetbix/internal/analysis/cluster_summaries.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 528,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-06-16T07:39:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97113f98_6cbc98e2",
       "range": {
         "startLine": 528,
         "startChar": 5,
