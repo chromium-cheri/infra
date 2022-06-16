@@ -117,7 +117,9 @@ try_builder(name = "infra-try-bionic-64", os = "Ubuntu-18.04", properties = {
 try_builder(name = "infra-try-mac", os = "Mac-10.15", properties = {
     "go_version_variant": "legacy",
 })
-try_builder(name = "infra-try-win", os = "Windows-10")
+
+# TODO(crbug.com/931218): autoroller doesn't pass infra-try-win https://crrev.com/c/3708194
+try_builder(name = "infra-try-win", os = "Windows-10", experiment_percentage = 100)
 
 try_builder(name = "infra-try-frontend", os = "Ubuntu-18.04", recipe = "infra_frontend_tester")
 
