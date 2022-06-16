@@ -59,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "03bf5f67_538897fe",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/Makefile",
+        "patchSetId": 8
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-06-16T03:31:19Z",
+      "side": 1,
+      "message": "Yes, I install it each time I need to run this.  I think there is a way to install it permanently but I haven\u0027t found it out yet.",
+      "parentUuid": "b0e3656b_63bc1ffb",
+      "range": {
+        "startLine": 4,
+        "startChar": 15,
+        "endLine": 4,
+        "endChar": 22
+      },
+      "revId": "9b846993dfbf8f08af48f3ec08aa481c0b500bc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c4109f13_5f10784f",
@@ -76,6 +100,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f34385c_48371179",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-alert-item/som-alert-item.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-06-16T03:31:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4109f13_5f10784f",
+      "revId": "9b846993dfbf8f08af48f3ec08aa481c0b500bc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "74e03501_2447e8ad",
@@ -89,6 +131,24 @@
       "writtenOn": "2022-06-14T05:38:41Z",
       "side": 1,
       "message": "Nits: look like it\u0027s not used?",
+      "revId": "9b846993dfbf8f08af48f3ec08aa481c0b500bc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "153f91f9_724abf36",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/src/alert_types.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-06-16T03:31:19Z",
+      "side": 1,
+      "message": "yes, but this whole file is a copy of frontend/elements/som-alert-type-behavior.html, so I thought I would leave it intact for now.  The build process removes unused functions from the shipped code anyway.",
+      "parentUuid": "74e03501_2447e8ad",
       "revId": "9b846993dfbf8f08af48f3ec08aa481c0b500bc0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -116,6 +176,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c65ad1b5_58268c57",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/src/file_bug_dialog.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-06-16T03:31:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8358b67a_2acedd92",
+      "range": {
+        "startLine": 42,
+        "startChar": 35,
+        "endLine": 42,
+        "endChar": 128
+      },
+      "revId": "9b846993dfbf8f08af48f3ec08aa481c0b500bc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1280c7cc_8e5ee4d2",
@@ -129,6 +213,24 @@
       "writtenOn": "2022-06-14T05:38:41Z",
       "side": 1,
       "message": "Let\u0027s not add zhangtiff here :P",
+      "revId": "9b846993dfbf8f08af48f3ec08aa481c0b500bc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c87879d4_87280f62",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/src/file_bug_dialog.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-06-16T03:31:19Z",
+      "side": 1,
+      "message": "Again, copied code, I have no idea of the context here, I will just remove the TODO.",
+      "parentUuid": "1280c7cc_8e5ee4d2",
       "revId": "9b846993dfbf8f08af48f3ec08aa481c0b500bc0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -152,6 +254,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "423de24a_a18ad9bb",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/src/file_bug_dialog.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-06-16T03:31:19Z",
+      "side": 1,
+      "message": "The old UI does seem to support this, but I\u0027m not sure why you would want to do this.  Do you feel this is an important piece of functionality?",
+      "parentUuid": "e0ab6c39_7b922678",
+      "revId": "9b846993dfbf8f08af48f3ec08aa481c0b500bc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c10f48e8_d486705e",
         "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/src/file_bug_dialog.tsx",
         "patchSetId": 8
@@ -163,6 +283,24 @@
       "writtenOn": "2022-06-14T05:38:41Z",
       "side": 1,
       "message": "Nits: is it used anywhere?",
+      "revId": "9b846993dfbf8f08af48f3ec08aa481c0b500bc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c82c4ba8_297bc504",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/src/file_bug_dialog.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-06-16T03:31:19Z",
+      "side": 1,
+      "message": "yes, line 205 and 224",
+      "parentUuid": "c10f48e8_d486705e",
       "revId": "9b846993dfbf8f08af48f3ec08aa481c0b500bc0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -180,6 +318,24 @@
       "writtenOn": "2022-06-14T05:38:41Z",
       "side": 1,
       "message": "Just for my information. Do we need this? It looks like globalStyleCache is not referred to anywhere else.",
+      "revId": "9b846993dfbf8f08af48f3ec08aa481c0b500bc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ce294d8_e247d1c3",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/src/style_cache.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-06-16T03:31:19Z",
+      "side": 1,
+      "message": "this is needed if the Dialog was not a the top level thing in the web component.  As it is the top level thing we are not bothering with a CacheProvider, so we don\u0027t need to override it later with this one.\n\nI guess not needed in this CL, I can remove it, but might be needed in the future.",
+      "parentUuid": "90c3f44b_fd065a28",
       "revId": "9b846993dfbf8f08af48f3ec08aa481c0b500bc0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
