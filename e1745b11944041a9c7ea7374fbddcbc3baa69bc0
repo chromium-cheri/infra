@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37abe2b3_03a2c10d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2022-06-16T20:16:33Z",
+      "side": 1,
+      "message": "led\n[I 2022-06-16 20:12:19] Launched swarming task: https://chromeos-swarming.appspot.com/task?id\u003d5b86f6b4f3ed2910\n[I 2022-06-16 20:12:19] LUCI UI: https://ci.chromium.org/swarming/task/5b86f6b4f3ed2910?server\u003dchromeos-swarming.appspot.com",
+      "revId": "e1745b11944041a9c7ea7374fbddcbc3baa69bc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
