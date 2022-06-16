@@ -272,6 +272,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b31ffa50_9d6a513d",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/src/file_bug_dialog.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-06-16T04:08:48Z",
+      "side": 1,
+      "message": "I just think maybe for tree like angle, where we have alert from 2 different projects (chromium \u0026 angle), the sheriff may want to file a bug in either component.\n\nJust my guess though, I think we can leave it as-is and fix it if the users complain. In the worst case, they can still work around using the \"Link Bug\" button.",
+      "parentUuid": "423de24a_a18ad9bb",
+      "revId": "9b846993dfbf8f08af48f3ec08aa481c0b500bc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c10f48e8_d486705e",
         "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/src/file_bug_dialog.tsx",
         "patchSetId": 8
