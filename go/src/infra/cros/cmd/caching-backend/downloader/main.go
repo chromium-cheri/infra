@@ -6,6 +6,7 @@
 package main
 
 import (
+	"archive/tar"
 	"context"
 	"encoding/base64"
 	"encoding/binary"
@@ -39,7 +40,7 @@ func innerMain() error {
 	c := &archiveServer{
 		credentialFile: *flag.String("credential-file", "", "credential json file. Example: ./service-credential.json"),
 		url:            *flag.String("url", "127.0.0.1:8080", "archive server url e.g http://localhost:8080"),
-		cacheServerURL: *flag.String("cache-server-url", "127.0.0.1:8082", "cache-server url e.g http://localhost:8082"),
+		cacheServerURL: *flag.String("cache-server-url", "http://127.0.0.1:8082", "cache-server url e.g http://localhost:8082"),
 	}
 	flag.Parse()
 	mux := http.NewServeMux()
@@ -74,6 +75,31 @@ func (c *archiveServer) downloadHandler(w http.ResponseWriter, r *http.Request) 
 		} else {
 			w.WriteHeader(http.StatusBadRequest)
 			io.WriteString(w, fmt.Sprintf("download does not support file query. %s", query))
+		}
+
+	case "extract":
+		if queryFile == "" {
+			w.WriteHeader(http.StatusBadRequest)
+			io.WriteString(w, fmt.Sprintf("extract only support file query. %s", query))
+		} else {
+			// Request archive file from nginx.
+			reqURL := fmt.Sprintf("%s/download/%s/%s", c.cacheServerURL, bucket, object)
+			log.Println("reqeust: ", reqURL)
+			req, err := http.NewRequest(http.MethodGet, reqURL, nil)
+			if err != nil {
+				log.Println("Cannot create request", err)
+				return
+			}
+			res, err := http.DefaultClient.Do(req)
+			if err != nil {
+				w.WriteHeader(http.StatusInternalServerError)
+				io.WriteString(w, fmt.Sprintf("failed get from cache server: %s,\nmessage: %s", reqURL, err))
+			} else {
+				err := c.extractResponseToBody(r.Context(), res, queryFile, w)
+				if err != nil {
+					log.Println("extractFileToBody failed: ", err)
+				}
+			}
 		}
 	default:
 		w.WriteHeader(http.StatusBadRequest)
@@ -110,4 +136,25 @@ func (c *archiveServer) downloadGSToBody(ctx context.Context, bucket string, obj
 		return fmt.Errorf("copy to body failed: %s", err)
 	}
 	return nil
+}
+
+// extractResponseToBody extract tar from res responding body and save target file to w response body.
+func (c *archiveServer) extractResponseToBody(ctx context.Context, res *http.Response, filename string, w http.ResponseWriter) error {
+	tarReader := tar.NewReader(res.Body)
+	for {
+		header, err := tarReader.Next()
+		if err != nil {
+			log.Println("tar reader failed next. ", err)
+		}
+		if header.Typeflag == tar.TypeReg && header.Name == filename {
+			w.Header().Set("Content-Length", strconv.FormatInt(header.Size, 10))
+			w.Header().Set("Content-Type", "application/octet-stream")
+			w.WriteHeader(http.StatusOK)
+			if _, err := io.Copy(w, tarReader); err != nil {
+				return fmt.Errorf("copy to body failed: %s", err)
+			}
+			return nil
+		}
+	}
+
 }
