@@ -58,6 +58,7 @@ For now only running in testing mode.`,
 		c.Flags.BoolVar(&c.updateInventory, "update-inv", false, "Update UFS at the end execution. Default is no.")
 		c.Flags.BoolVar(&c.deployTask, "deploy", false, "Trigger deploy task. Default is no.")
 		c.Flags.BoolVar(&c.showSteps, "steps", false, "Show generated steps. Default is no.")
+		c.Flags.StringVar(&c.auditTaskType, "audit-task-type", "", `What type of audit task to use. Use "" for non-audit tasks.`)
 		return c
 	},
 }
@@ -77,6 +78,7 @@ type localRecoveryRun struct {
 	deployTask       bool
 	showSteps        bool
 	generateLogFiles bool
+	auditTaskType    string
 }
 
 // Run initiates execution of local recovery.
