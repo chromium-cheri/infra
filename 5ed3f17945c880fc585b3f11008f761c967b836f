@@ -208,6 +208,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5249270_d91848c9",
+        "filename": "go/src/infra/rts/cmd/rts-ml-chromium/rts-ml-chromium.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2022-06-16T17:58:10Z",
+      "side": 1,
+      "message": "Ok I think I fixed it. I\u0027m not sure if making a proto specific package in cmd is good practice though. I\u0027m going to submit this so I don\u0027t hold up the rest of the change but please let me know if I didn\u0027t get it right still. Thank you!",
+      "parentUuid": "300e9f6c_bbfb1311",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 36
+      },
+      "revId": "5ed3f17945c880fc585b3f11008f761c967b836f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ab7c177b_a55ac0b6",
