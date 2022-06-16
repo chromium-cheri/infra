@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13b490f6_ba8caafd",
+        "filename": "go/src/infra/appengine/weetbix/internal/span/init_db.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 525,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-06-16T04:02:56Z",
+      "side": 1,
+      "message": "Design change: Since the references are now in a separate table and space is at less of a premium, I changed the design to re-include \".googlesource.com\" at the end of the hostname and \"refs/\" at the start of the reference (i.e. store what is returned by buildbucket verbatim).\n\nThis would reduce changes required in future if we changed the git hosting system we used.",
+      "revId": "3f96c77c169c6bcf6ec8020c553ede27cf9e9a72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de06fa7e_c42128a8",
+        "filename": "go/src/infra/appengine/weetbix/internal/span/init_db.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-06-16T04:02:56Z",
+      "side": 1,
+      "message": "Please review schema for overall design, and naming.\n\nSome questions I thought about:\n\n1. What should be the primary key for the GitReferences table? The candidates seem to be (GitRefHash), (Project, GitRefHash), (Project, Realm, GitRefHash).\n\nI picked the middle one as it isolates projects from each other (e.g. if one project creates a crazy number of git references it will pay the performance penalty and hash collision risk, but not the others). Adding realm would allow independent ACLing of Git references, but (a) may make joins more expensive, as the Git reference rows are now duplicated many times over, (b) this independent ACLing could be supported in future by adding an interleaved realms table that lists the realms that have seen each Git reference in.\n\nOverall, the independent ACLing does not seem to be a requirement for the current use case (culprit analysis) where ACLing will happen through the realm stored on the TestResults table, so I thought it better not to engage in speculative design.\n\n2. Should we delete the invocations table?\n- I currently assume some residual utility to this table (if there are some invocation-level properties occasionally needed that don\u0027t make sense to throw onto the TestResults table denormalised), so I\u0027ve left it for now.\n\n3. Should the invocation store the git reference directly instead of the Git reference?\n- I decided not to as this seems like a denormalisation and there is no performance justification.\n\n4. Should we include the commit hash on the invocation table as well (maybe useful for linking to commit from the UI)?",
+      "revId": "3f96c77c169c6bcf6ec8020c553ede27cf9e9a72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
