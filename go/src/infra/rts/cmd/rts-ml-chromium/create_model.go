@@ -160,6 +160,11 @@ func (r *createModelRun) writeModel(ctx context.Context, dir string) error {
 		return errors.Annotate(err, "failed to write test file set").Err()
 	})
 
+	eg.Go(func() error {
+		err := r.writeCurrentStability(ctx, filepath.Join(dir, "test-stability.jsonl"))
+		return errors.Annotate(err, "failed to write test stability set").Err()
+	})
+
 	return eg.Wait()
 }
 
@@ -242,6 +247,28 @@ func (r *createModelRun) writeTestFileSet(ctx context.Context, fileName string) 
 	bufW := bufio.NewWriter(f)
 
 	if err := chromium.WriteTestFiles(ctx, r.bqClient, bufW); err != nil {
+		return err
+	}
+
+	if err := bufW.Flush(); err != nil {
+		return err
+	}
+	return f.Close()
+}
+
+// writeCurrentStability writes the test stability info at the time of model
+// creation
+//
+// The file format is JSON Lines of TestFile protobufs.
+func (r *createModelRun) writeCurrentStability(ctx context.Context, fileName string) error {
+	f, err := os.Create(fileName)
+	if err != nil {
+		return err
+	}
+	defer f.Close()
+	bufW := bufio.NewWriter(f)
+
+	if err := WriteCurrentStability(ctx, "", "", r.bqClient, bufW); err != nil {
 		return err
 	}
 
