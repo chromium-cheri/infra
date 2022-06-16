@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "955dc0db_303871ef",
+        "filename": "go/src/infra/cros/recovery/config/audit.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-06-16T21:22:06Z",
+      "side": 1,
+      "message": "i think you mean `\"Audit storage (SMART only)\"` and that is only half of testing as we have also badblocks check on the DUT also for some type of storages in labpack/files/server/cros/storage/storage_validate.py",
+      "range": {
+        "startLine": 74,
+        "startChar": 2,
+        "endLine": 74,
+        "endChar": 9
+      },
+      "revId": "b8cd50c199af47119c02953f94cd80eed1e25cd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
