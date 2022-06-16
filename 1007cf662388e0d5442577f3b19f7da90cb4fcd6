@@ -179,6 +179,30 @@
       },
       "revId": "1007cf662388e0d5442577f3b19f7da90cb4fcd6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6163db10_c519d389",
+        "filename": "go/src/infra/cmd/shivas/GNUmakefile",
+        "patchSetId": 3
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-06-16T21:36:11Z",
+      "side": 1,
+      "message": "It is more convenient and it doesn\u0027t cost a lot of time. I want to encourage people to use `dev-shivas` when working locally as much as possible since `dev-shivas` is incapable of talking to the production service. Right now it is very easy to accidentally modify",
+      "parentUuid": "cbbb33ac_75c8e946",
+      "range": {
+        "startLine": 6,
+        "startChar": 1,
+        "endLine": 6,
+        "endChar": 41
+      },
+      "revId": "1007cf662388e0d5442577f3b19f7da90cb4fcd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
