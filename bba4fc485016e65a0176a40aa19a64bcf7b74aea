@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9691f222_3b51b36a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2022-06-16T22:05:36Z",
+      "side": 1,
+      "message": "Adding owner from CTP side.",
+      "revId": "bba4fc485016e65a0176a40aa19a64bcf7b74aea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "555aaaa0_22622593",
@@ -31,6 +48,24 @@
       "writtenOn": "2022-06-16T15:47:54Z",
       "side": 1,
       "message": "Are there any circumstances under which a bot is expected not to have a value for `label-conductive`?",
+      "revId": "bba4fc485016e65a0176a40aa19a64bcf7b74aea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77131cda_e7b6e912",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/testrunner/service/client_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2022-06-16T22:05:36Z",
+      "side": 1,
+      "message": "Not that I am aware of. If anything, maybe there are cases where bots are expected to not have any labels, but not just `label-conductive`. Looping in CTP to verify.",
+      "parentUuid": "555aaaa0_22622593",
       "revId": "bba4fc485016e65a0176a40aa19a64bcf7b74aea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
