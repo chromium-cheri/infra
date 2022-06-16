@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "348582b4_cd488cb5",
+        "filename": "go/src/infra/cros/recovery/tasknames/tasknames.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-06-16T21:50:25Z",
+      "side": 1,
+      "message": "nit: wonder can we use this type of checks in the previous CL?",
+      "revId": "3aafec4ae8b317b97dbf574dc630126e2a316893",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
