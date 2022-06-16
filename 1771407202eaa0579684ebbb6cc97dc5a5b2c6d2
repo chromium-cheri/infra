@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac15c181_771400f0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-06-16T01:56:39Z",
+      "side": 1,
+      "message": "Trivial changes should still be tested manually. Please include the commands that were run in order to test it.\n\nYou can build a version `dev-shivas` via `make dev` in shivas, and then launch a `dev` UFS via `make dev` in the UFS directory. This still talks to the staging db over the network, though.\n\nYou should be able to validate the change by making a new device with btpeers attached to it.",
+      "revId": "1771407202eaa0579684ebbb6cc97dc5a5b2c6d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
