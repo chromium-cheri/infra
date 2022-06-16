@@ -22,6 +22,30 @@
       },
       "revId": "883191158fd52de0eec0869b8d6927b161d426b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05f37128_488c0ff3",
+        "filename": "go/src/infra/unifiedfleet/app/controller/tle_converter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2022-06-16T23:36:05Z",
+      "side": 0,
+      "message": "No, that\u0027s JSONPath syntax. `..` represents recursive descent.",
+      "parentUuid": "7ea6f132_908cbf2b",
+      "range": {
+        "startLine": 35,
+        "startChar": 97,
+        "endLine": 35,
+        "endChar": 111
+      },
+      "revId": "883191158fd52de0eec0869b8d6927b161d426b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

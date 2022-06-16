@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "45a68a97_074f09d8",
+        "filename": "go/src/infra/unifiedfleet/app/controller/tle_converter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2022-06-16T23:36:05Z",
+      "side": 1,
+      "message": "These are proto paths. They map directly to the LabConfig proto. They are not going in an update mask. It uses this [lib](https://source.corp.google.com/chromium_infra/go/src/infra/libs/fleet/boxster/swarming/convert.go?q\u003dboxster%2Fswarming\u0026ct\u003dos\u0026sq\u003dpackage:chromium_infra) to search through the proto for the label value.",
+      "parentUuid": "4e015586_504d87ce",
+      "range": {
+        "startLine": 36,
+        "startChar": 71,
+        "endLine": 36,
+        "endChar": 117
+      },
+      "revId": "7f0bb992d44454bb88627b3dc68e1efec018cadf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6326e436_acbcc935",
         "filename": "go/src/infra/unifiedfleet/app/controller/tle_converter.go",
         "patchSetId": 1
@@ -54,6 +78,30 @@
       "writtenOn": "2022-06-16T23:19:14Z",
       "side": 1,
       "message": "Why are unimplemented paths unimplemented rather than empty?",
+      "range": {
+        "startLine": 37,
+        "startChar": 72,
+        "endLine": 37,
+        "endChar": 85
+      },
+      "revId": "7f0bb992d44454bb88627b3dc68e1efec018cadf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4106c19c_24c8503f",
+        "filename": "go/src/infra/unifiedfleet/app/controller/tle_converter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2022-06-16T23:36:05Z",
+      "side": 1,
+      "message": "They could be. But just making it abundantly clear for my own readability for now. Technically doesn\u0027t matter.",
+      "parentUuid": "6326e436_acbcc935",
       "range": {
         "startLine": 37,
         "startChar": 72,
