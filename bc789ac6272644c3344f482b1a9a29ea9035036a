@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8892e974_d6a478c2",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/components/ufs/ufs_client.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2022-06-16T15:11:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ef2cecd_696c1d51",
+      "revId": "bc789ac6272644c3344f482b1a9a29ea9035036a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f2a5acaa_1e8eb44e",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-06-15T20:38:28Z",
       "side": 1,
       "message": "The doc string should begin with the name of the function.",
+      "revId": "bc789ac6272644c3344f482b1a9a29ea9035036a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c33978d1_c1603350",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/components/ufs/ufs_client.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2022-06-16T15:11:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f2a5acaa_1e8eb44e",
       "revId": "bc789ac6272644c3344f482b1a9a29ea9035036a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "659bddcb_b4caa58a",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/components/ufs/ufs_client_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2022-06-16T15:11:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f5a73c07_b4ecd61d",
+      "revId": "bc789ac6272644c3344f482b1a9a29ea9035036a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a8426cd4_fdd85872",
@@ -65,6 +119,24 @@
       "writtenOn": "2022-06-15T20:38:28Z",
       "side": 1,
       "message": "Please put first-party packages at the bottom of the import list.\n\nThe import list should have the form:\n\n```\nimport (\n  // standard library\n  \n  // non-standard library packages we don\u0027t own\n  \n  // first-party packages\n)\n```",
+      "revId": "bc789ac6272644c3344f482b1a9a29ea9035036a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aefc16ec_a394eb6e",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/components/ufs/ufs_client_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2022-06-16T15:11:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a8426cd4_fdd85872",
       "revId": "bc789ac6272644c3344f482b1a9a29ea9035036a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +158,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f65e8c80_dc72d6d9",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/components/ufs/ufs_client_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2022-06-16T15:11:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab471d49_75402ece",
+      "revId": "bc789ac6272644c3344f482b1a9a29ea9035036a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bdbe4c50_dd3c93ba",
@@ -99,6 +189,24 @@
       "writtenOn": "2022-06-15T20:38:28Z",
       "side": 1,
       "message": "The doc string should begin with the name of the function",
+      "revId": "bc789ac6272644c3344f482b1a9a29ea9035036a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38b80c24_faffcc15",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/components/ufs/ufs_client_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2022-06-16T15:11:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bdbe4c50_dd3c93ba",
       "revId": "bc789ac6272644c3344f482b1a9a29ea9035036a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -120,6 +228,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2783728_984ed020",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/components/ufs/ufs_client_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2022-06-16T15:11:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b96c4c99_0ff4cfc7",
+      "revId": "bc789ac6272644c3344f482b1a9a29ea9035036a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "14f1e3a1_78d2afc1",
@@ -133,6 +259,24 @@
       "writtenOn": "2022-06-15T20:38:28Z",
       "side": 1,
       "message": "Please document this function.",
+      "revId": "bc789ac6272644c3344f482b1a9a29ea9035036a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54071972_0772734c",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/components/ufs/ufs_client_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2022-06-16T15:11:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "14f1e3a1_78d2afc1",
       "revId": "bc789ac6272644c3344f482b1a9a29ea9035036a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
