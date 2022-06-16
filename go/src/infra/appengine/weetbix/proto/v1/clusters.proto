@@ -81,6 +81,9 @@ service Clusters {
     // Changes to this RPC should comply with https://google.aip.dev/231.
     rpc BatchGetPresubmitImpact(BatchGetClusterPresubmitImpactRequest)
         returns (BatchGetClusterPresubmitImpactResponse) {};
+
+    rpc QueryClustersForFailures(QueryClustersForFailuresRequest)
+        returns (QueryClustersForFailuresResponse) {};
 }
 
 message ClusterRequest {
@@ -205,4 +208,26 @@ message ClusterPresubmitImpact {
     // The number of distinct user CLs had at least one test run
     // fail due to this cluster, in the last 24 hours.
     int64 distinct_cl_test_runs_failed_24h = 3;
+}
+
+message QueryClustersForFailuresRequest {
+    string project = 1;
+    string filter = 2;
+    string sort_by = 3;
+	bool sort_ascending = 4;
+}
+
+message QueryClustersForFailuresResponse {
+    repeated ClusterMetrics clusters = 1;
+}
+
+message ClusterMetrics {
+    weetbix.v1.ClusterId cluster_id = 1;
+	int64 presubmit_rejects = 2;
+	int64 ingested_invocation_fails = 3;
+	int64 test_run_fails = 4;
+	int64 failures = 5;
+	// Title is a one-line description of the cluster.
+	string title = 6;
+    weetbix.v1.AssociatedBug bug = 7;
 }

@@ -56,3 +56,20 @@ func (s *DecoratedClusters) BatchGetPresubmitImpact(ctx context.Context, req *Ba
 	}
 	return
 }
+
+func (s *DecoratedClusters) QueryClustersForFailures(ctx context.Context, req *QueryClustersForFailuresRequest) (rsp *QueryClustersForFailuresResponse, err error) {
+	if s.Prelude != nil {
+		var newCtx context.Context
+		newCtx, err = s.Prelude(ctx, "QueryClustersForFailures", req)
+		if err == nil {
+			ctx = newCtx
+		}
+	}
+	if err == nil {
+		rsp, err = s.Service.QueryClustersForFailures(ctx, req)
+	}
+	if s.Postlude != nil {
+		err = s.Postlude(ctx, "QueryClustersForFailures", rsp, err)
+	}
+	return
+}

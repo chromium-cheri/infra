@@ -93,7 +93,7 @@ func (h *Handlers) listClustersInternal(ctx context.Context, projectID string, p
 	}
 	var ruleIndex int
 
-	var result []*ClusterSummary
+	result := []*ClusterSummary{}
 	for _, c := range clusters {
 		cs := &ClusterSummary{}
 		cs.ClusterCommon = newClusterCommon(c)
@@ -104,7 +104,7 @@ func (h *Handlers) listClustersInternal(ctx context.Context, projectID string, p
 			ruleIndex++
 		} else {
 			// Suggested cluster.
-			cs.Title = suggestedClusterTitle(c, projectCfg)
+			cs.Title = suggestedClusterSummaryTitle(c, projectCfg)
 		}
 
 		result = append(result, cs)
@@ -127,7 +127,22 @@ func newClusterCommon(cs *analysis.ClusterSummary) ClusterCommon {
 	}
 }
 
-func suggestedClusterTitle(cs *analysis.ClusterSummary, cfg *compiledcfg.ProjectConfig) string {
+// ClusterMetrics provides a summary of a Weetbix cluster in a defined time period.
+// It is used in the QueryClustersForFailures response.
+type ClusterMetrics struct {
+	ClusterID               clustering.ClusterID `json:"clusterId"`
+	PresubmitRejects        int64                `json:"presubmitRejects"`
+	IngestedInvocationFails int64                `json:"ingestedInvocationFailures"`
+	TestRunFails            int64                `json:"testRunFailures"`
+	Failures                int64                `json:"failures"`
+	// Title is a one-line description of the cluster.
+	Title string `json:"title"`
+	// BugLink is the link to the bug associated with the cluster.
+	// Set only for rule-based clusters.
+	BugLink *BugLink `json:"bugLink"`
+}
+
+func suggestedClusterSummaryTitle(cs *analysis.ClusterSummary, cfg *compiledcfg.ProjectConfig) string {
 	var title string
 
 	// Ignore error, it is only returned if algorithm cannot be found.
@@ -170,7 +185,7 @@ func newCluster(cs *analysis.ClusterSummary, cfg *compiledcfg.ProjectConfig) *Cl
 	result := &Cluster{}
 	result.ClusterCommon = newClusterCommon(cs)
 	if !cs.ClusterID.IsBugCluster() {
-		result.Title = suggestedClusterTitle(cs, cfg)
+		result.Title = suggestedClusterSummaryTitle(cs, cfg)
 
 		// Ignore error, it is only returned if algorithm cannot be found.
 		alg, _ := algorithms.SuggestingAlgorithm(cs.ClusterID.Algorithm)
