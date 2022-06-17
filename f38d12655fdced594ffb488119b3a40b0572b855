@@ -3,6 +3,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "541a37fd_2849b594",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2022-06-17T22:14:14Z",
+      "side": 1,
+      "message": "waiting till Tuesday to submit so we can watch qs ",
+      "revId": "f38d12655fdced594ffb488119b3a40b0572b855",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "30245e79_2c02d246",
         "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler_run.go",
         "patchSetId": 2
@@ -31,6 +48,30 @@
       "writtenOn": "2022-06-17T21:57:22Z",
       "side": 1,
       "message": "Could we make this a higher number? Like 100k?\n\nAlso nit: we should have a global var for this so it\u0027s not a magic number.",
+      "range": {
+        "startLine": 241,
+        "startChar": 19,
+        "endLine": 241,
+        "endChar": 24
+      },
+      "revId": "f38d12655fdced594ffb488119b3a40b0572b855",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36eba7fb_ad9665e5",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler_run.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2022-06-17T22:14:14Z",
+      "side": 1,
+      "message": "Done. for both.",
+      "parentUuid": "80e76b17_80d3a14f",
       "range": {
         "startLine": 241,
         "startChar": 19,
