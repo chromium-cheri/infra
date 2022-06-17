@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4f5ed69_db56f4d9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-06-17T17:30:01Z",
+      "side": 1,
+      "message": "Which cron job did you run?",
+      "revId": "7f0bb992d44454bb88627b3dc68e1efec018cadf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "cedf50c7_bda83e63",
@@ -67,6 +84,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "81c2f9fd_3daf3b70",
+        "filename": "go/src/infra/unifiedfleet/app/controller/tle_converter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-06-17T17:30:01Z",
+      "side": 1,
+      "message": "Gotcha. If any of the JSONPaths did not match the path through the proto, would a unit test catch it?",
+      "parentUuid": "45a68a97_074f09d8",
+      "range": {
+        "startLine": 36,
+        "startChar": 71,
+        "endLine": 36,
+        "endChar": 117
+      },
+      "revId": "7f0bb992d44454bb88627b3dc68e1efec018cadf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6326e436_acbcc935",
         "filename": "go/src/infra/unifiedfleet/app/controller/tle_converter.go",
         "patchSetId": 1
@@ -102,6 +143,30 @@
       "side": 1,
       "message": "They could be. But just making it abundantly clear for my own readability for now. Technically doesn\u0027t matter.",
       "parentUuid": "6326e436_acbcc935",
+      "range": {
+        "startLine": 37,
+        "startChar": 72,
+        "endLine": 37,
+        "endChar": 85
+      },
+      "revId": "7f0bb992d44454bb88627b3dc68e1efec018cadf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4811aeb0_78f4abed",
+        "filename": "go/src/infra/unifiedfleet/app/controller/tle_converter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-06-17T17:30:01Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4106c19c_24c8503f",
       "range": {
         "startLine": 37,
         "startChar": 72,
