@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "4144b1d0_5f1c5e2f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2022-06-17T22:35:35Z",
+      "side": 1,
+      "message": "This cron job is not checked in right now. Will be in an upcoming CL.",
+      "parentUuid": "c4f5ed69_db56f4d9",
+      "revId": "7f0bb992d44454bb88627b3dc68e1efec018cadf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "cedf50c7_bda83e63",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -113,6 +131,30 @@
       "side": 1,
       "message": "Gotcha. If any of the JSONPaths did not match the path through the proto, would a unit test catch it?",
       "parentUuid": "45a68a97_074f09d8",
+      "range": {
+        "startLine": 36,
+        "startChar": 71,
+        "endLine": 36,
+        "endChar": 117
+      },
+      "revId": "7f0bb992d44454bb88627b3dc68e1efec018cadf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c140f065_6d7f0701",
+        "filename": "go/src/infra/unifiedfleet/app/controller/tle_converter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2022-06-17T22:35:35Z",
+      "side": 1,
+      "message": "Good point. Will implement unit tests for each of these flags in another CL as well. Tracking here: b/236421217",
+      "parentUuid": "81c2f9fd_3daf3b70",
       "range": {
         "startLine": 36,
         "startChar": 71,
