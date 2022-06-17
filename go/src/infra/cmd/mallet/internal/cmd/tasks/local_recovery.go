@@ -58,6 +58,7 @@ For now only running in testing mode.`,
 		c.Flags.BoolVar(&c.updateInventory, "update-inv", false, "Update UFS at the end execution. Default is no.")
 		c.Flags.BoolVar(&c.showSteps, "steps", false, "Show generated steps. Default is no.")
 		c.Flags.StringVar(&c.taskName, "task-name", "recovery", `What type of task name to use. The default is "recovery".`)
+		c.Flags.StringVar(&c.externalSSH, "external-ssh", "", `The name of the external "ssh" program to use, if any.`)
 		return c
 	},
 }
@@ -77,6 +78,7 @@ type localRecoveryRun struct {
 	showSteps        bool
 	generateLogFiles bool
 	taskName         string
+	externalSSH      string
 }
 
 // Run initiates execution of local recovery.
@@ -149,7 +151,7 @@ func (c *localRecoveryRun) innerRun(a subcommands.Application, args []string, en
 			Options: site.DefaultPRPCOptions,
 		},
 	)
-	access, err := recovery.NewLocalTLWAccess(ic, csac)
+	access, err := recovery.NewLocalTLWAccess(ic, csac, c.externalSSH)
 	if err != nil {
 		return errors.Annotate(err, "local recovery: create tlw access").Err()
 	}
