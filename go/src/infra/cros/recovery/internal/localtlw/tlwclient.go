@@ -69,9 +69,11 @@ const (
 
 // tlwClient holds data and represents the local implementation of TLW Access interface.
 type tlwClient struct {
-	csaClient  CSAClient
-	ufsClient  UFSClient
-	sshPool    *sshpool.Pool
+	csaClient CSAClient
+	ufsClient UFSClient
+	sshPool   *sshpool.Pool
+	// The only supported values of ssh program are "ssh" and "".
+	sshProgram string
 	servodPool *servod.Pool
 	// Cache received devices from inventory
 	devices   map[string]*tlw.Dut
@@ -83,11 +85,16 @@ type tlwClient struct {
 }
 
 // New build new local TLW Access instance.
-func New(ufs UFSClient, csac CSAClient) (tlw.Access, error) {
+func New(ufs UFSClient, csac CSAClient, sshProgram string) (tlw.Access, error) {
+	var sshPool *sshpool.Pool
+	if sshProgram == "" {
+		sshPool = sshpool.New(ssh.SSHConfig())
+	}
 	c := &tlwClient{
 		ufsClient:     ufs,
 		csaClient:     csac,
-		sshPool:       sshpool.New(ssh.SSHConfig()),
+		sshProgram:    sshProgram,
+		sshPool:       sshPool,
 		servodPool:    servod.NewPool(),
 		devices:       make(map[string]*tlw.Dut),
 		hostTypes:     make(map[string]hostType),
