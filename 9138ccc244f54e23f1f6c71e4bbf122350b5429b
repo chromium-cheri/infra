@@ -16,6 +16,46 @@
       "message": "Otabek, this CL adds the stderr from the execution of a command using runner to the returned error. \n\nThis stderr can then be used to determine what the specific error was, and take some actions such as setting the device state. \n\nCan you please review this? ",
       "revId": "9138ccc244f54e23f1f6c71e4bbf122350b5429b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d27f1f74_d4599054",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-06-17T17:20:43Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "9138ccc244f54e23f1f6c71e4bbf122350b5429b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c105b6c8_924f0b4e",
+        "filename": "go/src/infra/cros/recovery/internal/execs/runner.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-06-17T17:20:43Z",
+      "side": 1,
+      "message": "nit: we do not need separate variable in that case. it can be one line.",
+      "range": {
+        "startLine": 100,
+        "startChar": 3,
+        "endLine": 101,
+        "endChar": 35
+      },
+      "revId": "9138ccc244f54e23f1f6c71e4bbf122350b5429b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
