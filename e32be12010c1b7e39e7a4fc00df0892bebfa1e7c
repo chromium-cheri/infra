@@ -16,6 +16,24 @@
       "message": "Is this testable before pushing?",
       "revId": "e32be12010c1b7e39e7a4fc00df0892bebfa1e7c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2f6a72d_4b4f047e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-06-17T20:30:21Z",
+      "side": 1,
+      "message": "This is only used for creating and updating tables. The script is meant to be run manually. The only test you can do is to check if your table schema is updated to the expected value. I have updated both prod and dev tables and verified them.",
+      "parentUuid": "e90a31d7_96a04a28",
+      "revId": "e32be12010c1b7e39e7a4fc00df0892bebfa1e7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
