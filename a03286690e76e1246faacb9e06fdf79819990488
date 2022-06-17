@@ -72,6 +72,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1c92b7b_65f27f5a",
+        "filename": "recipes/recipe_modules/qemu/api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-06-17T21:14:32Z",
+      "side": 1,
+      "message": "oh, oof, I really should read this closer 😞\n\nYes, it\u0027ll be json.",
+      "parentUuid": "2e6f8869_1a55a5ff",
+      "revId": "a03286690e76e1246faacb9e06fdf79819990488",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8987034f_5a8d35e9",
