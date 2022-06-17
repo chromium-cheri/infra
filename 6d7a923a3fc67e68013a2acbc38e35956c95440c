@@ -69,6 +69,24 @@
       "parentUuid": "1b9e6f27_5664cb81",
       "revId": "6d7a923a3fc67e68013a2acbc38e35956c95440c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30e60935_0ad382ff",
+        "filename": "go/src/infra/rts/cmd/rts-ml-chromium/ml.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2022-06-17T22:13:59Z",
+      "side": 1,
+      "message": "Jsyk, we can configure logging levels via logging.basicconfig(level\u003dlogging.info) (or whatever level is above the level that the spam is being printed out at). Then we can add more useful things to the logging and actually surface it for help with debugging prod.",
+      "parentUuid": "21f5954d_ec5d9ade",
+      "revId": "6d7a923a3fc67e68013a2acbc38e35956c95440c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
