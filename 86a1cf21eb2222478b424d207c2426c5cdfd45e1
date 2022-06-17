@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38d92aba_480e0fb1",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/src/gofindit_result.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-06-17T05:07:15Z",
+      "side": 1,
+      "message": "is there a way to use `text-overflow: ellipsis` instead",
+      "range": {
+        "startLine": 75,
+        "startChar": 58,
+        "endLine": 75,
+        "endChar": 78
+      },
+      "revId": "86a1cf21eb2222478b424d207c2426c5cdfd45e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "565d0571_1f40e0e9",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/src/gofindit_result.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-06-17T05:07:15Z",
+      "side": 1,
+      "message": "nit: maybe \"\\n...\"\nsince the 4th line itself is a complete line",
+      "range": {
+        "startLine": 94,
+        "startChar": 40,
+        "endLine": 94,
+        "endChar": 45
+      },
+      "revId": "86a1cf21eb2222478b424d207c2426c5cdfd45e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
