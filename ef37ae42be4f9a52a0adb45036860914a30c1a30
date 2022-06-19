@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97de1d9b_14c9911f",
+        "filename": "go/src/infra/chromium/bootstrapper/bootstrap/packages.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-19T19:03:13Z",
+      "side": 1,
+      "message": "nit: I think it makes more sense to return the concrete type for different variant of download methods i.e. downloadExeFromCas returns *BootstrappedExe_Cas and downloadExeFromCipd returns*BootstrappedExe_Cipd. The code should still compile fine",
+      "range": {
+        "startLine": 133,
+        "startChar": 89,
+        "endLine": 133,
+        "endChar": 113
+      },
+      "revId": "ef37ae42be4f9a52a0adb45036860914a30c1a30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0342c24_5c59d41d",
+        "filename": "go/src/infra/chromium/bootstrapper/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-19T19:03:13Z",
+      "side": 1,
+      "message": "nit: should this be closed in the first goroutine?",
+      "revId": "ef37ae42be4f9a52a0adb45036860914a30c1a30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d9d475e_21f65652",
+        "filename": "go/src/infra/chromium/bootstrapper/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-19T19:03:13Z",
+      "side": 1,
+      "message": "Can this handles `bootstrap.DownloadPackages` not downloading depot_tools package? I believe right now this code will block forever until context is cancelled.",
+      "range": {
+        "startLine": 122,
+        "startChar": 0,
+        "endLine": 129,
+        "endChar": 46
+      },
+      "revId": "ef37ae42be4f9a52a0adb45036860914a30c1a30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
