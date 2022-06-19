@@ -1,0 +1,130 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9cbb37d6_076f3008",
+        "filename": "go/src/infra/chromium/bootstrapper/bootstrap/packages.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-19T18:31:20Z",
+      "side": 1,
+      "message": "This casting seems unnecessary",
+      "range": {
+        "startLine": 140,
+        "startChar": 81,
+        "endLine": 140,
+        "endChar": 105
+      },
+      "revId": "6b0a6d2291351a4eed1f62315aef5c82270d6a34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8021c6c2_90820693",
+        "filename": "go/src/infra/chromium/bootstrapper/clients/cipd/cipd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-19T18:31:20Z",
+      "side": 1,
+      "message": "curious, is there any advantage for using `%#v` over `%s` as subdir is a plain string?",
+      "range": {
+        "startLine": 76,
+        "startChar": 53,
+        "endLine": 76,
+        "endChar": 56
+      },
+      "revId": "6b0a6d2291351a4eed1f62315aef5c82270d6a34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "caf5bafc_d78d88e3",
+        "filename": "go/src/infra/chromium/bootstrapper/clients/cipd/cipd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-19T18:31:20Z",
+      "side": 1,
+      "message": "nit: can we unexport this?",
+      "range": {
+        "startLine": 110,
+        "startChar": 1,
+        "endLine": 110,
+        "endChar": 2
+      },
+      "revId": "6b0a6d2291351a4eed1f62315aef5c82270d6a34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3c8f8a5_e3a97ed6",
+        "filename": "go/src/infra/chromium/bootstrapper/clients/cipd/cipd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-19T18:31:20Z",
+      "side": 1,
+      "message": "curious: which directory will this file be created under? the starting dir?",
+      "revId": "6b0a6d2291351a4eed1f62315aef5c82270d6a34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aff5a1af_caf0cf8d",
+        "filename": "go/src/infra/chromium/bootstrapper/clients/cipd/cipd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-19T18:31:20Z",
+      "side": 1,
+      "message": "error is not checked.",
+      "revId": "6b0a6d2291351a4eed1f62315aef5c82270d6a34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11001d60_100d5e60",
+        "filename": "go/src/infra/chromium/bootstrapper/clients/fakes/cipd/cipd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-19T18:31:20Z",
+      "side": 1,
+      "message": "Del?",
+      "range": {
+        "startLine": 99,
+        "startChar": 0,
+        "endLine": 158,
+        "endChar": 0
+      },
+      "revId": "6b0a6d2291351a4eed1f62315aef5c82270d6a34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
