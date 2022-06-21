@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "153d98a8_5898999f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1543957
+      },
+      "writtenOn": "2022-06-21T17:53:28Z",
+      "side": 1,
+      "message": "Updated AssetInstanceEntity to have Status field as enum",
+      "revId": "bddbd43cada35c0e02d49841318de67c8c53af37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
