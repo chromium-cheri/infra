@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0466039b_19008aa8",
+        "filename": "go/src/infra/chromium/bootstrapper/bootstrap/packages.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2022-06-21T18:44:58Z",
+      "side": 1,
+      "message": "Removed.",
+      "parentUuid": "9cbb37d6_076f3008",
+      "range": {
+        "startLine": 140,
+        "startChar": 81,
+        "endLine": 140,
+        "endChar": 105
+      },
+      "revId": "6b0a6d2291351a4eed1f62315aef5c82270d6a34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8021c6c2_90820693",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-06-19T18:31:20Z",
       "side": 1,
       "message": "curious, is there any advantage for using `%#v` over `%s` as subdir is a plain string?",
+      "range": {
+        "startLine": 76,
+        "startChar": 53,
+        "endLine": 76,
+        "endChar": 56
+      },
+      "revId": "6b0a6d2291351a4eed1f62315aef5c82270d6a34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bd181b6_7dea32fa",
+        "filename": "go/src/infra/chromium/bootstrapper/clients/cipd/cipd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2022-06-21T18:44:58Z",
+      "side": 1,
+      "message": "It provides clear delineation of the value in the case of a string containing whitespace. Not really a factor with the paths I\u0027m using, but just in case.",
+      "parentUuid": "8021c6c2_90820693",
       "range": {
         "startLine": 76,
         "startChar": 53,
@@ -72,6 +120,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "dad0fce2_76942124",
+        "filename": "go/src/infra/chromium/bootstrapper/clients/cipd/cipd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2022-06-21T18:44:58Z",
+      "side": 1,
+      "message": "I don\u0027t think so. It doesn\u0027t seem that the json library will unmarshal unexported fields.",
+      "parentUuid": "caf5bafc_d78d88e3",
+      "range": {
+        "startLine": 110,
+        "startChar": 1,
+        "endLine": 110,
+        "endChar": 2
+      },
+      "revId": "6b0a6d2291351a4eed1f62315aef5c82270d6a34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "e3c8f8a5_e3a97ed6",
         "filename": "go/src/infra/chromium/bootstrapper/clients/cipd/cipd.go",
         "patchSetId": 1
@@ -83,6 +155,24 @@
       "writtenOn": "2022-06-19T18:31:20Z",
       "side": 1,
       "message": "curious: which directory will this file be created under? the starting dir?",
+      "revId": "6b0a6d2291351a4eed1f62315aef5c82270d6a34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8af66dd_27c03603",
+        "filename": "go/src/infra/chromium/bootstrapper/clients/cipd/cipd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2022-06-21T18:44:58Z",
+      "side": 1,
+      "message": "Yeah, I believe that\u0027s the case.",
+      "parentUuid": "e3c8f8a5_e3a97ed6",
       "revId": "6b0a6d2291351a4eed1f62315aef5c82270d6a34",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -104,6 +194,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5ac4184_0eaafa30",
+        "filename": "go/src/infra/chromium/bootstrapper/clients/cipd/cipd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2022-06-21T18:44:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aff5a1af_caf0cf8d",
+      "revId": "6b0a6d2291351a4eed1f62315aef5c82270d6a34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "11001d60_100d5e60",
@@ -117,6 +225,30 @@
       "writtenOn": "2022-06-19T18:31:20Z",
       "side": 1,
       "message": "Del?",
+      "range": {
+        "startLine": 99,
+        "startChar": 0,
+        "endLine": 158,
+        "endChar": 0
+      },
+      "revId": "6b0a6d2291351a4eed1f62315aef5c82270d6a34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72628587_2d4ed059",
+        "filename": "go/src/infra/chromium/bootstrapper/clients/fakes/cipd/cipd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2022-06-21T18:44:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "11001d60_100d5e60",
       "range": {
         "startLine": 99,
         "startChar": 0,
