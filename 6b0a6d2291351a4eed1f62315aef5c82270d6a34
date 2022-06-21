@@ -144,6 +144,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "a4d0102f_45f3cf63",
+        "filename": "go/src/infra/chromium/bootstrapper/clients/cipd/cipd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-06-21T19:08:59Z",
+      "side": 1,
+      "message": "ah you are right.",
+      "parentUuid": "dad0fce2_76942124",
+      "range": {
+        "startLine": 110,
+        "startChar": 1,
+        "endLine": 110,
+        "endChar": 2
+      },
+      "revId": "6b0a6d2291351a4eed1f62315aef5c82270d6a34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "e3c8f8a5_e3a97ed6",
         "filename": "go/src/infra/chromium/bootstrapper/clients/cipd/cipd.go",
         "patchSetId": 1
