@@ -86,6 +86,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "48ce7377_516a7afc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-06-21T17:29:06Z",
+      "side": 1,
+      "message": "make sure you tested it properly",
+      "revId": "032f2db27fbac9d90ea095f8febf850c80422921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f88b43e9_071e60ec",
@@ -141,6 +158,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8143030d_508364cb",
+        "filename": "go/src/infra/libs/skylab/jsonutil/jsonutil.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-06-21T17:29:06Z",
+      "side": 1,
+      "message": "segmentJSONArray",
+      "range": {
+        "startLine": 54,
+        "startChar": 5,
+        "endLine": 54,
+        "endChar": 21
+      },
+      "revId": "032f2db27fbac9d90ea095f8febf850c80422921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "46ed6d7e_c99f23b2",
         "filename": "go/src/infra/libs/skylab/jsonutil/jsonutil.go",
         "patchSetId": 5
@@ -152,6 +192,29 @@
       "writtenOn": "2022-06-18T05:18:53Z",
       "side": 1,
       "message": "Why is this not fully deterministic and only probable? If there are any situations where this logic may not work, can you add them in the function comments.",
+      "revId": "032f2db27fbac9d90ea095f8febf850c80422921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0cc6ac5_7d2cf864",
+        "filename": "go/src/infra/libs/skylab/jsonutil/jsonutil.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-06-21T17:29:06Z",
+      "side": 1,
+      "message": "it seems an very ad hoc detection...",
+      "range": {
+        "startLine": 78,
+        "startChar": 1,
+        "endLine": 86,
+        "endChar": 13
+      },
       "revId": "032f2db27fbac9d90ea095f8febf850c80422921",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
