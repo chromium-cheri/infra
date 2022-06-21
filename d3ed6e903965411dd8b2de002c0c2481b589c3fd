@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d289d975_5e1b8aeb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2022-06-21T23:26:01Z",
+      "side": 1,
+      "message": "Compared with https://diff.googleplex.com/#key\u003dSkxCTV0ftVxG",
+      "revId": "d3ed6e903965411dd8b2de002c0c2481b589c3fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad07f32d_702c9a19",
+        "filename": "appengine/monorail/framework/test/ts_mon_js_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2022-06-21T23:26:01Z",
+      "side": 1,
+      "message": "Do we need a teardown?",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 80,
+        "endChar": 18
+      },
+      "revId": "d3ed6e903965411dd8b2de002c0c2481b589c3fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85797072_3aee6119",
+        "filename": "appengine/monorail/framework/test/ts_mon_js_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2022-06-21T23:26:01Z",
+      "side": 1,
+      "message": "Nit. The indentation looks kind of weird, I wonder if it would help if we put the dict object into a variable above all of this if it would make it easier to read. Feel free to ignore this comment",
+      "range": {
+        "startLine": 97,
+        "startChar": 18,
+        "endLine": 97,
+        "endChar": 23
+      },
+      "revId": "d3ed6e903965411dd8b2de002c0c2481b589c3fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39b67abc_1325dff3",
+        "filename": "appengine/monorail/framework/test/ts_mon_js_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2022-06-21T23:26:01Z",
+      "side": 1,
+      "message": "Could we add a space around the `\u003d`?",
+      "range": {
+        "startLine": 97,
+        "startChar": 12,
+        "endLine": 97,
+        "endChar": 13
+      },
+      "revId": "d3ed6e903965411dd8b2de002c0c2481b589c3fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
