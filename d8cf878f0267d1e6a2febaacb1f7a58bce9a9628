@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56142e08_23031e28",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2022-06-21T16:28:50Z",
+      "side": 1,
+      "message": "looks like a lot of test failures. was there something else that needs to be reverted to get those working?",
+      "revId": "d8cf878f0267d1e6a2febaacb1f7a58bce9a9628",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
