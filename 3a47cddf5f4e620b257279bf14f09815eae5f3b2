@@ -63,6 +63,30 @@
       },
       "revId": "3a47cddf5f4e620b257279bf14f09815eae5f3b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c8a1fb3_192581f5",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/servod/servod_container.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2022-06-22T20:48:42Z",
+      "side": 1,
+      "message": "okay, reverted to the previous state (fetch env variable with a fallback). put in a todo to add these to satlab_remote_access",
+      "parentUuid": "35f1156a_5e432002",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 1
+      },
+      "revId": "3a47cddf5f4e620b257279bf14f09815eae5f3b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
