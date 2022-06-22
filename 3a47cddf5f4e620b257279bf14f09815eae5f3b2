@@ -111,6 +111,30 @@
       },
       "revId": "3a47cddf5f4e620b257279bf14f09815eae5f3b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a706ff8_5ee357cd",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/servod/servod_container.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2022-06-22T22:00:27Z",
+      "side": 1,
+      "message": "i believe this should be okay even without a new version because we do fallback to the hardcoded values. i believe that adding these env variables is more of a tech debt matter. let me know if i misunderstand",
+      "parentUuid": "5d801978_1057dafb",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 1
+      },
+      "revId": "3a47cddf5f4e620b257279bf14f09815eae5f3b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
