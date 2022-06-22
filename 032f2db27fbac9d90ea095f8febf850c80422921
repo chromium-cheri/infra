@@ -179,6 +179,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "acfe61c7_77f8497a",
+        "filename": "go/src/infra/libs/skylab/jsonutil/jsonutil.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-06-22T04:13:41Z",
+      "side": 1,
+      "message": "Done. Made function private.",
+      "parentUuid": "8143030d_508364cb",
+      "range": {
+        "startLine": 54,
+        "startChar": 5,
+        "endLine": 54,
+        "endChar": 21
+      },
+      "revId": "032f2db27fbac9d90ea095f8febf850c80422921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "46ed6d7e_c99f23b2",
@@ -196,6 +220,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8adb8083_467675f4",
+        "filename": "go/src/infra/libs/skylab/jsonutil/jsonutil.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-06-22T04:13:41Z",
+      "side": 1,
+      "message": "You are totally right. There is no reason to heuristically detect array-ness. I changed the implementation so that parseToArray always returns an array and packs non-arrays in a singleton array.",
+      "parentUuid": "46ed6d7e_c99f23b2",
+      "revId": "032f2db27fbac9d90ea095f8febf850c80422921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c0cc6ac5_7d2cf864",
@@ -209,6 +251,30 @@
       "writtenOn": "2022-06-21T17:29:06Z",
       "side": 1,
       "message": "it seems an very ad hoc detection...",
+      "range": {
+        "startLine": 78,
+        "startChar": 1,
+        "endLine": 86,
+        "endChar": 13
+      },
+      "revId": "032f2db27fbac9d90ea095f8febf850c80422921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "440abd5d_f3605c3b",
+        "filename": "go/src/infra/libs/skylab/jsonutil/jsonutil.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-06-22T04:13:41Z",
+      "side": 1,
+      "message": "I agree. I changed ParseToArray to put non-arrays inside a singleton array rather than trying to check if the outermost container is an array or an object by scanning a byte at a time.",
+      "parentUuid": "c0cc6ac5_7d2cf864",
       "range": {
         "startLine": 78,
         "startChar": 1,
