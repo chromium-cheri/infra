@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d6d3b7d_8c983a18",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/servod/docker.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2022-06-22T19:29:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ce775b6_90f309e4",
+      "revId": "baf88f6a92fa22c674b0b1f2071391e9e038ab13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "38a5597e_35fd3197",
@@ -31,6 +49,30 @@
       "writtenOn": "2022-06-22T19:05:56Z",
       "side": 1,
       "message": "can we read it from env?",
+      "range": {
+        "startLine": 54,
+        "startChar": 14,
+        "endLine": 54,
+        "endChar": 30
+      },
+      "revId": "baf88f6a92fa22c674b0b1f2071391e9e038ab13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b1a1126_2f5491e9",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/servod/docker.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2022-06-22T19:29:36Z",
+      "side": 1,
+      "message": "the satlab_remote_access container does not appear to have any value like this as an env variable. im not sure of a better way to fetch this unfortunately",
+      "parentUuid": "38a5597e_35fd3197",
       "range": {
         "startLine": 54,
         "startChar": 14,
@@ -66,6 +108,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "07ac2ec5_4896d7c2",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/servod/docker.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2022-06-22T19:29:36Z",
+      "side": 1,
+      "message": "that is correct\n\nuntil now i had just assumed my box didnt have these values set but now i understand no satlab_remote_access container will have these env vars\n\nbecause of that i think it makes sense to hardcode this; i dont envision a use case where user would want to specify the label or registry",
+      "parentUuid": "325ad667_327d3c48",
+      "range": {
+        "startLine": 86,
+        "startChar": 18,
+        "endLine": 86,
+        "endChar": 40
+      },
+      "revId": "baf88f6a92fa22c674b0b1f2071391e9e038ab13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "83b470d3_10418638",
         "filename": "go/src/infra/cros/cmd/satlab/internal/servod/docker.go",
         "patchSetId": 2
@@ -77,6 +143,24 @@
       "writtenOn": "2022-06-22T19:05:56Z",
       "side": 1,
       "message": "please start description from the function name, in this case `getEnv get ...`",
+      "revId": "baf88f6a92fa22c674b0b1f2071391e9e038ab13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f19d79ac_54635e93",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/servod/docker.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2022-06-22T19:29:36Z",
+      "side": 1,
+      "message": "removed function based on discussion: https://chromium-review.googlesource.com/c/infra/infra/+/3716734/comments/325ad667_327d3c48",
+      "parentUuid": "83b470d3_10418638",
       "revId": "baf88f6a92fa22c674b0b1f2071391e9e038ab13",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
