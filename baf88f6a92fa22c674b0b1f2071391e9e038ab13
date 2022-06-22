@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4ce775b6_90f309e4",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/servod/docker.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2022-06-22T19:17:55Z",
+      "side": 1,
+      "message": "filename docker.go looks too generic, can we change the file name to servod_container or something else",
+      "revId": "baf88f6a92fa22c674b0b1f2071391e9e038ab13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "38a5597e_35fd3197",
         "filename": "go/src/infra/cros/cmd/satlab/internal/servod/docker.go",
         "patchSetId": 2
@@ -19,6 +36,29 @@
         "startChar": 14,
         "endLine": 54,
         "endChar": 30
+      },
+      "revId": "baf88f6a92fa22c674b0b1f2071391e9e038ab13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "325ad667_327d3c48",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/servod/docker.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2022-06-22T19:17:55Z",
+      "side": 1,
+      "message": "If I\u0027m not wrong, these envs are not available in satlab_remote_acces, can you please check this",
+      "range": {
+        "startLine": 86,
+        "startChar": 18,
+        "endLine": 86,
+        "endChar": 40
       },
       "revId": "baf88f6a92fa22c674b0b1f2071391e9e038ab13",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
