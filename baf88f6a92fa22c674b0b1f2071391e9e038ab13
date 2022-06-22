@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38a5597e_35fd3197",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/servod/docker.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-06-22T19:05:56Z",
+      "side": 1,
+      "message": "can we read it from env?",
+      "range": {
+        "startLine": 54,
+        "startChar": 14,
+        "endLine": 54,
+        "endChar": 30
+      },
+      "revId": "baf88f6a92fa22c674b0b1f2071391e9e038ab13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83b470d3_10418638",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/servod/docker.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-06-22T19:05:56Z",
+      "side": 1,
+      "message": "please start description from the function name, in this case `getEnv get ...`",
+      "revId": "baf88f6a92fa22c674b0b1f2071391e9e038ab13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
