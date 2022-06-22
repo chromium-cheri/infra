@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c97b5298_23a8871b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-06-22T04:19:47Z",
+      "side": 1,
+      "message": "I updated this CL to remove the ad hoc check for arrayness.\n\nI also added new test cases for two and three items in an array. This caught a bug that I previously didn\u0027t notice (in lists, I was actually reusing the same proto over and over). I fixed the bug by adding proto.Clone calls in the appropriate places, added tests to catch this, and added an item to the Go CL checklist that I\u0027m working on (https://docs.google.com/document/d/1T__o8xz4k7XvqkCS_kgteT-WNJqk3ICFB7pINEK4_1w). ",
+      "revId": "a5e47d568925e96e8f1174a6ae4d798ac2238915",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
