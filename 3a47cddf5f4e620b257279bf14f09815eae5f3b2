@@ -39,6 +39,30 @@
       },
       "revId": "3a47cddf5f4e620b257279bf14f09815eae5f3b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35f1156a_5e432002",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/servod/servod_container.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2022-06-22T20:28:43Z",
+      "side": 1,
+      "message": "I believe we shouldn\u0027t hardcode these and should read from env and fallback to default if not available. I see a usecase where users might want to start different servod container images for debugging or troubleshooting. We can update compose or set evn for satlab_remote_access container when we start it.",
+      "parentUuid": "acdfc5a6_6ce6b3fc",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 1
+      },
+      "revId": "3a47cddf5f4e620b257279bf14f09815eae5f3b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
