@@ -38,5 +38,12 @@ posix_symlinks:
     dst: vpython
   - src: vpython.app/Contents/MacOS/vpython
     dst: vpython3
+cipd_export: |
+  @Subdir 2.7
+  infra/3pp/tools/cpython/${target_platform} version:2@2.7.18.chromium.43
+  @Subdir 3.8
+  infra/3pp/tools/cpython3/${target_platform} version:2@3.8.10.chromium.24
 data:
+  - dir: "2.7"
+  - dir: "3.8"
   - version_file: vpython.app/Contents/MacOS/.versions/vpython.cipd_version

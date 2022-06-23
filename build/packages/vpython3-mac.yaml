@@ -36,5 +36,9 @@ mac_bundle:
 posix_symlinks:
   - src: vpython3.app/Contents/MacOS/vpython3
     dst: vpython3
+cipd_export: |
+  @Subdir 3.8
+  infra/3pp/tools/cpython3/${target_platform} version:2@3.8.10.chromium.24
 data:
   - version_file: vpython3.app/Contents/MacOS/.versions/vpython3.cipd_version
+  - dir: "3.8"
