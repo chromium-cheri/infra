@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e40033a8_ae12d23f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-06-23T17:27:56Z",
+      "side": 1,
+      "message": "belated lgtm; However; you could potentially consider extending build.yaml to be able to use the -X linker flag:\n\nhttps://belief-driven-design.com/build-time-variables-in-go-51439b26ef9/\n\nYou could then use this to, say, set a boolean to have the bundled-vpython binary ONLY be able to use the bundled python (and all the other code becomes inert).",
+      "revId": "37f02f9f91aa3918b195931fbcf02750290d0571",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
