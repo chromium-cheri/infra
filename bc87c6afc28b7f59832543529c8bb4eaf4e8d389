@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df682468_704fed66",
+        "filename": "go/src/infra/cros/recovery/docker/docker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-06-23T01:52:11Z",
+      "side": 1,
+      "message": "Consider also adding a call to os.LStat(...) here and unconditionally printing its fileinfo and its error. I approve of this CL regardless, but this may be useful diagnostic info.",
+      "revId": "bc87c6afc28b7f59832543529c8bb4eaf4e8d389",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
