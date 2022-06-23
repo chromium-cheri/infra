@@ -1,0 +1,146 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67476e2c_0468232b",
+        "filename": "go/src/infra/libs/version/version_cmp.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-06-23T21:25:39Z",
+      "side": 1,
+      "message": "Please add copyright header.",
+      "revId": "b2f1a8c1b91cd330eb574cd4a82e810f205039ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e923ee7_46421a6d",
+        "filename": "go/src/infra/libs/version/version_cmp.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-06-23T21:25:39Z",
+      "side": 1,
+      "message": "Please include a function for validating a version string to see if it is supported by this library.",
+      "revId": "b2f1a8c1b91cd330eb574cd4a82e810f205039ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed1fa5bb_9d9cfe96",
+        "filename": "go/src/infra/libs/version/version_cmp.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-06-23T21:25:39Z",
+      "side": 1,
+      "message": "I think it would make more since to split `a` and `b` using `.`.\n\nI also think we should trim non-digit suffixes (like `-rc4`) from the last entry only using a dedicated helper function.",
+      "revId": "b2f1a8c1b91cd330eb574cd4a82e810f205039ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e08d1b7c_f0c53013",
+        "filename": "go/src/infra/libs/version/version_cmp_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-06-23T21:25:39Z",
+      "side": 1,
+      "message": "Please add copyright header.",
+      "revId": "b2f1a8c1b91cd330eb574cd4a82e810f205039ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "190826db_87ec04c4",
+        "filename": "go/src/infra/libs/version/version_cmp_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-06-23T21:25:39Z",
+      "side": 1,
+      "message": "Consider also including a property-based test to guarantee that the order is tranitive.",
+      "revId": "b2f1a8c1b91cd330eb574cd4a82e810f205039ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2571938_1cfd4843",
+        "filename": "go/src/infra/unifiedfleet/cmd/ufs-service/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-06-23T21:25:39Z",
+      "side": 1,
+      "message": "I think it\u0027s safer if, for the initial rollout, we take the safest possible action and allow all clients though and log them if they have a version that\u0027s too low.\n\nMy primary concern here is minimizing the chance of and impact of a rollback.\n\nWe can make the policy incrementally stricter by changing the config.\n\nWhat do you think?",
+      "revId": "b2f1a8c1b91cd330eb574cd4a82e810f205039ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b98b623_537f7ee1",
+        "filename": "go/src/infra/unifiedfleet/cmd/ufs-service/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-06-23T21:25:39Z",
+      "side": 1,
+      "message": "Will this error be marked transient?",
+      "revId": "b2f1a8c1b91cd330eb574cd4a82e810f205039ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "031422be_a4b87cfd",
+        "filename": "go/src/infra/unifiedfleet/cmd/ufs-service/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-06-23T21:25:39Z",
+      "side": 1,
+      "message": "This will panic if version is empty.",
+      "range": {
+        "startLine": 167,
+        "startChar": 20,
+        "endLine": 167,
+        "endChar": 27
+      },
+      "revId": "b2f1a8c1b91cd330eb574cd4a82e810f205039ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
