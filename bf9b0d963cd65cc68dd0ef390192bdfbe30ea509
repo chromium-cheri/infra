@@ -51,6 +51,52 @@
       "parentUuid": "07dae582_d68d945b",
       "revId": "bf9b0d963cd65cc68dd0ef390192bdfbe30ea509",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8a864c7_6efdd98e",
+        "filename": "build/packages/rts-ml-chromium.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-06-23T16:54:01Z",
+      "side": 1,
+      "message": "Where is this going to be deployed? If it will be used on real bots, it would be better to place it under chromium/rts/... somewhere, since experimental/... packages generally aren\u0027t allowed to be used in production.",
+      "range": {
+        "startLine": 1,
+        "startChar": 9,
+        "endLine": 1,
+        "endChar": 21
+      },
+      "revId": "bf9b0d963cd65cc68dd0ef390192bdfbe30ea509",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c704d4ff_f32f5780",
+        "filename": "build/packages/rts-ml-chromium.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-06-23T16:54:01Z",
+      "side": 1,
+      "message": "rts-ml-chromium",
+      "range": {
+        "startLine": 23,
+        "startChar": 10,
+        "endLine": 23,
+        "endChar": 22
+      },
+      "revId": "bf9b0d963cd65cc68dd0ef390192bdfbe30ea509",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
