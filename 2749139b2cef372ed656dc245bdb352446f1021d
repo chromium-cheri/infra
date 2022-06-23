@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee058fe5_7be9eef1",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/servod/docker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2022-06-23T16:56:18Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "df68eba4_77436f25",
+      "revId": "2749139b2cef372ed656dc245bdb352446f1021d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5c4755dd_563cc8c8",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-06-22T18:59:26Z",
       "side": 1,
       "message": "this is a private method in the TLW client; i dont think it makes sense to generalize much, so i opted to copy paste; please let me know if there is a better approach",
+      "revId": "2749139b2cef372ed656dc245bdb352446f1021d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab65c18d_69b16317",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/servod/docker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2022-06-23T16:56:18Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5c4755dd_563cc8c8",
       "revId": "2749139b2cef372ed656dc245bdb352446f1021d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
