@@ -33,6 +33,24 @@
       "message": "I\u0027ve never worked with files in this dir, maybe pick someone you\u0027re familiar with from the list here https://chromium.googlesource.com/infra/infra/+log/refs/changes/58/3721258/2/build/packages ?\n\nOtherwise I can stamp and we can see what happens...",
       "revId": "bf9b0d963cd65cc68dd0ef390192bdfbe30ea509",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0786b9b5_627fe5c4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2022-06-23T16:10:45Z",
+      "side": 1,
+      "message": "Ah, I didn\u0027t expand the suggested owners, Vadim has been reviewing other parts of this so I\u0027ll add him instead",
+      "parentUuid": "07dae582_d68d945b",
+      "revId": "bf9b0d963cd65cc68dd0ef390192bdfbe30ea509",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
