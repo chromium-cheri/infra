@@ -36,6 +36,8 @@ deploy_prod:
 	@echo "---[Deploying prod instance $(APPID)]---"
 	$(GAE_PY) upload -A $(APPID) $(MODULES)
 
+dev_deps:
+	python -m pip install --no-deps -r requirements.txt
 
 # Note that we do not provide a command-line way to make the newly-uploaded
 # version the default version. This is for two reasons: a) You should be using
