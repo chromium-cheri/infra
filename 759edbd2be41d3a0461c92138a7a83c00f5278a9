@@ -46,6 +46,30 @@
       },
       "revId": "759edbd2be41d3a0461c92138a7a83c00f5278a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4417020_a0e4dae9",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/services/cluster.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-06-23T01:25:02Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6a0e3d91_a4b66a19",
+      "range": {
+        "startLine": 20,
+        "startChar": 4,
+        "endLine": 20,
+        "endChar": 32
+      },
+      "revId": "759edbd2be41d3a0461c92138a7a83c00f5278a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
