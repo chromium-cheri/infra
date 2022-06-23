@@ -16,6 +16,23 @@
       "message": "I believe this is all I need to do to make this binary available in",
       "revId": "bf9b0d963cd65cc68dd0ef390192bdfbe30ea509",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07dae582_d68d945b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2022-06-23T16:06:37Z",
+      "side": 1,
+      "message": "I\u0027ve never worked with files in this dir, maybe pick someone you\u0027re familiar with from the list here https://chromium.googlesource.com/infra/infra/+log/refs/changes/58/3721258/2/build/packages ?\n\nOtherwise I can stamp and we can see what happens...",
+      "revId": "bf9b0d963cd65cc68dd0ef390192bdfbe30ea509",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
