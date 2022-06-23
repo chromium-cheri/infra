@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e75c168_9d6e35c4",
+        "filename": "go/src/infra/libs/cipkg/builtins/cipd.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-06-23T19:08:44Z",
+      "side": 1,
+      "message": "I\u0027m not sure I follow how \u0027Env\u0027 is meant to be used. Are these additional environment variables, or is the environment cleared except for the specified variables? If the former, it seems like we need to merge this with os.Environ(), no?  And if they are meant to be the only environment variables set, it seems strange to have a special case when it\u0027s empty to inherit the entire environment.",
+      "revId": "f30aeaf863bb4a65b448828708bc27e9d8335a23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
