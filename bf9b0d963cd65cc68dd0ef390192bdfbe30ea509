@@ -78,6 +78,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ddb2575f_2f58dc45",
+        "filename": "build/packages/rts-ml-chromium.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2022-06-23T17:46:08Z",
+      "side": 1,
+      "message": "I don\u0027t intend to use this outside of experimental builders. I believe after this has been proven to be an improvement over the current RTS model we\u0027ll want to replace the existing rts-chromium package with the ml version and keep this around for testing different features. I don\u0027t expect this to ever be used outside of an experiment",
+      "parentUuid": "a8a864c7_6efdd98e",
+      "range": {
+        "startLine": 1,
+        "startChar": 9,
+        "endLine": 1,
+        "endChar": 21
+      },
+      "revId": "bf9b0d963cd65cc68dd0ef390192bdfbe30ea509",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c704d4ff_f32f5780",
         "filename": "build/packages/rts-ml-chromium.yaml",
         "patchSetId": 2
@@ -89,6 +113,30 @@
       "writtenOn": "2022-06-23T16:54:01Z",
       "side": 1,
       "message": "rts-ml-chromium",
+      "range": {
+        "startLine": 23,
+        "startChar": 10,
+        "endLine": 23,
+        "endChar": 22
+      },
+      "revId": "bf9b0d963cd65cc68dd0ef390192bdfbe30ea509",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19ce9bb5_b1dee02a",
+        "filename": "build/packages/rts-ml-chromium.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2022-06-23T17:46:08Z",
+      "side": 1,
+      "message": "Good catch thank you!",
+      "parentUuid": "c704d4ff_f32f5780",
       "range": {
         "startLine": 23,
         "startChar": 10,
