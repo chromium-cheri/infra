@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "29f8abe7_7c83a1a9",
+        "filename": "go/src/infra/libs/version/version_cmp.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-06-23T21:47:16Z",
+      "side": 1,
+      "message": "sense*.",
+      "parentUuid": "ed1fa5bb_9d9cfe96",
+      "revId": "b2f1a8c1b91cd330eb574cd4a82e810f205039ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e08d1b7c_f0c53013",
         "filename": "go/src/infra/libs/version/version_cmp_test.go",
         "patchSetId": 6
@@ -82,6 +100,24 @@
       "writtenOn": "2022-06-23T21:25:39Z",
       "side": 1,
       "message": "Consider also including a property-based test to guarantee that the order is tranitive.",
+      "revId": "b2f1a8c1b91cd330eb574cd4a82e810f205039ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c62030d_4e801ef0",
+        "filename": "go/src/infra/libs/version/version_cmp_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-06-23T21:47:16Z",
+      "side": 1,
+      "message": "transitive*.",
+      "parentUuid": "190826db_87ec04c4",
       "revId": "b2f1a8c1b91cd330eb574cd4a82e810f205039ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
