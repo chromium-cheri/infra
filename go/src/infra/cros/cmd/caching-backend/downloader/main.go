@@ -29,7 +29,6 @@ import (
 	"time"
 
 	"cloud.google.com/go/storage"
-	"google.golang.org/api/option"
 )
 
 var (
@@ -39,7 +38,7 @@ var (
 )
 
 type archiveServer struct {
-	gsClient       *storage.Client
+	gsClient       gsClient
 	cacheServerURL string
 }
 
@@ -54,7 +53,7 @@ func innerMain() error {
 	ctx := context.Background()
 	ctx = cancelOnSignals(ctx)
 	flag.Parse()
-	gsClient, err := storage.NewClient(ctx, option.WithCredentialsFile(*credentialFile))
+	gsClient, err := newRealClient(ctx, *creds)
 	defer gsClient.Close()
 	if err != nil {
 		return fmt.Errorf("google storage client error: %s", err)
