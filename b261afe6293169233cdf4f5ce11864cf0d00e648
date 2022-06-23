@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b82158d1_64f74a0a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-06-23T18:27:53Z",
+      "side": 1,
+      "message": "LGTM % nits",
+      "revId": "b261afe6293169233cdf4f5ce11864cf0d00e648",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d40a65b4_ad403755",
+        "filename": "go/src/infra/libs/skylab/jsonutil/jsonutil.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-06-23T18:27:53Z",
+      "side": 1,
+      "message": "nit: not need if as we can return response directly.\n\ndo we need it separate if we use it once in one place only?",
+      "revId": "b261afe6293169233cdf4f5ce11864cf0d00e648",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d84383dd_78ccbee4",
+        "filename": "go/src/infra/libs/skylab/jsonutil/jsonutil.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-06-23T18:27:53Z",
+      "side": 1,
+      "message": "nit: probably better to make it as default case in the switch",
+      "range": {
+        "startLine": 93,
+        "startChar": 1,
+        "endLine": 93,
+        "endChar": 31
+      },
+      "revId": "b261afe6293169233cdf4f5ce11864cf0d00e648",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
