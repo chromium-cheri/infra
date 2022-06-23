@@ -19,7 +19,9 @@ import (
 
 func TestWriteToHeader(t *testing.T) {
 	Convey("WriteToHeader", t, func() {
-		gsa := &archiveServer{}
+		gsa := &archiveServer{
+			gsClient: newFakeClient(),
+		}
 		Convey("Check1", func() {
 			objAttrs := &storage.ObjectAttrs{
 				ContentType: "fake-type",
