@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8e15ae4_cb27dd14",
+        "filename": "go/src/infra/appengine/weetbix/internal/testresults/query_failure_rate.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-06-23T00:24:49Z",
+      "side": 1,
+      "message": "Yes, the worst case ~40 sec RPC got cut down to 5-10 seconds. It does not change the Spanner CPU load though, so we\u0027ll have to monitor that based on the volume of queries we see.",
+      "parentUuid": "30f1e8a0_47ec39d3",
+      "revId": "5a417243774ca6c545f7e435176af6652f8784a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "47a118a3_a64a2321",
@@ -31,6 +49,30 @@
       "writtenOn": "2022-06-22T07:25:12Z",
       "side": 1,
       "message": "Friday?",
+      "range": {
+        "startLine": 218,
+        "startChar": 25,
+        "endLine": 218,
+        "endChar": 31
+      },
+      "revId": "5a417243774ca6c545f7e435176af6652f8784a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da811a0f_6481be70",
+        "filename": "go/src/infra/appengine/weetbix/internal/testresults/query_failure_rate.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-06-23T00:24:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "47a118a3_a64a2321",
       "range": {
         "startLine": 218,
         "startChar": 25,
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "84617c31_a2d6c4f5",
+        "filename": "go/src/infra/appengine/weetbix/internal/testresults/query_failure_rate.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-06-23T00:24:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e89b34c_cb6d6c4a",
+      "range": {
+        "startLine": 223,
+        "startChar": 25,
+        "endLine": 223,
+        "endChar": 31
+      },
+      "revId": "5a417243774ca6c545f7e435176af6652f8784a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a5483087_47b527f1",
@@ -77,6 +143,30 @@
       "writtenOn": "2022-06-22T07:25:12Z",
       "side": 1,
       "message": "Do we want to use this for all of our metric calculations?  (obviously not for this CL)",
+      "range": {
+        "startLine": 257,
+        "startChar": 5,
+        "endLine": 257,
+        "endChar": 20
+      },
+      "revId": "5a417243774ca6c545f7e435176af6652f8784a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb0d82df_5f4647c7",
+        "filename": "go/src/infra/appengine/weetbix/internal/testresults/query_failure_rate.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-06-23T00:24:49Z",
+      "side": 1,
+      "message": "Something to think about.",
+      "parentUuid": "a5483087_47b527f1",
       "range": {
         "startLine": 257,
         "startChar": 5,
@@ -110,6 +200,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2293a07_dc65c214",
+        "filename": "go/src/infra/appengine/weetbix/proto/v1/test_variants.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-06-23T00:24:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca3aabe5_cc651521",
+      "range": {
+        "startLine": 133,
+        "startChar": 14,
+        "endLine": 133,
+        "endChar": 22
+      },
+      "revId": "5a417243774ca6c545f7e435176af6652f8784a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3bbffb48_1a2b374d",
@@ -123,6 +237,30 @@
       "writtenOn": "2022-06-22T07:25:12Z",
       "side": 1,
       "message": "unexpected",
+      "range": {
+        "startLine": 138,
+        "startChar": 14,
+        "endLine": 138,
+        "endChar": 22
+      },
+      "revId": "5a417243774ca6c545f7e435176af6652f8784a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ccef6d7_d5562edc",
+        "filename": "go/src/infra/appengine/weetbix/proto/v1/test_variants.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-06-23T00:24:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3bbffb48_1a2b374d",
       "range": {
         "startLine": 138,
         "startChar": 14,
@@ -156,6 +294,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "31a2acc2_6c484585",
+        "filename": "go/src/infra/appengine/weetbix/proto/v1/test_variants.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-06-23T00:24:49Z",
+      "side": 1,
+      "message": "Updated. It\u0027s everything since 5 weekdays ago, which ends up being 5 to 7 actual days depending on the time the query happens.",
+      "parentUuid": "e2238804_60a879bd",
+      "range": {
+        "startLine": 167,
+        "startChar": 20,
+        "endLine": 167,
+        "endChar": 27
+      },
+      "revId": "5a417243774ca6c545f7e435176af6652f8784a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "84c89bc1_7bbdf541",
@@ -169,6 +331,30 @@
       "writtenOn": "2022-06-22T07:25:12Z",
       "side": 1,
       "message": "I think I know what you mean here, but you may need to give an example to make it clear, or else simplify the explanation.  You may not actually need this level of detail here, unlike above.",
+      "range": {
+        "startLine": 182,
+        "startChar": 11,
+        "endLine": 183,
+        "endChar": 65
+      },
+      "revId": "5a417243774ca6c545f7e435176af6652f8784a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4469ae2c_9416bd8f",
+        "filename": "go/src/infra/appengine/weetbix/proto/v1/test_variants.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-06-23T00:24:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "84c89bc1_7bbdf541",
       "range": {
         "startLine": 182,
         "startChar": 11,
