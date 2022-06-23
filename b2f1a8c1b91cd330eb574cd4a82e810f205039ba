@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "84cf52b7_67cf95d3",
+        "filename": "go/src/infra/libs/version/version_cmp.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-06-23T23:35:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "67476e2c_0468232b",
+      "revId": "b2f1a8c1b91cd330eb574cd4a82e810f205039ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6e923ee7_46421a6d",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-06-23T21:25:39Z",
       "side": 1,
       "message": "Please include a function for validating a version string to see if it is supported by this library.",
+      "revId": "b2f1a8c1b91cd330eb574cd4a82e810f205039ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e78a776_cc9a97b7",
+        "filename": "go/src/infra/libs/version/version_cmp.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-06-23T23:35:42Z",
+      "side": 1,
+      "message": "There is no such function\n\nSuppose there is, then validating `1.4.20221212` should return true, because it looks about right and you can compare it to say `1.4.20211212`. However, `1.4.2022126` is a valid string and doesn\u0027t compare correctly.",
+      "parentUuid": "6e923ee7_46421a6d",
       "revId": "b2f1a8c1b91cd330eb574cd4a82e810f205039ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -70,6 +106,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f327f22b_7e090b86",
+        "filename": "go/src/infra/libs/version/version_cmp.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-06-23T23:35:42Z",
+      "side": 1,
+      "message": "I\u0027m trying to avoid solving for all possible version string formats. Trim non-digit suffixes (?) like `-rc4` means we cant compare `-rc2` and `-rc4`. This also keeps support for any other separators like `-`, `_`, `/`....",
+      "parentUuid": "29f8abe7_7c83a1a9",
+      "revId": "b2f1a8c1b91cd330eb574cd4a82e810f205039ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e08d1b7c_f0c53013",
@@ -83,6 +137,24 @@
       "writtenOn": "2022-06-23T21:25:39Z",
       "side": 1,
       "message": "Please add copyright header.",
+      "revId": "b2f1a8c1b91cd330eb574cd4a82e810f205039ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "767f8f14_4facdd5f",
+        "filename": "go/src/infra/libs/version/version_cmp_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-06-23T23:35:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e08d1b7c_f0c53013",
       "revId": "b2f1a8c1b91cd330eb574cd4a82e810f205039ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -122,6 +194,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "feafebda_3a377bca",
+        "filename": "go/src/infra/libs/version/version_cmp_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-06-23T23:35:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c62030d_4e801ef0",
+      "revId": "b2f1a8c1b91cd330eb574cd4a82e810f205039ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d2571938_1cfd4843",
@@ -135,6 +225,24 @@
       "writtenOn": "2022-06-23T21:25:39Z",
       "side": 1,
       "message": "I think it\u0027s safer if, for the initial rollout, we take the safest possible action and allow all clients though and log them if they have a version that\u0027s too low.\n\nMy primary concern here is minimizing the chance of and impact of a rollback.\n\nWe can make the policy incrementally stricter by changing the config.\n\nWhat do you think?",
+      "revId": "b2f1a8c1b91cd330eb574cd4a82e810f205039ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e228f1ee_8dab47af",
+        "filename": "go/src/infra/unifiedfleet/cmd/ufs-service/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-06-23T23:35:42Z",
+      "side": 1,
+      "message": "We can always test this on dev before rolling out to prod. As long as it doesn\u0027t reject any shivas versions in the wild we should be good. We will only have a problem if there was some other client that we didn\u0027t know about, whose version was \u003e 3.x.x.x.... This is because we only checked the version previously and not the client name. And if we do have an issue due to this, we can always add the client to the config immediately to unblock the issue.",
+      "parentUuid": "d2571938_1cfd4843",
       "revId": "b2f1a8c1b91cd330eb574cd4a82e810f205039ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -156,6 +264,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e95d2433_efb5d085",
+        "filename": "go/src/infra/unifiedfleet/cmd/ufs-service/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-06-23T23:35:42Z",
+      "side": 1,
+      "message": "codes.Unavailable is for transient errors\nhttps://pkg.go.dev/google.golang.org/grpc/codes#Code\n\nNote: This should only happen if there is a race condition during the startup. Unlikely that we will ever hit it. But if we do it should get resolved in a few minutes.",
+      "parentUuid": "9b98b623_537f7ee1",
+      "revId": "b2f1a8c1b91cd330eb574cd4a82e810f205039ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "031422be_a4b87cfd",
@@ -169,6 +295,30 @@
       "writtenOn": "2022-06-23T21:25:39Z",
       "side": 1,
       "message": "This will panic if version is empty.",
+      "range": {
+        "startLine": 167,
+        "startChar": 20,
+        "endLine": 167,
+        "endChar": 27
+      },
+      "revId": "b2f1a8c1b91cd330eb574cd4a82e810f205039ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f47fd10c_d44d5e70",
+        "filename": "go/src/infra/unifiedfleet/cmd/ufs-service/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-06-23T23:35:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "031422be_a4b87cfd",
       "range": {
         "startLine": 167,
         "startChar": 20,
