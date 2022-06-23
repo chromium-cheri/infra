@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8d890d7_9c4bc18c",
+        "filename": "go/src/infra/unifiedfleet/cmd/ufs-service/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-06-23T21:15:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb7879f4_70c98a3d",
+      "revId": "9ac4f68aae41c38020145cb31fad8885cd9a116a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2a8736b6_4d441135",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "06d03a0f_410697c1",
+        "filename": "go/src/infra/unifiedfleet/cmd/ufs-service/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-06-23T21:15:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a8736b6_4d441135",
+      "revId": "9ac4f68aae41c38020145cb31fad8885cd9a116a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a34fe87e_4e7ef393",
@@ -48,6 +84,24 @@
       "writtenOn": "2022-06-23T00:32:20Z",
       "side": 1,
       "message": "There are two more clients that need to be able to call UFS. One is crosskylabadmin, the other is the satlab CLI. The satlab CLI may or may not directly use UFS now, but it will in the future (and probably should have from the beginning).",
+      "revId": "9ac4f68aae41c38020145cb31fad8885cd9a116a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5ab1c38_78b03a34",
+        "filename": "go/src/infra/unifiedfleet/cmd/ufs-service/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-06-23T21:15:09Z",
+      "side": 1,
+      "message": "Please let me know what the user agents will be. You should be cc\u0027d in the relevant changelist.",
+      "parentUuid": "a34fe87e_4e7ef393",
       "revId": "9ac4f68aae41c38020145cb31fad8885cd9a116a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
