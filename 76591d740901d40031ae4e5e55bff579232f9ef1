@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4aeb4d52_6eba521e",
+        "filename": "go/src/infra/libs/version/version_cmp.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-06-23T00:20:09Z",
+      "side": 1,
+      "message": "\u003e \"comparision\" is a possible misspelling of \"comparison\".\n\nPlease fix.",
+      "parentUuid": "60d43cd2_3ddc4b15",
+      "range": {
+        "startLine": 12,
+        "startChar": 7,
+        "endLine": 12,
+        "endChar": 18
+      },
+      "revId": "76591d740901d40031ae4e5e55bff579232f9ef1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
