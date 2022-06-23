@@ -164,6 +164,7 @@ export function ResourceList() {
             <DataGrid
               autoHeight
               density="compact"
+              disableDensitySelector
               getRowId={(r) => r.resourceId}
               rows={rows}
               columns={columns}
