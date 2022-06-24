@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "595aa261_cfb224e1",
+        "filename": "go/src/infra/cros/recovery/config/audit.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-06-24T18:48:30Z",
+      "side": 1,
+      "message": "please do it separate or keep one description only.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 49
+      },
+      "revId": "2bd2d676101c598061c96e06842838f19a7f2cec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f14c2a2a_40075b40",
+        "filename": "go/src/infra/cros/recovery/config/audit.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-06-24T18:48:30Z",
+      "side": 1,
+      "message": "I think we need add logic to check USB drive not RPM here?",
+      "range": {
+        "startLine": 55,
+        "startChar": 3,
+        "endLine": 57,
+        "endChar": 36
+      },
+      "revId": "2bd2d676101c598061c96e06842838f19a7f2cec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
