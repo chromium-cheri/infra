@@ -16,6 +16,23 @@
       "message": "PTAL, some changes. There does not appear to be a `Set State: needs_repair` action.",
       "revId": "cbfcd723c63570d315bb521ff41d14b773bd4bd6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0afc9541_c339712d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-06-24T23:07:27Z",
+      "side": 1,
+      "message": "Can we create action for needs_repair now and remove TODO?\n",
+      "revId": "cbfcd723c63570d315bb521ff41d14b773bd4bd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
