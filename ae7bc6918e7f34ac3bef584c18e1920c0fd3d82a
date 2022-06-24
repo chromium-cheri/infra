@@ -16,6 +16,24 @@
       "message": "Please update this as well\nhttps://source.corp.google.com/chromium_infra/go/src/infra/cros/cmd/satlab/internal/components/dut/add_shivas_flags.go;l\u003d161\n",
       "revId": "ae7bc6918e7f34ac3bef584c18e1920c0fd3d82a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a8f462a_e19b6d56",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-06-24T21:58:47Z",
+      "side": 1,
+      "message": "Do you mean remove it? as it will work with true as fine.",
+      "parentUuid": "4390be66_cd5596fb",
+      "revId": "ae7bc6918e7f34ac3bef584c18e1920c0fd3d82a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
