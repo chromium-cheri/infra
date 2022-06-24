@@ -16,6 +16,23 @@
       "message": "Otabek, this is a very minor change: I updated the debug messages you had added earlier for canary testing, and also cleaned-up the commented statement. \n\nCan you please review this? ",
       "revId": "4443839a7c5118be03c6695a369b65b74b38dc40",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e29f4a9_3a8ab022",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-06-24T17:21:03Z",
+      "side": 1,
+      "message": "LGTM, please make one more CL to collect metrics when this action make error but still allowed to boot in recovery mode. so we can file this information for platform.",
+      "revId": "4443839a7c5118be03c6695a369b65b74b38dc40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
