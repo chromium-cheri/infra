@@ -159,6 +159,30 @@
       },
       "revId": "63b2b419fe512258bae2506a70bd0f5be7bd9efb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88c4a2ac_83cf4619",
+        "filename": "go/src/infra/cros/recovery/config/audit.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-06-24T17:43:28Z",
+      "side": 1,
+      "message": "I rev\u0027d the plan.",
+      "parentUuid": "88625345_6715e5a9",
+      "range": {
+        "startLine": 43,
+        "startChar": 2,
+        "endLine": 43,
+        "endChar": 28
+      },
+      "revId": "63b2b419fe512258bae2506a70bd0f5be7bd9efb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
