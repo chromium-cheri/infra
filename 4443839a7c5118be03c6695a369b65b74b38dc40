@@ -33,6 +33,24 @@
       "message": "LGTM, please make one more CL to collect metrics when this action make error but still allowed to boot in recovery mode. so we can file this information for platform.",
       "revId": "4443839a7c5118be03c6695a369b65b74b38dc40",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e6d2cf0_23654689",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-06-24T18:32:10Z",
+      "side": 1,
+      "message": "Ack, will do. \n\nI will submit this CL for now, and move on to the next CL.",
+      "parentUuid": "6e29f4a9_3a8ab022",
+      "revId": "4443839a7c5118be03c6695a369b65b74b38dc40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
