@@ -52,6 +52,24 @@
       "parentUuid": "3a8f462a_e19b6d56",
       "revId": "ae7bc6918e7f34ac3bef584c18e1920c0fd3d82a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93188ece_947384ee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-06-24T22:18:28Z",
+      "side": 1,
+      "message": "That is the same way if now somebody will use `satlab -paris\u003dtrue ...`",
+      "parentUuid": "061efb10_90e193fd",
+      "revId": "ae7bc6918e7f34ac3bef584c18e1920c0fd3d82a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
