@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ef9f86e_93f81c9f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-06-24T04:01:23Z",
+      "side": 1,
+      "message": "This should go after the message.",
+      "revId": "66270e10cfd6e0afb3e3ac52270ee47d228c4295",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55662b31_dda308d6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-06-24T04:01:23Z",
+      "side": 1,
+      "message": "Please add a test plan.",
+      "revId": "66270e10cfd6e0afb3e3ac52270ee47d228c4295",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29f13391_146677c0",
+        "filename": "go/src/infra/libs/version/version_cmp.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-06-24T04:01:23Z",
+      "side": 1,
+      "message": "Please add something to the doc comment explaining why we are doing this. pRPC and shivas, two supported clients, use completely different (and equally ad hoc) formats for their user agents. We want to be able to support additional clients with a configuration change but no code change, so we\u0027re being as generic as possible when extracting information that looks like version numbers.\n\nI would also add that an alternative idea, recognizing the program first and then parsing its user agent string according to its own conventions, was considered and subsequently rejected for not being flexible enough.\n\nMy guess is that regardless of what we do, user agent parsing will cause at least one problem down the line. A detailed rationale here will save us time in the future.",
+      "revId": "66270e10cfd6e0afb3e3ac52270ee47d228c4295",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
