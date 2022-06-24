@@ -71,6 +71,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "95049103_867da9b6",
+        "filename": "go/src/infra/libs/version/version_cmp.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-06-24T04:01:41Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7e78a776_cc9a97b7",
+      "revId": "b2f1a8c1b91cd330eb574cd4a82e810f205039ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ed1fa5bb_9d9cfe96",
