@@ -156,8 +156,8 @@ const (
 	ecMonitorFileName  = "npcx_monitor.bin"
 )
 
-// InstallFwFromFwImageRequest holds info for InstallFwFromFwImage method to flash EC/AP on the DUT.
-type InstallFwFromFwImageRequest struct {
+// InstallFirmwareImageRequest holds info for InstallFirmwareImage method to flash EC/AP on the DUT.
+type InstallFirmwareImageRequest struct {
 	// Board and model of the DUT.
 	Board string
 	Model string
@@ -175,62 +175,112 @@ type InstallFwFromFwImageRequest struct {
 	// GBB flags value need to be set to AP.
 	// Example: 0x18
 	GBBFlags string
+	// servod instance will be used to flash image, this implies update firmware via servo instead via DUT itself.
+	Servod components.Servod
+	// Indicates --mode flag used for chromeos-firwmareupdate, this implies update firmware on DUT itself.
+	// Possible values is: autoupdate, recovery, factory.
+	UpdaterMode string
+	// Timeout value for run firmware updater on the DUT, only has effect when UpdaterMode is provided.
+	UpdaterTimeout time.Duration
 }
 
-// InstallFwFromFwImage updates EC/AP on the DUT by servo from fw-image.
-func InstallFwFromFwImage(ctx context.Context, req *InstallFwFromFwImageRequest, run components.Runner, servod components.Servod, log logger.Logger) error {
+// InstallFirmwareImage updates a specific AP or/and EC firmware image on the DUT.
+func InstallFirmwareImage(ctx context.Context, req *InstallFirmwareImageRequest, run components.Runner, log logger.Logger) error {
+	log.Debugf("Received request:\n%+v\n", req)
 	if req == nil || req.Board == "" || req.Model == "" {
-		return errors.Reason("install fw from fw-image: request missed board/model data").Err()
+		return errors.Reason("install firmware image: request missed board/model data").Err()
 	} else if !req.UpdateEC && !req.UpdateAP {
-		return errors.Reason("install fw from fw-image: at least ec or ap update need to be requested").Err()
+		return errors.Reason("install firmware image: both EC and AP update flag are set to false, at least one need to be true.").Err()
+	} else if req.Servod != nil && req.UpdaterMode != "" {
+		return errors.Reason("install firmware image: Both Servod and UpdaterMode provided, however they cannot be used together.").Err()
+	} else if req.Servod == nil && req.UpdaterMode == "" {
+		return errors.Reason("install firmware image: Both Servod and UpdaterMode are not provided, one and only one of them must to be provided.").Err()
 	}
 	const (
 		// Specify the name used for download file.
 		downloadFilename = "fw_image.tar.bz2"
 	)
 	clearDirectory := func() {
-		_, err := run(ctx, time.Minute, "rm", "-rf", req.DownloadDir)
-		log.Debugf("Failed to remove download directory %q, Error: %s", req.DownloadDir, err)
+		if _, err := run(ctx, time.Minute, "rm", "-rf", req.DownloadDir); err != nil {
+			log.Debugf("Failed to remove download directory %q, Error: %s", req.DownloadDir, err)
+		}
 	}
 	// Remove directory in case something left from last times.
 	clearDirectory()
 	if _, err := run(ctx, time.Minute, "mkdir", "-p", req.DownloadDir); err != nil {
-		return errors.Annotate(err, "install fw from fw-image").Err()
+		return errors.Annotate(err, "install firmware image").Err()
 	}
 	// Always clean up after creating folder as host has limit storage space.
-	defer func() { clearDirectory() }()
-	// Spicily filename for file to download.
+	defer clearDirectory()
+	// construct filename for file to download.
 	tarballPath := filepath.Join(req.DownloadDir, downloadFilename)
 	if out, err := run(ctx, req.DownloadImageTimeout, "curl", req.DownloadImagePath, "--output", tarballPath); err != nil {
 		log.Debugf("Output to download fw-image: %s", out)
-		return errors.Annotate(err, "install fw from fw-image").Err()
-	}
-	p, err := NewProgrammer(ctx, run, servod, log)
-	if err != nil {
-		return errors.Annotate(err, "install fw from fw-image").Err()
+		return errors.Annotate(err, "install firmware image").Err()
 	}
 	log.Infof("Successful download tarbar %q from %q", tarballPath, req.DownloadImagePath)
+	if req.Servod != nil {
+		return installFirmwareViaServo(ctx, req, run, tarballPath, log)
+	}
+	return installFirmwareImageViaUpdater(ctx, req, run, tarballPath, log)
+}
+
+// installFirmwareImageViaUpdater extract AP or/and EC firmware image from provided tarball and install it via chromeos-firwmareupdate on DUT.
+func installFirmwareImageViaUpdater(ctx context.Context, req *InstallFirmwareImageRequest, run components.Runner, tarballPath string, log logger.Logger) error {
+	if req.UpdaterTimeout == 0 {
+		log.Debugf("No updaterTimeout specified in request, using default value of 600 seconds.")
+		req.UpdaterTimeout = 600 * time.Second
+	}
+	updaterReq := FirmwareUpdaterRequest{
+		Mode:           req.UpdaterMode,
+		UpdaterTimeout: req.UpdaterTimeout,
+	}
 	if req.UpdateEC {
 		log.Debugf("Start extraction EC image from %q", tarballPath)
-		ecImage, err := extractECImage(ctx, tarballPath, run, servod, log, req.Board, req.Model)
+		ecImage, err := extractECImage(ctx, tarballPath, run, nil, log, req.Board, req.Model)
 		if err != nil {
-			return errors.Annotate(err, "install fw from fw-image").Err()
+			return errors.Annotate(err, "install firmware via updater").Err()
+		}
+		updaterReq.EcImage = ecImage
+	}
+	if req.UpdateAP {
+		log.Debugf("Start extraction AP image from %q", tarballPath)
+		apImage, err := extractAPImage(ctx, tarballPath, run, nil, log, req.Board, req.Model)
+		if err != nil {
+			return errors.Annotate(err, "install firmware via updater").Err()
+		}
+		updaterReq.ApImage = apImage
+	}
+	return RunFirmwareUpdater(ctx, &updaterReq, run, log)
+}
+
+// installFirmwareViaServo extract AP or/and EC firmware image from provided tarball and flash it via servo.
+func installFirmwareViaServo(ctx context.Context, req *InstallFirmwareImageRequest, run components.Runner, tarballPath string, log logger.Logger) error {
+	p, err := NewProgrammer(ctx, run, req.Servod, log)
+	if err != nil {
+		return errors.Annotate(err, "install firmware via servo").Err()
+	}
+	if req.UpdateEC {
+		log.Debugf("Start extraction EC image from %q", tarballPath)
+		ecImage, err := extractECImage(ctx, tarballPath, run, req.Servod, log, req.Board, req.Model)
+		if err != nil {
+			return errors.Annotate(err, "install firmware via servo").Err()
 		}
 		log.Debugf("Start program EC image %q", ecImage)
 		if err := p.ProgramEC(ctx, ecImage); err != nil {
-			return errors.Annotate(err, "install fw from fw-image").Err()
+			return errors.Annotate(err, "install firmware via servo").Err()
 		}
 		log.Infof("Finished program EC image %q", ecImage)
 	}
 	if req.UpdateAP {
 		log.Debugf("Start extraction AP image from %q", tarballPath)
-		apImage, err := extractAPImage(ctx, tarballPath, run, servod, log, req.Board, req.Model)
+		apImage, err := extractAPImage(ctx, tarballPath, run, req.Servod, log, req.Board, req.Model)
 		if err != nil {
-			return errors.Annotate(err, "install fw from fw-image").Err()
+			return errors.Annotate(err, "install firmware via servo").Err()
 		}
 		log.Debugf("Start program AP image %q", apImage)
 		if err := p.ProgramAP(ctx, apImage, req.GBBFlags); err != nil {
-			return errors.Annotate(err, "install fw from fw-image").Err()
+			return errors.Annotate(err, "install firmware via servo").Err()
 		}
 		log.Infof("Finished program AP image %q", apImage)
 	}
@@ -259,6 +309,14 @@ func extractECImage(ctx context.Context, tarballPath string, run components.Runn
 		fwBoard = strings.ToLower(fwBoard)
 		if fwBoard != "" {
 			candidatesFiles = append(candidatesFiles, fmt.Sprintf("%s/ec.bin", fwBoard))
+		}
+	} else {
+		fwTarget, err := getFirmwareTargetFromDUT(ctx, run, log)
+		if err != nil {
+			log.Debugf("Failed to get firmware target info from DUT.")
+		}
+		if fwTarget != "" && fwTarget != model {
+			candidatesFiles = append(candidatesFiles, fmt.Sprintf("%s/ec.bin", fwTarget))
 		}
 	}
 	candidatesFiles = append(candidatesFiles,
@@ -303,6 +361,14 @@ func extractAPImage(ctx context.Context, tarballPath string, run components.Runn
 		fwBoard = strings.ToLower(fwBoard)
 		if fwBoard != "" {
 			candidatesFiles = append(candidatesFiles, fmt.Sprintf("image-%s.bin", fwBoard))
+		}
+	} else {
+		fwTarget, err := getFirmwareTargetFromDUT(ctx, run, log)
+		if err != nil {
+			log.Debugf("Failed to get firmware target info from DUT.")
+		}
+		if fwTarget != "" && fwTarget != model {
+			candidatesFiles = append(candidatesFiles, fmt.Sprintf("image-%s.bin", fwTarget))
 		}
 	}
 	candidatesFiles = append(candidatesFiles,
@@ -355,4 +421,17 @@ func extractFromTarball(ctx context.Context, tarballPath, destDirPath string, ca
 		}
 	}
 	return "", errors.Reason("extract from tarball: no candidate file found").Err()
+}
+
+func getFirmwareTargetFromDUT(ctx context.Context, run components.Runner, log logger.Logger) (string, error) {
+	const (
+		// An example output of `crossystem fwid` is Google_Fizz.10139.172.0, and what we want is "Fizz" part.
+		getFirmwareTargetCmd = "crossystem fwid | awk -F. '{print $1}' | awk -F_ '{print $2}'"
+	)
+	out, err := run(ctx, time.Second*60, getFirmwareTargetCmd)
+	if err != nil {
+		return "", errors.Annotate(err, "get firmware target from DUT").Err()
+	}
+	log.Debugf("Firmware target info from DUT: %s", out)
+	return strings.ToLower(out), nil
 }
