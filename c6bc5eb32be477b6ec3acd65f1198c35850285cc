@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89163f6f_aa585f32",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2022-06-24T21:10:47Z",
+      "side": 1,
+      "message": "PTAL, a mistake I made in the last CL - I forgot to be careful with CSS scoping because \u003cmr-edit-issue\u003e has ShadowDOM disabled.",
+      "revId": "c6bc5eb32be477b6ec3acd65f1198c35850285cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
