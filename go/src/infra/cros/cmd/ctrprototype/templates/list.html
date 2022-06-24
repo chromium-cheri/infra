@@ -1,0 +1,18 @@
+{{ define "body"}}
+
+<h2>List of containers</h2>
+<table>
+  <thead>
+  <tr><th>Name</th><th>Started by CTR</th></tr>
+  </thead>
+  <tbody>
+  {{ range .Containers }}
+  <tr>
+    <td><a href="container?name={{ .Name }}">{{ .Name }}</a></td>
+    <td>{{ .State }}</td>
+  </tr>
+  {{ end }}
+  </tbody>
+</table>
+
+{{ end }}

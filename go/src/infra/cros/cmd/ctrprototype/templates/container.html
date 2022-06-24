@@ -1,0 +1,24 @@
+{{ define "body"}}
+
+<div>
+  <h2>Container</h2>
+  <p><strong>Name:</strong>{{.Container.Name}}</p>
+  <p><strong>Started by CTR:</strong>{{.Container.State}}</p>
+  <p><strong>DockerRunCommand:</strong>{{.Container.ContainerRunCommand}}</p>
+  <h3>Port Mapping</h3>
+  <table>
+    <thead>
+    <tr><th>From</th><th>To</th></tr>
+    </thead>
+    <tbody>
+    {{ range $key, $value := .Container.PortMapping }}
+    <tr>
+      <td>{{ $key }}</td>
+      <td>{{ $value }}</td>
+    </tr>
+    {{ end }}
+    </tbody>
+  </table>
+</div>
+
+{{ end }}
