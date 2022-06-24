@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1d2a3da2_33e5f255",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/firmware/firmware.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-06-24T23:18:59Z",
+      "side": 1,
+      "message": "specified that actioned is performs firmware update from DUT by ssh to it. asking as it going after servo and can bring idea that mode used with servo.",
+      "parentUuid": "83cfeeac_4403ec16",
+      "revId": "e459123c8e340151c7bcad87aa4a66868da879da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5e903396_e73dad00",
         "filename": "go/src/infra/cros/recovery/internal/components/cros/firmware/firmware.go",
         "patchSetId": 1
@@ -67,6 +85,24 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "5e903396_e73dad00",
+      "revId": "e459123c8e340151c7bcad87aa4a66868da879da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0dcdc67_5971abb3",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/firmware/firmware.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-06-24T23:18:59Z",
+      "side": 1,
+      "message": "probably missed to upload",
+      "parentUuid": "7a912ba6_689b1a75",
       "revId": "e459123c8e340151c7bcad87aa4a66868da879da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -149,6 +185,24 @@
       "side": 1,
       "message": "This is the way to extract it from DUT side, so we don\u0027t need to depends on servo for update DUT to stable_version firmware.(The entire process of update firmware is happens on DUT itself and no servo involved).",
       "parentUuid": "cab4829b_404e0f02",
+      "revId": "e459123c8e340151c7bcad87aa4a66868da879da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "394dc429_ae4b2d70",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/firmware/firmware.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-06-24T23:18:59Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "351014b7_a8f1c417",
       "revId": "e459123c8e340151c7bcad87aa4a66868da879da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
