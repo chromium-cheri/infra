@@ -96,7 +96,7 @@ def GoCheckers(input_api, output_api):
   ret = []
   for tool_name in tool_names:
     cmd = [
-      input_api.python_executable,
+      input_api.python3_executable,
       input_api.os_path.join(input_api.change.RepositoryRoot(),
                              'go', 'check.py'),
       tool_name,
@@ -134,7 +134,7 @@ def GoCheckGoModTidy(input_api, output_api):
           output_api,
           name='Check go.mod tidiness',
           cmd=[
-              input_api.python_executable,
+              input_api.python3_executable,
               os.path.join(
                   root,
                   'go',
