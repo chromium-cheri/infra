@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "93ce962e_8e19ce81",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/firmware/firmware.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-06-24T23:33:24Z",
+      "side": 1,
+      "message": "Gotcha, added more notes to clarify it.",
+      "parentUuid": "1d2a3da2_33e5f255",
+      "revId": "e459123c8e340151c7bcad87aa4a66868da879da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5e903396_e73dad00",
@@ -103,6 +121,24 @@
       "side": 1,
       "message": "probably missed to upload",
       "parentUuid": "7a912ba6_689b1a75",
+      "revId": "e459123c8e340151c7bcad87aa4a66868da879da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7279dfa_c061ae79",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/firmware/firmware.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-06-24T23:33:24Z",
+      "side": 1,
+      "message": "Oh, I put it at first line of this function so it logged before args validation.",
+      "parentUuid": "d0dcdc67_5971abb3",
       "revId": "e459123c8e340151c7bcad87aa4a66868da879da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
