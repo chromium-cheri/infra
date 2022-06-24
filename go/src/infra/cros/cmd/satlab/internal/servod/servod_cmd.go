@@ -1,0 +1,196 @@
+package servod
+
+import (
+	"context"
+	"fmt"
+
+	"github.com/maruel/subcommands"
+	"go.chromium.org/luci/auth/client/authcli"
+	"go.chromium.org/luci/common/cli"
+	"go.chromium.org/luci/common/errors"
+
+	"infra/cmd/shivas/utils"
+	"infra/cmdsupport/cmdlib"
+	"infra/cros/cmd/satlab/internal/commands"
+	"infra/cros/cmd/satlab/internal/components/ufs"
+	"infra/cros/cmd/satlab/internal/site"
+	"infra/cros/recovery/docker"
+	ufsApi "infra/unifiedfleet/api/v1/rpc"
+	ufsUtil "infra/unifiedfleet/app/util"
+)
+
+// StartServodCmd is the command that will start a servod container
+var StartServodCmd = &subcommands.Command{
+	UsageLine: "start -host <hostname> [options ...]",
+	ShortDesc: "starts servod container",
+	LongDesc:  "Starts servod container",
+	CommandRun: func() subcommands.CommandRun {
+		c := &startServodRun{}
+
+		c.Flags.StringVar(&c.host, "host", "", "Hostname of DUT")
+		c.Flags.StringVar(&c.board, "board", "", "Board of DUT")
+		c.Flags.StringVar(&c.model, "model", "", "Model of DUT")
+		c.Flags.StringVar(&c.servoSerial, "servo-serial", "", "Servo Serial of DUT")
+		c.Flags.StringVar(&c.servodContainerName, "servod-container-name", "", "Container name to run servod in; likely <host>-docker_servod")
+
+		c.authFlags.Register(&c.Flags, site.DefaultAuthOptions)
+		c.envFlags.Register(&c.Flags)
+
+		return c
+	},
+}
+
+// startServodRun struct contains the arguments for the servod command
+type startServodRun struct {
+	subcommands.CommandRunBase
+
+	authFlags authcli.Flags
+	envFlags  site.EnvFlags
+
+	host string
+
+	board               string
+	model               string
+	servoSerial         string
+	servodContainerName string
+
+	// TODO(elijahtrexler)
+	// verbose             bool
+	// noServodContainer   bool
+}
+
+// Run is what is called when a user inputs the run command.
+// This function largely acts as a orchestrator- validating the command, setting up the context, and fetching needed clients
+// The actual business logic largely resides in `innerRun`
+func (c *startServodRun) Run(a subcommands.Application, args []string, env subcommands.Env) int {
+	if err := c.validate(commands.GetDockerHostBoxIdentifier); err != nil {
+		cmdlib.PrintError(a, err)
+		return 1
+	}
+
+	ctx := cli.GetContext(a, c, env)
+	ctx = utils.SetupContext(ctx, c.envFlags.Namespace)
+
+	ef := c.envFlags
+	ufs, err := ufs.NewUFSClient(ctx, ef.GetUFSService(), &c.authFlags)
+	if err != nil {
+		cmdlib.PrintError(a, errors.Reason("Error connecting to UFS: %s", err).Err())
+		return 1
+	}
+
+	d, err := docker.NewClient(ctx)
+	if err != nil {
+		cmdlib.PrintError(a, errors.Reason("Error creating docker client: %s", err).Err())
+		return 1
+	}
+
+	if err := c.innerRun(ctx, d, ufs); err != nil {
+		cmdlib.PrintError(a, errors.Reason("Error executing command: %s", err).Err())
+		return 1
+	}
+	return 0
+}
+
+// innerRun contains the actual logic behind this command. It does two things
+// 	1. if the user does not provide all arguments needed to start the docker container, fetches from UFS
+//  2. execute the docker command with the information either provided by the user or from UFS
+func (c *startServodRun) innerRun(ctx context.Context, d DockerClient, ufs ufs.UFSClient) error {
+	board, model, servoSerial, servodContainerName := c.board, c.model, c.servoSerial, c.servodContainerName
+
+	// If user provides all needed data, we can skip the UFS fetch entirely which has utility for a DUT not deployed in UFS or when UFS is unreachable
+	if hasEmptyString(model, board, servoSerial, servodContainerName) {
+		ufsBoard, ufsModel, ufsServoSerial, ufsServodContainerName, err := fetchMetadataFromUFS(ctx, ufs, c.host, &c.authFlags)
+		if err != nil {
+			return errors.Reason("Failed to fetch metadata from UFS. If all of -board, -model, -servo-serial, -servo-hostname are provided UFS fetch will be skipped: %v", err).Err()
+		}
+
+		// If partial data is provided (ex. subset of needed args) then we fetch all from UFS but only override variables not given
+		if board == "" {
+			board = ufsBoard
+		}
+		if model == "" {
+			model = ufsModel
+		}
+		if servoSerial == "" {
+			servoSerial = ufsServoSerial
+		}
+		if servodContainerName == "" {
+			servodContainerName = ufsServodContainerName
+		}
+
+		// If any field still "", means that both user input and UFS fetch did not provide the appropriate field
+		if hasEmptyString(model, board, servoSerial, servodContainerName) {
+			return errors.Reason("Fetch from UFS had empty fields, indicating data we need is not in UFS. Please specific args like -board, -model, manually").Err()
+		}
+	}
+
+	_, err := StartServodContainer(d, ctx, servodContainerName, board, model, servoSerial)
+	if err != nil {
+		return errors.Reason(fmt.Sprintf("Error launching docker container: %s", err)).Err()
+	}
+
+	return nil
+}
+
+// fetchMetadataFromUFS pulls information about the asset and DUT of a given host
+func fetchMetadataFromUFS(ctx context.Context, ufsClient ufs.UFSClient, host string, authFlags *authcli.Flags) (board string, model string, servoSerial string, servodContainerName string, err error) {
+	dut, err := ufsClient.GetDut(ctx, &ufsApi.GetMachineLSERequest{
+		Name: ufsUtil.AddPrefix(ufsUtil.MachineLSECollection, host),
+	})
+	if err != nil {
+		return "", "", "", "", errors.Reason("Error fetching DUT %s from UFS: %s", host, err).Err()
+	}
+
+	if len(dut.GetMachines()) == 0 {
+		return "", "", "", "", errors.Reason("Fetched DUT %s has no assetID", host).Err()
+	}
+	assetId := dut.GetMachines()[0]
+
+	servo := dut.GetChromeosMachineLse().GetDeviceLse().GetDut().GetPeripherals().GetServo()
+	servoSerial = servo.GetServoSerial()
+	servodContainerName = servo.GetDockerContainerName()
+
+	asset, err := ufsClient.GetAsset(ctx, &ufsApi.GetAssetRequest{
+		Name: ufsUtil.AddPrefix(ufsUtil.AssetCollection, assetId),
+	})
+	if err != nil {
+		return "", "", "", "", errors.Reason("Error fetching asset %s from UFS: %s", host, err).Err()
+	}
+
+	model = asset.GetModel()
+	board = asset.GetInfo().GetReferenceBoard()
+
+	return board, model, servoSerial, servodContainerName, nil
+}
+
+// HostBoxIdentifierGetter is defined to let us inject a fake function in testing `validate` since we cannot run the real function
+type HostBoxIdentifierGetter func() (string, error)
+
+// validate validates input arguments
+// We primarily care that a) host is not empty and b) host is in the right format (satlab-<dhb_id>-<host>)
+func (c *startServodRun) validate(dhbGetter HostBoxIdentifierGetter) error {
+	if c.host == "" {
+		return errors.Reason(fmt.Sprintf("-host <hostname> is required")).Err()
+	}
+
+	dhbId, err := dhbGetter()
+	if err != nil {
+		return err
+	}
+
+	c.host = site.MaybePrepend(site.Satlab, dhbId, c.host)
+
+	return nil
+}
+
+// hasEmptyString checks a list of strings for ""
+// for readability
+func hasEmptyString(args ...string) bool {
+	for _, s := range args {
+		if s == "" {
+			return true
+		}
+	}
+
+	return false
+}
