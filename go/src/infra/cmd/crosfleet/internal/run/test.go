@@ -97,6 +97,7 @@ func (c *testRun) innerRun(a subcommands.Application, args []string, env subcomm
 		testPlan:    testPlanForTests(c.testArgs, args),
 		cliFlags:    &c.testCommonFlags,
 		exitEarly:   c.exitEarly,
+		cft:         c.cft,
 	}
 	return testLauncher.launchAndOutputTests(ctx)
 }
