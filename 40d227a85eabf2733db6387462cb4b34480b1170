@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1430526a_cff81a08",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-06-24T18:44:29Z",
+      "side": 1,
+      "message": "LGTM % nit",
+      "revId": "40d227a85eabf2733db6387462cb4b34480b1170",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2bc9a083_180d5340",
+        "filename": "go/src/infra/cros/recovery/config/audit.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-06-24T18:44:29Z",
+      "side": 1,
+      "message": "nit: that still just fail-able action and in our case we need to fail if storage is bad.\n\nI am to merge it and fix by followed CLs.",
+      "revId": "40d227a85eabf2733db6387462cb4b34480b1170",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
