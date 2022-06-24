@@ -34,6 +34,24 @@
       "parentUuid": "4390be66_cd5596fb",
       "revId": "ae7bc6918e7f34ac3bef584c18e1920c0fd3d82a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "061efb10_90e193fd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2022-06-24T22:13:29Z",
+      "side": 1,
+      "message": "if c.paris {\n\t\tout[\"paris\"] \u003d []string{}\n\t} else {\n\t\t// false need provide with \u003d or will be ignored with shivas.\n\t\tout[\"paris\u003dfalse\"] \u003d []string{}\n\t}\n\t\nFor else case, we set output to paris\u003dfalse, how will shivas interpret this?",
+      "parentUuid": "3a8f462a_e19b6d56",
+      "revId": "ae7bc6918e7f34ac3bef584c18e1920c0fd3d82a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
