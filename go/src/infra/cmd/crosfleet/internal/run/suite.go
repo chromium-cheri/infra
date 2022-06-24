@@ -95,6 +95,7 @@ func (c *suiteRun) innerRun(a subcommands.Application, args []string, env subcom
 		testPlan:    testPlanForSuites(args),
 		cliFlags:    &c.testCommonFlags,
 		exitEarly:   c.exitEarly,
+		cft:         c.cft,
 	}
 	return testLauncher.launchAndOutputTests(ctx)
 }
