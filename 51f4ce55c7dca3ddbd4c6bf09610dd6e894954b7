@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0456a970_65681d4d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2022-06-24T18:52:00Z",
+      "side": 1,
+      "message": "Yes, the file will be removed after migration.",
+      "parentUuid": "8a7d3d51_2c03c286",
+      "revId": "51f4ce55c7dca3ddbd4c6bf09610dd6e894954b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9f14f096_1804b95e",
@@ -52,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dcea6885_b8f51fb5",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/update_device_recovery_data_request.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2022-06-24T18:52:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f14f096_1804b95e",
+      "revId": "51f4ce55c7dca3ddbd4c6bf09610dd6e894954b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "55207707_74f771a5",
@@ -65,6 +101,30 @@
       "writtenOn": "2022-06-24T17:28:05Z",
       "side": 1,
       "message": "probably better do not create it as we planning to have more data passing back from recovery.",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 1
+      },
+      "revId": "51f4ce55c7dca3ddbd4c6bf09610dd6e894954b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "166fde8d_4e8fc92d",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/update_device_recovery_data_request.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2022-06-24T18:52:00Z",
+      "side": 1,
+      "message": "The file will be removed after migration (~ in 2 weeks).",
+      "parentUuid": "55207707_74f771a5",
       "range": {
         "startLine": 23,
         "startChar": 0,
