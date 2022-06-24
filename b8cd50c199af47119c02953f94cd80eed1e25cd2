@@ -46,6 +46,30 @@
       },
       "revId": "b8cd50c199af47119c02953f94cd80eed1e25cd2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45654a6f_cdd1a218",
+        "filename": "go/src/infra/cros/recovery/config/audit.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-06-24T18:03:11Z",
+      "side": 1,
+      "message": "rev\u0027d. Added command to mallet for testing purposes.",
+      "parentUuid": "481e7661_3bc61ed8",
+      "range": {
+        "startLine": 74,
+        "startChar": 2,
+        "endLine": 74,
+        "endChar": 9
+      },
+      "revId": "b8cd50c199af47119c02953f94cd80eed1e25cd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
