@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1982e5f_e23d698d",
+        "filename": "go/src/infra/libs/skylab/jsonutil/jsonutil.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-06-24T03:46:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d40a65b4_ad403755",
+      "revId": "b261afe6293169233cdf4f5ce11864cf0d00e648",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d84383dd_78ccbee4",
@@ -48,6 +66,30 @@
       "writtenOn": "2022-06-23T18:27:53Z",
       "side": 1,
       "message": "nit: probably better to make it as default case in the switch",
+      "range": {
+        "startLine": 93,
+        "startChar": 1,
+        "endLine": 93,
+        "endChar": 31
+      },
+      "revId": "b261afe6293169233cdf4f5ce11864cf0d00e648",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd36e0ca_4c8b0b57",
+        "filename": "go/src/infra/libs/skylab/jsonutil/jsonutil.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-06-24T03:46:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d84383dd_78ccbee4",
       "range": {
         "startLine": 93,
         "startChar": 1,
