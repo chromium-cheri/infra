@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f9293ad_5389e1cb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2022-06-24T06:37:48Z",
+      "side": 1,
+      "message": "I\u0027m ok with the code but I\u0027m not used to a pattern like this to enrich a proto. Should these not be helpers implemented in a controller? Wondering about how these will be used.",
+      "revId": "51f4ce55c7dca3ddbd4c6bf09610dd6e894954b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
