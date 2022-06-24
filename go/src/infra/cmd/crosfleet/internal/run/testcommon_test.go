@@ -430,16 +430,19 @@ func TestTestPlatformRequest(t *testing.T) {
 			Metadata: &test_platform.Request_Params_Metadata{
 				TestMetadataUrl:        "gs://chromeos-image-archive/sample-image",
 				DebugSymbolsArchiveUrl: "gs://chromeos-image-archive/sample-image",
+				ContainerMetadataUrl:   "gs://chromeos-image-archive/sample-image/metadata/containers.jsonpb",
 			},
 			Time: &test_platform.Request_Params_Time{
 				MaximumDuration: ptypes.DurationProto(
 					time.Duration(1800000000000)),
 			},
+			RunViaCft: true,
 		},
 	}
 	runLauncher := ctpRunLauncher{
 		testPlan: &test_platform.Request_TestPlan{},
 		cliFlags: cliFlags,
+		cft:      true,
 	}
 	gotRequest, err := runLauncher.testPlatformRequest("sample-model", buildTags)
 	if err != nil {
