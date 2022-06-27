@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86aeeb62_c20e3d83",
+        "filename": "go/src/infra/libs/skylab/inventory/autotest/labels/convert_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1443943
+      },
+      "writtenOn": "2022-06-27T07:39:49Z",
+      "side": 1,
+      "message": "Is this will be empty if test_esim \u0027True\u0027, as test_esim might not have any phone number!",
+      "revId": "b771fc5927791e3a0f01a991173bfbb79dddf984",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3afdb2b5_154a8017",
+        "filename": "go/src/infra/libs/skylab/inventory/device.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 690,
+      "author": {
+        "id": 1443943
+      },
+      "writtenOn": "2022-06-27T07:39:49Z",
+      "side": 1,
+      "message": "How does this number to be 6, forgot numbering. But if its 6 then line#681 might be different!",
+      "revId": "b771fc5927791e3a0f01a991173bfbb79dddf984",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
