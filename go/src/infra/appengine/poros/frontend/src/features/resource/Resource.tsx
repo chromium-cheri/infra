@@ -105,7 +105,6 @@ export const Resource = () => {
                 dispatch(setType(e.target.value));
               }}
               fullWidth
-              inputProps={{ fullWidth: true }}
               variant="standard"
               placeholder="Type"
             >
@@ -133,7 +132,6 @@ export const Resource = () => {
                 dispatch(setOperatingSystem(e.target.value));
               }}
               fullWidth
-              inputProps={{ fullWidth: true }}
               variant="standard"
               placeholder="Type"
             >
@@ -155,10 +153,10 @@ export const Resource = () => {
             <InputLabel>VM Images</InputLabel>
             <Select
               id="image"
+              inputProps={{ "data-testid": "image" }}
               value={image}
               onChange={(e) => dispatch(setImage(e.target.value))}
               fullWidth
-              inputProps={{ fullWidth: true }}
               variant="standard"
               placeholder="Type"
             >
@@ -190,7 +188,6 @@ export const Resource = () => {
             }}
             value={'some domain info'}
             fullWidth
-            InputProps={{ fullWidth: true }}
           />
         </Grid>
       </Grid>
@@ -215,7 +212,7 @@ export const Resource = () => {
           }}
           xs={8}
         >
-          <Typography variant="h5">Resource</Typography>
+          <Typography id="form-heading" variant="h5">Resource</Typography>
         </Grid>
       </Grid>
       <Grid container spacing={2} padding={1}>
@@ -223,10 +220,10 @@ export const Resource = () => {
           <TextField
             label="Name"
             id="name"
+            inputProps={{ "data-testid": "name" }}
             value={name}
             onChange={(e) => dispatch(setName(e.target.value))}
             fullWidth
-            InputProps={{ fullWidth: true }}
             variant="standard"
           />
         </Grid>
@@ -240,9 +237,9 @@ export const Resource = () => {
             rows={4}
             variant="standard"
             onChange={(e) => dispatch(setDescription(e.target.value))}
+            inputProps={{ "data-testid": "description" }}
             value={description}
             fullWidth
-            InputProps={{ fullWidth: true }}
           />
         </Grid>
       </Grid>
@@ -262,7 +259,6 @@ export const Resource = () => {
             variant="standard"
             value={resourceId}
             fullWidth
-            InputProps={{ fullWidth: true }}
           />
         </Grid>
       </Grid>
@@ -278,6 +274,7 @@ export const Resource = () => {
         >
           <Stack direction="row" spacing={2}>
             <Button
+              id="cancel-button"
               variant="outlined"
               onClick={handleCancelClick}
               startIcon={<RefreshIcon />}
@@ -285,6 +282,7 @@ export const Resource = () => {
               Cancel
             </Button>
             <Button
+              id="save-button"
               variant="contained"
               onClick={() =>
                 handleSaveClick(
