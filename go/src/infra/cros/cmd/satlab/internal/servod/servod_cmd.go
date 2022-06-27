@@ -32,6 +32,7 @@ var StartServodCmd = &subcommands.Command{
 		c.Flags.StringVar(&c.model, "model", "", "Model of DUT")
 		c.Flags.StringVar(&c.servoSerial, "servo-serial", "", "Servo Serial of DUT")
 		c.Flags.StringVar(&c.servodContainerName, "servod-container-name", "", "Container name to run servod in; likely <host>-docker_servod")
+		c.Flags.BoolVar(&c.noServodProcess, "no-servod", false, "Start container without the servod process running")
 
 		c.authFlags.Register(&c.Flags, site.DefaultAuthOptions)
 		c.envFlags.Register(&c.Flags)
@@ -53,8 +54,9 @@ type startServodRun struct {
 	model               string
 	servoSerial         string
 	servodContainerName string
+	noServodProcess     bool
 
-	// TODO(elijahtrexler) add verbose, noServodContainer flags
+	// TODO(elijahtrexler) add verbose,
 }
 
 // Run is what is called when a user inputs the run command.
@@ -98,6 +100,7 @@ func (c *startServodRun) innerRun(ctx context.Context, d DockerClient, ufs ufs.U
 		board:         c.board,
 		model:         c.model,
 		servoSerial:   c.servoSerial,
+		withServod:    !c.noServodProcess, // notice negation here
 	}
 
 	// If user provides all needed data, we can skip the UFS fetch entirely which has utility for a DUT not deployed in UFS or when UFS is unreachable
