@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4da25d48_86c4c0b1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-06-27T21:47:20Z",
+      "side": 1,
+      "message": "\u003e \"cannonical\" is a possible misspelling of \"canonical\".\n\nPlease fix.",
+      "parentUuid": "a3c8db6e_27373b44",
+      "range": {
+        "startLine": 7,
+        "startChar": 37,
+        "endLine": 7,
+        "endChar": 47
+      },
+      "revId": "9f2846a2208a9f87d62da78fbb1a9e1985ef5251",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
