@@ -16,6 +16,57 @@
       "message": "!ping",
       "revId": "cc4a503dae850b6432a7cd6130e25fb8fe347b61",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9cdf5eae_cf693a17",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-06-27T19:22:42Z",
+      "side": 1,
+      "message": "rubber stamp",
+      "revId": "cc4a503dae850b6432a7cd6130e25fb8fe347b61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab3ed6ec_7b72e0c0",
+        "filename": "recipes/recipe_modules/qemu/api.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-06-27T19:22:42Z",
+      "side": 1,
+      "message": "fix docstring format",
+      "revId": "cc4a503dae850b6432a7cd6130e25fb8fe347b61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1ba6bdb_c6ee7c7a",
+        "filename": "recipes/recipe_modules/qemu/api.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-06-27T19:22:42Z",
+      "side": 1,
+      "message": "the \u0027python\u0027 way to return errors is to raise exceptions; I\u0027d have a QEMUException class in this file, and then just raise `QEMUException(e)` from these, and also, if `qmp.py` can return json in this form (`{\u0027return\u0027: {\u0027Error\u0027: ...}}`), have that turn into an exception (possibly a subclass) of QEMUException, too",
+      "revId": "cc4a503dae850b6432a7cd6130e25fb8fe347b61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
