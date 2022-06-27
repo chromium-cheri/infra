@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c51251a_93b45070",
+        "filename": "go/src/infra/appengine/weetbix/internal/clustering/runs/progress.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-06-27T08:54:39Z",
+      "side": 0,
+      "message": "Concluded these fields weren\u0027t actually needed, deleted to keep things as simple as possible.",
+      "revId": "9c918179cd66aea4c3f7b70db744257edbbc3485",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
