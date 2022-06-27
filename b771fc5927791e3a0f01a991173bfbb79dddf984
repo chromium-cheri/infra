@@ -3,6 +3,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d8456441_46a07093",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2022-06-27T18:58:59Z",
+      "side": 1,
+      "message": "Seems like tests are failing in the try jobs.",
+      "revId": "b771fc5927791e3a0f01a991173bfbb79dddf984",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3750a17_39714c6c",
+        "filename": "go/src/infra/libs/skylab/inventory/autotest/labels/basic.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2022-06-27T18:58:59Z",
+      "side": 1,
+      "message": "Can you separate these added functions into a different CL? They are generic and not reliant on the other siminfo code.",
+      "revId": "b771fc5927791e3a0f01a991173bfbb79dddf984",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "86aeeb62_c20e3d83",
         "filename": "go/src/infra/libs/skylab/inventory/autotest/labels/convert_test.go",
         "patchSetId": 6
