@@ -35,3 +35,6 @@ reasons.sqlite
 .expect_tests_coverage*
 .vscode
 .idea
+
+# For people who use cscope
+**/cscope*
