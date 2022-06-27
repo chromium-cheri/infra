@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3554ae77_b4dbc8cf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-06-27T06:42:56Z",
+      "side": 1,
+      "message": "Only reviewed the proto files only.\nWill take a look at other files later.",
+      "revId": "63996f3c585f6d14c186c0cd6c97208b3ea8fd71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b44707a_1b16cbfc",
+        "filename": "go/src/infra/appengine/weetbix/proto/v1/clusters.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-06-27T06:42:56Z",
+      "side": 1,
+      "message": "maybe add a comment that all impact metric types are returned.\nor, instead of using an enum, maybe just use 3 properties?\ne.g. \n```\n    message ImpactMetricValues {\n        message Counts {\n            // The value of the metric (summed over all failures).\n            int64 nominal \u003d 1;\n        }\n\n        // The metric value for the last day.\n        Counts one_day \u003d 2;\n        // The metric value for the last three days.\n        Counts three_day \u003d 3;\n        // The metric value for the last week.\n        Counts seven_day \u003d 4;\n    }\n    \n    ImpactMetricValues userClsFailedPresubmit \u003d 4;\n    ImpactMetricValues criticalFailuresExonerated \u003d 5;\n    ImpactMetricValues failures \u003d 6;\n    \n```",
+      "range": {
+        "startLine": 219,
+        "startChar": 32,
+        "endLine": 219,
+        "endChar": 38
+      },
+      "revId": "63996f3c585f6d14c186c0cd6c97208b3ea8fd71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
