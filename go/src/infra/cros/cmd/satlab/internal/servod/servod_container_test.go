@@ -34,7 +34,7 @@ func TestStartServodContainerStartsContainer(t *testing.T) {
 	}
 
 	for _, tc := range tests {
-		StartServodContainer(&tc.fc, context.Background(), tc.containerName, "board", "model", "serial")
+		StartServodContainer(&tc.fc, context.Background(), tc.containerName, "board", "model", "serial", true)
 		if tc.fc.containerLaunched != tc.expectContainerLaunch {
 			t.Errorf("Expected container launch: %t\nActual container launch: %t\n", tc.expectContainerLaunch, tc.fc.containerLaunched)
 			t.Errorf("Testcase: %v", tc)
@@ -50,7 +50,7 @@ func TestStartServodContainerArgs(t *testing.T) {
 	// intentionally set to non-default value to test that functionality
 	os.Setenv("SERVOD_CONTAINER_LABEL", "latest")
 
-	StartServodContainer(&fc, context.Background(), "testContainer", "board", "model", "serial")
+	StartServodContainer(&fc, context.Background(), "testContainer", "board", "model", "serial", false)
 
 	expectedArgs := docker.ContainerArgs{
 		Detached:     true,
@@ -61,7 +61,7 @@ func TestStartServodContainerArgs(t *testing.T) {
 		Volumes:      []string{"/dev:/dev", "serial_log:/var/log/servod_9999/"},
 		Network:      "default_satlab",
 		Privileged:   true,
-		Exec:         []string{"bash", "/start_servod.sh"},
+		Exec:         []string{"sleep", "infinity"},
 	}
 
 	if diff := cmp.Diff(fc.runningContainers["testContainer"], expectedArgs); diff != "" {
