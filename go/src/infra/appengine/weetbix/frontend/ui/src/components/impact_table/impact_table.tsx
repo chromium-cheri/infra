@@ -23,13 +23,19 @@ interface Props {
 }
 
 const ImpactTable = ({ cluster }: Props) => {
-  const metric = (counts: Counts): number => {
-    return counts.nominal;
+  const metric = (counts: Counts | undefined): string => {
+    if (counts) {
+      return counts.nominal || '0';
+    }
+    return '';
   };
+  const presubmitRunsFailed = cluster.impact.find((i) => i.metric == 'USER_CLS_FAILED_PRESUBMIT');
+  const criticalFailureExonerated = cluster.impact.find((i) => i.metric == 'CRITICAL_FAILURES_EXONERATED');
+  const failures = cluster.impact.find((i) => i.metric == 'FAILURES');
 
   return (
     <TableContainer component={Box}>
-      <Table data-testid="impact-table" size="small" sx={{ maxWidth: 500 }}>
+      <Table data-testid="impact-table" size="small" sx={{ maxWidth: 600 }}>
         <TableHead>
           <TableRow>
             <TableCell></TableCell>
@@ -41,21 +47,21 @@ const ImpactTable = ({ cluster }: Props) => {
         <TableBody>
           <TableRow>
             <TableCell>User Cls Failed Presubmit <HelpTooltip text={userClsFailedPresubmitTooltipText} /></TableCell>
-            <TableCell align="right">{metric(cluster.presubmitRejects1d)}</TableCell>
-            <TableCell align="right">{metric(cluster.presubmitRejects3d)}</TableCell>
-            <TableCell align="right">{metric(cluster.presubmitRejects7d)}</TableCell>
+            <TableCell align="right">{metric(presubmitRunsFailed?.oneDay)}</TableCell>
+            <TableCell align="right">{metric(presubmitRunsFailed?.threeDay)}</TableCell>
+            <TableCell align="right">{metric(presubmitRunsFailed?.sevenDay)}</TableCell>
           </TableRow>
           <TableRow>
             <TableCell>Presubmit-Blocking Failures Exonerated <HelpTooltip text={criticalFailuresExoneratedTooltipText} /></TableCell>
-            <TableCell align="right">{metric(cluster.criticalFailuresExonerated1d)}</TableCell>
-            <TableCell align="right">{metric(cluster.criticalFailuresExonerated3d)}</TableCell>
-            <TableCell align="right">{metric(cluster.criticalFailuresExonerated7d)}</TableCell>
+            <TableCell align="right">{metric(criticalFailureExonerated?.oneDay)}</TableCell>
+            <TableCell align="right">{metric(criticalFailureExonerated?.threeDay)}</TableCell>
+            <TableCell align="right">{metric(criticalFailureExonerated?.sevenDay)}</TableCell>
           </TableRow>
           <TableRow>
             <TableCell>Total Failures <HelpTooltip text={totalFailuresTooltipText} /></TableCell>
-            <TableCell align="right">{metric(cluster.failures1d)}</TableCell>
-            <TableCell align="right">{metric(cluster.failures3d)}</TableCell>
-            <TableCell align="right">{metric(cluster.failures7d)}</TableCell>
+            <TableCell align="right">{metric(failures?.oneDay)}</TableCell>
+            <TableCell align="right">{metric(failures?.threeDay)}</TableCell>
+            <TableCell align="right">{metric(failures?.sevenDay)}</TableCell>
           </TableRow>
         </TableBody>
       </Table>
