@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c2ce912_86cf6dc1",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/servod/servod_cmd.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2022-06-27T21:01:45Z",
+      "side": 1,
+      "message": "Ack\n\nThis is intended for future work and I do not wish to offer opinion in this PR about /how/ to implement these changes (although I believe they would make sense as common flags). Changed the comment to remove any suggestion about how to implement these flags",
+      "parentUuid": "0f288ca9_8513f805",
+      "revId": "eb210b72c029b1ec981e50f05d53ea0538fa451a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "87be8108_80e1c145",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "efc224b7_d4afcff6",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/subcmds/servod.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2022-06-27T21:01:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "87be8108_80e1c145",
+      "revId": "eb210b72c029b1ec981e50f05d53ea0538fa451a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8834a6c9_be444871",
@@ -48,6 +84,24 @@
       "writtenOn": "2022-06-27T20:04:37Z",
       "side": 1,
       "message": "Please group the methods here with the type that they are associated with.",
+      "revId": "eb210b72c029b1ec981e50f05d53ea0538fa451a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "011f3002_3d7c40fe",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/subcmds/servod.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2022-06-27T21:01:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8834a6c9_be444871",
       "revId": "eb210b72c029b1ec981e50f05d53ea0538fa451a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
