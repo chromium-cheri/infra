@@ -418,6 +418,285 @@ func (x *ClusterPresubmitImpact) GetDistinctClTestRunsFailed_24H() int64 {
 	return 0
 }
 
+type QueryClustersRequest struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	// The LUCI Project for which the test result should be clustered.
+	Project string `protobuf:"bytes,1,opt,name=project,proto3" json:"project,omitempty"`
+	// An AIP-160 style filter to select test failures in the project
+	// to cluster and calculate metrics for.
+	//
+	// Filtering supports a subset of [AIP-160 filtering](https://google.aip.dev/160).
+	//
+	// All values are case-sensitive.
+	//
+	// A bare value is searched for in the columns test_id and
+	// failure_reason.   E.g. ninja or "test failed"
+	//
+	// You can use AND, OR and NOT (case sensitive) logical operators, along
+	// with grouping. '-' is equivalent to NOT. Multiple bare values are
+	// considered to be AND separated.  E.g. These are equivalent:
+	// hello world
+	// and:
+	// hello AND world
+	//
+	// More examples:
+	// a OR b
+	// a AND NOT(b or -c)
+	//
+	// You can filter particular columns with '=', '!=' and ':' (has) operators.
+	// The right hand side of the operator must be a simple value. E.g:
+	// test_id:telemetry
+	// -failure_reason:Timeout
+	// ingested_invocation_id="build-8822963500388678513"
+	//
+	// Supported columns to search on:
+	// - test_id
+	// - failure_reason
+	// - realm
+	// - ingested_invocation_id
+	// - cluster_algorithm
+	// - cluster_id
+	// - variant_hash
+	// - test_run_id
+	FailureFilter string `protobuf:"bytes,2,opt,name=failure_filter,json=failureFilter,proto3" json:"failure_filter,omitempty"`
+	// The fields (of ClusterMetrics) to order the response by.
+	// A comma separated list of the fields of ClusterMetrics to sort the response
+	// by.  The default sorting order is ascending, to specify descending order
+	// for a field append a " desc" suffix.
+	// Only presubmit_rejects, ingested_invocation_fails, test_run_fails and
+	// failures are currently supported.
+	// E.g. "presubmit_rejects desc, failures desc"
+	OrderBy string `protobuf:"bytes,3,opt,name=order_by,json=orderBy,proto3" json:"order_by,omitempty"`
+}
+
+func (x *QueryClustersRequest) Reset() {
+	*x = QueryClustersRequest{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_infra_appengine_weetbix_proto_v1_clusters_proto_msgTypes[6]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *QueryClustersRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*QueryClustersRequest) ProtoMessage() {}
+
+func (x *QueryClustersRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_infra_appengine_weetbix_proto_v1_clusters_proto_msgTypes[6]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use QueryClustersRequest.ProtoReflect.Descriptor instead.
+func (*QueryClustersRequest) Descriptor() ([]byte, []int) {
+	return file_infra_appengine_weetbix_proto_v1_clusters_proto_rawDescGZIP(), []int{6}
+}
+
+func (x *QueryClustersRequest) GetProject() string {
+	if x != nil {
+		return x.Project
+	}
+	return ""
+}
+
+func (x *QueryClustersRequest) GetFailureFilter() string {
+	if x != nil {
+		return x.FailureFilter
+	}
+	return ""
+}
+
+func (x *QueryClustersRequest) GetOrderBy() string {
+	if x != nil {
+		return x.OrderBy
+	}
+	return ""
+}
+
+type QueryClustersResponse struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	// The clusters and impact metrics from the filtered failures.
+	Clusters []*ClusterMetrics `protobuf:"bytes,1,rep,name=clusters,proto3" json:"clusters,omitempty"`
+}
+
+func (x *QueryClustersResponse) Reset() {
+	*x = QueryClustersResponse{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_infra_appengine_weetbix_proto_v1_clusters_proto_msgTypes[7]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *QueryClustersResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*QueryClustersResponse) ProtoMessage() {}
+
+func (x *QueryClustersResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_infra_appengine_weetbix_proto_v1_clusters_proto_msgTypes[7]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use QueryClustersResponse.ProtoReflect.Descriptor instead.
+func (*QueryClustersResponse) Descriptor() ([]byte, []int) {
+	return file_infra_appengine_weetbix_proto_v1_clusters_proto_rawDescGZIP(), []int{7}
+}
+
+func (x *QueryClustersResponse) GetClusters() []*ClusterMetrics {
+	if x != nil {
+		return x.Clusters
+	}
+	return nil
+}
+
+type ClusterMetrics struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	// The cluster ID of this cluster.
+	ClusterId *ClusterId `protobuf:"bytes,1,opt,name=cluster_id,json=clusterId,proto3" json:"cluster_id,omitempty"`
+	// The number of distinct developer changelists that failed at least one
+	// presubmit (CQ) run because of failure(s) in this cluster.
+	PresubmitRejects int64 `protobuf:"varint,2,opt,name=presubmit_rejects,json=presubmitRejects,proto3" json:"presubmit_rejects,omitempty"`
+	// The number of failures on test variants which were configured to be
+	// presubmit-blocking, which were exonerated (i.e. did not actually block
+	// presubmit) because infrastructure determined the test variant to be
+	// failing or too flaky at tip-of-tree. If this number is non-zero, it
+	// means a test variant which was configured to be presubmit-blocking is
+	// not stable enough to do so, and should be fixed or made non-blocking.
+	CriticalFailuresExonerated int64 `protobuf:"varint,3,opt,name=critical_failures_exonerated,json=criticalFailuresExonerated,proto3" json:"critical_failures_exonerated,omitempty"`
+	// The number of ResultDB invocations ingested by Weetbix that have been
+	// failed (at least partially) by failures in this cluster.  Ingested
+	// invocations are usually equivalent to top level Build Bucket builds.
+	IngestedInvocationFails int64 `protobuf:"varint,4,opt,name=ingested_invocation_fails,json=ingestedInvocationFails,proto3" json:"ingested_invocation_fails,omitempty"`
+	// The number of "test runs" that have been failed (at least partially)
+	// by failures in this cluster.  A test run is one or more attempts of a
+	// test in a single execution pass (e.g. Swarming task).
+	TestRunFails int64 `protobuf:"varint,5,opt,name=test_run_fails,json=testRunFails,proto3" json:"test_run_fails,omitempty"`
+	// The total number of test results in this cluster. Weetbix only
+	// clusters test results which are unexpected and have a status of crash,
+	// abort or fail.
+	Failures int64 `protobuf:"varint,6,opt,name=failures,proto3" json:"failures,omitempty"`
+	// Title is a one-line description of the cluster.
+	Title string `protobuf:"bytes,7,opt,name=title,proto3" json:"title,omitempty"`
+	// The bug associated with the cluster.  This willonly be present for
+	// rules algorithm clusters.
+	Bug *AssociatedBug `protobuf:"bytes,8,opt,name=bug,proto3" json:"bug,omitempty"`
+}
+
+func (x *ClusterMetrics) Reset() {
+	*x = ClusterMetrics{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_infra_appengine_weetbix_proto_v1_clusters_proto_msgTypes[8]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *ClusterMetrics) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ClusterMetrics) ProtoMessage() {}
+
+func (x *ClusterMetrics) ProtoReflect() protoreflect.Message {
+	mi := &file_infra_appengine_weetbix_proto_v1_clusters_proto_msgTypes[8]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ClusterMetrics.ProtoReflect.Descriptor instead.
+func (*ClusterMetrics) Descriptor() ([]byte, []int) {
+	return file_infra_appengine_weetbix_proto_v1_clusters_proto_rawDescGZIP(), []int{8}
+}
+
+func (x *ClusterMetrics) GetClusterId() *ClusterId {
+	if x != nil {
+		return x.ClusterId
+	}
+	return nil
+}
+
+func (x *ClusterMetrics) GetPresubmitRejects() int64 {
+	if x != nil {
+		return x.PresubmitRejects
+	}
+	return 0
+}
+
+func (x *ClusterMetrics) GetCriticalFailuresExonerated() int64 {
+	if x != nil {
+		return x.CriticalFailuresExonerated
+	}
+	return 0
+}
+
+func (x *ClusterMetrics) GetIngestedInvocationFails() int64 {
+	if x != nil {
+		return x.IngestedInvocationFails
+	}
+	return 0
+}
+
+func (x *ClusterMetrics) GetTestRunFails() int64 {
+	if x != nil {
+		return x.TestRunFails
+	}
+	return 0
+}
+
+func (x *ClusterMetrics) GetFailures() int64 {
+	if x != nil {
+		return x.Failures
+	}
+	return 0
+}
+
+func (x *ClusterMetrics) GetTitle() string {
+	if x != nil {
+		return x.Title
+	}
+	return ""
+}
+
+func (x *ClusterMetrics) GetBug() *AssociatedBug {
+	if x != nil {
+		return x.Bug
+	}
+	return nil
+}
+
 // TestResult captures information about a test result, sufficient to
 // cluster it. The fields requested here may be expanded over time.
 // For example, variant information may be requested in future.
@@ -440,7 +719,7 @@ type ClusterRequest_TestResult struct {
 func (x *ClusterRequest_TestResult) Reset() {
 	*x = ClusterRequest_TestResult{}
 	if protoimpl.UnsafeEnabled {
-		mi := &file_infra_appengine_weetbix_proto_v1_clusters_proto_msgTypes[6]
+		mi := &file_infra_appengine_weetbix_proto_v1_clusters_proto_msgTypes[9]
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		ms.StoreMessageInfo(mi)
 	}
@@ -453,7 +732,7 @@ func (x *ClusterRequest_TestResult) String() string {
 func (*ClusterRequest_TestResult) ProtoMessage() {}
 
 func (x *ClusterRequest_TestResult) ProtoReflect() protoreflect.Message {
-	mi := &file_infra_appengine_weetbix_proto_v1_clusters_proto_msgTypes[6]
+	mi := &file_infra_appengine_weetbix_proto_v1_clusters_proto_msgTypes[9]
 	if protoimpl.UnsafeEnabled && x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -506,7 +785,7 @@ type ClusterResponse_ClusteredTestResult struct {
 func (x *ClusterResponse_ClusteredTestResult) Reset() {
 	*x = ClusterResponse_ClusteredTestResult{}
 	if protoimpl.UnsafeEnabled {
-		mi := &file_infra_appengine_weetbix_proto_v1_clusters_proto_msgTypes[7]
+		mi := &file_infra_appengine_weetbix_proto_v1_clusters_proto_msgTypes[10]
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		ms.StoreMessageInfo(mi)
 	}
@@ -519,7 +798,7 @@ func (x *ClusterResponse_ClusteredTestResult) String() string {
 func (*ClusterResponse_ClusteredTestResult) ProtoMessage() {}
 
 func (x *ClusterResponse_ClusteredTestResult) ProtoReflect() protoreflect.Message {
-	mi := &file_infra_appengine_weetbix_proto_v1_clusters_proto_msgTypes[7]
+	mi := &file_infra_appengine_weetbix_proto_v1_clusters_proto_msgTypes[10]
 	if protoimpl.UnsafeEnabled && x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -567,7 +846,7 @@ type ClusterResponse_ClusteredTestResult_ClusterEntry struct {
 func (x *ClusterResponse_ClusteredTestResult_ClusterEntry) Reset() {
 	*x = ClusterResponse_ClusteredTestResult_ClusterEntry{}
 	if protoimpl.UnsafeEnabled {
-		mi := &file_infra_appengine_weetbix_proto_v1_clusters_proto_msgTypes[8]
+		mi := &file_infra_appengine_weetbix_proto_v1_clusters_proto_msgTypes[11]
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		ms.StoreMessageInfo(mi)
 	}
@@ -580,7 +859,7 @@ func (x *ClusterResponse_ClusteredTestResult_ClusterEntry) String() string {
 func (*ClusterResponse_ClusteredTestResult_ClusterEntry) ProtoMessage() {}
 
 func (x *ClusterResponse_ClusteredTestResult_ClusterEntry) ProtoReflect() protoreflect.Message {
-	mi := &file_infra_appengine_weetbix_proto_v1_clusters_proto_msgTypes[8]
+	mi := &file_infra_appengine_weetbix_proto_v1_clusters_proto_msgTypes[11]
 	if protoimpl.UnsafeEnabled && x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -707,24 +986,65 @@ var file_infra_appengine_weetbix_proto_v1_clusters_proto_rawDesc = []byte{
 	0x5f, 0x63, 0x6c, 0x5f, 0x74, 0x65, 0x73, 0x74, 0x5f, 0x72, 0x75, 0x6e, 0x73, 0x5f, 0x66, 0x61,
 	0x69, 0x6c, 0x65, 0x64, 0x5f, 0x32, 0x34, 0x68, 0x18, 0x03, 0x20, 0x01, 0x28, 0x03, 0x52, 0x1b,
 	0x64, 0x69, 0x73, 0x74, 0x69, 0x6e, 0x63, 0x74, 0x43, 0x6c, 0x54, 0x65, 0x73, 0x74, 0x52, 0x75,
-	0x6e, 0x73, 0x46, 0x61, 0x69, 0x6c, 0x65, 0x64, 0x32, 0x34, 0x68, 0x32, 0xd5, 0x01, 0x0a, 0x08,
-	0x43, 0x6c, 0x75, 0x73, 0x74, 0x65, 0x72, 0x73, 0x12, 0x44, 0x0a, 0x07, 0x43, 0x6c, 0x75, 0x73,
-	0x74, 0x65, 0x72, 0x12, 0x1a, 0x2e, 0x77, 0x65, 0x65, 0x74, 0x62, 0x69, 0x78, 0x2e, 0x76, 0x31,
-	0x2e, 0x43, 0x6c, 0x75, 0x73, 0x74, 0x65, 0x72, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a,
-	0x1b, 0x2e, 0x77, 0x65, 0x65, 0x74, 0x62, 0x69, 0x78, 0x2e, 0x76, 0x31, 0x2e, 0x43, 0x6c, 0x75,
-	0x73, 0x74, 0x65, 0x72, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x22, 0x00, 0x12, 0x82,
-	0x01, 0x0a, 0x17, 0x42, 0x61, 0x74, 0x63, 0x68, 0x47, 0x65, 0x74, 0x50, 0x72, 0x65, 0x73, 0x75,
-	0x62, 0x6d, 0x69, 0x74, 0x49, 0x6d, 0x70, 0x61, 0x63, 0x74, 0x12, 0x31, 0x2e, 0x77, 0x65, 0x65,
-	0x74, 0x62, 0x69, 0x78, 0x2e, 0x76, 0x31, 0x2e, 0x42, 0x61, 0x74, 0x63, 0x68, 0x47, 0x65, 0x74,
-	0x43, 0x6c, 0x75, 0x73, 0x74, 0x65, 0x72, 0x50, 0x72, 0x65, 0x73, 0x75, 0x62, 0x6d, 0x69, 0x74,
-	0x49, 0x6d, 0x70, 0x61, 0x63, 0x74, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x32, 0x2e,
-	0x77, 0x65, 0x65, 0x74, 0x62, 0x69, 0x78, 0x2e, 0x76, 0x31, 0x2e, 0x42, 0x61, 0x74, 0x63, 0x68,
-	0x47, 0x65, 0x74, 0x43, 0x6c, 0x75, 0x73, 0x74, 0x65, 0x72, 0x50, 0x72, 0x65, 0x73, 0x75, 0x62,
-	0x6d, 0x69, 0x74, 0x49, 0x6d, 0x70, 0x61, 0x63, 0x74, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73,
-	0x65, 0x22, 0x00, 0x42, 0x2c, 0x5a, 0x2a, 0x69, 0x6e, 0x66, 0x72, 0x61, 0x2f, 0x61, 0x70, 0x70,
-	0x65, 0x6e, 0x67, 0x69, 0x6e, 0x65, 0x2f, 0x77, 0x65, 0x65, 0x74, 0x62, 0x69, 0x78, 0x2f, 0x70,
-	0x72, 0x6f, 0x74, 0x6f, 0x2f, 0x76, 0x31, 0x3b, 0x77, 0x65, 0x65, 0x74, 0x62, 0x69, 0x78, 0x70,
-	0x62, 0x62, 0x06, 0x70, 0x72, 0x6f, 0x74, 0x6f, 0x33,
+	0x6e, 0x73, 0x46, 0x61, 0x69, 0x6c, 0x65, 0x64, 0x32, 0x34, 0x68, 0x22, 0x72, 0x0a, 0x14, 0x51,
+	0x75, 0x65, 0x72, 0x79, 0x43, 0x6c, 0x75, 0x73, 0x74, 0x65, 0x72, 0x73, 0x52, 0x65, 0x71, 0x75,
+	0x65, 0x73, 0x74, 0x12, 0x18, 0x0a, 0x07, 0x70, 0x72, 0x6f, 0x6a, 0x65, 0x63, 0x74, 0x18, 0x01,
+	0x20, 0x01, 0x28, 0x09, 0x52, 0x07, 0x70, 0x72, 0x6f, 0x6a, 0x65, 0x63, 0x74, 0x12, 0x25, 0x0a,
+	0x0e, 0x66, 0x61, 0x69, 0x6c, 0x75, 0x72, 0x65, 0x5f, 0x66, 0x69, 0x6c, 0x74, 0x65, 0x72, 0x18,
+	0x02, 0x20, 0x01, 0x28, 0x09, 0x52, 0x0d, 0x66, 0x61, 0x69, 0x6c, 0x75, 0x72, 0x65, 0x46, 0x69,
+	0x6c, 0x74, 0x65, 0x72, 0x12, 0x19, 0x0a, 0x08, 0x6f, 0x72, 0x64, 0x65, 0x72, 0x5f, 0x62, 0x79,
+	0x18, 0x03, 0x20, 0x01, 0x28, 0x09, 0x52, 0x07, 0x6f, 0x72, 0x64, 0x65, 0x72, 0x42, 0x79, 0x22,
+	0x4f, 0x0a, 0x15, 0x51, 0x75, 0x65, 0x72, 0x79, 0x43, 0x6c, 0x75, 0x73, 0x74, 0x65, 0x72, 0x73,
+	0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x36, 0x0a, 0x08, 0x63, 0x6c, 0x75, 0x73,
+	0x74, 0x65, 0x72, 0x73, 0x18, 0x01, 0x20, 0x03, 0x28, 0x0b, 0x32, 0x1a, 0x2e, 0x77, 0x65, 0x65,
+	0x74, 0x62, 0x69, 0x78, 0x2e, 0x76, 0x31, 0x2e, 0x43, 0x6c, 0x75, 0x73, 0x74, 0x65, 0x72, 0x4d,
+	0x65, 0x74, 0x72, 0x69, 0x63, 0x73, 0x52, 0x08, 0x63, 0x6c, 0x75, 0x73, 0x74, 0x65, 0x72, 0x73,
+	0x22, 0xf6, 0x02, 0x0a, 0x0e, 0x43, 0x6c, 0x75, 0x73, 0x74, 0x65, 0x72, 0x4d, 0x65, 0x74, 0x72,
+	0x69, 0x63, 0x73, 0x12, 0x34, 0x0a, 0x0a, 0x63, 0x6c, 0x75, 0x73, 0x74, 0x65, 0x72, 0x5f, 0x69,
+	0x64, 0x18, 0x01, 0x20, 0x01, 0x28, 0x0b, 0x32, 0x15, 0x2e, 0x77, 0x65, 0x65, 0x74, 0x62, 0x69,
+	0x78, 0x2e, 0x76, 0x31, 0x2e, 0x43, 0x6c, 0x75, 0x73, 0x74, 0x65, 0x72, 0x49, 0x64, 0x52, 0x09,
+	0x63, 0x6c, 0x75, 0x73, 0x74, 0x65, 0x72, 0x49, 0x64, 0x12, 0x2b, 0x0a, 0x11, 0x70, 0x72, 0x65,
+	0x73, 0x75, 0x62, 0x6d, 0x69, 0x74, 0x5f, 0x72, 0x65, 0x6a, 0x65, 0x63, 0x74, 0x73, 0x18, 0x02,
+	0x20, 0x01, 0x28, 0x03, 0x52, 0x10, 0x70, 0x72, 0x65, 0x73, 0x75, 0x62, 0x6d, 0x69, 0x74, 0x52,
+	0x65, 0x6a, 0x65, 0x63, 0x74, 0x73, 0x12, 0x40, 0x0a, 0x1c, 0x63, 0x72, 0x69, 0x74, 0x69, 0x63,
+	0x61, 0x6c, 0x5f, 0x66, 0x61, 0x69, 0x6c, 0x75, 0x72, 0x65, 0x73, 0x5f, 0x65, 0x78, 0x6f, 0x6e,
+	0x65, 0x72, 0x61, 0x74, 0x65, 0x64, 0x18, 0x03, 0x20, 0x01, 0x28, 0x03, 0x52, 0x1a, 0x63, 0x72,
+	0x69, 0x74, 0x69, 0x63, 0x61, 0x6c, 0x46, 0x61, 0x69, 0x6c, 0x75, 0x72, 0x65, 0x73, 0x45, 0x78,
+	0x6f, 0x6e, 0x65, 0x72, 0x61, 0x74, 0x65, 0x64, 0x12, 0x3a, 0x0a, 0x19, 0x69, 0x6e, 0x67, 0x65,
+	0x73, 0x74, 0x65, 0x64, 0x5f, 0x69, 0x6e, 0x76, 0x6f, 0x63, 0x61, 0x74, 0x69, 0x6f, 0x6e, 0x5f,
+	0x66, 0x61, 0x69, 0x6c, 0x73, 0x18, 0x04, 0x20, 0x01, 0x28, 0x03, 0x52, 0x17, 0x69, 0x6e, 0x67,
+	0x65, 0x73, 0x74, 0x65, 0x64, 0x49, 0x6e, 0x76, 0x6f, 0x63, 0x61, 0x74, 0x69, 0x6f, 0x6e, 0x46,
+	0x61, 0x69, 0x6c, 0x73, 0x12, 0x24, 0x0a, 0x0e, 0x74, 0x65, 0x73, 0x74, 0x5f, 0x72, 0x75, 0x6e,
+	0x5f, 0x66, 0x61, 0x69, 0x6c, 0x73, 0x18, 0x05, 0x20, 0x01, 0x28, 0x03, 0x52, 0x0c, 0x74, 0x65,
+	0x73, 0x74, 0x52, 0x75, 0x6e, 0x46, 0x61, 0x69, 0x6c, 0x73, 0x12, 0x1a, 0x0a, 0x08, 0x66, 0x61,
+	0x69, 0x6c, 0x75, 0x72, 0x65, 0x73, 0x18, 0x06, 0x20, 0x01, 0x28, 0x03, 0x52, 0x08, 0x66, 0x61,
+	0x69, 0x6c, 0x75, 0x72, 0x65, 0x73, 0x12, 0x14, 0x0a, 0x05, 0x74, 0x69, 0x74, 0x6c, 0x65, 0x18,
+	0x07, 0x20, 0x01, 0x28, 0x09, 0x52, 0x05, 0x74, 0x69, 0x74, 0x6c, 0x65, 0x12, 0x2b, 0x0a, 0x03,
+	0x62, 0x75, 0x67, 0x18, 0x08, 0x20, 0x01, 0x28, 0x0b, 0x32, 0x19, 0x2e, 0x77, 0x65, 0x65, 0x74,
+	0x62, 0x69, 0x78, 0x2e, 0x76, 0x31, 0x2e, 0x41, 0x73, 0x73, 0x6f, 0x63, 0x69, 0x61, 0x74, 0x65,
+	0x64, 0x42, 0x75, 0x67, 0x52, 0x03, 0x62, 0x75, 0x67, 0x32, 0xad, 0x02, 0x0a, 0x08, 0x43, 0x6c,
+	0x75, 0x73, 0x74, 0x65, 0x72, 0x73, 0x12, 0x44, 0x0a, 0x07, 0x43, 0x6c, 0x75, 0x73, 0x74, 0x65,
+	0x72, 0x12, 0x1a, 0x2e, 0x77, 0x65, 0x65, 0x74, 0x62, 0x69, 0x78, 0x2e, 0x76, 0x31, 0x2e, 0x43,
+	0x6c, 0x75, 0x73, 0x74, 0x65, 0x72, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x1b, 0x2e,
+	0x77, 0x65, 0x65, 0x74, 0x62, 0x69, 0x78, 0x2e, 0x76, 0x31, 0x2e, 0x43, 0x6c, 0x75, 0x73, 0x74,
+	0x65, 0x72, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x22, 0x00, 0x12, 0x82, 0x01, 0x0a,
+	0x17, 0x42, 0x61, 0x74, 0x63, 0x68, 0x47, 0x65, 0x74, 0x50, 0x72, 0x65, 0x73, 0x75, 0x62, 0x6d,
+	0x69, 0x74, 0x49, 0x6d, 0x70, 0x61, 0x63, 0x74, 0x12, 0x31, 0x2e, 0x77, 0x65, 0x65, 0x74, 0x62,
+	0x69, 0x78, 0x2e, 0x76, 0x31, 0x2e, 0x42, 0x61, 0x74, 0x63, 0x68, 0x47, 0x65, 0x74, 0x43, 0x6c,
+	0x75, 0x73, 0x74, 0x65, 0x72, 0x50, 0x72, 0x65, 0x73, 0x75, 0x62, 0x6d, 0x69, 0x74, 0x49, 0x6d,
+	0x70, 0x61, 0x63, 0x74, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x32, 0x2e, 0x77, 0x65,
+	0x65, 0x74, 0x62, 0x69, 0x78, 0x2e, 0x76, 0x31, 0x2e, 0x42, 0x61, 0x74, 0x63, 0x68, 0x47, 0x65,
+	0x74, 0x43, 0x6c, 0x75, 0x73, 0x74, 0x65, 0x72, 0x50, 0x72, 0x65, 0x73, 0x75, 0x62, 0x6d, 0x69,
+	0x74, 0x49, 0x6d, 0x70, 0x61, 0x63, 0x74, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x22,
+	0x00, 0x12, 0x56, 0x0a, 0x0d, 0x51, 0x75, 0x65, 0x72, 0x79, 0x43, 0x6c, 0x75, 0x73, 0x74, 0x65,
+	0x72, 0x73, 0x12, 0x20, 0x2e, 0x77, 0x65, 0x65, 0x74, 0x62, 0x69, 0x78, 0x2e, 0x76, 0x31, 0x2e,
+	0x51, 0x75, 0x65, 0x72, 0x79, 0x43, 0x6c, 0x75, 0x73, 0x74, 0x65, 0x72, 0x73, 0x52, 0x65, 0x71,
+	0x75, 0x65, 0x73, 0x74, 0x1a, 0x21, 0x2e, 0x77, 0x65, 0x65, 0x74, 0x62, 0x69, 0x78, 0x2e, 0x76,
+	0x31, 0x2e, 0x51, 0x75, 0x65, 0x72, 0x79, 0x43, 0x6c, 0x75, 0x73, 0x74, 0x65, 0x72, 0x73, 0x52,
+	0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x22, 0x00, 0x42, 0x2c, 0x5a, 0x2a, 0x69, 0x6e, 0x66,
+	0x72, 0x61, 0x2f, 0x61, 0x70, 0x70, 0x65, 0x6e, 0x67, 0x69, 0x6e, 0x65, 0x2f, 0x77, 0x65, 0x65,
+	0x74, 0x62, 0x69, 0x78, 0x2f, 0x70, 0x72, 0x6f, 0x74, 0x6f, 0x2f, 0x76, 0x31, 0x3b, 0x77, 0x65,
+	0x65, 0x74, 0x62, 0x69, 0x78, 0x70, 0x62, 0x62, 0x06, 0x70, 0x72, 0x6f, 0x74, 0x6f, 0x33,
 }
 
 var (
@@ -739,7 +1059,7 @@ func file_infra_appengine_weetbix_proto_v1_clusters_proto_rawDescGZIP() []byte {
 	return file_infra_appengine_weetbix_proto_v1_clusters_proto_rawDescData
 }
 
-var file_infra_appengine_weetbix_proto_v1_clusters_proto_msgTypes = make([]protoimpl.MessageInfo, 9)
+var file_infra_appengine_weetbix_proto_v1_clusters_proto_msgTypes = make([]protoimpl.MessageInfo, 12)
 var file_infra_appengine_weetbix_proto_v1_clusters_proto_goTypes = []interface{}{
 	(*ClusterRequest)(nil),                                   // 0: weetbix.v1.ClusterRequest
 	(*ClusterResponse)(nil),                                  // 1: weetbix.v1.ClusterResponse
@@ -747,34 +1067,42 @@ var file_infra_appengine_weetbix_proto_v1_clusters_proto_goTypes = []interface{}
 	(*BatchGetClusterPresubmitImpactRequest)(nil),            // 3: weetbix.v1.BatchGetClusterPresubmitImpactRequest
 	(*BatchGetClusterPresubmitImpactResponse)(nil),           // 4: weetbix.v1.BatchGetClusterPresubmitImpactResponse
 	(*ClusterPresubmitImpact)(nil),                           // 5: weetbix.v1.ClusterPresubmitImpact
-	(*ClusterRequest_TestResult)(nil),                        // 6: weetbix.v1.ClusterRequest.TestResult
-	(*ClusterResponse_ClusteredTestResult)(nil),              // 7: weetbix.v1.ClusterResponse.ClusteredTestResult
-	(*ClusterResponse_ClusteredTestResult_ClusterEntry)(nil), // 8: weetbix.v1.ClusterResponse.ClusteredTestResult.ClusterEntry
-	(*timestamppb.Timestamp)(nil),                            // 9: google.protobuf.Timestamp
-	(*FailureReason)(nil),                                    // 10: weetbix.v1.FailureReason
-	(*ClusterId)(nil),                                        // 11: weetbix.v1.ClusterId
-	(*AssociatedBug)(nil),                                    // 12: weetbix.v1.AssociatedBug
+	(*QueryClustersRequest)(nil),                             // 6: weetbix.v1.QueryClustersRequest
+	(*QueryClustersResponse)(nil),                            // 7: weetbix.v1.QueryClustersResponse
+	(*ClusterMetrics)(nil),                                   // 8: weetbix.v1.ClusterMetrics
+	(*ClusterRequest_TestResult)(nil),                        // 9: weetbix.v1.ClusterRequest.TestResult
+	(*ClusterResponse_ClusteredTestResult)(nil),              // 10: weetbix.v1.ClusterResponse.ClusteredTestResult
+	(*ClusterResponse_ClusteredTestResult_ClusterEntry)(nil), // 11: weetbix.v1.ClusterResponse.ClusteredTestResult.ClusterEntry
+	(*timestamppb.Timestamp)(nil),                            // 12: google.protobuf.Timestamp
+	(*ClusterId)(nil),                                        // 13: weetbix.v1.ClusterId
+	(*AssociatedBug)(nil),                                    // 14: weetbix.v1.AssociatedBug
+	(*FailureReason)(nil),                                    // 15: weetbix.v1.FailureReason
 }
 var file_infra_appengine_weetbix_proto_v1_clusters_proto_depIdxs = []int32{
-	6,  // 0: weetbix.v1.ClusterRequest.test_results:type_name -> weetbix.v1.ClusterRequest.TestResult
-	7,  // 1: weetbix.v1.ClusterResponse.clustered_test_results:type_name -> weetbix.v1.ClusterResponse.ClusteredTestResult
+	9,  // 0: weetbix.v1.ClusterRequest.test_results:type_name -> weetbix.v1.ClusterRequest.TestResult
+	10, // 1: weetbix.v1.ClusterResponse.clustered_test_results:type_name -> weetbix.v1.ClusterResponse.ClusteredTestResult
 	2,  // 2: weetbix.v1.ClusterResponse.clustering_version:type_name -> weetbix.v1.ClusteringVersion
-	9,  // 3: weetbix.v1.ClusteringVersion.rules_version:type_name -> google.protobuf.Timestamp
-	9,  // 4: weetbix.v1.ClusteringVersion.config_version:type_name -> google.protobuf.Timestamp
+	12, // 3: weetbix.v1.ClusteringVersion.rules_version:type_name -> google.protobuf.Timestamp
+	12, // 4: weetbix.v1.ClusteringVersion.config_version:type_name -> google.protobuf.Timestamp
 	5,  // 5: weetbix.v1.BatchGetClusterPresubmitImpactResponse.presubmit_impact:type_name -> weetbix.v1.ClusterPresubmitImpact
-	10, // 6: weetbix.v1.ClusterRequest.TestResult.failure_reason:type_name -> weetbix.v1.FailureReason
-	8,  // 7: weetbix.v1.ClusterResponse.ClusteredTestResult.clusters:type_name -> weetbix.v1.ClusterResponse.ClusteredTestResult.ClusterEntry
-	11, // 8: weetbix.v1.ClusterResponse.ClusteredTestResult.ClusterEntry.cluster_id:type_name -> weetbix.v1.ClusterId
-	12, // 9: weetbix.v1.ClusterResponse.ClusteredTestResult.ClusterEntry.bug:type_name -> weetbix.v1.AssociatedBug
-	0,  // 10: weetbix.v1.Clusters.Cluster:input_type -> weetbix.v1.ClusterRequest
-	3,  // 11: weetbix.v1.Clusters.BatchGetPresubmitImpact:input_type -> weetbix.v1.BatchGetClusterPresubmitImpactRequest
-	1,  // 12: weetbix.v1.Clusters.Cluster:output_type -> weetbix.v1.ClusterResponse
-	4,  // 13: weetbix.v1.Clusters.BatchGetPresubmitImpact:output_type -> weetbix.v1.BatchGetClusterPresubmitImpactResponse
-	12, // [12:14] is the sub-list for method output_type
-	10, // [10:12] is the sub-list for method input_type
-	10, // [10:10] is the sub-list for extension type_name
-	10, // [10:10] is the sub-list for extension extendee
-	0,  // [0:10] is the sub-list for field type_name
+	8,  // 6: weetbix.v1.QueryClustersResponse.clusters:type_name -> weetbix.v1.ClusterMetrics
+	13, // 7: weetbix.v1.ClusterMetrics.cluster_id:type_name -> weetbix.v1.ClusterId
+	14, // 8: weetbix.v1.ClusterMetrics.bug:type_name -> weetbix.v1.AssociatedBug
+	15, // 9: weetbix.v1.ClusterRequest.TestResult.failure_reason:type_name -> weetbix.v1.FailureReason
+	11, // 10: weetbix.v1.ClusterResponse.ClusteredTestResult.clusters:type_name -> weetbix.v1.ClusterResponse.ClusteredTestResult.ClusterEntry
+	13, // 11: weetbix.v1.ClusterResponse.ClusteredTestResult.ClusterEntry.cluster_id:type_name -> weetbix.v1.ClusterId
+	14, // 12: weetbix.v1.ClusterResponse.ClusteredTestResult.ClusterEntry.bug:type_name -> weetbix.v1.AssociatedBug
+	0,  // 13: weetbix.v1.Clusters.Cluster:input_type -> weetbix.v1.ClusterRequest
+	3,  // 14: weetbix.v1.Clusters.BatchGetPresubmitImpact:input_type -> weetbix.v1.BatchGetClusterPresubmitImpactRequest
+	6,  // 15: weetbix.v1.Clusters.QueryClusters:input_type -> weetbix.v1.QueryClustersRequest
+	1,  // 16: weetbix.v1.Clusters.Cluster:output_type -> weetbix.v1.ClusterResponse
+	4,  // 17: weetbix.v1.Clusters.BatchGetPresubmitImpact:output_type -> weetbix.v1.BatchGetClusterPresubmitImpactResponse
+	7,  // 18: weetbix.v1.Clusters.QueryClusters:output_type -> weetbix.v1.QueryClustersResponse
+	16, // [16:19] is the sub-list for method output_type
+	13, // [13:16] is the sub-list for method input_type
+	13, // [13:13] is the sub-list for extension type_name
+	13, // [13:13] is the sub-list for extension extendee
+	0,  // [0:13] is the sub-list for field type_name
 }
 
 func init() { file_infra_appengine_weetbix_proto_v1_clusters_proto_init() }
@@ -858,7 +1186,7 @@ func file_infra_appengine_weetbix_proto_v1_clusters_proto_init() {
 			}
 		}
 		file_infra_appengine_weetbix_proto_v1_clusters_proto_msgTypes[6].Exporter = func(v interface{}, i int) interface{} {
-			switch v := v.(*ClusterRequest_TestResult); i {
+			switch v := v.(*QueryClustersRequest); i {
 			case 0:
 				return &v.state
 			case 1:
@@ -870,7 +1198,7 @@ func file_infra_appengine_weetbix_proto_v1_clusters_proto_init() {
 			}
 		}
 		file_infra_appengine_weetbix_proto_v1_clusters_proto_msgTypes[7].Exporter = func(v interface{}, i int) interface{} {
-			switch v := v.(*ClusterResponse_ClusteredTestResult); i {
+			switch v := v.(*QueryClustersResponse); i {
 			case 0:
 				return &v.state
 			case 1:
@@ -882,6 +1210,42 @@ func file_infra_appengine_weetbix_proto_v1_clusters_proto_init() {
 			}
 		}
 		file_infra_appengine_weetbix_proto_v1_clusters_proto_msgTypes[8].Exporter = func(v interface{}, i int) interface{} {
+			switch v := v.(*ClusterMetrics); i {
+			case 0:
+				return &v.state
+			case 1:
+				return &v.sizeCache
+			case 2:
+				return &v.unknownFields
+			default:
+				return nil
+			}
+		}
+		file_infra_appengine_weetbix_proto_v1_clusters_proto_msgTypes[9].Exporter = func(v interface{}, i int) interface{} {
+			switch v := v.(*ClusterRequest_TestResult); i {
+			case 0:
+				return &v.state
+			case 1:
+				return &v.sizeCache
+			case 2:
+				return &v.unknownFields
+			default:
+				return nil
+			}
+		}
+		file_infra_appengine_weetbix_proto_v1_clusters_proto_msgTypes[10].Exporter = func(v interface{}, i int) interface{} {
+			switch v := v.(*ClusterResponse_ClusteredTestResult); i {
+			case 0:
+				return &v.state
+			case 1:
+				return &v.sizeCache
+			case 2:
+				return &v.unknownFields
+			default:
+				return nil
+			}
+		}
+		file_infra_appengine_weetbix_proto_v1_clusters_proto_msgTypes[11].Exporter = func(v interface{}, i int) interface{} {
 			switch v := v.(*ClusterResponse_ClusteredTestResult_ClusterEntry); i {
 			case 0:
 				return &v.state
@@ -900,7 +1264,7 @@ func file_infra_appengine_weetbix_proto_v1_clusters_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: file_infra_appengine_weetbix_proto_v1_clusters_proto_rawDesc,
 			NumEnums:      0,
-			NumMessages:   9,
+			NumMessages:   12,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
@@ -962,6 +1326,27 @@ type ClustersClient interface {
 	//
 	// Changes to this RPC should comply with https://google.aip.dev/231.
 	BatchGetPresubmitImpact(ctx context.Context, in *BatchGetClusterPresubmitImpactRequest, opts ...grpc.CallOption) (*BatchGetClusterPresubmitImpactResponse, error)
+	// Queries clusters affecting a limited set of test failures.
+	// The limited set of test failures is specified using the failure_filter
+	// field in the request.  The returned clusters include only the impact
+	// derived from the filtered failures.
+	//
+	// This allows investigation of the highest impact clusters for some subset
+	// of the failure data in a Weetbix project.  For example, a filter string
+	// of "failure_reason:ssh" would find all of the clusters where any test results
+	// mention "ssh" in their failure reason string, and show how big the impact from
+	// these ssh failures is in each cluster.  This is useful when investigating
+	// specific problems, or ownership areas of the tests.  Eg. the Crostini team
+	// searching for all failure clusters with Crostini test failuers in them.
+	//
+	// Please consult Weetbix owners before adding additional calls to this
+	// RPC, as the implementation currently calls back to BigQuery and as
+	// such, is not cost-optimised if many queries are to be made.
+	//
+	// As of writing (April 13, 2022) this query reads up to 10 GB per call for
+	// the largest LUCI Project, which translates to a cost of up to 5 US cents
+	// per query at published pricing (US$5/TB analyzed for BigQuery).
+	QueryClusters(ctx context.Context, in *QueryClustersRequest, opts ...grpc.CallOption) (*QueryClustersResponse, error)
 }
 type clustersPRPCClient struct {
 	client *prpc.Client
@@ -989,6 +1374,15 @@ func (c *clustersPRPCClient) BatchGetPresubmitImpact(ctx context.Context, in *Ba
 	return out, nil
 }
 
+func (c *clustersPRPCClient) QueryClusters(ctx context.Context, in *QueryClustersRequest, opts ...grpc.CallOption) (*QueryClustersResponse, error) {
+	out := new(QueryClustersResponse)
+	err := c.client.Call(ctx, "weetbix.v1.Clusters", "QueryClusters", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 type clustersClient struct {
 	cc grpc.ClientConnInterface
 }
@@ -1009,6 +1403,15 @@ func (c *clustersClient) Cluster(ctx context.Context, in *ClusterRequest, opts .
 func (c *clustersClient) BatchGetPresubmitImpact(ctx context.Context, in *BatchGetClusterPresubmitImpactRequest, opts ...grpc.CallOption) (*BatchGetClusterPresubmitImpactResponse, error) {
 	out := new(BatchGetClusterPresubmitImpactResponse)
 	err := c.cc.Invoke(ctx, "/weetbix.v1.Clusters/BatchGetPresubmitImpact", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *clustersClient) QueryClusters(ctx context.Context, in *QueryClustersRequest, opts ...grpc.CallOption) (*QueryClustersResponse, error) {
+	out := new(QueryClustersResponse)
+	err := c.cc.Invoke(ctx, "/weetbix.v1.Clusters/QueryClusters", in, out, opts...)
 	if err != nil {
 		return nil, err
 	}
@@ -1053,6 +1456,27 @@ type ClustersServer interface {
 	//
 	// Changes to this RPC should comply with https://google.aip.dev/231.
 	BatchGetPresubmitImpact(context.Context, *BatchGetClusterPresubmitImpactRequest) (*BatchGetClusterPresubmitImpactResponse, error)
+	// Queries clusters affecting a limited set of test failures.
+	// The limited set of test failures is specified using the failure_filter
+	// field in the request.  The returned clusters include only the impact
+	// derived from the filtered failures.
+	//
+	// This allows investigation of the highest impact clusters for some subset
+	// of the failure data in a Weetbix project.  For example, a filter string
+	// of "failure_reason:ssh" would find all of the clusters where any test results
+	// mention "ssh" in their failure reason string, and show how big the impact from
+	// these ssh failures is in each cluster.  This is useful when investigating
+	// specific problems, or ownership areas of the tests.  Eg. the Crostini team
+	// searching for all failure clusters with Crostini test failuers in them.
+	//
+	// Please consult Weetbix owners before adding additional calls to this
+	// RPC, as the implementation currently calls back to BigQuery and as
+	// such, is not cost-optimised if many queries are to be made.
+	//
+	// As of writing (April 13, 2022) this query reads up to 10 GB per call for
+	// the largest LUCI Project, which translates to a cost of up to 5 US cents
+	// per query at published pricing (US$5/TB analyzed for BigQuery).
+	QueryClusters(context.Context, *QueryClustersRequest) (*QueryClustersResponse, error)
 }
 
 // UnimplementedClustersServer can be embedded to have forward compatible implementations.
@@ -1064,6 +1488,9 @@ func (*UnimplementedClustersServer) Cluster(context.Context, *ClusterRequest) (*
 }
 func (*UnimplementedClustersServer) BatchGetPresubmitImpact(context.Context, *BatchGetClusterPresubmitImpactRequest) (*BatchGetClusterPresubmitImpactResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method BatchGetPresubmitImpact not implemented")
+}
+func (*UnimplementedClustersServer) QueryClusters(context.Context, *QueryClustersRequest) (*QueryClustersResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method QueryClusters not implemented")
 }
 
 func RegisterClustersServer(s prpc.Registrar, srv ClustersServer) {
@@ -1106,6 +1533,24 @@ func _Clusters_BatchGetPresubmitImpact_Handler(srv interface{}, ctx context.Cont
 	return interceptor(ctx, in, info, handler)
 }
 
+func _Clusters_QueryClusters_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(QueryClustersRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ClustersServer).QueryClusters(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: "/weetbix.v1.Clusters/QueryClusters",
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ClustersServer).QueryClusters(ctx, req.(*QueryClustersRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 var _Clusters_serviceDesc = grpc.ServiceDesc{
 	ServiceName: "weetbix.v1.Clusters",
 	HandlerType: (*ClustersServer)(nil),
@@ -1117,6 +1562,10 @@ var _Clusters_serviceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "BatchGetPresubmitImpact",
 			Handler:    _Clusters_BatchGetPresubmitImpact_Handler,
+		},
+		{
+			MethodName: "QueryClusters",
+			Handler:    _Clusters_QueryClusters_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

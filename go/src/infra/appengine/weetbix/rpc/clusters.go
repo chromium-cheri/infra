@@ -14,12 +14,14 @@ import (
 	"google.golang.org/grpc/codes"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
+	"infra/appengine/weetbix/frontend/handlers/filter"
 	"infra/appengine/weetbix/internal/analysis"
 	"infra/appengine/weetbix/internal/clustering"
 	"infra/appengine/weetbix/internal/clustering/algorithms"
 	"infra/appengine/weetbix/internal/clustering/reclustering"
 	"infra/appengine/weetbix/internal/clustering/rules/cache"
 	"infra/appengine/weetbix/internal/clustering/runs"
+	"infra/appengine/weetbix/internal/config/compiledcfg"
 	pb "infra/appengine/weetbix/proto/v1"
 )
 
@@ -33,6 +35,7 @@ const MaxPresubmitImpactRequestSize = 1000
 
 type AnalysisClient interface {
 	ReadClusterPresubmitImpact(ctx context.Context, project string, clusterIDs []clustering.ClusterID) ([]analysis.ClusterPresubmitImpact, error)
+	QueryClusters(ctx context.Context, luciProject string, options *analysis.ClusterQueryOptions) ([]*analysis.ClusterMetrics, error)
 }
 
 type clustersServer struct {
@@ -234,4 +237,93 @@ func (c *clustersServer) BatchGetPresubmitImpact(ctx context.Context, req *pb.Ba
 	return &pb.BatchGetClusterPresubmitImpactResponse{
 		PresubmitImpact: results,
 	}, nil
+}
+
+func (c *clustersServer) QueryClusters(ctx context.Context, req *pb.QueryClustersRequest) (*pb.QueryClustersResponse, error) {
+	// Fetch a recent project configuration.
+	// (May be a recent value that was cached.)
+	cfg, err := readProjectConfig(ctx, req.Project)
+	if err != nil {
+		return nil, err
+	}
+
+	opts := analysis.DefaultClusterQueryOptions()
+	opts.Filter, err = filter.Parse(req.FailureFilter)
+	if err != nil {
+		return nil, fmt.Errorf("error parsing failure_filter string: %w", err)
+	}
+	opts.SortBy = req.SortBy
+	if opts.SortBy == "" {
+		opts.SortBy = "presubmitRejects"
+	}
+	opts.SortAscending = req.SortAscending
+
+	// Fetch a recent ruleset.
+	// Do this before Querying clusters as it is a much cheaper operation, so if
+	// it fails we want to bail out early.
+	ruleset, err := reclustering.Ruleset(ctx, req.Project, cache.StrongRead)
+	if err != nil {
+		return nil, err
+	}
+
+	clusters, err := c.analysisClient.QueryClusters(ctx, req.Project, opts)
+	if err != nil {
+		return nil, errors.Annotate(err, "query clusters for failures").Err()
+	}
+	var ids []string
+	for _, c := range clusters {
+		if c.ClusterID.IsBugCluster() {
+			ids = append(ids, c.ClusterID.ID)
+		}
+	}
+
+	result := []*pb.ClusterMetrics{}
+	for _, c := range clusters {
+		cm := &pb.ClusterMetrics{
+			ClusterId:        createClusterIdPB(c.ClusterID),
+			PresubmitRejects: c.PresubmitRejects,
+			// TODO: critical_failures_exonerated.
+			IngestedInvocationFails: c.IngestedInvocationFails,
+			TestRunFails:            c.TestRunFails,
+			Failures:                c.Failures,
+		}
+		if c.ClusterID.IsBugCluster() {
+			ruleID := c.ClusterID.ID
+			rule := ruleset.ActiveRulesByID[ruleID]
+			cm.Title = rule.Rule.RuleDefinition
+			cm.Bug = createAssociatedBugPB(rule.Rule.BugID, cfg.Config)
+		} else {
+			cm.Title = suggestedClusterMetricsTitle(c, cfg)
+		}
+
+		result = append(result, cm)
+	}
+	return &pb.QueryClustersResponse{Clusters: result}, nil
+}
+
+func suggestedClusterMetricsTitle(cm *analysis.ClusterMetrics, cfg *compiledcfg.ProjectConfig) string {
+	var title string
+
+	// Ignore error, it is only returned if algorithm cannot be found.
+	alg, _ := algorithms.SuggestingAlgorithm(cm.ClusterID.Algorithm)
+	switch {
+	case alg != nil:
+		example := &clustering.Failure{
+			TestID: cm.ExampleTestID,
+			Reason: &pb.FailureReason{
+				PrimaryErrorMessage: cm.ExampleFailureReason.StringVal,
+			},
+		}
+		title = alg.ClusterTitle(cfg, example)
+	case cm.ClusterID.IsTestNameCluster():
+		// Fallback for old test name clusters.
+		title = cm.ExampleTestID
+	case cm.ClusterID.IsFailureReasonCluster():
+		// Fallback for old reason-based clusters.
+		title = cm.ExampleFailureReason.StringVal
+	default:
+		// Fallback for all other cases.
+		title = fmt.Sprintf("%s/%s", cm.ClusterID.Algorithm, cm.ClusterID.ID)
+	}
+	return title
 }

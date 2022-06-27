@@ -81,6 +81,29 @@ service Clusters {
     // Changes to this RPC should comply with https://google.aip.dev/231.
     rpc BatchGetPresubmitImpact(BatchGetClusterPresubmitImpactRequest)
         returns (BatchGetClusterPresubmitImpactResponse) {};
+
+    // Queries clusters affecting a limited set of test failures.
+    // The limited set of test failures is specified using the failure_filter
+    // field in the request.  The returned clusters include only the impact
+    // derived from the filtered failures.
+    //
+    // This allows investigation of the highest impact clusters for some subset
+    // of the failure data in a Weetbix project.  For example, a filter string
+    // of "failure_reason:ssh" would find all of the clusters where any test results
+    // mention "ssh" in their failure reason string, and show how big the impact from
+    // these ssh failures is in each cluster.  This is useful when investigating
+    // specific problems, or ownership areas of the tests.  Eg. the Crostini team
+    // searching for all failure clusters with Crostini test failuers in them.
+    //
+    // Please consult Weetbix owners before adding additional calls to this
+    // RPC, as the implementation currently calls back to BigQuery and as
+    // such, is not cost-optimised if many queries are to be made.
+    //
+    // As of writing (April 13, 2022) this query reads up to 10 GB per call for
+    // the largest LUCI Project, which translates to a cost of up to 5 US cents
+    // per query at published pricing (US$5/TB analyzed for BigQuery).
+    rpc QueryClusters(QueryClustersRequest)
+        returns (QueryClustersResponse) {};
 }
 
 message ClusterRequest {
@@ -205,4 +228,100 @@ message ClusterPresubmitImpact {
     // The number of distinct user CLs had at least one test run
     // fail due to this cluster, in the last 24 hours.
     int64 distinct_cl_test_runs_failed_24h = 3;
+}
+
+message QueryClustersRequest {
+    // The LUCI Project for which the test result should be clustered.
+    string project = 1;
+    
+    // An AIP-160 style filter to select test failures in the project
+    // to cluster and calculate metrics for.
+    // 
+    // Filtering supports a subset of [AIP-160 filtering](https://google.aip.dev/160).
+    //
+    // All values are case-sensitive.
+    //
+    // A bare value is searched for in the columns test_id and
+    // failure_reason.   E.g. ninja or "test failed"
+    //
+    // You can use AND, OR and NOT (case sensitive) logical operators, along
+    // with grouping. '-' is equivalent to NOT. Multiple bare values are
+    // considered to be AND separated.  E.g. These are equivalent:
+    // hello world
+    // and:
+    // hello AND world
+    //
+    // More examples:
+    // a OR b
+    // a AND NOT(b or -c)
+    //
+    // You can filter particular columns with '=', '!=' and ':' (has) operators.
+    // The right hand side of the operator must be a simple value. E.g:
+    // test_id:telemetry
+    // -failure_reason:Timeout
+    // ingested_invocation_id="build-8822963500388678513"
+    //
+    // Supported columns to search on:
+    // - test_id
+    // - failure_reason
+    // - realm
+    // - ingested_invocation_id
+    // - cluster_algorithm
+    // - cluster_id
+    // - variant_hash
+    // - test_run_id
+    string failure_filter = 2;
+
+    // The fields (of ClusterMetrics) to order the response by.
+    // A comma separated list of the fields of ClusterMetrics to sort the response
+    // by.  The default sorting order is ascending, to specify descending order 
+    // for a field append a " desc" suffix.
+    // Only presubmit_rejects, ingested_invocation_fails, test_run_fails and
+    // failures are currently supported.
+    // E.g. "presubmit_rejects desc, failures desc"
+    string order_by = 3;
+}
+
+message QueryClustersResponse {
+    // The clusters and impact metrics from the filtered failures.
+    repeated ClusterMetrics clusters = 1;
+}
+
+message ClusterMetrics {
+    // The cluster ID of this cluster.
+    weetbix.v1.ClusterId cluster_id = 1;
+
+    // The number of distinct developer changelists that failed at least one
+    // presubmit (CQ) run because of failure(s) in this cluster.
+    int64 presubmit_rejects = 2;
+
+    // The number of failures on test variants which were configured to be
+    // presubmit-blocking, which were exonerated (i.e. did not actually block
+    // presubmit) because infrastructure determined the test variant to be
+    // failing or too flaky at tip-of-tree. If this number is non-zero, it
+    // means a test variant which was configured to be presubmit-blocking is
+    // not stable enough to do so, and should be fixed or made non-blocking.
+    int64 critical_failures_exonerated = 3;
+
+    // The number of ResultDB invocations ingested by Weetbix that have been
+    // failed (at least partially) by failures in this cluster.  Ingested
+    // invocations are usually equivalent to top level Build Bucket builds.
+    int64 ingested_invocation_fails = 4;
+    
+    // The number of "test runs" that have been failed (at least partially)
+    // by failures in this cluster.  A test run is one or more attempts of a
+    // test in a single execution pass (e.g. Swarming task).
+    int64 test_run_fails = 5;
+
+    // The total number of test results in this cluster. Weetbix only
+    // clusters test results which are unexpected and have a status of crash,
+    // abort or fail.
+    int64 failures = 6;
+
+    // Title is a one-line description of the cluster.
+    string title = 7;
+
+    // The bug associated with the cluster.  This willonly be present for
+    // rules algorithm clusters.
+    weetbix.v1.AssociatedBug bug = 8;
 }

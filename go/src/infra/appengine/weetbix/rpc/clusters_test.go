@@ -572,7 +572,8 @@ func sortClusterEntries(entries []*pb.ClusterResponse_ClusteredTestResult_Cluste
 }
 
 type fakeAnalysisClient struct {
-	clustersByProject map[string][]analysis.ClusterPresubmitImpact
+	clustersByProject       map[string][]analysis.ClusterPresubmitImpact
+	clusterMetricsByProject map[string][]analysis.ClusterMetrics
 }
 
 func newFakeAnalysisClient() *fakeAnalysisClient {
@@ -598,6 +599,19 @@ func (f *fakeAnalysisClient) ReadClusterPresubmitImpact(ctx context.Context, pro
 		if include {
 			results = append(results, c)
 		}
+	}
+	return results, nil
+}
+
+func (f *fakeAnalysisClient) QueryClusters(ctx context.Context, project string, options *analysis.ClusterQueryOptions) ([]*analysis.ClusterMetrics, error) {
+	clusters, ok := f.clusterMetricsByProject[project]
+	if !ok {
+		return nil, analysis.ProjectNotExistsErr
+	}
+
+	var results []*analysis.ClusterMetrics
+	for _, c := range clusters {
+		results = append(results, &c)
 	}
 	return results, nil
 }
