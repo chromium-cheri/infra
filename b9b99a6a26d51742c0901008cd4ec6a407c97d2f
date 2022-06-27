@@ -50,6 +50,24 @@
       "message": "I\u0027d fix docstring format and document return",
       "revId": "b9b99a6a26d51742c0901008cd4ec6a407c97d2f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "344d8fe1_355988f7",
+        "filename": "recipes/recipe_modules/qemu/api.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-06-27T21:36:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "04d23836_32967e7d",
+      "revId": "b9b99a6a26d51742c0901008cd4ec6a407c97d2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
