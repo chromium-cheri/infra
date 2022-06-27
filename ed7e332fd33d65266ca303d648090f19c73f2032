@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0962a7e_27a4f682",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-06-27T23:08:48Z",
+      "side": 1,
+      "message": "LGTM % last comment, sorry for delay",
+      "revId": "ed7e332fd33d65266ca303d648090f19c73f2032",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f61cf6f_894d04e1",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/firmware/firmware.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-06-27T23:08:48Z",
+      "side": 1,
+      "message": "after thinking I think we need try to read by servo and if fail or not provided servo then look to DUT side. here and below. what do you think?",
+      "range": {
+        "startLine": 317,
+        "startChar": 3,
+        "endLine": 317,
+        "endChar": 9
+      },
+      "revId": "ed7e332fd33d65266ca303d648090f19c73f2032",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
