@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "922d22a5_6a59c8c4",
+        "filename": "go/src/infra/cros/recovery/config/audit.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-06-27T19:09:22Z",
+      "side": 1,
+      "message": "I think the lan can be simpler. what do you think about that?\n```\n\tcrosPlan :\u003d crosRepairPlan()\n\tcrosPlan.CriticalActions \u003d append(\n\t\t\"Set state: needs_repair\",\n\t\t\"Device is SSHable\",\n\t\t\"Audit storage (SMART only)\",\n\t)\n\treturn \u0026Configuration{\n\t\tPlanNames: []string{\n\t\t\tPlanCrOS,\n\t\t},\n\t\tPlans: map[string]*Plan{\n\t\t\tPlanCrOS:    crosPlan,\n\t\t},\n\t}\n```",
+      "range": {
+        "startLine": 40,
+        "startChar": 1,
+        "endLine": 63,
+        "endChar": 2
+      },
+      "revId": "80cc1a599a3c488ba3a59bbaf3b62cd5251ae1ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
