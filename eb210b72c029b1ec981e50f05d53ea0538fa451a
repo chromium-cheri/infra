@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f288ca9_8513f805",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/servod/servod_cmd.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-06-27T20:04:37Z",
+      "side": 1,
+      "message": "Consider whether these flags should be common flags.",
+      "revId": "eb210b72c029b1ec981e50f05d53ea0538fa451a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87be8108_80e1c145",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/subcmds/servod.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-06-27T20:04:37Z",
+      "side": 1,
+      "message": "Please put this import at the bottom of the import list.",
+      "revId": "eb210b72c029b1ec981e50f05d53ea0538fa451a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8834a6c9_be444871",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/subcmds/servod.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-06-27T20:04:37Z",
+      "side": 1,
+      "message": "Please group the methods here with the type that they are associated with.",
+      "revId": "eb210b72c029b1ec981e50f05d53ea0538fa451a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
