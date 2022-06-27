@@ -53,12 +53,16 @@ func siminfoConverter(dims Dimensions, ls *inventory.SchedulableLabels) {
 			if k := p.GetSimPuk(); k != "" {
 				lv := "label-sim_" + sim_id + "_" + profile_id + "_puk"
 				appendDim(dims, lv, k)
-
 			}
 			if k := p.GetCarrierName(); k != inventory.NetworkProvider_NETWORK_OTHER {
 				lv := "label-sim_" + sim_id + "_" + profile_id + "_carrier_name"
 				appendDim(dims, lv, k.String())
 			}
+			if k := p.GetOwnNumber(); k != "" {
+				lv := "label-sim_" + sim_id + "_" + profile_id + "_own_number"
+				appendDim(dims, lv, k)
+			}
+
 		}
 	}
 }
@@ -116,6 +120,9 @@ func siminfoReverter(ls *inventory.SchedulableLabels, d Dimensions) Dimensions {
 				}
 				delete(d, lv)
 			}
+
+			lv = "label-sim_" + sim_id + "_" + profile_id + "_own_number"
+			d = assignLastStringValueAndDropKey(d, s.ProfileInfo[j].OwnNumber, lv)
 		}
 		ls.Siminfo[i] = s
 	}
