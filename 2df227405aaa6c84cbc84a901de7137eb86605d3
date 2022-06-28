@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "525957fc_e60d6b1c",
+        "filename": "go/src/infra/cros/recovery/config/audit_usb.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-06-28T20:23:17Z",
+      "side": 1,
+      "message": "as was explainned offline please consider to have it as \n1) servo plan - not allowed to fail \n2) cros plan to check if USB detected and run audit task on theat with adjustment to run it only from DUT side. \n3) create custom close plan to redonwload stable image to usb drive as it can be bad after running check on the USB.",
+      "revId": "2df227405aaa6c84cbc84a901de7137eb86605d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7718637_9e542cad",
+        "filename": "go/src/infra/cros/recovery/config/audit_usb.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-06-28T20:23:17Z",
+      "side": 1,
+      "message": "that make plan allowed to fail when servo and cros are not allowed.",
+      "range": {
+        "startLine": 42,
+        "startChar": 39,
+        "endLine": 42,
+        "endChar": 43
+      },
+      "revId": "2df227405aaa6c84cbc84a901de7137eb86605d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
