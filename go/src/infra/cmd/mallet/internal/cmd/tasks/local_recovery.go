@@ -5,7 +5,9 @@
 package tasks
 
 import (
+	"bufio"
 	"context"
+	"fmt"
 	"os"
 	"os/signal"
 	"path/filepath"
@@ -27,6 +29,7 @@ import (
 	"infra/cros/cmd/labpack/logger"
 	kclient "infra/cros/karte/client"
 	"infra/cros/recovery"
+	"infra/cros/recovery/debughook"
 	"infra/cros/recovery/karte"
 	"infra/cros/recovery/logger/metrics"
 	"infra/cros/recovery/tasknames"
@@ -58,6 +61,7 @@ For now only running in testing mode.`,
 		c.Flags.BoolVar(&c.updateInventory, "update-inv", false, "Update UFS at the end execution. Default is no.")
 		c.Flags.BoolVar(&c.showSteps, "steps", false, "Show generated steps. Default is no.")
 		c.Flags.StringVar(&c.taskName, "task-name", "recovery", `What type of task name to use. The default is "recovery".`)
+		c.Flags.BoolVar(&c.debug, "debug", false, "Pause on every action. Default is no.")
 		return c
 	},
 }
@@ -77,6 +81,7 @@ type localRecoveryRun struct {
 	showSteps        bool
 	generateLogFiles bool
 	taskName         string
+	debug            bool
 }
 
 // Run initiates execution of local recovery.
@@ -86,6 +91,23 @@ func (c *localRecoveryRun) Run(a subcommands.Application, args []string, env sub
 		return 1
 	}
 	return 0
+}
+
+func (c *localRecoveryRun) getDebugHook() debughook.DebugHook {
+	before := func(ctx context.Context) (string, error) {
+		fmt.Printf("executing some action\n")
+		reader := bufio.NewReader(os.Stdin)
+		fmt.Printf("waiting \n")
+		line, err := reader.ReadString('\n')
+		if err != nil {
+			return "", errors.Annotate(err, "mallet debug hook").Err()
+		}
+		line = strings.TrimSpace(line)
+		return line, nil
+	}
+	return &debughook.RawDebugHook{
+		BeforeHook: before,
+	}
 }
 
 // innerRun executes internal logic of control.
@@ -178,6 +200,7 @@ func (c *localRecoveryRun) innerRun(a subcommands.Application, args []string, en
 		}
 	}
 
+	d := c.getDebugHook()
 	in := &recovery.RunArgs{
 		UnitName:              unit,
 		Access:                access,
@@ -189,6 +212,7 @@ func (c *localRecoveryRun) innerRun(a subcommands.Application, args []string, en
 		TaskName:              tn,
 		LogRoot:               logRoot,
 		DevJumpHost:           c.devJumpHost,
+		DebugHook:             d,
 	}
 	if c.configFile != "" {
 		in.ConfigReader, err = os.Open(c.configFile)
