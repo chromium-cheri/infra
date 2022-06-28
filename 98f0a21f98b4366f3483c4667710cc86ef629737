@@ -16,6 +16,24 @@
       "message": "I was thinking more about this, it is possible that we can have an ancestor that does not have a ResultDB invocation.  This code would make it impossible to ingest test results in these builds.\n\nIn practice, I don\u0027t think this actually happens, but is there some way we can check for it, or even better alert if we see it happening frequently?",
       "revId": "98f0a21f98b4366f3483c4667710cc86ef629737",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f9fbdcd_418af98a",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/resultingester/ingest_test_results.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-06-28T07:05:49Z",
+      "side": 1,
+      "message": "I will retrieve the ancestor build and check if it has an invocation. It does not guarantee the ancestor actually included this build\u0027s invocation, but it is better than nothing.\n\nIf the ancestor does not have an invocation, we\u0027ll log a warning and continue ingestion.",
+      "parentUuid": "b5145a5c_d27013d6",
+      "revId": "98f0a21f98b4366f3483c4667710cc86ef629737",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
