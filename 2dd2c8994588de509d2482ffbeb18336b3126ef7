@@ -92,6 +92,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f6b31183_84719639",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1540363
+      },
+      "writtenOn": "2022-06-28T17:43:50Z",
+      "side": 1,
+      "message": "otabek@ as well. He also contributed a lot to the v1 code.",
+      "parentUuid": "7b333ff8_31366152",
+      "revId": "2dd2c8994588de509d2482ffbeb18336b3126ef7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f663765b_76cc9888",
         "filename": "go/src/infra/cros/cmd/cros-tool-runner/api/container_service.proto",
         "patchSetId": 1
