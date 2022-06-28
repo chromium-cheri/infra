@@ -87,6 +87,30 @@
       },
       "revId": "ed7e332fd33d65266ca303d648090f19c73f2032",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad23932c_e8acf88f",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/firmware/firmware.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-06-28T00:55:25Z",
+      "side": 1,
+      "message": "I think CFT will need both servo and servoless workflow in term of update firmware, I\u0027m trying to avoid servo dependence if possible as we don\u0027t want update stable_version depends on a working servo, and if we attempt to retrieve information from DUT only after such attempt failed via servo, it makes the logic even more complicate.",
+      "parentUuid": "c45d92ce_c88457c2",
+      "range": {
+        "startLine": 317,
+        "startChar": 3,
+        "endLine": 317,
+        "endChar": 9
+      },
+      "revId": "ed7e332fd33d65266ca303d648090f19c73f2032",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
