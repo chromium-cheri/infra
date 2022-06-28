@@ -1,10 +1,6 @@
 application: chromiumbugs-hr
-version: use-make-deploy-to-set
-runtime: python27
-api_version: 1
-threadsafe: yes
-
-default_expiration: "1h"
+runtime: python39
+app_engine_apis: true
 
 handlers:
 - url: /static
