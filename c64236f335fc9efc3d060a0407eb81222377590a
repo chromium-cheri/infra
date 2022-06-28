@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8fa83f4_6d50fc56",
+        "filename": "go/src/infra/appengine/weetbix/proto/v1/clusters.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-06-28T03:37:36Z",
+      "side": 1,
+      "message": "nit: various trailing whitespace here and elsewhere",
+      "range": {
+        "startLine": 236,
+        "startChar": 0,
+        "endLine": 236,
+        "endChar": 4
+      },
+      "revId": "c64236f335fc9efc3d060a0407eb81222377590a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d026a570_29673fe1",
+        "filename": "go/src/infra/appengine/weetbix/proto/v1/clusters.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-06-28T03:37:36Z",
+      "side": 1,
+      "message": "Perhaps add: \"Refer to ordering section of aip.dev/132 for more details.\"",
+      "revId": "c64236f335fc9efc3d060a0407eb81222377590a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75519623_6fda466b",
+        "filename": "go/src/infra/appengine/weetbix/proto/v1/clusters.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-06-28T03:37:36Z",
+      "side": 1,
+      "message": "change to critical_failures_exonerated to match metrics now collected.",
+      "range": {
+        "startLine": 314,
+        "startChar": 10,
+        "endLine": 314,
+        "endChar": 24
+      },
+      "revId": "c64236f335fc9efc3d060a0407eb81222377590a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b02fb125_e1fb3988",
+        "filename": "go/src/infra/appengine/weetbix/proto/v1/clusters.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-06-28T03:37:36Z",
+      "side": 1,
+      "message": "nit: spacing",
+      "range": {
+        "startLine": 324,
+        "startChar": 50,
+        "endLine": 324,
+        "endChar": 58
+      },
+      "revId": "c64236f335fc9efc3d060a0407eb81222377590a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24f0b327_d175788e",
+        "filename": "go/src/infra/appengine/weetbix/proto/v1/clusters.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-06-28T03:37:36Z",
+      "side": 1,
+      "message": "nit: extra space",
+      "range": {
+        "startLine": 324,
+        "startChar": 43,
+        "endLine": 324,
+        "endChar": 44
+      },
+      "revId": "c64236f335fc9efc3d060a0407eb81222377590a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

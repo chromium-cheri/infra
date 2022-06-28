@@ -118,6 +118,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4c7e60fb_cdd63550",
+        "filename": "go/src/infra/appengine/weetbix/proto/v1/clusters.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-06-28T03:37:36Z",
+      "side": 1,
+      "message": "Reopening, as you decided to stay with ClusterMetrics, I think this should be called QueryClusterMetrics.\n\nAlternatively, QueryClusterSummaries and ClusterSummary may be better.\n\nFYI https://chromium-review.googlesource.com/c/infra/infra/+/3720583 will define a `message Cluster`, and the content we wish to return in that RPC and in this RPC seem a bit different, so perhaps best left as seperate messages indeed.",
+      "parentUuid": "6a1a989f_f7842c90",
+      "range": {
+        "startLine": 85,
+        "startChar": 8,
+        "endLine": 85,
+        "endChar": 32
+      },
+      "revId": "8770263cc7695036aa316d442b9437da65cfbc0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "708d9a2c_a0179449",
         "filename": "go/src/infra/appengine/weetbix/proto/v1/clusters.proto",
         "patchSetId": 6
