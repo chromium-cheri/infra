@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3642f816_d29fb3de",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-06-28T21:34:50Z",
+      "side": 1,
+      "message": "SGTM, though I\u0027m wondering if we have a way to making PARIS examine these changes on UFS dev?(e.g. making PARIS call UFS dev to update DUT state.",
+      "revId": "a295d451b8653731afce8811bf0e1c4bfc4f3e41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
