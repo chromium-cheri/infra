@@ -12,6 +12,7 @@ import (
 
 	"go.chromium.org/luci/common/errors"
 
+	"infra/cros/recovery/debughook"
 	"infra/cros/recovery/logger"
 	"infra/cros/recovery/logger/metrics"
 	"infra/cros/recovery/tlw"
@@ -43,7 +44,6 @@ func Register(name string, f ExecFunction) {
 //
 // Keep this type up to date with recovery.go:RunArgs .
 // Also update recovery.go:runDUTPlans .
-//
 type RunArgs struct {
 	// Resource name targeted by plan.
 	ResourceName string
@@ -63,6 +63,17 @@ type RunArgs struct {
 	BuildbucketID string
 	// LogRoot is an absolute path to a directory that contains logs.
 	LogRoot string
+	// DebugHook is a user-defined function that makes a decision about whether to run
+	// an action or not. It is intended to be used for debugging.
+	DebugHook debughook.DebugHook
+}
+
+// Get the debug hook in a nil-safe way.
+func (ra *RunArgs) GetDebugHook() debughook.DebugHook {
+	if ra == nil {
+		return nil
+	}
+	return ra.DebugHook
 }
 
 // ExecInfo holds all data required to run exec.
@@ -75,6 +86,14 @@ type ExecInfo struct {
 	ActionArgs []string
 	// Timeout specified per action.
 	ActionTimeout time.Duration
+}
+
+// GetRunArgs in a nil-safe way.
+func (ei *ExecInfo) GetRunArgs() *RunArgs {
+	if ei == nil {
+		return nil
+	}
+	return ei.RunArgs
 }
 
 // GetActiveResource returns what is active resource.
@@ -103,11 +122,51 @@ func (ei *ExecInfo) GetChromeos() *tlw.ChromeOS {
 
 // Run runs exec function provided by this package by name.
 func Run(ctx context.Context, ei *ExecInfo) error {
+	// Get the debug hook. Invoke it and see what the user wants to do.
+	decision, bErr := debughook.SafeBefore(ctx, ei.GetRunArgs().GetDebugHook())
+	if bErr != nil {
+		return errors.Annotate(bErr, "run: during before hook").Err()
+	}
+	switch decision {
+	case "":
+		// Do nothing.
+	case "good":
+		return nil
+	case "bad":
+		return errors.Reason("failure from debug hook").Err()
+	default:
+		panic(fmt.Errorf("bad command %q", decision))
+	}
+
 	e, ok := knownExecMap[ei.Name]
 	if !ok {
 		return errors.Reason("exec %q: not found", ei.Name).Err()
 	}
-	return e(ctx, ei)
+	// We're going to retun the eErr, but first we need to invoke the afterHook if it exists.
+	eErr := e(ctx, ei)
+
+	// Get the debug hook. Invoke it and see what the user wants to do after the main
+	// action has run.
+	//
+	// We need to take this action immediately after running the exec, but before we return.
+	// We don't execute this action inside a defer block because that would complicate the code
+	// and running a user-defined after-hook when the user has skipped the action via a before-hook
+	// does not make a lot of sense.
+	decision, aErr := debughook.SafeAfter(ctx, ei.GetRunArgs().GetDebugHook())
+	if aErr != nil {
+		return errors.Annotate(aErr, "run: during after hook").Err()
+	}
+	switch decision {
+	case "":
+		// Do nothing.
+	case "good":
+		return nil
+	case "bad":
+		return errors.Reason("failure from debug hook").Err()
+	default:
+		panic(fmt.Errorf("bad command %q", decision))
+	}
+	return eErr
 }
 
 // Exist check if exec function with name is present.
