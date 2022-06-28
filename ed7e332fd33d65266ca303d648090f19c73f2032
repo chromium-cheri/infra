@@ -63,6 +63,30 @@
       },
       "revId": "ed7e332fd33d65266ca303d648090f19c73f2032",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c45d92ce_c88457c2",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/firmware/firmware.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-06-28T00:44:43Z",
+      "side": 1,
+      "message": "to have servo is simple reason as that is how autotest working. and i do not want to create different logic as it will bring complication when we start migrating to CFT components.",
+      "parentUuid": "1da3ff8c_9d46b8cf",
+      "range": {
+        "startLine": 317,
+        "startChar": 3,
+        "endLine": 317,
+        "endChar": 9
+      },
+      "revId": "ed7e332fd33d65266ca303d648090f19c73f2032",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
