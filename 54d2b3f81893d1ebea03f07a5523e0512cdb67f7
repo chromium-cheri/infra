@@ -16,6 +16,24 @@
       "message": "Are these files thst you\u0027ve added symlinks? I don\u0027t know if that works for windows.",
       "revId": "54d2b3f81893d1ebea03f07a5523e0512cdb67f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "924c4c2b_6561c563",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1398317
+      },
+      "writtenOn": "2022-06-28T23:24:32Z",
+      "side": 1,
+      "message": "Ohh. What\u0027s the suggested way to do this without symlinks then? Just copying and pasting the proto files doesn\u0027t seem like a good idea.",
+      "parentUuid": "059f298b_5867b91c",
+      "revId": "54d2b3f81893d1ebea03f07a5523e0512cdb67f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
