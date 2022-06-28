@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a7c2553_34a3f8d8",
+        "filename": "go/src/infra/cros/recovery/config/audit_usb.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-06-28T00:28:37Z",
+      "side": 1,
+      "message": "please make servo plan critical here.",
+      "range": {
+        "startLine": 11,
+        "startChar": 1,
+        "endLine": 11,
+        "endChar": 10
+      },
+      "revId": "3d4c12085c7541dd09e6d7863eff344cd80193cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a30307d_3be74db2",
+        "filename": "go/src/infra/cros/recovery/config/audit_usb.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-06-28T00:28:37Z",
+      "side": 1,
+      "message": "can we make it critical here.",
+      "range": {
+        "startLine": 16,
+        "startChar": 2,
+        "endLine": 16,
+        "endChar": 40
+      },
+      "revId": "3d4c12085c7541dd09e6d7863eff344cd80193cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5c968e1_1a079e29",
+        "filename": "go/src/infra/cros/recovery/config/audit_usb.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-06-28T00:28:37Z",
+      "side": 1,
+      "message": "can we run it from dut side only and include to the cros plan?",
+      "range": {
+        "startLine": 17,
+        "startChar": 2,
+        "endLine": 17,
+        "endChar": 23
+      },
+      "revId": "3d4c12085c7541dd09e6d7863eff344cd80193cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
