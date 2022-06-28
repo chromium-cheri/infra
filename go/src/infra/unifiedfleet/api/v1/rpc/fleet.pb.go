@@ -10569,10 +10569,11 @@ type CheckFleetTestsPolicyRequest struct {
 	unknownFields protoimpl.UnknownFields
 
 	// Test parameters to validate to see if the test is a valid test.
-	TestName           string `protobuf:"bytes,1,opt,name=test_name,json=testName,proto3" json:"test_name,omitempty"`
-	Board              string `protobuf:"bytes,2,opt,name=board,proto3" json:"board,omitempty"`
-	Model              string `protobuf:"bytes,3,opt,name=model,proto3" json:"model,omitempty"`
-	Image              string `protobuf:"bytes,4,opt,name=image,proto3" json:"image,omitempty"`
+	TestName string `protobuf:"bytes,1,opt,name=test_name,json=testName,proto3" json:"test_name,omitempty"`
+	Board    string `protobuf:"bytes,2,opt,name=board,proto3" json:"board,omitempty"`
+	Model    string `protobuf:"bytes,3,opt,name=model,proto3" json:"model,omitempty"`
+	Image    string `protobuf:"bytes,4,opt,name=image,proto3" json:"image,omitempty"`
+	// Service account which is used to run the test from crosfleet cli. If this field is empty, service account is obtained from the context.
 	TestServiceAccount string `protobuf:"bytes,5,opt,name=test_service_account,json=testServiceAccount,proto3" json:"test_service_account,omitempty"`
 }
 
