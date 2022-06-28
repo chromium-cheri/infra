@@ -1,4 +1,4 @@
-package: experimental/rts/rts-ml-chromium/${platform}
+package: chromium/rts/experimental/rts-ml-chromium/${platform}
 description: Experimental RTS for Chromium
 platforms:
   - linux-386
