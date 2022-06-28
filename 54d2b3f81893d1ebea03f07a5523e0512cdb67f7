@@ -52,6 +52,24 @@
       "parentUuid": "924c4c2b_6561c563",
       "revId": "54d2b3f81893d1ebea03f07a5523e0512cdb67f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a083e3b8_155db3af",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-06-28T23:30:00Z",
+      "side": 1,
+      "message": "Overall I\u0027m surprised we\u0027re updating this and not the recipes_proto in recipes-py as that is where the ResultDB proto interface files are IIRC, but I\u0027m not the recipes expert.",
+      "parentUuid": "4657c754_ab577e5e",
+      "revId": "54d2b3f81893d1ebea03f07a5523e0512cdb67f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
