@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8026c197_ea70cbf6",
+        "filename": "go/src/infra/appengine/gofindit/compilefailureanalysis/heuristic/heuristic_analysis.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-06-28T04:31:57Z",
+      "side": 1,
+      "message": "I find this to be a UI level concern and better to be implemented on the UI side.\nWe can return the confidence value directly and the UI could design to show a label (e.g. low, medium, high), or show a color scale, or something else.",
+      "range": {
+        "startLine": 176,
+        "startChar": 5,
+        "endLine": 176,
+        "endChar": 23
+      },
+      "revId": "1bf2d7307ae3c05c4ecd52eadd71c414fcff6155",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
