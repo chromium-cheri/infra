@@ -34,6 +34,24 @@
       "parentUuid": "059f298b_5867b91c",
       "revId": "54d2b3f81893d1ebea03f07a5523e0512cdb67f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4657c754_ab577e5e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-06-28T23:28:14Z",
+      "side": 1,
+      "message": "The existing chromium_bootstrap.proto that is there now looks to be a symlink, so I guess it works?",
+      "parentUuid": "924c4c2b_6561c563",
+      "revId": "54d2b3f81893d1ebea03f07a5523e0512cdb67f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
