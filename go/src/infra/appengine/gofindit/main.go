@@ -10,6 +10,7 @@ import (
 	"context"
 	"fmt"
 	"infra/appengine/gofindit/compilefailureanalysis"
+	"infra/appengine/gofindit/culpritverification"
 	"infra/appengine/gofindit/model"
 	gfipb "infra/appengine/gofindit/proto"
 	"infra/appengine/gofindit/pubsub"
@@ -18,6 +19,7 @@ import (
 
 	"github.com/golang/protobuf/proto"
 	"go.chromium.org/luci/auth/identity"
+	buildbucketpb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/gae/service/datastore"
@@ -187,6 +189,21 @@ func main() {
 				return
 			}
 			c.Writer.Write([]byte("Testing"))
+		})
+
+		srv.Routes.GET("/culpritverification", mwc, func(c *router.Context) {
+			commit := &buildbucketpb.GitilesCommit{
+				Host:    "chromium.googlesource.com",
+				Project: "chromium/src",
+				Ref:     "refs/heads/main",
+				Id:      "43949a3c",
+			}
+			e := culpritverification.VerifyCulprit(c.Context, commit, 0)
+			if e != nil {
+				logging.Errorf(c.Context, "Got error when running culprit verification: %v", e)
+				return
+			}
+			c.Writer.Write([]byte("Done"))
 		})
 
 		return nil
