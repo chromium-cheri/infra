@@ -3,7 +3,7 @@
 
 APPID?= `cat app.yaml | sed -n 's/^application: *//p'`
 
-GAE_PY?= python gae.py
+GAE_PY?= python3 gae.py
 DEV_APPSERVER_FLAGS?=
 
 MODULES?= default
