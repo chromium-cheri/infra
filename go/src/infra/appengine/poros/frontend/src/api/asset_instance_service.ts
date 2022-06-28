@@ -8,13 +8,24 @@ import { fromJsonTimestamp, isSet } from './common/utils';
 
 /** Performs operations on AssetInstance. */
 export interface IAssetInstanceService {
+  /** Update the requested AssetInstanceModel. */
+  update(request: UpdateAssetInstanceRequest): Promise<AssetInstanceModel>;
   /** Lists all AssetInstances. */
   list(request: ListAssetInstancesRequest): Promise<ListAssetInstancesResponse>;
 }
 
 export class AssetInstanceService implements IAssetInstanceService {
   constructor() {
+    this.update = this.update.bind(this);
     this.list = this.list.bind(this);
+  }
+
+  update = (
+    request: UpdateAssetInstanceRequest
+  ): Promise<AssetInstanceModel> => {
+    const data = UpdateAssetInstanceRequest.toJSON(request);
+    const promise = rpcClient.request('poros.AssetInstance', 'Update', data);
+    return promise.then((data) => AssetInstanceModel.fromJSON(data));
   }
 
   list = (
@@ -41,6 +52,8 @@ export interface AssetInstanceModel {
   modifiedBy: string;
   /** Timestamp for the last update of the record */
   modifiedAt: Date | undefined;
+  /** Timestamp to destroy the machines */
+  destroyAt: Date | undefined;
 }
 
 export const AssetInstanceModel = {
@@ -53,6 +66,7 @@ export const AssetInstanceModel = {
       createdAt: undefined,
       modifiedBy: '',
       modifiedAt: undefined,
+      destroyAt: undefined,
     };
   },
   fromJSON(object: any): AssetInstanceModel {
@@ -72,6 +86,9 @@ export const AssetInstanceModel = {
       modifiedAt: isSet(object.modifiedAt)
         ? fromJsonTimestamp(object.modifiedAt)
         : undefined,
+        destroyAt: isSet(object.destroyAt)
+        ? fromJsonTimestamp(object.destroyAt)
+        : undefined,
     };
   },
 
@@ -88,6 +105,8 @@ export const AssetInstanceModel = {
     message.modifiedBy !== undefined && (obj.modifiedBy = message.modifiedBy);
     message.modifiedAt !== undefined &&
       (obj.modifiedAt = message.modifiedAt.toISOString());
+      message.destroyAt !== undefined &&
+      (obj.destroyAt = message.destroyAt.toISOString());
     return obj;
   },
 };
@@ -135,5 +154,26 @@ export const ListAssetInstancesResponse = {
         ? String(object.nextPageToken)
         : '',
     };
+  },
+};
+
+/** Request to update a single AssetInstance in poros. */
+export interface UpdateAssetInstanceRequest {
+  /** The existing AssetInstance to update in the database. */
+  assetInstance: AssetInstanceModel | undefined;
+  /** The list of fields to update. */
+  updateMask: string[] | undefined;
+}
+
+export const UpdateAssetInstanceRequest = {
+  toJSON(message: UpdateAssetInstanceRequest): unknown {
+    const obj: any = {};
+    message.assetInstance !== undefined &&
+      (obj.assetInstance = message.assetInstance
+        ? AssetInstanceModel.toJSON(message.assetInstance)
+        : undefined);
+    message.updateMask !== undefined &&
+      (obj.updateMask = FieldMask.toJSON(FieldMask.wrap(message.updateMask)));
+    return obj;
   },
 };

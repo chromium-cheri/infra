@@ -35,6 +35,7 @@ func toAssetInstanceEntity(model *proto.AssetInstanceModel) *AssetInstanceEntity
 			CreatedBy:       model.CreatedBy,
 			ModifiedAt:      model.ModifiedAt.AsTime(),
 			ModifiedBy:      model.ModifiedBy,
+			DestroyAt:       model.DestroyAt.AsTime(),
 		}
 	}
 	return nil
@@ -51,6 +52,7 @@ func toAssetIntanceModel(entity *AssetInstanceEntity) *proto.AssetInstanceModel 
 			CreatedBy:       entity.CreatedBy,
 			ModifiedAt:      timestamppb.New(entity.ModifiedAt),
 			ModifiedBy:      entity.ModifiedBy,
+			DestroyAt:       timestamppb.New(entity.DestroyAt),
 		}
 	}
 	return nil
@@ -70,12 +72,14 @@ func validateAssetInstanceEntity(entity *AssetInstanceEntity) error {
 // Creates the given AssetInstance.
 func (e *AssetInstanceHandler) Create(ctx context.Context, req *proto.CreateAssetInstanceRequest) (*proto.AssetInstanceModel, error) {
 	id := uuid.New().String()
+	timestamp := time.Now().UTC()
 	entity := &AssetInstanceEntity{
 		AssetInstanceId: id,
 		AssetId:         req.GetAssetId(),
 		Status:          req.GetStatus(),
 		CreatedBy:       auth.CurrentUser(ctx).Email,
-		CreatedAt:       time.Now().UTC(),
+		CreatedAt:       timestamp,
+		DestroyAt:       timestamp.Add(time.Hour * 6),
 	}
 	if err := validateAssetInstanceEntity(entity); err != nil {
 		return nil, err
@@ -133,6 +137,10 @@ func (e *AssetInstanceHandler) Update(ctx context.Context, req *proto.UpdateAsse
 
 		// Set updated values for fields specified in Update Mask
 		for _, field := range mask.GetPaths() {
+			if field == "destroy_at" {
+				asset_instance.DestroyAt = req.GetAssetInstance().GetDestroyAt().AsTime()
+				continue
+			}
 			newValue := reflect.ValueOf(req.GetAssetInstance()).Elem().FieldByName(snakeToPascalCase(field))
 			reflect.ValueOf(asset_instance).Elem().FieldByName(snakeToPascalCase(field)).Set(newValue)
 		}
@@ -190,13 +198,15 @@ func (e *AssetInstanceHandler) TriggerDeployment(ctx context.Context, in *proto.
 	var entity *AssetInstanceEntity
 	if entityType == "Asset" {
 		id := uuid.New().String()
+		timestamp := time.Now().UTC()
 		entity = &AssetInstanceEntity{
 			AssetInstanceId: id,
 			AssetId:         entityId,
 			Status:          "STATUS_RUNNING",
 			ProjectId:       project[1],
 			CreatedBy:       auth.CurrentUser(ctx).Email,
-			CreatedAt:       time.Now().UTC(),
+			CreatedAt:       timestamp,
+			DestroyAt:       timestamp.Add(time.Hour * 6),
 		}
 	} else if entityType == "AssetInstance" {
 		entity, err = getAssetInstanceById(ctx, entityId)
