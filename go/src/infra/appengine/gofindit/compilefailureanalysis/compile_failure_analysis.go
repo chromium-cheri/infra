@@ -12,6 +12,7 @@ import (
 	"fmt"
 	"infra/appengine/gofindit/compilefailureanalysis/heuristic"
 	"infra/appengine/gofindit/compilefailureanalysis/nthsection"
+	"infra/appengine/gofindit/culpritverification"
 	"infra/appengine/gofindit/internal/buildbucket"
 	gfim "infra/appengine/gofindit/model"
 	gfipb "infra/appengine/gofindit/proto"
@@ -65,6 +66,9 @@ func AnalyzeFailure(
 		// analysis failed.
 		return nil, e
 	}
+
+	// Verifies heuristic analysis result
+	culpritverification.VerifyHeuristicAnalysisResult(c, heuristicResult, first_failed_build_id)
 
 	// TODO: For now, just check heuristic analysis status
 	// We need to implement nth-section analysis as well
