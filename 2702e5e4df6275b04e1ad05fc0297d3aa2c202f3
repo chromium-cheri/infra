@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f6b5f9a_cf0238f9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-06-28T04:39:42Z",
+      "side": 1,
+      "message": "LGTM but I find it better to return raw confidence value from the RPC (see the comment in the previous CL).\n",
+      "revId": "2702e5e4df6275b04e1ad05fc0297d3aa2c202f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
