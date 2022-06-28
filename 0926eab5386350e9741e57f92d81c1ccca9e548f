@@ -16,6 +16,24 @@
       "message": "Please add another field for configuring the policy (`deny` vs `allow`) for unrecognized clients.",
       "revId": "0926eab5386350e9741e57f92d81c1ccca9e548f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07f0c4dc_efde035b",
+        "filename": "go/src/infra/unifiedfleet/app/config/config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-06-28T18:50:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2163f490_9a0c4738",
+      "revId": "0926eab5386350e9741e57f92d81c1ccca9e548f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
