@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "168e9452_a94f9483",
+        "filename": "go/src/infra/cmd/shivas/internal/swarming/cmds/repair_duts.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-06-28T00:34:58Z",
+      "side": 1,
+      "message": "I\u0027m going to defer formatting stuff for now.",
+      "parentUuid": "f3d40966_beb4804a",
+      "range": {
+        "startLine": 94,
+        "startChar": 2,
+        "endLine": 94,
+        "endChar": 55
+      },
+      "revId": "eddd786480cffb6514d49c057f09c91732220fce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f982f9af_502a3595",
