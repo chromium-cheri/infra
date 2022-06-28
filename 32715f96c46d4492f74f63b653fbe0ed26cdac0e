@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f602a36_85de86a9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2022-06-28T23:26:00Z",
+      "side": 1,
+      "message": "martiniss@ is in mission control and not working in chromium now?",
+      "revId": "32715f96c46d4492f74f63b653fbe0ed26cdac0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2ab7cdb_1ca6d8d5",
+        "filename": "OWNERS",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2022-06-28T23:26:00Z",
+      "side": 1,
+      "message": "no need to cleanup @google.com too?",
+      "revId": "32715f96c46d4492f74f63b653fbe0ed26cdac0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
