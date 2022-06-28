@@ -33,6 +33,13 @@ type recoveryEngine struct {
 	recoveryUsageCache map[recoveryUsageKey]error
 }
 
+func (r *recoveryEngine) getArgs() *execs.RunArgs {
+	if r == nil {
+		return nil
+	}
+	return r.args
+}
+
 // Error tag to track error with request to start critical actions over.
 var startOverTag = errors.BoolTag{Key: errors.NewTagKey("start-over")}
 
@@ -157,11 +164,30 @@ func (r *recoveryEngine) runActions(ctx context.Context, actions []string, enabl
 
 // runAction runs single action.
 // Execution steps:
+// 0) Check the hook group to see if the action is overridden.
 // 1) Check action's result in cache.
 // 2) Check if the action is applicable based on conditions. Skip if any fail.
 // 3) Run dependencies of the action. Fail if any fails.
 // 4) Run action exec function. Fail if any fail.
 func (r *recoveryEngine) runAction(ctx context.Context, actionName string, enableRecovery bool, stepNamePrefix string) (rErr error) {
+	// Check whether we have a hook that overrides what we do for this action.
+	h := r.getArgs().GetHookGroup()
+	override := ""
+	if h != nil {
+		var bErr error
+		override, bErr = h.BeforeAction(ctx, actionName)
+		if bErr != nil {
+			return bErr
+		}
+		switch override {
+		case "g":
+			return nil
+		case "b":
+			return fmt.Errorf("user-provided error from hook group")
+		default:
+			panic(fmt.Sprintf("unrecognized command from before hook %q", override))
+		}
+	}
 	// The step and metrics need to know about error but if we need to stop from return then it is here.
 	forgiveError := false
 	defer func() {

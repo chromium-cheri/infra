@@ -12,6 +12,7 @@ import (
 
 	"go.chromium.org/luci/common/errors"
 
+	"infra/cros/recovery/hooks"
 	"infra/cros/recovery/logger"
 	"infra/cros/recovery/logger/metrics"
 	"infra/cros/recovery/tlw"
@@ -43,7 +44,6 @@ func Register(name string, f ExecFunction) {
 //
 // Keep this type up to date with recovery.go:RunArgs .
 // Also update recovery.go:runDUTPlans .
-//
 type RunArgs struct {
 	// Resource name targeted by plan.
 	ResourceName string
@@ -63,6 +63,17 @@ type RunArgs struct {
 	BuildbucketID string
 	// LogRoot is an absolute path to a directory that contains logs.
 	LogRoot string
+	// DebugHook is a user-defined function that makes a decision about whether to run
+	// an action or not. It is intended to be used for debugging.
+	HookGroup hooks.HookGroup
+}
+
+// Get the debug hook in a nil-safe way.
+func (ra *RunArgs) GetHookGroup() hooks.HookGroup {
+	if ra == nil {
+		return nil
+	}
+	return ra.HookGroup
 }
 
 // ExecInfo holds all data required to run exec.
@@ -75,6 +86,14 @@ type ExecInfo struct {
 	ActionArgs []string
 	// Timeout specified per action.
 	ActionTimeout time.Duration
+}
+
+// GetRunArgs in a nil-safe way.
+func (ei *ExecInfo) GetRunArgs() *RunArgs {
+	if ei == nil {
+		return nil
+	}
+	return ei.RunArgs
 }
 
 // GetActiveResource returns what is active resource.
