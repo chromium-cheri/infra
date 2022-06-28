@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "371ce945_0bd19938",
+        "filename": "go/src/infra/appengine/weetbix/rpc/names.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-06-28T04:26:33Z",
+      "side": 1,
+      "message": "\u003e \"consituent\" is a possible misspelling of \"constituent\".\n\nPlease fix.",
+      "parentUuid": "80116783_216b5eb4",
+      "range": {
+        "startLine": 49,
+        "startChar": 12,
+        "endLine": 49,
+        "endChar": 22
+      },
+      "revId": "b491d6ad3afb6692b5ec025823ec0a5662d5e784",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
