@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d8d62ad5_1bbbc0c2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1540363
+      },
+      "writtenOn": "2022-06-28T17:24:38Z",
+      "side": 1,
+      "message": "I intentionally put v2 inside the internal folder because I would like to reuse existing code without loosing all the history, also avoid later migration of the libserver package.\n\nMy understanding is that as long as we don\u0027t touch the old code, there shouldn\u0027t be any risk to break the existing builders. Is this assumption correct? I am not sure what the risks are or which parts are brittle...",
+      "parentUuid": "713987ba_d30a03f8",
+      "revId": "2dd2c8994588de509d2482ffbeb18336b3126ef7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f663765b_76cc9888",
         "filename": "go/src/infra/cros/cmd/cros-tool-runner/api/container_service.proto",
         "patchSetId": 1
@@ -49,6 +67,30 @@
       "writtenOn": "2022-06-28T17:14:28Z",
       "side": 1,
       "message": "no proto for startrequest?",
+      "range": {
+        "startLine": 22,
+        "startChar": 6,
+        "endLine": 22,
+        "endChar": 14
+      },
+      "revId": "2dd2c8994588de509d2482ffbeb18336b3126ef7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74e94607_7988f9a9",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/api/container_service.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1540363
+      },
+      "writtenOn": "2022-06-28T17:24:38Z",
+      "side": 1,
+      "message": "This is to shutdown CTR server itself (not to stop docker containers).\nstart CTR server is a command line.\n`cros-tool-runner serve`",
+      "parentUuid": "f663765b_76cc9888",
       "range": {
         "startLine": 22,
         "startChar": 6,
