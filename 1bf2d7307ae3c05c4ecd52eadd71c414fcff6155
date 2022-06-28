@@ -22,6 +22,30 @@
       },
       "revId": "1bf2d7307ae3c05c4ecd52eadd71c414fcff6155",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "885e1054_92522aa2",
+        "filename": "go/src/infra/appengine/gofindit/compilefailureanalysis/heuristic/heuristic_analysis.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-06-28T05:00:34Z",
+      "side": 1,
+      "message": "I actually considered whether to implement this in the UI side or server side, and I leaned more on the server side, reason being:\n\n1. How confident GoFindit is with a suspect should be the responsibility of GoFindit, not SoM\n2. Later we will want to implement the GoFindit UI and may want to show the same information. It\u0027s better that GoFindit provide this value instead of all the clients needs to have the same logic to figure out the confidence level.",
+      "parentUuid": "8026c197_ea70cbf6",
+      "range": {
+        "startLine": 176,
+        "startChar": 5,
+        "endLine": 176,
+        "endChar": 23
+      },
+      "revId": "1bf2d7307ae3c05c4ecd52eadd71c414fcff6155",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
