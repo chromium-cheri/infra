@@ -16,6 +16,92 @@
       "message": "Realized current repair is actually break on some models that needs special handling, the new patchset fixed it.",
       "revId": "5c22bb84dd9ce2c1b60a531fe1fc431aea020429",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "090242fd_4e8f80ac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-06-28T16:25:10Z",
+      "side": 1,
+      "message": "add Jeremey to look to mappings of names",
+      "revId": "5c22bb84dd9ce2c1b60a531fe1fc431aea020429",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfdf26d5_7d68e2a1",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/firmware/firmware.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-06-28T16:25:10Z",
+      "side": 1,
+      "message": "because the line 382 please add `if fwBoard !\u003d \"\" \u0026\u0026 fwBoard !\u003d model {`",
+      "range": {
+        "startLine": 369,
+        "startChar": 2,
+        "endLine": 369,
+        "endChar": 20
+      },
+      "revId": "5c22bb84dd9ce2c1b60a531fe1fc431aea020429",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "354c054a_65ab750f",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/firmware/firmware.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-06-28T16:25:10Z",
+      "side": 1,
+      "message": "please convert to map[string]bool, make global+private and use in place when needed.",
+      "range": {
+        "startLine": 451,
+        "startChar": 21,
+        "endLine": 451,
+        "endChar": 76
+      },
+      "revId": "5c22bb84dd9ce2c1b60a531fe1fc431aea020429",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bffdc4a2_c5fef98e",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/firmware/firmware.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-06-28T16:25:10Z",
+      "side": 1,
+      "message": "please make it private map and use in required place.",
+      "range": {
+        "startLine": 462,
+        "startChar": 1,
+        "endLine": 470,
+        "endChar": 2
+      },
+      "revId": "5c22bb84dd9ce2c1b60a531fe1fc431aea020429",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
