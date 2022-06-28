@@ -177,9 +177,13 @@ func deployActions() map[string]*Action {
 			},
 			Dependencies: []string{
 				"Verify battery charging level",
+				"Wait to be pingable (normal boot)",
 				"Verify boot in recovery mode",
+				"Wait to be pingable (normal boot)",
 				"Verify RPM config (without battery)",
+				"Wait to be pingable (normal boot)",
 				"Verify RPM config with battery",
+				"Wait to be pingable (normal boot)",
 			},
 			ExecName: "sample_pass",
 		},
