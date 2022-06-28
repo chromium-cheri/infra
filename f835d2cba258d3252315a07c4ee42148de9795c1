@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c24cacc6_33ea2355",
+        "filename": "go/src/infra/appengine/poros/frontend/src/features/asset_instance/AssetInstanceList.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1543957
+      },
+      "writtenOn": "2022-06-28T23:12:15Z",
+      "side": 1,
+      "message": "Fixed; now using the user\u0027s local timezone",
+      "parentUuid": "15fbc0dc_ca2734e8",
+      "revId": "f835d2cba258d3252315a07c4ee42148de9795c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "27070b8f_93100633",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-06-28T21:02:05Z",
       "side": 1,
       "message": "Where are we using this assets property?",
+      "revId": "f835d2cba258d3252315a07c4ee42148de9795c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5642ae78_a853c032",
+        "filename": "go/src/infra/appengine/poros/frontend/src/features/asset_instance/assetInstanceSlice.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1543957
+      },
+      "writtenOn": "2022-06-28T23:12:15Z",
+      "side": 1,
+      "message": "Since AssetInstance page needs to show the Asset name but that field only exists in Asset, we keep the list of available assets to get the Asset name.",
+      "parentUuid": "27070b8f_93100633",
       "revId": "f835d2cba258d3252315a07c4ee42148de9795c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
