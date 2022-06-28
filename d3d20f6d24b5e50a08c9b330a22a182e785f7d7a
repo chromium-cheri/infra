@@ -16,6 +16,29 @@
       "message": "Otabek, this includes the change about waiting for the device to be reachable through SSH after each dependency of the \"Deployment checks\" action. \n\nCan you please review this? ",
       "revId": "d3d20f6d24b5e50a08c9b330a22a182e785f7d7a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b06a3424_6e87f955",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_deploy.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-06-28T21:16:11Z",
+      "side": 1,
+      "message": "that only check if device is ssh-able and it waiting less than a minute.\n\nI think we need use `\"Wait to be SSHable (normal boot)\"` in this case as mostly the checks are boot device but not always wait for device to be booted after that.",
+      "range": {
+        "startLine": 182,
+        "startChar": 4,
+        "endLine": 182,
+        "endChar": 24
+      },
+      "revId": "d3d20f6d24b5e50a08c9b330a22a182e785f7d7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
