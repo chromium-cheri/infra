@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15fbc0dc_ca2734e8",
+        "filename": "go/src/infra/appengine/poros/frontend/src/features/asset_instance/AssetInstanceList.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1518687
+      },
+      "writtenOn": "2022-06-28T21:02:05Z",
+      "side": 1,
+      "message": "Users are in different timezone, get users local timezone and convert it.",
+      "revId": "f835d2cba258d3252315a07c4ee42148de9795c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27070b8f_93100633",
+        "filename": "go/src/infra/appengine/poros/frontend/src/features/asset_instance/assetInstanceSlice.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1518687
+      },
+      "writtenOn": "2022-06-28T21:02:05Z",
+      "side": 1,
+      "message": "Where are we using this assets property?",
+      "revId": "f835d2cba258d3252315a07c4ee42148de9795c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
