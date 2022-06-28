@@ -183,6 +183,30 @@
       },
       "revId": "ed7e332fd33d65266ca303d648090f19c73f2032",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75796991_53d6298b",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/firmware/firmware.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-06-28T04:26:36Z",
+      "side": 1,
+      "message": "It would require an refactor(pass both components.Runner of DUT and labstation) which could making the function more confusing. Because when we use flash via servo case, the `run` parameter we passed in here is the Runner to access labstation not the DUT.\n\nThe the idea working model here is:\n* If the DUT is sshable, then we can do everything on the DUT.\n* When we need to flash via servo which means the DUT is not sshable, and we won\u0027t able to get such info from the DUT.",
+      "parentUuid": "416b9be6_b8f462f6",
+      "range": {
+        "startLine": 317,
+        "startChar": 3,
+        "endLine": 317,
+        "endChar": 9
+      },
+      "revId": "ed7e332fd33d65266ca303d648090f19c73f2032",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
