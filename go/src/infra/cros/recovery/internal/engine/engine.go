@@ -17,6 +17,7 @@ import (
 	"go.chromium.org/luci/luciexe/build"
 
 	"infra/cros/recovery/config"
+	"infra/cros/recovery/hooks"
 	"infra/cros/recovery/internal/execs"
 	"infra/cros/recovery/internal/log"
 	"infra/cros/recovery/logger"
@@ -31,6 +32,13 @@ type recoveryEngine struct {
 	// Caches
 	actionResultsCache map[string]error
 	recoveryUsageCache map[recoveryUsageKey]error
+}
+
+func (r *recoveryEngine) getArgs() *execs.RunArgs {
+	if r == nil {
+		return nil
+	}
+	return r.args
 }
 
 // Error tag to track error with request to start critical actions over.
@@ -157,11 +165,23 @@ func (r *recoveryEngine) runActions(ctx context.Context, actions []string, enabl
 
 // runAction runs single action.
 // Execution steps:
+// 0) Check the hook group to see if the action is overridden.
 // 1) Check action's result in cache.
 // 2) Check if the action is applicable based on conditions. Skip if any fail.
 // 3) Run dependencies of the action. Fail if any fails.
 // 4) Run action exec function. Fail if any fail.
 func (r *recoveryEngine) runAction(ctx context.Context, actionName string, enableRecovery bool, stepNamePrefix string) (rErr error) {
+	override := hooks.GetBeforeHook(ctx).Call(ctx, actionName)
+	switch override {
+	case "":
+		// do nothing.
+	case "g":
+		return nil
+	case "b":
+		return fmt.Errorf("user-provided error from before hook")
+	default:
+		panic(fmt.Sprintf("unrecognized command from before hook %q", override))
+	}
 	// The step and metrics need to know about error but if we need to stop from return then it is here.
 	forgiveError := false
 	defer func() {

@@ -5,7 +5,9 @@
 package tasks
 
 import (
+	"bufio"
 	"context"
+	"fmt"
 	"os"
 	"os/signal"
 	"path/filepath"
@@ -27,6 +29,7 @@ import (
 	"infra/cros/cmd/labpack/logger"
 	kclient "infra/cros/karte/client"
 	"infra/cros/recovery"
+	"infra/cros/recovery/hooks"
 	"infra/cros/recovery/karte"
 	"infra/cros/recovery/logger/metrics"
 	"infra/cros/recovery/tasknames"
@@ -58,6 +61,7 @@ For now only running in testing mode.`,
 		c.Flags.BoolVar(&c.updateInventory, "update-inv", false, "Update UFS at the end execution. Default is no.")
 		c.Flags.BoolVar(&c.showSteps, "steps", false, "Show generated steps. Default is no.")
 		c.Flags.StringVar(&c.taskName, "task-name", "recovery", `What type of task name to use. The default is "recovery".`)
+		c.Flags.BoolVar(&c.debug, "debug", false, "Pause on every action. Default is no.")
 		return c
 	},
 }
@@ -77,6 +81,7 @@ type localRecoveryRun struct {
 	showSteps        bool
 	generateLogFiles bool
 	taskName         string
+	debug            bool
 }
 
 // Run initiates execution of local recovery.
@@ -86,6 +91,28 @@ func (c *localRecoveryRun) Run(a subcommands.Application, args []string, env sub
 		return 1
 	}
 	return 0
+}
+
+// wrapHookContext takes the current contexxt and adds in debug hooks if the debug flag is set.
+// If the debug flag is not set then we just return the original context.
+func (c *localRecoveryRun) wrapHookContext(ctx context.Context) context.Context {
+	if !c.debug {
+		return ctx
+	}
+	before := func(ctx context.Context, actionName string) string {
+		fmt.Printf("Executing action %q\n", actionName)
+		reader := bufio.NewReader(os.Stdin)
+		// Make an obvious prompt (":").
+		fmt.Print(":")
+		line, err := reader.ReadString('\n')
+		if err != nil {
+			panic(fmt.Sprintf("error reading line of input: %s", err.Error()))
+		}
+		line = strings.TrimSpace(line)
+		return line
+	}
+	ctx = hooks.UseBeforeHook(ctx, hooks.NewHook(before))
+	return ctx
 }
 
 // innerRun executes internal logic of control.
@@ -104,6 +131,8 @@ func (c *localRecoveryRun) innerRun(a subcommands.Application, args []string, en
 		return errors.Annotate(err, "local recovery").Err()
 	}
 	ctx := cli.GetContext(a, c, env)
+	// Apply the debugger wrapper to the context.
+	ctx = c.wrapHookContext(ctx)
 
 	// React to user cancel.
 	ctx, cancel := context.WithCancel(ctx)
