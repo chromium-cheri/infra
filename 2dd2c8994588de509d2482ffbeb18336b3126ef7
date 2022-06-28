@@ -196,6 +196,29 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fb44c41_ffedc384",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/v2/commands/command.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2022-06-28T19:58:20Z",
+      "side": 1,
+      "message": "nit: this call is just a few characters longer than calling `u.trim(s)` and might be easier to recognize what it\u0027s doing. Consider dropping the helper function? Or else if you keep it, it doesn\u0027t need to be a function of `(*util)`, it can just be a func.",
+      "range": {
+        "startLine": 40,
+        "startChar": 8,
+        "endLine": 40,
+        "endChar": 25
+      },
+      "revId": "2dd2c8994588de509d2482ffbeb18336b3126ef7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "62c02975_9ee5c396",
@@ -215,6 +238,23 @@
         "endLine": 46,
         "endChar": 52
       },
+      "revId": "2dd2c8994588de509d2482ffbeb18336b3126ef7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bda0feff_b2572cd8",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/v2/server/util.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2022-06-28T19:58:20Z",
+      "side": 1,
+      "message": "I think the more Go-specific way is to name this package `package util` and then call `util.contains`, `util.mapToCode`, etc",
       "revId": "2dd2c8994588de509d2482ffbeb18336b3126ef7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
