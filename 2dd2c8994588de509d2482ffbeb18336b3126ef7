@@ -74,6 +74,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7b333ff8_31366152",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1540363
+      },
+      "writtenOn": "2022-06-28T17:37:55Z",
+      "side": 1,
+      "message": "I feel comfortable to reuse and manage the cros-tool-runner folder and keep things organized. :) Or are you talking about from the test runner side?\n\nTo move to a totally separate folder, I would like to get approvals from seewaifu@ and kathrelkeld@. Especially kathrelkeld@ because it may create more work for her to migrate her recent changes to libserver. Could you help on that?",
+      "parentUuid": "04bb535c_4f8bb9cd",
+      "revId": "2dd2c8994588de509d2482ffbeb18336b3126ef7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f663765b_76cc9888",
         "filename": "go/src/infra/cros/cmd/cros-tool-runner/api/container_service.proto",
         "patchSetId": 1
