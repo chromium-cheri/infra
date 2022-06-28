@@ -234,6 +234,24 @@
       "message": "Why do you need this function? Who is calling it?",
       "revId": "2dd2c8994588de509d2482ffbeb18336b3126ef7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8de97840_3c79e8d7",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/v2/server/util.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1540363
+      },
+      "writtenOn": "2022-06-28T19:30:03Z",
+      "side": 1,
+      "message": "It is used here. https://crrev.com/c/3732228/1/go/src/infra/cros/cmd/cros-tool-runner/internal/v2/server/server.go#56\nWe may not need it if we use a map to store created networks.",
+      "parentUuid": "e4a9909c_ffc58b47",
+      "revId": "2dd2c8994588de509d2482ffbeb18336b3126ef7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
