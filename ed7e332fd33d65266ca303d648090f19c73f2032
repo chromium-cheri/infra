@@ -159,6 +159,30 @@
       },
       "revId": "ed7e332fd33d65266ca303d648090f19c73f2032",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "416b9be6_b8f462f6",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/firmware/firmware.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-06-28T02:09:07Z",
+      "side": 1,
+      "message": "the logic\n\n1) if we have servo\n   1.1 try to read board by servo\nelse) try to read from dut\n\n\nhere is example what i want to ask\n```\n var fwBoard string\n\tif servod !\u003d nil {\n\t        var err error\n\t\tfwBoard, err \u003d servo.GetString(ctx, servod, \"ec_board\")\n\t\tif err !\u003d nil {\n\t\t\tlog.Debugf(\"Fail to read `ec_board` value from servo. Skipping.\")\n\t\t}\n\t\t// Based on b:220157423 some board report name is upper case.\n\t\tfwBoard \u003d strings.ToLower(fwBoard)\n\t} \n\tif fwBoard \u003d\u003d \"\" {\n\t        var err error\n\t\tfwBoard, err \u003d getFirmwareTargetFromDUT(ctx, run, log)\n\t\tif err !\u003d nil {\n\t\t\tlog.Debugf(\"Failed to get firmware target info from DUT.\")\n\t\t}\n\t}\n\tif fwBoard !\u003d \"\" \u0026\u0026 fwTarget !\u003d model {\n\t\t\tcandidatesFiles \u003d append(candidatesFiles, fmt.Sprintf(\"image-%s.bin\", fwTarget))\n\t}\n``` \n\nbtw: why we do not lower value when read from the DUT?",
+      "parentUuid": "eb78951a_16dcba13",
+      "range": {
+        "startLine": 317,
+        "startChar": 3,
+        "endLine": 317,
+        "endChar": 9
+      },
+      "revId": "ed7e332fd33d65266ca303d648090f19c73f2032",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
