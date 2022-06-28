@@ -177,9 +177,13 @@ func deployActions() map[string]*Action {
 			},
 			Dependencies: []string{
 				"Verify battery charging level",
+				"Device is SSHable",
 				"Verify boot in recovery mode",
+				"Device is SSHable",
 				"Verify RPM config (without battery)",
+				"Device is SSHable",
 				"Verify RPM config with battery",
+				"Device is SSHable",
 			},
 			ExecName: "sample_pass",
 		},
