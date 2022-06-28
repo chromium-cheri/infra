@@ -39,6 +39,53 @@
       },
       "revId": "63996f3c585f6d14c186c0cd6c97208b3ea8fd71",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "997aadbc_3f9a08a1",
+        "filename": "go/src/infra/appengine/weetbix/proto/v1/clusters.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-06-28T03:32:59Z",
+      "side": 1,
+      "message": "+1 on the simplicity of the distinct fields.\n\nWas there a particular use for the enum that I didn\u0027t notice?",
+      "parentUuid": "2b44707a_1b16cbfc",
+      "range": {
+        "startLine": 219,
+        "startChar": 32,
+        "endLine": 219,
+        "endChar": 38
+      },
+      "revId": "63996f3c585f6d14c186c0cd6c97208b3ea8fd71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4081db09_7ba3092e",
+        "filename": "go/src/infra/appengine/weetbix/proto/v1/clusters.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-06-28T03:32:59Z",
+      "side": 1,
+      "message": "I misunderstood this the first time I read it.  Maybe be more explicit with a separate sentence rather than ;, eg. Rule based clusters will never be populated.\n\nAlso, a hint on which RPC/HTTP to use to lookup the rule would be useful.",
+      "range": {
+        "startLine": 222,
+        "startChar": 56,
+        "endLine": 223,
+        "endChar": 41
+      },
+      "revId": "63996f3c585f6d14c186c0cd6c97208b3ea8fd71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
