@@ -66,7 +66,7 @@ var (
 		field.String("project"),
 		// "success", "failed_validation",
 		// "ignored_no_bb_access", "ignored_no_project_config",
-		// "ignored_no_invocation".
+		// "ignored_no_invocation", "ignored_has_ancestors".
 		field.String("outcome"))
 
 	testVariantReadMask = &fieldmaskpb.FieldMask{
@@ -88,7 +88,7 @@ var (
 	}
 
 	buildReadMask = &field_mask.FieldMask{
-		Paths: []string{"builder", "infra.resultdb", "status", "input", "output"},
+		Paths: []string{"builder", "infra.resultdb", "status", "input", "output", "ancestor_ids"},
 	}
 )
 
@@ -178,6 +178,13 @@ func (i *resultIngester) ingestTestResults(ctx context.Context, payload *taskspb
 	}
 	if err != nil {
 		return err
+	}
+
+	if len(build.AncestorIds) > 0 {
+		// The build has ancestors. We will ingest the ancestor build only
+		// to avoid ingesting the same test results multiple times.
+		taskCounter.Add(ctx, 1, payload.Build.Project, "ignored_has_ancestors")
+		return nil
 	}
 
 	if build.Infra.GetResultdb().GetInvocation() == "" {
