@@ -17,7 +17,6 @@ import (
 	"go.chromium.org/luci/common/logging/gologger"
 	"go.chromium.org/luci/hardcoded/chromeinfra"
 	serverauth "go.chromium.org/luci/server/auth"
-
 	"infra/cros/cmd/cros-tool-runner/internal/tasks"
 )
 
@@ -44,6 +43,7 @@ func getApplication(authOpts auth.Options) *cli.Application {
 			tasks.Provision(authOpts),
 			tasks.Test(authOpts),
 			tasks.TestFinder(authOpts),
+			tasks.Serve(authOpts),
 		},
 	}
 }
