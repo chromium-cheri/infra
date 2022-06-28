@@ -39,6 +39,30 @@
       },
       "revId": "ed7e332fd33d65266ca303d648090f19c73f2032",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1da3ff8c_9d46b8cf",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/firmware/firmware.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-06-28T00:37:07Z",
+      "side": 1,
+      "message": "This is only applies when servo not provided, and if servo provided(e.g. in servo firmware flash) we\u0027ll still get info from servo. Or is there a specific reason you want use servo even when we update from DUT side?",
+      "parentUuid": "0f61cf6f_894d04e1",
+      "range": {
+        "startLine": 317,
+        "startChar": 3,
+        "endLine": 317,
+        "endChar": 9
+      },
+      "revId": "ed7e332fd33d65266ca303d648090f19c73f2032",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
