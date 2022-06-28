@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b6b0c07_83f26733",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2022-06-28T17:13:34Z",
+      "side": 1,
+      "message": "Can you please move all the new v2 related stuffs to \u0027cros-tool-runner-v2\u0027 folder? The goal is to not touch \u0027cros-tool-runner\u0027 and develop everything in \u0027cros-tool-tool-runner-v2\u0027. Easy to build and track on separate folder.",
+      "revId": "2dd2c8994588de509d2482ffbeb18336b3126ef7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "62c02975_9ee5c396",
