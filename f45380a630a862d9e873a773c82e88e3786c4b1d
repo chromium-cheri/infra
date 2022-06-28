@@ -16,6 +16,29 @@
       "message": "!ping",
       "revId": "f45380a630a862d9e873a773c82e88e3786c4b1d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bff9809a_a9274f90",
+        "filename": "recipes/recipes/windows_image_builder/online_windows_customization.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1306133
+      },
+      "writtenOn": "2022-06-28T23:05:07Z",
+      "side": 1,
+      "message": "configuration_pass would be more appropriate",
+      "range": {
+        "startLine": 22,
+        "startChar": 31,
+        "endLine": 22,
+        "endChar": 36
+      },
+      "revId": "f45380a630a862d9e873a773c82e88e3786c4b1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
