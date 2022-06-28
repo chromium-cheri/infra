@@ -89,6 +89,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4ba4029_bd55b856",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2022-06-28T00:28:24Z",
+      "side": 1,
+      "message": "Good point. I refactored the changes to avoid adding \"behavioral\" changes to proto. Instead, I created a set of pure helper functions. It should be fine now. Please review.",
+      "parentUuid": "0f9293ad_5389e1cb",
+      "revId": "51f4ce55c7dca3ddbd4c6bf09610dd6e894954b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9f14f096_1804b95e",
