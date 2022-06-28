@@ -75,6 +75,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "37a9db14_04b1f1e3",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/firmware/firmware.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-06-28T23:38:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bfdf26d5_7d68e2a1",
+      "range": {
+        "startLine": 369,
+        "startChar": 2,
+        "endLine": 369,
+        "endChar": 20
+      },
+      "revId": "5c22bb84dd9ce2c1b60a531fe1fc431aea020429",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "354c054a_65ab750f",
@@ -98,6 +122,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "45404176_bc182f3d",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/firmware/firmware.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-06-28T23:38:14Z",
+      "side": 1,
+      "message": "Good point, converted it to a map.",
+      "parentUuid": "354c054a_65ab750f",
+      "range": {
+        "startLine": 451,
+        "startChar": 21,
+        "endLine": 451,
+        "endChar": 76
+      },
+      "revId": "5c22bb84dd9ce2c1b60a531fe1fc431aea020429",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bffdc4a2_c5fef98e",
@@ -111,6 +159,30 @@
       "writtenOn": "2022-06-28T16:25:10Z",
       "side": 1,
       "message": "please make it private map and use in required place.",
+      "range": {
+        "startLine": 462,
+        "startChar": 1,
+        "endLine": 470,
+        "endChar": 2
+      },
+      "revId": "5c22bb84dd9ce2c1b60a531fe1fc431aea020429",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a59fa1fd_92f200a0",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/firmware/firmware.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-06-28T23:38:14Z",
+      "side": 1,
+      "message": "The method is private.",
+      "parentUuid": "bffdc4a2_c5fef98e",
       "range": {
         "startLine": 462,
         "startChar": 1,
