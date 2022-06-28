@@ -63,6 +63,17 @@ type RunArgs struct {
 	BuildbucketID string
 	// LogRoot is an absolute path to a directory that contains logs.
 	LogRoot string
+	// DebugHook is a user-defined function that makes a decision about whether to run
+	// an action or not. It is intended to be used for debugging.
+	DebugHook func() (string, error)
+}
+
+// Get the debug hook in a nil-safe way.
+func (ra *RunArgs) GetDebugHook() func() (string, error) {
+	if ra == nil {
+		return nil
+	}
+	return ra.DebugHook
 }
 
 // ExecInfo holds all data required to run exec.
@@ -75,6 +86,14 @@ type ExecInfo struct {
 	ActionArgs []string
 	// Timeout specified per action.
 	ActionTimeout time.Duration
+}
+
+// GetRunArgs in a nil-safe way.
+func (ei *ExecInfo) GetRunArgs() *RunArgs {
+	if ei == nil {
+		return nil
+	}
+	return ei.RunArgs
 }
 
 // GetActiveResource returns what is active resource.
@@ -103,6 +122,14 @@ func (ei *ExecInfo) GetChromeos() *tlw.ChromeOS {
 
 // Run runs exec function provided by this package by name.
 func Run(ctx context.Context, ei *ExecInfo) error {
+	// Get the debug hook. Invoke it and see what the user wants to do.
+	d := ei.GetRunArgs().GetDebugHook()
+	if d != nil {
+		_, err := d()
+		if err != nil {
+			panic(err.Error())
+		}
+	}
 	e, ok := knownExecMap[ei.Name]
 	if !ok {
 		return errors.Reason("exec %q: not found", ei.Name).Err()

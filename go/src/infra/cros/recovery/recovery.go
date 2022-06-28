@@ -392,6 +392,7 @@ func runDUTPlans(ctx context.Context, dut *tlw.Dut, c *config.Configuration, arg
 		BuildbucketID:  args.BuildbucketID,
 		LogRoot:        args.LogRoot,
 		// JumpHost: -- We explicitly do NOT pass the jump host to execs directly.
+		DebugHook: args.DebugHook,
 	}
 	// As port 22 to connect to the lab is closed and there is work around to
 	// create proxy for local execution. Creating proxy for all resources used
@@ -540,6 +541,9 @@ type RunArgs struct {
 	// JumpHost is the host to use as a SSH proxy between ones dev environment and the lab,
 	// if necessary. An empty JumpHost means do not use a jump host.
 	DevJumpHost string
+	// DebugHook is a user-defined function that makes a decision about whether to run
+	// an action or not. It is intended to be used for debugging.
+	DebugHook func() (string, error)
 }
 
 // verify verifies input arguments.
