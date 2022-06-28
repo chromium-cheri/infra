@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d97520bf_ee7ac589",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-06-28T05:21:25Z",
+      "side": 1,
+      "message": "Realized current repair is actually break on some models that needs special handling, the new patchset fixed it.",
+      "revId": "5c22bb84dd9ce2c1b60a531fe1fc431aea020429",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
