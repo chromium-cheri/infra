@@ -111,6 +111,30 @@
       },
       "revId": "ed7e332fd33d65266ca303d648090f19c73f2032",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69058cd1_702aa56f",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/firmware/firmware.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-06-28T00:58:08Z",
+      "side": 1,
+      "message": "I fully agree with you. Let me explain in steps.\n\n1) if we have servod\n   1.1) try to read the board by servo\n2) if board is empty then try to read it from the DUT\n   2.1) if reading by DUT fail continue without board name.",
+      "parentUuid": "ad23932c_e8acf88f",
+      "range": {
+        "startLine": 317,
+        "startChar": 3,
+        "endLine": 317,
+        "endChar": 9
+      },
+      "revId": "ed7e332fd33d65266ca303d648090f19c73f2032",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
