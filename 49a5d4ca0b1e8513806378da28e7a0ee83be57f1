@@ -39,6 +39,30 @@
       },
       "revId": "49a5d4ca0b1e8513806378da28e7a0ee83be57f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c889cb9e_8c307a18",
+        "filename": "go/src/infra/cros/recovery/config/audit_usb.go",
+        "patchSetId": 26
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-06-29T00:50:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd9dd6b4_61219194",
+      "range": {
+        "startLine": 29,
+        "startChar": 3,
+        "endLine": 29,
+        "endChar": 23
+      },
+      "revId": "49a5d4ca0b1e8513806378da28e7a0ee83be57f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
