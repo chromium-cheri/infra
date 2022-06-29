@@ -16,6 +16,23 @@
       "message": "Added testing for Asset and AssetInstance; will be adding more tests for AssetList, ResourceList and AssetInstanceList later.",
       "revId": "34bbc4bc054543438ee87ee4fa0c0a41def7f470",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3d833e8_5b3e1711",
+        "filename": "go/src/infra/appengine/poros/frontend/src/features/asset/assetSlice.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1518687
+      },
+      "writtenOn": "2022-06-29T23:14:18Z",
+      "side": 1,
+      "message": "isn\u0027t to be in assetSlice.test.ts?",
+      "revId": "34bbc4bc054543438ee87ee4fa0c0a41def7f470",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
