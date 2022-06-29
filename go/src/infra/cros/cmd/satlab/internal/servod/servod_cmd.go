@@ -39,6 +39,7 @@ var StartServodCmd = &subcommands.Command{
 
 		c.authFlags.Register(&c.Flags, site.DefaultAuthOptions)
 		c.envFlags.Register(&c.Flags)
+		c.commonFlags.Register(&c.Flags)
 
 		return c
 	},
@@ -48,8 +49,9 @@ var StartServodCmd = &subcommands.Command{
 type startServodRun struct {
 	subcommands.CommandRunBase
 
-	authFlags authcli.Flags
-	envFlags  site.EnvFlags
+	authFlags   authcli.Flags
+	envFlags    site.EnvFlags
+	commonFlags site.CommonFlags
 
 	host string
 
@@ -58,8 +60,6 @@ type startServodRun struct {
 	servoSerial         string
 	servodContainerName string
 	noServodProcess     bool
-
-	// TODO(elijahtrexler) add verbose,
 }
 
 // Run is what is called when a user inputs the run command.
@@ -116,6 +116,10 @@ func (c *startServodRun) innerRun(ctx context.Context, d DockerClient, ufs ufs.U
 	if err := opts.Validate(); err != nil {
 		ufsMetadata, err := fetchMetadataFromUFS(ctx, ufs, c.host, &c.authFlags)
 
+		if c.commonFlags.Verbose {
+			fmt.Printf("Fetched metadata from UFS, recieved %+v", ufsMetadata)
+		}
+
 		if err != nil {
 			return errors.Reason("Failed to fetch metadata from UFS. If all of -board, -model, -servo-serial, -servo-hostname are provided UFS fetch will be skipped: %v", err).Err()
 		}
@@ -140,7 +144,12 @@ func (c *startServodRun) innerRun(ctx context.Context, d DockerClient, ufs ufs.U
 		}
 	}
 
-	_, err := StartServodContainer(d, ctx, opts)
+	dockerArgs := buildServodContainerArgs(opts)
+	if c.commonFlags.Verbose {
+		fmt.Printf("Attempting to launch container with command:\n\t%s\n", docker.StartCommandString(opts.containerName, dockerArgs))
+	}
+	_, err := startServodContainer(d, ctx, opts.containerName, dockerArgs)
+
 	if err != nil {
 		return errors.Reason(fmt.Sprintf("Error launching docker container: %s", err)).Err()
 	}
@@ -223,7 +232,12 @@ func (c *startServodRun) validateHostNonEmpty() error {
 // ensureHostFullyFormatted uses either a user provided or automatically fetched Satlab ID to build the fully qualified host name
 // no-op if the hostname is already in expected format
 func (c *startServodRun) ensureHostFullyFormatted(dhbSatlabID string) {
-	c.host = site.MaybePrepend(site.Satlab, dhbSatlabID, c.host)
+	var satlabIDToUse string
+	if satlabIDToUse = c.commonFlags.SatlabID; satlabIDToUse == "" {
+		satlabIDToUse = dhbSatlabID
+	}
+
+	c.host = site.MaybePrepend(site.Satlab, satlabIDToUse, c.host)
 }
 
 // hasEmptyString checks a list of strings for ""
