@@ -311,7 +311,12 @@ func (c *AssetHandler) GetHostConfiguration(ctx context.Context, in *proto.GetHo
 			return nil, err
 		}
 
-		res.Resources = append(res.Resources, &proto.HostConfigurationResource{ResourceId: resource.ResourceId, ResourceName: resource.Name, ResourceImage: resource.Image})
+		res.Resources = append(res.Resources,
+			&proto.HostConfigurationResource{
+				ResourceId:           resource.ResourceId,
+				ResourceName:         resource.Name,
+				ResourceImageProject: resource.ImageProject,
+				ResourceImageFamily:  resource.ImageFamily})
 	}
 	jsonBytes, _ := json.MarshalIndent(res, "", "    ")
 
