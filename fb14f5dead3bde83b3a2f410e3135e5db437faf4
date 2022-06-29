@@ -16,6 +16,24 @@
       "message": "a few trailing spaces",
       "revId": "fb14f5dead3bde83b3a2f410e3135e5db437faf4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e20c67b7_e1b2e8a7",
+        "filename": "go/src/infra/appengine/poros/index.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1518687
+      },
+      "writtenOn": "2022-06-29T16:08:38Z",
+      "side": 1,
+      "message": "Ack. fixed",
+      "parentUuid": "45555b2c_f7e08664",
+      "revId": "fb14f5dead3bde83b3a2f410e3135e5db437faf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
