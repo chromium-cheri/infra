@@ -16,6 +16,7 @@
 package main
 
 import (
+	"archive/tar"
 	"context"
 	"encoding/base64"
 	"encoding/binary"
@@ -34,7 +35,7 @@ import (
 var (
 	credentialFile    = flag.String("credential-file", "", "credential json file. Example: ./service-credential.json")
 	archiveServerPort = flag.String("port", "8080", "archive server listening port e.g 80, 8080")
-	cacheServerURL    = flag.String("cache-server-url", "127.0.0.1:8082", "cache-server url e.g http://localhost:8082")
+	cacheServerURL    = flag.String("cache-server-url", "http://127.0.0.1:8082", "cache-server url e.g http://localhost:8082")
 )
 
 type archiveServer struct {
@@ -64,6 +65,7 @@ func innerMain() error {
 	}
 	mux := http.NewServeMux()
 	mux.HandleFunc("/download/", c.downloadHandler)
+	mux.HandleFunc("/extract/", c.extractHandler)
 	log.Println("starting archive-server...")
 	err = http.ListenAndServe(fmt.Sprintf(":%s", *archiveServerPort), mux)
 	return err
@@ -90,7 +92,7 @@ func (c *archiveServer) downloadHandler(w http.ResponseWriter, r *http.Request) 
 			c.writeToHeader(objAttr, w)
 		}
 	case http.MethodGet:
-		log.Printf("Run Get logics")
+		log.Printf("Run Download Get Method")
 		if objAttr, err := c.getObjectAttrs(ctx, gsObject, w); err == nil {
 			rc, err := c.getObjectReader(ctx, gsObject, r)
 			defer rc.Close()
@@ -184,4 +186,74 @@ func (c *archiveServer) parseURL(url string) (action string, bucket string, obje
 		}
 	}
 	return action, bucket, objectPath, err
+}
+
+// extract Handler handles the /extract/bucket/path/to/file?file=filename requests.
+// It extract tar file and return the target file content to body for GET method.
+func (c *archiveServer) extractHandler(w http.ResponseWriter, r *http.Request) {
+	ctx, cancel := context.WithTimeout(r.Context(), time.Minute*30)
+	defer cancel()
+	log.Printf("Run extract request: %s", r.URL.Path)
+	_, bucket, object, err := c.parseURL(r.URL.Path)
+	if err != nil {
+		w.WriteHeader(http.StatusBadRequest)
+		return
+	}
+	queryFile := r.URL.Query().Get("file")
+	switch r.Method {
+	case http.MethodGet:
+		if queryFile == "" {
+			w.WriteHeader(http.StatusBadRequest)
+			io.WriteString(w, fmt.Sprintf("extract require file query. ?%s", r.URL.RawQuery))
+			return
+		}
+		// Request archive file from nginx.
+		reqURL := fmt.Sprintf("%s/download/%s/%s", c.cacheServerURL, bucket, object)
+		log.Println("reqeust: ", reqURL)
+		req, err := http.NewRequestWithContext(ctx, http.MethodGet, reqURL, nil)
+		if err != nil {
+			log.Println("Cannot create request", err)
+			return
+		}
+		res, err := http.DefaultClient.Do(req)
+		if err != nil {
+			w.WriteHeader(http.StatusInternalServerError)
+			io.WriteString(w, fmt.Sprintf("failed get from cache server: %s,\nmessage: %s", reqURL, err))
+		} else {
+			err := c.extractResponseToBody(ctx, res, queryFile, w)
+			if err != nil {
+				log.Println("extractFileToBody failed: ", err)
+			}
+		}
+
+	default:
+		w.WriteHeader(http.StatusBadRequest)
+		io.WriteString(w, fmt.Sprintf("extract doest not support %s method", r.Method))
+		log.Printf("extract does not support %s method", r.Method)
+	}
+}
+
+// extractResponseToBody extract tar from res responding body and save target file to w response body.
+func (c *archiveServer) extractResponseToBody(ctx context.Context, res *http.Response, filename string, w http.ResponseWriter) error {
+	tarReader := tar.NewReader(res.Body)
+	for {
+		header, err := tarReader.Next()
+		if err != nil {
+			log.Println("tar reader failed to find target file. ", err)
+			w.WriteHeader(http.StatusBadRequest)
+			io.WriteString(w, fmt.Sprintf("tar reader failed to find target file.  %s", err))
+			return fmt.Errorf("tar reader failed to find target file. %s", err)
+		}
+		if header.Typeflag == tar.TypeReg && header.Name == filename {
+			w.Header().Set("Content-Length", strconv.FormatInt(header.Size, 10))
+			w.Header().Set("Content-Type", "application/octet-stream")
+			w.Header().Set("Accept-Ranges", "bytes") // do we accept range for extract?
+			// do we need MD5 or crc32? if so how do we find them is it in the tar header?
+			w.WriteHeader(http.StatusOK)
+			if _, err := io.Copy(w, tarReader); err != nil {
+				return fmt.Errorf("copy to body failed: %s", err)
+			}
+			return nil
+		}
+	}
 }
