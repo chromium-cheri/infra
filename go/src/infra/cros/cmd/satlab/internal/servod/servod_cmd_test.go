@@ -78,22 +78,22 @@ func TestStartServodCmd(t *testing.T) {
 		{
 			&startServodRun{host: "eli", board: "board", model: "model", servoSerial: "serial", servodContainerName: "docker_servod", noServodProcess: false},
 			"docker_servod",
-			*buildServodDockerArgs(ServodContainerOptions{"docker_servod", "board", "model", "serial", true}),
+			*buildServodContainerArgs(ServodContainerOptions{"docker_servod", "board", "model", "serial", true}),
 		},
 		{
 			&startServodRun{host: "eli", board: "board"},
 			"ufsDockerContainerName",
-			*buildServodDockerArgs(ServodContainerOptions{"ufsDockerContainerName", "board", "ufsModel", "ufsSerial", true}),
+			*buildServodContainerArgs(ServodContainerOptions{"docker_servod", "board", "ufsModel", "ufsSerial", true}),
 		},
 		{
 			&startServodRun{host: "eli"},
 			"ufsDockerContainerName",
-			*buildServodDockerArgs(ServodContainerOptions{"ufsDockerContainerName", "ufsBoard", "ufsModel", "ufsSerial", true}),
+			*buildServodContainerArgs(ServodContainerOptions{"docker_servod", "ufsBoard", "ufsModel", "ufsSerial", true}),
 		},
 		{
 			&startServodRun{host: "eli", board: "board", model: "model", servoSerial: "serial", servodContainerName: "docker_servod", noServodProcess: true},
 			"docker_servod",
-			*buildServodDockerArgs(ServodContainerOptions{"docker_servod", "board", "model", "serial", false}),
+			*buildServodContainerArgs(ServodContainerOptions{"docker_servod", "board", "model", "serial", false}),
 		},
 	}
 
