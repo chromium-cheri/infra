@@ -16,6 +16,24 @@
       "message": "Do we also want to add field to control how we convert dimensions(e.g. primary only, aggregate board/model and other primary dimensions, aggregate board/model only)? Or we plan to use primary_dut\u0027s dimension only whenever there is a primary DUT present?",
       "revId": "d70c966c53e526eb73f78dea414002fd14716ef7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79a1db20_6c768aad",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/scheduling_unit.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-06-29T23:24:10Z",
+      "side": 1,
+      "message": "We do want the expose-type field. But I\u0027m planning to do that later. We\u0027ll force the primary dut dimensions only first so we can support eng team\u0027s current test pipeline. I\u0027ll include the expose-type later as it require more time for testings.",
+      "parentUuid": "2ac74c85_2b2694b7",
+      "revId": "d70c966c53e526eb73f78dea414002fd14716ef7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
