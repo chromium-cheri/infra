@@ -26,6 +26,54 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "4085575c_b22ce013",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-06-29T17:39:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e14c985_b680d5f4",
+      "range": {
+        "startLine": 7,
+        "startChar": 37,
+        "endLine": 7,
+        "endChar": 43
+      },
+      "revId": "07546f758c112cee4da6eb7502a0cc1babe84af0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a16a63c6_575554a5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-06-29T17:39:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e14c985_b680d5f4",
+      "range": {
+        "startLine": 7,
+        "startChar": 37,
+        "endLine": 7,
+        "endChar": 43
+      },
+      "revId": "07546f758c112cee4da6eb7502a0cc1babe84af0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "fb1ec934_7c6b2c79",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -54,6 +102,30 @@
       "writtenOn": "2022-06-29T07:15:05Z",
       "side": 1,
       "message": "Typo: comment",
+      "range": {
+        "startLine": 54,
+        "startChar": 52,
+        "endLine": 54,
+        "endChar": 59
+      },
+      "revId": "07546f758c112cee4da6eb7502a0cc1babe84af0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7050e8f3_4e6003e0",
+        "filename": "go/src/infra/cmd/shivas/internal/swarming/cmds/reserve_duts.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-06-29T17:39:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f55a0bb8_f5f0157e",
       "range": {
         "startLine": 54,
         "startChar": 52,
