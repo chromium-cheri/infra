@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1cd000a9_b4756c6d",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/execution.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2022-06-29T04:31:17Z",
+      "side": 1,
+      "message": "nit: software dependencies can be nil. please add a nil check here",
+      "range": {
+        "startLine": 73,
+        "startChar": 23,
+        "endLine": 73,
+        "endChar": 60
+      },
+      "revId": "4a590db19f917a008dfd510f52534676b800076e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "742a248f_0777e126",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/execution.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2022-06-29T04:31:17Z",
+      "side": 1,
+      "message": "wrong order",
+      "range": {
+        "startLine": 89,
+        "startChar": 115,
+        "endLine": 89,
+        "endChar": 134
+      },
+      "revId": "4a590db19f917a008dfd510f52534676b800076e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5c599d5_e6867b92",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/execution.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2022-06-29T04:31:17Z",
+      "side": 1,
+      "message": "nit: logging and returning the same error msg will be cleaner",
+      "range": {
+        "startLine": 89,
+        "startChar": 0,
+        "endLine": 90,
+        "endChar": 102
+      },
+      "revId": "4a590db19f917a008dfd510f52534676b800076e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
