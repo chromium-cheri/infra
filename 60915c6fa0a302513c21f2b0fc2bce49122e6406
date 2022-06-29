@@ -1,0 +1,196 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ad908dd_ce16e12b",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-06-29T23:12:30Z",
+      "side": 1,
+      "message": "Int?",
+      "range": {
+        "startLine": 36,
+        "startChar": 26,
+        "endLine": 36,
+        "endChar": 32
+      },
+      "revId": "60915c6fa0a302513c21f2b0fc2bce49122e6406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1e48e87_a8d35059",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-06-29T23:12:30Z",
+      "side": 1,
+      "message": "Please keep the code clean and remove all unused code/comments.",
+      "revId": "60915c6fa0a302513c21f2b0fc2bce49122e6406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b261399a_9c756a9e",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-06-29T23:12:30Z",
+      "side": 1,
+      "message": "In order to support the grace shutdown, we can refer to the doc and example of https://pkg.go.dev/net/http#Server.Shutdown\n\ni.e. `Shutdown` can ensure all active connections complete before returning if the context is not Done.",
+      "range": {
+        "startLine": 68,
+        "startChar": 12,
+        "endLine": 68,
+        "endChar": 26
+      },
+      "revId": "60915c6fa0a302513c21f2b0fc2bce49122e6406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c047f720_18a8dd53",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-06-29T23:12:30Z",
+      "side": 1,
+      "message": "We should write the error as part of the response to let client know what\u0027s wrong.",
+      "range": {
+        "startLine": 80,
+        "startChar": 4,
+        "endLine": 80,
+        "endChar": 7
+      },
+      "revId": "60915c6fa0a302513c21f2b0fc2bce49122e6406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4965ed77_c70e913e",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-06-29T23:12:30Z",
+      "side": 1,
+      "message": "\u003e \"reponse\" is a possible misspelling of \"response\".\n\nPlease fix.",
+      "parentUuid": "20a5acf6_9e400e9b",
+      "range": {
+        "startLine": 117,
+        "startChar": 47,
+        "endLine": 117,
+        "endChar": 54
+      },
+      "revId": "60915c6fa0a302513c21f2b0fc2bce49122e6406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "694da8c6_94a9ed6d",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-06-29T23:12:30Z",
+      "side": 1,
+      "message": "\u003e \"Attibutes\" is a possible misspelling of \"Attributes\".\n\nPlease fix.",
+      "parentUuid": "c8ec5e02_b733591e",
+      "range": {
+        "startLine": 117,
+        "startChar": 63,
+        "endLine": 117,
+        "endChar": 72
+      },
+      "revId": "60915c6fa0a302513c21f2b0fc2bce49122e6406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88a62e5d_c8e43a33",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-06-29T23:12:30Z",
+      "side": 1,
+      "message": "We should log all the server side errors.",
+      "revId": "60915c6fa0a302513c21f2b0fc2bce49122e6406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad3bd0dd_478b9c9e",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-06-29T23:12:30Z",
+      "side": 1,
+      "message": "\u003e \"achive\" is a possible misspelling of \"achieve\" or \"archive\".\n\nPlease fix.",
+      "parentUuid": "45fc8577_d3e1def1",
+      "range": {
+        "startLine": 167,
+        "startChar": 21,
+        "endLine": 167,
+        "endChar": 27
+      },
+      "revId": "60915c6fa0a302513c21f2b0fc2bce49122e6406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a93ffa8_5cf231cb",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-06-29T23:12:30Z",
+      "side": 1,
+      "message": "We shouldn\u0027t suppose the format of the part after `/download/`. We can just delegate the format check to GS.",
+      "revId": "60915c6fa0a302513c21f2b0fc2bce49122e6406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
