@@ -88,6 +88,24 @@
       "parentUuid": "4657c754_ab577e5e",
       "revId": "54d2b3f81893d1ebea03f07a5523e0512cdb67f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b1957c6_8ee0997b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1398317
+      },
+      "writtenOn": "2022-06-29T15:30:13Z",
+      "side": 1,
+      "message": "Looks like the ResuldDB recipes proto (and the other protos in recipes-py/recipe_proto) is populated by copying over the protos from the luci-go repo with an \"update.py\" script https://source.chromium.org/chromium/infra/infra/+/main:recipes-py/recipe_proto/go.chromium.org/luci/resultdb/proto/\n\nBoth ways should work but the symlinks are nice for not having to run the update.py script for every proto change.",
+      "parentUuid": "0bc73e66_407ebd64",
+      "revId": "54d2b3f81893d1ebea03f07a5523e0512cdb67f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
