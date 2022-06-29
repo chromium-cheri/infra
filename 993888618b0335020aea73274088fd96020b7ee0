@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e883e46e_80bc36d8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1543957
+      },
+      "writtenOn": "2022-06-29T17:29:28Z",
+      "side": 1,
+      "message": "Created a new cl due to my local rebase/branch issue; renamed the destroy_at field to delete_at.",
+      "revId": "993888618b0335020aea73274088fd96020b7ee0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
