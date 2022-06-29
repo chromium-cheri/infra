@@ -38,6 +38,8 @@ message SchedulingUnit {
         (google.api.field_behavior) = OUTPUT_ONLY];
   // tags user can attach for easy querying/searching
   repeated string tags = 7;
+  // hostname of desinated primary dut. primary dut is optional.
+  string primary_dut = 8;
 }
 
 enum SchedulingUnitType {
