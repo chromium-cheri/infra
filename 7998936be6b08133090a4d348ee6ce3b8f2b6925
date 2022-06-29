@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75fe7b5c_be455adc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-06-29T21:19:35Z",
+      "side": 1,
+      "message": "LGTM % questions",
+      "revId": "7998936be6b08133090a4d348ee6ce3b8f2b6925",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73d15c28_7b8b68c0",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/servod/servod_cmd.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-06-29T21:19:35Z",
+      "side": 1,
+      "message": "This function has too many parameters. Let\u0027s package its arguments into a struct. Can be done in this CL or another CL, up to you.",
+      "revId": "7998936be6b08133090a4d348ee6ce3b8f2b6925",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff380894_ccd9e5c4",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/servod/servod_container.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-06-29T21:19:35Z",
+      "side": 1,
+      "message": "This is sort of a random question, but why does this container live forever? Can we sleep for, say, 72 hours instead?",
+      "revId": "7998936be6b08133090a4d348ee6ce3b8f2b6925",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
