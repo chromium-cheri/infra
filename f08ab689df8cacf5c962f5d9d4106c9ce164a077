@@ -22,6 +22,30 @@
       },
       "revId": "f08ab689df8cacf5c962f5d9d4106c9ce164a077",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78ca46d7_3e511ee0",
+        "filename": "go/src/infra/appengine/gofindit/culpritverification/verify_culprit.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-06-29T04:09:40Z",
+      "side": 1,
+      "message": "I moved it to the callsite",
+      "parentUuid": "eb004bf7_255ffafc",
+      "range": {
+        "startLine": 18,
+        "startChar": 54,
+        "endLine": 18,
+        "endChar": 71
+      },
+      "revId": "f08ab689df8cacf5c962f5d9d4106c9ce164a077",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
