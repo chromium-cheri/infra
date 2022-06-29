@@ -244,6 +244,81 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "30578497_10f17a43",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/v2/server/controller.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1418252
+      },
+      "writtenOn": "2022-06-29T03:54:06Z",
+      "side": 1,
+      "message": "This gives a good explanation of the warning: https://medium.com/a-journey-with-go/go-buffered-and-unbuffered-channels-29a107c00268\n\nBasically adding a buffer (can be a small one) would be better and should remove the warning",
+      "parentUuid": "62c02975_9ee5c396",
+      "range": {
+        "startLine": 46,
+        "startChar": 1,
+        "endLine": 46,
+        "endChar": 52
+      },
+      "revId": "2dd2c8994588de509d2482ffbeb18336b3126ef7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4efd95e_3d8d88e0",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/v2/server/server.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1418252
+      },
+      "writtenOn": "2022-06-29T03:54:06Z",
+      "side": 1,
+      "message": "nit: please add a name or bug under the TODO so it doesn\u0027t get lost",
+      "revId": "2dd2c8994588de509d2482ffbeb18336b3126ef7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfcdc997_e2a3b45e",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/v2/server/server.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1418252
+      },
+      "writtenOn": "2022-06-29T03:54:06Z",
+      "side": 1,
+      "message": "nit: As this code is repeated below, it might be better to have it as a separate method.",
+      "revId": "2dd2c8994588de509d2482ffbeb18336b3126ef7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "254fbbc8_dec28863",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/v2/server/server.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1418252
+      },
+      "writtenOn": "2022-06-29T03:54:06Z",
+      "side": 1,
+      "message": "very very minor nit: I believe go prefers lowercase for errors or logs (also some of these are lower and some upper here - would be better to have more consistency)",
+      "revId": "2dd2c8994588de509d2482ffbeb18336b3126ef7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bda0feff_b2572cd8",
         "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/v2/server/util.go",
         "patchSetId": 1
@@ -290,6 +365,23 @@
       "side": 1,
       "message": "It is used here. https://crrev.com/c/3732228/1/go/src/infra/cros/cmd/cros-tool-runner/internal/v2/server/server.go#56\nWe may not need it if we use a map to store created networks.",
       "parentUuid": "e4a9909c_ffc58b47",
+      "revId": "2dd2c8994588de509d2482ffbeb18336b3126ef7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "560fee57_2eac9f8a",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/v2/server/util.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1418252
+      },
+      "writtenOn": "2022-06-29T03:54:06Z",
+      "side": 1,
+      "message": "Can we capture the whole error message (rather than a substr)? I feel like this could cause errors in the long run, otherwise.",
       "revId": "2dd2c8994588de509d2482ffbeb18336b3126ef7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
