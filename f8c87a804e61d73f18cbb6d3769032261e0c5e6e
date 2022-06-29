@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c863c441_77496e58",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2022-06-29T02:20:25Z",
+      "side": 1,
+      "message": "why compiler_proxy has so many counts?\n\ngroup [/usr/local/google/home/tikuta/depot_tools/.cipd_bin/compiler_proxy], count 231, cpu time 1377.890000\n\n\nnumber of threads? or counts subprocess controler forking before exec?",
+      "revId": "f8c87a804e61d73f18cbb6d3769032261e0c5e6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
