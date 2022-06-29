@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "441759a9_6a072be6",
+        "filename": "go/src/infra/cros/recovery/config/audit_usb.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-06-29T01:49:13Z",
+      "side": 1,
+      "message": "1) done.\n\n3) added `auditUSBTeardownPlan` using the crosClosePlan actions and the deployActions.\n\n2)\n\nThe command `servo_audit_usbkey` appears to run from the DUT side already. I think the code below, which instantiates dutRunner, is executing from the DUT side.\n\nQuote from `servo_execs.go`\n\n```\nfunc servoAuditUSBKeyExec(ctx context.Context, info *execs.ExecInfo) error {\n        sh :\u003d info.GetChromeos().GetServo()\n        if sh.GetName() \u003d\u003d \"\" {\n                return errors.Reason(\"servo audit usb key: servo is not present as part of dut info\").Err()\n        }\n        dutUsb :\u003d \"\"\n        dutRunner :\u003d info.NewRunner(info.RunArgs.DUT.Name)\n...\n```",
+      "parentUuid": "525957fc_e60d6b1c",
+      "revId": "2df227405aaa6c84cbc84a901de7137eb86605d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e7718637_9e542cad",
