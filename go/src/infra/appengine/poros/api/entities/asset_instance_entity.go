@@ -26,4 +26,5 @@ type AssetInstanceEntity struct {
 	ModifiedAt time.Time
 	// User who modified the record.
 	ModifiedBy string
+	DestroyAt  time.Time
 }

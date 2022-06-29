@@ -61,9 +61,7 @@ export const AssetInstanceModel = {
         ? String(object.assetInstanceId)
         : '',
       assetId: isSet(object.assetId) ? String(object.assetId) : '',
-      status: isSet(object.status)
-        ? String(object.status)
-        : '',
+      status: isSet(object.status) ? String(object.status) : '',
       createdBy: isSet(object.createdBy) ? String(object.createdBy) : '',
       createdAt: isSet(object.createdAt)
         ? fromJsonTimestamp(object.createdAt)
@@ -80,8 +78,7 @@ export const AssetInstanceModel = {
     message.assetInstanceId !== undefined &&
       (obj.assetInstanceId = message.assetInstanceId);
     message.assetId !== undefined && (obj.assetId = message.assetId);
-    message.status !== undefined &&
-      (obj.status = message.status);
+    message.status !== undefined && (obj.status = message.status);
     message.createdBy !== undefined && (obj.createdBy = message.createdBy);
     message.createdAt !== undefined &&
       (obj.createdAt = message.createdAt.toISOString());
