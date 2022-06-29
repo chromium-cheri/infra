@@ -25,7 +25,7 @@ type DockerClient interface {
 
 // StartServodContainer is used to start the docker container for servod
 // If there is already a container running with the same name it will not start a new container
-func StartServodContainer(d DockerClient, ctx context.Context, servoContainerName string, board string, model string, servoSerial string, startServodProcess bool) (*docker.StartResponse, error) {
+func StartServodContainer(d DockerClient, ctx context.Context, servoContainerName string, dockerArgs *docker.ContainerArgs) (*docker.StartResponse, error) {
 	// check presence of running container already
 	if up, err := d.IsUp(ctx, servoContainerName); err != nil {
 		return nil, err
@@ -33,9 +33,7 @@ func StartServodContainer(d DockerClient, ctx context.Context, servoContainerNam
 		return nil, errors.Reason("Docker container with name %s is already running", servoContainerName).Err()
 	}
 
-	args := buildServodDockerArgs(servoContainerName, board, model, servoSerial, startServodProcess)
-
-	res, err := d.Start(ctx, servoContainerName, args, time.Minute)
+	res, err := d.Start(ctx, servoContainerName, dockerArgs, time.Minute)
 	if err != nil {
 		return nil, err
 	}
@@ -44,8 +42,8 @@ func StartServodContainer(d DockerClient, ctx context.Context, servoContainerNam
 	return res, nil
 }
 
-// buildServodDockerArgs produces ContainerArgs which has the full information needed to spin up a servod container via `docker run ...`
-func buildServodDockerArgs(servoContainerName string, board string, model string, servoSerial string, startServodProcess bool) *docker.ContainerArgs {
+// BuildServodContainerArgs produces ContainerArgs which has the full information needed to spin up a servod container via `docker run ...`
+func BuildServodContainerArgs(board string, model string, servoSerial string, startServodProcess bool) *docker.ContainerArgs {
 	exec := []string{"sleep", "infinity"}
 	if startServodProcess {
 		exec = []string{"bash", "/start_servod.sh"}
