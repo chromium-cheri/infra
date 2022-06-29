@@ -15,7 +15,7 @@ import (
 	"go.chromium.org/luci/common/errors"
 )
 
-// TestStartServodContainerStartsContainer tests solely for the execution of `docker.Start()` in various conditions
+// TestStartServodContainerStartsContainer tests for the execution of `docker.Start()` in various conditions and ensures we use the correct args to do so
 func TestStartServodContainerStartsContainer(t *testing.T) {
 	t.Parallel()
 
@@ -33,39 +33,74 @@ func TestStartServodContainerStartsContainer(t *testing.T) {
 		{NewFakeDockerClient(false, false, "testContainer"), "differentContainer", true}, // a container, but not the container, is running
 	}
 
+	dockerArgs := BuildServodContainerArgs("board", "model", "serial", true)
+
 	for _, tc := range tests {
-		StartServodContainer(&tc.fc, context.Background(), tc.containerName, "board", "model", "serial", true)
+		StartServodContainer(&tc.fc, context.Background(), tc.containerName, dockerArgs)
 		if tc.fc.containerLaunched != tc.expectContainerLaunch {
 			t.Errorf("Expected container launch: %t\nActual container launch: %t\n", tc.expectContainerLaunch, tc.fc.containerLaunched)
 			t.Errorf("Testcase: %v", tc)
 		}
+
+		if tc.fc.containerLaunched {
+			if diff := cmp.Diff(tc.fc.runningContainers[tc.containerName], *dockerArgs); diff != "" {
+				t.Errorf("Container launched with unexpected args: %s", diff)
+			}
+		}
 	}
 }
 
-// TestStartServodContainerArgs tests that when we start a docker container it does so with the expected ContainerArgs
-// Could ~likely~ do this in the same test as above but this keeps the test cases simpler
-func TestStartServodContainerArgs(t *testing.T) {
-	fc := NewFakeDockerClient(false, false)
+// TestBuildServodDockerArgs tests that when we build the correct container args
+func TestBuildServodDockerArgs(t *testing.T) {
+	t.Parallel()
+
+	type test struct {
+		board              string
+		model              string
+		servoSerial        string
+		startServoProcess  bool
+		expectedDockerArgs *docker.ContainerArgs
+	}
+
+	tests := []test{
+		{"board", "model", "serial", false,
+			&docker.ContainerArgs{
+				Detached:     true,
+				ImageName:    "us-docker.pkg.dev/chromeos-partner-moblab/common-core/servod:latest",
+				PublishPorts: nil,
+				ExposePorts:  nil,
+				EnvVar:       []string{"BOARD=board", "MODEL=model", "SERVO_SERIAL=serial", "PORT=9999"},
+				Volumes:      []string{"/dev:/dev", "serial_log:/var/log/servod_9999/"},
+				Network:      "default_satlab",
+				Privileged:   true,
+				Exec:         []string{"sleep", "infinity"},
+			},
+		},
+		{"board2", "model2", "serial2", true,
+			&docker.ContainerArgs{
+				Detached:     true,
+				ImageName:    "us-docker.pkg.dev/chromeos-partner-moblab/common-core/servod:latest",
+				PublishPorts: nil,
+				ExposePorts:  nil,
+				EnvVar:       []string{"BOARD=board2", "MODEL=model2", "SERVO_SERIAL=serial2", "PORT=9999"},
+				Volumes:      []string{"/dev:/dev", "serial2_log:/var/log/servod_9999/"},
+				Network:      "default_satlab",
+				Privileged:   true,
+				Exec:         []string{"bash", "/start_servod.sh"},
+			},
+		},
+	}
 
 	// intentionally set to non-default value to test that functionality
 	os.Setenv("SERVOD_CONTAINER_LABEL", "latest")
+	defer os.Unsetenv("SERVOD_CONTAINER_LABEL")
 
-	StartServodContainer(&fc, context.Background(), "testContainer", "board", "model", "serial", false)
+	for _, tc := range tests {
+		dockerArgs := BuildServodContainerArgs(tc.board, tc.model, tc.servoSerial, tc.startServoProcess)
 
-	expectedArgs := docker.ContainerArgs{
-		Detached:     true,
-		ImageName:    "us-docker.pkg.dev/chromeos-partner-moblab/common-core/servod:latest",
-		PublishPorts: nil,
-		ExposePorts:  nil,
-		EnvVar:       []string{"BOARD=board", "MODEL=model", "SERVO_SERIAL=serial", "PORT=9999"},
-		Volumes:      []string{"/dev:/dev", "serial_log:/var/log/servod_9999/"},
-		Network:      "default_satlab",
-		Privileged:   true,
-		Exec:         []string{"sleep", "infinity"},
-	}
-
-	if diff := cmp.Diff(fc.runningContainers["testContainer"], expectedArgs); diff != "" {
-		t.Errorf("unexpected diff: %s", diff)
+		if diff := cmp.Diff(dockerArgs, tc.expectedDockerArgs); diff != "" {
+			t.Errorf("Unexpected docker args created: %s", diff)
+		}
 	}
 }
 
