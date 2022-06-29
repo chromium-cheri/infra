@@ -36,6 +36,7 @@ var StartServodCmd = &subcommands.Command{
 
 		c.authFlags.Register(&c.Flags, site.DefaultAuthOptions)
 		c.envFlags.Register(&c.Flags)
+		c.commonFlags.Register(&c.Flags)
 
 		return c
 	},
@@ -45,8 +46,9 @@ var StartServodCmd = &subcommands.Command{
 type startServodRun struct {
 	subcommands.CommandRunBase
 
-	authFlags authcli.Flags
-	envFlags  site.EnvFlags
+	authFlags   authcli.Flags
+	envFlags    site.EnvFlags
+	commonFlags site.CommonFlags
 
 	host string
 
@@ -55,8 +57,6 @@ type startServodRun struct {
 	servoSerial         string
 	servodContainerName string
 	noServodProcess     bool
-
-	// TODO(elijahtrexler) add verbose,
 }
 
 // Run is what is called when a user inputs the run command.
@@ -100,6 +100,10 @@ func (c *startServodRun) innerRun(ctx context.Context, d DockerClient, ufs ufs.U
 	// If user provides all needed data, we can skip the UFS fetch entirely which has utility for a DUT not deployed in UFS or when UFS is unreachable
 	if hasEmptyString(model, board, servoSerial, servodContainerName) {
 		ufsBoard, ufsModel, ufsServoSerial, ufsServodContainerName, err := fetchMetadataFromUFS(ctx, ufs, c.host, &c.authFlags)
+		if c.commonFlags.Verbose {
+			fmt.Printf("Fetched metadata from UFS, recieved\n\tBoard: %s\n\tModel: %s\n\tServo Serial:%s\n\tServo Container:%s\n", ufsBoard, ufsModel, ufsServoSerial, ufsServodContainerName)
+		}
+
 		if err != nil {
 			return errors.Reason("Failed to fetch metadata from UFS. If all of -board, -model, -servo-serial, -servo-hostname are provided UFS fetch will be skipped: %v", err).Err()
 		}
@@ -120,11 +124,16 @@ func (c *startServodRun) innerRun(ctx context.Context, d DockerClient, ufs ufs.U
 
 		// If any field still "", means that both user input and UFS fetch did not provide the appropriate field
 		if hasEmptyString(model, board, servoSerial, servodContainerName) {
-			return errors.Reason("Fetch from UFS had empty fields, indicating data we need is not in UFS. Please specific args like -board, -model, manually").Err()
+			return errors.Reason("Fetch from UFS had empty fields, indicating data we need is not in UFS. Please specific args like -board, -model, manually\n").Err()
 		}
 	}
 
-	_, err := StartServodContainer(d, ctx, servodContainerName, board, model, servoSerial, !c.noServodProcess)
+	dockerArgs := BuildServodContainerArgs(board, model, servoSerial, !c.noServodProcess)
+	if c.commonFlags.Verbose {
+		fmt.Printf("Attempting to launch container with command:\n\t%s\n", docker.StartCommandString(servodContainerName, dockerArgs))
+	}
+
+	_, err := StartServodContainer(d, ctx, servodContainerName, dockerArgs)
 	if err != nil {
 		return errors.Reason(fmt.Sprintf("Error launching docker container: %s", err)).Err()
 	}
@@ -173,12 +182,17 @@ func (c *startServodRun) validate(dhbGetter HostBoxIdentifierGetter) error {
 		return errors.Reason(fmt.Sprintf("-host <hostname> is required")).Err()
 	}
 
-	dhbId, err := dhbGetter()
-	if err != nil {
-		return err
+	satlabId := c.commonFlags.SatlabID
+	var err error
+
+	if satlabId == "" {
+		satlabId, err = dhbGetter()
+		if err != nil {
+			return err
+		}
 	}
 
-	c.host = site.MaybePrepend(site.Satlab, dhbId, c.host)
+	c.host = site.MaybePrepend(site.Satlab, satlabId, c.host)
 
 	return nil
 }
