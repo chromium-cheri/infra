@@ -50,6 +50,52 @@
       "message": "This is sort of a random question, but why does this container live forever? Can we sleep for, say, 72 hours instead?",
       "revId": "7998936be6b08133090a4d348ee6ce3b8f2b6925",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25b6d93a_55d3167f",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/servod/servod_container.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2022-06-29T23:21:00Z",
+      "side": 1,
+      "message": "Why do have to sleep? Is it the requirement to start a container?\ncan we set exec script as \u0027tail -f /dev/null\u0027 https://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/third_party/autotest/files/server/hosts/servo_host.py;l\u003d832?q\u003dstart_containerized_\u0026ss\u003dchromiumos\n\nI\u0027m not sure whether there will be any impact of setting it as sleep on the container functionality",
+      "range": {
+        "startLine": 49,
+        "startChar": 17,
+        "endLine": 49,
+        "endChar": 26
+      },
+      "revId": "7998936be6b08133090a4d348ee6ce3b8f2b6925",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed26e5fe_8131b33d",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/servod/servod_container.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2022-06-29T23:21:00Z",
+      "side": 1,
+      "message": "change it to \"with_servod\" to make it consistent with autotest codes. https://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/third_party/autotest/files/server/hosts/servo_host.py;l\u003d779?q\u003dstart_containerized_\u0026ss\u003dchromiumos",
+      "range": {
+        "startLine": 50,
+        "startChar": 4,
+        "endLine": 50,
+        "endChar": 22
+      },
+      "revId": "7998936be6b08133090a4d348ee6ce3b8f2b6925",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
