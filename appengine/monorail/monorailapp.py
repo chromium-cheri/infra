@@ -16,6 +16,7 @@ import logging
 import webapp2
 from werkzeug.middleware import dispatcher
 
+from components import endpoints_flask
 from components import endpoints_webapp2
 import gae_ts_mon
 
