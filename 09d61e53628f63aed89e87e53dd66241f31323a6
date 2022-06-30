@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68574d0c_89e390c9",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/firmware/firmware.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-06-30T22:20:05Z",
+      "side": 1,
+      "message": "why we try to hide it here instead to specify it in place?\n\nmaybe call it to specify that we getting it by condition. like GetTargetHostRunner()",
+      "range": {
+        "startLine": 199,
+        "startChar": 0,
+        "endLine": 205,
+        "endChar": 1
+      },
+      "revId": "09d61e53628f63aed89e87e53dd66241f31323a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
