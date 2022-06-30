@@ -51,6 +51,24 @@
       "message": "note that if something here panics, your trace will be goofy. I would maybe do\n\n```\nfunc() {\n  ctx, span :\u003d ...\n  defer span.End(nil)\n\n  // the code block\n}()\n```\n\n(or just move it to a new function)",
       "revId": "101e9fc1780c7edd35899c06e96e65f2d32a2f5c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c9ec450_deee14c1",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler_run.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-06-30T17:51:11Z",
+      "side": 1,
+      "message": "(this will also fix the ctx aliasing you have now; the second span is derived off the context of the first one, which I don\u0027t think is what you want)",
+      "parentUuid": "b6ae87f2_91822233",
+      "revId": "101e9fc1780c7edd35899c06e96e65f2d32a2f5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
