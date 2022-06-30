@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3d98208_22bb171f",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/servod/servod_cmd.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2022-06-30T22:16:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ed25a84_46c30636",
+      "revId": "47b288421105fe5289e4ea0fe103b3bc881fee01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3af1a0a8_15dc5d2a",
@@ -31,6 +49,30 @@
       "writtenOn": "2022-06-30T21:04:14Z",
       "side": 1,
       "message": "It is very, very easy to accidentally pass positional arguments to a command that doesn\u0027t understand them. Please reject positional arguments with a dedicated error message.",
+      "range": {
+        "startLine": 63,
+        "startChar": 55,
+        "endLine": 63,
+        "endChar": 69
+      },
+      "revId": "47b288421105fe5289e4ea0fe103b3bc881fee01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6db5f6b0_32c3731c",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/servod/servod_cmd.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2022-06-30T22:16:18Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3af1a0a8_15dc5d2a",
       "range": {
         "startLine": 63,
         "startChar": 55,
@@ -66,6 +108,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "efbd6ac2_737accc3",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/servod/servod_cmd.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2022-06-30T22:16:18Z",
+      "side": 1,
+      "message": "i wanted some function i can pass interfaces into (docker client, ufs client) to make it easy to test the actual functionality (with current code we can make fake clients + pass into `innerRun` calls in tests). so from that idea i worked backwards and tried to determine the appropriate way to do this\n\nmy reading of the code was roughly that `Run` acted as an orchestration/wrapping layer for the business logic executing in `innerRun` and so it felt like an appropriate place to spin up the clients we need\n\nthat being said- i feel unsteady still about both go conventions and codebase conventions. if you think this is the wrong split of the functions i will defer to you. the only thing i feel strongly about is having ~some~ function with docker, ufs client params to make testing easy.",
+      "parentUuid": "020f68a5_4c911733",
+      "range": {
+        "startLine": 95,
+        "startChar": 23,
+        "endLine": 95,
+        "endChar": 34
+      },
+      "revId": "47b288421105fe5289e4ea0fe103b3bc881fee01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4c921795_9ef26e9d",
         "filename": "go/src/infra/cros/cmd/satlab/internal/servod/servod_cmd.go",
         "patchSetId": 7
@@ -77,6 +143,24 @@
       "writtenOn": "2022-06-30T21:04:14Z",
       "side": 1,
       "message": "Please make this function `hasEmptyString` a `Validate` function on the `startServodRun` object.",
+      "revId": "47b288421105fe5289e4ea0fe103b3bc881fee01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2537659b_efd20dfb",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/servod/servod_cmd.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2022-06-30T22:16:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c921795_9ef26e9d",
       "revId": "47b288421105fe5289e4ea0fe103b3bc881fee01",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -98,6 +182,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9160d694_f85caf88",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/servod/servod_cmd.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2022-06-30T22:16:18Z",
+      "side": 1,
+      "message": "Done, and thank you for the general principle",
+      "parentUuid": "7451d2d2_7ea7b8e5",
+      "revId": "47b288421105fe5289e4ea0fe103b3bc881fee01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "31b8c00b_9507c3f6",
@@ -111,6 +213,30 @@
       "writtenOn": "2022-06-30T21:04:14Z",
       "side": 1,
       "message": "We might be able to grab the host box inside `innerRun` or something and make the argument to `validate` a string.",
+      "range": {
+        "startLine": 164,
+        "startChar": 0,
+        "endLine": 165,
+        "endChar": 51
+      },
+      "revId": "47b288421105fe5289e4ea0fe103b3bc881fee01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ed534bc_67d78541",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/servod/servod_cmd.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2022-06-30T22:16:18Z",
+      "side": 1,
+      "message": "Done, although currently the logic is in `Run` pending resolution of that discussion",
+      "parentUuid": "31b8c00b_9507c3f6",
       "range": {
         "startLine": 164,
         "startChar": 0,
