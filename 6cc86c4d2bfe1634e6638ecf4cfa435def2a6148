@@ -1,0 +1,376 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df9cb7e3_c323c57b",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-06-30T23:17:25Z",
+      "side": 1,
+      "message": "It\u0027s not true anymore.",
+      "range": {
+        "startLine": 8,
+        "startChar": 53,
+        "endLine": 8,
+        "endChar": 71
+      },
+      "revId": "6cc86c4d2bfe1634e6638ecf4cfa435def2a6148",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a37fa913_a925f356",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-06-30T23:17:25Z",
+      "side": 1,
+      "message": "We don\u0027t have to provide examples here, since `flag` can print out the default, when it\u0027s non-zero value, as part of message, e.g. \"archive server listening port (default 8080)\".",
+      "range": {
+        "startLine": 38,
+        "startChar": 74,
+        "endLine": 38,
+        "endChar": 87
+      },
+      "revId": "6cc86c4d2bfe1634e6638ecf4cfa435def2a6148",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2301bbe7_2a212946",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-06-30T23:17:25Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 39,
+        "startChar": 96,
+        "endLine": 39,
+        "endChar": 122
+      },
+      "revId": "6cc86c4d2bfe1634e6638ecf4cfa435def2a6148",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37dbc89b_7365c803",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-06-30T23:17:25Z",
+      "side": 1,
+      "message": "Our main goal is to handle SIGTERM which will be used in production to stop the service. You can keep Interrupt, But I think SIGTERM is a must have.\n\nAlso, when you handle SIGTERM, you still need to create files like `signal.go` `signal_windows.go` etc because we build the code on all of Linux, Mac and Windows.",
+      "range": {
+        "startLine": 71,
+        "startChar": 24,
+        "endLine": 71,
+        "endChar": 36
+      },
+      "revId": "6cc86c4d2bfe1634e6638ecf4cfa435def2a6148",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b65daca1_677cc5c1",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-06-30T23:17:25Z",
+      "side": 1,
+      "message": "Please handle the case of SIGTERM.",
+      "range": {
+        "startLine": 73,
+        "startChar": 14,
+        "endLine": 73,
+        "endChar": 31
+      },
+      "revId": "6cc86c4d2bfe1634e6638ecf4cfa435def2a6148",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac0aba24_faa30326",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-06-30T23:17:25Z",
+      "side": 1,
+      "message": "I am not sure if 30 seconds is enough, we can move it as a flag and use 30 seconds as the default, so we can change it according to the lab network.",
+      "range": {
+        "startLine": 74,
+        "startChar": 42,
+        "endLine": 74,
+        "endChar": 56
+      },
+      "revId": "6cc86c4d2bfe1634e6638ecf4cfa435def2a6148",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bdab8f5f_4a8001cd",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-06-30T23:17:25Z",
+      "side": 1,
+      "message": "Please be consistent. Suggest use `archive server`.",
+      "range": {
+        "startLine": 76,
+        "startChar": 16,
+        "endLine": 76,
+        "endChar": 32
+      },
+      "revId": "6cc86c4d2bfe1634e6638ecf4cfa435def2a6148",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "815ad007_33b574f8",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-06-30T23:17:25Z",
+      "side": 1,
+      "message": "Please be consistent, either \u0027archive-server\u0027 or \u0027archive server\u0027, but don\u0027t mix using them.",
+      "range": {
+        "startLine": 84,
+        "startChar": 23,
+        "endLine": 84,
+        "endChar": 37
+      },
+      "revId": "6cc86c4d2bfe1634e6638ecf4cfa435def2a6148",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3238371_f6c8a60b",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-06-30T23:17:25Z",
+      "side": 1,
+      "message": "Log the request after we parse the URL. Please also log the method (GET or HEAD)",
+      "revId": "6cc86c4d2bfe1634e6638ecf4cfa435def2a6148",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9fd79ce_fb3bdc96",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-06-30T23:17:25Z",
+      "side": 1,
+      "message": "What about err!\u003dnil?\n\nEdit: I see that you handle the error in `getObjectAttrs`, but it\u0027s really confusing that a function return an error but we don\u0027t handle it.",
+      "range": {
+        "startLine": 112,
+        "startChar": 2,
+        "endLine": 112,
+        "endChar": 3
+      },
+      "revId": "6cc86c4d2bfe1634e6638ecf4cfa435def2a6148",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8390ed48_b9bb7fff",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-06-30T23:17:25Z",
+      "side": 1,
+      "message": "I don\u0027t think this log is very useful. It can be removed.\n\nAlso. a general comment: because we may have multiple concurrent requests, so lines logged should be distinguishable with other requests. Otherwise we will lost when we read logs. Suggestions, you could add the request URL (and method maybe) in each log line, so we can use it as key to see what happened when we handle a request.",
+      "revId": "6cc86c4d2bfe1634e6638ecf4cfa435def2a6148",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d82c2953_d87a56d4",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-06-30T23:17:25Z",
+      "side": 1,
+      "message": "Normally, we handle the case of `err!\u003dnil` first, i.e.\n\n    x, err :\u003d foo()\n    if err!\u003dnil{\n      // handle errors\n    }\n    // normal code logic",
+      "revId": "6cc86c4d2bfe1634e6638ecf4cfa435def2a6148",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f4c8c11_50fd0b0b",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-06-30T23:17:25Z",
+      "side": 1,
+      "message": "General: A good comment should tell us info that code doesn\u0027t tell. In other words, comments should focus on what to do and why to do, not how to do (since code tells us how).",
+      "revId": "6cc86c4d2bfe1634e6638ecf4cfa435def2a6148",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01c41e02_a0809eec",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-06-30T23:17:25Z",
+      "side": 1,
+      "message": "I don\u0027t think we should write any error message to the response here. Unlike we handle the case of BadRequest, in which we should write some more info to the response to let users know what\u0027s wrong. But in this case, we have written all the headers (which means the response has been set to \u0027200 OK\u0027), and even write some data to the response body, writing error message to the body cannot help clients to detect errors (by check the body length vs Content-length header).",
+      "revId": "6cc86c4d2bfe1634e6638ecf4cfa435def2a6148",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85e1704c_1ace7feb",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-06-30T23:17:25Z",
+      "side": 1,
+      "message": "What about err!\u003dnil?",
+      "range": {
+        "startLine": 130,
+        "startChar": 2,
+        "endLine": 130,
+        "endChar": 3
+      },
+      "revId": "6cc86c4d2bfe1634e6638ecf4cfa435def2a6148",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0088de07_0e25861c",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-06-30T23:17:25Z",
+      "side": 1,
+      "message": "Can we use `fmt.Fprintf`? Also, please fix the typo in the message.\n    fmt.Fprintf(w, \"download doesn\u0027t support the %s method\", r.Method)",
+      "revId": "6cc86c4d2bfe1634e6638ecf4cfa435def2a6148",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3bb268a6_d9e7e8d2",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-06-30T23:17:25Z",
+      "side": 1,
+      "message": "This comment doesn\u0027t bring extra value to readers. Can be removed. Please see my general comment regarding comments.",
+      "range": {
+        "startLine": 138,
+        "startChar": 64,
+        "endLine": 139,
+        "endChar": 74
+      },
+      "revId": "6cc86c4d2bfe1634e6638ecf4cfa435def2a6148",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7d30cce_7865cd9e",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-06-30T23:17:25Z",
+      "side": 1,
+      "message": "If we want to log all headers, we\u0027d keep them in one line. This is because we handles concurrent requests and log lines may mix together. (`log` won\u0027t mess up in a line since it uses a lock.)",
+      "revId": "6cc86c4d2bfe1634e6638ecf4cfa435def2a6148",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

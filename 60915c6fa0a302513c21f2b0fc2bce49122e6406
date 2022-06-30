@@ -389,6 +389,24 @@
       "parentUuid": "3a93ffa8_5cf231cb",
       "revId": "60915c6fa0a302513c21f2b0fc2bce49122e6406",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f28e9939_e6ab4c4a",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-06-30T23:17:25Z",
+      "side": 1,
+      "message": "Ack.\n\nBut since the URL has been matched by `pattern` we defined, so we don\u0027t need to check the action part, right?",
+      "parentUuid": "3bc70af9_ba2f3616",
+      "revId": "60915c6fa0a302513c21f2b0fc2bce49122e6406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
