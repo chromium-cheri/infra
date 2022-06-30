@@ -88,6 +88,24 @@
       "parentUuid": "81b09ed2_3ddbb2fc",
       "revId": "a204fa42784f20444642e7de8780217ea28b0565",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbeeabbf_3065fd60",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-06-30T19:36:03Z",
+      "side": 1,
+      "message": "Oh, so during middle of the deployment we allow updater report fail but there will be a strict check during verification step(which the last step of deploy), am I understand it correctly?",
+      "parentUuid": "76095712_34211dac",
+      "revId": "a204fa42784f20444642e7de8780217ea28b0565",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
