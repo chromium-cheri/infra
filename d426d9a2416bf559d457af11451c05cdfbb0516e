@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d738522_abb62b47",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2022-06-30T21:23:27Z",
+      "side": 1,
+      "message": "Sorry, I still have oncall duty so I cannot spend enough time on this CL. I do have a questions. Please take a look. Thanks.",
+      "revId": "d426d9a2416bf559d457af11451c05cdfbb0516e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1792cfc_c4e6c0ea",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/api/container_service.pb.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2022-06-30T21:23:27Z",
+      "side": 1,
+      "message": "Who is going to use this set of APIs? Is the location accessible to all potential users?",
+      "revId": "d426d9a2416bf559d457af11451c05cdfbb0516e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "771da0c1_7b174f60",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/api/container_service_grpc.pb.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2022-06-30T21:23:27Z",
+      "side": 1,
+      "message": "How was this file generated? What is the correponding .proto file?\n\ngo/src/infra/cros/cmd/cros-tool-runner/api/container_service.proto ???",
+      "revId": "d426d9a2416bf559d457af11451c05cdfbb0516e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07662e1f_fd996c0b",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/api/pb.discovery.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2022-06-30T21:23:27Z",
+      "side": 1,
+      "message": "How was this file generated? Is there a corresponding change to the .proto file?",
+      "revId": "d426d9a2416bf559d457af11451c05cdfbb0516e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6bdca24c_9faad749",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/tasks/serve.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2022-06-30T21:23:27Z",
+      "side": 1,
+      "message": "2022",
+      "revId": "d426d9a2416bf559d457af11451c05cdfbb0516e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d53eef9_662c501f",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/v2/commands/command.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2022-06-30T21:23:27Z",
+      "side": 1,
+      "message": "Why do we need this function? Can we simply call strings.TrimSpace?",
+      "revId": "d426d9a2416bf559d457af11451c05cdfbb0516e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
