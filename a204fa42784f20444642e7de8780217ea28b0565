@@ -106,6 +106,24 @@
       "parentUuid": "76095712_34211dac",
       "revId": "a204fa42784f20444642e7de8780217ea28b0565",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3dfeaef0_09e3e3e7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-06-30T22:32:25Z",
+      "side": 1,
+      "message": "Yes this action is repair action when we did not find the dev-signed fw in place. and later we still have repair check for version match and fw state check.",
+      "parentUuid": "bbeeabbf_3065fd60",
+      "revId": "a204fa42784f20444642e7de8780217ea28b0565",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
