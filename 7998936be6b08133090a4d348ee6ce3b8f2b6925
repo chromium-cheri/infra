@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1154f411_b3060d25",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/servod/servod_cmd.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2022-06-30T18:34:32Z",
+      "side": 1,
+      "message": "Rebased this and the upstream CL in the chain to use this suggestion. https://chromium-review.googlesource.com/c/infra/infra/+/3727233/7 contains the bulk of the change\n\nDone",
+      "parentUuid": "73d15c28_7b8b68c0",
+      "revId": "7998936be6b08133090a4d348ee6ce3b8f2b6925",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ff380894_ccd9e5c4",
@@ -75,6 +93,48 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2b2df3b_508ce219",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/servod/servod_container.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2022-06-30T18:34:32Z",
+      "side": 1,
+      "message": "I think both (indefinite vs. some time limit) have benefits. Time limit is nice to clean up itself eventually, while indefinitely feels like it might fit user expectations a bit better. I think leaving the docker container running should be fine, if another command needs a servod container and we already have one container running, that is not an issue",
+      "parentUuid": "ff380894_ccd9e5c4",
+      "revId": "7998936be6b08133090a4d348ee6ce3b8f2b6925",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e0c84d0_61bc31b3",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/servod/servod_container.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2022-06-30T18:34:32Z",
+      "side": 1,
+      "message": "neat, did not know about `tail -f /dev/null`. previously to launch a container indefinitely i used `sleep infinity`. i think either way will result in similar behavior (and from googling it seems like these commands are roughly equivalent [1]) but if the `tail` soln has been tested/in use already i agree it makes sense to just use that\n\n[1] https://unix.stackexchange.com/questions/42901/how-to-do-nothing-forever-in-an-elegant-way",
+      "parentUuid": "25b6d93a_55d3167f",
+      "range": {
+        "startLine": 49,
+        "startChar": 17,
+        "endLine": 49,
+        "endChar": 26
+      },
+      "revId": "7998936be6b08133090a4d348ee6ce3b8f2b6925",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ed26e5fe_8131b33d",
@@ -88,6 +148,30 @@
       "writtenOn": "2022-06-29T23:21:00Z",
       "side": 1,
       "message": "change it to \"with_servod\" to make it consistent with autotest codes. https://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/third_party/autotest/files/server/hosts/servo_host.py;l\u003d779?q\u003dstart_containerized_\u0026ss\u003dchromiumos",
+      "range": {
+        "startLine": 50,
+        "startChar": 4,
+        "endLine": 50,
+        "endChar": 22
+      },
+      "revId": "7998936be6b08133090a4d348ee6ce3b8f2b6925",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "955cbf5c_13bd7add",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/servod/servod_container.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2022-06-30T18:34:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed26e5fe_8131b33d",
       "range": {
         "startLine": 50,
         "startChar": 4,
