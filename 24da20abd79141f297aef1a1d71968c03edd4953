@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "800c501d_a813f475",
+        "filename": "go/src/infra/cros/recovery/recovery_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-06-30T16:41:45Z",
+      "side": 1,
+      "message": "that affect of new formatter.",
+      "range": {
+        "startLine": 153,
+        "startChar": 0,
+        "endLine": 155,
+        "endChar": 57
+      },
+      "revId": "24da20abd79141f297aef1a1d71968c03edd4953",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85596709_cd9916d5",
+        "filename": "go/src/infra/cros/recovery/recovery_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-06-30T16:41:45Z",
+      "side": 1,
+      "message": "that affect of new formatter.",
+      "range": {
+        "startLine": 187,
+        "startChar": 0,
+        "endLine": 189,
+        "endChar": 57
+      },
+      "revId": "24da20abd79141f297aef1a1d71968c03edd4953",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
