@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f835f3e_f8e0e5f0",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/servod/servod_cmd.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-06-30T23:19:53Z",
+      "side": 1,
+      "message": "Please add \"is\".",
+      "range": {
+        "startLine": 137,
+        "startChar": 16,
+        "endLine": 137,
+        "endChar": 18
+      },
+      "revId": "7b232abb6da49156fe702b743cf0fc47c919b4ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60929b40_66287ab6",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/servod/servod_cmd.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-06-30T23:19:53Z",
+      "side": 1,
+      "message": "Please make the `ctx` argument first.",
+      "range": {
+        "startLine": 143,
+        "startChar": 11,
+        "endLine": 143,
+        "endChar": 38
+      },
+      "revId": "7b232abb6da49156fe702b743cf0fc47c919b4ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46905a4c_7a14fd1a",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/servod/servod_cmd.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-06-30T23:19:53Z",
+      "side": 1,
+      "message": "Please inline this function into where it\u0027s used.",
+      "revId": "7b232abb6da49156fe702b743cf0fc47c919b4ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "633aeefe_7835cc10",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/servod/servod_cmd.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-06-30T23:19:53Z",
+      "side": 1,
+      "message": "please inline this function into where it\u0027s used.",
+      "revId": "7b232abb6da49156fe702b743cf0fc47c919b4ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
