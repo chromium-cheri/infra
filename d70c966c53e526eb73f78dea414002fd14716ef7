@@ -34,6 +34,41 @@
       "parentUuid": "2ac74c85_2b2694b7",
       "revId": "d70c966c53e526eb73f78dea414002fd14716ef7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61669cd3_253c752f",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/scheduling_unit.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-06-30T00:10:53Z",
+      "side": 1,
+      "message": "Also I think you want use:\n```\nstring primay_dut \u003d 8 [\n    (google.api.resource_reference) \u003d {\n          type: \"unified-fleet-system.appspot.com/MachineLSE\"\n    }\n];\n```\nto ensure it tied to a DUT.\n\n+xixuan@ to make sure that.",
+      "revId": "d70c966c53e526eb73f78dea414002fd14716ef7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d405e921_bf760cf1",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/scheduling_unit.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-06-30T00:10:53Z",
+      "side": 1,
+      "message": "Gotcha, thanks!",
+      "parentUuid": "79a1db20_6c768aad",
+      "revId": "d70c966c53e526eb73f78dea414002fd14716ef7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
