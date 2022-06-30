@@ -34,6 +34,24 @@
       "parentUuid": "ea55cade_f2ceee3e",
       "revId": "a204fa42784f20444642e7de8780217ea28b0565",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85f5a1fb_3ecafab2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-06-30T18:22:11Z",
+      "side": 1,
+      "message": "I see, I just had a look and it `chromeos-firmwareupdate` and see we use ignore_status in some scenarios. But in deployment I think we actually require command return success in legacy, as we want to make sure the stable_version is working good with the DUT.",
+      "parentUuid": "73bcbd69_7c4cdf04",
+      "revId": "a204fa42784f20444642e7de8780217ea28b0565",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
