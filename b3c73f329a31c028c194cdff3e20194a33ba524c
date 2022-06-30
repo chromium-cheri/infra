@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f8488e1_7aca286a",
+        "filename": "go/src/infra/cmd/shivas/internal/swarming/cmds/audit_duts.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-06-30T20:57:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9373cee5_e62c6c6c",
+      "range": {
+        "startLine": 77,
+        "startChar": 19,
+        "endLine": 77,
+        "endChar": 36
+      },
+      "revId": "b3c73f329a31c028c194cdff3e20194a33ba524c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "be9eeb8d_af354ca8",
@@ -37,6 +61,24 @@
       "writtenOn": "2022-06-30T17:15:27Z",
       "side": 1,
       "message": "i think we need schedule task per type of audit now. please include more loop or check that one one type of audit can be requested at once.",
+      "revId": "b3c73f329a31c028c194cdff3e20194a33ba524c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b0adf8b_84a7c52b",
+        "filename": "go/src/infra/cmd/shivas/internal/swarming/cmds/audit_duts.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-06-30T20:57:23Z",
+      "side": 1,
+      "message": "The current loop walks all of the hostnames first. It then spawns a new task of each type depending on what we requested.\n\nThe current audit task framework only does one type of thing in each builder. What are you proposing to change?",
+      "parentUuid": "be9eeb8d_af354ca8",
       "revId": "b3c73f329a31c028c194cdff3e20194a33ba524c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a3588d6_98122f5a",
+        "filename": "go/src/infra/cmd/shivas/internal/swarming/cmds/audit_duts.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-06-30T20:57:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "467afb53_f5b0df69",
+      "range": {
+        "startLine": 216,
+        "startChar": 3,
+        "endLine": 216,
+        "endChar": 16
+      },
+      "revId": "b3c73f329a31c028c194cdff3e20194a33ba524c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "28039451_c742466f",
@@ -77,6 +143,30 @@
       "writtenOn": "2022-06-30T17:15:27Z",
       "side": 1,
       "message": "please use another method to provide proper builder name per task",
+      "range": {
+        "startLine": 221,
+        "startChar": 24,
+        "endLine": 221,
+        "endChar": 36
+      },
+      "revId": "b3c73f329a31c028c194cdff3e20194a33ba524c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57ddf55b_64b3b2d4",
+        "filename": "go/src/infra/cmd/shivas/internal/swarming/cmds/audit_duts.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-06-30T20:57:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "28039451_c742466f",
       "range": {
         "startLine": 221,
         "startChar": 24,
