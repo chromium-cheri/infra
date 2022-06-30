@@ -170,6 +170,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "72c14ccd_80bc52e1",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/firmware/firmware.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-06-30T23:28:05Z",
+      "side": 1,
+      "message": "Will convert it to a var in a follow up CL.",
+      "parentUuid": "032abce7_92cb2c9e",
+      "range": {
+        "startLine": 451,
+        "startChar": 21,
+        "endLine": 451,
+        "endChar": 76
+      },
+      "revId": "5c22bb84dd9ce2c1b60a531fe1fc431aea020429",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bffdc4a2_c5fef98e",
@@ -231,6 +255,30 @@
       "side": 1,
       "message": "i think we should keep it as map not method",
       "parentUuid": "a59fa1fd_92f200a0",
+      "range": {
+        "startLine": 462,
+        "startChar": 1,
+        "endLine": 470,
+        "endChar": 2
+      },
+      "revId": "5c22bb84dd9ce2c1b60a531fe1fc431aea020429",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ee726f2_0f258c37",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/firmware/firmware.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-06-30T23:28:05Z",
+      "side": 1,
+      "message": "Will convert it to a var in a follow up CL.",
+      "parentUuid": "35f419c4_78dab1ac",
       "range": {
         "startLine": 462,
         "startChar": 1,
