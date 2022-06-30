@@ -7,6 +7,7 @@ package service
 import (
 	"context"
 	"errors"
+	"fmt"
 	"reflect"
 	"time"
 
@@ -16,8 +17,11 @@ import (
 	"github.com/google/uuid"
 	"go.chromium.org/luci/gae/service/datastore"
 	"go.chromium.org/luci/server/auth"
+	"go.chromium.org/luci/server/tq"
 	emptypb "google.golang.org/protobuf/types/known/emptypb"
 	timestamppb "google.golang.org/protobuf/types/known/timestamppb"
+
+	"infra/appengine/poros/taskspb"
 )
 
 type AssetInstanceHandler struct {
@@ -269,4 +273,16 @@ func getAssetInstanceById(ctx context.Context, id string) (*AssetInstanceEntity,
 		return nil, err
 	}
 	return asset_instance, nil
+}
+
+// EnqueueAssetInstance enqueues a asset instance creattion/deletion task.
+func EnqueueAssetAdditionOrDeletion(ctx context.Context, assetInstanceId string, operation string, delay int64) error {
+	return tq.AddTask(ctx, &tq.Task{
+		// The body of the task. Also identifies what TaskClass to use.
+		Payload: &taskspb.AssetAdditionOrDeletionTask{AssetInstanceId: assetInstanceId, Operation: operation},
+		// Title appears in logs and URLs, useful for debugging.
+		Title: fmt.Sprintf("AssetInstanceId-%v & Operation-%v", assetInstanceId, operation),
+		// How long to wait before executing this task. Not super precise.
+		Delay: 100 * time.Millisecond,
+	})
 }
