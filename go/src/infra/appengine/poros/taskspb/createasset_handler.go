@@ -23,15 +23,15 @@ import (
 )
 
 func CreateAssetHandler(ctx context.Context, payload protobuf.Message) error {
-	task := payload.(*CreateAssetTask)
-	logging.Infof(ctx, "Got %d", task.AssetId)
+	task := payload.(*AssetAdditionOrDeletionTask)
+	logging.Infof(ctx, "Got %d", task.AssetInstanceId)
 
 	// Validate the asset instance id
 
 	// Generate the asset.textpb temp file
-	assetFile, err := createAssetFile(ctx, task.AssetId)
+	assetFile, err := createAssetFile(ctx, task.AssetInstanceId)
 	if err != nil {
-		updateStatusLogs(ctx, task.AssetId, "Failed", "", err)
+		updateStatusLogs(ctx, task.AssetInstanceId, "Failed", "", err)
 		return err
 	}
 	defer os.Remove(assetFile) // clean up
@@ -51,7 +51,7 @@ func CreateAssetHandler(ctx context.Context, payload protobuf.Message) error {
 		logging.Infof(ctx, "Failed to initialize CIPD client: %v", err)
 		return err
 	}
-	pin, err := cipdClient.ResolveVersion(ctx, "infra/celab/celab/linux-amd64", "latest")
+	pin, err := cipdClient.ResolveVersion(ctx, "infra/celab/celab/linux-amd64", "dev")
 	if err != nil {
 		logging.Infof(ctx, "Failed to collect latest ref: %v", err)
 		return err
@@ -81,7 +81,7 @@ func CreateAssetHandler(ctx context.Context, payload protobuf.Message) error {
 	}
 
 	// Run the binary
-	executeCommand(ctx, tmpDir, "deploy", assetFile, task.AssetId)
+	executeCommand(ctx, tmpDir, "deploy", assetFile, task.AssetInstanceId)
 	return nil
 }
 
@@ -146,7 +146,7 @@ func executeCommand(ctx context.Context, binaryDir string, operation string, ass
 	updateStatusLogs(ctx, assetInstanceId, "Success", fmt.Sprintf("\nout:\n%s\nerr:\n%s\n", outStr, errStr), nil)
 }
 
-//TODO:crbug/1340302 Placeholder to update the status in datstore
+// TODO:crbug/1340302 Placeholder to update the status in datstore
 func updateStatusLogs(ctx context.Context, assetInstanceId string, status string, log string, err error) error {
 	return nil
 }
