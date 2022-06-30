@@ -16,6 +16,24 @@
       "message": "SG, though we may need to modify servo plan in this case a little bit, but we can iterate after initial check-in. Eventually I\u0027d expected it will look like:\n\n1. Start servod and as long as servod instance is running we\u0027re good.\n2. Flash EC.\n3. Flash AP with GBB flag.\n4. Download stable_image to USB.\n5. Boot into DUT via dev mode.\n6. Re-install ChromeOS.",
       "revId": "432449af359186e3ecfbabd8be460dd631f4a1db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53d9e6ff_22e74c32",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-06-30T22:23:34Z",
+      "side": 1,
+      "message": "Will merge as it is and please free to adjust during testing so we can established what is the best way to recover devices.\n\nI think `2. Flash EC.` need to became part of servo to restore servo if not working. Other parts look like already are part of the plan.",
+      "parentUuid": "23298ba6_bb6b2fd5",
+      "revId": "432449af359186e3ecfbabd8be460dd631f4a1db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
