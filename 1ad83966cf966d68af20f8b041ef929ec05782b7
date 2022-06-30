@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8bfbd526_80cd68b1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-06-30T17:23:46Z",
+      "side": 1,
+      "message": "After long thinking i think any debug hooks like that we need keep inside context to avoid extra copies and override in any place.so we can have multiple hooks interfaces and provide instruction how user can set any of them where it needed. ",
+      "revId": "1ad83966cf966d68af20f8b041ef929ec05782b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
