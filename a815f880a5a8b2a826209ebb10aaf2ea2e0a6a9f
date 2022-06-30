@@ -34,6 +34,29 @@
       "parentUuid": "c25126ad_903daf27",
       "revId": "a815f880a5a8b2a826209ebb10aaf2ea2e0a6a9f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f916a26c_b689fd0c",
+        "filename": "go/src/infra/tools/result_adapter/skylab_test_runner.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2022-06-30T23:18:45Z",
+      "side": 1,
+      "message": "I do not think we always populate \u0027humanReadableSummar\u0027 from test_runner. Are you planning to populate this later in another cl for test_runner?",
+      "range": {
+        "startLine": 66,
+        "startChar": 42,
+        "endLine": 66,
+        "endChar": 62
+      },
+      "revId": "a815f880a5a8b2a826209ebb10aaf2ea2e0a6a9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
