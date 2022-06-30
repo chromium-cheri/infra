@@ -16,6 +16,24 @@
       "message": "Can you add the owner for this to the CL as well?",
       "revId": "a815f880a5a8b2a826209ebb10aaf2ea2e0a6a9f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2f00709_1db0bb05",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2022-06-30T22:06:36Z",
+      "side": 1,
+      "message": "Matthew is the owner of the code so he can approve this CL. Also added Aziz for context sharing.",
+      "parentUuid": "c25126ad_903daf27",
+      "revId": "a815f880a5a8b2a826209ebb10aaf2ea2e0a6a9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
