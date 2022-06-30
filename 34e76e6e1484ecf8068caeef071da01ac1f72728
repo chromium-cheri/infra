@@ -16,6 +16,92 @@
       "message": "spent too long trying to understand the CICD failures but now i think it may be because we are trying to cherry pick this commit (NOT entire commit chain) onto main. so safe to ignore i think",
       "revId": "34e76e6e1484ecf8068caeef071da01ac1f72728",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e89c81f_d265990c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-06-30T17:22:04Z",
+      "side": 1,
+      "message": "LGTM % comments. Defer rest for Prasad :)",
+      "revId": "34e76e6e1484ecf8068caeef071da01ac1f72728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b12b8beb_b26e0ff2",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/servod/servod_cmd.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-06-30T17:22:04Z",
+      "side": 1,
+      "message": "please more close to usage to line 189.",
+      "range": {
+        "startLine": 186,
+        "startChar": 1,
+        "endLine": 186,
+        "endChar": 14
+      },
+      "revId": "34e76e6e1484ecf8068caeef071da01ac1f72728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "edd8a850_074729aa",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/servod/servod_container.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-06-30T17:22:04Z",
+      "side": 1,
+      "message": "can we make it private?",
+      "range": {
+        "startLine": 28,
+        "startChar": 5,
+        "endLine": 28,
+        "endChar": 25
+      },
+      "revId": "34e76e6e1484ecf8068caeef071da01ac1f72728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "996bac58_b58c5e2c",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/servod/servod_container.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-06-30T17:22:04Z",
+      "side": 1,
+      "message": "any reason to make it public?",
+      "range": {
+        "startLine": 46,
+        "startChar": 5,
+        "endLine": 46,
+        "endChar": 29
+      },
+      "revId": "34e76e6e1484ecf8068caeef071da01ac1f72728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
