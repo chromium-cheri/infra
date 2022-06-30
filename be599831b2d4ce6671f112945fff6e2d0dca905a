@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "148e36e4_932d36ed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-06-30T22:04:35Z",
+      "side": 1,
+      "message": "\u003e Are you proposing to separate the functions into extracting-versions-from-user-agents and comparing version strings?\n\nYes. User-Agent can be very complicated. E.g. if your API is called via RPC Explorer, the user agent will be something like \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/103.0.0.0 Safari/537.36\".\n\nBut depending on User-Agent to begin with seems flawed to me. gRPC protocols should be backward and forward compatible per protobuf compatibility rules. If you need to make incompatible changes, APIs can have versions (v1, v2) and the new API should be v2. \n\nAnother problem with user agents is that you can\u0027t universally control them. This is already seen with prpc tool user agent. What\u0027s the point of checking it, if prpc tool has *absolutely no relation* to UFS protocol?\n\nA related issue is if someone uses UFS protocol from their own binary or backend server (both have user agents you can\u0027t control). Your check will just encourage them \"fake\" that they are shivas binary in User-Agent, which will just increase the mess.\n\nWhat\u0027s the reason you want to check version in the user agent? If you want to version API clients, better to introduce an explicitly documented UFS-specific field or metadata header with UFS API version the client supports (which is generally !\u003d binary version, a binary \"random-cli-tool-that-needs-ufs\" may have version \"10.2.3\" but use UFS API version \"1.1\").\n\nIf you want to forbid some clients from calling some particular methods, use real ACLs for that, based on real authentication.\n\nIn conclusion: I don\u0027t think depending on User-Agent for version checks on backend is a good general practice, thus I don\u0027t really want common libraries to encourage this use case.",
+      "parentUuid": "8d34ca69_8300a1c6",
+      "revId": "be599831b2d4ce6671f112945fff6e2d0dca905a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9835853c_ee387285",
