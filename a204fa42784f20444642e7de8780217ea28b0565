@@ -16,6 +16,24 @@
       "message": "From the BUG it seems legit failure, why do we want to allow it to fail?",
       "revId": "a204fa42784f20444642e7de8780217ea28b0565",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73bcbd69_7c4cdf04",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-06-30T16:45:25Z",
+      "side": 1,
+      "message": "My understanding is that there are some cases in the legacy repair when the underlying command returns an error, but the repair process ignores such errors and moves on. \n\nIn Paris we handle such errors, and the repair task completes with error, whereas the corresponding legacy repair completes with success. \n\nI am guessing this is one such scenario.",
+      "parentUuid": "ea55cade_f2ceee3e",
+      "revId": "a204fa42784f20444642e7de8780217ea28b0565",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
