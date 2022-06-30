@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2247c33c_11826d97",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1540363
+      },
+      "writtenOn": "2022-06-30T22:17:45Z",
+      "side": 1,
+      "message": "Take your time Seewai. I have sent the other 3 CLs down the chain for your review. Those will provide a more completed picture but will take some time to review. Thanks!",
+      "parentUuid": "3d738522_abb62b47",
+      "revId": "d426d9a2416bf559d457af11451c05cdfbb0516e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e1792cfc_c4e6c0ea",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-06-30T21:23:27Z",
       "side": 1,
       "message": "Who is going to use this set of APIs? Is the location accessible to all potential users?",
+      "revId": "d426d9a2416bf559d457af11451c05cdfbb0516e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45a1449a_fc96bd91",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/api/container_service.pb.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1540363
+      },
+      "writtenOn": "2022-06-30T22:17:45Z",
+      "side": 1,
+      "message": "Temporary location for development. We may leave it here if only go code will use it or move it to the test/api folder if receipes need it.",
+      "parentUuid": "e1792cfc_c4e6c0ea",
       "revId": "d426d9a2416bf559d457af11451c05cdfbb0516e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "79216516_622d7004",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/api/container_service_grpc.pb.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1540363
+      },
+      "writtenOn": "2022-06-30T22:17:45Z",
+      "side": 1,
+      "message": "Yes, `go generate ./api` will generate these files. README.md has some documentation.",
+      "parentUuid": "771da0c1_7b174f60",
+      "revId": "d426d9a2416bf559d457af11451c05cdfbb0516e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "07662e1f_fd996c0b",
@@ -65,6 +119,24 @@
       "writtenOn": "2022-06-30T21:23:27Z",
       "side": 1,
       "message": "How was this file generated? Is there a corresponding change to the .proto file?",
+      "revId": "d426d9a2416bf559d457af11451c05cdfbb0516e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "909fdedc_3dda5066",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/api/pb.discovery.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1540363
+      },
+      "writtenOn": "2022-06-30T22:17:45Z",
+      "side": 1,
+      "message": "It is generated along with the pb.go files.",
+      "parentUuid": "07662e1f_fd996c0b",
       "revId": "d426d9a2416bf559d457af11451c05cdfbb0516e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +158,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8cd1f6f_a475bf69",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/tasks/serve.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1540363
+      },
+      "writtenOn": "2022-06-30T22:17:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6bdca24c_9faad749",
+      "revId": "d426d9a2416bf559d457af11451c05cdfbb0516e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8d53eef9_662c501f",
@@ -99,6 +189,24 @@
       "writtenOn": "2022-06-30T21:23:27Z",
       "side": 1,
       "message": "Why do we need this function? Can we simply call strings.TrimSpace?",
+      "revId": "d426d9a2416bf559d457af11451c05cdfbb0516e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90035065_edfbe76b",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/v2/commands/command.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1540363
+      },
+      "writtenOn": "2022-06-30T22:17:45Z",
+      "side": 1,
+      "message": "Mainly to demonstrate how to organize util methods (using a struct to namespace them. documented in README.md). I may eventually remove the method if it turns out to be redundant.",
+      "parentUuid": "8d53eef9_662c501f",
       "revId": "d426d9a2416bf559d457af11451c05cdfbb0516e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
