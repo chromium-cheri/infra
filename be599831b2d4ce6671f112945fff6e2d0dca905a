@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d34ca69_8300a1c6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-06-30T21:34:39Z",
+      "side": 1,
+      "message": "We discussed this internally. We\u0027re trying to write a library that can handle the versions for programs that we\u0027re likely to encounter in the wild that might want to talk to UFS. One is `shivas`. One is `prpc`. `shivas` uses `shivas/1.2.3` and prpc AFAICT uses `some whitespace delimited words 1.2.3`.\n\nAre you proposing to separate the functions into extracting-versions-from-user-agents and comparing version strings?\n\nWhat we\u0027re trying to do is centralize the place where we heuristically extract info from user agent strings so that we apply the same heuristics everywhere.",
+      "parentUuid": "34c43b74_2a442b74",
+      "revId": "be599831b2d4ce6671f112945fff6e2d0dca905a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9835853c_ee387285",
