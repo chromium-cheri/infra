@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34c43b74_2a442b74",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-06-30T21:26:56Z",
+      "side": 1,
+      "message": "I\u0027m not convinced it should be a general library, considering it has a vague API of guessing how to extract version numbers from arbitrary strings. I\u0027d be OK with a stricter API that compares two versions given as \"a.b.c\" and \"d.e.f\" where all a, b, c, d, e, f and numbers.",
+      "revId": "be599831b2d4ce6671f112945fff6e2d0dca905a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9835853c_ee387285",
+        "filename": "go/src/infra/libs/version/version_cmp.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-06-30T21:26:56Z",
+      "side": 1,
+      "message": "This should either be `version` to match the directory name or rename the directory to `version_cmp`. \n\nalso `_` in package names is discouraged, just `versioncmp`, but I think just `version` is better.",
+      "range": {
+        "startLine": 5,
+        "startChar": 8,
+        "endLine": 5,
+        "endChar": 19
+      },
+      "revId": "be599831b2d4ce6671f112945fff6e2d0dca905a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3fb5454_7e52af9b",
+        "filename": "go/src/infra/unifiedfleet/cmd/ufs-service/main.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-06-30T21:26:56Z",
+      "side": 1,
+      "message": "why so much aliasing? This simple package now has 3 names (kind of): \"version\", \"version_compare\", \"version_cmp\". Just pick one and stick with it. It helps when doing code-search etc.",
+      "range": {
+        "startLine": 26,
+        "startChar": 1,
+        "endLine": 26,
+        "endChar": 37
+      },
+      "revId": "be599831b2d4ce6671f112945fff6e2d0dca905a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
