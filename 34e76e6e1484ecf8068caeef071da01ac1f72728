@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "06b21477_c2e309ea",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/servod/servod_cmd.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2022-06-30T18:34:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b12b8beb_b26e0ff2",
+      "range": {
+        "startLine": 186,
+        "startChar": 1,
+        "endLine": 186,
+        "endChar": 14
+      },
+      "revId": "34e76e6e1484ecf8068caeef071da01ac1f72728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "edd8a850_074729aa",
@@ -81,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "58007b84_9af10273",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/servod/servod_container.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2022-06-30T18:34:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "edd8a850_074729aa",
+      "range": {
+        "startLine": 28,
+        "startChar": 5,
+        "endLine": 28,
+        "endChar": 25
+      },
+      "revId": "34e76e6e1484ecf8068caeef071da01ac1f72728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "996bac58_b58c5e2c",
@@ -94,6 +142,30 @@
       "writtenOn": "2022-06-30T17:22:04Z",
       "side": 1,
       "message": "any reason to make it public?",
+      "range": {
+        "startLine": 46,
+        "startChar": 5,
+        "endLine": 46,
+        "endChar": 29
+      },
+      "revId": "34e76e6e1484ecf8068caeef071da01ac1f72728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "104155c9_f33bdaea",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/servod/servod_container.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2022-06-30T18:34:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "996bac58_b58c5e2c",
       "range": {
         "startLine": 46,
         "startChar": 5,
