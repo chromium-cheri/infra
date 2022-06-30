@@ -22,6 +22,7 @@ import (
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 
+	"go.chromium.org/luci/common/trace"
 	"go.chromium.org/luci/grpc/grpcutil"
 	swarming "go.chromium.org/luci/swarming/proto/api"
 
@@ -84,8 +85,10 @@ func (s *BatchedQSchedulerServer) getBatcher(schedulerID string) (*state.BatchRu
 
 // AssignTasks implements QSchedulerServer.
 func (s *BatchedQSchedulerServer) AssignTasks(ctx context.Context, r *swarming.AssignTasksRequest) (resp *swarming.AssignTasksResponse, err error) {
+	ctx, span := trace.StartSpan(ctx, "AssignTasks")
 	defer func() {
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
+		span.End(err)
 	}()
 	if err := r.Validate(); err != nil {
 		return nil, status.Errorf(codes.InvalidArgument, err.Error())
@@ -97,8 +100,10 @@ func (s *BatchedQSchedulerServer) AssignTasks(ctx context.Context, r *swarming.A
 
 // GetCancellations implements QSchedulerServer.
 func (s *BatchedQSchedulerServer) GetCancellations(ctx context.Context, r *swarming.GetCancellationsRequest) (resp *swarming.GetCancellationsResponse, err error) {
+	ctx, span := trace.StartSpan(ctx, "GetCancellations")
 	defer func() {
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
+		span.End(err)
 	}()
 	if err = r.Validate(); err != nil {
 		return nil, status.Errorf(codes.InvalidArgument, err.Error())
@@ -120,8 +125,10 @@ func (s *BatchedQSchedulerServer) GetCancellations(ctx context.Context, r *swarm
 
 // NotifyTasks implements QSchedulerServer.
 func (s *BatchedQSchedulerServer) NotifyTasks(ctx context.Context, r *swarming.NotifyTasksRequest) (resp *swarming.NotifyTasksResponse, err error) {
+	ctx, span := trace.StartSpan(ctx, "NotifyTasks")
 	defer func() {
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
+		span.End(err)
 	}()
 	if err := r.Validate(); err != nil {
 		return nil, status.Errorf(codes.InvalidArgument, err.Error())
@@ -133,8 +140,10 @@ func (s *BatchedQSchedulerServer) NotifyTasks(ctx context.Context, r *swarming.N
 
 // GetCallbacks implements QSchedulerServer.
 func (s *BatchedQSchedulerServer) GetCallbacks(ctx context.Context, r *swarming.GetCallbacksRequest) (resp *swarming.GetCallbacksResponse, err error) {
+	ctx, span := trace.StartSpan(ctx, "GetCallbacks")
 	defer func() {
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
+		span.End(err)
 	}()
 
 	store := nodestore.For(r.SchedulerId)
