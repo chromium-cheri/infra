@@ -11,9 +11,15 @@ import (
 )
 
 type BugToUpdate struct {
-	BugName string
+	// The bug to update.
+	Bug BugID
 	// Cluster details for the given bug.
 	Impact *ClusterImpact
+}
+
+type BugUpdateResponse struct {
+	// IsDuplicate is set if the bug is a duplicate of another.
+	IsDuplicate bool
 }
 
 var ErrCreateSimulated = errors.New("CreateNew did not create a bug as the bug manager is in simulation mode")

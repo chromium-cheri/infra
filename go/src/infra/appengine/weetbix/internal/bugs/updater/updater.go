@@ -40,6 +40,10 @@ import (
 // project_config.proto.
 const testnameThresholdInflationPercent = 34
 
+// mergeIntoCycleErr is the error returned if a cycle is detected in a bug's
+// merged-into graph when handling a bug marked as duplicate.
+var mergeIntoCycleErr = errors.New("a cycle was detected in the bug merged-into graph")
+
 // BugManager implements bug creation and bug updates for a bug-tracking
 // system. The BugManager determines bug content and priority given a
 // cluster.
@@ -48,7 +52,16 @@ type BugManager interface {
 	// or any encountered error.
 	Create(ctx context.Context, cluster *bugs.CreateRequest) (string, error)
 	// Update updates the specified list of bugs.
-	Update(ctx context.Context, bugs []*bugs.BugToUpdate) error
+	Update(ctx context.Context, bugs []bugs.BugToUpdate) ([]bugs.BugUpdateResponse, error)
+	// GetMergedInto reads the bug the given bug is merged into (if any).
+	// This is to allow step-wise discovery of the canoncial bug a bug
+	// is merged into (if it exists and there is no cycle in the bug
+	// merged-into graph).
+	GetMergedInto(ctx context.Context, bug bugs.BugID) (*bugs.BugID, error)
+	// Unduplicate updates a bug to no longer be a duplicate of
+	// another a bug. This provides a way for Weetbix to surface
+	// duplicate bugs it cannot deal with for human intervention.
+	Unduplicate(ctx context.Context, bug bugs.BugID, message string) error
 }
 
 // BugUpdater performs updates to Monorail bugs and failure association
@@ -201,7 +214,7 @@ func (b *BugUpdater) Run(ctx context.Context, progress *runs.ReclusteringProgres
 	}
 
 	// Iterate over all active bug clusters (except those we just created).
-	bugUpdatesBySystem := make(map[string][]*bugs.BugToUpdate)
+	bugUpdatesBySystem := make(map[string][]bugs.BugToUpdate)
 	for id, r := range ruleByID {
 		impact, ok := impactByRuleID[id]
 		if !ok {
@@ -223,13 +236,14 @@ func (b *BugUpdater) Run(ctx context.Context, progress *runs.ReclusteringProgres
 		}
 
 		bugUpdates := bugUpdatesBySystem[r.BugID.System]
-		bugUpdates = append(bugUpdates, &bugs.BugToUpdate{
-			BugName: r.BugID.ID,
-			Impact:  impact,
+		bugUpdates = append(bugUpdates, bugs.BugToUpdate{
+			Bug:    r.BugID,
+			Impact: impact,
 		})
 		bugUpdatesBySystem[r.BugID.System] = bugUpdates
 	}
 
+	var duplicateBugs []bugs.BugID
 	for system, bugsToUpdate := range bugUpdatesBySystem {
 		if system == bugs.BuganizerSystem {
 			// Updating buganizer bugs is currently not supported. This is a
@@ -238,14 +252,207 @@ func (b *BugUpdater) Run(ctx context.Context, progress *runs.ReclusteringProgres
 		}
 		manager, ok := b.managers[system]
 		if !ok {
-			logging.Warningf(ctx, "Encountered bug(s) with an unrecognised manager: %q", manager)
+			logging.Warningf(ctx, "Encountered bug(s) with an unrecognised manager: %q", system)
 			continue
 		}
-		if err := manager.Update(ctx, bugsToUpdate); err != nil {
+		responses, err := manager.Update(ctx, bugsToUpdate)
+		if err != nil {
 			return err
 		}
+
+		for i, rsp := range responses {
+			if rsp.IsDuplicate {
+				duplicateBugs = append(duplicateBugs, bugsToUpdate[i].Bug)
+			}
+		}
+	}
+
+	for _, bug := range duplicateBugs {
+		err := b.handleDuplicateBug(ctx, bug)
+		if err != nil && err != mergeIntoCycleErr {
+			return errors.Annotate(err, "handling bug (%s) marked as duplicate", bug).Err()
+		}
+		if err == mergeIntoCycleErr {
+			msg := "Weetbix cannot merge the failure association rule for this bug into the" +
+				" rule for the merged-into bug, because a cycle was detected in the bug merged-into graph." +
+				" Please manually resolve the cycle, or update rules manually and archive the rule for this bug."
+			err := b.unduplicateBug(ctx, bug, msg)
+			if err != nil {
+				return errors.Annotate(err, "unduplicating bug %s", bug).Err()
+			}
+		}
+	}
+
+	return nil
+}
+
+// handleDuplicateBug handles a duplicate bug, merging its failure association
+// rule with the bug it is ultimately merged into (creating the rule if it does
+// not exist). The original rule is disabled.
+func (b *BugUpdater) handleDuplicateBug(ctx context.Context, bug bugs.BugID) error {
+	// Chase the bug merged-into graph until we find the sink of the graph.
+	// (The canoncial bug of the chain of duplicate bugs.)
+	destBug, err := b.resolveMergedIntoBug(ctx, bug)
+	if err != nil {
+		// E.g. a cycle was found in the graph.
+		return err
+	}
+	f := func(ctx context.Context) error {
+		sourceRule, _, err := readRuleForBugAndProject(ctx, bug, b.project)
+		if err != nil {
+			return errors.Annotate(err, "reading rule for source bug").Err()
+		}
+		if !sourceRule.IsActive {
+			// The source rule is no longer active. This is a race condition
+			// as we only do bug updates for rules that exist at the time
+			// we start bug updates.
+			// An inactive rule does not match any failures so merging the
+			// it into another rule should have no effect anyway.
+			return nil
+		}
+		// Try and read the rule for the bug we are merging into.
+		destinationRule, anyRuleManaging, err :=
+			readRuleForBugAndProject(ctx, destBug, b.project)
+		if err != nil {
+			return errors.Annotate(err, "reading rule for destination bug").Err()
+		}
+		create := false
+		if destinationRule == nil {
+			create = true
+			id, err := rules.GenerateID()
+			if err != nil {
+				return err
+			}
+			destinationRule = &rules.FailureAssociationRule{
+				Project: b.project,
+				RuleID:  id,
+				BugID:   destBug,
+				// Only let the new rule manage the bug if there is no other
+				// rule in the system (i.e. for another project) managing it.
+				IsManagingBug: !anyRuleManaging,
+			}
+		}
+		rule := sourceRule.RuleDefinition
+		if destinationRule.IsActive {
+			// Merge the source and destination rules with an "OR".
+			// Note that this is only valid because OR is the operator
+			// with the lowest precedence in our language.
+			// Otherwise we would have to be concerned about inserting
+			// parentheses.
+			rule = destinationRule.RuleDefinition + " OR\n+" + rule
+			if err != nil {
+				return errors.Annotate(err, "merging rules").Err()
+			}
+		}
+		// Else: an inactive rule does not match any failures, so we should
+		// use only the rule from the source bug.
+
+		// Disable the source rule.
+		sourceRule.IsActive = false
+		updatePredicate := true
+		err = rules.Update(ctx, sourceRule, updatePredicate, rules.WeetbixSystem)
+		if err != nil {
+			// Indicates validation error. Should never happen.
+			return err
+		}
+
+		// Enable and update the destination rule.
+		destinationRule.IsActive = true
+		destinationRule.RuleDefinition = rule
+		if create {
+			err = rules.Create(ctx, destinationRule, rules.WeetbixSystem)
+		} else {
+			err = rules.Update(ctx, destinationRule, updatePredicate, rules.WeetbixSystem)
+		}
+		return err
+	}
+	// Update source and destination rules in one transaction, to ensure
+	// consistency.
+	_, err = span.ReadWriteTransaction(ctx, f)
+	return err
+}
+
+// resolveMergedIntoBug resolves the bug the given bug is ultimately merged
+// into.
+func (b *BugUpdater) resolveMergedIntoBug(ctx context.Context, bug bugs.BugID) (bugs.BugID, error) {
+	isResolved := false
+	mergedIntoBug := bug
+	const maxResolutionSteps = 5
+	for i := 0; i < maxResolutionSteps; i++ {
+		system := mergedIntoBug.System
+		if system == bugs.BuganizerSystem {
+			// Resolving the canoncial "merged into" bug for bugs in
+			// buganizer is not supported. We'll merge into the first
+			// buganizer bug we see.
+			isResolved = true
+			break
+		}
+		manager, ok := b.managers[system]
+		if !ok {
+			return bugs.BugID{}, fmt.Errorf("encountered unknown bug system: %q", system)
+		}
+		mergedInto, err := manager.GetMergedInto(ctx, mergedIntoBug)
+		if err != nil {
+			return bugs.BugID{}, err
+		}
+		if mergedInto == nil {
+			isResolved = true
+			break
+		} else {
+			mergedIntoBug = *mergedInto
+		}
+	}
+	if !isResolved {
+		return bugs.BugID{}, mergeIntoCycleErr
+	}
+	if mergedIntoBug == bug {
+		// This would normally never occur, but is possible in some
+		// exceptional scenarios like race conditions where a cycle
+		// is broken during the graph traversal, or a bug which
+		// was marked as duplicate but is no longer marked as duplicate
+		// now.
+		return bugs.BugID{}, fmt.Errorf("cannot deduplicate a bug into itself")
+	}
+	return mergedIntoBug, nil
+}
+
+// unduplicateBug attempts to unduplicate a bug, posting the given message
+// on the bug. This allows the system to push back and surface errors
+// when it cannot handle a bug being deduplicated into another and the user
+// needs to manually intervene.
+func (b *BugUpdater) unduplicateBug(ctx context.Context, bug bugs.BugID, message string) error {
+	manager, ok := b.managers[bug.System]
+	if !ok {
+		return fmt.Errorf("encountered unknown bug system: %q", bug.System)
+	}
+	err := manager.Unduplicate(ctx, bug, message)
+	if err != nil {
+		return err
 	}
 	return nil
+}
+
+// readRuleForBugAndProject reads the failure association rule for the given
+// bug in the given project, if it exists. It additionally returns whether
+// there is any rule in the system that manages the given bug, even if in
+// a different project.
+// If the rule cannot be read, it returns nil.
+func readRuleForBugAndProject(ctx context.Context, bug bugs.BugID, project string) (rule *rules.FailureAssociationRule, anyRuleManaging bool, err error) {
+	rules, err := rules.ReadByBug(ctx, bug)
+	if err != nil {
+		return nil, false, err
+	}
+	rule = nil
+	anyRuleManaging = false
+	for _, r := range rules {
+		if r.IsManagingBug {
+			anyRuleManaging = true
+		}
+		if r.Project == project {
+			rule = r
+		}
+	}
+	return rule, anyRuleManaging, nil
 }
 
 // sortByBugFilingPreference sorts cluster summaries based on our preference
