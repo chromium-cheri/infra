@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9b33e01_3697ec75",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-07-01T17:43:12Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "6672a7986e50743435cfe99e70a542d43a776c1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56696853_9176a91f",
+        "filename": "go/src/infra/cmd/shivas/internal/swarming/cmds/audit_duts.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-07-01T17:43:12Z",
+      "side": 1,
+      "message": "please print information per scheduled task like \n```\nhost1: audtit-rpm: link_to_the_task\n```",
+      "revId": "6672a7986e50743435cfe99e70a542d43a776c1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "192aa07d_581bbddc",
+        "filename": "go/src/infra/cmd/shivas/internal/swarming/cmds/audit_duts.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-07-01T17:43:12Z",
+      "side": 1,
+      "message": "please drop as not used.",
+      "range": {
+        "startLine": 109,
+        "startChar": 3,
+        "endLine": 113,
+        "endChar": 4
+      },
+      "revId": "6672a7986e50743435cfe99e70a542d43a776c1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ec85810_6b38d5ef",
+        "filename": "go/src/infra/cros/recovery/tasknames/tasknames.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-07-01T17:43:12Z",
+      "side": 1,
+      "message": "if we planning access to the map from outside then i think we need convert it to the function\n```\nfunc BuilderName(taskname) string\n```\n\nand if not specified we can return custom as default",
+      "revId": "6672a7986e50743435cfe99e70a542d43a776c1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
