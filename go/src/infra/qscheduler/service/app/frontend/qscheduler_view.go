@@ -30,6 +30,11 @@ import (
 // QSchedulerViewServerImpl implements QSchedulerViewServer.
 type QSchedulerViewServerImpl struct{}
 
+// GetLoad implements QSchedulerAdminServer.
+func (s *QSchedulerViewServerImpl) GetLoad(ctx context.Context, r *qscheduler.GetLoadRequest) (resp *qscheduler.GetLoadResponse, err error) {
+	return nil, nil
+}
+
 // InspectPool implements QSchedulerAdminServer.
 func (s *QSchedulerViewServerImpl) InspectPool(ctx context.Context, r *qscheduler.InspectPoolRequest) (resp *qscheduler.InspectPoolResponse, err error) {
 	defer func() {
