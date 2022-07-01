@@ -16,6 +16,23 @@
       "message": "cl splited from  https://crrev.com/c/3739524",
       "revId": "be2de319bad7e6a1b597e696b1c4c3247bac2358",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0f0a34d_e2bd6c77",
+        "filename": "go/src/infra/unifiedfleet/app/controller/scheduling_unit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-07-01T22:44:09Z",
+      "side": 1,
+      "message": "Seems we can remove this check now, because we already check all DUTs in machineLSEs are exists, and we check primaryDut in machineLSEs in processSchedulingUnitUpdateMask.",
+      "revId": "be2de319bad7e6a1b597e696b1c4c3247bac2358",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
