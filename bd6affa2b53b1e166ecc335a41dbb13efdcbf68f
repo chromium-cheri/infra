@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c45aba6_cdc6ddb3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-07-01T17:17:31Z",
+      "side": 1,
+      "message": "Will wait to submit this until luci-go is rolled with the fix.",
+      "revId": "bd6affa2b53b1e166ecc335a41dbb13efdcbf68f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
