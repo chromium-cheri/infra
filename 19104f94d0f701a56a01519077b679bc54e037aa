@@ -39,6 +39,30 @@
       },
       "revId": "19104f94d0f701a56a01519077b679bc54e037aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1a8eeb7_0592c9ba",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/firmware/firmware.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-07-01T19:52:59Z",
+      "side": 1,
+      "message": "Good catch, Thanks!",
+      "parentUuid": "ad0efbd7_f6147b48",
+      "range": {
+        "startLine": 290,
+        "startChar": 4,
+        "endLine": 290,
+        "endChar": 44
+      },
+      "revId": "19104f94d0f701a56a01519077b679bc54e037aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
