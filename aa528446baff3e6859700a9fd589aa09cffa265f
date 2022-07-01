@@ -16,6 +16,24 @@
       "message": "Please include a test plan. `satlab` CLI commands can, in general, be tested by running the command on a workstation and passing in the satlab id.\n\nIf the command that you are adding does not support being run from a workstation to manage a satlab, you can also compile the binary and copy it into the satlab remote access container in order to test it.",
       "revId": "aa528446baff3e6859700a9fd589aa09cffa265f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2cd1dae8_b7b58f56",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2022-07-01T17:19:24Z",
+      "side": 1,
+      "message": "Done\n\nHad previously done manual testing, wrote up summary",
+      "parentUuid": "a08ba9e0_499463c1",
+      "revId": "aa528446baff3e6859700a9fd589aa09cffa265f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
