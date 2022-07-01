@@ -123,6 +123,14 @@ message DeleteSchedulerPoolRequest {
 
 message DeleteSchedulerPoolResponse {}
 
+message GetLoadRequest {
+}
+
+message GetLoadResponse {
+  // QueueSize represents the internal task queue size number
+  int64 queue_size = 1;
+} 
+
 // QSchedulerView is a inspection / viewing API for quotascheduler. All calls
 // are read-only.
 service QSchedulerView {
@@ -132,6 +140,9 @@ service QSchedulerView {
     // InspectPool returns a description of the state of a scheduler, for debugging
     // or diagnostic purposes.
     rpc InspectPool(InspectPoolRequest) returns (InspectPoolResponse);
+
+    // GetLoad returns the state of the scheduler quota.
+    rpc GetLoad(GetLoadRequest) returns (GetLoadResponse);
 }
 
 message ListAccountsRequest {

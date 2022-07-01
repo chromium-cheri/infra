@@ -56,3 +56,20 @@ func (s *DecoratedQSchedulerView) InspectPool(ctx context.Context, req *InspectP
 	}
 	return
 }
+
+func (s *DecoratedQSchedulerView) GetLoad(ctx context.Context, req *GetLoadRequest) (rsp *GetLoadResponse, err error) {
+	if s.Prelude != nil {
+		var newCtx context.Context
+		newCtx, err = s.Prelude(ctx, "GetLoad", req)
+		if err == nil {
+			ctx = newCtx
+		}
+	}
+	if err == nil {
+		rsp, err = s.Service.GetLoad(ctx, req)
+	}
+	if s.Postlude != nil {
+		err = s.Postlude(ctx, "GetLoad", rsp, err)
+	}
+	return
+}

@@ -30,6 +30,21 @@ import (
 // QSchedulerViewServerImpl implements QSchedulerViewServer.
 type QSchedulerViewServerImpl struct{}
 
+// GetLoad implements QSchedulerAdminServer.
+func (s *QSchedulerViewServerImpl) GetLoad(ctx context.Context, r *qscheduler.GetLoadRequest) (resp *qscheduler.GetLoadResponse, err error) {
+	defer func() {
+		err = grpcutil.GRPCifyAndLogErr(ctx, err)
+	}()
+
+	store := nodestore.For("all") // Get for all pools
+	sp, err := store.Get(ctx)
+	waitingRequests := sp.Scheduler.GetWaitingRequests()
+
+	resp.QueueSize = int64(len(waitingRequests))
+
+	return resp, nil
+}
+
 // InspectPool implements QSchedulerAdminServer.
 func (s *QSchedulerViewServerImpl) InspectPool(ctx context.Context, r *qscheduler.InspectPoolRequest) (resp *qscheduler.InspectPoolResponse, err error) {
 	defer func() {
