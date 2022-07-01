@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "225d4d5c_99c4bde8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-07-01T21:38:12Z",
+      "side": 1,
+      "message": "This check is not for ACLs at all. It is true that we can\u0027t enforce UFS API version used by the client. The intended use case for this is to block a bad `shivas` release. Suppose we release a bad version of `shivas`, We can quickly push a fix, bump up the version in that release and set that as the minimum required version. This will allow us to control the fallout in such scenarios. \n\nBesides we check version for only known useragents, The behavior for all other useragents is handled by a flag, Currently set to allow unknown user agents.\n\nWhy have a heuristic API then? This is because we want to allow others to develop clients for UFS (and not just write a wrapper for `shivas`). In scenarios where we have to support the minimum versions of those clients, it is easier to describe what sort of versioning the clients have to follow and not be strict about it. We can also use this to block bad clients (The effectiveness of this is questionable) at least until we figure out who wrote the client and where it is coming from.\n\nThis is merely a redesign on existing versioning system that only allowed `shivas` to communicate with `UFS`. This was a bad decision as there are a lot of wrapper programs that currently depend on `shivas` output and we occasionally see incidents whenever we change the output format of a `shivas` command\n\ntl;dr\n1. We want this to control `shivas` versions in the wild\n2. Other clients should still work\n3. This is not an ACL. There is a ACL system for authenticating user (not client).\n4. We don\u0027t intend to force UFS API version for clients (Most clients only use part of the API and probably don\u0027t need to upgrade to latest one)",
+      "parentUuid": "148e36e4_932d36ed",
+      "revId": "be599831b2d4ce6671f112945fff6e2d0dca905a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9835853c_ee387285",
@@ -77,6 +95,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea33acae_a90cc4a8",
+        "filename": "go/src/infra/libs/version/version_cmp.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-07-01T21:38:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9835853c_ee387285",
+      "range": {
+        "startLine": 5,
+        "startChar": 8,
+        "endLine": 5,
+        "endChar": 19
+      },
+      "revId": "be599831b2d4ce6671f112945fff6e2d0dca905a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f3fb5454_7e52af9b",
@@ -90,6 +132,30 @@
       "writtenOn": "2022-06-30T21:26:56Z",
       "side": 1,
       "message": "why so much aliasing? This simple package now has 3 names (kind of): \"version\", \"version_compare\", \"version_cmp\". Just pick one and stick with it. It helps when doing code-search etc.",
+      "range": {
+        "startLine": 26,
+        "startChar": 1,
+        "endLine": 26,
+        "endChar": 37
+      },
+      "revId": "be599831b2d4ce6671f112945fff6e2d0dca905a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa459ad5_dc9fb95e",
+        "filename": "go/src/infra/unifiedfleet/cmd/ufs-service/main.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-07-01T21:38:12Z",
+      "side": 1,
+      "message": "Had to rename the package here as `version` was used as a `var` at other functions. And renaming all of them would make for a messier and larger CL",
+      "parentUuid": "f3fb5454_7e52af9b",
       "range": {
         "startLine": 26,
         "startChar": 1,
