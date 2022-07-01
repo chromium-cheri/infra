@@ -81,6 +81,30 @@
       },
       "revId": "a815f880a5a8b2a826209ebb10aaf2ea2e0a6a9f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ab76825_804beb15",
+        "filename": "go/src/infra/tools/result_adapter/skylab_test_runner.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-07-01T00:30:53Z",
+      "side": 1,
+      "message": "failure_reason is best effort, if it is missing, several UI things will be disabledm and Weetbix will fall back to test id for cluster analysis.\n\nThat said, the better a job we can do on summarizing the failures for humans (and automated analysis) the better our tooling will be.",
+      "parentUuid": "f916a26c_b689fd0c",
+      "range": {
+        "startLine": 66,
+        "startChar": 42,
+        "endLine": 66,
+        "endChar": 62
+      },
+      "revId": "a815f880a5a8b2a826209ebb10aaf2ea2e0a6a9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
