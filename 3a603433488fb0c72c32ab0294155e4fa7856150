@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a72bfd7_53b9585e",
+        "filename": "go/src/infra/unifiedfleet/app/controller/scheduling_unit.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-07-01T19:19:56Z",
+      "side": 1,
+      "message": "You want check if the primaryDut is in the schedulingUnit\u0027s machineLSEs, as primary DUT has to be one of DUT that belongs to this SU.",
+      "revId": "3a603433488fb0c72c32ab0294155e4fa7856150",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "2a5f92de_a5383ada",
@@ -31,6 +48,24 @@
       "writtenOn": "2022-07-01T05:08:18Z",
       "side": 1,
       "message": "In case primary dut no longer exists in the updated SU.MachinelineLSEs, remove primary dut from SU",
+      "revId": "3a603433488fb0c72c32ab0294155e4fa7856150",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d65912f_2ae603f8",
+        "filename": "go/src/infra/unifiedfleet/app/controller/scheduling_unit.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-07-01T19:19:56Z",
+      "side": 1,
+      "message": "I think instead of remove the primary silently, I\u0027d go with just error out.So you can move this check into validateUpdateSchedulingUnit, and error out if the primary DUT is not exists in SU\u0027s machineLSEs.\nExample: If a SU has machineLSEs: [dut1, dut2], and the user trying to add a primaryDUT with a typo: dUt1, then the update will return success but primaryDUT actually still empty.\n\n\nThe only case we want to remove primaryDUT proactively is when user remove some DUTs from SU.machineLSEs and primaryDUT is one of DUTs that to be removed. Which you can do this in above `case \"machinelses.remove\"` block.",
+      "parentUuid": "2a5f92de_a5383ada",
       "revId": "3a603433488fb0c72c32ab0294155e4fa7856150",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
