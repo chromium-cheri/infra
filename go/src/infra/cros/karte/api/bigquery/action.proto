@@ -68,4 +68,7 @@ message Action {
 
   // The hostname is the hostname of the DUT in question.
   string hostname = 15;
+
+  // board is the board of the DUT this event applies to.
+  string board = 16;
 }
