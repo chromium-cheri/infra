@@ -60,6 +60,7 @@ Please review the expectation changes, and LGTM+CQ.
 
 COMMIT_MESSAGE_INFO = ("""
 More info is at https://goo.gl/zkKdpD. Use https://goo.gl/noib3a to file a bug.
+For rollback, check the instructions in https://chromium.googlesource.com/infra/luci/recipes-py/+/refs/heads/main/doc/workflow.md#rollback.
 """)
 
 COMMIT_MESSAGE_FOOTER = ("""
