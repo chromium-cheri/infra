@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ec9e296_48f0f026",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 40
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-07-01T17:51:56Z",
+      "side": 1,
+      "message": "LGTM % comment. \n\nApproved as initial config with plans to address all details with followed CLs.",
+      "revId": "5daceea6e566b62fe6230a5b29ee72051cbb7339",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08a93c34_16d0bafd",
+        "filename": "go/src/infra/cros/recovery/config/audit_usb.go",
+        "patchSetId": 40
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-07-01T17:51:56Z",
+      "side": 1,
+      "message": "`Run only from DUT side.`",
+      "range": {
+        "startLine": 20,
+        "startChar": 25,
+        "endLine": 20,
+        "endChar": 44
+      },
+      "revId": "5daceea6e566b62fe6230a5b29ee72051cbb7339",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c995c2a_06b31181",
+        "filename": "go/src/infra/cros/recovery/config/audit_usb.go",
+        "patchSetId": 40
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-07-01T17:51:56Z",
+      "side": 1,
+      "message": "please move it to cros plan and add todo to do not run if USB drive was not detected before.",
+      "range": {
+        "startLine": 21,
+        "startChar": 2,
+        "endLine": 21,
+        "endChar": 23
+      },
+      "revId": "5daceea6e566b62fe6230a5b29ee72051cbb7339",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
