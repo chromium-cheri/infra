@@ -16,6 +16,10 @@ type AssetInstanceEntity struct {
 	AssetId string
 	// Status of the AssetInstance
 	Status string
+	// Deployment Errors
+	Errors string
+	// Deployment Logs
+	Logs string
 	// Project Id associated with the AssetInstance
 	ProjectId string
 	// User who created the record.

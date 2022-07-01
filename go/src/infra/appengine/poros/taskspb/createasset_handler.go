@@ -16,22 +16,30 @@ import (
 	"strings"
 	sync "sync"
 
+	"infra/appengine/poros/api/entities"
+
 	client "go.chromium.org/luci/cipd/client/cipd"
 	"go.chromium.org/luci/common/logging"
+	"go.chromium.org/luci/gae/service/datastore"
 	"go.chromium.org/luci/server/auth"
 	protobuf "google.golang.org/protobuf/proto"
 )
 
 func CreateAssetHandler(ctx context.Context, payload protobuf.Message) error {
-	task := payload.(*CreateAssetTask)
-	logging.Infof(ctx, "Got %d", task.AssetId)
+	task := payload.(*AssetAdditionOrDeletionTask)
+	logging.Infof(ctx, "Got %d", task.AssetInstanceId)
 
 	// Validate the asset instance id
+	assetInstance := &entities.AssetInstanceEntity{AssetInstanceId: task.AssetInstanceId}
+	if err := datastore.Get(ctx, assetInstance); err != nil {
+		logging.Infof(ctx, "Failed to find Asset Instance from given assetInstanceId: %v", err)
+		return err
+	}
 
-	// Generate the asset.textpb temp file
-	assetFile, err := createAssetFile(ctx, task.AssetId)
+	// Generate the api.textpb temp file
+	assetFile, err := createAssetFile(ctx, task.AssetInstanceId)
 	if err != nil {
-		updateStatusLogs(ctx, task.AssetId, "Failed", "", err)
+		updateStatusLogs(ctx, task.AssetInstanceId, "STATUS_FAILED", "", err)
 		return err
 	}
 	defer os.Remove(assetFile) // clean up
@@ -51,7 +59,7 @@ func CreateAssetHandler(ctx context.Context, payload protobuf.Message) error {
 		logging.Infof(ctx, "Failed to initialize CIPD client: %v", err)
 		return err
 	}
-	pin, err := cipdClient.ResolveVersion(ctx, "infra/celab/celab/linux-amd64", "latest")
+	pin, err := cipdClient.ResolveVersion(ctx, "infra/celab/celab/linux-amd64", "dev")
 	if err != nil {
 		logging.Infof(ctx, "Failed to collect latest ref: %v", err)
 		return err
@@ -81,19 +89,19 @@ func CreateAssetHandler(ctx context.Context, payload protobuf.Message) error {
 	}
 
 	// Run the binary
-	executeCommand(ctx, tmpDir, "deploy", assetFile, task.AssetId)
+	executeCommand(ctx, tmpDir, "deploy", assetFile, task.AssetInstanceId)
 	return nil
 }
 
-func createAssetFile(ctx context.Context, assetId string) (string, error) {
+func createAssetFile(ctx context.Context, assetInstanceId string) (string, error) {
 	// create a host file having details about the gcp project and storage buckets
-	assetFileTemplate, err := os.ReadFile("./taskspb/template/asset.host.textpb")
+	assetFileTemplate, err := os.ReadFile("./taskspb/template/deploy.api.textpb")
 	if err != nil {
 		return "", err
 	}
-	assetConfiguration := fmt.Sprintf(string(assetFileTemplate), assetId)
+	assetConfiguration := fmt.Sprintf(string(assetFileTemplate), assetInstanceId)
 	content := []byte(assetConfiguration)
-	tmpfile, err := os.CreateTemp("", "*.asset.host.textpb")
+	tmpfile, err := os.CreateTemp("", "*.deploy.api.textpb")
 	if err != nil {
 		return "", err
 	}
@@ -117,7 +125,7 @@ func executeCommand(ctx context.Context, binaryDir string, operation string, ass
 	stderrIn, _ := cmd.StderrPipe()
 	err := cmd.Start()
 	if err != nil {
-		updateStatusLogs(ctx, assetInstanceId, "Failed", "cel_ctl command failed to start", err)
+		updateStatusLogs(ctx, assetInstanceId, "STATUS_FAILED", "cel_ctl command failed to start", err)
 	}
 
 	// cmd.Wait() should be called only after we finish reading
@@ -136,19 +144,29 @@ func executeCommand(ctx context.Context, binaryDir string, operation string, ass
 
 	err = cmd.Wait()
 	if err != nil {
-		updateStatusLogs(ctx, assetInstanceId, "Failed", "cel_ctl command failed to run", err)
-		logging.Infof(ctx, "cmd.Run() failed with %s\n", err)
+		updateStatusLogs(ctx, assetInstanceId, "STATUS_FAILED", "cel_ctl command failed to run", err)
+		logging.Infof(ctx, "cmd.Run() failed with %s\n", err.Error())
+		return
 	}
 	if errStdout != nil || errStderr != nil {
-		updateStatusLogs(ctx, assetInstanceId, "Failed", "failed to capture stdout or stderr", err)
+		updateStatusLogs(ctx, assetInstanceId, "STATUS_FAILED", "failed to capture stdout or stderr", err)
+		return
 	}
 	outStr, errStr := string(stdout), string(stderr)
-	updateStatusLogs(ctx, assetInstanceId, "Success", fmt.Sprintf("\nout:\n%s\nerr:\n%s\n", outStr, errStr), nil)
+	updateStatusLogs(ctx, assetInstanceId, "STATUS_COMPLETED", fmt.Sprintf("\nout:\n%s\nerr:\n%s\n", outStr, errStr), nil)
 }
 
-//TODO:crbug/1340302 Placeholder to update the status in datstore
+// Update the status and Logs in datstore
 func updateStatusLogs(ctx context.Context, assetInstanceId string, status string, log string, err error) error {
-	return nil
+	assetInstance := &entities.AssetInstanceEntity{AssetInstanceId: assetInstanceId}
+	if err := datastore.Get(ctx, assetInstance); err != nil {
+		return err
+	}
+	assetInstance.Status = status
+	assetInstance.Errors = err.Error()
+	assetInstance.Logs = log
+	err = datastore.Put(ctx, assetInstance)
+	return err
 }
 
 func copyAndCapture(w io.Writer, r io.Reader) ([]byte, error) {
