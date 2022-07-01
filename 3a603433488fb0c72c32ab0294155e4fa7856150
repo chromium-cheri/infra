@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e37922e7_87b7e0e5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-07-01T05:08:18Z",
+      "side": 1,
+      "message": "refer to go/camerabox-fleet-support for context",
+      "revId": "3a603433488fb0c72c32ab0294155e4fa7856150",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a5f92de_a5383ada",
+        "filename": "go/src/infra/unifiedfleet/app/controller/scheduling_unit.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-07-01T05:08:18Z",
+      "side": 1,
+      "message": "In case primary dut no longer exists in the updated SU.MachinelineLSEs, remove primary dut from SU",
+      "revId": "3a603433488fb0c72c32ab0294155e4fa7856150",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

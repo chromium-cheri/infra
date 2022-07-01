@@ -16,6 +16,24 @@
       "message": "We need validate if the PrimaryDut(if not empty) is in machineLSEs list of the given SU.",
       "revId": "e961139d179618375bd68956503dd2599e03b502",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "684f83ca_43c7369a",
+        "filename": "go/src/infra/unifiedfleet/app/controller/scheduling_unit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-07-01T05:08:18Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2215b069_22ecfec8",
+      "revId": "e961139d179618375bd68956503dd2599e03b502",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
