@@ -64,6 +64,7 @@ func servoRepairPlan() *Plan {
 			"Verify EC",
 			"Set state:BROKEN",
 			"Record good servo type",
+			"Record type C status",
 			"Set state:WORKING",
 		},
 		Actions: map[string]*Action{
@@ -1078,6 +1079,15 @@ func servoRepairPlan() *Plan {
 					"Record servo type information.",
 				},
 				ExecName: "servo_update_servo_type_label",
+			},
+			"Record type C status": {
+				Docs: []string{
+					"Record the type C status reported by the DUT",
+				},
+				Dependencies: []string{
+					"Device is SSHable",
+				},
+				ExecName: "log_typec_status",
 			},
 			"Servod detect all children components": {
 				Docs: []string{
