@@ -22,6 +22,30 @@
       },
       "revId": "54b3ce731a0b9bdb8f79b4462bddceaedf6bdd9a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce7b052a_364515cc",
+        "filename": "go/src/infra/appengine/weetbix/internal/bugs/updater/updater.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-07-01T05:30:12Z",
+      "side": 1,
+      "message": "Originally my thinking was to keep the rule around so the link on the original bug kept working.\n\nBut I now I think kicking off an unnecessary re-clustering job is not a good solution; it causes unnecessary processing and UI delay. It also clutters the database a bit and causes the history of the rule (author, source cluster ID) to be lost.\n\nIf the broken links are a problem, there are better ways we can deal with it.\n\nI have updated the CL.",
+      "parentUuid": "e0a9c976_ed32440f",
+      "range": {
+        "startLine": 321,
+        "startChar": 15,
+        "endLine": 321,
+        "endChar": 45
+      },
+      "revId": "54b3ce731a0b9bdb8f79b4462bddceaedf6bdd9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
