@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "686bbef3_6c1a19e7",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler_run.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-07-01T06:15:27Z",
+      "side": 1,
+      "message": "defer?",
+      "revId": "a794ce39f870144f71cb565118604177ebac156b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1b13378_dc0e90e0",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler_run.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-07-01T06:15:27Z",
+      "side": 1,
+      "message": "imo I would always prefer `defer` immediately after starting the span to handle panics better",
+      "revId": "a794ce39f870144f71cb565118604177ebac156b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
