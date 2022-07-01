@@ -15,11 +15,14 @@
 package scheduler
 
 import (
+	"context"
 	"fmt"
 	"math"
 	"sort"
 
 	"infra/qscheduler/qslib/protos/metrics"
+
+	"go.chromium.org/luci/common/trace"
 )
 
 const max_sort_amount = 100000
@@ -66,12 +69,13 @@ type schedulerRun struct {
 	scheduler *Scheduler
 }
 
-func (run *schedulerRun) Run(e EventSink) []*Assignment {
+func (run *schedulerRun) Run(ctx context.Context, e EventSink) []*Assignment {
 	var output []*Assignment
 	// Proceed through multiple passes of the scheduling algorithm, from highest
 	// to lowest priority requests (high priority = low p).
+	ctx, span := trace.StartSpan(ctx, "scheduler_run.Run.Priorities")
 	for p := Priority(0); p < NumPriorities; p++ {
-		workerMatches := run.computeIdleWorkerMatches(p)
+		workerMatches := run.computeIdleWorkerMatches(ctx, p)
 
 		// Step 1: Match any requests to idle workers that have matching
 		// provisionable labels.
@@ -87,12 +91,15 @@ func (run *schedulerRun) Run(e EventSink) []*Assignment {
 			output = append(output, run.preemptRunningTasks(p, e)...)
 		}
 	}
+	span.End(nil)
 
+	ctx, span = trace.StartSpan(ctx, "scheduler_run.Run.Freebie")
 	// A final pass matches free jobs (in the FreeBucket) to any remaining
 	// idle workers. The reprioritize and preempt stages do not apply here.
-	workerMatches := run.computeIdleWorkerMatches(FreeBucket)
+	workerMatches := run.computeIdleWorkerMatches(ctx, FreeBucket)
 	output = append(output, run.assignToIdleWorkers(FreeBucket, workerMatches, true, e)...)
 	output = append(output, run.assignToIdleWorkers(FreeBucket, workerMatches, false, e)...)
+	span.End(nil)
 
 	run.updateExaminedTimes()
 
@@ -198,7 +205,10 @@ func computeMatch(w *Worker, r *TaskRequest) match {
 
 // computeIdleWorkerMatches computes the match lists for all idle workers, against
 // requests at the given priority.
-func (run *schedulerRun) computeIdleWorkerMatches(priority Priority) map[WorkerID]matchList {
+func (run *schedulerRun) computeIdleWorkerMatches(ctx context.Context, priority Priority) map[WorkerID]matchList {
+	ctx, span := trace.StartSpan(ctx, "scheduler_run.computeIdleWorkerMatches")
+	span.Attribute("priority", priority)
+
 	matchesPerWorker := make(map[WorkerID]matchList, len(run.idleWorkers))
 	type widAndItem struct {
 		wid     WorkerID
@@ -216,6 +226,7 @@ func (run *schedulerRun) computeIdleWorkerMatches(priority Priority) map[WorkerI
 		item := <-mChan
 		matchesPerWorker[item.wid] = item.matches
 	}
+	span.End(nil)
 	return matchesPerWorker
 }
 
