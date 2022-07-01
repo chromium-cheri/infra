@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c12e6047_b4516f13",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-07-01T17:06:22Z",
+      "side": 1,
+      "message": "What is the ETA for \"temporary suppression\"? If it\u0027s gonna be O(weeks), I\u0027m wondering if we need to develop a systematic way to opt-out this behavior. For example, the chromium 3pp builder pass a property to this 3pp module and 3pp module will only do bcid report if this property is absent. So that we can keep bcid report on our 3pp builder while disabling them on chromium 3pp builder. If this suppression is O(days). I\u0027m okay landing this as is.",
+      "revId": "c986eab0e50337f3b9f11edf446900271df4d94b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
