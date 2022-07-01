@@ -37,6 +37,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "c7ed013f_372ebf25",
+        "filename": "go/src/infra/unifiedfleet/app/controller/scheduling_unit.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-07-01T21:25:55Z",
+      "side": 1,
+      "message": "synced offline. Will check this in processSchedulingUnitUpdateMask.",
+      "parentUuid": "8a72bfd7_53b9585e",
+      "revId": "3a603433488fb0c72c32ab0294155e4fa7856150",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "2a5f92de_a5383ada",
         "filename": "go/src/infra/unifiedfleet/app/controller/scheduling_unit.go",
         "patchSetId": 2
@@ -66,6 +84,24 @@
       "side": 1,
       "message": "I think instead of remove the primary silently, I\u0027d go with just error out.So you can move this check into validateUpdateSchedulingUnit, and error out if the primary DUT is not exists in SU\u0027s machineLSEs.\nExample: If a SU has machineLSEs: [dut1, dut2], and the user trying to add a primaryDUT with a typo: dUt1, then the update will return success but primaryDUT actually still empty.\n\n\nThe only case we want to remove primaryDUT proactively is when user remove some DUTs from SU.machineLSEs and primaryDUT is one of DUTs that to be removed. Which you can do this in above `case \"machinelses.remove\"` block.",
       "parentUuid": "2a5f92de_a5383ada",
+      "revId": "3a603433488fb0c72c32ab0294155e4fa7856150",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb0adf29_0e99dca7",
+        "filename": "go/src/infra/unifiedfleet/app/controller/scheduling_unit.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-07-01T21:25:55Z",
+      "side": 1,
+      "message": "synced offline. Will error out instead of silent update when primary dut is not in SU.",
+      "parentUuid": "2d65912f_2ae603f8",
       "revId": "3a603433488fb0c72c32ab0294155e4fa7856150",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
