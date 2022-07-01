@@ -16,6 +16,24 @@
       "message": "I suggest we code the handler in this flow:\n\n```\nfunc (...)  downloaderHandler(...) {\n  // Parse the URL and handle the URL errors.\n  \n  if request.Method !\u003d HEAD \u0026\u0026 request.Method !\u003d GET {\n    // return BadRequest.\n  }\n  // Construct clients.\n  // getObjectAttrs and return 404 if it\u0027s 404.\n  // Write headers and set the response to StatusOK.\n  if request.Method \u003d\u003d HEAD {\n    return\n  }\n  // Do io.Copy(..) etc.\n  \n}\n```",
       "revId": "2a6b9a0660ff42f830b0d77131a0e0b3ca875ced",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "103a426c_a29c3018",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-07-01T22:44:47Z",
+      "side": 1,
+      "message": "Ack. I think was doing this flow originally but decided to separate by methods.",
+      "parentUuid": "8173fb91_d2918efc",
+      "revId": "2a6b9a0660ff42f830b0d77131a0e0b3ca875ced",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
