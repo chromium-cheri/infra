@@ -86,6 +86,30 @@
       },
       "revId": "5daceea6e566b62fe6230a5b29ee72051cbb7339",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "479c231a_8085f287",
+        "filename": "go/src/infra/cros/recovery/config/audit_usb.go",
+        "patchSetId": 40
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-07-01T22:42:58Z",
+      "side": 1,
+      "message": "Removing action as discussed and adding TODO.",
+      "parentUuid": "2c995c2a_06b31181",
+      "range": {
+        "startLine": 21,
+        "startChar": 2,
+        "endLine": 21,
+        "endChar": 23
+      },
+      "revId": "5daceea6e566b62fe6230a5b29ee72051cbb7339",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
