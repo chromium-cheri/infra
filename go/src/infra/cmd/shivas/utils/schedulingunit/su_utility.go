@@ -101,6 +101,10 @@ func labelIntersection(label string, dims []swarming.Dimensions) []string {
 }
 
 func SchedulingUnitDimensions(su *ufspb.SchedulingUnit, dutsDims []swarming.Dimensions) map[string][]string {
+	if su.GetPrimaryDut() != "" {
+		// primary dut mode dimensions
+		return SchedulingUnitPrimaryDutDimensions(su, dutsDims)
+	}
 	suDims := map[string][]string{
 		"dut_name":        {ufsUtil.RemovePrefix(su.GetName())},
 		"dut_id":          {ufsUtil.RemovePrefix(su.GetName())},
@@ -128,6 +132,45 @@ func SchedulingUnitDimensions(su *ufspb.SchedulingUnit, dutsDims []swarming.Dime
 		values := labelIntersection(label, dutsDims)
 		if len(values) > 0 {
 			suDims[label] = values
+		}
+	}
+	return suDims
+}
+
+func SchedulingUnitPrimaryDutDimensions(su *ufspb.SchedulingUnit, dutsDims []swarming.Dimensions) map[string][]string {
+	// Add label from scheduling unit
+	suDims := map[string][]string{
+		"dut_name":          {ufsUtil.RemovePrefix(su.GetName())},
+		"dut_id":            {ufsUtil.RemovePrefix(su.GetName())},
+		"label-pool":        su.GetPools(),
+		"label-dut_count":   {fmt.Sprintf("%d", len(dutsDims))},
+		"label-multiduts":   {"True"},
+		"dut_state":         {schedulingUnitDutState(dutLabelValues("dut_state", dutsDims))},
+		"label-primary_dut": {su.GetPrimaryDut()},
+	}
+
+	// Add label from all duts
+	singleValueLabels := map[string]string{
+		"dut_name": "label-managed_dut",
+	}
+	for dutLabelName, suLabelName := range singleValueLabels {
+		joinedLabels := joinSingleValueLabel(dutLabelValues(dutLabelName, dutsDims))
+		if len(joinedLabels) > 0 {
+			suDims[suLabelName] = joinedLabels
+		}
+	}
+
+	// Add label from primary dut
+	var primeDim swarming.Dimensions
+	for _, dim := range dutsDims {
+		if dim["dut_name"][0] == su.GetPrimaryDut() {
+			primeDim = dim
+			break
+		}
+	}
+	for key, val := range primeDim {
+		if _, ok := suDims[key]; !ok {
+			suDims[key] = val
 		}
 	}
 	return suDims
