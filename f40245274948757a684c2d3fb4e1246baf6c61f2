@@ -22,6 +22,30 @@
       },
       "revId": "f40245274948757a684c2d3fb4e1246baf6c61f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca86fdc0_774c8a05",
+        "filename": "recipes/recipe_modules/recipe_autoroller/api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2022-07-01T08:31:22Z",
+      "side": 0,
+      "message": "\u003e Does this need to have \"external/github.com\"?\n\nI don\u0027t think so.",
+      "parentUuid": "5e1aba08_8f0cd62b",
+      "range": {
+        "startLine": 62,
+        "startChar": 16,
+        "endLine": 62,
+        "endChar": 37
+      },
+      "revId": "f40245274948757a684c2d3fb4e1246baf6c61f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
