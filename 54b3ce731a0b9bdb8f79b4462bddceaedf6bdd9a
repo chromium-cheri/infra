@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0a9c976_ed32440f",
+        "filename": "go/src/infra/appengine/weetbix/internal/bugs/updater/updater.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-07-01T04:33:01Z",
+      "side": 1,
+      "message": "Is the reason for a new rule creation rather than updating the association on the old rule to avoid doing the update logic multiple times?",
+      "range": {
+        "startLine": 321,
+        "startChar": 15,
+        "endLine": 321,
+        "endChar": 45
+      },
+      "revId": "54b3ce731a0b9bdb8f79b4462bddceaedf6bdd9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
