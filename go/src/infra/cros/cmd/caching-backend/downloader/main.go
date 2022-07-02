@@ -15,6 +15,7 @@
 package main
 
 import (
+	"archive/tar"
 	"context"
 	"encoding/base64"
 	"encoding/binary"
@@ -66,6 +67,7 @@ func innerMain() error {
 	idleConnsClosed := make(chan struct{})
 	ctx = cancelOnSignals(ctx, &idleConnsClosed, &svr, *gracePeriod)
 	mux.HandleFunc("/download/", c.downloadHandler)
+	mux.HandleFunc("/extract/", c.extractHandler)
 	log.Println("starting archive-server...")
 	if err = svr.ListenAndServe(); err != http.ErrServerClosed {
 		log.Fatalf("HTTP server ListenAndServe: %v", err)
@@ -168,4 +170,79 @@ func (c *archiveServer) parseURL(url string) (bucket string, objectPath string, 
 		}
 	}
 	return bucket, objectPath, err
+}
+
+// extract Handler handles the /extract/bucket/path/to/file?file=filename requests.
+// It extract tar file and return the target file content to body for GET method.
+func (c *archiveServer) extractHandler(w http.ResponseWriter, r *http.Request) {
+	ctx, cancel := context.WithTimeout(r.Context(), time.Minute*30)
+	defer cancel()
+	reqId := fmt.Sprintf("%s:%s", r.Method, r.URL.Path)
+	startTime := time.Now()
+	if r.Method != http.MethodGet {
+		w.WriteHeader(http.StatusBadRequest)
+		fmt.Fprintf(w, "extract does not support %s method", r.Method)
+		log.Printf("extract does not support %s method", r.Method)
+		return
+	}
+	bucket, object, err := c.parseURL(r.URL.Path)
+	if err != nil {
+		log.Printf("%s parseURL error: %s", reqId, err)
+		w.WriteHeader(http.StatusBadRequest)
+		io.WriteString(w, err.Error())
+		return
+	}
+	queryFile := r.URL.Query().Get("file")
+	if queryFile == "" {
+		w.WriteHeader(http.StatusBadRequest)
+		fmt.Fprintf(w, "%s extract require file query. query==?%s", reqId, r.URL.RawQuery)
+		log.Printf("%s extract require file query. query==?%s", reqId, r.URL.RawQuery)
+		return
+	}
+	// Request archive file from nginx.
+	reqURL := fmt.Sprintf("%s/download/%s/%s", c.cacheServerURL, bucket, object)
+	req, err := http.NewRequestWithContext(ctx, http.MethodGet, reqURL, nil)
+	if err != nil {
+		w.WriteHeader(http.StatusInternalServerError)
+		fmt.Fprintf(w, "%s, Cannot create request %s", reqId, err)
+		log.Printf("%s, Cannot create request %s", reqId, err)
+		return
+	}
+	res, err := http.DefaultClient.Do(req)
+	if err != nil {
+		w.WriteHeader(http.StatusInternalServerError)
+		fmt.Fprintf(w, "%s failed get archive file from cache server '%s',  %s", reqId, reqURL, err)
+		log.Printf("%s failed get archive file from cache server '%s',  %s", reqId, reqURL, err)
+		return
+	}
+	if err := c.extractResponseToBody(ctx, res, queryFile, w); err != nil {
+		log.Printf("%s extractFileToBody failed: %s", reqId, err)
+	} else {
+		log.Printf("%s request completed successfully! %s", reqId, time.Since(startTime))
+
+	}
+}
+
+// extractResponseToBody extract tar from res responding body and save target file to w response body.
+func (c *archiveServer) extractResponseToBody(ctx context.Context, res *http.Response, filename string, w http.ResponseWriter) error {
+	tarReader := tar.NewReader(res.Body)
+	for {
+		header, err := tarReader.Next()
+		if err != nil {
+			w.WriteHeader(http.StatusBadRequest)
+			fmt.Fprintf(w, "tar reader failed to find target file.  %s", err)
+			return fmt.Errorf("tar reader failed to find target file. %s", err)
+		}
+		if header.Typeflag == tar.TypeReg && header.Name == filename {
+			w.Header().Set("Content-Length", strconv.FormatInt(header.Size, 10))
+			w.Header().Set("Content-Type", "application/octet-stream")
+			w.Header().Set("Accept-Ranges", "bytes") // do we accept range for extract?
+			// do we need MD5 or crc32? if so how do we find them is it in the tar header?
+			w.WriteHeader(http.StatusOK)
+			if _, err := io.Copy(w, tarReader); err != nil {
+				return fmt.Errorf("copy to body failed: %s", err)
+			}
+			return nil
+		}
+	}
 }
