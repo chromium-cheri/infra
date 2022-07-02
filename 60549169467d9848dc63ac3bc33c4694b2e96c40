@@ -16,6 +16,75 @@
       "message": "CL SGTM, one general comment is you can link design doc in the bug referred by this CL, so reviewers without context can learn more information that needed to conduct review.",
       "revId": "60549169467d9848dc63ac3bc33c4694b2e96c40",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "354e41e2_48b0f1fb",
+        "filename": "go/src/infra/cmd/shivas/utils/schedulingunit/su_utility.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-07-02T05:49:53Z",
+      "side": 1,
+      "message": "should be a separate function? duplicated codes in SchedulingUnitDimensions()",
+      "range": {
+        "startLine": 142,
+        "startChar": 0,
+        "endLine": 150,
+        "endChar": 2
+      },
+      "revId": "60549169467d9848dc63ac3bc33c4694b2e96c40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d80e166_0de1181d",
+        "filename": "go/src/infra/cmd/shivas/utils/schedulingunit/su_utility.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-07-02T05:49:53Z",
+      "side": 1,
+      "message": "duplicated codes",
+      "range": {
+        "startLine": 156,
+        "startChar": 0,
+        "endLine": 161,
+        "endChar": 2
+      },
+      "revId": "60549169467d9848dc63ac3bc33c4694b2e96c40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b559bf2b_eb1cfbe6",
+        "filename": "go/src/infra/cmd/shivas/utils/schedulingunit/su_utility.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-07-02T05:49:53Z",
+      "side": 1,
+      "message": "1) for all labels for the primary DUT, we will expose them for camerabox?\n2) No conjunctionLabels like other SU?",
+      "range": {
+        "startLine": 163,
+        "startChar": 0,
+        "endLine": 175,
+        "endChar": 2
+      },
+      "revId": "60549169467d9848dc63ac3bc33c4694b2e96c40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
