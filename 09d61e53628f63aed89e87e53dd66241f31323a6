@@ -46,6 +46,30 @@
       },
       "revId": "09d61e53628f63aed89e87e53dd66241f31323a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08f65d85_3abc0d17",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/firmware/firmware.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-07-03T21:00:00Z",
+      "side": 1,
+      "message": "the name getRunner is not telling what is the runner. I think or we need keep this logic in place where we try to get the running (preferable) or make the name more clear to tell what is the runner we getting by that.",
+      "parentUuid": "d1213cb4_3472446a",
+      "range": {
+        "startLine": 199,
+        "startChar": 0,
+        "endLine": 205,
+        "endChar": 1
+      },
+      "revId": "09d61e53628f63aed89e87e53dd66241f31323a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
