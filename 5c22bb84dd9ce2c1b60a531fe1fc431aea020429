@@ -194,6 +194,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca5c92c0_98d265be",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/firmware/firmware.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-07-03T21:00:28Z",
+      "side": 1,
+      "message": "Thank you.",
+      "parentUuid": "72c14ccd_80bc52e1",
+      "range": {
+        "startLine": 451,
+        "startChar": 21,
+        "endLine": 451,
+        "endChar": 76
+      },
+      "revId": "5c22bb84dd9ce2c1b60a531fe1fc431aea020429",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bffdc4a2_c5fef98e",
@@ -279,6 +303,30 @@
       "side": 1,
       "message": "Will convert it to a var in a follow up CL.",
       "parentUuid": "35f419c4_78dab1ac",
+      "range": {
+        "startLine": 462,
+        "startChar": 1,
+        "endLine": 470,
+        "endChar": 2
+      },
+      "revId": "5c22bb84dd9ce2c1b60a531fe1fc431aea020429",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc910b6e_d4de0960",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/firmware/firmware.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-07-03T21:00:28Z",
+      "side": 1,
+      "message": "Thank you.",
+      "parentUuid": "8ee726f2_0f258c37",
       "range": {
         "startLine": 462,
         "startChar": 1,
