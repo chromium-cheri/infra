@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf8cb88f_253b0f2e",
+        "filename": "go/src/infra/appengine/gofindit/compilefailureanalysis/compile_failure_analysis.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-07-04T03:23:53Z",
+      "side": 1,
+      "message": "optional super nit: If you are modifying these anyway, Id is meant to be ID: go/go-style/decisions#initialisms",
+      "range": {
+        "startLine": 31,
+        "startChar": 1,
+        "endLine": 31,
+        "endChar": 19
+      },
+      "revId": "f3b40dd97994955084c92546ebf15f40d4507768",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c861e62_1c5257f0",
+        "filename": "go/src/infra/appengine/gofindit/compilefailuredetection/failure_detection.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-07-04T03:23:53Z",
+      "side": 1,
+      "message": "It would be better to give a reason here rather than forcing people to search the source for the error message.",
+      "range": {
+        "startLine": 58,
+        "startChar": 21,
+        "endLine": 58,
+        "endChar": 50
+      },
+      "revId": "f3b40dd97994955084c92546ebf15f40d4507768",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06a501ac_4e0a94fa",
+        "filename": "go/src/infra/appengine/gofindit/model/compile_failure_signal.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-07-04T03:23:53Z",
+      "side": 1,
+      "message": "nit: break for early exit here?",
+      "revId": "f3b40dd97994955084c92546ebf15f40d4507768",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "305fee47_a82df8a1",
+        "filename": "go/src/infra/appengine/gofindit/util/extractor_util.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-07-04T03:23:53Z",
+      "side": 1,
+      "message": "nit: not needed, you can just do\nfor {\n}\n\nyou could also make the condition found, but for found {} is pretty confusing, so better to leave as is.",
+      "range": {
+        "startLine": 87,
+        "startChar": 5,
+        "endLine": 87,
+        "endChar": 9
+      },
+      "revId": "f3b40dd97994955084c92546ebf15f40d4507768",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
