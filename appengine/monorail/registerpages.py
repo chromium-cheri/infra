@@ -17,7 +17,6 @@ from components import prpc
 from features import autolink
 from features import dateaction
 from features import banspammer
-from features import hotlistcreate
 from features import hotlistdetails
 from features import hotlistissues
 from features import hotlistissuescsv
@@ -29,14 +28,11 @@ from features import notify
 from features import rerankhotlist
 from features import savedqueries
 
-from framework import banned, excessiveactivity
-from framework import clientmon
 from framework import csp_report
 from framework import deleteusers
 from framework import trimvisitedpages
 from framework import reap
 from framework import registerpages_helpers
-from framework import ts_mon_js
 from framework import urls
 
 from project import peopledetail
@@ -56,14 +52,7 @@ from services import cachemanager_svc
 from services import client_config_svc
 
 from sitewide import custom_404
-from sitewide import groupadmin
-from sitewide import groupcreate
-from sitewide import groupdetail
-from sitewide import grouplist
-from sitewide import moved
-from sitewide import projectcreate
 from sitewide import userprofile
-from sitewide import usersettings
 from sitewide import userclearbouncing
 from sitewide import userupdates
 
@@ -333,14 +322,6 @@ class ServletRegistry(object):
             urls.CSP_REPORT:
                 csp_report.CSPReportPage,
 
-            # These are only shown to users if specific conditions are met.
-            urls.EXCESSIVE_ACTIVITY:
-                excessiveactivity.ExcessiveActivity,
-            urls.BANNED:
-                banned.Banned,
-            urls.PROJECT_MOVED:
-                moved.ProjectMoved,
-
             # These are not externally accessible
             urls.RAMCACHE_CONSOLIDATE_CRON:
                 cachemanager_svc.RamCacheConsolidate,
@@ -348,24 +329,14 @@ class ServletRegistry(object):
                 reap.Reap,
             urls.LOAD_API_CLIENT_CONFIGS_CRON:
                 (client_config_svc.LoadApiClientConfigs),
-            urls.CLIENT_MON:
-                clientmon.ClientMonitor,
             urls.TRIM_VISITED_PAGES_CRON:
                 trimvisitedpages.TrimVisitedPages,
-            urls.TS_MON_JS:
-                ts_mon_js.MonorailTSMonJSHandler,
         })
 
   def _RegisterSitewideHandlers(self):
     """Register page and form handlers that aren't associated with projects."""
     self._SetupServlets({
-        urls.PROJECT_CREATE: projectcreate.ProjectCreate,
         # The user settings page is a site-wide servlet, not under /u/.
-        urls.USER_SETTINGS: usersettings.UserSettings,
-        urls.GROUP_CREATE: groupcreate.GroupCreate,
-        urls.GROUP_LIST: grouplist.GroupList,
-        urls.GROUP_DELETE: grouplist.GroupList,
-        urls.HOTLIST_CREATE: hotlistcreate.HotlistCreate,
         urls.BAN_SPAMMER_TASK: banspammer.BanSpammerTask,
         urls.WIPEOUT_SYNC_CRON: deleteusers.WipeoutSyncCron,
         urls.SEND_WIPEOUT_USER_LISTS_TASK: deleteusers.SendWipeoutUserListsTask,
@@ -396,11 +367,6 @@ class ServletRegistry(object):
         urls.USER_PROFILE, 'u')
     self._SetupUserServlets({'': profile_redir})
 
-    self._SetupGroupServlets({
-        urls.GROUP_DETAIL: groupdetail.GroupDetail,
-        urls.GROUP_ADMIN: groupadmin.GroupAdmin,
-        })
-
   def _RegisterWebComponentsHanders(self):
     """Register page handlers that are handled by WebComponentsPage."""
     self._AddRoute('/', webcomponentspage.ProjectListPage, 'GET')
@@ -414,8 +380,6 @@ class ServletRegistry(object):
     redirect = registerpages_helpers.MakeRedirect('/')
     self._SetupServlets(
         {
-            '/hosting/': redirect,
-            '/hosting': redirect,
             '/p': redirect,
             '/p/': redirect,
             '/u': redirect,
@@ -429,13 +393,6 @@ class ServletRegistry(object):
         '/people': redirect,
         '/people/': redirect,
         })
-
-    redirect = registerpages_helpers.MakeRedirect(urls.GROUP_LIST)
-    self._SetupServlets({'/g': redirect})
-
-    group_redir = registerpages_helpers.MakeRedirectInScope(
-        urls.USER_PROFILE, 'g')
-    self._SetupGroupServlets({'': group_redir})
 
   def _RegisterErrorPages(self):
     """Register handlers for errors."""
