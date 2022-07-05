@@ -295,7 +295,7 @@ class Servlet(webapp2.RequestHandler):
       if settings.local_mode:
         csp_header = 'Content-Security-Policy-Report-Only'
         csp_scheme = 'http:'
-      user_agent_str = self.mr.request.headers.get('User-Agent', '')
+      user_agent_str = self.mr.request.doc.getAll('User-Agent', '')
       ua = httpagentparser.detect(user_agent_str)
       browser, browser_major_version = 'Unknown browser', 0
       if ua.has_key('browser'):
