@@ -16,6 +16,29 @@
       "message": "Note to self: Also fix https://bugs.chromium.org/p/chromium/issues/detail?id\u003d1052009 Once this is merged. (It will conflict with this fix, so deferring until after merge)",
       "revId": "e351450479ac0f0e503e4d6c6da6e280c67dd5bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be1d7285_063ce403",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-alert-view/som-alert-view.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-07-05T23:18:42Z",
+      "side": 1,
+      "message": "nits: extra space",
+      "range": {
+        "startLine": 211,
+        "startChar": 5,
+        "endLine": 211,
+        "endChar": 6
+      },
+      "revId": "e351450479ac0f0e503e4d6c6da6e280c67dd5bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
