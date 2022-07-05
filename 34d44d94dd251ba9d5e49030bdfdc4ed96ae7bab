@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "168f7e07_2f506bb4",
+        "filename": "go/src/infra/appengine/test-results/frontend/static/dashboards/js/flakiness_dashboard.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 546,
+      "author": {
+        "id": 1002500
+      },
+      "writtenOn": "2022-07-05T10:38:24Z",
+      "side": 1,
+      "message": "I\u0027m pretty sure this is a typo...\n\ns/result/results/\n\nRight?",
+      "range": {
+        "startLine": 546,
+        "startChar": 15,
+        "endLine": 546,
+        "endChar": 21
+      },
+      "revId": "34d44d94dd251ba9d5e49030bdfdc4ed96ae7bab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
