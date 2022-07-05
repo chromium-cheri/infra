@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "d1ddcec73ccb64185324589788ede5f9680d5da2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0cc3c2a_177722c2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002500
+      },
+      "writtenOn": "2022-07-05T11:51:47Z",
+      "side": 1,
+      "message": "Thanks for fixing this quickly. I\u0027m not owner, so I can\u0027t approve, but this fix is along the lines of what I expected. ",
+      "revId": "d1ddcec73ccb64185324589788ede5f9680d5da2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
