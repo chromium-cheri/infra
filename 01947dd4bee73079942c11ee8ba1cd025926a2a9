@@ -16,6 +16,24 @@
       "message": "The other CL https://crrev.com/c/3739836 mentions the same field numbers.\n\nI would request to change these so that the field numbers remain unique. ",
       "revId": "01947dd4bee73079942c11ee8ba1cd025926a2a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe2ba719_b630589f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-07-06T18:14:57Z",
+      "side": 1,
+      "message": "So I wrote this CL with the same number in both because I did not know which of them would land first. I wrote this CL with the expectation that either the `model` or `board` CL would win the race and the other would need to be modified to address the merge conflict. I didn\u0027t call this out explicitly in the commit message because I thought it was a fairly common thing to do.",
+      "parentUuid": "7990f2d8_d6105542",
+      "revId": "01947dd4bee73079942c11ee8ba1cd025926a2a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
