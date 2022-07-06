@@ -16,6 +16,63 @@
       "message": "Demo: https://meiring-dot-chops-weetbix-dev.appspot.com/p/chromium/rules",
       "revId": "131a4f5e4610f4fc6628befc3fdec96fbbd35d83",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f8b64a0_730e6819",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/components/rules_table/rules_table.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-07-06T04:11:20Z",
+      "side": 1,
+      "message": "This is equivalent to just: project",
+      "range": {
+        "startLine": 30,
+        "startChar": 72,
+        "endLine": 30,
+        "endChar": 84
+      },
+      "revId": "131a4f5e4610f4fc6628befc3fdec96fbbd35d83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab3dd46b_ca18c258",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/components/rules_table/rules_table.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-07-06T04:11:20Z",
+      "side": 1,
+      "message": "optional: What do you think about having the rule definition column first, and the bug column second?\n\nThe main action should be going to the rule, not the bug.\n\nThinking of changing this on the clusters page too.",
+      "revId": "131a4f5e4610f4fc6628befc3fdec96fbbd35d83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a68dd04d_95859a2d",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/components/rules_table/styles.css",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-07-06T04:11:20Z",
+      "side": 1,
+      "message": "you should have some indication this is clickable without hovering, both from a discoverability perspective, and also that hover doesn\u0027t work at all on touch devices.",
+      "revId": "131a4f5e4610f4fc6628befc3fdec96fbbd35d83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
