@@ -16,6 +16,24 @@
       "message": "Since this group already has led access, I assume buildbucket-level access doesn\u0027t grant much more access than that group already has ",
       "revId": "ef4fcae655f1a805caf118a9e00cf765872eeb0f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5dfdf37f_7265c0af",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2022-07-06T20:48:39Z",
+      "side": 1,
+      "message": "But LMK if that\u0027s a mistaken assumption",
+      "parentUuid": "edda7fcb_899e0e35",
+      "revId": "ef4fcae655f1a805caf118a9e00cf765872eeb0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
