@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca91eae4_5f26f063",
+        "filename": "recipes/recipes/windows_image_builder/vm.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1306133
+      },
+      "writtenOn": "2022-07-06T16:28:22Z",
+      "side": 1,
+      "message": "QEMU_VM",
+      "range": {
+        "startLine": 14,
+        "startChar": 4,
+        "endLine": 14,
+        "endChar": 8
+      },
+      "revId": "f12e1ff9c52e0a670987311a5fb49291471f7ecf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69b6120a_3e96a43a",
+        "filename": "recipes/recipes/windows_image_builder/vm.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1306133
+      },
+      "writtenOn": "2022-07-06T16:28:22Z",
+      "side": 1,
+      "message": "vm_config",
+      "range": {
+        "startLine": 14,
+        "startChar": 9,
+        "endLine": 14,
+        "endChar": 13
+      },
+      "revId": "f12e1ff9c52e0a670987311a5fb49291471f7ecf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
