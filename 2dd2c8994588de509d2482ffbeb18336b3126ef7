@@ -219,6 +219,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "53cc67a2_05a9de08",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/api/container_service.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1540363
+      },
+      "writtenOn": "2022-07-06T15:20:16Z",
+      "side": 1,
+      "message": "This has been fixed in a following CL:\nhttps://crrev.com/c/3735160/3/go/src/infra/cros/cmd/cros-tool-runner/api/container_service.proto",
+      "parentUuid": "82b2a1b6_7aa12747",
+      "range": {
+        "startLine": 32,
+        "startChar": 42,
+        "endLine": 32,
+        "endChar": 45
+      },
+      "revId": "2dd2c8994588de509d2482ffbeb18336b3126ef7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2bcf582e_0fdd9efb",
@@ -232,6 +256,30 @@
       "writtenOn": "2022-07-06T05:44:05Z",
       "side": 1,
       "message": "nit: rename to ownedByCtr for clarity\nbtw, where will this info be used?",
+      "range": {
+        "startLine": 33,
+        "startChar": 7,
+        "endLine": 33,
+        "endChar": 12
+      },
+      "revId": "2dd2c8994588de509d2482ffbeb18336b3126ef7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba595492_3f26bcb2",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/api/container_service.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1540363
+      },
+      "writtenOn": "2022-07-06T15:20:16Z",
+      "side": 1,
+      "message": "Ack. Will rename when adding more metadata to the network model.",
+      "parentUuid": "2bcf582e_0fdd9efb",
       "range": {
         "startLine": 33,
         "startChar": 7,

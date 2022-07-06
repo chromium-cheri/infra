@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "67d7e8a1_70c412e6",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/v2/README.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1540363
+      },
+      "writtenOn": "2022-07-06T15:20:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a6711e5f_e6d40e76",
+      "range": {
+        "startLine": 9,
+        "startChar": 74,
+        "endLine": 9,
+        "endChar": 75
+      },
+      "revId": "803dacbf0835496c3ac97b4be410cc99450af2c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d2e0b64c_50afb988",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-07-06T05:44:05Z",
       "side": 1,
       "message": "Will we add more universal cleanups here? for example: remove all containers",
+      "range": {
+        "startLine": 26,
+        "startChar": 22,
+        "endLine": 26,
+        "endChar": 58
+      },
+      "revId": "803dacbf0835496c3ac97b4be410cc99450af2c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d979f28_4e55ff37",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/v2/server/controller.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1540363
+      },
+      "writtenOn": "2022-07-06T15:20:16Z",
+      "side": 1,
+      "message": "Yes, in the following up CLs.",
+      "parentUuid": "d2e0b64c_50afb988",
       "range": {
         "startLine": 26,
         "startChar": 22,
@@ -72,6 +120,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d7d62781_6a48ea96",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/v2/server/controller.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1540363
+      },
+      "writtenOn": "2022-07-06T15:20:16Z",
+      "side": 1,
+      "message": "Which client? This is inside the internal package and not visible from outside.",
+      "parentUuid": "420a3b91_f62d734a",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 1
+      },
+      "revId": "803dacbf0835496c3ac97b4be410cc99450af2c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cb77d119_e1568dd6",
         "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/v2/server/controller.go",
         "patchSetId": 4
@@ -83,6 +155,30 @@
       "writtenOn": "2022-07-06T05:44:05Z",
       "side": 1,
       "message": "What is this interrupt signal? Ctrl + C?",
+      "range": {
+        "startLine": 46,
+        "startChar": 1,
+        "endLine": 46,
+        "endChar": 52
+      },
+      "revId": "803dacbf0835496c3ac97b4be410cc99450af2c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a4fbc1b_b71330c6",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/v2/server/controller.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1540363
+      },
+      "writtenOn": "2022-07-06T15:20:16Z",
+      "side": 1,
+      "message": "Yes, that\u0027s the most common way to trigger the signal.\n`kill -signal pid` also does it. https://www.tutorialspoint.com/unix/unix-signals-traps.htm\nIn the service implementation, we have a shutdown endpoint which programmatically send the signal.",
+      "parentUuid": "cb77d119_e1568dd6",
       "range": {
         "startLine": 46,
         "startChar": 1,
@@ -116,6 +212,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9dce9a6c_ac8cc3c1",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/v2/server/server.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1540363
+      },
+      "writtenOn": "2022-07-06T15:20:16Z",
+      "side": 1,
+      "message": "// CrosToolRunnerContainerServiceServer is the server API for CrosToolRunnerContainerService service.\n// All implementations must embed UnimplementedCrosToolRunnerContainerServiceServer\n// for forward compatibility\nhttps://crrev.com/c/3732228/4/go/src/infra/cros/cmd/cros-tool-runner/api/container_service_grpc.pb.go#64",
+      "parentUuid": "d74504b0_275cdad5",
+      "range": {
+        "startLine": 19,
+        "startChar": 1,
+        "endLine": 19,
+        "endChar": 54
+      },
+      "revId": "803dacbf0835496c3ac97b4be410cc99450af2c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c98618ea_f2ca921c",
@@ -129,6 +249,30 @@
       "writtenOn": "2022-07-06T05:44:05Z",
       "side": 1,
       "message": "Is this the best way to do it? What if stdout format changes? Can we add some id verification here (most probably using regex)?",
+      "range": {
+        "startLine": 33,
+        "startChar": 1,
+        "endLine": 33,
+        "endChar": 30
+      },
+      "revId": "803dacbf0835496c3ac97b4be410cc99450af2c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4e05c75_a86b8deb",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/v2/server/server.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1540363
+      },
+      "writtenOn": "2022-07-06T15:20:16Z",
+      "side": 1,
+      "message": "Ack. This specific `docker network create` command returns id. stdout has an ending newline character we need to remove. I don\u0027t expect the output will change.\n\nBut in general we need to come up with a pattern on how to parse/process output data. E.g. some docker commands returns JSON (https://docs.docker.com/engine/reference/commandline/network_inspect/). So far I have been using the --format flag with a template that only extract single piece of information. And need to figure out a better way to extract more metadata.",
+      "parentUuid": "c98618ea_f2ca921c",
       "range": {
         "startLine": 33,
         "startChar": 1,
