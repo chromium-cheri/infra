@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f29067f4_29571fe7",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/firmware/firmware.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-07-06T22:36:58Z",
+      "side": 1,
+      "message": "that is still too abstract and cannot tell you the answer without reading the method. Can we call it something like `TargetHostRunner()` that will mean that you get runner for target host which used in the run?",
+      "range": {
+        "startLine": 221,
+        "startChar": 40,
+        "endLine": 221,
+        "endChar": 52
+      },
+      "revId": "ae24fa2f2c5a4fb5b523ae8474bde141f8631ecd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
