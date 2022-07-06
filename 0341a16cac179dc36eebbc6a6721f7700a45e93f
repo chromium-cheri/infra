@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e5e5ca6_0c842900",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1543957
+      },
+      "writtenOn": "2022-07-06T20:52:18Z",
+      "side": 1,
+      "message": "Fixed dry run build issue from previous patchset and resolved merge-conflict after unit tests for AssetSlice and AssetInstanceSlice is merged.",
+      "revId": "0341a16cac179dc36eebbc6a6721f7700a45e93f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
