@@ -1,0 +1,35 @@
+// Copyright 2022 The Chromium Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+package site
+
+import "testing"
+
+func TestGetFullyQualifiedHostname(t *testing.T) {
+	t.Parallel()
+
+	type input struct {
+		specifiedSatlabID string
+		fetchedSatlabID   string
+		prefix            string
+		content           string
+	}
+
+	type test struct {
+		input  input
+		output string
+	}
+
+	tests := []test{
+		{input{"", "abc", "satlab", "host"}, "satlab-abc-host"},
+		{input{"def", "abc", "satlab", "host"}, "satlab-def-host"},
+		{input{"abc", "abc", "satlab", "satlab-abc-host"}, "satlab-abc-host"},
+	}
+
+	for _, tc := range tests {
+		got := GetFullyQualifiedHostname(tc.input.specifiedSatlabID, tc.input.fetchedSatlabID, tc.input.prefix, tc.input.content)
+		if got != tc.output {
+			t.Errorf("got: %s, expected: %s for input %+v", got, tc.output, tc.input)
+		}
+	}
+}

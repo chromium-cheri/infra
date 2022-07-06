@@ -142,3 +142,11 @@ func (fc *FakeDockerClient) IsUp(ctx context.Context, containerName string) (boo
 	_, keyFoundOk := fc.runningContainers[containerName]
 	return keyFoundOk, nil
 }
+
+func (fc *FakeDockerClient) Remove(ctx context.Context, containerName string, force bool) error {
+	// docker rm with force will return a 0 exit code even if container doesnt exist so we do that
+	// https://github.com/docker/cli/issues/2677
+	delete(fc.runningContainers, containerName)
+
+	return nil
+}
