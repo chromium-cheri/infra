@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8eccfe1_0ccf04cc",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/api/container_service.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1540363
+      },
+      "writtenOn": "2022-07-06T16:21:04Z",
+      "side": 1,
+      "message": "Docker specs allow specify a range of ports, like 80-90",
+      "parentUuid": "c009825c_dde7f9db",
+      "range": {
+        "startLine": 86,
+        "startChar": 20,
+        "endLine": 86,
+        "endChar": 26
+      },
+      "revId": "71ad91be30964339f01b8304d1327aed3a02b726",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4870c366_c27884f6",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-07-06T06:34:01Z",
       "side": 1,
       "message": "Is it possible to connect to multiple networks?",
+      "range": {
+        "startLine": 92,
+        "startChar": 11,
+        "endLine": 92,
+        "endChar": 18
+      },
+      "revId": "71ad91be30964339f01b8304d1327aed3a02b726",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fe739c8_8e3f8cc6",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/api/container_service.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1540363
+      },
+      "writtenOn": "2022-07-06T16:21:04Z",
+      "side": 1,
+      "message": "I don\u0027t think so. But containers can talk across networks if the IP is known.",
+      "parentUuid": "4870c366_c27884f6",
       "range": {
         "startLine": 92,
         "startChar": 11,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d756456f_d008d49b",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/v2/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1540363
+      },
+      "writtenOn": "2022-07-06T16:21:04Z",
+      "side": 1,
+      "message": "This is one way of how repeated fields work in textproto. Updated to more concise [] syntax.",
+      "parentUuid": "1f55b8d2_bb308c4e",
+      "range": {
+        "startLine": 43,
+        "startChar": 203,
+        "endLine": 43,
+        "endChar": 387
+      },
+      "revId": "71ad91be30964339f01b8304d1327aed3a02b726",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7bbcd1ab_aaa91167",
@@ -83,6 +155,30 @@
       "writtenOn": "2022-07-06T06:34:01Z",
       "side": 1,
       "message": "nit: let\u0027s replace this with \u0027missing\u0027. Also add the container name for which the image is missing.",
+      "range": {
+        "startLine": 18,
+        "startChar": 44,
+        "endLine": 18,
+        "endChar": 53
+      },
+      "revId": "71ad91be30964339f01b8304d1327aed3a02b726",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97fecf0d_fa1d1f4e",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/v2/commands/docker_run.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1540363
+      },
+      "writtenOn": "2022-07-06T16:21:04Z",
+      "side": 1,
+      "message": "Added an invalidArgument error message for missing image in the server layer.\n\nThis command package is internal use and its error messages ideally shouldn\u0027t be propagated to client. Name is also optional here, different from the server layer.",
+      "parentUuid": "7bbcd1ab_aaa91167",
       "range": {
         "startLine": 18,
         "startChar": 44,
@@ -116,6 +212,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c34aa59_eb04e47d",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/v2/server/server.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1540363
+      },
+      "writtenOn": "2022-07-06T16:21:04Z",
+      "side": 1,
+      "message": "Ack Added a TODO\n\ncontainers[] may not be up to date because a client can always remove a container directly through docker. The only trustworthy source to get state information is through docker. I need to put more thoughts on how to support such edge cases.",
+      "parentUuid": "30c5b6f9_5c911e29",
+      "range": {
+        "startLine": 70,
+        "startChar": 1,
+        "endLine": 70,
+        "endChar": 2
+      },
+      "revId": "71ad91be30964339f01b8304d1327aed3a02b726",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6a34f7ce_462ab629",
@@ -129,6 +249,30 @@
       "writtenOn": "2022-07-06T06:34:01Z",
       "side": 1,
       "message": "some sort of (regex?) id verification?",
+      "range": {
+        "startLine": 100,
+        "startChar": 1,
+        "endLine": 100,
+        "endChar": 30
+      },
+      "revId": "71ad91be30964339f01b8304d1327aed3a02b726",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2cdbbedb_a4bcc5e6",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/v2/server/server.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1540363
+      },
+      "writtenOn": "2022-07-06T16:21:04Z",
+      "side": 1,
+      "message": "Ack This command only returns ID and this line only remove the newline character.\n\nAdded a related TODO.",
+      "parentUuid": "6a34f7ce_462ab629",
       "range": {
         "startLine": 100,
         "startChar": 1,
@@ -162,6 +306,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "91f1e3cb_cb39c441",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/v2/server/server.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1540363
+      },
+      "writtenOn": "2022-07-06T16:21:04Z",
+      "side": 1,
+      "message": "Good point.\nSo far we are good  because stopContainers() is only called for shutdown cleanup.\nBut when we expose stopContainers as an API endpoint, we need to define how to errors (the error can be container does not exist). This is also related to the above start container checking containers[].\n\nAdded a TODO.",
+      "parentUuid": "8f56db39_4a1ab2df",
+      "range": {
+        "startLine": 140,
+        "startChar": 1,
+        "endLine": 140,
+        "endChar": 33
+      },
+      "revId": "71ad91be30964339f01b8304d1327aed3a02b726",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "520e35fc_29130a37",
@@ -185,6 +353,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb4684ad_45e022b8",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/v2/server/server.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1540363
+      },
+      "writtenOn": "2022-07-06T16:21:04Z",
+      "side": 1,
+      "message": "Ack The check is not necessary because the docker network remove command would return an error message anyway.\nBut we need to define the behavior if this is ever exposed as an endpoint.",
+      "parentUuid": "520e35fc_29130a37",
+      "range": {
+        "startLine": 148,
+        "startChar": 1,
+        "endLine": 148,
+        "endChar": 2
+      },
+      "revId": "71ad91be30964339f01b8304d1327aed3a02b726",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bbe2d85f_9320f64a",
@@ -198,6 +390,30 @@
       "writtenOn": "2022-07-06T06:34:01Z",
       "side": 1,
       "message": "We should not make it empty in case one or more network removal failed.",
+      "range": {
+        "startLine": 158,
+        "startChar": 1,
+        "endLine": 158,
+        "endChar": 31
+      },
+      "revId": "71ad91be30964339f01b8304d1327aed3a02b726",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31ba7872_12c58f70",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/v2/server/server.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1540363
+      },
+      "writtenOn": "2022-07-06T16:21:04Z",
+      "side": 1,
+      "message": "Added TODO.",
+      "parentUuid": "bbe2d85f_9320f64a",
       "range": {
         "startLine": 158,
         "startChar": 1,
