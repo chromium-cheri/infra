@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6711e5f_e6d40e76",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/v2/README.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2022-07-06T05:44:05Z",
+      "side": 1,
+      "message": "nit: remove space",
+      "range": {
+        "startLine": 9,
+        "startChar": 74,
+        "endLine": 9,
+        "endChar": 75
+      },
+      "revId": "803dacbf0835496c3ac97b4be410cc99450af2c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2e0b64c_50afb988",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/v2/server/controller.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2022-07-06T05:44:05Z",
+      "side": 1,
+      "message": "Will we add more universal cleanups here? for example: remove all containers",
+      "range": {
+        "startLine": 26,
+        "startChar": 22,
+        "endLine": 26,
+        "endChar": 58
+      },
+      "revId": "803dacbf0835496c3ac97b4be410cc99450af2c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "420a3b91_f62d734a",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/v2/server/controller.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2022-07-06T05:44:05Z",
+      "side": 1,
+      "message": "Does this mean same client can instantiate multiple CTR servers?",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 1
+      },
+      "revId": "803dacbf0835496c3ac97b4be410cc99450af2c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb77d119_e1568dd6",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/v2/server/controller.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2022-07-06T05:44:05Z",
+      "side": 1,
+      "message": "What is this interrupt signal? Ctrl + C?",
+      "range": {
+        "startLine": 46,
+        "startChar": 1,
+        "endLine": 46,
+        "endChar": 52
+      },
+      "revId": "803dacbf0835496c3ac97b4be410cc99450af2c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d74504b0_275cdad5",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/v2/server/server.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2022-07-06T05:44:05Z",
+      "side": 1,
+      "message": "Use-case of this?",
+      "range": {
+        "startLine": 19,
+        "startChar": 1,
+        "endLine": 19,
+        "endChar": 54
+      },
+      "revId": "803dacbf0835496c3ac97b4be410cc99450af2c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c98618ea_f2ca921c",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/v2/server/server.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2022-07-06T05:44:05Z",
+      "side": 1,
+      "message": "Is this the best way to do it? What if stdout format changes? Can we add some id verification here (most probably using regex)?",
+      "range": {
+        "startLine": 33,
+        "startChar": 1,
+        "endLine": 33,
+        "endChar": 30
+      },
+      "revId": "803dacbf0835496c3ac97b4be410cc99450af2c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
