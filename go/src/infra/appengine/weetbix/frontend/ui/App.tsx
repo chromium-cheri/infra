@@ -30,6 +30,7 @@ import NotFoundPage from './src/views/errors/not_found_page';
 import HomePageWrapper from './src/views/home/home_page_wrapper';
 import NewRulePageWrapper from './src/views/new_rule/new_rule_page_wrapper';
 import Rule from './src/views/rule/rule';
+import RulesPage from './src/views/rules/rules_page';
 import { SnackbarContextWrapper } from './src/context/snackbar_context';
 import FeedbackSnackbar from './src/components/error_snackbar/feedback_snackbar';
 
@@ -53,6 +54,7 @@ const App = () => {
             <Route path='b/:bugTracker/:id' element={<BugPageWrapper />} />
             <Route path='p/:project'>
               <Route path='rules'>
+                <Route index element={<RulesPage />} />
                 <Route path='new' element={<NewRulePageWrapper />} />
                 <Route path=':id' element={<Rule />} />
               </Route>
