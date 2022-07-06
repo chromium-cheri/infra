@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea05d0ac_0be95b30",
+        "filename": "appengine/monorail/flaskregisterpages.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2022-07-06T22:41:19Z",
+      "side": 1,
+      "message": "Why rename GroupDelete to FlaskGroupList in this CL?",
+      "range": {
+        "startLine": 209,
+        "startChar": 24,
+        "endLine": 209,
+        "endChar": 38
+      },
+      "revId": "a332297f7c16ef6b06908a78cfe051ba8c9668cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
