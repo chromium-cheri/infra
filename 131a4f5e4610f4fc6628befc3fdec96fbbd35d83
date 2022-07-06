@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "420ca8a4_f5f5f1de",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/components/rules_table/rules_table.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-07-06T06:30:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f8b64a0_730e6819",
+      "range": {
+        "startLine": 30,
+        "startChar": 72,
+        "endLine": 30,
+        "endChar": 84
+      },
+      "revId": "131a4f5e4610f4fc6628befc3fdec96fbbd35d83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ab3dd46b_ca18c258",
@@ -58,6 +82,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbd5af26_93437d7f",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/components/rules_table/rules_table.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-07-06T06:30:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab3dd46b_ca18c258",
+      "revId": "131a4f5e4610f4fc6628befc3fdec96fbbd35d83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a68dd04d_95859a2d",
@@ -71,6 +113,24 @@
       "writtenOn": "2022-07-06T04:11:20Z",
       "side": 1,
       "message": "you should have some indication this is clickable without hovering, both from a discoverability perspective, and also that hover doesn\u0027t work at all on touch devices.",
+      "revId": "131a4f5e4610f4fc6628befc3fdec96fbbd35d83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc15140a_3b27f7d2",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/components/rules_table/styles.css",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-07-06T06:30:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a68dd04d_95859a2d",
       "revId": "131a4f5e4610f4fc6628befc3fdec96fbbd35d83",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

@@ -16,6 +16,24 @@
       "message": "Was this removed intentionally?",
       "revId": "741cd03c9f3a41161ba47356597c6d274dd09d2a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77f76611_d8cc7dbe",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/shared_elements/title_bar.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-07-06T06:30:19Z",
+      "side": 0,
+      "message": "Yes, the button is on the rules page. I think it makes more sense there.\nWe can also stick it on the cluster listing page in future if that is seen as useful.",
+      "parentUuid": "6f193cab_663864e4",
+      "revId": "741cd03c9f3a41161ba47356597c6d274dd09d2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
