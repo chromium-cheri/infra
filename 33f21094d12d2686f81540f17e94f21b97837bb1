@@ -33,6 +33,24 @@
       "message": "Very minor: should we place a next-tag comment like this: \nhttp://cs/chromium_infra/go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/dut_state.proto;l\u003d17;rcl\u003d741cd03c9f3a41161ba47356597c6d274dd09d2a",
       "revId": "33f21094d12d2686f81540f17e94f21b97837bb1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d8a4180_80439140",
+        "filename": "go/src/infra/cros/karte/api/action.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-07-06T17:21:44Z",
+      "side": 1,
+      "message": "Karte doesn\u0027t use `next tag` comments. I was talking to Allen a long time ago about whether to use them or not. He said not to because there isn\u0027t an automatic way to detect whether they are up to date or not and the information can technically be inferred from the proto schema. I think. I could be misremembering the rationale.",
+      "parentUuid": "0a58a7d9_2226bf9d",
+      "revId": "33f21094d12d2686f81540f17e94f21b97837bb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
