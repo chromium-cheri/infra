@@ -70,6 +70,30 @@
       },
       "revId": "09d61e53628f63aed89e87e53dd66241f31323a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfe625e6_abe2477e",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/firmware/firmware.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-07-06T19:02:53Z",
+      "side": 1,
+      "message": "Trying to reduce duplicate snippet when possible, I\u0027ll rename it to getSshRunner in the next CL.",
+      "parentUuid": "08f65d85_3abc0d17",
+      "range": {
+        "startLine": 199,
+        "startChar": 0,
+        "endLine": 205,
+        "endChar": 1
+      },
+      "revId": "09d61e53628f63aed89e87e53dd66241f31323a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
