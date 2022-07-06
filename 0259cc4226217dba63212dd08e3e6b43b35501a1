@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b61c4738_378308a6",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/api/container_service.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2022-07-06T06:52:26Z",
+      "side": 1,
+      "message": "add container_image to container message use that here? Or create a new message container_info (name, image) and use that?",
+      "range": {
+        "startLine": 85,
+        "startChar": 2,
+        "endLine": 91,
+        "endChar": 29
+      },
+      "revId": "0259cc4226217dba63212dd08e3e6b43b35501a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d75e4804_63f59497",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/api/container_service.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2022-07-06T06:52:26Z",
+      "side": 1,
+      "message": "Same as previous comment: add container_image to container message use that here? Or create a new message container_info (name, image) and use that?",
+      "range": {
+        "startLine": 120,
+        "startChar": 0,
+        "endLine": 126,
+        "endChar": 29
+      },
+      "revId": "0259cc4226217dba63212dd08e3e6b43b35501a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a96ed7f5_123917c8",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/v2/templates/placeholder.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2022-07-06T06:52:26Z",
+      "side": 1,
+      "message": "Make this constant",
+      "range": {
+        "startLine": 35,
+        "startChar": 40,
+        "endLine": 35,
+        "endChar": 49
+      },
+      "revId": "0259cc4226217dba63212dd08e3e6b43b35501a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "385886e8_d1a6d1e8",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/v2/templates/placeholder.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2022-07-06T06:52:26Z",
+      "side": 1,
+      "message": "Make this constant",
+      "range": {
+        "startLine": 38,
+        "startChar": 40,
+        "endLine": 38,
+        "endChar": 52
+      },
+      "revId": "0259cc4226217dba63212dd08e3e6b43b35501a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb474c83_e3591d3a",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/v2/templates/template.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2022-07-06T06:52:26Z",
+      "side": 1,
+      "message": "Use type switch here and other places in this file:\nhttps://developers.google.com/protocol-buffers/docs/reference/go-generated#oneof",
+      "range": {
+        "startLine": 23,
+        "startChar": 1,
+        "endLine": 31,
+        "endChar": 41
+      },
+      "revId": "0259cc4226217dba63212dd08e3e6b43b35501a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
