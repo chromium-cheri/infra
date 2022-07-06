@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "378dc2b1_0f42303c",
+        "filename": "go/src/infra/cmd/shivas/internal/swarming/cmds/audit_duts.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-07-06T22:35:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56696853_9176a91f",
+      "revId": "6672a7986e50743435cfe99e70a542d43a776c1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "192aa07d_581bbddc",
@@ -58,6 +76,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9189af0f_b64d6f80",
+        "filename": "go/src/infra/cmd/shivas/internal/swarming/cmds/audit_duts.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-07-06T22:35:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "192aa07d_581bbddc",
+      "range": {
+        "startLine": 109,
+        "startChar": 3,
+        "endLine": 113,
+        "endChar": 4
+      },
+      "revId": "6672a7986e50743435cfe99e70a542d43a776c1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6ec85810_6b38d5ef",
@@ -71,6 +113,24 @@
       "writtenOn": "2022-07-01T17:43:12Z",
       "side": 1,
       "message": "if we planning access to the map from outside then i think we need convert it to the function\n```\nfunc BuilderName(taskname) string\n```\n\nand if not specified we can return custom as default",
+      "revId": "6672a7986e50743435cfe99e70a542d43a776c1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e4740df_58ff3622",
+        "filename": "go/src/infra/cros/recovery/tasknames/tasknames.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-07-06T22:35:34Z",
+      "side": 1,
+      "message": "I need to make some bigger changes related to showing task names. I don\u0027t want to make those changes part of this CL though.",
+      "parentUuid": "6ec85810_6b38d5ef",
       "revId": "6672a7986e50743435cfe99e70a542d43a776c1a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
