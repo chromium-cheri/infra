@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "59903e0b_19184215",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2022-07-06T23:18:37Z",
+      "side": 1,
+      "message": "I\u0027m not sure why OWNERS cleanup tried to remove martinss@\n\nbetter to file a bug in the Infra\u003eSecurity component not to remove from OWNERS those who are leaving to mission control ?",
+      "parentUuid": "a306c492_f3d760a4",
+      "revId": "32715f96c46d4492f74f63b653fbe0ed26cdac0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f2ab7cdb_1ca6d8d5",
