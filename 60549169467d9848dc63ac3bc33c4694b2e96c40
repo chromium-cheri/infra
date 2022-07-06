@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "50912aab_173cda06",
+        "filename": "go/src/infra/cmd/shivas/utils/schedulingunit/su_utility.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-07-06T16:33:02Z",
+      "side": 1,
+      "message": "This is more like the configuration for strict primary dut SU. We will introduce --expose-type flag in the next CL for user to customize the dimensions. We will reorganize this part and merge the duplicated configurations into something like DefaultSUDims(). Is it ok we update it in the next cl?",
+      "parentUuid": "354e41e2_48b0f1fb",
+      "range": {
+        "startLine": 142,
+        "startChar": 0,
+        "endLine": 150,
+        "endChar": 2
+      },
+      "revId": "60549169467d9848dc63ac3bc33c4694b2e96c40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1d80e166_0de1181d",
         "filename": "go/src/infra/cmd/shivas/utils/schedulingunit/su_utility.go",
         "patchSetId": 1
@@ -54,6 +78,30 @@
       "writtenOn": "2022-07-02T05:49:53Z",
       "side": 1,
       "message": "duplicated codes",
+      "range": {
+        "startLine": 156,
+        "startChar": 0,
+        "endLine": 161,
+        "endChar": 2
+      },
+      "revId": "60549169467d9848dc63ac3bc33c4694b2e96c40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "659786ae_7be0a716",
+        "filename": "go/src/infra/cmd/shivas/utils/schedulingunit/su_utility.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-07-06T16:33:02Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1d80e166_0de1181d",
       "range": {
         "startLine": 156,
         "startChar": 0,
@@ -77,6 +125,30 @@
       "writtenOn": "2022-07-02T05:49:53Z",
       "side": 1,
       "message": "1) for all labels for the primary DUT, we will expose them for camerabox?\n2) No conjunctionLabels like other SU?",
+      "range": {
+        "startLine": 163,
+        "startChar": 0,
+        "endLine": 175,
+        "endChar": 2
+      },
+      "revId": "60549169467d9848dc63ac3bc33c4694b2e96c40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae5332db_e317aa02",
+        "filename": "go/src/infra/cmd/shivas/utils/schedulingunit/su_utility.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-07-06T16:33:02Z",
+      "side": 1,
+      "message": "1) Yes. For the strict primary dut mode, we will only expose primary dut labels for camerabox scheduling unit\n\n2) Yes, no conjunctionLabels for strict primary mode. We will introduce -expose-type flag to let user customize the exposed labels, including conjunctionLabels.",
+      "parentUuid": "b559bf2b_eb1cfbe6",
       "range": {
         "startLine": 163,
         "startChar": 0,
