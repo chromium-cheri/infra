@@ -8,8 +8,12 @@
 package main
 
 import (
+	"archive/tar"
+	"bytes"
 	"encoding/base64"
+	"fmt"
 	"io"
+	"net/http"
 	"net/http/httptest"
 	"strings"
 	"testing"
@@ -60,6 +64,122 @@ func TestDownloadHAndler(t *testing.T) {
 	res = w.Result()
 	if res.StatusCode != 404 {
 		t.Errorf("Status code expect %d but got %d ", 404, res.StatusCode)
+	}
+
+}
+func TestHandlers(t *testing.T) {
+	t.Parallel()
+	content := "this is the content"
+	gsa := &archiveServer{
+		gsClient: fakeGSClient{
+			objects: map[string]*fakeGSObject{
+				"bucket/path/to/file": {
+					exists: true,
+					attrs: &storage.ObjectAttrs{
+						Size:        int64(len(content)),
+						ContentType: "text",
+						MD5:         []byte(content),
+						CRC32C:      uint32(1984),
+					},
+					content: content,
+				},
+			},
+		},
+	}
+	mux := http.NewServeMux()
+	mux.HandleFunc("/download/", gsa.downloadHandler)
+	s := httptest.NewServer(mux)
+	defer s.Close()
+	res, err := http.Get(fmt.Sprintf("%s%s", s.URL, "/download/bucket/path/to/file"))
+	if err != nil {
+		t.Errorf("expect nil, but got %s", err)
+	}
+	if res.StatusCode != 200 {
+		t.Errorf("Status code expect %d but got %d ", 200, res.StatusCode)
+	}
+	if res.ContentLength != int64(len(content)) {
+		t.Errorf("Content length expect %d but got %d ", 99, res.ContentLength)
+	}
+	defer res.Body.Close()
+	body, err := io.ReadAll(res.Body)
+	if err != nil {
+		t.Errorf("err expect nil but got %s", err.Error())
+	}
+	if b := string(body); b != "this is the content" {
+		t.Errorf("Body expect `this is the content` but got %s", b)
+	}
+
+	res, err = http.Get(fmt.Sprintf("%s%s", s.URL, "/download/wrong-bucket/path/to/file"))
+	if res.StatusCode != 404 {
+		t.Errorf("Status code expect %d but got %d ", 404, res.StatusCode)
+	}
+
+}
+
+func TestExtracHandler(t *testing.T) {
+	t.Parallel()
+	files := map[string]string{
+		"f1.txt": "this is file1",
+		"f2.txt": "this is file2",
+		"f3.txt": "this is file3",
+	}
+	var buf bytes.Buffer
+	tw := tar.NewWriter(&buf)
+	defer tw.Close()
+	for name, content := range files {
+		hdr := &tar.Header{
+			Name: name,
+			Mode: 0600,
+			Size: int64(len(content)),
+		}
+		if err := tw.WriteHeader(hdr); err != nil {
+			t.Errorf("error writing header: %s", err)
+			return
+		}
+		if _, err := tw.Write([]byte(content)); err != nil {
+			t.Errorf("error writing content: %s", err)
+			return
+		}
+	}
+
+	objects := map[string]*fakeGSObject{
+		"bucket2/extract.tar": {
+			exists: true,
+			attrs: &storage.ObjectAttrs{
+				Size:        int64(len(buf.String())),
+				ContentType: "tar",
+			},
+			content: buf.String(),
+		},
+	}
+	gsa := &archiveServer{
+		gsClient: fakeGSClient{
+			objects: objects,
+		},
+	}
+	mux := http.NewServeMux()
+	mux.HandleFunc("/extract/", gsa.extractHandler)
+	mux.HandleFunc("/download/", gsa.downloadHandler)
+	s := httptest.NewServer(mux)
+	defer s.Close()
+	gsa.cacheServerURL = s.URL
+	res, err := http.Get(fmt.Sprintf("%s%s", s.URL, "/extract/bucket2/extract.tar?file=f1.txt"))
+	if err != nil {
+		t.Errorf("expect nil, but got %s", err)
+	}
+	if res.StatusCode != 200 {
+		t.Errorf("Status code expect %d but got %d ", 200, res.StatusCode)
+	}
+	if res.ContentLength != int64(len(files["f1.txt"])) {
+		t.Errorf("Content length expect %d but got %d ", 99, res.ContentLength)
+	}
+	defer res.Body.Close()
+	body, err := io.ReadAll(res.Body)
+	if err != nil {
+		t.Errorf("err expect nil but got %s", err.Error())
+	}
+	if b := string(body); b != files["f1.txt"] {
+		t.Errorf("Body expect `%s` but got %s", files["f1.txt"], b)
 	}
 
 }
