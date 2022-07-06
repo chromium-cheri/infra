@@ -133,6 +133,24 @@
       "parentUuid": "6ec85810_6b38d5ef",
       "revId": "6672a7986e50743435cfe99e70a542d43a776c1a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "afdf658b_6c0882e6",
+        "filename": "go/src/infra/cros/recovery/tasknames/tasknames.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-07-06T22:37:40Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5e4740df_58ff3622",
+      "revId": "6672a7986e50743435cfe99e70a542d43a776c1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
