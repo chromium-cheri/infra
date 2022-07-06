@@ -21,6 +21,8 @@ describe('asset reducer', () => {
     assetResourcesToSave: [AssetResourceModel.defaultEntity()],
     assetResourcesToDelete: [],
     assetSpinRecord: '',
+    defaultResources: [],
+    fetchResourceStatus: 'idle',
   };
   it('should handle initial state', () => {
     expect(assetReducer(undefined, { type: 'unknown' })).toEqual(initialState);
