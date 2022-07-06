@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b360b51d_8fae933d",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/servod/stop_servod_cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-07-06T20:27:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0032a838_7ea93120",
+      "revId": "0eb408737cf98640626d9e28f5c79c04b184ce1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f0cd561f_95fe410d",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-07-06T17:28:20Z",
       "side": 1,
       "message": "Please remove blank line.",
+      "revId": "0eb408737cf98640626d9e28f5c79c04b184ce1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55ac5d75_dc9af2b3",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/servod/stop_servod_cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-07-06T20:27:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f0cd561f_95fe410d",
       "revId": "0eb408737cf98640626d9e28f5c79c04b184ce1b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "54e3ff48_d62dee67",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/servod/stop_servod_cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-07-06T20:27:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5273c956_09843f23",
+      "revId": "0eb408737cf98640626d9e28f5c79c04b184ce1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9574631a_440c67c7",
@@ -69,6 +123,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "03caaeb8_9af2ce5c",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/servod/stop_servod_cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-07-06T20:27:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9574631a_440c67c7",
+      "revId": "0eb408737cf98640626d9e28f5c79c04b184ce1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "26b28554_170999bb",
@@ -82,6 +154,24 @@
       "writtenOn": "2022-07-06T17:28:20Z",
       "side": 1,
       "message": "Consider returning an error, like `errors.New(\"not yet implemented\")`. I also recommend using the luci error wrapped go.chromium.org/luci/common/errors . It has tags, `error.Annotate(...)` and `error.Reason(...)` and probably some other stuff. It also re-exports everything in the builtin errors AFAICT.\n\nThe reason to return an error here is that a) `Run` will print it and b) it will cause the overall command to exit nonzero. I consider not doing something because it isn\u0027t implemented to be a type of failure rather than a type of success.",
+      "revId": "0eb408737cf98640626d9e28f5c79c04b184ce1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c46242d2_59aae552",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/servod/stop_servod_cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-07-06T20:27:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "26b28554_170999bb",
       "revId": "0eb408737cf98640626d9e28f5c79c04b184ce1b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
