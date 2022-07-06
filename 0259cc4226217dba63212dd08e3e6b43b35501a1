@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3b4e8d3_9182a257",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/api/container_service.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1540363
+      },
+      "writtenOn": "2022-07-06T17:21:05Z",
+      "side": 1,
+      "message": "The principles I have been following: this generic request represents a docker run command, which treats image as a single argument.\nSo if a client calls the generic endpoint, it is up to the client to compose the request as specified by the API.\n\nOn the contrary, the templated request is to make the client easy. So if it is easier for client to supply an existing object (with registry, image name, tag/hash etc), we should do it there. And it is the template processors\u0027 job to do the translation.",
+      "parentUuid": "b61c4738_378308a6",
+      "range": {
+        "startLine": 85,
+        "startChar": 2,
+        "endLine": 91,
+        "endChar": 29
+      },
+      "revId": "0259cc4226217dba63212dd08e3e6b43b35501a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d75e4804_63f59497",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-07-06T06:52:26Z",
       "side": 1,
       "message": "Same as previous comment: add container_image to container message use that here? Or create a new message container_info (name, image) and use that?",
+      "range": {
+        "startLine": 120,
+        "startChar": 0,
+        "endLine": 126,
+        "endChar": 29
+      },
+      "revId": "0259cc4226217dba63212dd08e3e6b43b35501a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d0f8940_eefb3156",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/api/container_service.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1540363
+      },
+      "writtenOn": "2022-07-06T17:21:05Z",
+      "side": 1,
+      "message": "See the above comment. Generic and templated endpoints serve different purposes. We can do it here, but not the generic one.",
+      "parentUuid": "d75e4804_63f59497",
       "range": {
         "startLine": 120,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d24f40b_41562db2",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/v2/templates/placeholder.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1540363
+      },
+      "writtenOn": "2022-07-06T17:21:05Z",
+      "side": 1,
+      "message": "Added TODO above.",
+      "parentUuid": "a96ed7f5_123917c8",
+      "range": {
+        "startLine": 35,
+        "startChar": 40,
+        "endLine": 35,
+        "endChar": 49
+      },
+      "revId": "0259cc4226217dba63212dd08e3e6b43b35501a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "385886e8_d1a6d1e8",
@@ -93,6 +165,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9801c4c3_7b8748f0",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/v2/templates/placeholder.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1540363
+      },
+      "writtenOn": "2022-07-06T17:21:05Z",
+      "side": 1,
+      "message": "Added TODO above.",
+      "parentUuid": "385886e8_d1a6d1e8",
+      "range": {
+        "startLine": 38,
+        "startChar": 40,
+        "endLine": 38,
+        "endChar": 52
+      },
+      "revId": "0259cc4226217dba63212dd08e3e6b43b35501a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cb474c83_e3591d3a",
@@ -106,6 +202,30 @@
       "writtenOn": "2022-07-06T06:52:26Z",
       "side": 1,
       "message": "Use type switch here and other places in this file:\nhttps://developers.google.com/protocol-buffers/docs/reference/go-generated#oneof",
+      "range": {
+        "startLine": 23,
+        "startChar": 1,
+        "endLine": 31,
+        "endChar": 41
+      },
+      "revId": "0259cc4226217dba63212dd08e3e6b43b35501a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a873bf7_3e1e6ef6",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/v2/templates/template.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1540363
+      },
+      "writtenOn": "2022-07-06T17:21:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb474c83_e3591d3a",
       "range": {
         "startLine": 23,
         "startChar": 1,
