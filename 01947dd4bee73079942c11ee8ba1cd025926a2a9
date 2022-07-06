@@ -34,6 +34,24 @@
       "parentUuid": "7990f2d8_d6105542",
       "revId": "01947dd4bee73079942c11ee8ba1cd025926a2a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7015aeec_39211856",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-07-06T18:25:23Z",
+      "side": 1,
+      "message": "I see.\n\nWhen I face situations like this, I stack the CLs to get around this.",
+      "parentUuid": "fe2ba719_b630589f",
+      "revId": "01947dd4bee73079942c11ee8ba1cd025926a2a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
