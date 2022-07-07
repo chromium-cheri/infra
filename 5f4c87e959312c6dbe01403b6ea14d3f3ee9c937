@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7a4591a_7f264c2f",
+        "filename": "go/src/infra/cros/recovery/config/config_servo.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-07-07T02:34:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b6465ef6_ccbaadf6",
+      "range": {
+        "startLine": 67,
+        "startChar": 3,
+        "endLine": 67,
+        "endChar": 26
+      },
+      "revId": "5f4c87e959312c6dbe01403b6ea14d3f3ee9c937",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "68267fba_158a83e6",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-07-01T17:46:43Z",
       "side": 1,
       "message": "as the  action is part of servo the default host to check for ssh is servo-host! not DUT. i think we need move it to the cros plan of specify another action which check it for DUT (`\"DUT is SSHable\"`)",
+      "range": {
+        "startLine": 1087,
+        "startChar": 4,
+        "endLine": 1089,
+        "endChar": 6
+      },
+      "revId": "5f4c87e959312c6dbe01403b6ea14d3f3ee9c937",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b0cbd1f_8cfb99bd",
+        "filename": "go/src/infra/cros/recovery/config/config_servo.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1089,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-07-07T02:34:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "68267fba_158a83e6",
       "range": {
         "startLine": 1087,
         "startChar": 4,
