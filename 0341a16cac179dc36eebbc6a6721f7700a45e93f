@@ -16,6 +16,23 @@
       "message": "Fixed dry run build issue from previous patchset and resolved merge-conflict after unit tests for AssetSlice and AssetInstanceSlice is merged.",
       "revId": "0341a16cac179dc36eebbc6a6721f7700a45e93f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "476c8904_e00e6283",
+        "filename": "go/src/infra/appengine/poros/api/service/assetHandler_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1518687
+      },
+      "writtenOn": "2022-07-07T15:39:02Z",
+      "side": 1,
+      "message": "\"Alias Name\" is confusing, Please change the resource name to \"Mocked Resource\" or something else.",
+      "revId": "0341a16cac179dc36eebbc6a6721f7700a45e93f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
