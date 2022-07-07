@@ -33,6 +33,24 @@
       "message": "\"Alias Name\" is confusing, Please change the resource name to \"Mocked Resource\" or something else.",
       "revId": "0341a16cac179dc36eebbc6a6721f7700a45e93f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54b67d1e_84ecd26a",
+        "filename": "go/src/infra/appengine/poros/api/service/assetHandler_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1543957
+      },
+      "writtenOn": "2022-07-07T17:09:46Z",
+      "side": 1,
+      "message": "Thanks for pointing it out! I made some changes to this test case by updating the naming and some assertions.",
+      "parentUuid": "476c8904_e00e6283",
+      "revId": "0341a16cac179dc36eebbc6a6721f7700a45e93f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
