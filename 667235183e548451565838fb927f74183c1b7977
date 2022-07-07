@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f729981e_1cb9c8e6",
+        "filename": "appengine/monorail/framework/gcs_helpers.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-07-07T23:31:50Z",
+      "side": 1,
+      "message": "We\u0027ll need to strip the leading slash from the `object_id` to work with existing object_ids stored in the database.",
+      "range": {
+        "startLine": 60,
+        "startChar": 25,
+        "endLine": 60,
+        "endChar": 34
+      },
+      "revId": "667235183e548451565838fb927f74183c1b7977",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4bf905fa_b29e2e72",
+        "filename": "appengine/monorail/framework/gcs_helpers.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-07-07T23:31:50Z",
+      "side": 1,
+      "message": "Could you avoid this `patch()` call if you set `content_disposition` before calling `upload_from_string()`?",
+      "range": {
+        "startLine": 82,
+        "startChar": 4,
+        "endLine": 82,
+        "endChar": 16
+      },
+      "revId": "667235183e548451565838fb927f74183c1b7977",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48988e50_dd66367a",
+        "filename": "appengine/monorail/framework/gcs_helpers.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-07-07T23:31:50Z",
+      "side": 1,
+      "message": "Unfortunately there\u0027s a data migration issue: the existing blob names are stored in the database with the leading slash. So for backwards compatibility, the blob_name we want to return here should also contain the leading slash.",
+      "range": {
+        "startLine": 103,
+        "startChar": 0,
+        "endLine": 103,
+        "endChar": 18
+      },
+      "revId": "667235183e548451565838fb927f74183c1b7977",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2b17e99_6f4f12e8",
+        "filename": "appengine/monorail/framework/gcs_helpers.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-07-07T23:31:50Z",
+      "side": 1,
+      "message": "Will need to strip leading slash from blob name.",
+      "range": {
+        "startLine": 185,
+        "startChar": 29,
+        "endLine": 185,
+        "endChar": 38
+      },
+      "revId": "667235183e548451565838fb927f74183c1b7977",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b4997fe_161bd5ac",
+        "filename": "appengine/monorail/framework/gcs_helpers.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-07-07T23:31:50Z",
+      "side": 1,
+      "message": "nit: redundant assignment",
+      "range": {
+        "startLine": 195,
+        "startChar": 0,
+        "endLine": 195,
+        "endChar": 40
+      },
+      "revId": "667235183e548451565838fb927f74183c1b7977",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
