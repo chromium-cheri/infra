@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a73154b_e57f239d",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/servod/servod_container_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2022-07-07T14:53:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d013917d_f3599102",
+      "revId": "f66bc60cccf87c875fe74dd2a619d1892b27d4da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1514f218_eff52f9c",
@@ -48,6 +66,24 @@
       "writtenOn": "2022-07-07T03:45:26Z",
       "side": 1,
       "message": "Please remove newline.",
+      "revId": "f66bc60cccf87c875fe74dd2a619d1892b27d4da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2d8573a_3dfeb732",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/servod/servod_container_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2022-07-07T14:53:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1514f218_eff52f9c",
       "revId": "f66bc60cccf87c875fe74dd2a619d1892b27d4da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca484c79_ea4d41f2",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/servod/stop_servod_cmd.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2022-07-07T14:53:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "50181387_a87d2d5f",
+      "revId": "f66bc60cccf87c875fe74dd2a619d1892b27d4da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "05d6433c_eb821f47",
@@ -86,6 +140,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cadafed2_53b118ec",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/servod/stop_servod_cmd.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2022-07-07T14:53:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "05d6433c_eb821f47",
+      "revId": "f66bc60cccf87c875fe74dd2a619d1892b27d4da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ac46b21a_b65ddfde",
@@ -99,6 +171,24 @@
       "writtenOn": "2022-07-07T03:45:26Z",
       "side": 1,
       "message": "Please inline the variable `ef`.",
+      "revId": "f66bc60cccf87c875fe74dd2a619d1892b27d4da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68cb40fd_f98977c0",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/servod/stop_servod_cmd.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2022-07-07T14:53:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac46b21a_b65ddfde",
       "revId": "f66bc60cccf87c875fe74dd2a619d1892b27d4da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -122,6 +212,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "626ef04b_9bbd66e4",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/servod/stop_servod_cmd.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2022-07-07T14:53:39Z",
+      "side": 1,
+      "message": "Struggled a bit with naming, essentially what my mental model is\n- Run: wraps overall execution with exit code, printing errors\n- innerRun: coordinates all of the clients, context, validates command\n- \u003cthis func\u003e: uses those clients to execute actual business logic\n\nSo in my mind this function was running the command once the clients had been \"orchestrated\". Renamed to `runCmdWithClients` to be a bit more clear but not really sold on either name",
+      "parentUuid": "2ac6d789_116d9d61",
+      "revId": "f66bc60cccf87c875fe74dd2a619d1892b27d4da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a44b2198_84967f5e",
         "filename": "go/src/infra/cros/cmd/satlab/internal/servod/stop_servod_cmd_test.go",
         "patchSetId": 3
@@ -133,6 +241,24 @@
       "writtenOn": "2022-07-07T03:45:26Z",
       "side": 1,
       "message": "For even more parallelism, you can use a subtest here and call t.Parallel() inside.\n\n```\nfor _, tc :\u003d range tests {\n   tc :\u003d tc // needed to avoid multiple test closing over the same variable\n   t.Run(tc.name, func (t *testing.T) {\n     t.Parallel()\n     // ...\n   }\n}\n```",
+      "revId": "f66bc60cccf87c875fe74dd2a619d1892b27d4da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "978bcc56_b61c7189",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/servod/stop_servod_cmd_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2022-07-07T14:53:39Z",
+      "side": 1,
+      "message": "Done, nice ty",
+      "parentUuid": "a44b2198_84967f5e",
       "revId": "f66bc60cccf87c875fe74dd2a619d1892b27d4da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -154,6 +280,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4a78568_fc895dc8",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/site/site.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2022-07-07T14:53:39Z",
+      "side": 1,
+      "message": "Done, got distracted by the fun of go\u0027s if statement syntax :)",
+      "parentUuid": "b8154178_d895db15",
+      "revId": "f66bc60cccf87c875fe74dd2a619d1892b27d4da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b7f3d247_0420da7e",
@@ -167,6 +311,24 @@
       "writtenOn": "2022-07-07T03:45:26Z",
       "side": 1,
       "message": "You can use another level of subtest here with more parallelism.",
+      "revId": "f66bc60cccf87c875fe74dd2a619d1892b27d4da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d246cbd_dd4d5ffc",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/site/site_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2022-07-07T14:53:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b7f3d247_0420da7e",
       "revId": "f66bc60cccf87c875fe74dd2a619d1892b27d4da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
