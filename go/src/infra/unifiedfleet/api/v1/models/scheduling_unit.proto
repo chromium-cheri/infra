@@ -44,6 +44,17 @@ message SchedulingUnit {
             type: "unified-fleet-system.appspot.com/MachineLSE"
       }
   ];
+  enum ExposeType {
+      UNKNOWN = 0;
+      // default expose board and model of all duts and lables that are intersection of all duts.
+      DEFAULT = 1;
+      // default_plus_primary expose board and model of all duts and lables of primary dut only.
+      DEFAULT_PLUS_PRIMARY = 2;
+      // default_primary_only expose board and model and lables of primary dut only.
+      STRICTLY_PRIMARY_ONLY = 3;
+  };
+  // expose type of scheduling unit labels.
+  ExposeType expose_type = 9;
 }
 
 enum SchedulingUnitType {
