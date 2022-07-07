@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41a63d65_2676301d",
+        "filename": "go/src/infra/cmd/shivas/utils/schedulingunit/su_utility.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-07-07T23:41:17Z",
+      "side": 0,
+      "message": "With expose type flag introduced, I removed SchedulingUnitPrimaryDutDimensions() and merge the customization back in SchedulingUnitDimensions().",
+      "revId": "aad8b1b2afc754bb499b1140157c1d311ace51ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
