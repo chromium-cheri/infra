@@ -958,6 +958,25 @@ func servoHostV3RebootExec(ctx context.Context, info *execs.ExecInfo) error {
 	return nil
 }
 
+// logTypeCStatus logs the type-C status from the DUT's perspective.
+func logTypeCStatus(ctx context.Context, info *execs.ExecInfo) error {
+	const status0 = "ectool typecstatus 0"
+	const status1 = "ectool typecstatus 1"
+	run := info.NewRunner(info.RunArgs.DUT.Name)
+	out, err := run(ctx, time.Minute, status0)
+	if err != nil {
+		return errors.Annotate(err, "log type C status").Err()
+	}
+	log.Infof(ctx, "(%s) %s", status0, out)
+	run(ctx, time.Minute, status0)
+	out, err = run(ctx, time.Minute, status1)
+	if err != nil {
+		return errors.Annotate(err, "log type C statuss").Err()
+	}
+	log.Infof(ctx, "(%s) %s", status1, out)
+	return nil
+}
+
 func init() {
 	execs.Register("servo_host_servod_init", servodInitActionExec)
 	execs.Register("servo_host_servod_stop", servodStopActionExec)
@@ -981,4 +1000,5 @@ func init() {
 	execs.Register("servo_power_state_reset", servoPowerStateResetExec)
 	execs.Register("servo_power_cycle_root_servo", servoPowerCycleRootServoExec)
 	execs.Register("servo_host_v3_reboot", servoHostV3RebootExec)
+	execs.Register("log_typec_status", logTypeCStatus)
 }
