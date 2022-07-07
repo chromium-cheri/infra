@@ -34,6 +34,24 @@
       "parentUuid": "792088e7_756ef491",
       "revId": "ef37708bd5ec74142ca2bc69168e776dc2c1dc69",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48815654_18222497",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-07-07T21:39:21Z",
+      "side": 1,
+      "message": "It was also used here in this now-abandoned CL higher in the stack: https://chromium-review.googlesource.com/c/infra/infra/+/3751424",
+      "parentUuid": "035a8d64_f384690b",
+      "revId": "ef37708bd5ec74142ca2bc69168e776dc2c1dc69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
