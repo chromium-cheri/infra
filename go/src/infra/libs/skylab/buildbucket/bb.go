@@ -41,7 +41,7 @@ type Client interface {
 	// ScheduleLabpackTask schedules a labpack task.
 	ScheduleLabpackTask(ctx context.Context, params *ScheduleLabpackTaskParams) (string, int64, error)
 	// BuildURL constructs the URL to a build with the given ID.
-	BuildURL(buildID int64) string
+	// BuildURL(buildID int64) string
 }
 
 // ClientImpl is the implementation of the Client interface.
