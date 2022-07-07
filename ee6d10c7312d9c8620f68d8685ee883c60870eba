@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a045671d_5feabcb5",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/servod/stop_servod_cmd_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2022-07-07T19:21:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "02b6e374_1a7cc675",
+      "range": {
+        "startLine": 45,
+        "startChar": 12,
+        "endLine": 45,
+        "endChar": 39
+      },
+      "revId": "ee6d10c7312d9c8620f68d8685ee883c60870eba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "43f0e993_97bf19be",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-07-07T18:55:40Z",
       "side": 1,
       "message": "nit: usually the name of the test is given as a field in the test struct, so the struct is something like `type whatever struct { name string; in string; out bool }`.\n\nI don\u0027t know whether this is an actual guideline though. I copied some table-driven test that did it this way in the distant past and the habit stuck.\n\nUp to you.",
+      "range": {
+        "startLine": 35,
+        "startChar": 2,
+        "endLine": 35,
+        "endChar": 55
+      },
+      "revId": "ee6d10c7312d9c8620f68d8685ee883c60870eba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31c5eaa7_bf57cb60",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/site/site_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2022-07-07T19:21:08Z",
+      "side": 1,
+      "message": "Done, after thinking more on it I prefer adding `name` field as it prevents laziness by forcing me to explain each test case",
+      "parentUuid": "43f0e993_97bf19be",
       "range": {
         "startLine": 35,
         "startChar": 2,

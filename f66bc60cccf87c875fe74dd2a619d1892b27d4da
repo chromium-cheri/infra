@@ -246,6 +246,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b85b9327_fc228a5e",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/servod/stop_servod_cmd.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2022-07-07T19:21:08Z",
+      "side": 1,
+      "message": "Ack, appreciate the explicit preference between the two names. Agreed on `orchestration` being dicey",
+      "parentUuid": "93b77dae_969500f8",
+      "revId": "f66bc60cccf87c875fe74dd2a619d1892b27d4da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a44b2198_84967f5e",
