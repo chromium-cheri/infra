@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "df000a7b_48d40e02",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/servod/stop_servod_cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2022-07-07T17:29:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0032a838_7ea93120",
+      "revId": "0eb408737cf98640626d9e28f5c79c04b184ce1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f0cd561f_95fe410d",
@@ -64,6 +82,24 @@
         "id": 1351748
       },
       "writtenOn": "2022-07-06T20:27:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f0cd561f_95fe410d",
+      "revId": "0eb408737cf98640626d9e28f5c79c04b184ce1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a01b5666_0e074c2c",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/servod/stop_servod_cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2022-07-07T17:29:18Z",
       "side": 1,
       "message": "Done",
       "parentUuid": "f0cd561f_95fe410d",
@@ -106,6 +142,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b8b441e_bbd64e5c",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/servod/stop_servod_cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2022-07-07T17:29:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5273c956_09843f23",
+      "revId": "0eb408737cf98640626d9e28f5c79c04b184ce1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9574631a_440c67c7",
@@ -141,6 +195,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6f16773_106a2a75",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/servod/stop_servod_cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2022-07-07T17:29:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9574631a_440c67c7",
+      "revId": "0eb408737cf98640626d9e28f5c79c04b184ce1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "26b28554_170999bb",
@@ -169,6 +241,24 @@
         "id": 1351748
       },
       "writtenOn": "2022-07-06T20:27:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "26b28554_170999bb",
+      "revId": "0eb408737cf98640626d9e28f5c79c04b184ce1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b118d2e_d537427b",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/servod/stop_servod_cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2022-07-07T17:29:18Z",
       "side": 1,
       "message": "Done",
       "parentUuid": "26b28554_170999bb",
