@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea990d5e_fddb722e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-07-07T22:18:51Z",
+      "side": 1,
+      "message": "LGTM % comment",
+      "revId": "e8d2ca1270a4bab7fd554e2043f050522d2a4dfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9416e872_e0f22a74",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/site/site_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-07-07T22:18:51Z",
+      "side": 1,
+      "message": "Please remove this comment.",
+      "range": {
+        "startLine": 35,
+        "startChar": 11,
+        "endLine": 35,
+        "endChar": 39
+      },
+      "revId": "e8d2ca1270a4bab7fd554e2043f050522d2a4dfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
