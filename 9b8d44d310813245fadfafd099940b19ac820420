@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed36e527_327812fe",
+        "filename": "go/src/infra/libs/skylab/buildbucket/bb.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-07-07T00:44:37Z",
+      "side": 1,
+      "message": "can we return some struct like \n```\ntype TaskInfo struct{\n   ID int\n   URL string\n}\n```\n\nor just return URL as probably all clients only need URL to tell if it success or fail?",
+      "range": {
+        "startLine": 42,
+        "startChar": 78,
+        "endLine": 42,
+        "endChar": 91
+      },
+      "revId": "9b8d44d310813245fadfafd099940b19ac820420",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
