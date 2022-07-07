@@ -46,6 +46,30 @@
       },
       "revId": "9b8d44d310813245fadfafd099940b19ac820420",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7d36c4e_86b016ee",
+        "filename": "go/src/infra/libs/skylab/buildbucket/bb.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-07-07T17:00:38Z",
+      "side": 1,
+      "message": "ask. please add TODO to refactor it and we are good.",
+      "parentUuid": "85298ec1_0f4539a5",
+      "range": {
+        "startLine": 42,
+        "startChar": 78,
+        "endLine": 42,
+        "endChar": 91
+      },
+      "revId": "9b8d44d310813245fadfafd099940b19ac820420",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
