@@ -1,0 +1,174 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17250cc2_7b73959e",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/servod/servod_container_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-07-07T03:45:26Z",
+      "side": 1,
+      "message": "I like this comment.",
+      "revId": "f66bc60cccf87c875fe74dd2a619d1892b27d4da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d013917d_f3599102",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/servod/servod_container_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-07-07T03:45:26Z",
+      "side": 1,
+      "message": "Please remove newline.",
+      "revId": "f66bc60cccf87c875fe74dd2a619d1892b27d4da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1514f218_eff52f9c",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/servod/servod_container_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-07-07T03:45:26Z",
+      "side": 1,
+      "message": "Please remove newline.",
+      "revId": "f66bc60cccf87c875fe74dd2a619d1892b27d4da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50181387_a87d2d5f",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/servod/stop_servod_cmd.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-07-07T03:45:26Z",
+      "side": 1,
+      "message": "Please remove newline.",
+      "revId": "f66bc60cccf87c875fe74dd2a619d1892b27d4da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05d6433c_eb821f47",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/servod/stop_servod_cmd.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-07-07T03:45:26Z",
+      "side": 1,
+      "message": "Please remove newline.",
+      "revId": "f66bc60cccf87c875fe74dd2a619d1892b27d4da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac46b21a_b65ddfde",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/servod/stop_servod_cmd.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-07-07T03:45:26Z",
+      "side": 1,
+      "message": "Please inline the variable `ef`.",
+      "revId": "f66bc60cccf87c875fe74dd2a619d1892b27d4da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ac6d789_116d9d61",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/servod/stop_servod_cmd.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-07-07T03:45:26Z",
+      "side": 1,
+      "message": "Why is this function called `runOrchestartedCommand`? Are we executing something directly on the docker daemon or going through the orchestration layer in some way?",
+      "revId": "f66bc60cccf87c875fe74dd2a619d1892b27d4da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a44b2198_84967f5e",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/servod/stop_servod_cmd_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-07-07T03:45:26Z",
+      "side": 1,
+      "message": "For even more parallelism, you can use a subtest here and call t.Parallel() inside.\n\n```\nfor _, tc :\u003d range tests {\n   tc :\u003d tc // needed to avoid multiple test closing over the same variable\n   t.Run(tc.name, func (t *testing.T) {\n     t.Parallel()\n     // ...\n   }\n}\n```",
+      "revId": "f66bc60cccf87c875fe74dd2a619d1892b27d4da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8154178_d895db15",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/site/site.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-07-07T03:45:26Z",
+      "side": 1,
+      "message": "Consider something like the following.\n\n```\nsatlabIDToUse :\u003d specifiedSatlabID\nif satlabIDToUse \u003d\u003d \"\" {\n  satlabIDToUse \u003d fetchedSatlabID\n}\n```",
+      "revId": "f66bc60cccf87c875fe74dd2a619d1892b27d4da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7f3d247_0420da7e",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/site/site_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-07-07T03:45:26Z",
+      "side": 1,
+      "message": "You can use another level of subtest here with more parallelism.",
+      "revId": "f66bc60cccf87c875fe74dd2a619d1892b27d4da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
