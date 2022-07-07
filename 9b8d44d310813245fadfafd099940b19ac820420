@@ -22,6 +22,30 @@
       },
       "revId": "9b8d44d310813245fadfafd099940b19ac820420",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85298ec1_0f4539a5",
+        "filename": "go/src/infra/libs/skylab/buildbucket/bb.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-07-07T03:51:02Z",
+      "side": 1,
+      "message": "I think we should do this refactor later. Right now, the main thing I\u0027m trying to do is remove the `BuildURL(buildID int64) string` method. This method is based on an assumption that\u0027s no longer correct (namely that we can construct the URL from the build ID alone).\n\nPackaging the return output of `ScheduleLabpackTask` into a struct should happen after this method is removed in my opinion.",
+      "parentUuid": "ed36e527_327812fe",
+      "range": {
+        "startLine": 42,
+        "startChar": 78,
+        "endLine": 42,
+        "endChar": 91
+      },
+      "revId": "9b8d44d310813245fadfafd099940b19ac820420",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
