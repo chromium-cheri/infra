@@ -94,6 +94,30 @@
       },
       "revId": "9b8d44d310813245fadfafd099940b19ac820420",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eef6ad25_8bada67c",
+        "filename": "go/src/infra/libs/skylab/buildbucket/bb.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-07-07T17:51:32Z",
+      "side": 1,
+      "message": "Ack. you can have new TaskInfo locally :)",
+      "parentUuid": "5e0d5e5c_07638713",
+      "range": {
+        "startLine": 42,
+        "startChar": 78,
+        "endLine": 42,
+        "endChar": 91
+      },
+      "revId": "9b8d44d310813245fadfafd099940b19ac820420",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
