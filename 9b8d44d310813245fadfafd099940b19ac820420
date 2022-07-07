@@ -70,6 +70,30 @@
       },
       "revId": "9b8d44d310813245fadfafd099940b19ac820420",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e0d5e5c_07638713",
+        "filename": "go/src/infra/libs/skylab/buildbucket/bb.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-07-07T17:47:30Z",
+      "side": 1,
+      "message": "Done. I added a TODO. Adding this structure however could lead to problems with circular imports (there is already a struct called `TaskInfo` that lives in the `swarming` package). In future CLs, I may need to move taskinfo around to avoid duplicating structs.",
+      "parentUuid": "a7d36c4e_86b016ee",
+      "range": {
+        "startLine": 42,
+        "startChar": 78,
+        "endLine": 42,
+        "endChar": 91
+      },
+      "revId": "9b8d44d310813245fadfafd099940b19ac820420",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
