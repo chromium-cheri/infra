@@ -230,6 +230,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "93b77dae_969500f8",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/servod/stop_servod_cmd.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-07-07T18:55:40Z",
+      "side": 1,
+      "message": "I like the second name more. The reason is that `orchestration` suggests the orchestration layer like Kubernetes (which I\u0027m not really familiar with (hence the question)). The name suggests that we are interacting with container orchestration tool in order to remove things, which is why I was confused. As you get more layers of call stack, the good names get taken early I agree with you, but `orchestration` and variants thereof I think should be reserved.",
+      "parentUuid": "626ef04b_9bbd66e4",
+      "revId": "f66bc60cccf87c875fe74dd2a619d1892b27d4da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a44b2198_84967f5e",
         "filename": "go/src/infra/cros/cmd/satlab/internal/servod/stop_servod_cmd_test.go",
         "patchSetId": 3
