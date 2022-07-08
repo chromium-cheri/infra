@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8545ded4_5150d088",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_stateful.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2022-07-08T17:38:50Z",
+      "side": 1,
+      "message": "ChromiumOS now",
+      "range": {
+        "startLine": 1,
+        "startChar": 22,
+        "endLine": 1,
+        "endChar": 33
+      },
+      "revId": "bec9a32c038591fdb95fd0ceebeecb05b12d5145",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
