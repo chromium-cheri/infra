@@ -1,0 +1,94 @@
+package stdenv
+
+import (
+	"crypto"
+	"embed"
+
+	"infra/libs/cipkg"
+	"infra/libs/cipkg/builtins"
+	"infra/libs/cipkg/utilities"
+
+	"go.chromium.org/luci/cipd/client/cipd/ensure"
+)
+
+//go:embed setup.sh extract.py
+var stdenv embed.FS
+
+var common struct {
+	// Static files
+	Stdenv cipkg.Generator
+
+	// Import from host environment
+	PosixUtils cipkg.Generator
+	Docker     cipkg.Generator
+
+	// Prebuilt binaries
+	Git     cipkg.Generator
+	Python3 cipkg.Generator
+}
+
+func Init() (err error) {
+	common.PosixUtils, err = builtins.FromPathBatch("posixUtils_import",
+		"bash",
+		"chmod",
+		"cp",
+		"file",
+		"find",
+		"grep",
+		"id",
+		"mkdir",
+		"mktemp",
+		"rm",
+		"sed",
+		"touch",
+	)
+
+	if common.Docker, err = builtins.FromPath("docker"); err != nil {
+		return
+	}
+
+	common.Git = &builtins.CIPDEnsure{
+		Name: "stdenv_git",
+		Ensure: ensure.File{
+			PackagesBySubdir: map[string]ensure.PackageSlice{
+				"": {
+					{PackageTemplate: "infra/3pp/tools/git/${platform}", UnresolvedVersion: "version:2@2.36.1.chromium.8"},
+				},
+			},
+		},
+	}
+	common.Python3 = &builtins.CIPDEnsure{
+		Name: "stdenv_python3",
+		Ensure: ensure.File{
+			PackagesBySubdir: map[string]ensure.PackageSlice{
+				"": {
+					{PackageTemplate: "infra/3pp/tools/cpython3/${platform}", UnresolvedVersion: "version:2@3.8.10.chromium.24"},
+				},
+			},
+		},
+	}
+
+	common.Stdenv = &builtins.CopyFiles{
+		Name:  "stdenv",
+		Files: stdenv,
+	}
+
+	return
+}
+
+type Generator struct {
+	Name         string
+	Source       interface{}
+	Env          []string
+	Dependencies []utilities.BaseDependency
+}
+
+type SourceGit struct {
+	Repository string
+}
+
+type SourceURL struct {
+	URL           string
+	HashAlgorithm crypto.Hash
+	HashString    string
+}
