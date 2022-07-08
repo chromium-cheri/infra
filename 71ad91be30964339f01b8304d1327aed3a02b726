@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fb662a3_f145ad2b",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/api/container_service.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1540363
+      },
+      "writtenOn": "2022-07-08T11:06:25Z",
+      "side": 1,
+      "message": "I think container service should support whatever docker run can do: we are not creating it to limit the usage of docker.\nHowever, to simplify template placeholders for now, I have documentation here to only support one port, as well as a unimplemented error in the service implementation validation.\nWe use string here to avoid future API contract changes.",
+      "parentUuid": "cfaac02b_7779fa30",
+      "range": {
+        "startLine": 86,
+        "startChar": 20,
+        "endLine": 86,
+        "endChar": 26
+      },
+      "revId": "71ad91be30964339f01b8304d1327aed3a02b726",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4870c366_c27884f6",
@@ -237,6 +261,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "13c572a1_d245f418",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/v2/commands/docker_run.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1540363
+      },
+      "writtenOn": "2022-07-08T11:06:25Z",
+      "side": 1,
+      "message": "I wouldn\u0027t say logs are propagated to client. Because we own both client and server, and both are hosted together, so the logs are very accessible.\nBut if the server is hosted elsewhere, a client will only see gRPC error, not server logs.",
+      "parentUuid": "3f7e6427_c59e093c",
+      "range": {
+        "startLine": 18,
+        "startChar": 44,
+        "endLine": 18,
+        "endChar": 53
+      },
+      "revId": "71ad91be30964339f01b8304d1327aed3a02b726",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "30c5b6f9_5c911e29",
@@ -298,6 +346,30 @@
       "side": 1,
       "message": "I agree that containers[] should not be the source of truth. But it can serve as a quick check. We can do something like this: if exists in containers[], then we check through docker to confirm, otherwise we let the execution move forward.",
       "parentUuid": "5c34aa59_eb04e47d",
+      "range": {
+        "startLine": 70,
+        "startChar": 1,
+        "endLine": 70,
+        "endChar": 2
+      },
+      "revId": "71ad91be30964339f01b8304d1327aed3a02b726",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2c805f7_c1991dcf",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/v2/server/server.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1540363
+      },
+      "writtenOn": "2022-07-08T11:06:25Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4699d455_9ed12acd",
       "range": {
         "startLine": 70,
         "startChar": 1,
