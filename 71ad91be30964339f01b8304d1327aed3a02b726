@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cfaac02b_7779fa30",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/api/container_service.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2022-07-08T06:22:04Z",
+      "side": 1,
+      "message": "Will we support range on this string (for ex: \"80-90\")? If not, should this be type int?",
+      "parentUuid": "b8eccfe1_0ccf04cc",
+      "range": {
+        "startLine": 86,
+        "startChar": 20,
+        "endLine": 86,
+        "endChar": 26
+      },
+      "revId": "71ad91be30964339f01b8304d1327aed3a02b726",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4870c366_c27884f6",
         "filename": "go/src/infra/cros/cmd/cros-tool-runner/api/container_service.proto",
         "patchSetId": 3
@@ -191,6 +215,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3f7e6427_c59e093c",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/v2/commands/docker_run.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2022-07-08T06:22:04Z",
+      "side": 1,
+      "message": "\u003e error messages ideally shouldn\u0027t be propagated to client\n\nIs it true for all the logs as well? The logs should be propagated to client.",
+      "parentUuid": "97fecf0d_fa1d1f4e",
+      "range": {
+        "startLine": 18,
+        "startChar": 44,
+        "endLine": 18,
+        "endChar": 53
+      },
+      "revId": "71ad91be30964339f01b8304d1327aed3a02b726",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "30c5b6f9_5c911e29",
         "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/v2/server/server.go",
         "patchSetId": 3
@@ -226,6 +274,30 @@
       "side": 1,
       "message": "Ack Added a TODO\n\ncontainers[] may not be up to date because a client can always remove a container directly through docker. The only trustworthy source to get state information is through docker. I need to put more thoughts on how to support such edge cases.",
       "parentUuid": "30c5b6f9_5c911e29",
+      "range": {
+        "startLine": 70,
+        "startChar": 1,
+        "endLine": 70,
+        "endChar": 2
+      },
+      "revId": "71ad91be30964339f01b8304d1327aed3a02b726",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4699d455_9ed12acd",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/v2/server/server.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2022-07-08T06:22:04Z",
+      "side": 1,
+      "message": "I agree that containers[] should not be the source of truth. But it can serve as a quick check. We can do something like this: if exists in containers[], then we check through docker to confirm, otherwise we let the execution move forward.",
+      "parentUuid": "5c34aa59_eb04e47d",
       "range": {
         "startLine": 70,
         "startChar": 1,
