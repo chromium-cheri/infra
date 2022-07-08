@@ -117,6 +117,30 @@
       },
       "revId": "5cc16db3a2f06b65164e99201a441ff5e405212e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88bb7ff8_a55eefff",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-07-08T21:53:50Z",
+      "side": 1,
+      "message": "I did build the mallet tool `infra/go/src/infra/cmd/mallet`",
+      "parentUuid": "1c126555_170491b6",
+      "range": {
+        "startLine": 10,
+        "startChar": 5,
+        "endLine": 10,
+        "endChar": 12
+      },
+      "revId": "5cc16db3a2f06b65164e99201a441ff5e405212e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
