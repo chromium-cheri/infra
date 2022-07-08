@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2914f27f_f396fe17",
+        "filename": "appengine/monorail/framework/gcs_helpers.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2022-07-08T19:14:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f729981e_1cb9c8e6",
+      "range": {
+        "startLine": 60,
+        "startChar": 25,
+        "endLine": 60,
+        "endChar": 34
+      },
+      "revId": "667235183e548451565838fb927f74183c1b7977",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4bf905fa_b29e2e72",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-07-07T23:31:50Z",
       "side": 1,
       "message": "Could you avoid this `patch()` call if you set `content_disposition` before calling `upload_from_string()`?",
+      "range": {
+        "startLine": 82,
+        "startChar": 4,
+        "endLine": 82,
+        "endChar": 16
+      },
+      "revId": "667235183e548451565838fb927f74183c1b7977",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f449938_a3e43513",
+        "filename": "appengine/monorail/framework/gcs_helpers.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2022-07-08T19:14:04Z",
+      "side": 1,
+      "message": "Why yes we can. I did it this way because of how https://cloud.google.com/storage/docs/viewing-editing-metadata structured the docs, I incorrectly inferred that metadata had to be edited separately from the upload.\n\nI could not figure out how to use `copy_blob` without a `patch` though.\n\n```\n~/scratch_blob $ python -m virtualenv venv\n~/scratch_blob $ source venv/bin/activate\n(venv) ~/scratch_blob $ pip install google-cloud-storage\n(venv) ~/scratch_blob $ python\n...\n\u003e\u003e\u003e from google.cloud import storage\n\u003e\u003e\u003e \n\u003e\u003e\u003e client \u003d storage.Client()\n\u003e\u003e\u003e bucket \u003d client.get_bucket(\u0027monorail-dev.appspot.com\u0027)\n\u003e\u003e\u003e content \u003d \u0027foo\u0027\n\u003e\u003e\u003e blob_name \u003d \u0027andrewjc-blob-test\u0027\n\u003e\u003e\u003e blob \u003d bucket.blob(blob_name)\n\u003e\u003e\u003e blob.content_disposition \u003d \u0027inline; filename\u003d\"attachment.dat\"\u0027\n\u003e\u003e\u003e blob.upload_from_string(content)\n```\nThen verified in monorail dev",
+      "parentUuid": "4bf905fa_b29e2e72",
       "range": {
         "startLine": 82,
         "startChar": 4,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "908c8240_3101a0f8",
+        "filename": "appengine/monorail/framework/gcs_helpers.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2022-07-08T19:14:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "48988e50_dd66367a",
+      "range": {
+        "startLine": 103,
+        "startChar": 0,
+        "endLine": 103,
+        "endChar": 18
+      },
+      "revId": "667235183e548451565838fb927f74183c1b7977",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d2b17e99_6f4f12e8",
@@ -93,6 +165,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c072b2b5_08b02fdb",
+        "filename": "appengine/monorail/framework/gcs_helpers.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2022-07-08T19:14:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d2b17e99_6f4f12e8",
+      "range": {
+        "startLine": 185,
+        "startChar": 29,
+        "endLine": 185,
+        "endChar": 38
+      },
+      "revId": "667235183e548451565838fb927f74183c1b7977",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6b4997fe_161bd5ac",
@@ -106,6 +202,30 @@
       "writtenOn": "2022-07-07T23:31:50Z",
       "side": 1,
       "message": "nit: redundant assignment",
+      "range": {
+        "startLine": 195,
+        "startChar": 0,
+        "endLine": 195,
+        "endChar": 40
+      },
+      "revId": "667235183e548451565838fb927f74183c1b7977",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "161f4261_d107ea64",
+        "filename": "appengine/monorail/framework/gcs_helpers.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2022-07-08T19:14:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b4997fe_161bd5ac",
       "range": {
         "startLine": 195,
         "startChar": 0,
