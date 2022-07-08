@@ -58,17 +58,56 @@ func DeepRepairConfig() *Configuration {
 		PlanNames: []string{
 			PlanServo,
 			PlanCrOS,
+			PlanClosing,
 		},
 		Plans: map[string]*Plan{
 			PlanCrOS: {
 				CriticalActions: []string{
+					"Flash EC (FW) by servo",
 					"Flash AP (FW) and set GBB to 0x18 from fw-image by servo (without reboot)",
 					"Download stable image to USB-key",
 					"Install OS in DEV mode by USB-drive",
 				},
 				Actions: crosRepairActions(),
 			},
-			PlanServo: servoRepairPlan(),
+			PlanServo: {
+				CriticalActions: []string{
+					"Set state:MISSING_CONFIG",
+					"Servo is know in the setup",
+					"Set state:WRONG_CONFIG",
+					"Servod port specified",
+					"Servo serial is specified",
+					"Set state:SERVO_HOST_ISSUE",
+					"Initialize docker container",
+					"Set state:NO_SSH",
+					"Device is pingable",
+					"Device is SSHable",
+					"Servo_v3 uptime is not long",
+					"servo_power_cycle_root_servo",
+					"Set state:SERVO_HOST_ISSUE",
+					"Mark labstation as servod is in-use",
+					"Set state:BROKEN",
+					"Has enough free disk space",
+					"Cache latest servod start time",
+					"Set state:NOT_CONNECTED",
+					"Servo_v4(p1) main present",
+					"Set state:NEED_REPLACEMENT",
+					"Servo_v3 root present",
+					"Set state:SERVO_UPDATER_ISSUE",
+					"All servo's fw updated",
+					"Set state:SERVO_HOST_ISSUE",
+					"Start servod daemon without recovery",
+					"Servod is responsive to dut-control",
+				},
+				Actions: servoActions(),
+			},
+			PlanClosing: {
+				CriticalActions: []string{
+					"Remove in-use flag on servo-host",
+					"Stop servod",
+				},
+				Actions: crosCloseActions(),
+			},
 		},
 	}
 }
