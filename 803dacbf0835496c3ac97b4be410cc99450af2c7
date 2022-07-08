@@ -142,6 +142,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ddfe6973_dea044b8",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/v2/server/controller.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2022-07-08T06:17:48Z",
+      "side": 1,
+      "message": "client \u003d ctpv2. After reviewing more code after making this comment, I think the answer is yes. One client can start multiple CTR servers in different ports. It should not be an issue as long there is no overlap/conflict. Correct me if I am wrong.",
+      "parentUuid": "d7d62781_6a48ea96",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 1
+      },
+      "revId": "803dacbf0835496c3ac97b4be410cc99450af2c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cb77d119_e1568dd6",
@@ -273,6 +297,30 @@
       "side": 1,
       "message": "Ack. This specific `docker network create` command returns id. stdout has an ending newline character we need to remove. I don\u0027t expect the output will change.\n\nBut in general we need to come up with a pattern on how to parse/process output data. E.g. some docker commands returns JSON (https://docs.docker.com/engine/reference/commandline/network_inspect/). So far I have been using the --format flag with a template that only extract single piece of information. And need to figure out a better way to extract more metadata.",
       "parentUuid": "c98618ea_f2ca921c",
+      "range": {
+        "startLine": 33,
+        "startChar": 1,
+        "endLine": 33,
+        "endChar": 30
+      },
+      "revId": "803dacbf0835496c3ac97b4be410cc99450af2c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "957a7b2c_31389911",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/v2/server/server.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2022-07-08T06:17:48Z",
+      "side": 1,
+      "message": "Created this bug (http://b/238388920) to fleet. If they can resolve it, we can use the docker client package. Otherwise we have to find a better way to extract data.",
+      "parentUuid": "a4e05c75_a86b8deb",
       "range": {
         "startLine": 33,
         "startChar": 1,
