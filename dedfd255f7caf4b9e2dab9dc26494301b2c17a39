@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbc33d6e_05fd792d",
+        "filename": "go/src/infra/libs/skylab/buildbucket/labpack/labpack.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-07-08T00:17:39Z",
+      "side": 1,
+      "message": "i think we have incorrect values as we use below data in below function.\n```\nProject: \"chromeos\",\nBucket:  \"labpack_runner\",\nBuilder: \"labpack_builder\",\n```",
+      "range": {
+        "startLine": 103,
+        "startChar": 1,
+        "endLine": 111,
+        "endChar": 2
+      },
+      "revId": "dedfd255f7caf4b9e2dab9dc26494301b2c17a39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
