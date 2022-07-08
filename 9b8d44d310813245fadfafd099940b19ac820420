@@ -118,6 +118,30 @@
       },
       "revId": "9b8d44d310813245fadfafd099940b19ac820420",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8c0e568_f0a83e3d",
+        "filename": "go/src/infra/libs/skylab/buildbucket/bb.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-07-08T00:57:10Z",
+      "side": 1,
+      "message": "True, but having two incompatible structures with the same shape both called `TaskInfo` is not a good idea. It is worse in my opinion than returning a string and integer separately.",
+      "parentUuid": "eef6ad25_8bada67c",
+      "range": {
+        "startLine": 42,
+        "startChar": 78,
+        "endLine": 42,
+        "endChar": 91
+      },
+      "revId": "9b8d44d310813245fadfafd099940b19ac820420",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
