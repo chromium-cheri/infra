@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ce78bba_5fc28710",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-07-08T17:23:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca668236_8aaea879",
+      "range": {
+        "startLine": 7,
+        "startChar": 55,
+        "endLine": 7,
+        "endChar": 65
+      },
+      "revId": "5cc16db3a2f06b65164e99201a441ff5e405212e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f60f52a4_9200d2de",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-07-08T17:04:03Z",
       "side": 1,
       "message": "Would you be able to put full command?\nBut this change doesn\u0027t add any tests?",
+      "range": {
+        "startLine": 10,
+        "startChar": 5,
+        "endLine": 10,
+        "endChar": 12
+      },
+      "revId": "5cc16db3a2f06b65164e99201a441ff5e405212e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "432000b4_7af5c385",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-07-08T17:23:26Z",
+      "side": 1,
+      "message": "the test is only to build as there is no logic to test right now.",
+      "parentUuid": "f60f52a4_9200d2de",
       "range": {
         "startLine": 10,
         "startChar": 5,
