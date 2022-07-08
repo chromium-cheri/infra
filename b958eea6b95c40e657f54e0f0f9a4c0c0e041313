@@ -34,6 +34,24 @@
       "parentUuid": "b8dbbdd2_c25a1089",
       "revId": "b958eea6b95c40e657f54e0f0f9a4c0c0e041313",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5148895_2cee05fb",
+        "filename": "recipes/recipe_modules/windows_scripts_executor/online_windows_customization.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-07-08T20:48:23Z",
+      "side": 1,
+      "message": "Since this is a static method and doesn\u0027t actually need/use self... probably, in theory, but it would also be the first thing to do this that I know of within the recipes ecosystem.\n\nAre you absolutely certain that this code should all live inside of recipes rather than as e.g. a helper script/program?",
+      "parentUuid": "f587937e_b10148f9",
+      "revId": "b958eea6b95c40e657f54e0f0f9a4c0c0e041313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
