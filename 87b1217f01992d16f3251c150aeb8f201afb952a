@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83cdf5a4_e54d289b",
+        "filename": "go/src/infra/appengine/poros/frontend/src/features/asset/Asset.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1518687
+      },
+      "writtenOn": "2022-07-08T15:58:41Z",
+      "side": 1,
+      "message": "Please remove this console statement.",
+      "revId": "87b1217f01992d16f3251c150aeb8f201afb952a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
