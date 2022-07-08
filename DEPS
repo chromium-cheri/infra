@@ -39,15 +39,15 @@ deps = {
 
   "infra/go/src/go.chromium.org/luci":
      "{chromium_git}/infra/luci/luci-go@" +
-     "e74f8f68337ee619d400e0b6607cbe9df37f78ee",
+     "339167c78c871035aedd9febbecdeec5abbfac03",
 
   "infra/go/src/go.chromium.org/chromiumos/config":
      "{chromium_git}/chromiumos/config@" +
-     "a639c192375fafdc65b8b26b5b57b7a008d188bc",
+     "060a44a77b4a8178d37b605dc3a47b0e291460f4",
 
   "infra/go/src/go.chromium.org/chromiumos/infra/proto":
      "{chromium_git}/chromiumos/infra/proto@" +
-     "6684a7914bfaeb9126514e22f7b9a7324ff02bcd",
+     "d82dd2260ea7c39b4fb054f2e4246e4bdb4f1099",
 
   # Appengine third_party DEPS
   "infra/appengine/third_party/bootstrap":
