@@ -22,6 +22,30 @@
       },
       "revId": "dedfd255f7caf4b9e2dab9dc26494301b2c17a39",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7d63a38_390c8921",
+        "filename": "go/src/infra/libs/skylab/buildbucket/labpack/labpack.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-07-08T00:25:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bbc33d6e_05fd792d",
+      "range": {
+        "startLine": 103,
+        "startChar": 1,
+        "endLine": 111,
+        "endChar": 2
+      },
+      "revId": "dedfd255f7caf4b9e2dab9dc26494301b2c17a39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
