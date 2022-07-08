@@ -5,28 +5,14 @@ import { Provider } from 'react-redux';
 import { store } from '../../app/store';
 import { setRightSideDrawerOpen } from '../utility/utilitySlice';
 import userEvent from '@testing-library/user-event';
-import { AssetInstanceState, setState } from './assetInstanceSlice';
-import { AssetInstanceModel } from '../../api/asset_instance_service';
-import { setDefaultState } from '../resource/resourceSlice';
-
-const testState: AssetInstanceState = {
-  assetInstances: [],
-  pageToken: undefined,
-  pageNumber: 1,
-  pageSize: 10,
-  fetchStatus: 'idle',
-  assets: [],
-  savingStatus: 'idle',
-  deleteAtBuffer: '',
-  record: AssetInstanceModel.defaultEntity(),
-};
+import { setDefaultState } from './assetInstanceSlice';
 
 beforeAll(() => {
-  store.dispatch(setState(testState));
+  store.dispatch(setDefaultState());
 });
 
 afterAll(() => {
-  store.dispatch(setState(testState));
+  store.dispatch(setDefaultState());
 });
 
 test('Renders asset instance creation form', () => {

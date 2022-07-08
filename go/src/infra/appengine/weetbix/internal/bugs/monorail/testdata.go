@@ -26,10 +26,7 @@ type IssueData struct {
 
 // FakeIssuesSystem stores the state of bugs for a fake implementation of monorail.
 type FakeIssuesStore struct {
-	Issues []*IssueData
-	// Resource names of valid components.
-	// E.g. projects/chromium/componentDefs/Blink>Workers.
-	ComponentNames    []string
+	Issues            []*IssueData
 	NextID            int
 	PriorityFieldName string
 }
@@ -86,10 +83,8 @@ func CopyIssuesStore(s *FakeIssuesStore) *FakeIssuesStore {
 		issues = append(issues, CopyIssueData(iss))
 	}
 	return &FakeIssuesStore{
-		Issues:            issues,
-		ComponentNames:    append([]string{}, s.ComponentNames...),
-		NextID:            s.NextID,
-		PriorityFieldName: s.PriorityFieldName,
+		Issues: issues,
+		NextID: s.NextID,
 	}
 }
 
@@ -153,12 +148,6 @@ func ShouldResembleIssuesStore(actual interface{}, expected ...interface{}) stri
 	}
 	if err := convey.ShouldEqual(as.NextID, es.NextID); err != "" {
 		return fmt.Sprintf("nextID: %s", err)
-	}
-	if err := convey.ShouldResemble(as.ComponentNames, es.ComponentNames); err != "" {
-		return fmt.Sprintf("components: %s", err)
-	}
-	if err := convey.ShouldResemble(as.PriorityFieldName, es.PriorityFieldName); err != "" {
-		return fmt.Sprintf("priorityFieldName: %s", err)
 	}
 	return ""
 }

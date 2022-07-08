@@ -92,7 +92,13 @@ func (e *AssetHandler) Create(ctx context.Context, req *proto.CreateAssetRequest
 	}
 	response := &proto.CreateAssetResponse{}
 
-	err := datastore.RunInTransaction(ctx, func(ctx context.Context) error {
+	var defaultResourcesToSave []*proto.AssetResourceModel
+	defaultResourcesToSave, err := defaultResources(ctx, entity.AssetType)
+	if err != nil {
+		return nil, err
+	}
+
+	err = datastore.RunInTransaction(ctx, func(ctx context.Context) error {
 		if err := validateEntity(entity); err != nil {
 			return err
 		}
@@ -101,13 +107,14 @@ func (e *AssetHandler) Create(ctx context.Context, req *proto.CreateAssetRequest
 		}
 		response.Asset = toModel(entity)
 		assetResourcesToSave := req.GetAssetResourcesToSave()
+		for _, defaultResource := range defaultResourcesToSave {
+			assetResourcesToSave = append(assetResourcesToSave, defaultResource)
+		}
 
 		for _, assetResourceModel := range assetResourcesToSave {
 			assetResourceModel.AssetResourceId = uuid.New().String()
 			assetResourceModel.AssetId = id
 			assetResourceEntity := toAssetResourceEntity(assetResourceModel)
-			assetResourceEntity.CreatedAt = time.Now().UTC()
-			assetResourceEntity.CreatedBy = auth.CurrentUser(ctx).Email
 			if err := validateAssetResourceEntity(assetResourceEntity); err != nil {
 				return err
 			}
@@ -319,8 +326,7 @@ func (c *AssetHandler) GetHostConfiguration(ctx context.Context, in *proto.GetHo
 
 // Based on different asset types there may be additional resources that must be created by default
 // necessary to generate the asset & host configuration files in cel_ctl
-func (e *AssetHandler) GetDefaultResources(ctx context.Context, req *proto.GetDefaultResourcesRequest) (*proto.GetDefaultResourcesResponse, error) {
-	assetType := req.GetAssetType()
+func defaultResources(ctx context.Context, assetType string) ([]*proto.AssetResourceModel, error) {
 	var resourceData [][]string
 	switch assetType {
 	case "active_directory":
@@ -331,31 +337,23 @@ func (e *AssetHandler) GetDefaultResources(ctx context.Context, req *proto.GetDe
 			{"user", "Joe"},
 		}
 		break
-	case "active_directory_splunk":
-		resourceData = [][]string{
-			{"network", "primary"},
-			{"ad_domain", "foo.example"},
-			{"domain_controller_machine", "win2008r2"},
-			{"user", "Joe"},
-			{"win2016", "Splunk"},
-		}
-		break
 	default:
 		resourceData = [][]string{}
 	}
 
-	var resources []*proto.ResourceModel
+	var defaultResourcesToSave []*proto.AssetResourceModel
 	for _, data := range resourceData {
 		query := datastore.NewQuery("ResourceEntity").Eq("Type", data[0]).Limit(1)
-		var entities []*ResourceEntity
-		if err := datastore.GetAll(ctx, query, &entities); err != nil {
+		var resources []*ResourceEntity
+		if err := datastore.GetAll(ctx, query, &resources); err != nil {
 			return nil, err
 		}
-		resources = append(resources,
-			toResourceModel(entities[0]))
+
+		defaultResourcesToSave = append(defaultResourcesToSave,
+			&proto.AssetResourceModel{ResourceId: resources[0].ResourceId, AliasName: data[1]})
 	}
 
-	return &proto.GetDefaultResourcesResponse{Resources: resources}, nil
+	return defaultResourcesToSave, nil
 }
 
 func getById(ctx context.Context, id string) (*AssetEntity, error) {

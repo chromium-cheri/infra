@@ -48,9 +48,6 @@ func (a *Action) Save() (row map[string]bigquery.Value, insertID string, err err
 	row["client_version"] = a.GetClientVersion()
 	row["buildbucket_id"] = a.GetBuildbucketId()
 	row["hostname"] = a.GetHostname()
-	row["model"] = a.GetModel()
-	row["board"] = a.GetBoard()
-	row["modification_count"] = a.GetModificationCount()
 
 	return
 }

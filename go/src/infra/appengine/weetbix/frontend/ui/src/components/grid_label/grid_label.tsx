@@ -10,7 +10,6 @@ interface Props {
     children?: React.ReactNode,
     xs?: number;
     lg?: number;
-    testid?: string;
 }
 
 const GridLabel = ({
@@ -18,10 +17,9 @@ const GridLabel = ({
   children,
   xs = 2,
   lg = xs,
-  testid,
 }: Props) => {
   return (
-    <Grid item xs={xs} lg={lg} data-testid={testid}>
+    <Grid item xs={xs} lg={lg}>
       <Box
         sx={{
           display: 'inline-block',

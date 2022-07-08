@@ -48,9 +48,7 @@ const testState: AssetState = {
   resources: [testResource],
   assetResourcesToSave: [testAssetResource, AssetResourceModel.defaultEntity()],
   assetResourcesToDelete: [],
-  assetSpinRecord: '',
-  fetchResourceStatus: '',
-  defaultResources: [],
+  assetSpinRecord:'',
 };
 
 beforeAll(() => {
