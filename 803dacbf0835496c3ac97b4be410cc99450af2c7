@@ -329,6 +329,30 @@
       },
       "revId": "803dacbf0835496c3ac97b4be410cc99450af2c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8ba328f_546b8360",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/v2/server/server.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1540363
+      },
+      "writtenOn": "2022-07-08T10:45:24Z",
+      "side": 1,
+      "message": "Thank you Aziz!",
+      "parentUuid": "957a7b2c_31389911",
+      "range": {
+        "startLine": 33,
+        "startChar": 1,
+        "endLine": 33,
+        "endChar": 30
+      },
+      "revId": "803dacbf0835496c3ac97b4be410cc99450af2c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
