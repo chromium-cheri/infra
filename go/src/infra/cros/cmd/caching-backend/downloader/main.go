@@ -9,13 +9,15 @@
 
 // The server accepts below requests:
 //   - GET /download/<bucket>/path/to/file
-//       Download the file from google storage.
+//     Download the file from google storage.
 //   - GET /extract/<bucket>/path/to/archive?file=path/to/file
-//       Extract a file form a compressed/uncompressed TAR archive.
+//     Extract a file form a compressed/uncompressed TAR archive.
 package main
 
 import (
 	"archive/tar"
+	"compress/bzip2"
+	"compress/gzip"
 	"context"
 	"encoding/base64"
 	"encoding/binary"
@@ -24,11 +26,13 @@ import (
 	"io"
 	"log"
 	"net/http"
+	"path/filepath"
 	"strconv"
 	"strings"
 	"time"
 
 	"cloud.google.com/go/storage"
+	"github.com/ulikunitz/xz"
 )
 
 var (
@@ -68,6 +72,7 @@ func innerMain() error {
 	ctx = cancelOnSignals(ctx, &idleConnsClosed, &svr, *gracePeriod)
 	mux.HandleFunc("/download/", c.downloadHandler)
 	mux.HandleFunc("/extract/", c.extractHandler)
+	mux.HandleFunc("/decompress/", c.decompressHandler)
 	log.Println("starting archive-server...")
 	if err = svr.ListenAndServe(); err != http.ErrServerClosed {
 		log.Fatalf("HTTP server ListenAndServe: %v", err)
@@ -129,7 +134,7 @@ func (c *archiveServer) downloadHandler(w http.ResponseWriter, r *http.Request) 
 	if _, err := io.Copy(w, rc); err != nil {
 		log.Printf("%s copy to body failed: %s", reqId, err)
 	} else {
-		log.Printf("%s request completed in %s", reqId, time.Since(startTime))
+		log.Printf("%s request completed successfully! size=%s, %s", reqId, w.Header().Get("Content-Length"), time.Since(startTime))
 	}
 }
 
@@ -218,8 +223,7 @@ func (c *archiveServer) extractHandler(w http.ResponseWriter, r *http.Request) {
 	if err := c.extractResponseToBody(ctx, res, queryFile, w); err != nil {
 		log.Printf("%s extractFileToBody failed: %s", reqId, err)
 	} else {
-		log.Printf("%s request completed successfully! %s", reqId, time.Since(startTime))
-
+		log.Printf("%s request completed successfully! size=%s, %s", reqId, w.Header().Get("Content-Length"), time.Since(startTime))
 	}
 }
 
@@ -244,5 +248,133 @@ func (c *archiveServer) extractResponseToBody(ctx context.Context, res *http.Res
 			}
 			return nil
 		}
+	}
+}
+
+// decompressHandler handles the /decompress/bucket/path/to/file requests.
+// It decompress compressed file and return the content to body for GET method.
+func (c *archiveServer) decompressHandler(w http.ResponseWriter, r *http.Request) {
+	ctx, cancel := context.WithTimeout(r.Context(), time.Minute*30)
+	defer cancel()
+	reqId := fmt.Sprintf("%s:%s", r.Method, r.URL.Path)
+	startTime := time.Now()
+	if r.Method != http.MethodHead && r.Method != http.MethodGet {
+		w.WriteHeader(http.StatusBadRequest)
+		fmt.Fprintf(w, "extract does not support %s method", r.Method)
+		log.Printf("extract does not support %s method", r.Method)
+		return
+	}
+	bucket, object, err := c.parseURL(r.URL.Path)
+	if err != nil {
+		log.Printf("%s parseURL error: %s", reqId, err)
+		w.WriteHeader(http.StatusBadRequest)
+		io.WriteString(w, err.Error())
+		return
+	}
+	fileExt := filepath.Ext(object)
+	// Request file from nginx.
+	if fileExt != ".gz" && fileExt != ".tgz" && fileExt != ".bz2" && fileExt != ".xz" {
+		w.WriteHeader(http.StatusBadRequest)
+		fmt.Fprintf(w, "%s decompress doest not support %s extension", reqId, fileExt)
+		log.Printf("%s decompress does not support %s extension", reqId, fileExt)
+		return
+	}
+	reqURL := fmt.Sprintf("%s/download/%s/%s", c.cacheServerURL, bucket, object)
+	req, err := http.NewRequestWithContext(ctx, http.MethodGet, reqURL, nil)
+	if err != nil {
+		w.WriteHeader(http.StatusBadRequest)
+		fmt.Fprintf(w, "%s cannot create request %s", reqId, fileExt)
+		log.Printf("%s cannot create request %s", reqId, err)
+		return
+	}
+	res, err := http.DefaultClient.Do(req)
+	if err != nil {
+		w.WriteHeader(http.StatusInternalServerError)
+		fmt.Fprintf(w, "%s failed get from cache server: %s, %s", reqId, reqURL, err)
+		log.Printf("%s failed get from cache server: %s, %s", reqId, reqURL, err)
+		return
+	}
+	if err := c.decompressResponseToBody(ctx, res, fileExt, w); err != nil {
+		log.Printf("%s, decompressResponseToBody failed: %s", reqId, err)
+	} else {
+		log.Printf("%s request completed successfully! size=%s, %s", reqId, w.Header().Get("Content-Length"), time.Since(startTime))
+	}
+}
+
+// decopmressResponseToBody decompress content from res responding body and save to w response body.
+func (c *archiveServer) decompressResponseToBody(ctx context.Context, res *http.Response, fileExt string, w http.ResponseWriter) error {
+	switch fileExt {
+	case ".tgz":
+		fallthrough
+	case ".gz":
+		dReader, err := gzip.NewReader(res.Body)
+		defer dReader.Close()
+		if err != nil {
+			w.WriteHeader(http.StatusInternalServerError)
+			io.WriteString(w, fmt.Sprintf("gzip reader error: %s", err))
+			return fmt.Errorf("gzip reader error: %s", err)
+		}
+		w.Header().Set("Content-Type", "application/octet-stream")
+		w.Header().Set("Accept-Ranges", "bytes")
+		rMem, err := io.ReadAll(dReader)
+		if err != nil {
+			w.WriteHeader(http.StatusInternalServerError)
+			fmt.Fprintf(w, ".gz ReadAll failed: %s", err)
+			return fmt.Errorf(".gz ReadAll failed: %s", err)
+		}
+		w.Header().Set("Content-Length", strconv.Itoa(len(rMem)))
+		w.WriteHeader(http.StatusOK)
+		_, err = w.Write(rMem)
+		if err != nil {
+			return fmt.Errorf(".gz write to client failed: %s", err)
+		}
+		return nil
+
+	case ".bz2":
+		// compress/bzip2 does not have writer and is a Reader
+		// https://pkg.go.dev/github.com/dsnet/compress/bzip2 has writer. It's reader is also a ReadCloser
+		// If we move to dsnet one we can reduce the duplicated code since all 3 cases are now ReadCloser
+		dReader := bzip2.NewReader(res.Body)
+		w.Header().Set("Content-Type", "application/octet-stream")
+		w.Header().Set("Accept-Ranges", "bytes")
+		rMem, err := io.ReadAll(dReader)
+		if err != nil {
+			w.WriteHeader(http.StatusInternalServerError)
+			fmt.Fprintf(w, ".gz ReadAll failed: %s", err)
+			return fmt.Errorf(".gz ReadAll failed: %s", err)
+		}
+		w.Header().Set("Content-Length", strconv.Itoa(len(rMem)))
+		w.WriteHeader(http.StatusOK)
+		_, err = w.Write(rMem)
+		if err != nil {
+			return fmt.Errorf(".gz write to client failed: %s", err)
+		}
+		return nil
+	case ".xz":
+		dReader, err := xz.NewReader(res.Body)
+		if err != nil {
+			w.WriteHeader(http.StatusInternalServerError)
+			io.WriteString(w, fmt.Sprintf("gzip reader error: %s", err))
+			return fmt.Errorf("gzip reader error: %s", err)
+		}
+		w.Header().Set("Content-Type", "application/octet-stream")
+		w.Header().Set("Accept-Ranges", "bytes")
+		rMem, err := io.ReadAll(dReader)
+		if err != nil {
+			w.WriteHeader(http.StatusInternalServerError)
+			fmt.Fprintf(w, ".gz ReadAll failed: %s", err)
+			return fmt.Errorf(".gz ReadAll failed: %s", err)
+		}
+		w.Header().Set("Content-Length", strconv.Itoa(len(rMem)))
+		w.WriteHeader(http.StatusOK)
+		_, err = w.Write(rMem)
+		if err != nil {
+			return fmt.Errorf(".gz write to client failed: %s", err)
+		}
+		return nil
+	default:
+		w.WriteHeader(http.StatusBadRequest)
+		io.WriteString(w, fmt.Sprintf("decompress doest not support %s extension", fileExt))
+		return fmt.Errorf("decompress does not support %s extension", fileExt)
 	}
 }

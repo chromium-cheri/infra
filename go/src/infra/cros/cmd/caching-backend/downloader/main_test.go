@@ -10,6 +10,7 @@ package main
 import (
 	"archive/tar"
 	"bytes"
+	"compress/gzip"
 	"encoding/base64"
 	"fmt"
 	"io"
@@ -19,6 +20,7 @@ import (
 	"testing"
 
 	"cloud.google.com/go/storage"
+	"github.com/ulikunitz/xz"
 )
 
 func TestDownloadHAndler(t *testing.T) {
@@ -171,7 +173,7 @@ func TestExtracHandler(t *testing.T) {
 		t.Errorf("Status code expect %d but got %d ", 200, res.StatusCode)
 	}
 	if res.ContentLength != int64(len(files["f1.txt"])) {
-		t.Errorf("Content length expect %d but got %d ", 99, res.ContentLength)
+		t.Errorf("Content length expect %d but got %d ", int64(len(files["f1.txt"])), res.ContentLength)
 	}
 	defer res.Body.Close()
 	body, err := io.ReadAll(res.Body)
@@ -181,7 +183,94 @@ func TestExtracHandler(t *testing.T) {
 	if b := string(body); b != files["f1.txt"] {
 		t.Errorf("Body expect `%s` but got %s", files["f1.txt"], b)
 	}
+}
 
+func TestDecompressHandler(t *testing.T) {
+	t.Parallel()
+	files := map[string]string{
+		"f1.txt": "this is file1",
+		"f2.txt": "this is file2",
+	}
+	var buf, buf2 bytes.Buffer
+	zw := gzip.NewWriter(&buf)
+	defer zw.Close()
+	zw.Name = "f1.txt"
+	if _, err := zw.Write([]byte(files["f1.txt"])); err != nil {
+		t.Errorf("error writing content: %s", err)
+		return
+	}
+	zw.Flush()
+	xw, err := xz.NewWriter(&buf2)
+	defer xw.Close()
+	fmt.Fprintf(xw, files["f2.txt"])
+	xw.Close()
+	objects := map[string]*fakeGSObject{
+		"bucket/f1.gz": {
+			exists: true,
+			attrs: &storage.ObjectAttrs{
+				Size:        int64(len(buf.String())),
+				ContentType: "gzip",
+			},
+			content: buf.String(),
+		},
+		"bucket/f2.xz": {
+			exists: true,
+			attrs: &storage.ObjectAttrs{
+				Size:        int64(buf2.Len()),
+				ContentType: "xz",
+			},
+			content: buf2.String(),
+		},
+	}
+
+	gsa := &archiveServer{
+		gsClient: fakeGSClient{
+			objects: objects,
+		},
+	}
+	mux := http.NewServeMux()
+	mux.HandleFunc("/decompress/", gsa.decompressHandler)
+	mux.HandleFunc("/download/", gsa.downloadHandler)
+	s := httptest.NewServer(mux)
+	defer s.Close()
+	gsa.cacheServerURL = s.URL
+	res, err := http.Get(fmt.Sprintf("%s%s", s.URL, "/decompress/bucket/f1.gz"))
+	if err != nil {
+		t.Errorf("expect nil, but got %s", err)
+	}
+	if res.StatusCode != 200 {
+		t.Errorf("Status code expect %d but got %d ", 200, res.StatusCode)
+	}
+	// TODO didn't set content-length in decompress. Why does it have the length?
+	if res.ContentLength != int64(len(files["f1.txt"])) {
+		t.Errorf("Content length expect %d but got %d ", int64(len(files["f1.txt"])), res.ContentLength)
+	}
+	defer res.Body.Close()
+	body, err := io.ReadAll(res.Body)
+	if err != nil {
+		t.Errorf("err expect nil but got %s", err.Error())
+	}
+	if b := string(body); b != files["f1.txt"] {
+		t.Errorf("Body expect `%s` but got %s", files["f1.txt"], b)
+	}
+	res, err = http.Get(fmt.Sprintf("%s%s", s.URL, "/decompress/bucket/f2.xz"))
+	if err != nil {
+		t.Errorf("expect nil, but got %s", err)
+	}
+	if res.StatusCode != 200 {
+		t.Errorf("Status code expect %d but got %d ", 200, res.StatusCode)
+	}
+	if res.ContentLength != int64(len(files["f2.txt"])) {
+		t.Errorf("Content length expect %d but got %d ", int64(len(files["f2.txt"])), res.ContentLength)
+	}
+	defer res.Body.Close()
+	body, err = io.ReadAll(res.Body)
+	if err != nil {
+		t.Errorf("err expect nil but got %s", err.Error())
+	}
+	if b := string(body); b != files["f2.txt"] {
+		t.Errorf("Body expect `%s` but got %s", files["f2.txt"], b)
+	}
 }
 
 func TestWriteToHeader(t *testing.T) {
