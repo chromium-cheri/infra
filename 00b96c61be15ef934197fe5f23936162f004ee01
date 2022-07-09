@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "734f935d_ed9300e7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-07-09T00:48:59Z",
+      "side": 1,
+      "message": "LGTM % comment",
+      "revId": "00b96c61be15ef934197fe5f23936162f004ee01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8e90bcf_9886dbbb",
+        "filename": "go/src/infra/appengine/drone-queen/internal/queries/metrics.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-07-09T00:48:59Z",
+      "side": 1,
+      "message": "\"reported\" is confusing, not useful, everything here is \"reported\", e.g. \"reported hive\", \"reported usage\", \"reported name\".  better total vs used.",
+      "range": {
+        "startLine": 46,
+        "startChar": 1,
+        "endLine": 46,
+        "endChar": 17
+      },
+      "revId": "00b96c61be15ef934197fe5f23936162f004ee01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72b6db11_9de5d43e",
+        "filename": "go/src/infra/appengine/drone-queen/internal/queries/metrics.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-07-09T00:48:59Z",
+      "side": 1,
+      "message": "nit: avoid el as variable name, try al?",
+      "range": {
+        "startLine": 57,
+        "startChar": 9,
+        "endLine": 57,
+        "endChar": 10
+      },
+      "revId": "00b96c61be15ef934197fe5f23936162f004ee01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19b195a8_72df9629",
+        "filename": "go/src/infra/appengine/drone-queen/internal/queries/metrics.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-07-09T00:48:59Z",
+      "side": 1,
+      "message": "this should be different metric not field? AFAIK field is for \"dimensionality\", the metric value should still be the same meaning across fields dimensions.",
+      "range": {
+        "startLine": 65,
+        "startChar": 43,
+        "endLine": 65,
+        "endChar": 59
+      },
+      "revId": "00b96c61be15ef934197fe5f23936162f004ee01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
