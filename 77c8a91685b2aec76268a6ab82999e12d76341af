@@ -1,0 +1,428 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1de2c6a1_4bb67c5a",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/gs.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-07-09T02:03:03Z",
+      "side": 1,
+      "message": "Please move all fake objects and functions to a _test.go file.",
+      "revId": "77c8a91685b2aec76268a6ab82999e12d76341af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abd91082_9dd910c1",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-07-09T02:03:03Z",
+      "side": 1,
+      "message": "s//serves/",
+      "range": {
+        "startLine": 6,
+        "startChar": 6,
+        "endLine": 6,
+        "endChar": 11
+      },
+      "revId": "77c8a91685b2aec76268a6ab82999e12d76341af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11f39e71_b4097eed",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-07-09T02:03:03Z",
+      "side": 1,
+      "message": "For comment, we have line length limits.\nhttps://g3doc.corp.google.com/go/g3doc/style/decisions.md?cl\u003dhead#comment-line-length",
+      "revId": "77c8a91685b2aec76268a6ab82999e12d76341af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f75a8b19_4e2751e7",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-07-09T02:03:03Z",
+      "side": 1,
+      "message": "shutdown-grace-period or stop-grace-period? Also change the var name accordingly please.",
+      "range": {
+        "startLine": 37,
+        "startChar": 31,
+        "endLine": 37,
+        "endChar": 43
+      },
+      "revId": "77c8a91685b2aec76268a6ab82999e12d76341af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90216272_c1ac6198",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-07-09T02:03:03Z",
+      "side": 1,
+      "message": "Swap the two lines in order to keep `ctx` close to where it is used.",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 13
+      },
+      "revId": "77c8a91685b2aec76268a6ab82999e12d76341af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a77b4d60_be1de4fe",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-07-09T02:03:03Z",
+      "side": 1,
+      "message": "reqID\n\nhttps://g3doc.corp.google.com/go/g3doc/style/decisions.md?cl\u003dhead#initialisms",
+      "range": {
+        "startLine": 83,
+        "startChar": 1,
+        "endLine": 83,
+        "endChar": 6
+      },
+      "revId": "77c8a91685b2aec76268a6ab82999e12d76341af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa8eb79c_69bcf684",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-07-09T02:03:03Z",
+      "side": 1,
+      "message": "Since `reqId` includes the method info, so we may simplify this log, like \"\u003creqId\u003e unsupported method\".",
+      "range": {
+        "startLine": 88,
+        "startChar": 14,
+        "endLine": 88,
+        "endChar": 52
+      },
+      "revId": "77c8a91685b2aec76268a6ab82999e12d76341af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89e69c3c_e60b4931",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-07-09T02:03:03Z",
+      "side": 1,
+      "message": "https://g3doc.corp.google.com/go/g3doc/style/decisions.md?cl\u003dhead#comment-sentences\n\nComment should be a complete sentence, so start with a capital letter and end with a period.\n\nAlso, I don\u0027t think this comment is very useful, so suggest to remove it.",
+      "revId": "77c8a91685b2aec76268a6ab82999e12d76341af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3477bced_c1dc0fbe",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-07-09T02:03:03Z",
+      "side": 1,
+      "message": "Suggest to just use `fmt.Fprintf`. Also the message is user facing, so should be well written.",
+      "revId": "77c8a91685b2aec76268a6ab82999e12d76341af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59807dd6_1e8a5ba8",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-07-09T02:03:03Z",
+      "side": 1,
+      "message": "Do we have to? We already have all the attributes, so it should be good for a HEAD request.",
+      "revId": "77c8a91685b2aec76268a6ab82999e12d76341af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2bba9203_86b1a001",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-07-09T02:03:03Z",
+      "side": 1,
+      "message": "The convention of a function comment is like\n\n// writeToHeader writes various ...",
+      "revId": "77c8a91685b2aec76268a6ab82999e12d76341af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1df2a685_3e059116",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-07-09T02:03:03Z",
+      "side": 1,
+      "message": "Not sure if there\u0027s a better name for this function since it not only writes headers but also sets the status, maybe `writeHeadersAndOK`?",
+      "range": {
+        "startLine": 135,
+        "startChar": 24,
+        "endLine": 135,
+        "endChar": 37
+      },
+      "revId": "77c8a91685b2aec76268a6ab82999e12d76341af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5efea8a2_e075693d",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-07-09T02:03:03Z",
+      "side": 1,
+      "message": "It can be a simple function instead of a method.",
+      "range": {
+        "startLine": 153,
+        "startChar": 5,
+        "endLine": 153,
+        "endChar": 23
+      },
+      "revId": "77c8a91685b2aec76268a6ab82999e12d76341af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a338661_494c14bd",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-07-09T02:03:03Z",
+      "side": 1,
+      "message": "You could use \u0027RPC\u0027 to replace them.",
+      "range": {
+        "startLine": 154,
+        "startChar": 40,
+        "endLine": 154,
+        "endChar": 71
+      },
+      "revId": "77c8a91685b2aec76268a6ab82999e12d76341af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8aa688d_e9bb6676",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-07-09T02:03:03Z",
+      "side": 1,
+      "message": "Though it doesn\u0027t matter as an example, suggest changing the example URL like `/download/release/build/image.tar`, or just generalize it like `/download/bucket/path/to/file` etc.",
+      "range": {
+        "startLine": 156,
+        "startChar": 30,
+        "endLine": 156,
+        "endChar": 59
+      },
+      "revId": "77c8a91685b2aec76268a6ab82999e12d76341af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "180b454d_c693413e",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-07-09T02:03:03Z",
+      "side": 1,
+      "message": "You could promote them as a function comment.",
+      "range": {
+        "startLine": 154,
+        "startChar": 1,
+        "endLine": 157,
+        "endChar": 60
+      },
+      "revId": "77c8a91685b2aec76268a6ab82999e12d76341af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d20de05c_e02e0859",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-07-09T02:03:03Z",
+      "side": 1,
+      "message": "It can be more specific, e.g. \"the URL doesn\u0027t have all of RPC, bucket and object path\".",
+      "range": {
+        "startLine": 160,
+        "startChar": 20,
+        "endLine": 160,
+        "endChar": 31
+      },
+      "revId": "77c8a91685b2aec76268a6ab82999e12d76341af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a605add8_edbc1b25",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/signal.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-07-09T02:03:03Z",
+      "side": 1,
+      "message": "2022\n\nnit: try to investigate your editor to see if it supports features like macro or snippet which can generate the file header correctly.",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "77c8a91685b2aec76268a6ab82999e12d76341af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4092daaf_9ba52727",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/signal.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-07-09T02:03:03Z",
+      "side": 1,
+      "message": "Make it as the type of time.Duration directly?",
+      "range": {
+        "startLine": 21,
+        "startChar": 98,
+        "endLine": 21,
+        "endChar": 101
+      },
+      "revId": "77c8a91685b2aec76268a6ab82999e12d76341af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c1440a1_c40d621c",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/signal_windows.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-07-09T02:03:03Z",
+      "side": 1,
+      "message": "2022",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "77c8a91685b2aec76268a6ab82999e12d76341af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
