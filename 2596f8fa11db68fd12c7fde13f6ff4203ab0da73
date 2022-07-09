@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "68823c13_179df024",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/firmware/firmware.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-07-09T00:21:35Z",
+      "side": 1,
+      "message": "Good point, will do in the later CL.",
+      "parentUuid": "4a322528_34c66915",
+      "revId": "2596f8fa11db68fd12c7fde13f6ff4203ab0da73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "41fe1472_1613e7c9",
@@ -48,6 +66,24 @@
       "writtenOn": "2022-07-09T00:19:36Z",
       "side": 1,
       "message": "same",
+      "revId": "2596f8fa11db68fd12c7fde13f6ff4203ab0da73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a086de29_7bb56ef1",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/firmware/firmware.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-07-09T00:21:35Z",
+      "side": 1,
+      "message": "Will do in the later CL.",
+      "parentUuid": "41fe1472_1613e7c9",
       "revId": "2596f8fa11db68fd12c7fde13f6ff4203ab0da73",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
