@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb35d336_c2e5cfed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-07-09T00:19:36Z",
+      "side": 1,
+      "message": "LGTM % comments. feel free to merge and address comments with followed cls",
+      "revId": "2596f8fa11db68fd12c7fde13f6ff4203ab0da73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a322528_34c66915",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/firmware/firmware.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-07-09T00:19:36Z",
+      "side": 1,
+      "message": "retry is replacing the true option as default can be 0?\nI am ok to do it by separate cl as this one is big.",
+      "revId": "2596f8fa11db68fd12c7fde13f6ff4203ab0da73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41fe1472_1613e7c9",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/firmware/firmware.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-07-09T00:19:36Z",
+      "side": 1,
+      "message": "same",
+      "revId": "2596f8fa11db68fd12c7fde13f6ff4203ab0da73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
