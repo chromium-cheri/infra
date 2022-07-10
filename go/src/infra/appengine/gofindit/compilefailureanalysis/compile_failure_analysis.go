@@ -69,7 +69,10 @@ func AnalyzeFailure(
 	}
 
 	// Verifies heuristic analysis result
-	verifyHeuristicResults(c, heuristicResult, firstFailedBuildID)
+	// TODO (nqmtuan): Enable verifyHeuristicResults when we fully implemented
+	// the culprit verification. Enabling it now will introduce unnecessary
+	// delay for the analysis.
+	// verifyHeuristicResults(c, heuristicResult, firstFailedBuildID)
 
 	// TODO: For now, just check heuristic analysis status
 	// We need to implement nth-section analysis as well
