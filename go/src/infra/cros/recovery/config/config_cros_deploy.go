@@ -223,8 +223,26 @@ func deployActions() map[string]*Action {
 			RecoveryActions: []string{
 				"Cold reset DUT by servo and wait to boot",
 				// The other reason why it fail on good DUT is that USB-key has not good image.
-				"Download stable image to USB-key",
+				"Download stable image to USB-key for deployment",
 			},
+		},
+		"Download stable image to USB-key for deployment": {
+			Docs: []string{
+				"Download lab stable image on servo USB-key",
+				"Download the image can take longer if labstation download parallel a few images.",
+				"For deployment, this step is allowed to complete successfully even if some",
+				" errors happen in download because the image can already be present on the USB-drive",
+			},
+			Dependencies: []string{
+				"dut_servo_host_present",
+				// If servo is responsive then probably we can download image to USB drive.
+				// Present of DUT connection is not critical.
+				"servo_servod_echo_host",
+			},
+			ExecName:               "servo_download_image_to_usb",
+			ExecTimeout:            &durationpb.Duration{Seconds: 3000},
+			RunControl:             RunControl_ALWAYS_RUN,
+			AllowFailAfterRecovery: true,
 		},
 		"DUT verify": {
 			Docs: []string{
