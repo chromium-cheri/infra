@@ -1,0 +1,58 @@
+// Copyright 2022 The Chromium Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+syntax = "proto3";
+
+package weetbix.v1;
+
+option go_package = "infra/appengine/weetbix/proto/v1;weetbixpb";
+
+import "google/protobuf/timestamp.proto";
+import "infra/appengine/weetbix/proto/v1/common.proto";
+
+service Analysis {
+  rpc FirstFailures(FirstFailuresRequest) returns (FirstFailuresResponse) {};
+}
+
+message FirstFailuresRequest {
+    string project = 1;
+    string cluster_algorithm = 2;
+    string cluster_id = 3;
+}
+
+message FirstFailuresResponse {
+    repeated FirstVariantFailures variants = 1;
+}
+
+message FirstVariantFailures {
+    string test_id = 1;
+
+    string realm = 2;
+
+    // The hash of the variant.
+    string variant_hash = 3;
+
+    // The definition of the variant.
+    weetbix.v1.Variant variant = 4;
+
+    google.protobuf.Timestamp first_failure_time = 5;
+
+    // Will try to include the first failure, plus some context builds around the first failure
+    // (ie passes and failures a few builds before and after).  This enables working out 
+    // blamelists and estimating flakiness.
+    repeated Invocation invocations = 6;
+}
+
+message Invocation {
+    string invocation_id = 1;
+    // the time the build or presubmit run was created (the "partition_time" in Weetbix) 
+    google.protobuf.Timestamp creation_time = 2;
+    
+    int32 total_results = 3;
+    // Not all failing results are necessarily in the cluster!
+    int32 failing_results = 4;
+    int32 failing_results_in_cluster = 5;
+
+    int64 commit_position = 6;
+}

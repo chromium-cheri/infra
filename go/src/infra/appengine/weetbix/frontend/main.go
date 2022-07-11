@@ -153,6 +153,11 @@ func main() {
 		if err != nil {
 			return errors.Annotate(err, "creating analysis client").Err()
 		}
+		as, err := rpc.NewAnalysisServer(srv.Context, srv.Options.CloudProject)
+		if err != nil {
+			return errors.Annotate(err, "creating analysis server").Err()
+		}
+		weetbixpb.RegisterAnalysisServer(srv.PRPC, as)
 		weetbixpb.RegisterClustersServer(srv.PRPC, rpc.NewClustersServer(ac))
 		weetbixpb.RegisterRulesServer(srv.PRPC, rpc.NewRulesSever())
 		weetbixpb.RegisterProjectsServer(srv.PRPC, rpc.NewProjectsServer())

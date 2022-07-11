@@ -11,3 +11,4 @@ package weetbixpb
 //go:generate svcdec -type ClustersServer
 //go:generate svcdec -type TestHistoryServer
 //go:generate svcdec -type TestVariantsServer
+//go:generate svcdec -type AnalysisServer

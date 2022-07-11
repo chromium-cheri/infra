@@ -62,7 +62,7 @@ const FailuresTableRows = ({
               <Link
                 aria-label="Failure invocation id"
                 sx={{ mr: 2 }}
-                href={failureLink(group.failure)}
+                href={failureLink(group.failure.testId, group.failure.ingestedInvocationId)}
                 target="_blank"
               >
                 {group.failure.ingestedInvocationId}

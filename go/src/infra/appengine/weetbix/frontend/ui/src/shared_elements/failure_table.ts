@@ -160,7 +160,7 @@ export class FailureTable extends LitElement {
             <tr>
                 ${group.failure ?
         html`<td style=${indentStyle(group.level)}>
-                        <a href=${failureLink(group.failure)} target="_blank">${group.failure.ingestedInvocationId}</a>
+                        <a href=${failureLink(group.failure.testId, group.failure.ingestedInvocationId)} target="_blank">${group.failure.ingestedInvocationId}</a>
                         ${group.failure.changelist ? html`(<a href=${clLink(group.failure.changelist)}>${clName(group.failure.changelist)}</a>)` : html``}
                         <span class="variant-info">${ungroupedVariants(group.failure).map(v => `${v.key}: ${v.value}`).join(', ')}</span>
                     </td>` :

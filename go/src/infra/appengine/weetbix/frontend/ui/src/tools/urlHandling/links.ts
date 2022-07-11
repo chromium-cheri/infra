@@ -3,7 +3,7 @@
 // found in the LICENSE file.
 
 import { ClusterId } from '../../services/rules';
-import { Changelist, ClusterFailure } from '../failures_tools';
+import { Changelist } from '../failures_tools';
 
 export const linkToCluster = (project: string, c: ClusterId): string => {
   if (c.algorithm.startsWith('rules-')) {
@@ -22,13 +22,18 @@ export const linkToRule = (project: string, ruleId: string): string => {
   return `/p/${projectEncoded}/rules/${ruleIdEncoded}`;
 };
 
-export const failureLink = (failure: ClusterFailure) => {
-  const query = `ID:${failure.testId} `;
-  if (failure.ingestedInvocationId?.startsWith('build-')) {
-    return `https://ci.chromium.org/ui/b/${failure.ingestedInvocationId.replace('build-', '')}/test-results?q=${encodeURIComponent(query)}`;
+export const failureLink = (testId: string | null, invocationId: string | null) => {
+  const query = `ID:${testId} `;
+  if (invocationId?.startsWith('build-')) {
+    return `https://ci.chromium.org/ui/b/${invocationId.replace('build-', '')}/test-results?q=${encodeURIComponent(query)}`;
   }
-  return `https://ci.chromium.org/ui/inv/${failure.ingestedInvocationId}/test-results?q=${encodeURIComponent(query)}`;
+  return `https://ci.chromium.org/ui/inv/${invocationId}/test-results?q=${encodeURIComponent(query)}`;
 };
+
+export const historyLink = (realm: string, testId: string, variantHash: string) => {
+  return `https://ci.chromium.org/ui/test/${encodeURIComponent(realm)}/${encodeURIComponent(testId)}?q=VHASH%3A${encodeURIComponent(variantHash)}`;
+}
+
 export const clLink = (cl: Changelist) => {
   return `https://${cl.host}/c/${cl.change}/${cl.patchset}`;
 };
