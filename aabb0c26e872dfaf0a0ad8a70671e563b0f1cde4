@@ -22,6 +22,30 @@
       },
       "revId": "aabb0c26e872dfaf0a0ad8a70671e563b0f1cde4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "403ab8a3_b89d6548",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2022-07-11T23:19:08Z",
+      "side": 1,
+      "message": "The host types are used as enums. There is no reason to store strings to reference a host type. Using ints is sufficient and enough.",
+      "parentUuid": "f332938c_48183aa6",
+      "range": {
+        "startLine": 60,
+        "startChar": 1,
+        "endLine": 65,
+        "endChar": 18
+      },
+      "revId": "aabb0c26e872dfaf0a0ad8a70671e563b0f1cde4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
