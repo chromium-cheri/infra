@@ -16,6 +16,24 @@
       "message": "This CL broke \"make release\" as executed to build GAE tarballs: https://ci.chromium.org/ui/p/infra-internal/builders/prod/infra-gae-tarballs-continuous/17799/overview\n\nPlease fix.",
       "revId": "39601331449b3911404a14cc40ae4c74843e7821",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "562ddac6_3904473b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518687
+      },
+      "writtenOn": "2022-07-11T22:38:38Z",
+      "side": 1,
+      "message": "Thanks for letting us know, I am looking into the issue.",
+      "parentUuid": "0e699579_89310b83",
+      "revId": "39601331449b3911404a14cc40ae4c74843e7821",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
