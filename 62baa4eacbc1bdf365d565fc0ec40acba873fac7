@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a80c2cf_0850633e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-07-11T21:55:43Z",
+      "side": 1,
+      "message": "Otabek, this CL sets as allowed to fail the task of downloading the image to USB drive during deployment.\n\nCan you please review this? ",
+      "revId": "62baa4eacbc1bdf365d565fc0ec40acba873fac7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
