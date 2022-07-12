@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1681b4c_74132d3e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-07-12T00:24:24Z",
+      "side": 1,
+      "message": "Sorry, one more thing: could you also include these changes in this CL? This file is dependent on gcs_helpers.py.\n\nhttps://crrev.com/c/3756858",
+      "revId": "2b38d8d84c9b524e7a3c3210051f3a923b4ce4bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
