@@ -16,6 +16,24 @@
       "message": "Please make this comment more explicit. `We\u0027re adding a seam here to make it easier to unit-test the update dns command` or something.",
       "revId": "6a7a3079ea84353c1ff326c20618fa76fac8b5d5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ede1d0c3_2a5f0766",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/commands/dns/update_dns_cmd.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2022-07-12T18:45:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2db5efe9_d83c7aa8",
+      "revId": "6a7a3079ea84353c1ff326c20618fa76fac8b5d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
