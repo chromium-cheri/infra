@@ -16,6 +16,24 @@
       "message": "Please add a comment here that the `HostfileUpdater` should be atomic.",
       "revId": "6584791c882d4d8b4e44db8d9c4ffdaf03546d64",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85d571cf_49188a6c",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/commands/dns/update_dns_cmd.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2022-07-12T18:45:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "73f258dd_b7e1501c",
+      "revId": "6584791c882d4d8b4e44db8d9c4ffdaf03546d64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
