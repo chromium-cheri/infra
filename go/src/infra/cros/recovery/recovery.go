@@ -6,7 +6,9 @@
 package recovery
 
 import (
+	"bytes"
 	"context"
+	"encoding/base64"
 	"encoding/json"
 	"fmt"
 	"io"
@@ -204,7 +206,7 @@ func loadConfiguration(ctx context.Context, dut *tlw.Dut, args *RunArgs) (rc *co
 		i.Indent()
 		defer func() { i.Dedent() }()
 	}
-	cr := args.ConfigReader
+	cr := args.configReader
 	if cr == nil {
 		if args.TaskName == tasknames.Custom {
 			return nil, errors.Reason("load configuration: expected config to be provided for custom tasks").Err()
@@ -519,7 +521,7 @@ type RunArgs struct {
 	// The unit can be represented as a single DUT or group of the DUTs registered in inventory as single unit.
 	UnitName string
 	// Provide access to read custom plans outside recovery. The default plans with actions will be ignored.
-	ConfigReader io.Reader
+	configReader io.Reader
 	// Logger prints message to the logs.
 	Logger logger.Logger
 	// Option to use steps.
@@ -544,6 +546,20 @@ type RunArgs struct {
 	DevJumpHost string
 }
 
+// UseConfigBase64 attaches a base64 encoded string as a config
+// reader.
+func (a *RunArgs) UseConfigBase64(blob string) error {
+	if a == nil || blob == "" {
+		return nil
+	}
+	dc, err := base64.StdEncoding.DecodeString(blob)
+	if err != nil {
+		return err
+	}
+	a.configReader = bytes.NewReader(dc)
+	return nil
+}
+
 // UseConfigFile attaches a config file to the current recovery object.
 // We successfully do nothing when the path is empty.
 func (a *RunArgs) UseConfigFile(path string) error {
@@ -551,7 +567,7 @@ func (a *RunArgs) UseConfigFile(path string) error {
 		return nil
 	}
 	cr, oErr := os.Open(path)
-	a.ConfigReader = cr
+	a.configReader = cr
 	return errors.Annotate(oErr, "use config file").Err()
 }
 
