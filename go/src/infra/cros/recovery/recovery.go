@@ -544,6 +544,16 @@ type RunArgs struct {
 	DevJumpHost string
 }
 
+// UseConfigFile attaches a config file to the current recovery object.
+// We successfuly do nothing when the path is empty.
+func (a *RunArgs) UseConfigFile(path string) (oErr error) {
+	if path == "" || a == nil {
+		return nil
+	}
+	a.ConfigReader, oErr = os.Open(path)
+	return errors.Annotate(oErr, "open config file").Err()
+}
+
 // verify verifies input arguments.
 func (a *RunArgs) verify() error {
 	switch {
