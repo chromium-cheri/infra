@@ -16,6 +16,23 @@
       "message": "Otabek, this CL sets as allowed to fail the task of downloading the image to USB drive during deployment.\n\nCan you please review this? ",
       "revId": "62baa4eacbc1bdf365d565fc0ec40acba873fac7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5240fd82_37a4a8ab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-07-12T02:08:53Z",
+      "side": 1,
+      "message": "I think we can make \"Download stable image to USB-key\" default allowed to fail as it used everywhere as recovery actions and that is ok to fail for recovery action as it still can be ready for use.",
+      "revId": "62baa4eacbc1bdf365d565fc0ec40acba873fac7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
