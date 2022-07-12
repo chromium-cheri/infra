@@ -300,21 +300,6 @@ func internalRun(ctx context.Context, in *steps.LabpackInput, state *build.State
 	return nil
 }
 
-// getConfiguration read base64 configuration from input and create reader for recovery-engine.
-// If configuration is empty then we will pass nil so recovery-engine will use default configuration.
-func getConfiguration(config string, lg logger.Logger) (io.Reader, error) {
-	if config == "" {
-		lg.Debugf("Labpack: received empty configuration.")
-		return nil, nil
-	}
-	dc, err := b64.StdEncoding.DecodeString(config)
-	if err != nil {
-		return nil, errors.Annotate(err, "get configuration: decode configuration").Err()
-	}
-	lg.Debugf("Received configuration:\n%s", string(dc))
-	return bytes.NewReader(dc), nil
-}
-
 // Mapping of all supported tasks.
 var supportedTasks = map[string]tasknames.TaskName{
 	string(tasknames.Deploy):   tasknames.Deploy,
