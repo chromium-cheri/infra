@@ -184,12 +184,14 @@ func ReadMapping(ctx context.Context, form dirmdpb.MappingForm, dirs ...string) 
 		// Trim down the mapping.
 		ret := NewMapping(len(dirs))
 		ret.Repos = r.Repos
-		for _, dir := range dirs {
-			key, err := r.DirKey(dir)
-			if err != nil {
-				panic(err) // Impossible: we have just used these paths above.
+		for _, repo := range repos {
+			for _, dir := range repo.dirs {
+				key, err := r.DirKey(dir)
+				if err != nil {
+					panic(err) // Impossible: we have just used these paths above.
+				}
+				ret.Dirs[key] = r.Mapping.Dirs[key]
 			}
-			ret.Dirs[key] = r.Mapping.Dirs[key]
 		}
 		return ret, nil
 
@@ -414,7 +416,7 @@ func (r *mappingReader) goReadDir(ctx context.Context, repo *repoInfo, absDir, k
 			if path.Base(mx) == "DIR_METADATA" {
 				return errors.Reason(
 					"%s imports a file with base name 'DIR_METADATA'; this is prohibited "+
-						"to avoid a wrong expectation that the imported file implicitly includes metadata from its ancesors",
+							"to avoid a wrong expectation that the imported file implicitly includes metadata from its ancesors",
 					absDir,
 				).Err()
 			}
