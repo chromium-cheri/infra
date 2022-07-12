@@ -312,6 +312,9 @@ message Paris {
   // For expected state needs_manual_repair.
   RolloutConfig dut_repair_on_needs_manual_repair = 10;
 
+  // Audit controls the rollout settings for all audit tasks.
+  RolloutConfig audit = 11;
+
   // DUT_verify controls the verify task for DUTs.
   RolloutConfig dut_verify = 6;
 
