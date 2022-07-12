@@ -13,12 +13,25 @@ import (
 	"infra/appengine/crosskylabadmin/internal/app/clients"
 	"infra/appengine/crosskylabadmin/internal/app/config"
 	"infra/appengine/crosskylabadmin/internal/app/frontend/worker"
+	"infra/libs/skylab/common/heuristics"
 )
 
 // CreateAuditTask kicks off an audit job.
 func CreateAuditTask(ctx context.Context, botID string, taskname string, actions string, randFloat float64) (string, error) {
 	logging.Infof(ctx, "Creating audit task for %q with random input %f", botID, randFloat)
-	return createLegacyAuditTask(ctx, botID, taskname, actions)
+	// For audit tasks, always call RouteTask to determine the true implementation.
+	// The implementation of RouteTask is mature, so we should fail the task if it returns an error.
+	taskType, err := RouteTask(ctx, "audit", botID, "", nil, randFloat)
+	if err != nil {
+		return "", errors.Annotate(err, "create audit task").Err()
+	}
+	switch {
+	case taskType == heuristics.LegacyTaskType:
+		return createLegacyAuditTask(ctx, botID, taskname, actions)
+	default:
+		logging.Errorf(ctx, "Forgiven error: unsupported task type %d", taskType)
+		return createLegacyAuditTask(ctx, botID, taskname, actions)
+	}
 }
 
 // createLegacyAuditTask kicks off a legacy audit job.
