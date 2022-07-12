@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0af0be35_457323b8",
+        "filename": "appengine/chromium_bugs/appengine_config.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-07-12T22:40:33Z",
+      "side": 0,
+      "message": "We no longer use the third_party directory, maybe just delete it.",
+      "revId": "53149c9457b455c3f93512910ada6808b4279d0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
