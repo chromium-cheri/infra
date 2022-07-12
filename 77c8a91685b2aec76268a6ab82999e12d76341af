@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2de57627_ba475691",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/gs.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-07-12T22:40:01Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1de2c6a1_4bb67c5a",
+      "revId": "77c8a91685b2aec76268a6ab82999e12d76341af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "abd91082_9dd910c1",
@@ -31,6 +49,30 @@
       "writtenOn": "2022-07-09T02:03:03Z",
       "side": 1,
       "message": "s//serves/",
+      "range": {
+        "startLine": 6,
+        "startChar": 6,
+        "endLine": 6,
+        "endChar": 11
+      },
+      "revId": "77c8a91685b2aec76268a6ab82999e12d76341af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f7947a8_40636f1c",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-07-12T22:40:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "abd91082_9dd910c1",
       "range": {
         "startLine": 6,
         "startChar": 6,
@@ -58,6 +100,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa0a39a4_b651df72",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-07-12T22:40:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "11f39e71_b4097eed",
+      "revId": "77c8a91685b2aec76268a6ab82999e12d76341af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f75a8b19_4e2751e7",
@@ -71,6 +131,30 @@
       "writtenOn": "2022-07-09T02:03:03Z",
       "side": 1,
       "message": "shutdown-grace-period or stop-grace-period? Also change the var name accordingly please.",
+      "range": {
+        "startLine": 37,
+        "startChar": 31,
+        "endLine": 37,
+        "endChar": 43
+      },
+      "revId": "77c8a91685b2aec76268a6ab82999e12d76341af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e1c8ff9_664ccac3",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-07-12T22:40:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f75a8b19_4e2751e7",
       "range": {
         "startLine": 37,
         "startChar": 31,
@@ -104,6 +188,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "12ef071d_c44e1640",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-07-12T22:40:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "90216272_c1ac6198",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 13
+      },
+      "revId": "77c8a91685b2aec76268a6ab82999e12d76341af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a77b4d60_be1de4fe",
@@ -117,6 +225,30 @@
       "writtenOn": "2022-07-09T02:03:03Z",
       "side": 1,
       "message": "reqID\n\nhttps://g3doc.corp.google.com/go/g3doc/style/decisions.md?cl\u003dhead#initialisms",
+      "range": {
+        "startLine": 83,
+        "startChar": 1,
+        "endLine": 83,
+        "endChar": 6
+      },
+      "revId": "77c8a91685b2aec76268a6ab82999e12d76341af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01eee2c7_801fb358",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-07-12T22:40:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a77b4d60_be1de4fe",
       "range": {
         "startLine": 83,
         "startChar": 1,
@@ -150,6 +282,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "618238c5_c44a1857",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-07-12T22:40:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa8eb79c_69bcf684",
+      "range": {
+        "startLine": 88,
+        "startChar": 14,
+        "endLine": 88,
+        "endChar": 52
+      },
+      "revId": "77c8a91685b2aec76268a6ab82999e12d76341af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "89e69c3c_e60b4931",
@@ -163,6 +319,24 @@
       "writtenOn": "2022-07-09T02:03:03Z",
       "side": 1,
       "message": "https://g3doc.corp.google.com/go/g3doc/style/decisions.md?cl\u003dhead#comment-sentences\n\nComment should be a complete sentence, so start with a capital letter and end with a period.\n\nAlso, I don\u0027t think this comment is very useful, so suggest to remove it.",
+      "revId": "77c8a91685b2aec76268a6ab82999e12d76341af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8789ac08_03798599",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-07-12T22:40:01Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "89e69c3c_e60b4931",
       "revId": "77c8a91685b2aec76268a6ab82999e12d76341af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -184,6 +358,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "33d14580_c598dde3",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-07-12T22:40:01Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3477bced_c1dc0fbe",
+      "revId": "77c8a91685b2aec76268a6ab82999e12d76341af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "59807dd6_1e8a5ba8",
@@ -197,6 +389,24 @@
       "writtenOn": "2022-07-09T02:03:03Z",
       "side": 1,
       "message": "Do we have to? We already have all the attributes, so it should be good for a HEAD request.",
+      "revId": "77c8a91685b2aec76268a6ab82999e12d76341af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88837ff5_f8ec671a",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-07-12T22:40:01Z",
+      "side": 1,
+      "message": "I try not to send StatusOK if NewReader(ctx) returns error. I guess client can also detect error if content length does not match when body is empty. I\u0027m moving it after writing to HEADER and before copying to body",
+      "parentUuid": "59807dd6_1e8a5ba8",
       "revId": "77c8a91685b2aec76268a6ab82999e12d76341af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -218,6 +428,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b43ae12a_24640036",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-07-12T22:40:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2bba9203_86b1a001",
+      "revId": "77c8a91685b2aec76268a6ab82999e12d76341af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1df2a685_3e059116",
@@ -231,6 +459,30 @@
       "writtenOn": "2022-07-09T02:03:03Z",
       "side": 1,
       "message": "Not sure if there\u0027s a better name for this function since it not only writes headers but also sets the status, maybe `writeHeadersAndOK`?",
+      "range": {
+        "startLine": 135,
+        "startChar": 24,
+        "endLine": 135,
+        "endChar": 37
+      },
+      "revId": "77c8a91685b2aec76268a6ab82999e12d76341af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7aa9dc8d_e061a6be",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-07-12T22:40:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1df2a685_3e059116",
       "range": {
         "startLine": 135,
         "startChar": 24,
@@ -264,6 +516,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "15f61bdf_0f70077f",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-07-12T22:40:01Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5efea8a2_e075693d",
+      "range": {
+        "startLine": 153,
+        "startChar": 5,
+        "endLine": 153,
+        "endChar": 23
+      },
+      "revId": "77c8a91685b2aec76268a6ab82999e12d76341af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3a338661_494c14bd",
@@ -277,6 +553,30 @@
       "writtenOn": "2022-07-09T02:03:03Z",
       "side": 1,
       "message": "You could use \u0027RPC\u0027 to replace them.",
+      "range": {
+        "startLine": 154,
+        "startChar": 40,
+        "endLine": 154,
+        "endChar": 71
+      },
+      "revId": "77c8a91685b2aec76268a6ab82999e12d76341af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1df9dbb9_c8fd0d7a",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-07-12T22:40:01Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3a338661_494c14bd",
       "range": {
         "startLine": 154,
         "startChar": 40,
@@ -310,6 +610,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "119cac3e_ef0892d2",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-07-12T22:40:01Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d8aa688d_e9bb6676",
+      "range": {
+        "startLine": 156,
+        "startChar": 30,
+        "endLine": 156,
+        "endChar": 59
+      },
+      "revId": "77c8a91685b2aec76268a6ab82999e12d76341af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "180b454d_c693413e",
@@ -323,6 +647,30 @@
       "writtenOn": "2022-07-09T02:03:03Z",
       "side": 1,
       "message": "You could promote them as a function comment.",
+      "range": {
+        "startLine": 154,
+        "startChar": 1,
+        "endLine": 157,
+        "endChar": 60
+      },
+      "revId": "77c8a91685b2aec76268a6ab82999e12d76341af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f10ecea_aafcab4e",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-07-12T22:40:01Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "180b454d_c693413e",
       "range": {
         "startLine": 154,
         "startChar": 1,
@@ -356,6 +704,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "164b4ccf_148c88a6",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-07-12T22:40:01Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d20de05c_e02e0859",
+      "range": {
+        "startLine": 160,
+        "startChar": 20,
+        "endLine": 160,
+        "endChar": 31
+      },
+      "revId": "77c8a91685b2aec76268a6ab82999e12d76341af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a605add8_edbc1b25",
@@ -369,6 +741,30 @@
       "writtenOn": "2022-07-09T02:03:03Z",
       "side": 1,
       "message": "2022\n\nnit: try to investigate your editor to see if it supports features like macro or snippet which can generate the file header correctly.",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "77c8a91685b2aec76268a6ab82999e12d76341af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24720fa3_779f82ee",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/signal.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-07-12T22:40:01Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a605add8_edbc1b25",
       "range": {
         "startLine": 1,
         "startChar": 13,
@@ -402,6 +798,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "476179ad_929116c7",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/signal.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-07-12T22:40:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4092daaf_9ba52727",
+      "range": {
+        "startLine": 21,
+        "startChar": 98,
+        "endLine": 21,
+        "endChar": 101
+      },
+      "revId": "77c8a91685b2aec76268a6ab82999e12d76341af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0c1440a1_c40d621c",
@@ -415,6 +835,30 @@
       "writtenOn": "2022-07-09T02:03:03Z",
       "side": 1,
       "message": "2022",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "77c8a91685b2aec76268a6ab82999e12d76341af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cab8fb2_632bbcb9",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/signal_windows.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-07-12T22:40:01Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0c1440a1_c40d621c",
       "range": {
         "startLine": 1,
         "startChar": 13,
