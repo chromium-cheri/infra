@@ -34,6 +34,24 @@
       "parentUuid": "ea9bc0e2_07816de7",
       "revId": "b2301add9ce2ad23e939e0595f00d259ae3a0c10",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8fe1707_261ce659",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2022-07-12T20:33:08Z",
+      "side": 1,
+      "message": "Is it just these chromium builders that use the luci.infra.cron pool?",
+      "parentUuid": "5ef8545b_04d6fe72",
+      "revId": "b2301add9ce2ad23e939e0595f00d259ae3a0c10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
