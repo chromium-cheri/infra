@@ -16,6 +16,24 @@
       "message": "Please write diagnostic messages to `a.GetErr()`.",
       "revId": "6f458964ade4055792fb14c1f52a035025eeb028",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80c3a60c_55b64780",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/commands/dns/update_dns_cmd.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2022-07-12T18:32:40Z",
+      "side": 1,
+      "message": "I believe this should bubble up to line 35 and write to `a.GetErr()`",
+      "parentUuid": "43982e88_2da43639",
+      "revId": "6f458964ade4055792fb14c1f52a035025eeb028",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
