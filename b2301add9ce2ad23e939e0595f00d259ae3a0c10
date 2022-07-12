@@ -16,6 +16,24 @@
       "message": "This seems like it should get a review from someone on foundation since the infra project is theirs and this is changing how machines get managed.",
       "revId": "b2301add9ce2ad23e939e0595f00d259ae3a0c10",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ef8545b_04d6fe72",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2022-07-12T20:29:55Z",
+      "side": 1,
+      "message": "The affected builders are all chromium specific: tarball, chromium lkgr, wpt import/exporter. And I guarantee you we have far more context/ownership of them than foundation does. That they\u0027re in luci.infra.cron is something I chalk up to being a mistake by whomever set them up originally. They much more belong in a chromium bucket. And I\u0027m leaving that for bugs like https://crbug.com/1341382\n\nAlso, estaab is technically the primary \"resource owner\" for infra, and he\u0027s a fair bit closer to our team than foundation. But IMO the main takeaway is that actual ownership of this area is somewhat nebulous.",
+      "parentUuid": "ea9bc0e2_07816de7",
+      "revId": "b2301add9ce2ad23e939e0595f00d259ae3a0c10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
