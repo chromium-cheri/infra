@@ -13,9 +13,13 @@ import (
 	"github.com/maruel/subcommands"
 )
 
-// DockerHostBoxIdentifierGetter is a function type fulfilled by GetDockerHostBoxIdentifier
+// DockerHostBoxIdentifierGetter is a function type fulfilled by commands.GetDockerHostBoxIdentifier
 // we do this because the function assumes we are in a real Satlab env and we can't unit test using this func
 type DockerHostBoxIdentifierGetter func() (string, error)
+
+// HostfileUpdater is a function type fulfilled by UpdateRecord
+// it should take care of the e2e flow of updating a record and applying those changes
+type HostfileUpdater func(host string, addr string) (string, error)
 
 // UpdateDNSCmd is the command to upsert a hostname-ip pairing in /etc/dut_hosts/hosts used in DNS container
 var UpdateDNSCmd = &subcommands.Command{
@@ -48,17 +52,22 @@ func (c *updateDNSRun) Run(a subcommands.Application, args []string, env subcomm
 
 // innerRun gathers all needed function and interface implementations and calls the business logic
 func (c *updateDNSRun) innerRun(a subcommands.Application, args []string, env subcommands.Env) error {
-	return c.runCmdInjected(args, commands.GetDockerHostBoxIdentifier)
+	return c.runCmdInjected(args, commands.GetDockerHostBoxIdentifier, UpdateRecord)
 }
 
 // runCmdInjected takes in functions and interfaces we want to mock and executes actual logic
-func (c *updateDNSRun) runCmdInjected(args []string, dhbIDFunc DockerHostBoxIdentifierGetter) error {
+func (c *updateDNSRun) runCmdInjected(args []string, dhbIDFunc DockerHostBoxIdentifierGetter, updateRecordFunc HostfileUpdater) error {
 	satlabID, err := dhbIDFunc()
 	if err != nil {
 		return err
 	}
 
 	err = c.validate(args, satlabID)
+	if err != nil {
+		return err
+	}
+
+	_, err = updateRecordFunc(c.host, c.address)
 	if err != nil {
 		return err
 	}
