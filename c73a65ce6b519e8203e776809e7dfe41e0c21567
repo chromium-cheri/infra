@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfff697e_94b58fa1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-07-12T17:27:29Z",
+      "side": 1,
+      "message": "When making changes to the satlab CLI, please don\u0027t exclusively use `make test` to validate the change. The test coverage for this tool\u0027s code is okay but not perfect.\n\nIt should be possible to copy the satlab executable over to the satlab remote access container and run it. You need to build with `CGO_ENABLED\u003d0` or some environment variable like that (which the makefile takes care of)",
+      "revId": "c73a65ce6b519e8203e776809e7dfe41e0c21567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "102eb512_c7a2c720",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/commands/dns/update_dns_cmd.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-07-12T17:27:29Z",
+      "side": 1,
+      "message": "I think something like `unrecognized` would be more accurate.",
+      "range": {
+        "startLine": 58,
+        "startChar": 30,
+        "endLine": 58,
+        "endChar": 41
+      },
+      "revId": "c73a65ce6b519e8203e776809e7dfe41e0c21567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
