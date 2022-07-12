@@ -1,0 +1,146 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db2fb939_238c941d",
+        "filename": "go/src/infra/appengine/gofindit/compilefailureanalysis/compile_failure_analysis.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-07-12T02:51:46Z",
+      "side": 1,
+      "message": "The verification should be after the datastore put of the analysis results anyway right?\n\nWe should show the information immediately while GoFindIt is still verifying it",
+      "revId": "4c41a4a3bd6761666cb9241036dd2ec7ad3a5362",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "804c551a_e541c804",
+        "filename": "go/src/infra/appengine/gofindit/rerun/rerun.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-07-12T02:51:46Z",
+      "side": 1,
+      "message": "log the error received as well\n\nAlso, shouldn\u0027t this be an error level logging (or at least warning)?",
+      "revId": "4c41a4a3bd6761666cb9241036dd2ec7ad3a5362",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b72037b_df4ebf56",
+        "filename": "go/src/infra/appengine/gofindit/rerun/rerun.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-07-12T02:51:46Z",
+      "side": 1,
+      "message": "Is the re-run going to be re-tried (pub sub or task queue retries)?  Do we need to tag the error?",
+      "revId": "4c41a4a3bd6761666cb9241036dd2ec7ad3a5362",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec529214_c59abc61",
+        "filename": "go/src/infra/appengine/gofindit/rerun/rerun.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-07-12T02:51:46Z",
+      "side": 1,
+      "message": "nit: nil\n\nbetter to be explicit that there is no error",
+      "range": {
+        "startLine": 46,
+        "startChar": 15,
+        "endLine": 46,
+        "endChar": 18
+      },
+      "revId": "4c41a4a3bd6761666cb9241036dd2ec7ad3a5362",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e02e2740_42da4ffc",
+        "filename": "go/src/infra/appengine/gofindit/rerun/rerun.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-07-12T02:51:46Z",
+      "side": 1,
+      "message": "Are these just matching existing implementation?  You probably should comment on the purpose of these tags.",
+      "revId": "4c41a4a3bd6761666cb9241036dd2ec7ad3a5362",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f9f11e9_5d7ec078",
+        "filename": "go/src/infra/appengine/gofindit/rerun/rerun.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-07-12T02:51:46Z",
+      "side": 1,
+      "message": "Why do you need to Marshal/unmarshal the data?  It was already in the right types/formats wasn\u0027t it?",
+      "revId": "4c41a4a3bd6761666cb9241036dd2ec7ad3a5362",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac247c56_7c76654a",
+        "filename": "go/src/infra/appengine/gofindit/rerun/rerun_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-07-12T02:51:46Z",
+      "side": 1,
+      "message": "You need to test it ignores some property correctly.",
+      "revId": "4c41a4a3bd6761666cb9241036dd2ec7ad3a5362",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b0df580_ac914418",
+        "filename": "go/src/infra/appengine/gofindit/rerun/rerun_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-07-12T02:51:46Z",
+      "side": 1,
+      "message": "very optional nit: This is testing a lot of different behaviour in a single test case.\n\nIt would be better if written with a test case to cover each expected behaviour, although it might not be required for this CL.",
+      "revId": "4c41a4a3bd6761666cb9241036dd2ec7ad3a5362",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
