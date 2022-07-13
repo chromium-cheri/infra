@@ -15,23 +15,40 @@ import (
 	"path/filepath"
 	"strings"
 	sync "sync"
+	"time"
 
 	client "go.chromium.org/luci/cipd/client/cipd"
-	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/server/auth"
+	"go.chromium.org/luci/server/tq"
+
+	"infra/appengine/poros/api/entities"
+
+	"go.chromium.org/luci/common/logging"
+	"go.chromium.org/luci/gae/service/datastore"
 	protobuf "google.golang.org/protobuf/proto"
 )
 
 func CreateAssetHandler(ctx context.Context, payload protobuf.Message) error {
-	task := payload.(*CreateAssetTask)
-	logging.Infof(ctx, "Got %d", task.AssetId)
+	// deadline := time.Now().Add(120*time.Minute)
+	// ctx, cancel := context.WithTimeout(ctx, 60*time.Minute)
+	// defer cancel()
+	d, _ := ctx.Deadline()
+	fmt.Println("***", d)
+
+	task := payload.(*AssetAdditionOrDeletionTask)
+	logging.Infof(ctx, "Got %d", task.AssetInstanceId)
 
 	// Validate the asset instance id
+	assetInstance := &entities.AssetInstanceEntity{AssetInstanceId: task.AssetInstanceId}
+	if err := datastore.Get(ctx, assetInstance); err != nil {
+		logging.Infof(ctx, "Failed to find Asset Instance from given assetInstanceId: %v", err)
+		return err
+	}
 
-	// Generate the asset.textpb temp file
-	assetFile, err := createAssetFile(ctx, task.AssetId)
+	// Generate the api.textpb temp file
+	assetFile, err := createAssetFile(ctx, task.AssetInstanceId)
 	if err != nil {
-		updateStatusLogs(ctx, task.AssetId, "Failed", "", err)
+		updateStatusLogs(ctx, task.AssetInstanceId, "STATUS_FAILED", "", err)
 		return err
 	}
 	defer os.Remove(assetFile) // clean up
@@ -51,7 +68,7 @@ func CreateAssetHandler(ctx context.Context, payload protobuf.Message) error {
 		logging.Infof(ctx, "Failed to initialize CIPD client: %v", err)
 		return err
 	}
-	pin, err := cipdClient.ResolveVersion(ctx, "infra/celab/celab/linux-amd64", "latest")
+	pin, err := cipdClient.ResolveVersion(ctx, "infra/celab/celab/linux-amd64", "dev")
 	if err != nil {
 		logging.Infof(ctx, "Failed to collect latest ref: %v", err)
 		return err
@@ -81,19 +98,19 @@ func CreateAssetHandler(ctx context.Context, payload protobuf.Message) error {
 	}
 
 	// Run the binary
-	executeCommand(ctx, tmpDir, "deploy", assetFile, task.AssetId)
+	executeCommand(ctx, tmpDir, task.Operation, assetFile, task.AssetInstanceId)
 	return nil
 }
 
-func createAssetFile(ctx context.Context, assetId string) (string, error) {
+func createAssetFile(ctx context.Context, assetInstanceId string) (string, error) {
 	// create a host file having details about the gcp project and storage buckets
-	assetFileTemplate, err := os.ReadFile("./taskspb/template/asset.host.textpb")
+	assetFileTemplate, err := os.ReadFile("./taskspb/template/deploy.api.textpb")
 	if err != nil {
 		return "", err
 	}
-	assetConfiguration := fmt.Sprintf(string(assetFileTemplate), assetId)
+	assetConfiguration := fmt.Sprintf(string(assetFileTemplate), assetInstanceId)
 	content := []byte(assetConfiguration)
-	tmpfile, err := os.CreateTemp("", "*.asset.host.textpb")
+	tmpfile, err := os.CreateTemp("", "*.deploy.api.textpb")
 	if err != nil {
 		return "", err
 	}
@@ -110,14 +127,17 @@ func createAssetFile(ctx context.Context, assetId string) (string, error) {
 
 func executeCommand(ctx context.Context, binaryDir string, operation string, assetFile string, assetInstanceId string) {
 	celBinary := filepath.Join(binaryDir, "linux_amd64", "bin", "cel_ctl")
-	cmd := exec.Command(celBinary, "deploy", "--builtins", assetFile)
+	cmd := exec.Command(celBinary, operation, "--builtins", "--timeout", "60", assetFile)
 	var stdout, stderr []byte
 	var errStdout, errStderr error
 	stdoutIn, _ := cmd.StdoutPipe()
 	stderrIn, _ := cmd.StderrPipe()
+
 	err := cmd.Start()
+
 	if err != nil {
-		updateStatusLogs(ctx, assetInstanceId, "Failed", "cel_ctl command failed to start", err)
+		fmt.Println("Command failed to start")
+		updateStatusLogs(ctx, assetInstanceId, "STATUS_FAILED", "cel_ctl command failed to start", err)
 	}
 
 	// cmd.Wait() should be called only after we finish reading
@@ -125,39 +145,105 @@ func executeCommand(ctx context.Context, binaryDir string, operation string, ass
 	// wg ensures that we finish
 	var wg sync.WaitGroup
 	wg.Add(1)
+
+	var output []byte
 	go func() {
-		stdout, errStdout = copyAndCapture(os.Stdout, stdoutIn)
+		stdout, errStdout = copyAndCapture(os.Stdout, stdoutIn, &output)
 		wg.Done()
 	}()
 
-	stderr, errStderr = copyAndCapture(os.Stderr, stderrIn)
+	// ticker := time.NewTicker(time.Second * 10)
+	// go func() {
+	// 	for _ = range ticker.C {
+	// 		updateStatusLogs(ctx, assetInstanceId, "STATUS_RUNNING", string(output), nil)
+	// 	}
+	// 	wg.Done()
+	// }()
+
+	stderr, errStderr = copyAndCapture(os.Stderr, stderrIn, &output)
 
 	wg.Wait()
 
 	err = cmd.Wait()
+
+	fmt.Println("Stopping ticker")
+	// ticker.Stop()
+
 	if err != nil {
-		updateStatusLogs(ctx, assetInstanceId, "Failed", "cel_ctl command failed to run", err)
-		logging.Infof(ctx, "cmd.Run() failed with %s\n", err)
+		fmt.Println("Command failed to run")
+		fmt.Println(err)
+		stderr, errStderr = copyAndCapture(os.Stderr, stderrIn, &output)
+		fmt.Println(stderr)
+		fmt.Println(output)
+		if strings.Contains(string(output), "OnHost configuration timed out") {
+			fmt.Println("On host config failed error")
+			err := enqueueWaitForTask(ctx, assetInstanceId, "waitfor")
+			fmt.Println(err)
+			return
+		}
+		updateStatusLogs(ctx, assetInstanceId, "STATUS_FAILED", "cel_ctl command failed to run", err)
+		logging.Infof(ctx, "cmd.Run() failed with %s\n", err.Error())
+		return
 	}
 	if errStdout != nil || errStderr != nil {
-		updateStatusLogs(ctx, assetInstanceId, "Failed", "failed to capture stdout or stderr", err)
+		fmt.Println("failed to capture stdout or stderr")
+		fmt.Println(errStdout)
+		fmt.Println(errStderr)
+		updateStatusLogs(ctx, assetInstanceId, "STATUS_FAILED", "failed to capture stdout or stderr", err)
+		return
 	}
+
+	fmt.Println("Success")
 	outStr, errStr := string(stdout), string(stderr)
-	updateStatusLogs(ctx, assetInstanceId, "Success", fmt.Sprintf("\nout:\n%s\nerr:\n%s\n", outStr, errStr), nil)
+	fmt.Println(outStr)
+	fmt.Println(errStr)
+	updateStatusLogs(ctx, assetInstanceId, "STATUS_COMPLETED", fmt.Sprintf("\nout:\n%s\nerr:\n%s\n", outStr, errStr), nil)
 }
 
-//TODO:crbug/1340302 Placeholder to update the status in datstore
-func updateStatusLogs(ctx context.Context, assetInstanceId string, status string, log string, err error) error {
+func enqueueWaitForTask(ctx context.Context, assetInstanceId string, operation string) error {
+	fmt.Println("Enqueue")
+	return tq.AddTask(ctx, &tq.Task{
+		// The body of the task. Also identifies what TaskClass to use.
+		Payload: &AssetAdditionOrDeletionTask{AssetInstanceId: assetInstanceId, Operation: operation},
+		// Title appears in logs and URLs, useful for debugging.
+		Title: fmt.Sprintf("AssetInstanceId-%v--Operation-%v", assetInstanceId, operation),
+		// How long to wait before executing this task. Not super precise.
+		Delay: 120 * time.Second,
+	})
+}
+
+// Update the status and Logs in datstore
+func updateStatusLogs(ctx context.Context, assetInstanceId string, status string, log string, errors error) error {
+	assetInstance := &entities.AssetInstanceEntity{AssetInstanceId: assetInstanceId}
+	if err := datastore.Get(ctx, assetInstance); err != nil {
+		fmt.Println("======Datastore Get Error")
+		fmt.Println(err)
+		return err
+	}
+	assetInstance.Status = status
+	if errors != nil {
+		assetInstance.Errors = errors.Error()
+	}
+	assetInstance.Logs = log
+	if err := datastore.Put(ctx, assetInstance); err != nil {
+		fmt.Println("======Datastore Put Error")
+		fmt.Println(err)
+		return err
+	}
+
+	fmt.Println("Successfully updated status logs")
 	return nil
 }
 
-func copyAndCapture(w io.Writer, r io.Reader) ([]byte, error) {
+func copyAndCapture(w io.Writer, r io.Reader, output *[]byte) ([]byte, error) {
+	fmt.Println("Capturing")
 	var out []byte
 	buf := make([]byte, 1024, 1024)
 	for {
 		n, err := r.Read(buf[:])
 		if n > 0 {
 			d := buf[:n]
+			*output = append(*output, d...)
 			out = append(out, d...)
 			_, err := w.Write(d)
 			if err != nil {

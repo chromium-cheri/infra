@@ -179,7 +179,8 @@ export const createAssetInstanceAsync = createAsyncThunk(
       status: 'STATUS_PENDING',
     };
     const service: IAssetInstanceService = new AssetInstanceService();
-    service.create(request);
+    const response = await service.create(request);
+    return response
   }
 );
 

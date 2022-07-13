@@ -7,6 +7,7 @@ package service
 import (
 	"context"
 	"errors"
+	"fmt"
 	"reflect"
 	"time"
 
@@ -14,10 +15,15 @@ import (
 	proto "infra/appengine/poros/api/proto"
 
 	"github.com/google/uuid"
+	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/gae/service/datastore"
 	"go.chromium.org/luci/server/auth"
+	"go.chromium.org/luci/server/tq"
+
 	emptypb "google.golang.org/protobuf/types/known/emptypb"
 	timestamppb "google.golang.org/protobuf/types/known/timestamppb"
+
+	"infra/appengine/poros/taskspb"
 )
 
 type AssetInstanceHandler struct {
@@ -86,7 +92,13 @@ func (e *AssetInstanceHandler) Create(ctx context.Context, req *proto.CreateAsse
 	if err := datastore.Put(ctx, entity); err != nil {
 		return nil, err
 	}
-	return toAssetIntanceModel(entity), nil
+	assetInstance := toAssetIntanceModel(entity)
+	err := EnqueueAssetAdditionOrDeletion(ctx, assetInstance.AssetInstanceId, "deploy", 100)
+	if err != nil {
+		logging.Errorf(ctx, "Checking Auth Membership: %s", err.Error())
+	}
+
+	return assetInstance, nil
 }
 
 // Returns a gcp project which will be used for deployment of resources by cel_ctl
@@ -117,12 +129,13 @@ func deploymentProject(ctx context.Context) ([]string, error) {
 		}
 	}
 
-	if len(availableProjects) == 0 { // no project is available for deployment
-		return nil, errors.New("No Projects available at the moment")
-	}
+	// if len(availableProjects) == 0 { // no project is available for deployment
+	// 	return nil, errors.New("No Projects available at the moment")
+	// }
 
+	availableProjects = append(availableProjects, projectList[0])
 	// return the first available project
-	return availableProjects[0], nil
+	return []string{"celab-chrome-ci", "celab-chrome-ci-001"}, nil
 }
 
 // Retrieves an AssetInstance for a given unique value.
@@ -196,6 +209,7 @@ func (e *AssetInstanceHandler) List(ctx context.Context, in *proto.ListAssetInst
 	for _, asset_instance := range asset_instances {
 		res.AssetInstances = append(res.AssetInstances, toAssetIntanceModel(asset_instance))
 	}
+
 	return res, nil
 }
 
@@ -250,16 +264,16 @@ func (e *AssetInstanceHandler) TriggerDeployment(ctx context.Context, in *proto.
 
 func gcpProjectList() [][]string {
 	return [][]string{
-		{"celab-chromium-ci", "celab-chromium-ci-001"},
-		{"celab-chromium-ci", "celab-chromium-ci-002"},
-		{"celab-chromium-ci", "celab-chromium-ci-003"},
-		{"celab-chromium-ci", "celab-chromium-ci-004"},
-		{"celab-chromium-ci", "celab-chromium-ci-005"},
-		{"celab-chromium-ci", "celab-chromium-ci-006"},
-		{"celab-chromium-ci", "celab-chromium-ci-007"},
-		{"celab-chromium-ci", "celab-chromium-ci-008"},
-		{"celab-chromium-ci", "celab-chromium-ci-009"},
-		{"celab-chromium-ci", "celab-chromium-ci-010"},
+		{"celab-chrome-ci", "celab-chrome-ci-001"},
+		{"celab-chrome-ci", "celab-chrome-ci-001"},
+		{"celab-chrome-ci", "celab-chrome-ci-001"},
+		{"celab-chrome-ci", "celab-chrome-ci-001"},
+		{"celab-chrome-ci", "celab-chrome-ci-001"},
+		{"celab-chrome-ci", "celab-chrome-ci-001"},
+		{"celab-chrome-ci", "celab-chrome-ci-001"},
+		{"celab-chrome-ci", "celab-chrome-ci-001"},
+		{"celab-chrome-ci", "celab-chrome-ci-001"},
+		{"celab-chrome-ci", "celab-chrome-ci-001"},
 	}
 }
 
@@ -269,4 +283,19 @@ func getAssetInstanceById(ctx context.Context, id string) (*AssetInstanceEntity,
 		return nil, err
 	}
 	return asset_instance, nil
+}
+
+// EnqueueAssetInstance enqueues a asset instance creattion/deletion task.
+func EnqueueAssetAdditionOrDeletion(ctx context.Context, assetInstanceId string, operation string, delay int64) error {
+	return tq.AddTask(ctx, &tq.Task{
+		// The body of the task. Also identifies what TaskClass to use.
+		Payload: &taskspb.AssetAdditionOrDeletionTask{AssetInstanceId: assetInstanceId, Operation: operation},
+		// Title appears in logs and URLs, useful for debugging.
+		Title: fmt.Sprintf("AssetInstanceId-%v--Operation-%v", assetInstanceId, operation),
+		// How long to wait before executing this task. Not super precise.
+		Delay: 100 * time.Millisecond,
+	})
+
+	// taskspb.CreateAssetHandler(ctx, &taskspb.AssetAdditionOrDeletionTask{AssetInstanceId: assetInstanceId, Operation: operation})
+	// return nil
 }
