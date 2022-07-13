@@ -16,6 +16,24 @@
       "message": "Could we update the commit message to something like:\n```\nReverting https://crrev.com/c/3689341 in order to fix monorail:11083 and monorail:11079\n```",
       "revId": "1cd5fc44d73c8fbce86a8dae39c9ad79b20036ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eebc5554_d8da891f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2022-07-13T22:29:28Z",
+      "side": 1,
+      "message": "Should probably actually tag the bugs like\n\n`Bugs: monorail:11083, monorail:11079`",
+      "parentUuid": "1fa95107_1d43b64c",
+      "revId": "1cd5fc44d73c8fbce86a8dae39c9ad79b20036ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
