@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4750a44c_88e34a6a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2022-07-13T17:37:51Z",
+      "side": 1,
+      "message": "failed at refs/branch-heads/410\n\nhttps://ci.chromium.org/raw/build/logs.chromium.org/infra/led/jojwang_google.com/df1c95fdb6021d0c4044c650c5541f96ea66cd0617cce9495e59f5f8d12c387e/+/build.proto?server\u003dchromium-swarm.appspot.com\n\nI think it\u0027s just too old\n\nnot sure if we care to handle that case.\n\nwhen we actually use ref_patterns we can do things like `refs/branch-heads/????*`\nto make sure we only get 4 digit or above type branches.\n",
+      "revId": "9120b81be335872341296bcadec7858ab87b8f64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
