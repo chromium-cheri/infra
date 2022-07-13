@@ -253,6 +253,11 @@ SPECS.update({
             skip_plat=['mac-arm64-cp38'],
         ),
         SourceOrPrebuilt(
+            'brotli',
+            '1.0.9',
+            packaged=(),
+        ),
+        SourceOrPrebuilt(
             'cbor2',
             '5.4.3',
             packaged=(),
