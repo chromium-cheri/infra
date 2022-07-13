@@ -11,6 +11,7 @@ import (
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 
+	"infra/appengine/crosskylabadmin/internal/app/config"
 	"infra/appengine/crosskylabadmin/internal/app/frontend/routing"
 	"infra/libs/skylab/common/heuristics"
 )
@@ -22,7 +23,6 @@ import (
 // -       ""  (indicates an error, should be treated as equivalent to "legacy" by callers)
 // -  "paris"  (for PARIS, which is new)
 // -  "latest" (indicates the latest version of paris)
-//
 func RouteTask(ctx context.Context, taskType string, botID string, expectedState string, pools []string, randFloat float64) (heuristics.TaskType, error) {
 	if taskType == "" {
 		return heuristics.LegacyTaskType, errors.New("route task: task type cannot be empty")
@@ -31,13 +31,13 @@ func RouteTask(ctx context.Context, taskType string, botID string, expectedState
 	case "repair":
 		return routeRepairTask(ctx, botID, expectedState, pools, randFloat)
 	case "audit_rpm":
-		return routeAuditRPMTask()
+		return routeAuditRPMTask(ctx)
 	}
 	return heuristics.LegacyTaskType, fmt.Errorf("route task: unrecognized task name %q", taskType)
 }
 
-// routeAuditRPMTask routes an audit RPM task to a specific implementation: legacy, paris, or latest.
-func routeAuditRPMTask() (heuristics.TaskType, error) {
+func routeAuditRPMTask(ctx context.Context) (heuristics.TaskType, error) {
+	_, _ = routeAuditTaskImpl(ctx, config.Get(ctx).GetParis().GetAuditRpm())
 	return heuristics.LegacyTaskType, errors.New("route audit rpm task: not yet implemented")
 }
 
