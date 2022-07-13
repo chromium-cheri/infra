@@ -550,7 +550,8 @@ func (a *RunArgs) UseConfigFile(path string) error {
 	if path == "" || a == nil {
 		return nil
 	}
-	a.ConfigReader, oErr = os.Open(path)
+	cr, oErr := os.Open(path)
+	a.ConfigReader = cr
 	return errors.Annotate(oErr, "use config file").Err()
 }
 
