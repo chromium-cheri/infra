@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "38b13b40_50bb5b41",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-07-13T22:37:01Z",
+      "side": 1,
+      "message": "Somehow this CL lost its change-ID and I cannot add it back manually, so the new patchset is uploaded to a new CL. Sorry about the inconvenience. ",
+      "revId": "e534d4bdbe5e2db2a5ec017c5234f07072218603",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "06cc04f8_16c9576a",
@@ -41,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9f45e91_a0cbcb54",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/firmware/firmware.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-07-13T22:37:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "06cc04f8_16c9576a",
+      "range": {
+        "startLine": 190,
+        "startChar": 52,
+        "endLine": 190,
+        "endChar": 57
+      },
+      "revId": "e534d4bdbe5e2db2a5ec017c5234f07072218603",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "87e5fd2d_9e434c78",
@@ -54,6 +95,30 @@
       "writtenOn": "2022-07-13T01:09:54Z",
       "side": 1,
       "message": "nit: i think at some moment we need convert cmd to the cmd and args to avoid string concatenation here. please add todo or apply if possible.",
+      "range": {
+        "startLine": 111,
+        "startChar": 13,
+        "endLine": 111,
+        "endChar": 52
+      },
+      "revId": "e534d4bdbe5e2db2a5ec017c5234f07072218603",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52b2b502_62cdd7f5",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/firmware/v3_programmer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-07-13T22:37:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "87e5fd2d_9e434c78",
       "range": {
         "startLine": 111,
         "startChar": 13,
