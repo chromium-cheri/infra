@@ -33,6 +33,24 @@
       "message": "nit: please have test here or later",
       "revId": "072c2531ae556486b96cb6a66dfc8131876ee97b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "623fb188_5772364b",
+        "filename": "go/src/infra/cros/recovery/recovery.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 551,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-07-13T19:57:29Z",
+      "side": 1,
+      "message": "The test is present in this CL: https://chromium-review.googlesource.com/c/infra/infra/+/3759750",
+      "parentUuid": "75ad6c66_c8a94212",
+      "revId": "072c2531ae556486b96cb6a66dfc8131876ee97b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
