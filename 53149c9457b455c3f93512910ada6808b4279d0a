@@ -16,6 +16,24 @@
       "message": "We no longer use the third_party directory, maybe just delete it.",
       "revId": "53149c9457b455c3f93512910ada6808b4279d0a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "859b071f_03099c00",
+        "filename": "appengine/chromium_bugs/appengine_config.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2022-07-13T16:14:37Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "0af0be35_457323b8",
+      "revId": "53149c9457b455c3f93512910ada6808b4279d0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

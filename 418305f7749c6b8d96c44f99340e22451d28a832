@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d811bd4b_b854b698",
+        "filename": "appengine/chromium_bugs/app.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2022-07-13T16:14:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c0233b1_7bb58844",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 0
+      },
+      "revId": "418305f7749c6b8d96c44f99340e22451d28a832",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3af9c229_9267521e",
@@ -41,6 +65,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "97d6ec2c_adadf6e5",
+        "filename": "appengine/chromium_bugs/app.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2022-07-13T16:14:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3af9c229_9267521e",
+      "revId": "418305f7749c6b8d96c44f99340e22451d28a832",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0a48923e_50ff8b64",
@@ -54,6 +96,24 @@
       "writtenOn": "2022-07-12T22:40:33Z",
       "side": 1,
       "message": "nit: no shebang",
+      "revId": "418305f7749c6b8d96c44f99340e22451d28a832",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5091e8a0_fbe7c210",
+        "filename": "appengine/chromium_bugs/requirements.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2022-07-13T16:14:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0a48923e_50ff8b64",
       "revId": "418305f7749c6b8d96c44f99340e22451d28a832",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
