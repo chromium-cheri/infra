@@ -16,6 +16,24 @@
       "message": "Looks good, but wanted to check if is there any way to avoid updating the protoc-gen-go version for files common.pb.go etc, which don\u0027t have corresponding changes to protofiles, and are otherwise unmodified? ",
       "revId": "132882c83539e116c863ba5e94630e1da7cf0141",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56b3328e_1d041584",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-07-13T01:10:07Z",
+      "side": 1,
+      "message": "When the version of the proto generator marches forward, these files are not automatically regenerated. In both the previous and current state, the CL author used the version of the proto generator that was appropriate at the time. (Probably, I have no reason to doubt that this is what happened, but I don\u0027t have any evidence in favor of this hypothesis either.)\n\nI added another CL below this one with no code changes, just a change to the generated files.",
+      "parentUuid": "d6c42d32_9284249a",
+      "revId": "132882c83539e116c863ba5e94630e1da7cf0141",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
