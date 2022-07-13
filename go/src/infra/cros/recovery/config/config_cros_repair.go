@@ -26,6 +26,7 @@ func crosRepairPlan() *Plan {
 			"Firmware validations",
 			"Login UI is up",
 			"Verify keys of RW_VPD",
+			"Verify keys of RO_VPD",
 			"Update Servo NIC mac address",
 			"Match provision labels",
 			"Set state: ready",
@@ -1945,6 +1946,36 @@ func crosRepairActions() map[string]*Action {
 				"Device is SSHable",
 			},
 			ExecName:               "cros_log_typec_status",
+			AllowFailAfterRecovery: true,
+		},
+		"Verify keys of RO_VPD": {
+			Docs: []string{
+				"Verify that some required keys are present in vpd RO_VPD partition.",
+			},
+			Conditions: []string{
+				"Is not Flex device",
+			},
+			Dependencies: []string{
+				"Verify RO_VPD sku_number",
+			},
+			ExecName:               "sample_pass",
+			AllowFailAfterRecovery: true,
+		},
+		"Verify RO_VPD sku_number": {
+			Docs: []string{
+				"Verify that sku_number is present in RO_VPD, if required.",
+			},
+			ExecName: "cros_check_ro_vpd_sku_number",
+			RecoveryActions: []string{
+				"Set RO_VPD sku_number",
+			},
+			AllowFailAfterRecovery: true,
+		},
+		"Set RO_VPD sku_number": {
+			Docs: []string{
+				"Set a testing sku_number in RO_VPD",
+			},
+			ExecName:               "cros_set_ro_vpd_sku_number",
 			AllowFailAfterRecovery: true,
 		},
 	}
