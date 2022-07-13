@@ -16,6 +16,23 @@
       "message": "ping of friendliness.",
       "revId": "072c2531ae556486b96cb6a66dfc8131876ee97b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75ad6c66_c8a94212",
+        "filename": "go/src/infra/cros/recovery/recovery.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 551,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-07-13T17:57:05Z",
+      "side": 1,
+      "message": "nit: please have test here or later",
+      "revId": "072c2531ae556486b96cb6a66dfc8131876ee97b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
