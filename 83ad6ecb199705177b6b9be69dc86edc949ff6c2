@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae11de0c_284e494a",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 572,
+      "author": {
+        "id": 1355298
+      },
+      "writtenOn": "2022-07-13T16:35:56Z",
+      "side": 1,
+      "message": "Worth just going for LongerOpts? Not really sure myself.",
+      "range": {
+        "startLine": 572,
+        "startChar": 16,
+        "endLine": 572,
+        "endChar": 27
+      },
+      "revId": "83ad6ecb199705177b6b9be69dc86edc949ff6c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
