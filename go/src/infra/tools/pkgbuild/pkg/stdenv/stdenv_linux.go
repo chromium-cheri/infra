@@ -24,20 +24,47 @@ func (g *Generator) getSource() (cipkg.Generator, error) {
 	}
 }
 
-const setupScript = `
-_executeCmd() {
-	docker run --rm \
-		-v "$out:$out" \
-	  -v "$(pwd):$(pwd)" \
-		--workdir "$(pwd)" \
-		--user "$(id -u):$(id -g)" \
-		gcr.io/chromium-container-registry/infra-dockerbuild/manylinux-x64-py3:v1.4.17 "$@"
-}
+// pre_hook is defined as a function in python to create a closure because
+// execute_cmd and activate_pkg share some variables.
+const preHook = `
+def pre_hook(exe):
+  dependencies = []
 
-# Set SHELL to the path inside the container
-export SHELL=/usr/bin/bash
+  def execute_cmd(exe):
+    ctx = exe.current_context
+    cwd = os.getcwd()
+    out = exe.env['out']
 
-source {{.stdenv}}/setup.sh
+    volumes = [
+        '--volume', f'{cwd}:{cwd}',
+        '--volume', f'{out}:{out}',
+    ]
+    for dep in dependencies:
+      volumes.extend(('--volume', f'{dep}:{dep}'))
+  
+    docker = [
+        'docker', 'run', '--rm',
+        '--workdir', cwd,
+        '--user', f'{os.getuid()}:{os.getgid()}',
+    ]
+
+    impage = [
+        'gcr.io/chromium-container-registry/infra-dockerbuild/manylinux-x64-py3:v1.4.18',
+    ]
+
+    subprocess.check_call(docker + volumes + impage + ctx.args, env=exe.env)
+    return True
+
+  def activate_pkg(exe):
+    ctx = exe.current_context
+    dependencies.append(str(ctx.pkg))
+    return True
+
+  exe.add_hook('executeCmd', execute_cmd)
+  exe.add_hook('activatePkg', activate_pkg)
+
+
+pre_hook(exe)
 `
 
 func (g *Generator) Generate(ctx *cipkg.BuildContext) (cipkg.Derivation, cipkg.PackageMetadata, error) {
@@ -48,13 +75,12 @@ func (g *Generator) Generate(ctx *cipkg.BuildContext) (cipkg.Derivation, cipkg.P
 
 	base := &utilities.BaseGenerator{
 		Name:    g.Name,
-		Builder: "{{.posixUtils_import}}/bin/bash",
-		Args:    []string{"-c", setupScript},
+		Builder: "{{.stdenv_python3}}/bin/python3",
+		Args:    []string{"-I", "-B", "-c", setupScript},
 		Env: append([]string{
-			"stdenv={{.stdenv}}",
-			"initialPath={{.posixUtils_import}}",
+			fmt.Sprintf("preHook=%s", preHook),
 			"buildFlags=",
-			"installFlags=install",
+			"installFlags=",
 			fmt.Sprintf("srcs={{.%s_source}}", g.Name),
 		}, g.Env...),
 		Dependencies: []utilities.BaseDependency{

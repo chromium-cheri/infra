@@ -11,7 +11,8 @@ import (
 	"go.chromium.org/luci/cipd/client/cipd/ensure"
 )
 
-//go:embed setup.sh extract.py
+// TODO(fancl): Use all:setup after go 1.18
+//go:embed setup/*
 var stdenv embed.FS
 
 var common struct {
@@ -26,6 +27,13 @@ var common struct {
 	Git     cipkg.Generator
 	Python3 cipkg.Generator
 }
+
+var cipdPackages = []ensure.PackageDef{}
+
+const (
+	cipdVersionGit     = "version:2@2.36.1.chromium.8"
+	cipdVersionCPython = "version:2@3.8.10.chromium.24"
+)
 
 func Init() (err error) {
 	common.PosixUtils, err = builtins.FromPathBatch("posixUtils_import",
@@ -52,7 +60,7 @@ func Init() (err error) {
 		Ensure: ensure.File{
 			PackagesBySubdir: map[string]ensure.PackageSlice{
 				"": {
-					{PackageTemplate: "infra/3pp/tools/git/${platform}", UnresolvedVersion: "version:2@2.36.1.chromium.8"},
+					{PackageTemplate: "infra/3pp/tools/git/${platform}", UnresolvedVersion: cipdVersionGit},
 				},
 			},
 		},
@@ -62,7 +70,7 @@ func Init() (err error) {
 		Ensure: ensure.File{
 			PackagesBySubdir: map[string]ensure.PackageSlice{
 				"": {
-					{PackageTemplate: "infra/3pp/tools/cpython3/${platform}", UnresolvedVersion: "version:2@3.8.10.chromium.24"},
+					{PackageTemplate: "infra/3pp/tools/cpython3/${platform}", UnresolvedVersion: cipdVersionCPython},
 				},
 			},
 		},
@@ -92,3 +100,13 @@ type SourceURL struct {
 	HashAlgorithm crypto.Hash
 	HashString    string
 }
+
+const setupScript = `
+import os
+import sys
+
+sys.path.insert(0, '{{.stdenv}}')
+
+import setup
+setup.main()
+`
