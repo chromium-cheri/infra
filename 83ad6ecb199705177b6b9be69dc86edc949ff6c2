@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "bbc315cc_952017da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2022-07-13T17:17:14Z",
+      "side": 1,
+      "message": "Existing unit tests make sure that response is still being correctly passed through. I\u0027d prefer not to add a test with a failed call, as it will increase the test runtime significantly (or we\u0027ll need to plumb through some test-specific retry params which is clunky).",
+      "parentUuid": "e7c6458e_09089b20",
+      "revId": "83ad6ecb199705177b6b9be69dc86edc949ff6c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "ae11de0c_284e494a",
         "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
         "patchSetId": 1
@@ -31,6 +49,30 @@
       "writtenOn": "2022-07-13T16:35:56Z",
       "side": 1,
       "message": "Worth just going for LongerOpts? Not really sure myself.",
+      "range": {
+        "startLine": 572,
+        "startChar": 16,
+        "endLine": 572,
+        "endChar": 27
+      },
+      "revId": "83ad6ecb199705177b6b9be69dc86edc949ff6c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d01a1c0d_530b418b",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 572,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2022-07-13T17:17:14Z",
+      "side": 1,
+      "message": "It\u0027s a pretty quick call so I think DefaultOpts is probably fine for now.",
+      "parentUuid": "ae11de0c_284e494a",
       "range": {
         "startLine": 572,
         "startChar": 16,
