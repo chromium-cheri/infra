@@ -10,11 +10,8 @@ Managed by Chrome Fleet Software (go/chrome-fleet-software).
 package main
 
 import (
-	"bytes"
 	"context"
-	b64 "encoding/base64"
 	"fmt"
-	"io"
 	"log"
 	"os"
 	"path/filepath"
