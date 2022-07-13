@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1853a02_f10a20eb",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/commands/dns/dns.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-07-13T19:27:49Z",
+      "side": 1,
+      "message": "Please wrap this error.",
+      "revId": "5dd21b3fd4e5f43d2135b20b2a96d0bb15b937b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ebbd4ea_8f540b5d",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/commands/dns/dns.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-07-13T19:27:49Z",
+      "side": 1,
+      "message": "Should this be nil? Under what circumstances do we expect this error to be non-nil?",
+      "range": {
+        "startLine": 152,
+        "startChar": 43,
+        "endLine": 152,
+        "endChar": 46
+      },
+      "revId": "5dd21b3fd4e5f43d2135b20b2a96d0bb15b937b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
