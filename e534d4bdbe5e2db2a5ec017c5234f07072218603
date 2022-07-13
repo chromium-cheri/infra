@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c28c4e2b_f8ea7b52",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-07-13T22:37:18Z",
+      "side": 1,
+      "message": "New CL: https://chromium-review.googlesource.com/c/infra/infra/+/3758370",
+      "revId": "e534d4bdbe5e2db2a5ec017c5234f07072218603",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "06cc04f8_16c9576a",
