@@ -16,6 +16,24 @@
       "message": "please convert to the test for new method to keep logic safe.",
       "revId": "e8f67214757030701e0340a503ee63ae05294d77",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30ab469e_c22ff75e",
+        "filename": "go/src/infra/cros/cmd/labpack/main_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-07-13T18:25:41Z",
+      "side": 0,
+      "message": "Done, ported test over.",
+      "parentUuid": "d8fb233e_d68ce397",
+      "revId": "e8f67214757030701e0340a503ee63ae05294d77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
