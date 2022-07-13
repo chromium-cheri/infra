@@ -101,7 +101,7 @@ func fetchURL(ctx context.Context, cmd *exec.Cmd) error {
 		if err != nil {
 			return fmt.Errorf("get file info failed: %s: %w", filename, err)
 		}
-		if err := os.Chmod(filename, finfo.Mode()|0100); err != nil {
+		if err := os.Chmod(filename, finfo.Mode()|0111); err != nil {
 			return fmt.Errorf("chmod file failed: %s: %w", filename, err)
 		}
 	}

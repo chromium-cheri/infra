@@ -73,7 +73,7 @@ func (g *BaseGenerator) Generate(ctx *cipkg.BuildContext) (cipkg.Derivation, cip
 
 	// Add dependencies' environment variables
 	for e, deps := range envDeps {
-		env = append(env, fmt.Sprintf("%s=%s", e, strings.Join(deps, " ")))
+		env = append(env, fmt.Sprintf("%s=%s", e, strings.Join(deps, ":")))
 	}
 
 	return cipkg.Derivation{

@@ -23,7 +23,7 @@ type DependencyType int
 func (t DependencyType) String() string {
 	switch t {
 	case DepsBuildBuild:
-		return "depsBuildBuil"
+		return "depsBuildBuild"
 	case DepsBuildHost:
 		return "depsBuildHost"
 	case DepsBuildTarget:

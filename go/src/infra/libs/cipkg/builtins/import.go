@@ -93,7 +93,7 @@ var importFromPathMap = make(map[string]struct {
 	err    error
 })
 
-// FromHostBatch(...) is a wrapper for builtins.Import generator. It finds binaries
+// FromPathBatch(...) is a wrapper for builtins.Import generator. It finds binaries
 // in the PATH environment and caches the result.
 func FromPathBatch(name string, bins ...string) (cipkg.Generator, error) {
 	i := &Import{Name: name}

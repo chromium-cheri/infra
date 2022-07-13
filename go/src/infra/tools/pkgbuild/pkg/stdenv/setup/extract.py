@@ -2,25 +2,22 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
-import argparse
 import fnmatch
 import os
 import posixpath
-import shutil
-import sys
 import tarfile
 import zipfile
 
-if os.name == 'nt':
-  def unc_path(path):
-    prefix = '\\\\?\\'
-    if path.startswith(prefix):
-      # Already in UNC format.
-      return path
-    return prefix + os.path.abspath(path)
-else:
-  def unc_path(path):
+
+def unc_path(path):
+  if os.name != 'nt':
     return path
+
+  prefix = '\\\\?\\'
+  if path.startswith(prefix):
+    # Already in UNC format.
+    return path
+  return prefix + os.path.abspath(path)
 
 
 def untar(archive_file, output, stats, safe, include_filter):
@@ -31,9 +28,9 @@ def untar(archive_file, output, stats, safe, include_filter):
   Args:
     archive_file: absolute path to an archive to untar.
     output: existing directory to untar to.
-    stats: the stats dict (see main() for its form)
-    safe (bool): If True, skips extracting files which would escape `output`.
-    include_filter (fn(path): bool): A function which is given the archive
+    stats: the stats dict (see unpack_cmd() for its form)
+    safe: If True, skips extracting files which would escape `output`.
+    include_filter: A function which is given the archive
       path and should return True if we should extract it.
   """
   # Open regular files in random-access mode, which allows seeking backwards
@@ -41,20 +38,10 @@ def untar(archive_file, output, stats, safe, include_filter):
   # Otherwise, we open the file in stream mode, though this may fail later
   # for the aforementioned case.
   unc_output = unc_path(output)
-  fileobj = None
-  if os.path.isfile(archive_file):
-    if os.path.basename(archive_file).endswith(('.tar.zst', '.tzst')):
-      # Optional zstd support
-      import zstandard
-      dctx = zstandard.ZstdDecompressor()
-      archive_fh = open(archive_file, 'rb')
-      fileobj = dctx.stream_reader(archive_fh, closefd=True)
-      open_mode = 'r:'
-    else:
-      open_mode = 'r:*'
-  else:
-    open_mode = 'r|*'
-  with tarfile.open(archive_file, open_mode, fileobj=fileobj) as tf:
+  open_mode = 'r:*' if os.path.isfile(archive_file) else 'r|*'
+
+  # pylint: disable=protected-access
+  with tarfile.open(archive_file, open_mode) as tf:
     # monkeypatch the TarFile object to allow printing messages for each
     # extracted file. extractall makes a single linear pass over the tarfile;
     # other naive implementations (such as `getmembers`) end up doing lots of
@@ -91,8 +78,8 @@ def unzip(zip_file, output, stats, include_filter):
   Args:
     zip_file: absolute path to an archive to unzip.
     output: existing directory to unzip to.
-    stats: the stats dict (see main() for its form)
-    include_filter (fn(path): bool): A function which is given the archive
+    stats: the stats dict (see unpack_cmd() for its form)
+    include_filter: A function which is given the archive
       path and should return True if we should extract it.
   """
   with zipfile.ZipFile(zip_file) as zf:
@@ -124,76 +111,37 @@ def unzip(zip_file, output, stats, include_filter):
             os.chmod(fullpath, new)
 
 
-def main():
-  # See archive/api.py, def extract(...) for format of |data|.
-  ap = argparse.ArgumentParser()
-  ap.add_argument('--output', type=str)
-  ap.add_argument('--archive_file', type=str)
-  ap.add_argument('--archive_type', type=str)
-  ap.add_argument('--safe_mode', action='store_true')
-  ap.add_argument('--include_files', nargs='*', type=str)
-  opts = ap.parse_args()
+def unpack_cmd(exe, include_files: str = '*') -> bool:
+  ctx = exe.current_context
+  out = os.path.join(os.getcwd(), '')
 
-  output = opts.output
-  archive_file = opts.archive_file
-  file_type = (
-      opts.archive_type or
-      'zip' if archive_file.endswith('.zip') else 'tar')
-  safe_mode = opts.safe_mode
-  include_files = opts.include_files
+  src = os.path.abspath(ctx.src)
+  _, ext = os.path.splitext(src)
 
-  # Archive path should exist and be an absolute path to a file.
-  assert os.path.isabs(archive_file), archive_file
-  assert os.path.isfile(archive_file), archive_file
+  stats = {
+      'extracted': {'filecount': 0, 'bytes': 0},
+      'skipped': {'filecount': 0, 'bytes': 0, 'names': []},
+  }
 
-  # Output path should be an absolute path.
-  assert os.path.isabs(output), output
+  def include_filter(path):
+    path = posixpath.normpath(path)
+    if path.startswith('./'):
+      path = path[2:]
+    for pattern in include_files:
+      if fnmatch.fnmatch(path, pattern):
+        return True
+    return False
 
-  # Normalize it to end with a path separator.
-  output = os.path.join(output, '')
+  print('Extracting %s -> %s ...' % (src, out))
+  if ext in {
+      '.gz', '.tgz',
+      '.xz', '.txz',
+      '.bz2', '.tbz', '.tbz2', '.tb2',
+  }:
+    untar(src, out, stats, True, include_filter)
+  elif ext in set('.zip'):
+    unzip(src, out, stats, include_filter)
+  else:
+    return False
 
-  print('Extracting %s (%s) -> %s ...' % (archive_file, file_type, output))
-  try:
-    # pylint: disable=unexpected-keyword-arg
-    os.makedirs(output, exist_ok=True)
-
-    stats = {
-      'extracted': {
-        'filecount': 0,
-        'bytes': 0,
-      },
-      'skipped': {
-        'filecount': 0,
-        'bytes': 0,
-        'names': [],
-      },
-    }
-
-    if include_files:
-      def include_filter(path):
-        path = posixpath.normpath(path)
-        if path.startswith('./'):
-          path = path[2:]
-        for pattern in include_files:
-          if fnmatch.fnmatch(path, pattern):
-            return True
-        return False
-    else:
-      include_filter = lambda _path: True
-
-    if file_type == 'zip':
-      # NOTE: zipfile module is always safe in python 2.7.4+... it mangles
-      # extracted file names to ensure they don't escape the extraction root.
-      unzip(archive_file, output, stats, include_filter)
-    else:
-      untar(archive_file, output, stats, safe_mode, include_filter)
-
-    print(stats)
-  except:
-    shutil.rmtree(output, ignore_errors=True)
-    raise
-  return 0
-
-
-if __name__ == '__main__':
-  sys.exit(main())
+  return True
