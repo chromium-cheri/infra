@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6c42d32_9284249a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-07-13T00:55:52Z",
+      "side": 1,
+      "message": "Looks good, but wanted to check if is there any way to avoid updating the protoc-gen-go version for files common.pb.go etc, which don\u0027t have corresponding changes to protofiles, and are otherwise unmodified? ",
+      "revId": "132882c83539e116c863ba5e94630e1da7cf0141",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
