@@ -22,6 +22,30 @@
       },
       "revId": "1bd92e3556fa842256cd2ec6394eb1262b06d3a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9799e6ce_9d4f672b",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/create_audit.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-07-13T16:59:53Z",
+      "side": 1,
+      "message": "This is now done. We have separate configs for each audit task: https://chromium-review.googlesource.com/c/infra/infra/+/3759245",
+      "parentUuid": "671fa93e_1bd96fb6",
+      "range": {
+        "startLine": 20,
+        "startChar": 73,
+        "endLine": 20,
+        "endChar": 80
+      },
+      "revId": "1bd92e3556fa842256cd2ec6394eb1262b06d3a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
