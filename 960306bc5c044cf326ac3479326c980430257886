@@ -25,6 +25,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "726bff70_bace3d75",
+        "filename": "go/src/infra/cros/recovery/recovery.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 548,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-07-13T00:48:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e0e5730_72b233ad",
+      "range": {
+        "startLine": 548,
+        "startChar": 6,
+        "endLine": 548,
+        "endChar": 17
+      },
+      "revId": "960306bc5c044cf326ac3479326c980430257886",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eb14d350_2f2753f1",
@@ -48,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2bc754b_f46c1c26",
+        "filename": "go/src/infra/cros/recovery/recovery.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 549,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-07-13T00:48:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb14d350_2f2753f1",
+      "range": {
+        "startLine": 549,
+        "startChar": 45,
+        "endLine": 549,
+        "endChar": 57
+      },
+      "revId": "960306bc5c044cf326ac3479326c980430257886",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3e8c728a_4a1783e6",
@@ -61,6 +109,30 @@
       "writtenOn": "2022-07-13T00:36:22Z",
       "side": 1,
       "message": "I think the convention is to tag this with the name of the function, i.e. \"use config file\".",
+      "range": {
+        "startLine": 554,
+        "startChar": 31,
+        "endLine": 554,
+        "endChar": 47
+      },
+      "revId": "960306bc5c044cf326ac3479326c980430257886",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34da8103_53482bef",
+        "filename": "go/src/infra/cros/recovery/recovery.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 554,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-07-13T00:48:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e8c728a_4a1783e6",
       "range": {
         "startLine": 554,
         "startChar": 31,
