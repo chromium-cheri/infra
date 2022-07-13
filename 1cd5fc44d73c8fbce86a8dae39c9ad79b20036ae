@@ -34,6 +34,29 @@
       "parentUuid": "1fa95107_1d43b64c",
       "revId": "1cd5fc44d73c8fbce86a8dae39c9ad79b20036ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7fe1e4f_05432e2a",
+        "filename": "appengine/monorail/features/inboundemail.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1429713
+      },
+      "writtenOn": "2022-07-13T23:27:15Z",
+      "side": 1,
+      "message": "If we\u0027re reverting back to a stage without flask, shouldn\u0027t we remove/comment this too?\nWouldn\u0027t this override the super call in line 59?",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 32
+      },
+      "revId": "1cd5fc44d73c8fbce86a8dae39c9ad79b20036ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
