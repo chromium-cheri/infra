@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0730630e_c4a66cec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-07-13T22:35:33Z",
+      "side": 1,
+      "message": "Hi folks, I checked this CL by hand and it would have broken the audit tasks if I pushed it to prod.\n\nWhat I have decided to do instead is make the decision of which task implementation to use using the new logic, log what that decision is, and then unconditionally use the legacy implementation.\n\nPTAL, this CL has changed substantially since its last revision.",
+      "revId": "6d468a2936d665577672e05b22ecc36d1467c0bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
