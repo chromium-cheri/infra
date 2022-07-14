@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2cdb9cb_3f3a3b17",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2022-07-14T15:00:26Z",
+      "side": 1,
+      "message": "\u003e \"indivdual\" is a possible misspelling of \"individual\".\n\nPlease fix.",
+      "parentUuid": "84ceb264_6b533f61",
+      "range": {
+        "startLine": 14,
+        "startChar": 48,
+        "endLine": 14,
+        "endChar": 57
+      },
+      "revId": "48d2dbc1fa0eebe705bbfa7ee5f2d9d7d7ae151c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
