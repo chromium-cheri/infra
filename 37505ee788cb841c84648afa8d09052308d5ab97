@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d54302eb_5330909e",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/commands/dns/dns.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-07-14T20:38:38Z",
+      "side": 1,
+      "message": "A TODO should be formatted as TODO(name_of_user): ... or TODO(bug): ...",
+      "revId": "37505ee788cb841c84648afa8d09052308d5ab97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8730ca8_eb6dd65a",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/commands/dns/dns.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-07-14T20:38:38Z",
+      "side": 1,
+      "message": "Incidentally, I also agree with this TODO, using an interface would be better, especially one from the standard library. I don\u0027t think it\u0027s necessary to do this immediately though.",
+      "revId": "37505ee788cb841c84648afa8d09052308d5ab97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25ed7c3f_87fdd917",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/commands/dns/dns.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-07-14T20:38:38Z",
+      "side": 1,
+      "message": "Consider using `type hostsfileReader \u003d func () (string, error)` as a type alias. I, personally, like aliasing function types in Go to make them easier to use in other signatures rather than wrapping them.",
+      "revId": "37505ee788cb841c84648afa8d09052308d5ab97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
