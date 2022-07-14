@@ -175,6 +175,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cbb9130f_4c2f83a5",
+        "filename": "recipes/recipes/update_submodules_mirror.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1367998
+      },
+      "writtenOn": "2022-07-14T22:55:57Z",
+      "side": 1,
+      "message": "true, wdyt about keeping both and transitioning from ref to ref_patterns and monitoring ls-remote quota/usage? if it\u0027s nbd we can remove ref later",
+      "parentUuid": "f9d26060_17e2bae0",
+      "range": {
+        "startLine": 36,
+        "startChar": 5,
+        "endLine": 36,
+        "endChar": 9
+      },
+      "revId": "9120b81be335872341296bcadec7858ab87b8f64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e1204fdd_6a0dd109",
         "filename": "recipes/recipes/update_submodules_mirror.py",
         "patchSetId": 6
