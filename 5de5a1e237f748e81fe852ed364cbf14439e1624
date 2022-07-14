@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6de22a4_0b2c041e",
+        "filename": "appengine/monorail/app.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-07-14T17:37:47Z",
+      "side": 0,
+      "message": "these things are unrelated to Redis and they are actually needed to automatically deploy monorail. Their removal broke deploys: https://ci.chromium.org/ui/p/infradata-gae/builders/ci/gae-deploy/b8808647107667046161/overview\n\nIf you want to get rid of them as well, remove `automatic_scaling` section above which references these vars.",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 36
+      },
+      "revId": "5de5a1e237f748e81fe852ed364cbf14439e1624",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f23452d2_b174fe5d",
+        "filename": "appengine/monorail/app.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-07-14T17:37:47Z",
+      "side": 0,
+      "message": "This should be deleted though.",
+      "range": {
+        "startLine": 100,
+        "startChar": 0,
+        "endLine": 101,
+        "endChar": 31
+      },
+      "revId": "5de5a1e237f748e81fe852ed364cbf14439e1624",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
