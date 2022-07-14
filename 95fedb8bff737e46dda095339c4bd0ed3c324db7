@@ -1,0 +1,474 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "028b9e0e_a35cf133",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-07-14T17:09:35Z",
+      "side": 1,
+      "message": "sorry for many comments. there is some repeated cases which i did not commented as I think you can address them based on pattern",
+      "revId": "95fedb8bff737e46dda095339c4bd0ed3c324db7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4427253a_a3562790",
+        "filename": "go/src/infra/cros/recovery/internal/components/android/adb.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-07-14T17:09:35Z",
+      "side": 1,
+      "message": "that is now need to be like `ChromiumOS`. we did not applied for other files but good to start create new in right way.",
+      "range": {
+        "startLine": 1,
+        "startChar": 22,
+        "endLine": 1,
+        "endChar": 33
+      },
+      "revId": "95fedb8bff737e46dda095339c4bd0ed3c324db7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cab43dce_19d97641",
+        "filename": "go/src/infra/cros/recovery/internal/components/android/adb.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-07-14T17:09:35Z",
+      "side": 1,
+      "message": "i think ADB can be have own package as it is fully independent and it will simplify method naming. what do you think?",
+      "revId": "95fedb8bff737e46dda095339c4bd0ed3c324db7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42da3d41_a8118aac",
+        "filename": "go/src/infra/cros/recovery/internal/components/android/adb.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-07-14T17:09:35Z",
+      "side": 1,
+      "message": "please add small comments of usage consts",
+      "revId": "95fedb8bff737e46dda095339c4bd0ed3c324db7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cdaec62b_cbea4c20",
+        "filename": "go/src/infra/cros/recovery/internal/components/android/adb.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-07-14T17:09:35Z",
+      "side": 1,
+      "message": "please add small comments of usage vars",
+      "revId": "95fedb8bff737e46dda095339c4bd0ed3c324db7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a9e2885_4f0e6ad8",
+        "filename": "go/src/infra/cros/recovery/internal/components/android/adb.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-07-14T17:09:35Z",
+      "side": 1,
+      "message": "i think ADB is shortand need to be upper case, then name need to be `getADBVersionInfo`",
+      "range": {
+        "startLine": 38,
+        "startChar": 5,
+        "endLine": 38,
+        "endChar": 22
+      },
+      "revId": "95fedb8bff737e46dda095339c4bd0ed3c324db7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90ca13b8_58b5c92f",
+        "filename": "go/src/infra/cros/recovery/internal/components/android/adb.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-07-14T17:09:35Z",
+      "side": 1,
+      "message": "please use full method and dat info in debug logs \n\nExample\n```\nlog.Debugf(\"Get ADB version info: %#v\", adb)\n```",
+      "range": {
+        "startLine": 47,
+        "startChar": 13,
+        "endLine": 47,
+        "endChar": 21
+      },
+      "revId": "95fedb8bff737e46dda095339c4bd0ed3c324db7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77f9996a_9f928e66",
+        "filename": "go/src/infra/cros/recovery/internal/components/android/adb.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-07-14T17:09:35Z",
+      "side": 1,
+      "message": "1) if possible please use as command and arguments separate\n2) please print output for debugging purpose\n3) we do not need if for err as annotate will return nil when err is nil\n\nExample\n```\nout, err :\u003d run(ctx, time.Minute, cmd, args...)\nlog.Debugf(\"Check ADB vendor key: output %q\", out)\nreturn errors.Annotate(err, \"check adb vendor key\").Err()\n```",
+      "range": {
+        "startLine": 54,
+        "startChar": 33,
+        "endLine": 54,
+        "endChar": 37
+      },
+      "revId": "95fedb8bff737e46dda095339c4bd0ed3c324db7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b714cdc_8735e8a1",
+        "filename": "go/src/infra/cros/recovery/internal/components/android/adb.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-07-14T17:09:35Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 62,
+        "startChar": 10,
+        "endLine": 62,
+        "endChar": 13
+      },
+      "revId": "95fedb8bff737e46dda095339c4bd0ed3c324db7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e052ec21_fc65ed3d",
+        "filename": "go/src/infra/cros/recovery/internal/components/android/adb.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-07-14T17:09:35Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 64,
+        "startChar": 36,
+        "endLine": 64,
+        "endChar": 40
+      },
+      "revId": "95fedb8bff737e46dda095339c4bd0ed3c324db7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb2a5310_83ee841a",
+        "filename": "go/src/infra/cros/recovery/internal/components/android/adb.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-07-14T17:09:35Z",
+      "side": 1,
+      "message": "please annotate error",
+      "range": {
+        "startLine": 94,
+        "startChar": 13,
+        "endLine": 94,
+        "endChar": 16
+      },
+      "revId": "95fedb8bff737e46dda095339c4bd0ed3c324db7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19051597_7a35b286",
+        "filename": "go/src/infra/cros/recovery/internal/components/android/device_info.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-07-14T17:09:35Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 1,
+        "startChar": 22,
+        "endLine": 1,
+        "endChar": 33
+      },
+      "revId": "95fedb8bff737e46dda095339c4bd0ed3c324db7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5393196a_bdb1d9f0",
+        "filename": "go/src/infra/cros/recovery/internal/components/android/device_info.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-07-14T17:09:35Z",
+      "side": 1,
+      "message": "same",
+      "revId": "95fedb8bff737e46dda095339c4bd0ed3c324db7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc2c0af0_45a5eded",
+        "filename": "go/src/infra/cros/recovery/internal/components/android/device_info.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-07-14T17:09:35Z",
+      "side": 1,
+      "message": "can we call it as GetDevicePowerState or something to explain what is the state we try to receive. probably extra description will help during maintenance the code.",
+      "range": {
+        "startLine": 26,
+        "startChar": 5,
+        "endLine": 26,
+        "endChar": 19
+      },
+      "revId": "95fedb8bff737e46dda095339c4bd0ed3c324db7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5e8ce24_4f332c30",
+        "filename": "go/src/infra/cros/recovery/internal/components/android/device_info.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-07-14T17:09:35Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 28,
+        "startChar": 37,
+        "endLine": 28,
+        "endChar": 41
+      },
+      "revId": "95fedb8bff737e46dda095339c4bd0ed3c324db7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38bddc26_aa203b3f",
+        "filename": "go/src/infra/cros/recovery/internal/components/android/device_info.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-07-14T17:09:35Z",
+      "side": 1,
+      "message": "could you provide more details what is the path here as adndoid does not have path. maybe that is something like access path to android registered in ADB service or something like that. it will benefit reader to better understand purpose of the method.",
+      "range": {
+        "startLine": 37,
+        "startChar": 5,
+        "endLine": 37,
+        "endChar": 18
+      },
+      "revId": "95fedb8bff737e46dda095339c4bd0ed3c324db7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9d63073_c0a7fe8c",
+        "filename": "go/src/infra/cros/recovery/internal/components/android/device_info.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-07-14T17:09:35Z",
+      "side": 1,
+      "message": "please include extra details. like `... whether root access on device is enabled and all command will run with privilege permissions.` \n\nMaybe call function like `IsRootAccessEnabled`?",
+      "range": {
+        "startLine": 47,
+        "startChar": 18,
+        "endLine": 47,
+        "endChar": 53
+      },
+      "revId": "95fedb8bff737e46dda095339c4bd0ed3c324db7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae00014b_f9a94569",
+        "filename": "go/src/infra/cros/recovery/internal/components/android/device_info.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-07-14T17:09:35Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 50,
+        "startChar": 38,
+        "endLine": 50,
+        "endChar": 42
+      },
+      "revId": "95fedb8bff737e46dda095339c4bd0ed3c324db7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffb7b656_c0240b87",
+        "filename": "go/src/infra/cros/recovery/internal/components/android/device_info.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-07-14T17:09:35Z",
+      "side": 1,
+      "message": "the message does not close match to the name of the function. please keep annotate close to the function name.",
+      "range": {
+        "startLine": 52,
+        "startChar": 31,
+        "endLine": 52,
+        "endChar": 57
+      },
+      "revId": "95fedb8bff737e46dda095339c4bd0ed3c324db7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "213eaa8c_8830c9f4",
+        "filename": "go/src/infra/cros/recovery/internal/components/android/harness.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-07-14T17:09:35Z",
+      "side": 1,
+      "message": "same",
+      "revId": "95fedb8bff737e46dda095339c4bd0ed3c324db7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d8faf04_fae23d19",
+        "filename": "go/src/infra/cros/recovery/internal/components/android/harness.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-07-14T17:09:35Z",
+      "side": 1,
+      "message": "please start all logging message as sentence with first letter in upper case, like `Get some info: bla bla..`",
+      "range": {
+        "startLine": 32,
+        "startChar": 1,
+        "endLine": 32,
+        "endChar": 12
+      },
+      "revId": "95fedb8bff737e46dda095339c4bd0ed3c324db7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3300caee_125b1b25",
+        "filename": "go/src/infra/cros/recovery/internal/components/android/harness.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-07-14T17:09:35Z",
+      "side": 1,
+      "message": "i think we need call method WaitForDeviceToBeOnline to match description and explain what is we waiting for. please add detail what does mean to be online for the device.",
+      "range": {
+        "startLine": 37,
+        "startChar": 5,
+        "endLine": 37,
+        "endChar": 18
+      },
+      "revId": "95fedb8bff737e46dda095339c4bd0ed3c324db7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
