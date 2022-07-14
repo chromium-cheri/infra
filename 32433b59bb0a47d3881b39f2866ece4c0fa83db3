@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95314184_7d442f93",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-07-14T20:49:42Z",
+      "side": 1,
+      "message": "PTAL go style. (This is routing logic for CrOSSkylabAdmin to switch between paris and legacy for audit_rpm tasks)",
+      "revId": "32433b59bb0a47d3881b39f2866ece4c0fa83db3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
