@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3474cf34_42ae0a84",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-07-14T19:53:22Z",
+      "side": 1,
+      "message": "Otabek, I have created separate actions (with different names to avoid using cached actions) for each attempt to wait for SSH-able.\n\nCan you please review this? ",
+      "revId": "fb895d609745ddee7aac4431224ab351f29cbf97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
