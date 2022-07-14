@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4ca5243_e7a33f66",
+        "filename": "appengine/monorail/app.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-07-14T21:57:31Z",
+      "side": 0,
+      "message": "Following up in https://crrev.com/c/3764075",
+      "parentUuid": "b6de22a4_0b2c041e",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 36
+      },
+      "revId": "5de5a1e237f748e81fe852ed364cbf14439e1624",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f23452d2_b174fe5d",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-07-14T17:37:47Z",
       "side": 0,
       "message": "This should be deleted though.",
+      "range": {
+        "startLine": 100,
+        "startChar": 0,
+        "endLine": 101,
+        "endChar": 31
+      },
+      "revId": "5de5a1e237f748e81fe852ed364cbf14439e1624",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "621469b9_c9ec4d49",
+        "filename": "appengine/monorail/app.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-07-14T21:57:31Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "f23452d2_b174fe5d",
       "range": {
         "startLine": 100,
         "startChar": 0,
