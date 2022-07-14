@@ -92,6 +92,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9cd4d3d4_d7e10c6c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1367998
+      },
+      "writtenOn": "2022-07-14T20:39:36Z",
+      "side": 1,
+      "message": "wouldn\u0027t that be on the ref_pattern itself? what i mean is that if the builder fails, that\u0027s a result of a bad ref_pattern config and the config should be fixed\n\ni don\u0027t think we have to worry about super old branches (\u003eyears old)",
+      "parentUuid": "86cd2750_411b2cb1",
+      "revId": "9120b81be335872341296bcadec7858ab87b8f64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3c541fdc_6c33998d",
         "filename": "recipes/recipes/update_submodules_mirror.py",
         "patchSetId": 6
