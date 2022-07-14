@@ -143,7 +143,7 @@ func main() {
 		srv.Routes.Static("/static/", mw, http.Dir("./static"))
 
 		// Anything that is not found, serve app html and let the client side router handle it.
-		srv.Routes.NotFound(mw, handler.IndexPage)
+		// srv.Routes.NotFound(mw, handler.IndexPage)
 
 		// Register pPRC servers.
 		srv.PRPC.AccessControl = prpc.AllowOriginAll
