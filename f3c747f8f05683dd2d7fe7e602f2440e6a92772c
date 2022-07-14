@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4972f72_35a17db3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-07-14T20:25:10Z",
+      "side": 1,
+      "message": "I would guess that these environment variables are filled in by LUCI CD at deployment time, so deleting them would affect Monorail deployments. We could reach out to that team to figure out what their solution is for getting local development working.",
+      "revId": "f3c747f8f05683dd2d7fe7e602f2440e6a92772c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
