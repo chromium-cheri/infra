@@ -16,6 +16,24 @@
       "message": "I don\u0027t think, we have to validate while deleing the entity.you can remove this part.",
       "revId": "ed1531d720360c04b944eb6608a151c12b5a5a39",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32b7bb71_266a9232",
+        "filename": "go/src/infra/appengine/poros/api/service/assetHandler.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1543957
+      },
+      "writtenOn": "2022-07-14T23:16:25Z",
+      "side": 1,
+      "message": "Done. Thanks for bringing this up!",
+      "parentUuid": "ef82fcc0_0059e3d1",
+      "revId": "ed1531d720360c04b944eb6608a151c12b5a5a39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
