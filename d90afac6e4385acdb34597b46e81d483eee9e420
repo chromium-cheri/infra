@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c129a52_d8f00cb5",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/routetask.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-07-14T22:25:39Z",
+      "side": 1,
+      "message": "It looks like you can simplify function arguments by just pass ctx and retrieve `config.Get(ctx).GetParis().GetAuditRpm()` inside of `routeAuditTaskImpl`",
+      "range": {
+        "startLine": 42,
+        "startChar": 32,
+        "endLine": 42,
+        "endChar": 72
+      },
+      "revId": "d90afac6e4385acdb34597b46e81d483eee9e420",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
