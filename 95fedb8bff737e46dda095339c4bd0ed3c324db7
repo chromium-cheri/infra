@@ -266,6 +266,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c5154c33_b0a39fb9",
+        "filename": "go/src/infra/cros/recovery/internal/components/android/adb.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-07-14T23:55:40Z",
+      "side": 1,
+      "message": "not done",
+      "parentUuid": "f7fee2b3_99bab876",
+      "range": {
+        "startLine": 47,
+        "startChar": 13,
+        "endLine": 47,
+        "endChar": 21
+      },
+      "revId": "95fedb8bff737e46dda095339c4bd0ed3c324db7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "77f9996a_9f928e66",
         "filename": "go/src/infra/cros/recovery/internal/components/android/adb.go",
         "patchSetId": 1
@@ -301,6 +325,30 @@
       "side": 1,
       "message": "execs.NewRunner does not support string interpolation\nhttp://cs/chromium_infra/go/src/infra/cros/recovery/internal/execs/runner.go;l\u003d81-84;rcl\u003d6c3b689290e776ed57439ec91ba025df3790ced6",
       "parentUuid": "77f9996a_9f928e66",
+      "range": {
+        "startLine": 54,
+        "startChar": 33,
+        "endLine": 54,
+        "endChar": 37
+      },
+      "revId": "95fedb8bff737e46dda095339c4bd0ed3c324db7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9f7dc4d_cc00de27",
+        "filename": "go/src/infra/cros/recovery/internal/components/android/adb.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-07-14T23:55:40Z",
+      "side": 1,
+      "message": "here it implementation https://screenshot.googleplex.com/7NLSDcfsptdYSEB and that is part of interface https://source.corp.google.com/chromium_infra/go/src/infra/cros/recovery/internal/components/components.go;l\u003d16",
+      "parentUuid": "83cb3bae_0b038dc2",
       "range": {
         "startLine": 54,
         "startChar": 33,
@@ -395,6 +443,30 @@
       "side": 1,
       "message": "String interpolation is not supported by runner. fmt.Sprintf(..) is required.",
       "parentUuid": "e052ec21_fc65ed3d",
+      "range": {
+        "startLine": 64,
+        "startChar": 36,
+        "endLine": 64,
+        "endChar": 40
+      },
+      "revId": "95fedb8bff737e46dda095339c4bd0ed3c324db7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44e54577_653711ce",
+        "filename": "go/src/infra/cros/recovery/internal/components/android/adb.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-07-14T23:55:40Z",
+      "side": 1,
+      "message": "same as above",
+      "parentUuid": "c3f17dbf_84bb23c3",
       "range": {
         "startLine": 64,
         "startChar": 36,
@@ -712,6 +784,30 @@
       "side": 1,
       "message": "\u0027Rooting\u0027 is a commonly used expression in android. Please refer to go/abp-security/rooted-devices\nIt is not a setting or configuration on a device which enables root access. When device is rooted, it does not mean that all commands will run with privilege permissions.\n\nRooting is the process of installing an app that has administrative, a.k.a. \u0027root\u0027, access to the device. This specific function is looking for su to make sure that it can get root access to the device.",
       "parentUuid": "e9d63073_c0a7fe8c",
+      "range": {
+        "startLine": 47,
+        "startChar": 18,
+        "endLine": 47,
+        "endChar": 53
+      },
+      "revId": "95fedb8bff737e46dda095339c4bd0ed3c324db7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b514ff46_c45aa9f9",
+        "filename": "go/src/infra/cros/recovery/internal/components/android/device_info.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-07-14T23:55:40Z",
+      "side": 1,
+      "message": "please add link to the description as supported people may not know the android to support the code.",
+      "parentUuid": "5b55ad27_ec5e07ae",
       "range": {
         "startLine": 47,
         "startChar": 18,

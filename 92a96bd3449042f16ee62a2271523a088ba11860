@@ -16,6 +16,75 @@
       "message": "SGTM % Please hold for Otabek\u0027s approve to ensure all his previous comments are solved.",
       "revId": "92a96bd3449042f16ee62a2271523a088ba11860",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae57f3b1_968a66fe",
+        "filename": "go/src/infra/cros/recovery/internal/components/adb/adb.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-07-14T23:55:40Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 76,
+        "startChar": 13,
+        "endLine": 76,
+        "endChar": 16
+      },
+      "revId": "92a96bd3449042f16ee62a2271523a088ba11860",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b34c40f_749cfc6e",
+        "filename": "go/src/infra/cros/recovery/internal/components/adb/adb.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-07-14T23:55:40Z",
+      "side": 1,
+      "message": "please put ADB in upper case",
+      "range": {
+        "startLine": 86,
+        "startChar": 13,
+        "endLine": 86,
+        "endChar": 16
+      },
+      "revId": "92a96bd3449042f16ee62a2271523a088ba11860",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d5a0c31_ce6dbaf5",
+        "filename": "go/src/infra/cros/recovery/internal/components/adb/harness.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-07-14T23:55:40Z",
+      "side": 1,
+      "message": "nit: please what is the waiting time it is if that is const of one function please keep it inside so it will be more clear than outside.",
+      "range": {
+        "startLine": 22,
+        "startChar": 1,
+        "endLine": 22,
+        "endChar": 24
+      },
+      "revId": "92a96bd3449042f16ee62a2271523a088ba11860",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
