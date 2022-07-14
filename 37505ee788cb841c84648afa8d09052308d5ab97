@@ -67,6 +67,24 @@
       "message": "Consider using `type hostsfileReader \u003d func () (string, error)` as a type alias. I, personally, like aliasing function types in Go to make them easier to use in other signatures rather than wrapping them.",
       "revId": "37505ee788cb841c84648afa8d09052308d5ab97",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4fb97e5b_dde3ad50",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/commands/dns/dns.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2022-07-14T20:45:47Z",
+      "side": 1,
+      "message": "Go doc comments start with the identifier, here `hostsfileReader extracts...`.\n\nSame in the rest of the CL.",
+      "parentUuid": "25ed7c3f_87fdd917",
+      "revId": "37505ee788cb841c84648afa8d09052308d5ab97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
