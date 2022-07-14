@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "802a40b6_d0a37d72",
+        "filename": "go/src/infra/appengine/poros/app.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1518687
+      },
+      "writtenOn": "2022-07-14T15:53:25Z",
+      "side": 1,
+      "message": "Why do we require admin access for asset rpc too?",
+      "revId": "a09d2a2bebaed025a29b2854175747a17a38e64f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b15b038_5a1c544e",
+        "filename": "go/src/infra/appengine/poros/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1518687
+      },
+      "writtenOn": "2022-07-14T15:53:25Z",
+      "side": 1,
+      "message": "Add TODO statement. This has to be revisited and redirect to the default page if the route not exist.",
+      "revId": "a09d2a2bebaed025a29b2854175747a17a38e64f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
