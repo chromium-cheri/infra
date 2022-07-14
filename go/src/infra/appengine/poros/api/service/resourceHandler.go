@@ -6,6 +6,7 @@ package service
 import (
 	"context"
 	"errors"
+	"fmt"
 	. "infra/appengine/poros/api/entities"
 	proto "infra/appengine/poros/api/proto"
 	"reflect"
@@ -165,6 +166,7 @@ func (e *ResourceHandler) Delete(ctx context.Context, req *proto.DeleteResourceR
 // Lists all Resources.
 func (e *ResourceHandler) List(ctx context.Context, in *proto.ListResourcesRequest) (*proto.ListResourcesResponse, error) {
 	query := datastore.NewQuery("ResourceEntity")
+	fmt.Println(uuid.New().String())
 	var resourceEntities []*ResourceEntity
 	res := &proto.ListResourcesResponse{}
 	if err := datastore.GetAll(ctx, query, &resourceEntities); err != nil {

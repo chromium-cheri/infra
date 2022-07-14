@@ -138,7 +138,9 @@ export function AssetList() {
   };
 
   const handleSpinConfirm = () => {
-    dispatch(createAssetInstanceAsync(assetSpinRecord));
+    dispatch(createAssetInstanceAsync(assetSpinRecord)).then((response: any) => {
+      console.log(response.payload.assetInstanceId);
+    });
     dispatch(setSpinDialogClose());
   };
 
