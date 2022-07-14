@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd345b0f_997dcc2a",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/commands/dns/dns.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2022-07-14T23:46:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d54302eb_5330909e",
+      "revId": "37505ee788cb841c84648afa8d09052308d5ab97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c8730ca8_eb6dd65a",
@@ -48,6 +66,24 @@
       "writtenOn": "2022-07-14T20:38:38Z",
       "side": 1,
       "message": "Incidentally, I also agree with this TODO, using an interface would be better, especially one from the standard library. I don\u0027t think it\u0027s necessary to do this immediately though.",
+      "revId": "37505ee788cb841c84648afa8d09052308d5ab97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7bc4533_e97ea4ef",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/commands/dns/dns.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2022-07-14T23:46:06Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c8730ca8_eb6dd65a",
       "revId": "37505ee788cb841c84648afa8d09052308d5ab97",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -83,6 +119,24 @@
       "side": 1,
       "message": "Go doc comments start with the identifier, here `hostsfileReader extracts...`.\n\nSame in the rest of the CL.",
       "parentUuid": "25ed7c3f_87fdd917",
+      "revId": "37505ee788cb841c84648afa8d09052308d5ab97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69128323_f2282160",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/commands/dns/dns.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2022-07-14T23:46:06Z",
+      "side": 1,
+      "message": "@Gregory- still a bit unsure of the impact of using one vs the other, especially for function types where it appears the impact is the same [1]. i do see the google wide style guide [2] recommends \"Don\u0027t use type aliasing when it is not needed\". unless you feel strongly will leave as is \n\n@Ashish- done\n\n[1] https://stackoverflow.com/questions/19334542/why-can-i-type-alias-functions-and-use-them-without-casting\n[2] go/go-style/decisions#type-aliases",
+      "parentUuid": "4fb97e5b_dde3ad50",
       "revId": "37505ee788cb841c84648afa8d09052308d5ab97",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
