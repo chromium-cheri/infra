@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17080e19_0c9aef8d",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1951,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-07-14T17:23:25Z",
+      "side": 1,
+      "message": "why do we need this action if we have only one dependency or we planning to have more?",
+      "range": {
+        "startLine": 1951,
+        "startChar": 2,
+        "endLine": 1951,
+        "endChar": 28
+      },
+      "revId": "508337a480868a2ea9dc6fba1978e24fa4ad7bac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70ff8a65_63f0801d",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1976,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-07-14T17:23:25Z",
+      "side": 1,
+      "message": "please add detail of fake number here for users. can we make fake dat to be passed as arg of action?",
+      "range": {
+        "startLine": 1976,
+        "startChar": 4,
+        "endLine": 1976,
+        "endChar": 38
+      },
+      "revId": "508337a480868a2ea9dc6fba1978e24fa4ad7bac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b7f20d3_89434f55",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/ro_vpd_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-07-14T17:23:25Z",
+      "side": 1,
+      "message": "that is now `ChromiumOS`",
+      "range": {
+        "startLine": 1,
+        "startChar": 22,
+        "endLine": 1,
+        "endChar": 33
+      },
+      "revId": "508337a480868a2ea9dc6fba1978e24fa4ad7bac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "994d63e1_48ded68d",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/ro_vpd_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-07-14T17:23:25Z",
+      "side": 1,
+      "message": "please rename to checkROVPDSkuNumber\n\none more question can be split it to two execs like isROVPDSkuNumberApplicable and verifyROVPDSkuNumberValue so we can make first as condition and second as a check. Thoughts?",
+      "range": {
+        "startLine": 27,
+        "startChar": 5,
+        "endLine": 27,
+        "endChar": 19
+      },
+      "revId": "508337a480868a2ea9dc6fba1978e24fa4ad7bac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f77499d_09dc98c4",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/ro_vpd_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-07-14T17:23:25Z",
+      "side": 1,
+      "message": "can we user as `r(ctx, time.Minute, cmd, args...)` instead of creating const and just apply them in place. if we used them a lot them we can extract as const,",
+      "range": {
+        "startLine": 32,
+        "startChar": 42,
+        "endLine": 32,
+        "endChar": 76
+      },
+      "revId": "508337a480868a2ea9dc6fba1978e24fa4ad7bac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "185c5365_9452c2ab",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/ro_vpd_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-07-14T17:23:25Z",
+      "side": 1,
+      "message": "please receive fake value as part of args and so it can be adjusted at any time.",
+      "revId": "508337a480868a2ea9dc6fba1978e24fa4ad7bac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfef2e1d_5b00d6fc",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/ro_vpd_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-07-14T17:23:25Z",
+      "side": 1,
+      "message": "please rename to setFakeROVPDSkuNumber to make it unique for future",
+      "range": {
+        "startLine": 49,
+        "startChar": 5,
+        "endLine": 49,
+        "endChar": 21
+      },
+      "revId": "508337a480868a2ea9dc6fba1978e24fa4ad7bac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
