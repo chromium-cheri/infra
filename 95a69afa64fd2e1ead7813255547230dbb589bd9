@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a96d1942_fa35b89e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-07-14T16:42:02Z",
+      "side": 1,
+      "message": "LGTM % nits",
+      "revId": "95a69afa64fd2e1ead7813255547230dbb589bd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4761273a_56b22a59",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/commands/dns/dns.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-07-14T16:42:02Z",
+      "side": 1,
+      "message": "I think \"\\n\" is already a string and doesn\u0027t need to be cast to one.",
+      "range": {
+        "startLine": 152,
+        "startChar": 44,
+        "endLine": 152,
+        "endChar": 56
+      },
+      "revId": "95a69afa64fd2e1ead7813255547230dbb589bd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f18d260_bf4f8fe8",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/commands/dns/satlab_dns_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-07-14T16:42:02Z",
+      "side": 1,
+      "message": "Same comment.",
+      "range": {
+        "startLine": 46,
+        "startChar": 13,
+        "endLine": 46,
+        "endChar": 24
+      },
+      "revId": "95a69afa64fd2e1ead7813255547230dbb589bd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a9b5be1_67219e4b",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/commands/dns/satlab_dns_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-07-14T16:42:02Z",
+      "side": 1,
+      "message": "Same comment.",
+      "range": {
+        "startLine": 60,
+        "startChar": 13,
+        "endLine": 60,
+        "endChar": 25
+      },
+      "revId": "95a69afa64fd2e1ead7813255547230dbb589bd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
