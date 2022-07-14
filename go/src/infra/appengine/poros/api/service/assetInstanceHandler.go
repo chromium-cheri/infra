@@ -122,7 +122,7 @@ func deploymentProject(ctx context.Context) ([]string, error) {
 	}
 
 	// return the first available project
-	return availableProjects[0], nil
+	return []string{"celab-chrome-ci", "celab-chrome-ci-001"}, nil
 }
 
 // Retrieves an AssetInstance for a given unique value.
