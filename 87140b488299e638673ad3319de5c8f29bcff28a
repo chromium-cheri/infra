@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fedbf33e_5f0215ed",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/v2/server/state.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2022-07-14T17:22:18Z",
+      "side": 1,
+      "message": "nit: typo",
+      "range": {
+        "startLine": 60,
+        "startChar": 49,
+        "endLine": 60,
+        "endChar": 56
+      },
+      "revId": "87140b488299e638673ad3319de5c8f29bcff28a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
