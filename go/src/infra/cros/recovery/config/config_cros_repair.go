@@ -1879,6 +1879,7 @@ func crosRepairActions() map[string]*Action {
 				"dut_servo_host_present",
 				"has_rpm_info",
 				"servod_echo",
+				// The servo setup has a PD control if and only if it has a cr50.
 				"Setup does't have Servo PD control",
 			},
 			ExecName: "sample_pass",
