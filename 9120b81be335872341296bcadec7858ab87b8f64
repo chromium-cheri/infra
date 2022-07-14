@@ -88,6 +88,75 @@
       "parentUuid": "9e22a374_5473c78e",
       "revId": "9120b81be335872341296bcadec7858ab87b8f64",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c541fdc_6c33998d",
+        "filename": "recipes/recipes/update_submodules_mirror.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1367998
+      },
+      "writtenOn": "2022-07-14T20:32:54Z",
+      "side": 1,
+      "message": "with `ref_patterns` doesn\u0027t this field become unnecessary?",
+      "range": {
+        "startLine": 36,
+        "startChar": 5,
+        "endLine": 36,
+        "endChar": 9
+      },
+      "revId": "9120b81be335872341296bcadec7858ab87b8f64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1204fdd_6a0dd109",
+        "filename": "recipes/recipes/update_submodules_mirror.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1367998
+      },
+      "writtenOn": "2022-07-14T20:32:54Z",
+      "side": 1,
+      "message": "would be useful to add a link to docs about syntax",
+      "range": {
+        "startLine": 54,
+        "startChar": 28,
+        "endLine": 54,
+        "endChar": 36
+      },
+      "revId": "9120b81be335872341296bcadec7858ab87b8f64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2430990_90039b45",
+        "filename": "recipes/recipes/update_submodules_mirror.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1367998
+      },
+      "writtenOn": "2022-07-14T20:32:54Z",
+      "side": 1,
+      "message": "nit: dedupe w/ below",
+      "range": {
+        "startLine": 112,
+        "startChar": 15,
+        "endLine": 112,
+        "endChar": 37
+      },
+      "revId": "9120b81be335872341296bcadec7858ab87b8f64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
