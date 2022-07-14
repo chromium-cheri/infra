@@ -96,3 +96,27 @@ func TestMakeNewContent(t *testing.T) {
 func tabify(s string) string {
 	return strings.Join(strings.Fields(s), "\t")
 }
+
+func makeFakeHostsfileReader(content string) hostsfileReader {
+	return func() (string, error) {
+		return content, nil
+	}
+}
+
+type ensureRecordCall struct {
+	content        string
+	newRecords     map[string]string
+	deletedRecords map[string]bool
+}
+
+func makeFakeRecordEnsurer(calls []ensureRecordCall) recordEnsurer {
+	return func(content string, newRecords map[string]string, deletedRecords map[string]bool) error {
+		calls = append(calls, ensureRecordCall{content: content, newRecords: newRecords, deletedRecords: deletedRecords})
+		return nil
+	}
+}
+
+// TestDeleteRecord verifies we are passing along correct args to ensureRecords
+func TestDeleteRecord(t *testing.T) {
+
+}
