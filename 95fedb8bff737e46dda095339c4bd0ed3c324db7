@@ -58,6 +58,48 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "86ec162d_abd12ac0",
+        "filename": "go/src/infra/cros/recovery/internal/components/android/adb.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2022-07-14T21:18:01Z",
+      "side": 1,
+      "message": "After some consideration, I agree that the entire package should be called adb. There is no direct commands execution on android, all commands get executed through adb. Everything in this package relates to adb binary installed on labstation.",
+      "parentUuid": "cab43dce_19d97641",
+      "revId": "95fedb8bff737e46dda095339c4bd0ed3c324db7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b66ae73f_73058a81",
+        "filename": "go/src/infra/cros/recovery/internal/components/android/adb.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2022-07-14T21:18:01Z",
+      "side": 1,
+      "message": "Done. Good catch.",
+      "parentUuid": "4427253a_a3562790",
+      "range": {
+        "startLine": 1,
+        "startChar": 22,
+        "endLine": 1,
+        "endChar": 33
+      },
+      "revId": "95fedb8bff737e46dda095339c4bd0ed3c324db7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "42da3d41_a8118aac",
@@ -71,6 +113,24 @@
       "writtenOn": "2022-07-14T17:09:35Z",
       "side": 1,
       "message": "please add small comments of usage consts",
+      "revId": "95fedb8bff737e46dda095339c4bd0ed3c324db7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54e8dbe0_f41904ba",
+        "filename": "go/src/infra/cros/recovery/internal/components/android/adb.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2022-07-14T21:18:01Z",
+      "side": 1,
+      "message": "Not sure what comments are needed. Everything looks self explanatory to me. For example:\n\nadbCheckVendorKeyCmd - shell command to check adb vendor key.\n\nSuch comments are redundant, they don\u0027t improve code readability and should be avoided per Google best practices: go/comments#for",
+      "parentUuid": "42da3d41_a8118aac",
       "revId": "95fedb8bff737e46dda095339c4bd0ed3c324db7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -92,6 +152,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0364e64_7da74f44",
+        "filename": "go/src/infra/cros/recovery/internal/components/android/adb.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2022-07-14T21:18:01Z",
+      "side": 1,
+      "message": "Same. Everything is self explanatory.",
+      "parentUuid": "cdaec62b_cbea4c20",
+      "revId": "95fedb8bff737e46dda095339c4bd0ed3c324db7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1a9e2885_4f0e6ad8",
@@ -105,6 +183,30 @@
       "writtenOn": "2022-07-14T17:09:35Z",
       "side": 1,
       "message": "i think ADB is shortand need to be upper case, then name need to be `getADBVersionInfo`",
+      "range": {
+        "startLine": 38,
+        "startChar": 5,
+        "endLine": 38,
+        "endChar": 22
+      },
+      "revId": "95fedb8bff737e46dda095339c4bd0ed3c324db7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f909201c_fa2b1c2c",
+        "filename": "go/src/infra/cros/recovery/internal/components/android/adb.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2022-07-14T21:18:01Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "1a9e2885_4f0e6ad8",
       "range": {
         "startLine": 38,
         "startChar": 5,
@@ -138,6 +240,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7fee2b3_99bab876",
+        "filename": "go/src/infra/cros/recovery/internal/components/android/adb.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2022-07-14T21:18:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "90ca13b8_58b5c92f",
+      "range": {
+        "startLine": 47,
+        "startChar": 13,
+        "endLine": 47,
+        "endChar": 21
+      },
+      "revId": "95fedb8bff737e46dda095339c4bd0ed3c324db7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "77f9996a_9f928e66",
@@ -151,6 +277,30 @@
       "writtenOn": "2022-07-14T17:09:35Z",
       "side": 1,
       "message": "1) if possible please use as command and arguments separate\n2) please print output for debugging purpose\n3) we do not need if for err as annotate will return nil when err is nil\n\nExample\n```\nout, err :\u003d run(ctx, time.Minute, cmd, args...)\nlog.Debugf(\"Check ADB vendor key: output %q\", out)\nreturn errors.Annotate(err, \"check adb vendor key\").Err()\n```",
+      "range": {
+        "startLine": 54,
+        "startChar": 33,
+        "endLine": 54,
+        "endChar": 37
+      },
+      "revId": "95fedb8bff737e46dda095339c4bd0ed3c324db7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83cb3bae_0b038dc2",
+        "filename": "go/src/infra/cros/recovery/internal/components/android/adb.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2022-07-14T21:18:01Z",
+      "side": 1,
+      "message": "execs.NewRunner does not support string interpolation\nhttp://cs/chromium_infra/go/src/infra/cros/recovery/internal/execs/runner.go;l\u003d81-84;rcl\u003d6c3b689290e776ed57439ec91ba025df3790ced6",
+      "parentUuid": "77f9996a_9f928e66",
       "range": {
         "startLine": 54,
         "startChar": 33,
@@ -184,6 +334,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd4f2932_f9431ddb",
+        "filename": "go/src/infra/cros/recovery/internal/components/android/adb.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2022-07-14T21:18:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b714cdc_8735e8a1",
+      "range": {
+        "startLine": 62,
+        "startChar": 10,
+        "endLine": 62,
+        "endChar": 13
+      },
+      "revId": "95fedb8bff737e46dda095339c4bd0ed3c324db7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e052ec21_fc65ed3d",
@@ -197,6 +371,30 @@
       "writtenOn": "2022-07-14T17:09:35Z",
       "side": 1,
       "message": "same",
+      "range": {
+        "startLine": 64,
+        "startChar": 36,
+        "endLine": 64,
+        "endChar": 40
+      },
+      "revId": "95fedb8bff737e46dda095339c4bd0ed3c324db7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3f17dbf_84bb23c3",
+        "filename": "go/src/infra/cros/recovery/internal/components/android/adb.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2022-07-14T21:18:01Z",
+      "side": 1,
+      "message": "String interpolation is not supported by runner. fmt.Sprintf(..) is required.",
+      "parentUuid": "e052ec21_fc65ed3d",
       "range": {
         "startLine": 64,
         "startChar": 36,
@@ -230,6 +428,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "55a7f22e_ed4e937b",
+        "filename": "go/src/infra/cros/recovery/internal/components/android/adb.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2022-07-14T21:18:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb2a5310_83ee841a",
+      "range": {
+        "startLine": 94,
+        "startChar": 13,
+        "endLine": 94,
+        "endChar": 16
+      },
+      "revId": "95fedb8bff737e46dda095339c4bd0ed3c324db7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "19051597_7a35b286",
@@ -243,6 +465,30 @@
       "writtenOn": "2022-07-14T17:09:35Z",
       "side": 1,
       "message": "same",
+      "range": {
+        "startLine": 1,
+        "startChar": 22,
+        "endLine": 1,
+        "endChar": 33
+      },
+      "revId": "95fedb8bff737e46dda095339c4bd0ed3c324db7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7306bf3_045d25a5",
+        "filename": "go/src/infra/cros/recovery/internal/components/android/device_info.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2022-07-14T21:18:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "19051597_7a35b286",
       "range": {
         "startLine": 1,
         "startChar": 22,
@@ -270,6 +516,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "850206cf_badbafe2",
+        "filename": "go/src/infra/cros/recovery/internal/components/android/device_info.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2022-07-14T21:18:01Z",
+      "side": 1,
+      "message": "Self-explanatory. Refer to go/comments#for",
+      "parentUuid": "5393196a_bdb1d9f0",
+      "revId": "95fedb8bff737e46dda095339c4bd0ed3c324db7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fc2c0af0_45a5eded",
@@ -283,6 +547,30 @@
       "writtenOn": "2022-07-14T17:09:35Z",
       "side": 1,
       "message": "can we call it as GetDevicePowerState or something to explain what is the state we try to receive. probably extra description will help during maintenance the code.",
+      "range": {
+        "startLine": 26,
+        "startChar": 5,
+        "endLine": 26,
+        "endChar": 19
+      },
+      "revId": "95fedb8bff737e46dda095339c4bd0ed3c324db7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ae47c78_47a2d0a3",
+        "filename": "go/src/infra/cros/recovery/internal/components/android/device_info.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2022-07-14T21:18:01Z",
+      "side": 1,
+      "message": "GetDevicePowerState is not what this function does. It returns the ADB status of a connected device (offline | bootloader | device). The package is named as \u0027adb\u0027 now. The function call is very explanatory: \n\nadb.GetDeviceState(..., serialNumber)",
+      "parentUuid": "fc2c0af0_45a5eded",
       "range": {
         "startLine": 26,
         "startChar": 5,
@@ -316,6 +604,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbc2b42e_f80388f7",
+        "filename": "go/src/infra/cros/recovery/internal/components/android/device_info.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2022-07-14T21:18:01Z",
+      "side": 1,
+      "message": "String interpolation has to be done before calling runner.",
+      "parentUuid": "c5e8ce24_4f332c30",
+      "range": {
+        "startLine": 28,
+        "startChar": 37,
+        "endLine": 28,
+        "endChar": 41
+      },
+      "revId": "95fedb8bff737e46dda095339c4bd0ed3c324db7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "38bddc26_aa203b3f",
@@ -329,6 +641,30 @@
       "writtenOn": "2022-07-14T17:09:35Z",
       "side": 1,
       "message": "could you provide more details what is the path here as adndoid does not have path. maybe that is something like access path to android registered in ADB service or something like that. it will benefit reader to better understand purpose of the method.",
+      "range": {
+        "startLine": 37,
+        "startChar": 5,
+        "endLine": 37,
+        "endChar": 18
+      },
+      "revId": "95fedb8bff737e46dda095339c4bd0ed3c324db7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cba61506_3494c648",
+        "filename": "go/src/infra/cros/recovery/internal/components/android/device_info.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2022-07-14T21:18:01Z",
+      "side": 1,
+      "message": "This function returns ADB path of a connected device. Since the package is now called \u0027adb\u0027, it should be sufficient:\n\nadb.GetDevicePath(...., serialNumber)",
+      "parentUuid": "38bddc26_aa203b3f",
       "range": {
         "startLine": 37,
         "startChar": 5,
@@ -362,6 +698,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b55ad27_ec5e07ae",
+        "filename": "go/src/infra/cros/recovery/internal/components/android/device_info.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2022-07-14T21:18:01Z",
+      "side": 1,
+      "message": "\u0027Rooting\u0027 is a commonly used expression in android. Please refer to go/abp-security/rooted-devices\nIt is not a setting or configuration on a device which enables root access. When device is rooted, it does not mean that all commands will run with privilege permissions.\n\nRooting is the process of installing an app that has administrative, a.k.a. \u0027root\u0027, access to the device. This specific function is looking for su to make sure that it can get root access to the device.",
+      "parentUuid": "e9d63073_c0a7fe8c",
+      "range": {
+        "startLine": 47,
+        "startChar": 18,
+        "endLine": 47,
+        "endChar": 53
+      },
+      "revId": "95fedb8bff737e46dda095339c4bd0ed3c324db7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ae00014b_f9a94569",
@@ -375,6 +735,30 @@
       "writtenOn": "2022-07-14T17:09:35Z",
       "side": 1,
       "message": "same",
+      "range": {
+        "startLine": 50,
+        "startChar": 38,
+        "endLine": 50,
+        "endChar": 42
+      },
+      "revId": "95fedb8bff737e46dda095339c4bd0ed3c324db7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0909af45_34f5317d",
+        "filename": "go/src/infra/cros/recovery/internal/components/android/device_info.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2022-07-14T21:18:01Z",
+      "side": 1,
+      "message": "String interpolation is needed before run(...).",
+      "parentUuid": "ae00014b_f9a94569",
       "range": {
         "startLine": 50,
         "startChar": 38,
@@ -408,6 +792,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb5e8f5c_3de60efb",
+        "filename": "go/src/infra/cros/recovery/internal/components/android/device_info.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2022-07-14T21:18:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ffb7b656_c0240b87",
+      "range": {
+        "startLine": 52,
+        "startChar": 31,
+        "endLine": 52,
+        "endChar": 57
+      },
+      "revId": "95fedb8bff737e46dda095339c4bd0ed3c324db7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "213eaa8c_8830c9f4",
@@ -421,6 +829,24 @@
       "writtenOn": "2022-07-14T17:09:35Z",
       "side": 1,
       "message": "same",
+      "revId": "95fedb8bff737e46dda095339c4bd0ed3c324db7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed17aeb0_fab8967d",
+        "filename": "go/src/infra/cros/recovery/internal/components/android/harness.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2022-07-14T21:18:01Z",
+      "side": 1,
+      "message": "Self-explanatory code: go/comments#for",
+      "parentUuid": "213eaa8c_8830c9f4",
       "revId": "95fedb8bff737e46dda095339c4bd0ed3c324db7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -448,6 +874,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e0c41ab_ac1f43df",
+        "filename": "go/src/infra/cros/recovery/internal/components/android/harness.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2022-07-14T21:18:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d8faf04_fae23d19",
+      "range": {
+        "startLine": 32,
+        "startChar": 1,
+        "endLine": 32,
+        "endChar": 12
+      },
+      "revId": "95fedb8bff737e46dda095339c4bd0ed3c324db7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3300caee_125b1b25",
@@ -461,6 +911,30 @@
       "writtenOn": "2022-07-14T17:09:35Z",
       "side": 1,
       "message": "i think we need call method WaitForDeviceToBeOnline to match description and explain what is we waiting for. please add detail what does mean to be online for the device.",
+      "range": {
+        "startLine": 37,
+        "startChar": 5,
+        "endLine": 37,
+        "endChar": 18
+      },
+      "revId": "95fedb8bff737e46dda095339c4bd0ed3c324db7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d96ee624_3aa29148",
+        "filename": "go/src/infra/cros/recovery/internal/components/android/harness.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2022-07-14T21:18:01Z",
+      "side": 1,
+      "message": "I would keep it as is for clear correlation with adb commands to avoid confusion.\n\nIt is used practice for adb wrappers:\n\nhttps://source.corp.google.com/search?q\u003dWaitForDevice\u0026sq\u003dpackage:%5Echromium_infra$\n\nhttp://cs/chromeos_public/src/platform/tast-tests/src/chromiumos/tast/common/android/adb/device.go;l\u003d97;rcl\u003d0305528ad9e574f6fdda2d3ee6244a8f32f3bf09",
+      "parentUuid": "3300caee_125b1b25",
       "range": {
         "startLine": 37,
         "startChar": 5,
