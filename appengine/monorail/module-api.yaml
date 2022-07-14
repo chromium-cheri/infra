@@ -9,9 +9,6 @@ api_version: 1
 threadsafe: no
 
 instance_class: F4
-automatic_scaling:
-  min_idle_instances: ${MIN_IDLE_INSTANCES}
-  max_pending_latency: ${MAX_PENDING_LATENCY}
 
 # Note: this is interpreted by gae.py, it maps the app ID being deployed to
 # values of ${...} vars.
@@ -43,9 +40,6 @@ includes:
 
 env_variables:
   GAE_USE_SOCKETS_HTTPLIB : ''
-
-vpc_access_connector:
-  name: ${VPC_ACCESS_CONNECTOR}
 
 skip_files:
 - ^(.*/)?#.*#$
