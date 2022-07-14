@@ -1,0 +1,45 @@
+// Copyright 2022 The Chromium OS Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+package android
+
+import (
+	"context"
+	"fmt"
+	"time"
+
+	"go.chromium.org/luci/common/errors"
+
+	"infra/cros/recovery/internal/components"
+	"infra/cros/recovery/logger"
+)
+
+const (
+	adbEnableHarnessModeCmd = "adb -s %s shell cmd testharness enable"
+	adbWaitForDeviceCmd     = "timeout %d adb -s %s wait-for-device"
+
+	maxWaitForDeviceSeconds = 120
+)
+
+// EnableDeviceHarnessMode resets device (https://developer.android.com/studio/command-line/adb#test_harness).
+func EnableDeviceHarnessMode(ctx context.Context, run components.Runner, log logger.Logger, serialNumber string) error {
+	cmd := fmt.Sprintf(adbEnableHarnessModeCmd, serialNumber)
+	_, err := run(ctx, time.Minute, cmd)
+	if err != nil {
+		return errors.Annotate(err, "enable device harness mode").Err()
+	}
+	log.Debugf("device harness mode is enabled: %q", serialNumber)
+	return nil
+}
+
+// WaitForDevice waits until the device is online.
+func WaitForDevice(ctx context.Context, run components.Runner, log logger.Logger, serialNumber string) error {
+	cmd := fmt.Sprintf(adbWaitForDeviceCmd, maxWaitForDeviceSeconds, serialNumber)
+	_, err := run(ctx, time.Minute, cmd)
+	if err != nil {
+		return errors.Annotate(err, "wait for device").Err()
+	}
+	log.Debugf("device is available: %q", serialNumber)
+	return nil
+}
