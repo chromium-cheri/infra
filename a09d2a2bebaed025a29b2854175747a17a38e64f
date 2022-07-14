@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d1f5a05d_ebd034db",
+        "filename": "go/src/infra/appengine/poros/app.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1545038
+      },
+      "writtenOn": "2022-07-14T15:57:23Z",
+      "side": 1,
+      "message": "This handler has functions: GetAssetConfiguration \u0026 GetHostConfiguration that needs to be accessed by cloudtask. Should we shift these to AssetInstanceHandler?",
+      "parentUuid": "802a40b6_d0a37d72",
+      "revId": "a09d2a2bebaed025a29b2854175747a17a38e64f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2b15b038_5a1c544e",
         "filename": "go/src/infra/appengine/poros/main.go",
         "patchSetId": 1
@@ -31,6 +49,24 @@
       "writtenOn": "2022-07-14T15:53:25Z",
       "side": 1,
       "message": "Add TODO statement. This has to be revisited and redirect to the default page if the route not exist.",
+      "revId": "a09d2a2bebaed025a29b2854175747a17a38e64f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d943301_2df3bf02",
+        "filename": "go/src/infra/appengine/poros/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1545038
+      },
+      "writtenOn": "2022-07-14T15:57:23Z",
+      "side": 1,
+      "message": "Will do.",
+      "parentUuid": "2b15b038_5a1c544e",
       "revId": "a09d2a2bebaed025a29b2854175747a17a38e64f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
