@@ -1218,6 +1218,50 @@ func crosRepairActions() map[string]*Action {
 			ExecTimeout: &durationpb.Duration{Seconds: 150},
 			RunControl:  RunControl_ALWAYS_RUN,
 		},
+		"Wait to be SSHable (normal boot) - attempt 1": {
+			// No recovery actions as that is help action.
+			Docs: []string{
+				"Try to wait device to be sshable after the device being rebooted.",
+				"Waiting time 150 seconds. This action is being created ,",
+				"with a new name to work-around the caching of completed actions.",
+			},
+			ExecName:    "cros_ssh",
+			ExecTimeout: &durationpb.Duration{Seconds: 150},
+			RunControl:  RunControl_ALWAYS_RUN,
+		},
+		"Wait to be SSHable (normal boot) - attempt 2": {
+			// No recovery actions as that is help action.
+			Docs: []string{
+				"Try to wait device to be sshable after the device being rebooted.",
+				"Waiting time 150 seconds. This action is being created ,",
+				"with a new name to work-around the caching of completed actions.",
+			},
+			ExecName:    "cros_ssh",
+			ExecTimeout: &durationpb.Duration{Seconds: 150},
+			RunControl:  RunControl_ALWAYS_RUN,
+		},
+		"Wait to be SSHable (normal boot) - attempt 3": {
+			// No recovery actions as that is help action.
+			Docs: []string{
+				"Try to wait device to be sshable after the device being rebooted.",
+				"Waiting time 150 seconds. This action is being created ,",
+				"with a new name to work-around the caching of completed actions.",
+			},
+			ExecName:    "cros_ssh",
+			ExecTimeout: &durationpb.Duration{Seconds: 150},
+			RunControl:  RunControl_ALWAYS_RUN,
+		},
+		"Wait to be SSHable (normal boot) - attempt 4": {
+			// No recovery actions as that is help action.
+			Docs: []string{
+				"Try to wait device to be sshable after the device being rebooted.",
+				"Waiting time 150 seconds. This action is being created ,",
+				"with a new name to work-around the caching of completed actions.",
+			},
+			ExecName:    "cros_ssh",
+			ExecTimeout: &durationpb.Duration{Seconds: 150},
+			RunControl:  RunControl_ALWAYS_RUN,
+		},
 		"Wait to be pingable (normal boot)": {
 			// No recovery actions as that is help action.
 			Docs: []string{
