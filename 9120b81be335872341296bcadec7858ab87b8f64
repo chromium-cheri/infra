@@ -108,6 +108,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ac5399a_cb506659",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2022-07-14T21:10:50Z",
+      "side": 1,
+      "message": "yes, agree",
+      "parentUuid": "9cd4d3d4_d7e10c6c",
+      "revId": "9120b81be335872341296bcadec7858ab87b8f64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3c541fdc_6c33998d",
@@ -121,6 +139,30 @@
       "writtenOn": "2022-07-14T20:32:54Z",
       "side": 1,
       "message": "with `ref_patterns` doesn\u0027t this field become unnecessary?",
+      "range": {
+        "startLine": 36,
+        "startChar": 5,
+        "endLine": 36,
+        "endChar": 9
+      },
+      "revId": "9120b81be335872341296bcadec7858ab87b8f64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9d26060_17e2bae0",
+        "filename": "recipes/recipes/update_submodules_mirror.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2022-07-14T21:10:50Z",
+      "side": 1,
+      "message": "yes, but we\u0027d be doing unnecessary ls-remote calls. I don\u0027t know how much we care about that small amount of extra work.",
+      "parentUuid": "3c541fdc_6c33998d",
       "range": {
         "startLine": 36,
         "startChar": 5,
@@ -154,6 +196,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "13b7bb8f_2f5ce086",
+        "filename": "recipes/recipes/update_submodules_mirror.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2022-07-14T21:10:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e1204fdd_6a0dd109",
+      "range": {
+        "startLine": 54,
+        "startChar": 28,
+        "endLine": 54,
+        "endChar": 36
+      },
+      "revId": "9120b81be335872341296bcadec7858ab87b8f64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d2430990_90039b45",
@@ -167,6 +233,30 @@
       "writtenOn": "2022-07-14T20:32:54Z",
       "side": 1,
       "message": "nit: dedupe w/ below",
+      "range": {
+        "startLine": 112,
+        "startChar": 15,
+        "endLine": 112,
+        "endChar": 37
+      },
+      "revId": "9120b81be335872341296bcadec7858ab87b8f64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3817687d_cead31b1",
+        "filename": "recipes/recipes/update_submodules_mirror.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2022-07-14T21:10:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d2430990_90039b45",
       "range": {
         "startLine": 112,
         "startChar": 15,
