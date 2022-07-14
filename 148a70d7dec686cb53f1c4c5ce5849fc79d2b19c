@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "edcbde0a_df92c0c9",
+        "filename": "go/src/infra/appengine/poros/taskspb/createasset_handler.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1545038
+      },
+      "writtenOn": "2022-07-14T16:02:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "25a00267_b1b3450a",
+      "revId": "148a70d7dec686cb53f1c4c5ce5849fc79d2b19c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6ac04838_927e6738",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-07-14T15:49:11Z",
       "side": 1,
       "message": "nit\n\nI think, u meant to command",
+      "revId": "148a70d7dec686cb53f1c4c5ce5849fc79d2b19c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a70e98f5_7a0009f8",
+        "filename": "go/src/infra/appengine/poros/taskspb/createasset_handler.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1545038
+      },
+      "writtenOn": "2022-07-14T16:02:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6ac04838_927e6738",
       "revId": "148a70d7dec686cb53f1c4c5ce5849fc79d2b19c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
