@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7129afa7_796d87ce",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1882,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-07-14T22:08:05Z",
+      "side": 1,
+      "message": "You can say \"only if it supports GSC firmware(e.g. cr50)\", the reason is there is ti50 comes in which is the next generation of GSC firmware.",
+      "range": {
+        "startLine": 1882,
+        "startChar": 64,
+        "endLine": 1882,
+        "endChar": 68
+      },
+      "revId": "fde9d5aaad771d47210008c650d4e18801481cd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
