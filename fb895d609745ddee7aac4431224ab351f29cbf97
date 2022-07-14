@@ -16,6 +16,23 @@
       "message": "Otabek, I have created separate actions (with different names to avoid using cached actions) for each attempt to wait for SSH-able.\n\nCan you please review this? ",
       "revId": "fb895d609745ddee7aac4431224ab351f29cbf97",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "320f772c_a8f0c5e0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-07-14T20:26:14Z",
+      "side": 1,
+      "message": "we do not need separate action for each attempt as RunControl_ALWAYS_RUN will keep it outside the cache.\n\nWhy we do not apply it inside the each action? if we cannot then i am ok to keep them in that list. ",
+      "revId": "fb895d609745ddee7aac4431224ab351f29cbf97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
