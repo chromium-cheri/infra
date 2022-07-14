@@ -16,6 +16,52 @@
       "message": "LGTM from my part. I\u0027d wait on Andrew\u0027s LGTM before submitting.",
       "revId": "22c5b1205980a8c434dc6529e66d204fe07babcd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1e1436e_14558d0d",
+        "filename": "appengine/monorail/features/inboundemail.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2022-07-14T17:01:39Z",
+      "side": 1,
+      "message": "We could probably remove this for now",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 12
+      },
+      "revId": "22c5b1205980a8c434dc6529e66d204fe07babcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91fa1532_5a7cb8a2",
+        "filename": "appengine/monorail/features/test/inboundemail_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2022-07-14T17:01:39Z",
+      "side": 1,
+      "message": "Delete this?",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 37
+      },
+      "revId": "22c5b1205980a8c434dc6529e66d204fe07babcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
