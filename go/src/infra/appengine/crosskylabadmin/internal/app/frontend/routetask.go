@@ -32,14 +32,14 @@ func RouteTask(ctx context.Context, taskType string, botID string, expectedState
 	case "repair":
 		return routeRepairTask(ctx, botID, expectedState, pools, randFloat)
 	case "audit_rpm":
-		return routeAuditRPMTask(ctx)
+		return routeAuditRPMTask(ctx, randFloat)
 	}
 	return heuristics.LegacyTaskType, fmt.Errorf("route task: unrecognized task name %q", taskType)
 }
 
 // routeAuditRPMTask routes an audit RPM task to a specific implementation: legacy, paris, or latest.
-func routeAuditRPMTask(ctx context.Context) (heuristics.TaskType, error) {
-	_, _ = routeAuditTaskImpl(ctx, config.Get(ctx).GetParis().GetAuditRpm())
+func routeAuditRPMTask(ctx context.Context, randFloat float64) (heuristics.TaskType, error) {
+	_, _ = routeAuditTaskImpl(ctx, config.Get(ctx).GetParis().GetAuditRpm(), randFloat)
 	return heuristics.LegacyTaskType, errors.New("route audit rpm task: not yet implemented")
 }
 
