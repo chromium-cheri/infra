@@ -28,6 +28,10 @@ func CrosAuditRPMConfig() *Configuration {
 					"Device is SSHable",
 					"Verify RPM config (without battery)",
 					"Verify RPM config with battery",
+					// See the link below for the python labpack equivalent:
+					//   _check_rpm_power_delivery_without_battery
+					//   https://chromium.googlesource.com/chromiumos/third_party/labpack/+/refs/heads/main/site_utils/admin_audit/rpm_validator.py#110
+					"rpm_audit_without_battery",
 				},
 				Actions:   crosRepairActions(),
 				AllowFail: false,
