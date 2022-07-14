@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5be59b87_1e683d13",
+        "filename": "go/src/infra/appengine/poros/app.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1545038
+      },
+      "writtenOn": "2022-07-14T19:17:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d1f5a05d_ebd034db",
+      "revId": "a09d2a2bebaed025a29b2854175747a17a38e64f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2b15b038_5a1c544e",
@@ -67,6 +85,24 @@
       "side": 1,
       "message": "Will do.",
       "parentUuid": "2b15b038_5a1c544e",
+      "revId": "a09d2a2bebaed025a29b2854175747a17a38e64f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef9b2a0f_5537825e",
+        "filename": "go/src/infra/appengine/poros/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1545038
+      },
+      "writtenOn": "2022-07-14T19:17:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5d943301_2df3bf02",
       "revId": "a09d2a2bebaed025a29b2854175747a17a38e64f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
