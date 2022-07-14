@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "de1b1c3b_de3e6513",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/commands/dns/dns.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2022-07-14T17:12:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4761273a_56b22a59",
+      "range": {
+        "startLine": 152,
+        "startChar": 44,
+        "endLine": 152,
+        "endChar": 56
+      },
+      "revId": "95a69afa64fd2e1ead7813255547230dbb589bd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4f18d260_bf4f8fe8",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c444e2d4_3fa46d4a",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/commands/dns/satlab_dns_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2022-07-14T17:12:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f18d260_bf4f8fe8",
+      "range": {
+        "startLine": 46,
+        "startChar": 13,
+        "endLine": 46,
+        "endChar": 24
+      },
+      "revId": "95a69afa64fd2e1ead7813255547230dbb589bd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9a9b5be1_67219e4b",
@@ -77,6 +125,30 @@
       "writtenOn": "2022-07-14T16:42:02Z",
       "side": 1,
       "message": "Same comment.",
+      "range": {
+        "startLine": 60,
+        "startChar": 13,
+        "endLine": 60,
+        "endChar": 25
+      },
+      "revId": "95a69afa64fd2e1ead7813255547230dbb589bd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0377bbe_528b228c",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/commands/dns/satlab_dns_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2022-07-14T17:12:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a9b5be1_67219e4b",
       "range": {
         "startLine": 60,
         "startChar": 13,
