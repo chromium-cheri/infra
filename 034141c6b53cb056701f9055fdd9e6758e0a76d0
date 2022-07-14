@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa97f482_0ae9d26a",
+        "filename": "appengine/chromium_bugs/Makefile",
+        "patchSetId": 4
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-07-14T22:37:20Z",
+      "side": 1,
+      "message": "nit: might not need this change after all",
+      "revId": "034141c6b53cb056701f9055fdd9e6758e0a76d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fc98e2a_b640f4f0",
+        "filename": "appengine/chromium_bugs/app.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-07-14T22:37:20Z",
+      "side": 1,
+      "message": "nit: python38. 3PP team is committed to supporting Python 3.8 only.",
+      "range": {
+        "startLine": 2,
+        "startChar": 9,
+        "endLine": 2,
+        "endChar": 17
+      },
+      "revId": "034141c6b53cb056701f9055fdd9e6758e0a76d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4af66992_d6d16c1d",
+        "filename": "appengine/chromium_bugs/app.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-07-14T22:37:20Z",
+      "side": 1,
+      "message": "nit: no app_engine_apis.",
+      "revId": "034141c6b53cb056701f9055fdd9e6758e0a76d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
