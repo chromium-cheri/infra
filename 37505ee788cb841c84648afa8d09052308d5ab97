@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d857d76_fc913860",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-07-14T20:44:24Z",
+      "side": 1,
+      "message": "Ashish, PTAL go style. This CL follows some conventions I quasi-established in the satlab CLI (like aliasing functions and using that as a way to stub out side-effectful calls and improve test coverage). I\u0027d like to know if there are alternatives that are more idiomatic.",
+      "revId": "37505ee788cb841c84648afa8d09052308d5ab97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d54302eb_5330909e",
