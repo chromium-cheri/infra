@@ -253,3 +253,32 @@ func UpdateRecord(host string, addr string) (string, error) {
 	}
 	return content, nil
 }
+
+// todo(elijahtrexler) the next two types are solely to facilitate testing, i think ultimately we should refactor `ensureRecords`
+// maybe it accepts a ReaderWriter interface and a function to reload the config
+
+// hostsfileReader extracts the contents of a hostfiles into a string
+type hostsfileReader func() (string, error)
+
+// recordEnsurer makes sure a given content string is edited with appropriate records based on newRecords and deletedRecords
+// It also should ensure the content string is *applied*, generally meaning that it writes the string and then triggers a conf reload
+// It can optionally backup the original content string
+type recordEnsurer func(content string, newRecords map[string]string, deletedRecords map[string]bool) error
+
+// DeleteRecord removes an addr, host pairing from the /etc/hosts file if it is present
+// DeleteRecord returns the original contents before modification, to allow its caller to undo the modification.
+func DeleteRecord(recordEnsurer recordEnsurer, hostsfileReader hostsfileReader, host string) (string, error) {
+	if host == "" {
+		return "", errors.New("delete record: no hostname")
+	}
+	content, err := hostsfileReader()
+	if err != nil {
+		return "", errors.Annotate(err, "delete record").Err()
+	}
+
+	err = recordEnsurer(content, map[string]string{}, map[string]bool{host: true})
+	if err != nil {
+		return "", errors.Annotate(err, "delete record").Err()
+	}
+	return content, nil
+}
