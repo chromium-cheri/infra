@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58a766f4_d7bf97c1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-07-14T23:56:30Z",
+      "side": 1,
+      "message": "I see. Can you kindly review this now.\n\nNow, the repeating action includes RunControl_ALWAYS_RUN so this should not get cached (following from the previous review comment).\n\nPlease let me know if this looks reasonable.\n",
+      "revId": "83d11b0d2d672a9dfdfe1d84c8048d516fc212e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
