@@ -16,6 +16,24 @@
       "message": "could you check the format?\ntry to run gofmt",
       "revId": "1c176efedef0daf4875e72cc0b73d2f44f2f5ccb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "360b344d_1ea22049",
+        "filename": "go/src/infra/appengine/poros/api/service/assetInstanceHandler.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1545038
+      },
+      "writtenOn": "2022-07-14T20:23:47Z",
+      "side": 1,
+      "message": "gofmt -s -w .\n\nThis command ran without making any formatting changes.",
+      "parentUuid": "d342e4a3_40ac0cc7",
+      "revId": "1c176efedef0daf4875e72cc0b73d2f44f2f5ccb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
