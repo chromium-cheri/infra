@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f485057d_33ca14c8",
+        "filename": "go/src/infra/libs/cipkg/builtins/fetchurl.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-07-15T00:15:40Z",
+      "side": 1,
+      "message": "Hm, another question about file modes I suppose -- I wonder if anything relies on executables being available to all users on the system? Again, I\u0027m not sure how CIPD handles these at install time.",
+      "revId": "687c77348a3b4edf48d5dc0e42a72762e5b34d41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37e611fe_7003abd2",
+        "filename": "go/src/infra/libs/cipkg/builtins/import.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-07-15T00:15:40Z",
+      "side": 1,
+      "message": "nit: comment doesn\u0027t match the function name",
+      "revId": "687c77348a3b4edf48d5dc0e42a72762e5b34d41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f77face4_81e8e1f5",
+        "filename": "go/src/infra/libs/cipkg/generator.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-07-15T00:15:40Z",
+      "side": 1,
+      "message": "typo? (missing \u0027d\u0027)",
+      "revId": "687c77348a3b4edf48d5dc0e42a72762e5b34d41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b17c72f8_ffac3a41",
+        "filename": "go/src/infra/tools/pkgbuild/cmd/edge/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-07-15T00:15:40Z",
+      "side": 1,
+      "message": "What is \"edge\"?",
+      "revId": "687c77348a3b4edf48d5dc0e42a72762e5b34d41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04548cb0_431b96d1",
+        "filename": "go/src/infra/tools/pkgbuild/pkg/stdenv/common.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-07-15T00:15:40Z",
+      "side": 1,
+      "message": "Maybe these package versions should be constants somewhere, to improve readability / ease of upgrade?",
+      "revId": "687c77348a3b4edf48d5dc0e42a72762e5b34d41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17ff6185_2cb0cf21",
+        "filename": "go/src/infra/tools/pkgbuild/pkg/stdenv/setup/execution.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-07-15T00:15:40Z",
+      "side": 1,
+      "message": "In general I think this file needs more comments about what it does and how it is used.",
+      "revId": "687c77348a3b4edf48d5dc0e42a72762e5b34d41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
