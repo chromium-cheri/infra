@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f118cd1_c29a5e08",
+        "filename": "go/src/infra/appengine/gofindit/compilefailureanalysis/compile_failure_analysis.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-07-15T05:07:45Z",
+      "side": 1,
+      "message": "You are right. Enabling the verification will not delay the analysis, it only delays the pub/sub response. However, I still want to disable this for now, otherwise the builder (gofindit-culprit-verification) will have a lot of trash run when we deploy it.",
+      "parentUuid": "db2fb939_238c941d",
+      "revId": "4c41a4a3bd6761666cb9241036dd2ec7ad3a5362",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "387ecaec_a58310df",
@@ -31,6 +49,30 @@
       "writtenOn": "2022-07-13T13:33:38Z",
       "side": 1,
       "message": "are we missing `return nil, err` here?",
+      "range": {
+        "startLine": 120,
+        "startChar": 2,
+        "endLine": 120,
+        "endChar": 55
+      },
+      "revId": "4c41a4a3bd6761666cb9241036dd2ec7ad3a5362",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9075ee17_ddee7e0f",
+        "filename": "go/src/infra/appengine/gofindit/internal/buildbucket/buildbucket.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-07-15T05:07:45Z",
+      "side": 1,
+      "message": "Yes, thanks for catching.",
+      "parentUuid": "387ecaec_a58310df",
       "range": {
         "startLine": 120,
         "startChar": 2,
@@ -58,6 +100,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "412c61c4_2fb77f62",
+        "filename": "go/src/infra/appengine/gofindit/rerun/rerun.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-07-15T05:07:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "804c551a_e541c804",
+      "revId": "4c41a4a3bd6761666cb9241036dd2ec7ad3a5362",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6b72037b_df4ebf56",
@@ -71,6 +131,24 @@
       "writtenOn": "2022-07-12T02:51:46Z",
       "side": 1,
       "message": "Is the re-run going to be re-tried (pub sub or task queue retries)?  Do we need to tag the error?",
+      "revId": "4c41a4a3bd6761666cb9241036dd2ec7ad3a5362",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29cf68eb_6a013180",
+        "filename": "go/src/infra/appengine/gofindit/rerun/rerun.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-07-15T05:07:45Z",
+      "side": 1,
+      "message": "I think it should not be a pub/sub retried (because at this stage, most of the work has already been done, only the verification left). If this is a transient error, we should tag it as transient so it will be retried in a task queue (once we start using task queue). I\u0027ll put a comment to do it.",
+      "parentUuid": "6b72037b_df4ebf56",
       "revId": "4c41a4a3bd6761666cb9241036dd2ec7ad3a5362",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -98,6 +176,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "94c54b8b_b66f62c5",
+        "filename": "go/src/infra/appengine/gofindit/rerun/rerun.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-07-15T05:07:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ec529214_c59abc61",
+      "range": {
+        "startLine": 46,
+        "startChar": 15,
+        "endLine": 46,
+        "endChar": 18
+      },
+      "revId": "4c41a4a3bd6761666cb9241036dd2ec7ad3a5362",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e02e2740_42da4ffc",
@@ -111,6 +213,24 @@
       "writtenOn": "2022-07-12T02:51:46Z",
       "side": 1,
       "message": "Are these just matching existing implementation?  You probably should comment on the purpose of these tags.",
+      "revId": "4c41a4a3bd6761666cb9241036dd2ec7ad3a5362",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96f93227_87cef907",
+        "filename": "go/src/infra/appengine/gofindit/rerun/rerun.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-07-15T05:07:45Z",
+      "side": 1,
+      "message": "Add a comment for \"analyzed_build_id\". For \"purpose\", I don\u0027t think we have a use for it now, so removing it.",
+      "parentUuid": "e02e2740_42da4ffc",
       "revId": "4c41a4a3bd6761666cb9241036dd2ec7ad3a5362",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -132,6 +252,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8dc4df18_0e9dfdb2",
+        "filename": "go/src/infra/appengine/gofindit/rerun/rerun.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-07-15T05:07:45Z",
+      "side": 1,
+      "message": "In this function, I used json as an intermediate format to convert from an interface to structpb.Struct.\n\nActually the data was not in the correct type. `structpb.NewStruct` requires a pure Golang map, and what we have is a map with mixed value (pure Golang type and struct type). Passing the fields directly to the function `structpb.NewStruct` would result in error.\n\nI\u0027ve put some comments to make it clearer.",
+      "parentUuid": "7f9f11e9_5d7ec078",
+      "revId": "4c41a4a3bd6761666cb9241036dd2ec7ad3a5362",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ac247c56_7c76654a",
@@ -145,6 +283,24 @@
       "writtenOn": "2022-07-12T02:51:46Z",
       "side": 1,
       "message": "You need to test it ignores some property correctly.",
+      "revId": "4c41a4a3bd6761666cb9241036dd2ec7ad3a5362",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55eed542_cb5225bb",
+        "filename": "go/src/infra/appengine/gofindit/rerun/rerun_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-07-15T05:07:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac247c56_7c76654a",
       "revId": "4c41a4a3bd6761666cb9241036dd2ec7ad3a5362",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
