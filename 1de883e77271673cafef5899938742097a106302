@@ -69,6 +69,24 @@
       "parentUuid": "e2e826bc_16c0abba",
       "revId": "1de883e77271673cafef5899938742097a106302",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "830189c5_6c50b731",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1894,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-07-15T21:50:11Z",
+      "side": 1,
+      "message": "If we want let the task fail when rpm info is not there then better to place it in dependencies so it\u0027s more clear for us when it failed due to missing info from UFS.",
+      "parentUuid": "f7cfa0e2_f8b63d75",
+      "revId": "1de883e77271673cafef5899938742097a106302",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
