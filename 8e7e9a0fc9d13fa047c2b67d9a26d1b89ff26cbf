@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "002310ff_f5b685a2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2022-07-15T00:14:30Z",
+      "side": 1,
+      "message": "Added a version to the HTTP client used to call UFS RPCs and UFS expects an user agent with a version number.",
+      "revId": "8e7e9a0fc9d13fa047c2b67d9a26d1b89ff26cbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
