@@ -865,7 +865,7 @@ func TestUpdateDrac(t *testing.T) {
 				Name:        "drac-26",
 				DisplayName: "e08c1cf7-020c-4ca1-874b-4d41e65f85d5",
 			}
-			resp, err := UpdateDrac(ctx, drac1, &field_mask.FieldMask{Paths: []string{"displayName"}})
+			resp, err := UpdateDrac(ctx, drac1, &field_mask.FieldMask{Paths: []string{"display_name"}})
 			So(err, ShouldBeNil)
 			So(resp, ShouldNotBeNil)
 			So(resp.GetDisplayName(), ShouldEqual, "e08c1cf7-020c-4ca1-874b-4d41e65f85d5")

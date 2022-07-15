@@ -45,7 +45,7 @@ const (
 	servoFwChannelPath       = "dut.servo.fwchannel"
 	servoTypePath            = "dut.servo.type"
 	servoTopologyPath        = "dut.servo.topology"
-	servoDockerContainerPath = "dut.servo.dockerContainer"
+	servoDockerContainerPath = "dut.servo.docker_container"
 
 	// LSE related UpdateMask paths.
 	machinesPath    = "machines"

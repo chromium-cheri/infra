@@ -11,14 +11,12 @@ describe('asset reducer', () => {
     pageToken: undefined,
     pageNumber: 1,
     pageSize: 10,
-    fetchAssetStatus: 'idle',
-    fetchAssetResourceStatus: 'idle',
+    fetchStatus: 'idle',
     record: AssetModel.defaultEntity(),
     savingStatus: 'idle',
     deletingStatus: 'idle',
     resources: [],
-    assetResourcesToSave: [],
-    assetResourcesToDelete: [],
+    assetResources: [],
   };
   it('should handle initial state', () => {
     expect(assetReducer(undefined, { type: 'unknown' })).toEqual(initialState);

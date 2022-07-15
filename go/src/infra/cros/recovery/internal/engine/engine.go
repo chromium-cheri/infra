@@ -74,7 +74,7 @@ func (r *recoveryEngine) runPlan(ctx context.Context) (rErr error) {
 		// TODO: Generate metrics for plan closing.
 		if r.args.ShowSteps {
 			var step *build.Step
-			step, ctx = build.StartStep(ctx, fmt.Sprintf("Plan: %s", r.planName))
+			step, ctx = build.StartStep(ctx, fmt.Sprintf("Run plan %q", r.planName))
 			if r.plan.GetAllowFail() {
 				step.Log("Allowed to fail!")
 			}
@@ -142,13 +142,13 @@ func (r *recoveryEngine) runCriticalActionAttempt(ctx context.Context, attempt i
 		step, ctx = build.StartStep(ctx, stepName)
 		defer func() { step.End(err) }()
 	}
-	return r.runActions(ctx, r.plan.GetCriticalActions(), r.args.EnableRecovery, "Action")
+	return r.runActions(ctx, r.plan.GetCriticalActions(), r.args.EnableRecovery)
 }
 
 // runActions runs actions in order.
-func (r *recoveryEngine) runActions(ctx context.Context, actions []string, enableRecovery bool, stepNamePrefix string) error {
+func (r *recoveryEngine) runActions(ctx context.Context, actions []string, enableRecovery bool) error {
 	for _, actionName := range actions {
-		if err := r.runAction(ctx, actionName, enableRecovery, stepNamePrefix); err != nil {
+		if err := r.runAction(ctx, actionName, enableRecovery); err != nil {
 			return errors.Annotate(err, "run actions").Err()
 		}
 	}
@@ -161,7 +161,9 @@ func (r *recoveryEngine) runActions(ctx context.Context, actions []string, enabl
 // 2) Check if the action is applicable based on conditions. Skip if any fail.
 // 3) Run dependencies of the action. Fail if any fails.
 // 4) Run action exec function. Fail if any fail.
-func (r *recoveryEngine) runAction(ctx context.Context, actionName string, enableRecovery bool, stepNamePrefix string) (rErr error) {
+func (r *recoveryEngine) runAction(ctx context.Context, actionName string, enableRecovery bool) (rErr error) {
+	action := &metrics.Action{}
+	var step *build.Step
 	// The step and metrics need to know about error but if we need to stop from return then it is here.
 	forgiveError := false
 	defer func() {
@@ -170,18 +172,23 @@ func (r *recoveryEngine) runAction(ctx context.Context, actionName string, enabl
 			rErr = nil
 		}
 	}()
-	var step *build.Step
 	if r.args != nil {
-		action := &metrics.Action{}
 		if actionCloser := r.recordAction(ctx, actionName, action); actionCloser != nil {
 			defer actionCloser(rErr)
 		}
 		if r.args.ShowSteps {
-			stepName := fmt.Sprintf("%s: %s", stepNamePrefix, actionName)
+			stepName := fmt.Sprintf("Run %s", actionName)
 			step, ctx = build.StartStep(ctx, stepName)
 			defer func() { step.End(rErr) }()
-			stepLogCloser := log.AddStepLog(ctx, r.args.Logger, step, "execution details")
-			defer func() { stepLogCloser() }()
+			if i, ok := r.args.Logger.(logger.StepLogRegister); ok {
+				stepLog := step.Log("execution details")
+				if logCloser, err := i.RegisterStepLog(ctx, stepLog); err != nil {
+					log.Debugf(ctx, "Fail to register step logger for %q", actionName)
+				} else {
+					// Only if registration passed without issues.
+					defer func() { logCloser() }()
+				}
+			}
 		}
 		if i, ok := r.args.Logger.(logger.LogIndenter); ok {
 			i.Indent()
@@ -262,8 +269,8 @@ func (r *recoveryEngine) runAction(ctx context.Context, actionName string, enabl
 // runActionExec runs action's exec function and initiates recovery flow if exec fails.
 // The recover flow start only recoveries is enabled.
 func (r *recoveryEngine) runActionExec(ctx context.Context, actionName string, enableRecovery bool) error {
-	if err := r.runActionExecWithTimeout(ctx, actionName); err != nil {
-		a := r.getAction(actionName)
+	a := r.getAction(actionName)
+	if err := r.runActionExecWithTimeout(ctx, a); err != nil {
 		if enableRecovery && len(a.GetRecoveryActions()) > 0 {
 			log.Infof(ctx, "Action %q: starting recovery actions.", actionName)
 			log.Debugf(ctx, "Action %q: fail. Error: %s", actionName, err)
@@ -292,15 +299,7 @@ func actionExecTimeout(a *config.Action) time.Duration {
 }
 
 // runActionExecWithTimeout runs action's exec function with timeout.
-func (r *recoveryEngine) runActionExecWithTimeout(ctx context.Context, actionName string) (rErr error) {
-	a := r.getAction(actionName)
-	if r.args != nil && r.args.ShowSteps {
-		var step *build.Step
-		step, ctx = build.StartStep(ctx, fmt.Sprintf("Execution: %q", actionName))
-		defer func() { step.End(rErr) }()
-		stepLogCloser := log.AddStepLog(ctx, r.args.Logger, step, "execution details")
-		defer func() { stepLogCloser() }()
-	}
+func (r *recoveryEngine) runActionExecWithTimeout(ctx context.Context, a *config.Action) error {
 	timeout := actionExecTimeout(a)
 	ctx, cancel := context.WithTimeout(ctx, timeout)
 	defer func() { cancel() }()
@@ -327,10 +326,24 @@ func (r *recoveryEngine) runActionExecWithTimeout(ctx context.Context, actionNam
 // If return err then not applicable, if nil then applicable.
 func (r *recoveryEngine) runActionConditions(ctx context.Context, actionName string) (conditionName string, err error) {
 	a := r.getAction(actionName)
-	log.Debugf(ctx, "Action %q: starting running conditions...", actionName)
+	if len(a.GetConditions()) == 0 {
+		return "", nil
+	}
+	if r.args != nil {
+		if r.args.ShowSteps {
+			var step *build.Step
+			step, ctx = build.StartStep(ctx, "Run conditions")
+			defer func() { step.End(err) }()
+		}
+		if i, ok := r.args.Logger.(logger.LogIndenter); ok {
+			i.Indent()
+			defer func() { i.Dedent() }()
+		}
+	}
+	log.Debugf(ctx, "Action %q: running conditions...", actionName)
 	enableRecovery := false
 	for _, condition := range a.GetConditions() {
-		if err := r.runAction(ctx, condition, enableRecovery, "Condition"); err != nil {
+		if err := r.runAction(ctx, condition, enableRecovery); err != nil {
 			log.Debugf(ctx, "Action %q: condition %q fails. Error: %s", actionName, condition, err)
 			return condition, errors.Annotate(err, "run conditions").Err()
 		}
@@ -340,17 +353,24 @@ func (r *recoveryEngine) runActionConditions(ctx context.Context, actionName str
 }
 
 // runDependencies runs action's dependencies.
-func (r *recoveryEngine) runDependencies(ctx context.Context, actionName string, enableRecovery bool) error {
+func (r *recoveryEngine) runDependencies(ctx context.Context, actionName string, enableRecovery bool) (rErr error) {
 	a := r.getAction(actionName)
-	log.Debugf(ctx, "Action %q: starting running dependencies...", actionName)
-	for _, dependencyName := range a.GetDependencies() {
-		if err := r.runAction(ctx, dependencyName, enableRecovery, "Dependency"); err != nil {
-			log.Debugf(ctx, "Action %q: dependency %q fails. Errors: %s", actionName, dependencyName, err)
-			return errors.Annotate(err, "dependencies").Err()
+	if len(a.GetDependencies()) == 0 {
+		return nil
+	}
+	if r.args != nil {
+		if r.args.ShowSteps {
+			var step *build.Step
+			step, ctx = build.StartStep(ctx, "Run dependencies")
+			defer func() { step.End(rErr) }()
+		}
+		if i, ok := r.args.Logger.(logger.LogIndenter); ok {
+			i.Indent()
+			defer func() { i.Dedent() }()
 		}
 	}
-	log.Debugf(ctx, "Action %q: all dependencies passed.", actionName)
-	return nil
+	err := r.runActions(ctx, a.GetDependencies(), enableRecovery)
+	return errors.Annotate(err, "run dependencies").Err()
 }
 
 // runRecoveries runs action's recoveries.
@@ -360,21 +380,33 @@ func (r *recoveryEngine) runDependencies(ctx context.Context, actionName string,
 // Recovery action will skip if used before.
 func (r *recoveryEngine) runRecoveries(ctx context.Context, actionName string) (rErr error) {
 	a := r.getAction(actionName)
+	if len(a.GetRecoveryActions()) == 0 {
+		return nil
+	}
+	if r.args != nil {
+		if r.args.ShowSteps {
+			var step *build.Step
+			step, ctx = build.StartStep(ctx, "Run recoveries")
+			defer func() { step.End(rErr) }()
+		}
+		if i, ok := r.args.Logger.(logger.LogIndenter); ok {
+			i.Indent()
+			defer func() { i.Dedent() }()
+		}
+	}
 	for _, recoveryName := range a.GetRecoveryActions() {
 		if r.isRecoveryUsed(actionName, recoveryName) {
 			// Engine allows to use each recovery action only once in scope of the action.
-			log.Infof(ctx, "Recovery %q skipped as already used before for %q.", recoveryName, actionName)
 			continue
 		}
-		if err := r.runAction(ctx, recoveryName, false, "Recovery"); err != nil {
-			log.Infof(ctx, "Recovery %q: fail", recoveryName)
-			log.Debugf(ctx, "Recovery %q: fail. Error: %s", recoveryName, err)
+		if err := r.runAction(ctx, recoveryName, false); err != nil {
+			log.Debugf(ctx, "Recovery action %q: fail. Error: %s ", recoveryName, err)
 			r.registerRecoveryUsage(actionName, recoveryName, err)
 			continue
 		}
 		r.registerRecoveryUsage(actionName, recoveryName, nil)
 		log.Infof(ctx, "Recovery action %q: request to start-over.", recoveryName)
-		return errors.Reason("recovery %q: request to start over", recoveryName).Tag(startOverTag).Err()
+		return errors.Reason("recovery action %q: request to start over", recoveryName).Tag(startOverTag).Err()
 	}
 	return nil
 }

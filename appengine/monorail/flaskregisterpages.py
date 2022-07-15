@@ -20,7 +20,6 @@ from framework import warmup
 from framework import reap
 from framework import deleteusers
 from framework import excessiveactivity
-from framework import ts_mon_js
 from framework import trimvisitedpages
 from project import peopledetail
 from project import peoplelist
@@ -72,14 +71,8 @@ from tracker import issueattachment
 from tracker import issueattachmenttext
 from tracker import issuebulkedit
 from tracker import issuedetailezt
-from tracker import issueentry
 from tracker import issueentryafterlogin
-from tracker import issueexport
-from tracker import issueoriginal
-from tracker import issuereindex
 from tracker import issuetips
-from tracker import issueimport
-
 from tracker import webcomponentspage
 
 
@@ -359,69 +352,9 @@ class ServletRegistry(object):
         #     webcomponentspage.WebComponentsPage(
         #         services=service).GetWebComponentsIssueDetail, ['GET']),
         # (
-        #     '/<string:project_name>/issues/export',
-        #     issueexport.IssueExport(services=service).GetIssueExport,
-        #     ['GET']),
-        # (
-        #     '/<string:project_name>/issues/export/json',
-        #     issueexport.IssueExportJSON(services=service).GetIssueExportJSON,
-        #     ['GET']),
-        # (
-        #     '/<string:project_name>/issues/export/json.do',
-        #     issueexport.IssueExportJSON(services=service).PostIssueExportJSON,
-        #     ['POST']),
-        # (
-        #     '/<string:project_name>/issues/import',
-        #     issueimport.IssueImport(services=service).GetIssueImport,
-        #     ['GET']),
-        # (
-        #     '/<string:project_name>/issues/import.do',
-        #     issueimport.IssueImport(services=service).PostIssueImport, ['POST'
-        #                                                                ]),
-        # (
-        #     '/<string:project_name>/issues/original',
-        #     issueoriginal.IssueOriginal(services=service).GetIssueOriginal,
-        #     ['GET']),
-        # (
-        #     '/<string:project_name>/issues/entry',
-        #     issueentry.IssueEntry(
-        #         services=service).GetIssueEntry, ['GET']),
-        # (
-        #     '/<string:project_name>/issues/entry.do',
-        #     issueentry.IssueEntry(
-        #         services=service).PostIssueEntry, ['POST']),
-        # (
-        #     '/<string:project_name>/issues/entry_new',
-        #     webcomponentspage.WebComponentsPage(
-        #         services=service).GetWebComponentsIssueNewEntry, ['GET']),
-        # (
         #     '/<string:project_name>/issues/list',
         #     webcomponentspage.WebComponentsPage(
         #         services=service).GetWebComponentsIssueList, ['GET']),
-        # (
-        #     '/<string:project_name>/issues/reindex',
-        #     issuereindex.IssueReindex(
-        #         services=service).GetIssueReindex, ['GET']),
-        # (
-        #     '/<string:project_name>/issues/reindex.do',
-        #     issuereindex.IssueReindex(
-        #         services=service).PostIssueReindex, ['POST']),
-        # (
-        #     '/<string:project_name>/issues/detail/list',
-        #     issuedetailezt.FlipperList(
-        #         services=service).GetFlipperList, ['GET']),
-        # (
-        #     '/<string:project_name>/issues/detail/flipper',
-        #     issuedetailezt.FlipperIndex(
-        #         services=service).GetFlipperIndex, ['GET']),
-        # (
-        #     '/<string:project_name>/issues/detail/flipper.do',
-        #     issuedetailezt.FlipperIndex(
-        #         services=service).PostFlipperIndex, ['POST']),
-        # (
-        #     '/<string:project_name>/issues/wizard',
-        #     webcomponentspage.WebComponentsPage(
-        #         services=service).GetWebComponentsIssueWizard, ['GET']),
         # (
         #     '/<string:project_name>/templates/create',
         #     templatecreate.TemplateCreate(
@@ -883,12 +816,6 @@ class ServletRegistry(object):
         #     '/clientmon.do',
         #     clientmon.ClientMonitor(services=service).PostClientMonitor,
         #     ['POST']),
-        # (
-        #     '/jstsmon.do',
-        #     ts_mon_js.FlaskMonorailTSMonJSHandler(
-        #         services=service).PostMonorailTSMonJSHandler,
-        #     ['POST'],
-        # )
     ]
 
     flaskapp_mon = self._AddFlaskUrlRules(flaskapp_mon, _MON_URL)

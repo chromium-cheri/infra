@@ -26,6 +26,7 @@ import (
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform/config"
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform/skylab_test_runner"
 	"go.chromium.org/luci/auth"
+	"go.chromium.org/luci/auth/identity"
 	"go.chromium.org/luci/buildbucket"
 	buildbucketpb "go.chromium.org/luci/buildbucket/proto"
 	swarmingapi "go.chromium.org/luci/common/api/swarming/swarming/v1"
@@ -33,6 +34,7 @@ import (
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/grpc/prpc"
 	"go.chromium.org/luci/lucictx"
+	authserver "go.chromium.org/luci/server/auth"
 	"google.golang.org/genproto/protobuf/field_mask"
 	"google.golang.org/grpc/metadata"
 
@@ -99,7 +101,7 @@ type swarmingClient interface {
 }
 
 // NewClient creates a concrete instance of a Client.
-func NewClient(ctx context.Context, cfg *config.Config) (Client, error) {
+func NewClient(ctx context.Context, cfg *config.Config, createdBy string) (Client, error) {
 	sc, err := newSwarmingClient(ctx, cfg.SkylabSwarming)
 	if err != nil {
 		return nil, errors.Annotate(err, "create test_runner service client").Err()
@@ -109,7 +111,7 @@ func NewClient(ctx context.Context, cfg *config.Config) (Client, error) {
 		return nil, errors.Annotate(err, "create test_runner service client").Err()
 	}
 
-	ufsclient, err := NewUFSClient(ctx)
+	ufsclient, err := NewUFSClient(ctx, createdBy)
 	return &clientImpl{
 		swarmingClient: sc,
 		bbClient:       bbc,
@@ -177,7 +179,11 @@ func swarmingHTTPClient(ctx context.Context, authJSONPath string) (*http.Client,
 }
 
 // NewClient returns a new client to interact with UFS .
-func NewUFSClient(ctx context.Context) (ufsapi.FleetClient, error) {
+func NewUFSClient(ctx context.Context, createdBy string) (ufsapi.FleetClient, error) {
+	// For UFS test policy we want to authenticate with the account which was used to run the tests through crosfleet cli
+	state := authserver.GetState(ctx)
+	state.User().Identity = identity.Identity(createdBy)
+	ctx = authserver.WithState(ctx, state)
 	hClient, err := httpClient(ctx)
 	if err != nil {
 		return nil, errors.Annotate(err, "create UFS client").Err()

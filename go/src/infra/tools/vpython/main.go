@@ -20,6 +20,7 @@ import (
 
 	"github.com/mitchellh/go-homedir"
 	cipdClient "go.chromium.org/luci/cipd/client/cipd"
+	"go.chromium.org/luci/cipd/client/cipd/plugin/host"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/logging/gologger"
 	"go.chromium.org/luci/common/system/environ"
@@ -62,15 +63,11 @@ var defaultConfig = application.Config{
 		PartnerSuffix: ".vpython",
 	},
 	DefaultSpec: vpython.Spec{
-		PythonVersion: "2.7",
+		PythonVersion: "2",
 	},
 	VENVPackage: vpython.Spec_Package{
 		Name:    "infra/3pp/tools/virtualenv",
 		Version: "version:2@16.7.10.chromium.7",
-	},
-	RelativePathOverride: []string{
-		"2.7/bin",
-		"3.8/bin",
 	},
 	PruneThreshold:          7 * 24 * time.Hour, // One week.
 	MaxPrunesPerSweep:       3,
@@ -78,12 +75,15 @@ var defaultConfig = application.Config{
 }
 
 func mainImpl(c context.Context, argv []string, env environ.Env, python3only bool) int {
+	// Enable plugins support. Important to call it before LoadFromEnv to make
+	// sure plugin related env vars are recognized.
+	cipdPackageLoader.Options.PluginHost = &host.Host{PluginsContext: c}
+
 	// Initialize our CIPD package loader from the environment.
 	//
 	// If we don't have an environment-specific CIPD cache directory, use one
 	// relative to the user's home directory.
-	cipdPackageLoader.Options.PluginsContext = c
-	if err := cipdPackageLoader.Options.LoadFromEnv(env.SetInCtx(c)); err != nil {
+	if err := cipdPackageLoader.Options.LoadFromEnv(env.GetEmpty); err != nil {
 		logging.Errorf(c, "Could not inialize CIPD package loader: %s", err)
 		return 1
 	}
@@ -98,7 +98,7 @@ func mainImpl(c context.Context, argv []string, env environ.Env, python3only boo
 	}
 
 	// Determine if we're bypassing "vpython".
-	defaultConfig.Bypass = env.Get(BypassENV) == BypassSentinel
+	defaultConfig.Bypass = env.GetEmpty(BypassENV) == BypassSentinel
 	// Determine if we're operating in "vpython3" mode (invoked as ./vpython3, ./vpython3.exe,
 	// ./python3, or ./python3.exe). Alternately, the `vpython3` binary version
 	// will explicitly indicate python3-only behavior.

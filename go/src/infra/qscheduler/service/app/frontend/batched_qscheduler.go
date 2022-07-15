@@ -92,7 +92,10 @@ func (s *BatchedQSchedulerServer) AssignTasks(ctx context.Context, r *swarming.A
 	}
 
 	batcher := s.getOrCreateBatcher(r.SchedulerId)
-	return batcher.TryAssign(ctx, r)
+	if resp, err = batcher.TryAssign(ctx, r); err == state.ErrBatchFull {
+		err = status.Errorf(codes.ResourceExhausted, "AssignTasks: %s", err)
+	}
+	return
 }
 
 // GetCancellations implements QSchedulerServer.
@@ -128,7 +131,10 @@ func (s *BatchedQSchedulerServer) NotifyTasks(ctx context.Context, r *swarming.N
 	}
 
 	batcher := s.getOrCreateBatcher(r.SchedulerId)
-	return batcher.TryNotify(ctx, r)
+	if resp, err = batcher.TryNotify(ctx, r); err == state.ErrBatchFull {
+		err = status.Errorf(codes.ResourceExhausted, "NotifyTasks: %s", err)
+	}
+	return
 }
 
 // GetCallbacks implements QSchedulerServer.

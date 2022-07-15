@@ -100,12 +100,15 @@ export const AssetResourceModel = {
     };
   },
   fromJSON(object: any): AssetResourceModel {
+    console.log(object);
     return {
       assetResourceId: isSet(object.assetResourceId)
         ? String(object.assetResourceId)
         : '',
       assetId: isSet(object.assetId) ? String(object.assetId) : '',
-      resourceId: isSet(object.resourceId) ? String(object.resourceId) : '',
+      resourceId: isSet(object.resourceId)
+        ? String(object.asresourceIdsetId)
+        : '',
       aliasName: isSet(object.aliasName) ? String(object.aliasName) : '',
       createdBy: isSet(object.createdBy) ? String(object.createdBy) : '',
       createdAt: isSet(object.createdAt)
@@ -165,14 +168,14 @@ export const DeleteAssetResourceRequest = {
   toJSON(message: DeleteAssetResourceRequest): unknown {
     const obj: any = {};
     message.assetResourceId !== undefined &&
-      (obj.assetResourceId = message.assetResourceId);
+      (obj.name = message.assetResourceId);
     return obj;
   },
 };
 
 /** Gets a AssetResource resource. */
 export interface GetAssetResourceRequest {
-  // The id of the AssetResource to retrieve.
+  // The name of the AssetResource to retrieve.
   assetResourceId: string;
 }
 
@@ -242,7 +245,7 @@ export const UpdateAssetResourceRequest = {
   toJSON(message: UpdateAssetResourceRequest): unknown {
     const obj: any = {};
     message.assetResource !== undefined &&
-      (obj.assetResource = message.assetResource
+      (obj.AssetResource = message.assetResource
         ? AssetResourceModel.toJSON(message.assetResource)
         : undefined);
     message.updateMask !== undefined &&

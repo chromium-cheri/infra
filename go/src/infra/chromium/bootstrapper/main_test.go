@@ -16,10 +16,10 @@ import (
 	"testing"
 
 	"infra/chromium/bootstrapper/bootstrap"
-	"infra/chromium/bootstrapper/clients/cipd"
-	fakecipd "infra/chromium/bootstrapper/clients/fakes/cipd"
-	fakegitiles "infra/chromium/bootstrapper/clients/fakes/gitiles"
-	"infra/chromium/bootstrapper/clients/gitiles"
+	"infra/chromium/bootstrapper/cipd"
+	fakecipd "infra/chromium/bootstrapper/fakes/cipd"
+	fakegitiles "infra/chromium/bootstrapper/fakes/gitiles"
+	"infra/chromium/bootstrapper/gitiles"
 	. "infra/chromium/util"
 
 	. "github.com/smartystreets/goconvey/convey"
@@ -63,8 +63,8 @@ func TestPerformBootstrap(t *testing.T) {
 	}
 
 	opts := options{
-		outputPath:   "fake-output-path",
-		packagesRoot: "fake-packages-root",
+		outputPath: "fake-output-path",
+		cipdRoot:   "fake-cipd-root",
 	}
 
 	ctx := context.Background()
@@ -77,7 +77,7 @@ func TestPerformBootstrap(t *testing.T) {
 		},
 	}))
 
-	ctx = cipd.UseClientFactory(ctx, fakecipd.Factory(map[string]*fakecipd.Package{
+	ctx = cipd.UseCipdClientFactory(ctx, fakecipd.Factory(map[string]*fakecipd.Package{
 		"fake-package": pkg,
 	}))
 
@@ -173,7 +173,7 @@ func TestPerformBootstrap(t *testing.T) {
 
 			So(err, ShouldBeNil)
 			So(cmd, ShouldResemble, []string{
-				filepath.Join(opts.packagesRoot, "cipd", "exe", "fake-exe"),
+				filepath.Join(opts.cipdRoot, "bootstrapped-exe", "fake-exe"),
 				"--output",
 				opts.outputPath,
 			})
@@ -282,7 +282,7 @@ func TestPerformBootstrap(t *testing.T) {
 
 			So(err, ShouldBeNil)
 			So(cmd, ShouldResemble, []string{
-				filepath.Join(opts.packagesRoot, "cipd", "exe", "fake-exe"),
+				filepath.Join(opts.cipdRoot, "bootstrapped-exe", "fake-exe"),
 				"--output",
 				opts.outputPath,
 			})

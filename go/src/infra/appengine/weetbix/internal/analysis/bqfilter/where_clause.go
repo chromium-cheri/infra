@@ -1,7 +1,3 @@
-// Copyright 2022 The Chromium Authors. All rights reserved.
-// Use of this source code is governed by a BSD-style license that can be
-// found in the LICENSE file.
-
 package bqfilter
 
 import (
@@ -148,9 +144,11 @@ func (q *BQFilter) restrictionQuery(restriction *filter.Restriction) (string, er
 			return "", err
 		}
 		parameterName := q.bind(arg)
-		identifier, err := columnIdentifier(restriction.Comparable.Member.Value, q.columns)
-		if err != nil {
-			return "", err
+		identifier := ""
+		for _, column := range q.columns {
+			if strings.EqualFold(restriction.Comparable.Member.Value, column.name) {
+				identifier = column.name
+			}
 		}
 		return fmt.Sprintf("%s = %s ", identifier, parameterName), nil
 	} else if restriction.Comparator == "!=" {
@@ -159,9 +157,11 @@ func (q *BQFilter) restrictionQuery(restriction *filter.Restriction) (string, er
 			return "", err
 		}
 		parameterName := q.bind(arg)
-		identifier, err := columnIdentifier(restriction.Comparable.Member.Value, q.columns)
-		if err != nil {
-			return "", err
+		identifier := ""
+		for _, column := range q.columns {
+			if strings.EqualFold(restriction.Comparable.Member.Value, column.name) {
+				identifier = column.name
+			}
 		}
 		return fmt.Sprintf("%s <> %s ", identifier, parameterName), nil
 	} else if restriction.Comparator == ":" {
@@ -170,29 +170,16 @@ func (q *BQFilter) restrictionQuery(restriction *filter.Restriction) (string, er
 			return "", err
 		}
 		parameterName := q.bind("%" + quoteLike(arg) + "%")
-		identifier, err := columnIdentifier(restriction.Comparable.Member.Value, q.columns)
-		if err != nil {
-			return "", err
+		identifier := ""
+		for _, column := range q.columns {
+			if strings.EqualFold(restriction.Comparable.Member.Value, column.name) {
+				identifier = column.name
+			}
 		}
 		return fmt.Sprintf("%s LIKE %s ", identifier, parameterName), nil
 	} else {
 		return "", fmt.Errorf("comparator operator not implemented yet")
 	}
-}
-
-func columnIdentifier(name string, columns []column) (string, error) {
-	identifier := ""
-	for _, column := range columns {
-		if strings.EqualFold(name, column.name) {
-			return identifier, nil
-		}
-	}
-
-	columnNames := []string{}
-	for _, column := range columns {
-		columnNames = append(columnNames, column.name)
-	}
-	return "", fmt.Errorf("no field named %s, valid fields are %s", name, strings.Join(columnNames, ", "))
 }
 
 func (q *BQFilter) argValue(arg *filter.Arg) (string, error) {

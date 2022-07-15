@@ -65,9 +65,9 @@ export const newGroup = (name: string, failureTime: string): FailureGroup => {
   return {
     id: name || nanoid(),
     name: name,
-    criticalFailuresExonerated: 0,
     failures: 0,
     invocationFailures: 0,
+    testRunFailures: 0,
     presubmitRejects: 0,
     children: [],
     isExpanded: false,
@@ -135,55 +135,40 @@ export const failureIdsExtractor = (): FeatureExtractor => {
   };
 };
 
-// criticalFailuresExoneratedIdsExtractor returns an extractor that returns
-// a unique failure id for each failure of a critical test that is exonerated.
-// As failures don't actually have ids, it just returns an incrementing integer.
-export const criticalFailuresExoneratedIdsExtractor = (): FeatureExtractor => {
-  let unique = 0;
+// Returns an extractor that returns the id of the test run that was rejected by this failure, if any.
+// The impact filter is taken into account in determining if the run was rejected by this failure.
+export const rejectedTestRunIdsExtractor = (impactFilter: ImpactFilter): FeatureExtractor => {
   return (f) => {
     const values: Set<string> = new Set();
-    if (!f.isBuildCritical) {
+    if (!impactFilter.ignoreTestRunBlocked && !f.isTestRunBlocked) {
       return values;
     }
-    let exoneratedByCQ = false;
-    if (f.exonerations != null) {
-      for (let i = 0; i < f.exonerations.length; i++) {
-        // Do not count the exoneration reason NOT_CRITICAL
-        // (as it implies the test is not critical), or the
-        // exoneration reason UNEXPECTED_PASS as the test is considered
-        // passing.
-        if (f.exonerations[i].reason == 'OCCURS_ON_MAINLINE' ||
-              f.exonerations[i].reason == 'OCCURS_ON_OTHER_CLS') {
-          exoneratedByCQ = true;
-        }
+    for (const testRunId of f.testRunIds) {
+      if (testRunId) {
+        values.add(testRunId);
       }
-    }
-    if (!exoneratedByCQ) {
-      return values;
-    }
-
-    for (let i = 0; i < f.count; i++) {
-      unique += 1;
-      values.add('' + unique);
     }
     return values;
   };
 };
 
-// Returns whether the failure was exonerated for a reason other than it occurred
-// on other CLs or on mainline.
-const isExoneratedByNonWeetbix = (exonerations: Exoneration[] | null): boolean => {
+// Returns whether the failure was only exonerated because it occurs on other
+// CLs or on mainline. These are exoneration types that appear only in CQ.
+const isOnlyExoneratedByOccuranceElsewhere = (exonerations: Exoneration[] | null): boolean => {
   if (exonerations == null) {
     return false;
   }
+  let hasOccursElsewhereExoneration = false;
   let hasOtherExoneration = false;
   for (let i = 0; i < exonerations.length; i++) {
-    if (exonerations[i].reason != 'OCCURS_ON_MAINLINE' &&
-          exonerations[i].reason != 'OCCURS_ON_OTHER_CLS') {
+    if (exonerations[i].reason == 'OCCURS_ON_MAINLINE' ||
+          exonerations[i].reason == 'OCCURS_ON_OTHER_CLS') {
+      hasOccursElsewhereExoneration = true;
+    } else {
       hasOtherExoneration = true;
     }
   }
-  return hasOtherExoneration;
+  return hasOccursElsewhereExoneration && !hasOtherExoneration;
 };
 
 // Returns an extractor that returns the id of the ingested invocation that was rejected by this failure, if any.
@@ -191,22 +176,19 @@ const isExoneratedByNonWeetbix = (exonerations: Exoneration[] | null): boolean =
 export const rejectedIngestedInvocationIdsExtractor = (impactFilter: ImpactFilter): FeatureExtractor => {
   return (failure) => {
     const values: Set<string> = new Set();
-    // If neither Weetbix nor all exoneration is ignored, we want actual impact.
-    // This requires exclusion of all exonerated test results, as well as
-    // test results from builds which passed (which implies the test results
-    // could not have caused the presubmit run to fail).
-    if (((failure.exonerations != null && failure.exonerations.length > 0) || failure.buildStatus != 'FAILURE') &&
+    if (isOnlyExoneratedByOccuranceElsewhere(failure.exonerations) &&
                 !(impactFilter.ignoreWeetbixExoneration || impactFilter.ignoreAllExoneration)) {
       return values;
     }
-    // If not all exoneration is ignored, it means we want actual or without weetbix impact.
-    // All exonerations not made by weetbix should be applied, those made by Weetbix should not
-    // be applied (or will have already been applied).
-    if (isExoneratedByNonWeetbix(failure.exonerations) &&
+    if (failure.exonerations != null && failure.exonerations.length > 0 &&
+        !isOnlyExoneratedByOccuranceElsewhere(failure.exonerations) &&
         !impactFilter.ignoreAllExoneration) {
       return values;
     }
     if (!failure.isIngestedInvocationBlocked && !impactFilter.ignoreIngestedInvocationBlocked) {
+      return values;
+    }
+    if (!impactFilter.ignoreTestRunBlocked && !failure.isTestRunBlocked) {
       return values;
     }
     if (failure.ingestedInvocationId) {
@@ -221,26 +203,23 @@ export const rejectedIngestedInvocationIdsExtractor = (impactFilter: ImpactFilte
 export const rejectedPresubmitRunIdsExtractor = (impactFilter: ImpactFilter): FeatureExtractor => {
   return (failure) => {
     const values: Set<string> = new Set();
-    // If neither Weetbix nor all exoneration is ignored, we want actual impact.
-    // This requires exclusion of all exonerated test results, as well as
-    // test results from builds which passed (which implies the test results
-    // could not have caused the presubmit run to fail).
-    if (((failure.exonerations != null && failure.exonerations.length > 0) || failure.buildStatus != 'FAILURE') &&
+    if (isOnlyExoneratedByOccuranceElsewhere(failure.exonerations) &&
                 !(impactFilter.ignoreWeetbixExoneration || impactFilter.ignoreAllExoneration)) {
       return values;
     }
-    // If not all exoneration is ignored, it means we want actual or without weetbix impact.
-    // All test results exonerated, but not exonerated by weetbix should be ignored.
-    if (isExoneratedByNonWeetbix(failure.exonerations) &&
+    if (failure.exonerations != null && failure.exonerations.length > 0 &&
+        !isOnlyExoneratedByOccuranceElsewhere(failure.exonerations) &&
         !impactFilter.ignoreAllExoneration) {
       return values;
     }
     if (!failure.isIngestedInvocationBlocked && !impactFilter.ignoreIngestedInvocationBlocked) {
       return values;
     }
-    if (failure.changelist && failure.presubmitRunOwner == 'user' &&
-        failure.isBuildCritical && failure.presubmitRunMode == 'FULL_RUN') {
-      values.add(failure.changelist.host + '/' + failure.changelist.change.toFixed(0));
+    if (!impactFilter.ignoreTestRunBlocked && !failure.isTestRunBlocked) {
+      return values;
+    }
+    if (failure.presubmitRunCl && failure.presubmitRunOwner == 'user' && failure.isPresubmitCritical) {
+      values.add(failure.presubmitRunCl.host + '/' + failure.presubmitRunCl.change.toFixed(0));
     }
     return values;
   };
@@ -255,14 +234,14 @@ export const sortFailureGroups = (
   const cloneGroups = [...groups];
   const getMetric = (group: FailureGroup): number => {
     switch (metric) {
-      case 'criticalFailuresExonerated':
-        return group.criticalFailuresExonerated;
       case 'failures':
         return group.failures;
-      case 'invocationFailures':
-        return group.invocationFailures;
       case 'presubmitRejects':
         return group.presubmitRejects;
+      case 'invocationFailures':
+        return group.invocationFailures;
+      case 'testRunFailures':
+        return group.testRunFailures;
       case 'latestFailureTime':
         return dayjs(group.latestFailureTime).unix();
       default:
@@ -315,7 +294,7 @@ export const countAndSortFailures = (groups: FailureGroup[], impactFilter: Impac
         group, failureIdsExtractor(), (g, values) => g.failures = values.size,
     );
     treeDistinctValues(
-        group, criticalFailuresExoneratedIdsExtractor(), (g, values) => g.criticalFailuresExonerated = values.size,
+        group, rejectedTestRunIdsExtractor(impactFilter), (g, values) => g.testRunFailures = values.size,
     );
     treeDistinctValues(
         group, rejectedIngestedInvocationIdsExtractor(impactFilter), (g, values) => g.invocationFailures = values.size,
@@ -334,6 +313,7 @@ export interface ImpactFilter {
     ignoreWeetbixExoneration: boolean;
     ignoreAllExoneration: boolean;
     ignoreIngestedInvocationBlocked: boolean;
+    ignoreTestRunBlocked: boolean;
 }
 export const ImpactFilters: ImpactFilter[] = [
   {
@@ -341,25 +321,35 @@ export const ImpactFilters: ImpactFilter[] = [
     ignoreWeetbixExoneration: false,
     ignoreAllExoneration: false,
     ignoreIngestedInvocationBlocked: false,
+    ignoreTestRunBlocked: false,
   }, {
     name: 'Without Weetbix Exoneration',
     ignoreWeetbixExoneration: true,
     ignoreAllExoneration: false,
     ignoreIngestedInvocationBlocked: false,
+    ignoreTestRunBlocked: false,
   }, {
     name: 'Without All Exoneration',
     ignoreWeetbixExoneration: true,
     ignoreAllExoneration: true,
     ignoreIngestedInvocationBlocked: false,
+    ignoreTestRunBlocked: false,
+  }, {
+    name: 'Without Retrying Test Runs',
+    ignoreWeetbixExoneration: true,
+    ignoreAllExoneration: true,
+    ignoreIngestedInvocationBlocked: true,
+    ignoreTestRunBlocked: false,
   }, {
     name: 'Without Any Retries',
     ignoreWeetbixExoneration: true,
     ignoreAllExoneration: true,
     ignoreIngestedInvocationBlocked: true,
+    ignoreTestRunBlocked: true,
   },
 ];
 
-export const defaultImpactFilter: ImpactFilter = ImpactFilters[0];
+export const defaultImpactFilter: ImpactFilter = ImpactFilters[1];
 
 // The reason a test result was exonerated.
 type ExonerationReason =
@@ -389,16 +379,16 @@ export interface ClusterFailure {
     realm: string | null;
     testId: string | null;
     variant: Variant[];
+    presubmitRunCl: Changelist | null;
     presubmitRunId: PresubmitRunId | null;
     presubmitRunOwner: string | null;
-    presubmitRunMode: string | null;
-    changelist: Changelist | null;
     partitionTime: string | null;
     exonerations: Exoneration[] | null;
-    isBuildCritical: boolean | null;
-    buildStatus: string | null;
     ingestedInvocationId: string | null;
+    isPresubmitCritical: boolean | null;
     isIngestedInvocationBlocked: boolean | null;
+    testRunIds: Array<string | null>;
+    isTestRunBlocked: boolean | null;
     count: number;
 }
 
@@ -429,16 +419,16 @@ export interface Changelist {
 
 // Metrics that can be used for sorting FailureGroups.
 // Each value is a property of FailureGroup.
-export type MetricName = 'presubmitRejects' | 'invocationFailures' | 'criticalFailuresExonerated' | 'failures' | 'latestFailureTime';
+export type MetricName = 'presubmitRejects' | 'invocationFailures' | 'testRunFailures' | 'failures' | 'latestFailureTime';
 
 // FailureGroups are nodes in the failure tree hierarchy.
 export interface FailureGroup {
     id: string;
     name: string;
-    criticalFailuresExonerated: number;
-    failures: number;
-    invocationFailures: number;
     presubmitRejects: number;
+    invocationFailures: number;
+    testRunFailures: number;
+    failures: number;
     latestFailureTime: string;
     level: number;
     children: FailureGroup[];

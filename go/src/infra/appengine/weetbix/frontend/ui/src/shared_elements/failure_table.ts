@@ -34,8 +34,7 @@ import {
     ImpactFilter,
     ImpactFilters,
     MetricName,
-    sortFailureGroups,
-    countDistictVariantValues
+    sortFailureGroups
 } from '../tools/failures_tools';
 import {
     clLink,
@@ -85,7 +84,6 @@ export class FailureTable extends LitElement {
         getFailures(this.project, this.clusterAlgorithm, this.clusterID)
             .then((failures: ClusterFailure[]) => {
                 this.failures = failures;
-                this.variants = countDistictVariantValues(failures);
                 this.groupCountAndSortFailures();
             });
     }
@@ -161,7 +159,7 @@ export class FailureTable extends LitElement {
                 ${group.failure ?
         html`<td style=${indentStyle(group.level)}>
                         <a href=${failureLink(group.failure)} target="_blank">${group.failure.ingestedInvocationId}</a>
-                        ${group.failure.changelist ? html`(<a href=${clLink(group.failure.changelist)}>${clName(group.failure.changelist)}</a>)` : html``}
+                        ${group.failure.presubmitRunCl ? html`(<a href=${clLink(group.failure.presubmitRunCl)}>${clName(group.failure.presubmitRunCl)}</a>)` : html``}
                         <span class="variant-info">${ungroupedVariants(group.failure).map(v => `${v.key}: ${v.value}`).join(', ')}</span>
                     </td>` :
         html`<td class="group" style=${indentStyle(group.level)} @click=${() => this.toggleExpand(group)}>
@@ -176,7 +174,7 @@ export class FailureTable extends LitElement {
         : group.presubmitRejects}
                 </td>
                 <td class="number">${group.invocationFailures}</td>
-                <td class="number">${group.criticalFailuresExonerated}</td>
+                <td class="number">${group.testRunFailures}</td>
                 <td class="number">${group.failures}</td>
                 <td>${DateTime.fromISO(group.latestFailureTime).toRelative()}</td>
             </tr>
@@ -221,12 +219,12 @@ export class FailureTable extends LitElement {
                             Builds Failed
                             ${this.sortMetric === 'invocationFailures' ? html`<mwc-icon>${this.ascending ? 'expand_less' : 'expand_more'}</mwc-icon>` : null}
                         </th>
-                        <th class="sortable" @click=${() => this.toggleSort('criticalFailuresExonerated')}>
-                            Presubmit-Blocking Failures Exonerated
-                            ${this.sortMetric === 'criticalFailuresExonerated' ? html`<mwc-icon>${this.ascending ? 'expand_less' : 'expand_more'}</mwc-icon>` : null}
+                        <th class="sortable" @click=${() => this.toggleSort('testRunFailures')}>
+                            Test Runs Failed
+                            ${this.sortMetric === 'testRunFailures' ? html`<mwc-icon>${this.ascending ? 'expand_less' : 'expand_more'}</mwc-icon>` : null}
                         </th>
                         <th class="sortable" @click=${() => this.toggleSort('failures')}>
-                            Total Failures
+                            Unexpected Failures
                             ${this.sortMetric === 'failures' ? html`<mwc-icon>${this.ascending ? 'expand_less' : 'expand_more'}</mwc-icon>` : null}
                         </th>
                         <th class="sortable" @click=${() => this.toggleSort('latestFailureTime')}>

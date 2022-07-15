@@ -12,7 +12,6 @@ func crosRepairPlan() *Plan {
 	return &Plan{
 		CriticalActions: []string{
 			"Set state: repair_failed",
-			"Device is pingable",
 			"Device is SSHable",
 			"Verify internal storage",
 			"Check if last provision was good",
@@ -98,6 +97,9 @@ func crosRepairActions() map[string]*Action {
 			Docs: []string{
 				"Verify that device is reachable by SSH.",
 				"Limited to 15 seconds.",
+			},
+			Dependencies: []string{
+				"Device is pingable",
 			},
 			ExecName:    "cros_ssh",
 			ExecTimeout: &durationpb.Duration{Seconds: 15},
@@ -523,8 +525,6 @@ func crosRepairActions() map[string]*Action {
 				"reboot:by_host",
 				"updater_timeout:600",
 			},
-			// Allowed to fail as part of b/236417969 to check affect of it.
-			AllowFailAfterRecovery: true,
 		},
 		"Provision OS if needed": {
 			Docs: []string{
@@ -1711,8 +1711,6 @@ func crosRepairActions() map[string]*Action {
 			ExecTimeout: &durationpb.Duration{
 				Seconds: 6000,
 			},
-			// Allowed to fail as part of b/236417969 to check affect of it.
-			AllowFailAfterRecovery: true,
 		},
 		"Update FW from fw-image by servo and reboot": {
 			Docs: []string{

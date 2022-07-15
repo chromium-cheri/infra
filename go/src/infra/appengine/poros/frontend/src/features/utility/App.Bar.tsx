@@ -21,7 +21,6 @@ import Avatar from '@mui/material/Avatar';
 import ScienceIcon from '@mui/icons-material/Science';
 import HelpIcon from '@mui/icons-material/Help';
 import AutoAwesomeMotionIcon from '@mui/icons-material/AutoAwesomeMotion';
-import LibraryBooksIcon from '@mui/icons-material/LibraryBooks';
 import { Drawer } from '@mui/material';
 import { Route, Routes, Link } from 'react-router-dom';
 
@@ -36,10 +35,9 @@ import {
   setRightSideDrawerClose,
 } from './utilitySlice';
 import { ResourceList } from '../resource/ResourceList';
-import { AssetInstanceList } from '../asset_instance/AssetInstanceList';
 
 const drawerWidth = 240;
-const rightSideDrawerWidth = 480;
+const rightSideDrawerWidth = 720;
 
 const openedMixin = (theme: Theme): CSSObject => ({
   width: drawerWidth,
@@ -118,10 +116,7 @@ const CustomBox = styled(Box, {
   shouldForwardProp: (prop) => prop !== 'rightSideDrawerOpen',
 })<BoxProps>(({ theme, rightSideDrawerOpen }) => ({
   flexGrow: 1,
-  paddingTop: theme.spacing(0),
-  paddingLeft: theme.spacing(2),
-  paddingRight: theme.spacing(2),
-  spacing: theme.spacing(2),
+  padding: theme.spacing(3),
   transition: theme.transitions.create(['width', 'margin'], {
     easing: theme.transitions.easing.sharp,
     duration: theme.transitions.duration.leavingScreen,
@@ -172,13 +167,6 @@ export default function SideDrawerWithAppBar() {
       path: '/resources',
       entityIdentifier: 'resources',
       component: ResourceList,
-    },
-    {
-      text: 'AssetInstances',
-      icon: LibraryBooksIcon,
-      path: '/assetInstances',
-      entityIdentifier: 'assetInstances',
-      component: AssetInstanceList,
     },
   ];
 
@@ -236,7 +224,7 @@ export default function SideDrawerWithAppBar() {
   };
 
   return (
-    <Box bgcolor={'#dfe3e8'} sx={{ display: 'flex' }}>
+    <Box sx={{ display: 'flex' }}>
       <CssBaseline />
       <AppBar position="fixed" open={drawerOpen}>
         <Toolbar>

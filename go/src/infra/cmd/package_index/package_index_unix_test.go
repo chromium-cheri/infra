@@ -225,9 +225,9 @@ func TestPackageIndexUnix(t *testing.T) {
 				var dataInfo []*zip.File
 				for _, zipInfo := range r.File {
 					So(strings.Contains(zipInfo.Name, "\\"), ShouldBeFalse)
-					if strings.Contains(zipInfo.Name, "pbunits") && zipInfo.Name != "root/pbunits/" {
+					if strings.Contains(zipInfo.Name, "pbunits") && zipInfo.Name != "kzip/pbunits/" {
 						unitInfo = append(unitInfo, zipInfo)
-					} else if strings.Contains(zipInfo.Name, "files") && zipInfo.Name != "root/files/" {
+					} else if strings.Contains(zipInfo.Name, "files") && zipInfo.Name != "kzip/files/" {
 						dataInfo = append(dataInfo, zipInfo)
 					}
 				}

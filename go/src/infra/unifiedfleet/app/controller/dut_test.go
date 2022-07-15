@@ -17,7 +17,6 @@ import (
 	device "infra/unifiedfleet/api/v1/models/chromeos/device"
 	chromeosLab "infra/unifiedfleet/api/v1/models/chromeos/lab"
 	ufsmanufacturing "infra/unifiedfleet/api/v1/models/chromeos/manufacturing"
-	ufsAPI "infra/unifiedfleet/api/v1/rpc"
 	"infra/unifiedfleet/app/config"
 	"infra/unifiedfleet/app/external"
 	"infra/unifiedfleet/app/model/configuration"
@@ -520,7 +519,7 @@ func TestUpdateDUT(t *testing.T) {
 			dut1 := mockDUT("dut-3-time", "machine-60-time", "labstation-3-time", "serial-1", "dut-3-time-power-1", ".A1", int32(9999), []string{"DUT_POOL_QUOTA"}, "")
 			_, err := UpdateDUT(ctx, dut1, mockFieldMask("update-time"))
 			So(err, ShouldNotBeNil)
-			So(err.Error(), ShouldContainSubstring, "is not valid")
+			So(err.Error(), ShouldContainSubstring, "unsupported update mask path")
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "hosts/dut-3-time")
 			So(err, ShouldBeNil)
 			So(changes, ShouldHaveLength, 1)
@@ -1031,7 +1030,7 @@ func TestUpdateDUT(t *testing.T) {
 			dut1 := mockDUT("dut-3", "machine-60", "labstation-3", "serial-1", "dut-3-power-1", ".A1", int32(9999), []string{"DUT_POOL_QUOTA"}, "")
 			_, err := UpdateDUT(ctx, dut1, mockFieldMask("invalid-mask-1", "invalid-mask-2"))
 			So(err, ShouldNotBeNil)
-			So(err.Error(), ShouldContainSubstring, "is not valid")
+			So(err.Error(), ShouldContainSubstring, "unsupported update mask path")
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "hosts/dut-3")
 			So(err, ShouldBeNil)
 			So(changes, ShouldHaveLength, 1)
@@ -2438,7 +2437,7 @@ func TestUpdateDUT(t *testing.T) {
 			servo.ServoHostname = "local_labstation"
 			servo.DockerContainerName = "docker-1"
 			dut2.GetChromeosMachineLse().GetDeviceLse().GetDut().GetPeripherals().Servo = servo
-			resp, err := UpdateDUT(ctx, dut2, mockFieldMask("dut.servo.hostname", "dut.servo.dockerContainer"))
+			resp, err := UpdateDUT(ctx, dut2, mockFieldMask("dut.servo.hostname", "dut.servo.docker_container"))
 			So(err, ShouldBeNil)
 			resp.UpdateTime = nil
 			dut2.UpdateTime = nil
@@ -2480,7 +2479,7 @@ func TestUpdateDUT(t *testing.T) {
 			_, err = inventory.CreateMachineLSE(ctx, dut1)
 			So(err, ShouldBeNil)
 			dut1.GetChromeosMachineLse().GetDeviceLse().GetDut().GetPeripherals().GetServo().DockerContainerName = ""
-			_, err = UpdateDUT(ctx, dut1, mockFieldMask("dut.servo.dockerContainer"))
+			_, err = UpdateDUT(ctx, dut1, mockFieldMask("dut.servo.docker_container"))
 			So(err, ShouldNotBeNil)
 		})
 		Convey("UpdateDUT - Replace docker container with existing labstation", func() {
@@ -2515,7 +2514,7 @@ func TestUpdateDUT(t *testing.T) {
 			// Update the dut to use labstation instead of servod on docker
 			dut1.GetChromeosMachineLse().GetDeviceLse().GetDut().GetPeripherals().GetServo().DockerContainerName = ""
 			dut1.GetChromeosMachineLse().GetDeviceLse().GetDut().GetPeripherals().GetServo().ServoHostname = "labstation-y"
-			resp, err := UpdateDUT(ctx, dut1, mockFieldMask("dut.servo.hostname", "dut.servo.dockerContainer"))
+			resp, err := UpdateDUT(ctx, dut1, mockFieldMask("dut.servo.hostname", "dut.servo.docker_container"))
 			So(err, ShouldBeNil)
 			resp.UpdateTime = nil
 			dut1.UpdateTime = nil
@@ -2558,7 +2557,7 @@ func TestUpdateDUT(t *testing.T) {
 			So(err, ShouldBeNil)
 			// Update the docker container name
 			dut1.GetChromeosMachineLse().GetDeviceLse().GetDut().GetPeripherals().GetServo().DockerContainerName = "docker-2"
-			_, err = UpdateDUT(ctx, dut1, mockFieldMask("dut.servo.dockerContainer"))
+			_, err = UpdateDUT(ctx, dut1, mockFieldMask("dut.servo.docker_container"))
 			So(err, ShouldBeNil)
 			// Check the servo changes were recorded.
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "hosts/dut-41")
@@ -3157,84 +3156,6 @@ func TestCheckDutIdAndHostnameAreAssociated(t *testing.T) {
 			So(err, ShouldBeNil)
 			err = checkDutIdAndHostnameAreAssociated(ctx, "machine-20", "dut-2")
 			So(err, ShouldNotBeNil)
-		})
-	})
-}
-
-func TestUpdateRecoveryData(t *testing.T) {
-	t.Parallel()
-	ctx := testingContext()
-	ctx = external.WithTestingContext(ctx)
-	req := &ufsAPI.UpdateDeviceRecoveryDataRequest{
-		Hostname:      "dut-1",
-		ResourceState: ufspb.State_STATE_READY,
-		DutState: &chromeosLab.DutState{
-			Id: &chromeosLab.ChromeOSDeviceID{
-				Value: "machine-20",
-			},
-			Hostname: "dut-1",
-		},
-		DutData: &ufsAPI.UpdateDeviceRecoveryDataRequest_DutData{
-			SerialNumber: "serialNumber",
-			HwID:         "hwID",
-			DeviceSku:    "deviceSku",
-		},
-		LabData: &ufsAPI.UpdateDeviceRecoveryDataRequest_LabData{},
-	}
-	Convey("UpdateRecoveryData", t, func() {
-		Convey("UpdateRecoveryData with device_id field", func() {
-			createValidDUTWithLabstation(ctx, "dut-1", "machine-20", "labstation-1", "machine-10")
-			asset := &ufspb.Asset{
-				Name: "machine-20",
-				Info: &ufspb.AssetInfo{
-					AssetTag: "machine-20",
-				},
-				Type:     ufspb.AssetType_DUT,
-				Location: &ufspb.Location{},
-			}
-			asset, err := registration.CreateAsset(ctx, asset)
-			So(err, ShouldBeNil)
-			So(asset.GetInfo().GetSerialNumber(), ShouldBeEmpty)
-			So(asset.GetInfo().GetHwid(), ShouldBeEmpty)
-			So(asset.GetInfo().GetSku(), ShouldBeEmpty)
-
-			req.DeviceId = "machine-20"
-			req.ChromeosDeviceId = ""
-			err = UpdateRecoveryData(ctx, req)
-			So(err, ShouldBeNil)
-
-			machine, err := registration.GetMachine(ctx, "machine-20")
-			So(err, ShouldBeNil)
-			So(machine.GetSerialNumber(), ShouldEqual, "serialNumber")
-			So(machine.GetChromeosMachine().GetHwid(), ShouldEqual, "hwID")
-			So(machine.GetChromeosMachine().GetSku(), ShouldEqual, "deviceSku")
-		})
-		Convey("UpdateRecoveryData with chromeos_device_id field", func() {
-			createValidDUTWithLabstation(ctx, "dut-2", "machine-40", "labstation-2", "machine-30")
-			asset := &ufspb.Asset{
-				Name: "machine-40",
-				Info: &ufspb.AssetInfo{
-					AssetTag: "machine-40",
-				},
-				Type:     ufspb.AssetType_DUT,
-				Location: &ufspb.Location{},
-			}
-			asset, err := registration.CreateAsset(ctx, asset)
-			So(err, ShouldBeNil)
-			So(asset.GetInfo().GetSerialNumber(), ShouldBeEmpty)
-			So(asset.GetInfo().GetHwid(), ShouldBeEmpty)
-			So(asset.GetInfo().GetSku(), ShouldBeEmpty)
-
-			req.DeviceId = ""
-			req.ChromeosDeviceId = "machine-40"
-			err = UpdateRecoveryData(ctx, req)
-			So(err, ShouldBeNil)
-
-			machine, err := registration.GetMachine(ctx, "machine-40")
-			So(err, ShouldBeNil)
-			So(machine.GetSerialNumber(), ShouldEqual, "serialNumber")
-			So(machine.GetChromeosMachine().GetHwid(), ShouldEqual, "hwID")
-			So(machine.GetChromeosMachine().GetSku(), ShouldEqual, "deviceSku")
 		})
 	})
 }

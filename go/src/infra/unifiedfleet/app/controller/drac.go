@@ -16,7 +16,6 @@ import (
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 
-	"infra/libs/skylab/common/heuristics"
 	ufspb "infra/unifiedfleet/api/v1/models"
 	ufsAPI "infra/unifiedfleet/api/v1/rpc"
 	ufsds "infra/unifiedfleet/app/model/datastore"
@@ -75,11 +74,6 @@ func CreateDrac(ctx context.Context, drac *ufspb.Drac) (*ufspb.Drac, error) {
 // Checks if the resources referenced by the Drac input already exists
 // in the system before updating a Drac
 func UpdateDrac(ctx context.Context, drac *ufspb.Drac, mask *field_mask.FieldMask) (*ufspb.Drac, error) {
-	for i, f := range mask.GetPaths() {
-		if !heuristics.LooksLikeFieldMask(f) {
-			return nil, errors.Reason("UpdateDrac - field #%d %q is not valid", i, f).Err()
-		}
-	}
 	f := func(ctx context.Context) error {
 		hc := getDracHistoryClient(drac)
 
@@ -194,7 +188,7 @@ func processDracUpdateMask(ctx context.Context, oldDrac *ufspb.Drac, drac *ufspb
 				oldDrac.Rack = machine.GetLocation().GetRack()
 				oldDrac.Zone = machine.GetLocation().GetZone().String()
 			}
-		case "displayName":
+		case "display_name":
 			oldDrac.DisplayName = drac.GetDisplayName()
 		case "macAddress":
 			oldDrac.MacAddress = drac.GetMacAddress()
@@ -511,10 +505,12 @@ func validateDracUpdateMask(ctx context.Context, drac *ufspb.Drac, mask *field_m
 			switch path {
 			case "name":
 				return status.Error(codes.InvalidArgument, "validateDracUpdateMask - name cannot be updated, delete and create a new drac instead")
-			case "displayName":
+			case "display_name":
 				if drac.GetDisplayName() == "" {
 					return status.Error(codes.InvalidArgument, "validateDracUpdateMask - display name cannot be empty")
 				}
+			case "update_time":
+				return status.Error(codes.InvalidArgument, "validateDracUpdateMask - update_time cannot be updated, it is a Output only field")
 			case "switch":
 				fallthrough
 			case "portName":

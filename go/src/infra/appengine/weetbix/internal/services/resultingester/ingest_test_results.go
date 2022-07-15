@@ -88,7 +88,7 @@ var (
 	}
 
 	buildReadMask = &field_mask.FieldMask{
-		Paths: []string{"builder", "infra.resultdb", "status", "input", "output"},
+		Paths: []string{"builder", "infra.resultdb", "status", "input"},
 	}
 )
 
@@ -208,16 +208,14 @@ func (i *resultIngester) ingestTestResults(ctx context.Context, payload *taskspb
 		return transient.Tag.Apply(err)
 	}
 
-	ingestedInv, gitRef, err := extractIngestionContext(payload, build, inv)
+	ingestedInv, err := extractIngestedInvocation(payload, build, inv)
 	if err != nil {
 		return err
 	}
 
 	if payload.TaskIndex == 0 {
-		// The first task should create the ingested invocation record
-		// and git reference record referenced from the invocation record
-		// (if any).
-		err = recordIngestionContext(ctx, ingestedInv, gitRef)
+		// The first task should create the ingested invocation record.
+		err = recordIngestedInvocation(ctx, ingestedInv)
 		if err != nil {
 			return err
 		}

@@ -168,7 +168,6 @@ func (c *updateDrac) innerRun(a subcommands.Application, args []string, env subc
 
 func (c *updateDrac) parseArgs(drac *ufspb.Drac) {
 	drac.Name = c.dracName
-	drac.DisplayName = c.displayName
 	drac.ResourceState = ufsUtil.ToUFSState(c.state)
 	if c.macAddress == utils.ClearFieldValue {
 		drac.MacAddress = ""

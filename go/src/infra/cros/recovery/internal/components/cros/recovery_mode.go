@@ -86,11 +86,10 @@ func BootInRecoveryMode(ctx context.Context, req *BootInRecoveryRequest, dutRun,
 			}
 		}()
 	}
-	log.Debugf("Boot in Recovery Mode: Start power_state:rec.")
+	// Step 3. Turn power on
 	if err := servo.SetPowerState(ctx, servod, servo.PowerStateValueRecoveryMode); err != nil {
-		log.Debugf("Boot in Recovery Mode: Failure when trying to set power_state:rec with error: %s", err)
+		return errors.Annotate(err, "boot in recovery mode").Err()
 	}
-	log.Debugf("Boot in Recovery Mode: Waiting to device to be SSH-able.")
 	if err := WaitUntilSSHable(ctx, req.BootTimeout, req.BootInterval, dutRun, log); err != nil {
 		return errors.Annotate(err, "boot in recovery mode").Err()
 	}

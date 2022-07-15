@@ -9,12 +9,9 @@ package main
 // application starts.
 
 import (
-	"time"
-
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/config/server/cfgmodule"
 	"go.chromium.org/luci/server"
-	"go.chromium.org/luci/server/cron"
 	"go.chromium.org/luci/server/gaeemulation"
 	"go.chromium.org/luci/server/module"
 
@@ -27,25 +24,15 @@ func main() {
 	modules := []module.Module{
 		gaeemulation.NewModuleFromFlags(),
 		cfgmodule.NewModuleFromFlags(),
-		cron.NewModuleFromFlags(),
 	}
 
-	options := &server.Options{
-		// TODO(gregorynisbet): extract to config file.
-		// Allow for long-running cron jobs like those persisting datastore records to BigQuery.
-		DefaultRequestTimeout: 10 * time.Minute,
-		// TODO(gregorynisbet): extract to config file.
-		// Explicitly set our internal timeout to GAE's maximum value.
-		InternalRequestTimeout: 10 * time.Minute,
-	}
-
-	server.Main(options, modules, func(srv *server.Server) error {
+	server.Main(nil, modules, func(srv *server.Server) error {
 		logging.Infof(srv.Context, "Installing dependencies into context")
 		srv.Context = idstrategy.Use(srv.Context, idstrategy.NewDefault())
 		logging.Infof(srv.Context, "Starting server.")
 		logging.Infof(srv.Context, "Installing Services.")
-		k := frontend.NewKarteFrontend()
-		frontend.InstallServices(k, srv.PRPC)
+		frontend.InstallServices(srv.PRPC)
+
 		logging.Infof(srv.Context, "Initialization finished.")
 		return nil
 	})

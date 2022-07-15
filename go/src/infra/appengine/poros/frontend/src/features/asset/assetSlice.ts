@@ -6,8 +6,8 @@ import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
 import {
   AssetResourceModel,
   AssetResourceService,
+  CreateAssetResourceRequest,
   IAssetResourceService,
-  ListAssetResourcesRequest,
 } from '../../api/asset_resource_service';
 import {
   CreateAssetRequest,
@@ -21,21 +21,18 @@ import {
 } from '../../api/asset_service';
 import { ResourceModel } from '../../api/resource_service';
 import { RootState } from '../../app/store';
-import { queryResourceAsync } from '../resource/resourceSlice';
 
 export interface AssetState {
   assets: AssetModel[];
   pageToken: string | undefined;
   record: AssetModel;
-  fetchAssetStatus: string;
+  fetchStatus: string;
   savingStatus: string;
   deletingStatus: string;
-  fetchAssetResourceStatus: string;
   pageNumber: number;
   pageSize: number;
   resources: ResourceModel[];
-  assetResourcesToSave: AssetResourceModel[];
-  assetResourcesToDelete: AssetResourceModel[];
+  assetResources: AssetResourceModel[];
 }
 
 const initialState: AssetState = {
@@ -43,14 +40,12 @@ const initialState: AssetState = {
   pageToken: undefined,
   pageNumber: 1,
   pageSize: 25,
-  fetchAssetStatus: 'idle',
+  fetchStatus: 'idle',
   record: AssetModel.defaultEntity(),
   savingStatus: 'idle',
   deletingStatus: 'idle',
-  fetchAssetResourceStatus: 'idle',
   resources: [],
-  assetResourcesToSave: [AssetResourceModel.defaultEntity()],
-  assetResourcesToDelete: [],
+  assetResources: [AssetResourceModel.defaultEntity()],
 };
 
 // The function below is called a thunk and allows us to perform async logic. It
@@ -76,22 +71,19 @@ export const createAssetAsync = createAsyncThunk(
   async ({
     name,
     description,
-    assetType,
-    assetResourcesToSave,
+    assetResources,
   }: {
     name: string;
     description: string;
-    assetType: string;
-    assetResourcesToSave: AssetResourceModel[];
+    assetResources: AssetResourceModel[];
   }) => {
     const request: CreateAssetRequest = {
       name: name,
       description: description,
-      assetType: assetType,
-      assetResourcesToSave: assetResourcesToSave,
     };
     const service: IAssetService = new AssetService();
     const response = await service.create(request);
+    createAssetResourceAsync(response.assetId, assetResources);
     return response;
   }
 );
@@ -100,23 +92,14 @@ export const updateAssetAsync = createAsyncThunk(
   'asset/updateAsset',
   async ({
     asset,
-    assetUpdateMask,
-    assetResourceUpdateMask,
-    assetResourcesToSave,
-    assetResourcesToDelete,
+    updateMask,
   }: {
     asset: AssetModel;
-    assetUpdateMask: string[];
-    assetResourceUpdateMask: string[];
-    assetResourcesToSave: AssetResourceModel[];
-    assetResourcesToDelete: AssetResourceModel[];
+    updateMask: string[];
   }) => {
     const request: UpdateAssetRequest = {
       asset: asset,
-      assetUpdateMask: assetUpdateMask,
-      assetResourceUpdateMask: assetResourceUpdateMask,
-      assetResourcesToSave: assetResourcesToSave,
-      assetResourcesToDelete: assetResourcesToDelete,
+      updateMask: updateMask,
     };
     const service: IAssetService = new AssetService();
     const response = await service.update(request);
@@ -150,19 +133,20 @@ export const deleteAssetAsync = createAsyncThunk(
   }
 );
 
-export const queryAssetResourceAsync = createAsyncThunk(
-  'asset/queryAssetResource',
-  async () => {
-    const request: ListAssetResourcesRequest = {
-      readMask: undefined,
-      pageSize: 100,
-      pageToken: '',
+const createAssetResourceAsync = async (
+  assetId: string,
+  assetResource: AssetResourceModel[]
+) => {
+  assetResource.forEach(function (entity) {
+    const request: CreateAssetResourceRequest = {
+      assetId: assetId,
+      resourceId: entity.resourceId,
+      aliasName: entity.aliasName,
     };
     const service: IAssetResourceService = new AssetResourceService();
-    const response = await service.list(request);
-    return response;
-  }
-);
+    service.create(request);
+  });
+};
 
 export const assetSlice = createSlice({
   name: 'asset',
@@ -177,9 +161,6 @@ export const assetSlice = createSlice({
     setDescription: (state, action) => {
       state.record.description = action.payload;
     },
-    setAssetType: (state, action) => {
-      state.record.assetType = action.payload;
-    },
     onSelectRecord: (state, action) => {
       state.record = state.assets.filter(
         (s) => s.assetId == action.payload.assetId
@@ -187,34 +168,24 @@ export const assetSlice = createSlice({
     },
     clearSelectedRecord: (state) => {
       state.record = AssetModel.defaultEntity();
-      state.assetResourcesToSave = [AssetResourceModel.defaultEntity()];
-      state.assetResourcesToDelete = [];
+      state.assetResources = [AssetResourceModel.defaultEntity()];
     },
     addMachine: (state) => {
-      state.assetResourcesToSave = [
-        ...state.assetResourcesToSave,
+      state.assetResources = [
+        ...state.assetResources,
         AssetResourceModel.defaultEntity(),
       ];
     },
     removeMachine: (state, action) => {
-      if (state.assetResourcesToSave.length > 1) {
-        if (state.assetResourcesToSave[action.payload].assetResourceId !== '') {
-          state.assetResourcesToDelete.push(
-            state.assetResourcesToSave[action.payload]
-          );
-        }
-        state.assetResourcesToSave = state.assetResourcesToSave.filter(
-          (_, index) => index !== action.payload
-        );
-      }
+      state.assetResources = state.assetResources.filter(
+        (_, index) => index !== action.payload
+      );
     },
     setResourceId: (state, action) => {
-      state.assetResourcesToSave[action.payload.id].resourceId =
-        action.payload.value;
+      state.assetResources[action.payload.id].resourceId = action.payload.value;
     },
     setAlias: (state, action) => {
-      state.assetResourcesToSave[action.payload.id].aliasName =
-        action.payload.value;
+      state.assetResources[action.payload.id].aliasName = action.payload.value;
     },
   },
 
@@ -223,10 +194,10 @@ export const assetSlice = createSlice({
   extraReducers: (builder) => {
     builder
       .addCase(fetchAssetAsync.pending, (state) => {
-        state.fetchAssetStatus = 'loading';
+        state.fetchStatus = 'loading';
       })
       .addCase(fetchAssetAsync.fulfilled, (state, action) => {
-        state.fetchAssetStatus = 'idle';
+        state.fetchStatus = 'idle';
         state.record = action.payload;
       })
       .addCase(createAssetAsync.pending, (state) => {
@@ -234,22 +205,21 @@ export const assetSlice = createSlice({
       })
       .addCase(createAssetAsync.fulfilled, (state, action) => {
         state.savingStatus = 'idle';
-        state.record = action.payload.asset;
-        state.assetResourcesToSave = action.payload.assetResources;
+        state.record = action.payload;
       })
       .addCase(updateAssetAsync.pending, (state) => {
         state.savingStatus = 'loading';
       })
       .addCase(updateAssetAsync.fulfilled, (state, action) => {
         state.savingStatus = 'idle';
-        state.record = action.payload.asset;
-        state.assetResourcesToSave = action.payload.assetResources;
+        state.record = action.payload;
       })
       .addCase(queryAssetAsync.pending, (state) => {
-        state.fetchAssetStatus = 'loading';
+        state.fetchStatus = 'loading';
       })
       .addCase(queryAssetAsync.fulfilled, (state, action) => {
-        state.fetchAssetStatus = 'idle';
+        state.fetchStatus = 'idle';
+        console.log(action.payload.assets);
         state.assets = action.payload.assets;
         state.pageToken = action.payload.nextPageToken;
       })
@@ -259,21 +229,6 @@ export const assetSlice = createSlice({
       .addCase(deleteAssetAsync.fulfilled, (state) => {
         state.deletingStatus = 'idle';
         state.record = AssetModel.defaultEntity();
-      })
-      .addCase(queryAssetResourceAsync.pending, (state) => {
-        state.fetchAssetResourceStatus = 'loading';
-      })
-      .addCase(queryAssetResourceAsync.fulfilled, (state, action) => {
-        state.fetchAssetResourceStatus = 'idle';
-        state.assetResourcesToSave = [
-          ...action.payload.assetResources.filter(
-            (entity) => entity.assetId === state.record.assetId
-          ),
-          AssetResourceModel.defaultEntity(),
-        ];
-      })
-      .addCase(queryResourceAsync.fulfilled, (state, action) => {
-        state.resources = action.payload.resources;
       });
   },
 });
@@ -289,7 +244,6 @@ export const {
   clearSelectedRecord,
   setName,
   setDescription,
-  setAssetType,
   addMachine,
   removeMachine,
   setResourceId,

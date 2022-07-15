@@ -25,9 +25,8 @@ import (
 )
 
 // The kzip directories to write data files and compilation units into.
-var rootDir = "root/"
-var filesDir = rootDir + "files/"
-var unitsDir = rootDir + "pbunits/"
+var filesDir = "kzip/files/"
+var unitsDir = "kzip/pbunits/"
 
 // kzipEntry stores the path to a file to be written in the kzip and its contents.
 type kzipEntry struct {
@@ -321,7 +320,7 @@ func (ip *indexPack) writeToKzip(kzipEntryChannel <-chan kzipEntry) error {
 
 	// Create the directories inside kzip.
 	w := zip.NewWriter(kzip)
-	_, err = w.Create(rootDir)
+	_, err = w.Create("kzip/")
 	if err != nil {
 		return err
 	}

@@ -21,7 +21,6 @@ import (
 
 	iv2api "infra/appengine/cros/lab_inventory/api/v1"
 	"infra/cros/hwid"
-	"infra/libs/skylab/common/heuristics"
 	ufspb "infra/unifiedfleet/api/v1/models"
 	ufsdevice "infra/unifiedfleet/api/v1/models/chromeos/device"
 	chromeosLab "infra/unifiedfleet/api/v1/models/chromeos/lab"
@@ -143,11 +142,6 @@ func CreateDUT(ctx context.Context, machinelse *ufspb.MachineLSE) (*ufspb.Machin
 // is removed from old Labstation and new servo info from the DUT is added
 // to the new labstation.
 func UpdateDUT(ctx context.Context, machinelse *ufspb.MachineLSE, mask *field_mask.FieldMask) (*ufspb.MachineLSE, error) {
-	for i, f := range mask.GetPaths() {
-		if !heuristics.LooksLikeFieldMask(f) {
-			return nil, status.Errorf(codes.InvalidArgument, "Update DUT - mask field #%d %q is not valid", i, f)
-		}
-	}
 	f := func(ctx context.Context) error {
 		hc := getHostHistoryClient(machinelse)
 
@@ -158,7 +152,7 @@ func UpdateDUT(ctx context.Context, machinelse *ufspb.MachineLSE, mask *field_ma
 		}
 		// Validate that we are updating a DUT. Will lead to segfault later otherwise.
 		if oldMachinelse.GetChromeosMachineLse() == nil || oldMachinelse.GetChromeosMachineLse().GetDeviceLse().GetDut() == nil {
-			return status.Errorf(codes.Aborted, "%s is not a DUT. Cannot update", machinelse.GetName())
+			return errors.Reason("%s is not a DUT. Cannot update", machinelse.GetName()).Err()
 		}
 
 		// Validate the input. Not passing the update mask as there is a different validation for dut.
@@ -216,7 +210,7 @@ func UpdateDUT(ctx context.Context, machinelse *ufspb.MachineLSE, mask *field_ma
 				"dut.servo.type",
 				"dut.servo.topology",
 				"dut.servo.fwchannel",
-				"dut.servo.dockerContainer",
+				"dut.servo.docker_container",
 			)
 		} else {
 			// Update servo on full update
@@ -497,7 +491,7 @@ func validateUpdateMachineLSEDUTMask(mask *field_mask.FieldMask, machinelse *ufs
 		case "dut.servo.fwchannel":
 		case "dut.servo.type":
 		case "dut.servo.topology":
-		case "dut.servo.dockerContainer":
+		case "dut.servo.docker_container":
 		case "dut.chameleon.type":
 		case "dut.chameleon.audioboard":
 		case "dut.camera.type":
@@ -804,7 +798,7 @@ func processUpdateMachineLSEServoMask(oldServo, newServo *chromeosLab.Servo, pat
 		oldServo.ServoTopology = newServo.GetServoTopology()
 	case "dut.servo.fwchannel":
 		oldServo.ServoFwChannel = newServo.GetServoFwChannel()
-	case "dut.servo.dockerContainer":
+	case "dut.servo.docker_container":
 		oldServo.DockerContainerName = newServo.GetDockerContainerName()
 	}
 }
@@ -1096,15 +1090,10 @@ func GetDUTConnectedToServo(ctx context.Context, servo *chromeosLab.Servo) (*ufs
 //
 // It updates machine/asset, Peripherals(servo, wifirouter,...) and Dut's resourceState
 func UpdateRecoveryData(ctx context.Context, req *ufsAPI.UpdateDeviceRecoveryDataRequest) error {
-	// TODO(b/236170648): clean up GetChromeosDeviceId
-	dutId := req.GetDeviceId()
-	if dutId == "" {
-		dutId = req.GetChromeosDeviceId()
-	}
-	if err := checkDutIdAndHostnameAreAssociated(ctx, dutId, req.GetHostname()); err != nil {
+	if err := checkDutIdAndHostnameAreAssociated(ctx, req.GetChromeosDeviceId(), req.GetHostname()); err != nil {
 		logging.Errorf(ctx, "updateRecoveryData chrome device id and hostname are not associated", err.Error())
 	}
-	if err := updateRecoveryDutData(ctx, dutId, req.GetDutData()); err != nil {
+	if err := updateRecoveryDutData(ctx, req.GetChromeosDeviceId(), req.GetDutData()); err != nil {
 		logging.Errorf(ctx, "updateRecoveryData unable to update dut data", err.Error())
 		return err
 	}

@@ -66,12 +66,10 @@ func NewClient(ctx context.Context) (Client, error) {
 func createDockerClient(ctx context.Context) (*client.Client, error) {
 	// If the dockerd socket exists, use the default option.
 	// Otherwise, try to use the tcp connection local host IP 192.168.231.1:2375
-	if _, err := os.Lstat(dockerSocketFilePath); err != nil {
+	if _, err := os.Stat(dockerSocketFilePath); err != nil {
 		if !base_error.Is(err, os.ErrNotExist) {
-			log.Debugf(ctx, "Docker file is not exist: %v", err)
 			return nil, err
 		}
-		log.Debugf(ctx, "Docker file check fail: %v", err)
 		log.Debugf(ctx, "Docker client connecting over TCP")
 		// Default HTTPClient inside the Docker Client object fails to
 		// connects to docker daemon. Create the transport with DialContext and use

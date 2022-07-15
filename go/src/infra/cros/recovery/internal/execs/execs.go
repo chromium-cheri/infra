@@ -78,27 +78,27 @@ type ExecInfo struct {
 }
 
 // GetActiveResource returns what is active resource.
-func (ei *ExecInfo) GetActiveResource() string {
-	if ei == nil || ei.RunArgs == nil {
+func (i *ExecInfo) GetActiveResource() string {
+	if i == nil || i.RunArgs == nil {
 		return ""
 	}
-	return ei.RunArgs.ResourceName
+	return i.RunArgs.ResourceName
 }
 
 // GetAndroid returns Android device from DUT.
-func (ei *ExecInfo) GetAndroid() *tlw.Android {
-	if ei == nil || ei.RunArgs == nil || ei.RunArgs.DUT == nil {
+func (i *ExecInfo) GetAndroid() *tlw.Android {
+	if i == nil || i.RunArgs == nil || i.RunArgs.DUT == nil {
 		return nil
 	}
-	return ei.RunArgs.DUT.GetAndroid()
+	return i.RunArgs.DUT.GetAndroid()
 }
 
 // GetChromeos returns ChromeOS device from DUT.
-func (ei *ExecInfo) GetChromeos() *tlw.ChromeOS {
-	if ei == nil || ei.RunArgs == nil || ei.RunArgs.DUT == nil {
+func (i *ExecInfo) GetChromeos() *tlw.ChromeOS {
+	if i == nil || i.RunArgs == nil || i.RunArgs.DUT == nil {
 		return nil
 	}
-	return ei.RunArgs.DUT.GetChromeos()
+	return i.RunArgs.DUT.GetChromeos()
 }
 
 // Run runs exec function provided by this package by name.

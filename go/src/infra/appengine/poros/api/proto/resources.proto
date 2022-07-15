@@ -15,18 +15,16 @@ message AssetModel {
   string asset_id = 1;
   // Name of the asset
   string name = 2;
-  //Type of the Asset (active_directory, etc)
-	string asset_type = 3;
   // Description of the asset
-  string description = 4;
+  string description = 3;
   // User who created the record.
-  string created_by = 5;
+  string created_by = 4;
   // Timestamp for the creation of the record.
-  google.protobuf.Timestamp created_at = 6;
+  google.protobuf.Timestamp created_at = 5;
   // Timestamp for the last update of the record.
-  google.protobuf.Timestamp modified_at = 7;
+  google.protobuf.Timestamp modified_at = 6;
   // User who modified the record.
-  string modified_by = 8;
+  string modified_by = 7;
 }
 
 message ResourceModel {
@@ -38,19 +36,17 @@ message ResourceModel {
   string description = 3;
   // Type of the resource
   string type = 4;
-  // Operating system of the machine (If Type is machine)
-  string operating_system = 5;
   // TODO: crbug/1328854 move the image info as part of property later phases
   // image associated to the machine
-  string image = 6;
+  string image = 5;
   // User who created the resource.
-  string created_by = 7;
+  string created_by = 6;
   // Timestamp for the creation of the record.
-  google.protobuf.Timestamp created_at = 8;
+  google.protobuf.Timestamp created_at = 7;
   // Timestamp for the last update of the record.
-  google.protobuf.Timestamp modified_at = 9;
+  google.protobuf.Timestamp modified_at = 8;
   // User who modified the record.
-  string modified_by = 10;
+  string modified_by = 9;
 }
 
 message AssetResourceModel {
@@ -70,26 +66,4 @@ message AssetResourceModel {
   google.protobuf.Timestamp modified_at = 7;
   // User who modified the record.
   string modified_by = 8;
-}
-
-message AssetInstanceModel {
-
-	// Unique identifier of the AssetInstance
-	string asset_instance_id = 1;
-	// AssetId associated with the AssetInstance
-	string asset_id = 2;
-	// Status of the AssetInstance
-	string status = 3;
-  // Project Id associated with the asset instance
-  string project_id = 4;
-  // Project Prefix corresponding to the project id
-  string project_prefix = 5;
-	// User who created the record.
-	string created_by = 6;
-	// Timestamp for the creation of the record.
-	google.protobuf.Timestamp created_at = 7;
-	// Timestamp for the last update of the record.
-	google.protobuf.Timestamp modified_at = 8;
-	// User who modified the record.
-	string modified_by = 9;
 }

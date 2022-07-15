@@ -21,10 +21,6 @@ export function expandDescriptions(
     let compVal = component || '';
     let typeLabel = isRegression ? 'Type-Bug-Regression' : 'Type-Bug';
 
-    if (category === 'Security') {
-      typeLabel = 'Type-Bug-Security'
-    }
-
     customQuestionsAnswers.forEach((ans) => {
       if (ans.startsWith(LABELS_PREFIX)) {
         const currentAnswer = ans.substring(LABELS_PREFIX.length);
@@ -46,8 +42,9 @@ export function expandDescriptions(
             }
             break;
           case 'Security':
-            typeLabel = 'Type-Bug-Security';
-            break;
+            if (typeLabel === '') {
+              typeLabel = 'Type-Bug-Security';
+            }
           case 'Other':
             typeLabel = "Type-Bug";
             const issueType = currentAnswer.split(' - ')[0];

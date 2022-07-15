@@ -6,9 +6,10 @@ package service
 
 import (
 	"context"
-	"encoding/json"
 	"errors"
+	"os"
 	"reflect"
+	"strings"
 	"time"
 
 	. "infra/appengine/poros/api/entities"
@@ -30,7 +31,6 @@ func toEntity(model *proto.AssetModel, ancestorKey *datastore.Key) *AssetEntity 
 		return &AssetEntity{
 			AssetId:     model.AssetId,
 			Name:        model.Name,
-			AssetType:   model.AssetType,
 			Description: model.Description,
 			CreatedAt:   model.CreatedAt.AsTime(),
 			CreatedBy:   model.CreatedBy,
@@ -47,7 +47,6 @@ func toModel(entity *AssetEntity) *proto.AssetModel {
 		return &proto.AssetModel{
 			AssetId:     entity.AssetId,
 			Name:        entity.Name,
-			AssetType:   entity.AssetType,
 			Description: entity.Description,
 			CreatedAt:   timestamppb.New(entity.CreatedAt),
 			CreatedBy:   entity.CreatedBy,
@@ -66,9 +65,6 @@ func validateEntity(entity *AssetEntity) error {
 	if entity.Description == "" {
 		return errors.New("description cannot be empty")
 	}
-	if entity.AssetType == "" {
-		return errors.New("type cannot be empty")
-	}
 	return nil
 }
 
@@ -79,58 +75,23 @@ func fakeAncestorKey(ctx context.Context) *datastore.Key {
 }
 
 // Creates the given Asset.
-func (e *AssetHandler) Create(ctx context.Context, req *proto.CreateAssetRequest) (*proto.CreateAssetResponse, error) {
+func (e *AssetHandler) Create(ctx context.Context, req *proto.CreateAssetRequest) (*proto.AssetModel, error) {
 	id := uuid.New().String()
 	entity := &AssetEntity{
 		AssetId:     id,
 		Name:        req.GetName(),
 		Description: req.GetDescription(),
-		AssetType:   req.GetAssetType(),
 		CreatedBy:   auth.CurrentUser(ctx).Email,
 		CreatedAt:   time.Now().UTC(),
 		Parent:      fakeAncestorKey(ctx),
 	}
-	response := &proto.CreateAssetResponse{}
-
-	var defaultResourcesToSave []*proto.AssetResourceModel
-	defaultResourcesToSave, err := defaultResources(ctx, entity.AssetType)
-	if err != nil {
+	if err := validateEntity(entity); err != nil {
 		return nil, err
 	}
-
-	err = datastore.RunInTransaction(ctx, func(ctx context.Context) error {
-		if err := validateEntity(entity); err != nil {
-			return err
-		}
-		if err := datastore.Put(ctx, entity); err != nil {
-			return err
-		}
-		response.Asset = toModel(entity)
-		assetResourcesToSave := req.GetAssetResourcesToSave()
-		for _, defaultResource := range defaultResourcesToSave {
-			assetResourcesToSave = append(assetResourcesToSave, defaultResource)
-		}
-
-		for _, assetResourceModel := range assetResourcesToSave {
-			assetResourceModel.AssetResourceId = uuid.New().String()
-			assetResourceModel.AssetId = id
-			assetResourceEntity := toAssetResourceEntity(assetResourceModel)
-			if err := validateAssetResourceEntity(assetResourceEntity); err != nil {
-				return err
-			}
-			if err := datastore.Put(ctx, assetResourceEntity); err != nil {
-				return err
-			}
-			response.AssetResources = append(response.AssetResources, assetResourceModel)
-		}
-		// If no error occurs, return nil
-		return nil
-	}, nil)
-
-	if err != nil {
+	if err := datastore.Put(ctx, entity); err != nil {
 		return nil, err
 	}
-	return response, nil
+	return toModel(entity), nil
 }
 
 // Retrieves a Asset for a given unique value.
@@ -143,24 +104,24 @@ func (e *AssetHandler) Get(ctx context.Context, req *proto.GetAssetRequest) (*pr
 }
 
 // Update a single asset in Enterprise Asset.
-func (e *AssetHandler) Update(ctx context.Context, req *proto.UpdateAssetRequest) (*proto.UpdateAssetResponse, error) {
-	assetId := req.GetAsset().GetAssetId()
-	assetmask := req.GetAssetUpdateMask()
-	response := &proto.UpdateAssetResponse{}
+func (e *AssetHandler) Update(ctx context.Context, req *proto.UpdateAssetRequest) (*proto.AssetModel, error) {
+	id := req.GetAsset().GetAssetId()
+	mask := req.GetUpdateMask()
+	asset := &AssetEntity{}
 
-	if assetmask == nil || len(assetmask.GetPaths()) == 0 || !assetmask.IsValid(req.GetAsset()) {
-		return nil, errors.New("Update Mask for Asset can't be empty or invalid")
+	if mask == nil || len(mask.GetPaths()) == 0 || !mask.IsValid(req.GetAsset()) {
+		return nil, errors.New("Update Mask can't be empty or invalid")
 	}
 	// In a transaction load asset, set fields based on field mask.
 	err := datastore.RunInTransaction(ctx, func(ctx context.Context) error {
-		asset, err := getById(ctx, assetId)
+		asset, err := getById(ctx, id)
 		if err != nil {
 			return err
 		}
 		// Set updated values for fields specified in Update Mask
-		for _, field := range assetmask.GetPaths() {
-			newValue := reflect.ValueOf(req.GetAsset()).Elem().FieldByName(snakeToPascalCase(field))
-			reflect.ValueOf(asset).Elem().FieldByName(snakeToPascalCase(field)).Set(newValue)
+		for _, field := range mask.GetPaths() {
+			newValue := reflect.ValueOf(req.GetAsset()).Elem().FieldByName(strings.Title(field))
+			reflect.ValueOf(asset).Elem().FieldByName(strings.Title(field)).Set(newValue)
 		}
 
 		asset.ModifiedBy = auth.CurrentUser(ctx).Email
@@ -171,70 +132,13 @@ func (e *AssetHandler) Update(ctx context.Context, req *proto.UpdateAssetRequest
 		}
 
 		err = datastore.Put(ctx, asset)
-		if err != nil {
-			return err
-		}
-
-		response.Asset = toModel(asset)
-		assetResourcesToSave := req.GetAssetResourcesToSave()
-		for _, assetResourceModel := range assetResourcesToSave {
-			if assetResourceModel.GetAssetResourceId() == "" {
-				assetResourceModel.AssetResourceId = uuid.New().String()
-				assetResourceModel.AssetId = assetId
-				assetResourceEntity := toAssetResourceEntity(assetResourceModel)
-				if err := validateAssetResourceEntity(assetResourceEntity); err != nil {
-					return err
-				}
-				if err := datastore.Put(ctx, assetResourceEntity); err != nil {
-					return err
-				}
-				response.AssetResources = append(response.AssetResources, assetResourceModel)
-			} else {
-				assetResourceId := assetResourceModel.GetAssetResourceId()
-				assetResourcemask := req.GetAssetResourceUpdateMask()
-
-				if assetResourcemask == nil || len(assetResourcemask.GetPaths()) == 0 || !assetResourcemask.IsValid(assetResourceModel) {
-					return errors.New("Update Mask for AssetResource can't be empty or invalid")
-				}
-				assetResource, err := getByAssetResourceId(ctx, assetResourceId)
-				if err != nil {
-					return err
-				}
-				for _, field := range assetResourcemask.GetPaths() {
-					newValue := reflect.ValueOf(assetResourceModel).Elem().FieldByName(snakeToPascalCase(field))
-					reflect.ValueOf(assetResource).Elem().FieldByName(snakeToPascalCase(field)).Set(newValue)
-				}
-
-				assetResource.ModifiedBy = auth.CurrentUser(ctx).Email
-				assetResource.ModifiedAt = time.Now().UTC()
-
-				if err := validateAssetResourceEntity(assetResource); err != nil {
-					return err
-				}
-				if err := datastore.Put(ctx, assetResource); err != nil {
-					return err
-				}
-				response.AssetResources = append(response.AssetResources, assetResourceModel)
-			}
-		}
-
-		assetResourcesToDelete := req.GetAssetResourcesToDelete()
-		for _, assetResourceModel := range assetResourcesToDelete {
-			if err := datastore.Delete(ctx, &AssetResourceEntity{
-				AssetResourceId: assetResourceModel.GetAssetResourceId()}); err != nil {
-				return err
-			}
-		}
-		// If no error occurs, return nil
-		return nil
+		return err
 	}, nil)
 
-	if err != nil {
-		return nil, err
+	if err == nil {
+		return toModel(asset), nil
 	}
-
-	return response, nil
-
+	return nil, err
 }
 
 // Deletes the given Asset.
@@ -263,91 +167,14 @@ func (e *AssetHandler) List(ctx context.Context, in *proto.ListAssetsRequest) (*
 	return res, nil
 }
 
-// Given the asset Id get all the information required to generate asset configuration file in cel_ctl
 func (c *AssetHandler) GetAssetConfiguration(ctx context.Context, in *proto.GetAssetConfigurationRequest) (*proto.GetAssetConfigurationResponse, error) {
-	assetId := in.GetAssetId()
-	asset, err := getById(ctx, assetId)
+	// TODO: crbug/1322948 - Static file used for implementing & testing the auth
+	// in go binary, this method will be replaced by actual asset config from db
+	data, err := os.ReadFile("./connector_test.asset.textpb")
 	if err != nil {
 		return nil, err
 	}
-	res := &proto.AssetConfiguration{AssetId: assetId, AssetType: asset.AssetType}
-
-	query := datastore.NewQuery("AssetResourceEntity").Eq("AssetId", assetId)
-	var assetResourceEntites []*AssetResourceEntity
-	if err := datastore.GetAll(ctx, query, &assetResourceEntites); err != nil {
-		return nil, err
-	}
-
-	for _, assetResource := range assetResourceEntites {
-		resource, err := getResourceById(ctx, assetResource.ResourceId)
-		if err != nil {
-			return nil, err
-		}
-
-		res.Resources = append(
-			res.Resources,
-			&proto.AssetConfigurationResource{
-				ResourceId:      resource.ResourceId,
-				Description:     resource.Description,
-				OperatingSystem: resource.OperatingSystem,
-				AliasName:       assetResource.AliasName,
-				ResourceType:    resource.Type,
-				ResourceName:    resource.Name})
-	}
-	jsonBytes, _ := json.MarshalIndent(res, "", "    ")
-
-	return &proto.GetAssetConfigurationResponse{Config: string(jsonBytes)}, nil
-}
-
-// Given the resource Ids get all the information required to generate host configuration file in cel_ctl
-func (c *AssetHandler) GetHostConfiguration(ctx context.Context, in *proto.GetHostConfigurationRequest) (*proto.GetHostConfigurationResponse, error) {
-	resourceIds := in.ResourceIds
-
-	res := &proto.HostConfiguration{}
-
-	for _, resourceId := range resourceIds {
-		resource, err := getResourceById(ctx, resourceId)
-		if err != nil {
-			return nil, err
-		}
-
-		res.Resources = append(res.Resources, &proto.HostConfigurationResource{ResourceId: resource.ResourceId, ResourceName: resource.Name, ResourceImage: resource.Image})
-	}
-	jsonBytes, _ := json.MarshalIndent(res, "", "    ")
-
-	return &proto.GetHostConfigurationResponse{Config: string(jsonBytes)}, nil
-}
-
-// Based on different asset types there may be additional resources that must be created by default
-// necessary to generate the asset & host configuration files in cel_ctl
-func defaultResources(ctx context.Context, assetType string) ([]*proto.AssetResourceModel, error) {
-	var resourceData [][]string
-	switch assetType {
-	case "active_directory":
-		resourceData = [][]string{
-			{"network", "primary"},
-			{"ad_domain", "foo.example"},
-			{"domain_controller_machine", "win2008r2"},
-			{"user", "Joe"},
-		}
-		break
-	default:
-		resourceData = [][]string{}
-	}
-
-	var defaultResourcesToSave []*proto.AssetResourceModel
-	for _, data := range resourceData {
-		query := datastore.NewQuery("ResourceEntity").Eq("Type", data[0]).Limit(1)
-		var resources []*ResourceEntity
-		if err := datastore.GetAll(ctx, query, &resources); err != nil {
-			return nil, err
-		}
-
-		defaultResourcesToSave = append(defaultResourcesToSave,
-			&proto.AssetResourceModel{ResourceId: resources[0].ResourceId, AliasName: data[1]})
-	}
-
-	return defaultResourcesToSave, nil
+	return &proto.GetAssetConfigurationResponse{Config: string(data)}, nil
 }
 
 func getById(ctx context.Context, id string) (*AssetEntity, error) {

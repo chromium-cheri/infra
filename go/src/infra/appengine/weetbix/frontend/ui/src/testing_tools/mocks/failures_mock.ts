@@ -19,46 +19,43 @@ class ClusterFailureBuilder {
       realm: 'testproject/testrealm',
       testId: 'ninja://dir/test.param',
       variant: [],
+      presubmitRunCl: { host: 'clproject-review.googlesource.com', change: 123456, patchset: 7 },
       presubmitRunId: { system: 'cv', id: 'presubmitRunId' },
       presubmitRunOwner: 'user',
-      presubmitRunMode: 'FULL_RUN',
-      changelist: { host: 'clproject-review.googlesource.com', change: 123456, patchset: 7 },
       partitionTime: '2021-05-12T19:05:34',
       exonerations: null,
-      buildStatus: 'SUCCESS',
-      isBuildCritical: true,
       ingestedInvocationId: 'ingestedInvocationId',
+      isPresubmitCritical: true,
       isIngestedInvocationBlocked: false,
+      testRunIds: ['testRunId'],
+      isTestRunBlocked: false,
       count: 1,
     };
   }
   build(): ClusterFailure {
     return this.failure;
   }
-  ingestedInvocationBlocked() {
-    this.failure.isIngestedInvocationBlocked = true;
+  testRunBlocked() {
+    this.failure.isTestRunBlocked = true;
     return this;
   }
   notPresubmitCritical() {
-    this.failure.isBuildCritical = false;
+    this.failure.isPresubmitCritical = false;
     return this;
   }
-  buildFailed() {
-    this.failure.buildStatus = 'FAILURE';
-    return this;
-  }
-  dryRun() {
-    this.failure.presubmitRunMode = 'DRY_RUN';
+  ingestedInvocationBlocked() {
+    this.failure.isIngestedInvocationBlocked = true;
+    this.failure.isTestRunBlocked = true;
     return this;
   }
   exonerateOccursOnOtherCLs() {
-    this.failure.exonerations = [];
-    this.failure.exonerations.push({ reason: 'OCCURS_ON_OTHER_CLS' });
+    this.failure.exonerations = []
+    this.failure.exonerations.push({reason: 'OCCURS_ON_OTHER_CLS'})
     return this;
   }
   exonerateNotCritical() {
-    this.failure.exonerations = [];
-    this.failure.exonerations.push({ reason: 'NOT_CRITICAL' });
+    this.failure.exonerations = []
+    this.failure.exonerations.push({reason: 'NOT_CRITICAL'})
     return this;
   }
   withVariantGroups(key: string, value: string) {
@@ -70,10 +67,9 @@ class ClusterFailureBuilder {
     return this;
   }
   withoutPresubmit() {
-    this.failure.changelist = null;
+    this.failure.presubmitRunCl = null;
     this.failure.presubmitRunId = null;
     this.failure.presubmitRunOwner = null;
-    this.failure.presubmitRunMode = null;
     return this;
   }
 }
@@ -89,8 +85,8 @@ class FailureGroupBuilder {
       id: name,
       name,
       children: [],
-      criticalFailuresExonerated: 0,
       failures: 0,
+      testRunFailures: 0,
       invocationFailures: 0,
       presubmitRejects: 0,
       latestFailureTime: dayjs().toISOString(),
@@ -114,8 +110,8 @@ class FailureGroupBuilder {
     return this;
   }
 
-  withCriticalFailuresExonerated(criticalFailuresExonerated: number) {
-    this.failureGroup.criticalFailuresExonerated = criticalFailuresExonerated;
+  withTestRunFailures(testRunFailures: number) {
+    this.failureGroup.testRunFailures = testRunFailures;
     return this;
   }
 

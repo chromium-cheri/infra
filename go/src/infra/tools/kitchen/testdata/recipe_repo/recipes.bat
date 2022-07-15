@@ -1,2 +1,2 @@
 @echo off
-python3 "%~dp0recipes" %*
+python "%~dp0recipes" %*

@@ -45,13 +45,13 @@ const FailuresTableHead = ({
           </TableSortLabel>
         </TableCell>
         <TableCell
-          sortDirection={sortMetric === 'criticalFailuresExonerated' ? (isAscending ? 'asc' : 'desc') : false}
+          sortDirection={sortMetric === 'testRunFailures' ? (isAscending ? 'asc' : 'desc') : false}
           sx={{ cursor: 'pointer' }}>
           <TableSortLabel
-            active={sortMetric === 'criticalFailuresExonerated'}
+            active={sortMetric === 'testRunFailures'}
             direction={isAscending ? 'asc' : 'desc'}
-            onClick={() => toggleSort('criticalFailuresExonerated')}>
-              Presubmit-Blocking Failures Exonerated
+            onClick={() => toggleSort('testRunFailures')}>
+              Test Runs Failed
           </TableSortLabel>
         </TableCell>
         <TableCell
@@ -61,7 +61,7 @@ const FailuresTableHead = ({
             active={sortMetric === 'failures'}
             direction={isAscending ? 'asc' : 'desc'}
             onClick={() => toggleSort('failures')}>
-              Total Failures
+              Unexpected Failures
           </TableSortLabel>
         </TableCell>
         <TableCell

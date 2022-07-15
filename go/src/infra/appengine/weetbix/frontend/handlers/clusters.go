@@ -14,6 +14,7 @@ import (
 	"go.chromium.org/luci/server/router"
 	"go.chromium.org/luci/server/span"
 
+	"infra/appengine/weetbix/frontend/handlers/filter"
 	"infra/appengine/weetbix/internal/analysis"
 	"infra/appengine/weetbix/internal/clustering"
 	"infra/appengine/weetbix/internal/clustering/algorithms"
@@ -25,19 +26,16 @@ import (
 // ClusterCommon captures common cluster fields used in ClusterSummary
 // and Cluster.
 type ClusterCommon struct {
-	ClusterID                    clustering.ClusterID `json:"clusterId"`
-	CriticalFailuresExonerated1d analysis.Counts      `json:"criticalFailuresExonerated1d"`
-	CriticalFailuresExonerated3d analysis.Counts      `json:"criticalFailuresExonerated3d"`
-	CriticalFailuresExonerated7d analysis.Counts      `json:"criticalFailuresExonerated7d"`
-	PresubmitRejects1d           analysis.Counts      `json:"presubmitRejects1d"`
-	PresubmitRejects3d           analysis.Counts      `json:"presubmitRejects3d"`
-	PresubmitRejects7d           analysis.Counts      `json:"presubmitRejects7d"`
-	TestRunFails1d               analysis.Counts      `json:"testRunFailures1d"`
-	TestRunFails3d               analysis.Counts      `json:"testRunFailures3d"`
-	TestRunFails7d               analysis.Counts      `json:"testRunFailures7d"`
-	Failures1d                   analysis.Counts      `json:"failures1d"`
-	Failures3d                   analysis.Counts      `json:"failures3d"`
-	Failures7d                   analysis.Counts      `json:"failures7d"`
+	ClusterID          clustering.ClusterID `json:"clusterId"`
+	PresubmitRejects1d analysis.Counts      `json:"presubmitRejects1d"`
+	PresubmitRejects3d analysis.Counts      `json:"presubmitRejects3d"`
+	PresubmitRejects7d analysis.Counts      `json:"presubmitRejects7d"`
+	TestRunFails1d     analysis.Counts      `json:"testRunFailures1d"`
+	TestRunFails3d     analysis.Counts      `json:"testRunFailures3d"`
+	TestRunFails7d     analysis.Counts      `json:"testRunFailures7d"`
+	Failures1d         analysis.Counts      `json:"failures1d"`
+	Failures3d         analysis.Counts      `json:"failures3d"`
+	Failures7d         analysis.Counts      `json:"failures7d"`
 }
 
 // ClusterSummary provides a summary of a Weetbix cluster.
@@ -117,19 +115,16 @@ func (h *Handlers) listClustersInternal(ctx context.Context, projectID string, p
 
 func newClusterCommon(cs *analysis.ClusterSummary) ClusterCommon {
 	return ClusterCommon{
-		ClusterID:                    cs.ClusterID,
-		CriticalFailuresExonerated1d: cs.CriticalFailuresExonerated1d,
-		CriticalFailuresExonerated3d: cs.CriticalFailuresExonerated3d,
-		CriticalFailuresExonerated7d: cs.CriticalFailuresExonerated7d,
-		PresubmitRejects1d:           cs.PresubmitRejects1d,
-		PresubmitRejects3d:           cs.PresubmitRejects3d,
-		PresubmitRejects7d:           cs.PresubmitRejects7d,
-		TestRunFails1d:               cs.TestRunFails1d,
-		TestRunFails3d:               cs.TestRunFails3d,
-		TestRunFails7d:               cs.TestRunFails7d,
-		Failures1d:                   cs.Failures1d,
-		Failures3d:                   cs.Failures3d,
-		Failures7d:                   cs.Failures7d,
+		ClusterID:          cs.ClusterID,
+		PresubmitRejects1d: cs.PresubmitRejects1d,
+		PresubmitRejects3d: cs.PresubmitRejects3d,
+		PresubmitRejects7d: cs.PresubmitRejects7d,
+		TestRunFails1d:     cs.TestRunFails1d,
+		TestRunFails3d:     cs.TestRunFails3d,
+		TestRunFails7d:     cs.TestRunFails7d,
+		Failures1d:         cs.Failures1d,
+		Failures3d:         cs.Failures3d,
+		Failures7d:         cs.Failures7d,
 	}
 }
 
@@ -146,6 +141,86 @@ type ClusterMetrics struct {
 	// BugLink is the link to the bug associated with the cluster.
 	// Set only for rule-based clusters.
 	BugLink *BugLink `json:"bugLink"`
+}
+
+func newClusterMetrics(cm *analysis.ClusterMetrics) *ClusterMetrics {
+	return &ClusterMetrics{
+		ClusterID:               cm.ClusterID,
+		PresubmitRejects:        cm.PresubmitRejects,
+		IngestedInvocationFails: cm.IngestedInvocationFails,
+		TestRunFails:            cm.TestRunFails,
+		Failures:                cm.Failures,
+	}
+}
+
+// QueryClustersForFailures serves a GET request for /api/projects/:project/queryclusters.
+func (h *Handlers) QueryClustersForFailures(ctx *router.Context) {
+	projectID, projectCfg, ok := obtainProjectConfigOrError(ctx)
+	if !ok {
+		return
+	}
+	opts := analysis.DefaultClusterQueryOptions()
+	var err error
+	opts.Filter, err = filter.Parse(ctx.Request.URL.Query().Get("q"))
+	if err != nil {
+		http.Error(ctx.Writer, fmt.Sprintf("400: error parsing query string: %s", err), http.StatusBadRequest)
+		return
+	}
+	opts.SortBy = ctx.Request.URL.Query().Get("sortBy")
+	if opts.SortBy == "" {
+		opts.SortBy = "presubmitRejects"
+	}
+	opts.SortAscending = ctx.Request.URL.Query().Get("sortAscending") != ""
+	cs, err := h.queryClustersForFailuresInternal(ctx.Context, projectID, projectCfg, opts)
+	if err != nil {
+		logging.Errorf(ctx.Context, "Listing Clusters: %s", err)
+		http.Error(ctx.Writer, "Internal server error.", http.StatusInternalServerError)
+		return
+	}
+	respondWithJSON(ctx, cs)
+}
+
+func (h *Handlers) queryClustersForFailuresInternal(ctx context.Context, projectID string, projectCfg *compiledcfg.ProjectConfig, opts *analysis.ClusterQueryOptions) ([]*ClusterMetrics, error) {
+	ac, err := analysis.NewClient(ctx, h.cloudProject)
+	if err != nil {
+		return nil, err
+	}
+	defer func() {
+		if err := ac.Close(); err != nil {
+			logging.Warningf(ctx, "Closing analysis client: %v", err)
+		}
+	}()
+	clusters, err := ac.QueryClusters(ctx, projectID, opts)
+	if err != nil {
+		return nil, errors.Annotate(err, "query clusters for failures").Err()
+	}
+	var ids []string
+	for _, c := range clusters {
+		if c.ClusterID.IsBugCluster() {
+			ids = append(ids, c.ClusterID.ID)
+		}
+	}
+	rules, err := rules.ReadMany(span.Single(ctx), projectID, ids)
+	if err != nil {
+		return nil, errors.Annotate(err, "read rules").Err()
+	}
+	var ruleIndex int
+
+	result := []*ClusterMetrics{}
+	for _, c := range clusters {
+		cm := newClusterMetrics(c)
+		if c.ClusterID.IsBugCluster() {
+			rule := rules[ruleIndex]
+			cm.Title = rule.RuleDefinition
+			cm.BugLink = createBugLink(rule.BugID, projectCfg.Config)
+			ruleIndex++
+		} else {
+			cm.Title = suggestedClusterMetricsTitle(c, projectCfg)
+		}
+
+		result = append(result, cm)
+	}
+	return result, nil
 }
 
 func suggestedClusterSummaryTitle(cs *analysis.ClusterSummary, cfg *compiledcfg.ProjectConfig) string {
@@ -171,6 +246,33 @@ func suggestedClusterSummaryTitle(cs *analysis.ClusterSummary, cfg *compiledcfg.
 	default:
 		// Fallback for all other cases.
 		title = fmt.Sprintf("%s/%s", cs.ClusterID.Algorithm, cs.ClusterID.ID)
+	}
+	return title
+}
+
+func suggestedClusterMetricsTitle(cm *analysis.ClusterMetrics, cfg *compiledcfg.ProjectConfig) string {
+	var title string
+
+	// Ignore error, it is only returned if algorithm cannot be found.
+	alg, _ := algorithms.SuggestingAlgorithm(cm.ClusterID.Algorithm)
+	switch {
+	case alg != nil:
+		example := &clustering.Failure{
+			TestID: cm.ExampleTestID,
+			Reason: &weetbixpb.FailureReason{
+				PrimaryErrorMessage: cm.ExampleFailureReason.StringVal,
+			},
+		}
+		title = alg.ClusterTitle(cfg, example)
+	case cm.ClusterID.IsTestNameCluster():
+		// Fallback for old test name clusters.
+		title = cm.ExampleTestID
+	case cm.ClusterID.IsFailureReasonCluster():
+		// Fallback for old reason-based clusters.
+		title = cm.ExampleFailureReason.StringVal
+	default:
+		// Fallback for all other cases.
+		title = fmt.Sprintf("%s/%s", cm.ClusterID.Algorithm, cm.ClusterID.ID)
 	}
 	return title
 }

@@ -17,12 +17,12 @@ import (
 	"google.golang.org/protobuf/proto"
 	"google.golang.org/protobuf/types/known/structpb"
 
-	"infra/chromium/bootstrapper/clients/gclient"
-	"infra/chromium/bootstrapper/clients/gerrit"
-	"infra/chromium/bootstrapper/clients/gitiles"
+	"infra/chromium/bootstrapper/gclient"
+	"infra/chromium/bootstrapper/gerrit"
+	"infra/chromium/bootstrapper/gitiles"
 )
 
-type GclientGetter func(ctx context.Context) (*gclient.Client, error)
+type GclientGetter func() (*gclient.Client, error)
 
 // BuildBootstrapper provides the functionality for computing the build
 // that the bootstrapped executable receives as input.
@@ -180,7 +180,7 @@ func (b *BuildBootstrapper) getDependencyConfig(ctx context.Context, input *Inpu
 		return nil, err
 	}
 
-	gclient, err := b.gclientGetter(ctx)
+	gclient, err := b.gclientGetter()
 	if err != nil {
 		return nil, errors.Annotate(err, "failed to get gclient").Err()
 	}
