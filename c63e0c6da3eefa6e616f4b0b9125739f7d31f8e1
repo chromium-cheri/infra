@@ -105,6 +105,24 @@
       "parentUuid": "cc2ae39c_9c541a7f",
       "revId": "c63e0c6da3eefa6e616f4b0b9125739f7d31f8e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b069f4a_d9192a60",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 505,
+      "author": {
+        "id": 1326157
+      },
+      "writtenOn": "2022-07-15T17:37:44Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5347d21a_4012f11d",
+      "revId": "c63e0c6da3eefa6e616f4b0b9125739f7d31f8e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
