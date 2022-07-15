@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7ffc40e_50bb3101",
+        "filename": "go/src/infra/cros/recovery/internal/components/adb/adb.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2022-07-15T01:26:44Z",
+      "side": 1,
+      "message": "This is a bit confusing matter. Yes, adb is acronym for \"Android Debug Bridge\". Looking in other go wrappers and here (go/go-style/decisions#initialisms) I agreed that \u0027adb\u0027 should have the same case (capital as \u0027ADB\u0027) in the function names. But from other hand, \u0027adb\u0027 is also a binary which is executed from shell (like \u0027grep\u0027 or \u0027ps\u0027 in Linux which are also acronyms). From logging perspective (not Golang naming convention), it would look awkward to write \u0027GREP\u0027 or \u0027PS\u0027 to logs. Same applies to \u0027adb\u0027. For example, here https://developer.android.com/studio/command-line/adb all references to \u0027adb\u0027 in context of shell command or running binary (e.g. adb server) are lower case.",
+      "parentUuid": "ae57f3b1_968a66fe",
+      "range": {
+        "startLine": 76,
+        "startChar": 13,
+        "endLine": 76,
+        "endChar": 16
+      },
+      "revId": "92a96bd3449042f16ee62a2271523a088ba11860",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7b34c40f_749cfc6e",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "06a44568_414310ad",
+        "filename": "go/src/infra/cros/recovery/internal/components/adb/adb.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2022-07-15T01:26:44Z",
+      "side": 1,
+      "message": "I am not sure that logging should follow specific Golang naming conventions. adb is a shell command similar to \u0027ps\u0027, \u0027grep\u0027, etc. For example, logging something like \"GREP version\" could be confusing. Same applies to adb binary.",
+      "parentUuid": "7b34c40f_749cfc6e",
+      "range": {
+        "startLine": 86,
+        "startChar": 13,
+        "endLine": 86,
+        "endChar": 16
+      },
+      "revId": "92a96bd3449042f16ee62a2271523a088ba11860",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3d5a0c31_ce6dbaf5",
@@ -77,6 +125,30 @@
       "writtenOn": "2022-07-14T23:55:40Z",
       "side": 1,
       "message": "nit: please what is the waiting time it is if that is const of one function please keep it inside so it will be more clear than outside.",
+      "range": {
+        "startLine": 22,
+        "startChar": 1,
+        "endLine": 22,
+        "endChar": 24
+      },
+      "revId": "92a96bd3449042f16ee62a2271523a088ba11860",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07bf46ab_681a30bf",
+        "filename": "go/src/infra/cros/recovery/internal/components/adb/harness.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2022-07-15T01:26:44Z",
+      "side": 1,
+      "message": "Done. However, I don\u0027t think it makes big difference in readability of having constants at package level vs function in this particular case. A \u0027maxWaitForDeviceSeconds\u0027 value is related to the \u0027adbWaitForDeviceCmd\u0027 command and it also makes sense to have them placed together.",
+      "parentUuid": "3d5a0c31_ce6dbaf5",
       "range": {
         "startLine": 22,
         "startChar": 1,

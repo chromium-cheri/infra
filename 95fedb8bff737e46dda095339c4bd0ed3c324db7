@@ -288,6 +288,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "96ef1306_bb22ad32",
+        "filename": "go/src/infra/cros/recovery/internal/components/android/adb.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2022-07-15T01:26:44Z",
+      "side": 1,
+      "message": "hmm, it was done in patchset #2.\n\nhttps://chromium-review.googlesource.com/c/infra/infra/+/3761698/1..2/go/src/infra/cros/recovery/internal/components/adb/adb.go#b47",
+      "parentUuid": "c5154c33_b0a39fb9",
+      "range": {
+        "startLine": 47,
+        "startChar": 13,
+        "endLine": 47,
+        "endChar": 21
+      },
+      "revId": "95fedb8bff737e46dda095339c4bd0ed3c324db7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "77f9996a_9f928e66",
@@ -349,6 +373,30 @@
       "side": 1,
       "message": "here it implementation https://screenshot.googleplex.com/7NLSDcfsptdYSEB and that is part of interface https://source.corp.google.com/chromium_infra/go/src/infra/cros/recovery/internal/components/components.go;l\u003d16",
       "parentUuid": "83cb3bae_0b038dc2",
+      "range": {
+        "startLine": 54,
+        "startChar": 33,
+        "endLine": 54,
+        "endChar": 37
+      },
+      "revId": "95fedb8bff737e46dda095339c4bd0ed3c324db7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b41fe1f_7255e372",
+        "filename": "go/src/infra/cros/recovery/internal/components/android/adb.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2022-07-15T01:26:44Z",
+      "side": 1,
+      "message": "Runner implementation appends arguments to the given command.\n\nfullCmd +\u003d \" \" + strings.Join(args, \" \")\n\nIt does not interpolate arguments into the given command. \n\nSo to make it work the runner should be called as\n\nrun(.., \"adb\", \u003csplit arguments in order\u003e)\n\nMy implementation has all supported shell commands defined in one place as constants. To pass arguments to runner, I need to split the commands into a list of arguments like\n\nadbGetStateArgument \u003d \"get-state\"\nadbGetPathArgument \u003d \"get-path\"\n...\n\nand call\n\nrun(.., \"adb\", \"-s\", \u003cserialNumber\u003e, adbGetStateArgument)\n\nI think it reduces readability and could make passing commands like \"adb -s %s shell su root whoami\u003e/dev/null 2\u003e\u00261; echo $?\" more error-prone\n\nWhat is a benefit of calling run(..., cmd, args...) over preparing and passing the command?",
+      "parentUuid": "e9f7dc4d_cc00de27",
       "range": {
         "startLine": 54,
         "startChar": 33,
@@ -467,6 +515,30 @@
       "side": 1,
       "message": "same as above",
       "parentUuid": "c3f17dbf_84bb23c3",
+      "range": {
+        "startLine": 64,
+        "startChar": 36,
+        "endLine": 64,
+        "endChar": 40
+      },
+      "revId": "95fedb8bff737e46dda095339c4bd0ed3c324db7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58d0e055_c6ca6b3a",
+        "filename": "go/src/infra/cros/recovery/internal/components/android/adb.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2022-07-15T01:26:44Z",
+      "side": 1,
+      "message": "Why a command cannot be prepared before calling runner?\nA bunch of existing functions doing the same. For example, http://cs/chromium_infra/go/src/infra/cros/recovery/internal/execs/servo/servo_updater.go;l\u003d129;rcl\u003de07e2dbc7ab45390aac1edc86d914277a90be8bf",
+      "parentUuid": "44e54577_653711ce",
       "range": {
         "startLine": 64,
         "startChar": 36,
@@ -808,6 +880,30 @@
       "side": 1,
       "message": "please add link to the description as supported people may not know the android to support the code.",
       "parentUuid": "5b55ad27_ec5e07ae",
+      "range": {
+        "startLine": 47,
+        "startChar": 18,
+        "endLine": 47,
+        "endChar": 53
+      },
+      "revId": "95fedb8bff737e46dda095339c4bd0ed3c324db7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f90a613_72724554",
+        "filename": "go/src/infra/cros/recovery/internal/components/android/device_info.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2022-07-15T01:26:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b514ff46_c45aa9f9",
       "range": {
         "startLine": 47,
         "startChar": 18,
