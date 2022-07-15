@@ -1885,6 +1885,22 @@ func crosRepairActions() map[string]*Action {
 			},
 			ExecName: "sample_pass",
 		},
+		"Perform RPM config verification for audit tasks": {
+			Docs: []string{
+				"Verify if RPM verification is required fo setup",
+				"Setup with PD control temprarely excluded from testing.",
+			},
+			Dependencies: []string{
+				"dut_servo_host_present",
+				"has_rpm_info",
+				"servod_echo",
+				// For audit tests, we do not require the servo to have PD control.
+				// For that reason, the dependency below is excluded.
+				//
+				// "Setup does't have Servo PD control"
+			},
+			ExecName: "sample_pass",
+		},
 		"Setup has Servo PD control": {
 			Docs: []string{
 				"Verify that servo has build in PD control.",
