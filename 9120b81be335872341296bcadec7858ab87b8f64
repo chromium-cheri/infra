@@ -221,6 +221,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff1f2b02_3126e79d",
+        "filename": "recipes/recipes/update_submodules_mirror.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2022-07-15T15:34:44Z",
+      "side": 1,
+      "message": "adding refs/heads/main as default of ref_patterns\nremoving refs for builders in next CL",
+      "parentUuid": "e15b992a_d9073282",
+      "range": {
+        "startLine": 36,
+        "startChar": 5,
+        "endLine": 36,
+        "endChar": 9
+      },
+      "revId": "9120b81be335872341296bcadec7858ab87b8f64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e1204fdd_6a0dd109",
