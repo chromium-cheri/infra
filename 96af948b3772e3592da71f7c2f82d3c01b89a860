@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8b634d2_d9f4e2f4",
+        "filename": "go/src/infra/cros/recovery/internal/execs/android/associated_host_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-07-15T00:17:50Z",
+      "side": 1,
+      "message": "If you don\u0027t want to hardcode vendor key path in adb package, then you probably want to make it a string actionArgs so you can access it from here like:\n```\nactionArgs :\u003d info.GetActionArgs(ctx)\nactionArgs.AsString(ctx, \"adb_key_path\", \"some_default_path\")\n```\n\nAnd then in the android plan config you can customize it for the check action in the way like:\n```\nExecExtraArgs: []string{\n    \"adb_key_path:/some/example/path\"\n}\n```",
+      "revId": "96af948b3772e3592da71f7c2f82d3c01b89a860",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd585247_e70cac9f",
+        "filename": "go/src/infra/cros/recovery/internal/execs/android/associated_host_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-07-15T00:17:50Z",
+      "side": 1,
+      "message": "Use above mentioned method to handle actionArgs and key.",
+      "revId": "96af948b3772e3592da71f7c2f82d3c01b89a860",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37e884a0_855b2bd8",
+        "filename": "go/src/infra/cros/recovery/internal/execs/android/associated_host_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-07-15T00:17:50Z",
+      "side": 1,
+      "message": "Consider moving main logic of this to `components/cros` and pass runner to it, so that we can avoid duplicated code block by call and pass runner to new function from here and cros_exec.",
+      "revId": "96af948b3772e3592da71f7c2f82d3c01b89a860",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
