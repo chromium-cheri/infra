@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f660b87_b8900a61",
+        "filename": "go/src/infra/libs/cipkg/builtins/fetchurl.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2022-07-15T04:33:30Z",
+      "side": 1,
+      "message": "Maybe...if some derivation switch the user during the build. I can\u0027t think of a use case but setting it to 0111 should do no harm.",
+      "parentUuid": "f485057d_33ca14c8",
+      "revId": "687c77348a3b4edf48d5dc0e42a72762e5b34d41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "37e611fe_7003abd2",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c29ebcd_3b8b36ea",
+        "filename": "go/src/infra/libs/cipkg/builtins/import.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2022-07-15T04:33:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "37e611fe_7003abd2",
+      "revId": "687c77348a3b4edf48d5dc0e42a72762e5b34d41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f77face4_81e8e1f5",
@@ -48,6 +84,24 @@
       "writtenOn": "2022-07-15T00:15:40Z",
       "side": 1,
       "message": "typo? (missing \u0027d\u0027)",
+      "revId": "687c77348a3b4edf48d5dc0e42a72762e5b34d41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24644b7b_f8a29807",
+        "filename": "go/src/infra/libs/cipkg/generator.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2022-07-15T04:33:30Z",
+      "side": 1,
+      "message": "Ooops, thanks.",
+      "parentUuid": "f77face4_81e8e1f5",
       "revId": "687c77348a3b4edf48d5dc0e42a72762e5b34d41",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -71,6 +125,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9565a343_7e8513be",
+        "filename": "go/src/infra/tools/pkgbuild/cmd/edge/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2022-07-15T04:33:30Z",
+      "side": 1,
+      "message": "(bleeding) edge version because it\u0027s a rolling release.",
+      "parentUuid": "b17c72f8_ffac3a41",
+      "revId": "687c77348a3b4edf48d5dc0e42a72762e5b34d41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "04548cb0_431b96d1",
         "filename": "go/src/infra/tools/pkgbuild/pkg/stdenv/common.go",
         "patchSetId": 4
@@ -82,6 +154,24 @@
       "writtenOn": "2022-07-15T00:15:40Z",
       "side": 1,
       "message": "Maybe these package versions should be constants somewhere, to improve readability / ease of upgrade?",
+      "revId": "687c77348a3b4edf48d5dc0e42a72762e5b34d41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa1aa017_9cc843db",
+        "filename": "go/src/infra/tools/pkgbuild/pkg/stdenv/common.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2022-07-15T04:33:30Z",
+      "side": 1,
+      "message": "Done. I prefer to generate the rootfs as a single package in the future so these versions can be part of the package definition instead of spreading in dependencies.",
+      "parentUuid": "04548cb0_431b96d1",
       "revId": "687c77348a3b4edf48d5dc0e42a72762e5b34d41",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

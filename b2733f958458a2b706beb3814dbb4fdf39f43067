@@ -16,6 +16,24 @@
       "message": "Considering the complexity of setup.sh, maybe we should rethink whether we want to use bash script as the general purpose build script. I\u0027m thinking using python script as a replacement. NOTE: It won\u0027t affect our package level build script written in bash. They will be executed from general purpose build script as a normal script.",
       "revId": "b2733f958458a2b706beb3814dbb4fdf39f43067",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a12c4464_d85ad973",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2022-07-15T04:33:30Z",
+      "side": 1,
+      "message": "Replaced it with python scripts",
+      "parentUuid": "8c84a9f2_03524a14",
+      "revId": "b2733f958458a2b706beb3814dbb4fdf39f43067",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
