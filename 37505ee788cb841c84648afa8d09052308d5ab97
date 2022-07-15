@@ -139,6 +139,24 @@
       "parentUuid": "4fb97e5b_dde3ad50",
       "revId": "37505ee788cb841c84648afa8d09052308d5ab97",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51cd37fc_46db8043",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/commands/dns/dns.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-07-15T00:34:41Z",
+      "side": 1,
+      "message": "I guess it doesn\u0027t make a difference here. Let\u0027s not use an alias then.\n\nI was under the impression that the code below would not work because the type of the function literal `func () error { return fmt.Errorf(\"aaaa\") }` is not exactly the same as `t`.\n\nBut that is not true.\n\n```\nimport (\n        \"fmt\"\n)\n\ntype t func () error\n\nfunc g(f t) t {\n        return f\n}\n\nfunc main() {\n        _ \u003d g(func () error { return fmt.Errorf(\"aaaa\") })\n        fmt.Printf(\"hi\\n\")\n}\n```",
+      "parentUuid": "69128323_f2282160",
+      "revId": "37505ee788cb841c84648afa8d09052308d5ab97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
