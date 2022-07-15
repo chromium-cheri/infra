@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "66cd72e7_5def28be",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1893,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-07-15T21:44:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77fcad7e_ecfc6672",
+      "revId": "1de883e77271673cafef5899938742097a106302",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e2e826bc_16c0abba",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-07-15T20:26:05Z",
       "side": 1,
       "message": "Should `has_rpm_info` be condition or dependency?\n\nI think the question is for DUT without RPM(e.g. high touch lab don\u0027t have that) do we want the action fail or just skip?",
+      "revId": "1de883e77271673cafef5899938742097a106302",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7cfa0e2_f8b63d75",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1894,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-07-15T21:44:57Z",
+      "side": 1,
+      "message": "I am making it neither. Since we\u0027re deciding to run an audit task, I think we should let the task fail if the rpm info is not there.\n\nI added this as a commented out condition with an explanation.",
+      "parentUuid": "e2e826bc_16c0abba",
       "revId": "1de883e77271673cafef5899938742097a106302",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
