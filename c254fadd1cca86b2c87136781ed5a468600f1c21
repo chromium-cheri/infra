@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfaee021_99a23192",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/commands/dns/dns.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-07-15T22:32:03Z",
+      "side": 1,
+      "message": "I think the very first thing that we should do, in a separate CL, is make this loop deterministic by sorting the keys first and using that to iterate.",
+      "range": {
+        "startLine": 143,
+        "startChar": 1,
+        "endLine": 143,
+        "endChar": 37
+      },
+      "revId": "c254fadd1cca86b2c87136781ed5a468600f1c21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
