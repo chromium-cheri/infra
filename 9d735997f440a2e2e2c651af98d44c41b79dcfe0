@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95ef0c6d_272baf0f",
+        "filename": "go/src/infra/appengine/weetbix/internal/aip/datamodel.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-07-15T04:36:51Z",
+      "side": 1,
+      "message": "nit: This doesn\u0027t read correctly",
+      "range": {
+        "startLine": 24,
+        "startChar": 4,
+        "endLine": 24,
+        "endChar": 42
+      },
+      "revId": "9d735997f440a2e2e2c651af98d44c41b79dcfe0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c2947ff_460c40aa",
+        "filename": "go/src/infra/appengine/weetbix/internal/aip/datamodel_builder.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-07-15T04:36:51Z",
+      "side": 1,
+      "message": "nit: doesn\u0027t read correctly",
+      "range": {
+        "startLine": 27,
+        "startChar": 3,
+        "endLine": 27,
+        "endChar": 27
+      },
+      "revId": "9d735997f440a2e2e2c651af98d44c41b79dcfe0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ae1a2c6_04f601bf",
+        "filename": "go/src/infra/appengine/weetbix/internal/aip/filter_generator_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-07-15T04:36:51Z",
+      "side": 1,
+      "message": "nit: wrong name?",
+      "range": {
+        "startLine": 15,
+        "startChar": 9,
+        "endLine": 15,
+        "endChar": 22
+      },
+      "revId": "9d735997f440a2e2e2c651af98d44c41b79dcfe0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a62196d_f1fb0ffa",
+        "filename": "go/src/infra/appengine/weetbix/internal/aip/orderby_generator.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-07-15T04:36:51Z",
+      "side": 1,
+      "message": "nit: in JS you put the defaults first and the updates after, e.g.\n\nObject.extend(defaults, config);\n{...defaults, key: value};\n\nNot sure if this is JS only or a general convention, but in the absence of other examples from Go, maybe consider switching the order here.",
+      "range": {
+        "startLine": 17,
+        "startChar": 27,
+        "endLine": 17,
+        "endChar": 66
+      },
+      "revId": "9d735997f440a2e2e2c651af98d44c41b79dcfe0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff685ba4_8908696b",
+        "filename": "go/src/infra/appengine/weetbix/internal/aip/orderby_parser.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-07-15T04:36:51Z",
+      "side": 1,
+      "message": "Do you need to document that names must match \\w character class?",
+      "revId": "9d735997f440a2e2e2c651af98d44c41b79dcfe0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
