@@ -175,6 +175,33 @@ func suggestedClusterSummaryTitle(cs *analysis.ClusterSummary, cfg *compiledcfg.
 	return title
 }
 
+func suggestedClusterMetricsTitle(cm *analysis.ClusterMetrics, cfg *compiledcfg.ProjectConfig) string {
+	var title string
+
+	// Ignore error, it is only returned if algorithm cannot be found.
+	alg, _ := algorithms.SuggestingAlgorithm(cm.ClusterID.Algorithm)
+	switch {
+	case alg != nil:
+		example := &clustering.Failure{
+			TestID: cm.ExampleTestID,
+			Reason: &weetbixpb.FailureReason{
+				PrimaryErrorMessage: cm.ExampleFailureReason.StringVal,
+			},
+		}
+		title = alg.ClusterTitle(cfg, example)
+	case cm.ClusterID.IsTestNameCluster():
+		// Fallback for old test name clusters.
+		title = cm.ExampleTestID
+	case cm.ClusterID.IsFailureReasonCluster():
+		// Fallback for old reason-based clusters.
+		title = cm.ExampleFailureReason.StringVal
+	default:
+		// Fallback for all other cases.
+		title = fmt.Sprintf("%s/%s", cm.ClusterID.Algorithm, cm.ClusterID.ID)
+	}
+	return title
+}
+
 // Cluster is the type provided by the GetCluster response.
 type Cluster struct {
 	ClusterCommon
