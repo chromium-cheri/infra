@@ -86,6 +86,24 @@
       "message": "Consider moving main logic of this to `components/cros` and pass runner to it, so that we can avoid duplicated code block by call and pass runner to new function from here and cros_exec.",
       "revId": "96af948b3772e3592da71f7c2f82d3c01b89a860",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8b6fc05_5dcc5d81",
+        "filename": "go/src/infra/cros/recovery/internal/execs/android/associated_host_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2022-07-15T19:24:11Z",
+      "side": 1,
+      "message": "Done. Please review.",
+      "parentUuid": "37e884a0_855b2bd8",
+      "revId": "96af948b3772e3592da71f7c2f82d3c01b89a860",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
