@@ -4,8 +4,9 @@
 
 from recipe_engine.post_process import DropExpectation, StatusFailure
 from recipe_engine.recipe_api import Property
+from textwrap import dedent
 
-DEPS = ['qemu', 'recipe_engine/path']
+DEPS = ['qemu', 'recipe_engine/path', 'recipe_engine/raw_io']
 
 PYTHON_VERSION_COMPATIBILITY = 'PY3'
 
@@ -17,5 +18,5 @@ def RunSteps(api):
 
 
 def GenTests(api):
-  yield (api.test('Test qemu init') + api.post_process(StatusFailure) +
+  yield (api.test('Test create_disk fail') + api.post_process(StatusFailure) +
          api.post_process(DropExpectation))
