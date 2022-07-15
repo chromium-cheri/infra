@@ -16,6 +16,92 @@
       "message": "Thank you for addressing the details",
       "revId": "b8883e9a65671150720aa323eca303927e052bd8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2208a0e8_f82899da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-07-15T18:22:50Z",
+      "side": 1,
+      "message": "LGTM % comments, feel free to merge with changes\n\nThank you for addressing previous comments.",
+      "revId": "b8883e9a65671150720aa323eca303927e052bd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8df86ac6_0c9cccbb",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/ro_vpd_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-07-15T18:22:50Z",
+      "side": 1,
+      "message": "please use name of function `is RO_VPD sku_number required`",
+      "range": {
+        "startLine": 23,
+        "startChar": 32,
+        "endLine": 23,
+        "endChar": 61
+      },
+      "revId": "b8883e9a65671150720aa323eca303927e052bd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "875d7e2f_70063da7",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/ro_vpd_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-07-15T18:22:50Z",
+      "side": 1,
+      "message": "please use annotate with name of method to better triage failure issue `verify sku_number in RO_VPD`",
+      "range": {
+        "startLine": 36,
+        "startChar": 31,
+        "endLine": 36,
+        "endChar": 59
+      },
+      "revId": "b8883e9a65671150720aa323eca303927e052bd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac7ffaff_1ae173a8",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/ro_vpd_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-07-15T18:22:50Z",
+      "side": 1,
+      "message": "please use `set fake sku_number: fake value is not specified`",
+      "range": {
+        "startLine": 49,
+        "startChar": 24,
+        "endLine": 49,
+        "endChar": 52
+      },
+      "revId": "b8883e9a65671150720aa323eca303927e052bd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
