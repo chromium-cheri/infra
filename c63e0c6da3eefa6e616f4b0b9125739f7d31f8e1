@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f78c98df_497a5ec9",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 1324403
+      },
+      "writtenOn": "2022-07-15T17:35:36Z",
+      "side": 1,
+      "message": "Yeah, I don\u0027t know why \"debug file\" was chosen originally but it\u0027s called that everywhere in the Breakpad/CrashPad/Crash internal code.",
+      "parentUuid": "43cb41ac_329bb679",
+      "range": {
+        "startLine": 486,
+        "startChar": 6,
+        "endLine": 486,
+        "endChar": 19
+      },
+      "revId": "c63e0c6da3eefa6e616f4b0b9125739f7d31f8e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cc2ae39c_9c541a7f",
         "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
         "patchSetId": 2
@@ -61,6 +85,24 @@
       "writtenOn": "2022-07-15T17:28:31Z",
       "side": 1,
       "message": "just to make sure I understand: In the example (L499), the debugFilename should be `blkid`, right?",
+      "revId": "c63e0c6da3eefa6e616f4b0b9125739f7d31f8e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5347d21a_4012f11d",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 505,
+      "author": {
+        "id": 1324403
+      },
+      "writtenOn": "2022-07-15T17:35:36Z",
+      "side": 1,
+      "message": "Yes that symbol would be identified as debug_id\u003dF4F6FA6CCBDEF455039C8DE869C8A2F40, debug_file\u003dblkid in the Crash symbol database.",
+      "parentUuid": "cc2ae39c_9c541a7f",
       "revId": "c63e0c6da3eefa6e616f4b0b9125739f7d31f8e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
