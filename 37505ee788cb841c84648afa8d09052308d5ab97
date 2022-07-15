@@ -157,6 +157,24 @@
       "parentUuid": "69128323_f2282160",
       "revId": "37505ee788cb841c84648afa8d09052308d5ab97",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22ca45c6_fedc510c",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/commands/dns/dns.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2022-07-15T13:46:03Z",
+      "side": 1,
+      "message": "warning: irrelevant/mostly just curious digging on my part below. not needed to review but typed it up since i learned something\n\nI also was thinking what you were, but the stack overflow cleared it up [1]. Specifically when checking for type match, if one of the types is named and the other is unnamed, then the language is just looking at the underlying representation. \n\nSo in your example, func g is looking for an input of the *named type* t, and you pass in an a function with an *unnamed type* with the same underlying representation, which is okay.\n\n\n```\nimport (\n\t\"fmt\"\n)\n\n// define two distinct types with same representation\ntype t func() error\ntype s func() error\n\nfunc g(f t) t {\n\treturn f\n}\n\nfunc main() {\n\tvar s_func s // s_func is *named type*\n\ts_func \u003d func() error { return fmt.Errorf(\"aaaa\") }\n\n\t_ \u003d g(s_func) // `cannot use s_func (variable of type s) as type t in argument to g`. \n\tfmt.Printf(\"hi\\n\")\n}\n```\n\nI can break your example by specifically assigning the input to g as a *named type*. Now function g is looking for a named type t, and we pass in a named type s, which breaks.\n\n[1] https://stackoverflow.com/a/19334952",
+      "parentUuid": "51cd37fc_46db8043",
+      "revId": "37505ee788cb841c84648afa8d09052308d5ab97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
