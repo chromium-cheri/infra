@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b52daa0c_384c52ee",
+        "filename": "go/src/infra/cros/recovery/internal/execs/android/associated_host_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2022-07-15T02:09:13Z",
+      "side": 1,
+      "message": "I am going to pass just one \"extra argument\". There is no need to map it to a key and it can be passed like\n\nExecExtraArgs: []string{\n    \"/path/to/vendor/key\"\n}\n\nA similar example:\nhttp://cs/chromium_infra/go/src/infra/cros/recovery/config/config_cros_repair.go;l\u003d686-689;rcl\u003de07e2dbc7ab45390aac1edc86d914277a90be8bf\nhttp://cs/chromium_infra/go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go;l\u003d128-143;rcl\u003de07e2dbc7ab45390aac1edc86d914277a90be8bf",
+      "parentUuid": "f8b634d2_d9f4e2f4",
+      "revId": "96af948b3772e3592da71f7c2f82d3c01b89a860",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cd585247_e70cac9f",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-07-15T00:17:50Z",
       "side": 1,
       "message": "Use above mentioned method to handle actionArgs and key.",
+      "revId": "96af948b3772e3592da71f7c2f82d3c01b89a860",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b43023a9_27a83dc9",
+        "filename": "go/src/infra/cros/recovery/internal/execs/android/associated_host_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2022-07-15T02:09:13Z",
+      "side": 1,
+      "message": "Same as above. Vendor key will be passed as\n\nExecExtraArgs: []string{\n    \"/path/to/vendor/key\"\n}",
+      "parentUuid": "cd585247_e70cac9f",
       "revId": "96af948b3772e3592da71f7c2f82d3c01b89a860",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
