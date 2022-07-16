@@ -118,6 +118,114 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ae575ee1_5639db89",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-07-16T00:56:03Z",
+      "side": 1,
+      "message": "defer the close after checking the error.\n\nIf there\u0027s an error, the returned client is usually nil so this would usually result in a panic before the error check.",
+      "revId": "ee6ac1bdca790ce82db9d6e62d3315ac97758b6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "040f1aa9_e88fa0d0",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-07-16T00:56:03Z",
+      "side": 1,
+      "message": "suggest making the flag `archiveServerAddress` which has a value like `127.0.0.1:1234`.\n\nReason being 1. saves you from doing Sprintf here. 2. gives more flexibility for binding to an address.  The user can either pass `:1234` or `127.0.0.1:1234` or some other thing.  Binding specific IPs may be useful.",
+      "range": {
+        "startLine": 66,
+        "startChar": 47,
+        "endLine": 66,
+        "endChar": 64
+      },
+      "revId": "ee6ac1bdca790ce82db9d6e62d3315ac97758b6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd2bdd9a_561bae5a",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-07-16T00:56:03Z",
+      "side": 1,
+      "message": "high level comment:\n\nI think this could have improved readability if it was structured like (pseudocode for example, not working as is):\n\n```\n func downloadHandler(...) {\n  switch r.method {\n   case HEAD:\n    handleHead(...)\n   case GET:\n    handleHead(...)\n    handleBody(...)\n   default:\n    // print error, etc\n   }\n  }\n ```",
+      "revId": "ee6ac1bdca790ce82db9d6e62d3315ac97758b6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9679d6e8_9b218824",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-07-16T00:56:03Z",
+      "side": 1,
+      "message": "Can simplify a little using http.Error\n\nhttps://pkg.go.dev/net/http#Error\n\nnot important, up to you",
+      "revId": "ee6ac1bdca790ce82db9d6e62d3315ac97758b6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2508c2b_0e094f6e",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-07-16T00:56:03Z",
+      "side": 1,
+      "message": "nit: be consistent.  Sometimes you fmt then log and sometimes you log then fmt",
+      "revId": "ee6ac1bdca790ce82db9d6e62d3315ac97758b6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bba82f38_faf673c4",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-07-16T00:56:03Z",
+      "side": 1,
+      "message": "should avoid checking error strings in code.\n\nThe error should be a known type so you should check that:\n\nhttps://pkg.go.dev/cloud.google.com/go/storage#ObjectHandle.Attrs\n\ncheck errors pkg for error checking functions.\n\nAdd the special error type to the Attrs interface method comment, since unfortunately Go\u0027s typing doesn\u0027t help with these details.",
+      "revId": "ee6ac1bdca790ce82db9d6e62d3315ac97758b6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "35021e27_c22d708b",
         "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
         "patchSetId": 22
@@ -134,6 +242,52 @@
         "startChar": 0,
         "endLine": 117,
         "endChar": 34
+      },
+      "revId": "ee6ac1bdca790ce82db9d6e62d3315ac97758b6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fac2e2a3_4e2859e5",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-07-16T00:56:03Z",
+      "side": 1,
+      "message": "nit: can delete \"To\" from name,",
+      "range": {
+        "startLine": 129,
+        "startChar": 3,
+        "endLine": 129,
+        "endChar": 27
+      },
+      "revId": "ee6ac1bdca790ce82db9d6e62d3315ac97758b6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "addc8162_a4c7244f",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-07-16T00:56:03Z",
+      "side": 1,
+      "message": "nit: bucket+objectPath seems to be a good candidate to wrap into a struct, like\n\n```\n type gsObjectName struct {\n  bucket\n  path\n }\n```\n\nprobably can be defined in gs.go too",
+      "range": {
+        "startLine": 154,
+        "startChar": 27,
+        "endLine": 154,
+        "endChar": 59
       },
       "revId": "ee6ac1bdca790ce82db9d6e62d3315ac97758b6f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
@@ -226,6 +380,86 @@
         "startChar": 37,
         "endLine": 56,
         "endChar": 39
+      },
+      "revId": "ee6ac1bdca790ce82db9d6e62d3315ac97758b6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c88b381d_1c3274f4",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main_test.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-07-16T00:56:03Z",
+      "side": 1,
+      "message": "Run subtests like:\n\nhttps://pkg.go.dev/testing#hdr-Subtests_and_Sub_benchmarks\nhttps://github.com/golang/go/wiki/TableDrivenTests",
+      "revId": "ee6ac1bdca790ce82db9d6e62d3315ac97758b6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae6829ef_6bb952b4",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main_test.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-07-16T00:56:03Z",
+      "side": 1,
+      "message": "guocb, didn\u0027t we have something like this that I asked you about?  double slashes in download path",
+      "range": {
+        "startLine": 137,
+        "startChar": 25,
+        "endLine": 137,
+        "endChar": 27
+      },
+      "revId": "ee6ac1bdca790ce82db9d6e62d3315ac97758b6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "732af75d_ebb13c00",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main_test.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-07-16T00:56:03Z",
+      "side": 1,
+      "message": "keep the type together with its methods",
+      "revId": "ee6ac1bdca790ce82db9d6e62d3315ac97758b6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b67f60d2_94d4bf0f",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/signal.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-07-16T00:56:03Z",
+      "side": 1,
+      "message": "you don\u0027t need to and shouldn\u0027t use pointer for this",
+      "range": {
+        "startLine": 21,
+        "startChar": 52,
+        "endLine": 21,
+        "endChar": 54
       },
       "revId": "ee6ac1bdca790ce82db9d6e62d3315ac97758b6f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
