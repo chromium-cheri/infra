@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4e54cb5_00902503",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/scheduling_unit.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-07-16T00:20:08Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e36ba9ec_335ffea0",
+      "revId": "9f7e649e9bcb5a421652e96813df09ca966abefd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e56d3ca4_2d48ad29",
@@ -53,6 +71,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e00a5372_9e751f9f",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/scheduling_unit.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-07-16T00:20:08Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2afde504_33c17e2b",
+      "revId": "9f7e649e9bcb5a421652e96813df09ca966abefd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f1eb4d7b_f4ae628f",
@@ -76,6 +112,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "228b8d0b_7d09ecb4",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/scheduling_unit.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-07-16T00:20:08Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f1eb4d7b_f4ae628f",
+      "range": {
+        "startLine": 51,
+        "startChar": 65,
+        "endLine": 51,
+        "endChar": 96
+      },
+      "revId": "9f7e649e9bcb5a421652e96813df09ca966abefd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c339ccdc_53d04b34",
@@ -89,6 +149,24 @@
       "writtenOn": "2022-07-08T22:26:20Z",
       "side": 1,
       "message": "IIUC, this should be expose ALL primary dut labels, where the only exception is `dut_name` label which should still include all names.",
+      "revId": "9f7e649e9bcb5a421652e96813df09ca966abefd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a055080_434e0dca",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/scheduling_unit.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-07-16T00:20:08Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c339ccdc_53d04b34",
       "revId": "9f7e649e9bcb5a421652e96813df09ca966abefd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
