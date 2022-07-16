@@ -839,6 +839,7 @@ def GenTests(api):
           a='''
     create {
       source { script { name: "fetch.py" } }
+      build { dep: 'prefix/deps/not_rebuilt' }
     }
     upload { pkg_prefix: "prefix/deps" }
     ''',
@@ -858,6 +859,12 @@ def GenTests(api):
     upload { pkg_prefix: "prefix/deps" }
     ''',
           unaffected='''
+    create {
+      source { script { name: "fetch.py" } }
+    }
+    upload { pkg_prefix: "prefix/deps" }
+    ''',
+          not_rebuilt='''
     create {
       source { script { name: "fetch.py" } }
     }
