@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2f9bcad_a0902a4c",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/cros_access.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-07-16T00:05:30Z",
+      "side": 1,
+      "message": "nit: i think it is better to move the check to linux pages and provide pathes from caller so it can be used for any device. right now that is cros logic as we use specified paths. when it can be different paths.\n\nif we want reduce the scope of CL then please add todo to move it to the linux package.",
+      "revId": "3919141a7f2087d5c2ba06febb8f7c1d617e94bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d38e542c_144f3c20",
+        "filename": "go/src/infra/cros/recovery/internal/execs/android/associated_host_execs.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-07-16T00:05:30Z",
+      "side": 1,
+      "message": "do we want to specify that labstation is associated host like isAssociatedHostLabstationExec?",
+      "range": {
+        "startLine": 49,
+        "startChar": 5,
+        "endLine": 49,
+        "endChar": 21
+      },
+      "revId": "3919141a7f2087d5c2ba06febb8f7c1d617e94bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37e6973f_5b44e02b",
+        "filename": "go/src/infra/cros/recovery/internal/execs/android/dut_reset_execs.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-07-16T00:05:30Z",
+      "side": 1,
+      "message": "I think, it is better do not call exec from another exec as it can can read args and have some not optimized logic. preferable create common logic in components and then use. also golang is ok to have some copy of code instead over using.",
+      "range": {
+        "startLine": 37,
+        "startChar": 5,
+        "endLine": 37,
+        "endChar": 31
+      },
+      "revId": "3919141a7f2087d5c2ba06febb8f7c1d617e94bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "365f2a86_7e8be381",
+        "filename": "go/src/infra/cros/recovery/internal/execs/android/dut_validation_execs.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-07-16T00:05:30Z",
+      "side": 1,
+      "message": "nit: i think android in methods names is extra as all methods in android package. feel ignore as that is not critical at all.",
+      "range": {
+        "startLine": 17,
+        "startChar": 5,
+        "endLine": 17,
+        "endChar": 27
+      },
+      "revId": "3919141a7f2087d5c2ba06febb8f7c1d617e94bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b75bdcb0_b2c9a3b7",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-07-16T00:05:30Z",
+      "side": 0,
+      "message": "i think we need keep paths here as that is an input data as that is exec data.",
+      "range": {
+        "startLine": 161,
+        "startChar": 13,
+        "endLine": 161,
+        "endChar": 60
+      },
+      "revId": "46675db2dc622478f5c6b8dfb1cdf14e6584e219",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
