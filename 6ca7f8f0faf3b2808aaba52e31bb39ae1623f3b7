@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "889909f9_4777d209",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/schedulingunit/update_scheduling_unit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-07-16T00:19:53Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e1b6888b_8ca03ffb",
+      "revId": "6ca7f8f0faf3b2808aaba52e31bb39ae1623f3b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4b965eea_16bd52c6",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-07-08T22:40:54Z",
       "side": 1,
       "message": "Can be simplified to:\n```\nif val :\u003d ufspb.SchedulingUnit_ExposeType_value[c.exposeType]; val \u003d\u003d 0 {\n...\n}\n```",
+      "revId": "6ca7f8f0faf3b2808aaba52e31bb39ae1623f3b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d314212_fb15f055",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/schedulingunit/update_scheduling_unit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-07-16T00:19:53Z",
+      "side": 1,
+      "message": "added ufsUtil.IsSchedulingUnitExposeType()",
+      "parentUuid": "4b965eea_16bd52c6",
       "revId": "6ca7f8f0faf3b2808aaba52e31bb39ae1623f3b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
