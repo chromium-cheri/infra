@@ -58,7 +58,7 @@ func TestDownloadHAndler(t *testing.T) {
 			method:            "GET",
 			url:               "/download/wrong-bucket/path/to/file",
 			wantStatusCode:    404,
-			wantBody:          "GET:/download/wrong-bucket/path/to/file fail to get google storage object attributes: storage: object doesn't exist\n",
+			wantBody:          "GET:/download/wrong-bucket/path/to/file process request error: GET:/download/wrong-bucket/path/to/file gsObject.Attrs error: storage: object doesn't exist\n",
 			wantContentLength: -1,
 			wantContentType:   "text/plain; charset=utf-8",
 		},
