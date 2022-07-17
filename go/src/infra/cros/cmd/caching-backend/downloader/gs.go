@@ -68,3 +68,9 @@ type gsObjectName struct {
 	bucket string
 	path   string
 }
+
+type requestStuff struct {
+	id            string
+	gsObject      gsObject
+	gsObjectAttrs *storage.ObjectAttrs
+}
