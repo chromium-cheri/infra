@@ -33,6 +33,75 @@
       "message": "i\u0027m not a Go expert by any means",
       "revId": "8b450c51335433e0ad33236d9965cf5e7c8ef2ee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54cd5559_d78af589",
+        "filename": "go/src/infra/tools/dirmd/cli/cmd_parse.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-07-17T19:10:19Z",
+      "side": 1,
+      "message": "what about included owners files like https://chromium.googlesource.com/chromium/tools/depot_tools.git/+/main/LUCI_OWNERS?",
+      "range": {
+        "startLine": 31,
+        "startChar": 55,
+        "endLine": 31,
+        "endChar": 61
+      },
+      "revId": "8b450c51335433e0ad33236d9965cf5e7c8ef2ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4173944a_ca7ff016",
+        "filename": "go/src/infra/tools/dirmd/cli/cmd_parse.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-07-17T19:10:19Z",
+      "side": 1,
+      "message": "ew... maybe use https://pkg.go.dev/encoding/json#RawMessage instead? JSON-with-JSON-inside is really annoying to work with.",
+      "range": {
+        "startLine": 38,
+        "startChar": 50,
+        "endLine": 38,
+        "endChar": 51
+      },
+      "revId": "8b450c51335433e0ad33236d9965cf5e7c8ef2ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "816d7a8f_4a517b39",
+        "filename": "go/src/infra/tools/dirmd/cli/cmd_parse.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-07-17T19:10:19Z",
+      "side": 1,
+      "message": "why not `dirmd parse -owners` or `dirmd parse -dir-metadata`?\n\nor even `dirmd parse-owners` `dirmd parse-dir-metadata`?",
+      "range": {
+        "startLine": 44,
+        "startChar": 16,
+        "endLine": 44,
+        "endChar": 20
+      },
+      "revId": "8b450c51335433e0ad33236d9965cf5e7c8ef2ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
