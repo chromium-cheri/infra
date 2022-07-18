@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e10d065_a12e5f10",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1543957
+      },
+      "writtenOn": "2022-07-18T00:53:17Z",
+      "side": 1,
+      "message": "Fixed the padding for Divider in Asset creation page; I chose padding \u003d 1 since paddings are generally set to 1 in Asset page, but let me know if you think the padding size should be changed.",
+      "revId": "86568c8e4822a856ba7a0306bd327b715aaeb784",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
