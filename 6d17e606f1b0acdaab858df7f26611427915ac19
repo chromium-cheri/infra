@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7aaf2d1_958d20c7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-07-18T17:09:51Z",
+      "side": 1,
+      "message": "Optional: This format is a little bit hard to read. You can include a link to the gerrit URL where the previous CL was reviewed or use `\u003e` to make it more obvious what message is quoted.",
+      "revId": "6d17e606f1b0acdaab858df7f26611427915ac19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2be7d09_d0bb8d95",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-07-18T17:09:51Z",
+      "side": 1,
+      "message": "LGTM % comment",
+      "revId": "6d17e606f1b0acdaab858df7f26611427915ac19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
