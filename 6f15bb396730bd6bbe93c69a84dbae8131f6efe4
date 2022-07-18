@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a08c9168_b1c81579",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/commands/dns/dns.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2022-07-18T19:54:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "10abc33c_91478d37",
+      "revId": "6f15bb396730bd6bbe93c69a84dbae8131f6efe4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c7795bcc_aa56665a",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-07-18T17:09:39Z",
       "side": 1,
       "message": "This is a bit pedantic but just reading this name I would expect this to implement `io.Reader`.\n\nYou can still have this implement an `io.Reader` very easily for testing using `strings.NewReader`.",
+      "revId": "6f15bb396730bd6bbe93c69a84dbae8131f6efe4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b175938e_8aaca9a1",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/commands/dns/dns.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2022-07-18T19:54:36Z",
+      "side": 1,
+      "message": "Naming is not clear for this, it is currently a function. Renamed to `hostsfileReaderFunc` for now\n\nI do agree with you in general though, and think this whole file can be refactored a bit to use interfaces. I have a TODO to do added as a part of this CL so but will not address in this CL to keep complexity low",
+      "parentUuid": "c7795bcc_aa56665a",
       "revId": "6f15bb396730bd6bbe93c69a84dbae8131f6efe4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "995313f3_fab542b7",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/commands/dns/dns.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2022-07-18T19:54:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a75d3ee3_ed6e7257",
+      "revId": "6f15bb396730bd6bbe93c69a84dbae8131f6efe4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4156f1d9_9f7527c5",
@@ -65,6 +119,24 @@
       "writtenOn": "2022-07-18T17:09:39Z",
       "side": 1,
       "message": "s/DeleteRecord/and",
+      "revId": "6f15bb396730bd6bbe93c69a84dbae8131f6efe4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f5a0603_a18aaa73",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/commands/dns/dns.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2022-07-18T19:54:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4156f1d9_9f7527c5",
       "revId": "6f15bb396730bd6bbe93c69a84dbae8131f6efe4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
