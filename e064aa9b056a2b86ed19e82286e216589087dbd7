@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "46aa5dee_9787521f",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/components/clusters_table/clusters_table.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-07-18T07:17:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d774131_d7aefcc7",
+      "revId": "e064aa9b056a2b86ed19e82286e216589087dbd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "021e2f41_bd0224cc",
@@ -48,6 +66,24 @@
       "writtenOn": "2022-07-18T04:30:58Z",
       "side": 1,
       "message": "nit: no need for the wrapping `\u003c\u003e\u003c/\u003e`.",
+      "revId": "e064aa9b056a2b86ed19e82286e216589087dbd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03face8c_65c49b76",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/components/clusters_table/clusters_table_filter/clusters_table_filter.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-07-18T07:17:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "021e2f41_bd0224cc",
       "revId": "e064aa9b056a2b86ed19e82286e216589087dbd7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0dfcbff_f20fd894",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/components/clusters_table/clusters_table_filter/clusters_table_filter.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-07-18T07:17:07Z",
+      "side": 1,
+      "message": "I did this so that on a tablet or touch device with on-screen keyboard (where \"enter\") is not a common way to perform an action, the UI is still usable.",
+      "parentUuid": "f3911dae_cb3a67fb",
+      "revId": "e064aa9b056a2b86ed19e82286e216589087dbd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eb95c8ca_2b14d600",
@@ -82,6 +136,24 @@
       "writtenOn": "2022-07-18T04:30:58Z",
       "side": 1,
       "message": "would a more flexible width work? like a % width? ditto below",
+      "revId": "e064aa9b056a2b86ed19e82286e216589087dbd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22a8bef2_30afb90c",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/components/clusters_table/clusters_table_head/clusters_table_head.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-07-18T07:17:07Z",
+      "side": 1,
+      "message": "With the more flexible width, the bugs column tends to crushed by the clusters column.",
+      "parentUuid": "eb95c8ca_2b14d600",
       "revId": "e064aa9b056a2b86ed19e82286e216589087dbd7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -103,6 +175,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "83e56cf8_79201cc8",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/components/clusters_table/clusters_table_row/clusters_table_row.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-07-18T07:17:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b3202062_aff1629a",
+      "revId": "e064aa9b056a2b86ed19e82286e216589087dbd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2170226f_b5489223",
@@ -116,6 +206,24 @@
       "writtenOn": "2022-07-18T04:30:58Z",
       "side": 1,
       "message": "can we name this `models` or something similar? `shared_models` would also work.",
+      "revId": "e064aa9b056a2b86ed19e82286e216589087dbd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57df599e_1ad175fe",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/services/common.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-07-18T07:17:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2170226f_b5489223",
       "revId": "e064aa9b056a2b86ed19e82286e216589087dbd7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
