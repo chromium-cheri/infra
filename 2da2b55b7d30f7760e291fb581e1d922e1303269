@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21294e5e_17bae2a6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-07-18T05:21:21Z",
+      "side": 1,
+      "message": "Otabek, this CL adds the repair logic if the RW VPD keys cannot be listed. \n\nCan you please review this? ",
+      "revId": "2da2b55b7d30f7760e291fb581e1d922e1303269",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
