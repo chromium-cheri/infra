@@ -1911,6 +1911,9 @@ func crosRepairActions() map[string]*Action {
 				"Perfrom RPM config verification",
 				"No Battery is present on device",
 			},
+			Dependencies: []string{
+				"Wait to be SSHable (normal boot)",
+			},
 			ExecName:    "rpm_audit_without_battery",
 			ExecTimeout: &durationpb.Duration{Seconds: 600},
 		},
@@ -1923,6 +1926,9 @@ func crosRepairActions() map[string]*Action {
 			Conditions: []string{
 				"Perfrom RPM config verification",
 				"Battery is present on device",
+			},
+			Dependencies: []string{
+				"Wait to be SSHable (normal boot)",
 			},
 			ExecName:    "rpm_audit_with_battery",
 			ExecTimeout: &durationpb.Duration{Seconds: 600},

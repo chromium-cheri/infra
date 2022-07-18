@@ -195,6 +195,9 @@ func deployActions() map[string]*Action {
 				"Battery is expected on device",
 				"Battery is present on device",
 			},
+			Dependencies: []string{
+				"Wait to be SSHable (normal boot)",
+			},
 			ExecName: "cros_battery_changable_to_expected_level",
 			ExecExtraArgs: []string{
 				"charge_retry_count:8",
@@ -212,6 +215,7 @@ func deployActions() map[string]*Action {
 			Dependencies: []string{
 				"dut_servo_host_present",
 				"servod_echo",
+				"Wait to be SSHable (normal boot)",
 			},
 			ExecName: "cros_verify_boot_in_recovery_mode",
 			ExecExtraArgs: []string{
