@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9fb0ebf_685bb12a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-07-18T15:09:37Z",
+      "side": 1,
+      "message": "SGTM % please keep in mind that after this these CL chain rolled out we may need to update existing SU to expose_type DEFAULT.",
+      "revId": "ee67bae6de0298dbc5e9bc63762e80bec3454f75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
