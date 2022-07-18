@@ -44,6 +44,12 @@ var (
 
 	// other internal error tag.
 	OtherErrorInternal = errors.BoolTag{Key: errors.NewTagKey("other_error_internal")}
+
+	// 11: vpd_err_invalid
+	VPDErrInvalid = errors.BoolTag{Key: errors.NewTagKey("vpd_err_invalid")}
+
+	// 12: vpd_err_decode
+	VPDErrDecode = errors.BoolTag{Key: errors.NewTagKey("vpd_err_decode")}
 )
 
 // Runner defines the type for a function that will execute a command
@@ -110,6 +116,10 @@ func (a *RunArgs) NewRunner(host string) Runner {
 					errAnnotator.Tag(OtherErrorInternal)
 				}
 				// general linux errors
+			} else if exitCode == 11 {
+				errAnnotator.Tag(VPDErrInvalid)
+			} else if exitCode == 12 {
+				errAnnotator.Tag(VPDErrDecode)
 			} else if exitCode == 124 {
 				errAnnotator.Tag(SSHErrorLinuxTimeout)
 			} else if exitCode == 127 {
