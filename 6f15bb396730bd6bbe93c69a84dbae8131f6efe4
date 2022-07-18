@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10abc33c_91478d37",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/commands/dns/dns.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2022-07-18T17:09:39Z",
+      "side": 1,
+      "message": "Unlike log lines, in Go, doc comments usually follow sentence punctuation including periods.",
+      "revId": "6f15bb396730bd6bbe93c69a84dbae8131f6efe4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7795bcc_aa56665a",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/commands/dns/dns.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2022-07-18T17:09:39Z",
+      "side": 1,
+      "message": "This is a bit pedantic but just reading this name I would expect this to implement `io.Reader`.\n\nYou can still have this implement an `io.Reader` very easily for testing using `strings.NewReader`.",
+      "revId": "6f15bb396730bd6bbe93c69a84dbae8131f6efe4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a75d3ee3_ed6e7257",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/commands/dns/dns.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2022-07-18T17:09:39Z",
+      "side": 1,
+      "message": "Reading this doc comment I am not sure what `recordEnsurer` does. What is the criteria for content string to be appropriate?",
+      "revId": "6f15bb396730bd6bbe93c69a84dbae8131f6efe4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4156f1d9_9f7527c5",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/commands/dns/dns.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1530597
+      },
+      "writtenOn": "2022-07-18T17:09:39Z",
+      "side": 1,
+      "message": "s/DeleteRecord/and",
+      "revId": "6f15bb396730bd6bbe93c69a84dbae8131f6efe4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
