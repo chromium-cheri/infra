@@ -80,25 +80,60 @@ func innerMain() error {
 // It writes file stat to header for HEAD, GET method.
 // It writes file content to body for GET method.
 func (c *archiveServer) downloadHandler(w http.ResponseWriter, r *http.Request) {
-	reqID := fmt.Sprintf("%s:%s", r.Method, r.URL.Path)
 	startTime := time.Now()
-	if r.Method != http.MethodHead && r.Method != http.MethodGet {
-		errStr := fmt.Sprintf("%s unsupported method", reqID)
+	ctx, cancel := context.WithTimeout(r.Context(), 30*time.Minute)
+	id := fmt.Sprintf("%s:%s", r.Method, r.URL.Path)
+	log.Printf("%s request started", id)
+	defer cancel()
+	switch r.Method {
+	case http.MethodHead:
+		gsObject, err := c.getGsObject(r)
+		if err != nil {
+			errStr := fmt.Sprintf("get gs object error: %s", err)
+			http.Error(w, errStr, http.StatusBadRequest)
+			log.Printf(errStr)
+			break
+		}
+		handleDownloadHeader(ctx, w, id, gsObject)
+	case http.MethodGet:
+		gsObject, err := c.getGsObject(r)
+		if err != nil {
+			errStr := fmt.Sprintf("%s get gs object error: %s", id, err)
+			http.Error(w, errStr, http.StatusBadRequest)
+			log.Printf(errStr)
+			break
+		}
+		err = handleDownloadHeader(ctx, w, id, gsObject)
+		if err != nil {
+			break
+		}
+		rc, err := gsObject.NewReader(ctx)
+		if err != nil {
+			log.Printf("%s fail to get google storage object reader: %s", id, err)
+			break
+		}
+		defer rc.Close()
+		if _, err := io.Copy(w, rc); err != nil {
+			log.Printf("%s copy to body failed: %s", id, err)
+		}
+	default:
+		errStr := fmt.Sprintf("%s unsupported method", id)
 		http.Error(w, errStr, http.StatusBadRequest)
 		log.Printf(errStr)
-		return
 	}
+	log.Printf("%s request completed in %s", id, time.Since(startTime))
+}
+
+func (c *archiveServer) getGsObject(r *http.Request) (gsObject, error) {
 	objectName, err := parseURL(r.URL.Path)
 	if err != nil {
-		errStr := fmt.Sprintf("%s parseURL error: %s", reqID, err)
-		http.Error(w, errStr, http.StatusBadRequest)
-		log.Printf(errStr)
-		return
+		return nil, fmt.Errorf("parseURL error: %w", err)
 	}
-	gsObject := c.gsClient.getObject(objectName)
-	ctx, cancel := context.WithTimeout(r.Context(), 30*time.Minute)
-	defer cancel()
-	objAttr, err := gsObject.Attrs(ctx)
+	return c.gsClient.getObject(objectName), nil
+}
+
+func handleDownloadHeader(ctx context.Context, w http.ResponseWriter, reqID string, gsObject gsObject) error {
+	gsAttrs, err := gsObject.Attrs(ctx)
 	if err != nil {
 		var retStatus int
 		if errors.Is(err, storage.ErrObjectNotExist) {
@@ -106,26 +141,13 @@ func (c *archiveServer) downloadHandler(w http.ResponseWriter, r *http.Request) 
 		} else {
 			retStatus = http.StatusInternalServerError
 		}
-		errStr := fmt.Sprintf("%s fail to get google storage object attributes: %s", reqID, err)
+		errStr := fmt.Sprintf("%s process request error: %s", reqID, err)
 		http.Error(w, errStr, retStatus)
 		log.Printf(errStr)
-		return
+		return err
 	}
-	writeHeaderAndStatusOK(objAttr, w)
-	if r.Method == http.MethodHead {
-		log.Printf("%s request completed in %s", reqID, time.Since(startTime))
-		return
-	}
-	rc, err := gsObject.NewReader(ctx)
-	if err != nil {
-		log.Printf("%s fail to get google storage object reader: %s", reqID, err)
-		return
-	}
-	defer rc.Close()
-	if _, err := io.Copy(w, rc); err != nil {
-		log.Printf("%s copy to body failed: %s", reqID, err)
-	}
-	log.Printf("%s request completed in %s", reqID, time.Since(startTime))
+	writeHeaderAndStatusOK(gsAttrs, w)
+	return nil
 }
 
 // writeHeaderAndStatusOK writes various attributes to response header.
