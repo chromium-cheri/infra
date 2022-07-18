@@ -1494,7 +1494,26 @@ func servoRepairPlan() *Plan {
 				Conditions: []string{
 					"Is not servo_v3",
 				},
+				Dependencies: []string{
+					"Reboot servo by smart-hub",
+				},
 				ExecName: "servo_power_cycle_root_servo",
+				ExecExtraArgs: []string{
+					"reset_timeout:60",
+					"wait_timeout:20",
+				},
+				ExecTimeout:            &durationpb.Duration{Seconds: 120},
+				RunControl:             RunControl_RUN_ONCE,
+				AllowFailAfterRecovery: true,
+			},
+			"Reboot servo by smart-hub": {
+				Docs: []string{
+					"Try to reboot the servo via smart usbhub.",
+				},
+				Conditions: []string{
+					"Is not servo_v3",
+				},
+				ExecName: "servo_reboot_root_servo",
 				ExecExtraArgs: []string{
 					"reset_timeout:60",
 					"wait_timeout:20",
