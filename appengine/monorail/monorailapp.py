@@ -38,10 +38,10 @@ gae_ts_mon.initialize_adhoc(app)
 
 flask_regist = flaskregisterpages.ServletRegistry()
 app = dispatcher.DispatcherMiddleware(
-    app,
-    {
+    app, {
         '/hosting_old': flask_regist.RegisterOldHostUrl(services),
         '/projects': flask_regist.RegisterRedirectProjectUrl(),
+        '/csp': flask_regist.RegisterCSPUrl(),
         '/_': flask_regist.RegisterMONSetUrl(services),
         '/hosting': flask_regist.RegisterHostingUrl(services),
         '/g': flask_regist.RegisterGroupUrls(services),
