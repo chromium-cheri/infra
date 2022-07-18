@@ -320,6 +320,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "248a8e5c_4eab0323",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-07-18T19:27:47Z",
+      "side": 1,
+      "message": "+1 to Allen\u0027s suggestion.",
+      "parentUuid": "463feffe_e21970f4",
+      "range": {
+        "startLine": 66,
+        "startChar": 47,
+        "endLine": 66,
+        "endChar": 64
+      },
+      "revId": "ee6ac1bdca790ce82db9d6e62d3315ac97758b6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bd2bdd9a_561bae5a",
         "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
         "patchSetId": 22
@@ -349,6 +373,24 @@
       "side": 1,
       "message": "also need guocb input on this. Make a quick refactor on this https://crrev.com/c/3768685",
       "parentUuid": "bd2bdd9a_561bae5a",
+      "revId": "ee6ac1bdca790ce82db9d6e62d3315ac97758b6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80abf51c_9c8b2c67",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-07-18T19:27:47Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "52b79ba4_6c042cd9",
       "revId": "ee6ac1bdca790ce82db9d6e62d3315ac97758b6f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -883,6 +925,30 @@
       "side": 1,
       "message": "looks like `mux.HandleFunc(\"/download/\", c.downloadHandler)` is not serving `/download//...` path.\n\n```\n\u003e GET /download//chromeos-image-archive/\n\nMark bundle as not supporting multiuse\n\u003c HTTP/1.1 301 Moved Permanently\n\u003c Content-Type: text/html; charset\u003dutf-8\n\u003c Location: /download/chromeos-image-archive/\n```",
       "parentUuid": "ae6829ef_6bb952b4",
+      "range": {
+        "startLine": 137,
+        "startChar": 25,
+        "endLine": 137,
+        "endChar": 27
+      },
+      "revId": "ee6ac1bdca790ce82db9d6e62d3315ac97758b6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38e70653_12707064",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main_test.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-07-18T19:27:47Z",
+      "side": 1,
+      "message": "We don\u0027t need to test this case because Nginx can normalize incoming request URLs, i.e. from double slashes to single slash.",
+      "parentUuid": "0d7f9e7c_3c3a4ab7",
       "range": {
         "startLine": 137,
         "startChar": 25,

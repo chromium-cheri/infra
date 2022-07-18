@@ -1,0 +1,245 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f76cf09_9fafce18",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/gs.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-07-18T19:27:47Z",
+      "side": 1,
+      "message": "A general comment on the comment: please follow the general rules like line length and punctuation.",
+      "revId": "511e2378aa0663cfae2bb4c8a56c57cdeace854e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "077a3a77_3f10ad2b",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/gs.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-07-18T19:27:47Z",
+      "side": 1,
+      "message": "No need to export it.",
+      "range": {
+        "startLine": 22,
+        "startChar": 1,
+        "endLine": 22,
+        "endChar": 2
+      },
+      "revId": "511e2378aa0663cfae2bb4c8a56c57cdeace854e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38c7aaba_cbd8cbd3",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/gs.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-07-18T19:27:47Z",
+      "side": 1,
+      "message": "Use pointer type: go/go-style/decisions#copying",
+      "range": {
+        "startLine": 42,
+        "startChar": 8,
+        "endLine": 42,
+        "endChar": 20
+      },
+      "revId": "511e2378aa0663cfae2bb4c8a56c57cdeace854e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aba40c24_14d93186",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/gs.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-07-18T19:27:47Z",
+      "side": 1,
+      "message": "Ditto.",
+      "range": {
+        "startLine": 46,
+        "startChar": 8,
+        "endLine": 46,
+        "endChar": 20
+      },
+      "revId": "511e2378aa0663cfae2bb4c8a56c57cdeace854e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf70e452_7aca1da1",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/gs.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-07-18T19:27:47Z",
+      "side": 1,
+      "message": "go/go-style/decisions#copying\n\nUsually we should use pointer of a struct, i.e.\n\n    return \u0026realGSClient{...}, nil",
+      "revId": "511e2378aa0663cfae2bb4c8a56c57cdeace854e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6da3f527_e0a40b74",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/gs.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-07-18T19:27:47Z",
+      "side": 1,
+      "message": "go/go-style/decisions#copying\n\nSame, using a pointer usually.\n\n    func (c *realGSClient)...",
+      "range": {
+        "startLine": 59,
+        "startChar": 6,
+        "endLine": 59,
+        "endChar": 20
+      },
+      "revId": "511e2378aa0663cfae2bb4c8a56c57cdeace854e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f39a08d_2453a271",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/gs.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-07-18T19:27:47Z",
+      "side": 1,
+      "message": "ditto.",
+      "range": {
+        "startLine": 63,
+        "startChar": 6,
+        "endLine": 63,
+        "endChar": 20
+      },
+      "revId": "511e2378aa0663cfae2bb4c8a56c57cdeace854e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8bacaeb_11530f86",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-07-18T19:27:47Z",
+      "side": 1,
+      "message": "Use the pointer type.",
+      "range": {
+        "startLine": 156,
+        "startChar": 38,
+        "endLine": 156,
+        "endChar": 50
+      },
+      "revId": "511e2378aa0663cfae2bb4c8a56c57cdeace854e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b24a8d78_41bc9e57",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-07-18T19:27:47Z",
+      "side": 1,
+      "message": "Suggest:\n\n```\nfunc parseURL(url string) (*gsObjectName, error) {\n  fields :\u003d strings.Split(url, \"/\")\n  if len(fields) \u003c 4 {\n    return nil, fmt.Errorf(...)\n  }\n  if fileds[2] \u003d\u003d \"\" {\n    return nil, fmt.Errorf(...)\n  }\n  path :\u003d strings.Join(...)\n  if path \u003d\u003d \"\" {\n    return nil, fmt.Errorf(...)\n  }\n  return \u0026gsObjectName{bucket: fileds[2], path: path}, nil\n}\n```",
+      "range": {
+        "startLine": 156,
+        "startChar": 0,
+        "endLine": 169,
+        "endChar": 23
+      },
+      "revId": "511e2378aa0663cfae2bb4c8a56c57cdeace854e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31c2a44e_f0d0b1da",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main_test.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-07-18T19:27:47Z",
+      "side": 1,
+      "message": "nit: could be `got`.",
+      "range": {
+        "startLine": 73,
+        "startChar": 3,
+        "endLine": 73,
+        "endChar": 6
+      },
+      "revId": "511e2378aa0663cfae2bb4c8a56c57cdeace854e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "468b67eb_94e8fe9c",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main_test.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-07-18T19:27:47Z",
+      "side": 1,
+      "message": "Please don\u0027t forget to identify the tested function in messages, which makes it much easier to be understood when we run all of go tests.",
+      "range": {
+        "startLine": 75,
+        "startChar": 13,
+        "endLine": 75,
+        "endChar": 14
+      },
+      "revId": "511e2378aa0663cfae2bb4c8a56c57cdeace854e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
