@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcfc13f6_83ef9fb2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-07-18T19:24:50Z",
+      "side": 1,
+      "message": "Otabek, this CL is based on our conversation during the visit to the lab about problems with servo power-cycle. \n\nThis CL introduces an action for reboot of servo device, and adds that as a dependency for the servo power-cycle action. \n\nCan you kindly review this? ",
+      "revId": "d46e884861935265703b86f6505f50c51b262c88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
