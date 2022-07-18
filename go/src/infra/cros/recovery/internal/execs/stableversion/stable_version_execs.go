@@ -11,23 +11,17 @@ import (
 	"go.chromium.org/luci/common/errors"
 
 	"infra/cros/recovery/internal/execs"
+	"infra/cros/recovery/internal/execs/cros"
 	"infra/cros/recovery/internal/log"
 )
 
 // hasCrosImageStableVersionActionExec verifies that DUT provides ChromeOS image name as part of stable version.
 // Example: board-release/R90-13816.47.0.
 func hasCrosImageStableVersionActionExec(ctx context.Context, info *execs.ExecInfo) error {
-	if info.RunArgs.DUT != nil {
-		sv, err := info.Versioner().Cros(ctx, info.RunArgs.DUT.Name)
-		if err != nil {
-			return errors.Annotate(err, "cros has stable version").Err()
-		}
-		log.Debugf(ctx, "Stable version for cros: %q", sv.OSImage)
-		if sv.OSImage != "" && strings.Contains(sv.OSImage, "/") {
-			return nil
-		}
+	if _, err := cros.CrosImageStableVersion(ctx, info); err != nil {
+		return errors.Annotate(err, "cros has stable version").Err()
 	}
-	return errors.Reason("cros has stable version: not found").Err()
+	return nil
 }
 
 // hasFwVersionStableVersionActionExec verifies that DUT provides ChromeOS firmware version name as part of stable version.

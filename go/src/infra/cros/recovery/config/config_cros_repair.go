@@ -26,6 +26,7 @@ func crosRepairPlan() *Plan {
 			"Firmware validations",
 			"Login UI is up",
 			"Verify keys of RW_VPD",
+			"Can list RW VPD Keys",
 			"Update Servo NIC mac address",
 			"Match provision labels",
 			"Set state: ready",
@@ -381,6 +382,74 @@ func crosRepairActions() map[string]*Action {
 				"Install OS in recovery mode by booting from servo USB-drive",
 			},
 			AllowFailAfterRecovery: true,
+		},
+		"Can list RW VPD Keys": {
+			Docs: []string{
+				"Check whether the RW VPD keys can be listed without any errors.",
+			},
+			ExecName: "cros_can_list_rw_vpd_keys",
+			RecoveryActions: []string{
+				"Recover from RW VPD keys listing errors",
+			},
+		},
+		"Recover from RW VPD keys listing errors": {
+			Docs: []string{
+				"Check whether the RW VPD keys can be listed without any errors.",
+			},
+			Dependencies: []string{
+				"Request Host Reimage",
+				"Erase RW VPD Keys",
+				"Restore RW VPD Keys",
+				"Check RW VPD Keys",
+			},
+			ExecName: "sample_pass",
+		},
+		"Check RW VPD Keys": {
+			Docs: []string{
+				"Verify that keys: 'should_send_rlz_ping', 'gbind_attribute', 'ubind_attribute' are present in vpd RW_VPD partition.",
+				"This action is not critical, and only logs any missing RW VPD keys.",
+			},
+			Conditions: []string{
+				"Is not Flex device",
+			},
+			ExecName:               "cros_are_required_rw_vpd_keys_present",
+			AllowFailAfterRecovery: true,
+		},
+		"Device has correct cros image version": {
+			Docs: []string{
+				"Check whether the cros image version on the device is as expected.",
+			},
+			ExecName: "cros_expected_image_found",
+		},
+		"Device has incorrect cros image version": {
+			Docs: []string{
+				"Check whether the cros image version on the device is not as expected.",
+			},
+			Dependencies: []string{
+				"Device has correct cros image version",
+			},
+			ExecName: "sample_fail",
+		},
+		"Request Host Reimage": {
+			Docs: []string{
+				"Request the host to be re-imaged",
+			},
+			Conditions: []string{
+				"Device has incorrect cros image version",
+			},
+			ExecName: "cros_request_host_reimage",
+		},
+		"Erase RW VPD Keys": {
+			Docs: []string{
+				"Reset the RW VPD keys by resetting the flash memory of RW_VPD on the device.",
+			},
+			ExecName: "cros_erase_rw_vpd",
+		},
+		"Restore RW VPD Keys": {
+			Docs: []string{
+				"Restore any possible RW VPD keys from the known default values.",
+			},
+			ExecName: "cros_restore_rw_vpd_keys",
 		},
 		"Verify servo keyboard firmware": {
 			Conditions: []string{
