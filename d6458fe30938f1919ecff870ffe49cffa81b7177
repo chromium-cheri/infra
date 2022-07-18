@@ -16,6 +16,69 @@
       "message": "lgtm",
       "revId": "d6458fe30938f1919ecff870ffe49cffa81b7177",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d71806f1_ef51961c",
+        "filename": "go/src/infra/tools/dirmd/cli/cmd_parse.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-07-18T21:26:54Z",
+      "side": 1,
+      "message": "oh, no, I was meaning that there are OWNERS files which get included into real OWNERS files; I think the tool should work on those, too? I wasn\u0027t meaning that LUCI_OWNERS literal should show up here",
+      "revId": "d6458fe30938f1919ecff870ffe49cffa81b7177",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e98aad6d_66693f30",
+        "filename": "go/src/infra/tools/dirmd/cli/cmd_parse.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-07-18T21:26:54Z",
+      "side": 1,
+      "message": "I would end this with `interface{}`, and then either put a string or RawMessage, accordingly",
+      "range": {
+        "startLine": 115,
+        "startChar": 40,
+        "endLine": 115,
+        "endChar": 50
+      },
+      "revId": "d6458fe30938f1919ecff870ffe49cffa81b7177",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac5dcd43_08cb4d4d",
+        "filename": "go/src/infra/tools/dirmd/cli/cmd_parse.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-07-18T21:26:54Z",
+      "side": 1,
+      "message": "otherwise you\u0027ll have to make sure that `errMsg` is actually valid json this way",
+      "range": {
+        "startLine": 125,
+        "startChar": 67,
+        "endLine": 125,
+        "endChar": 73
+      },
+      "revId": "d6458fe30938f1919ecff870ffe49cffa81b7177",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -198,6 +198,30 @@
       },
       "revId": "8b450c51335433e0ad33236d9965cf5e7c8ef2ee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c27dfb2_6318444d",
+        "filename": "go/src/infra/tools/dirmd/cli/cmd_parse.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-07-18T21:26:54Z",
+      "side": 1,
+      "message": "comment needs to be updated still I think",
+      "parentUuid": "09c114fe_bac900e0",
+      "range": {
+        "startLine": 44,
+        "startChar": 16,
+        "endLine": 44,
+        "endChar": 20
+      },
+      "revId": "8b450c51335433e0ad33236d9965cf5e7c8ef2ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
