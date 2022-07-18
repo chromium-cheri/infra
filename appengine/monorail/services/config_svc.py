@@ -76,7 +76,7 @@ DATE_ACTION_ENUM = ['no_action', 'ping_owner_only', 'ping_participants']
 
 # Some projects have tons of label rows, so we retrieve them in shards
 # to avoid huge DB results or exceeding the memcache size limit.
-LABEL_ROW_SHARDS = 10
+LABEL_ROW_SHARDS = 20
 
 
 class LabelRowTwoLevelCache(caches.AbstractTwoLevelCache):
