@@ -16,6 +16,108 @@
       "message": "Demo at:\nhttps://meiring-dot-chops-weetbix-dev.appspot.com/p/chromium/clusters\n",
       "revId": "e064aa9b056a2b86ed19e82286e216589087dbd7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d774131_d7aefcc7",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/components/clusters_table/clusters_table.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-07-18T04:30:58Z",
+      "side": 1,
+      "message": "nit: you can use `{\u0027q\u0027 : filter}` for the first param, and an empty filter should just get everything.",
+      "revId": "e064aa9b056a2b86ed19e82286e216589087dbd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "021e2f41_bd0224cc",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/components/clusters_table/clusters_table_filter/clusters_table_filter.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-07-18T04:30:58Z",
+      "side": 1,
+      "message": "nit: no need for the wrapping `\u003c\u003e\u003c/\u003e`.",
+      "revId": "e064aa9b056a2b86ed19e82286e216589087dbd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3911dae_cb3a67fb",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/components/clusters_table/clusters_table_filter/clusters_table_filter.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-07-18T04:30:58Z",
+      "side": 1,
+      "message": "q: why do we need the onblur handler? usually for inputs the keyUp would suffice. React would likely correctly not cause the updates twice but it might make it a bit harder to test.",
+      "revId": "e064aa9b056a2b86ed19e82286e216589087dbd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb95c8ca_2b14d600",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/components/clusters_table/clusters_table_head/clusters_table_head.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-07-18T04:30:58Z",
+      "side": 1,
+      "message": "would a more flexible width work? like a % width? ditto below",
+      "revId": "e064aa9b056a2b86ed19e82286e216589087dbd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3202062_aff1629a",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/components/clusters_table/clusters_table_row/clusters_table_row.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-07-18T04:30:58Z",
+      "side": 1,
+      "message": "nit: no need for wrapping `\u003c\u003e\u003c/\u003e`",
+      "revId": "e064aa9b056a2b86ed19e82286e216589087dbd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2170226f_b5489223",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/services/common.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-07-18T04:30:58Z",
+      "side": 1,
+      "message": "can we name this `models` or something similar? `shared_models` would also work.",
+      "revId": "e064aa9b056a2b86ed19e82286e216589087dbd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
