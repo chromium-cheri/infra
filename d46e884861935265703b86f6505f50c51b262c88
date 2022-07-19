@@ -16,6 +16,63 @@
       "message": "Otabek, this CL is based on our conversation during the visit to the lab about problems with servo power-cycle. \n\nThis CL introduces an action for reboot of servo device, and adds that as a dependency for the servo power-cycle action. \n\nCan you kindly review this? ",
       "revId": "d46e884861935265703b86f6505f50c51b262c88",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "016a3e9f_5d5d0e03",
+        "filename": "go/src/infra/cros/recovery/config/config_servo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1498,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-07-19T00:53:42Z",
+      "side": 1,
+      "message": "I think that is just mitigation and we ned link it to the bug to understood why power-cycle is not working.",
+      "range": {
+        "startLine": 1498,
+        "startChar": 5,
+        "endLine": 1498,
+        "endChar": 33
+      },
+      "revId": "d46e884861935265703b86f6505f50c51b262c88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "201da0c2_1f0d30b9",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_power_state_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-07-19T00:53:42Z",
+      "side": 1,
+      "message": "nit: i think the name of the file was set as power-cycle as we have power_state control in servod.",
+      "revId": "d46e884861935265703b86f6505f50c51b262c88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de8e0e1d_7b458bd9",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_power_state_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-07-19T00:53:42Z",
+      "side": 1,
+      "message": "not sure that we can determine if smart-hub present in setup during reboot of the servo device. i think we should not merge this logic with servoPowerCycleRootServoExec (maybe partially)\n\nif possible move common logic to the components like servo.RunServodToolCommand()",
+      "revId": "d46e884861935265703b86f6505f50c51b262c88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
