@@ -16,6 +16,24 @@
       "message": "you want to bump the patch version too",
       "revId": "f0c0d7127c73bb84addc490dbfb7d16fa1ea27d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38318103_12e0591b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-07-19T20:16:43Z",
+      "side": 1,
+      "message": "I\u0027m OK waiting for the next release. They happen roughly weekly.",
+      "parentUuid": "ce543778_4a57d1ac",
+      "revId": "f0c0d7127c73bb84addc490dbfb7d16fa1ea27d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
