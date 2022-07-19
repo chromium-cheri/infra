@@ -38,6 +38,58 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c08ed155_415cb931",
+        "filename": "go/src/infra/appengine/poros/api/service/resourceHandler.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1518687
+      },
+      "writtenOn": "2022-07-19T20:26:46Z",
+      "side": 1,
+      "message": "If we make the name to be primary then we lose the control of modifying the name in the future.",
+      "parentUuid": "4a23f945_d93a5076",
+      "revId": "d0f3ffb247d53c792e213c3b38e16b93c742f90f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2328588_d7556497",
+        "filename": "go/src/infra/appengine/poros/api/service/resourceHandler.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1518687
+      },
+      "writtenOn": "2022-07-19T20:26:46Z",
+      "side": 1,
+      "message": "We don\u0027t need to do getAll here. use filter option and try to get only one record based on the name. If the name exists then you can throw exception.",
+      "revId": "d0f3ffb247d53c792e213c3b38e16b93c742f90f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78c77002_e31fbbe6",
+        "filename": "go/src/infra/appengine/poros/api/service/resourceHandler.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1518687
+      },
+      "writtenOn": "2022-07-19T20:26:46Z",
+      "side": 1,
+      "message": "same...",
+      "revId": "d0f3ffb247d53c792e213c3b38e16b93c742f90f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3f38c580_0668707e",
         "filename": "go/src/infra/appengine/poros/frontend/src/features/asset/Asset.tsx",
         "patchSetId": 2
