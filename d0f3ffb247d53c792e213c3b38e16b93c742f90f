@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ce93443_cc5528b8",
+        "filename": "go/src/infra/appengine/poros/api/service/resourceHandler.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1543957
+      },
+      "writtenOn": "2022-07-19T18:48:00Z",
+      "side": 1,
+      "message": "I think it does make a lot of sense to change the type to key so that it\u0027s easier to check if there\u0027s duplicate resource name in the datastore. It might be more doable after we clear the test data because for now some test resources in datastore have duplicate names. Maybe we can make it a TODO and improve it later.",
+      "parentUuid": "4a23f945_d93a5076",
+      "revId": "d0f3ffb247d53c792e213c3b38e16b93c742f90f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3f38c580_0668707e",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-07-19T04:20:00Z",
       "side": 1,
       "message": "valid \u003d false? to align with the above style?",
+      "revId": "d0f3ffb247d53c792e213c3b38e16b93c742f90f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc5d2998_1e07a740",
+        "filename": "go/src/infra/appengine/poros/frontend/src/features/asset/Asset.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1543957
+      },
+      "writtenOn": "2022-07-19T18:48:00Z",
+      "side": 1,
+      "message": "Make sense; fixed to be consistent with the style above.",
+      "parentUuid": "3f38c580_0668707e",
       "revId": "d0f3ffb247d53c792e213c3b38e16b93c742f90f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
