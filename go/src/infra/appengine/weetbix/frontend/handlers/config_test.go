@@ -25,12 +25,12 @@ func TestConfig(t *testing.T) {
 	Convey("With Router", t, func() {
 		ctx := memory.Use(context.Background())
 
-		router := routerForTesting()
+		router := routerForTesting(ctx)
 
 		Convey("Get", func() {
 			get := func() *http.Response {
 				url := fmt.Sprintf("/api/projects/%s/config", testProject)
-				request, err := http.NewRequestWithContext(ctx, "GET", url, nil)
+				request, err := http.NewRequest("GET", url, nil)
 				So(err, ShouldBeNil)
 
 				response := httptest.NewRecorder()
@@ -38,13 +38,14 @@ func TestConfig(t *testing.T) {
 				return response.Result()
 			}
 
-			config.SetTestProjectConfig(ctx, map[string]*configpb.ProjectConfig{
+			err := config.SetTestProjectConfig(ctx, map[string]*configpb.ProjectConfig{
 				testProject: {
 					Monorail: &configpb.MonorailProject{
 						DisplayPrefix: "mybug.com",
 					},
 				},
 			})
+			So(err, ShouldBeNil)
 
 			response := get()
 			So(response.StatusCode, ShouldEqual, 200)

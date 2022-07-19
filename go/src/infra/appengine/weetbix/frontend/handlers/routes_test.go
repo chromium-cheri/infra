@@ -5,6 +5,8 @@
 package handlers
 
 import (
+	"context"
+
 	"go.chromium.org/luci/server/router"
 )
 
@@ -12,8 +14,8 @@ const testProject = "testproject"
 
 // routerForTesting returns a *router.Router to use for testing
 // handlers.
-func routerForTesting() *router.Router {
-	router := router.New()
+func routerForTesting(ctx context.Context) *router.Router {
+	router := router.NewWithRootContext(ctx)
 	prod := true
 	h := NewHandlers("cloud-project", prod)
 	h.RegisterRoutes(router, nil)
