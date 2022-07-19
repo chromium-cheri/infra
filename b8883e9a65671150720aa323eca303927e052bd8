@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b1628ff_f7246736",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/ro_vpd_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1530527
+      },
+      "writtenOn": "2022-07-19T03:18:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8df86ac6_0c9cccbb",
+      "range": {
+        "startLine": 23,
+        "startChar": 32,
+        "endLine": 23,
+        "endChar": 61
+      },
+      "revId": "b8883e9a65671150720aa323eca303927e052bd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "875d7e2f_70063da7",
@@ -81,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d76f5a44_fad47aad",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/ro_vpd_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1530527
+      },
+      "writtenOn": "2022-07-19T03:18:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "875d7e2f_70063da7",
+      "range": {
+        "startLine": 36,
+        "startChar": 31,
+        "endLine": 36,
+        "endChar": 59
+      },
+      "revId": "b8883e9a65671150720aa323eca303927e052bd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ac7ffaff_1ae173a8",
@@ -94,6 +142,30 @@
       "writtenOn": "2022-07-15T18:22:50Z",
       "side": 1,
       "message": "please use `set fake sku_number: fake value is not specified`",
+      "range": {
+        "startLine": 49,
+        "startChar": 24,
+        "endLine": 49,
+        "endChar": 52
+      },
+      "revId": "b8883e9a65671150720aa323eca303927e052bd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "387c02da_5580b6e7",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/ro_vpd_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1530527
+      },
+      "writtenOn": "2022-07-19T03:18:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac7ffaff_1ae173a8",
       "range": {
         "startLine": 49,
         "startChar": 24,
