@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fd77d44d_9c904c0e",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/gs.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-07-19T00:23:33Z",
+      "side": 1,
+      "message": "This is a general comment, so not only apply to the specific line. Can you please re-read your code and ensure it is applied?",
+      "parentUuid": "0ac165fc_e8a150ff",
+      "revId": "511e2378aa0663cfae2bb4c8a56c57cdeace854e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "077a3a77_3f10ad2b",
         "filename": "go/src/infra/cros/cmd/caching-backend/downloader/gs.go",
         "patchSetId": 24

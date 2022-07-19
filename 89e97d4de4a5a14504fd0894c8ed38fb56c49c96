@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45588628_9b828d68",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 26
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-07-19T00:23:33Z",
+      "side": 1,
+      "message": "There are two groups of these 5 lines, 1) ctx and cancel; 2) mark the start time and log. Please don\u0027t mix them together, so either\n\n```\nctx, cancel :\u003d ...\ndefer cancel()\n\nstartTime :\u003d ...\nid :\u003d ...\nlog.Printf(...) // start time\ndefer log.Printf(...) // end time\n```\nor swap them.",
+      "range": {
+        "startLine": 83,
+        "startChar": 0,
+        "endLine": 87,
+        "endChar": 15
+      },
+      "revId": "89e97d4de4a5a14504fd0894c8ed38fb56c49c96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f9453d3_0afaf903",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 26
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-07-19T00:23:33Z",
+      "side": 1,
+      "message": "Long switch-case is not very readable. Can you please make helper functions to simplify it? Especially that we can further reuse the code to handle HEAD. You could either:\n```\nswitch r.Method {\ncase HEAD:\n  handleHEAD(...)\ncase GET:\n  handleHEAD(...)\n  handleBody(...)\ndefault:\n  ...\n}\n```\nor\n```\nswitch r.Method {\ncase HEAD:\n  handleHEAD(...)\ncase GET:\n  handleGET(...)\ndefault:\n  ...\n}\nfunc handleGET(...) {\n  handleHEAD(...)\n  // Do copy stuff.\n  ...\n}\n```",
+      "revId": "89e97d4de4a5a14504fd0894c8ed38fb56c49c96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3977e69e_214da239",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 26
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-07-19T00:23:33Z",
+      "side": 1,
+      "message": "nit: you could make a defer call.",
+      "revId": "89e97d4de4a5a14504fd0894c8ed38fb56c49c96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
