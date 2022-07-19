@@ -1,0 +1,52 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee14e40d_c5cb6a1b",
+        "filename": "recipes/recipe_modules/qemu/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-07-19T01:40:33Z",
+      "side": 1,
+      "message": "\u003e \"microsof\" is a possible misspelling of \"Microsoft\".\n\nPlease fix.",
+      "parentUuid": "d481c181_e3401eff",
+      "range": {
+        "startLine": 149,
+        "startChar": 6,
+        "endLine": 149,
+        "endChar": 14
+      },
+      "revId": "f09417ad668affef00e4c1b7065b71a405373ff0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e144e184_755ddc44",
+        "filename": "recipes/recipe_modules/qemu/resources/mk_virt_disk.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-07-19T01:40:33Z",
+      "side": 1,
+      "message": "\u003e \"partitons\" is a possible misspelling of \"partitions\".\n\nPlease fix.",
+      "parentUuid": "4e78f8ac_9886f07b",
+      "range": {
+        "startLine": 14,
+        "startChar": 22,
+        "endLine": 14,
+        "endChar": 31
+      },
+      "revId": "f09417ad668affef00e4c1b7065b71a405373ff0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
