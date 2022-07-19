@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1b20510_dee33e4c",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/cros_access.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2022-07-19T05:46:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d2f9bcad_a0902a4c",
+      "revId": "3919141a7f2087d5c2ba06febb8f7c1d617e94bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d38e542c_144f3c20",
@@ -31,6 +49,30 @@
       "writtenOn": "2022-07-16T00:05:30Z",
       "side": 1,
       "message": "do we want to specify that labstation is associated host like isAssociatedHostLabstationExec?",
+      "range": {
+        "startLine": 49,
+        "startChar": 5,
+        "endLine": 49,
+        "endChar": 21
+      },
+      "revId": "3919141a7f2087d5c2ba06febb8f7c1d617e94bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "425ad375_ccfbfee8",
+        "filename": "go/src/infra/cros/recovery/internal/execs/android/associated_host_execs.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2022-07-19T05:46:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d38e542c_144f3c20",
       "range": {
         "startLine": 49,
         "startChar": 5,
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a0862cb_981451d8",
+        "filename": "go/src/infra/cros/recovery/internal/execs/android/dut_reset_execs.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2022-07-19T05:46:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "37e6973f_5b44e02b",
+      "range": {
+        "startLine": 37,
+        "startChar": 5,
+        "endLine": 37,
+        "endChar": 31
+      },
+      "revId": "3919141a7f2087d5c2ba06febb8f7c1d617e94bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "365f2a86_7e8be381",
@@ -77,6 +143,30 @@
       "writtenOn": "2022-07-16T00:05:30Z",
       "side": 1,
       "message": "nit: i think android in methods names is extra as all methods in android package. feel ignore as that is not critical at all.",
+      "range": {
+        "startLine": 17,
+        "startChar": 5,
+        "endLine": 17,
+        "endChar": 27
+      },
+      "revId": "3919141a7f2087d5c2ba06febb8f7c1d617e94bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9ca3372_ef0f15e9",
+        "filename": "go/src/infra/cros/recovery/internal/execs/android/dut_validation_execs.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2022-07-19T05:46:28Z",
+      "side": 1,
+      "message": "Done. I had the same thoughts. Thanks!",
+      "parentUuid": "365f2a86_7e8be381",
       "range": {
         "startLine": 17,
         "startChar": 5,
