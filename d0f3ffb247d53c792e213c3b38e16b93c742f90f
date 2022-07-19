@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a23f945_d93a5076",
+        "filename": "go/src/infra/appengine/poros/api/service/resourceHandler.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1344230
+      },
+      "writtenOn": "2022-07-19T04:20:00Z",
+      "side": 1,
+      "message": "I\u0027m just curious, does it make sense to change ResourceEntity.Name\u0027s type to key in the properties? Does this require many manual editions? Will it break the deployed application?",
+      "revId": "d0f3ffb247d53c792e213c3b38e16b93c742f90f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f38c580_0668707e",
+        "filename": "go/src/infra/appengine/poros/frontend/src/features/asset/Asset.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1344230
+      },
+      "writtenOn": "2022-07-19T04:20:00Z",
+      "side": 1,
+      "message": "valid \u003d false? to align with the above style?",
+      "revId": "d0f3ffb247d53c792e213c3b38e16b93c742f90f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
