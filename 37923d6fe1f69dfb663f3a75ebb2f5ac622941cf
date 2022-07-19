@@ -117,6 +117,30 @@
       },
       "revId": "37923d6fe1f69dfb663f3a75ebb2f5ac622941cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af595a94_23288ae5",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/v2/templates/placeholder.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1540363
+      },
+      "writtenOn": "2022-07-19T17:36:46Z",
+      "side": 1,
+      "message": "Not really. Replacing port 0 with actual container port is just one use case. In the future we may have use case to support host port, which may replace port 0 with actual host port. So we will need scheme definitions to differentiate them.\n\nTo your point of \"control the port in address\", the IpEndpoint message as a whole is used for templating, we are not just use its port or address separately. Hence the error message below says: `The port number must be 0 to be used with ctr-container-port scheme`",
+      "parentUuid": "22f7b489_11819e52",
+      "range": {
+        "startLine": 32,
+        "startChar": 1,
+        "endLine": 32,
+        "endChar": 20
+      },
+      "revId": "37923d6fe1f69dfb663f3a75ebb2f5ac622941cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
