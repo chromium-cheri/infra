@@ -141,6 +141,30 @@
       },
       "revId": "37923d6fe1f69dfb663f3a75ebb2f5ac622941cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94829bbe_4d5b6d76",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/v2/templates/placeholder.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1474888
+      },
+      "writtenOn": "2022-07-19T17:52:21Z",
+      "side": 1,
+      "message": "\u003e In the future we may have use case to support host port, which may replace port 0 with actual host port. \n\nDidn\u0027t we just remove this?\n\nIt\u0027s up to you, but if we only realistically will have `ctr-container-port` scheme, may be easier to just remove this block, and imply `ctr-container-port` scheme whenever port is `0`",
+      "parentUuid": "af595a94_23288ae5",
+      "range": {
+        "startLine": 32,
+        "startChar": 1,
+        "endLine": 32,
+        "endChar": 20
+      },
+      "revId": "37923d6fe1f69dfb663f3a75ebb2f5ac622941cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
