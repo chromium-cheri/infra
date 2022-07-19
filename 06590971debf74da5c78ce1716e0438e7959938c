@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98167cad_d05dff07",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/gs.go",
+        "patchSetId": 27
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-07-19T18:22:13Z",
+      "side": 1,
+      "message": "Move these functions closer to the definition of `realClient`.",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 0
+      },
+      "revId": "06590971debf74da5c78ce1716e0438e7959938c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1976c526_18d569c7",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 27
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-07-19T18:22:13Z",
+      "side": 1,
+      "message": "You lost the reqID.",
+      "range": {
+        "startLine": 116,
+        "startChar": 6,
+        "endLine": 116,
+        "endChar": 12
+      },
+      "revId": "06590971debf74da5c78ce1716e0438e7959938c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a464a330_e4619236",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 27
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-07-19T18:22:13Z",
+      "side": 1,
+      "message": "I think it should be useful to also log how many bytes we copied in case of errors.",
+      "range": {
+        "startLine": 156,
+        "startChar": 4,
+        "endLine": 156,
+        "endChar": 5
+      },
+      "revId": "06590971debf74da5c78ce1716e0438e7959938c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c834254_fc62ca88",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main_test.go",
+        "patchSetId": 27
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-07-19T18:22:13Z",
+      "side": 1,
+      "message": "You could return here\n```\nif !c.exists{\n    return nil, storage.ErrObjectNotExist\n}\nreturn c.attrs, nil\n```\nYou could also eliminate the declaration of `err` above.",
+      "revId": "06590971debf74da5c78ce1716e0438e7959938c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7c73fec_da125419",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main_test.go",
+        "patchSetId": 27
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-07-19T18:22:13Z",
+      "side": 1,
+      "message": "Ditto. Return early.",
+      "revId": "06590971debf74da5c78ce1716e0438e7959938c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
