@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f2f513b_e43fab08",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/v2/server/server.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1540363
+      },
+      "writtenOn": "2022-07-19T13:48:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "07471646_cd4b82e8",
+      "range": {
+        "startLine": 302,
+        "startChar": 48,
+        "endLine": 302,
+        "endChar": 57
+      },
+      "revId": "37923d6fe1f69dfb663f3a75ebb2f5ac622941cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8b2d4805_cd346dbf",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-07-19T05:53:51Z",
       "side": 1,
       "message": "Optional:\nIt\u0027s a bit unconventional to control the port with a scheme in address, and could be easier to understand. Maybe if we did this translation if `IpEndpoint.port` is `0`, which seems to be already expected in this use-case per go/cft-container-services:\n\u003e port: a known port or 0 if only one port is published\n\nand document all that with \"if port is 0, we\u0027ll use the published port\"",
+      "range": {
+        "startLine": 32,
+        "startChar": 1,
+        "endLine": 32,
+        "endChar": 20
+      },
+      "revId": "37923d6fe1f69dfb663f3a75ebb2f5ac622941cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa62728e_4093fca4",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/v2/templates/placeholder.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1540363
+      },
+      "writtenOn": "2022-07-19T13:48:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8b2d4805_cd346dbf",
       "range": {
         "startLine": 32,
         "startChar": 1,
