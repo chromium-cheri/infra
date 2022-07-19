@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "695ed28c_fe062640",
+        "filename": "go/src/infra/appengine/poros/api/service/resourceHandler.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1543957
+      },
+      "writtenOn": "2022-07-19T21:32:06Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c08ed155_415cb931",
+      "revId": "d0f3ffb247d53c792e213c3b38e16b93c742f90f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b2328588_d7556497",
@@ -71,6 +89,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c67e76ee_84a67f06",
+        "filename": "go/src/infra/appengine/poros/api/service/resourceHandler.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1543957
+      },
+      "writtenOn": "2022-07-19T21:32:06Z",
+      "side": 1,
+      "message": "Fixed; I used query to count the number of resources that has the target name, and if we found any resources with the target name we could throw error.",
+      "parentUuid": "b2328588_d7556497",
+      "revId": "d0f3ffb247d53c792e213c3b38e16b93c742f90f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "78c77002_e31fbbe6",
@@ -84,6 +120,24 @@
       "writtenOn": "2022-07-19T20:26:46Z",
       "side": 1,
       "message": "same...",
+      "revId": "d0f3ffb247d53c792e213c3b38e16b93c742f90f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7167f789_de04222f",
+        "filename": "go/src/infra/appengine/poros/api/service/resourceHandler.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1543957
+      },
+      "writtenOn": "2022-07-19T21:32:06Z",
+      "side": 1,
+      "message": "Fixed with similar logic in Create function.",
+      "parentUuid": "78c77002_e31fbbe6",
       "revId": "d0f3ffb247d53c792e213c3b38e16b93c742f90f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

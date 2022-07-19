@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4028be0e_3b5dddfd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1543957
+      },
+      "writtenOn": "2022-07-19T21:32:06Z",
+      "side": 1,
+      "message": "Addressed comments; added mechanism to validate the uniquessness of resource name again if the resource datagrid is refreshed.",
+      "revId": "83f8805655aac16fa615a2c03381d6ec6d6e0d0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
