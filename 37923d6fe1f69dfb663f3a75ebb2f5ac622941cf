@@ -93,6 +93,30 @@
       },
       "revId": "37923d6fe1f69dfb663f3a75ebb2f5ac622941cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22f7b489_11819e52",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/v2/templates/placeholder.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1474888
+      },
+      "writtenOn": "2022-07-19T16:58:22Z",
+      "side": 1,
+      "message": "Then we can remove that whole Scheme definitions block?",
+      "parentUuid": "aa62728e_4093fca4",
+      "range": {
+        "startLine": 32,
+        "startChar": 1,
+        "endLine": 32,
+        "endChar": 20
+      },
+      "revId": "37923d6fe1f69dfb663f3a75ebb2f5ac622941cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
