@@ -1,4 +1,4 @@
-// Copyright 2022 The Chromium OS Authors. All rights reserved.
+// Copyright 2022 The ChromiumOS Authors. All rights reserved.
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
@@ -6,6 +6,8 @@ package cros
 
 import (
 	"context"
+	"fmt"
+	"path/filepath"
 	"time"
 
 	"go.chromium.org/luci/common/errors"
@@ -38,6 +40,27 @@ func IsNotPingable(ctx context.Context, count int, ping components.Pinger, log l
 func IsSSHable(ctx context.Context, run components.Runner) error {
 	_, err := run(ctx, time.Minute, "true")
 	return errors.Annotate(err, "is sshable").Err()
+}
+
+// IsFileSystemWritable confirms the stateful file systems are writable.
+//
+// The standard linux response to certain unexpected file system errors
+// (including hardware errors in block devices) is to change the file
+// system status to read-only.  This checks that it hasn't happened.
+//
+// The test doesn't check various bind mounts; those are expected to
+// fail the same way as their underlying main mounts.  Whether the
+// Linux kernel can guarantee that is untested...
+func IsFileSystemWritable(ctx context.Context, run components.Runner, log logger.Logger, testDirs []string) error {
+	for _, testDir := range testDirs {
+		filename := filepath.Join(testDir, "writable_my_test_file")
+		command := fmt.Sprintf("touch %s && rm %s", filename, filename)
+		if _, err := run(ctx, time.Minute, command); err != nil {
+			log.Debugf("Cannot create a file in %s! \n Probably the FS is read-only", testDir)
+			return errors.Annotate(err, "file system writable").Err()
+		}
+	}
+	return nil
 }
 
 const (
