@@ -1,0 +1,331 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1f2190d_bc161f92",
+        "filename": "go/src/infra/cros/recovery/config/android_deploy.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-07-19T21:31:11Z",
+      "side": 1,
+      "message": "do we need closing plan here?",
+      "revId": "b35b3b6fe440c5a0945c67af2a1e540c0061c069",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9c1fbfa_11a32530",
+        "filename": "go/src/infra/cros/recovery/config/android_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-07-19T21:31:11Z",
+      "side": 1,
+      "message": "no need to set as it set on line 25.",
+      "range": {
+        "startLine": 32,
+        "startChar": 2,
+        "endLine": 32,
+        "endChar": 19
+      },
+      "revId": "b35b3b6fe440c5a0945c67af2a1e540c0061c069",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c68944a5_690c101c",
+        "filename": "go/src/infra/cros/recovery/config/android_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-07-19T21:31:11Z",
+      "side": 1,
+      "message": "do we do reset always?",
+      "range": {
+        "startLine": 46,
+        "startChar": 3,
+        "endLine": 46,
+        "endChar": 15
+      },
+      "revId": "b35b3b6fe440c5a0945c67af2a1e540c0061c069",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "574ec7e1_34910dbe",
+        "filename": "go/src/infra/cros/recovery/config/android_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-07-19T21:31:11Z",
+      "side": 1,
+      "message": "based on dependencies in the actions we can make list more readable\n```\n\"Set state: repair_failed\",\n\"Validate DUT info\",\n\"Associated host is accessible over SSH\",\n\"Lock associated host\",\n\"Adb server is running\",\n\"DUT is accessible over adb\",\n\"DUT is rooted\",\n\"Reset DUT\",\n\"Set state: ready\",\n```",
+      "range": {
+        "startLine": 34,
+        "startChar": 3,
+        "endLine": 46,
+        "endChar": 15
+      },
+      "revId": "b35b3b6fe440c5a0945c67af2a1e540c0061c069",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be284cb2_9dce6fe7",
+        "filename": "go/src/infra/cros/recovery/config/android_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-07-19T21:31:11Z",
+      "side": 1,
+      "message": "is there reason to split the plan?",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 48
+      },
+      "revId": "b35b3b6fe440c5a0945c67af2a1e540c0061c069",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "027d3f0b_3d41af8f",
+        "filename": "go/src/infra/cros/recovery/config/android_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-07-19T21:31:11Z",
+      "side": 1,
+      "message": "nit: can we can order in action like\n1) docs\n2) conditions (optional)\n3) dependencies (optional)\n4) Exec name (set always as action name is lab readable)\n5) exec args (optional)\n6) exec run action (optional)\n7) falable (optional)",
+      "revId": "b35b3b6fe440c5a0945c67af2a1e540c0061c069",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60f2a602_9bce7207",
+        "filename": "go/src/infra/cros/recovery/config/android_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-07-19T21:31:11Z",
+      "side": 1,
+      "message": "nit: can we copy action `\"Set state: repair_failed\"` as plan to remove exec dut_state_repair_failed as we have single exec to set state which we want.",
+      "range": {
+        "startLine": 56,
+        "startChar": 3,
+        "endLine": 56,
+        "endChar": 26
+      },
+      "revId": "b35b3b6fe440c5a0945c67af2a1e540c0061c069",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27ab3665_f45c805c",
+        "filename": "go/src/infra/cros/recovery/config/android_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-07-19T21:31:11Z",
+      "side": 1,
+      "message": "please add recovery action as request for reboot if host is not writable",
+      "range": {
+        "startLine": 117,
+        "startChar": 2,
+        "endLine": 117,
+        "endChar": 38
+      },
+      "revId": "b35b3b6fe440c5a0945c67af2a1e540c0061c069",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e3b0a22_e0563910",
+        "filename": "go/src/infra/cros/recovery/config/android_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-07-19T21:31:11Z",
+      "side": 1,
+      "message": "do we have any recovery action if key is not present? re-image or reboot the station?",
+      "range": {
+        "startLine": 128,
+        "startChar": 1,
+        "endLine": 128,
+        "endChar": 37
+      },
+      "revId": "b35b3b6fe440c5a0945c67af2a1e540c0061c069",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ded48708_9d9d9888",
+        "filename": "go/src/infra/cros/recovery/config/android_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-07-19T21:31:11Z",
+      "side": 1,
+      "message": "exec is good to specify as `key:value` so it will be easy to extend later. please set like `vendor_key_path:...`",
+      "range": {
+        "startLine": 139,
+        "startChar": 4,
+        "endLine": 139,
+        "endChar": 16
+      },
+      "revId": "b35b3b6fe440c5a0945c67af2a1e540c0061c069",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "418bab63_246f2647",
+        "filename": "go/src/infra/cros/recovery/config/android_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-07-19T21:31:11Z",
+      "side": 1,
+      "message": "same to recovery action?",
+      "range": {
+        "startLine": 142,
+        "startChar": 2,
+        "endLine": 142,
+        "endChar": 28
+      },
+      "revId": "b35b3b6fe440c5a0945c67af2a1e540c0061c069",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04fb8133_47290a26",
+        "filename": "go/src/infra/cros/recovery/config/android_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-07-19T21:31:11Z",
+      "side": 1,
+      "message": "any recovery actions?",
+      "range": {
+        "startLine": 153,
+        "startChar": 2,
+        "endLine": 153,
+        "endChar": 26
+      },
+      "revId": "b35b3b6fe440c5a0945c67af2a1e540c0061c069",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5057c97_430640e1",
+        "filename": "go/src/infra/cros/recovery/config/android_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-07-19T21:31:11Z",
+      "side": 1,
+      "message": "is it expected to be commented?",
+      "range": {
+        "startLine": 209,
+        "startChar": 4,
+        "endLine": 209,
+        "endChar": 48
+      },
+      "revId": "b35b3b6fe440c5a0945c67af2a1e540c0061c069",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a3c41af_0bd66dcf",
+        "filename": "go/src/infra/cros/recovery/config/android_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-07-19T21:31:11Z",
+      "side": 1,
+      "message": "i think reset and wait need to be one action `Reset Android to factory settings` with dependencies to reset and wait.",
+      "range": {
+        "startLine": 230,
+        "startChar": 2,
+        "endLine": 230,
+        "endChar": 14
+      },
+      "revId": "b35b3b6fe440c5a0945c67af2a1e540c0061c069",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9a78265_ad33efdc",
+        "filename": "go/src/infra/cros/recovery/config/android_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-07-19T21:31:11Z",
+      "side": 1,
+      "message": "do we want to retry if fail?",
+      "revId": "b35b3b6fe440c5a0945c67af2a1e540c0061c069",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
