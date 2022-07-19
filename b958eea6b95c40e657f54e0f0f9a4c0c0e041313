@@ -52,6 +52,24 @@
       "parentUuid": "f587937e_b10148f9",
       "revId": "b958eea6b95c40e657f54e0f0f9a4c0c0e041313",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73b1df3e_674754aa",
+        "filename": "recipes/recipe_modules/windows_scripts_executor/online_windows_customization.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-07-19T01:41:48Z",
+      "side": 1,
+      "message": "Ack. I\u0027d probably have to refactor this at a lot of places. Will try this later. Thanks",
+      "parentUuid": "a5148895_2cee05fb",
+      "revId": "b958eea6b95c40e657f54e0f0f9a4c0c0e041313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
