@@ -66,6 +66,13 @@ func useSystemAuth(ctx context.Context, authFlags *authcli.Flags) (context.Conte
 
 // dockerAuth will run the gcloud auth cmd and return the token given.
 func dockerAuth(ctx context.Context, keyfile string) (string, error) {
+	// If keyfile do not exist, we assume that auth is not required.
+	// This case is necessary for CTP to run CTF where CTP bot has valid account
+	// to pull images.
+	if _, err := os.Stat(keyfile); os.IsNotExist(err) {
+		// keyfile does not exist so no need to auth
+		return "Skipping gcloud auth as keyfile does not exist", nil
+	}
 	cmd := exec.Command("gcloud", "auth", "activate-service-account",
 		fmt.Sprintf("--key-file=%v", keyfile))
 	out, _, err := common.RunWithTimeout(ctx, cmd, time.Minute, true)
