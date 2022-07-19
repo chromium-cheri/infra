@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7557310c_54586ade",
+        "filename": "go/src/infra/cros/recovery/config/android_deploy.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2022-07-19T23:43:32Z",
+      "side": 1,
+      "message": "Good catch. Yes, we need to release associated host. Fixed.",
+      "parentUuid": "b1f2190d_bc161f92",
+      "revId": "b35b3b6fe440c5a0945c67af2a1e540c0061c069",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b9c1fbfa_11a32530",
@@ -31,6 +49,30 @@
       "writtenOn": "2022-07-19T21:31:11Z",
       "side": 1,
       "message": "no need to set as it set on line 25.",
+      "range": {
+        "startLine": 32,
+        "startChar": 2,
+        "endLine": 32,
+        "endChar": 19
+      },
+      "revId": "b35b3b6fe440c5a0945c67af2a1e540c0061c069",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7af7edf_8e0e8abe",
+        "filename": "go/src/infra/cros/recovery/config/android_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2022-07-19T23:43:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9c1fbfa_11a32530",
       "range": {
         "startLine": 32,
         "startChar": 2,
@@ -87,6 +129,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b00f23f1_4746d02e",
+        "filename": "go/src/infra/cros/recovery/config/android_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2022-07-19T23:43:32Z",
+      "side": 1,
+      "message": "Done. I grouped some actions.",
+      "parentUuid": "574ec7e1_34910dbe",
+      "range": {
+        "startLine": 34,
+        "startChar": 3,
+        "endLine": 46,
+        "endChar": 15
+      },
+      "revId": "b35b3b6fe440c5a0945c67af2a1e540c0061c069",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f40e8c01_e5f0d7f4",
+        "filename": "go/src/infra/cros/recovery/config/android_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2022-07-19T23:43:32Z",
+      "side": 1,
+      "message": "Yes, we always want to reset attached DUT to enable test harness mode, reset to factory settings, delete any users.",
+      "parentUuid": "c68944a5_690c101c",
+      "range": {
+        "startLine": 46,
+        "startChar": 3,
+        "endLine": 46,
+        "endChar": 15
+      },
+      "revId": "b35b3b6fe440c5a0945c67af2a1e540c0061c069",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "be284cb2_9dce6fe7",
@@ -100,6 +190,30 @@
       "writtenOn": "2022-07-19T21:31:11Z",
       "side": 1,
       "message": "is there reason to split the plan?",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 48
+      },
+      "revId": "b35b3b6fe440c5a0945c67af2a1e540c0061c069",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb12835f_03d2dac9",
+        "filename": "go/src/infra/cros/recovery/config/android_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2022-07-19T23:43:32Z",
+      "side": 1,
+      "message": "There are no specific instructions in Go on how to initialize large structs (e.g. use helper functions or not use). I removed the helper function to initialize the actions map in place. I don\u0027t see a big difference from readability point of view.",
+      "parentUuid": "be284cb2_9dce6fe7",
       "range": {
         "startLine": 54,
         "startChar": 0,
@@ -127,6 +241,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2545e5e2_a085407d",
+        "filename": "go/src/infra/cros/recovery/config/android_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2022-07-19T23:43:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "027d3f0b_3d41af8f",
+      "revId": "b35b3b6fe440c5a0945c67af2a1e540c0061c069",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "60f2a602_9bce7207",
@@ -140,6 +272,30 @@
       "writtenOn": "2022-07-19T21:31:11Z",
       "side": 1,
       "message": "nit: can we copy action `\"Set state: repair_failed\"` as plan to remove exec dut_state_repair_failed as we have single exec to set state which we want.",
+      "range": {
+        "startLine": 56,
+        "startChar": 3,
+        "endLine": 56,
+        "endChar": 26
+      },
+      "revId": "b35b3b6fe440c5a0945c67af2a1e540c0061c069",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11d17a3a_19ea4491",
+        "filename": "go/src/infra/cros/recovery/config/android_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2022-07-19T23:43:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "60f2a602_9bce7207",
       "range": {
         "startLine": 56,
         "startChar": 3,
@@ -173,6 +329,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c2cb3e5_79479030",
+        "filename": "go/src/infra/cros/recovery/config/android_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2022-07-19T23:43:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "27ab3665_f45c805c",
+      "range": {
+        "startLine": 117,
+        "startChar": 2,
+        "endLine": 117,
+        "endChar": 38
+      },
+      "revId": "b35b3b6fe440c5a0945c67af2a1e540c0061c069",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1e3b0a22_e0563910",
@@ -186,6 +366,30 @@
       "writtenOn": "2022-07-19T21:31:11Z",
       "side": 1,
       "message": "do we have any recovery action if key is not present? re-image or reboot the station?",
+      "range": {
+        "startLine": 128,
+        "startChar": 1,
+        "endLine": 128,
+        "endChar": 37
+      },
+      "revId": "b35b3b6fe440c5a0945c67af2a1e540c0061c069",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "885630f8_4d2d6611",
+        "filename": "go/src/infra/cros/recovery/config/android_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2022-07-19T23:43:32Z",
+      "side": 1,
+      "message": "There is no automated recovery for this case. Labstation has to be re-imaged with a proper ChromeOs image which contains a valid vendor key.",
+      "parentUuid": "1e3b0a22_e0563910",
       "range": {
         "startLine": 128,
         "startChar": 1,
@@ -219,6 +423,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cdb87df0_6cb91a44",
+        "filename": "go/src/infra/cros/recovery/config/android_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2022-07-19T23:43:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ded48708_9d9d9888",
+      "range": {
+        "startLine": 139,
+        "startChar": 4,
+        "endLine": 139,
+        "endChar": 16
+      },
+      "revId": "b35b3b6fe440c5a0945c67af2a1e540c0061c069",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "418bab63_246f2647",
@@ -232,6 +460,30 @@
       "writtenOn": "2022-07-19T21:31:11Z",
       "side": 1,
       "message": "same to recovery action?",
+      "range": {
+        "startLine": 142,
+        "startChar": 2,
+        "endLine": 142,
+        "endChar": 28
+      },
+      "revId": "b35b3b6fe440c5a0945c67af2a1e540c0061c069",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6cc98fcf_7b23536c",
+        "filename": "go/src/infra/cros/recovery/config/android_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2022-07-19T23:43:32Z",
+      "side": 1,
+      "message": "Same. It requires a manual intervention to investigate / fix the issue. (e.g. rollback to a previous ChromeOs image).",
+      "parentUuid": "418bab63_246f2647",
       "range": {
         "startLine": 142,
         "startChar": 2,
@@ -265,6 +517,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "52acd39f_432f64ab",
+        "filename": "go/src/infra/cros/recovery/config/android_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2022-07-19T23:43:32Z",
+      "side": 1,
+      "message": "We can try to reboot the associated host in case if adb service fails to stop or start.",
+      "parentUuid": "04fb8133_47290a26",
+      "range": {
+        "startLine": 153,
+        "startChar": 2,
+        "endLine": 153,
+        "endChar": 26
+      },
+      "revId": "b35b3b6fe440c5a0945c67af2a1e540c0061c069",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f5057c97_430640e1",
@@ -278,6 +554,30 @@
       "writtenOn": "2022-07-19T21:31:11Z",
       "side": 1,
       "message": "is it expected to be commented?",
+      "range": {
+        "startLine": 209,
+        "startChar": 4,
+        "endLine": 209,
+        "endChar": 48
+      },
+      "revId": "b35b3b6fe440c5a0945c67af2a1e540c0061c069",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3e9aecf_61a1c2f7",
+        "filename": "go/src/infra/cros/recovery/config/android_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2022-07-19T23:43:32Z",
+      "side": 1,
+      "message": "Fixed.",
+      "parentUuid": "f5057c97_430640e1",
       "range": {
         "startLine": 209,
         "startChar": 4,
@@ -311,6 +611,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2fa4b48_70817341",
+        "filename": "go/src/infra/cros/recovery/config/android_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2022-07-19T23:43:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0a3c41af_0bd66dcf",
+      "range": {
+        "startLine": 230,
+        "startChar": 2,
+        "endLine": 230,
+        "endChar": 14
+      },
+      "revId": "b35b3b6fe440c5a0945c67af2a1e540c0061c069",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d9a78265_ad33efdc",
@@ -324,6 +648,24 @@
       "writtenOn": "2022-07-19T21:31:11Z",
       "side": 1,
       "message": "do we want to retry if fail?",
+      "revId": "b35b3b6fe440c5a0945c67af2a1e540c0061c069",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "197962a3_52797d5a",
+        "filename": "go/src/infra/cros/recovery/config/android_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2022-07-19T23:43:32Z",
+      "side": 1,
+      "message": "No. 4 minutes should be more than enough for device to come up.",
+      "parentUuid": "d9a78265_ad33efdc",
       "revId": "b35b3b6fe440c5a0945c67af2a1e540c0061c069",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
