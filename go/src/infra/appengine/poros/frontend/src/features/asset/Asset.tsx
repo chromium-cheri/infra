@@ -142,6 +142,9 @@ export const Asset = () => {
         valid = false;
       }
     });
+    if (recordValidation.aliasNameUnique.some((unique) => unique === false)) {
+      valid = false;
+    }
 
     return valid;
   };
@@ -274,6 +277,8 @@ export const Asset = () => {
             helperText={
               !recordValidation.aliasNameValid[index]
                 ? 'Alias name is required'
+                : !recordValidation.aliasNameUnique[index]
+                ? 'Alias name must be unique'
                 : ''
             }
             FormHelperTextProps={{ style: { color: 'red' } }}
@@ -519,7 +524,7 @@ export const Asset = () => {
           </Grid>
         </Grid>
         {renderAssetTypeDropdown()}
-        <Divider sx={{ padding: 1 }}/>
+        <Divider sx={{ padding: 1 }} />
         <Grid container spacing={2} padding={1}>
           <Grid
             item
