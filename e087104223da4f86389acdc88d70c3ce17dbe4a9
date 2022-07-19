@@ -50,6 +50,24 @@
       "message": "Please add one wait as last dependency",
       "revId": "e087104223da4f86389acdc88d70c3ce17dbe4a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af0652a3_759a5bff",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_deploy.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-07-19T04:05:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f34b236b_97d71117",
+      "revId": "e087104223da4f86389acdc88d70c3ce17dbe4a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
