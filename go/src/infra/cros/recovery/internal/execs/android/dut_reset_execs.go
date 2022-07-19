@@ -31,7 +31,7 @@ func waitTillDutOfflineExec(ctx context.Context, info *execs.ExecInfo) error {
 	serialNumber := info.GetAndroid().GetSerialNumber()
 	argsMap := info.GetActionArgs(ctx)
 	retryCount := argsMap.AsInt(ctx, "retry_count", 10)
-	waitInRetry := argsMap.AsDuration(ctx, "wait_in_retry", 1, time.Second)
+	waitInRetry := argsMap.AsDuration(ctx, "wait_in_retry", 3, time.Second)
 	run := newRunner(info)
 	logger := info.NewLogger()
 	log.Debugf(ctx, "Waiting till attached device %q offline: retry_count=%d, wait_in_retry=%s", serialNumber, retryCount, waitInRetry)
