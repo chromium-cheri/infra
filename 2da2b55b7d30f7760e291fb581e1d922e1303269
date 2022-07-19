@@ -16,6 +16,218 @@
       "message": "Otabek, this CL adds the repair logic if the RW VPD keys cannot be listed. \n\nCan you please review this? ",
       "revId": "2da2b55b7d30f7760e291fb581e1d922e1303269",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86ea28ea_6c1bade0",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-07-19T00:46:55Z",
+      "side": 1,
+      "message": "please add recovery action for \"Verify keys of RW_VPD\" as restore keys\n\nif understood right we provision and restore keys if fail to read with 11 and 12 errors(\"Can list RW VPD Keys\") and we need restore the keys if some keys are missed (\"Verify keys of RW_VPD\"). that will be full lagacy migration.",
+      "range": {
+        "startLine": 28,
+        "startChar": 3,
+        "endLine": 28,
+        "endChar": 27
+      },
+      "revId": "2da2b55b7d30f7760e291fb581e1d922e1303269",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02cc5ecf_68bd9ca0",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-07-19T00:46:55Z",
+      "side": 1,
+      "message": "please put before `\"Verify keys of RW_VPD\",`",
+      "range": {
+        "startLine": 29,
+        "startChar": 3,
+        "endLine": 29,
+        "endChar": 26
+      },
+      "revId": "2da2b55b7d30f7760e291fb581e1d922e1303269",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9065907c_7ed3bb64",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-07-19T00:46:55Z",
+      "side": 1,
+      "message": "can we use cros_is_on_stable_version to check it? as it doing the same.",
+      "range": {
+        "startLine": 418,
+        "startChar": 3,
+        "endLine": 423,
+        "endChar": 4
+      },
+      "revId": "2da2b55b7d30f7760e291fb581e1d922e1303269",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "755ef439_abc20877",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-07-19T00:46:55Z",
+      "side": 1,
+      "message": "please add has_stable_version_cros_image as dependency to be more clear",
+      "revId": "2da2b55b7d30f7760e291fb581e1d922e1303269",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17d76165_d413e70a",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-07-19T00:46:55Z",
+      "side": 1,
+      "message": "please use cros_is_on_stable_version instead as working the same way",
+      "range": {
+        "startLine": 429,
+        "startChar": 4,
+        "endLine": 429,
+        "endChar": 44
+      },
+      "revId": "2da2b55b7d30f7760e291fb581e1d922e1303269",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4fe2741_cd631ef3",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/rw_vpd_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-07-19T00:46:55Z",
+      "side": 1,
+      "message": "why that is public? if we have it as help function for exec please extract to separate file\n\nif we creating common function please put it to components and use as received of CrosVersionInfo to return (OSImage,error)",
+      "range": {
+        "startLine": 74,
+        "startChar": 5,
+        "endLine": 74,
+        "endChar": 27
+      },
+      "revId": "2da2b55b7d30f7760e291fb581e1d922e1303269",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f3e0108_775d9e3b",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/rw_vpd_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-07-19T00:46:55Z",
+      "side": 1,
+      "message": "please move to provision_execs.go",
+      "range": {
+        "startLine": 114,
+        "startChar": 0,
+        "endLine": 125,
+        "endChar": 1
+      },
+      "revId": "2da2b55b7d30f7760e291fb581e1d922e1303269",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "144734b9_792bdbd1",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/rw_vpd_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-07-19T00:46:55Z",
+      "side": 1,
+      "message": "nit: if that is just simple exec why not use cros_run_shell_command?",
+      "revId": "2da2b55b7d30f7760e291fb581e1d922e1303269",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0680bcc7_99b989ea",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/rw_vpd_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-07-19T00:46:55Z",
+      "side": 1,
+      "message": "please use `restores`",
+      "range": {
+        "startLine": 137,
+        "startChar": 20,
+        "endLine": 137,
+        "endChar": 32
+      },
+      "revId": "2da2b55b7d30f7760e291fb581e1d922e1303269",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8e548b9_b6de3338",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/rw_vpd_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-07-19T00:46:55Z",
+      "side": 1,
+      "message": "please move close to areRequiredRWVPDKeysPresentExec to keep logic close",
+      "revId": "2da2b55b7d30f7760e291fb581e1d922e1303269",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
