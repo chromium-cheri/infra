@@ -22,6 +22,30 @@
       },
       "revId": "5626d5e2b0c10e2fdd5df0164a9968e7af37268a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1aec173d_fc8513ce",
+        "filename": "go/src/infra/unifiedfleet/app/config/config.cfg",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2022-07-20T07:10:08Z",
+      "side": 1,
+      "message": "We are not changing that value. Also, that value is unrelated to Inv v2 API deprecation. It is used to throttle load to the new endpoint in UFS. Nothing to do with the old API.\n\nIt is used differently here: https://source.corp.google.com/chromium_infra/go/src/infra/unifiedfleet/app/controller/hwid.go;l\u003d50?q\u003dHwidServiceTrafficRatio",
+      "parentUuid": "f41e2698_8ea71a07",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 31
+      },
+      "revId": "5626d5e2b0c10e2fdd5df0164a9968e7af37268a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
