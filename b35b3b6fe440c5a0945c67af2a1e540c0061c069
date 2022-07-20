@@ -251,6 +251,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dd57dbd2_638ea69e",
+        "filename": "go/src/infra/cros/recovery/config/android_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-07-20T17:01:32Z",
+      "side": 1,
+      "message": "defer to Garry. I am ok with that as that is testign of repair.",
+      "parentUuid": "c59d1ad7_0625a408",
+      "range": {
+        "startLine": 46,
+        "startChar": 3,
+        "endLine": 46,
+        "endChar": 15
+      },
+      "revId": "b35b3b6fe440c5a0945c67af2a1e540c0061c069",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "be284cb2_9dce6fe7",
         "filename": "go/src/infra/cros/recovery/config/android_repair.go",
         "patchSetId": 1
