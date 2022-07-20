@@ -53,11 +53,6 @@ service Inventory {
   // ///////////////////////////////////////////////////////////////////////////
   // DUT pool balancing RPCs
 
-  // BalancePools is the RPC used by balance pool efforts issued from
-  // automatic balance pool cron job or users (skylab ensure-pool-healthy).
-  // The above 2 RPCs will be deprecated.
-  rpc BalancePools(BalancePoolsRequest) returns (BalancePoolsResponse);
-
   // ResizePool changes the size of the target DUT pool.
   //
   // ResizePool borrows or returns extra DUTs from the spare pool.
