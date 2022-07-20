@@ -347,6 +347,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4c40c2b9_412d23ec",
+        "filename": "go/src/infra/cros/recovery/config/android_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-07-20T18:40:02Z",
+      "side": 1,
+      "message": "It\u0027s static for all current testbeds, https://chromium.googlesource.com/chromiumos/third_party/autotest/+/main/server/site_tests/tast/control.nearby-share-arc#22",
+      "parentUuid": "c5cbc056_6bc6e7dc",
+      "range": {
+        "startLine": 46,
+        "startChar": 3,
+        "endLine": 46,
+        "endChar": 15
+      },
+      "revId": "b35b3b6fe440c5a0945c67af2a1e540c0061c069",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "be284cb2_9dce6fe7",
         "filename": "go/src/infra/cros/recovery/config/android_repair.go",
         "patchSetId": 1
