@@ -22,6 +22,30 @@
       },
       "revId": "522bba4cf52aa00b135465a369dc30911fce7fa3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fde71b0b_56e02b3d",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1849,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-07-20T15:19:12Z",
+      "side": 0,
+      "message": "We decoupled stable_version OS and firmware in go/align-firmware-in-cros-testing efforts, so stable firmware are no longer guaranteed to be exists in stable OS firmware manifest.",
+      "parentUuid": "a962f669_3e862d63",
+      "range": {
+        "startLine": 1849,
+        "startChar": 3,
+        "endLine": 1849,
+        "endChar": 58
+      },
+      "revId": "522bba4cf52aa00b135465a369dc30911fce7fa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
