@@ -16,6 +16,24 @@
       "message": "Could you elaborate how do we make it easier to choose which implementation in this CL?(as the change make it to choose legacy only)",
       "revId": "66b9aaa2de3fca7edd59eaebc88179c87b452941",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43ba8b38_7e891900",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-07-20T22:41:55Z",
+      "side": 1,
+      "message": "So, there\u0027s a repair task router implementation here:\n\nIt\u0027s getting too complicated and I want to split it up so the core logic can be reused by audit and repair.\n\ngo/src/infra/appengine/crosskylabadmin/internal/app/frontend/createrepair.go\n\n```\n// RouteLabstationRepairTask takes a repair task for a labstation and routes it.\nfunc routeRepairTaskImpl(ctx context.Context, r *config.RolloutConfig, info *dutRoutingInfo, randFloat float64) (heuristics.TaskType, routing.Reason) {\n        if info \u003d\u003d nil {\n                logging.Errorf(ctx, \"info cannot be nil, falling back to legacy\")\n                return routing.Legacy, routing.NilArgument\n        }\n        // TODO(gregorynisbet): Log instead of silently falling back to the default error handling policy.\n        ufsErrorPolicy, err :\u003d normalizeErrorPolicy(r.GetUfsErrorPolicy())\n        if err !\u003d nil {\n                logging.Infof(ctx, \"error while routing labstation repair task: %s\", err)\n        }\n        // Check that the feature is enabled at all.\n        if !r.GetEnable() {\n                return routing.Legacy, routing.ParisNotEnabled\n        }\n        // Check for malformed input data that would cause us to be unable to make a decision.\n        if len(info.pools) \u003d\u003d 0 {\n                switch ufsErrorPolicy {\n                case ufsErrorPolicyLax:\n                        // Do nothing.\n                case ufsErrorPolicyStrict:\n                        // TODO(gregorynisbet): Make strict error handling propagate the failure back up.\n                        return routing.Legacy, routing.NoPools\n                case ufsErrorPolicyFallback:\n                        return routing.Legacy, routing.NoPools\n                default:\n                        return routing.Legacy, routing.MalformedPolicy\n                }\n        }\n```",
+      "parentUuid": "49698651_53fefb6d",
+      "revId": "66b9aaa2de3fca7edd59eaebc88179c87b452941",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
