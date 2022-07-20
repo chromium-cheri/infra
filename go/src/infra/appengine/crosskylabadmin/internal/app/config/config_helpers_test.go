@@ -167,6 +167,6 @@ func TestChooseImplementation(t *testing.T) {
 	Convey("test choose implementation", t, func() {
 		impl, err := (&PermilleData{Prod: 0.0, Latest: 0.0}).ChooseImplementation(ctx, 0.0)
 		So(err, ShouldBeNil)
-		So(impl, ShouldEqual, heuristics.LegacyTaskType)
+		So(impl, ShouldEqual, heuristics.LatestTaskType)
 	})
 }
