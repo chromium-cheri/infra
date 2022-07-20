@@ -59,10 +59,12 @@ func isAssociatedHostLabstationExec(ctx context.Context, info *execs.ExecInfo) e
 
 // hasADBVendorKeyExec verifies that adb vendor key is provisioned at the DUT associated host.
 func hasADBVendorKeyExec(ctx context.Context, info *execs.ExecInfo) error {
-	if len(info.ActionArgs) != 1 {
+	actionArgs := info.GetActionArgs(ctx)
+	if !actionArgs.Has("adb_vendor_key") {
 		return errors.Reason("invalid number of arguments: adb vendor key is required").Err()
 	}
-	return adb.CheckADBVendorKey(ctx, newRunner(info), info.NewLogger(), info.ActionArgs[0])
+	vendorKey := actionArgs.AsString(ctx, "adb_vendor_key", "")
+	return adb.CheckADBVendorKey(ctx, newRunner(info), info.NewLogger(), vendorKey)
 }
 
 // hasADBInstalledExec verifies that adb is installed at the DUT associated host.
@@ -80,10 +82,11 @@ func hasADBInstalledExec(ctx context.Context, info *execs.ExecInfo) error {
 
 // startADBServerExec ensures that adb server is running on the DUT associated host.
 func startADBServerExec(ctx context.Context, info *execs.ExecInfo) error {
-	if len(info.ActionArgs) != 1 {
+	actionArgs := info.GetActionArgs(ctx)
+	if !actionArgs.Has("adb_vendor_key") {
 		return errors.Reason("invalid number of arguments: adb vendor key is required").Err()
 	}
-	vendorKey := info.ActionArgs[0]
+	vendorKey := actionArgs.AsString(ctx, "adb_vendor_key", "")
 	return adb.StartADBServer(ctx, newRunner(info), info.NewLogger(), vendorKey)
 }
 
