@@ -297,6 +297,30 @@
       },
       "revId": "c7e13d67eebff8ac25f58b9ef47416981463dfed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0f4677c_6f086ffa",
+        "filename": "go/src/infra/cros/recovery/config/android_repair.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2022-07-20T05:07:49Z",
+      "side": 1,
+      "message": "A reason for 60s sleep followed by android_wait_for_online_dut is that device during reset gets disconnected and connected several times (as unauthorized device). It seems that adb.WaitForDevice could be confused if it is executed from very beginning. It failed a couple of times in my testing. 60 seconds sleep to allow device to reboot and run adb.WaitForDevice after that seems much fail safe.",
+      "parentUuid": "f4556899_23287e6b",
+      "range": {
+        "startLine": 211,
+        "startChar": 6,
+        "endLine": 211,
+        "endChar": 15
+      },
+      "revId": "c7e13d67eebff8ac25f58b9ef47416981463dfed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
