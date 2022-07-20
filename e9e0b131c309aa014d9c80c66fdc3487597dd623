@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "729f4bd5_34d39518",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-07-20T20:38:40Z",
+      "side": 1,
+      "message": "LGTM+nits",
+      "revId": "e9e0b131c309aa014d9c80c66fdc3487597dd623",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e359484_b84310bc",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/schedulingunit/add_scheduling_unit.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-07-20T20:38:40Z",
+      "side": 1,
+      "message": "+cmdhelp.SchedulingUnitExposeTypesHelpText",
+      "range": {
+        "startLine": 51,
+        "startChar": 2,
+        "endLine": 51,
+        "endChar": 107
+      },
+      "revId": "e9e0b131c309aa014d9c80c66fdc3487597dd623",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
