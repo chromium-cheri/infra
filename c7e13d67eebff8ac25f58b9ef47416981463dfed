@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a56357ed_ebd82538",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-07-20T01:06:29Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "c7e13d67eebff8ac25f58b9ef47416981463dfed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97288b7f_e8db51d7",
+        "filename": "go/src/infra/cros/recovery/config/android_deploy.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-07-20T01:06:29Z",
+      "side": 1,
+      "message": "please include to TestLoadConfiguration test",
+      "revId": "c7e13d67eebff8ac25f58b9ef47416981463dfed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f049e9a_5feee15b",
+        "filename": "go/src/infra/cros/recovery/config/android_repair.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-07-20T01:06:29Z",
+      "side": 1,
+      "message": "please include to TestLoadConfiguration test",
+      "revId": "c7e13d67eebff8ac25f58b9ef47416981463dfed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de60db75_c59a4264",
+        "filename": "go/src/infra/cros/recovery/config/android_repair.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-07-20T01:06:29Z",
+      "side": 1,
+      "message": "nit: please rename to explain the reason of sleeping here. I think that was `Sleep 60 seconds to initialize the DUT` i think it will explain reason for users.\n\nanother option it should be covered by android_wait_for_online_dut already as will wait for that also.",
+      "range": {
+        "startLine": 211,
+        "startChar": 6,
+        "endLine": 211,
+        "endChar": 15
+      },
+      "revId": "c7e13d67eebff8ac25f58b9ef47416981463dfed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
