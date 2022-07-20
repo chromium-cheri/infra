@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dff72ba4_2c9fd276",
+        "filename": "go/src/infra/cros/recovery/config/android_deploy.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2022-07-20T05:02:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97288b7f_e8db51d7",
+      "revId": "c7e13d67eebff8ac25f58b9ef47416981463dfed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6f049e9a_5feee15b",
@@ -48,6 +66,24 @@
       "writtenOn": "2022-07-20T01:06:29Z",
       "side": 1,
       "message": "please include to TestLoadConfiguration test",
+      "revId": "c7e13d67eebff8ac25f58b9ef47416981463dfed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9da06054_4be617d3",
+        "filename": "go/src/infra/cros/recovery/config/android_repair.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2022-07-20T05:02:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f049e9a_5feee15b",
       "revId": "c7e13d67eebff8ac25f58b9ef47416981463dfed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -75,6 +111,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a38888e5_77858030",
+        "filename": "go/src/infra/cros/recovery/config/android_repair.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2022-07-20T05:02:08Z",
+      "side": 1,
+      "message": "I want to have self-contained actions which can be run independently (e.g. for debugging purposes). It seems common in other configs as well. For example,\n\nhttp://cs/chromium_infra/go/src/infra/cros/recovery/config/labstation_repair.go;l\u003d182;rcl\u003ddd7a86bdafbd717588d78a50fec7e3bb9be803d1",
+      "parentUuid": "f17f0aa0_68188205",
+      "range": {
+        "startLine": 74,
+        "startChar": 5,
+        "endLine": 75,
+        "endChar": 39
+      },
+      "revId": "c7e13d67eebff8ac25f58b9ef47416981463dfed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "89e2777a_f6b46de6",
@@ -88,6 +148,24 @@
       "writtenOn": "2022-07-20T01:34:03Z",
       "side": 1,
       "message": "Same as above, redundant dependencies, it may not cost much time since there are cached result but it can spam log.",
+      "revId": "c7e13d67eebff8ac25f58b9ef47416981463dfed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f974140_b61f67b1",
+        "filename": "go/src/infra/cros/recovery/config/android_repair.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2022-07-20T05:02:08Z",
+      "side": 1,
+      "message": "See my comment above.",
+      "parentUuid": "89e2777a_f6b46de6",
       "revId": "c7e13d67eebff8ac25f58b9ef47416981463dfed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -115,6 +193,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "488dd89e_0be2a153",
+        "filename": "go/src/infra/cros/recovery/config/android_repair.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2022-07-20T05:02:08Z",
+      "side": 1,
+      "message": "See my comment above.",
+      "parentUuid": "27fe7b11_d6ec0082",
+      "range": {
+        "startLine": 172,
+        "startChar": 5,
+        "endLine": 173,
+        "endChar": 20
+      },
+      "revId": "c7e13d67eebff8ac25f58b9ef47416981463dfed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7e07fb5c_ec4a5882",
@@ -132,6 +234,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d309cf57_16447a8f",
+        "filename": "go/src/infra/cros/recovery/config/android_repair.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2022-07-20T05:02:08Z",
+      "side": 1,
+      "message": "See my comment above.",
+      "parentUuid": "7e07fb5c_ec4a5882",
+      "revId": "c7e13d67eebff8ac25f58b9ef47416981463dfed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "de60db75_c59a4264",
@@ -145,6 +265,30 @@
       "writtenOn": "2022-07-20T01:06:29Z",
       "side": 1,
       "message": "nit: please rename to explain the reason of sleeping here. I think that was `Sleep 60 seconds to initialize the DUT` i think it will explain reason for users.\n\nanother option it should be covered by android_wait_for_online_dut already as will wait for that also.",
+      "range": {
+        "startLine": 211,
+        "startChar": 6,
+        "endLine": 211,
+        "endChar": 15
+      },
+      "revId": "c7e13d67eebff8ac25f58b9ef47416981463dfed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4556899_23287e6b",
+        "filename": "go/src/infra/cros/recovery/config/android_repair.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2022-07-20T05:02:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de60db75_c59a4264",
       "range": {
         "startLine": 211,
         "startChar": 6,
