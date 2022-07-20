@@ -16,6 +16,52 @@
       "message": "LGTM, but request to also wait for Otabek\u0027s review. ",
       "revId": "b508c66d7b165ac95c2a249b56694f8cb6ea8719",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de130448_6c797644",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-07-20T17:11:27Z",
+      "side": 1,
+      "message": "is this change for all DUTS or for some models?",
+      "range": {
+        "startLine": 475,
+        "startChar": 2,
+        "endLine": 475,
+        "endChar": 53
+      },
+      "revId": "b508c66d7b165ac95c2a249b56694f8cb6ea8719",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff4ebeff_e9281e62",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-07-20T17:11:27Z",
+      "side": 1,
+      "message": "does all devices will work with RO versions and they are matching. asking to be sure that we do not fail to the loops of try to fix it.",
+      "range": {
+        "startLine": 475,
+        "startChar": 3,
+        "endLine": 475,
+        "endChar": 5
+      },
+      "revId": "b508c66d7b165ac95c2a249b56694f8cb6ea8719",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
