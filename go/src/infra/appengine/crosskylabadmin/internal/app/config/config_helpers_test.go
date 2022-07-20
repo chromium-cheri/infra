@@ -6,13 +6,13 @@ package config
 
 import (
 	"context"
-	"infra/libs/skylab/common/heuristics"
 	"testing"
 
 	"github.com/google/go-cmp/cmp"
 	"google.golang.org/protobuf/testing/protocmp"
 
 	. "github.com/smartystreets/goconvey/convey"
+	"infra/libs/skylab/common/heuristics"
 )
 
 // TestValidatePattern tests that validating accepts the correct strings.
@@ -165,8 +165,12 @@ func TestChooseImplementation(t *testing.T) {
 	t.Parallel()
 	ctx := context.Background()
 	Convey("test choose implementation", t, func() {
-		impl, err := (&PermilleData{Prod: 0.0, Latest: 0.0}).ChooseImplementation(ctx, 0.0)
+		var pd *PermilleData
+		impl, err := pd.ChooseImplementation(ctx, 0.0)
+		So(impl, ShouldEqual, heuristics.LegacyTaskType)
 		So(err, ShouldBeNil)
+		pd = &PermilleData{Prod: 0.0, Latest: 0.0}
+		impl, _ = pd.ChooseImplementation(ctx, 0.0)
 		So(impl, ShouldEqual, heuristics.LegacyTaskType)
 	})
 }
