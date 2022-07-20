@@ -158,6 +158,54 @@
       },
       "revId": "b508c66d7b165ac95c2a249b56694f8cb6ea8719",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7974a780_26dc909c",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-07-20T17:55:37Z",
+      "side": 1,
+      "message": "Oh, the slow rollout is for update firmware in testing, but for repair since we know all existing stable_version is good, so we can rollout at once.",
+      "parentUuid": "07b87fdc_4505972c",
+      "range": {
+        "startLine": 475,
+        "startChar": 2,
+        "endLine": 475,
+        "endChar": 53
+      },
+      "revId": "b508c66d7b165ac95c2a249b56694f8cb6ea8719",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98f2310a_550062e8",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-07-20T17:55:37Z",
+      "side": 1,
+      "message": "Sounds good, will apply",
+      "parentUuid": "14fbf814_46b6282a",
+      "range": {
+        "startLine": 475,
+        "startChar": 3,
+        "endLine": 475,
+        "endChar": 5
+      },
+      "revId": "b508c66d7b165ac95c2a249b56694f8cb6ea8719",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
