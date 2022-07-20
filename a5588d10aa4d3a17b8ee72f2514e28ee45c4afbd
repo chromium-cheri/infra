@@ -16,6 +16,24 @@
       "message": "pls toss in a LED run task in here before merging",
       "revId": "a5588d10aa4d3a17b8ee72f2514e28ee45c4afbd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec469f35_efa0f64d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2022-07-20T06:09:36Z",
+      "side": 1,
+      "message": "Successful run: https://chromeos-swarming.appspot.com/task?id\u003d5c3302b6c2f87310",
+      "parentUuid": "129a0f82_e7ff709f",
+      "revId": "a5588d10aa4d3a17b8ee72f2514e28ee45c4afbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
