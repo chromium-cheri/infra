@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a962f669_3e862d63",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1849,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-07-20T14:48:29Z",
+      "side": 0,
+      "message": "Is it possible that we might need these actions in the future? If so, we can consider letting them exist in the config.",
+      "range": {
+        "startLine": 1849,
+        "startChar": 3,
+        "endLine": 1849,
+        "endChar": 58
+      },
+      "revId": "522bba4cf52aa00b135465a369dc30911fce7fa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
