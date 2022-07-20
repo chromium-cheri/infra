@@ -34,6 +34,24 @@
       "parentUuid": "92d98b24_2d322ce2",
       "revId": "f5cfde7252291adafa77e9bdaab28932aee926ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67793be6_553be8c5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2022-07-20T06:20:44Z",
+      "side": 1,
+      "message": "Don\u0027t think cq-depend is going to work here. Normally, Proto changes gets propagated via autoroller. After the proto changes gets rolled into corresponding repo, you will have to rebase the cl and that should work. I can show you offline how to find if the proto changes got rolled if you want. (This is the reason I suggested you to have the protos locally first to save development time which I hope helped).",
+      "parentUuid": "f99222ad_bbf2f975",
+      "revId": "f5cfde7252291adafa77e9bdaab28932aee926ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
