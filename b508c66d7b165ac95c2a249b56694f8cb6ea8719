@@ -62,6 +62,54 @@
       },
       "revId": "b508c66d7b165ac95c2a249b56694f8cb6ea8719",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5e1b0d2_873e71c1",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-07-20T17:15:09Z",
+      "side": 1,
+      "message": "I believe so, and it\u0027s already the fact if in repair, e.g. after recovery action to flash firmware from firmware image(instead of updater from OS) then we have both RO and RW on the stable_version.",
+      "parentUuid": "ff4ebeff_e9281e62",
+      "range": {
+        "startLine": 475,
+        "startChar": 3,
+        "endLine": 475,
+        "endChar": 5
+      },
+      "revId": "b508c66d7b165ac95c2a249b56694f8cb6ea8719",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ceec84b8_07275fcb",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-07-20T17:15:09Z",
+      "side": 1,
+      "message": "This change is intended to apply on all DUTs, as RW version will determined by OS image provisioned during tests and we no longer needs to track it.",
+      "parentUuid": "de130448_6c797644",
+      "range": {
+        "startLine": 475,
+        "startChar": 2,
+        "endLine": 475,
+        "endChar": 53
+      },
+      "revId": "b508c66d7b165ac95c2a249b56694f8cb6ea8719",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
