@@ -369,6 +369,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b40a6a6_d5d22ca1",
+        "filename": "go/src/infra/cros/recovery/config/android_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2022-07-20T23:24:36Z",
+      "side": 1,
+      "message": "Thanks Garry! I added new WiFi component and exec actions. Please review.\n\nFYI: I also added one exec to prevent adb server from stopping if another attached device recovery is running.",
+      "parentUuid": "4c40c2b9_412d23ec",
+      "range": {
+        "startLine": 46,
+        "startChar": 3,
+        "endLine": 46,
+        "endChar": 15
+      },
+      "revId": "b35b3b6fe440c5a0945c67af2a1e540c0061c069",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "be284cb2_9dce6fe7",
