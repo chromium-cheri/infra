@@ -8,6 +8,8 @@ import (
 	"testing"
 
 	"github.com/google/go-cmp/cmp"
+	. "github.com/smartystreets/goconvey/convey"
+	. "go.chromium.org/luci/common/testing/assertions"
 	"google.golang.org/protobuf/testing/protocmp"
 )
 
@@ -155,4 +157,20 @@ func TestComputePermilleData(t *testing.T) {
 			}
 		})
 	}
+}
+
+func TestValidateNoRepairOnlyFields(t *testing.T) {
+	t.Parallel()
+	Convey("optin_all_duts", t, func() {
+		pd := &RolloutConfig{Enable: true, OptinAllDuts: true}
+		So(pd.ValidateNoRepairOnlyFields(), ShouldErrLike, "optin_all_duts")
+	})
+	Convey("optin_all_duts", t, func() {
+		pd := &RolloutConfig{Enable: true, OptinDutPool: []string{"aaa"}}
+		So(pd.ValidateNoRepairOnlyFields(), ShouldErrLike, "optin_dut_pool")
+	})
+	Convey("ufs_error_policy", t, func() {
+		pd := &RolloutConfig{Enable: true, UfsErrorPolicy: "strict"}
+		So(pd.ValidateNoRepairOnlyFields(), ShouldErrLike, "ufs_error_policy")
+	})
 }
