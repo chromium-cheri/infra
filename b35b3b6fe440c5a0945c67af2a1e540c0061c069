@@ -299,6 +299,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "687cefd9_aedd6d2b",
+        "filename": "go/src/infra/cros/recovery/config/android_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-07-20T17:22:21Z",
+      "side": 1,
+      "message": "Currently all nearby share suites/tests are depends on wifi as they\u0027re client side test and they need to access the Android device via `adb over wifi`. Since the wifi is used to provide adb access to test so I feel it\u0027s should be consider part of infra, and we should ensure the DUT is connected to wifi and set to repair_failed state if not.\n\nI\u0027m open to add this particular action in a separate CL, it\u0027s up to you. But be aware of you\u0027ll need to land them together, otherwise the repair will immediately break(by wipe its wifi connection) all nearbyshare Android tests.",
+      "parentUuid": "d6ad9ff5_14ecf68c",
+      "range": {
+        "startLine": 46,
+        "startChar": 3,
+        "endLine": 46,
+        "endChar": 15
+      },
+      "revId": "b35b3b6fe440c5a0945c67af2a1e540c0061c069",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "be284cb2_9dce6fe7",
         "filename": "go/src/infra/cros/recovery/config/android_repair.go",
         "patchSetId": 1
