@@ -47,7 +47,7 @@ func (p *crosProvisionProcessor) Process(request *api.StartTemplatedContainerReq
 	startCommand := []string{
 		"cros-provision",
 		"server",
-		"-input", path.Join(p.dockerArtifactDirName, p.inputFileName),
+		"-metadata", path.Join(p.dockerArtifactDirName, p.inputFileName),
 	}
 	p.processPlaceholders(request)
 	err := p.writeInputFile(request)
