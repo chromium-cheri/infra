@@ -110,6 +110,54 @@
       },
       "revId": "b508c66d7b165ac95c2a249b56694f8cb6ea8719",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07b87fdc_4505972c",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-07-20T17:24:30Z",
+      "side": 1,
+      "message": "sorry I though the plan was to apply it for a few models first and then do slow rollout for other models. feel free to close the thread if plan changes to do full rollout as one step",
+      "parentUuid": "ceec84b8_07275fcb",
+      "range": {
+        "startLine": 475,
+        "startChar": 2,
+        "endLine": 475,
+        "endChar": 53
+      },
+      "revId": "b508c66d7b165ac95c2a249b56694f8cb6ea8719",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14fbf814_46b6282a",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-07-20T17:24:30Z",
+      "side": 1,
+      "message": "then let create secodn check right now and make it not critical to check the fleet and collect info if that is working for devices in the lab and then apply it as critical checks.",
+      "parentUuid": "d5e1b0d2_873e71c1",
+      "range": {
+        "startLine": 475,
+        "startChar": 3,
+        "endLine": 475,
+        "endChar": 5
+      },
+      "revId": "b508c66d7b165ac95c2a249b56694f8cb6ea8719",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
