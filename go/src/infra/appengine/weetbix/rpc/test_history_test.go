@@ -51,6 +51,18 @@ func TestTestHistoryServer(t *testing.T) {
 		var4 := pbutil.Variant("key1", "val1", "key2", "val2")
 
 		_, err := span.ReadWriteTransaction(ctx, func(ctx context.Context) error {
+			insertTR := func(subRealm string, testID string) {
+				span.BufferWrite(ctx, (&testresults.TestRealm{
+					Project:  "project",
+					TestID:   testID,
+					SubRealm: subRealm,
+				}).SaveUnverified())
+			}
+			insertTR("realm", "test_id")
+			insertTR("realm", "test_id1")
+			insertTR("realm", "test_id2")
+			insertTR("realm2", "test_id3")
+
 			insertTVR := func(subRealm string, variant *pb.Variant) {
 				span.BufferWrite(ctx, (&testresults.TestVariantRealm{
 					Project:     "project",
@@ -420,6 +432,50 @@ func TestTestHistoryServer(t *testing.T) {
 				})
 			})
 		})
+
+		Convey("SearchTests", func() {
+			req := &pb.SearchTestsRequest{
+				Project:         "project",
+				TestIdSubstring: "test_id",
+				SubRealm:        "realm",
+				PageSize:        2,
+			}
+
+			Convey("unauthorised requests are rejected", func() {
+				ctx = auth.WithState(ctx, &authtest.FakeState{
+					Identity: "user:someone@example.com",
+				})
+				res, err := server.SearchTests(ctx, req)
+				So(err, ShouldErrLike, `caller does not have permission`, `in realm "project:realm"`)
+				So(err, ShouldHaveGRPCStatus, codes.PermissionDenied)
+				So(res, ShouldBeNil)
+			})
+
+			Convey("invalid requests are rejected", func() {
+				req.PageSize = -1
+				res, err := server.SearchTests(ctx, req)
+				So(err, ShouldNotBeNil)
+				So(err, ShouldHaveGRPCStatus, codes.InvalidArgument)
+				So(res, ShouldBeNil)
+			})
+
+			Convey("e2e", func() {
+				res, err := server.SearchTests(ctx, req)
+				So(err, ShouldBeNil)
+				So(res, ShouldResembleProto, &pb.SearchTestsResponse{
+					TestIds:       []string{"test_id", "test_id1"},
+					NextPageToken: res.NextPageToken,
+				})
+				So(res.NextPageToken, ShouldNotBeEmpty)
+
+				req.PageToken = res.NextPageToken
+				res, err = server.SearchTests(ctx, req)
+				So(err, ShouldBeNil)
+				So(res, ShouldResembleProto, &pb.SearchTestsResponse{
+					TestIds: []string{"test_id2"},
+				})
+			})
+		})
 	})
 }
 
@@ -559,6 +615,47 @@ func TestValidateQueryVariantsRequest(t *testing.T) {
 		Convey("negative page size", func() {
 			req.PageSize = -1
 			err := validateQueryVariantsRequest(req)
+			So(err, ShouldErrLike, "page_size", "negative")
+		})
+	})
+}
+
+func TestValidateSearchTestsRequest(t *testing.T) {
+	t.Parallel()
+
+	Convey("validateSearchTestsRequest", t, func() {
+		req := &pb.SearchTestsRequest{
+			Project:         "project",
+			TestIdSubstring: "test_id",
+			PageSize:        5,
+		}
+
+		Convey("valid", func() {
+			err := validateSearchTestsRequest(req)
+			So(err, ShouldBeNil)
+		})
+
+		Convey("no project", func() {
+			req.Project = ""
+			err := validateSearchTestsRequest(req)
+			So(err, ShouldErrLike, "project missing")
+		})
+
+		Convey("no test_id_substring", func() {
+			req.TestIdSubstring = ""
+			err := validateSearchTestsRequest(req)
+			So(err, ShouldErrLike, "test_id_substring missing")
+		})
+
+		Convey("no page size", func() {
+			req.PageSize = 0
+			err := validateSearchTestsRequest(req)
+			So(err, ShouldBeNil)
+		})
+
+		Convey("negative page size", func() {
+			req.PageSize = -1
+			err := validateSearchTestsRequest(req)
 			So(err, ShouldErrLike, "page_size", "negative")
 		})
 	})

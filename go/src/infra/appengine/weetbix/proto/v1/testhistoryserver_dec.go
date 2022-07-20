@@ -73,3 +73,20 @@ func (s *DecoratedTestHistory) QueryVariants(ctx context.Context, req *QueryVari
 	}
 	return
 }
+
+func (s *DecoratedTestHistory) SearchTests(ctx context.Context, req *SearchTestsRequest) (rsp *SearchTestsResponse, err error) {
+	if s.Prelude != nil {
+		var newCtx context.Context
+		newCtx, err = s.Prelude(ctx, "SearchTests", req)
+		if err == nil {
+			ctx = newCtx
+		}
+	}
+	if err == nil {
+		rsp, err = s.Service.SearchTests(ctx, req)
+	}
+	if s.Postlude != nil {
+		err = s.Postlude(ctx, "SearchTests", rsp, err)
+	}
+	return
+}
