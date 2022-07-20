@@ -16,6 +16,24 @@
       "message": "How long do I have to wait to submit this after the dependent CL is merged? https://crrev.com/c/3773771 \n\nI put a Cq-Depend on the other CL, is it the correct way to make sure nothing broken?",
       "revId": "f5cfde7252291adafa77e9bdaab28932aee926ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f99222ad_bbf2f975",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1418252
+      },
+      "writtenOn": "2022-07-20T06:14:14Z",
+      "side": 1,
+      "message": "Yep, CQ depend should be all you need, then you cq+1 both",
+      "parentUuid": "92d98b24_2d322ce2",
+      "revId": "f5cfde7252291adafa77e9bdaab28932aee926ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
