@@ -102,18 +102,17 @@ def RunSteps(api):
           # 'zlib',
       ]
 
-      api.python(
+      api.step(
           'Download sysroot.',
           api.path.join(src_dir, 'build', 'linux', 'sysroot_scripts',
                         'install-sysroot.py'), ['--arch=amd64'])
 
-      api.python(
-          'Build clang.',
-          api.path.join(src_dir, 'tools', 'clang', 'scripts', 'build.py'),
-          ['--skip-checkout', '--without-android', '--without-fuchsia'])
+      api.step('Build clang.',
+               api.path.join(src_dir, 'tools', 'clang', 'scripts', 'build.py'),
+               ['--skip-checkout', '--without-android', '--without-fuchsia'])
 
       with api.context(env=gn_bootstrap_env):
-        api.python(
+        api.step(
             'Bootstrap gn.',
             api.path.join(src_dir, 'tools', 'gn', 'bootstrap', 'bootstrap.py'),
             ['--gn-gen-args=%s' % ' '.join(gn_args), '--use-custom-libcxx'])
@@ -122,7 +121,7 @@ def RunSteps(api):
           api.path.join(src_dir, 'third_party', 'node', 'update_node_binaries')
       ])
 
-      api.python(
+      api.step(
           'Unbundle libraries.',
           api.path.join(src_dir, 'build', 'linux', 'unbundle',
                         'replace_gn_files.py'),
