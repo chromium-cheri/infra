@@ -46,6 +46,30 @@
       },
       "revId": "5626d5e2b0c10e2fdd5df0164a9968e7af37268a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95e1c46d_0ec84dca",
+        "filename": "go/src/infra/unifiedfleet/app/config/config.cfg",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-07-20T16:03:45Z",
+      "side": 1,
+      "message": "so it\u0027s intended to be 0.2? could you add a comment then?",
+      "parentUuid": "1aec173d_fc8513ce",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 31
+      },
+      "revId": "5626d5e2b0c10e2fdd5df0164a9968e7af37268a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
