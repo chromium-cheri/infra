@@ -51,6 +51,24 @@
       "parentUuid": "970a5ae7_cb98993d",
       "revId": "1994b5e48d35fb2c8c1ac51d1ae09be001130468",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec99d3ad_4827bdc4",
+        "filename": "recipes/recipe_modules/windows_scripts_executor/online_windows_customization.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-07-20T03:35:34Z",
+      "side": 1,
+      "message": "Explicit re +2",
+      "parentUuid": "300cb6a1_362089d6",
+      "revId": "1994b5e48d35fb2c8c1ac51d1ae09be001130468",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
