@@ -54,6 +54,86 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f17f0aa0_68188205",
+        "filename": "go/src/infra/cros/recovery/config/android_repair.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-07-20T01:34:03Z",
+      "side": 1,
+      "message": "I think they\u0027re redundant since they\u0027re already checked in another critical action \"Validate DUT info\"",
+      "range": {
+        "startLine": 74,
+        "startChar": 5,
+        "endLine": 75,
+        "endChar": 39
+      },
+      "revId": "c7e13d67eebff8ac25f58b9ef47416981463dfed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89e2777a_f6b46de6",
+        "filename": "go/src/infra/cros/recovery/config/android_repair.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-07-20T01:34:03Z",
+      "side": 1,
+      "message": "Same as above, redundant dependencies, it may not cost much time since there are cached result but it can spam log.",
+      "revId": "c7e13d67eebff8ac25f58b9ef47416981463dfed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27fe7b11_d6ec0082",
+        "filename": "go/src/infra/cros/recovery/config/android_repair.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-07-20T01:34:03Z",
+      "side": 1,
+      "message": "Remove redundant dependencies.",
+      "range": {
+        "startLine": 172,
+        "startChar": 5,
+        "endLine": 173,
+        "endChar": 20
+      },
+      "revId": "c7e13d67eebff8ac25f58b9ef47416981463dfed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e07fb5c_ec4a5882",
+        "filename": "go/src/infra/cros/recovery/config/android_repair.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-07-20T01:34:03Z",
+      "side": 1,
+      "message": "Remove redundant dependency, but in here it should depends on `Associated host is accessible over SSH`",
+      "revId": "c7e13d67eebff8ac25f58b9ef47416981463dfed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "de60db75_c59a4264",
         "filename": "go/src/infra/cros/recovery/config/android_repair.go",
         "patchSetId": 3
