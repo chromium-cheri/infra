@@ -34,6 +34,24 @@
       "parentUuid": "5315978b_305ef645",
       "revId": "037c278cdda997c0d6ad1c9e042f8150911a4983",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9b2250a_0ea73b63",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-07-21T05:39:17Z",
+      "side": 1,
+      "message": "Hm. I think I got this confused with something else. Does legacy deploy use these old RPCs?\n\nI think we should pull the switch and remove code that legacy admin tasks need once all of them have been out of prod for a little while.\n\nIf legacy deploy does not use these RPCs, I have no objection.",
+      "parentUuid": "3d386c6f_146fb622",
+      "revId": "037c278cdda997c0d6ad1c9e042f8150911a4983",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
