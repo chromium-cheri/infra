@@ -16,6 +16,24 @@
       "message": "Do we use experimental in other place?",
       "revId": "f8424104432877f6a1d3271ad749547b623c182d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77fb67b7_9d88307a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-07-21T02:02:38Z",
+      "side": 1,
+      "message": "Experimental is set when using run_locally.sh or run_remotely.sh, and we want to keep that behavior.",
+      "parentUuid": "8845eb54_65d4759a",
+      "revId": "f8424104432877f6a1d3271ad749547b623c182d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
