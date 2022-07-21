@@ -102,6 +102,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0a03420b_8108290f",
+        "filename": "go/src/infra/cros/recovery/config/android_repair.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-07-21T02:54:29Z",
+      "side": 1,
+      "message": "IIRC, we have non-google phones(e.g. Samsung galaxy) and they\u0027re not rooted. You might want double check with kyleshima@, if that\u0027s the case then we should skip the action instead let it fail for unrooted phone.",
+      "parentUuid": "8b9ca519_828f8529",
+      "revId": "2a36b025a61b5f7b408f39f5bc8947f0d0ddf46e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a0f658b3_436c8961",
         "filename": "go/src/infra/cros/recovery/config/android_repair.go",
         "patchSetId": 6
