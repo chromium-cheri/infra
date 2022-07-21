@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1121496_36e61f7b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-07-21T00:42:49Z",
+      "side": 1,
+      "message": "Looks like this doesn\u0027t work quite as intended, because in tryserver mode it\u0027s looking for the existing packages under experimental/ , which won\u0027t exist. The end result is the same as the previous behavior.\n\nI\u0027ll create a follow-up to allow it to use the non-experimental prefix for existing package installs.\n",
+      "revId": "96ed5075fa5f39a741ec7d075aaaa4143e41b349",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
