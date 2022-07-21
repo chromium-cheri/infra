@@ -52,6 +52,24 @@
       "parentUuid": "4fa82b7c_2529427e",
       "revId": "f4d4090e62cfad4d9886b8852169a2034066efd8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b858c7e7_2c79ec28",
+        "filename": "3pp/mysqlclient/install.sh",
+        "patchSetId": 10
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-07-21T07:01:30Z",
+      "side": 1,
+      "message": "Right, we do tell it where all the 3pp-built packages are installed.\n\n/usr/cross is used for the handful of packages that are instead built as part of the docker image.\n\nIt\u0027s a good question whether we need to rely on those at all anymore. It seems to have: libffi, libform, libmenu, libncurses++, libncurses, libpanel, libz.\n\nOf those, libffi, libncurses and libz are already available as part of 3pp.\n\nSo perhaps it would be possible and even preferable to switch to the 3pp versions of these, which would both make the dependencies explicit and remove the issues around these environment variables.\n\nIf we do this, it\u0027s probably worth looking back at https://chromium-review.googlesource.com/c/infra/infra/+/3058477 and making sure that our 3pp libffi is compatible with everything we need it for. We might also need to make some changes to dockerbuild if python wheels are using the /usr/cross versions of these libraries implicitly.",
+      "parentUuid": "2f4070df_a84eaa76",
+      "revId": "f4d4090e62cfad4d9886b8852169a2034066efd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
