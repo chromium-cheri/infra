@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f654ad55_16ccef79",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/gs.go",
+        "patchSetId": 28
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-07-21T22:29:27Z",
+      "side": 1,
+      "message": "Checked some stdlib code, putting `newFoo` above the struct definition should be fine.",
+      "parentUuid": "95285f39_ee4f6db5",
+      "revId": "57526a44ccbc81caa06cdc59cc8c115650d348eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f7d4f9f6_7e302011",
