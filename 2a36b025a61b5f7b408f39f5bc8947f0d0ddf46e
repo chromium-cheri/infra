@@ -39,6 +39,40 @@
       },
       "revId": "2a36b025a61b5f7b408f39f5bc8947f0d0ddf46e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4416958e_15754430",
+        "filename": "go/src/infra/cros/recovery/config/android_repair.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-07-21T02:23:25Z",
+      "side": 1,
+      "message": "Assuming you want `DUT is rooted` as a condition instead of dependency?",
+      "revId": "2a36b025a61b5f7b408f39f5bc8947f0d0ddf46e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0f658b3_436c8961",
+        "filename": "go/src/infra/cros/recovery/config/android_repair.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-07-21T02:23:25Z",
+      "side": 1,
+      "message": "Same here, I think you want it as condition instead of dependency.",
+      "revId": "2a36b025a61b5f7b408f39f5bc8947f0d0ddf46e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
