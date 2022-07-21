@@ -16,6 +16,52 @@
       "message": "Doesn\u0027t erally matter, but I think we have this code in 3 places now 😊",
       "revId": "c5801b396fc5ee6d3c06fd8a5b060dc37ff308e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cdda326_4bb9c26c",
+        "filename": "go/src/infra/appengine/weetbix/proto/v1/test_history.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-07-21T02:58:55Z",
+      "side": 1,
+      "message": "optional (existing): typo",
+      "range": {
+        "startLine": 32,
+        "startChar": 5,
+        "endLine": 32,
+        "endChar": 14
+      },
+      "revId": "c5801b396fc5ee6d3c06fd8a5b060dc37ff308e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d91da61_2ddcefe4",
+        "filename": "go/src/infra/appengine/weetbix/proto/v1/test_history.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-07-21T02:58:55Z",
+      "side": 1,
+      "message": "Unless you think we will need a separate QueryTests RPC, generally we have named List-like RPCs which do not comply with google.aip.dev/132 \u0027QueryXYZ\u0027.",
+      "range": {
+        "startLine": 38,
+        "startChar": 6,
+        "endLine": 38,
+        "endChar": 17
+      },
+      "revId": "c5801b396fc5ee6d3c06fd8a5b060dc37ff308e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
