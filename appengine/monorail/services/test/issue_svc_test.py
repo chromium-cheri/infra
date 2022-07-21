@@ -15,7 +15,10 @@ import time
 import unittest
 from mock import patch, Mock, ANY
 
-import mox
+try:
+  from mox3 import mox
+except ModuleNotFoundError:
+  import mox
 
 from google.appengine.api import search
 from google.appengine.ext import testbed
