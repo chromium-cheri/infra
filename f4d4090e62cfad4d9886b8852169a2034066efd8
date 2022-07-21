@@ -16,6 +16,24 @@
       "message": "I found dockcross set LDFLAGS to ` -L/usr/cross/lib`, which override the ./configure or cmake or any other configure tool. Maybe I missed something but I doesn\u0027t see the necessity of dockcross setting LDFLAGS. We can try unset it in the future to avoid this type of problem.",
       "revId": "f4d4090e62cfad4d9886b8852169a2034066efd8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fa82b7c_2529427e",
+        "filename": "3pp/mysqlclient/install.sh",
+        "patchSetId": 10
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-07-21T06:32:37Z",
+      "side": 1,
+      "message": "This generally works fine for autoconf-based build systems, to ensure that they find the cross-compiled libraries installed under /usr/cross.\n\nFor this build system (and one other I recall, though I can\u0027t remember which), setting these unfortunately replace rather than append to the flags detected by the build configure script. I\u0027d mostly consider this to be a bug in those builds systems, though to be fair there isn\u0027t exactly a \"standard\" for this that I\u0027m aware of.\n\nIf we removed the environment variable setup in dockcross we would probably have to tell all of our cross-built packages explicitly about /usr/cross which is kind of messy.",
+      "parentUuid": "b3264c4a_ce53f889",
+      "revId": "f4d4090e62cfad4d9886b8852169a2034066efd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
