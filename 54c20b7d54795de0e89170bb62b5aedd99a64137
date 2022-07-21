@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4f290b7_f65c77e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-07-21T20:49:07Z",
+      "side": 1,
+      "message": "Please ensure that most of the code paths in https://source.chromium.org/chromium/infra/infra/+/main:luci/appengine/components/components/endpoints_flask/adapter.py are tested in order to get an lgtm. The existing AppsScript test doesn\u0027t have a very wide coverage. There were a lot of code changes, which means there should be a corresponding quantity of testing.\n\nFor example, if possible, we should cover the discovery, directory, explorer proxy, and explorer redirect routes. We should cover error handling, GET and POST methods, whether CORS headers are set correctly, whether decoding of different parameter types works as expected.",
+      "revId": "54c20b7d54795de0e89170bb62b5aedd99a64137",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
