@@ -34,6 +34,24 @@
       "parentUuid": "8845eb54_65d4759a",
       "revId": "f8424104432877f6a1d3271ad749547b623c182d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b878b1f6_1d5a46ac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-07-21T02:09:32Z",
+      "side": 1,
+      "message": "And with run_locally / run_remotely we still won\u0027t use the production-built packages to supply dependencies. This is a little sub-optimal but shouldn\u0027t be too bad if you are actually uploading the packages to your experiemental directory, since they\u0027ll only be built once. I think generally supporting a separate install and upload prefix for CIPD is a little messy, probably better to take this into consideration for the recipe redesign.",
+      "parentUuid": "77fb67b7_9d88307a",
+      "revId": "f8424104432877f6a1d3271ad749547b623c182d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
