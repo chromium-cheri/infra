@@ -16,6 +16,24 @@
       "message": "The `dev` target for CrOSSkylabAdmin is currently broken on my machine (since we upgraded to go116). Is it broken on yours?",
       "revId": "1ad2283bd262969377817356eea5f500441ae289",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad8915e3_6eb8ca3e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-07-21T22:07:58Z",
+      "side": 1,
+      "message": "sorry made the wrong comment. tested with make gen and make test",
+      "parentUuid": "1fce3a32_eed5c994",
+      "revId": "1ad2283bd262969377817356eea5f500441ae289",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
