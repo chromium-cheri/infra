@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69494d92_fb718322",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/createrepair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-07-21T19:54:05Z",
+      "side": 1,
+      "message": "It looks like ValidateTaskName comprehensively checks the validity of the task names by considering all possibilities.\n\nWill you consider simplifying this by 1. Populating the taskName in case it is empty, and 2. Calling ValidateTaskName right after that?\n\nReason: I am wondering if the switch-case here is adding much value since the switch-case within ValidateTaskNames is doing a complete check any way.",
+      "range": {
+        "startLine": 224,
+        "startChar": 0,
+        "endLine": 232,
+        "endChar": 0
+      },
+      "revId": "4127972eb3476cee02d4b6a1be6e4ba0c422c1d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
