@@ -70,6 +70,24 @@
       "parentUuid": "b9b2250a_0ea73b63",
       "revId": "037c278cdda997c0d6ad1c9e042f8150911a4983",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bce73e4a_a0df2f70",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-07-21T06:36:51Z",
+      "side": 1,
+      "message": "legacy deploy means the deployment workflow we used 2 years ago? then yes. I don\u0027t see there\u0027s any switch, no code is using these RPCs when I checked.",
+      "parentUuid": "1fbc56de_b9417fa0",
+      "revId": "037c278cdda997c0d6ad1c9e042f8150911a4983",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
