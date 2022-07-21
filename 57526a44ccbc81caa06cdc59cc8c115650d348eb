@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "95285f39_ee4f6db5",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/gs.go",
+        "patchSetId": 28
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-07-21T22:25:20Z",
+      "side": 1,
+      "message": "Suggest:\n\n```\ntype foo struct {...}\n\nfunc newFoo(...) {}\n\nfunc (f *foo) doSomething(...) {}\n\nfunc (f *foo) doSomethingElse(...) {}\n```",
+      "parentUuid": "a4e07c0d_0139cdb7",
+      "revId": "57526a44ccbc81caa06cdc59cc8c115650d348eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f7d4f9f6_7e302011",
         "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
         "patchSetId": 28
@@ -31,6 +49,24 @@
       "writtenOn": "2022-07-20T00:27:32Z",
       "side": 1,
       "message": "I rearranged them in alphabetical order.",
+      "revId": "57526a44ccbc81caa06cdc59cc8c115650d348eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c87044eb_f715c3ee",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 28
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-07-21T22:25:20Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f7d4f9f6_7e302011",
       "revId": "57526a44ccbc81caa06cdc59cc8c115650d348eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
