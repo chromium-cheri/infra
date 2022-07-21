@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "84387f7c_9355e414",
+        "filename": "go/src/infra/cros/recovery/config/android_repair.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2022-07-21T02:41:59Z",
+      "side": 1,
+      "message": "It is public.\nhttps://chromium.googlesource.com/chromiumos/third_party/autotest/+/main/server/site_tests/tast/control.nearby-share-arc#22",
+      "parentUuid": "0c141631_1bf865a0",
+      "range": {
+        "startLine": 15,
+        "startChar": 1,
+        "endLine": 17,
+        "endChar": 26
+      },
+      "revId": "2a36b025a61b5f7b408f39f5bc8947f0d0ddf46e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4416958e_15754430",
@@ -58,6 +82,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b9ca519_828f8529",
+        "filename": "go/src/infra/cros/recovery/config/android_repair.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2022-07-21T02:41:59Z",
+      "side": 1,
+      "message": "It is a dependency. If device is not rooted, device cannot be reset. So repair cannot proceed and fails.",
+      "parentUuid": "4416958e_15754430",
+      "revId": "2a36b025a61b5f7b408f39f5bc8947f0d0ddf46e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a0f658b3_436c8961",
@@ -71,6 +113,24 @@
       "writtenOn": "2022-07-21T02:23:25Z",
       "side": 1,
       "message": "Same here, I think you want it as condition instead of dependency.",
+      "revId": "2a36b025a61b5f7b408f39f5bc8947f0d0ddf46e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbcfbd28_3d2a3953",
+        "filename": "go/src/infra/cros/recovery/config/android_repair.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2022-07-21T02:41:59Z",
+      "side": 1,
+      "message": "Same.",
+      "parentUuid": "a0f658b3_436c8961",
       "revId": "2a36b025a61b5f7b408f39f5bc8947f0d0ddf46e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
