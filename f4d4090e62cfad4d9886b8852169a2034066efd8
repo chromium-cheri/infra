@@ -34,6 +34,24 @@
       "parentUuid": "b3264c4a_ce53f889",
       "revId": "f4d4090e62cfad4d9886b8852169a2034066efd8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f4070df_a84eaa76",
+        "filename": "3pp/mysqlclient/install.sh",
+        "patchSetId": 10
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2022-07-21T06:49:13Z",
+      "side": 1,
+      "message": "I\u0027m thinking that we are telling our packages where libaries are through configure arguments anyway so maybe it\u0027s fine.\n\nI noticed the problem yesterday because I found our curl pacakge accidentally linked to `libz.so` even we set `--with-libz` manually because configure is appending to LDFLAGS. From build system\u0027s perspective they can\u0027t control the linking behaviour with LDFLAGS presented.",
+      "parentUuid": "4fa82b7c_2529427e",
+      "revId": "f4d4090e62cfad4d9886b8852169a2034066efd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
