@@ -1,3 +1,6 @@
+// Copyright 2022 The Chromium Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
 package main
 
 import (
@@ -13,6 +16,7 @@ import (
 	"infra/libs/cipkg"
 	"infra/libs/cipkg/builtins"
 	"infra/libs/cipkg/utilities"
+	"infra/tools/pkgbuild/pkg/spec"
 	"infra/tools/pkgbuild/pkg/stdenv"
 
 	"go.chromium.org/luci/common/errors"
@@ -24,17 +28,19 @@ func main() {
 	ctx := gologger.StdConfig.Use(context.Background())
 	ctx = logging.SetLevel(ctx, logging.Error)
 
+	storageDir, specDir := os.Args[1], os.Args[2]
+
 	if err := stdenv.Init(); err != nil {
 		log.Fatal(err)
 	}
 
-	if err := build(ctx, os.Args[1], &stdenv.Generator{
-		Name: "pcre2",
-		Source: stdenv.SourceURL{
-			URL:           "https://github.com/PCRE2Project/pcre2/releases/download/pcre2-10.23/pcre2-10.23.tar.gz",
-			HashAlgorithm: builtins.HashIgnore,
-		},
-	}); err != nil {
+	s := spec.NewSpecLoader(specDir, "linux-amd64")
+	g, err := s.FromSpec("curl")
+	if err != nil {
+		log.Fatal(err)
+	}
+
+	if err := build(ctx, storageDir, g); err != nil {
 		log.Fatal(err)
 	}
 }
@@ -67,7 +73,7 @@ func build(ctx context.Context, path string, out cipkg.Generator) error {
 	// Build derivations
 	b := utilities.NewBuilder(s)
 	if err := b.Add(pkg); err != nil {
-		return errors.Annotate(err, "failed to add venv to builder").Err()
+		return errors.Annotate(err, "failed to add package to builder").Err()
 	}
 
 	var temp = filepath.Join(path, "temp")
@@ -96,7 +102,7 @@ func build(ctx context.Context, path string, out cipkg.Generator) error {
 		}
 		return nil
 	}); err != nil {
-		return errors.Annotate(err, "failed to build venv").Err()
+		return errors.Annotate(err, "failed to build package").Err()
 	}
 
 	return nil
