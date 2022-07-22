@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b51b1bfc_73f5c93f",
+        "filename": "go/src/infra/cros/recovery/docker/docker.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-07-22T20:57:19Z",
+      "side": 1,
+      "message": "On line 110, `res.Close` will be called unconditionally whenever control leaves the Pull function.",
+      "parentUuid": "bc9cfe90_fdb4f715",
+      "revId": "21d362879f3ebf48e454964a5f10a05e67aed46a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "11c3a5b8_7192928f",
