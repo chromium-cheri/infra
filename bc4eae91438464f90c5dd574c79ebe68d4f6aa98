@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bff44b1_ab3cba79",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/v2/templates/placeholder.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1474888
+      },
+      "writtenOn": "2022-07-22T00:44:10Z",
+      "side": 1,
+      "message": "Do we expect non-CFT devs to be writing those templates? If so, those errors could use an explanation how to fix them, as it can be unclear what\u0027s wrong here to the uninitiated.",
+      "range": {
+        "startLine": 140,
+        "startChar": 106,
+        "endLine": 140,
+        "endChar": 107
+      },
+      "revId": "bc4eae91438464f90c5dd574c79ebe68d4f6aa98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
