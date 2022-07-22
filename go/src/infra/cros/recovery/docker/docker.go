@@ -185,11 +185,11 @@ func generateCommandArray(containerName string, req *ContainerArgs) []string {
 // Remove removes existed container.
 func (d *dockerClient) Remove(ctx context.Context, containerName string, force bool) error {
 	log.Debugf(ctx, "Removing container %q, using force:%v", containerName, force)
-	args := []string{"rm", containerName}
+	o := types.ContainerRemoveOptions{}
 	if force {
-		args = append(args, "--force")
+		o.Force = true
 	}
-	err := exec.CommandContext(ctx, "docker", args...).Run()
+	err := d.client.ContainerRemove(ctx, containerName, o)
 	return errors.Annotate(err, "docker remove container  %s", containerName).Err()
 }
 
