@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "32920cfa_08183a4c",
+        "filename": "go/src/infra/appengine/weetbix/rpc/test_history.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-07-22T00:54:46Z",
+      "side": 1,
+      "message": "Ack. Will send a follow up CL.",
+      "parentUuid": "415c7755_b372bb2f",
+      "revId": "ba7a29750db99aae496a65b862608b4e028f9703",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "943a4009_bd4d42c1",
@@ -31,6 +49,30 @@
       "writtenOn": "2022-07-22T00:50:09Z",
       "side": 1,
       "message": "nit/optional: The request is already validated, using .Get...() here just makes me worry the request might be nil. Prefer .Project, etc.",
+      "range": {
+        "startLine": 233,
+        "startChar": 58,
+        "endLine": 233,
+        "endChar": 68
+      },
+      "revId": "ba7a29750db99aae496a65b862608b4e028f9703",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1da871b4_7b0223ff",
+        "filename": "go/src/infra/appengine/weetbix/rpc/test_history.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-07-22T00:54:46Z",
+      "side": 1,
+      "message": "Ack. Will send a follow up CL.",
+      "parentUuid": "943a4009_bd4d42c1",
       "range": {
         "startLine": 233,
         "startChar": 58,
