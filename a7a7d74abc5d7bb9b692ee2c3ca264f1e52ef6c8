@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3b951a0_1edfca01",
+        "filename": "go/src/infra/chromium/bootstrapper/bootstrap/build.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2022-07-22T17:28:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "43788c85_c9c01f5e",
+      "revId": "a7a7d74abc5d7bb9b692ee2c3ca264f1e52ef6c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fd667876_fa263a84",
@@ -48,6 +66,24 @@
       "writtenOn": "2022-07-22T03:54:05Z",
       "side": 1,
       "message": "This structure seems a bit convoluted. Would something like this work?\n\n    contents, err :\u003d b.downloadFile(...)\n    if err \u003d\u003d nil {\n      return contents, nil\n    }\n    if grpcutil.Code(err) \u003d\u003d codes.NotFound \u0026\u0026 config.diagnosePropertiesFileNotFound {\n      _, rootErr :\u003d b.downloadFile(ctx, config.commit, \"\")\n      if rootErr \u003d\u003d nil {\n        // Revision exists\n        return nil, DependencyPropertiesFileNotFound.With(...).Apply(...)\n      }\n    }\n    return nil, err",
+      "revId": "a7a7d74abc5d7bb9b692ee2c3ca264f1e52ef6c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66db0b1a_3993d1ed",
+        "filename": "go/src/infra/chromium/bootstrapper/bootstrap/build.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2022-07-22T17:28:01Z",
+      "side": 1,
+      "message": "I didn\u0027t want to do it that way because if it was replication lag that caused the initial not found error and the replica caught up between trying to get the properties file and getting the root then we would be infra failing a build that would succeed the way I have written it.",
+      "parentUuid": "fd667876_fa263a84",
       "revId": "a7a7d74abc5d7bb9b692ee2c3ca264f1e52ef6c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -71,6 +107,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2e8668ba_a5adc733",
+        "filename": "go/src/infra/chromium/bootstrapper/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2022-07-22T17:28:01Z",
+      "side": 1,
+      "message": "I need some way to detect this situation in order to change the main behavior to sleep, so it\u0027s either a tag or a new error type. Using a tag with structured data also lets me write a test for the build code that doesn\u0027t change if we just want to change the message.",
+      "parentUuid": "fff41a64_93094a04",
+      "revId": "a7a7d74abc5d7bb9b692ee2c3ca264f1e52ef6c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6c246f1e_55da3d29",
         "filename": "go/src/infra/chromium/bootstrapper/main.go",
         "patchSetId": 1
@@ -82,6 +136,24 @@
       "writtenOn": "2022-07-22T03:54:05Z",
       "side": 1,
       "message": "Doesn\u0027t really matter, but maybe\n    if sleepDuration \u003e 0 {\n      ...\n    }",
+      "revId": "a7a7d74abc5d7bb9b692ee2c3ca264f1e52ef6c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc2d78fa_bc904ea3",
+        "filename": "go/src/infra/chromium/bootstrapper/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2022-07-22T17:28:01Z",
+      "side": 1,
+      "message": "Actually, time.Sleep returns immediately for negative or 0 value, so it\u0027s not really necessary to check it.",
+      "parentUuid": "6c246f1e_55da3d29",
       "revId": "a7a7d74abc5d7bb9b692ee2c3ca264f1e52ef6c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
