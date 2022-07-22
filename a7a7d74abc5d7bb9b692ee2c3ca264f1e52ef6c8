@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "013c25d7_5d44edbc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2022-07-22T03:54:05Z",
+      "side": 1,
+      "message": "Sorry for the late review. Also adding Struan for a 2nd eye. My golang is getting kinda rusty.",
+      "revId": "a7a7d74abc5d7bb9b692ee2c3ca264f1e52ef6c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43788c85_c9c01f5e",
+        "filename": "go/src/infra/chromium/bootstrapper/bootstrap/build.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2022-07-22T03:54:05Z",
+      "side": 1,
+      "message": "Was thinking if an even more specific name for this would be better? Maybe something like checkForUnrolledPropertiesFile?",
+      "revId": "a7a7d74abc5d7bb9b692ee2c3ca264f1e52ef6c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd667876_fa263a84",
+        "filename": "go/src/infra/chromium/bootstrapper/bootstrap/build.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2022-07-22T03:54:05Z",
+      "side": 1,
+      "message": "This structure seems a bit convoluted. Would something like this work?\n\n    contents, err :\u003d b.downloadFile(...)\n    if err \u003d\u003d nil {\n      return contents, nil\n    }\n    if grpcutil.Code(err) \u003d\u003d codes.NotFound \u0026\u0026 config.diagnosePropertiesFileNotFound {\n      _, rootErr :\u003d b.downloadFile(ctx, config.commit, \"\")\n      if rootErr \u003d\u003d nil {\n        // Revision exists\n        return nil, DependencyPropertiesFileNotFound.With(...).Apply(...)\n      }\n    }\n    return nil, err",
+      "revId": "a7a7d74abc5d7bb9b692ee2c3ca264f1e52ef6c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fff41a64_93094a04",
+        "filename": "go/src/infra/chromium/bootstrapper/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2022-07-22T03:54:05Z",
+      "side": 1,
+      "message": "Why do it this way instead of just returning an error with this text as the error? We don\u0027t actually need to do anything with these parameters beyond constructing the message right? It seems like you could just do something like:\n    build.SummaryMarkdown \u003d fmt.Sprintf(\"\u003cpre\u003e%s\u003c/pre\u003e\", err)\n    if bootstrap.DependencyPropertiesFileNotFound.In(err) {\n      sleepDuration \u003d 10 * time.Minute\n    }",
+      "revId": "a7a7d74abc5d7bb9b692ee2c3ca264f1e52ef6c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c246f1e_55da3d29",
+        "filename": "go/src/infra/chromium/bootstrapper/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2022-07-22T03:54:05Z",
+      "side": 1,
+      "message": "Doesn\u0027t really matter, but maybe\n    if sleepDuration \u003e 0 {\n      ...\n    }",
+      "revId": "a7a7d74abc5d7bb9b692ee2c3ca264f1e52ef6c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
