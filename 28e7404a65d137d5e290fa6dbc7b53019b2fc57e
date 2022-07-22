@@ -33,6 +33,24 @@
       "message": "nit: I would just move this down to where summaryMarkdown is to keep its live time shorter",
       "revId": "28e7404a65d137d5e290fa6dbc7b53019b2fc57e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "843df3ea_52e51135",
+        "filename": "go/src/infra/chromium/bootstrapper/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2022-07-22T18:21:33Z",
+      "side": 1,
+      "message": "Thanks for catching that, totally agree.",
+      "parentUuid": "259cc7ee_00e200df",
+      "revId": "28e7404a65d137d5e290fa6dbc7b53019b2fc57e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
