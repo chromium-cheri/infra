@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "950c1ed3_00c726e9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-07-22T23:47:52Z",
+      "side": 1,
+      "message": "This broke \"make build_frontend\". See https://ci.chromium.org/ui/p/infra-internal/builders/prod/infra-gae-tarballs-continuous/18146/overview Please fix.",
+      "revId": "a3820acfe245d97cb7f603b81841398229693d10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
