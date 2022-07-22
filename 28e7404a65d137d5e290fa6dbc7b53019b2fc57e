@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd29dcc0_c737bead",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2022-07-22T18:13:07Z",
+      "side": 1,
+      "message": "lgtm, I couldn\u0027t find much I\u0027m very far from a go expert. If you keep CC\u0027ing or adding me as a reviewer on these I would appreciate the opportunity to practice though",
+      "revId": "28e7404a65d137d5e290fa6dbc7b53019b2fc57e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "259cc7ee_00e200df",
+        "filename": "go/src/infra/chromium/bootstrapper/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2022-07-22T18:13:07Z",
+      "side": 1,
+      "message": "nit: I would just move this down to where summaryMarkdown is to keep its live time shorter",
+      "revId": "28e7404a65d137d5e290fa6dbc7b53019b2fc57e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
