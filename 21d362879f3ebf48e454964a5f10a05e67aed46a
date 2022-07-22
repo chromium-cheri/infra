@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc9cfe90_fdb4f715",
+        "filename": "go/src/infra/cros/recovery/docker/docker.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1346454
+      },
+      "writtenOn": "2022-07-22T20:55:19Z",
+      "side": 1,
+      "message": "Check err above. if err \u003d nil, then res !\u003d nil",
+      "parentUuid": "b17ae3e9_0c0dd892",
+      "revId": "21d362879f3ebf48e454964a5f10a05e67aed46a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "11c3a5b8_7192928f",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-07-22T20:33:41Z",
       "side": 1,
       "message": "Same comment: is this nil safe?",
+      "revId": "21d362879f3ebf48e454964a5f10a05e67aed46a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19aed8a1_2b1efc1a",
+        "filename": "go/src/infra/cros/recovery/docker/docker.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1346454
+      },
+      "writtenOn": "2022-07-22T20:55:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "11c3a5b8_7192928f",
       "revId": "21d362879f3ebf48e454964a5f10a05e67aed46a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
