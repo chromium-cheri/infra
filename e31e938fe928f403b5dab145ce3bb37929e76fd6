@@ -22,6 +22,30 @@
       },
       "revId": "e31e938fe928f403b5dab145ce3bb37929e76fd6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70ee8cd5_266c0e68",
+        "filename": "appengine/monorail/Makefile",
+        "patchSetId": 2
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-07-22T22:38:02Z",
+      "side": 1,
+      "message": "Yes, the frontend tester runs `npm ci` directly, though I\u0027m not sure where the code for LUCI CD deployment is.",
+      "parentUuid": "48e0b0be_57a1b554",
+      "range": {
+        "startLine": 129,
+        "startChar": 0,
+        "endLine": 129,
+        "endChar": 6
+      },
+      "revId": "e31e938fe928f403b5dab145ce3bb37929e76fd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
