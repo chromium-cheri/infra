@@ -365,6 +365,19 @@ class Image(collections.namedtuple('_Image', (
         # Use system-native Python interpreter if requested.
         cmd[0] = self.system.native_python
 
+      # Process environment prefixes/suffixes, directly in the execution
+      # environment.
+      env_prefixes = kwargs.pop('env_prefix', None)
+      env_suffixes = kwargs.pop('env_suffix', None)
+      for k, v in env_prefixes:
+        if k not in env:
+          env[k] = os.environ[k]
+        env[k] = v + env[k]
+      for k, v in env_suffixes:
+        if k not in env:
+          env[k] = os.environ[k]
+        env[k].append(v)
+
     args += cmd
     return self.system.run(args, cwd=cwd, env=env, **kwargs)
 
