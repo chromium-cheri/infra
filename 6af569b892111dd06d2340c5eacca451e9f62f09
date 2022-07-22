@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfa4f1f1_6f20257d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-07-22T20:00:05Z",
+      "side": 1,
+      "message": "Hi Bryan, can you please refer this CL to create a new one for your caching downloader, so we can start to work on the deployment and testing in parallel while we continue the development?",
+      "revId": "6af569b892111dd06d2340c5eacca451e9f62f09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
