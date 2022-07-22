@@ -187,7 +187,7 @@ class Timer(object):
       t.stop()
 
 
-def check_run(system, dx, work_root, cmd, cwd=None, env=None):
+def check_run(system, dx, work_root, cmd, cwd=None, env=None, env_prefix=None):
   """Runs a command |cmd|.
 
   Args:
@@ -203,12 +203,14 @@ def check_run(system, dx, work_root, cmd, cwd=None, env=None):
         |work_root|.
     env (dict or None): Extra environment variables (will be applied to current
         env with dict.update)
+    env_prefix (list or None): Optional environment variable prefixes, as a list
+        of tuples (var, prefix). Only applies when dx is not None.
     """
   if dx is None:
     if cmd[0] == 'python':
       cmd[0] = system.native_python
     return system.check_run(cmd, cwd=cwd or work_root, env=env)
-  return dx.check_run(work_root, cmd, cwd=cwd, env=env)
+  return dx.check_run(work_root, cmd, cwd=cwd, env=env, env_prefix=env_prefix)
 
 
 def check_run_script(system, dx, work_root, script, args=None, cwd=None,
