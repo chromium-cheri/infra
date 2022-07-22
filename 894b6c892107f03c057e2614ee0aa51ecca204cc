@@ -60,6 +60,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0db8d798_a4338187",
+        "filename": "go/src/infra/appengine/weetbix/internal/perms/perms.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-07-22T03:33:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2bc6f62d_5fe5058c",
+      "range": {
+        "startLine": 23,
+        "startChar": 42,
+        "endLine": 23,
+        "endChar": 50
+      },
+      "revId": "894b6c892107f03c057e2614ee0aa51ecca204cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5233db74_86bc103e",
@@ -73,6 +97,30 @@
       "writtenOn": "2022-07-21T07:23:10Z",
       "side": 1,
       "message": "This doesn\u0027t seem to be a mutating permission?",
+      "range": {
+        "startLine": 78,
+        "startChar": 1,
+        "endLine": 78,
+        "endChar": 28
+      },
+      "revId": "894b6c892107f03c057e2614ee0aa51ecca204cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbd26785_8cf80ec0",
+        "filename": "go/src/infra/appengine/weetbix/internal/perms/perms.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-07-22T03:33:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5233db74_86bc103e",
       "range": {
         "startLine": 78,
         "startChar": 1,
