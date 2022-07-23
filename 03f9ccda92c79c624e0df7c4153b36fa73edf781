@@ -16,6 +16,298 @@
       "message": "I hope I\u0027ve fixed all the typos before submitting for review. ",
       "revId": "03f9ccda92c79c624e0df7c4153b36fa73edf781",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3fd750f2_d320f10c",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 23
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-07-23T01:16:43Z",
+      "side": 1,
+      "message": "We could remove this separator which makes it consistent with Nginx. It won\u0027t be confusing because the path of URL starts with \u0027/\u0027, so it would look like\n```\nGET/download/path/to/file\n```\n\nYou could also replace `r.URL.Path` with `r.URL.RequestURI()` which makes it consistent with what you do in `/extract`.",
+      "range": {
+        "startLine": 95,
+        "startChar": 22,
+        "endLine": 95,
+        "endChar": 23
+      },
+      "revId": "03f9ccda92c79c624e0df7c4153b36fa73edf781",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2610235d_ab7eae44",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 23
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-07-23T01:16:43Z",
+      "side": 1,
+      "message": "I should raise this concern in the previous review.\n\nNot suggesting making `handleDownload{HEAD,GET}` as a method of `c` because it makes the input less clear. Suggest we make them as a function and add an `gsClient` parameter, i.e.\n\n```\nfunc (c *archiveServer) downloadHandler(...) {\n  ...\n  gsClient :\u003d c.gsClient\n  \n  switch r.Method {\n  case http.MethodHead:\n    handleDownloadHEAD(ctx, w, r, gsClient, id)\n  case http.MethodGet:\n    handleDownloadGet(ctx, w, r, gsClient, id)\n  }\n  ...\n}\n```\n\nThe guideline here is to try to avoid passing the receiver `c` too deep which can make the code harder to understand.",
+      "range": {
+        "startLine": 104,
+        "startChar": 2,
+        "endLine": 104,
+        "endChar": 4
+      },
+      "revId": "03f9ccda92c79c624e0df7c4153b36fa73edf781",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13ccacbb_f9185d44",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 23
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-07-23T01:16:43Z",
+      "side": 1,
+      "message": "Seems I missed this in the previous CL that there\u0027s no error returned to get the GS object, so we don\u0027t need this check.",
+      "revId": "03f9ccda92c79c624e0df7c4153b36fa73edf781",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ca0a7e2_a0a47dd2",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 23
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-07-23T01:16:43Z",
+      "side": 1,
+      "message": "Suggest changing to \n```\nfmt.Sprintf(\"%s%s\", r.Method, r.URL.RequestURI())\n```\nhttps://pkg.go.dev/net/url#URL.RequestURI",
+      "range": {
+        "startLine": 218,
+        "startChar": 19,
+        "endLine": 218,
+        "endChar": 29
+      },
+      "revId": "03f9ccda92c79c624e0df7c4153b36fa73edf781",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40b13218_e936e5ae",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 23
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-07-23T01:16:43Z",
+      "side": 1,
+      "message": "I checked our backlog and found there is a requirement to support HEAD for /extract. Can you take a look at how to implement it? (Or we can do it in another CL)",
+      "revId": "03f9ccda92c79c624e0df7c4153b36fa73edf781",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67b1d6cd_376b2594",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 23
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-07-23T01:16:43Z",
+      "side": 1,
+      "message": "Can be more specific, e.g. \n```\nerrStr :\u003d fmt.Sprintf(\"%s no file specified to be extracted from %s\", reqID, objectName.path)\n```",
+      "range": {
+        "startLine": 249,
+        "startChar": 28,
+        "endLine": 249,
+        "endChar": 52
+      },
+      "revId": "03f9ccda92c79c624e0df7c4153b36fa73edf781",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2542c85a_5c545c76",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 23
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-07-23T01:16:43Z",
+      "side": 1,
+      "message": "Suggest changing to `fmt.Sprintf(\"%s: %w\", reqID, err)`.Also, it makes the error message short and clear, e.g.\n\n```\nGET/extract/foo?file\u003dbar: download \"http://localhost:8082/download/foo\": file \"foo\" not found on GS\n```\n\nAlso a general comment for error messages, since it is *error* message, we could omit the word `error` in many cases.",
+      "range": {
+        "startLine": 258,
+        "startChar": 12,
+        "endLine": 258,
+        "endChar": 63
+      },
+      "revId": "03f9ccda92c79c624e0df7c4153b36fa73edf781",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce5c768b_4d097522",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 23
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-07-23T01:16:43Z",
+      "side": 1,
+      "message": "Suggest \"create download request for %q: %w\"",
+      "range": {
+        "startLine": 274,
+        "startChar": 20,
+        "endLine": 274,
+        "endChar": 58
+      },
+      "revId": "03f9ccda92c79c624e0df7c4153b36fa73edf781",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f0c56ff_9a0f2c8d",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 23
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-07-23T01:16:43Z",
+      "side": 1,
+      "message": "Can combine to one line, i.e. `return nil, fmt.Errorf(...)`",
+      "revId": "03f9ccda92c79c624e0df7c4153b36fa73edf781",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef3ec03f_308dd5bf",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 23
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-07-23T01:16:43Z",
+      "side": 1,
+      "message": "Suggest \"download %q: %w\"",
+      "range": {
+        "startLine": 280,
+        "startChar": 20,
+        "endLine": 280,
+        "endChar": 43
+      },
+      "revId": "03f9ccda92c79c624e0df7c4153b36fa73edf781",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d3faa6c_c802b297",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 23
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-07-23T01:16:43Z",
+      "side": 1,
+      "message": "Ditto, combine to one line.",
+      "revId": "03f9ccda92c79c624e0df7c4153b36fa73edf781",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bb10591_b6dd5638",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 23
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-07-23T01:16:43Z",
+      "side": 1,
+      "message": "Seems we don\u0027t use anything else from the response except `Body`. If so, change this parameter to, say, `r io.Reader`, also we can rename the function to, e.g. `extractTarAndWrite`?",
+      "range": {
+        "startLine": 288,
+        "startChar": 67,
+        "endLine": 288,
+        "endChar": 85
+      },
+      "revId": "03f9ccda92c79c624e0df7c4153b36fa73edf781",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a67b248f_a3e53e20",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 23
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-07-23T01:16:43Z",
+      "side": 1,
+      "message": "It doesn\u0027t have to be a method.",
+      "range": {
+        "startLine": 288,
+        "startChar": 5,
+        "endLine": 288,
+        "endChar": 23
+      },
+      "revId": "03f9ccda92c79c624e0df7c4153b36fa73edf781",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "573f8028_90157050",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 23
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-07-23T01:16:43Z",
+      "side": 1,
+      "message": "This loop is unbreakable, which makes the `ctx` passing in useless. Maybe we should add a `select`, e.g.\n```\nfor {\n  select {\n  case \u003c-ctx.Done():\n    break\n  default:\n  }\n  ...\n}\n```\nIt\u0027s still not ideal because once we start to run `io.Copy` it\u0027s still not controllable by `ctx`.",
+      "revId": "03f9ccda92c79c624e0df7c4153b36fa73edf781",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
