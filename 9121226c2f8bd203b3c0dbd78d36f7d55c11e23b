@@ -16,6 +16,24 @@
       "message": "I will defer the review after we change the implementation to an HTTP server.",
       "revId": "9121226c2f8bd203b3c0dbd78d36f7d55c11e23b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22d4b276_ade4eafe",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-07-23T01:17:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ebd9e277_49cc4da9",
+      "revId": "9121226c2f8bd203b3c0dbd78d36f7d55c11e23b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
