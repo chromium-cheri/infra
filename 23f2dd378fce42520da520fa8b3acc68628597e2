@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79c43ab7_b8319a08",
+        "filename": "go/src/infra/appengine/weetbix/internal/analysis/clusters.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-07-25T04:18:02Z",
+      "side": 1,
+      "message": "what does persistently mean?  more than 1 per hour?",
+      "range": {
+        "startLine": 188,
+        "startChar": 28,
+        "endLine": 188,
+        "endChar": 40
+      },
+      "revId": "23f2dd378fce42520da520fa8b3acc68628597e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
