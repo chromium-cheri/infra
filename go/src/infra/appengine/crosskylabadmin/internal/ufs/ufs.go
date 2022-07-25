@@ -12,11 +12,13 @@ import (
 	"go.chromium.org/luci/grpc/prpc"
 	"go.chromium.org/luci/server/auth"
 	"google.golang.org/grpc"
+	"google.golang.org/grpc/metadata"
 
 	"infra/appengine/crosskylabadmin/site"
 	"infra/libs/skylab/common/heuristics"
 	models "infra/unifiedfleet/api/v1/models"
 	ufsAPI "infra/unifiedfleet/api/v1/rpc"
+	ufsUtil "infra/unifiedfleet/app/util"
 )
 
 // NewHTTPClient creates a new client specifically configured to talk to UFS correctly when run from
@@ -31,10 +33,17 @@ func NewHTTPClient(ctx context.Context) (*http.Client, error) {
 	}, nil
 }
 
+// SetupContext set up the outgoing context for API calls.
+func SetupContext(ctx context.Context, namespace string) context.Context {
+	md := metadata.Pairs(ufsUtil.Namespace, namespace)
+	return metadata.NewOutgoingContext(ctx, md)
+}
+
 // Client exposes a deliberately chosen subset of the UFS functionality.
 type Client interface {
 	GetMachineLSE(context.Context, *ufsAPI.GetMachineLSERequest, ...grpc.CallOption) (*models.MachineLSE, error)
 	GetChromeOSDeviceData(context.Context, *ufsAPI.GetChromeOSDeviceDataRequest, ...grpc.CallOption) (*models.ChromeOSDeviceData, error)
+	GetDeviceData(context.Context, *ufsAPI.GetDeviceDataRequest, ...grpc.CallOption) (*ufsAPI.GetDeviceDataResponse, error)
 }
 
 // ClientImpl is the concrete implementation of this client.

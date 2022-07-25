@@ -31,10 +31,14 @@ import (
 	"google.golang.org/protobuf/types/known/timestamppb"
 
 	fleet "infra/appengine/crosskylabadmin/api/fleet/v1"
+	"infra/appengine/crosskylabadmin/internal/app/config"
 	dssv "infra/appengine/crosskylabadmin/internal/app/frontend/datastore/stableversion"
 	"infra/appengine/crosskylabadmin/internal/app/frontend/datastore/stableversion/satlab"
+	"infra/appengine/crosskylabadmin/internal/ufs"
 	"infra/libs/skylab/common/heuristics"
 	"infra/libs/skylab/inventory"
+	ufsAPI "infra/unifiedfleet/api/v1/rpc"
+	ufsUtil "infra/unifiedfleet/app/util"
 )
 
 const beagleboneServo = "beaglebone_servo"
@@ -300,6 +304,24 @@ func getDUT(ctx context.Context, ic inventoryClient, hostname string) (*inventor
 	if getDUTOverrideForTests != nil {
 		return getDUTOverrideForTests(ctx, ic, hostname)
 	}
+
+	// Call UFS directly to get DUT info, if fails, falling back to use the old workflow
+	ufsClient, err := getUFSClient(ctx)
+	if err != nil {
+		logging.Infof(ctx, "getDUT: fail to create UFS client %s", err)
+	} else {
+		osCtx := ufs.SetupContext(ctx, ufsUtil.OSNamespace)
+		res, err := ufsClient.GetDeviceData(osCtx, &ufsAPI.GetDeviceDataRequest{
+			Hostname: hostname,
+		})
+		if err != nil {
+			logging.Infof(ctx, "getDUT: fail to get DUT info from UFS for host %s: %s", hostname, err)
+		} else {
+			return res.GetChromeOsDeviceData().GetDutV1(), nil
+		}
+	}
+
+	logging.Infof(ctx, "getDUT: fallback to get DUT info from Inv2 for host %s", hostname)
 	if ic == nil {
 		return nil, errors.Reason("Inventory Client cannot be nil").Err()
 	}
@@ -314,6 +336,15 @@ func getDUT(ctx context.Context, ic inventoryClient, hostname string) (*inventor
 		return nil, errors.Annotate(err, "unserializing DUT for hostname %q", hostname).Err()
 	}
 	return dut, nil
+}
+
+func getUFSClient(ctx context.Context) (ufs.Client, error) {
+	cfg := config.Get(ctx)
+	hc, err := ufs.NewHTTPClient(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return ufs.NewClient(ctx, hc, cfg.GetUFS().GetHost())
 }
 
 // This is a heuristic to check if something is a servo and might be wrong.
