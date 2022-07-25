@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f20621c7_ce85668d",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 23
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-07-25T20:36:34Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3fd750f2_d320f10c",
+      "range": {
+        "startLine": 95,
+        "startChar": 22,
+        "endLine": 95,
+        "endChar": 23
+      },
+      "revId": "03f9ccda92c79c624e0df7c4153b36fa73edf781",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2610235d_ab7eae44",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-07-23T01:16:43Z",
       "side": 1,
       "message": "I should raise this concern in the previous review.\n\nNot suggesting making `handleDownload{HEAD,GET}` as a method of `c` because it makes the input less clear. Suggest we make them as a function and add an `gsClient` parameter, i.e.\n\n```\nfunc (c *archiveServer) downloadHandler(...) {\n  ...\n  gsClient :\u003d c.gsClient\n  \n  switch r.Method {\n  case http.MethodHead:\n    handleDownloadHEAD(ctx, w, r, gsClient, id)\n  case http.MethodGet:\n    handleDownloadGet(ctx, w, r, gsClient, id)\n  }\n  ...\n}\n```\n\nThe guideline here is to try to avoid passing the receiver `c` too deep which can make the code harder to understand.",
+      "range": {
+        "startLine": 104,
+        "startChar": 2,
+        "endLine": 104,
+        "endChar": 4
+      },
+      "revId": "03f9ccda92c79c624e0df7c4153b36fa73edf781",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc681604_979e265b",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 23
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-07-25T20:36:34Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2610235d_ab7eae44",
       "range": {
         "startLine": 104,
         "startChar": 2,
@@ -81,6 +129,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "03503e97_828214ef",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 23
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-07-25T20:36:34Z",
+      "side": 1,
+      "message": "good catch!",
+      "parentUuid": "13ccacbb_f9185d44",
+      "revId": "03f9ccda92c79c624e0df7c4153b36fa73edf781",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8ca0a7e2_a0a47dd2",
@@ -94,6 +160,30 @@
       "writtenOn": "2022-07-23T01:16:43Z",
       "side": 1,
       "message": "Suggest changing to \n```\nfmt.Sprintf(\"%s%s\", r.Method, r.URL.RequestURI())\n```\nhttps://pkg.go.dev/net/url#URL.RequestURI",
+      "range": {
+        "startLine": 218,
+        "startChar": 19,
+        "endLine": 218,
+        "endChar": 29
+      },
+      "revId": "03f9ccda92c79c624e0df7c4153b36fa73edf781",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a79464f1_44a36a5f",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 23
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-07-25T20:36:34Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8ca0a7e2_a0a47dd2",
       "range": {
         "startLine": 218,
         "startChar": 19,
@@ -121,6 +211,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "36a11e42_ed627b4a",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 23
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-07-25T20:36:34Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "40b13218_e936e5ae",
+      "revId": "03f9ccda92c79c624e0df7c4153b36fa73edf781",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "67b1d6cd_376b2594",
@@ -134,6 +242,30 @@
       "writtenOn": "2022-07-23T01:16:43Z",
       "side": 1,
       "message": "Can be more specific, e.g. \n```\nerrStr :\u003d fmt.Sprintf(\"%s no file specified to be extracted from %s\", reqID, objectName.path)\n```",
+      "range": {
+        "startLine": 249,
+        "startChar": 28,
+        "endLine": 249,
+        "endChar": 52
+      },
+      "revId": "03f9ccda92c79c624e0df7c4153b36fa73edf781",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2e761bf_0ad78541",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 23
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-07-25T20:36:34Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "67b1d6cd_376b2594",
       "range": {
         "startLine": 249,
         "startChar": 28,
@@ -167,6 +299,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "06e92856_09d7c6dc",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 23
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-07-25T20:36:34Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2542c85a_5c545c76",
+      "range": {
+        "startLine": 258,
+        "startChar": 12,
+        "endLine": 258,
+        "endChar": 63
+      },
+      "revId": "03f9ccda92c79c624e0df7c4153b36fa73edf781",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ce5c768b_4d097522",
@@ -180,6 +336,30 @@
       "writtenOn": "2022-07-23T01:16:43Z",
       "side": 1,
       "message": "Suggest \"create download request for %q: %w\"",
+      "range": {
+        "startLine": 274,
+        "startChar": 20,
+        "endLine": 274,
+        "endChar": 58
+      },
+      "revId": "03f9ccda92c79c624e0df7c4153b36fa73edf781",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c26d98b8_87bc1e9a",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 23
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-07-25T20:36:34Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ce5c768b_4d097522",
       "range": {
         "startLine": 274,
         "startChar": 20,
@@ -207,6 +387,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ed46545_ff3e0a4c",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 23
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-07-25T20:36:34Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6f0c56ff_9a0f2c8d",
+      "revId": "03f9ccda92c79c624e0df7c4153b36fa73edf781",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ef3ec03f_308dd5bf",
@@ -230,6 +428,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "743d8225_5741a94a",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 23
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-07-25T20:36:34Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ef3ec03f_308dd5bf",
+      "range": {
+        "startLine": 280,
+        "startChar": 20,
+        "endLine": 280,
+        "endChar": 43
+      },
+      "revId": "03f9ccda92c79c624e0df7c4153b36fa73edf781",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5d3faa6c_c802b297",
@@ -243,6 +465,24 @@
       "writtenOn": "2022-07-23T01:16:43Z",
       "side": 1,
       "message": "Ditto, combine to one line.",
+      "revId": "03f9ccda92c79c624e0df7c4153b36fa73edf781",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1d28bea_921726c1",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 23
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-07-25T20:36:34Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5d3faa6c_c802b297",
       "revId": "03f9ccda92c79c624e0df7c4153b36fa73edf781",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -293,6 +533,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ddda79ec_d910d9d7",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 23
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-07-25T20:36:34Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a67b248f_a3e53e20",
+      "range": {
+        "startLine": 288,
+        "startChar": 5,
+        "endLine": 288,
+        "endChar": 23
+      },
+      "revId": "03f9ccda92c79c624e0df7c4153b36fa73edf781",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4518501c_a1934071",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 23
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-07-25T20:36:34Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8bb10591_b6dd5638",
+      "range": {
+        "startLine": 288,
+        "startChar": 67,
+        "endLine": 288,
+        "endChar": 85
+      },
+      "revId": "03f9ccda92c79c624e0df7c4153b36fa73edf781",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "573f8028_90157050",
@@ -306,6 +594,24 @@
       "writtenOn": "2022-07-23T01:16:43Z",
       "side": 1,
       "message": "This loop is unbreakable, which makes the `ctx` passing in useless. Maybe we should add a `select`, e.g.\n```\nfor {\n  select {\n  case \u003c-ctx.Done():\n    break\n  default:\n  }\n  ...\n}\n```\nIt\u0027s still not ideal because once we start to run `io.Copy` it\u0027s still not controllable by `ctx`.",
+      "revId": "03f9ccda92c79c624e0df7c4153b36fa73edf781",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac0827aa_3549002f",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 23
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-07-25T20:36:34Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "573f8028_90157050",
       "revId": "03f9ccda92c79c624e0df7c4153b36fa73edf781",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

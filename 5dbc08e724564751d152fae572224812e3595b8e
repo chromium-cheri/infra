@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61d9b17f_d32f097f",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 25
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-07-25T20:36:34Z",
+      "side": 1,
+      "message": "Will handle the compressed tar extraction after decompression is implemented.",
+      "revId": "5dbc08e724564751d152fae572224812e3595b8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
