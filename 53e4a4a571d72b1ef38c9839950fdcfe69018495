@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be6a8887_40d108c2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2022-07-25T07:06:48Z",
+      "side": 1,
+      "message": "This is blocked by the pylint check because we\u0027re using python3 syntax. We can land it after PRESUBMIT.py updated. bryner@ WDYT? ",
+      "revId": "53e4a4a571d72b1ef38c9839950fdcfe69018495",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
