@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30244525_3668cce9",
+        "filename": "go/src/infra/tools/pkgbuild/pkg/stdenv/setup/execution.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-07-25T03:14:52Z",
+      "side": 1,
+      "message": "It would be nice to have examples of adding hooks in the various ways. Maybe once there is a test for this, that will be a good place for them.",
+      "revId": "c04fa0bf0509758ecc5307dc3512a70c1b816f2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38e113dd_d7aa1bf3",
+        "filename": "go/src/infra/tools/pkgbuild/pkg/stdenv/stdenv_linux.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-07-25T03:14:52Z",
+      "side": 1,
+      "message": "This was recently updated to 1.4.18.",
+      "revId": "c04fa0bf0509758ecc5307dc3512a70c1b816f2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
