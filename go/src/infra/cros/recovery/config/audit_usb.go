@@ -31,6 +31,7 @@ func CrosAuditUSBConfig() *Configuration {
 			// a repair once the audit task is complete.
 			"Set state: needs_repair",
 			"Device is SSHable",
+			"audit_usb_from_dut_side",
 		},
 		Actions:   crosRepairActions(),
 		AllowFail: false,
