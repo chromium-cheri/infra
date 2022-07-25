@@ -16,6 +16,41 @@
       "message": "Please ensure that most of the code paths in https://source.chromium.org/chromium/infra/infra/+/main:luci/appengine/components/components/endpoints_flask/adapter.py are tested in order to get an lgtm. The existing AppsScript test doesn\u0027t have a very wide coverage. There were a lot of code changes, which means there should be a corresponding quantity of testing.\n\nFor example, if possible, we should cover the discovery, directory, explorer proxy, and explorer redirect routes. We should cover error handling, GET and POST methods, whether CORS headers are set correctly, whether decoding of different parameter types works as expected.",
       "revId": "54c20b7d54795de0e89170bb62b5aedd99a64137",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cca7a5e2_767810fc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1434285
+      },
+      "writtenOn": "2022-07-25T17:28:50Z",
+      "side": 1,
+      "message": "It doesn\u0027t look like there is a way to test specific code paths in AppsScript via the API. If anyone else is more knowledgable about this, I would appreciate the help",
+      "parentUuid": "d4f290b7_f65c77e1",
+      "revId": "54c20b7d54795de0e89170bb62b5aedd99a64137",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5567cc68_77ab029e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1434285
+      },
+      "writtenOn": "2022-07-25T17:28:50Z",
+      "side": 1,
+      "message": "n\n",
+      "revId": "54c20b7d54795de0e89170bb62b5aedd99a64137",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
