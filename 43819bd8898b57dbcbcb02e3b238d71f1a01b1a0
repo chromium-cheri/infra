@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2be9ce3a_937bc171",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-07-25T21:37:14Z",
+      "side": 1,
+      "message": "Similar to the Go change, except tests here were switched to mocking has_permission previously, so they are unchanged in this CL.",
+      "revId": "43819bd8898b57dbcbcb02e3b238d71f1a01b1a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
