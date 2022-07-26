@@ -3,6 +3,7 @@
 # found in the LICENSE file.
 from . import add_windows_package
 from . import add_windows_driver
+from recipe_engine import recipe_api
 
 from PB.recipes.infra.windows_image_builder import windows_image_builder as wib
 
@@ -43,6 +44,7 @@ class Customization(object):
     self._key = ''
     self._configs = configs
     self._name = ''
+    self.m = module
 
   def name(self):
     """ name returns the name of the customization object. This needs to be
