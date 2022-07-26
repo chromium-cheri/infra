@@ -16,6 +16,23 @@
       "message": "The cros close plan that I\u0027m using expects servod to be running. So, I\u0027m adding the servo plan from deep repair as a preamble. It works locally.",
       "revId": "920e7d6967f68b1eacca2e8137fadcd5d25dd023",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "951c2953_dc579ff5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-07-26T21:53:21Z",
+      "side": 1,
+      "message": "I don\u0027t feel we need add servo plan here as there is no use of servo in \"Audit storage (SMART only)\", and the close plan is allow to fail.",
+      "revId": "920e7d6967f68b1eacca2e8137fadcd5d25dd023",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
