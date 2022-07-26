@@ -61,11 +61,7 @@ class WindowsPSExecutorAPI(recipe_api.RecipeApi):
                 arch=arch,
                 scripts=self._scripts,
                 configs=self._configs_dir,
-                step=self.m.step,
-                path=self.m.path,
-                powershell=self.m.powershell,
-                m_file=self.m.file,
-                archive=self.m.archive,
+                module=self.m,
                 source=self._sources))
       if cust.WhichOneof('customization') == 'online_windows_customization':
         custs.append(
@@ -75,13 +71,8 @@ class WindowsPSExecutorAPI(recipe_api.RecipeApi):
                 arch=arch,
                 scripts=self._scripts,
                 configs=self._configs_dir,
-                step=self.m.step,
-                path=self.m.path,
-                powershell=self.m.powershell,
-                m_file=self.m.file,
-                archive=self.m.archive,
-                source=self._sources,
-                qemu=self.m.qemu))
+                module=self.m,
+                source=self._sources))
 
     return custs
 

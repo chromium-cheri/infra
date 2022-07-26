@@ -3,6 +3,7 @@
 # found in the LICENSE file.
 from . import add_windows_package
 from . import add_windows_driver
+from recipe_engine import recipe_api
 
 from PB.recipes.infra.windows_image_builder import windows_image_builder as wib
 
@@ -12,19 +13,7 @@ class Customization(object):
       recipes.
   """
 
-  def __init__(self,
-               image,
-               cust,
-               arch,
-               scripts,
-               configs,
-               step,
-               path,
-               powershell,
-               m_file,
-               archive,
-               source,
-               qemu=None):
+  def __init__(self, image, cust, arch, scripts, configs, module, source):
     """ __init__ copies common module objects to class references. These are
         commonly used for all customizations
         Args:
@@ -53,16 +42,17 @@ class Customization(object):
     self._image.customizations.append(self._customization)
     self._arch = arch
     self._scripts = scripts
-    self._step = step
-    self._path = path
-    self._powershell = powershell
+    self._step = module.step
+    self._path = module.path
+    self._powershell = module.powershell
     self._source = source
-    self._file = m_file
-    self._archive = archive
+    self._file = module.file
+    self._archive = module.archive
     self._key = ''
     self._configs = configs
-    self._qemu = qemu
+    self._qemu = module.qemu
     self._name = ''
+    self.m = module
 
   def name(self):
     """ name returns the name of the customization object. This needs to be
