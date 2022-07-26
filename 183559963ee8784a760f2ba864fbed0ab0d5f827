@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa35b3b8_3a642c7a",
+        "filename": "go/src/infra/cros/recovery/config/audit_usb.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-07-26T01:15:41Z",
+      "side": 0,
+      "message": "Have you consider make a customized servoPlan(instead of start servod in exec) like in https://chromium.googlesource.com/infra/infra//+/HEAD/go/src/infra/cros/recovery/config/custom_plans.go#75, so we can make sure the minimum servo functionality before run the actual audit plan? It will also make checking audit failure easier.",
+      "revId": "183559963ee8784a760f2ba864fbed0ab0d5f827",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
