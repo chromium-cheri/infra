@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba05d08b_71f56a27",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-07-26T23:58:26Z",
+      "side": 1,
+      "message": "SGTM % nit",
+      "revId": "095bb397e70787e8bfab72db62a3f4b731eded15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d35b94e6_9d420100",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_usb.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-07-26T23:58:26Z",
+      "side": 1,
+      "message": "nit: Instead of use args directly, use it as an dict can make config more readable and also easier to construct code in here, as you can do:\n```\nactionArgs :\u003d info.GetActionArgs(ctx)\ntimeout :\u003d actionArgs.AsDuration(ctx, \"audit_timeout\", 2, time.Hour)\n```",
+      "range": {
+        "startLine": 84,
+        "startChar": 1,
+        "endLine": 97,
+        "endChar": 2
+      },
+      "revId": "095bb397e70787e8bfab72db62a3f4b731eded15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
