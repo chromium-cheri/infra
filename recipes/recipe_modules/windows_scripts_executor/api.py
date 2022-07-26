@@ -30,10 +30,7 @@ class WindowsPSExecutorAPI(recipe_api.RecipeApi):
     """ init initializes all the dirs and sub modules required.
     """
     with self.m.step.nest('Initialize the config engine'):
-      self._sources = sources.Source(self.m.path['cache'].join('Pkgs'),
-                                     self.m.step, self.m.path, self.m.file,
-                                     self.m.raw_io, self.m.cipd, self.m.gsutil,
-                                     self.m.gitiles, self.m.git, self.m.archive)
+      self._sources = sources.Source(self.m.path['cache'].join('Pkgs'), self.m)
 
       self._configs_dir = self.m.path['cleanup'].join('configs')
       helper.ensure_dirs(self.m.file, [self._configs_dir])
@@ -61,11 +58,7 @@ class WindowsPSExecutorAPI(recipe_api.RecipeApi):
                 arch=arch,
                 scripts=self._scripts,
                 configs=self._configs_dir,
-                step=self.m.step,
-                path=self.m.path,
-                powershell=self.m.powershell,
-                m_file=self.m.file,
-                archive=self.m.archive,
+                module=self.m,
                 source=self._sources))
       if cust.WhichOneof('customization') == 'online_windows_customization':
         custs.append(
@@ -75,13 +68,8 @@ class WindowsPSExecutorAPI(recipe_api.RecipeApi):
                 arch=arch,
                 scripts=self._scripts,
                 configs=self._configs_dir,
-                step=self.m.step,
-                path=self.m.path,
-                powershell=self.m.powershell,
-                m_file=self.m.file,
-                archive=self.m.archive,
-                source=self._sources,
-                qemu=self.m.qemu))
+                module=self.m,
+                source=self._sources))
 
     return custs
 
