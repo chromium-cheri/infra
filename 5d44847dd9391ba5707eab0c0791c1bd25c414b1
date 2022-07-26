@@ -1,0 +1,76 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "173ab9dc_106a428a",
+        "filename": "recipes/recipe_modules/windows_scripts_executor/cipd_manager.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-07-26T23:20:48Z",
+      "side": 1,
+      "message": "\u003e \"moudle\" is a possible misspelling of \"module\".\n\nPlease fix.",
+      "parentUuid": "8e7d582f_1eea2466",
+      "range": {
+        "startLine": 23,
+        "startChar": 10,
+        "endLine": 23,
+        "endChar": 16
+      },
+      "revId": "5d44847dd9391ba5707eab0c0791c1bd25c414b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25adfa2a_9ad7b894",
+        "filename": "recipes/recipe_modules/windows_scripts_executor/git_manager.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-07-26T23:20:48Z",
+      "side": 1,
+      "message": "\u003e \"moudle\" is a possible misspelling of \"module\".\n\nPlease fix.",
+      "parentUuid": "752d8e60_82be1858",
+      "range": {
+        "startLine": 26,
+        "startChar": 8,
+        "endLine": 26,
+        "endChar": 14
+      },
+      "revId": "5d44847dd9391ba5707eab0c0791c1bd25c414b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0258054_6f05a668",
+        "filename": "recipes/recipe_modules/windows_scripts_executor/sources.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-07-26T23:20:48Z",
+      "side": 1,
+      "message": "\u003e \"moudle\" is a possible misspelling of \"module\".\n\nPlease fix.",
+      "parentUuid": "dc953baf_057b6e09",
+      "range": {
+        "startLine": 25,
+        "startChar": 8,
+        "endLine": 25,
+        "endChar": 14
+      },
+      "revId": "5d44847dd9391ba5707eab0c0791c1bd25c414b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
