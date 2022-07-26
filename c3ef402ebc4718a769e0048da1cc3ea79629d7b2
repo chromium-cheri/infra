@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c50a2b7e_ed3cfbf2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-07-26T23:06:57Z",
+      "side": 1,
+      "message": "lgtm w/ a comment",
+      "revId": "c3ef402ebc4718a769e0048da1cc3ea79629d7b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc70fe55_853297c7",
+        "filename": "appengine/cr-buildbucket/bq.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-07-26T23:06:57Z",
+      "side": 1,
+      "message": "Make it an empty string like L192?",
+      "range": {
+        "startLine": 193,
+        "startChar": 22,
+        "endLine": 193,
+        "endChar": 26
+      },
+      "revId": "c3ef402ebc4718a769e0048da1cc3ea79629d7b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
