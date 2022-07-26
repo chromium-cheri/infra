@@ -12,19 +12,7 @@ class Customization(object):
       recipes.
   """
 
-  def __init__(self,
-               image,
-               cust,
-               arch,
-               scripts,
-               configs,
-               step,
-               path,
-               powershell,
-               m_file,
-               archive,
-               source,
-               qemu=None):
+  def __init__(self, image, cust, arch, scripts, configs, module, source):
     """ __init__ copies common module objects to class references. These are
         commonly used for all customizations
         Args:
@@ -53,15 +41,10 @@ class Customization(object):
     self._image.customizations.append(self._customization)
     self._arch = arch
     self._scripts = scripts
-    self._step = step
-    self._path = path
-    self._powershell = powershell
+    self.m = module
     self._source = source
-    self._file = m_file
-    self._archive = archive
     self._key = ''
     self._configs = configs
-    self._qemu = qemu
     self._name = ''
 
   def name(self):
@@ -101,5 +84,5 @@ class Customization(object):
     """
     logs = kwargs['logs']
     ret_codes = kwargs['ret_codes']
-    return self._powershell(
+    return self.m.powershell(
         name, command, logs=logs, ret_codes=ret_codes, args=list(args))

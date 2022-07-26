@@ -37,8 +37,8 @@ class OfflineWinPECustomization(customization.Customization):
         'customization') == 'offline_winpe_customization'
     # use a custom work dir
     self._name = self.customization().offline_winpe_customization.name
-    self._workdir = self._path['cleanup'].join(self._name, 'workdir')
-    self._scratchpad = self._path['cleanup'].join(self._name, 'sp')
+    self._workdir = self.m.path['cleanup'].join(self._name, 'workdir')
+    self._scratchpad = self.m.path['cleanup'].join(self._name, 'sp')
     self._canon_cust = None
 
   def pin_sources(self):
@@ -112,7 +112,7 @@ class OfflineWinPECustomization(customization.Customization):
         actions and repackages the image and uploads the result to GCS"""
     wpec = self._customization.offline_winpe_customization
     if wpec and len(wpec.offline_customization) > 0:
-      with self._step.nest('offline winpe customization ' + wpec.name):
+      with self.m.step.nest('offline winpe customization ' + wpec.name):
         #src = self._source.get_local_src(wpec.image_src)
         #if not src:
         #  src = self._workdir.join('media', 'sources', 'boot.wim')
@@ -135,37 +135,39 @@ class OfflineWinPECustomization(customization.Customization):
           image: sources.Src object ref an image to be modified
           index: index of the image to be mounted
     """
-    with self._step.nest('Init WinPE image modification ' + arch + ' in ' +
-                         str(dest)):
+    with self.m.step.nest('Init WinPE image modification ' + arch + ' in ' +
+                          str(dest)):
       # Path to boot.wim. This is where we expect it to always be
       wim_path = self._workdir.join('media', 'sources', 'boot.wim')
       # Use WhichOneOf to test for emptiness
       # https://developers.google.com/protocol-buffers/docs/reference/python-generated#oneof
       if not image.WhichOneof('src'):
         # gen a winpe arch dir for the given arch
-        self._powershell(
+        self.m.powershell(
             'Gen WinPE media for {}'.format(arch),
             self._scripts.join('Copy-PE.ps1'),
-            args=['-WinPeArch', COPYPE_ARCH[arch], '-Destination',
-                  str(self._workdir)])
+            args=[
+                '-WinPeArch', COPYPE_ARCH[arch], '-Destination',
+                str(self._workdir)
+            ])
       else:
         image_path = self._source.get_local_src(image)
         if str(image_path).endswith('.zip'):
           # unzip the given image
-          self._archive.extract('Unpack {}'.format(self._source.get_url(image)),
-                                self._source.get_local_src(image),
-                                self._workdir)
+          self.m.archive.extract(
+              'Unpack {}'.format(self._source.get_url(image)),
+              self._source.get_local_src(image), self._workdir)
         else:
           # image was from cipd. Link the cipd dir to workdir
-          self._file.symlink(
+          self.m.file.symlink(
               'Link {} to workdir'.format(self._source.get_url(image)),
               image_path, self._workdir)
       # ensure that the destination exists
       dest = self._workdir.join('mount')
-      self._file.ensure_directory('Ensure mount point', dest)
+      self.m.file.ensure_directory('Ensure mount point', dest)
       # Mount the boot.wim to mount dir for modification
-      mount_wim.mount_win_wim(self._powershell, dest, wim_path, index,
-                              self._path['cleanup'])
+      mount_wim.mount_win_wim(self.m.powershell, dest, wim_path, index,
+                              self.m.path['cleanup'])
 
   def deinit_win_pe_image(self, save=True):
     """ deinit_win_pe_image unmounts the winpe image and saves/discards changes
@@ -173,7 +175,7 @@ class OfflineWinPECustomization(customization.Customization):
         Args:
           save: bool to determine if we need to save the changes to this image.
     """
-    with self._step.nest('Deinit WinPE image modification'):
+    with self.m.step.nest('Deinit WinPE image modification'):
       if save:
         # copy the config used for building the image
         source = self._configs.join('{}.cfg'.format(self.get_key()))
@@ -186,12 +188,12 @@ class OfflineWinPECustomization(customization.Customization):
             logs=None,
             ret_codes=[0, 1])
       unmount_wim.unmount_win_wim(
-          self._powershell,
+          self.m.powershell,
           self._workdir.join('mount'),
           self._scratchpad,
           save=save)
       if save:
-        with self._step.nest('Upload the output of {}'.format(self.name())):
+        with self.m.step.nest('Upload the output of {}'.format(self.name())):
           def_dest = self.get_output()
           # upload the output to default bucket for offline_winpe_customization
           self._source.upload_package(def_dest, self._workdir)
@@ -221,7 +223,7 @@ class OfflineWinPECustomization(customization.Customization):
       return self.add_windows_driver(action.add_windows_driver, src)
 
     if a == 'edit_offline_registry':
-      return regedit.edit_offline_registry(self._powershell, self._scripts,
+      return regedit.edit_offline_registry(self.m.powershell, self._scripts,
                                            action.edit_offline_registry,
                                            self._workdir.join('mount'))
 
@@ -241,7 +243,7 @@ class OfflineWinPECustomization(customization.Customization):
           awp: actions.AddWindowsPackage proto object
           src: Path to the package on bot disk
     """
-    add_windows_package.install_package(self._powershell, self._scripts, awp,
+    add_windows_package.install_package(self.m.powershell, self._scripts, awp,
                                         src, self._workdir.join('mount'),
                                         self._scratchpad)
 
@@ -255,10 +257,10 @@ class OfflineWinPECustomization(customization.Customization):
     src = self._source.get_local_src(af.src)
     # src_file contains the file/dir name to be copied
     src_file = '*'
-    if not self._path.isdir(src):
+    if not self.m.path.isdir(src):
       # if the src is a file then src is the dir name and src_file is filename
-      src_file = self._path.basename(src)
-      src = self._path.dirname(src)
+      src_file = self.m.path.basename(src)
+      src = self.m.path.dirname(src)
     # destination to copy the file to
     dest = '"{}"'.format(self._workdir.join('mount', af.dst))
     self.execute_script(
@@ -278,6 +280,6 @@ class OfflineWinPECustomization(customization.Customization):
           awd: actions.AddWindowsDriver proto object
           src: Path to the driver on bot disk
     """
-    add_windows_driver.install_driver(self._powershell, self._scripts, awd, src,
-                                      self._workdir.join('mount'),
+    add_windows_driver.install_driver(self.m.powershell, self._scripts, awd,
+                                      src, self._workdir.join('mount'),
                                       self._scratchpad)
