@@ -47,7 +47,7 @@ class ZipApi(recipe_api.RecipeApi):
     """
     return ZipPackage(self, root, output, mode='a')
 
-  def directory(self, step_name, directory, output):
+  def directory(self, step_name, directory, output, comment=None):
     """Step to compress a single directory.
 
     Args:
@@ -56,9 +56,12 @@ class ZipApi(recipe_api.RecipeApi):
           an archive, i.e. |directory|/file.txt would be named 'file.txt' in
           the archive.
       output: path to a zip file to create.
+      comment: the archive comment to set on the created ZIP file.
     """
     pkg = self.make_package(directory, output)
     pkg.add_directory(directory)
+    if comment:
+      pkg.set_comment(comment)
     pkg.zip(step_name)
 
   def unzip(self, step_name, zip_file, output, quiet=False):
@@ -75,6 +78,7 @@ class ZipApi(recipe_api.RecipeApi):
       output: path to a directory to unpack to, it should NOT exist.
       quiet (bool): If True, print terse output instead of the name
           of each unzipped file.
+    Returns: the archive comment of the ZIP file.
     """
     # TODO(vadimsh): Use 7zip on Windows if available?
     script_input = {
@@ -82,10 +86,15 @@ class ZipApi(recipe_api.RecipeApi):
         'zip_file': str(zip_file),
         'quiet': quiet,
     }
-    self.m.python(
+    step_result = self.m.python(
         name=step_name,
         script=self.resource('unzip.py'),
+        args=[
+            '--get-comment',
+            self.m.raw_io.output_text('comment', name='comment')
+        ],
         stdin=self.m.json.input(script_input))
+    return step_result.raw_io.output_texts['comment']
 
 
 class ZipPackage(object):
@@ -97,6 +106,7 @@ class ZipPackage(object):
     self._output = output
     self._mode = mode
     self._entries = []
+    self._comment = ''
 
   @property
   def root(self):
@@ -105,6 +115,9 @@ class ZipPackage(object):
   @property
   def output(self):
     return self._output
+
+  def set_comment(self, comment):
+    self._comment = comment
 
   def add_file(self, path, archive_name=None):
     """Stages single file to be added to the package.
@@ -137,6 +150,7 @@ class ZipPackage(object):
     """Step to zip all staged files."""
     script_input = {
         'entries': self._entries,
+        'comment': self._comment,
         'output': str(self._output),
         'root': str(self._root),
         'mode': str(self._mode),

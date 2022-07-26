@@ -8,6 +8,7 @@ recipe module internally. Should not be used elsewhere.
 
 from __future__ import print_function
 
+import argparse
 import json
 import os
 import shutil
@@ -64,6 +65,13 @@ def main():
   zip_file = data['zip_file']
   quiet = data['quiet']
 
+  # Get command-line parameter for comment output
+  parser = argparse.ArgumentParser()
+  parser.add_argument(
+      '--get-comment', help='File in which to store archive comment.')
+  args = parser.parse_args()
+  comment = args.get_comment
+
   # Archive path should exist and be an absolute path to a file.
   assert os.path.exists(zip_file), zip_file
   assert os.path.isfile(zip_file), zip_file
@@ -71,6 +79,11 @@ def main():
   # Output path should be an absolute path, and should NOT exist.
   assert os.path.isabs(output), output
   assert not os.path.exists(output), output
+
+  # If present, Comment path should be an absolute path, and should NOT exist.
+  if comment:
+    assert os.path.isabs(comment), comment
+    assert not os.path.exists(comment), comment
 
   print('Unzipping %s...' % zip_file)
   exit_code = -1
@@ -86,6 +99,10 @@ def main():
     # On non-zero exit code or on unexpected exception, clean up.
     if exit_code:
       shutil.rmtree(output, ignore_errors=True)
+  if comment:
+    with zipfile.ZipFile(zip_file) as zip_file_obj:
+      with open(comment, 'wb') as fh:
+        fh.write(zip_file_obj.comment)
   return exit_code
 
 

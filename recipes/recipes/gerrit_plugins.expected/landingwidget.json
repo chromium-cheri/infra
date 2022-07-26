@@ -294,7 +294,9 @@
   {
     "cmd": [
       "python",
-      "RECIPE_MODULE[infra::zip]/resources/unzip.py"
+      "RECIPE_MODULE[infra::zip]/resources/unzip.py",
+      "--get-comment",
+      "/path/to/tmp/comment"
     ],
     "luci_context": {
       "realm": {
