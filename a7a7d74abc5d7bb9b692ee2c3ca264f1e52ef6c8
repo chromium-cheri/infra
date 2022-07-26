@@ -106,6 +106,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c78d0a25_3ed74732",
+        "filename": "go/src/infra/chromium/bootstrapper/bootstrap/build.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2022-07-26T16:24:09Z",
+      "side": 1,
+      "message": "At line 325, I get a ctx from gob.DisableRetries, so it won\u0027t retry inside downloadFile, this whole inner function gets retried instead. That way if the file doesn\u0027t actually exist it doesn\u0027t retry the initial download file operation over and over",
+      "parentUuid": "5b402fc6_af987822",
+      "revId": "a7a7d74abc5d7bb9b692ee2c3ca264f1e52ef6c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fff41a64_93094a04",
