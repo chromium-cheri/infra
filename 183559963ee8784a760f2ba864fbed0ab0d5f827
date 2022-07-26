@@ -33,6 +33,24 @@
       "message": "I believe we should also tag this log message with the name of the function. This follows the convention, for example:\n\nhttp://cs/chromium_infra/go/src/infra/cros/recovery/internal/execs/servo/servod_execs.go;l\u003d104;rcl\u003dc1ede1d8eb0d5791b38fd229e87965c97af1f213\n\nWe don\u0027t follow this convention very strictly, but I thought I should check if you about this.",
       "revId": "183559963ee8784a760f2ba864fbed0ab0d5f827",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "763504c8_87c1807c",
+        "filename": "go/src/infra/cros/recovery/recovery.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-07-26T00:12:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4089574c_64048844",
+      "revId": "183559963ee8784a760f2ba864fbed0ab0d5f827",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
