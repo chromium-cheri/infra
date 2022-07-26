@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4370ee8f_7396939c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2022-07-26T07:26:44Z",
+      "side": 1,
+      "message": "I\u0027m trying to make infra presubmit check migrating away from pylint-1.5 (or at least make it happy with python3 syntax). Jumping pylint version triggers enormous amount of new lint warnings. To keep this CL size resonable, most of the warnings are disabled and hope can be re-enabled gradually in the future.",
+      "revId": "b7a709a28d753e26427419e767791207cdd67656",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
