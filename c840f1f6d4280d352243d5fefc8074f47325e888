@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e7ff581_32c98a7f",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_usb.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-07-26T21:51:07Z",
+      "side": 1,
+      "message": "This check seems redundant since you have a servoPlan which will fail if servo host is not present.",
+      "revId": "c840f1f6d4280d352243d5fefc8074f47325e888",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a80ef35_2ffa4736",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_usb.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-07-26T21:51:07Z",
+      "side": 1,
+      "message": "Make it an action args(maybe default to 2 hour), that way we can adjust timeout from config(and can test remotely without a paris push).",
+      "range": {
+        "startLine": 98,
+        "startChar": 54,
+        "endLine": 98,
+        "endChar": 65
+      },
+      "revId": "c840f1f6d4280d352243d5fefc8074f47325e888",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
