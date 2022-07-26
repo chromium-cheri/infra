@@ -90,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5b402fc6_af987822",
+        "filename": "go/src/infra/chromium/bootstrapper/bootstrap/build.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2022-07-26T15:22:01Z",
+      "side": 1,
+      "message": "downloadFile retries via the gob.Execute in gitiles.DownloadFile right? Will that resolve the replication lag issue?",
+      "parentUuid": "66db0b1a_3993d1ed",
+      "revId": "a7a7d74abc5d7bb9b692ee2c3ca264f1e52ef6c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fff41a64_93094a04",
         "filename": "go/src/infra/chromium/bootstrapper/main.go",
         "patchSetId": 1
@@ -119,6 +137,24 @@
       "side": 1,
       "message": "I need some way to detect this situation in order to change the main behavior to sleep, so it\u0027s either a tag or a new error type. Using a tag with structured data also lets me write a test for the build code that doesn\u0027t change if we just want to change the message.",
       "parentUuid": "fff41a64_93094a04",
+      "revId": "a7a7d74abc5d7bb9b692ee2c3ca264f1e52ef6c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea988268_17bb2aa6",
+        "filename": "go/src/infra/chromium/bootstrapper/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2022-07-26T15:22:01Z",
+      "side": 1,
+      "message": "Using the tag is fine, but I\u0027m suggesting constructing the error message when the error is returned, so that the logic can continue to be something like:\n    if !stderrors.As(err, \u0026exitErr) {\n      build :\u003d \u0026buildbucketpb.Build{}\n      build.SummaryMarkdown \u003d fmt.Sprintf(\"\u003cpre\u003e%s\u003c/pre\u003e\", err)\n      build.Status \u003d buildbucketpb.Status_INFRA_FAILURE\n      if bootstrap.PatchRejected.In(err) {\n        ...\n      }\n      if bootstrap.DependencyPropertiesFileNotFound.In(err) {\n        sleepDuration \u003d 10 * time.Minute\n      }\n      if err :\u003d updateBuild(ctx, build); err !\u003d nil {\n        ...\n      }\n    }\n    return sleepDuration, err",
+      "parentUuid": "2e8668ba_a5adc733",
       "revId": "a7a7d74abc5d7bb9b692ee2c3ca264f1e52ef6c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
