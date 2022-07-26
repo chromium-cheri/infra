@@ -19,6 +19,7 @@ rest test API definitions.
   namespaced from other more "important" methods.
 
 ## Run locally
+Start cros-tool-runner server.
 ```shell
 cros-tool-runner$ go build .
 cros-tool-runner$ ./cros-tool-runner serve
@@ -58,4 +59,4 @@ Rpc succeeded with OK status
 * Depending on your setup, you may need to run `gcloud auth login` to be able to
   call the LoginRegistry endpoint.
 * You may use the `--infile` flag of grpc_cli to read request data from a
-  textproto file. See data/v2_example.textproto
+  textproto file. The cros-tool-runner/data/ folder provides a few examples.
