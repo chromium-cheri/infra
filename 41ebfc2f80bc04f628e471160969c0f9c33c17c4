@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e835689b_1f88fb48",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-07-26T04:55:49Z",
+      "side": 1,
+      "message": "Hi everyone. Based on a discussion earlier today, audit tasks are infrequent and fairly simple.\n\nAs a result of this, I think we should change strategies for performing the rollout and just migrate them all at once, once we\u0027re satisfied with how the audit tasks perform when run locally via mallet or scheduled manually via mallet.\n\nI\u0027ll hold this CL until that work is done, but that is this CL\u0027s purpose. It switches over all the audit tasks.",
+      "revId": "41ebfc2f80bc04f628e471160969c0f9c33c17c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
