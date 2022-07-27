@@ -33,7 +33,6 @@ import (
 	fleet "infra/appengine/crosskylabadmin/api/fleet/v1"
 	"infra/appengine/crosskylabadmin/internal/app/config"
 	"infra/appengine/crosskylabadmin/internal/app/frontend"
-	"infra/appengine/crosskylabadmin/internal/app/frontend/inventory"
 )
 
 // InstallHandlers installs handlers for cron jobs that are part of this app.
@@ -106,10 +105,9 @@ func pushBotsForAdminTasksCronHandler(c *router.Context, dutStates ...fleet.DutS
 
 	for _, dutState := range dutStates {
 		logging.Infof(c.Context, fmt.Sprintf("Started push AdminTasks for state %#v", dutState.String()))
-		request := fleet.PushBotsForAdminTasksRequest{
+		if _, err := tsi.PushBotsForAdminTasks(c.Context, &fleet.PushBotsForAdminTasksRequest{
 			TargetDutState: dutState,
-		}
-		if _, err := tsi.PushBotsForAdminTasks(c.Context, &request); err != nil {
+		}); err != nil {
 			return err
 		}
 		logging.Infof(c.Context, fmt.Sprintf("Finished push AdminTasks for state %#v", dutState.String()))
@@ -158,10 +156,9 @@ func pushAdminAuditJobsCronHandler(c *router.Context, auditTask fleet.AuditTask)
 	}
 
 	tsi := frontend.TrackerServerImpl{}
-	req := &fleet.PushBotsForAdminAuditTasksRequest{
+	if _, err := tsi.PushBotsForAdminAuditTasks(c.Context, &fleet.PushBotsForAdminAuditTasksRequest{
 		Task: auditTask,
-	}
-	if _, err := tsi.PushBotsForAdminAuditTasks(c.Context, req); err != nil {
+	}); err != nil {
 		return err
 	}
 	logging.Infof(c.Context, "Successfully finished")
@@ -181,14 +178,6 @@ func reportBotsCronHandler(c *router.Context) (err error) {
 	return nil
 }
 
-func logAndSetHTTPErr(f func(c *router.Context) error) func(*router.Context) {
-	return func(c *router.Context) {
-		if err := f(c); err != nil {
-			http.Error(c.Writer, "Internal server error", http.StatusInternalServerError)
-		}
-	}
-}
-
 func dumpStableVersionToDatastoreHandler(c *router.Context) error {
 	logging.Infof(c.Context, "begin dumpStableVersionToDatastoreHandler")
 	cfg := config.Get(c.Context)
@@ -200,7 +189,7 @@ func dumpStableVersionToDatastoreHandler(c *router.Context) error {
 		}
 		return nil
 	}
-	inv := &inventory.ServerImpl{}
+	inv := &frontend.ServerImpl{}
 	_, err := inv.DumpStableVersionToDatastore(c.Context, &fleet.DumpStableVersionToDatastoreRequest{})
 	if err != nil {
 		logging.Infof(c.Context, "end dumpStableVersionToDatastoreHandler with err (%s)", err)
@@ -208,4 +197,12 @@ func dumpStableVersionToDatastoreHandler(c *router.Context) error {
 		logging.Infof(c.Context, "end dumpStableVersionToDatastoreHandler successfully")
 	}
 	return err
+}
+
+func logAndSetHTTPErr(f func(c *router.Context) error) func(*router.Context) {
+	return func(c *router.Context) {
+		if err := f(c); err != nil {
+			http.Error(c.Writer, "Internal server error", http.StatusInternalServerError)
+		}
+	}
 }
