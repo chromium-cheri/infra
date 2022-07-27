@@ -16,6 +16,24 @@
       "message": "Please move this block into a helper function so that post-UFS-client-code on the happy path does not appear in an else block.",
       "revId": "0a5829c8f1b16b0919b980576052902667e74a8c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a8c3343_e5ae97fb",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/inventory/readonly.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-07-27T07:18:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb397cce_f07b7159",
+      "revId": "0a5829c8f1b16b0919b980576052902667e74a8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
