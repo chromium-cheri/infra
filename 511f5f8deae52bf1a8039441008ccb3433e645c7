@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "8c50a7a7_89bbf904",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2022-07-27T21:11:20Z",
+      "side": 1,
+      "message": "This RPC is not exposed through SHIVAS. It will be called internally in cros_test_platform binary and there is no way to test that locally at this time.",
+      "parentUuid": "d536c377_be60c899",
+      "revId": "511f5f8deae52bf1a8039441008ccb3433e645c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "32f95ea9_520e29c9",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 4
