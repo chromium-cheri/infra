@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7dfdb5cd_4ff8e66a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-07-27T00:22:40Z",
+      "side": 1,
+      "message": "Could you also update the test at https://source.chromium.org/chromium/infra/infra/+/main:appengine/cr-buildbucket/test/bq_test.py;l\u003d65;drc\u003d264059dc192f40c44f6e88945f22f37c2e32a4e8 to make sure this works?",
+      "revId": "7e3df9f80b59a7b9c501805100bca7e9c53a2863",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62197669_75170c12",
+        "filename": "appengine/cr-buildbucket/bq.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-07-27T00:22:40Z",
+      "side": 1,
+      "message": "I think this line doesn\u0027t need to change since summary_markdown is a string. Same for hostname",
+      "revId": "7e3df9f80b59a7b9c501805100bca7e9c53a2863",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
