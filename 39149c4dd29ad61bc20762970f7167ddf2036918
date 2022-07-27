@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b234a29_d9c3a77f",
+        "filename": "go/src/infra/tools/vpython/vpythonsmoketest/testdata/child1/child.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-07-27T01:19:36Z",
+      "side": 0,
+      "message": "I\u0027m not sure these scripts are actually run under python3.",
+      "revId": "39149c4dd29ad61bc20762970f7167ddf2036918",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
