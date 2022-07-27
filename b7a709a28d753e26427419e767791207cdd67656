@@ -33,6 +33,24 @@
       "message": "yiwzhang@ sorry this code is innocent...but it triggers a bug in pylint parser if \u0027type::\u0027 is at the begining of the comment.\n\nYou can use `pylint-2.7 go/src/infra/tricium/functions/cpplint/cpplint.py` to reproduce it. I will raise a bug to pylint if there isn\u0027t already.",
       "revId": "b7a709a28d753e26427419e767791207cdd67656",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2340e32_73590c65",
+        "filename": "go/src/infra/tricium/functions/cpplint/cpplint.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 5262,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-07-27T00:48:01Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "57053739_9df03132",
+      "revId": "b7a709a28d753e26427419e767791207cdd67656",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
