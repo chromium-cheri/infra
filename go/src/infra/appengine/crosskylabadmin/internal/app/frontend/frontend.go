@@ -58,7 +58,7 @@ func InstallHandlers(r *router.Router, mwBase router.MiddlewareChain) {
 		Prelude: CheckAccess,
 	})
 	fleet.RegisterInventoryServer(&api, &fleet.DecoratedInventory{
-		Service: &inventory.ServerImpl{TrackerFactory: TrackerFactory},
+		Service: &inventory.ServerImpl{},
 		Prelude: CheckAccess,
 	})
 

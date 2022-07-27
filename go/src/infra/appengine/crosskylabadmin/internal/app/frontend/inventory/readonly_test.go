@@ -396,12 +396,6 @@ func withDutInfoCacheValidity(ctx context.Context, v time.Duration) context.Cont
 	return config.Use(ctx, cfg)
 }
 
-func withSplitInventory(ctx context.Context) context.Context {
-	cfg := config.Get(ctx)
-	cfg.Inventory.Multifile = true
-	return config.Use(ctx, cfg)
-}
-
 // Maximum time to failure: (2^7 - 1)*(50/1000) = 6.35 seconds
 var testRetriesTemplate = retry.ExponentialBackoff{
 	Limited: retry.Limited{
