@@ -24,6 +24,8 @@ import (
 	"github.com/golang/mock/gomock"
 	"go.chromium.org/luci/appengine/gaetesting"
 	swarming "go.chromium.org/luci/common/api/swarming/swarming/v1"
+	"go.chromium.org/luci/common/logging"
+	"go.chromium.org/luci/common/logging/gologger"
 	"go.chromium.org/luci/gae/service/datastore"
 	"google.golang.org/protobuf/types/known/durationpb"
 
@@ -31,25 +33,18 @@ import (
 	"infra/appengine/crosskylabadmin/internal/app/clients"
 	"infra/appengine/crosskylabadmin/internal/app/clients/mock"
 	"infra/appengine/crosskylabadmin/internal/app/config"
+	"infra/libs/git"
 )
 
 type testFixture struct {
 	T *testing.T
 	C context.Context
 
-	Tracker fleet.TrackerServer
+	Tracker   fleet.TrackerServer
+	Inventory *ServerImpl
 
 	MockSwarming       *mock.MockSwarmingClient
 	MockBotTasksCursor *mock.MockBotTasksCursor
-}
-
-// CloneWithFreshMocks creates a new testFixtures with its own mock setup, but
-// shared appengine service state with the original.
-//
-// CloneWithFreshMocks should be used inside test helper functions that need to
-// record-replay mock interactions independent of the test.
-func (tf *testFixture) CloneWithFreshMocks() (testFixture, func()) {
-	return newTestFixtureWithContext(tf.C, tf.T)
 }
 
 // newTextFixture creates a new testFixture to be used in unittests.
@@ -66,12 +61,14 @@ func newTestFixtureWithContext(c context.Context, t *testing.T) (testFixture, fu
 	mc := gomock.NewController(t)
 
 	tf.MockSwarming = mock.NewMockSwarmingClient(mc)
+	tf.MockBotTasksCursor = mock.NewMockBotTasksCursor(mc)
 	tf.Tracker = &TrackerServerImpl{
 		SwarmingFactory: func(context.Context, string) (clients.SwarmingClient, error) {
 			return tf.MockSwarming, nil
 		},
 	}
-	tf.MockBotTasksCursor = mock.NewMockBotTasksCursor(mc)
+
+	tf.Inventory = &ServerImpl{}
 
 	validate := func() {
 		mc.Finish()
@@ -99,9 +96,42 @@ func testingContext() context.Context {
 			RepairIdleDuration:         durationpb.New(10),
 			RepairAttemptDelayDuration: durationpb.New(10),
 		},
+		StableVersionConfig: &config.StableVersionConfig{
+			GerritHost:            "xxx-fake-gerrit-review.googlesource.com",
+			GitilesHost:           "xxx-gitiles.googlesource.com",
+			Project:               "xxx-project",
+			Branch:                "xxx-branch",
+			StableVersionDataPath: "xxx-stable_version_data_path",
+		},
 	})
 	datastore.GetTestable(c).Consistent(true)
+
+	c = gologger.StdConfig.Use(c)
+	c = logging.SetLevel(c, logging.Debug)
 	return c
+}
+
+type fakeGitClient struct {
+	getFile func(ctx context.Context, path string) (string, error)
+}
+
+func (f *fakeGitClient) GetFile(ctx context.Context, path string) (string, error) {
+	return f.getFile(ctx, path)
+}
+
+func (f *fakeGitClient) SwitchProject(ctx context.Context, project string) error {
+	return nil
+}
+
+func (tf *testFixture) setStableVersionFactory(stableVersionFileContent string) {
+	is := tf.Inventory
+	is.StableVersionGitClientFactory = func(c context.Context) (git.ClientInterface, error) {
+		gc := &fakeGitClient{}
+		gc.getFile = func(ctx context.Context, path string) (string, error) {
+			return stableVersionFileContent, nil
+		}
+		return gc, nil
+	}
 }
 
 // expecteDefaultPerBotRefresh sets up the default expectations for refreshing
@@ -205,4 +235,48 @@ func (m *createTaskArgsMatcher) String() string {
 		s = fmt.Sprintf("%s CmdSubString: %s", s, m.CmdSubString)
 	}
 	return s
+}
+
+// BotForDUT returns BotInfos for DUTs with the given dut id.
+//
+// state is the bot's state dimension.
+// dims is a convenient way to specify other bot dimensions.
+// "a:x,y;b:z" will set the dimensions of the bot to ["a": ["x", "y"], "b":
+//   ["z"]]
+func BotForDUT(id string, state string, dims string) *swarming.SwarmingRpcsBotInfo {
+	sdims := make([]*swarming.SwarmingRpcsStringListPair, 0, 2)
+	if dims != "" {
+		ds := strings.Split(dims, ";")
+		for _, d := range ds {
+			d = strings.Trim(d, " ")
+			kvs := strings.Split(d, ":")
+			if len(kvs) != 2 {
+				panic(fmt.Sprintf("dims string |%s|%s has a non-keyval dimension |%s|", dims, ds, d))
+			}
+			sdim := &swarming.SwarmingRpcsStringListPair{
+				Key:   strings.Trim(kvs[0], " "),
+				Value: []string{},
+			}
+			for _, v := range strings.Split(kvs[1], ",") {
+				sdim.Value = append(sdim.Value, strings.Trim(v, " "))
+			}
+			sdims = append(sdims, sdim)
+		}
+	}
+	sdims = append(sdims, &swarming.SwarmingRpcsStringListPair{
+		Key:   "dut_state",
+		Value: []string{state},
+	})
+	sdims = append(sdims, &swarming.SwarmingRpcsStringListPair{
+		Key:   "dut_id",
+		Value: []string{id},
+	})
+	sdims = append(sdims, &swarming.SwarmingRpcsStringListPair{
+		Key:   "dut_name",
+		Value: []string{id + "-host"},
+	})
+	return &swarming.SwarmingRpcsBotInfo{
+		BotId:      fmt.Sprintf("bot_%s", id),
+		Dimensions: sdims,
+	}
 }
