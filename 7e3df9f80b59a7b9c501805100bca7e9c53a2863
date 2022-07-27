@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f87df094_d5392440",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-07-27T00:40:25Z",
+      "side": 1,
+      "message": "I tried. The test is actually disabled because \n\n\"@unittest.skip(\u0027queues are defined in luci-go\u0027)\"\n\nand undisabling it is non-trivial (unless we want to return queue.yaml).\n\nI restored queue.yaml locally and verified test passes, but I don\u0027t want to work on restoring it for real in the repository.",
+      "parentUuid": "7dfdb5cd_4ff8e66a",
+      "revId": "7e3df9f80b59a7b9c501805100bca7e9c53a2863",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "62197669_75170c12",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-07-27T00:22:40Z",
       "side": 1,
       "message": "I think this line doesn\u0027t need to change since summary_markdown is a string. Same for hostname",
+      "revId": "7e3df9f80b59a7b9c501805100bca7e9c53a2863",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01c2d28b_f9b7fec2",
+        "filename": "appengine/cr-buildbucket/bq.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-07-27T00:40:25Z",
+      "side": 1,
+      "message": "I switched everything to ClearField for consistency because otherwise one might wonder why some fields are cleared with \u0027\u003d\u0027 but other are cleared with ClearField.",
+      "parentUuid": "62197669_75170c12",
       "revId": "7e3df9f80b59a7b9c501805100bca7e9c53a2863",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
