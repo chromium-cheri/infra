@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa484f45_680f0489",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 26
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-07-27T22:38:56Z",
+      "side": 1,
+      "message": "LGTM with a minor comment.",
+      "revId": "0e95f069f9f11c0282b47b7bc92b305f121b5eb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77e24cbb_19fad269",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 26
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-07-27T22:38:56Z",
+      "side": 1,
+      "message": "It was my bad. I should mention to you to use a separate CL for this. But for this time, it\u0027s fine.",
+      "range": {
+        "startLine": 119,
+        "startChar": 85,
+        "endLine": 119,
+        "endChar": 102
+      },
+      "revId": "0e95f069f9f11c0282b47b7bc92b305f121b5eb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa671022_a4991e92",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 26
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-07-27T22:38:56Z",
+      "side": 1,
+      "message": "nit: it\u0027s usually a good idea to reduce the nest level, so\n```\nfor {\n  select{\n  case \u003c- ctx.Done():\n    break\n  default:\n  }\n  // Other code...\n}\n```",
+      "revId": "0e95f069f9f11c0282b47b7bc92b305f121b5eb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
