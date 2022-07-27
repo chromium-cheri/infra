@@ -101,7 +101,7 @@ func TestGetStableVersionRPCForSatlabDeviceUsingBoardAndModelWithHostnameLookup(
 	hostname := "satlab-h1"
 
 	oldGetDUTOverrideForTests := getDUTOverrideForTests
-	getDUTOverrideForTests = func(_ context.Context, _ inventoryClient, _ string) (*inventory.DeviceUnderTest, error) {
+	getDUTOverrideForTests = func(_ context.Context, _ string) (*inventory.DeviceUnderTest, error) {
 		return &inventory.DeviceUnderTest{
 			Common: &inventory.CommonDeviceSpecs{
 				Labels: &inventory.SchedulableLabels{
@@ -233,7 +233,7 @@ func TestGetStableVersionRPCForSatlabDeviceUsingBoardAndModelFallback(t *testing
 	defer validate()
 
 	oldGetDUTOverrideForTests := getDUTOverrideForTests
-	getDUTOverrideForTests = func(_ context.Context, _ inventoryClient, hostname string) (*inventory.DeviceUnderTest, error) {
+	getDUTOverrideForTests = func(_ context.Context, hostname string) (*inventory.DeviceUnderTest, error) {
 		return &inventory.DeviceUnderTest{
 			Common: &inventory.CommonDeviceSpecs{
 				Attributes: []*inventory.KeyValue{},

@@ -85,7 +85,7 @@ func TestGetStableVersion(t *testing.T) {
 		defer validate()
 
 		oldGetDUTOverrideForTests := getDUTOverrideForTests
-		getDUTOverrideForTests = func(_ context.Context, _ inventoryClient, _ string) (*inventory.DeviceUnderTest, error) {
+		getDUTOverrideForTests = func(_ context.Context, _ string) (*inventory.DeviceUnderTest, error) {
 			return &inventory.DeviceUnderTest{
 				Common: &inventory.CommonDeviceSpecs{
 					Attributes: []*inventory.KeyValue{
@@ -137,7 +137,7 @@ func TestGetStableVersion(t *testing.T) {
 		defer validate()
 
 		oldGetDUTOverrideForTests := getDUTOverrideForTests
-		getDUTOverrideForTests = func(_ context.Context, _ inventoryClient, hostname string) (*inventory.DeviceUnderTest, error) {
+		getDUTOverrideForTests = func(_ context.Context, hostname string) (*inventory.DeviceUnderTest, error) {
 			if hostname == "xxx-hostname" {
 				return &inventory.DeviceUnderTest{
 					Common: &inventory.CommonDeviceSpecs{
@@ -204,7 +204,7 @@ func TestGetStableVersion(t *testing.T) {
 		defer validate()
 
 		oldGetDUTOverrideForTests := getDUTOverrideForTests
-		getDUTOverrideForTests = func(_ context.Context, _ inventoryClient, hostname string) (*inventory.DeviceUnderTest, error) {
+		getDUTOverrideForTests = func(_ context.Context, hostname string) (*inventory.DeviceUnderTest, error) {
 			if hostname == "xxx-hostname" {
 				return &inventory.DeviceUnderTest{
 					Common: &inventory.CommonDeviceSpecs{
@@ -274,7 +274,7 @@ func TestGetStableVersion(t *testing.T) {
 		defer validate()
 
 		oldGetDUTOverrideForTests := getDUTOverrideForTests
-		getDUTOverrideForTests = func(_ context.Context, _ inventoryClient, hostname string) (*inventory.DeviceUnderTest, error) {
+		getDUTOverrideForTests = func(_ context.Context, hostname string) (*inventory.DeviceUnderTest, error) {
 			return &inventory.DeviceUnderTest{
 				Common: &inventory.CommonDeviceSpecs{
 					Attributes: []*inventory.KeyValue{
@@ -327,7 +327,7 @@ func TestGetStableVersion(t *testing.T) {
 		defer validate()
 
 		oldGetDUTOverrideForTests := getDUTOverrideForTests
-		getDUTOverrideForTests = func(_ context.Context, _ inventoryClient, hostname string) (*inventory.DeviceUnderTest, error) {
+		getDUTOverrideForTests = func(_ context.Context, hostname string) (*inventory.DeviceUnderTest, error) {
 			return &inventory.DeviceUnderTest{
 				Common: &inventory.CommonDeviceSpecs{
 					Attributes: []*inventory.KeyValue{
