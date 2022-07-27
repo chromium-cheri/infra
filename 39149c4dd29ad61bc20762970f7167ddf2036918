@@ -16,6 +16,24 @@
       "message": "I\u0027m not sure these scripts are actually run under python3.",
       "revId": "39149c4dd29ad61bc20762970f7167ddf2036918",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec8ba34f_b0b733dd",
+        "filename": "go/src/infra/tools/vpython/vpythonsmoketest/testdata/child1/child.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2022-07-27T01:33:14Z",
+      "side": 0,
+      "message": "I will make a seperate change to run these test using vpython3.",
+      "parentUuid": "4b234a29_d9c3a77f",
+      "revId": "39149c4dd29ad61bc20762970f7167ddf2036918",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
