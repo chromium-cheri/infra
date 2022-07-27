@@ -16,6 +16,7 @@ func crosRepairPlan() *Plan {
 			"Device is SSHable",
 			"Verify internal storage",
 			"Check if last provision was good",
+			"Check if OS on stable version for pools",
 			"Verify system info",
 			"Python is present",
 			"Verify that device is not enrolled",
@@ -2034,6 +2035,33 @@ func crosRepairActions() map[string]*Action {
 				"sku_number:FAKE-SKU",
 			},
 			AllowFailAfterRecovery: true,
+		},
+		"Pools require matching stable OS": {
+			Docs: []string{
+				"Verify that pools are in required matching stable OS.",
+			},
+			ExecName: "dut_is_in_pool",
+			ExecExtraArgs: []string{
+				"camerabox_tablet",
+			},
+		},
+		"Check if OS on stable version for pools": {
+			Docs: []string{
+				"Check if the DUT os is the same as stable version",
+			},
+			Dependencies: []string{
+				"Internal storage is responsive",
+				"Read OS version",
+			},
+			Conditions: []string{
+				"Pools require matching stable OS",
+			},
+			ExecName: "cros_is_on_stable_version",
+			RecoveryActions: []string{
+				"Repair by powerwash",
+				"Install OS in recovery mode by booting from servo USB-drive",
+				"Install OS in DEV mode by USB-drive (for special pools)",
+			},
 		},
 	}
 }
