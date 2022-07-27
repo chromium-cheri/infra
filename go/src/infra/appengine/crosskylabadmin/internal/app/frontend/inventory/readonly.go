@@ -21,7 +21,6 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/golang/protobuf/proto"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/gae/service/datastore"
@@ -280,25 +279,9 @@ func getDUT(ctx context.Context, ic inventoryClient, hostname string) (*inventor
 	dutV1, err := ufs.GetDutV1(ctx, hostname)
 	if err != nil {
 		logging.Infof(ctx, "getDUT: fail to get DUT info from UFS for host %s: %s", hostname, err)
-	} else {
-		return dutV1, err
+		return nil, err
 	}
-
-	logging.Infof(ctx, "getDUT: fallback to get DUT info from Inv2 for host %s", hostname)
-	if ic == nil {
-		return nil, errors.Reason("Inventory Client cannot be nil").Err()
-	}
-	resp, _, err := ic.getDutInfo(ctx, &fleet.GetDutInfoRequest{
-		Hostname: hostname,
-	})
-	if err != nil {
-		return nil, errors.Annotate(err, "getting serialized DUT by hostname for %q", hostname).Err()
-	}
-	dut := &inventory.DeviceUnderTest{}
-	if err := proto.Unmarshal(resp, dut); err != nil {
-		return nil, errors.Annotate(err, "unserializing DUT for hostname %q", hostname).Err()
-	}
-	return dut, nil
+	return dutV1, err
 }
 
 // This is a heuristic to check if something is a servo and might be wrong.
