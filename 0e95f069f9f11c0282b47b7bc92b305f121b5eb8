@@ -56,6 +56,24 @@
       "message": "nit: it\u0027s usually a good idea to reduce the nest level, so\n```\nfor {\n  select{\n  case \u003c- ctx.Done():\n    break\n  default:\n  }\n  // Other code...\n}\n```",
       "revId": "0e95f069f9f11c0282b47b7bc92b305f121b5eb8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1ef2610_ccb84b73",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 26
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-07-27T23:26:19Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "aa671022_a4991e92",
+      "revId": "0e95f069f9f11c0282b47b7bc92b305f121b5eb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
