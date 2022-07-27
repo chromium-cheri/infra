@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d536c377_be60c899",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-07-27T21:03:20Z",
+      "side": 1,
+      "message": "Please add the shivas command that you used to exercise the change with internal information redacted.",
+      "revId": "511f5f8deae52bf1a8039441008ccb3433e645c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32f95ea9_520e29c9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-07-27T21:03:20Z",
+      "side": 1,
+      "message": "LGTM % nit",
+      "revId": "511f5f8deae52bf1a8039441008ccb3433e645c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
