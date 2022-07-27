@@ -22,6 +22,30 @@
       },
       "revId": "fcddc7eddc0e4e6a78e627ed9fd4580c00db3be0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1631504_93aaf0e7",
+        "filename": "infra/config/subprojects/codesearch.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1000825
+      },
+      "writtenOn": "2022-07-27T19:57:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f17c1d8_b3bc0d7a",
+      "range": {
+        "startLine": 242,
+        "startChar": 45,
+        "endLine": 242,
+        "endChar": 58
+      },
+      "revId": "fcddc7eddc0e4e6a78e627ed9fd4580c00db3be0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
