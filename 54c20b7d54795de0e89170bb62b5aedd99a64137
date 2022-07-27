@@ -69,6 +69,24 @@
       "parentUuid": "cca7a5e2_767810fc",
       "revId": "54c20b7d54795de0e89170bb62b5aedd99a64137",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e91df68b_5e87342d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-07-27T00:39:37Z",
+      "side": 1,
+      "message": "Testing suggestions:\n\nThe source code for the AppScript client library is at:\nhttps://script.google.com/corp/home/projects/1JOiB7TErmgcWXKKE7ROHdw29iohyVG3AyBbuHIyME-It6xQPpH0qlZfa/edit\nIt contains code for accessing the Monorail endpoints API, so there may be ways to pull out the pieces that you need to test things that aren\u0027t covered by the client library itself.\n\nFor example, for testing the discovery, directory, explorer proxy, and explorer redirect routes, these are mapped to external URLs, so the test would be to visit those URLs and ensure the response with your change matches the response without your change.\n\nFor error handling, maybe something like sending a request to a Monorail endpoint with invalid or missing parameters.\n\nFor CORS headers, I believe the client library drops the response headers but the underlying library code may have a way to read the response headers and ensure they contain the CORS headers.\n\nFor request decoding, it may be helpful to try different Monorail API calls that have different parameter types. I see that adapter.py has special cases for handling booleans, and repeated fields.",
+      "parentUuid": "87a4a8bd_e762f9e8",
+      "revId": "54c20b7d54795de0e89170bb62b5aedd99a64137",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
