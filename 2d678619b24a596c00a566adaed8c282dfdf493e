@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee1c78d9_fa45ffdf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2022-07-27T21:09:06Z",
+      "side": 1,
+      "message": "This description is a little confusing..can you please reword to indicate that we are using NewClient2 instead of NewClient.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 44
+      },
+      "revId": "2d678619b24a596c00a566adaed8c282dfdf493e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
