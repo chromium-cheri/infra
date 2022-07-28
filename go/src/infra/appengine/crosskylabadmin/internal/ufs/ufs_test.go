@@ -45,7 +45,8 @@ func TestGetPools(t *testing.T) {
 	if diff := cmp.Diff(expectedPools, actualPools); diff != "" {
 		t.Errorf("unexpected diff (-want +got): %s", diff)
 	}
-	expectedName := []string{"a"}
+	// We look up the name twice while b:240483993 is active.
+	expectedName := []string{"a", "a"}
 	actualName := c.names
 	if diff := cmp.Diff(expectedName, actualName); diff != "" {
 		t.Errorf("unexpected diff (-want +got): %s", diff)
