@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14cb9595_85854a1c",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/ufs/ufs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-07-28T23:20:43Z",
+      "side": 1,
+      "message": "remove the named return parameters as they\u0027re unnecessary repetition",
+      "range": {
+        "startLine": 84,
+        "startChar": 81,
+        "endLine": 84,
+        "endChar": 107
+      },
+      "revId": "4491601379293a291a9dc2c46624827f75d4294c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12fdb283_4bdf1a19",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/ufs/ufs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-07-28T23:20:43Z",
+      "side": 1,
+      "message": "no need to log both string and int for resource type",
+      "range": {
+        "startLine": 122,
+        "startChar": 125,
+        "endLine": 122,
+        "endChar": 148
+      },
+      "revId": "4491601379293a291a9dc2c46624827f75d4294c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "135b4cc6_2f580041",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/ufs/ufs_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-07-28T23:20:43Z",
+      "side": 1,
+      "message": "seems not related to this CL, separate it?",
+      "range": {
+        "startLine": 49,
+        "startChar": 1,
+        "endLine": 49,
+        "endChar": 35
+      },
+      "revId": "4491601379293a291a9dc2c46624827f75d4294c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
