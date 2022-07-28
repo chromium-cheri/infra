@@ -123,6 +123,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "66c95385_22374cd6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1530777
+      },
+      "writtenOn": "2022-07-28T20:48:52Z",
+      "side": 1,
+      "message": "My work on b:216207948 was deprioritized and I haven\u0027t had a chance to get back to it recently so I haven\u0027t updated these CLs. I\u0027ll likely need to redo it though anyways at this point so I\u0027ll abandon them now and use them as reference for a new CL later.",
+      "parentUuid": "b6bc7266_308d9088",
+      "revId": "330fcea8c3915236f25b5f5450fedf7c8e718fe4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d088aa22_01afd8dc",
