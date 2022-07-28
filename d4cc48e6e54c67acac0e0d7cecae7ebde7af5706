@@ -336,6 +336,30 @@
       },
       "revId": "d4cc48e6e54c67acac0e0d7cecae7ebde7af5706",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6f1df63_c8233f2d",
+        "filename": "docker/docker_devices/android/start_swarm_bot.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1309389
+      },
+      "writtenOn": "2022-07-28T18:49:05Z",
+      "side": 1,
+      "message": "Probably worth testing this exact command manually since it is run with su. The only thing I have a question about is the quoting (or lack of) for the header flag value. I do not know if the command passed to su will cause su to preserve this as a single argument or treat it as two arguments. Outside of su, it should be fine.",
+      "parentUuid": "7539cee0_a65275cb",
+      "range": {
+        "startLine": 47,
+        "startChar": 28,
+        "endLine": 47,
+        "endChar": 57
+      },
+      "revId": "d4cc48e6e54c67acac0e0d7cecae7ebde7af5706",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
