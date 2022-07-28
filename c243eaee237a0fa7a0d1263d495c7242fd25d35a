@@ -49,6 +49,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6ab67b3b_289a3354",
+        "filename": "recipes/recipe_modules/zip/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-07-28T18:12:46Z",
+      "side": 1,
+      "message": "Eh, this will not work.\n\nHow about emitting comment to the stdout instead? Then it would be:\n\n```\nself.m.python(\n   ...\n   stdout\u003dself.m.raw_io.output_text(),\n)\n```",
+      "parentUuid": "36ba0d72_8d171d26",
+      "range": {
+        "startLine": 92,
+        "startChar": 8,
+        "endLine": 95,
+        "endChar": 10
+      },
+      "revId": "c243eaee237a0fa7a0d1263d495c7242fd25d35a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "21b1618c_5ce2e9b0",
         "filename": "recipes/recipe_modules/zip/resources/unzip.py",
         "patchSetId": 1
@@ -60,6 +84,30 @@
       "writtenOn": "2022-07-28T17:36:45Z",
       "side": 1,
       "message": "eh, opening it twice on Win32 is not nice, I think it will parse the directory twice. I propose this:\n\n```\ndef unzip_with_python(...):\n  with ...:\n    comment \u003d zip_file_obj.comment\n  return 0, comment\n  \ndef unzip_with_subprocess(..., extract_comment):\n  ...\n  if extract_comment:\n     # same zipfile.ZipFile code or maybe even \u0027unzip -z\u0027\n  return 0, comment\n   \n```",
+      "range": {
+        "startLine": 102,
+        "startChar": 0,
+        "endLine": 105,
+        "endChar": 38
+      },
+      "revId": "c243eaee237a0fa7a0d1263d495c7242fd25d35a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbe5f2fa_068f9b72",
+        "filename": "recipes/recipe_modules/zip/resources/unzip.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-07-28T18:12:46Z",
+      "side": 1,
+      "message": "I also just noticed that `comment` is always non-None, so this will definitely slow down **all** unzipping on win32. Please apply the change I proposed. At least win32 will be as fast as it was (Linux and OSX will regress, but not sure how badly).",
+      "parentUuid": "21b1618c_5ce2e9b0",
       "range": {
         "startLine": 102,
         "startChar": 0,
