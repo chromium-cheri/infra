@@ -263,8 +263,11 @@ func handleExtractHEAD(ctx context.Context, w http.ResponseWriter, r *http.Reque
 		return nil, err
 	}
 
-	//TODO(b/240166634): handle compressed tar file extraction.
-	reqURL := fmt.Sprintf("%s/download/%s/%s", cacheServerURL, objectName.bucket, objectName.path)
+	downloadType := "download"
+	if allowedCompressExt[filepath.Ext(objectName.path)] {
+		downloadType = "decompress"
+	}
+	reqURL := fmt.Sprintf("%s/%s/%s/%s", cacheServerURL, downloadType, objectName.bucket, objectName.path)
 	res, err := downloadURL(ctx, reqURL)
 	if err != nil {
 		err := fmt.Errorf("%s: %s", reqID, err)
