@@ -3,6 +3,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "59d945c3_4d58a1be",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183294
+      },
+      "writtenOn": "2022-07-28T17:09:13Z",
+      "side": 1,
+      "message": "Drive-by comment: Is there a reason all this needs to run as root? Looking through these scripts, nothing seems to really need it?",
+      "revId": "d4cc48e6e54c67acac0e0d7cecae7ebde7af5706",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "38c83ddd_abf3618e",
         "filename": "docker/docker_devices/android/start_swarm_bot.sh",
         "patchSetId": 1
