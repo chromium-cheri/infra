@@ -46,6 +46,7 @@ func New(c *ssh.ClientConfig) *Pool {
 
 // Get returns a good SSH client.
 func (p *Pool) Get(host string) (*ssh.Client, error) {
+	log.Print("sshpool::Get :")
 	p.mu.Lock()
 	defer p.mu.Unlock()
 	for n := len(p.pool[host]) - 1; n >= 0; n-- {
@@ -61,6 +62,7 @@ func (p *Pool) Get(host string) (*ssh.Client, error) {
 		return c, nil
 	}
 	c, err := ssh.Dial("tcp", host, p.config)
+
 	return c, err
 }
 

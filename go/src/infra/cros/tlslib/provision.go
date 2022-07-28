@@ -318,6 +318,77 @@ func (s *Server) provision(req *tls.ProvisionDutRequest, opName string) {
 	}
 }
 
+func (s *Server) provisionAndroid(req *tls.ProvisionAndroidRequest, opName string) {
+	log.Printf("provisionAndroid: started %v", opName)
+	defer log.Printf("provisionAndroid: finished %v", opName)
+
+	ctx, cancel := context.WithTimeout(s.ctx, time.Hour)
+	defer cancel()
+
+	setError := func(opErr *status.Status) {
+		if err := s.lroMgr.SetError(opName, opErr); err != nil {
+			log.Printf("provisionAndroid: failed to set Operation error, %s", err)
+		}
+	}
+
+	// Create abstraction for Labstation and verify that Labstation is accessible
+	// Abstraction should provide android and ADB functions
+	p, err := newProvisionAndroidState(s, req)
+	if err != nil {
+		setError(newOperationError(
+			codes.InvalidArgument,
+			fmt.Sprintf("provisionAndroid: failed to create provisionState, %s", err),
+			tls.ProvisionDutResponse_REASON_INVALID_REQUEST.String()))
+		return
+	}
+
+	// Verify that the labstation is reachable.
+	addr, err := s.getSSHAddr(ctx, req.GetName())
+	if err != nil {
+		setError(newOperationError(
+			codes.InvalidArgument,
+			fmt.Sprintf("provisionAndroid: Labstation SSH address unattainable prior to provisioning, %s", err),
+			tls.ProvisionDutResponse_REASON_INVALID_REQUEST.String()))
+		return
+	}
+
+	log.Printf("provisionAndroid: Labstation address from getSSHAddr %s", addr)
+
+	// Connect to the Labstation.
+	disconnect, err := p.connect(ctx, addr)
+	if err != nil {
+		setError(newOperationError(
+			codes.FailedPrecondition,
+			fmt.Sprintf("provisionAndroid: Labstation unreachable prior to provisioning (SSH client), %s", err),
+			tls.ProvisionDutResponse_REASON_DUT_UNREACHABLE_PRE_PROVISION.String()))
+		return
+	}
+	defer disconnect()
+
+	// Setting timeout
+	select {
+	case <-ctx.Done():
+		setError(newOperationError(
+			codes.DeadlineExceeded,
+			"provisionAndroid: timed out before provisioning Android",
+			tls.ProvisionDutResponse_REASON_PROVISIONING_TIMEDOUT.String()))
+		return
+	default:
+	}
+
+	if err := p.provisionAndroid(ctx); err != nil {
+		setError(newOperationError(
+			codes.Aborted,
+			fmt.Sprintf("provisionAndroid: failed to provision Android, %s", err),
+			tls.ProvisionDutResponse_REASON_PROVISIONING_FAILED.String()))
+		return
+	}
+	// Android provisioning was successful!
+	if err := s.lroMgr.SetResult(opName, &tls.ProvisionAndroidResponse{}); err != nil {
+		log.Printf("provisionAndroid: failed to set Opertion result for %v, %s", opName, err)
+	}
+}
+
 func (s *Server) provisionLacros(req *tls.ProvisionLacrosRequest, opName string) {
 	log.Printf("provisionLacros: started %v", opName)
 	defer log.Printf("provisionLacros: finished %v", opName)
