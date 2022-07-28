@@ -360,6 +360,30 @@
       },
       "revId": "d4cc48e6e54c67acac0e0d7cecae7ebde7af5706",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20cbd829_d670f14f",
+        "filename": "docker/docker_devices/android/start_swarm_bot.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2022-07-28T23:13:09Z",
+      "side": 1,
+      "message": "Yeah you were right. It got confused around the single quotes, and ended up interpreting the token header string as the user name to run curl as.\n\nSo switched it to use `sudo chrome-bot -- ...` instead, which seems to work.",
+      "parentUuid": "d6f1df63_c8233f2d",
+      "range": {
+        "startLine": 47,
+        "startChar": 28,
+        "endLine": 47,
+        "endChar": 57
+      },
+      "revId": "d4cc48e6e54c67acac0e0d7cecae7ebde7af5706",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
