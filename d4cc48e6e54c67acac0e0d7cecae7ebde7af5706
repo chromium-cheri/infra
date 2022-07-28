@@ -38,6 +38,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "1fda9db6_97364192",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2022-07-28T18:34:23Z",
+      "side": 1,
+      "message": "Yeah, there\u0027s prob no good reason other than convenience. We invoke this script from the Dockerfile:\nhttps://chromium.googlesource.com/infra/infra/+/HEAD/docker/swarm_docker/Dockerfile#32\n\nWhich is root by default, but we could prob switch to chrome-bot if we want to",
+      "parentUuid": "49bff088_aebdb18a",
+      "revId": "d4cc48e6e54c67acac0e0d7cecae7ebde7af5706",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "38c83ddd_abf3618e",
         "filename": "docker/docker_devices/android/start_swarm_bot.sh",
         "patchSetId": 1
@@ -83,6 +101,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "09b06118_301f69bc",
+        "filename": "docker/docker_devices/android/start_swarm_bot.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2022-07-28T18:34:23Z",
+      "side": 1,
+      "message": "Went with single quotes for the globals",
+      "parentUuid": "9cdd786a_06f4b3e1",
+      "range": {
+        "startLine": 11,
+        "startChar": 24,
+        "endLine": 11,
+        "endChar": 25
+      },
+      "revId": "d4cc48e6e54c67acac0e0d7cecae7ebde7af5706",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6c402d35_a34bad99",
@@ -96,6 +138,30 @@
       "writtenOn": "2022-07-28T15:07:31Z",
       "side": 1,
       "message": "nit: \"${LUCI_MACHINE_TOKEN_FILE}\"",
+      "range": {
+        "startLine": 38,
+        "startChar": 9,
+        "endLine": 38,
+        "endChar": 33
+      },
+      "revId": "d4cc48e6e54c67acac0e0d7cecae7ebde7af5706",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e201ef4_d49e7f85",
+        "filename": "docker/docker_devices/android/start_swarm_bot.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2022-07-28T18:34:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c402d35_a34bad99",
       "range": {
         "startLine": 38,
         "startChar": 9,
@@ -143,6 +209,30 @@
       "side": 1,
       "message": "+1 to no UUOC.\n\nUsing awk only works so long as the format of the file does not change. I think that jq or something else that can parse JSON (e.g. python with import json) is safer.",
       "parentUuid": "786d1c8f_2c96a87f",
+      "range": {
+        "startLine": 39,
+        "startChar": 2,
+        "endLine": 39,
+        "endChar": 74
+      },
+      "revId": "d4cc48e6e54c67acac0e0d7cecae7ebde7af5706",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "257ec6da_9e12c22d",
+        "filename": "docker/docker_devices/android/start_swarm_bot.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2022-07-28T18:34:23Z",
+      "side": 1,
+      "message": "LOL, apparently UUOC is an actual abbreviation. That\u0027s hilarious, and I\u0027m totally guilty of it. Removed it here.\n\nAnd yeah, awk seems awfully brittle \u0026 jq safer. Despite my crrev.com/c/3782979, jq is already installed in the containers. So I don\u0027t think it\u0027s heavy handed either?",
+      "parentUuid": "2bedd880_f4aea9a9",
       "range": {
         "startLine": 39,
         "startChar": 2,
@@ -214,6 +304,30 @@
       "side": 1,
       "message": "I meant...\n\n```\ncurl_header_args\u003d(\"--header\" \"X-Luci-Machine-Token: ${luci_token}\")\n/usr/bin/curl -sSLOJ \"${curl_header_args[@]}\" \"${SWARM_URL}\"\n```",
       "parentUuid": "1c98bfb1_dc58fcd0",
+      "range": {
+        "startLine": 47,
+        "startChar": 28,
+        "endLine": 47,
+        "endChar": 57
+      },
+      "revId": "d4cc48e6e54c67acac0e0d7cecae7ebde7af5706",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7539cee0_a65275cb",
+        "filename": "docker/docker_devices/android/start_swarm_bot.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2022-07-28T18:34:23Z",
+      "side": 1,
+      "message": "Thnx for the tip. Went with your suggestion, but kept the `su` bit cause I assume I had it there for a reason\n\nI def wasn\u0027t 100% confident in the correctness of this; was just gonna just land it then see what happens on staging. You know, SWE it up.",
+      "parentUuid": "91f30d86_4560fa89",
       "range": {
         "startLine": 47,
         "startChar": 28,
