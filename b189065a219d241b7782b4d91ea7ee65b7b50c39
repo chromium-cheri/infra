@@ -22,6 +22,30 @@
       },
       "revId": "b189065a219d241b7782b4d91ea7ee65b7b50c39",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15bd3257_143e2add",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/ufs/ufs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-07-28T20:36:32Z",
+      "side": 1,
+      "message": "I\u0027m being cautious. This path is working right now and many devices could be affected by this change and start falling back to legacy repair if there\u0027s an issue with how I\u0027m calling GetDeviceData(...).\n\nAs an example, changing the code to remove the UFSErrorPolicy was supposed to be completely safe, but that ended up affecting the multidut devices.",
+      "parentUuid": "8e4bc1b0_3f89f1e8",
+      "range": {
+        "startLine": 125,
+        "startChar": 1,
+        "endLine": 136,
+        "endChar": 97
+      },
+      "revId": "b189065a219d241b7782b4d91ea7ee65b7b50c39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
