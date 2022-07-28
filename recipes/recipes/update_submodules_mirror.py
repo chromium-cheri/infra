@@ -52,6 +52,11 @@ PROPERTIES = {
             help='A list of patterns for which matching refs should be added. '
             'Git supported pattern syntax: '
             'https://man7.org/linux/man-pages/man7/glob.7.html'),
+    'mirror_failure_rate':
+        Property(
+            default=3/4,
+            help='An acceptable rate of refs mirror failure before the entire '
+            'build should fail and stop running.'),
 }
 
 COMMIT_USERNAME = 'Submodules bot'
@@ -62,7 +67,7 @@ SHA1_RE = re.compile(r'[0-9a-fA-F]{40}')
 
 
 def RunSteps(api, source_repo, target_repo, extra_submodules, overlays,
-             internal, with_tags, ref_patterns):
+             internal, with_tags, ref_patterns, mirror_failure_rate):
   _, source_project = api.gitiles.parse_repo_url(source_repo)
 
   # NOTE: This name must match the definition in cr-buildbucket.cfg. Do not
@@ -122,78 +127,84 @@ def RunSteps(api, source_repo, target_repo, extra_submodules, overlays,
                         api.path.abspath(source_checkout_dir))
     raise
 
+  failures = 0
   for ref in refs_to_mirror:
-    with api.step.nest('Process ' + ref):
-      api.git('checkout', RefToRemoteRef(ref))
+    try:
+      with api.step.nest('Process ' + ref):
+        api.git('checkout', RefToRemoteRef(ref))
 
-      gclient_spec = [{
-          'managed': False,
-          'name': source_checkout_name,
-          'url': source_repo,
-          'deps_file': 'DEPS'
-      }]
-      if internal:
-        gclient_spec[0]['custom_vars'] = {'checkout_src_internal': True}
-      gclient_spec_repr = ("solutions=" + repr(gclient_spec))
-      with api.context(cwd=checkout_dir):
+        gclient_spec = [{
+            'managed': False,
+            'name': source_checkout_name,
+            'url': source_repo,
+            'deps_file': 'DEPS'
+        }]
         if internal:
-          # run sync to fetch additional repositories (may have additional
-          # DEPS). We may want to consider doing this even for non-internal.
-          api.gclient('sync', [
-              'sync',
-              '-n',
-              '-p',
-              '--no-history',
-              '--shallow',
-              '--no-bootstrap',
-              '--spec',
-              gclient_spec_repr,
-          ])
+          gclient_spec[0]['custom_vars'] = {'checkout_src_internal': True}
+        gclient_spec_repr = ("solutions=" + repr(gclient_spec))
+        with api.context(cwd=checkout_dir):
+          if internal:
+            # run sync to fetch additional repositories (may have additional
+            # DEPS). We may want to consider doing this even for non-internal.
+            api.gclient('sync', [
+                'sync',
+                '-n',
+                '-p',
+                '--no-history',
+                '--shallow',
+                '--no-bootstrap',
+                '--spec',
+                gclient_spec_repr,
+            ])
 
-        deps = json.loads(
-            api.gclient(
-                'evaluate DEPS', [
-                    'revinfo', '--deps', 'all', '--ignore-dep-type=cipd',
-                    '--spec', gclient_spec_repr, '--output-json=-'
-                ],
-                stdout=api.raw_io.output_text()).stdout)
+          deps = json.loads(
+              api.gclient(
+                  'evaluate DEPS', [
+                      'revinfo', '--deps', 'all', '--ignore-dep-type=cipd',
+                      '--spec', gclient_spec_repr, '--output-json=-'
+                  ],
+                  stdout=api.raw_io.output_text()).stdout)
 
-      for item in extra_submodules:
-        path, url = item.split('=')
-        deps[path] = {'url': url, 'rev': 'main'}
+        for item in extra_submodules:
+          path, url = item.split('=')
+          deps[path] = {'url': url, 'rev': 'main'}
 
-      update_index_entries, gitmodules_entries = GetSubmodules(
-          api, deps, source_checkout_name, overlays)
+        update_index_entries, gitmodules_entries = GetSubmodules(
+            api, deps, source_checkout_name, overlays)
 
-      # This adds submodule entries to the index without cloning the underlying
-      # repository.
-      api.git(
-          'update-index', '--add', *update_index_entries, name='Add gitlinks')
+        # This adds submodule entries to the index without cloning the
+        # underlying repository.
+        api.git(
+            'update-index', '--add', *update_index_entries, name='Add gitlinks')
 
-      api.file.write_text(
-          'Write .gitmodules file', source_checkout_dir.join('.gitmodules'),
-          '\n'.join(gitmodules_entries))
-      api.git('add', '.gitmodules')
+        api.file.write_text(
+            'Write .gitmodules file', source_checkout_dir.join('.gitmodules'),
+            '\n'.join(gitmodules_entries))
+        api.git('add', '.gitmodules')
 
-      api.git(
-          '-c', 'user.name=%s' % COMMIT_USERNAME,
-          '-c', 'user.email=%s' % COMMIT_EMAIL_ADDRESS,
-          'commit', '-m', 'Synthetic commit for submodules',
-          name='git commit')
-      api.git(
-          'push',
-          '-o',
-          'nokeycheck',
-          target_repo,
-          'HEAD:' + ref,
-          # skip-validation is necessary as without it we cannot push >=10k
-          # commits at once.
-          '--push-option=skip-validation',
-          # We've effectively deleted the commit that was at HEAD before. This
-          # means that we've diverged from the remote repo, and hence must do a
-          # force push.
-          '--force',
-          name='git push ' + ref)
+        api.git(
+            '-c', 'user.name=%s' % COMMIT_USERNAME,
+            '-c', 'user.email=%s' % COMMIT_EMAIL_ADDRESS,
+            'commit', '-m', 'Synthetic commit for submodules',
+            name='git commit')
+        api.git(
+            'push',
+            '-o',
+            'nokeycheck',
+            target_repo,
+            'HEAD:' + ref,
+            # skip-validation is necessary as without it we cannot push >=10k
+            # commits at once.
+            '--push-option=skip-validation',
+            # We've effectively deleted the commit that was at HEAD before. This
+            # means that we've diverged from the remote repo, and hence must do
+            # a force push.
+            '--force',
+            name='git push ' + ref)
+    except api.step.StepFailure:
+      failures += 1
+      if failures > len(refs_to_mirror) * mirror_failure_rate:
+        raise api.step.StepFailure('Too many refs failed to mirror.')
 
   api.git('push', '-o', 'nokeycheck', target_repo,
           'refs/remotes/origin/main:refs/heads/main-original')
