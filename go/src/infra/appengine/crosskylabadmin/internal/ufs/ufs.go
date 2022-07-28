@@ -9,6 +9,7 @@ import (
 	"net/http"
 
 	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/grpc/prpc"
 	"go.chromium.org/luci/server/auth"
 	"google.golang.org/grpc"
@@ -79,14 +80,63 @@ type GetPoolsClient interface {
 	GetMachineLSE(ctx context.Context, in *ufsAPI.GetMachineLSERequest, opts ...grpc.CallOption) (*models.MachineLSE, error)
 }
 
+// getPoolsForGenericDevice gets the pools for the generic device.
+func getPoolsForGenericDevice(ctx context.Context, client Client, botID string) (pools []string, gErr error) {
+	defer func() {
+		if exn := recover(); exn != nil {
+			gErr = errors.Reason("get pools for generic device: caught exception %v", exn).Err()
+		}
+	}()
+	res, err := client.GetDeviceData(ctx, &ufsAPI.GetDeviceDataRequest{
+		Hostname: heuristics.NormalizeBotNameToDeviceName(botID),
+	})
+	if err != nil {
+		gErr = errors.Annotate(err, "get pools for generic device %q", botID).Err()
+		return
+	}
+	switch res.GetResourceType() {
+	case ufsAPI.GetDeviceDataResponse_RESOURCE_TYPE_SCHEDULING_UNIT:
+		dRes, ok := res.GetResource().(*ufsAPI.GetDeviceDataResponse_SchedulingUnit)
+		if ok {
+			pools = dRes.SchedulingUnit.GetPools()
+		} else {
+			gErr = errors.Reason("get pools for generic device %q: device is not scheduling unit", botID).Err()
+		}
+		return
+	case ufsAPI.GetDeviceDataResponse_RESOURCE_TYPE_CHROMEOS_DEVICE:
+		dRes, ok := res.GetResource().(*ufsAPI.GetDeviceDataResponse_ChromeOsDeviceData)
+		if !ok {
+			gErr = errors.Reason("get pools for generic device %q: device is not Chrome OS device", botID).Err()
+			return
+		}
+		d := dRes.ChromeOsDeviceData
+		if d.GetLabConfig().GetChromeosMachineLse().GetDeviceLse().GetDut() != nil {
+			// We have a non-labstation DUT.
+			pools = d.GetLabConfig().GetChromeosMachineLse().GetDeviceLse().GetDut().GetPools()
+		}
+		// We have a labstation DUT.
+		pools = d.GetLabConfig().GetChromeosMachineLse().GetDeviceLse().GetLabstation().GetPools()
+		return
+	}
+	gErr = errors.Reason("get pools for generic device %q: unsupported device type %q %d", botID, res.GetResourceType().String(), res.GetResourceType()).Err()
+	return
+}
+
 // GetPools gets the pools associated with a particular bot or dut.
 // UFSClient may be nil.
 func GetPools(ctx context.Context, client Client, botID string) ([]string, error) {
 	if client == nil {
 		return nil, errors.Reason("get pools: client cannot be nil").Err()
 	}
-	// TODO(gregorynisbet): Consider generalizing this from ChromeOS devices
-	//                       to other kinds of devices.
+
+	pools, err := getPoolsForGenericDevice(ctx, client, botID)
+	if err == nil {
+		logging.Infof(ctx, "Successfully got pools for generic device %q", botID)
+		return pools, err
+	} else {
+		logging.Infof(ctx, "Encountered error for bot %q: %s", botID, err)
+	}
+
 	res, err := client.GetChromeOSDeviceData(ctx, &ufsAPI.GetChromeOSDeviceDataRequest{
 		Hostname: heuristics.NormalizeBotNameToDeviceName(botID),
 	})
