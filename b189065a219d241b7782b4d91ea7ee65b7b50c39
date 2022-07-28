@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e4bc1b0_3f89f1e8",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/ufs/ufs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-07-28T20:32:26Z",
+      "side": 1,
+      "message": "why we need these as you use GetDeviceData()?",
+      "range": {
+        "startLine": 125,
+        "startChar": 1,
+        "endLine": 136,
+        "endChar": 97
+      },
+      "revId": "b189065a219d241b7782b4d91ea7ee65b7b50c39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
