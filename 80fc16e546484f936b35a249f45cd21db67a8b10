@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b3d2d16_0ac9861d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-07-29T04:08:57Z",
+      "side": 1,
+      "message": "Nice :-)",
+      "revId": "80fc16e546484f936b35a249f45cd21db67a8b10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c83c97d_56a989f0",
+        "filename": "go/src/infra/libs/cipkg/utilities/generator.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-07-29T04:08:57Z",
+      "side": 1,
+      "message": "Is this (\":\") meant to be the PATH separator? If so, do we need to make sure it\u0027s \";\" on Windows? (not sure if Go has something like python\u0027s os.path.pathsep",
+      "revId": "80fc16e546484f936b35a249f45cd21db67a8b10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98ab1c9b_24fd47fc",
+        "filename": "go/src/infra/tools/pkgbuild/pkg/spec/spec.proto",
+        "patchSetId": 17
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-07-29T04:08:57Z",
+      "side": 1,
+      "message": "Is the intent that this stays compatible with recipes/recipe_modules/support_3pp/spec.proto? If so, is there a way we can avoid duplicating it?",
+      "range": {
+        "startLine": 1,
+        "startChar": 59,
+        "endLine": 1,
+        "endChar": 60
+      },
+      "revId": "80fc16e546484f936b35a249f45cd21db67a8b10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfbba904_25cd19dc",
+        "filename": "go/src/infra/tools/pkgbuild/pkg/stdenv/setup_linux.py",
+        "patchSetId": 17
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-07-29T04:08:57Z",
+      "side": 1,
+      "message": "Add some comments about what\u0027s happening here?",
+      "revId": "80fc16e546484f936b35a249f45cd21db67a8b10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
