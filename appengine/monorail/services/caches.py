@@ -253,6 +253,10 @@ class AbstractTwoLevelCache(object):
         self._WriteToMemcache(retrieved_dict)
 
     still_missing_keys = [key for key in keys if key not in result_dict]
+    if still_missing_keys:
+      logging.error(
+          'Missing keys: kind=%s prefix=%s keys=%r', self.cache.kind,
+          self.prefix, still_missing_keys)
     return result_dict, still_missing_keys
 
   def LocalInvalidateAll(self):
@@ -329,6 +333,8 @@ class AbstractTwoLevelCache(object):
   def _DeleteFromMemcache(self, keys):
     # type: (Sequence[str]) -> None
     """Delete key-values from memcache. """
+    logging.info(
+        'Deleting keys from memcache (prefix=%s): %r', self.prefix, keys)
     memcache.delete_multi(
         [self._KeyToStr(key) for key in keys],
         seconds=5,
