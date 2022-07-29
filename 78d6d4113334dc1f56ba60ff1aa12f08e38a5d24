@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "813c04af_5d798a3c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1414197
+      },
+      "writtenOn": "2022-07-29T21:46:58Z",
+      "side": 1,
+      "message": "I\u0027m attempting to make this show up as INFRA_FAILURE or some sort of finalized status by actually running the shutdown() \u0026 using os.Exit() instead of using log.Fatalf as soon as the error occurs.\n\nhttps://luci-milo.appspot.com/raw/build/logs.chromium.org/chrome/led/yulanlin_google.com/ee736275f22727a7d2f2dc0df65962ce66a1672295d68bac69357e85e6973b2d/+/build.proto?server\u003dchrome-swarming.appspot.com",
+      "revId": "78d6d4113334dc1f56ba60ff1aa12f08e38a5d24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
