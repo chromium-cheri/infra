@@ -16,6 +16,24 @@
       "message": "Will handle the compressed tar extraction after decompression is implemented.",
       "revId": "5dbc08e724564751d152fae572224812e3595b8e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6772c344_6eb9586b",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 25
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-07-29T00:18:00Z",
+      "side": 1,
+      "message": "https://chromium-review.googlesource.com/c/infra/infra/+/3792331",
+      "parentUuid": "61d9b17f_d32f097f",
+      "revId": "5dbc08e724564751d152fae572224812e3595b8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
