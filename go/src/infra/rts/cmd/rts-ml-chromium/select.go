@@ -74,6 +74,7 @@ type testFilterTarget struct {
 
 func (r *selectRun) Run(a subcommands.Application, args []string, env subcommands.Env) int {
 	ctx := cli.GetContext(a, r, env)
+	logging.Infof(ctx, "EXPERIMENTAL RTS 1")
 	if len(args) != 0 {
 		return r.Done(errors.New("unexpected positional arguments"))
 	}
