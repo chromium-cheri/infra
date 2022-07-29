@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5462f921_ea07d06c",
+        "filename": "go/src/infra/appengine/weetbix/internal/perms/utils.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-07-29T03:33:57Z",
+      "side": 1,
+      "message": "I wonder if \nutils.Must(utils.QueryRealms(...))\n\nwould be better here?\n\nactually Must usually means to turn errors into panics so it would have to be called something else...",
+      "range": {
+        "startLine": 148,
+        "startChar": 5,
+        "endLine": 148,
+        "endChar": 24
+      },
+      "revId": "7191f8576c5f32bdb6119e4a975829bf4e286f77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
