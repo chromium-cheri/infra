@@ -87,6 +87,24 @@
       "parentUuid": "87a4a8bd_e762f9e8",
       "revId": "54c20b7d54795de0e89170bb62b5aedd99a64137",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7744db58_5768004e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1434285
+      },
+      "writtenOn": "2022-07-29T21:56:50Z",
+      "side": 1,
+      "message": "I\u0027ve updated as many of the test cases as I can, but for the tests that require external URLs to be visited, I\u0027m hitting some very strange authentication errors.",
+      "parentUuid": "e91df68b_5e87342d",
+      "revId": "54c20b7d54795de0e89170bb62b5aedd99a64137",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
