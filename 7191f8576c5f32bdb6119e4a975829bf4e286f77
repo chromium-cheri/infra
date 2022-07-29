@@ -22,6 +22,30 @@
       },
       "revId": "7191f8576c5f32bdb6119e4a975829bf4e286f77",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3e5b653_e09862c9",
+        "filename": "go/src/infra/appengine/weetbix/internal/perms/utils.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-07-29T06:11:50Z",
+      "side": 1,
+      "message": "Ack.\n\nGiven how little this method does, I would be fine just pushing this logic up to each of the callers. But I left it in because it pops up when someone looks for QueryRealms and makes one think \"should I error if I do not get at least one realm?\", which I think will reduce errors.",
+      "parentUuid": "5462f921_ea07d06c",
+      "range": {
+        "startLine": 148,
+        "startChar": 5,
+        "endLine": 148,
+        "endChar": 24
+      },
+      "revId": "7191f8576c5f32bdb6119e4a975829bf4e286f77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
