@@ -16,6 +16,24 @@
       "message": "running led here:\nhttps://ci.chromium.org/raw/build/logs.chromium.org/infra-internal/led/jojwang_google.com/2f16a6c703a689f38f74d59d11dfb2fe8ae4f7c47d6ecf59e20c9d9e5249e4c0/+/build.proto?server\u003dchrome-swarming.appspot.com\n\nwill merge after success here and if lgtm from you\n\n\n3 new ref-heads branches get added every day.\n",
       "revId": "b1f653b05ad5b4f47450fc2a786203d2c11bd846",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a5cbae1_715d4d38",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2022-07-29T18:11:54Z",
+      "side": 1,
+      "message": "\u003e3 new ref-heads branches get added every day.\nIOW,new branches with invalid refs could get added at any time,\nTODO: need to add playbook instructions: if this fails too often, trooper needs to see if it\u0027s because of a few ref\u0027s invalid hashes and add it to the refs_to_skip list.",
+      "parentUuid": "af8b3e07_9bdc504c",
+      "revId": "b1f653b05ad5b4f47450fc2a786203d2c11bd846",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
