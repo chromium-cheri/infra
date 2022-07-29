@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0cfcbd24_0c668ed2",
+        "filename": "go/src/infra/appengine/weetbix/frontend/templates/pages/index.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-07-29T07:18:20Z",
+      "side": 1,
+      "message": "super optional nit: maybe better not to change the name of the vars here so it is more grep-able?",
+      "range": {
+        "startLine": 10,
+        "startChar": 11,
+        "endLine": 10,
+        "endChar": 19
+      },
+      "revId": "4ae4ac8fe35ea224f29d963a6d0b194f31685f35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
