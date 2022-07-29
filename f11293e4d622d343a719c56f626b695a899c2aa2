@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10751b8d_75afab98",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/ufs/ufs.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-07-29T23:21:50Z",
+      "side": 1,
+      "message": "I think this check is redundant, you can safe assume res.GetSchedulingUnit() is non-nil in this case.",
+      "range": {
+        "startLine": 93,
+        "startChar": 2,
+        "endLine": 94,
+        "endChar": 18
+      },
+      "revId": "f11293e4d622d343a719c56f626b695a899c2aa2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3a6d01f_2eaa1e59",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/ufs/ufs.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-07-29T23:21:50Z",
+      "side": 1,
+      "message": "Same here, you can safely assume GetChromeOsDeviceData() always non-nil here.",
+      "range": {
+        "startLine": 100,
+        "startChar": 2,
+        "endLine": 103,
+        "endChar": 3
+      },
+      "revId": "f11293e4d622d343a719c56f626b695a899c2aa2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
