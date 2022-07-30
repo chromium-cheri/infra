@@ -13,9 +13,15 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"syscall"
+	"time"
 
 	"go.chromium.org/luci/common/errors"
 )
+
+// GraceInterval is the amount of time to provide for bots to
+// terminate gracefully.
+const GraceInterval = 3 * time.Minute
 
 // Bot is the interface for interacting with a started Swarming bot.
 // Wait must be called to ensure the process is waited for.
@@ -28,20 +34,24 @@ type Bot interface {
 	// bots by waiting for the currently running task to finish before
 	// exiting.
 	Drain() error
-	// Terminate terminates the bot with SIGTERM.  Swarming bots handle
-	// SIGTERM by aborting the currently running task and exiting.
+	// Terminate terminates the bot with SIGTERM, and force kills it after a
+	// grace period.
+	// Swarming bots handle SIGTERM by aborting the currently running task and
+	// exiting, but it can be hours long.
 	Terminate() error
 }
 
 type realBot struct {
-	config  Config
-	cmd     *exec.Cmd
-	logFile *os.File
+	config     Config
+	cmd        *exec.Cmd
+	logFile    *os.File
+	terminated chan struct{}
 }
 
 // Wait implements Bot.
 func (b realBot) Wait() error {
 	err := b.cmd.Wait()
+	close(b.terminated)
 	_ = b.logFile.Close()
 	log.Printf("Done wait for bot %s", b.config.BotID)
 	return err
@@ -91,14 +101,26 @@ func (s Starter) Start(c Config) (b Bot, err error) {
 	cmd.Stdout = f
 	cmd.Stderr = f
 	cmd.Env = append(c.env(), os.Environ()...)
+
+	// Create a new process group for the bot (and its children, grant children
+	// etc.), so we can kill the whole group easily when we have to.
+	// We use the deprecated syscall package because `SysProcAttr` is not
+	// available elsewhere.
+	// We can't start the cmd then call `unix.Setpgid()` to change pgid, because
+	// it can only change the pgid of specified process and not for its
+	// children. In our case, Swarming bot may spawn child process very fast,
+	// which results in a race condition.
+	cmd.SysProcAttr = &syscall.SysProcAttr{Setpgid: true}
+
 	if err := cmd.Start(); err != nil {
 		return nil, errors.Annotate(err, "start bot with %+v", c).Err()
 	}
 	log.Printf("Bot for %s started", c.BotID)
 	return realBot{
-		config:  c,
-		cmd:     cmd,
-		logFile: f,
+		config:     c,
+		cmd:        cmd,
+		logFile:    f,
+		terminated: make(chan struct{}),
 	}, nil
 }
 
