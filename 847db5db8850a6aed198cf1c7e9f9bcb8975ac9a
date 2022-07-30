@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17ea6e11_9e0547da",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/labstation_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-07-30T00:26:33Z",
+      "side": 1,
+      "message": "Can we simplify this condition to `out !\u003d \"\"`?",
+      "revId": "847db5db8850a6aed198cf1c7e9f9bcb8975ac9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aec13c22_43c63929",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/labstation_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-07-30T00:26:33Z",
+      "side": 1,
+      "message": "Should we log the error message too?",
+      "revId": "847db5db8850a6aed198cf1c7e9f9bcb8975ac9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75271d18_9a37d05a",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/labstation_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-07-30T00:26:33Z",
+      "side": 1,
+      "message": "Same.",
+      "revId": "847db5db8850a6aed198cf1c7e9f9bcb8975ac9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
