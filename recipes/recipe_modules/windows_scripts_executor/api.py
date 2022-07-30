@@ -18,7 +18,7 @@ class WindowsPSExecutorAPI(recipe_api.RecipeApi):
 
   def __init__(self, *args, **kwargs):
     super(WindowsPSExecutorAPI, self).__init__(*args, **kwargs)
-    self._scripts = self.resource('WindowsPowerShell\Scripts')
+    self._scripts = self.resource
     self._workdir = ''
     self._sources = None
     self._configs_dir = None

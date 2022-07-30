@@ -150,7 +150,7 @@ class OfflineWinPECustomization(customization.Customization):
         # gen a winpe arch dir for the given arch
         self.m.powershell(
             'Gen WinPE media for {}'.format(arch),
-            self._scripts.join('Copy-PE.ps1'),
+            self._scripts('WindowsPowerShell\Scripts').join('Copy-PE.ps1'),
             args=[
                 '-WinPeArch', COPYPE_ARCH[arch], '-Destination',
                 str(self._workdir)
@@ -230,9 +230,9 @@ class OfflineWinPECustomization(customization.Customization):
       return self.add_windows_driver(action.add_windows_driver, src)
 
     if a == 'edit_offline_registry':
-      return regedit.edit_offline_registry(self.m.powershell, self._scripts,
-                                           action.edit_offline_registry,
-                                           self._workdir.join('mount'))
+      return regedit.edit_offline_registry(
+          self.m.powershell, self._scripts('WindowsPowerShell\Scripts'),
+          action.edit_offline_registry, self._workdir.join('mount'))
 
   def perform_winpe_actions(self, offline_action):
     """ perform_winpe_actions Performs the given offline_action
@@ -252,9 +252,9 @@ class OfflineWinPECustomization(customization.Customization):
       * awp: actions.AddWindowsPackage proto object
       * src: Path to the package on bot disk
     """
-    add_windows_package.install_package(self.m.powershell, self._scripts, awp,
-                                        src, self._workdir.join('mount'),
-                                        self._scratchpad)
+    add_windows_package.install_package(
+        self.m.powershell, self._scripts('WindowsPowerShell\Scripts'), awp, src,
+        self._workdir.join('mount'), self._scratchpad)
 
   def add_file(self, af):
     """ add_file runs Copy-Item in Powershell to copy the given file to image.
@@ -291,6 +291,6 @@ class OfflineWinPECustomization(customization.Customization):
       * awd: actions.AddWindowsDriver proto object
       * src: Path to the driver on bot disk
     """
-    add_windows_driver.install_driver(self.m.powershell, self._scripts, awd,
-                                      src, self._workdir.join('mount'),
-                                      self._scratchpad)
+    add_windows_driver.install_driver(
+        self.m.powershell, self._scripts('WindowsPowerShell\Scripts'), awd, src,
+        self._workdir.join('mount'), self._scratchpad)
