@@ -8,6 +8,6 @@
 package bot
 
 // Terminate implements Bot.
-func (b realBot) Terminate() error {
+func (b realBot) TerminateOrKill() error {
 	panic("windows not supported")
 }
