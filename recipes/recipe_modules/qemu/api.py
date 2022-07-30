@@ -55,7 +55,7 @@ class QEMUAPI(recipe_api.RecipeApi):
 
     # download the binaries to the install directory
     e = self.m.cipd.EnsureFile()
-    e.add_package(QEMU_PKG, version)
+    e.add_package(QEMU_PKG, version if version else 'latest')
     self.m.cipd.ensure(self._install_dir, e, name="Download qemu")
 
   def create_disk(self, disk_name, fs_format='fat', min_size=0, include=None):
@@ -273,6 +273,7 @@ class QEMUAPI(recipe_api.RecipeApi):
       if drive.readonly:
         # Add readonly if set
         drive_opts += 'readonly,'
+
       # Add drive to the cmd
       cmd += ['-drive', drive_opts]
     for extra_arg in qemu_vm.extra_args:
