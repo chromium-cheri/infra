@@ -59,7 +59,7 @@ func releaseBuildPath(ctx context.Context, run execs.Runner) (string, error) {
 }
 
 // uptimePattern is a decimal number, possibly containing a decimal point.
-var uptimePattern = regexp.MustCompile(`([\d.]{6,})`)
+var uptimePattern = regexp.MustCompile(`^(\d+\.?\d*)\s+(\d+\.?\d*)$`)
 
 // uptime returns uptime of resource.
 func uptime(ctx context.Context, run execs.Runner) (*time.Duration, error) {
@@ -74,7 +74,11 @@ func uptime(ctx context.Context, run execs.Runner) (*time.Duration, error) {
 	}
 	log.Debugf(ctx, "Read value: %q.", out)
 	parts := uptimePattern.FindStringSubmatch(out)
-	if len(parts) < 2 {
+	if len(parts) != 3 {
+		// 'parts' consists of the complete match, as well as the two
+		// captured groups for the two numerical quantities returned
+		// upon reading /proc/uptime. Hence, in a correct read, the
+		// array should have exactly three elements.
 		return nil, errors.Reason("uptime: fail to read value from %s", out).Err()
 	}
 	// Direct parse to duration.
@@ -105,9 +109,9 @@ const (
 
 // FindSingleUsbDeviceFSDir find the common parent directory where the unique device with VID and PID is enumerated by file system.
 //
-//   1) Get path to the unique idVendor file with VID
-//   2) Get path to the unique idProduct file with PID
-//   3) Get directions of both files and compare them
+//  1. Get path to the unique idVendor file with VID
+//  2. Get path to the unique idProduct file with PID
+//  3. Get directions of both files and compare them
 //
 // @param basePath: Path to the directory where to look for the device.
 // @param vid: Vendor ID of the looking device.
