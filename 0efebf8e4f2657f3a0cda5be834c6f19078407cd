@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19a9f6ac_1bbe7476",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-07-31T00:19:08Z",
+      "side": 1,
+      "message": "Garry, this CL changes the regex to determine the uptime while deciding to restart servo. \n\nIn the bug, one of the attached logs https://luci-milo.appspot.com/ui/p/chromeos/builders/labpack_runner/labpack_builder/b8807274728293918881/overview suggest that there was a failure with parsing /proc/uptime. \n\nThis CL fixes that. \n\nFurther, the servo config used \"max_duration\" to set the value of 96h as max uptime, whereas the exec was expecting \"min_duration\". The correct name is \"max_duration\" since that is upper limit after which a restart is needed. Hence, the occurences of min_duration have been updated to max_duration. Also, now the value in servo config will be read as intended. ",
+      "revId": "0efebf8e4f2657f3a0cda5be834c6f19078407cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
