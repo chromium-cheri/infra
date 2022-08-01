@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d7180355_07864883",
+        "filename": "go/src/infra/appengine/gofindit/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-08-01T23:45:14Z",
+      "side": 1,
+      "message": "Perhaps we should add an entry into the Makefile?",
+      "revId": "79e497925fa165b52f37e9f1a93fd522926fb384",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ca5e4a12_8819aa2b",
         "filename": "go/src/infra/appengine/gofindit/frontend/ui/src/components/analysis_overview/analysis_overview.test.tsx",
         "patchSetId": 1
@@ -48,6 +65,46 @@
       "writtenOn": "2022-08-01T01:26:15Z",
       "side": 1,
       "message": "This can be removed too.",
+      "revId": "79e497925fa165b52f37e9f1a93fd522926fb384",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f99bfcf_8e029c8a",
+        "filename": "go/src/infra/appengine/gofindit/frontend/ui/src/services/analysis_details.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-08-01T23:45:14Z",
+      "side": 1,
+      "message": "As we are moving from Monorail bug to Buganizer bug, I think we should distinguish between the 2.\n\nFor monorail bugs, to identify a bug. we need the project and the ID. For example, https://bugs.chromium.org/p/chromium/issues/detail?id\u003d1295566, \"chromium\" is the project. For buganizer, I think we only need the bugID",
+      "revId": "79e497925fa165b52f37e9f1a93fd522926fb384",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1eff54ec_ed998a12",
+        "filename": "go/src/infra/appengine/gofindit/frontend/ui/src/testing_tools/mocks/analysis_summary_mock.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-08-01T23:45:14Z",
+      "side": 1,
+      "message": "Should it be a \"/\"?",
+      "range": {
+        "startLine": 16,
+        "startChar": 45,
+        "endLine": 16,
+        "endChar": 46
+      },
       "revId": "79e497925fa165b52f37e9f1a93fd522926fb384",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
