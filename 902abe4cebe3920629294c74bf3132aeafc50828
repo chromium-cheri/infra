@@ -51,6 +51,24 @@
       "parentUuid": "34bcbb3b_652425b8",
       "revId": "902abe4cebe3920629294c74bf3132aeafc50828",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd4a0505_eee021aa",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-08-01T22:23:26Z",
+      "side": 1,
+      "message": "Hmmm.. I think the logic in legacy is problematic based on the documentation in [here](https://chromium.googlesource.com/chromiumos/third_party/labpack/+/main/server/hosts/cros_repair.py#630), it says we need run flashrom on stable_version OS actually what is does is just request provision(for later) and then calls flashrom on the current OS. So I think what we want here is actually use `Provision OS if needed` as dependency, which check and update OS to stable_version if it\u0027s not in that image already.",
+      "parentUuid": "d9da5afd_32ee0ccd",
+      "revId": "902abe4cebe3920629294c74bf3132aeafc50828",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
