@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "da5ce8ca_aefa71ee",
+        "filename": "go/src/infra/libs/cipkg/utilities/generator.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2022-08-01T01:28:08Z",
+      "side": 1,
+      "message": "Thanks for remind. There is a os.PathListSeparator. I checked : is not valid in Windows PATH thought thats fine. But using proper PathListSeparator is better.",
+      "parentUuid": "1c83c97d_56a989f0",
+      "revId": "80fc16e546484f936b35a249f45cd21db67a8b10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "98ab1c9b_24fd47fc",
@@ -58,6 +76,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b54fa6f_74b51228",
+        "filename": "go/src/infra/tools/pkgbuild/pkg/spec/spec.proto",
+        "patchSetId": 17
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2022-08-01T01:28:08Z",
+      "side": 1,
+      "message": "Good idea. Didn\u0027t realize adding go_package to the original spec is enough.",
+      "parentUuid": "98ab1c9b_24fd47fc",
+      "range": {
+        "startLine": 1,
+        "startChar": 59,
+        "endLine": 1,
+        "endChar": 60
+      },
+      "revId": "80fc16e546484f936b35a249f45cd21db67a8b10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dfbba904_25cd19dc",
@@ -71,6 +113,24 @@
       "writtenOn": "2022-07-29T04:08:57Z",
       "side": 1,
       "message": "Add some comments about what\u0027s happening here?",
+      "revId": "80fc16e546484f936b35a249f45cd21db67a8b10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cad1ef34_094f1daa",
+        "filename": "go/src/infra/tools/pkgbuild/pkg/stdenv/setup_linux.py",
+        "patchSetId": 17
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2022-08-01T01:28:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dfbba904_25cd19dc",
       "revId": "80fc16e546484f936b35a249f45cd21db67a8b10",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
