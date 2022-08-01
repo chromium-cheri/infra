@@ -141,6 +141,24 @@
       "parentUuid": "99331dd9_614413d1",
       "revId": "54c20b7d54795de0e89170bb62b5aedd99a64137",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b5c87cb_bfd82f19",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2022-08-01T18:57:13Z",
+      "side": 1,
+      "message": "What shows when you click on `Request Details`?",
+      "parentUuid": "d292d65f_d7cf5332",
+      "revId": "54c20b7d54795de0e89170bb62b5aedd99a64137",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
