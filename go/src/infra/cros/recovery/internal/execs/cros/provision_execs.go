@@ -108,8 +108,22 @@ func isLastProvisionSuccessfulExec(ctx context.Context, info *execs.ExecInfo) er
 	return nil
 }
 
+// requestHostReimageExec places a re-image request on the device.
+func requestHostReimageExec(ctx context.Context, info *execs.ExecInfo) error {
+	r := info.DefaultRunner()
+	if _, err := r(ctx, time.Minute, fmt.Sprintf("touch %s", provisionFailed)); err != nil {
+		return errors.Annotate(err, "request host reimage").Err()
+	}
+	if _, err := r(ctx, time.Minute, fmt.Sprintf("touch %s", provisionFailedMarker)); err != nil {
+		return errors.Annotate(err, "request host reimage").Err()
+	}
+	log.Debugf(ctx, "Request Host Reimage: Placed request to re-image the host")
+	return nil
+}
+
 func init() {
 	execs.Register("cros_provision", provisionExec)
 	execs.Register("servo_download_image_to_usb", downloadImageToUSBExec)
 	execs.Register("cros_is_last_provision_successful", isLastProvisionSuccessfulExec)
+	execs.Register("cros_request_host_reimage", requestHostReimageExec)
 }

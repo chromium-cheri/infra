@@ -6,6 +6,7 @@ package cros
 
 import (
 	"context"
+	"strings"
 
 	"go.chromium.org/luci/common/errors"
 
@@ -48,4 +49,21 @@ func RecoveryModeRequiredPDOff(ctx context.Context, run components.Runner, pinge
 		log.Debugf(ctx, "require sink mode in recovery: battery level %d is less than the thresold %d. We will attempt to boot host in recovery mode without changing servo to snk mode. Please note that the host may not be able to see usb drive in recovery mode later due to servo not in snk mode.", batteryLevel, MinimumBatteryLevel)
 	}
 	return true, nil
+}
+
+// CrosImageStableVersion returns the stable image expected to be
+// present on the device.
+//
+// This ChromeOS image name as part of stable version.  Example:
+// board-release/R90-13816.47.0.
+func CrosImageStableVersion(ctx context.Context, versioner components.Versioner, dutName string) (string, error) {
+	sv, err := versioner.Cros(ctx, dutName)
+	if err != nil {
+		return "", errors.Annotate(err, "cros image stable version").Err()
+	}
+	log.Debugf(ctx, "Cros Image Stable Version :%q", sv.OSImage)
+	if sv.OSImage != "" && strings.Contains(sv.OSImage, "/") {
+		return sv.OSImage, nil
+	}
+	return "", errors.Reason("cros image stable version: not found").Err()
 }
