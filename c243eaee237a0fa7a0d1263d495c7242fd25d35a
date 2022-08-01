@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d392393_06462144",
+        "filename": "recipes/recipe_modules/zip/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1422276
+      },
+      "writtenOn": "2022-08-01T22:11:21Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d04840fa_d5acb46c",
+      "range": {
+        "startLine": 81,
+        "startChar": 4,
+        "endLine": 81,
+        "endChar": 49
+      },
+      "revId": "c243eaee237a0fa7a0d1263d495c7242fd25d35a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "36ba0d72_8d171d26",
@@ -119,6 +143,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d884e3a0_ecfff1ea",
+        "filename": "recipes/recipe_modules/zip/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1422276
+      },
+      "writtenOn": "2022-08-01T22:11:21Z",
+      "side": 1,
+      "message": "Done, see other thread.",
+      "parentUuid": "a2e4071c_e5d0d9f5",
+      "range": {
+        "startLine": 92,
+        "startChar": 8,
+        "endLine": 95,
+        "endChar": 10
+      },
+      "revId": "c243eaee237a0fa7a0d1263d495c7242fd25d35a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "21b1618c_5ce2e9b0",
@@ -180,6 +228,30 @@
       "side": 1,
       "message": "Will do (done, but not yet uploaded). Parsing the directory of a ZIP file is usually pretty fast, but I could add a flag to the unzip API method (or a separate method entirely) if that\u0027s preferred. This would allow the slowdown to be restricted to only the jobs that require the comment -- presently, I only need to read the comment in the macOS Universalizer, though as I expend the scope of my project to stamp the unsigned binary archives with build information from just the updater to Chrome itself, that may change.",
       "parentUuid": "fbe5f2fa_068f9b72",
+      "range": {
+        "startLine": 102,
+        "startChar": 0,
+        "endLine": 105,
+        "endChar": 38
+      },
+      "revId": "c243eaee237a0fa7a0d1263d495c7242fd25d35a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23e5b548_dafe2a0f",
+        "filename": "recipes/recipe_modules/zip/resources/unzip.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1422276
+      },
+      "writtenOn": "2022-08-01T22:11:21Z",
+      "side": 1,
+      "message": "Done. I\u0027ve moved the archive comment access to a separate method and separate resource script, PTAL. This should mitigate the performance concerns by incurring the performance cost only when the comment is requested, although it does lose the ability to perform multiple operations with a single parsing of the directory on Windows (but I am presently only planning to use this in the macOS Universalizer). This approach also simplifies the calling convention by allowing the comment to be returned from the resource script via stdout.",
+      "parentUuid": "2dd4f958_7e32318a",
       "range": {
         "startLine": 102,
         "startChar": 0,
