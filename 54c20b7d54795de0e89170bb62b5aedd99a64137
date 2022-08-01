@@ -195,6 +195,24 @@
       "parentUuid": "55c43684_42f034fe",
       "revId": "54c20b7d54795de0e89170bb62b5aedd99a64137",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "937f17d1_8f9869e3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2022-08-01T20:32:51Z",
+      "side": 1,
+      "message": "I think there\u0027s some confusion? Why is `CLIENT_ID` or `CLIENT_SECRET` relevant here when the error was with the redirect_uri? The error mentioned the signing into an app and that the app developer needs to register the redirect URI. That sounds like it might be that the app in question here is monorail-dev and not AppScript. What if we allowlist your AppScript\u0027s redirect URI in monorail-dev?\n\nhttps://pantheon.corp.google.com/apis/credentials?project\u003dmonorail-dev",
+      "parentUuid": "c1d14c06_59ec9606",
+      "revId": "54c20b7d54795de0e89170bb62b5aedd99a64137",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
