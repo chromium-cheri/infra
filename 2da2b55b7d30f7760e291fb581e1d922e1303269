@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d94adec2_08cfb873",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-08-01T00:54:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "86ea28ea_6c1bade0",
+      "range": {
+        "startLine": 28,
+        "startChar": 3,
+        "endLine": 28,
+        "endChar": 27
+      },
+      "revId": "2da2b55b7d30f7760e291fb581e1d922e1303269",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "02cc5ecf_68bd9ca0",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-07-19T00:46:55Z",
       "side": 1,
       "message": "please put before `\"Verify keys of RW_VPD\",`",
+      "range": {
+        "startLine": 29,
+        "startChar": 3,
+        "endLine": 29,
+        "endChar": 26
+      },
+      "revId": "2da2b55b7d30f7760e291fb581e1d922e1303269",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c83952d_eb241425",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-08-01T00:54:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "02cc5ecf_68bd9ca0",
       "range": {
         "startLine": 29,
         "startChar": 3,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "979e30b5_ebd9ced9",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-08-01T00:54:38Z",
+      "side": 1,
+      "message": "This action will be removed in response to a review comment below.",
+      "parentUuid": "9065907c_7ed3bb64",
+      "range": {
+        "startLine": 418,
+        "startChar": 3,
+        "endLine": 423,
+        "endChar": 4
+      },
+      "revId": "2da2b55b7d30f7760e291fb581e1d922e1303269",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "755ef439_abc20877",
@@ -104,6 +176,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "06b7a9f2_61877285",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-08-01T00:54:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "755ef439_abc20877",
+      "revId": "2da2b55b7d30f7760e291fb581e1d922e1303269",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "17d76165_d413e70a",
@@ -117,6 +207,30 @@
       "writtenOn": "2022-07-19T00:46:55Z",
       "side": 1,
       "message": "please use cros_is_on_stable_version instead as working the same way",
+      "range": {
+        "startLine": 429,
+        "startChar": 4,
+        "endLine": 429,
+        "endChar": 44
+      },
+      "revId": "2da2b55b7d30f7760e291fb581e1d922e1303269",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ebeb77e_2fe224b3",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-08-01T00:54:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "17d76165_d413e70a",
       "range": {
         "startLine": 429,
         "startChar": 4,
@@ -150,6 +264,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fd22ac4_c7eb5eb1",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/rw_vpd_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-08-01T00:54:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b4fe2741_cd631ef3",
+      "range": {
+        "startLine": 74,
+        "startChar": 5,
+        "endLine": 74,
+        "endChar": 27
+      },
+      "revId": "2da2b55b7d30f7760e291fb581e1d922e1303269",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4f3e0108_775d9e3b",
@@ -163,6 +301,30 @@
       "writtenOn": "2022-07-19T00:46:55Z",
       "side": 1,
       "message": "please move to provision_execs.go",
+      "range": {
+        "startLine": 114,
+        "startChar": 0,
+        "endLine": 125,
+        "endChar": 1
+      },
+      "revId": "2da2b55b7d30f7760e291fb581e1d922e1303269",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10249dc8_161fb631",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/rw_vpd_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-08-01T00:54:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f3e0108_775d9e3b",
       "range": {
         "startLine": 114,
         "startChar": 0,
@@ -190,6 +352,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6716bef_a225e2d4",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/rw_vpd_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-08-01T00:54:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "144734b9_792bdbd1",
+      "revId": "2da2b55b7d30f7760e291fb581e1d922e1303269",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0680bcc7_99b989ea",
@@ -213,6 +393,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8882b28d_3e45f5ef",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/rw_vpd_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-08-01T00:54:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0680bcc7_99b989ea",
+      "range": {
+        "startLine": 137,
+        "startChar": 20,
+        "endLine": 137,
+        "endChar": 32
+      },
+      "revId": "2da2b55b7d30f7760e291fb581e1d922e1303269",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d8e548b9_b6de3338",
@@ -226,6 +430,24 @@
       "writtenOn": "2022-07-19T00:46:55Z",
       "side": 1,
       "message": "please move close to areRequiredRWVPDKeysPresentExec to keep logic close",
+      "revId": "2da2b55b7d30f7760e291fb581e1d922e1303269",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d6ec780_b4b5ced0",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/rw_vpd_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-08-01T00:54:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d8e548b9_b6de3338",
       "revId": "2da2b55b7d30f7760e291fb581e1d922e1303269",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
