@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7cbc2af0_2617a20e",
+        "filename": "docker/docker_devices/android/start_swarm_bot.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1309389
+      },
+      "writtenOn": "2022-08-01T00:17:14Z",
+      "side": 1,
+      "message": "curl_header_arg vs curl_header_args\n\nUse curl_header_args throughout.",
+      "parentUuid": "0c49562c_41011eed",
+      "revId": "71d6a504afc9e778d717017d0c99c4f62d6b36ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "72433581_4342c02a",
         "filename": "docker/docker_devices/android/start_swarm_bot.sh",
         "patchSetId": 3
