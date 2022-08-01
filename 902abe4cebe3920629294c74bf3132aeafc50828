@@ -33,6 +33,24 @@
       "message": "Do you want a re-image here or just request a re-image later? Given that \"Can list RW VPD Keys\" executed after \"Check if last provision was good\", it means the provision won\u0027t happen until next repair task.",
       "revId": "902abe4cebe3920629294c74bf3132aeafc50828",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9da5afd_32ee0ccd",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-08-01T21:06:10Z",
+      "side": 1,
+      "message": "We want to just request the re-image later.\n\nThis follows the logic in legacy repair here:\nhttp://cs/chromeos_public/src/third_party/labpack/files/server/hosts/cros_repair.py;l\u003d632;rcl\u003dae7461a32314e6ed79593361eb7f549a5479b3e4",
+      "parentUuid": "34bcbb3b_652425b8",
+      "revId": "902abe4cebe3920629294c74bf3132aeafc50828",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
