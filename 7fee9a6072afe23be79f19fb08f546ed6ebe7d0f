@@ -16,6 +16,46 @@
       "message": "Garry, I have addressed Otabek\u0027s review comments. Can you kindly review this?",
       "revId": "7fee9a6072afe23be79f19fb08f546ed6ebe7d0f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "025434a2_9a5a4aa8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-08-01T19:06:05Z",
+      "side": 1,
+      "message": "SGTM % fix an typo",
+      "revId": "7fee9a6072afe23be79f19fb08f546ed6ebe7d0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "501aaeef_5273c572",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/rw_vpd_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-08-01T19:06:05Z",
+      "side": 1,
+      "message": "remove the extra \"e\"",
+      "range": {
+        "startLine": 55,
+        "startChar": 75,
+        "endLine": 55,
+        "endChar": 76
+      },
+      "revId": "7fee9a6072afe23be79f19fb08f546ed6ebe7d0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
