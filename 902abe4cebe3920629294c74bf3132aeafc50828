@@ -16,6 +16,23 @@
       "message": "Garry, I addressed Otabek\u0027s review comments, and cleaned-up the things that were not required after addressing the comments.\n\nCan you please review this? ",
       "revId": "902abe4cebe3920629294c74bf3132aeafc50828",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34bcbb3b_652425b8",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-08-01T19:49:23Z",
+      "side": 1,
+      "message": "Do you want a re-image here or just request a re-image later? Given that \"Can list RW VPD Keys\" executed after \"Check if last provision was good\", it means the provision won\u0027t happen until next repair task.",
+      "revId": "902abe4cebe3920629294c74bf3132aeafc50828",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
