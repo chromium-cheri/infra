@@ -218,6 +218,7 @@ func loadConfiguration(ctx context.Context, dut *tlw.Dut, args *RunArgs) (rc *co
 		} else if cv, err := config.Validate(ctx, c, execs.Exist); err != nil {
 			return nil, errors.Annotate(err, "load configuration").Err()
 		} else {
+			log.Infof(ctx, "using config for task name %q", args.TaskName)
 			return cv, nil
 		}
 	}
@@ -408,6 +409,9 @@ func runDUTPlans(ctx context.Context, dut *tlw.Dut, c *config.Configuration, arg
 			for _, resource := range resources {
 				if sh := execArgs.DUT.GetChromeos().GetServo(); sh.GetName() == resource && sh.GetContainerName() != "" {
 					continue
+				}
+				if associatedHostname := execArgs.DUT.GetAndroid().GetAssociatedHostname(); associatedHostname != "" {
+					resource = associatedHostname
 				}
 				if err := localproxy.RegHost(ctx, resource, jumpHostForLocalProxy); err != nil {
 					return errors.Annotate(err, "run plans: create proxy for %q", resource).Err()

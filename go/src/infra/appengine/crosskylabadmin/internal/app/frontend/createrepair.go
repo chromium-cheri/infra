@@ -146,28 +146,13 @@ func routeRepairTaskImpl(ctx context.Context, r *config.RolloutConfig, info *dut
 		logging.Errorf(ctx, "info cannot be nil, falling back to legacy")
 		return routing.Legacy, routing.NilArgument
 	}
-	// TODO(gregorynisbet): Log instead of silently falling back to the default error handling policy.
-	ufsErrorPolicy, err := normalizeErrorPolicy(r.GetUfsErrorPolicy())
-	if err != nil {
-		logging.Infof(ctx, "error while routing labstation repair task: %s", err)
-	}
 	// Check that the feature is enabled at all.
 	if !r.GetEnable() {
 		return routing.Legacy, routing.ParisNotEnabled
 	}
 	// Check for malformed input data that would cause us to be unable to make a decision.
 	if len(info.pools) == 0 {
-		switch ufsErrorPolicy {
-		case ufsErrorPolicyLax:
-			// Do nothing.
-		case ufsErrorPolicyStrict:
-			// TODO(gregorynisbet): Make strict error handling propagate the failure back up.
-			return routing.Legacy, routing.NoPools
-		case ufsErrorPolicyFallback:
-			return routing.Legacy, routing.NoPools
-		default:
-			return routing.Legacy, routing.MalformedPolicy
-		}
+		return routing.Legacy, routing.NoPools
 	}
 
 	d := r.ComputePermilleData(ctx, info.hostname)
@@ -238,14 +223,14 @@ func createBuildbucketTask(ctx context.Context, params createBuildbucketTaskRequ
 	hc := &http.Client{
 		Transport: transport,
 	}
-	bc, err := buildbucket.NewClient2(ctx, hc, site.DefaultPRPCOptions, "chromeos", "labpack", "labpack")
+	bc, err := buildbucket.NewClient(ctx, hc, site.DefaultPRPCOptions, "chromeos", "labpack", "labpack")
 	if err != nil {
 		logging.Errorf(ctx, "error creating buildbucket client: %q", err)
 		return "", errors.Annotate(err, "create buildbucket repair task").Err()
 	}
 	p := &labpack.Params{
 		UnitName:       heuristics.NormalizeBotNameToDeviceName(params.botID),
-		TaskName:       params.taskName,
+		TaskName:       params.taskName.String(),
 		EnableRecovery: true,
 		// TODO(gregorynisbet): This is our own name, move it to the config.
 		AdminService: "chromeos-skylab-bot-fleet.appspot.com",

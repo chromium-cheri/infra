@@ -13,6 +13,17 @@ gcloud config set project chops-weetbix-dev
 gcloud auth application-default login
 ```
 
+Authenticate in LUCI and in :
+
+1. In Weetbix's `frontend` directory run:
+    ```
+    luci-auth login -scopes "https://www.googleapis.com/auth/cloud-platform https://www.googleapis.com/auth/userinfo.email"
+    ```
+2. In the same directory run:
+   ```
+   cipd auth-login
+   ```
+
 Once the GCP project is authorized, in one terminal start esbuild to rebuild the UI code after any changes:
 ```
 cd frontend/ui
@@ -25,6 +36,7 @@ cd frontend
 go run main.go \
  -cloud-project chops-weetbix-dev \
  -spanner-database projects/chops-weetbix-dev/instances/dev/databases/chops-weetbix-dev \
+ -auth-service-host chrome-infra-auth-dev.appspot.com \
  -default-request-timeout 10m0s \
  -config-local-dir ../configs
 ```

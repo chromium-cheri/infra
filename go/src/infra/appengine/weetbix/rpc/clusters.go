@@ -6,13 +6,16 @@ package rpc
 
 import (
 	"context"
+	"encoding/hex"
 	"fmt"
 	"time"
 
+	"go.chromium.org/luci/common/data/stringset"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/sync/parallel"
 	"go.chromium.org/luci/grpc/appstatus"
+	"go.chromium.org/luci/resultdb/rdbperms"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
@@ -23,7 +26,9 @@ import (
 	"infra/appengine/weetbix/internal/clustering/reclustering"
 	"infra/appengine/weetbix/internal/clustering/rules/cache"
 	"infra/appengine/weetbix/internal/clustering/runs"
+	"infra/appengine/weetbix/internal/config"
 	"infra/appengine/weetbix/internal/config/compiledcfg"
+	"infra/appengine/weetbix/internal/perms"
 	pb "infra/appengine/weetbix/proto/v1"
 )
 
@@ -54,6 +59,17 @@ func NewClustersServer(analysisClient AnalysisClient) *pb.DecoratedClusters {
 
 // Cluster clusters a list of test failures. See proto definition for more.
 func (*clustersServer) Cluster(ctx context.Context, req *pb.ClusterRequest) (*pb.ClusterResponse, error) {
+	if !config.ProjectRe.MatchString(req.Project) {
+		return nil, invalidArgumentError(errors.Reason("project is invalid").Err())
+	}
+	// We could make an implementation that gracefully degrades if
+	// perms.PermGetRule is not available (i.e. by not returning the
+	// bug associated with a rule cluster), but there is currently no point.
+	// All Weetbix roles currently always grants both permissions together.
+	if err := perms.VerifyProjectPermissions(ctx, req.Project, perms.PermGetClustersByFailure, perms.PermGetRule); err != nil {
+		return nil, err
+	}
+
 	if len(req.TestResults) > MaxClusterRequestSize {
 		return nil, invalidArgumentError(fmt.Errorf(
 			"too many test results: at most %v test results can be clustered in one request", MaxClusterRequestSize))
@@ -140,6 +156,9 @@ func (c *clustersServer) BatchGet(ctx context.Context, req *pb.BatchGetClustersR
 	if err != nil {
 		return nil, invalidArgumentError(errors.Annotate(err, "parent").Err())
 	}
+	if err := perms.VerifyProjectPermissions(ctx, project, perms.PermGetCluster, perms.PermExpensiveClusterQueries); err != nil {
+		return nil, err
+	}
 
 	if len(req.Names) > MaxBatchGetClustersRequestSize {
 		return nil, invalidArgumentError(fmt.Errorf(
@@ -183,6 +202,12 @@ func (c *clustersServer) BatchGet(ctx context.Context, req *pb.BatchGetClustersR
 		readClusterByID[c.ClusterID] = c
 	}
 
+	readableRealms, err := perms.QueryRealms(ctx, project, nil, rdbperms.PermListTestResults)
+	if err != nil {
+		return nil, err
+	}
+	readableRealmsSet := stringset.NewFromSlice(readableRealms...)
+
 	// As per google.aip.dev/231, the order of responses must be the
 	// same as the names in the request.
 	results := make([]*pb.Cluster, 0, len(clusterIDs))
@@ -224,12 +249,25 @@ func (c *clustersServer) BatchGet(ctx context.Context, req *pb.BatchGetClustersR
 					PrimaryErrorMessage: c.ExampleFailureReason.StringVal,
 				},
 			}
-			result.Title = suggestedClusterTitle(c.ClusterID, example, cfg)
 
-			// Ignore error, it is only returned if algorithm cannot be found.
-			alg, _ := algorithms.SuggestingAlgorithm(clusterID.Algorithm)
-			if alg != nil {
-				result.EquivalentFailureAssociationRule = alg.FailureAssociationRule(cfg, example)
+			// Whether the user has access to at least one test result in the cluster.
+			canSeeAtLeastOneExample := false
+			for _, r := range c.Realms {
+				if readableRealmsSet.Has(r) {
+					canSeeAtLeastOneExample = true
+					break
+				}
+			}
+			if canSeeAtLeastOneExample {
+				// While the user has access to at least one test result in the cluster,
+				// they may not have access to the randomly selected example we retrieved
+				// from the cluster_summaries table. Therefore, we must be careful not
+				// to disclose any aspect of this example other than the
+				// clustering key it has in common with all other examples
+				// in the cluster.
+				hasAccessToGivenExample := false
+				result.Title = suggestedClusterTitle(c.ClusterID, example, hasAccessToGivenExample, cfg)
+				result.EquivalentFailureAssociationRule = failureAssociationRule(c.ClusterID, example, cfg)
 			}
 		}
 		results = append(results, result)
@@ -243,31 +281,107 @@ func newCounts(counts analysis.Counts) *pb.Cluster_MetricValues_Counts {
 	return &pb.Cluster_MetricValues_Counts{Nominal: counts.Nominal}
 }
 
-func suggestedClusterTitle(clusterID clustering.ClusterID, exampleFailure *clustering.Failure, cfg *compiledcfg.ProjectConfig) string {
-	var title string
-
+// failureAssociationRule returns the failure association rule for the
+// given cluster ID, assuming the provided example is still a current
+// example of the cluster.
+// It is assumed the user does not have access to the specific test
+// result represented by exampleFailure, but does have access to at
+// least one other test result in the cluster. As such, this method
+// must only return aspects of the test result which are common
+// to all test results in this cluster.
+func failureAssociationRule(clusterID clustering.ClusterID, exampleFailure *clustering.Failure, cfg *compiledcfg.ProjectConfig) string {
 	// Ignore error, it is only returned if algorithm cannot be found.
 	alg, _ := algorithms.SuggestingAlgorithm(clusterID.Algorithm)
-	switch {
-	case alg != nil:
-		title = alg.ClusterTitle(cfg, exampleFailure)
-	case clusterID.IsTestNameCluster():
-		// Fallback for old test name clusters.
-		title = exampleFailure.TestID
-	case clusterID.IsFailureReasonCluster():
-		// Fallback for old reason-based clusters.
-		title = exampleFailure.Reason.PrimaryErrorMessage
-	default:
-		// Fallback for all other cases.
-		title = fmt.Sprintf("%s/%s", clusterID.Algorithm, clusterID.ID)
+	if alg != nil {
+		// Check the example is still in the cluster. Sometimes cluster
+		// examples are stale (e.g. because cluster configuration has
+		// changed and re-clustering is yet to be fully complete and
+		// reflected in the cluster_summaries table).
+		//
+		// If the example is stale, it cannot be used as the basis for
+		// deriving the failure association rule to show to the user.
+		// This is for two reasons:
+		// 1) Functionality. The rule derived from the example
+		//    would not be the correct rule for this cluster.
+		// 2) Security. The example failure provided may not be from a realm
+		//    the user has access to. As a result of a configuration change,
+		//    it may now be in a new cluster.
+		//    There is no guarantee the user has access to any test results
+		//    in this new cluster, even if it contains some of the test results
+		//    of the old cluster, which the user could see some examples of.
+		//    The failure association rule for the new cluster is one that the
+		//    user may not be allowed to see.
+		exampleClusterID := hex.EncodeToString(alg.Cluster(cfg, exampleFailure))
+		if exampleClusterID == clusterID.ID {
+			return alg.FailureAssociationRule(cfg, exampleFailure)
+		}
 	}
-	return title
+	return ""
+}
+
+// suggestedClusterTitle returns a human-readable description of the cluster,
+// using an example failure to help recover the unhashed clustering key.
+// hasAccessToGivenExample indicates if the user has permission to see the specific
+// example of the cluster (exampleFailure), or (if false) whether they can
+// only see one example (but not necessarily exampleFailure).
+// If it is false, the result of this method will not contain any aspects
+// of the test result other than the aspects which are common to all other
+// test results in the cluster (i.e. the clustering key).
+func suggestedClusterTitle(clusterID clustering.ClusterID, exampleFailure *clustering.Failure, hasAccessToGivenExample bool, cfg *compiledcfg.ProjectConfig) string {
+	// Ignore error, it is only returned if algorithm cannot be found.
+	alg, _ := algorithms.SuggestingAlgorithm(clusterID.Algorithm)
+	if alg != nil {
+		// Check the example is still in the cluster. Sometimes cluster
+		// examples are stale (e.g. because cluster configuration has
+		// changed and re-clustering is yet to be fully complete and
+		// reflected in the cluster_summaries table).
+		//
+		// If the example is stale, it cannot be used as the basis for
+		// deriving the clustering key (cluster definition) to show to
+		// the user. This is for two reasons:
+		// 1) Functionality. The clustering key derived from the example
+		//    would not be the correct clustering key for this cluster.
+		// 2) Security. The example failure provided may not be from a realm
+		//    the user has access to. As a result of a configuration change,
+		//    it may now be in a new cluster.
+		//    There is no guarantee the user has access to any test results
+		//    in this new cluster, even if it contains some of the test results
+		//    of the current cluster, which the user could see some examples of.
+		//    The failure association rule for the new cluster is one that the
+		//    user may not be allowed to see.
+		exampleClusterID := hex.EncodeToString(alg.Cluster(cfg, exampleFailure))
+		if exampleClusterID == clusterID.ID {
+			return alg.ClusterKey(cfg, exampleFailure)
+		}
+	}
+	// Fallback.
+	if hasAccessToGivenExample {
+		// The user has access to the specific test result used as an example.
+		// We are fine to disclose it; we do not have to rely on sanitising it
+		// down to the common clustering key.
+		if clusterID.IsTestNameCluster() {
+			// Fallback for old test name clusters.
+			return exampleFailure.TestID
+		}
+		if clusterID.IsFailureReasonCluster() {
+			// Fallback for old reason-based clusters.
+			return exampleFailure.Reason.PrimaryErrorMessage
+		}
+	}
+	// Fallback for all other cases.
+	return "(definition unavailable due to ongoing reclustering)"
 }
 
 func (c *clustersServer) GetReclusteringProgress(ctx context.Context, req *pb.GetReclusteringProgressRequest) (*pb.ReclusteringProgress, error) {
 	project, err := parseReclusteringProgressName(req.Name)
 	if err != nil {
 		return nil, invalidArgumentError(errors.Annotate(err, "name").Err())
+	}
+	// Getting reclustering progress is considered part of getting a cluster:
+	// whenever you retrieve a cluster, you should be able to tell if the
+	// information you are reading is up to date.
+	if err := perms.VerifyProjectPermissions(ctx, project, perms.PermGetCluster); err != nil {
+		return nil, err
 	}
 
 	progress, err := runs.ReadReclusteringProgress(ctx, project)
@@ -292,13 +406,31 @@ func (c *clustersServer) GetReclusteringProgress(ctx context.Context, req *pb.Ge
 }
 
 func (c *clustersServer) QueryClusterSummaries(ctx context.Context, req *pb.QueryClusterSummariesRequest) (*pb.QueryClusterSummariesResponse, error) {
+	if !config.ProjectRe.MatchString(req.Project) {
+		return nil, invalidArgumentError(errors.Reason("project is invalid").Err())
+	}
+
+	// TODO(b/239768873): Provide some sort of fallback for users who do not
+	// have permission to run expensive queries if no filters are applied.
+
+	// We could make an implementation that gracefully deals with the situation where the user
+	// does not have perms.PermGetRule, but there is currently no point as the Weetbix reader
+	// role currently always grants PermGetRule with PermListClusters.
+	if err := perms.VerifyProjectPermissions(ctx, req.Project, perms.PermListClusters, perms.PermExpensiveClusterQueries, perms.PermGetRule); err != nil {
+		return nil, err
+	}
+	canSeeRuleDefinition, err := perms.HasProjectPermission(ctx, req.Project, perms.PermGetRuleDefinition)
+	if err != nil {
+		return nil, err
+	}
+
 	var cfg *compiledcfg.ProjectConfig
 	var ruleset *cache.Ruleset
 	var clusters []*analysis.ClusterSummary
 	var bqErr error
 	// Parallelise call to Biquery (slow call)
 	// with the datastore/spanner calls to reduce the critical path.
-	err := parallel.FanOutIn(func(ch chan<- func() error) {
+	err = parallel.FanOutIn(func(ch chan<- func() error) {
 		ch <- func() error {
 			start := time.Now()
 			var err error
@@ -332,6 +464,11 @@ func (c *clustersServer) QueryClusterSummaries(ctx context.Context, req *pb.Quer
 			opts.OrderBy, err = aip.ParseOrderBy(req.OrderBy)
 			if err != nil {
 				bqErr = invalidArgumentError(errors.Annotate(err, "order_by").Err())
+				return nil
+			}
+			opts.Realms, err = perms.QueryRealmsNonEmpty(ctx, req.Project, nil, perms.ListTestResultsAndExonerations...)
+			if err != nil {
+				bqErr = err
 				return nil
 			}
 
@@ -374,8 +511,22 @@ func (c *clustersServer) QueryClusterSummaries(ctx context.Context, req *pb.Quer
 			ruleID := c.ClusterID.ID
 			rule := ruleset.ActiveRulesByID[ruleID]
 			if rule != nil {
-				cs.Title = rule.Rule.RuleDefinition
 				cs.Bug = createAssociatedBugPB(rule.Rule.BugID, cfg.Config)
+				if canSeeRuleDefinition {
+					cs.Title = rule.Rule.RuleDefinition
+				} else {
+					// Because the query is limited to running over the test
+					// failures the user has access to, they have permission
+					// to see the example Test ID for the cluster.
+
+					// Attempt to provide a description of the failures matched
+					// by the rule from the data the user can see, without
+					// revealing the content of the rule itself.
+					cs.Title = fmt.Sprintf("Selected failures in %s", c.ExampleTestID)
+					if c.UniqueTestIDs > 1 {
+						cs.Title += fmt.Sprintf(" (and %v more)", c.UniqueTestIDs-1)
+					}
+				}
 			} else {
 				// Rule is inactive / in process of being archived.
 				cs.Title = "(rule archived)"
@@ -387,7 +538,11 @@ func (c *clustersServer) QueryClusterSummaries(ctx context.Context, req *pb.Quer
 					PrimaryErrorMessage: c.ExampleFailureReason.StringVal,
 				},
 			}
-			cs.Title = suggestedClusterTitle(c.ClusterID, example, cfg)
+			// Because QueryClusterSummaries only reads failures the user has
+			// access to, the example is one the user has access to, and
+			// so we can use it for the title.
+			hasAccessToGivenExample := true
+			cs.Title = suggestedClusterTitle(c.ClusterID, example, hasAccessToGivenExample, cfg)
 		}
 
 		result = append(result, cs)
