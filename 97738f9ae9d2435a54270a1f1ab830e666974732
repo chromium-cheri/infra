@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d5074de_004d38fd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-08-01T18:24:11Z",
+      "side": 1,
+      "message": "Seems a unrelated bug, guess you linked the wrong bug?",
+      "revId": "97738f9ae9d2435a54270a1f1ab830e666974732",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7f8a16d_3191a91f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-08-01T18:24:11Z",
+      "side": 1,
+      "message": "SGTM % fix the bug link in commit message",
+      "revId": "97738f9ae9d2435a54270a1f1ab830e666974732",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
