@@ -177,6 +177,24 @@
       "parentUuid": "6b5c87cb_bfd82f19",
       "revId": "54c20b7d54795de0e89170bb62b5aedd99a64137",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1d14c06_59ec9606",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1434285
+      },
+      "writtenOn": "2022-08-01T19:06:28Z",
+      "side": 1,
+      "message": "https://screenshot.googleplex.com/mDvQGaFu4hCeXTR.png this is what shows up when I click `Request Details`. It looks like there might be an issue w/ `CLIENT_ID` and `CLIENT_SECRET` in my script, but after reading into it, the only way to get the correct client ID and secret would be by going into my script\u0027s Cloud console -- which I can\u0027t access because it\u0027s managed by Apps Script. I also can\u0027t make a new Cloud project and link it to this script because I apparently don\u0027t have the permissions to do so.",
+      "parentUuid": "55c43684_42f034fe",
+      "revId": "54c20b7d54795de0e89170bb62b5aedd99a64137",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
