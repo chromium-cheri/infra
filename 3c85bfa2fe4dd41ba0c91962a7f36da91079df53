@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6812875_cbe5df02",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-08-01T20:50:43Z",
+      "side": 1,
+      "message": "Please move it close to where it is used.",
+      "revId": "3c85bfa2fe4dd41ba0c91962a7f36da91079df53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6fd329a_4e1ae9d1",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-08-01T20:50:43Z",
+      "side": 1,
+      "message": "Why do you have to make this change?",
+      "revId": "3c85bfa2fe4dd41ba0c91962a7f36da91079df53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7179f55_22c4cbcc",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-08-01T20:50:43Z",
+      "side": 1,
+      "message": "We don\u0027t use \u0027:\u0027 in other handler functions.",
+      "range": {
+        "startLine": 347,
+        "startChar": 22,
+        "endLine": 347,
+        "endChar": 23
+      },
+      "revId": "3c85bfa2fe4dd41ba0c91962a7f36da91079df53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a380eb7a_59e70a70",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-08-01T20:50:43Z",
+      "side": 1,
+      "message": "Please include `r.Method` in the error message.",
+      "range": {
+        "startLine": 358,
+        "startChar": 46,
+        "endLine": 358,
+        "endChar": 47
+      },
+      "revId": "3c85bfa2fe4dd41ba0c91962a7f36da91079df53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed14bc91_9f83895a",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-08-01T20:50:43Z",
+      "side": 1,
+      "message": "Suggest we refactor the code like this:\n```\ntype decompressFunc func(context.Context, io.Reader, http.ResponseWriter) error\nallowedCompressExt :\u003d map[string]decompressFunc {\n    \u0027.gz\u0027:  decompressGZIPToBody,\n    \u0027.tgz\u0027: decompressGZIPToBody,\n    \u0027.xz\u0027:  decompressXZToBody,\n    ...\n}\n\nfunc handleDecompressGET(...) {\n  // parseURL etc.\n  \n  ext :\u003d filepath.Ext(objectName.path)\n  func, ok:\u003d allowedCompressExt[ext]\n  if !ok {\n      // respond error of unsupported extension\n  }\n  // download the compressed file here\n  \n  if err:\u003d func(ctx, res.Body, w); err!\u003dnil{\n     // log decompress error\n  }\n}\n```\n\nIn this way, we don\u0027t need the function of `decompressResponseToBody`.\n\nEdit: After looking at the implementation of the decompress functions, I think we can do further, i.e.\n\n```\ntype compressReaderFunc func(io.Reader) (io.ReadCloser, error)\n\nfunc newGZIPReader(r io.Reader) (io.ReadCloser, error) {\n  return gzip.NewReader(r)\n}\nfunc newBZ2Reader(r io.Reader) (io.ReadCloser, error) {\n  return io.NopCloser(bzip2.NewReader(r)), nil\n}\n\ncompressReaderMap :\u003d map[string]compressReaderFunc {\n  \u0027.gz\u0027: newGZIPReader,\n  \u0027.bz2\u0027: newBZ2Reader,\n  ...\n}\n\nfunc handleDecompressGET(...) {\n  // parseURL etc.\n  \n  ext :\u003d filepath.Ext(objectName.path)\n  newReader, ok:\u003d compressReaderMap[ext]\n  if !ok {\n      // respond error of unsupported extension\n  }\n  // download the compressed file here\n \n  r, err:\u003dnewReader(res.Body)\n  if err!\u003dnil{\n      // log error\n  }\n  defer r.Close()\n  \n  rMem, err:\u003d io.ReadAll(r)\n  if err!\u003dnil{\n    // handle error\n  }\n  \n  if err :\u003d decompressWrite(ctx, w, rMem); err !\u003d nil {\n    // ...\n  }\n}\n```",
+      "range": {
+        "startLine": 376,
+        "startChar": 0,
+        "endLine": 395,
+        "endChar": 2
+      },
+      "revId": "3c85bfa2fe4dd41ba0c91962a7f36da91079df53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
