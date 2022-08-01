@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f2cee7b_8c8afcc3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-08-01T18:29:46Z",
+      "side": 1,
+      "message": "My bad, the correct bug is b/240471216\n\nI mistakenly transposed the last two digits.\n\nI have updated the bug number in the CL commit message above.",
+      "parentUuid": "9d5074de_004d38fd",
+      "revId": "97738f9ae9d2435a54270a1f1ab830e666974732",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "d7f8a16d_3191a91f",
