@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc3f661b_8cee0b91",
+        "filename": "recipes/recipes/windows_image_builder/vm.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-08-01T21:38:25Z",
+      "side": 1,
+      "message": "Per convention, the field numbers should not be changed once the message type is in use: https://developers.google.com/protocol-buffers/docs/proto#assigning\n\nSo, wanted to check if you still would like to re-assign these number, instead of assigning the next available number to this new field \"version\".",
+      "revId": "d51bf6f81619110ec5314249aad72d6fffce29fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
