@@ -105,6 +105,24 @@
       "parentUuid": "e91df68b_5e87342d",
       "revId": "54c20b7d54795de0e89170bb62b5aedd99a64137",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99331dd9_614413d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2022-08-01T18:22:26Z",
+      "side": 1,
+      "message": "What are the \"very strange authentication errors\"?",
+      "parentUuid": "7744db58_5768004e",
+      "revId": "54c20b7d54795de0e89170bb62b5aedd99a64137",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
