@@ -16,6 +16,24 @@
       "message": "This somehow made builds of chromeperf \"execution_engine\" timeout after 10 min: https://ci.chromium.org/ui/p/infra-internal/builders/prod/infra-docker-images-continuous/21649/overview\n\nI think it just disturbed its code, causing the rebuild of the docker image after a long time, and `pip` for whatever reason is taking forever now.\n\nIs execution_engine still a think https://chromium.googlesource.com/infra/infra/+/refs/heads/main/chromeperf? Last actual commit was more than a year ago, and last deployment was in 2020: https://chrome-internal.googlesource.com/infradata/k8s/+/55ca8d322a9c609865be3fc1a289bcf830fde5ba\n\nThe simple solution would be to just stop building \"execution_engine\" image. Otherwise, I suspect, version requirements in https://chromium.googlesource.com/infra/infra/+/refs/heads/main/chromeperf/setup.py needs to be updated to reduce amount or work pip has to do.",
       "revId": "149a1934123a29ca32c85f73597e7ffbfa7dbf4a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62880125_77fd88b4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2022-08-02T01:47:16Z",
+      "side": 1,
+      "message": "I can\u0027t remember how to disable it properly. Is this enough? https://chromium-review.googlesource.com/c/infra/infra/+/3802258",
+      "parentUuid": "a3540906_81496f9c",
+      "revId": "149a1934123a29ca32c85f73597e7ffbfa7dbf4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
