@@ -5,6 +5,7 @@
 package main
 
 import (
+	"fmt"
 	"os"
 	"time"
 
@@ -53,7 +54,7 @@ func main() {
 	}
 	venv := env.WithWheels(wheel)
 
-	if app.ToolMode != "" {
+	if !app.Help && app.ToolMode != "" {
 		app.Must(func() error {
 			switch app.ToolMode {
 			case "install":
@@ -69,5 +70,9 @@ func main() {
 	}
 
 	app.Must(app.BuildVENV(venv))
+
+	if app.Help {
+		fmt.Println(app.Usage)
+	}
 	app.Must(app.ExecutePython())
 }
