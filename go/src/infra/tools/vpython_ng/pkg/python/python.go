@@ -99,7 +99,7 @@ func CPythonFromRelativePath(subdir string) (cipkg.Generator, error) {
 		return nil, errors.Annotate(err, "failed to get executable").Err()
 	}
 	cpythonDir := filepath.Join(filepath.Dir(path), subdir)
-	v, err := os.Open(filepath.Join(cpythonDir, ".versions", "cpython3.cipd_version"))
+	v, err := os.Open(filepath.Join(cpythonDir, ".versions", "cipd_version"))
 	if err != nil {
 		if os.IsNotExist(err) {
 			return nil, err
