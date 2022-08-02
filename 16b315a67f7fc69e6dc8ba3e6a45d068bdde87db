@@ -33,6 +33,24 @@
       "message": "Nit: Change commit to say adding a new device type. This is not a new index. right?",
       "revId": "16b315a67f7fc69e6dc8ba3e6a45d068bdde87db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "846bcef9_4204b4cd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-08-02T22:31:19Z",
+      "side": 1,
+      "message": "Ah crap, overlooked you comment.  Yeah, it\u0027s not a new index, when I first started on this I considered adding a new field.",
+      "parentUuid": "f4ebd0ed_fac65db0",
+      "revId": "16b315a67f7fc69e6dc8ba3e6a45d068bdde87db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
