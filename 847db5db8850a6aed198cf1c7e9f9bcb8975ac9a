@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1060476a_e2d17ec6",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/labstation_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-08-02T01:02:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "17ea6e11_9e0547da",
+      "revId": "847db5db8850a6aed198cf1c7e9f9bcb8975ac9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aec13c22_43c63929",
@@ -37,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1f6a976d_fde554a0",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/labstation_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-08-02T01:02:48Z",
+      "side": 1,
+      "message": "We don\u0027t care about error message of `find` run and it\u0027s also logged at run(). However, I added error message as part of log in below in case we failed at run `/usr/sbin/chromeos-cleanup-logs`.",
+      "parentUuid": "aec13c22_43c63929",
+      "revId": "847db5db8850a6aed198cf1c7e9f9bcb8975ac9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "75271d18_9a37d05a",
         "filename": "go/src/infra/cros/recovery/internal/execs/cros/labstation_execs.go",
         "patchSetId": 2
@@ -48,6 +84,24 @@
       "writtenOn": "2022-07-30T00:26:33Z",
       "side": 1,
       "message": "Same.",
+      "revId": "847db5db8850a6aed198cf1c7e9f9bcb8975ac9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c5b82b3_1bbaf231",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/labstation_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-08-02T01:02:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "75271d18_9a37d05a",
       "revId": "847db5db8850a6aed198cf1c7e9f9bcb8975ac9a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
