@@ -1,7 +1,7 @@
 create {
   verify { test: "python_test.py" }
   source { patch_version: "chromium.22" }
-  package { version_file: ".versions/cpython3.cipd_version" }
+  package { version_file: ".versions/cipd_version" }
 }
 
 create {

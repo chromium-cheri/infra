@@ -4,6 +4,7 @@ create {
     patch_version: "chromium.43"
     cpe_base_address: "cpe:/a:python:python"
   }
+  package { version_file: ".versions/cipd_version" }
 }
 
 create {

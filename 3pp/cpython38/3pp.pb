@@ -2,7 +2,7 @@ create {
   verify { test: "python_test.py" }
   source { patch_version: "chromium.24" }
   package {
-    version_file: ".versions/cpython3.cipd_version"
+    version_file: ".versions/cipd_version"
     disable_latest_ref: true
   }
 }
