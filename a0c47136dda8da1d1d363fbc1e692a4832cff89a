@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "aba44525_3ebdda9c",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-08-02T16:58:59Z",
+      "side": 1,
+      "message": "I feel that getting the size is expensive for decompress, we should just support GET only for decompress.",
+      "parentUuid": "9adaba89_7cc04a4d",
+      "revId": "a0c47136dda8da1d1d363fbc1e692a4832cff89a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9fbeccfc_3e36319f",
         "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
         "patchSetId": 13
@@ -31,6 +49,30 @@
       "writtenOn": "2022-08-02T02:31:17Z",
       "side": 1,
       "message": "I think we need to add context here, i.e. fmt.Errorf(\"new xz reader: %w\", err).",
+      "range": {
+        "startLine": 370,
+        "startChar": 14,
+        "endLine": 370,
+        "endChar": 17
+      },
+      "revId": "a0c47136dda8da1d1d363fbc1e692a4832cff89a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7fc2a61_8abe5f64",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-08-02T16:58:59Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9fbeccfc_3e36319f",
       "range": {
         "startLine": 370,
         "startChar": 14,
@@ -54,6 +96,30 @@
       "writtenOn": "2022-08-02T02:31:17Z",
       "side": 1,
       "message": "Maybe not all of the errors should be categorized as server error, e.g. to decompress a non-existent file.",
+      "range": {
+        "startLine": 407,
+        "startChar": 29,
+        "endLine": 407,
+        "endChar": 54
+      },
+      "revId": "a0c47136dda8da1d1d363fbc1e692a4832cff89a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe447efa_690767b2",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-08-02T16:58:59Z",
+      "side": 1,
+      "message": "Good catch. I need to pass on non 200 status to the client.",
+      "parentUuid": "10dd45de_a98d062e",
       "range": {
         "startLine": 407,
         "startChar": 29,

@@ -91,6 +91,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d96d79e6_a6d1cea6",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-08-02T16:58:59Z",
+      "side": 1,
+      "message": "`log.Printf` is not executed until the function returns but the `time.Since` is already executed since it is one of the parameter of `log.Printf`\n\nBelow code timed world at 0 and hello at 1.\n```\npackage main\n\nimport \"fmt\"\nimport \"time\"\n\nfunc main() {\n\tdefer fmt.Printf(\"world %s/n\", time.Now())\n\t\n\ttime.Sleep(1*time.Second)\n\t\n\tfmt.Println(\"hello %s/n\", time.Now())\n\t\n\ttime.Sleep(1*time.Second)\n}\n\n```\n\n```\nhello %s/n 2009-11-10 23:00:01 +0000 UTC m\u003d+1.000000001\nworld 2009-11-10 23:00:00 +0000 UTC m\u003d+0.000000001/n\n```",
+      "parentUuid": "f8af7179_0827eed6",
+      "revId": "3c85bfa2fe4dd41ba0c91962a7f36da91079df53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e7179f55_22c4cbcc",
         "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
         "patchSetId": 12
