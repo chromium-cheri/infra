@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1a89288_a46f8c7d",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/shared_elements/failure_table.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-08-02T01:25:56Z",
+      "side": 1,
+      "message": "nit: split imports into multiple lines",
+      "revId": "6f5faf1f16f74c30e736a3f70145a72b46f17035",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e0267ac_c8788ca7",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/shared_elements/failure_table.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-08-02T01:25:56Z",
+      "side": 1,
+      "message": "nit: extra space",
+      "revId": "6f5faf1f16f74c30e736a3f70145a72b46f17035",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
