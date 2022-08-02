@@ -14,7 +14,7 @@ import MenuItem from '@mui/material/MenuItem';
 import Select, { SelectChangeEvent } from '@mui/material/Select';
 import TextField from '@mui/material/TextField';
 
-import { readProjectConfig } from '../../services/config';
+import { getProjectsService, GetProjectConfigRequest } from '../../services/project';
 import ErrorAlert from '../error_alert/error_alert';
 
 interface Props {
@@ -87,9 +87,13 @@ const BugPicker = ({
     isError,
     data: projectConfig,
     error,
-  } = useQuery(['project', project], async () => {
-    // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
-    return await readProjectConfig(project!);
+  } = useQuery(['projectconfig', project], async () => {
+    const projectService = getProjectsService();
+    const request: GetProjectConfigRequest = {
+      // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
+      name: `projects/${encodeURIComponent(project!)}/config`,
+    };
+    return await projectService.getConfig(request);
   }, {
     enabled: project !== null && project !== undefined,
   });
