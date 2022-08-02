@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "044162da_f8135e06",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-08-02T23:44:21Z",
+      "side": 1,
+      "message": "a bit sloppy on the commit message",
+      "revId": "9aae16994a57b38604c21f6feddc5cb714a89014",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27d462e4_b9092b34",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-08-02T23:44:21Z",
+      "side": 1,
+      "message": "Suggest replacing all the %s with %q (quoted)",
+      "revId": "9aae16994a57b38604c21f6feddc5cb714a89014",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39c5a2e4_fc600f26",
+        "filename": "go/src/infra/cmd/drone-agent/internal/agent/agent.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-08-02T23:44:21Z",
+      "side": 1,
+      "message": "I think you can log through hook.agent?  is there a reason to use log package?",
+      "revId": "9aae16994a57b38604c21f6feddc5cb714a89014",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46ce3331_3cdbb146",
+        "filename": "go/src/infra/cmd/drone-agent/internal/bot/bot.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-08-02T23:44:21Z",
+      "side": 1,
+      "message": "s/wait/waiting/",
+      "range": {
+        "startLine": 46,
+        "startChar": 18,
+        "endLine": 46,
+        "endChar": 22
+      },
+      "revId": "9aae16994a57b38604c21f6feddc5cb714a89014",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
