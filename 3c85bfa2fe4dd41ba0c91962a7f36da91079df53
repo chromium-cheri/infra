@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f8af7179_0827eed6",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-08-02T02:31:17Z",
+      "side": 1,
+      "message": "\"The deferred call\u0027s arguments are evaluated immediately, but the function call is not executed until the surrounding function returns.\"\n\nhttps://go.dev/tour/flowcontrol/12\n\nSo, IIUC, `time.Since` won\u0027t execute until the function returns, which is as we expect, right?",
+      "parentUuid": "bde5508e_2b5de4ab",
+      "revId": "3c85bfa2fe4dd41ba0c91962a7f36da91079df53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e7179f55_22c4cbcc",
         "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
         "patchSetId": 12
@@ -155,6 +173,30 @@
       "side": 1,
       "message": "r.Method is embedded inside id.",
       "parentUuid": "a380eb7a_59e70a70",
+      "range": {
+        "startLine": 358,
+        "startChar": 46,
+        "endLine": 358,
+        "endChar": 47
+      },
+      "revId": "3c85bfa2fe4dd41ba0c91962a7f36da91079df53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e4764ef_ddff991a",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-08-02T02:31:17Z",
+      "side": 1,
+      "message": "Oh, you are right.",
+      "parentUuid": "aef54aa7_ff86f7bd",
       "range": {
         "startLine": 358,
         "startChar": 46,

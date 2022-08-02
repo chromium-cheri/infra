@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9adaba89_7cc04a4d",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-08-02T02:31:17Z",
+      "side": 1,
+      "message": "A side note regarding the HEAD method: Seems Nginx has a feature to convert HEAD request to GET request automatically (http://nginx.org/en/docs/http/ngx_http_proxy_module.html#proxy_cache_convert_head), that means we don\u0027t have to support HEAD in our code.\n\n(It\u0027s meaningful to support HEAD explicitly in /download because we can get metadata from GS directly. For other requests, if we in any way need to have the whole file content in memory/disk, there\u0027s not much difference between HEAD and GET. I think we can configure Nginx to handle the /download request and other requests separately to have different option.)",
+      "revId": "a0c47136dda8da1d1d363fbc1e692a4832cff89a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fbeccfc_3e36319f",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-08-02T02:31:17Z",
+      "side": 1,
+      "message": "I think we need to add context here, i.e. fmt.Errorf(\"new xz reader: %w\", err).",
+      "range": {
+        "startLine": 370,
+        "startChar": 14,
+        "endLine": 370,
+        "endChar": 17
+      },
+      "revId": "a0c47136dda8da1d1d363fbc1e692a4832cff89a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10dd45de_a98d062e",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-08-02T02:31:17Z",
+      "side": 1,
+      "message": "Maybe not all of the errors should be categorized as server error, e.g. to decompress a non-existent file.",
+      "range": {
+        "startLine": 407,
+        "startChar": 29,
+        "endLine": 407,
+        "endChar": 54
+      },
+      "revId": "a0c47136dda8da1d1d363fbc1e692a4832cff89a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
