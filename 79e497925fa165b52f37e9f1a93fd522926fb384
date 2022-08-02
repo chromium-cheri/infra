@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a13e1dad_9df9ca49",
+        "filename": "go/src/infra/appengine/gofindit/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-08-02T03:50:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d7180355_07864883",
+      "revId": "79e497925fa165b52f37e9f1a93fd522926fb384",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ca5e4a12_8819aa2b",
@@ -48,6 +66,24 @@
       "writtenOn": "2022-08-01T01:26:15Z",
       "side": 1,
       "message": "I don\u0027t think you are using this so it can be removed.",
+      "revId": "79e497925fa165b52f37e9f1a93fd522926fb384",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fbd4c74_20cac453",
+        "filename": "go/src/infra/appengine/gofindit/frontend/ui/src/components/analysis_overview/analysis_overview.test.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-08-02T03:50:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca5e4a12_8819aa2b",
       "revId": "79e497925fa165b52f37e9f1a93fd522926fb384",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4d3c6b9_dae33059",
+        "filename": "go/src/infra/appengine/gofindit/frontend/ui/src/components/analysis_overview/analysis_overview.test.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-08-02T03:50:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b3e494d_d8c7815a",
+      "revId": "79e497925fa165b52f37e9f1a93fd522926fb384",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5f99bfcf_8e029c8a",
@@ -86,6 +140,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e642ea26_8831c80b",
+        "filename": "go/src/infra/appengine/gofindit/frontend/ui/src/services/analysis_details.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-08-02T03:50:18Z",
+      "side": 1,
+      "message": "I think that should be handled in the back-end; I have added a \"BugSystem\" and \"Project\" field.\n\nUpon reflection, the front-end doesn\u0027t actually need to know the bug ID or project; it only needs to know the link text and URL target. The URL target can then be used as the key as it should be unique.",
+      "parentUuid": "5f99bfcf_8e029c8a",
+      "revId": "79e497925fa165b52f37e9f1a93fd522926fb384",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1eff54ec_ed998a12",
@@ -99,6 +171,30 @@
       "writtenOn": "2022-08-01T23:45:14Z",
       "side": 1,
       "message": "Should it be a \"/\"?",
+      "range": {
+        "startLine": 16,
+        "startChar": 45,
+        "endLine": 16,
+        "endChar": 46
+      },
+      "revId": "79e497925fa165b52f37e9f1a93fd522926fb384",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab23d9e7_8ab55341",
+        "filename": "go/src/infra/appengine/gofindit/frontend/ui/src/testing_tools/mocks/analysis_summary_mock.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-08-02T03:50:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1eff54ec_ed998a12",
       "range": {
         "startLine": 16,
         "startChar": 45,
