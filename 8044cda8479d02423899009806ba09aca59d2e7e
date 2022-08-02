@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c43543df_03078764",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-08-02T23:53:12Z",
+      "side": 1,
+      "message": "This change is NOT ready for review. Right now, it reports \u003e300 errors in the production config file, which is clearly way too high. However, I want to audit all of these errors, so I am uploading this CL without any logic to forgive known issues.",
+      "revId": "8044cda8479d02423899009806ba09aca59d2e7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
