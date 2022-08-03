@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3cc25fb_eeb47b6a",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/validateconfig/querygs/validate_faft.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-08-03T00:37:24Z",
+      "side": 1,
+      "message": "No space.",
+      "range": {
+        "startLine": 1,
+        "startChar": 30,
+        "endLine": 1,
+        "endChar": 31
+      },
+      "revId": "816087aa6e960705c9adec4f18f76c95dab568b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5926ef3_29b1f741",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/validateconfig/querygs/validate_faft.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-08-03T00:37:24Z",
+      "side": 1,
+      "message": "No need to error out here as empty faft already checked by another presubmit script with whitelist, we can just return to skip in this case.",
+      "revId": "816087aa6e960705c9adec4f18f76c95dab568b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
