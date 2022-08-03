@@ -22,6 +22,30 @@
       },
       "revId": "4be1b41780f6ee95d446cc84457386d3c0e5f868",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33c6f0b4_3ecf201e",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-08-03T23:37:06Z",
+      "side": 1,
+      "message": "It should be done in a separate CL.\n\nNot sure if it\u0027s a good idea to return it and close it by GET. I prefer this way\n\n```\nfunc foo() {\n    ...\n    res, err :\u003d downloadURL(...)\n    if err !\u003dnil {\n      ...\n    }\n    defer res.Body.Close()\n\n    // Use the res.Body here\n    ...\n}\n```",
+      "parentUuid": "29b8b838_912ce344",
+      "range": {
+        "startLine": 290,
+        "startChar": 19,
+        "endLine": 290,
+        "endChar": 27
+      },
+      "revId": "4be1b41780f6ee95d446cc84457386d3c0e5f868",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

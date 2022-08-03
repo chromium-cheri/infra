@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d1be6785_effaee15",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-08-03T23:37:06Z",
+      "side": 1,
+      "message": "As we discussed offline, we don\u0027t have to create a new error in `downloadURL`. Here, we just need to first check if err is nil or not, then check the status code of `res`.",
+      "parentUuid": "c4b231dd_a59d04ab",
+      "revId": "dcf24252bebb13d6c30a75db289fd3ea778d9e08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "21460b00_4e55c941",
         "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
         "patchSetId": 14
@@ -67,6 +85,24 @@
       "side": 1,
       "message": "I thinking we are trying to relay the non ok message to client. There shouldn\u0027t be error in reading small error message body content. But I think it\u0027s ok to log where it goes wrong? Maybe it can help debug unlikely error?",
       "parentUuid": "21460b00_4e55c941",
+      "revId": "dcf24252bebb13d6c30a75db289fd3ea778d9e08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5868488d_8e225ab6",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-08-03T23:37:06Z",
+      "side": 1,
+      "message": "Not quite understand. For example, the response is a 404, so the body might be a string of \"file foo/bar not found\". Why do we need to know the length of this message? (this branch is for non-2xx response, which body isn\u0027t the file content).",
+      "parentUuid": "77645923_e4b3f47a",
       "revId": "dcf24252bebb13d6c30a75db289fd3ea778d9e08",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
