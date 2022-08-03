@@ -34,6 +34,24 @@
       "parentUuid": "1bd04532_b5cb99f0",
       "revId": "1b520566c843827fa6f86c5f399e94733ebcd48a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e52e9672_34af482e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2022-08-03T22:59:50Z",
+      "side": 1,
+      "message": "Oh, that looks like it would also have failed if LUCI tried to deploy?",
+      "parentUuid": "4769092b_382ab596",
+      "revId": "1b520566c843827fa6f86c5f399e94733ebcd48a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
