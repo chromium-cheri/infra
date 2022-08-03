@@ -16,6 +16,24 @@
       "message": "Could we do a manual deploy to monorail-dev to take a look at how it behaves?",
       "revId": "1b520566c843827fa6f86c5f399e94733ebcd48a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4769092b_382ab596",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-08-03T20:29:49Z",
+      "side": 1,
+      "message": "Whomp whomp\n\n```\n  File \"/base/data/home/apps/s~monorail-dev/50736-44b45f7-tainted-dtu-cloud-logging.445483644257441096/lib/google/cloud/logging/client.py\", line 21, in \u003cmodule\u003e\n    from google.cloud.logging import _gapic\n  File \"/base/data/home/apps/s~monorail-dev/50736-44b45f7-tainted-dtu-cloud-logging.445483644257441096/lib/google/cloud/logging/_gapic.py\", line 20, in \u003cmodule\u003e\n    from google.cloud.logging_v2.gapic.config_service_v2_client import ConfigServiceV2Client\n  File \"/base/data/home/apps/s~monorail-dev/50736-44b45f7-tainted-dtu-cloud-logging.445483644257441096/lib/google/cloud/logging_v2/__init__.py\", line 17, in \u003cmodule\u003e\n    from google.cloud.logging_v2 import types\n  File \"/base/data/home/apps/s~monorail-dev/50736-44b45f7-tainted-dtu-cloud-logging.445483644257441096/lib/google/cloud/logging_v2/types.py\", line 18, in \u003cmodule\u003e\n    from google.api import distribution_pb2\n  File \"/base/data/home/apps/s~monorail-dev/50736-44b45f7-tainted-dtu-cloud-logging.445483644257441096/lib/google/api/distribution_pb2.py\", line 42, in \u003cmodule\u003e\n    google_dot_protobuf_dot_timestamp__pb2.DESCRIPTOR,\nTypeError: __init__() got an unexpected keyword argument \u0027serialized_options\u0027\n```",
+      "parentUuid": "1bd04532_b5cb99f0",
+      "revId": "1b520566c843827fa6f86c5f399e94733ebcd48a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
