@@ -12,7 +12,7 @@ from __future__ import print_function
 from __future__ import division
 from __future__ import absolute_import
 
-import logging
+import google.cloud.logging
 import webapp2
 from werkzeug.middleware import dispatcher
 
@@ -24,6 +24,10 @@ import registerpages
 from framework import sorting
 from services import api_svc_v1
 from services import service_manager
+
+
+client = google.cloud.logging.Client()
+client.setup_logging()
 
 
 services = service_manager.set_up_services()
