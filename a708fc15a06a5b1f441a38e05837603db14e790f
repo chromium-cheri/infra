@@ -16,6 +16,24 @@
       "message": "Were you able to test this command?",
       "revId": "a708fc15a06a5b1f441a38e05837603db14e790f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a564cbc_7f7de9f4",
+        "filename": "go/src/infra/appengine/poros/taskspb/createasset_handler.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1545038
+      },
+      "writtenOn": "2022-08-03T01:48:02Z",
+      "side": 1,
+      "message": "Hi Xiang, yes I was able to test both the deploy commands as well as the purge commands. You may verify by running this Api end point: curl -X POST https://poros-dev.appspot.com/prpc/poros.AssetInstance/TriggerAssetDeletion. \n\nFacing any issues?",
+      "parentUuid": "53ba3a0f_6221dfde",
+      "revId": "a708fc15a06a5b1f441a38e05837603db14e790f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
