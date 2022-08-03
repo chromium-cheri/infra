@@ -70,6 +70,24 @@
       "parentUuid": "e52e9672_34af482e",
       "revId": "1b520566c843827fa6f86c5f399e94733ebcd48a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b483892_e6ec6f98",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-08-03T23:51:40Z",
+      "side": 1,
+      "message": "I tried deploying with `threadsafe: true` and it worked fine. I think Google Cloud logging uses a background thread to handle the logging requests. I\u0027m gonna hold off on this change until after we\u0027re in Python 3.",
+      "parentUuid": "75b376b6_c6e99386",
+      "revId": "1b520566c843827fa6f86c5f399e94733ebcd48a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
