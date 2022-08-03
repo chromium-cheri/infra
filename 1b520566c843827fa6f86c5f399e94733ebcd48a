@@ -52,6 +52,24 @@
       "parentUuid": "4769092b_382ab596",
       "revId": "1b520566c843827fa6f86c5f399e94733ebcd48a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75b376b6_c6e99386",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-08-03T23:38:17Z",
+      "side": 1,
+      "message": "I wondered why this fails but the import works fine in monitoring.py. My best guess was that gae_ts_mon/__init__.py does some import magic to make protobuf work better. So I moved the import after `import gae_ts_mon` and I got a different stack trace:\n\n```\nThread running after request. Creation traceback:\n  File \"/base/alloc/tmpfs/dynamic_runtimes/python27g/37d7493bf3d9e599/python27/python27_lib/versions/1/google/appengine/runtime/runtime.py\", line 165, in HandleRequest\n    error)\n  File \"/base/alloc/tmpfs/dynamic_runtimes/python27g/37d7493bf3d9e599/python27/python27_lib/versions/1/google/appengine/runtime/wsgi.py\", line 339, in HandleRequest\n    return WsgiRequest(environ, handler_name, url, post_data, error).Handle()\n  File \"/base/alloc/tmpfs/dynamic_runtimes/python27g/37d7493bf3d9e599/python27/python27_lib/versions/1/google/appengine/runtime/wsgi.py\", line 238, in Handle\n    handler \u003d _config_handle.add_wsgi_middleware(self._LoadHandler())\n  File \"/base/alloc/tmpfs/dynamic_runtimes/python27g/37d7493bf3d9e599/python27/python27_lib/versions/1/google/appengine/runtime/wsgi.py\", line 309, in _LoadHandler\n    handler, path, err \u003d LoadObject(self._handler)\n  File \"/base/alloc/tmpfs/dynamic_runtimes/python27g/37d7493bf3d9e599/python27/python27_lib/versions/1/google/appengine/runtime/wsgi.py\", line 83, in LoadObject\n    obj \u003d __import__(path[0])\n  File \"/base/data/home/apps/s~monorail-dev/50758-aaad623-tainted-dtu-cloud-logging.445486903752116075/monorailapp.py\", line 60, in \u003cmodule\u003e\n    client.setup_logging()\n  File \"/base/data/home/apps/s~monorail-dev/50758-aaad623-tainted-dtu-cloud-logging.445486903752116075/lib/google/cloud/logging/client.py\", line 399, in setup_logging\n    handler \u003d self.get_default_handler(**kw)\n  File \"/base/data/home/apps/s~monorail-dev/50758-aaad623-tainted-dtu-cloud-logging.445486903752116075/lib/google/cloud/logging/client.py\", line 370, in get_default_handler\n    return AppEngineHandler(self, **kw)\n  File \"/base/data/home/apps/s~monorail-dev/50758-aaad623-tainted-dtu-cloud-logging.445486903752116075/lib/google/cloud/logging/handlers/app_engine.py\", line 64, in __init__\n    self.transport \u003d transport(client, name)\n  File \"/base/data/home/apps/s~monorail-dev/50758-aaad623-tainted-dtu-cloud-logging.445486903752116075/lib/google/cloud/logging/handlers/transports/background_thread.py\", line 315, in __init__\n    self.worker.start()\n  File \"/base/data/home/apps/s~monorail-dev/50758-aaad623-tainted-dtu-cloud-logging.445486903752116075/lib/google/cloud/logging/handlers/transports/background_thread.py\", line 172, in start\n    self._thread.start()\n  File \"/base/alloc/tmpfs/dynamic_runtimes/python27g/37d7493bf3d9e599/python27/python27_dist/lib/python2.7/threading.py\", line 749, in start\n    _start_new_thread(self.__bootstrap, ())\n  File \"/base/alloc/tmpfs/dynamic_runtimes/python27g/37d7493bf3d9e599/python27/python27_lib/versions/1/google/appengine/runtime/runtime.py\", line 81, in StartNewThread\n    return base_start_new_thread(Run, ())\n```",
+      "parentUuid": "e52e9672_34af482e",
+      "revId": "1b520566c843827fa6f86c5f399e94733ebcd48a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
