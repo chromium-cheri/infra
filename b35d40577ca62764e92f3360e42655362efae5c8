@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60dd9d3f_030e43df",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1360284
+      },
+      "writtenOn": "2022-08-03T00:46:22Z",
+      "side": 1,
+      "message": "When uploading this CL, the presubmits told me to run `git cl format --no-clang-format`, but when I ran that command it did nothing. I had to ignore the presubmit failure to upload.",
+      "revId": "b35d40577ca62764e92f3360e42655362efae5c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db19f15f_960608ac",
+        "filename": "go/src/infra/cros/recovery/tlw/models.pb.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 3379,
+      "author": {
+        "id": 1360284
+      },
+      "writtenOn": "2022-08-03T00:46:22Z",
+      "side": 1,
+      "message": "I have no idea why these values changed. Should I revert this stuff?",
+      "range": {
+        "startLine": 3379,
+        "startChar": 1,
+        "endLine": 3379,
+        "endChar": 43
+      },
+      "revId": "b35d40577ca62764e92f3360e42655362efae5c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
