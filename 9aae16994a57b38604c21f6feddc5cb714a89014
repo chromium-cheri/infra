@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9dc636c6_d6ba1756",
+        "filename": "go/src/infra/cmd/drone-agent/internal/agent/agent.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-08-03T00:04:08Z",
+      "side": 1,
+      "message": "Ack. But just curious, what\u0027s the point to user the logger of agent? Why log package doesn\u0027t work?",
+      "parentUuid": "39c5a2e4_fc600f26",
+      "revId": "9aae16994a57b38604c21f6feddc5cb714a89014",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "46ce3331_3cdbb146",
         "filename": "go/src/infra/cmd/drone-agent/internal/bot/bot.go",
         "patchSetId": 2
