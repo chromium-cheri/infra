@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fa323be_3ddc0f04",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/components/bug_picker/bug_picker.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-08-03T07:18:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "771e3128_955388e2",
+      "revId": "7564709759b5fb3db6bc4734bc05a3bce66b8d0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4b867bc4_5401ba7f",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-08-02T06:43:43Z",
       "side": 1,
       "message": "should we change this to `!!project`?",
+      "revId": "7564709759b5fb3db6bc4734bc05a3bce66b8d0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ef2149c_cdb2ecda",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/components/bug_picker/bug_picker.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-08-03T07:18:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b867bc4_5401ba7f",
       "revId": "7564709759b5fb3db6bc4734bc05a3bce66b8d0c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
