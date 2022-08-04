@@ -33,6 +33,23 @@
       "message": "lgtm",
       "revId": "5e3942b52d2972637bd293eb78e5eb98c1ea0b45",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3f7f5c0_7e97a28d",
+        "filename": "go/src/infra/cmd/mac_toolchain/package.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1540893
+      },
+      "writtenOn": "2022-08-04T18:26:49Z",
+      "side": 1,
+      "message": "lgtm but have we tested this on a try job?",
+      "revId": "5e3942b52d2972637bd293eb78e5eb98c1ea0b45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
