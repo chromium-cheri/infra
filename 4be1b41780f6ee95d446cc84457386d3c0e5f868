@@ -46,6 +46,30 @@
       },
       "revId": "4be1b41780f6ee95d446cc84457386d3c0e5f868",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d3d26ca_ac93a090",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-08-04T16:58:12Z",
+      "side": 1,
+      "message": "Please ignore my above comments.\n\nI think there can be some ways to resolve the problem that returning both tarReader and res.Body which are on different level.\n\n1) Create a new struct to change tarReader to a io.ReadCloser, so we can close `res.Body` by closing the new struct, i.e.\n\n```\nfunc newTarHTTPReader(r *http.Response) *tarHTTPReader{\n  return \u0026tarHTTPReader{tar.NewReader(r.Body), r.Body}\n}\n\ntype tarHTTPReader struct {\n  tar.Reader\n  r io.Closer\n}\n\nfunc (t *tarHTTPReader) Close() error {\n  return t.r.Close()\n}\n\n// So here you can return a tarHTTPReader instead of tar.Reader \ntarReader, err:\u003d handleExtractHEAD(...)\nif err!\u003dnil{\n  ...\n}\ndefer tarReader.Close()\n\n```\n\n2) Merge handleExtractGET and handleExtractHEAD into one function, e.g. handleExtract and pass different io.Writer for writing headers and body, i.e.\n\n```\nfunc handleExtract(ctx context.Context, hw io.Writer, bw io.Writer, ...) {\n  // write headers to hw\n  extractTarAndWriterHeaders(.., hw, ...)\n  // write body to bw\n  io.Copy(bw, tarReader)\n}\n\n// Then we pass different combinations of hw and bw according to the request method\nhw :\u003d http.ResponseWriter\nswitch r.Method{\ncase GET:\n  bw:\u003d hw\ncase HEAD:\n  bw:\u003dio.Discard // io.Discard is like `/dev/null` \ndefault:\n  ...\n}\n```\n3) Like #2, merge handleExtractGET and handleExtractHEAD into handleExtract and pass r.Method as a parameter. (Also don\u0027t need the switch on r.Method. If you still want the switch, you could change the parameter to a boolean, e.g. `wantBody`), i.e.\n```\nif r.Method \u003d\u003dGET || r.Method\u003d\u003dHEAD {\n  handleExtract(..., r.Method, ...)\n} else {\n  // bad method\n}\n\nfunc handleExtract(..., method string, ...) {\n  ...\n  // writer header here\n  if method \u003d\u003d GET {\n    io.Copy(...)\n  }\n}\n```\n\nPersonally, I prefer #3 since it is easier to understand.",
+      "parentUuid": "33c6f0b4_3ecf201e",
+      "range": {
+        "startLine": 290,
+        "startChar": 19,
+        "endLine": 290,
+        "endChar": 27
+      },
+      "revId": "4be1b41780f6ee95d446cc84457386d3c0e5f868",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
