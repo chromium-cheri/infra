@@ -63,10 +63,10 @@ export function GetSelectMenuOptions(optionsList: string[]): SelectMenuOption[] 
       return 'Windows';
     } else if (/Android/.test(userAgent)) {
       return 'Android';
-    } else if (/Linux/.test(platform)) {
-      return 'Linux';
     } else if (/\bCrOS\b/.test(userAgent)) {
       return 'Chrome OS';
+    } else if (/Linux/.test(platform)) {
+      return 'Linux';
     }
 
     return 'Unknown / Other';
