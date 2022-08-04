@@ -70,6 +70,30 @@
       },
       "revId": "4be1b41780f6ee95d446cc84457386d3c0e5f868",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fdedf3b_a5e55bd8",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-08-04T20:07:57Z",
+      "side": 1,
+      "message": "1) looks cool but so fancy. creating a struct with tarReader and Body seems like cheating. \n\nI\u0027ve added wantBody bool to either close body in HEAD or close in GET",
+      "parentUuid": "5d3d26ca_ac93a090",
+      "range": {
+        "startLine": 290,
+        "startChar": 19,
+        "endLine": 290,
+        "endChar": 27
+      },
+      "revId": "4be1b41780f6ee95d446cc84457386d3c0e5f868",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
