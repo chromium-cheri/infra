@@ -155,13 +155,17 @@ func (c *getTestPlanRun) Run(a subcommands.Application, args []string, env subco
 			log.Print(err)
 			return 6
 		}
-	} else {
+	} else if len(gerritChanges) > 0 {
 		log.Printf("Reading local manifest from %s", c.manifestFile)
 		repoToSrcRootMap, err := manifestutil.GetRepoToRemoteBranchToSourceRootFromFile(c.manifestFile)
 		if err != nil {
 			log.Print(err)
 			return 9
 		}
+		repoToSrcRoot = &repoToSrcRootMap
+	} else {
+		// No need to map non-existent Gerrit changes to path.
+		repoToSrcRootMap := make(map[string]map[string]string)
 		repoToSrcRoot = &repoToSrcRootMap
 	}
 
