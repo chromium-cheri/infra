@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d7fb35d_1255b6c7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-08-04T20:11:29Z",
+      "side": 1,
+      "message": "You can also do `logging.info(\u0027log message\u0027, extras\u003d{key: value})` if you enable `setup_logging()`. I think that\u0027s what we\u0027ll want to do going forward, since it\u0027s a simpler syntax and will probably link the structured log to the request log. But I had trouble doing the setup in Python 2 in https://crrev.com/c/3805434",
+      "revId": "0c50d55f390e45b6912e0a0d4ac5f996183cd9d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba61f712_e62cf4a0",
+        "filename": "appengine/monorail/framework/monitoring.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-08-04T20:11:29Z",
+      "side": 1,
+      "message": "I saw in Pantheon that:\n* The existing structured logs are categorized as `Global -\u003e request_log`.\n* Actual request logs are categorized as `GAE Application -\u003e appengine.googleapis.com/request_log`.\n* ChromiumDash Python logs are categorized as `GAE Application -\u003e python`.\n\nSince this isn\u0027t a request log, I renamed it to `python`, which will put it under `Global -\u003e python`.",
+      "range": {
+        "startLine": 49,
+        "startChar": 36,
+        "endLine": 49,
+        "endChar": 42
+      },
+      "revId": "0c50d55f390e45b6912e0a0d4ac5f996183cd9d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b7745c4_6627666e",
+        "filename": "appengine/monorail/services/caches.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-08-04T20:11:29Z",
+      "side": 1,
+      "message": "Realized that this log isn\u0027t actually specific to memcache, but is rather keys that are not in the DB. So not super sure how to categorize this.",
+      "range": {
+        "startLine": 263,
+        "startChar": 27,
+        "endLine": 263,
+        "endChar": 38
+      },
+      "revId": "0c50d55f390e45b6912e0a0d4ac5f996183cd9d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "273f5f7f_13e0d076",
+        "filename": "appengine/monorail/services/caches.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-08-04T20:11:29Z",
+      "side": 1,
+      "message": "I was thinking we want to give the types some kind of structure or hierarchy. Maybe the naming scheme should be something like `memcache.delete` instead?",
+      "range": {
+        "startLine": 349,
+        "startChar": 25,
+        "endLine": 349,
+        "endChar": 39
+      },
+      "revId": "0c50d55f390e45b6912e0a0d4ac5f996183cd9d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
