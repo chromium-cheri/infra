@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "380ed2e9_3ca73568",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/helper.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2022-08-04T19:35:47Z",
+      "side": 1,
+      "message": "I added in this filter and the one below incase we just wanted to only publish these tables. If not this can be removed and all tables will publish.",
+      "revId": "d74bfed803685c81efd606257e13cb496a2a67d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da1f2a43_ac163bf9",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/pubsub_component.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2022-08-04T19:35:47Z",
+      "side": 1,
+      "message": "This will fail every time other than the first run for each topic. Unlikely it\u0027ll add much latency but we may want to remove this and create the topics manually before submitting the CL and remove this line.",
+      "revId": "d74bfed803685c81efd606257e13cb496a2a67d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
