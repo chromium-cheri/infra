@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43fd306d_4635fa25",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-08-04T00:13:51Z",
+      "side": 1,
+      "message": "lgtm but you will need some kind of transitional patch in order to put the two repos into a consistent state for the migration.",
+      "revId": "e58a23219c1dd6c5134b90fd9549f05367d4331f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
