@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e01bda4d_8c402ad8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-08-05T23:05:03Z",
+      "side": 1,
+      "message": "Yeah, it makes an AssertionError to a custom exception.",
+      "parentUuid": "b63ad9b5_dcccfaa4",
+      "revId": "461e48076e69e0d929defbd8e57ddd28419d8c04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2b3beaa9_b7c23233",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-08-05T22:42:34Z",
       "side": 1,
       "message": "Is this empty line intended?",
+      "revId": "461e48076e69e0d929defbd8e57ddd28419d8c04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "827ad33b_8d7f51f3",
+        "filename": "appengine/cr-buildbucket/swarming.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-08-05T23:05:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b3beaa9_b7c23233",
       "revId": "461e48076e69e0d929defbd8e57ddd28419d8c04",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

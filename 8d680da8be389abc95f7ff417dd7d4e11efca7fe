@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10c41e5d_67b4a9c1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-08-05T23:05:03Z",
+      "side": 1,
+      "message": "somehow the CR+1 got lost after uploading a new patchset to add a unit test. maybe it\u0027s a new feature in gerrit....",
+      "revId": "8d680da8be389abc95f7ff417dd7d4e11efca7fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
