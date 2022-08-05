@@ -22,6 +22,30 @@
       },
       "revId": "97178c7aa87734293c6175dd764984fa242d26e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "970297af_d2841c56",
+        "filename": ".gitignore",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2022-08-05T16:14:28Z",
+      "side": 1,
+      "message": "still having issues with adding my ~/go folder to GOPATH, but I figured out how to allow Intellij to compile code without either of these.",
+      "parentUuid": "a72a4a20_697870f5",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 23
+      },
+      "revId": "97178c7aa87734293c6175dd764984fa242d26e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
