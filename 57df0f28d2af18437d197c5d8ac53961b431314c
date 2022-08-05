@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e52380f_3d7da431",
+        "filename": "go/src/infra/cmd/drone-agent/internal/agent/agent.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-08-05T01:24:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e699d70f_a4b8b60e",
+      "revId": "57df0f28d2af18437d197c5d8ac53961b431314c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "62397941_06e87209",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-08-02T23:57:06Z",
       "side": 1,
       "message": "Running un-owned goroutines is discouraged.  Can this be reworked into\n\n1. terminate all bots\n2. Wait for all terminate or timeout\n3. kill all bots\n\nwithout the goroutine?",
+      "revId": "57df0f28d2af18437d197c5d8ac53961b431314c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e251efc_239d206c",
+        "filename": "go/src/infra/cmd/drone-agent/internal/bot/signal.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-08-05T01:24:23Z",
+      "side": 1,
+      "message": "It\u0027s not easy to do it because the drone agent doesn\u0027t have the bot process ID. And the operation on bots are via Bot interface which only has Drain() and Terminate(), so we have to add a Kill function.",
+      "parentUuid": "62397941_06e87209",
       "revId": "57df0f28d2af18437d197c5d8ac53961b431314c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
