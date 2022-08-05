@@ -12,11 +12,13 @@ import TableRow from '@mui/material/TableRow';
 import { AssociatedBug, SuspectRange } from '../../services/analysis_details';
 import { PlainTable } from '../plain_table/plain_table';
 
+import { linkToBuild } from '../../tools/link_constructors';
+
 export interface AnalysisSummary {
-  id: number;
+  id: string;
   status: string;
   failureType: string;
-  buildID: number;
+  buildID: string;
   builder: string;
   suspectRange: SuspectRange;
   bugs: AssociatedBug[];
@@ -42,7 +44,7 @@ export const AnalysisOverview = ({ analysis }: Props) => {
             <TableCell>{analysis.id}</TableCell>
             <TableCell variant='head'>Buildbucket ID</TableCell>
             <TableCell>
-              <a href={`${analysis.buildID}`}>{analysis.buildID}</a>
+              <a href={linkToBuild(analysis.buildID)}>{analysis.buildID}</a>
             </TableCell>
           </TableRow>
           <TableRow>
