@@ -16,6 +16,23 @@
       "message": "Garry, this CL fixes the logic with rebooting Servo V3.\n\nThe exec \"cros_validate_uptime\" succeeds if the uptime is greater than the threshold. We need an inverse of this, so that the uptime check throws an error if uptime is greater than the threshold, and kick-off the reboot if uptime is greater.\n\nThis CL makes this change. \n\nCan you please review this? ",
       "revId": "3f28fb397caca0a0c33345cf5c740af5639b5e8c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "160ed182_3ec87e8e",
+        "filename": "go/src/infra/cros/recovery/config/config_servo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-08-05T22:08:01Z",
+      "side": 1,
+      "message": "Assuming you want use it as a condition instead of a dependency? Otherwise if `Servo_v3 uptime is long` fails, `Servo_v3 uptime is not long` will fail(due to dependency failure) and triggered a reboot.\n\nOptional nit: refactor validateUptime() since it somewhat confusing as labstation use it but wants it validate at least up for 6 hours while what we want here is not up for more than 96 hours. So we can have it take `min_duration` and/or `max_duration` as ExecExtraArgs, and based on what args is provided to determine different logic.(e.g. if min_duration provided then we return error if current_dur \u003c min_duration, and if max_duration provided then we return error if current_dur \u003e max_duration).",
+      "revId": "3f28fb397caca0a0c33345cf5c740af5639b5e8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
