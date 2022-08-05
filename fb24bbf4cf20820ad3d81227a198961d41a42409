@@ -100,6 +100,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e1fa16bb_d0c59e85",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 427,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-08-05T23:00:17Z",
+      "side": 1,
+      "message": "More details regarding my previous comment:\n\n```\nfunc handle...() {\n  res, err:\u003d downloadURL(ctx, reqURL)\n  if err!\u003dnil{\n    return\n  }\n  ...\n}\n\n# Also pass the reqID as a parameter\nfunc downloadURL(...) {\n  ...\n  res, err :\u003d http.DefaultClient.Do(req)\n  if err !\u003d nil {\n    return nil, fmt.Errorf(\"download %q: %w\", reqURL, err)\n  }\n\t\n  if res.Status !\u003d http.StatusOK {\n    errStr :\u003d fmt.Sprintf(\"upstream %q response %d\", reqURL, res.Status)\n    // read response body and append to the error message somehow.\n    http.Error(..., errStr)\n    log.Printf(errStr)\n    return nil, errors.New(errStr)\n  }\n  return res, nil\n}\n```",
+      "parentUuid": "b8191316_6ad9ffd8",
+      "range": {
+        "startLine": 409,
+        "startChar": 0,
+        "endLine": 427,
+        "endChar": 2
+      },
+      "revId": "fb24bbf4cf20820ad3d81227a198961d41a42409",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c5eb9fb9_57982e3e",
         "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
         "patchSetId": 18
