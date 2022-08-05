@@ -1,0 +1,181 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cb4e027_5055dace",
+        "filename": "go/src/infra/appengine/gofindit/frontend/handlers/api/analysis_details.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-08-05T08:17:01Z",
+      "side": 1,
+      "message": "Is there any reasons that you choose \"PrimeSuspect\" instead of just \"Suspect\"?",
+      "range": {
+        "startLine": 48,
+        "startChar": 5,
+        "endLine": 48,
+        "endChar": 17
+      },
+      "revId": "c33dcb9f115b06080d93c5ab13f645ebb6cf08ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf341d69_0cf69b86",
+        "filename": "go/src/infra/appengine/gofindit/frontend/handlers/api/analysis_details.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-08-05T08:17:01Z",
+      "side": 1,
+      "message": "Perhaps it would help to put some comments explaining those fields",
+      "revId": "c33dcb9f115b06080d93c5ab13f645ebb6cf08ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca352f99_25a35b88",
+        "filename": "go/src/infra/appengine/gofindit/frontend/handlers/api/analysis_details.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-08-05T08:17:01Z",
+      "side": 1,
+      "message": "Perhaps you want to add some tests for this?",
+      "revId": "c33dcb9f115b06080d93c5ab13f645ebb6cf08ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a27dd49_4245c6bc",
+        "filename": "go/src/infra/appengine/gofindit/frontend/handlers/api/analysis_details.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-08-05T08:17:01Z",
+      "side": 1,
+      "message": "nits: I don\u0027t think you need \"else\" here",
+      "range": {
+        "startLine": 116,
+        "startChar": 4,
+        "endLine": 116,
+        "endChar": 8
+      },
+      "revId": "c33dcb9f115b06080d93c5ab13f645ebb6cf08ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ebc5c9a_9d78ebab",
+        "filename": "go/src/infra/appengine/gofindit/frontend/handlers/api/analysis_details.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-08-05T08:17:01Z",
+      "side": 1,
+      "message": "Should it be a NotFound instead?",
+      "range": {
+        "startLine": 117,
+        "startChar": 102,
+        "endLine": 117,
+        "endChar": 118
+      },
+      "revId": "c33dcb9f115b06080d93c5ab13f645ebb6cf08ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e85245a_d1b4b9e7",
+        "filename": "go/src/infra/appengine/gofindit/frontend/handlers/api/analysis_details.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-08-05T08:17:01Z",
+      "side": 1,
+      "message": "If we don\u0027t treat ErrNoSuchEntity separately (as commented below), we can just check for err !\u003d nil here",
+      "revId": "c33dcb9f115b06080d93c5ab13f645ebb6cf08ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d4140f4_744f7b37",
+        "filename": "go/src/infra/appengine/gofindit/frontend/handlers/api/analysis_details.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-08-05T08:17:01Z",
+      "side": 1,
+      "message": "Would it be easier not to treat the ErrNoSuchEntity case separately? I mean even if it is ErrNoSuchEntity, we can return nil, error?",
+      "revId": "c33dcb9f115b06080d93c5ab13f645ebb6cf08ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f804671c_00f88df5",
+        "filename": "go/src/infra/appengine/gofindit/frontend/handlers/api/analysis_details.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-08-05T08:17:01Z",
+      "side": 1,
+      "message": "We already have something like this: https://source.corp.google.com/chromium_infra/go/src/infra/appengine/gofindit/server/gofindit_server.go;l\u003d52\n\nIs it possible to refactor and reuse the function somehow?",
+      "revId": "c33dcb9f115b06080d93c5ab13f645ebb6cf08ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f351511_88d9e2c0",
+        "filename": "go/src/infra/appengine/gofindit/frontend/ui/src/components/heuristic_analysis_table/heuristic_analysis_table_row/heuristic_analysis_table_row.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-08-05T08:17:01Z",
+      "side": 1,
+      "message": "Perhaps \"getCommitShortHash\"?",
+      "range": {
+        "startLine": 16,
+        "startChar": 6,
+        "endLine": 16,
+        "endChar": 23
+      },
+      "revId": "c33dcb9f115b06080d93c5ab13f645ebb6cf08ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
