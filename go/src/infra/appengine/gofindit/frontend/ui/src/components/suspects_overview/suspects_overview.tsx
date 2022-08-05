@@ -12,10 +12,10 @@ import TableContainer from '@mui/material/TableContainer';
 import TableHead from '@mui/material/TableHead';
 import TableRow from '@mui/material/TableRow';
 
-import { SuspectSummary } from '../../services/analysis_details';
+import { PrimeSuspect } from '../../services/analysis_details';
 
 interface Props {
-  suspects: SuspectSummary[];
+  suspects: PrimeSuspect[];
 }
 
 export const SuspectsOverview = ({ suspects }: Props) => {

@@ -28,7 +28,7 @@
   border-top: 1px solid lightgray;
   border-top-left-radius: 0.5rem;
   border-top-right-radius: 0.5rem;
-  background-color: lightgray;
+  background-color: gainsboro;
   opacity: 80%;
 }
 
@@ -39,6 +39,16 @@
 .roundedTab.Mui-selected {
   background-color: transparent;
   opacity: 100%;
+}
+
+.roundedTab:disabled{
+  background: repeating-linear-gradient(
+    135deg,
+    gainsboro,
+    gainsboro 1rem,
+    lightgray 1rem,
+    lightgray 2rem
+  )
 }
 
 .tabPanel {

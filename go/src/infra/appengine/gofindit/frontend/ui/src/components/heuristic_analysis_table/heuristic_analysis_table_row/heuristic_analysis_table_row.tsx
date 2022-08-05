@@ -2,6 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+import './heuristic_analysis_table_row.css';
+
 import TableCell from '@mui/material/TableCell';
 import TableRow from '@mui/material/TableRow';
 
@@ -11,6 +13,10 @@ interface Props {
   suspect: HeuristicSuspect;
 }
 
+const getCommitNickname = (commitID: string) => {
+  return commitID.substring(0, 7);
+};
+
 export const HeuristicAnalysisTableRow = ({ suspect }: Props) => {
   const { commitID, reviewURL, score, confidence, justification } = suspect;
   const reasonCount = justification.length;
@@ -18,11 +24,16 @@ export const HeuristicAnalysisTableRow = ({ suspect }: Props) => {
   return (
     <>
       <TableRow data-testid='heuristic_analysis_table_row'>
-        <TableCell rowSpan={reasonCount}>
-          <a href={reviewURL}>{commitID}: [TODO: Get title of commit]</a>
+        <TableCell rowSpan={reasonCount} className='overviewCell'>
+          <a href={reviewURL}>
+            {getCommitNickname(commitID)}
+            {/* TODO: Get title of commit */}
+          </a>
         </TableCell>
-        <TableCell rowSpan={reasonCount}>{confidence}</TableCell>
-        <TableCell rowSpan={reasonCount} align='right'>
+        <TableCell rowSpan={reasonCount} className='overviewCell'>
+          {confidence}
+        </TableCell>
+        <TableCell rowSpan={reasonCount} className='overviewCell' align='right'>
           {score}
         </TableCell>
         {reasonCount > 0 && <TableCell>{justification[0]}</TableCell>}

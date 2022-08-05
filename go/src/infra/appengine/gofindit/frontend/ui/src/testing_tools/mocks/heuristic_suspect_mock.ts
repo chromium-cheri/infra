@@ -8,7 +8,7 @@ export const getMockHeuristicSuspect = (commitID: string): HeuristicSuspect => {
   return {
     commitID: commitID,
     reviewURL: 'https://chromium-review.googlesource.com/placeholder/+12341223',
-    score: 15,
+    score: '15',
     confidence: 'HIGH',
     justification: [
       'The file "dir/a/b/x.cc" was added and it was in the failure log.',
