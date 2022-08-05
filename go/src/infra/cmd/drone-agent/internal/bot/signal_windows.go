@@ -11,3 +11,7 @@ package bot
 func (b realBot) Terminate() error {
 	panic("windows not supported")
 }
+
+func (b realBot) Kill() {
+	panic("windows not supported")
+}

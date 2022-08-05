@@ -7,6 +7,7 @@ package state
 import (
 	"log"
 	"sync"
+	"time"
 
 	"infra/cmd/drone-agent/internal/bot"
 )
@@ -95,6 +96,7 @@ func runBotForDUT(h ControllerHook, dutID string, s dutSignals) {
 			close(wait)
 		}()
 		var stop bool
+		var killTimer *time.Timer
 	listenForSignals:
 		for {
 			select {
@@ -104,7 +106,11 @@ func runBotForDUT(h ControllerHook, dutID string, s dutSignals) {
 			case <-s.terminate:
 				_ = b.Terminate()
 				stop = true
+				killTimer = time.AfterFunc(GraceInterval, b.Kill)
 			case <-wait:
+				if killTimer != nil && !killTimer.Stop() {
+					<-killTimer.C
+				}
 				break listenForSignals
 			}
 		}

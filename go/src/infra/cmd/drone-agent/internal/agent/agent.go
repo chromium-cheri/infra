@@ -209,7 +209,6 @@ func (a *Agent) reportDrone(ctx context.Context, s stateInterface) error {
 	switch rs := res.GetStatus(); rs {
 	case api.ReportDroneResponse_OK:
 	case api.ReportDroneResponse_UNKNOWN_UUID:
-		s.TerminateAll()
 		return fatalError{reason: "queen returned UNKNOWN_UUID"}
 	default:
 		return errors.Reason("report to queen: got unexpected status %v", rs).Err()
