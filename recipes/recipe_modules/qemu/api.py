@@ -297,8 +297,17 @@ class QEMUAPI(recipe_api.RecipeApi):
           cmd=[
               'python3',
               self.resource('qmp.py'), '-c', 'system_powerdown', '-s', QMP_HOST
-          ])
-      return True
+          ],
+          stdout=self.m.json.output())
+      resp = res.stdout
+      if 'Error' in resp['return'] and \
+          'Connection refused' in resp['return']['Error']:
+        # If we cannot connect to the VM. It should be down
+        return True
+      if 'Error' not in resp['return']:
+        # If we send the powerdown signal successfully
+        return True
+      return False
     except Exception:
       # Failed to power down. Is it already powered down?
       # avoid raising exception
