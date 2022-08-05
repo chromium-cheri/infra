@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d4bcd90_efd1992e",
+        "filename": "appengine/monorail/api/monorail_servicer.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2022-08-05T00:32:15Z",
+      "side": 1,
+      "message": "nit: add TODO(https://crbug.com/1346473)",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 20
+      },
+      "revId": "319e0b42c3c7323feaa907a275109ce4562c481d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1f1b9d4_33b10441",
+        "filename": "appengine/monorail/api/v3/monorail_servicer.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2022-08-05T00:32:15Z",
+      "side": 1,
+      "message": "nit: add TODO(https://crbug.com/1346473)",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 20
+      },
+      "revId": "319e0b42c3c7323feaa907a275109ce4562c481d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

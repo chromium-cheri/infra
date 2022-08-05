@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1076cfd_642aebaf",
+        "filename": "appengine/monorail/api/monorail_servicer.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2022-08-05T00:32:15Z",
+      "side": 0,
+      "message": "nit: It\u0027s better to exclude unrelated changes here and other places.",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 38
+      },
+      "revId": "53ae687c9a5557138ffe070b62759ebf19cd0cfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
