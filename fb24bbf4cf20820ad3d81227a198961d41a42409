@@ -16,6 +16,109 @@
       "message": "merged extract HEAD and GET",
       "revId": "fb24bbf4cf20820ad3d81227a198961d41a42409",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32f0f05d_09805151",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-08-05T22:07:29Z",
+      "side": 1,
+      "message": "We defer the call of it above, so it ensures that the body will be closed after we run the current function. There\u0027s no need to defer it again here.",
+      "revId": "fb24bbf4cf20820ad3d81227a198961d41a42409",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90d4730d_7cdba62b",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-08-05T22:07:29Z",
+      "side": 1,
+      "message": "If we want to expose the error message of `/download`, we can \n```\nupstreamErr, err :\u003d io.ReadAll(res.Body)\nif err!\u003dnil{\n  upstreamErr \u003d fmt.Sprintf(\"failed to read response of %q: %s\", reqURL, err)\n}\nerrStr :\u003d fmt.Sprintf(\"%s %s respond non 200 status: %s\", reqID, reqURL, upstreamErr)\nhttp.Error(w, errStr, res.StatusCode)\nlog.Printf(errStr)\n```",
+      "range": {
+        "startLine": 273,
+        "startChar": 0,
+        "endLine": 277,
+        "endChar": 3
+      },
+      "revId": "fb24bbf4cf20820ad3d81227a198961d41a42409",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89e2b150_c66dfee2",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-08-05T22:07:29Z",
+      "side": 1,
+      "message": "Use `if ... else` instead?",
+      "revId": "fb24bbf4cf20820ad3d81227a198961d41a42409",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8191316_6ad9ffd8",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 427,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-08-05T22:07:29Z",
+      "side": 1,
+      "message": "This part of code shows up twice in both /extract and /decompress. I suggest merging the status code check into `downloadURL`, i.e.\n```\nfunc downloadURL(...) {\n  // Existing code of downloadURL\n  ...\n  if res.Status !\u003d http.StatusOK {\n    // read response body and construct the new error message\n    return nil, err\n  }\n  return res, nil\n}\n```",
+      "range": {
+        "startLine": 409,
+        "startChar": 0,
+        "endLine": 427,
+        "endChar": 2
+      },
+      "revId": "fb24bbf4cf20820ad3d81227a198961d41a42409",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5eb9fb9_57982e3e",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 447,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-08-05T22:07:29Z",
+      "side": 1,
+      "message": "Not consistent with else.",
+      "range": {
+        "startLine": 447,
+        "startChar": 16,
+        "endLine": 447,
+        "endChar": 17
+      },
+      "revId": "fb24bbf4cf20820ad3d81227a198961d41a42409",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
