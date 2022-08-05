@@ -43,6 +43,8 @@ from __future__ import absolute_import
 import collections
 import logging
 
+import google.cloud.logging
+
 from framework import jsonfeed
 from framework import sql
 
@@ -119,11 +121,23 @@ class CacheManager(object):
   def StoreInvalidateRows(self, cnxn, kind, keys):
     """Store rows to let all jobs know to invalidate the given keys."""
     assert kind in INVALIDATE_KIND_VALUES
+    logging_client = google.cloud.logging.Client()
+    logger = logging_client.logger('python')
+    logger.log_struct(
+        {
+            'log_type': 'invalidate/rows',
+            'kind': kind,
+            'count': len(keys),
+            'keys': str(keys),
+        })
     self.invalidate_tbl.InsertRows(
         cnxn, ['kind', 'cache_key'], [(kind, key) for key in keys])
 
   def StoreInvalidateAll(self, cnxn, kind):
     """Store a value to tell all jobs to invalidate all items of this kind."""
+    logging_client = google.cloud.logging.Client()
+    logger = logging_client.logger('python')
+    logger.log_struct({'log_type': 'invalidate/all', 'kind': kind})
     last_timestep = self.invalidate_tbl.InsertRow(
         cnxn, kind=kind, cache_key=INVALIDATE_ALL_KEYS)
     self.invalidate_tbl.Delete(
