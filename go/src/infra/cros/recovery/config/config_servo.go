@@ -173,9 +173,10 @@ func servoRepairPlan() *Plan {
 				},
 				ExecName: "servo_servod_port_present",
 			},
-			"Servo_v3 uptime is not long": {
+			"Servo_v3 uptime is long": {
 				Docs: []string{
-					"If servo_v3 is running longer than 96h it can have some issue.",
+					"Check whether servo v3 has been up for longer than ",
+					"a threshold duration that is typically 96 hours.",
 				},
 				Conditions: []string{
 					"Is servo_v3 used",
@@ -184,6 +185,19 @@ func servoRepairPlan() *Plan {
 				ExecExtraArgs: []string{
 					"max_duration:96h",
 				},
+			},
+			"Servo_v3 uptime is not long": {
+				Docs: []string{
+					"If servo_v3 has been running for too long, it can run ",
+					"into problems. We execute a reboot to remedy this.",
+				},
+				Conditions: []string{
+					"Is servo_v3 used",
+				},
+				Dependencies: []string{
+					"Servo_v3 uptime is long",
+				},
+				ExecName: "sample_fail",
 				RecoveryActions: []string{
 					"Simple reboot and wait",
 				},
