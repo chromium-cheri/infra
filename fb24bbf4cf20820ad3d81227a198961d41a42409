@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9857caf7_c872dbd9",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-08-05T23:25:37Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "32f0f05d_09805151",
+      "revId": "fb24bbf4cf20820ad3d81227a198961d41a42409",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "90d4730d_7cdba62b",
@@ -58,6 +76,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9973563_f1e0f8c4",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-08-05T23:25:37Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "90d4730d_7cdba62b",
+      "range": {
+        "startLine": 273,
+        "startChar": 0,
+        "endLine": 277,
+        "endChar": 3
+      },
+      "revId": "fb24bbf4cf20820ad3d81227a198961d41a42409",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "89e2b150_c66dfee2",
@@ -71,6 +113,24 @@
       "writtenOn": "2022-08-05T22:07:29Z",
       "side": 1,
       "message": "Use `if ... else` instead?",
+      "revId": "fb24bbf4cf20820ad3d81227a198961d41a42409",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96bfb314_b9f476b7",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-08-05T23:25:37Z",
+      "side": 1,
+      "message": "I\u0027d prefer using switch to stay consistent in overall download, extract, decompress handler functions.",
+      "parentUuid": "89e2b150_c66dfee2",
       "revId": "fb24bbf4cf20820ad3d81227a198961d41a42409",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -122,6 +182,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6ab8895_ac4a7155",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 427,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-08-05T23:25:37Z",
+      "side": 1,
+      "message": "Ack. I closed the body inside the `res.Status !\u003d http.StatusOK` to avoid creating new error.",
+      "parentUuid": "e1fa16bb_d0c59e85",
+      "range": {
+        "startLine": 409,
+        "startChar": 0,
+        "endLine": 427,
+        "endChar": 2
+      },
+      "revId": "fb24bbf4cf20820ad3d81227a198961d41a42409",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c5eb9fb9_57982e3e",
@@ -135,6 +219,30 @@
       "writtenOn": "2022-08-05T22:07:29Z",
       "side": 1,
       "message": "Not consistent with else.",
+      "range": {
+        "startLine": 447,
+        "startChar": 16,
+        "endLine": 447,
+        "endChar": 17
+      },
+      "revId": "fb24bbf4cf20820ad3d81227a198961d41a42409",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31deef03_ee5ae2fa",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 447,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-08-05T23:25:37Z",
+      "side": 1,
+      "message": "I am amazed how you are able to catch this Congbin.",
+      "parentUuid": "c5eb9fb9_57982e3e",
       "range": {
         "startLine": 447,
         "startChar": 16,
