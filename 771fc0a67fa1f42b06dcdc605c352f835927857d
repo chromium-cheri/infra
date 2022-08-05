@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "019abe6b_c3344946",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1516607
+      },
+      "writtenOn": "2022-08-05T16:55:33Z",
+      "side": 1,
+      "message": "Started led job with `release_tot_builds_snapshot` experiment enabled and using `hardtmad-238345610-test` CIPD package with these changes: https://chromeos-swarming.appspot.com/task?id\u003d5c87a8f7cad69c10",
+      "revId": "771fc0a67fa1f42b06dcdc605c352f835927857d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
