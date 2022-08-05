@@ -55,6 +55,9 @@ func (b *FakeBot) Stop() {
 	b.StopWith(nil)
 }
 
+// Kill implements Bot.
+func (b *FakeBot) Kill() {}
+
 // StopWith stops the "bot process" with an error to be returned from Wait.
 func (b *FakeBot) StopWith(err error) {
 	b.m.Lock()
