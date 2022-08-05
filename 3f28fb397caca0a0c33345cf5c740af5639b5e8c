@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "656cddbc_f194839d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-08-05T21:31:06Z",
+      "side": 1,
+      "message": "Garry, this CL fixes the logic with rebooting Servo V3.\n\nThe exec \"cros_validate_uptime\" succeeds if the uptime is greater than the threshold. We need an inverse of this, so that the uptime check throws an error if uptime is greater than the threshold, and kick-off the reboot if uptime is greater.\n\nThis CL makes this change. \n\nCan you please review this? ",
+      "revId": "3f28fb397caca0a0c33345cf5c740af5639b5e8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
