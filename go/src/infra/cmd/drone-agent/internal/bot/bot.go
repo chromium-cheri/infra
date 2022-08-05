@@ -31,6 +31,8 @@ type Bot interface {
 	// Terminate terminates the bot with SIGTERM.  Swarming bots handle
 	// SIGTERM by aborting the currently running task and exiting.
 	Terminate() error
+	// Kill force kills the processes of bot and all its descendants.
+	Kill()
 }
 
 type realBot struct {
