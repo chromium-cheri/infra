@@ -17,16 +17,16 @@ export const getAnalysisDetails = async (
 };
 
 export interface AnalysisDetails {
-  id: number;
+  id: string;
   status: string;
+  buildID: string;
   failureType: string;
-  buildID: number;
   builder: string;
   suspectRange: SuspectRange;
   bugs: AssociatedBug[];
   revertChangeList: ChangeListDetails;
-  suspects: SuspectSummary[];
-  heuristicAnalysis: HeuristicSuspect[];
+  primeSuspects: PrimeSuspect[];
+  heuristicResults: HeuristicDetails;
 }
 
 export interface SuspectRange {
@@ -34,10 +34,15 @@ export interface SuspectRange {
   url: string;
 }
 
+export interface HeuristicDetails {
+  isComplete: boolean;
+  suspects: HeuristicSuspect[];
+}
+
 export interface HeuristicSuspect {
   commitID: string;
   reviewURL: string;
-  score: number;
+  score: string;
   confidence: string;
   justification: string[];
 }
@@ -50,7 +55,7 @@ export interface ChangeListDetails {
   commitPosition: string;
 }
 
-export interface SuspectSummary {
+export interface PrimeSuspect {
   id: string;
   title: string;
   url: string;

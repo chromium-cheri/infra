@@ -2,9 +2,9 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-import { SuspectSummary } from '../../services/analysis_details';
+import { PrimeSuspect } from '../../services/analysis_details';
 
-export const getMockSuspectSummary = (id: string): SuspectSummary => {
+export const getMockPrimeSuspect = (id: string): PrimeSuspect => {
   return {
     id: id,
     title: `Mock suspect CL ${id}`,
