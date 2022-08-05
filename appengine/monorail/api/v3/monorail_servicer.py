@@ -21,7 +21,8 @@ from google.appengine.api import users
 from google.appengine.api import app_identity
 from google.protobuf import json_format
 from components.prpc import codes
-from components.prpc import server
+# TODO(crbug.com/1346473): expose _PRPC_TO_HTTP_STATUS
+from components.prpc import server_base
 
 from framework import monitoring
 
@@ -54,7 +55,7 @@ SERVICE_ACCOUNT_DOMAIN = 'gserviceaccount.com'
 
 def ConvertPRPCStatusToHTTPStatus(context):
   """pRPC uses internal codes 0..16, but we want to report HTTP codes."""
-  return server._PRPC_TO_HTTP_STATUS.get(context._code, 500)
+  return server_base._PRPC_TO_HTTP_STATUS.get(context._code, 500)
 
 
 def PRPCMethod(func):
