@@ -16,6 +16,23 @@
       "message": "IIUC this is essentially changing an AssertionError to a custom exception, and then ignoring that exception when syncing with the swarming task?\n\nI think that should be ok, though this kind of exceptional control flow stuff always makes me nervous (I don\u0027t have a better suggestion though).",
       "revId": "461e48076e69e0d929defbd8e57ddd28419d8c04",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b3beaa9_b7c23233",
+        "filename": "appengine/cr-buildbucket/swarming.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-08-05T22:42:34Z",
+      "side": 1,
+      "message": "Is this empty line intended?",
+      "revId": "461e48076e69e0d929defbd8e57ddd28419d8c04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
