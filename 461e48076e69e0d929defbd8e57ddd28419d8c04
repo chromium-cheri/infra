@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b63ad9b5_dcccfaa4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-08-05T22:27:26Z",
+      "side": 1,
+      "message": "IIUC this is essentially changing an AssertionError to a custom exception, and then ignoring that exception when syncing with the swarming task?\n\nI think that should be ok, though this kind of exceptional control flow stuff always makes me nervous (I don\u0027t have a better suggestion though).",
+      "revId": "461e48076e69e0d929defbd8e57ddd28419d8c04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
