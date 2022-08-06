@@ -7,7 +7,6 @@ package cros
 import (
 	"context"
 	"fmt"
-	"strings"
 	"time"
 
 	"go.chromium.org/luci/common/errors"
@@ -31,25 +30,32 @@ func cleanTmpOwnerRequestExec(ctx context.Context, info *execs.ExecInfo) error {
 	return errors.Annotate(err, "clear tpm owner request").Err()
 }
 
-// validateUptime validate that host is up for more than 6 hours.
+// validateUptime validate that host is up for more than a threshold
+// number of hours.
 func validateUptime(ctx context.Context, info *execs.ExecInfo) error {
-	maxUptime := minLabstationUptime
-	for _, arg := range info.ActionArgs {
-		if strings.HasPrefix(arg, "max_duration:") {
-			d, err := time.ParseDuration(strings.Split(arg, ":")[1])
-			if err != nil {
-				return errors.Annotate(err, "validate uptime: parse action args").Err()
-			}
-			maxUptime = d
+	argsMap := info.GetActionArgs(ctx)
+	thresholdUptime := minLabstationUptime
+	duration := argsMap.AsString(ctx, "duration", "")
+	if duration != "" {
+		var err error
+		thresholdUptime, err = time.ParseDuration(duration)
+		if err != nil {
+			return errors.Annotate(err, "validate uptime").Err()
 		}
 	}
+	atMost, atLeast := "atmost", "atleast"
+	thresholdType := argsMap.AsString(ctx, "type", atLeast)
 	dur, err := uptime(ctx, info.DefaultRunner())
 	if err != nil {
 		return errors.Annotate(err, "validate uptime").Err()
 	}
-	if *dur < maxUptime {
-		return errors.Reason("validate uptime: only %s is up", dur).Err()
+	if thresholdType == atLeast && *dur < thresholdUptime {
+		return errors.Reason("validate uptime: up for only %s, whereas threshold is %s", dur, thresholdUptime).Err()
 	}
+	if thresholdType == atMost && *dur >= thresholdUptime {
+		return errors.Reason("validate uptime: up for %s whereas threshold is %s", dur, thresholdUptime).Err()
+	}
+	log.Debugf(ctx, "Validate Uptime: current uptime: %s, threshold: %s, threshold type: %s", dur, thresholdUptime, thresholdType)
 	return nil
 }
 
