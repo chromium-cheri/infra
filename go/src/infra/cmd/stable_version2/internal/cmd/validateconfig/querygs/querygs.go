@@ -14,6 +14,7 @@ import (
 	"unicode"
 
 	"github.com/golang/protobuf/jsonpb"
+	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/gcloud/gs"
 	"go.chromium.org/luci/common/logging"
 
@@ -155,6 +156,9 @@ func (r *Reader) ValidateConfig(ctx context.Context, sv *labPlatform.StableVersi
 	if sv == nil {
 		return nil, fmt.Errorf("Reader::ValidateConfig: config file cannot be nil")
 	}
+	if len(sv.GetFirmware()) != 0 {
+		return nil, errors.Reason(`the firmware stanza is no longer used. Use the "faft" stanza instead.`).Err()
+	}
 	// use the CrOS keys in the sv file to seed the reader.
 	for _, item := range sv.GetCros() {
 		bt := item.GetKey().GetBuildTarget().GetName()
@@ -174,33 +178,6 @@ func (r *Reader) ValidateConfig(ctx context.Context, sv *labPlatform.StableVersi
 			continue
 		}
 		cfgCrosVersions[combined] = version
-	}
-	for _, item := range sv.GetFirmware() {
-		bt := item.GetKey().GetBuildTarget().GetName()
-		model := item.GetKey().GetModelId().GetValue()
-		cfgVersion := item.GetVersion()
-
-		if !isLowercase(bt) || !isLowercase(model) {
-			out.NonLowercaseEntries = append(out.NonLowercaseEntries, fmt.Sprintf("%s;%s", bt, model))
-			continue
-		}
-
-		cfgCrosVersion, ok := cfgCrosVersions[fmt.Sprintf("%s;%s", bt, model)]
-		if !ok {
-			out.FailedToLookup = append(out.FailedToLookup, &BoardModel{bt, model})
-			continue
-		}
-
-		realVersion, err := r.getFirmwareVersion(ctx, bt, model, cfgCrosVersion)
-
-		if err != nil {
-			out.FailedToLookup = append(out.FailedToLookup, &BoardModel{bt, model})
-			continue
-		}
-		if cfgVersion != realVersion {
-			out.InvalidVersions = append(out.InvalidVersions, &VersionMismatch{bt, model, realVersion, cfgVersion})
-			continue
-		}
 	}
 	// Confirm that all faft firmware bundles exist.
 	for _, item := range sv.GetFaft() {
