@@ -7,7 +7,6 @@ package cros
 import (
 	"context"
 	"fmt"
-	"strings"
 	"time"
 
 	"go.chromium.org/luci/common/errors"
@@ -31,25 +30,38 @@ func cleanTmpOwnerRequestExec(ctx context.Context, info *execs.ExecInfo) error {
 	return errors.Annotate(err, "clear tpm owner request").Err()
 }
 
-// validateUptime validate that host is up for more than 6 hours.
+// validateUptime validate that host is up for more than a threshold
+// number of hours.
 func validateUptime(ctx context.Context, info *execs.ExecInfo) error {
-	maxUptime := minLabstationUptime
-	for _, arg := range info.ActionArgs {
-		if strings.HasPrefix(arg, "max_duration:") {
-			d, err := time.ParseDuration(strings.Split(arg, ":")[1])
+	argsMap := info.GetActionArgs(ctx)
+	// Default value, in case config does not contain this param.
+	thresholdUptime := minLabstationUptime
+	lessThan, moreThan, durationType := "less_than", "more_than", "more_than"
+	duration := argsMap.AsString(ctx, moreThan, "")
+	if duration == "" {
+		// If config does not contain "more_than", it means
+		// "less_than".
+		durationType = lessThan
+		duration := argsMap.AsString(ctx, lessThan, "")
+		if duration != "" {
+			var err error
+			thresholdUptime, err = time.ParseDuration(duration)
 			if err != nil {
-				return errors.Annotate(err, "validate uptime: parse action args").Err()
+				return errors.Annotate(err, "validate uptime").Err()
 			}
-			maxUptime = d
 		}
 	}
 	dur, err := uptime(ctx, info.DefaultRunner())
 	if err != nil {
 		return errors.Annotate(err, "validate uptime").Err()
 	}
-	if *dur < maxUptime {
-		return errors.Reason("validate uptime: only %s is up", dur).Err()
+	if durationType == moreThan && *dur < thresholdUptime {
+		return errors.Reason("validate uptime: uptime %s is less than threshold %s", dur, thresholdUptime).Err()
 	}
+	if durationType == lessThan && *dur > thresholdUptime {
+		return errors.Reason("validate uptime: uptime %s exceeds threshold %s", dur, thresholdUptime).Err()
+	}
+	log.Debugf(ctx, "Validate Uptime: current uptime: %s, threshold: %s, duration type: %s: All good.", dur, thresholdUptime, durationType)
 	return nil
 }
 
