@@ -112,7 +112,8 @@ func LabstationRepairConfig() *Configuration {
 					"labstation_uptime_6_hours": {
 						ExecName: "cros_validate_uptime",
 						ExecExtraArgs: []string{
-							"max_duration:6h",
+							"duration:6h",
+							"type:atleast",
 						},
 					},
 					"Remove reboot requests": {
