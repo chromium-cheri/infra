@@ -182,7 +182,8 @@ func servoRepairPlan() *Plan {
 				},
 				ExecName: "cros_validate_uptime",
 				ExecExtraArgs: []string{
-					"max_duration:96h",
+					"duration:96h",
+					"type:atmost",
 				},
 				RecoveryActions: []string{
 					"Simple reboot and wait",
