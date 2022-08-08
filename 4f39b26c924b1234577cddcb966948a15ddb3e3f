@@ -16,6 +16,24 @@
       "message": "Just a thought -- we seem to have all sorts of formats in use for this version file. I see:\n\n\u003cpackage name\u003e.version\n\u003cpackage name\u003e.cipd_version\n\nand now this one would just be cipd.version. It might be nice to settle on one format, and I\u0027m also wondering how this file is used / located at install time?",
       "revId": "4f39b26c924b1234577cddcb966948a15ddb3e3f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5eaef93_048931b8",
+        "filename": "3pp/cmake/3pp.pb",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1356118
+      },
+      "writtenOn": "2022-08-08T13:38:27Z",
+      "side": 1,
+      "message": "This was a typo—I meant `cmake.version`.\n\nI used to have complaints from people that things didn\u0027t compile and it was because they hadn\u0027t updated their environment, so I specify version file paths in the file that gets processed into an ensure file and have a utility that checks the installed version against the expected version.\n\nhttps://cs.opensource.google/pigweed/pigweed/+/main:pw_env_setup/py/pw_env_setup/cipd_setup/pigweed.json\n\n`*.version` seems more common that `*.cipd_version` in the Chromium 3pp repository but Fuchsia seems to prefer `*.cipd_version`. I don\u0027t object to changing any of these from one to the other.",
+      "parentUuid": "3b2468fb_8978e298",
+      "revId": "4f39b26c924b1234577cddcb966948a15ddb3e3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
