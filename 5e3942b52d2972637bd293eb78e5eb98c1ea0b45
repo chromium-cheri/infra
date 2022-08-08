@@ -50,6 +50,24 @@
       "message": "lgtm but have we tested this on a try job?",
       "revId": "5e3942b52d2972637bd293eb78e5eb98c1ea0b45",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a31ed77_6113caa4",
+        "filename": "go/src/infra/cmd/mac_toolchain/package.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1116294
+      },
+      "writtenOn": "2022-08-08T20:48:44Z",
+      "side": 1,
+      "message": "I tested this with a locally created version of beta 4 (named 14A5284g_2 and 14A5284g_3)",
+      "parentUuid": "d3f7f5c0_7e97a28d",
+      "revId": "5e3942b52d2972637bd293eb78e5eb98c1ea0b45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
