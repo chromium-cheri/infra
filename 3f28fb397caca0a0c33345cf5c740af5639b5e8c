@@ -33,6 +33,24 @@
       "message": "Assuming you want use it as a condition instead of a dependency? Otherwise if `Servo_v3 uptime is long` fails, `Servo_v3 uptime is not long` will fail(due to dependency failure) and triggered a reboot.\n\nOptional nit: refactor validateUptime() since it somewhat confusing as labstation use it but wants it validate at least up for 6 hours while what we want here is not up for more than 96 hours. So we can have it take `min_duration` and/or `max_duration` as ExecExtraArgs, and based on what args is provided to determine different logic.(e.g. if min_duration provided then we return error if current_dur \u003c min_duration, and if max_duration provided then we return error if current_dur \u003e max_duration).",
       "revId": "3f28fb397caca0a0c33345cf5c740af5639b5e8c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4727e310_928cf88f",
+        "filename": "go/src/infra/cros/recovery/config/config_servo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-08-08T18:00:20Z",
+      "side": 1,
+      "message": "Thanks Garry, yes, I had made that logical error with the condition and dependencies. \n\nI have updated the validateUptime() exec as you had suggested.\n\nI realized that after this, the config for servo V3 does not need any change, and managing the configs for servo V3 and labstation uptimes becomes much simpler.",
+      "parentUuid": "160ed182_3ec87e8e",
+      "revId": "3f28fb397caca0a0c33345cf5c740af5639b5e8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
