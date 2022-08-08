@@ -16,6 +16,63 @@
       "message": "Feel free to add any other reviewers who should have eyes on this.",
       "revId": "a10689c2a3abb6277080169be0bb39d4a6a7be20",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2e79719_e4a8b468",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-08-08T17:26:06Z",
+      "side": 1,
+      "message": "lgtm % nits",
+      "revId": "a10689c2a3abb6277080169be0bb39d4a6a7be20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47bf7355_60e18fa3",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/pubsub_component.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-08-08T17:26:06Z",
+      "side": 1,
+      "message": "Copyright?",
+      "revId": "a10689c2a3abb6277080169be0bb39d4a6a7be20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3affc59b_b55c5e30",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/pubsub_component.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-08-08T17:26:06Z",
+      "side": 1,
+      "message": "for a function\u0027s comment, it\u0027s recommended to be one line, e.g.\n\n// publishToTopic upload objects to a given pub/sub topic.\n//\n// It retrieves ...",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 35
+      },
+      "revId": "a10689c2a3abb6277080169be0bb39d4a6a7be20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
