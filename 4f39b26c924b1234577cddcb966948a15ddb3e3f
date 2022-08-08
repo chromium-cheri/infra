@@ -34,6 +34,24 @@
       "parentUuid": "3b2468fb_8978e298",
       "revId": "4f39b26c924b1234577cddcb966948a15ddb3e3f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56f86bdb_1f452d29",
+        "filename": "3pp/cmake/3pp.pb",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-08-08T23:52:47Z",
+      "side": 1,
+      "message": "We\u0027ve made a start towards standardizing on \u003cpackage\u003e.cipd_version (see https://chromium-review.googlesource.com/c/infra/infra/+/3802264 for example) ; I\u0027d prefer if we use that going forward.",
+      "parentUuid": "e5eaef93_048931b8",
+      "revId": "4f39b26c924b1234577cddcb966948a15ddb3e3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
