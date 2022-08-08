@@ -7,7 +7,6 @@ package cros
 import (
 	"context"
 	"fmt"
-	"strings"
 	"time"
 
 	"go.chromium.org/luci/common/errors"
@@ -31,25 +30,40 @@ func cleanTmpOwnerRequestExec(ctx context.Context, info *execs.ExecInfo) error {
 	return errors.Annotate(err, "clear tpm owner request").Err()
 }
 
-// validateUptime validate that host is up for more than 6 hours.
+// validateUptime validate that host is up for more than a threshold
+// number of hours.
 func validateUptime(ctx context.Context, info *execs.ExecInfo) error {
-	maxUptime := minLabstationUptime
-	for _, arg := range info.ActionArgs {
-		if strings.HasPrefix(arg, "max_duration:") {
-			d, err := time.ParseDuration(strings.Split(arg, ":")[1])
-			if err != nil {
-				return errors.Annotate(err, "validate uptime: parse action args").Err()
-			}
-			maxUptime = d
+	argsMap := info.GetActionArgs(ctx)
+	// Default value, in case config does not contain this param.
+	thresholdUptime := minLabstationUptime
+	maxDuration, minDuration, durationType := "max_duration", "min_duration", "max_duration"
+	duration := argsMap.AsString(ctx, maxDuration, "")
+	if duration == "" {
+		// If config does not contain "max_duration", we look-up for
+		// "min_duration".
+		durationType = minDuration
+		duration = argsMap.AsString(ctx, minDuration, "")
+	}
+	if duration != "" {
+		var err error
+		thresholdUptime, err = time.ParseDuration(duration)
+		if err != nil {
+			return errors.Annotate(err, "validate uptime").Err()
 		}
 	}
+	// if neither max_duration nor min_duration is specified, we
+	// default to minDuration, and use the default thresholdUptime
 	dur, err := uptime(ctx, info.DefaultRunner())
 	if err != nil {
 		return errors.Annotate(err, "validate uptime").Err()
 	}
-	if *dur < maxUptime {
-		return errors.Reason("validate uptime: only %s is up", dur).Err()
+	if durationType == minDuration && *dur < thresholdUptime {
+		return errors.Reason("validate uptime: uptime %s is less than the expected threshold %s", dur, thresholdUptime).Err()
 	}
+	if durationType == maxDuration && *dur >= thresholdUptime {
+		return errors.Reason("validate uptime: uptime %s equals or exceeds the expected threshold %s", dur, thresholdUptime).Err()
+	}
+	log.Debugf(ctx, "Validate Uptime: current uptime: %s, threshold: %s, duration type: %s: All good.", dur, thresholdUptime, durationType)
 	return nil
 }
 
