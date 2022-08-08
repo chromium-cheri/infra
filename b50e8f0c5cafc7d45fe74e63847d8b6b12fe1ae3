@@ -16,6 +16,40 @@
       "message": "This change require a cpython built after crrev/c/3802264 landed. Keep vpython3.8 as an example of a minimal vpython implementation.",
       "revId": "b50e8f0c5cafc7d45fe74e63847d8b6b12fe1ae3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07c2613c_484b8a07",
+        "filename": "go/src/infra/tools/vpython_ng/cmd/vpython/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-08-08T06:36:50Z",
+      "side": 1,
+      "message": "I think this should just be \"python\". Python 2.7 is not installed as python2.exe on Windows, only as python.exe.",
+      "revId": "b50e8f0c5cafc7d45fe74e63847d8b6b12fe1ae3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d87b4909_25e7eb3f",
+        "filename": "go/src/infra/tools/vpython_ng/cmd/vpython/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-08-08T06:36:50Z",
+      "side": 1,
+      "message": "If I understand correctly we don\u0027t return early here, so that we can also run python --help and print its usage?\n\nIf so, I think a comment would help clarify that.",
+      "revId": "b50e8f0c5cafc7d45fe74e63847d8b6b12fe1ae3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
