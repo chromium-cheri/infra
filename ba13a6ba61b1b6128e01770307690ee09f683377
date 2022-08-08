@@ -1,6 +1,30 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2733ded_d36a7f98",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-08-08T20:52:58Z",
+      "side": 1,
+      "message": "\u003e \"firwmare\" is a possible misspelling of \"firmware\".\n\nPlease fix.",
+      "parentUuid": "269ccbc2_ce45c2ec",
+      "range": {
+        "startLine": 7,
+        "startChar": 29,
+        "endLine": 7,
+        "endChar": 37
+      },
+      "revId": "ba13a6ba61b1b6128e01770307690ee09f683377",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "84f5a245_41975d9c",
@@ -14,6 +38,23 @@
       "writtenOn": "2022-08-08T20:48:09Z",
       "side": 1,
       "message": "PTAL (removed out of date test)",
+      "revId": "ba13a6ba61b1b6128e01770307690ee09f683377",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78be83e4_428b4ccc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-08-08T20:52:58Z",
+      "side": 1,
+      "message": "SGTM % fix the typo in commit message",
       "revId": "ba13a6ba61b1b6128e01770307690ee09f683377",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
