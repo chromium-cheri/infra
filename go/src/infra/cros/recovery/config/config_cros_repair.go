@@ -5,8 +5,17 @@
 package config
 
 import (
+	"fmt"
+
 	"google.golang.org/protobuf/types/known/durationpb"
 )
+
+// chartOSName is stable version for chart devices.
+// It is used until new stable version tool is ready.
+// TODO(b:216192539): need to merge it to versioner.
+const chartOSName = "scarlet-release/R102-14695.107.0"
+
+var chartOSNameArg = fmt.Sprintf("os_name:%s", chartOSName)
 
 func crosRepairPlan() *Plan {
 	return &Plan{
@@ -16,6 +25,7 @@ func crosRepairPlan() *Plan {
 			"Device is SSHable",
 			"Verify internal storage",
 			"Check if last provision was good",
+			"Check if OS on stable version for camerabox tablet",
 			"Verify system info",
 			"Python is present",
 			"Verify that device is not enrolled",
@@ -2031,6 +2041,38 @@ func crosRepairActions() map[string]*Action {
 				"sku_number:FAKE-SKU",
 			},
 			AllowFailAfterRecovery: true,
+		},
+		"is_camerabox_tablet_pool": {
+			Docs: []string{
+				"Verify device is in camerabox_tablet pool.",
+			},
+			ExecName: "dut_is_in_pool",
+			ExecExtraArgs: []string{
+				"camerabox_tablet",
+			},
+		},
+		"Check if OS on stable version for camerabox tablet": {
+			Docs: []string{
+				"Check if the camerabox tablet os is the same as stable version",
+			},
+			Dependencies: []string{
+				"Internal storage is responsive",
+				"Read OS version",
+			},
+			Conditions: []string{
+				"is_camerabox_tablet_pool",
+			},
+			ExecName: "cros_is_on_stable_version",
+			RecoveryActions: []string{
+				"install_camerabox_tablet_os",
+			},
+		},
+		"install_camerabox_tablet_os": {
+			Docs:          []string{"Install "},
+			Conditions:    []string{"is_camerabox_tablet_pool"},
+			ExecName:      "cros_provision",
+			ExecExtraArgs: []string{chartOSNameArg},
+			ExecTimeout:   &durationpb.Duration{Seconds: 3600},
 		},
 	}
 }
