@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97c9a2f4_ede76435",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-08-08T11:00:18Z",
+      "side": 1,
+      "message": "Garry, my understanding is that recovery will be executed for with failed dependencies also.\n\nSpecifically, the dependencies are kicked-off from the runAction here: http://cs/chromium_infra/go/src/infra/cros/recovery/internal/engine/engine.go;l\u003d241;rcl\u003d3f3aff209a576eddcb5fb77517056b5fdcc82bfa\n\nThis leads to dependency\u0027s runAction here: http://cs/chromium_infra/go/src/infra/cros/recovery/internal/engine/engine.go;l\u003d355;rcl\u003d3f3aff209a576eddcb5fb77517056b5fdcc82bfa\n\nThus the kick-off of exec on the dependency will be executed here (recursive): http://cs/chromium_infra/go/src/infra/cros/recovery/internal/engine/engine.go;l\u003d253;rcl\u003d3f3aff209a576eddcb5fb77517056b5fdcc82bfa\n\nAnd finally, the recovery will be run if needed: http://cs/chromium_infra/go/src/infra/cros/recovery/internal/engine/engine.go;l\u003d278;rcl\u003d3f3aff209a576eddcb5fb77517056b5fdcc82bfa\n\nDo you think this makes sense? Or did I miss something? \n\nIf a recovery has been attempted already, its results will be cached and it will not be executed again. Is this what you are tring to get-around through this CL? \n",
+      "revId": "bf3d32855ba4a50e3d59c07c845477455e7b550c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
