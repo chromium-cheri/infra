@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ed3f097_a9692b8f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-08-08T10:16:03Z",
+      "side": 1,
+      "message": "Garry, can you take a look at this logic of updating the RO_VPD keys during the deployment phase?\n\nI believe we will need to follow this up with a corresponding change to getUFSDutDataFromSpecs (http://cs/chromium_infra/go/src/infra/cros/recovery/internal/localtlw/dutinfo/dutinfo.go;l\u003d339;rcl\u003d3f3aff209a576eddcb5fb77517056b5fdcc82bfa), and ChromeOsRecoveryData in fleet.proto\n\n",
+      "revId": "2b84ceef06b4f28f5e442d17cd6548ab90dde607",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf33ad85_87932821",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/ro_vpd_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-08-08T10:16:03Z",
+      "side": 1,
+      "message": "Will it possible to replace this with the string writeROVPDValuesCmd introduced in this CL?\n\nWhile this is a pre-existing code, this is also a good time to avoid this duplication by reusing the constant added by this CL.",
+      "revId": "2b84ceef06b4f28f5e442d17cd6548ab90dde607",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
