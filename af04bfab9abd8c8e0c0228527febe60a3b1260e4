@@ -16,6 +16,23 @@
       "message": "Garry, I have made the suggested changes.\n\nCan you please review this again? ",
       "revId": "af04bfab9abd8c8e0c0228527febe60a3b1260e4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0299808e_784f07a5",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/labstation_execs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-08-08T18:59:02Z",
+      "side": 1,
+      "message": "Actually we can make it even simpler, use `argsMap.AsDuration` to parse durations for both max and min, and then validate values that provided(yes you can provide both as I imagine make sure a device uptime in a range may be also a valid use case in the future). Note that after make this change we need modify config to make sure max_duration and duration provide number only(e.g. max_duration:6h to max_duration:6).\n\n```\nargsMap :\u003d info.GetActionArgs(ctx)\nmaxDuration :\u003d argsMap.AsDuration(ctx, \"max_duration\", 0, time.Hour)\nminDuration :\u003d argsMap.AsDuration(ctx, \"min_duration\", 0, time.Hour)\nif maxDuration \u003d\u003d 0 \u0026\u0026 minDuration \u003d\u003d 0 {\n    return error since both value are 0 and this is a no-op...\n}\n...\nif maxDuration !\u003d 0 \u0026\u0026 *dur \u003e maxDuration {\n    return error for exceed maxDuration...\n}\nif minDuration !\u003d 0 \u0026\u0026 *dur \u003c minDuration {\n    return error for less than minDuration...\n}\n....\n```",
+      "revId": "af04bfab9abd8c8e0c0228527febe60a3b1260e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
