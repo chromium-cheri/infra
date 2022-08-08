@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66e26b39_5cae45ba",
+        "filename": "go/src/infra/experimental/swarming/botholder/signals_unix.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-08-08T19:21:47Z",
+      "side": 1,
+      "message": "Oh, this will probably occasionally race with cmd.Wait() in the main loop, because Linux is fun. It should be rare and non-catastrophic (I assume cmd.Wait() will just return some error). Since it is not a production code, I decided to ignore.",
+      "range": {
+        "startLine": 44,
+        "startChar": 15,
+        "endLine": 44,
+        "endChar": 63
+      },
+      "revId": "d1726d182d9bc0c419d6ce1512106284114274e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
