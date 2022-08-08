@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1c58fa5_f3c9e0fa",
+        "filename": "go/src/infra/tools/vpython_ng/cmd/vpython/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2022-08-08T06:54:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "07c2613c_484b8a07",
+      "revId": "b50e8f0c5cafc7d45fe74e63847d8b6b12fe1ae3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d87b4909_25e7eb3f",
@@ -48,6 +66,24 @@
       "writtenOn": "2022-08-08T06:36:50Z",
       "side": 1,
       "message": "If I understand correctly we don\u0027t return early here, so that we can also run python --help and print its usage?\n\nIf so, I think a comment would help clarify that.",
+      "revId": "b50e8f0c5cafc7d45fe74e63847d8b6b12fe1ae3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09be54c5_bfadfba4",
+        "filename": "go/src/infra/tools/vpython_ng/cmd/vpython/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2022-08-08T06:54:22Z",
+      "side": 1,
+      "message": "Yes. Done.",
+      "parentUuid": "d87b4909_25e7eb3f",
       "revId": "b50e8f0c5cafc7d45fe74e63847d8b6b12fe1ae3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
