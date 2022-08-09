@@ -37,6 +37,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "a82cc563_111d8964",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-08-09T23:59:55Z",
+      "side": 1,
+      "message": "We use tiny bots for infra.loadtest.0 (but there\u0027s a lot of them, thousands). They currently have 0.015 of CPU core and 100Mb of RAM each. I expect running full recipe engine on them will be slow and flaky (due to OOMs). I hope running luciexe will fit into available resources.",
+      "parentUuid": "1e7eacbf_b591f210",
+      "revId": "f5aa406d1b233b1c85570eaacaca54f48d2604cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "4ac05b20_ed18dc6f",
         "filename": "infra/config/dev.star",
         "patchSetId": 2
