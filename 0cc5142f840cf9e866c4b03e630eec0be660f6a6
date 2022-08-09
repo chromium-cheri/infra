@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f7799a7_8d8e1d8d",
+        "filename": "go/src/infra/unifiedfleet/app/controller/fleet_tests_policy_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 444,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-08-09T09:39:15Z",
+      "side": 1,
+      "message": "will the test fail as time flies? should you make it a dynamic future date?",
+      "range": {
+        "startLine": 444,
+        "startChar": 4,
+        "endLine": 444,
+        "endChar": 27
+      },
+      "revId": "0cc5142f840cf9e866c4b03e630eec0be660f6a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
