@@ -85,6 +85,12 @@ var Jobs = []*cron.CronTab{
 		TrigType: cron.DAILY,
 		Job:      getGoldenEyeData,
 	},
+	{
+		// Compare differences between Swarming label generators
+		Name:     util.CronJobNames["SwarmingLabelsDiffCron"],
+		TrigType: cron.DAILY,
+		Job:      swarmingLabelsDiffHandler,
+	},
 }
 
 // InitServer initializes a cron server.
