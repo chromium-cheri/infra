@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94de3bd9_955cfb42",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-08-09T09:44:12Z",
+      "side": 1,
+      "message": "LGTM % comments\n",
+      "revId": "48b549a17f3051c8ca1f1929cedcee7d799dfdef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9353f2f4_ec6dec68",
+        "filename": "go/src/infra/unifiedfleet/app/controller/fleet_tests_policy_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-08-09T09:44:12Z",
+      "side": 1,
+      "message": "same comments as below",
+      "range": {
+        "startLine": 168,
+        "startChar": 44,
+        "endLine": 168,
+        "endChar": 65
+      },
+      "revId": "48b549a17f3051c8ca1f1929cedcee7d799dfdef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b88feb6_6683ada6",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/fleet_tests_policy_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-08-09T09:44:12Z",
+      "side": 1,
+      "message": "need to make this substring longer like \"Model cannot be empty as the specified board has unlaunched models\". otherwise it\u0027s hard to tell whether why model cannot be empty",
+      "range": {
+        "startLine": 147,
+        "startChar": 44,
+        "endLine": 147,
+        "endChar": 65
+      },
+      "revId": "48b549a17f3051c8ca1f1929cedcee7d799dfdef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3dece64_e061a0ee",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/fleet_tests_policy_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-08-09T09:44:12Z",
+      "side": 1,
+      "message": "succeeds",
+      "range": {
+        "startLine": 149,
+        "startChar": 27,
+        "endLine": 149,
+        "endChar": 34
+      },
+      "revId": "48b549a17f3051c8ca1f1929cedcee7d799dfdef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
