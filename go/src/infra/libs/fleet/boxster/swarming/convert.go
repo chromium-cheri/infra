@@ -106,7 +106,7 @@ func GetLabelValuesStr(jsonGetPath string, pm proto.Message) (string, error) {
 	if err != nil {
 		return "", err
 	}
-	return ConstructLabelValuesString(labelVals), nil
+	return ConstructLabelValuesString(labelVals)
 }
 
 // ConstructLabelValuesString takes label values and returns them as a string.
@@ -114,13 +114,17 @@ func GetLabelValuesStr(jsonGetPath string, pm proto.Message) (string, error) {
 // It takes an interface of label values parsed from a json object and returns a
 // comma-separated string of the values. The interfaces supported are primitive
 // types and iterable interfaces.
-func ConstructLabelValuesString(labelVals interface{}) string {
+func ConstructLabelValuesString(labelVals interface{}) (string, error) {
 	var rsp string
 	switch x := labelVals.(type) {
 	case []interface{}:
 		valsArr := []string{}
 		for _, i := range x {
-			valsArr = append(valsArr, i.(string))
+			i, ok := i.(string)
+			if !ok {
+				return "", fmt.Errorf("cannot cast to string: %s", i)
+			}
+			valsArr = append(valsArr, i)
 		}
 		rsp = strings.Join(valsArr, ",")
 	case bool:
@@ -130,7 +134,7 @@ func ConstructLabelValuesString(labelVals interface{}) string {
 	default:
 		rsp = labelVals.(string)
 	}
-	return rsp
+	return rsp, nil
 }
 
 // ConstructJsonPaths returns config paths defined by a DutAttribute.
