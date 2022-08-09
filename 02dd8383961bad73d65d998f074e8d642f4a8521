@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "725e2a19_fd81f061",
+        "filename": "go/src/infra/unifiedfleet/app/model/configuration/config_bundle.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2022-08-09T21:06:43Z",
+      "side": 1,
+      "message": "Ack. Will change in subsequent CL.",
+      "parentUuid": "22a466e7_1fc21421",
+      "revId": "02dd8383961bad73d65d998f074e8d642f4a8521",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c6648561_5ca8f32d",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "15502fcc_4095ea76",
+        "filename": "go/src/infra/unifiedfleet/app/model/configuration/config_bundle.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2022-08-09T21:06:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c6648561_5ca8f32d",
+      "revId": "02dd8383961bad73d65d998f074e8d642f4a8521",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "06410edb_941eacd8",
@@ -48,6 +84,30 @@
       "writtenOn": "2022-08-09T19:48:03Z",
       "side": 1,
       "message": "Is this right? It doesn\u0027t match the comment at the top of the function.",
+      "range": {
+        "startLine": 279,
+        "startChar": 9,
+        "endLine": 279,
+        "endChar": 60
+      },
+      "revId": "02dd8383961bad73d65d998f074e8d642f4a8521",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60677584_1f0a7ac4",
+        "filename": "go/src/infra/unifiedfleet/app/model/configuration/config_bundle.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2022-08-09T21:06:43Z",
+      "side": 1,
+      "message": "Yeah this is correct. Will update the comment.",
+      "parentUuid": "06410edb_941eacd8",
       "range": {
         "startLine": 279,
         "startChar": 9,
