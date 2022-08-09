@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "726ff52a_4fe1fbc5",
+        "filename": "appengine/monorail/doc/development-linux.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2022-08-09T18:51:24Z",
+      "side": 1,
+      "message": "Hmm",
+      "range": {
+        "startLine": 44,
+        "startChar": 25,
+        "endLine": 44,
+        "endChar": 34
+      },
+      "revId": "0509adaed0d6b0a4f316d44d2cc269621e94d7b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8681db6_223d7db0",
+        "filename": "appengine/monorail/doc/development-linux.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2022-08-09T18:51:24Z",
+      "side": 1,
+      "message": "Should be lowercase `o`",
+      "range": {
+        "startLine": 45,
+        "startChar": 14,
+        "endLine": 45,
+        "endChar": 15
+      },
+      "revId": "0509adaed0d6b0a4f316d44d2cc269621e94d7b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be9be850_914228fa",
+        "filename": "appengine/monorail/doc/development-linux.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2022-08-09T18:51:24Z",
+      "side": 1,
+      "message": "What does the `-` do?",
+      "range": {
+        "startLine": 51,
+        "startChar": 13,
+        "endLine": 51,
+        "endChar": 16
+      },
+      "revId": "0509adaed0d6b0a4f316d44d2cc269621e94d7b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a833dff_eb0d93fe",
+        "filename": "appengine/monorail/doc/development-linux.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2022-08-09T18:51:24Z",
+      "side": 1,
+      "message": "I think @dtu updated this to `js_deps`",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 63,
+        "endChar": 18
+      },
+      "revId": "0509adaed0d6b0a4f316d44d2cc269621e94d7b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff5daf64_0ce446fa",
+        "filename": "appengine/monorail/doc/development-macos.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2022-08-09T18:51:24Z",
+      "side": 1,
+      "message": "We should probably not bother with macos since we\u0027re *probably* trying out cloudtop monorail dev",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 52
+      },
+      "revId": "0509adaed0d6b0a4f316d44d2cc269621e94d7b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
