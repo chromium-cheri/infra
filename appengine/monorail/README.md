@@ -11,6 +11,7 @@ We also discuss development of Monorail at `infra-dev@chromium.org`.
 
 *For Googlers:* Monorail's codebase is open source and can be installed locally on your workstation of choice.
 
+<<<<<<< Updated upstream
 Here's how to run Monorail locally for development on MacOS and Debian stretch/buster or its derivatives.
 
 1.  You need to [get the Chrome Infra depot_tools commands](https://commondatastorage.googleapis.com/chrome-infra-docs/flat/depot_tools/docs/html/depot_tools_tutorial.html#_setting_up) to check out the source code and all its related dependencies and to be able to send changes for review.
@@ -84,9 +85,14 @@ Here's how to run Monorail locally for development on MacOS and Debian stretch/b
 1.  Modify your Monorail User row in the database and make that user a site admin. You will need to be a site admin to gain access to create projects through the UI.
     1.  `mysql --user=root monorail -e "UPDATE User SET is_site_admin = TRUE WHERE email = 'test@example.com';"`
     1.  If the admin change isn't immediately apparent, you may need to restart your local dev appserver. If you kill the dev server before running the docker command, the restart may not be necessary.
+=======
+For local development on MacOS, see [MacOS development instructions](doc/develop-macos.md)
+For local development on Linux, see [Linux development instructions](doc/develop-linux.md)
+>>>>>>> Stashed changes
 
 Instructions for deploying Monorail to an existing instance or setting up a new instance are [here](doc/deployment.md).
 
+See also: [Common Development Problems](doc/development-problems.md)
 
 ## Feature Launch Tracking
 
@@ -148,6 +154,7 @@ describe.only(() => {
 
 Just remember to remove them before you upload your CL.
 
+<<<<<<< Updated upstream
 ## Troubleshooting
 
 *   `BindError: Unable to bind localhost:8080`
@@ -225,6 +232,8 @@ You may run the app using python3 instead of python2.
 
    `virtualenv venv`
 
+=======
+>>>>>>> Stashed changes
 # Development resources
 
 ## Supported browsers
