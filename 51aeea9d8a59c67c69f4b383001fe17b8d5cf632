@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54ed6c36_699d4b84",
+        "filename": "go/src/infra/appengine/poros/api/handlers/routes.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1344230
+      },
+      "writtenOn": "2022-08-09T14:55:18Z",
+      "side": 1,
+      "message": "If the user goes to /resource in the URL, will the user see the index /lab page or /resource page?",
+      "revId": "51aeea9d8a59c67c69f4b383001fe17b8d5cf632",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
