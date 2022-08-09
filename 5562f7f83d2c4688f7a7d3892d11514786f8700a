@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a99bce8_92158c32",
+        "filename": "go/src/infra/cmd/drone-agent/internal/agent/state/controller.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-08-09T22:01:53Z",
+      "side": 1,
+      "message": "Related to my main comment, we shouldn\u0027t have to set up a timer that magically knows how much time the kill goroutine takes.  Also this isn\u0027t reliable anyway due to race conditions.\n\nThere should be explicit wait.",
+      "revId": "5562f7f83d2c4688f7a7d3892d11514786f8700a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

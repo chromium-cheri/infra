@@ -69,6 +69,24 @@
       "parentUuid": "62397941_06e87209",
       "revId": "57df0f28d2af18437d197c5d8ac53961b431314c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40c21a74_eeb95482",
+        "filename": "go/src/infra/cmd/drone-agent/internal/bot/signal.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-08-09T22:01:53Z",
+      "side": 1,
+      "message": "My comment isn\u0027t about the algorithm, it\u0027s about structuring it in a way where we have a clear wait for the goroutines.\n\nWe can add a Kill to bots, although I think we want to add a Wait() as well.  Terminate() can internally sleep and kill all, but we should have a wait like we do to reap processes.\n\ne.g.:\n\nbot.Terminate,Kill \u003d send signal (recursively), synchronous\nbot.Wait \u003d wait for process to exit, synchronous\n\nstopBotHelper \u003d synchronous helper func, calls bot.Terminate, go bot.Wait+close channel, select close channel+timer, call bot.Kill, wait for bot.Wait goroutine.\n\nMost users call stopBotHelper or for {go stopBotHelper}, wait for goroutines.\n\nWorst case can have a waitgroup on agent to add go stopBotHelper calls, we wait for everything to settle at the end of a session.\n\nexample 2:\n\nIt\u0027s probably better API-wise if we make bot.Terminate more generic so it\u0027s not \"send SIGTERM\" but instead \"stop bot\".  It can have the behavior of the stopBotHelper in previous example.",
+      "parentUuid": "2e251efc_239d206c",
+      "revId": "57df0f28d2af18437d197c5d8ac53961b431314c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
