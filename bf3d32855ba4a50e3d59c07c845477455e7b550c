@@ -81,6 +81,24 @@
       "parentUuid": "97c9a2f4_ede76435",
       "revId": "bf3d32855ba4a50e3d59c07c845477455e7b550c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fddbebf_6f620850",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-08-09T04:00:55Z",
+      "side": 1,
+      "message": "Ah, I see. \n\nSo the root cause is that this whole chain of executions is kicked-off due to recovery action \"Install OS in recovery mode by booting from servo USB-drive\", and hence the recoveries of the dependencies are not getting started! \n\nThanks for explaining.",
+      "parentUuid": "c3cf057f_3ba487d5",
+      "revId": "bf3d32855ba4a50e3d59c07c845477455e7b550c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
