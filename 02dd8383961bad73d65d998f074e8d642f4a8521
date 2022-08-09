@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22a466e7_1fc21421",
+        "filename": "go/src/infra/unifiedfleet/app/model/configuration/config_bundle.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-08-09T19:48:03Z",
+      "side": 1,
+      "message": "Consider adding a dedicated error if `fc` is nil.",
+      "revId": "02dd8383961bad73d65d998f074e8d642f4a8521",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6648561_5ca8f32d",
+        "filename": "go/src/infra/unifiedfleet/app/model/configuration/config_bundle.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-08-09T19:48:03Z",
+      "side": 1,
+      "message": "If there\u0027s a nice way to get a string naming the type of the entity, please put that name in the error message.\n\nIf not, please use `errors.New(...)` or `errors.Resaon(...)` in cases where the error message is completely static.",
+      "revId": "02dd8383961bad73d65d998f074e8d642f4a8521",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06410edb_941eacd8",
+        "filename": "go/src/infra/unifiedfleet/app/model/configuration/config_bundle.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-08-09T19:48:03Z",
+      "side": 1,
+      "message": "Is this right? It doesn\u0027t match the comment at the top of the function.",
+      "range": {
+        "startLine": 279,
+        "startChar": 9,
+        "endLine": 279,
+        "endChar": 60
+      },
+      "revId": "02dd8383961bad73d65d998f074e8d642f4a8521",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
