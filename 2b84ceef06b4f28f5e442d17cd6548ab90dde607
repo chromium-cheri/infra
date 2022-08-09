@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b65c61b4_d3ded133",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-08-09T21:56:43Z",
+      "side": 1,
+      "message": "Yes, we\u0027ll need to wiring it to UFS, also I don\u0027t see the field exist in UFS yet so assuming there are separated CLs for UFS change?",
+      "parentUuid": "9ed3f097_a9692b8f",
+      "revId": "2b84ceef06b4f28f5e442d17cd6548ab90dde607",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cf33ad85_87932821",
         "filename": "go/src/infra/cros/recovery/internal/execs/cros/ro_vpd_execs.go",
         "patchSetId": 2
@@ -31,6 +49,29 @@
       "writtenOn": "2022-08-08T10:16:03Z",
       "side": 1,
       "message": "Will it possible to replace this with the string writeROVPDValuesCmd introduced in this CL?\n\nWhile this is a pre-existing code, this is also a good time to avoid this duplication by reusing the constant added by this CL.",
+      "revId": "2b84ceef06b4f28f5e442d17cd6548ab90dde607",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06c5dcaf_05e845cc",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/ro_vpd_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-08-09T21:56:43Z",
+      "side": 1,
+      "message": "This check can be moved outside of the for loop.",
+      "range": {
+        "startLine": 77,
+        "startChar": 3,
+        "endLine": 79,
+        "endChar": 4
+      },
       "revId": "2b84ceef06b4f28f5e442d17cd6548ab90dde607",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
