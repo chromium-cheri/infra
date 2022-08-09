@@ -20,6 +20,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "1e7eacbf_b591f210",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-08-09T23:53:27Z",
+      "side": 1,
+      "message": "Question: what\u0027s the benifit of using this new go binary instead of a python recipe (e.g. https://source.chromium.org/chromium/infra/infra/+/main:recipes-py/recipes/placeholder.proto)?\n\nI don\u0027t have strong opinion on either of them, just curious on what do you think.\n",
+      "revId": "f5aa406d1b233b1c85570eaacaca54f48d2604cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "4ac05b20_ed18dc6f",
         "filename": "infra/config/dev.star",
         "patchSetId": 2
