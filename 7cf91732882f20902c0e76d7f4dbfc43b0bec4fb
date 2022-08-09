@@ -22,6 +22,30 @@
       },
       "revId": "7cf91732882f20902c0e76d7f4dbfc43b0bec4fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "203d4fd6_41a46a29",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1121,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-08-09T03:38:28Z",
+      "side": 1,
+      "message": "This is still used in deployment at the moment, though for consistence I can have another CL later to replace that with `Download stable version OS image to servo usbkey if necessary`.",
+      "parentUuid": "cd61f51a_02d155c1",
+      "range": {
+        "startLine": 1121,
+        "startChar": 3,
+        "endLine": 1121,
+        "endChar": 40
+      },
+      "revId": "7cf91732882f20902c0e76d7f4dbfc43b0bec4fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
