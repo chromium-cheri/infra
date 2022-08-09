@@ -46,6 +46,30 @@
       },
       "revId": "2880e6b34716f0ba974ff323be1facdbd557ef08",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf126c6b_d322d887",
+        "filename": "go/src/infra/cros/tlslib/firmware.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2022-08-09T20:52:23Z",
+      "side": 1,
+      "message": "Sorry, yes `err \u003d\u003d nil`\n\nIt\u0027s possible that `out !\u003d \"\"` even when there is an error, in which case it might retrieve non desired values.",
+      "parentUuid": "a018aac8_bfb2dd96",
+      "range": {
+        "startLine": 70,
+        "startChar": 1,
+        "endLine": 70,
+        "endChar": 14
+      },
+      "revId": "2880e6b34716f0ba974ff323be1facdbd557ef08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
