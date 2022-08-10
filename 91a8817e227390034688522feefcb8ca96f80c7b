@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee15b70c_4e1f2cdc",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/ufs/ufs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-08-10T01:53:05Z",
+      "side": 1,
+      "message": "Since this function is only called in `runRepairQueueHandler`(which only support OS IIUC), do we even need to try browser namespace?\n\n+xixuan@ to see if we need consider potential browser use case here.",
+      "revId": "91a8817e227390034688522feefcb8ca96f80c7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
