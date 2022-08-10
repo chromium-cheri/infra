@@ -17,7 +17,6 @@ import (
 
 	"infra/appengine/crosskylabadmin/internal/app/config"
 	"infra/appengine/crosskylabadmin/site"
-	shivasUtils "infra/cmd/shivas/utils"
 	"infra/libs/skylab/common/heuristics"
 	"infra/libs/skylab/inventory"
 	models "infra/unifiedfleet/api/v1/models"
@@ -82,11 +81,7 @@ type GetPoolsClient interface {
 }
 
 // getPoolsForGenericDevice gets the pools for the generic device.
-func getPoolsForGenericDevice(ctx context.Context, client Client, botID string, namespace string) ([]string, error) {
-	if namespace == "" {
-		return nil, errors.Reason(`get pools for generic device %q: namespace cannot be ""`, namespace).Err()
-	}
-	ctx = shivasUtils.SetupContext(ctx, namespace)
+func getPoolsForGenericDevice(ctx context.Context, client Client, botID string) ([]string, error) {
 	res, err := client.GetDeviceData(ctx, &ufsAPI.GetDeviceDataRequest{
 		Hostname: heuristics.NormalizeBotNameToDeviceName(botID),
 	})
@@ -117,14 +112,12 @@ func GetPools(ctx context.Context, client Client, botID string) ([]string, error
 		return nil, errors.Reason("get pools: client cannot be nil").Err()
 	}
 
-	for _, namespace := range []string{ufsUtil.OSNamespace, ufsUtil.BrowserNamespace} {
-		pools, err := getPoolsForGenericDevice(ctx, client, botID, namespace)
-		if err == nil {
-			logging.Infof(ctx, "Successfully got pools for generic device %q in namespace %q", botID, namespace)
-			return pools, err
-		} else {
-			logging.Infof(ctx, "Encountered error for bot %q and namespace %q: %s", botID, namespace, err)
-		}
+	pools, err := getPoolsForGenericDevice(ctx, client, botID)
+	if err == nil {
+		logging.Infof(ctx, "Successfully got pools for generic device %q", botID)
+		return pools, err
+	} else {
+		logging.Infof(ctx, "Encountered error for bot %q: %s", botID, err)
 	}
 
 	res, err := client.GetChromeOSDeviceData(ctx, &ufsAPI.GetChromeOSDeviceDataRequest{
