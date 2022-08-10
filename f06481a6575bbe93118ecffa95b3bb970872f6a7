@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94dbe4df_d0063002",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/test_common.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2022-08-10T17:53:22Z",
+      "side": 1,
+      "message": "\u003e \"expecte\" is a possible misspelling of \"expected\".\n\nPlease fix. Should be \"expectDefaultPerBotRefresh\".",
+      "parentUuid": "e0c5380d_ef09f23d",
+      "range": {
+        "startLine": 135,
+        "startChar": 3,
+        "endLine": 135,
+        "endChar": 10
+      },
+      "revId": "f06481a6575bbe93118ecffa95b3bb970872f6a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
