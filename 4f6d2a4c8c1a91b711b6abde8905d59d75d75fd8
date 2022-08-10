@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c0c0d2b_3d3fa9d1",
+        "filename": "recipes/recipe_modules/windows_scripts_executor/gcs_manager.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-08-10T03:02:13Z",
+      "side": 1,
+      "message": "I don\u0027t think this is accurate anymore. You just have a module and a cache now.",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 72
+      },
+      "revId": "4f6d2a4c8c1a91b711b6abde8905d59d75d75fd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
