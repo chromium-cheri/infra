@@ -33,6 +33,41 @@
       "message": "Deferring to Gregory for this one.",
       "revId": "6e73ee5d7768aed3522096b20e32e75301c941d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "051a933c_8f083b3b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-08-10T21:18:11Z",
+      "side": 1,
+      "message": "LGTM, stable version uses a different codepath to talk to gerrit.",
+      "revId": "6e73ee5d7768aed3522096b20e32e75301c941d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3fd6df1_b9493661",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-08-10T21:18:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f12b713d_db1c4962",
+      "revId": "6e73ee5d7768aed3522096b20e32e75301c941d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
