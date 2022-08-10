@@ -8,8 +8,11 @@ import (
 	"encoding/json"
 	"fmt"
 	"io/fs"
+	"os"
 	"path/filepath"
 	"regexp"
+	"sort"
+	"strings"
 
 	"infra/libs/cipkg"
 	"infra/libs/cipkg/builtins"
@@ -111,6 +114,18 @@ func (l *SpecLoader) FromSpec(pkg string) (*stdenv.Generator, error) {
 		// source.GetScript()
 	}
 
+	// Get patches
+	var patches []string
+	if dir, err := fs.ReadDir(def.Dir, "patches"); err == nil {
+		prefix := fmt.Sprintf("{{.%s}}", defDrv.Name)
+		for _, d := range dir {
+			patches = append(patches, filepath.Join(prefix, "patches", d.Name()))
+		}
+		sort.Strings(patches)
+	} else if !os.IsNotExist(err) {
+		return nil, err
+	}
+
 	// Get build commands
 	build := create.GetBuild()
 	installArgs := build.GetInstall()
@@ -154,6 +169,7 @@ func (l *SpecLoader) FromSpec(pkg string) (*stdenv.Generator, error) {
 		Source:       src,
 		Dependencies: deps,
 		Env: []string{
+			fmt.Sprintf("patches=%s", strings.Join(patches, string(os.PathListSeparator))),
 			fmt.Sprintf("fromSpecInstall=%s", fromSpecInstall),
 			fmt.Sprintf("_3PP_PLATFORM=%s", l.Platform),
 			fmt.Sprintf("CROSS_TRIPLE=%s", "x86_64-pc-linux-gnu"), // TODO(fancl): Get from platform
