@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8119dfea_b6edcf64",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1360284
+      },
+      "writtenOn": "2022-08-10T18:34:45Z",
+      "side": 1,
+      "message": "There is no CL for UFS change yet. Who is responsible for writing that CL? I currently have no knowledge of how to contribute to UFS, FWIW.",
+      "parentUuid": "b65c61b4_d3ded133",
+      "revId": "2b84ceef06b4f28f5e442d17cd6548ab90dde607",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cf33ad85_87932821",
         "filename": "go/src/infra/cros/recovery/internal/execs/cros/ro_vpd_execs.go",
         "patchSetId": 2
@@ -49,6 +67,24 @@
       "writtenOn": "2022-08-08T10:16:03Z",
       "side": 1,
       "message": "Will it possible to replace this with the string writeROVPDValuesCmd introduced in this CL?\n\nWhile this is a pre-existing code, this is also a good time to avoid this duplication by reusing the constant added by this CL.",
+      "revId": "2b84ceef06b4f28f5e442d17cd6548ab90dde607",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3d261bf_41feea58",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/ro_vpd_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1360284
+      },
+      "writtenOn": "2022-08-10T18:34:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf33ad85_87932821",
       "revId": "2b84ceef06b4f28f5e442d17cd6548ab90dde607",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -66,6 +102,30 @@
       "writtenOn": "2022-08-09T21:56:43Z",
       "side": 1,
       "message": "This check can be moved outside of the for loop.",
+      "range": {
+        "startLine": 77,
+        "startChar": 3,
+        "endLine": 79,
+        "endChar": 4
+      },
+      "revId": "2b84ceef06b4f28f5e442d17cd6548ab90dde607",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03260e1e_de52f5fa",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/ro_vpd_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1360284
+      },
+      "writtenOn": "2022-08-10T18:34:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "06c5dcaf_05e845cc",
       "range": {
         "startLine": 77,
         "startChar": 3,
