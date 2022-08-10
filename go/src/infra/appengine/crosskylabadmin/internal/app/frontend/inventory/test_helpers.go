@@ -66,11 +66,7 @@ func newTestFixtureWithContext(ctx context.Context, t *testing.T) (testFixture, 
 	mc := gomock.NewController(t)
 
 	tf.MockTracker = fleet.NewMockTrackerServer(mc)
-	tf.Inventory = &ServerImpl{
-		TrackerFactory: func() fleet.TrackerServer {
-			return tf.MockTracker
-		},
-	}
+	tf.Inventory = &ServerImpl{}
 
 	validate := func() {
 		mc.Finish()
