@@ -98,6 +98,13 @@ def _BuildParser():
                       dest='board',
                       help='Board to setup and build packages')
 
+  parser.add_argument('--chroot-override',
+                      '--chroot_override',
+                      type=str,
+                      default=None,
+                      dest='chroot_override',
+                      help='Path to chroot')
+
   parser.add_argument('--force',
                       '-f',
                       action='store_true',
@@ -212,7 +219,8 @@ def main():
   setup = Setup(
       args.board,
       skip_packages=args.skip_packages.split(' '),
-      with_tests=args.with_tests)
+      with_tests=args.with_tests,
+      chroot_override=args.chroot_override)
   cache_provider = CacheProvider(package_cache=PackageCache(setup))
 
   if args.force:
