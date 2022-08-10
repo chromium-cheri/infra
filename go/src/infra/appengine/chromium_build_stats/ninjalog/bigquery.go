@@ -140,8 +140,10 @@ func updateBQTable(ctx context.Context, projectID, table string, initializeTable
 			TimePartitioning: &bigquery.TimePartitioning{
 				Field:                  "created_at",
 				RequirePartitionFilter: true,
-				Type:                   bigquery.HourPartitioningType,
-				Expiration:             540 * 24 * time.Hour,
+				// Daily partitioning is necessary to hold 540 days data which is less than the number of partitoning limit 4000.
+				// https://cloud.google.com/bigquery/quotas#partitioned_tables
+				Type:       bigquery.DayPartitioningType,
+				Expiration: 540 * 24 * time.Hour,
 			},
 		})
 		if err != nil {
