@@ -1,0 +1,76 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3aeb5f6c_68ca2ea9",
+        "filename": "recipes/recipes/windows_image_builder/actions.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-08-10T01:10:24Z",
+      "side": 1,
+      "message": "\u003e \"availbale\" is a possible misspelling of \"available\".\n\nBeen there done that.",
+      "parentUuid": "208607c0_109b8d15",
+      "range": {
+        "startLine": 132,
+        "startChar": 52,
+        "endLine": 132,
+        "endChar": 61
+      },
+      "revId": "607f5e419c4e99857d00e1f757efee64139e96c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "455d9456_39133a40",
+        "filename": "recipes/recipes/windows_image_builder/actions.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-08-10T01:10:24Z",
+      "side": 1,
+      "message": "\u003e \"downoaded\" is a possible misspelling of \"downloaded\".\n\nalright, you win",
+      "parentUuid": "2de2af29_44976e5e",
+      "range": {
+        "startLine": 132,
+        "startChar": 28,
+        "endLine": 132,
+        "endChar": 37
+      },
+      "revId": "607f5e419c4e99857d00e1f757efee64139e96c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f568e5d1_f24892f1",
+        "filename": "recipes/recipes/windows_image_builder/actions.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-08-10T01:10:24Z",
+      "side": 1,
+      "message": "\u003e \"refrence\" is a possible misspelling of \"reference\".\n\nerrrr",
+      "parentUuid": "d4e2b136_562d008d",
+      "range": {
+        "startLine": 133,
+        "startChar": 13,
+        "endLine": 133,
+        "endChar": 21
+      },
+      "revId": "607f5e419c4e99857d00e1f757efee64139e96c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
