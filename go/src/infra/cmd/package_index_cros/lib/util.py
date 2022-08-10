@@ -24,7 +24,8 @@ class Setup:
                board: str,
                *,
                skip_packages: List[str] = None,
-               with_tests: bool = False):
+               with_tests: bool = False,
+               chroot_override: str = None):
     self.board = board
 
     checkout_info = path_util.DetermineCheckout()
@@ -33,7 +34,10 @@ class Setup:
           'Script is executed outside of ChromeOS checkout')
 
     self.cros_dir = checkout_info.root
-    self.chroot_dir = path_util.FromChrootPath('/', self.cros_dir)
+    if chroot_override:
+      self.chroot_dir = os.path.realpath(chroot_override)
+    else:
+      self.chroot_dir = path_util.FromChrootPath('/', self.cros_dir)
     self.board_dir = os.path.join(self.chroot_dir, 'build', self.board)
     self.src_dir = os.path.join(self.cros_dir, 'src')
     self.platform2_dir = os.path.join(self.src_dir, 'platform2')
