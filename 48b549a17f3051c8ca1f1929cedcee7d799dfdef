@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e4717d6_6202c079",
+        "filename": "go/src/infra/unifiedfleet/app/controller/fleet_tests_policy_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2022-08-10T20:35:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9353f2f4_ec6dec68",
+      "range": {
+        "startLine": 168,
+        "startChar": 44,
+        "endLine": 168,
+        "endChar": 65
+      },
+      "revId": "48b549a17f3051c8ca1f1929cedcee7d799dfdef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7b88feb6_6683ada6",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d1d0b4e_3a901dc2",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/fleet_tests_policy_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2022-08-10T20:35:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b88feb6_6683ada6",
+      "range": {
+        "startLine": 147,
+        "startChar": 44,
+        "endLine": 147,
+        "endChar": 65
+      },
+      "revId": "48b549a17f3051c8ca1f1929cedcee7d799dfdef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a3dece64_e061a0ee",
@@ -77,6 +125,30 @@
       "writtenOn": "2022-08-09T09:44:12Z",
       "side": 1,
       "message": "succeeds",
+      "range": {
+        "startLine": 149,
+        "startChar": 27,
+        "endLine": 149,
+        "endChar": 34
+      },
+      "revId": "48b549a17f3051c8ca1f1929cedcee7d799dfdef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc2271b6_0c85e5da",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/fleet_tests_policy_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2022-08-10T20:35:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a3dece64_e061a0ee",
       "range": {
         "startLine": 149,
         "startChar": 27,
