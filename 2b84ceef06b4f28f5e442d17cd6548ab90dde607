@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "50370743_84e93f3f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-08-10T22:42:58Z",
+      "side": 1,
+      "message": "Adding xixuan to triage for UFS related change.",
+      "parentUuid": "8119dfea_b6edcf64",
+      "revId": "2b84ceef06b4f28f5e442d17cd6548ab90dde607",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cf33ad85_87932821",
         "filename": "go/src/infra/cros/recovery/internal/execs/cros/ro_vpd_execs.go",
         "patchSetId": 2
