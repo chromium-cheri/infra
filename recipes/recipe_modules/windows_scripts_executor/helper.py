@@ -12,14 +12,21 @@ def get_src_from_action(action):
         action: proto Action object that might contain a src
   """
   if action.WhichOneof('action') == 'add_file':
-    return action.add_file.src
+    return [action.add_file.src]
   if action.WhichOneof('action') == 'add_windows_package':
-    return action.add_windows_package.src
+    return [action.add_windows_package.src]
   if action.WhichOneof('action') == 'add_windows_driver':
-    return action.add_windows_driver.src
+    return [action.add_windows_driver.src]
 
 
 def pin_src_from_action(action, sources):
+  """ pin_src_from_action replaces all the src objects in the given action with
+  volatile/deterministic refs and replaces them with deterministic refs
+
+  Args:
+    * action: proto Action object containing an executable action
+    * sources: sources object from sources.py
+  """
   if action.WhichOneof('action') == 'add_file':
     action.add_file.src.CopyFrom(sources.pin(action.add_file.src))
   if action.WhichOneof('action') == 'add_windows_package':
