@@ -16,6 +16,23 @@
       "message": "The stable version cron job needs to be able to read from gerrit. After the meeting I am currently in, I will double check how exactly we are reading this information out of gerrit to make sure that that functionality is not affected by these deletions.",
       "revId": "6e73ee5d7768aed3522096b20e32e75301c941d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd9d4b97_80f1901e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2022-08-10T18:00:43Z",
+      "side": 1,
+      "message": "Deferring to Gregory for this one.",
+      "revId": "6e73ee5d7768aed3522096b20e32e75301c941d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
