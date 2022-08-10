@@ -39,6 +39,30 @@
       },
       "revId": "f7aafd54758109c5919b7acac04c9b03276908cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50416089_739177a2",
+        "filename": "docker/docker_devices/android/start_swarm_bot.sh",
+        "patchSetId": 5
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2022-08-10T23:08:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "112ada9e_8a5fd03d",
+      "range": {
+        "startLine": 39,
+        "startChar": 16,
+        "endLine": 39,
+        "endChar": 68
+      },
+      "revId": "f7aafd54758109c5919b7acac04c9b03276908cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
