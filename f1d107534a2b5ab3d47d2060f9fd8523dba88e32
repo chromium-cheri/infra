@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5818646_4d5a8fc3",
+        "filename": "go/src/infra/appengine/drone-queen/internal/queries/metrics.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-08-10T18:31:45Z",
+      "side": 1,
+      "message": "This should probably be a helper too, separate cl",
+      "range": {
+        "startLine": 60,
+        "startChar": 24,
+        "endLine": 60,
+        "endChar": 28
+      },
+      "revId": "f1d107534a2b5ab3d47d2060f9fd8523dba88e32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9f6d2e5_392cf2b1",
+        "filename": "go/src/infra/appengine/drone-queen/internal/queries/metrics.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-08-10T18:31:45Z",
+      "side": 1,
+      "message": "style: function name should start with verb since it has side effects and is not a getter.  e.g. sendBlahMetrics",
+      "range": {
+        "startLine": 103,
+        "startChar": 5,
+        "endLine": 103,
+        "endChar": 24
+      },
+      "revId": "f1d107534a2b5ab3d47d2060f9fd8523dba88e32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
