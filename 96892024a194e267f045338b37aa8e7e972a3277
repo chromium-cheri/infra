@@ -93,6 +93,30 @@
       },
       "revId": "96892024a194e267f045338b37aa8e7e972a3277",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd495b00_8e4ea1ff",
+        "filename": "recipes/recipe_modules/qemu/examples/start_vm.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1306133
+      },
+      "writtenOn": "2022-08-10T18:19:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b04dc34_3f44f056",
+      "range": {
+        "startLine": 25,
+        "startChar": 2,
+        "endLine": 26,
+        "endChar": 60
+      },
+      "revId": "96892024a194e267f045338b37aa8e7e972a3277",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
