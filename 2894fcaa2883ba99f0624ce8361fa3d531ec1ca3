@@ -1,6 +1,40 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b48c6276_0e59a217",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-08-11T22:23:50Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "2894fcaa2883ba99f0624ce8361fa3d531ec1ca3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5354c75_0c9a8c49",
+        "filename": "recipes/recipe_modules/windows_scripts_executor/helper.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-08-11T22:23:50Z",
+      "side": 1,
+      "message": "Please make the format of this line consistent with the others by adding a bullet.",
+      "revId": "2894fcaa2883ba99f0624ce8361fa3d531ec1ca3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e8db6659_0e786a3d",
@@ -20,6 +54,23 @@
         "endLine": 60,
         "endChar": 16
       },
+      "revId": "2894fcaa2883ba99f0624ce8361fa3d531ec1ca3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9fe7071_1463f970",
+        "filename": "recipes/recipe_modules/windows_scripts_executor/offline_winpe_customization.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-08-11T22:23:50Z",
+      "side": 1,
+      "message": "If you explicitly want to forgive non-iterable values of src, I would suggest something like:\n\nif not src:\n  # src can be None when ... ...\n  continue",
       "revId": "2894fcaa2883ba99f0624ce8361fa3d531ec1ca3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
