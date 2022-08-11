@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5adb5109_c7a07e47",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-08-11T21:59:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2cb099c9_72ff936d",
+      "revId": "d51bf6f81619110ec5314249aad72d6fffce29fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "509d4916_4dc6d503",
@@ -31,6 +49,30 @@
       "writtenOn": "2022-08-10T05:36:21Z",
       "side": 1,
       "message": "2022?",
+      "range": {
+        "startLine": 1,
+        "startChar": 12,
+        "endLine": 1,
+        "endChar": 16
+      },
+      "revId": "d51bf6f81619110ec5314249aad72d6fffce29fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f88c8399_ee254d80",
+        "filename": "recipes/recipe_modules/windows_scripts_executor/examples/execute_online_customization.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-08-11T21:59:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "509d4916_4dc6d503",
       "range": {
         "startLine": 1,
         "startChar": 12,
