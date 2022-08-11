@@ -63,6 +63,30 @@
       },
       "revId": "1c4ae5e44aae51d0e0ca79d6fcc0b62584655b40",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8d4e25e_7248214b",
+        "filename": "go/src/infra/experimental/swarming/fakebuild/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-08-11T21:30:46Z",
+      "side": 1,
+      "message": "Nah, it\u0027s fine I\u0027ll just copy bb.",
+      "parentUuid": "1e207f40_a590fced",
+      "range": {
+        "startLine": 100,
+        "startChar": 22,
+        "endLine": 100,
+        "endChar": 24
+      },
+      "revId": "1c4ae5e44aae51d0e0ca79d6fcc0b62584655b40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
