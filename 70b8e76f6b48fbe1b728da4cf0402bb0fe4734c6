@@ -16,6 +16,23 @@
       "message": "Ping :)",
       "revId": "70b8e76f6b48fbe1b728da4cf0402bb0fe4734c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5833cf9a_1927575f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-08-11T23:53:30Z",
+      "side": 1,
+      "message": "You\u0027ll need to bump patch_version for this to do anything.",
+      "revId": "70b8e76f6b48fbe1b728da4cf0402bb0fe4734c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
