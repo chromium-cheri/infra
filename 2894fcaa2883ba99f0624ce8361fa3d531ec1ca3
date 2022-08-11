@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f9cdd8b_8ede27e5",
+        "filename": "recipes/recipe_modules/windows_scripts_executor/helper.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-08-11T23:19:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f5354c75_0c9a8c49",
+      "revId": "2894fcaa2883ba99f0624ce8361fa3d531ec1ca3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e8db6659_0e786a3d",
@@ -75,6 +93,48 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fe88336_b6d2cc1c",
+        "filename": "recipes/recipe_modules/windows_scripts_executor/offline_winpe_customization.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-08-11T23:19:10Z",
+      "side": 1,
+      "message": "This should not be required. This function is supposed to download all the required artifacts for a given customization and some actions don\u0027t contain any artifacts.\nChanged `get_src_from_action` to return an empty iterable instead",
+      "parentUuid": "f9fe7071_1463f970",
+      "revId": "2894fcaa2883ba99f0624ce8361fa3d531ec1ca3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32c60e29_761528ee",
+        "filename": "recipes/recipe_modules/windows_scripts_executor/offline_winpe_customization.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-08-11T23:19:10Z",
+      "side": 1,
+      "message": "There are actions that don\u0027t require any srcs. [example](https://source.corp.google.com/chromium_infra/recipes/recipes/windows_image_builder/actions.proto;l\u003d72)\n\nChanged `get_src_from_action` to return empty list instead of None. This should not be required",
+      "parentUuid": "e8db6659_0e786a3d",
+      "range": {
+        "startLine": 60,
+        "startChar": 8,
+        "endLine": 60,
+        "endChar": 16
+      },
+      "revId": "2894fcaa2883ba99f0624ce8361fa3d531ec1ca3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "795e546f_1c3af57e",
@@ -88,6 +148,30 @@
       "writtenOn": "2022-08-10T05:38:01Z",
       "side": 1,
       "message": "same comment as above",
+      "range": {
+        "startLine": 62,
+        "startChar": 10,
+        "endLine": 62,
+        "endChar": 18
+      },
+      "revId": "2894fcaa2883ba99f0624ce8361fa3d531ec1ca3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e036410a_fa227ee1",
+        "filename": "recipes/recipe_modules/windows_scripts_executor/online_windows_customization.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-08-11T23:19:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "795e546f_1c3af57e",
       "range": {
         "startLine": 62,
         "startChar": 10,
