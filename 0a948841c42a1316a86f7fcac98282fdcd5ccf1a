@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cca3bf73_baa0b127",
+        "filename": "go/src/infra/cros/karte/api/bigquery/observation_valuesaver.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-08-11T18:20:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b621be0a_1d77c2d8",
+      "range": {
+        "startLine": 15,
+        "startChar": 30,
+        "endLine": 15,
+        "endChar": 87
+      },
+      "revId": "0a948841c42a1316a86f7fcac98282fdcd5ccf1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e7a012e8_eddc17ba",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-08-11T06:28:41Z",
       "side": 1,
       "message": "should it be \u0026Observation{}?",
+      "range": {
+        "startLine": 18,
+        "startChar": 1,
+        "endLine": 18,
+        "endChar": 38
+      },
+      "revId": "0a948841c42a1316a86f7fcac98282fdcd5ccf1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25a037f3_b24b4416",
+        "filename": "go/src/infra/cros/karte/api/bigquery/observation_valuesaver_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-08-11T18:20:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e7a012e8_eddc17ba",
       "range": {
         "startLine": 18,
         "startChar": 1,
