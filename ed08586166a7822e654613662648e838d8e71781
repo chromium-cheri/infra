@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc1f743d_86d8483c",
+        "filename": "go/src/infra/tools/vpython_ng/cmd/vpython/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2022-08-11T05:54:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f065a0b_ab0f5389",
+      "revId": "ed08586166a7822e654613662648e838d8e71781",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "451130ce_971ea508",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-08-11T03:37:49Z",
       "side": 1,
       "message": "As discussed offline, I think we will want to keep the option to override the interpreter, if for no other reason than for use from 3pp cpython tests. It may also be useful for development/debugging. So I\u0027d suggest we have either:\n  1) a non-deprecated flag, or\n  2) an environment variable that accomplishes the same thing. If we don\u0027t want users to start relying on -vpython-interpreter generally (which I don\u0027t think they should), this might be better because it won\u0027t be surfaced in --help output.",
+      "revId": "ed08586166a7822e654613662648e838d8e71781",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "538c2c94_3272ab9c",
+        "filename": "go/src/infra/tools/vpython_ng/pkg/application/application.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2022-08-11T05:54:48Z",
+      "side": 1,
+      "message": "Change to an environment variable.",
+      "parentUuid": "451130ce_971ea508",
       "revId": "ed08586166a7822e654613662648e838d8e71781",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
