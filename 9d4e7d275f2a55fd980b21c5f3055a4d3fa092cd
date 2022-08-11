@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20b2d943_8e3d799f",
+        "filename": "go/src/infra/cmd/package_index_cros/lib/util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1380654
+      },
+      "writtenOn": "2022-08-11T13:41:39Z",
+      "side": 1,
+      "message": "I\u0027d make it absolute real path.",
+      "range": {
+        "startLine": 37,
+        "startChar": 22,
+        "endLine": 37,
+        "endChar": 37
+      },
+      "revId": "9d4e7d275f2a55fd980b21c5f3055a4d3fa092cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89e5e4e5_5dbfb545",
+        "filename": "go/src/infra/cmd/package_index_cros/main.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1380654
+      },
+      "writtenOn": "2022-08-11T13:41:39Z",
+      "side": 1,
+      "message": "nit: extra space.",
+      "range": {
+        "startLine": 106,
+        "startChar": 44,
+        "endLine": 106,
+        "endChar": 45
+      },
+      "revId": "9d4e7d275f2a55fd980b21c5f3055a4d3fa092cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
