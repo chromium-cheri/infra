@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb789ae4_bf41f52c",
+        "filename": "go/src/infra/cros/recovery/internal/components/adb/adb.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-08-11T00:03:54Z",
+      "side": 1,
+      "message": "Just want quick check that would this run end up in error if adb is already running in root mode, or just no-op?",
+      "revId": "689f5ea7c8ba5361297fe17d1b81e6d908db0d80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
