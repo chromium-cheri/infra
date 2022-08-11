@@ -74,6 +74,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c3b60477_a3576506",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-08-11T09:09:53Z",
+      "side": 1,
+      "message": "Kevin you can add fields to UFS protos so that you can wiring the values you detect to UFS:\n1) first need to add your fields here: https://source.corp.google.com/chromium_infra/go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/device.proto;l\u003d37?q\u003dSIMInfo\u0026ss\u003dpiper%2FGoogle%2Fchromium_infra:go%2Fsrc%2Finfra%2Funifiedfleet%2Fapi%2Fv1%2Fmodels%2Fchromeos%2Flab%2F\n\nThe proto structure is dependent on VPD data\u0027s format.\n\n2) add field in https://source.corp.google.com/chromium_infra/go/src/infra/unifiedfleet/api/v1/rpc/fleet.proto;l\u003d1772?q\u003dUpdateDeviceRecoveryDataRequest\u0026sq\u003dpackage:%5Echromium_infra$, either in labdata or dutdata. Should be labdata I think.\n\n3) update the field you pass in step 2) to the field you add in step 1) in function updateRecoveryLabData: https://source.corp.google.com/chromium_infra/go/src/infra/unifiedfleet/app/controller/dut.go;l\u003d1097?q\u003dUpdateDeviceRecoveryDataRequest\u0026sq\u003dpackage:%5Echromium_infra$\n\n4) Finally update tlw https://source.corp.google.com/chromium_infra/go/src/infra/cros/recovery/internal/localtlw/dutinfo/dutinfo.go;l\u003d95;rcl\u003d3f3aff209a576eddcb5fb77517056b5fdcc82bfa to pass your detected VPD info to the UFS request.",
+      "parentUuid": "50370743_84e93f3f",
+      "revId": "2b84ceef06b4f28f5e442d17cd6548ab90dde607",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cf33ad85_87932821",
         "filename": "go/src/infra/cros/recovery/internal/execs/cros/ro_vpd_execs.go",
         "patchSetId": 2
