@@ -101,17 +101,17 @@ func (e *AssetInstanceHandler) Create(ctx context.Context, req *proto.CreateAsse
 }
 
 // Returns a gcp project which will be used for deployment of resources by cel_ctl
-func deploymentProject(ctx context.Context) (string, error) {
+func deploymentProject(ctx context.Context) ([]string, error) {
 	projectList := gcpProjectList()
 
 	// get all projects that are already deployed
-	activeInstanceStatuses := []string{"STATUS_RUNNING", "STATUS_COMPLETED"}
+	activeInstanceStatuses := []string{"STATUS_RUNNING", "STATUS_COMPLETED", "STATUS_READY_FOR_DESTROY"}
 	var activeProjects []string
 	for _, status := range activeInstanceStatuses {
 		query := datastore.NewQuery("AssetInstanceEntity").Eq("Status", status)
 		var asset_instances []*AssetInstanceEntity
 		if err := datastore.GetAll(ctx, query, &asset_instances); err != nil {
-			return "", err
+			return nil, err
 		}
 		for _, asset_instance := range asset_instances {
 			activeProjects = append(activeProjects, asset_instance.ProjectId)
@@ -121,19 +121,20 @@ func deploymentProject(ctx context.Context) (string, error) {
 
 	// exclude the deployed projects from the list of
 	// projects that are available for being chosen
-	availableProjects := []string{}
+	availableProjects := [][]string{}
 	for _, project := range projectList {
-		if !valueInSlice(project, activeProjects) {
+		if !valueInSlice(project[1], activeProjects) {
 			availableProjects = append(availableProjects, project)
 		}
 	}
 
 	if len(availableProjects) == 0 { // no project is available for deployment
-		return "", errors.New("No Projects available at the moment")
+		return nil, errors.New("No Projects available at the moment")
 	}
 
+	// TODO: crbug/1344675 Change this once the GCP projects are finalized
 	// return the first available project
-	return availableProjects[0], nil
+	return []string{"celab-chrome-ci", "celab-chrome-ci-001"}, nil
 }
 
 // Retrieves an AssetInstance for a given unique value.
@@ -214,23 +215,20 @@ func (e *AssetInstanceHandler) List(ctx context.Context, in *proto.ListAssetInst
 func (e *AssetInstanceHandler) TriggerDeployment(ctx context.Context, in *proto.TriggerDeploymentRequest) (*proto.TriggerDeploymentResponse, error) {
 	entityType := in.GetEntityType()
 	entityId := in.GetEntityId()
-	projectPrefix := "celab-poros"
 
+	project, err := deploymentProject(ctx)
+	if err != nil {
+		return nil, err
+	}
 	var entity *AssetInstanceEntity
-	var err error
 	if entityType == "Asset" {
-		project, err := deploymentProject(ctx)
-		if err != nil {
-			return nil, err
-		}
-
 		id := uuid.New().String()
 		timestamp := time.Now().UTC()
 		entity = &AssetInstanceEntity{
 			AssetInstanceId: id,
 			AssetId:         entityId,
 			Status:          "STATUS_RUNNING",
-			ProjectId:       project,
+			ProjectId:       project[1],
 			CreatedBy:       auth.CurrentUser(ctx).Email,
 			CreatedAt:       timestamp,
 			DeleteAt:        timestamp.Add(time.Hour * 6),
@@ -240,17 +238,9 @@ func (e *AssetInstanceHandler) TriggerDeployment(ctx context.Context, in *proto.
 		if err != nil {
 			return nil, err
 		}
-
-		if entity.Status == "STATUS_PENDING" {
-			project, err := deploymentProject(ctx)
-			if err != nil {
-				return nil, err
-			}
-			entity.Status = "STATUS_RUNNING"
-			entity.ProjectId = project
-		}
+		entity.Status = "STATUS_RUNNING"
+		entity.ProjectId = project[1]
 	}
-
 	if err := validateAssetInstanceEntity(entity); err != nil {
 		return nil, err
 	}
@@ -261,8 +251,8 @@ func (e *AssetInstanceHandler) TriggerDeployment(ctx context.Context, in *proto.
 	response := &proto.TriggerDeploymentResponse{
 		AssetId:         entity.AssetId,
 		AssetInstanceId: entity.AssetInstanceId,
-		ProjectId:       entity.ProjectId,
-		ProjectPrefix:   projectPrefix,
+		ProjectId:       project[1],
+		ProjectPrefix:   project[0],
 	}
 
 	return response, nil
@@ -280,18 +270,13 @@ func (e *AssetInstanceHandler) FetchLogs(ctx context.Context, req *proto.FetchLo
 	return response, nil
 }
 
-func gcpProjectList() []string {
-	return []string{
-		"celab-poros-001",
-		"celab-poros-002",
-		"celab-poros-003",
-		"celab-poros-004",
-		"celab-poros-005",
-		"celab-poros-006",
-		"celab-poros-007",
-		"celab-poros-008",
-		"celab-poros-009",
-		"celab-poros-010",
+func gcpProjectList() [][]string {
+	return [][]string{
+		{"celab-chrome-ci", "celab-chrome-ci-004"},
+		{"celab-chrome-ci", "celab-chrome-ci-002"},
+		{"celab-chrome-ci", "celab-chrome-ci-003"},
+		{"celab-chrome-ci", "celab-chrome-ci-001"},
+		{"celab-chrome-ci", "celab-chrome-ci-005"},
 	}
 }
 
@@ -301,26 +286,6 @@ func getAssetInstanceById(ctx context.Context, id string) (*AssetInstanceEntity,
 		return nil, err
 	}
 	return asset_instance, nil
-}
-
-// Collect the records which are ready for deletion and add those to cloud task
-func (e *AssetInstanceHandler) TriggerAssetDeletion(ctx context.Context, in *emptypb.Empty) (*emptypb.Empty, error) {
-	currentTime := time.Now().UTC()
-	query := datastore.NewQuery("AssetInstanceEntity").Eq("Status", "STATUS_COMPLETED").Lte("DeleteAt", currentTime)
-	var asset_instances []*AssetInstanceEntity
-	if err := datastore.GetAll(ctx, query, &asset_instances); err != nil {
-		return nil, err
-	}
-
-	for _, asset_instance := range asset_instances {
-		assetInstanceId := asset_instance.AssetInstanceId
-		err := EnqueueAssetAdditionOrDeletion(ctx, assetInstanceId, "purge", 100)
-		if err != nil {
-			logging.Errorf(ctx, "Error adding the deletion task to the queue for AssetInstance %s: %s", assetInstanceId, err.Error())
-		}
-	}
-
-	return &emptypb.Empty{}, nil
 }
 
 // EnqueueAssetInstance enqueues a asset instance creattion/deletion task.

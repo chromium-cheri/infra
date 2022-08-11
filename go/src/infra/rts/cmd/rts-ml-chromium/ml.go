@@ -21,7 +21,6 @@ import (
 
 	"cloud.google.com/go/bigquery"
 	"go.chromium.org/luci/common/errors"
-	"go.chromium.org/luci/common/logging"
 	"google.golang.org/api/iterator"
 	"google.golang.org/protobuf/encoding/protojson"
 
@@ -29,7 +28,6 @@ import (
 )
 
 var mlCli string = "ml_cli_logit.py"
-var vpythonSpec string = ".vpython3"
 
 // A single test's stability for a day (Timestamp) including its identify
 // information
@@ -86,16 +84,14 @@ func (r bqStabilityRow) mlExample() *mlExample {
 }
 
 // Trains a model by calling the cli with the provided file
-func trainMlModel(ctx context.Context, traingDataFile string, modelDir string) error {
-	cmd := exec.Command("vpython3",
-		"-vpython-spec",
-		filepath.Join(modelDir, vpythonSpec),
-		filepath.Join(modelDir, mlCli),
+func trainMlModel(traingDataFile string, savedModelDir string) error {
+	cmd := exec.Command("python3",
+		mlCli,
 		"train",
 		"--train-data",
 		traingDataFile,
 		"--output",
-		filepath.Join(modelDir, "saved_model"),
+		savedModelDir,
 	)
 
 	var stdoutBuf bytes.Buffer
@@ -106,8 +102,10 @@ func trainMlModel(ctx context.Context, traingDataFile string, modelDir string) e
 	err := cmd.Run()
 
 	if err != nil {
-		logging.Infof(ctx, "stdout from cli:\n", string(stdoutBuf.String()))
-		logging.Infof(ctx, "stderr from cli:\n", string(errBuf.String()))
+		fmt.Print("stdout from cli:\n")
+		fmt.Print(string(stdoutBuf.String()))
+		fmt.Print("stderr from cli:\n")
+		fmt.Print(string(errBuf.String()))
 		return err
 	}
 
@@ -116,22 +114,11 @@ func trainMlModel(ctx context.Context, traingDataFile string, modelDir string) e
 
 // Uses the ml cli to make predictions. Passes the dataframes to the cli through
 // a file to avoid command line argument limits
-func fileInferMlModel(ctx context.Context, rows []*mlExample, modelDir string) ([]float64, error) {
-	predictions_dir, err := filepath.Abs("predictions")
+func fileInferMlModel(rows []*mlExample, savedModelDir string) ([]float64, error) {
+	featuresFile, err := ioutil.TempFile("predictions", "PsFeatures_thread*.csv")
 	if err != nil {
 		return nil, err
 	}
-
-	err = os.MkdirAll(predictions_dir, os.ModePerm)
-	if err != nil {
-		return nil, err
-	}
-
-	featuresFile, err := ioutil.TempFile(predictions_dir, "PsFeatures_thread*.csv")
-	if err != nil {
-		return nil, err
-	}
-
 	featureFileName, err := filepath.Abs(featuresFile.Name())
 	if err != nil {
 		return nil, err
@@ -143,8 +130,10 @@ func fileInferMlModel(ctx context.Context, rows []*mlExample, modelDir string) (
 		return nil, err
 	}
 
-	logging.Infof(ctx, "Writing features file: %f", featureFileName)
-	logging.Infof(ctx, "Writing predicions file: %f", featureFileName)
+	err = os.MkdirAll("predictions", os.ModePerm)
+	if err != nil {
+		return nil, err
+	}
 
 	csvWriter := csv.NewWriter(featuresFile)
 
@@ -182,17 +171,15 @@ func fileInferMlModel(ctx context.Context, rows []*mlExample, modelDir string) (
 	}
 	csvWriter.WriteAll(csvData)
 
-	cmd := exec.Command("vpython3",
-		"-vpython-spec",
-		filepath.Join(modelDir, vpythonSpec),
-		filepath.Join(modelDir, mlCli),
+	cmd := exec.Command("python3",
+		mlCli,
 		"predict",
 		"--file",
 		featureFileName,
 		"--output",
 		predictionsFileName,
 		"--model",
-		filepath.Join(modelDir, "saved_model"),
+		savedModelDir,
 	)
 	var outBuf bytes.Buffer
 	cmd.Stdout = &outBuf
@@ -200,10 +187,12 @@ func fileInferMlModel(ctx context.Context, rows []*mlExample, modelDir string) (
 	cmd.Stderr = &errBuf
 	err = cmd.Run()
 
-	logging.Infof(ctx, "stdout from cli:\n", outBuf.String())
+	fmt.Print("stdout from cli:\n")
+	fmt.Print(string(outBuf.String()))
 
 	if err != nil {
-		logging.Infof(ctx, "stderr from cli:\n", errBuf.String())
+		fmt.Print("stderr from cli:\n")
+		fmt.Print(string(errBuf.String()))
 		return nil, err
 	}
 
@@ -214,7 +203,7 @@ func fileInferMlModel(ctx context.Context, rows []*mlExample, modelDir string) (
 	lines := strings.Split(strings.TrimSpace(string(fileText)), "\n")
 
 	if len(rows) != len(lines) {
-		logging.Infof(ctx, "ML inference returned too many predictions\n")
+		fmt.Print("ML inference returned too many predictions\n")
 		return nil, errors.New("ML inference returned too many predictions")
 	}
 

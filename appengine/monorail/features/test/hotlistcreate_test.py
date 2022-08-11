@@ -8,10 +8,7 @@ from __future__ import print_function
 from __future__ import division
 from __future__ import absolute_import
 
-try:
-  from mox3 import mox
-except ImportError:
-  import mox
+import mox
 import unittest
 
 import settings
@@ -33,7 +30,8 @@ class HotlistCreateTest(unittest.TestCase):
                                         user=fake.UserService(),
                                              issue=fake.IssueService(),
                                              features=fake.FeaturesService())
-    self.servlet = hotlistcreate.HotlistCreate(services=self.services)
+    self.servlet = hotlistcreate.HotlistCreate('req', 'res',
+                                               services=self.services)
     self.mox = mox.Mox()
 
   def tearDown(self):

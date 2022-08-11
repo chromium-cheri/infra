@@ -6,7 +6,6 @@ package frontend
 
 import (
 	"context"
-	"math"
 
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
@@ -14,9 +13,7 @@ import (
 	"infra/appengine/crosskylabadmin/internal/app/clients"
 	"infra/appengine/crosskylabadmin/internal/app/config"
 	"infra/appengine/crosskylabadmin/internal/app/frontend/routing"
-	"infra/appengine/crosskylabadmin/internal/app/frontend/util"
-	"infra/cros/recovery/tasknames"
-	"infra/libs/skylab/buildbucket/labpack"
+	"infra/appengine/crosskylabadmin/internal/app/frontend/worker"
 	"infra/libs/skylab/common/heuristics"
 )
 
@@ -25,28 +22,34 @@ func CreateAuditTask(ctx context.Context, botID string, taskname string, actions
 	// The actions field is a little bit tricky and consists of a comma-delimited list of actions.
 	// We're also using Paris in a slightly different way than legacy.
 	// Each audit action will correspond to one paris job, always.
-	logging.Infof(ctx, "Creating audit task for %q with random input %f and actions %q taskname %q", botID, randFloat, actions, taskname)
-	tn, err := tasknames.NormalizeTaskName(taskname)
-	if err != nil {
-		logging.Errorf(ctx, "error when normalizing task name: %q", err)
+	logging.Infof(ctx, "Creating audit task for %q with random input %f and actions %q", botID, randFloat, actions)
+
+	// Log, but do not otherwise use the chosen task result.
+	// RouteTask returning an error does NOT imply that the surrounding task
+	// should fail.
+	taskType, err := RouteTask(
+		ctx,
+		RouteTaskParams{
+			taskType:      taskname,
+			botID:         botID,
+			expectedState: "",
+			pools:         nil,
+		},
+		randFloat,
+	)
+	logging.Infof(ctx, "RouteTask picked the taskType %d", int(taskType))
+	if err == nil {
+		logging.Infof(ctx, "RouteTask succeeded.")
+	} else {
+		logging.Infof(ctx, "RouteTask failed with error %q.", err.Error())
 	}
 
-	bbURL, cErr := createBuildbucketTask(ctx, createBuildbucketTaskRequest{
-		taskName: tn,
-		taskType: labpack.CIPDProd,
-		botID:    botID,
-	})
-	if cErr != nil {
-		return "", errors.Annotate(cErr, "create audit task").Err()
-	}
-
-	logging.Infof(ctx, "Successfully launched audit task %q for bot %q", bbURL, botID)
-	return bbURL, nil
+	return createLegacyAuditTask(ctx, botID, taskname, actions)
 }
 
 // createLegacyAuditTask kicks off a legacy audit job.
 func createLegacyAuditTask(ctx context.Context, botID string, taskname string, actions string) (string, error) {
-	at := util.AuditTaskWithActions(ctx, taskname, actions)
+	at := worker.AuditTaskWithActions(ctx, taskname, actions)
 	sc, err := clients.NewSwarmingClient(ctx, config.Get(ctx).Swarming.Host)
 	if err != nil {
 		return "", errors.Annotate(err, "failed to obtain swarming client").Err()
@@ -61,43 +64,9 @@ func createLegacyAuditTask(ctx context.Context, botID string, taskname string, a
 }
 
 // routeAuditTaskImpl routes an audit task (storage, rpm, USB) based on the rollout config that's tied to that specific task.
-func routeAuditTaskImpl(ctx context.Context, r *config.RolloutConfig, hostname string, randFloat float64) (heuristics.TaskType, routing.Reason) {
-	logging.Infof(ctx, "control transferred to routeAuditTaskImpl for hostname %q", hostname)
+func routeAuditTaskImpl(ctx context.Context, r *config.RolloutConfig) (heuristics.TaskType, routing.Reason) {
 	if r == nil {
 		return routing.Legacy, routing.ParisNotEnabled
 	}
-	if !(0.0 <= randFloat && randFloat <= 1.0) {
-		return routing.Legacy, routing.InvalidRangeArgument
-	}
-	if !r.GetEnable() {
-		return routing.Legacy, routing.ParisNotEnabled
-	}
-	if err := r.ValidateNoRepairOnlyFields(); err != nil {
-		logging.Errorf(ctx, "repair-only field detected for audit task: %s", err.Error())
-		return routing.Legacy, routing.RepairOnlyField
-	}
-	d := r.ComputePermilleData(ctx, hostname)
-	if d == nil {
-		return routing.Legacy, routing.MalformedPolicy
-	}
-	// threshold is the chance of using Paris at all, which is equal to prod + latest.
-	threshold := d.Prod + d.Latest
-	// latestThreshold is a smaller threshold for using latest specifically.
-	latestThreshold := d.Latest
-	myValue := math.Round(1000.0 * randFloat)
-	// If the threshold is zero, let's reject all possible values of myValue.
-	// This way a threshold of zero actually means 0.0% instead of 0.1%.
-	valueBelowThreshold := threshold != 0 && myValue <= threshold
-	valueBelowLatestThreshold := latestThreshold != 0 && myValue <= latestThreshold
-	logging.Infof(ctx, "Values in routeAuditTaskInfo %q %f %f %f", hostname, threshold, latestThreshold, myValue)
-	switch {
-	case valueBelowLatestThreshold:
-		return routing.ParisLatest, routing.ScoreBelowThreshold
-	case valueBelowThreshold:
-		return routing.Paris, routing.ScoreBelowThreshold
-	}
-	if threshold == 0 {
-		return routing.Legacy, routing.ThresholdZero
-	}
-	return routing.Legacy, routing.ScoreTooHigh
+	return routing.Legacy, routing.NotImplemented
 }

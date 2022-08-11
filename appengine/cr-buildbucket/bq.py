@@ -187,10 +187,9 @@ def _export_builds(
   # Clear fields that we don't want in BigQuery.
   #
   for proto in build_protos:
-    proto.infra.buildbucket.ClearField('hostname')
+    proto.infra.buildbucket.hostname = ''
     for s in proto.steps:
-      s.ClearField('summary_markdown')
-      s.ClearField('merge_build')
+      s.summary_markdown = ''
 
       for log in s.logs:
         # Clear everything but the name.

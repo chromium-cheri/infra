@@ -12,10 +12,7 @@ import collections
 import mock
 import unittest
 
-try:
-  from mox3 import mox
-except ImportError:
-  import mox
+import mox
 
 from google.appengine.ext import testbed
 

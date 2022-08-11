@@ -1,17 +1,13 @@
 package templates
 
-// Copyright 2022 The Chromium OS Authors. All rights reserved.
-// Use of this source code is governed by a BSD-style license that can be
-// found in the LICENSE file.
-
 import (
 	"fmt"
 	"log"
 	"path"
 
-	"go.chromium.org/chromiumos/config/go/test/api"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
+	"infra/cros/cmd/cros-tool-runner/api"
 )
 
 type crosProvisionProcessor struct {
@@ -47,7 +43,7 @@ func (p *crosProvisionProcessor) Process(request *api.StartTemplatedContainerReq
 	startCommand := []string{
 		"cros-provision",
 		"server",
-		"-metadata", path.Join(p.dockerArtifactDirName, p.inputFileName), // input file flag for cros-provision v2 is metadata
+		"-input", path.Join(p.dockerArtifactDirName, p.inputFileName),
 	}
 	p.processPlaceholders(request)
 	err := p.writeInputFile(request)

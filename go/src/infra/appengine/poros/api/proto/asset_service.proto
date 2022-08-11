@@ -181,5 +181,5 @@ message GetDefaultResourcesRequest {
 
 message GetDefaultResourcesResponse {
   // The default Resources given an Asset type
-  repeated AssetResourceModel asset_resources = 1;
+  repeated ResourceModel resources = 1;
 }

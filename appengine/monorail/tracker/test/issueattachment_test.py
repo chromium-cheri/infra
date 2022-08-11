@@ -12,10 +12,7 @@ import unittest
 
 from google.appengine.ext import testbed
 
-try:
-  from mox3 import mox
-except ImportError:
-  import mox
+import mox
 import webapp2
 
 from framework import gcs_helpers

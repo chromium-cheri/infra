@@ -81,8 +81,8 @@ var Jobs = []*cron.CronTab{
 	{
 		// Sync Goldeneye Data
 		Name:     util.CronJobNames["goldeneyeDevicesSyncCron"],
-		Time:     12 * time.Hour,
-		TrigType: cron.EVERY,
+		Time:     20 * time.Minute,
+		TrigType: cron.DAILY,
 		Job:      getGoldenEyeData,
 	},
 }

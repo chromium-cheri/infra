@@ -10,10 +10,7 @@ from __future__ import absolute_import
 
 import unittest
 
-try:
-  from mox3 import mox
-except ImportError:
-  import mox
+import mox
 
 from framework import framework_helpers
 from framework import permissions
@@ -30,7 +27,8 @@ class UserSettingsTest(unittest.TestCase):
   def setUp(self):
     self.mox = mox.Mox()
     self.services = service_manager.Services(user=fake.UserService())
-    self.servlet = usersettings.UserSettings(services=self.services)
+    self.servlet = usersettings.UserSettings(
+        'req', 'res', services=self.services)
 
   def tearDown(self):
     self.mox.UnsetStubs()

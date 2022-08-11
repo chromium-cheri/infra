@@ -10,10 +10,7 @@ from __future__ import absolute_import
 
 import unittest
 
-try:
-  from mox3 import mox
-except ImportError:
-  import mox
+import mox
 
 import settings
 from framework import permissions

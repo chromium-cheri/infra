@@ -11,11 +11,14 @@ This is also enforced by PRESUBMIT.py script.
 
 load("//lib/infra.star", "infra")
 
-lucicfg.check_version("1.32.0", "Please update depot_tools")
+lucicfg.check_version("1.30.9", "Please update depot_tools")
 
 # Global recipe defaults
 luci.recipe.defaults.cipd_version.set("refs/heads/main")
 luci.recipe.defaults.use_bbagent.set(True)
+
+# Enable v2 bucket names in LUCI Scheduler config.
+lucicfg.enable_experiment("crbug.com/1182002")
 
 lucicfg.config(
     config_dir = "generated",
@@ -364,7 +367,6 @@ luci.realm(
         ),
     ],
 )
-
 ################################################################################
 ## Realms used for Swarming client integration tests.
 
@@ -395,72 +397,3 @@ luci.realm(
         ),
     ],
 )
-
-################################################################################
-## Resources used for Buildbucket and Swarming load test.
-
-luci.realm(
-    name = "pools/loadtest",
-    bindings = [
-        # For led.
-        luci.binding(
-            roles = "role/swarming.poolUser",
-            groups = "mdb/chrome-troopers",
-        ),
-    ],
-)
-
-luci.bucket(
-    name = "loadtest",
-    bindings = [
-        luci.binding(
-            roles = "role/buildbucket.triggerer",
-            groups = "mdb/chrome-troopers",
-            users = "adhoc-testing@luci-token-server-dev.iam.gserviceaccount.com",
-        ),
-    ],
-)
-
-def fakebuild_builder(name, steps, sleep_min_sec, sleep_max_sec, build_numbers):
-    luci.builder(
-        name = name,
-        bucket = "loadtest",
-        executable = luci.executable(
-            name = "fakebuild",
-            cipd_package = "infra/experimental/swarming/fakebuild/${platform}",
-            cipd_version = "latest",
-            cmd = ["fakebuild"],
-        ),
-        dimensions = {
-            "os": "Linux",
-            "cpu": "x86-64",
-            "pool": "infra.loadtest.0",
-        },
-        properties = {
-            "steps": steps,
-            "sleep_min_sec": sleep_min_sec,
-            "sleep_max_sec": sleep_max_sec,
-        },
-        service_account = "adhoc-testing@luci-token-server-dev.iam.gserviceaccount.com",
-        execution_timeout = sleep_max_sec * steps * time.second + 10 * time.minute,
-        build_numbers = build_numbers,
-        experiments = {
-            "luci.buildbucket.omit_default_packages": 100,
-        },
-    )
-
-# Finishes in ~1min with 10 steps.
-fakebuild_builder("fake-1m", 10, 2, 10, True)
-fakebuild_builder("fake-1m-no-bn", 10, 2, 10, False)
-
-# Finishes in ~10min with 100 steps.
-fakebuild_builder("fake-10m", 100, 2, 10, True)
-fakebuild_builder("fake-10m-no-bn", 100, 2, 10, False)
-
-# Finishes in ~30min with 300 steps.
-fakebuild_builder("fake-30m", 300, 2, 10, True)
-fakebuild_builder("fake-30m-no-bn", 300, 2, 10, False)
-
-# Finishes in ~1h with 600 steps.
-fakebuild_builder("fake-1h", 600, 2, 10, True)
-fakebuild_builder("fake-1h-no-bn", 600, 2, 10, False)

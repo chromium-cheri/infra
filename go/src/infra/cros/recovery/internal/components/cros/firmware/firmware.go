@@ -47,7 +47,7 @@ var targetOverrideModels = map[string]string{
 	// TODO(b/226402941): Read existing ec image name using futility.
 	"dragonair": "dratini",
 	// Models that use _signed version of firmware.
-	"drallion360": "drallion_signed",
+	"drallion360": "drallion360_signed",
 	"sarien":      "sarien_signed",
 	"arcada":      "arcada_signed",
 	"drallion":    "drallion_signed",
@@ -194,7 +194,7 @@ func SetApInfoByServo(ctx context.Context, req *SetApInfoByServoRequest, run com
 }
 
 const (
-	extractFileTimeout = 600 * time.Second
+	extractFileTimeout = 300 * time.Second
 	ecMonitorFileName  = "npcx_monitor.bin"
 )
 
@@ -413,14 +413,6 @@ func installFirmwareViaServo(ctx context.Context, req *InstallFirmwareImageReque
 }
 
 // Helper function to extract EC image from downloaded tarball.
-// A ChromeOS device may use firmware image name other than its own board/model, a.k.a firmware target.
-// For extract firmware image, we're following below orders to decide firmware target on the DUT:
-//
-//	(1) Use data in targetOverrideModels if a model appears in the map.
-//	(2) Use response from `ec_board` control if available, except when it equal to board/model name.
-//	(3) Use name parsed from DUT crossystem_fwid, except when it equal to board/model name.
-//	(4) Use model name of the DUT.
-//	(5) Use board name of the DUT.
 func extractECImage(ctx context.Context, req *InstallFirmwareImageRequest, tarballPath string, log logger.Logger) (string, error) {
 	destDir := filepath.Join(filepath.Dir(tarballPath), "EC")
 	candidatesFiles := []string{}
@@ -436,7 +428,7 @@ func extractECImage(ctx context.Context, req *InstallFirmwareImageRequest, tarba
 		}
 		// Based on b:220157423 some board report name is upper case.
 		fwBoard = strings.ToLower(fwBoard)
-		if fwBoard != "" && fwBoard != req.Model && fwBoard != req.Board {
+		if fwBoard != "" && fwBoard != req.Model {
 			candidatesFiles = append(candidatesFiles, fmt.Sprintf("%s/ec.bin", fwBoard))
 		}
 	}
@@ -446,7 +438,7 @@ func extractECImage(ctx context.Context, req *InstallFirmwareImageRequest, tarba
 		if err != nil {
 			log.Debugf("Failed to get firmware target info from DUT.")
 		}
-		if fwTarget != "" && fwTarget != req.Model && fwTarget != req.Board {
+		if fwTarget != "" && fwTarget != req.Model {
 			candidatesFiles = append(candidatesFiles, fmt.Sprintf("%s/ec.bin", fwTarget))
 		}
 	}
@@ -472,14 +464,6 @@ func extractECImage(ctx context.Context, req *InstallFirmwareImageRequest, tarba
 }
 
 // Helper function to extract BIOS image from downloaded tarball.
-// A ChromeOS device may use firmware image name other than its own board/model, a.k.a firmware target.
-// For extract firmware image, we're following below orders to decide firmware target on the DUT:
-//
-//	(1) Use data in targetOverrideModels if a model appears in the map.
-//	(2) Use response from `ec_board` control if available, except when it equal to board/model name.
-//	(3) Use name parsed from DUT crossystem_fwid, except when it equal to board/model name.
-//	(4) Use model name of the DUT.
-//	(5) Use board name of the DUT.
 func extractAPImage(ctx context.Context, req *InstallFirmwareImageRequest, tarballPath string, log logger.Logger) (string, error) {
 	destDir := filepath.Join(filepath.Dir(tarballPath), "AP")
 	candidatesFiles := []string{}
@@ -495,7 +479,7 @@ func extractAPImage(ctx context.Context, req *InstallFirmwareImageRequest, tarba
 		}
 		// Based on b:220157423 some board report name is upper case.
 		fwBoard = strings.ToLower(fwBoard)
-		if fwBoard != "" && fwBoard != req.Model && fwBoard != req.Board {
+		if fwBoard != "" && fwBoard != req.Model {
 			candidatesFiles = append(candidatesFiles, fmt.Sprintf("image-%s.bin", fwBoard))
 		}
 	}
@@ -505,7 +489,7 @@ func extractAPImage(ctx context.Context, req *InstallFirmwareImageRequest, tarba
 		if err != nil {
 			log.Debugf("Failed to get firmware target info from DUT.")
 		}
-		if fwTarget != "" && fwTarget != req.Model && fwTarget != req.Board {
+		if fwTarget != "" && fwTarget != req.Model {
 			candidatesFiles = append(candidatesFiles, fmt.Sprintf("image-%s.bin", fwTarget))
 		}
 	}

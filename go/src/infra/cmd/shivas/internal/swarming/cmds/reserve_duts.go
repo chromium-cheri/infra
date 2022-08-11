@@ -81,11 +81,7 @@ func (c *reserveDuts) innerRun(a subcommands.Application, args []string, env sub
 	}
 	ctx := cli.GetContext(a, c, env)
 	e := c.envFlags.Env()
-	hc, err := buildbucket.NewHTTPClient(ctx, &c.authFlags)
-	if err != nil {
-		return err
-	}
-	bc, err := buildbucket.NewClient(ctx, hc, site.DefaultPRPCOptions, "chromeos", "labpack", "labpack")
+	bc, err := buildbucket.NewClient(ctx, c.authFlags, site.DefaultPRPCOptions, "chromeos", "labpack", "labpack")
 	if err != nil {
 		return err
 	}

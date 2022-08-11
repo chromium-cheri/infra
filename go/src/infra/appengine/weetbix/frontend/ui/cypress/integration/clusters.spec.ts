@@ -6,7 +6,8 @@ describe('Clusters Page', () => {
   beforeEach(() => {
     cy.visit('/').contains('LOGIN').click();
     cy.get('body').contains('Logout');
-    cy.visit('/p/chromium/clusters');
+    // Use fuchsia for now as the loading time is faster.
+    cy.visit('/p/fuchsia/clusters');
   });
   it('loads rules table', () => {
     // Navigate to the bug cluster page

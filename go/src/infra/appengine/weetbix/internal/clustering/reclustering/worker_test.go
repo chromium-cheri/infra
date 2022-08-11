@@ -524,11 +524,14 @@ func (b *testResultBuilder) buildBQExport(clusterIDs []clustering.ClusterID) []*
 		}
 	}
 
+	presubmitRunOwner := fmt.Sprintf("owner-%v", b.uniqifier)
+	presubmitRunMode := pb.PresubmitRunMode(1 + b.uniqifier%3).String()
 	presubmitRunStatus := pb.PresubmitRunStatus(3 - b.uniqifier%3).String()
 	if !strings.HasPrefix(presubmitRunStatus, "PRESUBMIT_RUN_STATUS_") {
 		panic("PresubmitRunStatus does not have expected prefix: " + presubmitRunStatus)
 	}
 	presubmitRunStatus = strings.TrimPrefix(presubmitRunStatus, "PRESUBMIT_RUN_STATUS_")
+	buildCritical := b.uniqifier%2 == 0
 
 	var results []*bqpb.ClusteredFailureRow
 	for _, cID := range clusterIDs {
@@ -558,7 +561,7 @@ func (b *testResultBuilder) buildBQExport(clusterIDs []clustering.ClusterID) []*
 			FailureReason:        b.failureReason,
 			BugTrackingComponent: &pb.BugTrackingComponent{System: "monorail", Component: "Component>MyComponent"},
 			StartTime:            timestamppb.New(time.Date(2025, time.March, 2, 2, 2, 2, b.uniqifier, time.UTC)),
-			Duration:             float64(b.uniqifier * 1.0),
+			Duration:             durationpb.New(time.Duration(b.uniqifier) * time.Second),
 			Exonerations: []*bqpb.ClusteredFailureRow_TestExoneration{
 				{
 					Reason: pb.ExonerationReason(1 + (b.uniqifier % 3)),
@@ -568,11 +571,11 @@ func (b *testResultBuilder) buildBQExport(clusterIDs []clustering.ClusterID) []*
 				System: "luci-cv",
 				Id:     fmt.Sprintf("run-%v", b.uniqifier),
 			},
-			PresubmitRunOwner:  fmt.Sprintf("owner-%v", b.uniqifier),
-			PresubmitRunMode:   pb.PresubmitRunMode(1 + b.uniqifier%3).String(),
-			PresubmitRunStatus: presubmitRunStatus,
+			PresubmitRunOwner:  &presubmitRunOwner,
+			PresubmitRunMode:   &presubmitRunMode,
+			PresubmitRunStatus: &presubmitRunStatus,
 			BuildStatus:        strings.TrimPrefix(pb.BuildStatus(1+b.uniqifier%4).String(), "BUILD_STATUS_"),
-			BuildCritical:      b.uniqifier%2 == 0,
+			BuildCritical:      &buildCritical,
 			Changelists: []*pb.Changelist{
 				{
 					Host:     "chromium",
@@ -701,7 +704,7 @@ func (b *chunkBuilder) buildTestResults() (chunk *cpb.Chunk) {
 	var failures []*cpb.Failure
 	for i, tr := range b.testResults {
 		failure := tr.buildFailure()
-		failure.ChunkIndex = int64(i + 1)
+		failure.ChunkIndex = int64(i)
 		failures = append(failures, failure)
 	}
 	return &cpb.Chunk{
@@ -772,7 +775,7 @@ func (b *chunkBuilder) buildBQExport() []*bqpb.ClusteredFailureRow {
 		rows := tr.buildBQExport(cIDs)
 		for _, r := range rows {
 			r.ChunkId = b.chunkID
-			r.ChunkIndex = int64(i + 1)
+			r.ChunkIndex = int64(i)
 		}
 		result = append(result, rows...)
 	}

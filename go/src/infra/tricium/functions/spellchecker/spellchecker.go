@@ -86,15 +86,13 @@ var (
 		"hart",          // person name
 		"havent",        // contraction, may appear in variable names
 		"hist",          // abbr. for histogram
-		"jaques",        // person name, different than Jacques
 		"lightening",    // present participle of "to lighten"
 		"longe",         // person name
 		"maks",          // person name
 		"minimise",      // valid UK spelling
 		"optin",         // alternative of opt-in
-		"parameterizes", // valid spelling
 		"parameterize",  // valid spelling
-		"patten",        // person name
+		"parameterizes", // valid spelling
 		"reenable",      // alternative of re-enable
 		"referers",      // HTTP referer header uses one 'r'
 		"sargent",       // person name

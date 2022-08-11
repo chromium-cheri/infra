@@ -8,10 +8,7 @@ from __future__ import print_function
 from __future__ import division
 from __future__ import absolute_import
 
-try:
-  from mox3 import mox
-except ImportError:
-  import mox
+import mox
 import unittest
 
 from mock import Mock, patch

@@ -11,10 +11,10 @@ import (
 	"os"
 	"os/signal"
 
-	"go.chromium.org/chromiumos/config/go/test/api"
 	"go.chromium.org/luci/common/system/signals"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/reflection"
+	"infra/cros/cmd/cros-tool-runner/api"
 	"infra/cros/cmd/cros-tool-runner/internal/v2/templates"
 )
 
@@ -23,7 +23,6 @@ func NewContainerServer() (*grpc.Server, func()) {
 	containerServer := &ContainerServerImpl{
 		executor:          &DefaultCommandExecutor{},
 		templateProcessor: &templates.RequestRouter{},
-		containerLookuper: &templates.TemplateUtils,
 		containers:        newOwnershipState(),
 		networks:          newOwnershipState(),
 	}

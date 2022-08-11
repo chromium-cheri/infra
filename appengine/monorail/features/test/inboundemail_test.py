@@ -12,10 +12,7 @@ import unittest
 import webapp2
 from mock import patch
 
-try:
-  from mox3 import mox
-except ImportError:
-  import mox
+import mox
 import time
 
 from google.appengine.api import mail

@@ -65,18 +65,13 @@ perTargetTestReq:
 		targetBuildResults = append(targetBuildResults, *tbr)
 	}
 
-	// If there are Gerrit changes, get the source paths of files in the CL(s),
-	// and figure out any test pruning possibilities based on those files.
-	// Otherwise, no pruning is needed so use an empty slice.
-	var gerritSrcPaths []string
-	if len(gerritChanges) > 0 {
-		srcPaths, err := srcPaths(gerritChanges, changeRevs, repoToBranchToSrcRoot)
-		if err != nil {
-			return testPlan, err
-		}
-		gerritSrcPaths = srcPaths
+	// Get the source paths of files in the CL(s), and figure out any test pruning
+	// possibilities based on those files.
+	srcPaths, err := srcPaths(gerritChanges, changeRevs, repoToBranchToSrcRoot)
+	if err != nil {
+		return testPlan, err
 	}
-	pruneResult, err := extractPruneResult(sourceTreeCfg, gerritSrcPaths)
+	pruneResult, err := extractPruneResult(sourceTreeCfg, srcPaths)
 	if err != nil {
 		return testPlan, err
 	}

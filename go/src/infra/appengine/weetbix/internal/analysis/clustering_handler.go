@@ -6,6 +6,7 @@ package analysis
 
 import (
 	"context"
+	"strings"
 	"time"
 
 	"google.golang.org/protobuf/proto"
@@ -154,11 +155,11 @@ func entryFromUpdate(project, chunkID string, cluster clustering.ClusterID, fail
 		FailureReason:        failure.FailureReason,
 		BugTrackingComponent: failure.BugTrackingComponent,
 		StartTime:            failure.StartTime,
-		Duration:             failure.Duration.AsDuration().Seconds(),
+		Duration:             failure.Duration,
 		Exonerations:         exonerations,
 
-		BuildStatus:                   ToBQBuildStatus(failure.BuildStatus),
-		BuildCritical:                 failure.BuildCritical != nil && *failure.BuildCritical,
+		BuildStatus:                   strings.TrimPrefix(failure.BuildStatus.String(), "BUILD_STATUS_"),
+		BuildCritical:                 failure.BuildCritical,
 		Changelists:                   failure.Changelists,
 		IngestedInvocationId:          failure.IngestedInvocationId,
 		IngestedInvocationResultIndex: failure.IngestedInvocationResultIndex,
@@ -171,9 +172,11 @@ func entryFromUpdate(project, chunkID string, cluster clustering.ClusterID, fail
 	}
 	if failure.PresubmitRun != nil {
 		entry.PresubmitRunId = failure.PresubmitRun.PresubmitRunId
-		entry.PresubmitRunOwner = failure.PresubmitRun.Owner
-		entry.PresubmitRunMode = ToBQPresubmitRunMode(failure.PresubmitRun.Mode)
-		entry.PresubmitRunStatus = ToBQPresubmitRunStatus(failure.PresubmitRun.Status)
+		entry.PresubmitRunOwner = &failure.PresubmitRun.Owner
+		presubmitRunMode := failure.PresubmitRun.Mode.String()
+		entry.PresubmitRunMode = &presubmitRunMode
+		presubmitRunStatus := strings.TrimPrefix(failure.PresubmitRun.Status.String(), "PRESUBMIT_RUN_STATUS_")
+		entry.PresubmitRunStatus = &presubmitRunStatus
 	}
 	return entry
 }

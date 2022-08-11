@@ -46,7 +46,6 @@ func TestExecute(t *testing.T) {
 			codes.NotFound,
 			codes.Unavailable,
 			codes.DeadlineExceeded,
-			codes.ResourceExhausted,
 		}
 
 		Convey("does not retry on errors without status code", func() {
@@ -99,6 +98,15 @@ func TestExecute(t *testing.T) {
 					err := Execute(ctx, "fake op", client.op)
 
 					So(err, ShouldBeNil)
+				})
+
+				Convey("unless the error has the DontRetry tag", func() {
+					client.count = 0
+					client.err = DontRetry.Apply(client.err)
+
+					err := Execute(ctx, "fake op", client.op)
+
+					So(err, ShouldErrLike, message)
 				})
 			})
 		}

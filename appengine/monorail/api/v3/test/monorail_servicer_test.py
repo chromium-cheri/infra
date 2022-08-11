@@ -11,11 +11,9 @@ from __future__ import absolute_import
 import time
 import unittest
 import mock
-try:
-  from mox3 import mox
-except ImportError:
-  import mox
+import mox
 
+from components.prpc import server
 from components.prpc import codes
 from components.prpc import context
 from google.appengine.ext import testbed

@@ -13,7 +13,6 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
-	"regexp"
 	"strings"
 	sync "sync"
 	"time"
@@ -21,7 +20,6 @@ import (
 	"github.com/google/uuid"
 	client "go.chromium.org/luci/cipd/client/cipd"
 	"go.chromium.org/luci/server/auth"
-	"go.chromium.org/luci/server/mailer"
 	"go.chromium.org/luci/server/tq"
 
 	"infra/appengine/poros/api/entities"
@@ -94,18 +92,8 @@ func CreateAssetHandler(ctx context.Context, payload protobuf.Message) error {
 		return err
 	}
 
-	cmdArgs := []string{}
-	successStatus := []string{}
-	if task.Operation == "purge" {
-		cmdArgs = []string{task.Operation, "--builtins", assetFile}
-		successStatus = []string{"STATUS_DESTROYED", "Lab Destroyed Successfully!!\n"}
-	} else {
-		cmdArgs = []string{task.Operation, "--builtins", "--timeout", "300", assetFile}
-		successStatus = []string{"STATUS_COMPLETED", "Lab Deployed Successfully!!\n"}
-	}
-
-	executeCommand(ctx, tmpDir, task.AssetInstanceId, cmdArgs, successStatus)
-
+	// Run the binary
+	executeCommand(ctx, tmpDir, task.Operation, assetFile, task.AssetInstanceId)
 	return nil
 }
 
@@ -132,9 +120,9 @@ func createAssetFile(ctx context.Context, assetInstanceId string) (string, error
 	return tmpfile.Name(), nil
 }
 
-func executeCommand(ctx context.Context, binaryDir string, assetInstanceId string, cmdArgs []string, successStatus []string) {
+func executeCommand(ctx context.Context, binaryDir string, operation string, assetFile string, assetInstanceId string) {
 	celBinary := filepath.Join(binaryDir, "linux_amd64", "bin", "cel_ctl")
-	cmd := exec.Command(celBinary, cmdArgs...)
+	cmd := exec.Command(celBinary, operation, "--builtins", "--timeout", "300", assetFile)
 	var stdout, stderr []byte
 	var errStdout, errStderr error
 	stdoutIn, _ := cmd.StdoutPipe()
@@ -179,8 +167,9 @@ func executeCommand(ctx context.Context, binaryDir string, assetInstanceId strin
 		return
 	}
 
-	logging.Infof(ctx, successStatus[1])
-	updateStatusLogs(ctx, assetInstanceId, successStatus[0], successStatus[1], nil)
+	logging.Infof(ctx, "Deployment Successful!!")
+	outStr, errStr := string(stdout), string(stderr)
+	updateStatusLogs(ctx, assetInstanceId, "STATUS_COMPLETED", fmt.Sprintf("%s\n%s\n", outStr, errStr), nil)
 }
 
 func enqueueWaitForTask(ctx context.Context, assetInstanceId string, operation string) error {
@@ -205,67 +194,11 @@ func updateStatusLogs(ctx context.Context, assetInstanceId string, status string
 	if errors != nil {
 		assetInstance.Errors = errors.Error()
 	}
-	assetInstance.Logs = assetInstance.Logs + normalizeLogs(log)
+	assetInstance.Logs = assetInstance.Logs + log
 	if err := datastore.Put(ctx, assetInstance); err != nil {
 		return err
 	}
-	sendStatusUpdateEmail(ctx, assetInstance)
 	return nil
-}
-
-func sendStatusUpdateEmail(ctx context.Context, assetInstance *entities.AssetInstanceEntity) {
-	if assetInstance.Status != "STATUS_FAILED" && assetInstance.Status != "STATUS_COMPLETED" {
-		return
-	}
-
-	asset := &entities.AssetEntity{AssetId: assetInstance.AssetId}
-	if err := datastore.Get(ctx, asset); err != nil {
-		logging.Errorf(ctx, "Cannot find asset when sending status update email Error: %s\n", err.Error())
-	}
-
-	emailTemplate, err := os.ReadFile("./taskspb/template/deployment-status.email.textpb")
-	if err != nil {
-		logging.Errorf(ctx, "Failed to read email template. Error: %s\n", err.Error())
-		return
-	}
-
-	err = mailer.Send(ctx, &mailer.Mail{
-		To:       []string{assetInstance.CreatedBy},
-		Subject:  fmt.Sprintf("POROS -- Asset: %v", asset.Name),
-		TextBody: fmt.Sprintf(string(emailTemplate), asset.Name, assetInstance.ProjectId, assetInstance.Status),
-	})
-
-	if err != nil {
-		logging.Errorf(ctx, "Failed to send email. Error: %s\n", err.Error())
-	}
-}
-
-func normalizeLogs(log string) string {
-	// Replace all lines containing the following pattern
-	matcher := regexp.MustCompile(`(?m)^.*OnHost configuration timed out.*$`)
-	log = matcher.ReplaceAllString(log, "")
-
-	// for each pattern below only remove the first occurring line for the patter
-	// below.
-	patterns := []string{
-		`(?m)^.*See instance console logs for more info:*$`,
-		`(?m)^.*https://console\.cloud\.google\.com/compute/instances\?project=.*$`,
-	}
-
-	for _, pattern := range patterns {
-		matcher := regexp.MustCompile(pattern)
-		count := 1
-		log = matcher.ReplaceAllStringFunc(log, func(s string) string {
-			if count == 0 {
-				return s
-			}
-
-			count -= 1
-			return matcher.ReplaceAllString(s, "")
-		})
-	}
-
-	return log
 }
 
 func copyAndCapture(w io.Writer, r io.Reader) ([]byte, error) {

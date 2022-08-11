@@ -856,8 +856,13 @@ def _sync_build_with_task_result_in_memory(build, build_infra, task_result):
     sw.bot_dimensions.sort(key=lambda d: (d.key, d.value))
 
   terminal_states = {
-      'EXPIRED', 'TIMED_OUT', 'BOT_DIED', 'CANCELED', 'COMPLETED', 'KILLED',
-      'NO_RESOURCE', 'CLIENT_ERROR'
+      'EXPIRED',
+      'TIMED_OUT',
+      'BOT_DIED',
+      'CANCELED',
+      'COMPLETED',
+      'KILLED',
+      'NO_RESOURCE',
   }
   state = (task_result or {}).get('state')
   if state is None:
@@ -891,9 +896,9 @@ def _sync_build_with_task_result_in_memory(build, build_infra, task_result):
       # Task started, but timed out.
       bp.status = common_pb2.INFRA_FAILURE
       bp.status_details.timeout.SetInParent()
-    elif state in ('BOT_DIED', 'CLIENT_ERROR') or task_result.get('failure'):
+    elif state == 'BOT_DIED' or task_result.get('failure'):
       # If this truly was a non-infra failure, bbagent would catch that and
-      # mark the build as FAILURE. CLIENT_ERROR should not cause a retry
+      # mark the build as FAILURE.
       # That did not happen, so this is an infra failure.
       bp.status = common_pb2.INFRA_FAILURE
     else:
@@ -959,16 +964,7 @@ def _sync_build_with_task_result(build_id, task_result):
       futures.append(events.on_build_completing_async(build))
 
     for f in futures:
-      try:
-        f.check_success()
-      except model.TooLargePropertyError as err:  # pragma: no cover
-        # Ignore TooLargePropertyError in cancel_incomplete_steps_async to
-        # prevent infinitely retrying and allow to update build status.
-        logging.warning(
-            'Ignore an error in syncing build %s with task: %s' %
-            (build_id, err)
-        )
-        continue
+      f.check_success()
     return build
 
   build = txn()

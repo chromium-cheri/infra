@@ -20,12 +20,12 @@ import (
 	"go.chromium.org/luci/server/span"
 
 	"infra/appengine/weetbix/internal/ingestion/resultdb"
-	"infra/appengine/weetbix/internal/perms"
 	"infra/appengine/weetbix/internal/tasks/taskspb"
 	"infra/appengine/weetbix/internal/testresults"
 	"infra/appengine/weetbix/internal/testresults/gitreferences"
 	"infra/appengine/weetbix/pbutil"
 	pb "infra/appengine/weetbix/proto/v1"
+	"infra/appengine/weetbix/utils"
 )
 
 // maximumCLs is the maximum number of changelists to capture from any
@@ -55,9 +55,9 @@ func extractIngestionContext(task *taskspb.IngestTestResults, build *bbpb.Build,
 		panic(err)
 	}
 
-	proj, subRealm, err := perms.SplitRealm(inv.Realm)
-	if err != nil {
-		return nil, nil, errors.Annotate(err, "invocation has invalid realm: %q", inv.Realm).Err()
+	proj, subRealm := utils.SplitRealm(inv.Realm)
+	if proj == "" {
+		return nil, nil, errors.Reason("invocation has invalid realm: %q", inv.Realm).Err()
 	}
 	if proj != task.Build.Project {
 		return nil, nil, errors.Reason("invocation project (%q) does not match build project (%q) for build %s-%d",
@@ -152,9 +152,6 @@ func recordIngestionContext(ctx context.Context, inv *testresults.IngestedInvoca
 }
 
 type batch struct {
-	// The test realms to insert/update.
-	// Test realms should be inserted before any test variant realms.
-	testRealms []*spanner.Mutation
 	// The test variant realms to insert/update.
 	// Test variant realms should be inserted before any test results.
 	testVariantRealms []*spanner.Mutation
@@ -169,24 +166,16 @@ func batchTestResults(inv *testresults.IngestedInvocation, tvs []*rdbpb.TestVari
 
 	var trs []*spanner.Mutation
 	var tvrs []*spanner.Mutation
-	testRealmSet := make(map[testresults.TestRealm]bool, batchSize)
 	startBatch := func() {
 		trs = make([]*spanner.Mutation, 0, batchSize)
 		tvrs = make([]*spanner.Mutation, 0, batchSize)
-		testRealmSet = make(map[testresults.TestRealm]bool, batchSize)
 	}
 	outputBatch := func() {
 		if len(trs) == 0 {
 			// This should never happen.
 			panic("Pushing empty batch")
 		}
-		testRealms := make([]*spanner.Mutation, 0, len(testRealmSet))
-		for testRealm := range testRealmSet {
-			testRealms = append(testRealms, testRealm.SaveUnverified())
-		}
-
 		outputC <- batch{
-			testRealms:        testRealms,
 			testVariantRealms: tvrs,
 			testResults:       trs,
 		}
@@ -201,14 +190,6 @@ func batchTestResults(inv *testresults.IngestedInvocation, tvs []*rdbpb.TestVari
 			outputBatch()
 			startBatch()
 		}
-
-		testRealm := testresults.TestRealm{
-			Project:           inv.Project,
-			TestID:            tv.TestId,
-			SubRealm:          inv.SubRealm,
-			LastIngestionTime: spanner.CommitTimestamp,
-		}
-		testRealmSet[testRealm] = true
 
 		tvr := testresults.TestVariantRealm{
 			Project:           inv.Project,
@@ -287,16 +268,7 @@ func recordTestResults(ctx context.Context, inv *testresults.IngestedInvocation,
 			batch := batch
 
 			c <- func() error {
-				// Write to different tables in different transactions to minimize the
-				// number of splits involved in each transaction.
 				_, err := span.ReadWriteTransaction(ctx, func(ctx context.Context) error {
-					span.BufferWrite(ctx, batch.testRealms...)
-					return nil
-				})
-				if err != nil {
-					return errors.Annotate(err, "inserting test realms").Err()
-				}
-				_, err = span.ReadWriteTransaction(ctx, func(ctx context.Context) error {
 					span.BufferWrite(ctx, batch.testVariantRealms...)
 					return nil
 				})

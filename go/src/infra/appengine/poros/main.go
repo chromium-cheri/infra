@@ -16,7 +16,6 @@ import (
 	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/encryptedcookies"
 	"go.chromium.org/luci/server/gaeemulation"
-	"go.chromium.org/luci/server/mailer"
 	"go.chromium.org/luci/server/module"
 	"go.chromium.org/luci/server/secrets"
 	"go.chromium.org/luci/server/tq"
@@ -133,7 +132,6 @@ func main() {
 		gaeemulation.NewModuleFromFlags(),     // Needed by cfgmodule.
 		secrets.NewModuleFromFlags(),          // Needed by encryptedcookies.
 		tq.NewModuleFromFlags(),               // transactionally submit Cloud Tasks
-		mailer.NewModuleFromFlags(),           // Needed for sending emails
 	}
 
 	server.Main(nil, modules, func(srv *server.Server) error {
@@ -143,6 +141,10 @@ func main() {
 		handler.RegisterRoutes(srv.Routes, mw)
 
 		srv.Routes.Static("/static/", mw, http.Dir("./static"))
+
+		// TODO: crbug/1344662 Redirect to a default page if route does not exist
+		// Anything that is not found, serve app html and let the client side router handle it.
+		// srv.Routes.NotFound(mw, handler.IndexPage)
 
 		// Register pPRC servers.
 		srv.PRPC.AccessControl = prpc.AllowOriginAll

@@ -7,7 +7,8 @@ from recipe_engine.post_process import StatusFailure, StepCommandRE
 from recipe_engine.post_process import StatusException
 from recipe_engine.recipe_api import Property
 from RECIPE_MODULES.infra.windows_scripts_executor import test_helper as t
-from PB.recipes.infra.windows_image_builder import vm, sources
+from PB.recipes.infra.windows_image_builder import vm
+from PB.recipes.infra.windows_image_builder import sources
 
 DEPS = [
     'qemu', 'recipe_engine/raw_io', 'recipe_engine/path',

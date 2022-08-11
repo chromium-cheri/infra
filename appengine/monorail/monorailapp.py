@@ -32,7 +32,9 @@ registry = registerpages.ServletRegistry()
 app_routes = registry.Register(services)
 app = webapp2.WSGIApplication(
     app_routes, config={'services': services})
-gae_ts_mon.initialize_prod(app)
+# TODO(crbug.com/1322775) Migrate away from the shared prodx-mon-chrome-infra
+# service account and change to gae_ts_mon.initialize_prod()
+gae_ts_mon.initialize_adhoc(app)
 
 flask_regist = flaskregisterpages.ServletRegistry()
 app = dispatcher.DispatcherMiddleware(
@@ -41,8 +43,8 @@ app = dispatcher.DispatcherMiddleware(
         '/hosting_old': flask_regist.RegisterOldHostUrl(services),
         '/projects': flask_regist.RegisterRedirectProjectUrl(),
         # '/_': flask_regist.RegisterMONSetUrl(services),
-        '/hosting': flask_regist.RegisterHostingUrl(services),
-        '/g': flask_regist.RegisterGroupUrls(services),
+        # '/hosting': flask_regist.RegisterHostingUrl(services),
+        # '/g': flask_regist.RegisterGroupUrls(services),
         # '/p': flask_regist.RegisterProjectUrls(services),
         # '/u': flask_regist.RegisterUserUrls(services),
         # '/_task': flask_regist.RegisterTaskUrl(services),

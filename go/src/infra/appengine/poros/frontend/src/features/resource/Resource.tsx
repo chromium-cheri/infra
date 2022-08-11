@@ -142,9 +142,6 @@ export const Resource = () => {
       dispatch(setTypeValidFalse());
       valid = false;
     }
-    if (!recordValidation.nameUnique) {
-      valid = false;
-    }
 
     return valid;
   };
@@ -400,11 +397,7 @@ export const Resource = () => {
               fullWidth
               variant="standard"
               helperText={
-                !recordValidation.nameValid
-                  ? 'Resource name is required'
-                  : !recordValidation.nameUnique
-                  ? 'Resource name must be unique'
-                  : ''
+                !recordValidation.nameValid ? 'Resource name is required' : ''
               }
               FormHelperTextProps={{ style: { color: 'red' } }}
             />

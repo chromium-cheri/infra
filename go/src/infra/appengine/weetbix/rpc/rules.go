@@ -10,7 +10,6 @@ import (
 	"time"
 
 	"go.chromium.org/luci/common/errors"
-	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/grpc/appstatus"
 	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/span"
@@ -22,7 +21,6 @@ import (
 	"infra/appengine/weetbix/internal/clustering"
 	"infra/appengine/weetbix/internal/clustering/rules"
 	"infra/appengine/weetbix/internal/config/compiledcfg"
-	"infra/appengine/weetbix/internal/perms"
 	configpb "infra/appengine/weetbix/proto/config"
 	pb "infra/appengine/weetbix/proto/v1"
 )
@@ -46,13 +44,6 @@ func (*rulesServer) Get(ctx context.Context, req *pb.GetRuleRequest) (*pb.Rule, 
 	if err != nil {
 		return nil, invalidArgumentError(err)
 	}
-	if err := perms.VerifyProjectPermissions(ctx, project, perms.PermGetRule); err != nil {
-		return nil, err
-	}
-	canSeeDefinition, err := perms.HasProjectPermission(ctx, project, perms.PermGetRuleDefinition)
-	if err != nil {
-		return nil, err
-	}
 
 	cfg, err := readProjectConfig(ctx, project)
 	if err != nil {
@@ -67,7 +58,7 @@ func (*rulesServer) Get(ctx context.Context, req *pb.GetRuleRequest) (*pb.Rule, 
 		// This will result in an internal error being reported to the caller.
 		return nil, errors.Annotate(err, "reading rule %s", ruleID).Err()
 	}
-	return createRulePB(r, cfg.Config, canSeeDefinition), nil
+	return createRulePB(r, cfg.Config), nil
 }
 
 // Lists rules.
@@ -75,13 +66,6 @@ func (*rulesServer) List(ctx context.Context, req *pb.ListRulesRequest) (*pb.Lis
 	project, err := parseProjectName(req.Parent)
 	if err != nil {
 		return nil, invalidArgumentError(err)
-	}
-	if err := perms.VerifyProjectPermissions(ctx, project, perms.PermListRules); err != nil {
-		return nil, err
-	}
-	canSeeDefinition, err := perms.HasProjectPermission(ctx, project, perms.PermGetRuleDefinition)
-	if err != nil {
-		return nil, err
 	}
 
 	cfg, err := readProjectConfig(ctx, project)
@@ -98,7 +82,7 @@ func (*rulesServer) List(ctx context.Context, req *pb.ListRulesRequest) (*pb.Lis
 
 	rpbs := make([]*pb.Rule, 0, len(rs))
 	for _, r := range rs {
-		rpbs = append(rpbs, createRulePB(r, cfg.Config, canSeeDefinition))
+		rpbs = append(rpbs, createRulePB(r, cfg.Config))
 	}
 	response := &pb.ListRulesResponse{
 		Rules: rpbs,
@@ -111,9 +95,6 @@ func (*rulesServer) Create(ctx context.Context, req *pb.CreateRuleRequest) (*pb.
 	project, err := parseProjectName(req.Parent)
 	if err != nil {
 		return nil, invalidArgumentError(err)
-	}
-	if err := perms.VerifyProjectPermissions(ctx, project, perms.PermCreateRule); err != nil {
-		return nil, err
 	}
 
 	cfg, err := readProjectConfig(ctx, project)
@@ -182,16 +163,7 @@ func (*rulesServer) Create(ctx context.Context, req *pb.CreateRuleRequest) (*pb.
 	r.LastUpdatedUser = user
 	r.PredicateLastUpdated = commitTime.In(time.UTC)
 
-	// Log rule changes to provide a way of recovering old system state
-	// if malicious or unintended updates occur.
-	logRuleCreate(ctx, r)
-
-	canSeeDefinition := true
-	return createRulePB(r, cfg.Config, canSeeDefinition), nil
-}
-
-func logRuleCreate(ctx context.Context, rule *rules.FailureAssociationRule) {
-	logging.Infof(ctx, "Rule created (%s/%s): %s", rule.Project, rule.RuleID, formatRule(rule))
+	return createRulePB(r, cfg.Config), nil
 }
 
 // Updates a rule.
@@ -199,9 +171,6 @@ func (*rulesServer) Update(ctx context.Context, req *pb.UpdateRuleRequest) (*pb.
 	project, ruleID, err := parseRuleName(req.Rule.GetName())
 	if err != nil {
 		return nil, invalidArgumentError(err)
-	}
-	if err := perms.VerifyProjectPermissions(ctx, project, perms.PermUpdateRule); err != nil {
-		return nil, err
 	}
 
 	cfg, err := readProjectConfig(ctx, project)
@@ -212,7 +181,6 @@ func (*rulesServer) Update(ctx context.Context, req *pb.UpdateRuleRequest) (*pb.
 	user := auth.CurrentUser(ctx).Email
 
 	var predicateUpdated bool
-	var originalRule *rules.FailureAssociationRule
 	var updatedRule *rules.FailureAssociationRule
 	f := func(ctx context.Context) error {
 		rule, err := rules.Read(ctx, project, ruleID)
@@ -224,11 +192,7 @@ func (*rulesServer) Update(ctx context.Context, req *pb.UpdateRuleRequest) (*pb.
 			// caller.
 			return errors.Annotate(err, "read rule").Err()
 		}
-		originalRule = &rules.FailureAssociationRule{}
-		*originalRule = *rule
-
-		canSeeDefinition := true
-		if req.Etag != "" && ruleETag(rule, canSeeDefinition) != req.Etag {
+		if req.Etag != "" && ruleETag(rule) != req.Etag {
 			// Attach a codes.Aborted appstatus to a vanilla error to avoid
 			// ReadWriteTransaction interpreting this case for a scenario
 			// in which it should retry the transaction.
@@ -315,27 +279,8 @@ func (*rulesServer) Update(ctx context.Context, req *pb.UpdateRuleRequest) (*pb.
 	if predicateUpdated {
 		updatedRule.PredicateLastUpdated = commitTime.In(time.UTC)
 	}
-	// Log rule changes to provide a way of recovering old system state
-	// if malicious or unintended updates occur.
-	logRuleUpdate(ctx, originalRule, updatedRule)
 
-	canSeeDefinition := true
-	return createRulePB(updatedRule, cfg.Config, canSeeDefinition), nil
-}
-
-func logRuleUpdate(ctx context.Context, old *rules.FailureAssociationRule, new *rules.FailureAssociationRule) {
-	logging.Infof(ctx, "Rule updated (%s/%s): from %s to %s", old.Project, old.RuleID, formatRule(old), formatRule(new))
-}
-
-func formatRule(r *rules.FailureAssociationRule) string {
-	return fmt.Sprintf("{\n"+
-		"\tRuleDefinition: %q,\n"+
-		"\tBugID: %q,\n"+
-		"\tIsActive: %v,\n"+
-		"\tIsManagingBug: %v,\n"+
-		"\tSourceCluster: %q\n"+
-		"\tLastUpdated: %q\n"+
-		"}", r.RuleDefinition, r.BugID, r.IsActive, r.IsManagingBug, r.SourceCluster, r.LastUpdated.Format(time.RFC3339Nano))
+	return createRulePB(updatedRule, cfg.Config), nil
 }
 
 // LookupBug looks up the rule associated with the given bug.
@@ -354,29 +299,19 @@ func (*rulesServer) LookupBug(ctx context.Context, req *pb.LookupBugRequest) (*p
 	}
 	ruleNames := make([]string, 0, len(rules))
 	for _, rule := range rules {
-		allowed, err := perms.HasProjectPermission(ctx, rule.Project, perms.PermListRules)
-		if err != nil {
-			return nil, err
-		}
-		if allowed {
-			ruleNames = append(ruleNames, ruleName(rule.Project, rule.RuleID))
-		}
+		ruleNames = append(ruleNames, ruleName(rule.Project, rule.RuleID))
 	}
 	return &pb.LookupBugResponse{
 		Rules: ruleNames,
 	}, nil
 }
 
-func createRulePB(r *rules.FailureAssociationRule, cfg *configpb.ProjectConfig, includeDefinition bool) *pb.Rule {
-	definition := ""
-	if includeDefinition {
-		definition = r.RuleDefinition
-	}
+func createRulePB(r *rules.FailureAssociationRule, cfg *configpb.ProjectConfig) *pb.Rule {
 	return &pb.Rule{
 		Name:           ruleName(r.Project, r.RuleID),
 		Project:        r.Project,
 		RuleId:         r.RuleID,
-		RuleDefinition: definition,
+		RuleDefinition: r.RuleDefinition,
 		Bug:            createAssociatedBugPB(r.BugID, cfg),
 		IsActive:       r.IsActive,
 		IsManagingBug:  r.IsManagingBug,
@@ -389,16 +324,12 @@ func createRulePB(r *rules.FailureAssociationRule, cfg *configpb.ProjectConfig, 
 		LastUpdateTime:          timestamppb.New(r.LastUpdated),
 		LastUpdateUser:          r.LastUpdatedUser,
 		PredicateLastUpdateTime: timestamppb.New(r.PredicateLastUpdated),
-		Etag:                    ruleETag(r, includeDefinition),
+		Etag:                    ruleETag(r),
 	}
 }
 
-func ruleETag(rule *rules.FailureAssociationRule, includeDefinition bool) string {
-	filtered := "y"
-	if includeDefinition {
-		filtered = "n"
-	}
-	return fmt.Sprintf(`W/"%s%s"`, filtered, rule.LastUpdated.UTC().Format(time.RFC3339Nano))
+func ruleETag(rule *rules.FailureAssociationRule) string {
+	return fmt.Sprintf(`W/"%s"`, rule.LastUpdated.UTC().Format(time.RFC3339Nano))
 }
 
 // validateBugAgainstConfig validates the specified bug is consistent with

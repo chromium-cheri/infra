@@ -25,10 +25,7 @@ func crosRepairPlan() *Plan {
 			"Audit",
 			"Firmware validations",
 			"Login UI is up",
-			"Can list RW VPD Keys",
 			"Verify keys of RW_VPD",
-			"Verify RO_VPD sku_number",
-			"Verify RO_VPD data on DUT",
 			"Update Servo NIC mac address",
 			"Match provision labels",
 			"Set state: ready",
@@ -104,6 +101,7 @@ func crosRepairActions() map[string]*Action {
 				"Install OS in recovery mode by booting from servo USB-drive",
 				"Install OS in DEV mode by USB-drive (for special pools)",
 				"Reset power using servo if booted from USB",
+				"Update firmware from USB-Drive and when booted in recovery mode",
 			},
 			RunControl: RunControl_ALWAYS_RUN,
 		},
@@ -124,6 +122,7 @@ func crosRepairActions() map[string]*Action {
 				"Install OS in recovery mode by booting from servo USB-drive",
 				"Install OS in DEV mode by USB-drive (for special pools)",
 				"Reset power using servo if booted from USB",
+				"Update firmware from USB-Drive and when booted in recovery mode",
 			},
 			RunControl: RunControl_ALWAYS_RUN,
 		},
@@ -330,7 +329,7 @@ func crosRepairActions() map[string]*Action {
 			},
 			Dependencies: []string{
 				"Ensure firmware is in good state",
-				"RO Firmware version matches the recovery-version",
+				"RW Firmware version matches the recovery-version",
 				"Verify servo keyboard firmware",
 			},
 			ExecName: "sample_pass",
@@ -345,7 +344,9 @@ func crosRepairActions() map[string]*Action {
 			ExecName: "cros_is_firmware_in_good_state",
 			RecoveryActions: []string{
 				"Fix FW on the DUT to match stable-version and wait to boot",
-				"Update FW from fw-image by servo and reboot",
+				"Update FW from fw-image by servo",
+				"Update firmware from USB-Drive and when booted in recovery mode",
+				"Cold reset DUT by servo and wait to boot",
 			},
 		},
 		"Login UI is up": {
@@ -374,69 +375,12 @@ func crosRepairActions() map[string]*Action {
 			ExecName: "cros_are_required_rw_vpd_keys_present",
 			RecoveryActions: []string{
 				// TODO: Need run tmp reset.
-				"Restore RW VPD Keys",
+				// TODO: Missed original recovery action to set key values.
 				"Quick provision OS",
 				"Repair by powerwash",
 				"Install OS in recovery mode by booting from servo USB-drive",
 			},
 			AllowFailAfterRecovery: true,
-		},
-		"Can list RW VPD Keys": {
-			Docs: []string{
-				"Check whether the RW VPD keys can be listed without any errors.",
-			},
-			ExecName: "cros_can_list_rw_vpd_keys",
-			RecoveryActions: []string{
-				"Recover from RW VPD keys listing errors",
-			},
-		},
-		"Recover from RW VPD keys listing errors": {
-			Docs: []string{
-				"Check whether the RW VPD keys can be listed without any errors.",
-			},
-			Dependencies: []string{
-				"Provision OS if needed",
-				"Erase RW VPD Keys",
-				"Restore RW VPD Keys",
-				"Check RW VPD Keys",
-			},
-			ExecName: "sample_pass",
-		},
-		"Check RW VPD Keys": {
-			Docs: []string{
-				"Verify that keys: 'should_send_rlz_ping', 'gbind_attribute', 'ubind_attribute' are present in vpd RW_VPD partition.",
-				"This action is not critical, and only logs any missing RW VPD keys.",
-			},
-			Conditions: []string{
-				"Is not Flex device",
-			},
-			ExecName:               "cros_are_required_rw_vpd_keys_present",
-			AllowFailAfterRecovery: true,
-		},
-		"Device has incorrect cros image version": {
-			Docs: []string{
-				"Check whether the cros image version on the device is not as expected.",
-			},
-			Dependencies: []string{
-				"has_stable_version_cros_image",
-				"cros_is_on_stable_version",
-			},
-			ExecName: "sample_fail",
-		},
-		"Erase RW VPD Keys": {
-			Docs: []string{
-				"Reset the RW VPD keys by resetting the flash memory of RW_VPD on the device.",
-			},
-			ExecName: "cros_run_shell_command",
-			ExecExtraArgs: []string{
-				"flashrom -p host -i RW_VPD -E",
-			},
-		},
-		"Restore RW VPD Keys": {
-			Docs: []string{
-				"Restore any possible RW VPD keys from the known default values.",
-			},
-			ExecName: "cros_restore_rw_vpd_keys",
 		},
 		"Verify servo keyboard firmware": {
 			Conditions: []string{
@@ -530,24 +474,23 @@ func crosRepairActions() map[string]*Action {
 				"state:WORKING",
 			},
 		},
-		"RO Firmware version matches the recovery-version": {
+		"RW Firmware version matches the recovery-version": {
 			Docs: []string{
-				"Check if the version of RO firmware on DUT matches the stable firmware version.",
+				"Check if the version of RW firmware on DUT matches the stable firmware version.",
 			},
 			Conditions: []string{
 				"Recovery version has firmware version",
-				"Recovery version has firmware image path",
 				"Pools required to manage FW on the device",
 			},
 			Dependencies: []string{
 				"Internal storage is responsive",
 			},
-			ExecName: "cros_is_on_ro_firmware_stable_version",
+			ExecName: "cros_is_on_rw_firmware_stable_version",
 			RecoveryActions: []string{
 				"Fix FW on the DUT to match stable-version and wait to boot",
-				"Update FW from fw-image by servo and reboot",
+				"Update FW from fw-image by servo",
+				"Update firmware from USB-Drive and when booted in recovery mode",
 			},
-			AllowFailAfterRecovery: true,
 		},
 		"Fix FW on the DUT to match stable-version and wait to boot": {
 			Docs: []string{
@@ -555,33 +498,31 @@ func crosRepairActions() map[string]*Action {
 			},
 			Dependencies: []string{
 				"Fix FW on the DUT to match stable-version",
-				"Simple reboot",
 				"Wait to be SSHable (normal boot)",
 			},
 			ExecName: "sample_pass",
 		},
 		"Fix FW on the DUT to match stable-version": {
 			Docs: []string{
-				"Download firmware image based on stable_version and install via firmware updater from DUT",
+				"Run Fw update from the DUT to set expected FW version on the DUT",
 				"Update FW required the DUT to be run on stable-version OS.",
-				"The reboot is not triggered as part of the action.",
 			},
 			Conditions: []string{
 				"Recovery version has OS image path",
-				"Recovery version has firmware image path",
+				"Recovery version has firmware version",
 			},
 			Dependencies: []string{
 				"Provision OS if needed",
+				"Check if stable version is availabe on installed OS",
 				"Disable software-controlled write-protect for 'host'",
 				"Disable software-controlled write-protect for 'ec'",
 			},
-			ExecName:    "cros_update_firmware_from_firmware_image",
-			ExecTimeout: &durationpb.Duration{Seconds: 3600},
+			ExecName:    "cros_run_firmware_update",
+			ExecTimeout: &durationpb.Duration{Seconds: 900},
 			ExecExtraArgs: []string{
 				"mode:recovery",
 				"force:true",
-				"update_ec_attempt_count:1",
-				"update_ap_attempt_count:1",
+				"reboot:by_host",
 				"updater_timeout:600",
 			},
 			// Allowed to fail as part of b/236417969 to check affect of it.
@@ -1119,31 +1060,19 @@ func crosRepairActions() map[string]*Action {
 			},
 			ExecName: "sample_pass",
 		},
-		"Stable version image is missing from servo usbkey": {
+		"Servo has USB-key with require image": {
 			Docs: []string{
-				"This is a reverse action which fails when required image is already cached in servo usbkey.",
-				"The purpose is to serve as a condition of Download stable image to USB-key action, so that we don't do duplicate download.",
-				"If this action fails, it means the servo usbkey already have required stable_version OS image cached.",
+				"USB-drive contains stable image on it.",
 			},
 			Conditions: []string{
-				"servo_usbkey_has_stable_image",
-			},
-			ExecName: "sample_fail",
-		},
-		"Download stable version OS image to servo usbkey if necessary": {
-			Docs: []string{
-				"This action will download model specific stable version OS image to servo usbkey.",
-				"The action will be skipped if the required image is already loaded.",
-			},
-			Conditions: []string{
-				"Stable version image is missing from servo usbkey",
-			},
-			Dependencies: []string{
 				"dut_servo_host_present",
-				"servo_servod_echo_host",
+				"servod_echo",
 			},
-			ExecName:    "servo_download_image_to_usb",
-			ExecTimeout: &durationpb.Duration{Seconds: 3000},
+			ExecName:    "servo_usbkey_has_stable_image",
+			ExecTimeout: &durationpb.Duration{Seconds: 120},
+			RecoveryActions: []string{
+				"Download stable image to USB-key",
+			},
 		},
 		"Download stable image to USB-key": {
 			Docs: []string{
@@ -1545,7 +1474,7 @@ func crosRepairActions() map[string]*Action {
 			},
 			Dependencies: []string{
 				"Servo USB-Key needs to be reflashed",
-				"Download stable version OS image to servo usbkey if necessary",
+				"Servo has USB-key with require image",
 			},
 			ExecName: "cros_install_in_recovery_mode",
 			ExecExtraArgs: []string{
@@ -1556,7 +1485,6 @@ func crosRepairActions() map[string]*Action {
 				"halt_timeout:120",
 				"install_timeout:1200",
 				"tpm_reset_timeout:60",
-				"post_install_boot_time:60",
 			},
 			ExecTimeout: &durationpb.Duration{Seconds: 3600},
 		},
@@ -1699,12 +1627,6 @@ func crosRepairActions() map[string]*Action {
 			},
 			ExecName: "has_stable_version_fw_version",
 		},
-		"Recovery version has firmware image path": {
-			Docs: []string{
-				"Verify that recovery version has firmware image path.",
-			},
-			ExecName: "has_stable_version_fw_image",
-		},
 		"Recovery version has OS image path": {
 			Docs: []string{
 				"Verify that recovery version has OS image path.",
@@ -1767,39 +1689,40 @@ func crosRepairActions() map[string]*Action {
 			},
 			Dependencies: []string{
 				"Write factory-install-reset to file system",
-				"Simple reboot",
-				"Wait to be SSHable (normal boot)",
 				"Quick provision OS",
 			},
 			ExecName: "sample_pass",
 		},
-		"Flash AP (FW) by servo": {
+		"Update FW from fw-image by servo": {
 			Docs: []string{
-				"Download fw-image specified in stable version and flash AP to the DUT by servo",
-				"Set timeout for 50 minutes for now as = 10m(download)+ 10m(extraction-file)+30m(ap-update with retry).",
-				"We will retry up to 3 times since there may be flakiness on flash AP via servo.",
+				"Download fw-image specified in stable version and flash EC/AP to the DUT by servo",
+				"Set timeout for 100 minutes for now as = 10m(download)+ 7*3m(extraction-file)+10m(ec-update)+30m(ap-update).",
+				"The time will be updated later based on collected metrics",
+				"Each operation with extraction files can take up to a few minutes.",
+				"The AP update on the DUT can take up to 30 minutes",
 			},
 			Conditions: []string{
 				"dut_servo_host_present",
 				"servod_echo",
 			},
 			Dependencies: []string{
-				"Recovery version has firmware image path",
+				"Recovery version has firmware version",
 			},
-			ExecName: "cros_update_fw_with_fw_image_by_servo",
+			ExecName: "cros_update_fw_with_fw_image_by_servo_from",
 			ExecExtraArgs: []string{
-				"update_ap_attempt_count:3",
+				"update_ec_attempt_count:1",
+				"update_ap_attempt_count:1",
 				"download_timeout:600",
 			},
 			ExecTimeout: &durationpb.Duration{
-				Seconds: 3000,
+				Seconds: 6000,
 			},
+			// Allowed to fail as part of b/236417969 to check affect of it.
 			AllowFailAfterRecovery: true,
 		},
 		"Flash EC (FW) by servo": {
 			Docs: []string{
-				"Download fw-image specified in stable version and flash EC to the DUT by servo",
-				"Set timeout for 100 minutes for now as = 10m(download)+ 2*10m(extraction-file)+20m(ec-update with retry).",
+				"Flash EC firmware via servo for recovery purpose.",
 				"We will retry up to 5 times since there is flakiness on flash EC.",
 			},
 			Conditions: []string{
@@ -1807,17 +1730,17 @@ func crosRepairActions() map[string]*Action {
 				"servod_echo",
 			},
 			Dependencies: []string{
-				"Recovery version has firmware image path",
+				"Recovery version has firmware version",
 			},
-			ExecName: "cros_update_fw_with_fw_image_by_servo",
+			ExecName: "cros_update_fw_with_fw_image_by_servo_from",
 			ExecExtraArgs: []string{
 				"update_ec_attempt_count:5",
+				"update_ap_attempt_count:0",
 				"download_timeout:600",
 			},
 			ExecTimeout: &durationpb.Duration{
-				Seconds: 3000,
+				Seconds: 1800,
 			},
-			AllowFailAfterRecovery: true,
 		},
 		"Flash AP (FW) and set GBB to 0x18 from fw-image by servo (without reboot)": {
 			Docs: []string{
@@ -1832,9 +1755,9 @@ func crosRepairActions() map[string]*Action {
 				"servod_echo",
 			},
 			Dependencies: []string{
-				"Recovery version has firmware image path",
+				"Recovery version has firmware version",
 			},
-			ExecName: "cros_update_fw_with_fw_image_by_servo",
+			ExecName: "cros_update_fw_with_fw_image_by_servo_from",
 			ExecExtraArgs: []string{
 				"update_ec_attempt_count:0",
 				"update_ap_attempt_count:3",
@@ -1856,8 +1779,7 @@ func crosRepairActions() map[string]*Action {
 				"dut_servo_host_present",
 			},
 			Dependencies: []string{
-				"Flash EC (FW) by servo",
-				"Flash AP (FW) by servo",
+				"Update FW from fw-image by servo",
 				"Cold reset by servo and wait for SSH",
 			},
 			ExecName: "sample_pass",
@@ -1876,9 +1798,9 @@ func crosRepairActions() map[string]*Action {
 				"servod_echo",
 			},
 			Dependencies: []string{
-				"Recovery version has firmware image path",
+				"Recovery version has firmware version",
 			},
-			ExecName: "cros_update_fw_with_fw_image_by_servo",
+			ExecName: "cros_update_fw_with_fw_image_by_servo_from",
 			ExecExtraArgs: []string{
 				"update_ec_attempt_count:1",
 				"update_ap_attempt_count:1",
@@ -1916,6 +1838,37 @@ func crosRepairActions() map[string]*Action {
 				"Confirm that DUT does not have stable version.",
 			},
 			ExecName: "cros_not_on_stable_version",
+		},
+		"Check if stable version is availabe on installed OS": {
+			Docs: []string{
+				"Check that firmware manifest in OS tells that expected version nis present.",
+			},
+			Dependencies: []string{
+				"Recovery version has firmware version",
+			},
+			ExecName: "cros_is_rw_firmware_stable_version_available",
+		},
+		"Update firmware from USB-Drive and when booted in recovery mode": {
+			Docs: []string{
+				"Update FW on the DUT using the USB-Drive.",
+				"The process will required to boot device in recovery mode.",
+			},
+			Dependencies: []string{
+				"dut_servo_host_present",
+				"Recovery version has OS image path",
+				"Servo has USB-key with require image",
+			},
+			ExecName: "cros_install_in_recovery_mode",
+			ExecExtraArgs: []string{
+				"run_fw_update:true",
+				"boot_timeout:480",
+				"boot_interval:10",
+				"halt_timeout:120",
+				"fw_update_mode:recovery",
+				"fw_update_use_force:false",
+				"fw_update_timeout:600",
+			},
+			ExecTimeout: &durationpb.Duration{Seconds: 2000},
 		},
 		"Perform RPM config verification": {
 			Docs: []string{
@@ -2005,36 +1958,8 @@ func crosRepairActions() map[string]*Action {
 				"Perform RPM config verification",
 				"No Battery is present on device",
 			},
-			Dependencies: []string{
-				"Wait to be SSHable (normal boot)",
-			},
 			ExecName:    "rpm_audit_without_battery",
 			ExecTimeout: &durationpb.Duration{Seconds: 600},
-		},
-		"Audit RPM config with battery": {
-			Docs: []string{
-				"Verify RPM when battery is present",
-				// For audit tasks, run the RPM config check regardless of whether
-				// the servo uses a cr50 or not.
-				//
-				// This matches the behavior of '_check_rpm_power_delivery_with_battery' in
-				// python labpack.
-				//
-				// https://chromium.googlesource.com/chromiumos/third_party/labpack/+/refs/heads/main/site_utils/admin_audit/rpm_validator.py#110
-				//
-				// "Not applicable for cr50 servos based on b/205728276",
-				"Action is not critical as it updates own state.",
-			},
-			Conditions: []string{
-				"Perform RPM config verification",
-				"Battery is present on device",
-			},
-			ExecName:    "rpm_audit_with_battery",
-			ExecTimeout: &durationpb.Duration{Seconds: 600},
-			ExecExtraArgs: []string{
-				"timeout:120",
-				"wait_interval:5",
-			},
 		},
 		"Verify RPM config with battery": {
 			Docs: []string{
@@ -2045,9 +1970,6 @@ func crosRepairActions() map[string]*Action {
 			Conditions: []string{
 				"Perform RPM config verification",
 				"Battery is present on device",
-			},
-			Dependencies: []string{
-				"Wait to be SSHable (normal boot)",
 			},
 			ExecName:    "rpm_audit_with_battery",
 			ExecTimeout: &durationpb.Duration{Seconds: 600},
@@ -2075,66 +1997,6 @@ func crosRepairActions() map[string]*Action {
 			},
 			ExecName:               "cros_log_typec_status",
 			AllowFailAfterRecovery: true,
-		},
-		"Verify RO_VPD sku_number": {
-			Docs: []string{
-				"Verify that sku_number is present in RO_VPD, if required.",
-			},
-			Conditions: []string{
-				"Is not Flex device",
-				"RO_VPD sku_number is required",
-			},
-			ExecName: "cros_verify_ro_vpd_sku_number",
-			RecoveryActions: []string{
-				"Set fake RO_VPD sku_number",
-			},
-			AllowFailAfterRecovery: true,
-		},
-		"RO_VPD sku_number is required": {
-			Docs: []string{
-				"Verifies if RO_VPD sku_number is required on this device.",
-			},
-			ExecName: "cros_is_ro_vpd_sku_number_required",
-		},
-		"Set fake RO_VPD sku_number": {
-			Docs: []string{
-				"Set a fake sku_number in RO_VPD",
-			},
-			ExecName: "cros_set_fake_ro_vpd_sku_number",
-			ExecExtraArgs: []string{
-				"sku_number:FAKE-SKU",
-			},
-			AllowFailAfterRecovery: true,
-		},
-		"Read RO_VPD from DUT": {
-			Docs: []string{
-				"Record data that is present in RO_VPD from the following keys: wifi_sar.",
-			},
-			Dependencies: []string{
-				"Device is SSHable",
-			},
-			ExecName: "cros_update_ro_vpd_inventory",
-		},
-		"Verify RO_VPD data on DUT": {
-			Docs: []string{
-				"Verify if data from RO_VPD key: wifi_sar that was present on deploy is still present.",
-			},
-			Dependencies: []string{
-				"Device is SSHable",
-			},
-			ExecName: "cros_match_ro_vpd_inventory",
-			RecoveryActions: []string{
-				"Restore RO_VPD on DUT",
-			},
-		},
-		"Restore RO_VPD on DUT": {
-			Docs: []string{
-				"Restore data from RO_VPD key: wifi_sar that was present on deploy.",
-			},
-			Dependencies: []string{
-				"Device is SSHable",
-			},
-			ExecName: "cros_set_ro_vpd",
 		},
 	}
 }

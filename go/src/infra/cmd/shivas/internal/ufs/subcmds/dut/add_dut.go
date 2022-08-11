@@ -266,11 +266,7 @@ func (c *addDUT) innerRun(a subcommands.Application, args []string, env subcomma
 	if c.paris {
 		var err error
 		fmt.Fprintf(a.GetErr(), "Using PARIS flow for repair\n")
-		hc, err := buildbucket.NewHTTPClient(ctx, &c.authFlags)
-		if err != nil {
-			return err
-		}
-		bc, err = buildbucket.NewClient(ctx, hc, site.DefaultPRPCOptions, "chromeos", "labpack", "labpack")
+		bc, err = buildbucket.NewClient(ctx, c.authFlags, site.DefaultPRPCOptions, "chromeos", "labpack", "labpack")
 		if err != nil {
 			return err
 		}

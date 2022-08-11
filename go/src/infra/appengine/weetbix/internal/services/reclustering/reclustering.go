@@ -45,18 +45,10 @@ func RegisterTaskHandler(srv *server.Server) error {
 	if err != nil {
 		return err
 	}
-	srv.RegisterCleanup(func(context.Context) {
+	srv.RegisterCleanup(func(ctx context.Context) {
 		chunkStore.Close()
 	})
-
-	cf, err := clusteredfailures.NewClient(ctx, srv.Options.CloudProject)
-	if err != nil {
-		return err
-	}
-	srv.RegisterCleanup(func(context.Context) {
-		cf.Close()
-	})
-
+	cf := clusteredfailures.NewClient(srv.Options.CloudProject)
 	analysis := analysis.NewClusteringHandler(cf)
 	worker := reclustering.NewWorker(chunkStore, analysis)
 

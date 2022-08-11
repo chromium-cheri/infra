@@ -1,18 +1,12 @@
-// Copyright 2022 The Chromium OS Authors. All rights reserved.
-// Use of this source code is governed by a BSD-style license that can be
-// found in the LICENSE file.
-
 package templates
 
 import (
 	"fmt"
-	"log"
-	"os"
 	"path"
 
-	"go.chromium.org/chromiumos/config/go/test/api"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
+	"infra/cros/cmd/cros-tool-runner/api"
 )
 
 type crosTestProcessor struct{ TemplateProcessor }
@@ -32,24 +26,10 @@ func (p *crosTestProcessor) Process(request *api.StartTemplatedContainerRequest)
 	crosTestDir := path.Join(t.ArtifactDir, "cros-test", "cros-test")
 	// All test result artifacts will be in <artifact_dir>/cros-test/results.
 	resultDir := path.Join(t.ArtifactDir, "cros-test", "results")
-	// Setting up directories. Required as podman doesn't create directories for volume mounting.
-	p.createDir(crosTestDir)
-	p.createDir(resultDir)
 	volumes := []string{
 		fmt.Sprintf("%s:%s", crosTestDir, "/tmp/test/cros-test"),
 		fmt.Sprintf("%s:%s", resultDir, "/tmp/test/results"),
 	}
-	// Mount authorization file for gsutil if exists. See b/239855913
-	gsutilAuthFile := "/home/chromeos-test/.boto"
-	if _, err := os.Stat(gsutilAuthFile); err == nil {
-		volumes = append(volumes, fmt.Sprintf("%s:%s", gsutilAuthFile, gsutilAuthFile))
-	}
-	// Mount autotest results shared folder if exists. See b/239855163
-	autotestResultsFolder := "/usr/local/autotest/results/shared"
-	if _, err := os.Stat(autotestResultsFolder); err == nil {
-		volumes = append(volumes, fmt.Sprintf("%s:%s", autotestResultsFolder, autotestResultsFolder))
-	}
-
 	additionalOptions := &api.StartContainerRequest_Options{
 		Network: t.Network,
 		Expose:  []string{serverPort},
@@ -62,13 +42,4 @@ func (p *crosTestProcessor) Process(request *api.StartTemplatedContainerRequest)
 	cmd := fmt.Sprintf("sudo --non-interactive chown -R chromeos-test:chromeos-test %s && cros-test server", "/tmp/test")
 	startCommand := []string{"bash", "-c", cmd}
 	return &api.StartContainerRequest{Name: request.Name, ContainerImage: request.ContainerImage, AdditionalOptions: additionalOptions, StartCommand: startCommand}, nil
-}
-
-// createDir creates artifact subdirectories for the given path.
-func (p *crosTestProcessor) createDir(dirPath string) {
-	err := os.MkdirAll(dirPath, 0755)
-	if err != nil {
-		log.Printf("warning: cros-test template processor received error when creating directory %s: %v", dirPath, err)
-	}
-	log.Printf("cros-test template processor has created directory %s", dirPath)
 }

@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"go.chromium.org/chromiumos/config/go/test/api"
+	"infra/cros/cmd/cros-tool-runner/api"
 )
 
 func TestDockerRun_noImage(t *testing.T) {

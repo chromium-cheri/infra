@@ -92,7 +92,7 @@ func TestIngest(t *testing.T) {
 				// Chunk ID and index is assigned by ingestion.
 				copyExp := proto.Clone(exp).(*bqpb.ClusteredFailureRow)
 				So(actual.ChunkId, ShouldNotBeEmpty)
-				So(actual.ChunkIndex, ShouldBeGreaterThanOrEqualTo, 1)
+				So(actual.ChunkIndex, ShouldBeGreaterThanOrEqualTo, 0)
 				copyExp.ChunkId = actual.ChunkId
 				copyExp.ChunkIndex = actual.ChunkIndex
 
@@ -223,10 +223,10 @@ func TestIngest(t *testing.T) {
 				opts.PresubmitRun = nil
 				for _, cf := range expectedCFs {
 					cf.PresubmitRunId = nil
-					cf.PresubmitRunMode = ""
-					cf.PresubmitRunOwner = ""
-					cf.PresubmitRunStatus = ""
-					cf.BuildCritical = false
+					cf.PresubmitRunMode = nil
+					cf.PresubmitRunOwner = nil
+					cf.PresubmitRunStatus = nil
+					cf.BuildCritical = nil
 				}
 
 				testIngestion(tvs, expectedCFs)
@@ -460,6 +460,10 @@ func newTestResult(uniqifier, testRunNum, resultNum int) *rdbpb.TestResult {
 
 func expectedClusteredFailure(uniqifier, testRunCount, testRunNum, resultsPerTestRun, resultNum int) *bqpb.ClusteredFailureRow {
 	resultID := fmt.Sprintf("result-%v-%v", testRunNum, resultNum)
+	presubmitRunOwner := "automation"
+	presubmitRunMode := "FULL_RUN" // pb.PresubmitRunMode_FULL_RUN
+	presubmitRunStatus := "FAILED" // pb.PresubmitRunStatus_PRESUBMIT_RUN_STATUS_FAILED
+	buildCritical := true
 	return &bqpb.ClusteredFailureRow{
 		ClusterAlgorithm: "", // Determined by clustering algorithm.
 		ClusterId:        "", // Determined by clustering algorithm.
@@ -492,15 +496,15 @@ func expectedClusteredFailure(uniqifier, testRunCount, testRunNum, resultsPerTes
 		FailureReason:        &pb.FailureReason{PrimaryErrorMessage: "Failure reason."},
 		BugTrackingComponent: &pb.BugTrackingComponent{System: "monorail", Component: "Component>MyComponent"},
 		StartTime:            timestamppb.New(time.Date(2022, time.February, 12, 0, 0, 0, 0, time.UTC)),
-		Duration:             10.0,
+		Duration:             durationpb.New(time.Second * 10),
 		Exonerations:         nil,
 
 		PresubmitRunId:     &pb.PresubmitRunId{System: "luci-cv", Id: "cq-run-123"},
-		PresubmitRunOwner:  "automation",
-		PresubmitRunMode:   "FULL_RUN", // pb.PresubmitRunMode_FULL_RUN
-		PresubmitRunStatus: "FAILED",   // pb.PresubmitRunStatus_PRESUBMIT_RUN_STATUS_FAILED,
-		BuildStatus:        "FAILURE",  // pb.BuildStatus_BUILD_STATUS_FAILURE
-		BuildCritical:      true,
+		PresubmitRunOwner:  &presubmitRunOwner,
+		PresubmitRunMode:   &presubmitRunMode,
+		PresubmitRunStatus: &presubmitRunStatus,
+		BuildStatus:        "FAILURE", // pb.BuildStatus_BUILD_STATUS_FAILURE
+		BuildCritical:      &buildCritical,
 		Changelists: []*pb.Changelist{
 			{
 				Host:     "chromium-review.googlesource.com",

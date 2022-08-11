@@ -1,14 +1,10 @@
-// Copyright 2022 The Chromium OS Authors. All rights reserved.
-// Use of this source code is governed by a BSD-style license that can be
-// found in the LICENSE file.
-
 package templates
 
 import (
 	"strings"
 	"testing"
 
-	"go.chromium.org/chromiumos/config/go/test/api"
+	"infra/cros/cmd/cros-tool-runner/api"
 )
 
 func TestCrosTestPopulate(t *testing.T) {
@@ -20,7 +16,7 @@ func TestCrosTestPopulate(t *testing.T) {
 			Container: &api.Template_CrosTest{
 				CrosTest: &api.CrosTestTemplate{
 					Network:     "mynet",
-					ArtifactDir: "/tmp/unit-tests",
+					ArtifactDir: "/tmp",
 				}}}}
 
 	convertedRequest, err := processor.Process(request)

@@ -1678,20 +1678,6 @@ wheel: <
 
 * *universal*
 
-## **ezt**
-
-### 1.1
-
-```protobuf
-wheel: <
-  name: "infra/python/wheels/ezt-py2_py3"
-  version: "version:1.1"
->
-```
-
-
-* *universal*
-
 ## **fasteners**
 
 ### 0.14.1
@@ -1714,20 +1700,6 @@ wheel: <
 wheel: <
   name: "infra/python/wheels/filelock-py3"
   version: "version:3.0.12"
->
-```
-
-
-* *universal*
-
-## **fixtures**
-
-### 4.0.1
-
-```protobuf
-wheel: <
-  name: "infra/python/wheels/fixtures-py2_py3"
-  version: "version:4.0.1"
 >
 ```
 
@@ -2605,32 +2577,6 @@ wheel: <
 
 * *universal*
 
-## **google-cloud-tasks**
-
-### 2.8.1
-
-```protobuf
-wheel: <
-  name: "infra/python/wheels/google-cloud-tasks-py2_py3"
-  version: "version:2.8.1"
->
-```
-
-
-* *universal*
-
-### 2.9.1
-
-```protobuf
-wheel: <
-  name: "infra/python/wheels/google-cloud-tasks-py2_py3"
-  version: "version:2.9.1"
->
-```
-
-
-* *universal*
-
 ## **google-cloud-trace**
 
 ### 0.16.0
@@ -3114,20 +3060,6 @@ wheel: <
 wheel: <
   name: "infra/python/wheels/html5lib-py2_py3"
   version: "version:1.0.1"
->
-```
-
-
-* *universal*
-
-## **httpagentparser**
-
-### 1.9.3
-
-```protobuf
-wheel: <
-  name: "infra/python/wheels/httpagentparser-py2_py3"
-  version: "version:1.9.3"
 >
 ```
 
@@ -3777,20 +3709,6 @@ wheel: <
 
 * *universal*
 
-## **mox3**
-
-### 1.1.0
-
-```protobuf
-wheel: <
-  name: "infra/python/wheels/mox3-py2_py3"
-  version: "version:1.1.0"
->
-```
-
-
-* *universal*
-
 ## **mozdebug**
 
 ### 0.1.1
@@ -4014,22 +3932,6 @@ wheel: <
 
 
 * *universal*
-
-## **mysqlclient**
-
-### 2.1.1
-
-```protobuf
-wheel: <
-  name: "infra/python/wheels/mysqlclient/${vpython_platform}"
-  version: "version:2.1.1"
->
-```
-
-
-* *mac-arm64-cp38*
-* *mac-x64-cp38*
-* *manylinux-x64-py3*
 
 ## **networkx-py3**
 
@@ -4586,18 +4488,6 @@ wheel: <
 
 * *universal*
 
-### 5.9.0
-
-```protobuf
-wheel: <
-  name: "infra/python/wheels/pbr-py2_py3"
-  version: "version:5.9.0"
->
-```
-
-
-* *universal*
-
 ## **pefile**
 
 ### 2018.8.8
@@ -5035,20 +4925,6 @@ wheel: <
 wheel: <
   name: "infra/python/wheels/protobuf-to-dict-py2_py3"
   version: "version:0.1.0"
->
-```
-
-
-* *universal*
-
-## **protorpc**
-
-### 0.12.0
-
-```protobuf
-wheel: <
-  name: "infra/python/wheels/protorpc-py2_py3"
-  version: "version:0.12.0"
 >
 ```
 

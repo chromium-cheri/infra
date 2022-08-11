@@ -46,7 +46,6 @@ export interface AssetState {
   defaultAssetResources: AssetResourceModel[];
   fetchResourceStatus: string;
   recordValidation: AssetRecordValidation;
-  showDefaultMachines: boolean;
 }
 
 export interface AssetRecordValidation {
@@ -54,7 +53,6 @@ export interface AssetRecordValidation {
   descriptionValid: boolean;
   resourceIdValid: boolean[];
   aliasNameValid: boolean[];
-  aliasNameUnique: boolean[];
 }
 
 export const AssetRecordValidation = {
@@ -64,7 +62,6 @@ export const AssetRecordValidation = {
       descriptionValid: true,
       resourceIdValid: [true],
       aliasNameValid: [true],
-      aliasNameUnique: [true],
     };
   },
 };
@@ -86,7 +83,6 @@ const initialState: AssetState = {
   defaultAssetResources: [],
   fetchResourceStatus: 'idle',
   recordValidation: AssetRecordValidation.defaultEntity(),
-  showDefaultMachines: false,
 };
 
 // The function below is called a thunk and allows us to perform async logic. It
@@ -261,7 +257,6 @@ export const assetSlice = createSlice({
       state.assetResourcesToSave = [AssetResourceModel.defaultEntity()];
       state.assetResourcesToDelete = [];
       state.recordValidation = AssetRecordValidation.defaultEntity();
-      state.showDefaultMachines = false;
     },
     addMachine: (state) => {
       state.assetResourcesToSave = [
@@ -270,7 +265,6 @@ export const assetSlice = createSlice({
       ];
       state.recordValidation.resourceIdValid.push(true);
       state.recordValidation.aliasNameValid.push(true);
-      state.recordValidation.aliasNameUnique.push(true);
     },
     removeMachine: (state, action) => {
       if (state.assetResourcesToSave.length > 1) {
@@ -288,9 +282,6 @@ export const assetSlice = createSlice({
         state.recordValidation.aliasNameValid = state.recordValidation.aliasNameValid.filter(
           (_, index) => index !== action.payload
         );
-        state.recordValidation.aliasNameUnique = state.recordValidation.aliasNameUnique.filter(
-          (_, index) => index !== action.payload
-        );
       }
     },
     setResourceId: (state, action) => {
@@ -303,18 +294,6 @@ export const assetSlice = createSlice({
       }
     },
     setAlias: (state, action) => {
-      if (
-        state.assetResourcesToSave.some(
-          (assetResource) => assetResource.aliasName === action.payload.value
-        ) ||
-        state.defaultAssetResources.some(
-          (assetResource) => assetResource.aliasName === action.payload.value
-        )
-      ) {
-        state.recordValidation.aliasNameUnique[action.payload.id] = false;
-      } else {
-        state.recordValidation.aliasNameUnique[action.payload.id] = true;
-      }
       state.assetResourcesToSave[action.payload.id].aliasName =
         action.payload.value;
       if (state.assetResourcesToSave[action.payload.id].aliasName === '') {
@@ -340,9 +319,6 @@ export const assetSlice = createSlice({
     },
     setAliasNameValidFalse: (state, action) => {
       state.recordValidation.aliasNameValid[action.payload.index] = false;
-    },
-    changeShowDefaultMachines: (state, action) => {
-      state.showDefaultMachines = action.payload;
     },
   },
 
@@ -425,7 +401,7 @@ export const assetSlice = createSlice({
               entity.default === false
           ),
         ];
-        if (state.assetResourcesToSave.length == 0) {
+        if(state.assetResourcesToSave.length == 0){
           state.assetResourcesToSave = [AssetResourceModel.defaultEntity()];
         }
         state.defaultAssetResources = [
@@ -438,9 +414,6 @@ export const assetSlice = createSlice({
           state.assetResourcesToSave.length
         ).fill(true);
         state.recordValidation.aliasNameValid = new Array(
-          state.assetResourcesToSave.length
-        ).fill(true);
-        state.recordValidation.aliasNameUnique = new Array(
           state.assetResourcesToSave.length
         ).fill(true);
       })
@@ -474,11 +447,11 @@ export const assetSlice = createSlice({
       })
       .addCase(getDefaultResources.fulfilled, (state, action) => {
         state.fetchResourceStatus = 'idle';
-        action.payload.assetResources.forEach(function (assetRes: AssetResourceModel) {
+        action.payload.resources.forEach(function (resource: ResourceModel) {
           const assetResource: AssetResourceModel = AssetResourceModel.defaultEntity();
-          assetResource.resourceId = assetRes.resourceId;
-          assetResource.aliasName = assetRes.aliasName;
-          assetResource.default = assetRes.default;
+          assetResource.resourceId = resource.resourceId;
+          assetResource.aliasName = resource.name;
+          assetResource.default = true;
           state.defaultAssetResources = [
             assetResource,
             ...state.defaultAssetResources,
@@ -510,7 +483,6 @@ export const {
   setDescriptionValidFalse,
   setResourceIdValidFalse,
   setAliasNameValidFalse,
-  changeShowDefaultMachines,
 } = assetSlice.actions;
 
 export default assetSlice.reducer;

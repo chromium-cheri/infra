@@ -11,10 +11,7 @@ from __future__ import absolute_import
 import logging
 import unittest
 
-try:
-  from mox3 import mox
-except ImportError:
-  import mox
+import mox
 
 from google.appengine.api import app_identity
 import ezt

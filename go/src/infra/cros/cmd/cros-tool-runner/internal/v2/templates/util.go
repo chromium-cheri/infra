@@ -1,7 +1,3 @@
-// Copyright 2022 The Chromium OS Authors. All rights reserved.
-// Use of this source code is governed by a BSD-style license that can be
-// found in the LICENSE file.
-
 package templates
 
 import (
@@ -14,17 +10,24 @@ import (
 
 	"github.com/golang/protobuf/jsonpb"
 	"github.com/golang/protobuf/proto"
-	"go.chromium.org/chromiumos/config/go/test/api"
-	labApi "go.chromium.org/chromiumos/config/go/test/lab/api"
+	"go.chromium.org/chromiumos/config/go/test/lab/api"
 	"go.chromium.org/luci/common/errors"
 	"infra/cros/cmd/cros-tool-runner/internal/v2/commands"
 )
 
 // ContainerLookuper provides interface to lookup information for a container
 type ContainerLookuper interface {
-	LookupContainerPortBindings(name string) ([]*api.Container_PortBinding, error)
+	LookupContainerPortBindings(name string) ([]*PortBinding, error)
 	LookupContainerIpAddress(name string) (string, error)
-	LookupHostIpAddress() (string, error)
+}
+
+// PortBinding represents a port mapping set by `docker run --publish`
+// HostPort is the only information we are interested in.
+type PortBinding struct {
+	ContainerPort int
+	Protocol      string
+	HostIp        string
+	HostPort      int
 }
 
 // templateUtils implements ContainerLookuper
@@ -36,7 +39,7 @@ var TemplateUtils = templateUtils{}
 
 // parsePortBindingString parses the output from `docker container port` command
 // The input string example: `81/tcp -> 0.0.0.0:42223`
-func (*templateUtils) parsePortBindingString(input string) (*api.Container_PortBinding, error) {
+func (*templateUtils) parsePortBindingString(input string) (*PortBinding, error) {
 	r := regexp.MustCompile(`(?P<ContainerPort>\d+)/(?P<Protocol>\w+) -> (?P<HostIp>[\d\\.]+):(?P<HostPort>\d+)`)
 	match := r.FindStringSubmatch(input)
 	containerPort, err := strconv.Atoi(match[1])
@@ -47,19 +50,19 @@ func (*templateUtils) parsePortBindingString(input string) (*api.Container_PortB
 	if err != nil {
 		return nil, err
 	}
-	return &api.Container_PortBinding{
-		ContainerPort: int32(containerPort),
+	return &PortBinding{
+		ContainerPort: containerPort,
 		Protocol:      match[2],
 		HostIp:        match[3],
-		HostPort:      int32(hostPort),
+		HostPort:      hostPort,
 	}, nil
 }
 
 // parseMultilinePortBindings parses multiline output from `docker container
 // port` command since Docker allows multiple ports to be published in one
 // container. However, the CTRv2 server only allows one port to be published.
-func (u *templateUtils) parseMultilinePortBindings(multiline string) ([]*api.Container_PortBinding, error) {
-	result := make([]*api.Container_PortBinding, 0)
+func (u *templateUtils) parseMultilinePortBindings(multiline string) ([]*PortBinding, error) {
+	result := make([]*PortBinding, 0)
 	for _, line := range strings.Split(multiline, "\n") {
 		if line == "" {
 			continue
@@ -83,7 +86,7 @@ func (*templateUtils) retrieveContainerPortOutputFromCommand(name string) (strin
 }
 
 // LookupContainerPortBindings is the API to get port bindings for a container
-func (u *templateUtils) LookupContainerPortBindings(name string) ([]*api.Container_PortBinding, error) {
+func (u *templateUtils) LookupContainerPortBindings(name string) ([]*PortBinding, error) {
 	output, err := u.retrieveContainerPortOutputFromCommand(name)
 	if err != nil {
 		return nil, err
@@ -95,7 +98,7 @@ func (u *templateUtils) LookupContainerPortBindings(name string) ([]*api.Contain
 func (*templateUtils) LookupContainerIpAddress(name string) (string, error) {
 	cmd := commands.ContainerInspect{
 		Names:  []string{name},
-		Format: "{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}",
+		Format: "'{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}'",
 	}
 	stdout, _, err := cmd.Execute(context.Background())
 	if err != nil {
@@ -104,21 +107,8 @@ func (*templateUtils) LookupContainerIpAddress(name string) (string, error) {
 	return strings.TrimSpace(stdout), err
 }
 
-// LookupHostIpAddress is the API to get the IP address of the host
-func (u *templateUtils) LookupHostIpAddress() (string, error) {
-	cmd := commands.HostIpAddresses{}
-	stdout, _, err := cmd.Execute(context.Background())
-	if err != nil {
-		return "", nil
-	}
-	// All host IPs returned by the command are accessible with the container (
-	// including the host gateway created by either docker or podman), we just use
-	// the first one.
-	return strings.Split(strings.TrimSpace(stdout), " ")[0], nil
-}
-
 // endpointToAddress converts an endpoint to an address string
-func (*templateUtils) endpointToAddress(endpoint *labApi.IpEndpoint) string {
+func (*templateUtils) endpointToAddress(endpoint *api.IpEndpoint) string {
 	return fmt.Sprintf("%s:%d", endpoint.Address, endpoint.Port)
 }
 

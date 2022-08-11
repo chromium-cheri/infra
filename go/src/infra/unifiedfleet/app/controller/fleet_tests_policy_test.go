@@ -6,7 +6,6 @@ package controller
 
 import (
 	"testing"
-	"time"
 
 	. "github.com/smartystreets/goconvey/convey"
 	"go.chromium.org/luci/auth/identity"
@@ -18,26 +17,20 @@ import (
 	"infra/unifiedfleet/app/model/configuration"
 )
 
-const (
-	LAUNCHED_BOARD                = "launched_board"
-	UNLAUNCHED_BOARD              = "unlaunched_board"
-	LAUNCHED_BOARD_PRIVATE_MODELS = "launched_board_private_models"
-)
-
 func TestIsValidPublicChromiumTest(t *testing.T) {
 	t.Parallel()
 	ctx := auth.WithState(testingContext(), &authtest.FakeState{
 		Identity:       "user:abc@def.com",
 		IdentityGroups: []string{"public-chromium-in-chromeos-builders"},
 	})
-	configuration.AddPublicBoardModelData(ctx, "eve", []string{"eve"}, false)
+	configuration.AddPublicBoardModelData(ctx, "eve", []string{"eve"})
 	Convey("Is Valid Public Chromium Test", t, func() {
 		Convey("happy path", func() {
 			req := &api.CheckFleetTestsPolicyRequest{
 				TestName: "tast.lacros",
 				Board:    "eve",
 				Model:    "eve",
-				Image:    "eve-public/R105-14988.0.0",
+				Image:    "eve-full/R100-14495.0.0-rc1",
 			}
 
 			err := IsValidTest(ctx, req)
@@ -49,7 +42,7 @@ func TestIsValidPublicChromiumTest(t *testing.T) {
 				TestName: "private",
 				Board:    "eve",
 				Model:    "eve",
-				Image:    "eve-public/R105-14988.0.0",
+				Image:    "eve-full/R100-14495.0.0-rc1",
 			}
 
 			err := IsValidTest(ctx, req)
@@ -63,7 +56,7 @@ func TestIsValidPublicChromiumTest(t *testing.T) {
 				TestName: "tast.lacros",
 				Board:    "eve",
 				Model:    "eve",
-				Image:    "eve-public/R105-14988.0.0",
+				Image:    "eve-full/R100-14495.0.0-rc1",
 			}
 			newCtx := auth.WithState(ctx, &authtest.FakeState{
 				Identity: "user:abc@def.com",
@@ -78,7 +71,7 @@ func TestIsValidPublicChromiumTest(t *testing.T) {
 				TestName: "private",
 				Board:    "eve",
 				Model:    "eve",
-				Image:    "eve-public/R105-14988.0.0",
+				Image:    "eve-full/R100-14495.0.0-rc1",
 			}
 			ctx := auth.WithState(ctx, &authtest.FakeState{
 				Identity: "user:abc@def.com",
@@ -93,7 +86,7 @@ func TestIsValidPublicChromiumTest(t *testing.T) {
 				TestName: "tast.lacros",
 				Board:    "private",
 				Model:    "eve",
-				Image:    "eve-public/R105-14988.0.0",
+				Image:    "eve-full/R100-14495.0.0-rc1",
 			}
 
 			err := IsValidTest(ctx, req)
@@ -107,7 +100,7 @@ func TestIsValidPublicChromiumTest(t *testing.T) {
 				TestName: "tast.lacros",
 				Board:    "eve",
 				Model:    "private",
-				Image:    "eve-public/R105-14988.0.0",
+				Image:    "eve-full/R100-14495.0.0-rc1",
 			}
 
 			err := IsValidTest(ctx, req)
@@ -121,7 +114,7 @@ func TestIsValidPublicChromiumTest(t *testing.T) {
 				TestName: "tast.lacros",
 				Board:    "eve",
 				Model:    "eve",
-				Image:    "eve-public/LATEST-14695.113.3",
+				Image:    "eve-full/R100-14495.0.0-rc1-abcd",
 			}
 
 			err := IsValidTest(ctx, req)
@@ -135,7 +128,7 @@ func TestIsValidPublicChromiumTest(t *testing.T) {
 				TestName: "",
 				Board:    "eve",
 				Model:    "eve",
-				Image:    "eve-public/R105-14988.0.0",
+				Image:    "eve-full/R100-14495.0.0-rc1",
 			}
 
 			err := IsValidTest(ctx, req)
@@ -147,7 +140,7 @@ func TestIsValidPublicChromiumTest(t *testing.T) {
 			req := &api.CheckFleetTestsPolicyRequest{
 				TestName: "tast.lacros",
 				Model:    "eve",
-				Image:    "eve-public/R105-14988.0.0",
+				Image:    "eve-full/R100-14495.0.0-rc1",
 			}
 
 			err := IsValidTest(ctx, req)
@@ -155,56 +148,17 @@ func TestIsValidPublicChromiumTest(t *testing.T) {
 			So(err, ShouldNotBeNil)
 			So(err.Error(), ShouldContainSubstring, "Board cannot be empty")
 		})
-		Convey("Missing Models - returns error if board has private models", func() {
-			configuration.AddPublicBoardModelData(ctx, "fakePrivateBoard", []string{"fakeModelLaunched"}, true)
-			req := &api.CheckFleetTestsPolicyRequest{
-				TestName: "tast.lacros",
-				Board:    "fakePrivateBoard",
-				Image:    "eve-public/R105-14988.0.0",
-			}
-
-			err := IsValidTest(ctx, req)
-
-			So(err, ShouldNotBeNil)
-			So(err.Error(), ShouldContainSubstring, "Model cannot be empty as the specified board has unlaunched models")
-		})
-		Convey("Public Model and Public Board With Private Model - succeeds", func() {
-			configuration.AddPublicBoardModelData(ctx, "fakePrivateBoard", []string{"fakeModelLaunched"}, true)
-			req := &api.CheckFleetTestsPolicyRequest{
-				TestName: "tast.lacros",
-				Board:    "fakePrivateBoard",
-				Model:    "fakeModelLaunched",
-				Image:    "eve-public/R105-14988.0.0",
-			}
-
-			err := IsValidTest(ctx, req)
-
-			So(err, ShouldBeNil)
-		})
-		Convey("Private Model and Public Board With Public Models - returns error", func() {
-			configuration.AddPublicBoardModelData(ctx, "fakePrivateBoard", []string{"fakeModelLaunched"}, true)
-			req := &api.CheckFleetTestsPolicyRequest{
-				TestName: "tast.lacros",
-				Board:    "fakePrivateBoard",
-				Model:    "fakeModelUnLaunched",
-				Image:    "eve-public/R105-14988.0.0",
-			}
-
-			err := IsValidTest(ctx, req)
-
-			So(err, ShouldNotBeNil)
-			So(err.Error(), ShouldContainSubstring, "private model")
-		})
-		Convey("Missing Models - ok for public boards with only public models", func() {
+		Convey("Missing Models", func() {
 			req := &api.CheckFleetTestsPolicyRequest{
 				TestName: "tast.lacros",
 				Board:    "eve",
-				Image:    "eve-public/R105-14988.0.0",
+				Image:    "eve-full/R100-14495.0.0-rc1",
 			}
 
 			err := IsValidTest(ctx, req)
 
-			So(err, ShouldBeNil)
+			So(err, ShouldNotBeNil)
+			So(err.Error(), ShouldContainSubstring, "Model cannot be empty")
 		})
 		Convey("Missing Image", func() {
 			req := &api.CheckFleetTestsPolicyRequest{
@@ -229,7 +183,7 @@ func TestIsPublicGroupMember(t *testing.T) {
 				TestName: "tast.lacros",
 				Board:    "eve",
 				Model:    "eve",
-				Image:    "eve-public/R105-14988.0.0",
+				Image:    "eve-full/R100-14495.0.0-rc1",
 			}
 			ctx := auth.WithState(testingContext(), &authtest.FakeState{
 				Identity:       "user:abc@def.com",
@@ -246,8 +200,8 @@ func TestIsPublicGroupMember(t *testing.T) {
 				TestName:           "tast.lacros",
 				Board:              "eve",
 				Model:              "eve",
-				Image:              "eve-public/R105-14988.0.0",
-				TestServiceAccount: "user:abc@def.com",
+				Image:              "eve-full/R100-14495.0.0-rc1",
+				TestServiceAccount: "abc@def.com",
 			}
 			ctx := auth.WithState(testingContext(), &authtest.FakeState{
 				Identity: identity.AnonymousIdentity,
@@ -266,7 +220,7 @@ func TestIsPublicGroupMember(t *testing.T) {
 				TestName:           "tast.lacros",
 				Board:              "eve",
 				Model:              "eve",
-				Image:              "eve-public/R105-14988.0.0",
+				Image:              "eve-full/R100-14495.0.0-rc1",
 				TestServiceAccount: "abc@def.com",
 			}
 			ctx := auth.WithState(testingContext(), &authtest.FakeState{
@@ -283,7 +237,7 @@ func TestIsPublicGroupMember(t *testing.T) {
 				TestName: "tast.lacros",
 				Board:    "eve",
 				Model:    "eve",
-				Image:    "eve-public/R105-14988.0.0",
+				Image:    "eve-full/R100-14495.0.0-rc1",
 			}
 			ctx := auth.WithState(testingContext(), &authtest.FakeState{
 				Identity: identity.AnonymousIdentity,
@@ -299,7 +253,7 @@ func TestIsPublicGroupMember(t *testing.T) {
 				TestName: "tast.lacros",
 				Board:    "eve",
 				Model:    "eve",
-				Image:    "eve-public/R105-14988.0.0",
+				Image:    "eve-full/R100-14495.0.0-rc1",
 			}
 			ctx := auth.WithState(testingContext(), &authtest.FakeState{
 				Identity: "user:abc@def.com",
@@ -315,7 +269,7 @@ func TestIsPublicGroupMember(t *testing.T) {
 				TestName: "tast.lacros",
 				Board:    "eve",
 				Model:    "eve",
-				Image:    "eve-public/R105-14988.0.0",
+				Image:    "eve-full/R100-14495.0.0-rc1",
 			}
 			ctx := auth.WithState(testingContext(), nil)
 
@@ -329,7 +283,7 @@ func TestIsPublicGroupMember(t *testing.T) {
 				TestName: "tast.lacros",
 				Board:    "eve",
 				Model:    "eve",
-				Image:    "eve-public/R105-14988.0.0",
+				Image:    "eve-full/R100-14495.0.0-rc1",
 			}
 			ctx := auth.WithState(testingContext(), &authtest.FakeState{
 				FakeDB: nil,
@@ -339,12 +293,12 @@ func TestIsPublicGroupMember(t *testing.T) {
 			So(err, ShouldBeNil)
 			So(publicGroupMember, ShouldBeFalse)
 		})
-		Convey("Anonymous Identity - Returns true", func() {
+		Convey("No Identity - Returns false", func() {
 			req := &api.CheckFleetTestsPolicyRequest{
 				TestName: "tast.lacros",
 				Board:    "eve",
 				Model:    "eve",
-				Image:    "eve-public/R105-14988.0.0",
+				Image:    "eve-full/R100-14495.0.0-rc1",
 			}
 			ctx := auth.WithState(testingContext(), &authtest.FakeState{
 				IdentityGroups: []string{"public-chromium-in-chromeos-builders"},
@@ -352,7 +306,7 @@ func TestIsPublicGroupMember(t *testing.T) {
 			publicGroupMember, err := isPublicGroupMember(ctx, req)
 
 			So(err, ShouldBeNil)
-			So(publicGroupMember, ShouldBeTrue)
+			So(publicGroupMember, ShouldBeFalse)
 		})
 	})
 }
@@ -362,55 +316,37 @@ func TestImportPublicBoardsAndModels(t *testing.T) {
 	ctx := testingContext()
 	Convey("Import Public Boards and Models", t, func() {
 		Convey("Happy Path", func() {
-			mockDevice := mockDevices()
-
+			mockDevice := mockDevicesLaunched()
 			err := ImportPublicBoardsAndModels(ctx, mockDevice)
-
 			So(err, ShouldBeNil)
 		})
 		Convey("Happy Path Check DataStore", func() {
-			mockDevice := mockDevices()
-
-			dataerr := ImportPublicBoardsAndModels(ctx, mockDevice)
-			entity, err := configuration.GetPublicBoardModelData(ctx, LAUNCHED_BOARD)
-
-			So(dataerr, ShouldBeNil)
+			mockDevice := mockDevicesLaunched()
+			err := ImportPublicBoardsAndModels(ctx, mockDevice)
+			entity, err := configuration.GetPublicBoardModelData(ctx, mockDevice.Devices[0].Boards[0].PublicCodename)
 			So(err, ShouldBeNil)
-			So(entity.Board, ShouldEqual, LAUNCHED_BOARD)
-			So(len(entity.Models), ShouldEqual, 4)
-			So(entity.BoardHasPrivateModels, ShouldBeFalse)
+			So(entity.Board, ShouldEqual, mockDevice.Devices[0].Boards[0].PublicCodename)
+			So(entity.Models, ShouldResemble, getModelNamesFromMockBoard(mockDevice.Devices[0].Boards[0]))
 		})
 		Convey("Empty Input", func() {
 			mockDevice := &ufspb.GoldenEyeDevices{}
-
-			dataerr := ImportPublicBoardsAndModels(ctx, mockDevice)
+			err := ImportPublicBoardsAndModels(ctx, mockDevice)
 			entity, err := configuration.GetPublicBoardModelData(ctx, "test")
-
-			So(dataerr, ShouldBeNil)
 			So(err, ShouldNotBeNil)
 			So(entity, ShouldBeNil)
+		})
+		Convey("Unlaunched Devices", func() {
+			mockDevice := mockDevicesUnlaunched()
+			err := ImportPublicBoardsAndModels(ctx, mockDevice)
+			So(err, ShouldBeNil)
 		})
 		Convey("Unlaunched Devices not saved to DataStore", func() {
-			mockDevice := mockDevices()
-
-			dataerr := ImportPublicBoardsAndModels(ctx, mockDevice)
-			entity, err := configuration.GetPublicBoardModelData(ctx, UNLAUNCHED_BOARD)
-
-			So(dataerr, ShouldBeNil)
+			mockDevice := mockDevicesUnlaunched()
+			err := ImportPublicBoardsAndModels(ctx, mockDevice)
+			So(err, ShouldBeNil)
+			entity, err := configuration.GetPublicBoardModelData(ctx, mockDevice.Devices[0].Boards[0].PublicCodename)
 			So(err, ShouldNotBeNil)
 			So(entity, ShouldBeNil)
-		})
-		Convey("Unlaunched Models not saved to DataStore", func() {
-			mockDevice := mockDevices()
-
-			dataerr := ImportPublicBoardsAndModels(ctx, mockDevice)
-			entity, err := configuration.GetPublicBoardModelData(ctx, LAUNCHED_BOARD_PRIVATE_MODELS)
-
-			So(dataerr, ShouldBeNil)
-			So(err, ShouldBeNil)
-			So(entity, ShouldNotBeNil)
-			So(len(entity.Models), ShouldEqual, 2)
-			So(entity.BoardHasPrivateModels, ShouldBeTrue)
 		})
 	})
 }
@@ -418,7 +354,7 @@ func TestImportPublicBoardsAndModels(t *testing.T) {
 func TestValidatePublicBoardModel(t *testing.T) {
 	t.Parallel()
 	ctx := testingContext()
-	configuration.AddPublicBoardModelData(ctx, "eve", []string{"eve"}, false)
+	configuration.AddPublicBoardModelData(ctx, "eve", []string{"eve"})
 	Convey("Validate Board and Model", t, func() {
 		Convey("Happy Path", func() {
 			err := validatePublicBoardModel(ctx, "eve", "eve")
@@ -441,14 +377,14 @@ func TestValidatePublicBoardModel(t *testing.T) {
 	})
 }
 
-func mockDevices() *ufspb.GoldenEyeDevices {
+func mockDevicesLaunched() *ufspb.GoldenEyeDevices {
 	return &ufspb.GoldenEyeDevices{
 		Devices: []*ufspb.GoldenEyeDevice{
 			{
 				LaunchDate: "2022-05-01",
 				Boards: []*ufspb.Board{
 					{
-						PublicCodename: LAUNCHED_BOARD,
+						PublicCodename: "board1",
 						Models: []*ufspb.Model{
 							{Name: "model1"},
 							{Name: "model2"},
@@ -456,50 +392,21 @@ func mockDevices() *ufspb.GoldenEyeDevices {
 					},
 				},
 			},
+		},
+	}
+}
+
+func mockDevicesUnlaunched() *ufspb.GoldenEyeDevices {
+	return &ufspb.GoldenEyeDevices{
+		Devices: []*ufspb.GoldenEyeDevice{
 			{
-				LaunchDate: "2022-05-01",
+				LaunchDate: "2023-05-01",
 				Boards: []*ufspb.Board{
 					{
-						PublicCodename: LAUNCHED_BOARD_PRIVATE_MODELS,
-						Models: []*ufspb.Model{
-							{Name: "modelOld1"},
-							{Name: "modelOld2"},
-						},
-					},
-				},
-			},
-			{
-				LaunchDate: "2021-01-01",
-				Boards: []*ufspb.Board{
-					{
-						PublicCodename: LAUNCHED_BOARD,
-						Models: []*ufspb.Model{
-							{Name: "model3"},
-							{Name: "model4"},
-						},
-					},
-				},
-			},
-			{
-				LaunchDate: time.Now().Add(time.Hour * 10000).Format(DateFormat),
-				Boards: []*ufspb.Board{
-					{
-						PublicCodename: LAUNCHED_BOARD_PRIVATE_MODELS,
+						PublicCodename: "boardNew",
 						Models: []*ufspb.Model{
 							{Name: "modelNew1"},
 							{Name: "modelNew2"},
-						},
-					},
-				},
-			},
-			{
-				LaunchDate: time.Now().Add(time.Hour * 10000).Format(DateFormat),
-				Boards: []*ufspb.Board{
-					{
-						PublicCodename: UNLAUNCHED_BOARD,
-						Models: []*ufspb.Model{
-							{Name: "model2New1"},
-							{Name: "model2New2"},
 						},
 					},
 				},

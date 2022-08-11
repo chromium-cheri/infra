@@ -6,7 +6,6 @@ package span
 
 import (
 	"bytes"
-	"strings"
 	"text/template"
 
 	"cloud.google.com/go/spanner"
@@ -21,14 +20,4 @@ func GenerateStatement(tmpl *template.Template, name string, input interface{}) 
 		return spanner.Statement{}, errors.Annotate(err, "failed to generate statement: %s", name).Err()
 	}
 	return spanner.NewStatement(sql.String()), nil
-}
-
-// QuoteLike turns a literal string into an escaped like expression.
-// This means strings like test_name will only match as expected, rather than
-// also matching test3name.
-func QuoteLike(value string) string {
-	value = strings.ReplaceAll(value, "\\", "\\\\")
-	value = strings.ReplaceAll(value, "%", "\\%")
-	value = strings.ReplaceAll(value, "_", "\\_")
-	return value
 }

@@ -1,6 +1,6 @@
 # This is the textproto example that can be used by grpc_cli to call the
 # StackCommands endpoint. For more information please refer to v2/README.md
-# `grpc_cli call localhost:8082 chromiumos.test.api.CrosToolRunnerContainerService.StackCommands --infile=data/v2_template_example.textproto --channel_creds_type insecure`
+# `grpc_cli call localhost:8082 ctrv2.api.CrosToolRunnerContainerService.StackCommands --infile=data/v2_template_example.textproto --channel_creds_type insecure`
 requests: {
   login_registry: {
     username: "oauth2accesstoken"
@@ -12,7 +12,7 @@ requests: { create_network: { name: "mynet" } }
 requests: {
   start_templated_container: {
     name: "my-cros-dut"
-    container_image: "us-docker.pkg.dev/cros-registry/test-services/cros-dut:8808284912578165185" # you will need to update the tag to a newer version if there is docker pull not_found error
+    container_image: "us-docker.pkg.dev/cros-registry/test-services/cros-dut:8811903382633993457"
     template: {
       cros_dut: {
         network: "mynet"
@@ -32,7 +32,7 @@ requests: {
 requests: {
   start_templated_container: {
     name: "my-cros-provision"
-    container_image: "us-docker.pkg.dev/cros-registry/test-services/cros-provision:8808284912578165185"
+    container_image: "us-docker.pkg.dev/cros-registry/test-services/cros-provision:8808569482210925713"
     template: {
       cros_provision: {
         network: "mynet"
@@ -50,8 +50,8 @@ requests: {
             }
           }
           dut_server: {
-            address: "ctr-container-port://my-cros-dut" # placeholder provides instructions to template processors
-            port: 0 # port number 0 will be replaced by template processor
+            address: "ctr-host-port://my-cros-dut" # placeholder provides instructions to template processors
+            port: 80 # port number will be replaced by template processor
           }
         }
       }
@@ -65,7 +65,7 @@ requests: {
     template: {
       cros_test: {
         network: "mynet"
-        artifact_dir: "/tmp/local-test"
+        artifact_dir: "/tmp"
       }
     }
   }

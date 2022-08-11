@@ -8,21 +8,19 @@ import (
 	"context"
 
 	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/common/logging"
+	"go.chromium.org/luci/grpc/appstatus"
 	"go.chromium.org/luci/resultdb/rdbperms"
 	"go.chromium.org/luci/server/auth/realms"
 	"go.chromium.org/luci/server/span"
+	"google.golang.org/grpc/codes"
 
 	"infra/appengine/weetbix/internal/pagination"
-	"infra/appengine/weetbix/internal/perms"
 	"infra/appengine/weetbix/internal/testresults"
 	"infra/appengine/weetbix/pbutil"
 	pb "infra/appengine/weetbix/proto/v1"
+	"infra/appengine/weetbix/utils"
 )
-
-func init() {
-	rdbperms.PermListTestResults.AddFlags(realms.UsedInQueryRealms)
-	rdbperms.PermListTestExonerations.AddFlags(realms.UsedInQueryRealms)
-}
 
 var pageSizeLimiter = pagination.PageSizeLimiter{
 	Default: 100,
@@ -48,21 +46,26 @@ func (*testHistoryServer) Query(ctx context.Context, req *pb.QueryTestHistoryReq
 		return nil, invalidArgumentError(err)
 	}
 
-	subRealms, err := perms.QuerySubRealmsNonEmpty(ctx, req.Project, req.Predicate.SubRealm, nil, perms.ListTestResultsAndExonerations...)
-	if err != nil {
+	if req.GetPredicate().GetSubRealm() == "" {
+		return nil, appstatus.Errorf(codes.Unimplemented, "multi-realm test history not implemented")
+	}
+	realm := req.GetProject() + ":" + req.GetPredicate().GetSubRealm()
+
+	requiredPerms := []realms.Permission{rdbperms.PermListTestResults, rdbperms.PermListTestExonerations}
+	if err := utils.HasPermissions(ctx, requiredPerms, realm, nil); err != nil {
 		return nil, err
 	}
 
-	pageSize := int(pageSizeLimiter.Adjust(req.PageSize))
+	pageSize := int(pageSizeLimiter.Adjust(req.GetPageSize()))
 	opts := testresults.ReadTestHistoryOptions{
-		Project:          req.Project,
-		TestID:           req.TestId,
-		SubRealms:        subRealms,
-		VariantPredicate: req.Predicate.VariantPredicate,
-		SubmittedFilter:  req.Predicate.SubmittedFilter,
-		TimeRange:        req.Predicate.PartitionTimeRange,
+		Project:          req.GetProject(),
+		TestID:           req.GetTestId(),
+		SubRealms:        []string{req.GetPredicate().GetSubRealm()},
+		VariantPredicate: req.GetPredicate().GetVariantPredicate(),
+		SubmittedFilter:  req.GetPredicate().GetSubmittedFilter(),
+		TimeRange:        req.GetPredicate().GetPartitionTimeRange(),
 		PageSize:         pageSize,
-		PageToken:        req.PageToken,
+		PageToken:        req.GetPageToken(),
 	}
 
 	verdicts, nextPageToken, err := testresults.ReadTestHistory(span.Single(ctx), opts)
@@ -102,21 +105,28 @@ func (*testHistoryServer) QueryStats(ctx context.Context, req *pb.QueryTestHisto
 		return nil, invalidArgumentError(err)
 	}
 
-	subRealms, err := perms.QuerySubRealmsNonEmpty(ctx, req.Project, req.Predicate.SubRealm, nil, perms.ListTestResultsAndExonerations...)
-	if err != nil {
+	if req.GetPredicate().GetSubRealm() == "" {
+		return nil, appstatus.Errorf(codes.Unimplemented, "multi-realm test history not implemented")
+	}
+	realm := req.GetProject() + ":" + req.GetPredicate().GetSubRealm()
+
+	requiredPerms := []realms.Permission{rdbperms.PermListTestResults, rdbperms.PermListTestExonerations}
+	if err := utils.HasPermissions(ctx, requiredPerms, realm, nil); err != nil {
 		return nil, err
 	}
 
-	pageSize := int(pageSizeLimiter.Adjust(req.PageSize))
+	logging.Infof(ctx, "project: %s test_id: %s sub_realm: %s", req.GetProject(), req.GetTestId(), req.GetPredicate().GetSubRealm())
+
+	pageSize := int(pageSizeLimiter.Adjust(req.GetPageSize()))
 	opts := testresults.ReadTestHistoryOptions{
-		Project:          req.Project,
-		TestID:           req.TestId,
-		SubRealms:        subRealms,
-		VariantPredicate: req.Predicate.VariantPredicate,
-		SubmittedFilter:  req.Predicate.SubmittedFilter,
-		TimeRange:        req.Predicate.PartitionTimeRange,
+		Project:          req.GetProject(),
+		TestID:           req.GetTestId(),
+		SubRealms:        []string{req.GetPredicate().GetSubRealm()},
+		VariantPredicate: req.GetPredicate().GetVariantPredicate(),
+		SubmittedFilter:  req.GetPredicate().GetSubmittedFilter(),
+		TimeRange:        req.GetPredicate().GetPartitionTimeRange(),
 		PageSize:         pageSize,
-		PageToken:        req.PageToken,
+		PageToken:        req.GetPageToken(),
 	}
 
 	groups, nextPageToken, err := testresults.ReadTestHistoryStats(span.Single(ctx), opts)
@@ -156,17 +166,22 @@ func (*testHistoryServer) QueryVariants(ctx context.Context, req *pb.QueryVarian
 		return nil, invalidArgumentError(err)
 	}
 
-	subRealms, err := perms.QuerySubRealmsNonEmpty(ctx, req.Project, req.SubRealm, nil, rdbperms.PermListTestResults)
-	if err != nil {
+	if req.GetSubRealm() == "" {
+		return nil, appstatus.Errorf(codes.Unimplemented, "multi-realm test history not implemented")
+	}
+	realm := req.GetProject() + ":" + req.GetSubRealm()
+
+	requiredPerms := []realms.Permission{rdbperms.PermListTestResults}
+	if err := utils.HasPermissions(ctx, requiredPerms, realm, nil); err != nil {
 		return nil, err
 	}
 
-	pageSize := int(pageSizeLimiter.Adjust(req.PageSize))
+	pageSize := int(pageSizeLimiter.Adjust(req.GetPageSize()))
 	opts := testresults.ReadVariantsOptions{
-		SubRealms:        subRealms,
-		VariantPredicate: req.VariantPredicate,
+		SubRealms:        []string{req.GetSubRealm()},
+		VariantPredicate: req.GetVariantPredicate(),
 		PageSize:         pageSize,
-		PageToken:        req.PageToken,
+		PageToken:        req.GetPageToken(),
 	}
 
 	variants, nextPageToken, err := testresults.ReadVariants(span.Single(ctx), req.GetProject(), req.GetTestId(), opts)
@@ -196,51 +211,6 @@ func validateQueryVariantsRequest(req *pb.QueryVariantsRequest) error {
 		if err := pbutil.ValidateVariantPredicate(req.GetVariantPredicate()); err != nil {
 			return errors.Annotate(err, "predicate").Err()
 		}
-	}
-
-	return nil
-}
-
-// QueryTests finds all test IDs that contain the given substring in a given
-// project that were recorded in the past 90 days.
-func (*testHistoryServer) QueryTests(ctx context.Context, req *pb.QueryTestsRequest) (*pb.QueryTestsResponse, error) {
-	if err := validateQueryTestsRequest(req); err != nil {
-		return nil, invalidArgumentError(err)
-	}
-
-	subRealms, err := perms.QuerySubRealmsNonEmpty(ctx, req.Project, req.SubRealm, nil, rdbperms.PermListTestResults)
-	if err != nil {
-		return nil, err
-	}
-
-	pageSize := int(pageSizeLimiter.Adjust(req.PageSize))
-	opts := testresults.QueryTestsOptions{
-		SubRealms: subRealms,
-		PageSize:  pageSize,
-		PageToken: req.GetPageToken(),
-	}
-
-	testIDs, nextPageToken, err := testresults.QueryTests(span.Single(ctx), req.Project, req.TestIdSubstring, opts)
-	if err != nil {
-		return nil, err
-	}
-
-	return &pb.QueryTestsResponse{
-		TestIds:       testIDs,
-		NextPageToken: nextPageToken,
-	}, nil
-}
-
-func validateQueryTestsRequest(req *pb.QueryTestsRequest) error {
-	switch {
-	case req.GetProject() == "":
-		return errors.Reason("project missing").Err()
-	case req.GetTestIdSubstring() == "":
-		return errors.Reason("test_id_substring missing").Err()
-	}
-
-	if err := pagination.ValidatePageSize(req.GetPageSize()); err != nil {
-		return errors.Annotate(err, "page_size").Err()
 	}
 
 	return nil

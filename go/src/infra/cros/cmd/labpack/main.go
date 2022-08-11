@@ -23,7 +23,6 @@ import (
 	lucigs "go.chromium.org/luci/common/gcloud/gs"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/luciexe/build"
-	"google.golang.org/protobuf/encoding/protojson"
 
 	"infra/cros/cmd/labpack/internal/site"
 	steps "infra/cros/cmd/labpack/internal/steps"
@@ -69,13 +68,6 @@ func main() {
 			// Set the log (via the Go standard library's log package) to Stderr, since we know that stderr is collected
 			// for the process as a whole.
 			log.SetOutput(os.Stderr)
-
-			// We need more logging in order to fix some data gaps (like the lack of a buildbucket ID).
-			// Log the input string as JSON so we can see exactly which fields are populated with what in prod.
-			b := protojson.MarshalOptions{
-				Indent: "  ",
-			}.Format(input)
-			log.Printf("%s\n", string(b))
 
 			err := mainRunInternal(ctx, input, state, writeOutputProps)
 			return errors.Annotate(err, "main").Err()
@@ -262,17 +254,11 @@ func internalRun(ctx context.Context, in *steps.LabpackInput, state *build.State
 	}
 	defer access.Close(ctx)
 
-	// Recovery is the task that we want 90% of the time. However, silently making
-	// recovery the default can cause us to silently fall back to performing a recovery task
-	// when we did not intend to, which is hard to discover unless you carefully read the logs.
-	//
-	// To avoid this, I am making the logic here much stricter and ending the task early if
-	// we use an unrecognized (or empty) task name.
-	task, ok := supportedTasks[in.TaskName]
-	if !ok {
-		return errors.Reason("task name %q is invalid", in.TaskName).Err()
+	// TODO: Need to use custom plan as default.
+	task := tasknames.Recovery
+	if t, ok := supportedTasks[in.TaskName]; ok {
+		task = t
 	}
-
 	var metrics metrics.Metrics
 	if !in.GetNoMetrics() {
 		var err error
@@ -282,7 +268,6 @@ func internalRun(ctx context.Context, in *steps.LabpackInput, state *build.State
 		} else {
 			// TODO(gregorynisbet): Make this error end the current function.
 			lg.Errorf("internal run: failed to instantiate karte client: %s", err)
-			return errors.Annotate(err, "set up karte client").Err()
 		}
 	}
 
@@ -314,10 +299,6 @@ func internalRun(ctx context.Context, in *steps.LabpackInput, state *build.State
 
 // Mapping of all supported tasks.
 var supportedTasks = map[string]tasknames.TaskName{
-	string(tasknames.AuditRPM):     tasknames.AuditRPM,
-	string(tasknames.AuditStorage): tasknames.AuditStorage,
-	string(tasknames.AuditUSB):     tasknames.AuditUSB,
-	string(tasknames.Custom):       tasknames.Custom,
-	string(tasknames.Deploy):       tasknames.Deploy,
-	string(tasknames.Recovery):     tasknames.Recovery,
+	string(tasknames.Deploy):   tasknames.Deploy,
+	string(tasknames.Recovery): tasknames.Recovery,
 }

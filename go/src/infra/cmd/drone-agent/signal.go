@@ -9,7 +9,6 @@ package main
 
 import (
 	"context"
-	"log"
 	"os"
 	"os/signal"
 
@@ -24,8 +23,7 @@ func notifySIGTERM(ctx context.Context) context.Context {
 	ctx, cancel := context.WithCancel(ctx)
 	go func() {
 		select {
-		case s := <-ch:
-			log.Printf("Receiving signal %d", s)
+		case <-ch:
 			cancel()
 		}
 	}()

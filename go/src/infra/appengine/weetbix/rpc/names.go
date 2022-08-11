@@ -19,17 +19,11 @@ import (
 var (
 	GenericKeyPattern = "[a-z0-9\\-]+"
 	RuleNameRe        = regexp.MustCompile(`^projects/(` + config.ProjectRePattern + `)/rules/(` + rules.RuleIDRePattern + `)$`)
-	// ClusterNameRe performs partial validation of a cluster resource name.
-	// Cluster algorithm and ID must be further validated by
-	// ClusterID.Validate().
-	ClusterNameRe = regexp.MustCompile(`^projects/(` + config.ProjectRePattern + `)/clusters/(` + GenericKeyPattern + `)/(` + GenericKeyPattern + `)$`)
-	// ClusterFailuresNameRe performs a partial validation of the resource
-	// name for a cluster's failures.
-	// Cluster algorithm and ID must be further validated by
-	// ClusterID.Validate().
-	ClusterFailuresNameRe      = regexp.MustCompile(`^projects/(` + config.ProjectRePattern + `)/clusters/(` + GenericKeyPattern + `)/(` + GenericKeyPattern + `)/failures$`)
+	// ClusterNameRe performs partial validation of a
+	// cluster resource name. Cluster algorithm and
+	// ID must be further validated by ClusterID.Validate().
+	ClusterNameRe              = regexp.MustCompile(`^projects/(` + config.ProjectRePattern + `)/clusters/(` + GenericKeyPattern + `)/(` + GenericKeyPattern + `)$`)
 	ProjectNameRe              = regexp.MustCompile(`^projects/(` + config.ProjectRePattern + `)$`)
-	ProjectConfigNameRe        = regexp.MustCompile(`^projects/(` + config.ProjectRePattern + `)/config$`)
 	ReclusteringProgressNameRe = regexp.MustCompile(`^projects/(` + config.ProjectRePattern + `)/reclusteringProgress$`)
 )
 
@@ -47,15 +41,6 @@ func parseProjectName(name string) (project string, err error) {
 	match := ProjectNameRe.FindStringSubmatch(name)
 	if match == nil {
 		return "", errors.New("invalid project name, expected format: projects/{project}")
-	}
-	return match[1], nil
-}
-
-// parseProjectConfigName parses a project config resource name into a project ID.
-func parseProjectConfigName(name string) (project string, err error) {
-	match := ProjectConfigNameRe.FindStringSubmatch(name)
-	if match == nil {
-		return "", errors.New("invalid project config name, expected format: projects/{project}/config")
 	}
 	return match[1], nil
 }
@@ -81,24 +66,7 @@ func parseClusterName(name string) (project string, clusterID clustering.Cluster
 	id := match[3]
 	cID := clustering.ClusterID{Algorithm: algorithm, ID: id}
 	if err := cID.Validate(); err != nil {
-		return "", clustering.ClusterID{}, errors.Annotate(err, "invalid cluster identity").Err()
-	}
-	return match[1], cID, nil
-}
-
-// parseClusterFailuresName parses the resource name for a cluster's failures
-// into its constituent ID parts. Algorithm aliases are resolved to
-// concrete algorithm names.
-func parseClusterFailuresName(name string) (project string, clusterID clustering.ClusterID, err error) {
-	match := ClusterFailuresNameRe.FindStringSubmatch(name)
-	if match == nil {
-		return "", clustering.ClusterID{}, errors.New("invalid cluster failures name, expected format: projects/{project}/clusters/{cluster_alg}/{cluster_id}/failures")
-	}
-	algorithm := resolveAlgorithm(match[2])
-	id := match[3]
-	cID := clustering.ClusterID{Algorithm: algorithm, ID: id}
-	if err := cID.Validate(); err != nil {
-		return "", clustering.ClusterID{}, errors.Annotate(err, "invalid cluster identity").Err()
+		return "", clustering.ClusterID{}, errors.Annotate(err, "invalid cluster name").Err()
 	}
 	return match[1], cID, nil
 }

@@ -116,7 +116,6 @@ func (a *Agent) runOnce(ctx context.Context) error {
 	if uuid == "" {
 		return errors.Reason("register with queen: got empty UUID").Err()
 	}
-	a.log("UUID assigned: %s", uuid)
 	s := a.wrapState(state.New(uuid, hook{a: a, uuid: uuid}))
 
 	// Set up expiration context.
@@ -148,7 +147,6 @@ func (a *Agent) reportLoop(ctx context.Context, s stateInterface) error {
 		defer wg.Done()
 		select {
 		case <-ctx.Done():
-			a.log("Terminating all DUTs due to expired context")
 			s.BlockDUTs()
 			s.TerminateAll()
 		case <-readyToExit:
@@ -160,7 +158,6 @@ func (a *Agent) reportLoop(ctx context.Context, s stateInterface) error {
 		defer wg.Done()
 		select {
 		case <-draining.C(ctx):
-			a.log("Draining all DUTs")
 			s.BlockDUTs()
 			s.DrainAll()
 		case <-readyToExit:
@@ -308,11 +305,11 @@ type hook struct {
 //
 // Current working directories have the following form, where X is a disambiguation suffix and Y is a hostname.
 //
-//	/home/chromeos-test/skylab_bots/YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY.XXXXXXXXX
+//   /home/chromeos-test/skylab_bots/YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY.XXXXXXXXX
 //
 // The following is a hostname, appended by the swarming bot.
 //
-//	/w/ir/x/ld/sock.ZZZZZZZZZ
+//   /w/ir/x/ld/sock.ZZZZZZZZZ
 //
 // This means that 67 bytes total are used for parts of the path that we do not control, leaving 37 for the hostname.
 // All of these details are implementation details though, so let's conservatively pick a lower bound of 20 character,
@@ -358,7 +355,7 @@ func (h hook) ReleaseDUT(dutID string) {
 	// Releasing DUTs is best-effort.  Ignore any errors since
 	// there's no way to handle them.
 	//
-	h.a.log("Releasing %s", dutID)
+	// TODO(ayatane): Log or track errors?
 	_, _ = h.a.Client.ReleaseDuts(ctx, &req)
 }
 
@@ -400,8 +397,7 @@ func abbreviateWord(word string) string {
 // dashAbbrev will never return a string longer than n.
 //
 // E.g. abbreviate("abc123-def456", ...) === "a123-d456"
-//
-//	abbreviate("aaaaaaaa", ...) === "aaaaaaaa"
+//      abbreviate("aaaaaaaa", ...) === "aaaaaaaa"
 //
 // See b:218349208 for details. Hostnames that are too long cause the generated names of unix domain sockets
 // to exceed the current 104-byte limit.

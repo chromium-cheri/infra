@@ -88,11 +88,7 @@ func (c *auditRun) innerRun(a subcommands.Application, args []string, env subcom
 func (c *auditRun) innerRunParis(ctx context.Context, a subcommands.Application, args []string, env subcommands.Env) error {
 	e := c.envFlags.Env()
 	creator, err := swarming.NewTaskCreator(ctx, &c.authFlags, e.SwarmingService)
-	hc, err := buildbucket.NewHTTPClient(ctx, &c.authFlags)
-	if err != nil {
-		return errors.Annotate(err, "paris").Err()
-	}
-	bc, err := buildbucket.NewClient(ctx, hc, site.DefaultPRPCOptions, "chromeos", "labpack", "labpack")
+	bc, err := buildbucket.NewClient(ctx, c.authFlags, site.DefaultPRPCOptions, "chromeos", "labpack", "labpack")
 	if err != nil {
 		return errors.Annotate(err, "paris").Err()
 	}
@@ -186,13 +182,13 @@ func (c *auditRun) collectActions() (string, error) {
 func (c *auditRun) getTaskNames() ([]string, error) {
 	var a []string
 	if c.runVerifyDUTStorage {
-		a = append(a, tasknames.AuditStorage.String())
+		a = append(a, tasknames.AuditStorage)
 	}
 	if c.runVerifyServoUSB {
-		a = append(a, tasknames.AuditUSB.String())
+		a = append(a, tasknames.AuditUSB)
 	}
 	if c.runVerifyRpmConfig {
-		a = append(a, tasknames.AuditRPM.String())
+		a = append(a, tasknames.AuditRPM)
 	}
 	if len(a) == 0 {
 		return nil, errors.Reason("get task names: no actions was specified to run").Err()
@@ -202,17 +198,17 @@ func (c *auditRun) getTaskNames() ([]string, error) {
 
 // scheduleAuditBuilder schedules a labpack Buildbucket builder/recipe with the necessary arguments to run repair.
 func scheduleAuditBuilder(ctx context.Context, bc buildbucket.Client, e site.Environment, taskName string, host string, adminSession string) (*swarming.TaskInfo, error) {
-	tn, err := tasknames.NormalizeTaskName(taskName)
-	if err != nil {
-		return nil, errors.Annotate(err, "schedule audit builder").Err()
+	builder, ok := tasknames.BuilderNameMap[taskName]
+	if !ok {
+		return nil, errors.Reason(fmt.Sprintf("unrecognized name %q", taskName)).Err()
 	}
 	v := labpack.CIPDProd
 	p := &labpack.Params{
 		BuilderProject: "",
 		BuilderBucket:  "",
-		BuilderName:    tn.BuilderName(),
+		BuilderName:    builder,
 		UnitName:       host,
-		TaskName:       tn.String(),
+		TaskName:       taskName,
 		EnableRecovery: false,
 		AdminService:   e.AdminService,
 		// Note: UFS service is inventory service for fleet.

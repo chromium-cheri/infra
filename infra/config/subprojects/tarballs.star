@@ -83,15 +83,12 @@ luci.notifier(
     on_failure = True,
     on_status_change = True,
     notify_emails = [
-        "chromium-packagers@chromium.org",
-        # https://crbug.com/1030114
-        # "raphael.kubo.da.costa@intel.com",
+        "raphael.kubo.da.costa@intel.com",
         "thestig@chromium.org",
         "thomasanderson@chromium.org",
     ],
     notified_by = [
-        # https://crbug.com/1346047
-        # "Build From Tarball",
+        "Build From Tarball",
         "publish_tarball",
     ],
 )

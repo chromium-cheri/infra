@@ -2,23 +2,26 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-import { Outlet } from 'react-router-dom';
+import '../shared_elements/title_bar';
+import '../../web_component_types';
 
-import TopBar from '../components/top_bar/top_bar';
+import {
+  Outlet,
+  useParams,
+} from 'react-router-dom';
 
 declare global {
     interface Window {
-      avatar: string;
-      fullName: string;
-      email: string;
-      logoutUrl: string;
+        email: string;
+        logoutUrl: string;
     }
 }
 
 const BaseLayout = () => {
+  const params = useParams();
   return (
     <>
-      <TopBar />
+      <title-bar email={window.email} logoutUrl={window.logoutUrl} project={params.project === null ? undefined : params.project}/>
       <Outlet />
     </>
   );

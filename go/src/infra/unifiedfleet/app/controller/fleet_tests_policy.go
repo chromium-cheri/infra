@@ -77,6 +77,12 @@ func IsValidTest(ctx context.Context, req *api.CheckFleetTestsPolicyRequest) err
 	}
 
 	// Validate if the board and model are public
+	if req.Board == "" {
+		return grpcStatus.Errorf(codes.InvalidArgument, "Invalid input - Board cannot be empty for public tests.")
+	}
+	if req.Model == "" {
+		return grpcStatus.Errorf(codes.InvalidArgument, "Invalid input - Model cannot be empty for public tests.")
+	}
 	if err := validatePublicBoardModel(ctx, req.Board, req.Model); err != nil {
 		return err
 	}
@@ -101,8 +107,6 @@ func IsValidTest(ctx context.Context, req *api.CheckFleetTestsPolicyRequest) err
 }
 
 func ImportPublicBoardsAndModels(ctx context.Context, goldenEyeDevices *ufspb.GoldenEyeDevices) error {
-	boardPublicModelMap := make(map[string][]string)
-	boardHasPrivateModelMap := make(map[string]bool)
 	for _, device := range goldenEyeDevices.Devices {
 		if device.LaunchDate == "" {
 			continue
@@ -117,38 +121,25 @@ func ImportPublicBoardsAndModels(ctx context.Context, goldenEyeDevices *ufspb.Go
 			// Already launched board and model, can be added to allowed list
 			for _, board := range device.Boards {
 				logging.Infof(ctx, "Launched Board from Golden Eye Device data %s", board.PublicCodename)
+				var modelNames []string
 				for _, model := range board.Models {
-					boardPublicModelMap[board.GetPublicCodename()] = append(boardPublicModelMap[board.GetPublicCodename()], model.Name)
+					modelNames = append(modelNames, model.Name)
 				}
-			}
-		} else {
-			// Flag the board for private model(s)
-			for _, board := range device.Boards {
-				boardHasPrivateModelMap[board.GetPublicCodename()] = true
+				configuration.AddPublicBoardModelData(ctx, board.PublicCodename, modelNames)
 			}
 		}
-	}
-	for board, models := range boardPublicModelMap {
-		configuration.AddPublicBoardModelData(ctx, board, models, boardHasPrivateModelMap[board])
 	}
 	return nil
 }
 
 func isPublicGroupMember(ctx context.Context, req *api.CheckFleetTestsPolicyRequest) (bool, error) {
-	var ident identity.Identity
-	var err error
-	if req.GetTestServiceAccount() != "" {
-		ident, err = identity.MakeIdentity(req.GetTestServiceAccount())
-		if err != nil {
-			logging.WithError(err).Errorf(ctx, "Failed to create identity for %q.", req.GetTestServiceAccount())
-			return false, nil
-		}
-	} else {
-		ident = auth.CurrentIdentity(ctx)
+	email := req.GetTestServiceAccount()
+	if email == "" {
+		email = auth.CurrentIdentity(ctx).Email()
 	}
 
 	logging.Infof(ctx, "CheckFleetTestsPolicyRequest: %s", req)
-	logging.Infof(ctx, "Service account being validated: %s", ident.Email())
+	logging.Infof(ctx, "Service account being validated: %s", email)
 
 	state := auth.GetState(ctx)
 	if state == nil {
@@ -161,6 +152,11 @@ func isPublicGroupMember(ctx context.Context, req *api.CheckFleetTestsPolicyRequ
 		return false, nil
 	}
 
+	ident, err := identity.MakeIdentity("user:" + email)
+	if err != nil {
+		logging.WithError(err).Errorf(ctx, "Failed to create identity for %q.", email)
+		return false, nil
+	}
 	isMemberInPublicGroup, err := authDB.IsMember(ctx, ident, []string{PublicUsersToChromeOSAuthGroup})
 	if err != nil {
 		// Ignoring error for now till we validate the service account membership check is correct
@@ -175,20 +171,9 @@ func getValidPublicTestNames() []string {
 }
 
 func validatePublicBoardModel(ctx context.Context, board string, model string) error {
-	if board == "" {
-		return grpcStatus.Errorf(codes.InvalidArgument, "Invalid input - Board cannot be empty for public tests.")
-	}
-
 	publicBoardEntity, err := configuration.GetPublicBoardModelData(ctx, board)
 	if err != nil {
 		return &InvalidBoardError{Board: board}
-	}
-	if model == "" {
-		if publicBoardEntity.BoardHasPrivateModels {
-			return grpcStatus.Errorf(codes.InvalidArgument, "Invalid input - Model cannot be empty as the specified board has unlaunched models.")
-		} else {
-			return nil
-		}
 	}
 	for _, m := range publicBoardEntity.Models {
 		if m == model {
@@ -199,7 +184,7 @@ func validatePublicBoardModel(ctx context.Context, board string, model string) e
 }
 
 func getValidPublicImages() []string {
-	return []string{"eve-public/R105-14988.0.0", "octopus-public/R105-14988.0.0"}
+	return []string{"eve-full/R100-14495.0.0-rc1", "octopus-full/R101-14543.0.0-rc1"}
 }
 
 func contains(listItems []string, name string) bool {

@@ -1,7 +1,7 @@
 [
   {
     "cmd": [
-      "vpython3",
+      "vpython",
       "RECIPE_REPO[depot_tools]/gerrit_client.py",
       "changes",
       "--host",
@@ -55,7 +55,7 @@
   },
   {
     "cmd": [
-      "vpython3",
+      "vpython",
       "RECIPE_REPO[depot_tools]/gerrit_client.py",
       "changes",
       "--host",
@@ -107,7 +107,7 @@
   },
   {
     "cmd": [
-      "python3",
+      "python",
       "RECIPE_REPO[depot_tools]/git_footers.py",
       "--json",
       "/path/to/tmp/json"

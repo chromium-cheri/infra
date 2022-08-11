@@ -10,12 +10,10 @@ from __future__ import absolute_import
 
 import unittest
 
-try:
-  from mox3 import mox
-except ImportError:
-  import mox
+import mox
 from components.prpc import codes
 from components.prpc import context
+from components.prpc import server
 
 from api import users_servicer
 from api.api_proto import common_pb2

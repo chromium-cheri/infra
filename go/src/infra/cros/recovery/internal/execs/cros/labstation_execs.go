@@ -7,6 +7,7 @@ package cros
 import (
 	"context"
 	"fmt"
+	"strings"
 	"time"
 
 	"go.chromium.org/luci/common/errors"
@@ -18,9 +19,6 @@ import (
 const (
 	// Default minimum labstation uptime.
 	minLabstationUptime = 6 * time.Hour
-	// Threshold of messages log size we can keep. It should use expression(bcwkMG) that supported by `find` cli.
-	currentMessagesLogSizeThreshold = "300M"
-	oldMessagesLogSizeThreshold     = "50M"
 )
 
 // cleanTmpOwnerRequestExec cleans tpm owner requests.
@@ -30,26 +28,25 @@ func cleanTmpOwnerRequestExec(ctx context.Context, info *execs.ExecInfo) error {
 	return errors.Annotate(err, "clear tpm owner request").Err()
 }
 
-// validateUptime validate that host is up for more than a threshold
-// number of hours.
+// validateUptime validate that host is up for more than 6 hours.
 func validateUptime(ctx context.Context, info *execs.ExecInfo) error {
-	argsMap := info.GetActionArgs(ctx)
-	maxDuration := argsMap.AsDuration(ctx, "max_duration", 0, time.Hour)
-	minDuration := argsMap.AsDuration(ctx, "min_duration", 0, time.Hour)
-	if maxDuration == 0 && minDuration == 0 {
-		return errors.Reason("validate uptime: neither min nor max duration is specified").Err()
+	maxUptime := minLabstationUptime
+	for _, arg := range info.ActionArgs {
+		if strings.HasPrefix(arg, "min_duration:") {
+			d, err := time.ParseDuration(strings.Split(arg, ":")[1])
+			if err != nil {
+				return errors.Annotate(err, "validate uptime: parse action args").Err()
+			}
+			maxUptime = d
+		}
 	}
 	dur, err := uptime(ctx, info.DefaultRunner())
 	if err != nil {
 		return errors.Annotate(err, "validate uptime").Err()
 	}
-	if maxDuration != 0 && *dur >= maxDuration {
-		return errors.Reason("validate uptime: uptime %s equals or exceeds the expected maximum threshold %s", dur, maxDuration).Err()
+	if *dur < maxUptime {
+		return errors.Reason("validate uptime: only %s is up", dur).Err()
 	}
-	if minDuration != 0 && *dur < minDuration {
-		return errors.Reason("validate uptime: uptime %s is less than the expected minimum threshold %s", dur, minDuration).Err()
-	}
-	log.Debugf(ctx, "Validate Uptime: current uptime: %s, min threshold: %s, max threshold: %s: all good.", dur, minDuration, maxDuration)
 	return nil
 }
 
@@ -88,34 +85,9 @@ func filesystemIoNotBlockedExec(ctx context.Context, info *execs.ExecInfo) error
 	return nil
 }
 
-// logCleanupExec rotate and cleanup messages logs if they're large than the threshold.
-func logCleanupExec(ctx context.Context, info *execs.ExecInfo) error {
-	run := info.DefaultRunner()
-	// First we want to check if the current messages log larger than the threshold, and if it is
-	// we need rotate logs before we can safely remove it as other process may still writing logs into it.
-	checkCurrentCmd := fmt.Sprintf("find /var/log/messages -size +%s", currentMessagesLogSizeThreshold)
-	if out, _ := run(ctx, info.ActionTimeout, checkCurrentCmd); out != "" {
-		log.Debugf(ctx, "Log cleanup: current messages log larger than %s, will rotate logs.", currentMessagesLogSizeThreshold)
-		if _, err := run(ctx, info.ActionTimeout, "/usr/sbin/chromeos-cleanup-logs"); err != nil {
-			log.Debugf(ctx, "Log cleanup: failed to execute chromeos-cleanup-logs, %v", err)
-		}
-	}
-	// Checking if there are any old logs that larger than the threshold, and if true remove all old logs.
-	checkOldCmd := fmt.Sprintf("find /var/log/messages.* -size +%s", oldMessagesLogSizeThreshold)
-	if out, _ := run(ctx, info.ActionTimeout, checkOldCmd); out != "" {
-		log.Debugf(ctx, "Log cleanup: detected old messages log that larger than %s", oldMessagesLogSizeThreshold)
-		if _, err := run(ctx, info.ActionTimeout, "rm /var/log/messages.*"); err != nil {
-			return errors.Reason("log cleanup: failed to remove old messages log.").Err()
-		}
-		log.Debugf(ctx, "Log cleanup: successfully removed old messages log.")
-	}
-	return nil
-}
-
 func init() {
 	execs.Register("cros_clean_tmp_owner_request", cleanTmpOwnerRequestExec)
 	execs.Register("cros_validate_uptime", validateUptime)
 	execs.Register("cros_allowed_reboot", allowedRebootExec)
 	execs.Register("cros_filesystem_io_not_blocked", filesystemIoNotBlockedExec)
-	execs.Register("cros_log_clean_up", logCleanupExec)
 }

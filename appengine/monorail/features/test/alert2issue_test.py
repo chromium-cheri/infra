@@ -11,10 +11,7 @@ from __future__ import absolute_import
 import email
 import unittest
 from mock import patch
-try:
-  from mox3 import mox
-except ImportError:
-  import mox
+import mox
 from parameterized import parameterized
 
 from features import alert2issue

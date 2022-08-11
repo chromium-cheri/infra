@@ -22,17 +22,22 @@
 package cron
 
 import (
+	"context"
 	"fmt"
 	"net/http"
 	"strings"
 
 	"go.chromium.org/luci/appengine/gaemiddleware"
+	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/server/router"
 
 	fleet "infra/appengine/crosskylabadmin/api/fleet/v1"
+	"infra/appengine/crosskylabadmin/internal/app/clients"
 	"infra/appengine/crosskylabadmin/internal/app/config"
 	"infra/appengine/crosskylabadmin/internal/app/frontend"
+	"infra/appengine/crosskylabadmin/internal/app/frontend/inventory"
+	"infra/appengine/crosskylabadmin/internal/app/gitstore"
 )
 
 // InstallHandlers installs handlers for cron jobs that are part of this app.
@@ -44,6 +49,9 @@ func InstallHandlers(r *router.Router, mwBase router.MiddlewareChain) {
 
 	// Import config.cfg from LUCI Config.
 	r.GET("/internal/cron/import-service-config", mwCron, logAndSetHTTPErr(importServiceConfig))
+
+	r.GET("/internal/cron/refresh-inventory", mwCron, logAndSetHTTPErr(refreshInventoryCronHandler))
+	r.GET("/internal/cron/balance-pools", mwCron, logAndSetHTTPErr(balancePoolCronHandler))
 
 	// Generate repair jobs for needs_repair CrOS DUTs.
 	r.GET("/internal/cron/push-bots-for-admin-tasks", mwCron, logAndSetHTTPErr(pushBotsForAdminTasksHandler(fleet.DutState_NeedsRepair)))
@@ -68,6 +76,8 @@ func InstallHandlers(r *router.Router, mwBase router.MiddlewareChain) {
 
 	// Report Bot metrics.
 	r.GET("/internal/cron/report-bots", mwCron, logAndSetHTTPErr(reportBotsCronHandler))
+	// Report inventory metrics
+	r.GET("/internal/cron/report-inventory", mwCron, logAndSetHTTPErr(reportInventoryCronHandler))
 
 	// dump information from stable version file to datastore
 	r.GET("/internal/cron/dump-stable-version-to-datastore", mwCron, logAndSetHTTPErr(dumpStableVersionToDatastoreHandler))
@@ -105,9 +115,10 @@ func pushBotsForAdminTasksCronHandler(c *router.Context, dutStates ...fleet.DutS
 
 	for _, dutState := range dutStates {
 		logging.Infof(c.Context, fmt.Sprintf("Started push AdminTasks for state %#v", dutState.String()))
-		if _, err := tsi.PushBotsForAdminTasks(c.Context, &fleet.PushBotsForAdminTasksRequest{
+		request := fleet.PushBotsForAdminTasksRequest{
 			TargetDutState: dutState,
-		}); err != nil {
+		}
+		if _, err := tsi.PushBotsForAdminTasks(c.Context, &request); err != nil {
 			return err
 		}
 		logging.Infof(c.Context, fmt.Sprintf("Finished push AdminTasks for state %#v", dutState.String()))
@@ -156,9 +167,10 @@ func pushAdminAuditJobsCronHandler(c *router.Context, auditTask fleet.AuditTask)
 	}
 
 	tsi := frontend.TrackerServerImpl{}
-	if _, err := tsi.PushBotsForAdminAuditTasks(c.Context, &fleet.PushBotsForAdminAuditTasksRequest{
+	req := &fleet.PushBotsForAdminAuditTasksRequest{
 		Task: auditTask,
-	}); err != nil {
+	}
+	if _, err := tsi.PushBotsForAdminAuditTasks(c.Context, req); err != nil {
 		return err
 	}
 	logging.Infof(c.Context, "Successfully finished")
@@ -178,11 +190,79 @@ func reportBotsCronHandler(c *router.Context) (err error) {
 	return nil
 }
 
+func reportInventoryCronHandler(c *router.Context) (err error) {
+	defer func() {
+		reportInventoryCronHandlerTick.Add(c.Context, 1, err == nil)
+	}()
+
+	inv := createInventoryServer(c)
+	cfg := config.Get(c.Context)
+	_, err = inv.ReportInventory(c.Context, &fleet.ReportInventoryRequest{
+		SkipInventoryMetrics: cfg.GetInventoryProvider().GetInventoryV2Only(),
+	})
+	return err
+}
+
 func logAndSetHTTPErr(f func(c *router.Context) error) func(*router.Context) {
 	return func(c *router.Context) {
 		if err := f(c); err != nil {
 			http.Error(c.Writer, "Internal server error", http.StatusInternalServerError)
 		}
+	}
+}
+
+func refreshInventoryCronHandler(c *router.Context) error {
+	cfg := config.Get(c.Context)
+	if cfg.RpcControl != nil && cfg.RpcControl.GetDisableRefreshInventory() {
+		return nil
+	}
+	inv := createInventoryServer(c)
+	_, err := inv.UpdateCachedInventory(c.Context, &fleet.UpdateCachedInventoryRequest{})
+	return err
+}
+
+func balancePoolCronHandler(c *router.Context) (err error) {
+	cronCfg := config.Get(c.Context)
+	if cronCfg.RpcControl.DisableEnsureCriticalPoolsHealthy {
+		logging.Infof(c.Context, "EnsureCriticalPoolsHealthy is disabled via config.")
+		return nil
+	}
+
+	cfg := config.Get(c.Context).GetCron().GetPoolBalancer()
+	if cfg == nil {
+		return errors.New("invalid pool balancer configuration")
+	}
+
+	inv := createInventoryServer(c)
+	merr := make(errors.MultiError, 0)
+	for _, target := range cfg.GetTargetPools() {
+		resp, err := inv.BalancePools(c.Context, &fleet.BalancePoolsRequest{
+			TargetPool:       target,
+			SparePool:        cfg.GetSparePool(),
+			MaxUnhealthyDuts: cfg.GetMaxUnhealthyDuts(),
+		})
+		if err != nil {
+			logging.Errorf(c.Context, "Error in balancing pool for %s: %s", target, err.Error())
+			merr = append(merr, errors.Annotate(err, "ensure critical pools healthy for pool %s", target).Err())
+			continue
+		}
+		logging.Infof(c.Context, "Successfully balanced pool for target pool %s. Inventory change: %s", target, resp.GetGeneratedChangeUrl())
+	}
+	return merr.First()
+}
+
+func createInventoryServer(c *router.Context) *inventory.ServerImpl {
+	tracker := &frontend.TrackerServerImpl{}
+	return &inventory.ServerImpl{
+		GerritFactory: func(c context.Context, host string) (gitstore.GerritClient, error) {
+			return clients.NewGerritClientAsSelf(c, host)
+		},
+		GitilesFactory: func(c context.Context, host string) (gitstore.GitilesClient, error) {
+			return clients.NewGitilesClientAsSelf(c, host)
+		},
+		TrackerFactory: func() fleet.TrackerServer {
+			return tracker
+		},
 	}
 }
 
@@ -197,7 +277,7 @@ func dumpStableVersionToDatastoreHandler(c *router.Context) error {
 		}
 		return nil
 	}
-	inv := &frontend.ServerImpl{}
+	inv := createInventoryServer(c)
 	_, err := inv.DumpStableVersionToDatastore(c.Context, &fleet.DumpStableVersionToDatastoreRequest{})
 	if err != nil {
 		logging.Infof(c.Context, "end dumpStableVersionToDatastoreHandler with err (%s)", err)

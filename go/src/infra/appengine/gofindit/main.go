@@ -10,7 +10,6 @@ import (
 	"context"
 	"fmt"
 	"infra/appengine/gofindit/compilefailureanalysis"
-	"infra/appengine/gofindit/frontend/handlers"
 	"infra/appengine/gofindit/model"
 	gfipb "infra/appengine/gofindit/proto"
 	"infra/appengine/gofindit/pubsub"
@@ -75,7 +74,7 @@ func checkAccess(ctx *router.Context, next router.Handler) {
 // prepareTemplates configures templates.Bundle used by all UI handlers.
 func prepareTemplates(opts *server.Options) *templates.Bundle {
 	return &templates.Bundle{
-		Loader: templates.FileSystemLoader("frontend/templates"),
+		Loader: templates.FileSystemLoader("templates"),
 		// Controls whether templates are cached.
 		DebugMode: func(context.Context) bool { return !opts.Prod },
 		DefaultArgs: func(ctx context.Context, e *templates.Extra) (templates.Args, error) {
@@ -121,10 +120,10 @@ func main() {
 	server.Main(nil, modules, func(srv *server.Server) error {
 		mwc := pageMiddlewareChain(srv)
 
-		handlers.RegisterRoutes(srv.Routes, mwc)
-		srv.Routes.Static("/static/", mwc, http.Dir("./frontend/ui/dist"))
-		// Anything that is not found, serve app html and let the client side router handle it.
-		srv.Routes.NotFound(mwc, handlers.IndexPage)
+		srv.Routes.GET("/", mwc, func(c *router.Context) {
+			text := fmt.Sprintf("You are logged in as %s", auth.CurrentUser(c.Context).Identity.Email())
+			c.Writer.Write([]byte(text))
+		})
 
 		// Pubsub handler
 		pubsubMwc := router.NewMiddlewareChain(

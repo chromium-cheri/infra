@@ -18,9 +18,7 @@ import (
 	"context"
 	"log"
 	"os"
-	"time"
 
-	"go.chromium.org/luci/lucictx"
 	"go.chromium.org/luci/provenance/client"
 	"go.chromium.org/luci/provenance/reporter"
 )
@@ -29,8 +27,6 @@ const snoopy_addr = "http://localhost:11000"
 
 func main() {
 	ctx := context.Background()
-	ctx, shutdown := lucictx.TrackSoftDeadline(ctx, 500*time.Millisecond)
-	defer shutdown()
 
 	if len(os.Args) < 2 {
 		log.Fatalf("not enough arguments passed")
@@ -44,13 +40,11 @@ func main() {
 	args = args[1:]
 
 	if err := reportPID(ctx, snoopy_addr); err != nil {
-		log.Printf("failed to report pid to snoopy: %v", err)
-		os.Exit(1)
+		log.Fatalf("failed to report pid to snoopy: %v", err)
 	}
 
 	if err := RunInNsjail(ctx, args); err != nil {
-		log.Printf("running command: %s", err.Error())
-		os.Exit(1)
+		log.Fatalf("running command: %s", err.Error())
 	}
 }
 
@@ -61,7 +55,7 @@ func main() {
 func reportPID(ctx context.Context, snoopy_url string) error {
 	reporterClient, err := client.MakeProvenanceClient(ctx, snoopy_url)
 	if err != nil {
-		log.Printf("failed to create snoopy client: %v", err)
+		log.Fatalf("failed to create snoopy client: %v", err)
 		return err
 	}
 
@@ -72,7 +66,7 @@ func reportPID(ctx context.Context, snoopy_url string) error {
 	pid := os.Getpid()
 	log.Printf("trying to report pid: %d to snoopy", pid)
 	if _, err := reporter.ReportPID(ctx, int64(pid)); err != nil {
-		log.Printf("failed to report pid to snoopy: %v", err)
+		log.Fatalf("failed to report pid to snoopy: %v", err)
 		return err
 	}
 	log.Printf("successfully reported pid: %d to snoopy", pid)

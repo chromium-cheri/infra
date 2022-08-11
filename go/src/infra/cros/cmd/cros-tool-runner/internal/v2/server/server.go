@@ -11,9 +11,9 @@ import (
 	"os"
 	"strings"
 
-	"go.chromium.org/chromiumos/config/go/test/api"
 	"go.chromium.org/luci/common/errors"
 	"google.golang.org/grpc/codes"
+	"infra/cros/cmd/cros-tool-runner/api"
 	"infra/cros/cmd/cros-tool-runner/internal/v2/commands"
 	"infra/cros/cmd/cros-tool-runner/internal/v2/templates"
 )
@@ -26,7 +26,6 @@ type ContainerServerImpl struct {
 	containers        ownershipRecorder
 	executor          CommandExecutor
 	templateProcessor templates.TemplateProcessor
-	containerLookuper templates.ContainerLookuper
 }
 
 // CreateNetwork creates a new docker network with the given name.
@@ -100,7 +99,6 @@ func (s *ContainerServerImpl) LoginRegistry(ctx context.Context, request *api.Lo
 	if request.Registry == "" {
 		return nil, utils.invalidArgument("Missing registry")
 	}
-	extensionOutput := s.handleLoginRegistryExtension(ctx, request)
 	if request.Password == "$(gcloud auth print-access-token)" {
 		password, stderr, err := s.executor.Execute(ctx, &commands.GcloudAuthTokenPrint{})
 		if err != nil {
@@ -128,27 +126,7 @@ func (s *ContainerServerImpl) LoginRegistry(ctx context.Context, request *api.Lo
 	if err != nil {
 		return nil, err
 	}
-	return &api.LoginRegistryResponse{Message: stdout, ExtensionsOutput: extensionOutput}, nil
-}
-
-// handleLoginRegistryExtension processes extensions with best-effort support
-// and never throws errors.
-// If there are more extensions, the handling should be moved to a new module.
-func (s *ContainerServerImpl) handleLoginRegistryExtension(ctx context.Context, request *api.LoginRegistryRequest) []string {
-	var extensionOutput []string
-	if request.Extensions != nil && len(request.Extensions.GcloudAuthServiceAccountArgs) > 0 {
-		stdout, stderr, err := s.executor.Execute(ctx, &commands.GcloudAuthServiceAccount{Args: request.Extensions.GcloudAuthServiceAccountArgs})
-		if stdout != "" {
-			extensionOutput = append(extensionOutput, stdout)
-		}
-		if err != nil || stderr != "" {
-			log.Printf("warning: gcloud activate service account exit with error: %s", stderr)
-			if stderr != "" {
-				extensionOutput = append(extensionOutput, stderr)
-			}
-		}
-	}
-	return extensionOutput
+	return &api.LoginRegistryResponse{Message: stdout}, nil
 }
 
 // StartContainer pulls image and then calls docker run to start a container.
@@ -281,39 +259,6 @@ func (s *ContainerServerImpl) StackCommands(ctx context.Context, request *api.St
 	return &api.StackCommandsResponse{Responses: outputs}, nil
 }
 
-// GetContainer retrieves information of a container.
-func (s *ContainerServerImpl) GetContainer(ctx context.Context, request *api.GetContainerRequest) (*api.GetContainerResponse, error) {
-	id, err := s.getContainerId(ctx, request.Name)
-	if err != nil {
-		return nil, err
-	}
-	portBindings, err := s.getPortBindings(ctx, request.Name)
-	if err != nil {
-		return nil, err
-	}
-	log.Println("success: found container", id)
-	return &api.GetContainerResponse{Container: &api.Container{Name: request.Name, Id: id, Owned: s.containers.hasOwnership(request.Name, id), PortBindings: portBindings}}, nil
-}
-
-func (s *ContainerServerImpl) getContainerId(ctx context.Context, name string) (string, error) {
-	getContainerIdCmd := commands.ContainerInspect{Names: []string{name}, Format: "{{.Id}}"}
-	id, stderr, err := s.executor.Execute(ctx, &getContainerIdCmd)
-	if id == "" {
-		return "", utils.notFound(fmt.Sprintf("Cannot retrieve container ID with name %s", name))
-	}
-	if stderr != "" {
-		return "", utils.toStatusError(stderr)
-	}
-	if err != nil {
-		return "", err
-	}
-	return id, nil
-}
-
-func (s *ContainerServerImpl) getPortBindings(ctx context.Context, name string) ([]*api.Container_PortBinding, error) {
-	return s.containerLookuper.LookupContainerPortBindings(name)
-}
-
 // stopContainers removes containers that are owned by current CTRv2 service in the reverse order of how they are started.
 func (s *ContainerServerImpl) stopContainers() {
 	containerIds := s.containers.getIdsToClearOwnership()
@@ -321,19 +266,14 @@ func (s *ContainerServerImpl) stopContainers() {
 		log.Println("no containers to clean up")
 		return
 	}
-	log.Printf("stopping containers: %v", s.containers.getMapping())
-
-	// Need to stop container one by one because podman doesn't process a bulk if one of them is dead.
-	for _, id := range containerIds {
-		log.Printf("stopping container: %s", id)
-		cmd := commands.ContainerStop{Names: []string{id}}
-		stdout, stderr, _ := cmd.Execute(context.Background())
-		if stdout != "" {
-			log.Printf("received stdout: %s", stdout)
-		}
-		if stderr != "" {
-			log.Printf("received stderr: %s", stderr)
-		}
+	log.Println("stopping containers")
+	cmd := commands.ContainerStop{Names: containerIds}
+	stdout, stderr, _ := cmd.Execute(context.Background())
+	if stdout != "" {
+		log.Println("received stdout:", stdout)
+	}
+	if stderr != "" {
+		log.Println("received stderr", stderr)
 	}
 	s.containers.clear()
 }
@@ -345,14 +285,14 @@ func (s *ContainerServerImpl) removeNetworks() {
 		log.Println("no networks to clean up")
 		return
 	}
-	log.Printf("removing networks: %v", s.networks.getMapping())
+	log.Println("removing networks")
 	cmd := commands.NetworkRemove{Names: networkIds}
 	stdout, stderr, _ := cmd.Execute(context.Background())
 	if stdout != "" {
-		log.Printf("received stdout: %s", stdout)
+		log.Println("received stdout:", stdout)
 	}
 	if stderr != "" {
-		log.Printf("received stderr: %s", stderr)
+		log.Println("received stderr", stderr)
 	}
 	s.networks.clear()
 }

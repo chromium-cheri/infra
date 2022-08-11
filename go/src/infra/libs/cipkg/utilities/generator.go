@@ -6,7 +6,6 @@ package utilities
 
 import (
 	"fmt"
-	"os"
 	"strings"
 	"text/template"
 
@@ -15,7 +14,7 @@ import (
 
 type BaseDependency struct {
 	Runtime   bool
-	Type      cipkg.DependencyType
+	Type      int
 	Generator cipkg.Generator
 }
 
@@ -27,17 +26,8 @@ type BaseGenerator struct {
 	Dependencies []BaseDependency
 }
 
-type BaseGeneratorResult struct {
-	Derivation cipkg.Derivation
-	Metadata   cipkg.PackageMetadata
-	Packages   []cipkg.Package
-}
-
 func (g *BaseGenerator) Generate(ctx *cipkg.BuildContext) (cipkg.Derivation, cipkg.PackageMetadata, error) {
-	// Generate dependencies' derivation
-	var inputs, rDeps []string
-	dirs := make(map[string]string)
-	envDeps := make(map[string][]string)
+	var inputs, envs, rDeps []string
 	for _, dep := range g.Dependencies {
 		d := &cipkg.Dependency{
 			Type:      dep.Type,
@@ -50,35 +40,30 @@ func (g *BaseGenerator) Generate(ctx *cipkg.BuildContext) (cipkg.Derivation, cip
 
 		drv := pkg.Derivation()
 		inputs = append(inputs, drv.ID())
-		dirs[drv.Name] = pkg.Directory()
-		envDeps[d.Type.String()] = append(envDeps[d.Type.String()], pkg.Directory())
+		envs = append(envs, fmt.Sprintf("%s=%s", drv.Name, pkg.Directory()))
 		if dep.Runtime {
 			rDeps = append(rDeps, drv.ID())
 		}
 	}
+	envs = append(envs, g.Env...)
 
-	// Render templates for Builder, Args, Env
+	envMap, err := envToMap(envs)
+	if err != nil {
+		return cipkg.Derivation{}, cipkg.PackageMetadata{}, nil
+	}
+
 	tmpl := template.New(g.Name).Option("missingkey=error")
-	builder, err := render(tmpl.New("builder"), g.Builder, dirs)
+	builder, err := render(tmpl.New("builder"), g.Builder, envMap)
 	if err != nil {
-		return cipkg.Derivation{}, cipkg.PackageMetadata{}, err
+		return cipkg.Derivation{}, cipkg.PackageMetadata{}, nil
 	}
-	args, err := renderAll(tmpl, "arg", g.Args, dirs)
-	if err != nil {
-		return cipkg.Derivation{}, cipkg.PackageMetadata{}, err
-	}
-	env, err := renderAll(tmpl, "env", g.Env, dirs)
-	if err != nil {
-		return cipkg.Derivation{}, cipkg.PackageMetadata{}, err
-	}
-
-	// Add dependencies' environment variables. Iterate through dependency types
-	// to ensure a deterministic order.
-	for i := cipkg.DepsUnknown; i < cipkg.DepsMaxNum; i++ {
-		e := i.String()
-		if deps, ok := envDeps[e]; ok {
-			env = append(env, fmt.Sprintf("%s=%s", e, strings.Join(deps, string(os.PathListSeparator))))
+	var args []string
+	for i, arg := range g.Args {
+		a, err := render(tmpl.New(fmt.Sprintf("arg_%d", i)), arg, envMap)
+		if err != nil {
+			return cipkg.Derivation{}, cipkg.PackageMetadata{}, nil
 		}
+		args = append(args, a)
 	}
 
 	return cipkg.Derivation{
@@ -86,23 +71,25 @@ func (g *BaseGenerator) Generate(ctx *cipkg.BuildContext) (cipkg.Derivation, cip
 			Platform: ctx.Platform.Build,
 			Builder:  builder,
 			Args:     args,
-			Env:      env,
+			Env:      envs,
 			Inputs:   inputs,
-		}, cipkg.PackageMetadata{
+		},
+		cipkg.PackageMetadata{
 			Dependencies: rDeps,
-		}, nil
+		},
+		nil
 }
 
-func renderAll(tmpl *template.Template, prefix string, raw []string, data interface{}) ([]string, error) {
-	var ret []string
-	for i, r := range raw {
-		a, err := render(tmpl.New(fmt.Sprintf("%s_%d", prefix, i)), r, data)
-		if err != nil {
-			return nil, err
+func envToMap(envs []string) (map[string]string, error) {
+	m := make(map[string]string)
+	for _, env := range envs {
+		ss := strings.SplitN(env, "=", 2)
+		if len(ss) != 2 {
+			return nil, fmt.Errorf("invalid environment variable: %s", env)
 		}
-		ret = append(ret, a)
+		m[ss[0]] = ss[1]
 	}
-	return ret, nil
+	return m, nil
 }
 
 func render(tmpl *template.Template, raw string, data interface{}) (string, error) {

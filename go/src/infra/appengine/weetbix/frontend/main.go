@@ -70,9 +70,7 @@ func prepareTemplates(opts *server.Options) *templates.Bundle {
 				"AuthGroup":        authGroup,
 				"AuthServiceHost":  opts.AuthServiceHost,
 				"MonorailHostname": config.MonorailHostname,
-				"UserName":         auth.CurrentUser(ctx).Name,
-				"UserEmail":        auth.CurrentUser(ctx).Email,
-				"UserAvatar":       auth.CurrentUser(ctx).Picture,
+				"User":             auth.CurrentUser(ctx).Email,
 				"LogoutURL":        logoutURL,
 			}, nil
 		},

@@ -45,7 +45,7 @@ func TestGetPools(t *testing.T) {
 	if diff := cmp.Diff(expectedPools, actualPools); diff != "" {
 		t.Errorf("unexpected diff (-want +got): %s", diff)
 	}
-	expectedName := map[string]bool{"a": true}
+	expectedName := []string{"a"}
 	actualName := c.names
 	if diff := cmp.Diff(expectedName, actualName); diff != "" {
 		t.Errorf("unexpected diff (-want +got): %s", diff)
@@ -71,40 +71,19 @@ var fakeMachine = &models.MachineLSE{
 
 // FakeGetPoolsClient mimics a UFS client and records what it was asked to look up.
 type fakeGetPoolsClient struct {
-	names map[string]bool
+	names []string
 }
 
 // GetMachineLSE always returns a fake machine.
 func (f *fakeGetPoolsClient) GetMachineLSE(ctx context.Context, in *ufsAPI.GetMachineLSERequest, opts ...grpc.CallOption) (*models.MachineLSE, error) {
-	if f.names == nil {
-		f.names = map[string]bool{}
-	}
-	f.names[in.GetName()] = true
+	f.names = append(f.names, in.GetName())
 	return fakeMachine, nil
 }
 
 // GetMachineLSE always returns a fake machine.
 func (f *fakeGetPoolsClient) GetChromeOSDeviceData(ctx context.Context, in *ufsAPI.GetChromeOSDeviceDataRequest, opts ...grpc.CallOption) (*models.ChromeOSDeviceData, error) {
-	if f.names == nil {
-		f.names = map[string]bool{}
-	}
-	f.names[in.GetHostname()] = true
+	f.names = append(f.names, in.GetHostname())
 	return &models.ChromeOSDeviceData{
 		LabConfig: fakeMachine,
-	}, nil
-}
-
-// GetDeviceData always returns a fake host.
-func (f *fakeGetPoolsClient) GetDeviceData(ctx context.Context, in *ufsAPI.GetDeviceDataRequest, opts ...grpc.CallOption) (*ufsAPI.GetDeviceDataResponse, error) {
-	if f.names == nil {
-		f.names = map[string]bool{}
-	}
-	f.names[in.GetHostname()] = true
-	return &ufsAPI.GetDeviceDataResponse{
-		Resource: &ufsAPI.GetDeviceDataResponse_ChromeOsDeviceData{
-			ChromeOsDeviceData: &models.ChromeOSDeviceData{
-				LabConfig: fakeMachine,
-			},
-		},
 	}, nil
 }

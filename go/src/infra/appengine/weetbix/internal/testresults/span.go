@@ -425,6 +425,7 @@ func (opts ReadTestHistoryOptions) statement(ctx context.Context, tmpl string, p
 		"pass": int(pb.TestResultStatus_PASS),
 	}
 	input := map[string]interface{}{
+		"hasSubRealms":       len(opts.SubRealms) > 0,
 		"hasLimit":           opts.PageSize > 0,
 		"hasSubmittedFilter": opts.SubmittedFilter != pb.SubmittedFilter_SUBMITTED_FILTER_UNSPECIFIED,
 		"pagination":         opts.PageToken != "",
@@ -636,48 +637,6 @@ func (tvr *TestVariantRealm) SaveUnverified() *spanner.Mutation {
 	return spanner.InsertOrUpdate("TestVariantRealms", TestVariantRealmSaveCols, vals)
 }
 
-// TestVariantRealm represents a row in the TestVariantRealm table.
-type TestRealm struct {
-	Project           string
-	TestID            string
-	SubRealm          string
-	LastIngestionTime time.Time
-}
-
-// ReadTestRealms read test variant realms from the TestRealms table.
-// Must be called in a spanner transactional context.
-func ReadTestRealms(ctx context.Context, keys spanner.KeySet, fn func(tr *TestRealm) error) error {
-	var b spanutil.Buffer
-	fields := []string{"Project", "TestId", "SubRealm", "LastIngestionTime"}
-	return span.Read(ctx, "TestRealms", keys, fields).Do(
-		func(row *spanner.Row) error {
-			tr := &TestRealm{}
-			err := b.FromSpanner(
-				row,
-				&tr.Project,
-				&tr.TestID,
-				&tr.SubRealm,
-				&tr.LastIngestionTime,
-			)
-			if err != nil {
-				return err
-			}
-			return fn(tr)
-		})
-}
-
-// TestRealmSaveCols is the set of columns written to in a test variant
-// realm save. Allocated here once to avoid reallocating on every save.
-var TestRealmSaveCols = []string{"Project", "TestId", "SubRealm", "LastIngestionTime"}
-
-// SaveUnverified creates a mutation to save the test realm into the TestRealms
-// table. The test realm is not verified.
-// Must be called in spanner RW transactional context.
-func (tvr *TestRealm) SaveUnverified() *spanner.Mutation {
-	vals := []interface{}{tvr.Project, tvr.TestID, tvr.SubRealm, tvr.LastIngestionTime}
-	return spanner.InsertOrUpdate("TestRealms", TestRealmSaveCols, vals)
-}
-
 // ReadVariantsOptions specifies options for ReadVariants().
 type ReadVariantsOptions struct {
 	SubRealms        []string
@@ -722,8 +681,9 @@ func ReadVariants(ctx context.Context, project, testID string, opts ReadVariants
 		"paginationVariantHash": paginationVariantHash,
 	}
 	input := map[string]interface{}{
-		"hasLimit": opts.PageSize > 0,
-		"params":   params,
+		"hasSubRealms": len(opts.SubRealms) > 0,
+		"hasLimit":     opts.PageSize > 0,
+		"params":       params,
 	}
 
 	switch p := opts.VariantPredicate.GetPredicate().(type) {
@@ -776,83 +736,6 @@ func ReadVariants(ctx context.Context, project, testID string, opts ReadVariants
 	return variants, nextPageToken, nil
 }
 
-// QueryTestsOptions specifies options for QueryTests().
-type QueryTestsOptions struct {
-	SubRealms []string
-	PageSize  int
-	PageToken string
-}
-
-// parseQueryTestsPageToken parses the positions from the page token.
-func parseQueryTestsPageToken(pageToken string) (afterTestId string, err error) {
-	tokens, err := pagination.ParseToken(pageToken)
-	if err != nil {
-		return "", err
-	}
-
-	if len(tokens) != 1 {
-		return "", pagination.InvalidToken(errors.Reason("expected 1 components, got %d", len(tokens)).Err())
-	}
-
-	return tokens[0], nil
-}
-
-// QueryTests finds all the test IDs with the specified testIDSubstring from
-// the spanner database.
-// Must be called in a spanner transactional context.
-func QueryTests(ctx context.Context, project, testIDSubstring string, opts QueryTestsOptions) (testIDs []string, nextPageToken string, err error) {
-	paginationTestID := ""
-	if opts.PageToken != "" {
-		paginationTestID, err = parseQueryTestsPageToken(opts.PageToken)
-		if err != nil {
-			return nil, "", err
-		}
-	}
-	params := map[string]interface{}{
-		"project":       project,
-		"testIdPattern": "%" + spanutil.QuoteLike(testIDSubstring) + "%",
-		"subRealms":     opts.SubRealms,
-
-		// Control pagination.
-		"limit":            opts.PageSize,
-		"paginationTestId": paginationTestID,
-	}
-	input := map[string]interface{}{
-		"hasLimit": opts.PageSize > 0,
-		"params":   params,
-	}
-
-	stmt, err := spanutil.GenerateStatement(QueryTestsQueryTmpl, QueryTestsQueryTmpl.Name(), input)
-	if err != nil {
-		return nil, "", err
-	}
-	stmt.Params = params
-
-	var b spanutil.Buffer
-	testIDs = make([]string, 0, opts.PageSize)
-	err = span.Query(ctx, stmt).Do(func(row *spanner.Row) error {
-		var testID string
-		err := b.FromSpanner(
-			row,
-			&testID,
-		)
-		if err != nil {
-			return err
-		}
-		testIDs = append(testIDs, testID)
-		return nil
-	})
-	if err != nil {
-		return nil, "", err
-	}
-
-	if opts.PageSize != 0 && len(testIDs) == opts.PageSize {
-		lastTestID := testIDs[len(testIDs)-1]
-		nextPageToken = pagination.Token(lastTestID)
-	}
-	return testIDs, nextPageToken, nil
-}
-
 var testHistoryQueryTmpl = template.Must(template.New("").Parse(`
 	{{define "tvStatus"}}
 		CASE
@@ -870,7 +753,9 @@ var testHistoryQueryTmpl = template.Must(template.New("").Parse(`
 			AND TestId = @testId
 			AND PartitionTime >= @afterTime
 			AND PartitionTime < @beforeTime
-			AND SubRealm IN UNNEST(@subRealms)
+			{{if .hasSubRealms}}
+				AND SubRealm IN UNNEST(@subRealms)
+			{{end}}
 			{{if .hasVariantHash}}
 				AND VariantHash = @variantHash
 			{{end}}
@@ -881,7 +766,9 @@ var testHistoryQueryTmpl = template.Must(template.New("").Parse(`
 					WHERE
 						Project = @project
 						AND TestId = @testId
-						AND SubRealm IN UNNEST(@subRealms)
+						{{if .hasSubRealms}}
+							AND SubRealm IN UNNEST(@subRealms)
+						{{end}}
 						AND (SELECT LOGICAL_AND(kv IN UNNEST(Variant)) FROM UNNEST(@variantKVs) kv)
 				)
 			{{end}}
@@ -968,7 +855,9 @@ var variantsQueryTmpl = template.Must(template.New("variantsQuery").Parse(`
 	WHERE
 		Project = @project
 			AND TestId = @testId
-			AND SubRealm IN UNNEST(@subRealms)
+			{{if .hasSubRealms}}
+				AND SubRealm IN UNNEST(@subRealms)
+			{{end}}
 			{{if .hasVariantHash}}
 				AND VariantHash = @variantHash
 			{{end}}
@@ -978,26 +867,6 @@ var variantsQueryTmpl = template.Must(template.New("variantsQuery").Parse(`
 			AND VariantHash > @paginationVariantHash
 	GROUP BY VariantHash
 	ORDER BY VariantHash ASC
-	{{if .hasLimit}}
-		LIMIT @limit
-	{{end}}
-`))
-
-// The query is written in a way to force spanner NOT to put
-// `SubRealm IN UNNEST(@subRealms)` check in Filter Scan seek condition, which
-// can significantly increase the time it takes to scan the table.
-var QueryTestsQueryTmpl = template.Must(template.New("QueryTestsQuery").Parse(`
-	WITH Tests as (
-		SELECT DISTINCT TestId, SubRealm IN UNNEST(@subRealms) as HasAccess
-		FROM TestRealms
-		WHERE
-			Project = @project
-				AND TestId > @paginationTestId
-				AND TestId LIKE @testIdPattern
-	)
-	SELECT TestId FROM Tests
-	WHERE HasAccess
-	ORDER BY TestId ASC
 	{{if .hasLimit}}
 		LIMIT @limit
 	{{end}}

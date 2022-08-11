@@ -38,6 +38,7 @@ import (
 
 	fleet "infra/appengine/crosskylabadmin/api/fleet/v1"
 	"infra/appengine/crosskylabadmin/internal/app/config"
+	"infra/appengine/crosskylabadmin/internal/app/frontend/inventory"
 )
 
 // SupportedClientMajorVersionNumber indicates the minimum major client version
@@ -57,7 +58,7 @@ func InstallHandlers(r *router.Router, mwBase router.MiddlewareChain) {
 		Prelude: CheckAccess,
 	})
 	fleet.RegisterInventoryServer(&api, &fleet.DecoratedInventory{
-		Service: &ServerImpl{},
+		Service: &inventory.ServerImpl{TrackerFactory: TrackerFactory},
 		Prelude: CheckAccess,
 	})
 
@@ -80,6 +81,13 @@ func CheckAccess(c context.Context, _ string, _ proto.Message) (context.Context,
 }
 
 var cachedTracker fleet.TrackerServer
+
+func TrackerFactory() fleet.TrackerServer {
+	if cachedTracker == nil {
+		cachedTracker = &TrackerServerImpl{}
+	}
+	return cachedTracker
+}
 
 // Assuming the version number for major, minor and patch are less than 1000.
 var versionRegex = regexp.MustCompile(`[0-9]{1,3}`)

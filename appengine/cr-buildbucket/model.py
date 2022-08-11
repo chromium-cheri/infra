@@ -35,10 +35,6 @@ BUILD_STORAGE_DURATION = datetime.timedelta(days=30 * 18)  # ~18mo
 BUILDER_EXPIRATION_DURATION = datetime.timedelta(weeks=4)
 
 
-class TooLargePropertyError(Exception):
-  """Raised when the size of a datastore entity property is too large."""
-
-
 class BuildStatus(messages.Enum):
   # Status is not set.
   UNSET = 0
@@ -504,11 +500,7 @@ class BuildSteps(BuildDetailEntity):
     """Checks BuildSteps invariants before putting."""
     super(BuildSteps, self)._pre_put_hook()
     assert self.step_container_bytes is not None
-    if len(self.step_container_bytes) > self.MAX_STEPS_LEN:
-      raise TooLargePropertyError(
-          'step size %d is larger than %d' %
-          (len(self.step_container_bytes), self.MAX_STEPS_LEN)
-      )
+    assert len(self.step_container_bytes) <= self.MAX_STEPS_LEN
 
   @classmethod
   def make(cls, build_proto):
@@ -728,9 +720,9 @@ class BuildBundle(BuildBundleBase):
     if self.steps:
       self.steps.read_steps(dest)
 
-    if self.input_properties and self.input_properties.properties:
+    if self.input_properties:
       dest.input.properties.ParseFromString(self.input_properties.properties)
-    if self.output_properties and self.output_properties.properties:
+    if self.output_properties:
       dest.output.properties.ParseFromString(self.output_properties.properties)
     return dest
 

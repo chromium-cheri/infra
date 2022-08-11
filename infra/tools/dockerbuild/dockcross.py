@@ -164,7 +164,7 @@ class Builder(object):
         system=self._system,
         platform=plat,
         bin=os.path.join(self._system.bin_dir,
-                         'dockcross-%s-v3' % (plat.name,)),
+                         'dockcross-%s-v2' % (plat.name,)),
         docker_image=DockerImage(
             name='infra-dockerbuild/%s' % (plat.name,),
             tag=self.DOCKER_IMAGE_TAG,
@@ -240,10 +240,6 @@ class Builder(object):
           ],
                               stdout=script_tmp)
 
-          # Local modifications to the generated script:
-          # - allow passing in a specific container name
-          # - remove the docker --platform flag, which is not supported on
-          #   all of our docker installations.
           # Modify the generated script so that we can pass in a container name.
           script_tmp.seek(0)
           with open(dx.bin, 'w') as fd:
@@ -251,8 +247,7 @@ class Builder(object):
               line = line.decode()
               if line.startswith('CONTAINER_NAME='):
                 line = 'CONTAINER_NAME=${CONTAINER_NAME:-dockcross_$RANDOM}\n'
-              if not line.startswith('    --platform '):
-                fd.write(line)
+              fd.write(line)
 
         # Make the generated script executable.
         st = os.stat(dx.bin)
@@ -329,14 +324,6 @@ class Image(collections.namedtuple('_Image', (
 
       new_env = dict()  # key -> [val1, val2, ...]
 
-      # We need to handle env_prefix and env_suffix specially here, since they
-      # must be prepended/appended to the value inside the container, not the
-      # value in the host environment. This is accomplished by encoding them
-      # into special environment variables, which are then parsed by start.sh
-      # in the container.
-      #
-      # See System.run() for the description of env_prefix and env_suffix, and
-      # the non-docker implementation of this functionality.
       def encode_env_item(key, mode, value):
         key = 'DOCKERBUILD_%s_%s' % (mode, key)
         new_env.setdefault(key, []).append(
@@ -377,7 +364,6 @@ class Image(collections.namedtuple('_Image', (
       if cmd[0] == 'python':
         # Use system-native Python interpreter if requested.
         cmd[0] = self.system.native_python
-      # env_prefix/env_suffix are left in **kwargs for System.run.
 
     args += cmd
     return self.system.run(args, cwd=cwd, env=env, **kwargs)

@@ -3,9 +3,9 @@
 // found in the LICENSE file.
 
 import dayjs from 'dayjs';
-import { DistinctClusterFailure } from '../../services/cluster';
 
 import {
+  ClusterFailure,
   FailureGroup,
   VariantGroup,
   ImpactFilter,
@@ -13,31 +13,26 @@ import {
 } from '../../tools/failures_tools';
 
 class ClusterFailureBuilder {
-  failure: DistinctClusterFailure;
+  failure: ClusterFailure;
   constructor() {
     this.failure = {
+      realm: 'testproject/testrealm',
       testId: 'ninja://dir/test.param',
-      variant: undefined,
-      presubmitRun: {
-        presubmitRunId: { system: 'cv', id: 'presubmitRunId' },
-        owner: 'user',
-        mode: 'PRESUBMIT_RUN_MODE_FULL_RUN',
-      },
-      changelists: [{
-        host: 'clproject-review.googlesource.com',
-        change: '123456',
-        patchset: 7,
-      }],
+      variant: [],
+      presubmitRunId: { system: 'cv', id: 'presubmitRunId' },
+      presubmitRunOwner: 'user',
+      presubmitRunMode: 'FULL_RUN',
+      changelist: { host: 'clproject-review.googlesource.com', change: 123456, patchset: 7 },
       partitionTime: '2021-05-12T19:05:34',
-      exonerations: undefined,
-      buildStatus: 'BUILD_STATUS_SUCCESS',
+      exonerations: null,
+      buildStatus: 'SUCCESS',
       isBuildCritical: true,
       ingestedInvocationId: 'ingestedInvocationId',
       isIngestedInvocationBlocked: false,
       count: 1,
     };
   }
-  build(): DistinctClusterFailure {
+  build(): ClusterFailure {
     return this.failure;
   }
   ingestedInvocationBlocked() {
@@ -49,15 +44,11 @@ class ClusterFailureBuilder {
     return this;
   }
   buildFailed() {
-    this.failure.buildStatus = 'BUILD_STATUS_FAILURE';
+    this.failure.buildStatus = 'FAILURE';
     return this;
   }
   dryRun() {
-    this.failure.presubmitRun = {
-      presubmitRunId: { system: 'cv', id: 'presubmitRunId' },
-      owner: 'user',
-      mode: 'PRESUBMIT_RUN_MODE_DRY_RUN',
-    };
+    this.failure.presubmitRunMode = 'DRY_RUN';
     return this;
   }
   exonerateOccursOnOtherCLs() {
@@ -71,10 +62,7 @@ class ClusterFailureBuilder {
     return this;
   }
   withVariantGroups(key: string, value: string) {
-    if (this.failure.variant === undefined) {
-      this.failure.variant = { def: {} };
-    }
-    this.failure.variant.def[key] = value;
+    this.failure.variant!.push({ key, value });
     return this;
   }
   withTestId(id: string) {
@@ -82,8 +70,10 @@ class ClusterFailureBuilder {
     return this;
   }
   withoutPresubmit() {
-    this.failure.changelists = undefined;
-    this.failure.presubmitRun = undefined;
+    this.failure.changelist = null;
+    this.failure.presubmitRunId = null;
+    this.failure.presubmitRunOwner = null;
+    this.failure.presubmitRunMode = null;
     return this;
   }
 }
@@ -134,7 +124,7 @@ class FailureGroupBuilder {
     return this;
   }
 
-  withFailure(failure: DistinctClusterFailure) {
+  withFailure(failure: ClusterFailure) {
     this.failureGroup.failure = failure;
     return this;
   }
@@ -154,11 +144,11 @@ export const newMockFailure = (): ClusterFailureBuilder => {
   return new ClusterFailureBuilder();
 };
 
-export const createDefaultMockFailure = (): DistinctClusterFailure => {
+export const createDefaultMockFailure = (): ClusterFailure => {
   return newMockFailure().build();
 };
 
-export const createDefaultMockFailures = (num = 5): Array<DistinctClusterFailure> => {
+export const createDefaultMockFailures = (num = 5): Array<ClusterFailure> => {
   return Array.from(Array(num).keys())
       .map(() => createDefaultMockFailure());
 };

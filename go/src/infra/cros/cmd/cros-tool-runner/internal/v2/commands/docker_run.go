@@ -1,14 +1,10 @@
-// Copyright 2022 The Chromium OS Authors. All rights reserved.
-// Use of this source code is governed by a BSD-style license that can be
-// found in the LICENSE file.
-
 package commands
 
 import (
 	"context"
 	"errors"
 
-	"go.chromium.org/chromiumos/config/go/test/api"
+	"infra/cros/cmd/cros-tool-runner/api"
 )
 
 // DockerRun represents `docker run` and is an alias to StartContainerRequest
@@ -86,16 +82,5 @@ type GcloudAuthTokenPrint struct {
 
 func (c *GcloudAuthTokenPrint) Execute(ctx context.Context) (string, string, error) {
 	args := []string{"auth", "print-access-token"}
-	return execute(ctx, "gcloud", args)
-}
-
-// GcloudAuthServiceAccount represents `gcloud auth activate-service-account`
-type GcloudAuthServiceAccount struct {
-	Args []string
-}
-
-func (c *GcloudAuthServiceAccount) Execute(ctx context.Context) (string, string, error) {
-	args := []string{"auth", "activate-service-account"}
-	args = append(args, c.Args...)
 	return execute(ctx, "gcloud", args)
 }

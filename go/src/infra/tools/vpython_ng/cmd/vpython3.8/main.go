@@ -5,7 +5,6 @@
 package main
 
 import (
-	"fmt"
 	"os"
 	"time"
 
@@ -23,8 +22,6 @@ func main() {
 
 		Environments: os.Environ(),
 		Arguments:    os.Args[1:],
-
-		PythonExecutable: "python3",
 	}
 	app.Initialize()
 
@@ -42,12 +39,11 @@ func main() {
 
 	app.Must(app.LoadSpec())
 
-	cpython, err := python.CPythonFromRelativePath("3.8", "cpython3")
+	cpython, err := python.CPythonFromRelativePath("3.8")
 	if err != nil {
 		app.Fatal(err)
 	}
 	env := python.Environment{
-		Executable: app.PythonExecutable,
 		CPython:    cpython,
 		Virtualenv: python.VirtualenvFromCIPD("version:2@16.7.10.chromium.7"),
 	}
@@ -57,7 +53,7 @@ func main() {
 	}
 	venv := env.WithWheels(wheel)
 
-	if !app.Help && app.ToolMode != "" {
+	if app.ToolMode != "" {
 		app.Must(func() error {
 			switch app.ToolMode {
 			case "install":
@@ -73,10 +69,5 @@ func main() {
 	}
 
 	app.Must(app.BuildVENV(venv))
-
-	if app.Help {
-		// Continue to execute python to print its help message after vpython's.
-		fmt.Println(app.Usage)
-	}
 	app.Must(app.ExecutePython())
 }
