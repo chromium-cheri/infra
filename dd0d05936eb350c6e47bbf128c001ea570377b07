@@ -33,6 +33,23 @@
       "message": "ping",
       "revId": "dd0d05936eb350c6e47bbf128c001ea570377b07",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "473ff342_31dd7167",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-08-11T20:38:04Z",
+      "side": 1,
+      "message": "LGTM\n\nIt\u0027s a good idea to separate shivas and UFS changes. This makes it easier to revert if something fails. It\u0027s harder to revert shivas if pushed.",
+      "revId": "dd0d05936eb350c6e47bbf128c001ea570377b07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
