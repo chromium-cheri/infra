@@ -22,6 +22,30 @@
       },
       "revId": "dd7dd0a90ffc6a56c3f1fc50ea43dac439c81420",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4617a10a_c64d1ae2",
+        "filename": "recipes/recipe_modules/windows_scripts_executor/examples/shutdown_vm.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-08-11T23:43:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "28a0b783_77d8c4dd",
+      "range": {
+        "startLine": 1,
+        "startChar": 12,
+        "endLine": 1,
+        "endChar": 16
+      },
+      "revId": "dd7dd0a90ffc6a56c3f1fc50ea43dac439c81420",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
