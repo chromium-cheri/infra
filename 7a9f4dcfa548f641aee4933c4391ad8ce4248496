@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1862cf80_35e34d5f",
+        "filename": "go/src/infra/experimental/swarming/fakebuild/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-08-11T22:06:08Z",
+      "side": 1,
+      "message": "Do ChromeOS builds that recursively branch into 1000 builds have the same buildset tag? Maybe we should try to see what happens when a buildset tag is heavily reused too.",
+      "range": {
+        "startLine": 70,
+        "startChar": 10,
+        "endLine": 70,
+        "endChar": 30
+      },
+      "revId": "7a9f4dcfa548f641aee4933c4391ad8ce4248496",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
