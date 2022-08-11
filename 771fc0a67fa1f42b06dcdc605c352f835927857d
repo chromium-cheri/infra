@@ -52,6 +52,24 @@
       "parentUuid": "d6cea953_51ab5915",
       "revId": "771fc0a67fa1f42b06dcdc605c352f835927857d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4757de9d_d3ecd1b4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1516607
+      },
+      "writtenOn": "2022-08-11T00:06:35Z",
+      "side": 1,
+      "message": "Led job summary:\n\n1st led job failed since I didn\u0027t fully qualify the package I was using. \n\n2nd led job has `release_tot_builds_snapshot` experiment enabled, and made it past test planning, but failed on a later step. I plan to address that in a follow-up CL as part of b/238345610\n\n3rd led job did not have `release_tot_builds_snapshot` experiment enabled and succeeded. hatch and octopus failed, though it looks like for unrelated reasons (ebuild test timeout and platform breakage respectively). The zork test suite (http://go/bbid/8806241621209630225) did eventually fail (I think due to timeout) but looks similar to another zork test suite (http://go/bbid/8806309111550430737) and the two suites have enumerates the same number of tests. Looking at zork CTP suites in the last 30 days, the duration doens\u0027t look unusual: http://scripts/script_62._f2d274_0000_2344_836d_240588725f5c",
+      "parentUuid": "41883b51_0c02894d",
+      "revId": "771fc0a67fa1f42b06dcdc605c352f835927857d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
