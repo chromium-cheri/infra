@@ -106,6 +106,10 @@ type Application struct {
 	// directory will be used.
 	WorkDir string
 
+	// LegacyInterpreterPath is the path to the python interpreter. Always prefer
+	// to use bundled python instead.
+	LegacyInterpreterPath string
+
 	// Context used through runtime. By default it will be context.Background.
 	Context context.Context
 
@@ -188,6 +192,10 @@ func (a *Application) ParseArgs() (err error) {
 		"Tools for vpython command:\n"+
 			"install: installs the configured virtual environment.\n"+
 			"verify: verifies that a spec and its wheels are valid.")
+
+	fs.StringVar(&a.LegacyInterpreterPath, "vpython-interpreter", a.LegacyInterpreterPath,
+		"DEPRECATED; Path to python interpreter. May be ignored in the future. "+
+			"Default uses bundled python.")
 
 	vpythonArgs, pythonArgs := extractFlagsForSet(a.Arguments, &fs)
 	if err := fs.Parse(vpythonArgs); err != nil {

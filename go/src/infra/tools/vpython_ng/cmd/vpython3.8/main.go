@@ -42,7 +42,7 @@ func main() {
 
 	app.Must(app.LoadSpec())
 
-	cpython, err := python.CPythonFromRelativePath("3.8", "cpython3")
+	cpython, err := python.CPythonFromPath("3.8", "cpython3")
 	if err != nil {
 		app.Fatal(err)
 	}

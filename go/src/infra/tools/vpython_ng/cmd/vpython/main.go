@@ -50,6 +50,17 @@ func DefaultPythonVersion() string {
 	}
 }
 
+func SearchPythonBundle(path string) (string, error) {
+	// Search 3 layers at most
+	for i := 0; i < 3; i++ {
+		path = filepath.Dir(path)
+		if _, err := os.Stat(filepath.Join(path, ".versions")); err == nil {
+			return path, nil
+		}
+	}
+	return "", errors.Reason(".versions not found for specified python interpreter.").Err()
+}
+
 func main() {
 	rt := GetPythonRuntime(DefaultPythonVersion())
 
@@ -77,10 +88,25 @@ func main() {
 
 	app.Must(app.LoadSpec())
 
+	// Update the Python Runtime based on vpyton spec, if specified.
 	if v := app.VpythonSpec.PythonVersion; v != "" {
 		rt = GetPythonRuntime(v)
 	}
-	cpython, err := python.CPythonFromRelativePath(rt.Version, rt.CIPDName)
+
+	bundle := rt.Version
+	if p := app.LegacyInterpreterPath; p != "" {
+		var err error
+		// CPythonFromPath will treat path relative to the vpython binary.
+		// Convert the LegacyInterpreterPath to absolute path since it's relative to
+		// the working directory.
+		if p, err = filepath.Abs(p); err != nil {
+			app.Fatal(err)
+		}
+		if bundle, err = SearchPythonBundle(p); err != nil {
+			app.Fatal(err)
+		}
+	}
+	cpython, err := python.CPythonFromPath(bundle, rt.CIPDName)
 	if err != nil {
 		app.Fatal(err)
 	}
