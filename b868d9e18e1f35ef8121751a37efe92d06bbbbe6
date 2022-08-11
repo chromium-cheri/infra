@@ -16,6 +16,24 @@
       "message": "I think the idea SGTM, though I\u0027d recommend not to use existing `cros_is_on_stable_version` and `cros_provision` exec, instead you want create a separated exec to check if a chart device is on expected version, and an exec to provision a chart device to expected version. The reason is we can then determine which version to use based on board/model(as we\u0027ll have chart device in a different board soon IIRC).",
       "revId": "b868d9e18e1f35ef8121751a37efe92d06bbbbe6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "334f8047_b73f1cd4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-08-11T19:36:13Z",
+      "side": 1,
+      "message": "ack.  moved the check and provisioning to separate exec for easier future update.",
+      "parentUuid": "71da113d_0083f9e1",
+      "revId": "b868d9e18e1f35ef8121751a37efe92d06bbbbe6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
