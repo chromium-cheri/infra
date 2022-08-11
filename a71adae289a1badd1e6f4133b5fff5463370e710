@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da9c0dea_ef023b8d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-08-11T04:36:50Z",
+      "side": 1,
+      "message": "typo: apply",
+      "revId": "a71adae289a1badd1e6f4133b5fff5463370e710",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c300ddc_9c11ea02",
+        "filename": "go/src/infra/tools/pkgbuild/pkg/spec/from_spec.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-08-11T04:36:50Z",
+      "side": 1,
+      "message": "I think this should come from the spec PatchDir field(s) instead of being hardcoded.",
+      "revId": "a71adae289a1badd1e6f4133b5fff5463370e710",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
