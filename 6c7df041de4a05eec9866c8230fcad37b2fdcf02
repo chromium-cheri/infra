@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2107295c_59507285",
+        "filename": "go/src/infra/tools/pkgbuild/pkg/spec/from_spec.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-08-11T06:56:10Z",
+      "side": 1,
+      "message": "In the old implementation, patches are applied in sorted order within each patch directory, but the patches in each patch_directory are all applied before moving to the next patch_directory. This could potentially affect patches that touch the same files (I\u0027m thinking of cpython/patches and mac_patches).",
+      "revId": "6c7df041de4a05eec9866c8230fcad37b2fdcf02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
