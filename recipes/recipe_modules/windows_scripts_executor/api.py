@@ -227,7 +227,7 @@ class WindowsPSExecutorAPI(recipe_api.RecipeApi):
     custs.
 
     Args:
-      * customizations: List of Customizations object from customizations.py
+      * custs: List of Customizations object from customizations.py
     """
     for cust in custs:
       with self.m.step.nest('Download resources for {}'.format(cust.name())):
@@ -237,7 +237,7 @@ class WindowsPSExecutorAPI(recipe_api.RecipeApi):
     """ Executes the windows image builder user config.
 
     Args:
-      * customizations: List of Customizations object from customizations.py
+      * custs: List of Customizations object from customizations.py
     """
     for cust in custs:
       with self.m.step.nest('execute config {}'.format(cust.image().name)):

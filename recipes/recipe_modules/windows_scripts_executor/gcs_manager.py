@@ -18,11 +18,7 @@ class GCSManager:
     """ __init__ copies few module objects and cache dir path into class vars
 
     Args:
-      * step: module object for recipe_engine/step
-      * gsutil: module object for depot_tools/gsutil
-      * path: module object for recipe_engine/path
-      * mfile: module object for recipe_engine/file
-      * raw_io: module object for recipe_engine/raw_io
+      * module: module object with all dependencies
       * cache: path to cache file dir. Files from gcs will be saved here
     """
     self.m = module

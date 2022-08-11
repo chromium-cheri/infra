@@ -21,9 +21,9 @@ class Customization(object):
       * cust: wib.Customization proto object
       * arch: string representing architecture to build the image for
       * scripts: path to the scripts resource dir
+      * configs: dir to store the configs
       * module: module object with all dependencies
       * source: module object for Source from sources.py
-      * qemu: module object for qemu
     """
     # generate a copy of image
     self._image = wib.Image()
