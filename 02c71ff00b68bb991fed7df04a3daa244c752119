@@ -16,6 +16,52 @@
       "message": "+ Jard for TSE oncall since I\u0027m editing test_plan_generator.",
       "revId": "02c71ff00b68bb991fed7df04a3daa244c752119",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85ede510_2a9953cc",
+        "filename": "go/src/infra/cros/cmd/test_plan_generator/test_plan_generator.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2022-08-11T16:04:22Z",
+      "side": 1,
+      "message": "nit: repoToSrcRoot \u003d \u0026map[string]map[string]string{}\n\n(although I\u0027m less confident on this one since both ways are cumbersome)",
+      "range": {
+        "startLine": 168,
+        "startChar": 2,
+        "endLine": 169,
+        "endChar": 35
+      },
+      "revId": "02c71ff00b68bb991fed7df04a3daa244c752119",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a0fb3ab_68011984",
+        "filename": "go/src/infra/cros/internal/generator/generator.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2022-08-11T16:04:22Z",
+      "side": 1,
+      "message": "`var gerritSrcPaths []string` is more idiomatic, doesn\u0027t allocate memory.",
+      "range": {
+        "startLine": 71,
+        "startChar": 1,
+        "endLine": 71,
+        "endChar": 36
+      },
+      "revId": "02c71ff00b68bb991fed7df04a3daa244c752119",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
