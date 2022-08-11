@@ -39,6 +39,30 @@
       },
       "revId": "4f6d2a4c8c1a91b711b6abde8905d59d75d75fd8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28b3940a_87c99cf6",
+        "filename": "recipes/recipe_modules/windows_scripts_executor/gcs_manager.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-08-11T21:48:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c0c0d2b_3d3fa9d1",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 72
+      },
+      "revId": "4f6d2a4c8c1a91b711b6abde8905d59d75d75fd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
