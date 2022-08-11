@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "1c4ae5e44aae51d0e0ca79d6fcc0b62584655b40",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62fb5101_589d6d0c",
+        "filename": "go/src/infra/experimental/swarming/fakebuild/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-08-11T21:25:24Z",
+      "side": 1,
+      "message": "it is not available on the test bots, please use Buildbucket RPC client as a Go library",
+      "range": {
+        "startLine": 100,
+        "startChar": 22,
+        "endLine": 100,
+        "endChar": 24
+      },
+      "revId": "1c4ae5e44aae51d0e0ca79d6fcc0b62584655b40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
