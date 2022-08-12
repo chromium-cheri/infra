@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a30b71c8_3edc1a49",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-08-12T20:07:56Z",
+      "side": 1,
+      "message": "Please add a comment explaining that you tested the CL by copying mallet into a satlab remote access container and then into the drone container.",
+      "revId": "2a504f4fc8d6cc36c317977fc19e9d7ed1bc0dd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
