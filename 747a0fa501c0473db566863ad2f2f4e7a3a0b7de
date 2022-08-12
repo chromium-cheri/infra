@@ -22,6 +22,30 @@
       },
       "revId": "747a0fa501c0473db566863ad2f2f4e7a3a0b7de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25a00ba5_af4e473d",
+        "filename": "go/src/infra/cros/recovery/config/android_repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-08-12T05:39:36Z",
+      "side": 0,
+      "message": "Yes, I verified that testharness can be enabled without root.",
+      "parentUuid": "378c3163_0ca10a72",
+      "range": {
+        "startLine": 205,
+        "startChar": 0,
+        "endLine": 205,
+        "endChar": 36
+      },
+      "revId": "747a0fa501c0473db566863ad2f2f4e7a3a0b7de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
