@@ -29,6 +29,18 @@ func isROVPDSkuNumberRequired(ctx context.Context, info *execs.ExecInfo) error {
 	r := info.DefaultRunner()
 	hasSkuNumber, err := r(ctx, time.Minute, "cros_config /cros-healthd/cached-vpd has-sku-number")
 	if err != nil {
+		errorCode, ok := errors.TagValueIn(execs.ErrCodeTag, err)
+		if !ok {
+			return errors.Annotate(err, "is RO_VPD sku_number required: cannot find error code").Err()
+		}
+		exitCode, ok := errorCode.(int32)
+		if !ok {
+			return errors.Annotate(err, "is RO_VPD sku_number required: cannot convert error code %#v to int32", errorCode).Err()
+		}
+		// Exit code 1 means has-sku-number is unspecified.
+		if exitCode == 1 {
+			return errors.Reason("sku_number is not required in RO_VPD.").Err()
+		}
 		return errors.Annotate(err, "is RO_VPD sku_number required").Err()
 	}
 	// If has-sku-number is not true (e.g. unspecified or false), sku_number is not required.
