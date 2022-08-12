@@ -294,6 +294,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdd855d8_f7ad0a4e",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-08-12T21:48:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b82929d_b04bb381",
+      "range": {
+        "startLine": 405,
+        "startChar": 49,
+        "endLine": 406,
+        "endChar": 48
+      },
+      "revId": "7e93d5015b7a03cb7173717c36fbf4b60a72fbde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2a6e9628_084567c9",
