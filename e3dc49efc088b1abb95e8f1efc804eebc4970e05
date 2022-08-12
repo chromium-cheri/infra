@@ -16,6 +16,29 @@
       "message": "PTAL.\n\nThe example works: https://cr-buildbucket-dev.appspot.com/rpcexplorer/services/buildbucket.v2.Builds/SearchBuilds?request\u003d{%20%20%20%20%22predicate%22:%20{%20%20%20%20%20%20%20%20%22builder%22:%20{%20%20%20%20%20%20%20%20%20%20%20%20%22project%22:%20%22infra%22,%20%20%20%20%20%20%20%20%20%20%20%20%22bucket%22:%20%22loadtest%22%20%20%20%20%20%20%20%20},%20%20%20%20%20%20%20%20%22descendantOf%22:%20%228806081008836425585%22%20%20%20%20}}",
       "revId": "e3dc49efc088b1abb95e8f1efc804eebc4970e05",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75b1a208_c2c55122",
+        "filename": "infra/config/dev.star",
+        "patchSetId": 5
+      },
+      "lineNbr": 504,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-08-12T00:31:44Z",
+      "side": 1,
+      "message": "😮",
+      "range": {
+        "startLine": 504,
+        "startChar": 30,
+        "endLine": 504,
+        "endChar": 34
+      },
+      "revId": "e3dc49efc088b1abb95e8f1efc804eebc4970e05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
