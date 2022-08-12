@@ -16,6 +16,23 @@
       "message": "Need votes again. Uploaded a bad rebase",
       "revId": "12837317152bab71d1f32edc682c0cdf1599bd6b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e7789d0_9411c8ec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-08-12T00:22:33Z",
+      "side": 1,
+      "message": "explicit re +1",
+      "revId": "12837317152bab71d1f32edc682c0cdf1599bd6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
