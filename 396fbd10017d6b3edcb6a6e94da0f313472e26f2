@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d436ae1_7ec5aebf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-08-12T00:40:22Z",
+      "side": 1,
+      "message": "Update the CL description now that it\u0027s an environment variable.",
+      "revId": "396fbd10017d6b3edcb6a6e94da0f313472e26f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3ab9350_0c5b2a96",
+        "filename": "go/src/infra/tools/vpython_ng/pkg/application/application.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-08-12T00:40:22Z",
+      "side": 1,
+      "message": "I would remove _BUNDLED_ from this name, since this will explicitly _not_ be the bundled interpreter if it\u0027s set.",
+      "revId": "396fbd10017d6b3edcb6a6e94da0f313472e26f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
