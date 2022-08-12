@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "10bf72c7_05ea15f6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2022-08-12T02:59:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d436ae1_7ec5aebf",
+      "revId": "396fbd10017d6b3edcb6a6e94da0f313472e26f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f3ab9350_0c5b2a96",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-08-12T00:40:22Z",
       "side": 1,
       "message": "I would remove _BUNDLED_ from this name, since this will explicitly _not_ be the bundled interpreter if it\u0027s set.",
+      "revId": "396fbd10017d6b3edcb6a6e94da0f313472e26f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7dd268b7_e181afc6",
+        "filename": "go/src/infra/tools/vpython_ng/pkg/application/application.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2022-08-12T02:59:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f3ab9350_0c5b2a96",
       "revId": "396fbd10017d6b3edcb6a6e94da0f313472e26f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
