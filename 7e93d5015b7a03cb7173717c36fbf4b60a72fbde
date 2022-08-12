@@ -176,6 +176,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b64ea364_52d3847b",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-08-12T21:43:49Z",
+      "side": 1,
+      "message": "My bad. I overlooked.",
+      "parentUuid": "25bd3979_d9b9d519",
+      "range": {
+        "startLine": 317,
+        "startChar": 12,
+        "endLine": 317,
+        "endChar": 18
+      },
+      "revId": "7e93d5015b7a03cb7173717c36fbf4b60a72fbde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f031a07c_19767156",
@@ -213,6 +237,30 @@
       "side": 1,
       "message": "ditto",
       "parentUuid": "f031a07c_19767156",
+      "range": {
+        "startLine": 319,
+        "startChar": 13,
+        "endLine": 319,
+        "endChar": 19
+      },
+      "revId": "7e93d5015b7a03cb7173717c36fbf4b60a72fbde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ec44ea0_376b916f",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-08-12T21:43:49Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "cdf5b238_1968b6d9",
       "range": {
         "startLine": 319,
         "startChar": 13,
