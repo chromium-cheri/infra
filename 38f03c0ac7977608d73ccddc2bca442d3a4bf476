@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8194f180_457a8965",
+        "filename": "go/src/infra/cros/recovery/docker/docker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-08-12T20:00:53Z",
+      "side": 1,
+      "message": "Resolving based on in-person discussion. Please add a comment above line 213 explaining why we\u0027re using this condition and not juts using `err \u003d\u003d nil`.",
+      "parentUuid": "0f536d70_e8eca6ef",
+      "revId": "38f03c0ac7977608d73ccddc2bca442d3a4bf476",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4148733d_97561186",
         "filename": "go/src/infra/cros/recovery/docker/docker.go",
         "patchSetId": 1
