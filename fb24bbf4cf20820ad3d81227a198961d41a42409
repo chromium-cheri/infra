@@ -135,6 +135,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "54509432_d664cf33",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-08-12T02:03:28Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "96bfb314_b9f476b7",
+      "revId": "fb24bbf4cf20820ad3d81227a198961d41a42409",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b8191316_6ad9ffd8",

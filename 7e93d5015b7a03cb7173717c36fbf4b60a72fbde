@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ad5b547_4076e53b",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-08-12T02:03:28Z",
+      "side": 1,
+      "message": "It has been handled in `downloadURL`, forgot to remove?",
+      "range": {
+        "startLine": 268,
+        "startChar": 0,
+        "endLine": 277,
+        "endChar": 2
+      },
+      "revId": "7e93d5015b7a03cb7173717c36fbf4b60a72fbde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ebaab6b_fabf8416",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-08-12T02:03:28Z",
+      "side": 1,
+      "message": "Sprintf should be OK.",
+      "range": {
+        "startLine": 317,
+        "startChar": 12,
+        "endLine": 317,
+        "endChar": 18
+      },
+      "revId": "7e93d5015b7a03cb7173717c36fbf4b60a72fbde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20095cb8_510e8fc3",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-08-12T02:03:28Z",
+      "side": 1,
+      "message": "Replace with the res.StatusCode. Also, move this line below the err check.",
+      "range": {
+        "startLine": 317,
+        "startChar": 34,
+        "endLine": 317,
+        "endChar": 41
+      },
+      "revId": "7e93d5015b7a03cb7173717c36fbf4b60a72fbde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f031a07c_19767156",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-08-12T02:03:28Z",
+      "side": 1,
+      "message": "Sprintf should be OK.",
+      "range": {
+        "startLine": 319,
+        "startChar": 13,
+        "endLine": 319,
+        "endChar": 19
+      },
+      "revId": "7e93d5015b7a03cb7173717c36fbf4b60a72fbde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b82929d_b04bb381",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-08-12T02:03:28Z",
+      "side": 1,
+      "message": "The comment talks about how, not why/what. You could explain why we write to memory (since we want the size).",
+      "range": {
+        "startLine": 405,
+        "startChar": 49,
+        "endLine": 406,
+        "endChar": 48
+      },
+      "revId": "7e93d5015b7a03cb7173717c36fbf4b60a72fbde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a6e9628_084567c9",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-08-12T02:03:28Z",
+      "side": 1,
+      "message": "It doesn\u0027t have reqID.",
+      "range": {
+        "startLine": 434,
+        "startChar": 2,
+        "endLine": 434,
+        "endChar": 8
+      },
+      "revId": "7e93d5015b7a03cb7173717c36fbf4b60a72fbde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c590b2af_bb944e61",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 443,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-08-12T02:03:28Z",
+      "side": 1,
+      "message": "It doesn\u0027t have reqID.",
+      "range": {
+        "startLine": 443,
+        "startChar": 2,
+        "endLine": 443,
+        "endChar": 8
+      },
+      "revId": "7e93d5015b7a03cb7173717c36fbf4b60a72fbde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
