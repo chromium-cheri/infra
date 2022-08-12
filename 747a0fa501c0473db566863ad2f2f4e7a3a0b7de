@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "378c3163_0ca10a72",
+        "filename": "go/src/infra/cros/recovery/config/android_repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2022-08-12T03:55:04Z",
+      "side": 0,
+      "message": "Can we validate that the next step (\"android_dut_reset\") runs fine, if adbd on the device is not running as root?\n\n1. Restart adbd in non-root mode by `adb -s \u003cserial_number\u003e unroot`\n2. Run device repair",
+      "range": {
+        "startLine": 205,
+        "startChar": 0,
+        "endLine": 205,
+        "endChar": 36
+      },
+      "revId": "747a0fa501c0473db566863ad2f2f4e7a3a0b7de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
