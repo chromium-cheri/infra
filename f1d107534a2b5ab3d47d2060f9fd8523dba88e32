@@ -45,6 +45,30 @@
       },
       "revId": "f1d107534a2b5ab3d47d2060f9fd8523dba88e32",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d835fd8b_d0cac749",
+        "filename": "go/src/infra/appengine/drone-queen/internal/queries/metrics.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-08-13T01:44:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9f6d2e5_392cf2b1",
+      "range": {
+        "startLine": 103,
+        "startChar": 5,
+        "endLine": 103,
+        "endChar": 24
+      },
+      "revId": "f1d107534a2b5ab3d47d2060f9fd8523dba88e32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
