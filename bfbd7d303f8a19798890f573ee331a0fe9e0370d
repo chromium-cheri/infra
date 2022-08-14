@@ -16,6 +16,23 @@
       "message": "Garry, this CL adds the repair for virtual keyboard firmware. \n\nCan you please review this? ",
       "revId": "bfbd7d303f8a19798890f573ee331a0fe9e0370d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d98a222_0e33757f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-08-14T08:29:42Z",
+      "side": 1,
+      "message": "Garry, FYI, the legacy logic that is being migrated to Paris in this CL is:\n\nhttp://cs/master-arc-dev/external/autotest/server/cros/servo/keyboard/servo_keyboard_flasher.py;l\u003d61;rcl\u003dc411bc3f80318f4becad123ea7cfe0ce690acdae\n\n",
+      "revId": "bfbd7d303f8a19798890f573ee331a0fe9e0370d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
