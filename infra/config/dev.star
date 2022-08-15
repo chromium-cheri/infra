@@ -509,5 +509,37 @@ fakebuild_tree_builder("fake-tree-0-no-bn", 10, 0, "fake-tree-1-no-bn", 2, 10, F
 fakebuild_tree_builder("fake-tree-1", 20, 0, "fake-tree-2", 2, 10, True)
 fakebuild_tree_builder("fake-tree-1-no-bn", 20, 0, "fake-tree-2-no-bn", 2, 10, False)
 
-fakebuild_tree_builder("fake-tree-2", 20, 2, "fake-1m", 2, 10, True)
-fakebuild_tree_builder("fake-tree-2-no-bn", 20, 2, "fake-1m-no-bn", 2, 10, False)
+def fakebuild_search_builder(name, steps, sleep_min_sec, sleep_max_sec, build_numbers):
+    luci.builder(
+        name = name,
+        bucket = "loadtest",
+        executable = luci.executable(
+            name = "fakebuild",
+            cipd_package = "infra/experimental/swarming/fakebuild/${platform}",
+            cipd_version = "latest",
+            cmd = ["fakebuild"],
+        ),
+        dimensions = {
+            "os": "Linux",
+            "cpu": "x86-64",
+            "pool": "infra.loadtest.0",
+        },
+        properties = {
+            "search_builds": {
+                "steps": steps,
+                "sleep_min_sec": sleep_min_sec,
+                "sleep_max_sec": sleep_max_sec,
+            },
+        },
+        service_account = "adhoc-testing@luci-token-server-dev.iam.gserviceaccount.com",
+        build_numbers = build_numbers,
+        experiments = {
+            "luci.buildbucket.omit_default_packages": 100,
+        },
+    )
+
+fakebuild_search_builder("fake-search", 10, 2, 10, True)
+fakebuild_search_builder("fake-search-no-bn", 10, 2, 10, False)
+
+fakebuild_tree_builder("fake-tree-2", 20, 2, "fake-search", 2, 10, True)
+fakebuild_tree_builder("fake-tree-2-no-bn", 20, 2, "fake-search-no-bn", 2, 10, False)
