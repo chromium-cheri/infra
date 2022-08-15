@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64bf736a_6a7ace63",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-08-15T21:30:58Z",
+      "side": 1,
+      "message": "nit: use \u0027action\u0027 or \u0027rpc\u0027 instead?",
+      "range": {
+        "startLine": 260,
+        "startChar": 1,
+        "endLine": 260,
+        "endChar": 13
+      },
+      "revId": "e1cef9fe2c777c165644cb98124e1885214c6e1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
