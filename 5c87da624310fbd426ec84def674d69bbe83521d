@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c31a095_97e02e1a",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/provision_execs.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-08-15T23:19:17Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "04e261d1_38f82494",
+      "range": {
+        "startLine": 132,
+        "startChar": 31,
+        "endLine": 132,
+        "endChar": 51
+      },
+      "revId": "5c87da624310fbd426ec84def674d69bbe83521d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e3f99cb8_edd924e5",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-08-15T23:09:05Z",
       "side": 1,
       "message": "same as above.",
+      "range": {
+        "startLine": 150,
+        "startChar": 31,
+        "endLine": 150,
+        "endChar": 58
+      },
+      "revId": "5c87da624310fbd426ec84def674d69bbe83521d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe791971_a1bf05ff",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/provision_execs.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-08-15T23:19:17Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e3f99cb8_edd924e5",
       "range": {
         "startLine": 150,
         "startChar": 31,
