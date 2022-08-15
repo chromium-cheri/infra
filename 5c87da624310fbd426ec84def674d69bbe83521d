@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "879fcfce_c4c45f73",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-08-15T23:09:05Z",
+      "side": 1,
+      "message": "SGTM % nit",
+      "revId": "5c87da624310fbd426ec84def674d69bbe83521d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04e261d1_38f82494",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/provision_execs.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-08-15T23:09:05Z",
+      "side": 1,
+      "message": "nit: just use \"camerabox tablet match os version\" here as detail will be included in the original error.",
+      "range": {
+        "startLine": 132,
+        "startChar": 31,
+        "endLine": 132,
+        "endChar": 51
+      },
+      "revId": "5c87da624310fbd426ec84def674d69bbe83521d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3f99cb8_edd924e5",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/provision_execs.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-08-15T23:09:05Z",
+      "side": 1,
+      "message": "same as above.",
+      "range": {
+        "startLine": 150,
+        "startChar": 31,
+        "endLine": 150,
+        "endChar": 58
+      },
+      "revId": "5c87da624310fbd426ec84def674d69bbe83521d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
