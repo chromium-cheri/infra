@@ -16,6 +16,23 @@
       "message": "ping",
       "revId": "e77eae5bceb1714ad72b180e1738079078c38345",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0112a209_97fd1857",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-08-15T20:04:36Z",
+      "side": 1,
+      "message": "LGTM + Fix merge conflict",
+      "revId": "e77eae5bceb1714ad72b180e1738079078c38345",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
