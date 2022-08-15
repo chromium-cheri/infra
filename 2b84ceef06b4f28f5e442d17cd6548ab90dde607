@@ -92,6 +92,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ad8eab16_0261bc72",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1360284
+      },
+      "writtenOn": "2022-08-15T22:59:47Z",
+      "side": 1,
+      "message": "Thanks for the steps Xixuan. How would I go about testing this implementation once I\u0027ve followed these steps? Can mallet be used to validate UFS protos?",
+      "parentUuid": "c3b60477_a3576506",
+      "revId": "2b84ceef06b4f28f5e442d17cd6548ab90dde607",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cf33ad85_87932821",
         "filename": "go/src/infra/cros/recovery/internal/execs/cros/ro_vpd_execs.go",
         "patchSetId": 2
