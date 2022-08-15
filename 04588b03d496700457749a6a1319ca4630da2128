@@ -39,6 +39,30 @@
       },
       "revId": "04588b03d496700457749a6a1319ca4630da2128",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a19d5cc_8ac63860",
+        "filename": "go/src/infra/cmd/crosfleet/internal/run/testcommon.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 662,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2022-08-15T17:36:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13f19ea8_cd83b2a6",
+      "range": {
+        "startLine": 662,
+        "startChar": 2,
+        "endLine": 662,
+        "endChar": 33
+      },
+      "revId": "04588b03d496700457749a6a1319ca4630da2128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
