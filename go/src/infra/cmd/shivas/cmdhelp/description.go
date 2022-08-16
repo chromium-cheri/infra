@@ -2201,6 +2201,18 @@ Gets the devboard machine and prints the output in user format.
 
 For now, only used on Satlab.
 `
+
+	// DeleteDevboardMachineLongDesc description for DeleteDevboardMachineCmd
+	DeleteDevboardMachineLongDesc string = `Delete a devboard machine.
+
+XXXXXXXXXXXX
+This cmd requires the user to set the NAMESPACE in env. Otherwise, it will
+default to operate in the browser lab namespace.
+
+Example:
+shivas delete devboard-machine {name}
+Deletes the given attached device machine based on machine name.
+`
 )
 
 func CronTriggerAvailableJobsString() string {
