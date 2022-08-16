@@ -47,6 +47,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2eacd64_28d3fdf3",
+        "filename": "appengine/monorail/doc/development-linux.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1377977
+      },
+      "writtenOn": "2022-08-16T17:36:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "726ff52a_4fe1fbc5",
+      "range": {
+        "startLine": 44,
+        "startChar": 25,
+        "endLine": 44,
+        "endChar": 34
+      },
+      "revId": "0509adaed0d6b0a4f316d44d2cc269621e94d7b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e8681db6_223d7db0",
@@ -60,6 +84,30 @@
       "writtenOn": "2022-08-09T18:51:24Z",
       "side": 1,
       "message": "Should be lowercase `o`",
+      "range": {
+        "startLine": 45,
+        "startChar": 14,
+        "endLine": 45,
+        "endChar": 15
+      },
+      "revId": "0509adaed0d6b0a4f316d44d2cc269621e94d7b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2da9c9f_67c4e371",
+        "filename": "appengine/monorail/doc/development-linux.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1377977
+      },
+      "writtenOn": "2022-08-16T17:36:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e8681db6_223d7db0",
       "range": {
         "startLine": 45,
         "startChar": 14,
@@ -93,6 +141,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "125b38ae_f55fc9b1",
+        "filename": "appengine/monorail/doc/development-linux.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1377977
+      },
+      "writtenOn": "2022-08-16T17:36:41Z",
+      "side": 1,
+      "message": "It says output to standard out but, actually, this can be removed because default for curl is to output to stdout :)",
+      "parentUuid": "be9be850_914228fa",
+      "range": {
+        "startLine": 51,
+        "startChar": 13,
+        "endLine": 51,
+        "endChar": 16
+      },
+      "revId": "0509adaed0d6b0a4f316d44d2cc269621e94d7b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8a833dff_eb0d93fe",
@@ -116,6 +188,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b10d739e_ceb7e446",
+        "filename": "appengine/monorail/doc/development-linux.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1377977
+      },
+      "writtenOn": "2022-08-16T17:36:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8a833dff_eb0d93fe",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 63,
+        "endChar": 18
+      },
+      "revId": "0509adaed0d6b0a4f316d44d2cc269621e94d7b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ff5daf64_0ce446fa",
@@ -129,6 +225,30 @@
       "writtenOn": "2022-08-09T18:51:24Z",
       "side": 1,
       "message": "We should probably not bother with macos since we\u0027re *probably* trying out cloudtop monorail dev",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 52
+      },
+      "revId": "0509adaed0d6b0a4f316d44d2cc269621e94d7b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f123f75_3efcef33",
+        "filename": "appengine/monorail/doc/development-macos.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1377977
+      },
+      "writtenOn": "2022-08-16T17:36:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff5daf64_0ce446fa",
       "range": {
         "startLine": 1,
         "startChar": 0,
