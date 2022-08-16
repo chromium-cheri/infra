@@ -201,6 +201,13 @@ def FetchMergedChanges(host, project, hashtag=None, author=None):
         changes) > 0 and '_more_changes' in changes[-1].keys() else False
     skip += num_results
 
+# def FetchCoverageRobotComments(host, change, patchset):
+#   query = 'https://%s/changes/%d/revisions/%d/robotcomments' % (host, change, patchset)
+#   status_code, response, _ = FinditHttpClient().Get(query)
+#   if status_code != 200:
+#     logging.info('Failed to fetch robot comments for change %d patchset %d', change, patchset )
+#   if
+
 
 def _CheckChangeDetailsResponseCode(status_code, response):
   if status_code == 200:
