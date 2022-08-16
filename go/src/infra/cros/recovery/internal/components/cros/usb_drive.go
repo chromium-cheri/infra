@@ -24,8 +24,7 @@ func IsBootedFromExternalStorage(ctx context.Context, run components.Runner, log
 	} else if bootStorage == "" {
 		return errors.Reason("booted from external storage: booted storage not detected").Err()
 	}
-	mainStorageCMD := ". /usr/sbin/write_gpt.sh; . /usr/share/misc/chromeos-common.sh; load_base_vars; get_fixed_dst_drive"
-	mainStorage, err := run(ctx, time.Minute, mainStorageCMD)
+	mainStorage, err := DeviceMainStoragePath(ctx, run)
 	if err != nil {
 		return errors.Annotate(err, "booted from external storage").Err()
 	}

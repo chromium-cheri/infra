@@ -159,6 +159,19 @@ func crosRepairActions() map[string]*Action {
 			ExecName:               "cros_audit_storage_smart",
 			AllowFailAfterRecovery: true,
 		},
+		"Audit storage using badblocks": {
+			Docs: []string{
+				"Use the badblocks command to audit the storage.",
+			},
+			ExecName: "cros_audit_storage_badblocks",
+			ExecExtraArgs: []string{
+				// We will eventually set this argument to "auto".
+				"badblocks_mode:not",
+				"rw_badblocks_timeout:5400",
+				"ro_badblocks_timeout:3600",
+			},
+			AllowFailAfterRecovery: true,
+		},
 		"Verify system info": {
 			Conditions: []string{
 				"Is not Flex device",
@@ -669,6 +682,7 @@ func crosRepairActions() map[string]*Action {
 				"Read OS version",
 				"Audit battery",
 				"Audit storage (SMART only)",
+				"Audit storage using badblocks",
 				"Audit wifi",
 				"Audit bluetooth",
 				"Check DUT state and fail if needs replacement",
