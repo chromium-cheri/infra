@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f391dfc7_b0008a20",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1377977
+      },
+      "writtenOn": "2022-08-16T18:26:46Z",
+      "side": 1,
+      "message": "As discussed, I\u0027ve included manual testing instructions in the description. There is no scaffolding for end to end testing of this part of the codebase.",
+      "revId": "7b1a00c94630cfaf7c605ba20333e5a3b24458b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
