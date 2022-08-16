@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "797e947b_ca61079f",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/keyboard_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-08-16T07:22:54Z",
+      "side": 1,
+      "message": "I see. \n\nI have created a temp directory in /tmp using the process ID of the executing process to make sure directories are distinct. Please let me know if this sounds reasonable.\n\nI think the contents of everything within LogRoot will get uploaded as part of log upload, and I wasn\u0027t sure if keyboard hex should be uploaded. So I tried a different way of achieving the same purpose.",
+      "parentUuid": "46bfa9db_bacf9fae",
+      "revId": "bfbd7d303f8a19798890f573ee331a0fe9e0370d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4c63c6a0_f14d1958",
         "filename": "go/src/infra/cros/recovery/internal/execs/cros/keyboard_execs.go",
         "patchSetId": 2
@@ -65,6 +83,24 @@
       "writtenOn": "2022-08-16T00:43:49Z",
       "side": 1,
       "message": "I don\u0027t see we get data from data/keyboard.hex, am I missing something here?",
+      "revId": "bfbd7d303f8a19798890f573ee331a0fe9e0370d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "335f30a1_b4e69ad8",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/keyboard_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-08-16T07:22:54Z",
+      "side": 1,
+      "message": "The package \"embed\" is a bit peculiar in the syntax for reading an embedded file. The //go:embed data/hello.txt causes the byte slice \u0027b\u0027 to be populated with the contents of the file.\n\nI have created this example about the syntax adapted from Golang docs: http://go/paste/4767970839494656?raw\n\nI have also shared this working example for your convenience.",
+      "parentUuid": "4c63c6a0_f14d1958",
       "revId": "bfbd7d303f8a19798890f573ee331a0fe9e0370d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
