@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "26f773f6_01a5d051",
+        "filename": "go/src/infra/appengine/gofindit/frontend/handlers/api/analysis_details.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-08-16T07:58:21Z",
+      "side": 1,
+      "message": "`PrimeSuspect` is for suspects with high confidence they are the culprit; they can be from heuristic (e.g. top 3 commits with high confidence) or nth section analysis.",
+      "parentUuid": "7cb4e027_5055dace",
+      "range": {
+        "startLine": 48,
+        "startChar": 5,
+        "endLine": 48,
+        "endChar": 17
+      },
+      "revId": "c33dcb9f115b06080d93c5ab13f645ebb6cf08ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cf341d69_0cf69b86",
@@ -37,6 +61,24 @@
       "writtenOn": "2022-08-05T08:17:01Z",
       "side": 1,
       "message": "Perhaps it would help to put some comments explaining those fields",
+      "revId": "c33dcb9f115b06080d93c5ab13f645ebb6cf08ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b1a1ec8_1ca56910",
+        "filename": "go/src/infra/appengine/gofindit/frontend/handlers/api/analysis_details.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-08-16T07:58:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf341d69_0cf69b86",
       "revId": "c33dcb9f115b06080d93c5ab13f645ebb6cf08ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -58,6 +100,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "11d18313_9880feef",
+        "filename": "go/src/infra/appengine/gofindit/frontend/handlers/api/analysis_details.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-08-16T07:58:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca352f99_25a35b88",
+      "revId": "c33dcb9f115b06080d93c5ab13f645ebb6cf08ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2a27dd49_4245c6bc",
@@ -71,6 +131,30 @@
       "writtenOn": "2022-08-05T08:17:01Z",
       "side": 1,
       "message": "nits: I don\u0027t think you need \"else\" here",
+      "range": {
+        "startLine": 116,
+        "startChar": 4,
+        "endLine": 116,
+        "endChar": 8
+      },
+      "revId": "c33dcb9f115b06080d93c5ab13f645ebb6cf08ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8b85576_188ae383",
+        "filename": "go/src/infra/appengine/gofindit/frontend/handlers/api/analysis_details.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-08-16T07:58:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a27dd49_4245c6bc",
       "range": {
         "startLine": 116,
         "startChar": 4,
@@ -104,6 +188,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b381fd5_9b335792",
+        "filename": "go/src/infra/appengine/gofindit/frontend/handlers/api/analysis_details.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-08-16T07:58:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ebc5c9a_9d78ebab",
+      "range": {
+        "startLine": 117,
+        "startChar": 102,
+        "endLine": 117,
+        "endChar": 118
+      },
+      "revId": "c33dcb9f115b06080d93c5ab13f645ebb6cf08ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3e85245a_d1b4b9e7",
@@ -117,6 +225,24 @@
       "writtenOn": "2022-08-05T08:17:01Z",
       "side": 1,
       "message": "If we don\u0027t treat ErrNoSuchEntity separately (as commented below), we can just check for err !\u003d nil here",
+      "revId": "c33dcb9f115b06080d93c5ab13f645ebb6cf08ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0335393_bd91b1a9",
+        "filename": "go/src/infra/appengine/gofindit/frontend/handlers/api/analysis_details.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-08-16T07:58:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e85245a_d1b4b9e7",
       "revId": "c33dcb9f115b06080d93c5ab13f645ebb6cf08ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -138,6 +264,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "998791fb_1b74bbbf",
+        "filename": "go/src/infra/appengine/gofindit/frontend/handlers/api/analysis_details.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-08-16T07:58:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d4140f4_744f7b37",
+      "revId": "c33dcb9f115b06080d93c5ab13f645ebb6cf08ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f804671c_00f88df5",
@@ -155,6 +299,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae6cefe5_d8a9b562",
+        "filename": "go/src/infra/appengine/gofindit/frontend/handlers/api/analysis_details.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-08-16T07:58:21Z",
+      "side": 1,
+      "message": "I had a look at the existing functions. The analysis details page has a bit more info than the current proto for integration with other tools (such as SoM), and definitely more info than necessary for a list of analyses.\n\nIn a later CL, the analysis details endpoint will be removed and instead we will use prpc to get the data. In that CL, I imagine various message structures will be defined to reflect the level of detail to be returned.\n\nIn the meantime, I have defined some helper functions to do the common lookup/search for a build/analysis/suspect, and use those.",
+      "parentUuid": "f804671c_00f88df5",
+      "revId": "c33dcb9f115b06080d93c5ab13f645ebb6cf08ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2f351511_88d9e2c0",
@@ -168,6 +330,30 @@
       "writtenOn": "2022-08-05T08:17:01Z",
       "side": 1,
       "message": "Perhaps \"getCommitShortHash\"?",
+      "range": {
+        "startLine": 16,
+        "startChar": 6,
+        "endLine": 16,
+        "endChar": 23
+      },
+      "revId": "c33dcb9f115b06080d93c5ab13f645ebb6cf08ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b33d02be_d081fcef",
+        "filename": "go/src/infra/appengine/gofindit/frontend/ui/src/components/heuristic_analysis_table/heuristic_analysis_table_row/heuristic_analysis_table_row.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-08-16T07:58:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f351511_88d9e2c0",
       "range": {
         "startLine": 16,
         "startChar": 6,
