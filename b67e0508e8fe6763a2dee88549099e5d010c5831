@@ -16,6 +16,40 @@
       "message": "I attempted to run `make dev` but ran into a permission error that looks like this:\n\n```\n[E2022-08-16T11:48:17.851220-06:00 406656 0 dump.go:172] Permission errors when fetching latest.json\n[W2022-08-16T11:48:17.851294-06:00 406656 0 dump.go:242] Asking https://chrome-infra-auth-dev.appspot.com to grant us access to read \"chrome-infra-auth-dev.appspot.com/auth-db\"...\n[I2022-08-16T11:48:17.851406-06:00 406656 0 fetch.go:127] auth: POST https://chrome-infra-auth-dev.appspot.com/auth_service/api/v1/authdb/subscription/authorization\n[E2022-08-16T11:48:18.128977-06:00 406656 0 fetch.go:143] auth: URL fetch failed - HTTP 403 - {\"text\":\"Access is denied.\"}\n```\n\nThis is after I ran `luci-auth login -scopes \"https://www.googleapis.com/auth/cloud-platform https://www.googleapis.com/auth/userinfo.email\"` and pulled in the credential.",
       "revId": "b67e0508e8fe6763a2dee88549099e5d010c5831",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0102b3b_7dbe470e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-08-16T23:32:17Z",
+      "side": 1,
+      "message": "+anushruth@ since xixuan is OOO",
+      "revId": "b67e0508e8fe6763a2dee88549099e5d010c5831",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4bfbf877_53107aa6",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/dutinfo/dutinfo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-08-16T23:32:17Z",
+      "side": 1,
+      "message": "Assuming you also wants to make change here so it can parse newly added field from UFS data.",
+      "revId": "b67e0508e8fe6763a2dee88549099e5d010c5831",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
