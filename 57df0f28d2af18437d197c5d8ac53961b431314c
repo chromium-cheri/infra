@@ -87,6 +87,24 @@
       "parentUuid": "2e251efc_239d206c",
       "revId": "57df0f28d2af18437d197c5d8ac53961b431314c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "832609d6_ac09c7c9",
+        "filename": "go/src/infra/cmd/drone-agent/internal/bot/signal.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-08-16T22:27:55Z",
+      "side": 1,
+      "message": "Try to go with the #2.",
+      "parentUuid": "40c21a74_eeb95482",
+      "revId": "57df0f28d2af18437d197c5d8ac53961b431314c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
