@@ -84,7 +84,7 @@ require (
 	k8s.io/api v0.22.12
 	k8s.io/apimachinery v0.22.12
 	k8s.io/client-go v0.22.12
-	k8s.io/metrics v0.22.1
+	k8s.io/metrics v0.22.12
 	sigs.k8s.io/yaml v1.3.0
 )
 
