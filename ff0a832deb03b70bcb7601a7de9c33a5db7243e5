@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f45e0ad_3892f2a9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-08-16T17:10:13Z",
+      "side": 1,
+      "message": "LGTM with some very minor suggestions.",
+      "revId": "ff0a832deb03b70bcb7601a7de9c33a5db7243e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f3cd506_65e10dad",
+        "filename": "go/src/infra/cros/recovery/internal/components/adb/fastboot.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-08-16T17:10:13Z",
+      "side": 1,
+      "message": "Will it be possible to add godoc here?",
+      "revId": "ff0a832deb03b70bcb7601a7de9c33a5db7243e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a480c829_835763bb",
+        "filename": "go/src/infra/cros/recovery/internal/components/adb/fastboot.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-08-16T17:10:13Z",
+      "side": 1,
+      "message": "Will it be possible to add godoc here?",
+      "revId": "ff0a832deb03b70bcb7601a7de9c33a5db7243e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
