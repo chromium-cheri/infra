@@ -369,6 +369,7 @@ func getUFSLabDataFromSpecs(dut *tlw.Dut) *ufsAPI.ChromeOsRecoveryData_LabData {
 				State:    convertBluetoothPeerStateToUFS(btp.GetState()),
 			})
 		}
+		labData.RoVpdMap = ch.GetRoVpdMap()
 	}
 	return labData
 }
