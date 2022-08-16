@@ -16,6 +16,46 @@
       "message": "Garry, I addressed the review comments. \n\nI have also uploaded a small working example of embed at \"https://drive.google.com/corp/drive/folders/10kCRD5xEil8fsAx01iscHwRCi57syGRc?resourcekey\u003d0-C2QJMfIrIga0ruoCPHaOlg\".\n\nCan you please review this again? ",
       "revId": "53fecbd00a7f3e4681e6a2363345c399445d6409",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb212d1e_9016ca86",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-08-16T22:04:49Z",
+      "side": 1,
+      "message": "SGTM % nit\n\nAlso +guocb@ to ensure our use case is ok from drone side.",
+      "revId": "53fecbd00a7f3e4681e6a2363345c399445d6409",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6405a6ef_23b4c0af",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 461,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-08-16T22:04:49Z",
+      "side": 1,
+      "message": "nit: adding \"servod_echo\" as the first dependency since your actions depends on servod is taking the call?",
+      "range": {
+        "startLine": 461,
+        "startChar": 3,
+        "endLine": 461,
+        "endChar": 15
+      },
+      "revId": "53fecbd00a7f3e4681e6a2363345c399445d6409",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

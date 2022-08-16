@@ -72,6 +72,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4504fe0c_8e7bd686",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/keyboard_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-08-16T22:04:49Z",
+      "side": 1,
+      "message": "Use /tmp + process ID should be good as well.\n\n+guocb@ to take a look from drone perspective just in case, Congbin, do you see if there are any problem we\u0027re using /tmp on drone to store some small transient files?",
+      "parentUuid": "797e947b_ca61079f",
+      "revId": "bfbd7d303f8a19798890f573ee331a0fe9e0370d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4c63c6a0_f14d1958",
         "filename": "go/src/infra/cros/recovery/internal/execs/cros/keyboard_execs.go",
         "patchSetId": 2
@@ -101,6 +119,24 @@
       "side": 1,
       "message": "The package \"embed\" is a bit peculiar in the syntax for reading an embedded file. The //go:embed data/hello.txt causes the byte slice \u0027b\u0027 to be populated with the contents of the file.\n\nI have created this example about the syntax adapted from Golang docs: http://go/paste/4767970839494656?raw\n\nI have also shared this working example for your convenience.",
       "parentUuid": "4c63c6a0_f14d1958",
+      "revId": "bfbd7d303f8a19798890f573ee331a0fe9e0370d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8b31768_5a342fc6",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/keyboard_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-08-16T22:04:49Z",
+      "side": 1,
+      "message": "Gotcha, thanks for the info!",
+      "parentUuid": "335f30a1_b4e69ad8",
       "revId": "bfbd7d303f8a19798890f573ee331a0fe9e0370d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
