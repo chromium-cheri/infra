@@ -91,6 +91,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "70c536bf_661e461c",
+        "filename": "go/src/infra/cros/recovery/config/android_repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-08-16T22:14:30Z",
+      "side": 1,
+      "message": "The way repair works is it run all critical actions, and failed critical action will trigger its RecoveryActions then:\n* If a RecoveryAction success, PARIS will re-run the critical action for re-verify.\n* If a RecoveryAction fails, PARIS will skip re-verify and goes to next RecoveryAction.\n\nSo in this case, we want this particular RecoveryAction fail if the device is not in fastboot mode, as there is no needs to re-verify.",
+      "parentUuid": "58d6949b_a5255ba4",
+      "range": {
+        "startLine": 266,
+        "startChar": 0,
+        "endLine": 266,
+        "endChar": 39
+      },
+      "revId": "ff0a832deb03b70bcb7601a7de9c33a5db7243e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "37802c2b_852a1b71",
         "filename": "go/src/infra/cros/recovery/internal/components/adb/fastboot.go",
         "patchSetId": 2
