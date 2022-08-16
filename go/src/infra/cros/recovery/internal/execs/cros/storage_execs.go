@@ -13,6 +13,7 @@ import (
 	"go.chromium.org/luci/common/errors"
 
 	"infra/cros/dutstate"
+	"infra/cros/recovery/internal/components/cros"
 	"infra/cros/recovery/internal/components/linux"
 	"infra/cros/recovery/internal/execs"
 	"infra/cros/recovery/internal/execs/cros/storage"
@@ -61,6 +62,85 @@ func auditStorageSMARTExec(ctx context.Context, info *execs.ExecInfo) error {
 		log.Debugf(ctx, "Audit Storage Smart: setting the dut state to :%s", string(dutstate.NeedsReplacement))
 		info.RunArgs.DUT.State = dutstate.NeedsReplacement
 		return errors.Reason("audit storage smart: hardware state need replacement").Err()
+	}
+	return nil
+}
+
+// Possible modes for badblocks execution on the DUT.
+var badBlockModes = map[string]bool{
+	"auto": true,
+	"not":  true,
+	"rw":   true,
+	"ro":   true,
+}
+
+// auditStorageBadblocksExec confirms that it is able to audit storage
+// using badblocks, and mark the DUT if it needs replacement.
+func auditStorageBadblocksExec(ctx context.Context, info *execs.ExecInfo) error {
+	argsMap := info.GetActionArgs(ctx)
+	bbMode := argsMap.AsString(ctx, "badblocks_mode", "auto")
+	if !badBlockModes[bbMode] {
+		errors.Reason("audit storage badblocks: unknown badblocks mode %q", bbMode).Err()
+	}
+	if bbMode == "not" {
+		log.Debugf(ctx, "Audit Storage Badblocks: badblock mode : %q: skipping badblocks.", bbMode)
+		return nil
+	}
+	r := info.DefaultRunner()
+	// TODO: (vkjoshi): We shouldn't have to create a new logger to
+	// pass to IsBootedFromExternalStorage. The method should be able
+	// to obtain the logger from ctx. This will be addressed in
+	// b/242570493
+	usbBootErr := cros.IsBootedFromExternalStorage(ctx, r, info.NewLogger())
+	if bbMode == "auto" {
+		// We will determine the appropriate mode for badblocks
+		// ourselves.
+		if err := cros.IsItTimeToRunBadBlocksRO(ctx); err == nil {
+			bbMode = "ro"
+		}
+		if err := cros.IsItTimeToRunBadBlocksRW(ctx); err == nil {
+			bbMode = "rw"
+		}
+	}
+	log.Debugf(ctx, "Audit Storage Badblocks: badblock mode is :%q", bbMode)
+	mainStorage, err := cros.DeviceMainStoragePath(ctx, r)
+	if err != nil {
+		return errors.Annotate(err, "audit storage badblocks").Err()
+	}
+	if mainStorage == "" {
+		log.Debugf(ctx, "Audit Storage Badblocks: path to main storage is empty, hence cannot run any type of badblocks check (non-critical).")
+		// We return without error if the path of main storage device
+		// is empty. This following the logic in legacy repair.
+		return nil
+	}
+	if usbBootErr == nil && bbMode == "rw" {
+		timeout := argsMap.AsDuration(ctx, "rw_badblocks_timeout", 5400, time.Second)
+		if out, err := cros.RunBadBlocksCheck(ctx, r, timeout, mainStorage, bbMode); err != nil {
+			if out != "" {
+				info.GetChromeos().GetStorage().State = tlw.HardwareState_HARDWARE_NEED_REPLACEMENT
+				info.RunArgs.DUT.State = dutstate.NeedsReplacement
+			}
+			return errors.Annotate(err, "audit storage badblocks").Err()
+		}
+		// TODO: (vkjoshi): record this execution of badblocks for RW
+		// as well as RO, since RO badblocks check is subset of RW
+		// badblocks check. This is being tracked in b/242584223. This
+		// does not have any affect on the correctness of badblocks
+		// audit, it will only avoid any unnecessary execution.
+	}
+	if bbMode == "ro" {
+		timeout := argsMap.AsDuration(ctx, "ro_badblocks_timeout", 3600, time.Second)
+		if out, err := cros.RunBadBlocksCheck(ctx, r, timeout, mainStorage, bbMode); err != nil {
+			if out != "" {
+				info.GetChromeos().GetStorage().State = tlw.HardwareState_HARDWARE_NEED_REPLACEMENT
+				info.RunArgs.DUT.State = dutstate.NeedsReplacement
+			}
+			return errors.Annotate(err, "audit storage badblocks").Err()
+		}
+		// TODO: (vkjoshi): record this execution of badblocks for
+		// RO. This is being tracked in b/242584223. This does not
+		// have any affect on the correctness of badblocks audit, it
+		// will only avoid any unnecessary execution.
 	}
 	return nil
 }
@@ -137,6 +217,7 @@ func hasEnoughStorageSpacePercentageExec(ctx context.Context, info *execs.ExecIn
 
 func init() {
 	execs.Register("cros_audit_storage_smart", auditStorageSMARTExec)
+	execs.Register("cros_audit_storage_badblocks", auditStorageBadblocksExec)
 	execs.Register("cros_has_enough_storage_space", hasEnoughStorageSpaceExec)
 	execs.Register("cros_has_enough_storage_space_percentage", hasEnoughStorageSpacePercentageExec)
 	execs.Register("cros_has_enough_index_nodes", hasEnoughFreeIndexNodesExec)
