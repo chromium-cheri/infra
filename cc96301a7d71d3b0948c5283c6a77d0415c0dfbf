@@ -16,6 +16,29 @@
       "message": "Demo site:\nhttps://meiring-dot-chops-weetbix-dev.appspot.com/\n",
       "revId": "cc96301a7d71d3b0948c5283c6a77d0415c0dfbf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4de167cb_978429c9",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/tools/failures_tools.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-08-16T03:31:48Z",
+      "side": 1,
+      "message": "use \u003d\u003d\u003d for these I think\n\ne.g. you don\u0027t want {type: \u0027variant\u0027, key: \u0027\u0027, value: \u0027a\u0027} to be equal to {type: \u0027variant\u0027, value: \u0027a\u0027}",
+      "range": {
+        "startLine": 397,
+        "startChar": 37,
+        "endLine": 397,
+        "endChar": 39
+      },
+      "revId": "cc96301a7d71d3b0948c5283c6a77d0415c0dfbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
