@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9706d29_e99f155e",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/components/failures_table/failures_table.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-08-16T07:56:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "00bcbe87_a5846bb7",
+      "revId": "cc96301a7d71d3b0948c5283c6a77d0415c0dfbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7a67968b_bd03483e",
@@ -48,6 +66,24 @@
       "writtenOn": "2022-08-16T06:15:47Z",
       "side": 1,
       "message": "nit: move link creation to a function",
+      "revId": "cc96301a7d71d3b0948c5283c6a77d0415c0dfbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d780926_c390b3ca",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/components/failures_table/failures_table_group/failures_table_rows/failures_table_rows.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-08-16T07:56:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a67968b_bd03483e",
       "revId": "cc96301a7d71d3b0948c5283c6a77d0415c0dfbf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "759a6c51_ec6670ae",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/components/failures_table/failures_table_group/failures_table_rows/failures_table_rows.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-08-16T07:56:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e6d00360_677ff2c0",
+      "revId": "cc96301a7d71d3b0948c5283c6a77d0415c0dfbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4de167cb_978429c9",
@@ -82,6 +136,30 @@
       "writtenOn": "2022-08-16T03:31:48Z",
       "side": 1,
       "message": "use \u003d\u003d\u003d for these I think\n\ne.g. you don\u0027t want {type: \u0027variant\u0027, key: \u0027\u0027, value: \u0027a\u0027} to be equal to {type: \u0027variant\u0027, value: \u0027a\u0027}",
+      "range": {
+        "startLine": 397,
+        "startChar": 37,
+        "endLine": 397,
+        "endChar": 39
+      },
+      "revId": "cc96301a7d71d3b0948c5283c6a77d0415c0dfbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a3f1d30_f3c4a586",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/tools/failures_tools.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-08-16T07:56:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4de167cb_978429c9",
       "range": {
         "startLine": 397,
         "startChar": 37,
