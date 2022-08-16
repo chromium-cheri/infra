@@ -53,6 +53,8 @@ func RecoveryModeRequiredPDOff(ctx context.Context, run components.Runner, pinge
 	return true, nil
 }
 
+// ProcessUptime parses the uptime component from the value passed as
+// the parameters, and returns its value interpreted as Duration.
 func ProcessUptime(uptimeVal string) (*time.Duration, error) {
 	// uptimePattern is a decimal number, possibly containing a decimal point.
 	uptimePattern := regexp.MustCompile(`^\s*(\d+\.?\d*)\s+(\d+\.?\d*)\s*$`)
@@ -69,4 +71,63 @@ func ProcessUptime(uptimeVal string) (*time.Duration, error) {
 		return nil, errors.Annotate(err, "process uptime").Err()
 	}
 	return &dur, nil
+}
+
+// DeviceMainStoragePath returns the path of the main storage device
+// on the DUT.
+func DeviceMainStoragePath(ctx context.Context, run components.Runner) (string, error) {
+	mainStorageCMD := ". /usr/sbin/write_gpt.sh; . /usr/share/misc/chromeos-common.sh; load_base_vars; get_fixed_dst_drive"
+	mainStorage, err := run(ctx, time.Minute, mainStorageCMD)
+	if err != nil {
+		return "", errors.Annotate(err, "device storage path").Err()
+	}
+	return mainStorage, nil
+}
+
+// IsItTimeToRunBadBlocksRO determines if it is time to run the RO
+// badblock again on this device.
+func IsItTimeToRunBadBlocksRO(ctx context.Context) error {
+	// TODO: complete the implementation of this function using the
+	// information about when the last time RO bad-blocks was run for
+	// this device. This is captured by bug b/242584223. The default
+	// value of 'nil' returned here will cause the badblocks check to
+	// always be run.
+	return nil
+}
+
+// IsItTimeToRunBadBlocksRW determines if it is time to run the RW
+// badblock again on this device.
+func IsItTimeToRunBadBlocksRW(ctx context.Context) error {
+	// TODO: complete the implementation of this function using the
+	// information about when the last time RW bad-blocks was run for
+	// this device. This is captured by bug b/242584223. The default
+	// value of 'nil' returned here will cause the badblocks check to
+	// always be run.
+	return nil
+}
+
+// Commands for RO and RW badblock execution.
+var badBlockCommands = map[string]string{
+	"rw": "badblocks -e 100 -nsv -b 4096 %s",
+	"ro": "badblocks -e 100 -s -b 512 %s",
+}
+
+// RunBadBlocksCheck executes the badblocks check on device.
+func RunBadBlocksCheck(ctx context.Context, run components.Runner, timeout time.Duration, mainStorage string, badBlocksMode string) (string, error) {
+	if badBlockCommands[badBlocksMode] == "" {
+		return "", errors.Reason("run bad blocks check: unknown bad blocks mode %q", badBlocksMode).Err()
+	}
+	badBlocksCmd := fmt.Sprintf(badBlockCommands[badBlocksMode], mainStorage)
+	log.Debugf(ctx, "Run Bad Blocks Check: executing command %q", badBlocksCmd)
+	cmdResult, err := run(ctx, timeout, badBlocksCmd)
+	if err != nil {
+		return "", errors.Annotate(err, "run bad blocks check").Err()
+	}
+	if cmdResult != "" {
+		// Following the logic from legacy repair, a non-empty result
+		// from execution of badblocks is not good.
+		log.Debugf(ctx, "Run Bad Blocks Check: non-empty result of badblocks command is %q", badBlocksCmd)
+		return cmdResult, errors.Reason("run bad blocks check: badblocks output is non empty: %q", cmdResult).Err()
+	}
+	return "", nil
 }
