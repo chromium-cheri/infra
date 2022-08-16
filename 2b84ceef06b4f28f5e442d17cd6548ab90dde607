@@ -108,6 +108,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a6578fc_fe6a116d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-08-16T04:16:46Z",
+      "side": 1,
+      "message": "UFS mostly use `make gen`, `make test` to verify all functions/protos locally. Please check https://g3doc.corp.google.com/company/teams/chrome/ops/fleet/software/teams/fleet-automation/inventory/unified-fleet-system/service/testing.md?cl\u003dhead for details.\n\nYou can also launch ufs locally by `make dev` to see if it serves properly. After your CL is merged, your CL will be automatically uploaded to ufs staging. So your caller can also first try staging service (staging.ufs.api.dev.cr) if you want.",
+      "parentUuid": "ad8eab16_0261bc72",
+      "revId": "2b84ceef06b4f28f5e442d17cd6548ab90dde607",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cf33ad85_87932821",
