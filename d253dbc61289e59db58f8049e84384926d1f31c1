@@ -16,6 +16,24 @@
       "message": "Nit: Please add some description for why this change is needed. Also the bug link is broken, it should be b/242606584",
       "revId": "d253dbc61289e59db58f8049e84384926d1f31c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad47dc31_9c8130bc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2022-08-16T19:42:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "405bbb4b_db5a656e",
+      "revId": "d253dbc61289e59db58f8049e84384926d1f31c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
