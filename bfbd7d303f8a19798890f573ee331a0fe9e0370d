@@ -33,6 +33,40 @@
       "message": "Garry, FYI, the legacy logic that is being migrated to Paris in this CL is:\n\nhttp://cs/master-arc-dev/external/autotest/server/cros/servo/keyboard/servo_keyboard_flasher.py;l\u003d61;rcl\u003dc411bc3f80318f4becad123ea7cfe0ce690acdae\n\n",
       "revId": "bfbd7d303f8a19798890f573ee331a0fe9e0370d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46bfa9db_bacf9fae",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/keyboard_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-08-16T00:43:49Z",
+      "side": 1,
+      "message": "Using this path may not thread safe(e.g. if multiple bots on a drone try to write/access this file in parallel). Consider create a temp dir/file in LogRoot(which should be dedicate to a particular task).",
+      "revId": "bfbd7d303f8a19798890f573ee331a0fe9e0370d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c63c6a0_f14d1958",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/keyboard_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-08-16T00:43:49Z",
+      "side": 1,
+      "message": "I don\u0027t see we get data from data/keyboard.hex, am I missing something here?",
+      "revId": "bfbd7d303f8a19798890f573ee331a0fe9e0370d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
