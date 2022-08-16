@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b202bf00_81aff2f7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2022-08-16T07:02:54Z",
+      "side": 1,
+      "message": "Hi Patrick, this CL implemented the platform schema descibed in \"Detailed design \u003e Standard Builder \u003e Platform\" in https://docs.google.com/document/d/1w5PcXBIc2rkeiojv3kJKIsiuWw6awDn37oB6HKW07tY/edit?resourcekey\u003d0-cPFsn-wuXC_vKEEXRBZAXw#heading\u003dh.vewecav3vhlm \n\nThe code is still in a very early stage and not used in any place so the lacking of tests is expected since we are still constantly changing some of the design. Feel free to redirect it to anyone else if you don\u0027t have time, thanks :)",
+      "revId": "8a42149a74832707e806dfaf5a1aeffcaf73d080",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
