@@ -33,6 +33,24 @@
       "message": "defaultExcludePrefixes is now empty, whereas before we are also excluding runtime for mac package, would this be fine?",
       "revId": "179212b289e2e92bdb3ef641a708fa26b1120d16",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3adeb0fb_7343a8bb",
+        "filename": "go/src/infra/cmd/mac_toolchain/package.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2022-08-16T15:24:07Z",
+      "side": 1,
+      "message": "`XcodeIOSSimulatorRuntimeRelPath`[1] is a path under one of the paths in `iosPrefixes`, which are already excluded in mac, so this should be fine.\n\n[1] https://source.chromium.org/chromium/chromium/src/+/main:ios/build/bots/scripts/xcode_util.py;drc\u003de0460cfd0502c24cb774384cf322fad31e3f19f6;l\u003d16",
+      "parentUuid": "b762ce3b_f6097812",
+      "revId": "179212b289e2e92bdb3ef641a708fa26b1120d16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
