@@ -23,6 +23,7 @@ const FailuresTableHead = ({
     <TableHead data-testid="failure_table_head">
       <TableRow>
         <TableCell></TableCell>
+        <TableCell></TableCell>
         <TableCell
           sortDirection={sortMetric === 'presubmitRejects' ? (isAscending ? 'asc' : 'desc') : false}
           sx={{ cursor: 'pointer' }}>
