@@ -16,6 +16,23 @@
       "message": "ptal",
       "revId": "179212b289e2e92bdb3ef641a708fa26b1120d16",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b762ce3b_f6097812",
+        "filename": "go/src/infra/cmd/mac_toolchain/package.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1540893
+      },
+      "writtenOn": "2022-08-16T15:03:18Z",
+      "side": 1,
+      "message": "defaultExcludePrefixes is now empty, whereas before we are also excluding runtime for mac package, would this be fine?",
+      "revId": "179212b289e2e92bdb3ef641a708fa26b1120d16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
