@@ -20,6 +20,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "660643f9_cc55d023",
+        "filename": "go/src/infra/cros/recovery/config/android_repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2022-08-16T18:01:53Z",
+      "side": 1,
+      "message": "android_device_in_fastboot_mode fails (returns error) if device is not in fastboot mode. Should android_device_in_fastboot_mode exec be a condition for this action?",
+      "range": {
+        "startLine": 266,
+        "startChar": 0,
+        "endLine": 266,
+        "endChar": 39
+      },
+      "revId": "ff0a832deb03b70bcb7601a7de9c33a5db7243e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37802c2b_852a1b71",
+        "filename": "go/src/infra/cros/recovery/internal/components/adb/fastboot.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2022-08-16T18:01:53Z",
+      "side": 1,
+      "message": "Adb package does not seem the right place for running fastboot tool.\nPlease consider creation of a separate package. Or create a ticket along with TODO to re-organize the package (e.g. android/adb, android/fastboot). The second option seems better to me.",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 11
+      },
+      "revId": "ff0a832deb03b70bcb7601a7de9c33a5db7243e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3f3cd506_65e10dad",
         "filename": "go/src/infra/cros/recovery/internal/components/adb/fastboot.go",
         "patchSetId": 2
@@ -37,6 +83,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "03694959_85a00efc",
+        "filename": "go/src/infra/cros/recovery/internal/components/adb/fastboot.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2022-08-16T18:01:53Z",
+      "side": 1,
+      "message": "Please consider renaming to `IsDeviceInFastbootMode(...) error {}`",
+      "range": {
+        "startLine": 17,
+        "startChar": 5,
+        "endLine": 17,
+        "endChar": 25
+      },
+      "revId": "ff0a832deb03b70bcb7601a7de9c33a5db7243e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a480c829_835763bb",
         "filename": "go/src/infra/cros/recovery/internal/components/adb/fastboot.go",
         "patchSetId": 2
@@ -48,6 +117,29 @@
       "writtenOn": "2022-08-16T17:10:13Z",
       "side": 1,
       "message": "Will it be possible to add godoc here?",
+      "revId": "ff0a832deb03b70bcb7601a7de9c33a5db7243e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "deafb114_042cd35c",
+        "filename": "go/src/infra/cros/recovery/internal/components/adb/harness.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2022-08-16T18:01:53Z",
+      "side": 1,
+      "message": "Is there any documentation on such device behavior?",
+      "range": {
+        "startLine": 36,
+        "startChar": 4,
+        "endLine": 36,
+        "endChar": 72
+      },
       "revId": "ff0a832deb03b70bcb7601a7de9c33a5db7243e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
