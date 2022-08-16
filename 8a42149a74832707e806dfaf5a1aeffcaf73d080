@@ -16,6 +16,40 @@
       "message": "Hi Patrick, this CL implemented the platform schema descibed in \"Detailed design \u003e Standard Builder \u003e Platform\" in https://docs.google.com/document/d/1w5PcXBIc2rkeiojv3kJKIsiuWw6awDn37oB6HKW07tY/edit?resourcekey\u003d0-cPFsn-wuXC_vKEEXRBZAXw#heading\u003dh.vewecav3vhlm \n\nThe code is still in a very early stage and not used in any place so the lacking of tests is expected since we are still constantly changing some of the design. Feel free to redirect it to anyone else if you don\u0027t have time, thanks :)",
       "revId": "8a42149a74832707e806dfaf5a1aeffcaf73d080",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31e9903c_01f2deed",
+        "filename": "go/src/infra/libs/cipkg/utilities/platform.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-08-16T08:04:31Z",
+      "side": 1,
+      "message": "nit: it would be nice to have some comments for publically exposed types and methods.",
+      "revId": "8a42149a74832707e806dfaf5a1aeffcaf73d080",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de54bb42_73736d62",
+        "filename": "go/src/infra/tools/pkgbuild/cmd/edge/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-08-16T08:04:31Z",
+      "side": 1,
+      "message": "nit: should there be some sort of unit test coverage over this parsing method? (if so, maybe better moved out of this main.go file?)",
+      "revId": "8a42149a74832707e806dfaf5a1aeffcaf73d080",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
