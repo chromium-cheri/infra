@@ -16,6 +16,63 @@
       "message": "Refactored and added unit tests",
       "revId": "ac0f336a226bbdd827886a03d49a52568903a9af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ff24f2a_35f4fa6f",
+        "filename": "go/src/infra/appengine/gofindit/server/analysis_result_queries.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-08-16T23:54:07Z",
+      "side": 1,
+      "message": "I think we should put a comment here that if the build is not found, it will return (nil, nil), since it is a bit non-obvious.",
+      "revId": "ac0f336a226bbdd827886a03d49a52568903a9af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94bf2009_330bbfee",
+        "filename": "go/src/infra/appengine/gofindit/server/analysis_result_queries.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-08-16T23:54:07Z",
+      "side": 1,
+      "message": "I think we should check for err here too",
+      "revId": "ac0f336a226bbdd827886a03d49a52568903a9af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bff467b3_d8a1fa53",
+        "filename": "go/src/infra/appengine/gofindit/server/analysis_result_queries.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-08-16T23:54:07Z",
+      "side": 1,
+      "message": "nit: use",
+      "range": {
+        "startLine": 49,
+        "startChar": 14,
+        "endLine": 49,
+        "endChar": 18
+      },
+      "revId": "ac0f336a226bbdd827886a03d49a52568903a9af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
