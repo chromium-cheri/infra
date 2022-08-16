@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0c655a65_1634ae8e",
+        "filename": "go/src/infra/cros/recovery/config/android_repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-08-16T21:22:26Z",
+      "side": 1,
+      "message": "\"Reboot device if in fastboot mode\" served as an recoverAction, so if we use `android_device_in_fastboot_mode` as a condition, it won\u0027t fail the underlying action if the device is not in fastboot mode, thus trigger an unnecessary re-verify.",
+      "parentUuid": "660643f9_cc55d023",
+      "range": {
+        "startLine": 266,
+        "startChar": 0,
+        "endLine": 266,
+        "endChar": 39
+      },
+      "revId": "ff0a832deb03b70bcb7601a7de9c33a5db7243e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "37802c2b_852a1b71",
         "filename": "go/src/infra/cros/recovery/internal/components/adb/fastboot.go",
         "patchSetId": 2
@@ -54,6 +78,30 @@
       "writtenOn": "2022-08-16T18:01:53Z",
       "side": 1,
       "message": "Adb package does not seem the right place for running fastboot tool.\nPlease consider creation of a separate package. Or create a ticket along with TODO to re-organize the package (e.g. android/adb, android/fastboot). The second option seems better to me.",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 11
+      },
+      "revId": "ff0a832deb03b70bcb7601a7de9c33a5db7243e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ca3bd2a_584d0385",
+        "filename": "go/src/infra/cros/recovery/internal/components/adb/fastboot.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-08-16T21:22:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "37802c2b_852a1b71",
       "range": {
         "startLine": 5,
         "startChar": 0,
@@ -104,6 +152,48 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "20db549d_b04d1881",
+        "filename": "go/src/infra/cros/recovery/internal/components/adb/fastboot.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-08-16T21:22:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f3cd506_65e10dad",
+      "revId": "ff0a832deb03b70bcb7601a7de9c33a5db7243e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8aac4c9_24f3e4ad",
+        "filename": "go/src/infra/cros/recovery/internal/components/adb/fastboot.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-08-16T21:22:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03694959_85a00efc",
+      "range": {
+        "startLine": 17,
+        "startChar": 5,
+        "endLine": 17,
+        "endChar": 25
+      },
+      "revId": "ff0a832deb03b70bcb7601a7de9c33a5db7243e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a480c829_835763bb",
@@ -121,6 +211,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9de5167_460e35f1",
+        "filename": "go/src/infra/cros/recovery/internal/components/adb/fastboot.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-08-16T21:22:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a480c829_835763bb",
+      "revId": "ff0a832deb03b70bcb7601a7de9c33a5db7243e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "deafb114_042cd35c",
@@ -134,6 +242,30 @@
       "writtenOn": "2022-08-16T18:01:53Z",
       "side": 1,
       "message": "Is there any documentation on such device behavior?",
+      "range": {
+        "startLine": 36,
+        "startChar": 4,
+        "endLine": 36,
+        "endChar": 72
+      },
+      "revId": "ff0a832deb03b70bcb7601a7de9c33a5db7243e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d8b5fd6_ed2c0ec9",
+        "filename": "go/src/infra/cros/recovery/internal/components/adb/harness.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-08-16T21:22:26Z",
+      "side": 1,
+      "message": "No, this is discovered on recent repair tasks, and it causes Android repair flaky.",
+      "parentUuid": "deafb114_042cd35c",
       "range": {
         "startLine": 36,
         "startChar": 4,
