@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "2448897f_24b9ff6f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-08-16T23:15:43Z",
+      "side": 1,
+      "message": "Sorry, didn\u0027t aware there is already a bug and assigned to you. Yea it looks like the same problem, basically when there are too many USB drive mounted on labstation the new mount may fail which confuse the auto-repair to think the USB drive is bad.",
+      "parentUuid": "d640fd70_428a5d75",
+      "range": {
+        "startLine": 17,
+        "startChar": 4,
+        "endLine": 17,
+        "endChar": 8
+      },
+      "revId": "9f091774503d4e2e3f0c401279a1c210b173ed5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "370c1d7d_943189e7",
