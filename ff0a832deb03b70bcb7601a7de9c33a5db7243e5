@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "58d6949b_a5255ba4",
+        "filename": "go/src/infra/cros/recovery/config/android_repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2022-08-16T22:06:31Z",
+      "side": 1,
+      "message": "I am still not clear. According to the doc string \"Reboot the device via fastboot if the device is in fastboot mode.\", The action should be executed only if device is in fastboot mode. However, `android_device_in_fastboot_mode` is a dependency. If a device is not in fastboot mode, this exec fails which causes entire recovery to fail as well. Device will be left in \"needs_repair\" state. Is it a desirable output?",
+      "parentUuid": "0c655a65_1634ae8e",
+      "range": {
+        "startLine": 266,
+        "startChar": 0,
+        "endLine": 266,
+        "endChar": 39
+      },
+      "revId": "ff0a832deb03b70bcb7601a7de9c33a5db7243e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "37802c2b_852a1b71",
         "filename": "go/src/infra/cros/recovery/internal/components/adb/fastboot.go",
         "patchSetId": 2
