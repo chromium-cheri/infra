@@ -20,6 +20,57 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "00bcbe87_a5846bb7",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/components/failures_table/failures_table.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-08-16T06:15:47Z",
+      "side": 1,
+      "message": "make this an optional parameter by giving it a default value of an empty array",
+      "revId": "cc96301a7d71d3b0948c5283c6a77d0415c0dfbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a67968b_bd03483e",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/components/failures_table/failures_table_group/failures_table_rows/failures_table_rows.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-08-16T06:15:47Z",
+      "side": 1,
+      "message": "nit: move link creation to a function",
+      "revId": "cc96301a7d71d3b0948c5283c6a77d0415c0dfbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6d00360_677ff2c0",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/components/failures_table/failures_table_group/failures_table_rows/failures_table_rows.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-08-16T06:15:47Z",
+      "side": 1,
+      "message": "nit: new line after `\u003e` and before `History` and remove the space before `\u003e` and a new line for `\u003c/Link\u003e`",
+      "revId": "cc96301a7d71d3b0948c5283c6a77d0415c0dfbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4de167cb_978429c9",
         "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/tools/failures_tools.ts",
         "patchSetId": 3
