@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b3adb0b_cbdafe4a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-08-16T03:34:04Z",
+      "side": 1,
+      "message": "Garry, can you please review this?\n\nThis CL migrates the badblocks based storage audit. The corresponding legacy audit is: http://cs/chromeos_public/src/third_party/labpack/files/server/cros/storage/storage_validate.py;l\u003d116;rcl\u003d41755e2e654a4a74e7fcf7a11dcc9c08ed470b84\n\nThe smart storage based audit had already been completed. This CL completes the badblocks piece.\n\nPlease let me know if you need me to break this into smaller CLs for ease of review.\n",
+      "revId": "77c243f5ebdc702d9e8011ade3d043aeaec23fed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
