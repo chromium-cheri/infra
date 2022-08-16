@@ -69,6 +69,24 @@
       "parentUuid": "b762ce3b_f6097812",
       "revId": "179212b289e2e92bdb3ef641a708fa26b1120d16",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e728aa6f_1b644ac5",
+        "filename": "go/src/infra/cmd/mac_toolchain/package.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2022-08-16T15:42:11Z",
+      "side": 1,
+      "message": "`const XcodeIOSSimulatorRuntimeRelPath \u003d \"Contents/Developer/Platforms/iPhoneOS.platform/Library/Developer/CoreSimulator/Profiles/Runtimes\"` is a subfolder in ```var iosPrefixes \u003d []string{\n\t\"Contents/Developer/Platforms/iPhoneOS.platform/Library/Developer/CoreSimulator\",\n\t\"Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs\",\n}```\n\nSo it\u0027s not necessary to add that.",
+      "parentUuid": "5b4cadcd_79cc8b1a",
+      "revId": "179212b289e2e92bdb3ef641a708fa26b1120d16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
