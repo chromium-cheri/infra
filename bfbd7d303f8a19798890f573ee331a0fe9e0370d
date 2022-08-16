@@ -90,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fa21d1ee_bdb90fab",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/keyboard_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-08-16T22:32:16Z",
+      "side": 1,
+      "message": "Thanks.\n\nCongbin, for context, in legacy repair, this file keyboard.hex is a part of the library itself, and it copied over to the DUT: http://cs/chromeos_public/src/third_party/labpack/files/server/cros/servo/keyboard/servo_keyboard_flasher.py;l\u003d80;rcl\u003d93a7ffe0fc7fafafd82629952564d836f8ca0b08\n\nHowever, in Paris, the file will be embedded in the binary, and we need to copy it over to the DUT. The size of keyboard.hex is ~13K.",
+      "parentUuid": "4504fe0c_8e7bd686",
+      "revId": "bfbd7d303f8a19798890f573ee331a0fe9e0370d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4c63c6a0_f14d1958",
         "filename": "go/src/infra/cros/recovery/internal/execs/cros/keyboard_execs.go",
         "patchSetId": 2
