@@ -466,6 +466,7 @@ func processMachineUpdateMask(ctx context.Context, oldMachine, machine *ufspb.Ma
 			oldMachine.GetAttachedDevice().BuildTarget = machine.GetAttachedDevice().GetBuildTarget()
 		case "admModel":
 			oldMachine.GetAttachedDevice().Model = machine.GetAttachedDevice().GetModel()
+			// XXXXXXXXXXXXXXX
 		}
 	}
 	// For partial update, validate kvm interface just before updating in case
