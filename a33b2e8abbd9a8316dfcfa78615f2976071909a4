@@ -16,6 +16,23 @@
       "message": "Sorry my bad, forgot to re-run test after copy the same action to deep repair config, it should be good now.",
       "revId": "a33b2e8abbd9a8316dfcfa78615f2976071909a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb643c2c_f2dbc337",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-08-17T20:46:27Z",
+      "side": 1,
+      "message": "LGTM ",
+      "revId": "a33b2e8abbd9a8316dfcfa78615f2976071909a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
