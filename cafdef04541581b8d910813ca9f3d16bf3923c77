@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8db9a323_332297a2",
+        "filename": "go/src/infra/appengine/gofindit/frontend/ui/src/components/heuristic_analysis_table/heuristic_analysis_table_row/heuristic_analysis_table_row.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-08-17T01:29:28Z",
+      "side": 1,
+      "message": "that is still not a good way to generate the keys, using this index will still cause issues if React tries to replace or update a row, it might cause a full rerender at some point, you can use something like `nanoid`",
+      "revId": "cafdef04541581b8d910813ca9f3d16bf3923c77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
