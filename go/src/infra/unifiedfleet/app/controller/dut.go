@@ -21,6 +21,7 @@ import (
 
 	iv2api "infra/appengine/cros/lab_inventory/api/v1"
 	"infra/cros/hwid"
+	"infra/libs/fleet/boxster/swarming"
 	"infra/libs/skylab/common/heuristics"
 	ufspb "infra/unifiedfleet/api/v1/models"
 	ufsdevice "infra/unifiedfleet/api/v1/models/chromeos/device"
@@ -977,7 +978,33 @@ func getSchedulableLabels(ctx context.Context, machine *ufspb.Machine, enableBox
 	if !enableBoxsterFlag {
 		return nil, nil
 	}
-	return nil, status.Errorf(codes.Unimplemented, "getSchedulableLabels not yet implemented")
+	attrs, err := ListDutAttributes(ctx, false)
+	if err != nil {
+		return nil, err
+	}
+
+	fcId, err := configuration.GenerateFCIdFromCrosMachine(machine)
+	if err != nil {
+		return nil, err
+	}
+
+	fc, err := configuration.GetFlatConfig(ctx, fcId)
+	if err != nil {
+		return nil, err
+	}
+
+	allLabels := make([]string, 0)
+	for _, dutAttr := range attrs {
+		labels, err := swarming.ConvertAll(dutAttr, fc)
+		if err != nil {
+			logging.Errorf(ctx, "Could not get label string for %s %s: %s", fcId, dutAttr.GetId().GetValue(), err)
+			continue
+		}
+		allLabels = append(allLabels, labels...)
+	}
+
+	logging.Debugf(ctx, "UFS schedulable labels:\n %+v ", allLabels)
+	return allLabels, nil
 }
 
 func getInventoryV2Client(ctx context.Context) (external.CrosInventoryClient, error) {
