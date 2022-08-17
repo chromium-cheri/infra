@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab713319_0e757b02",
+        "filename": "go/src/infra/libs/cipkg/utilities/platform.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2022-08-17T08:06:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "31e9903c_01f2deed",
+      "revId": "8a42149a74832707e806dfaf5a1aeffcaf73d080",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "de54bb42_73736d62",
@@ -48,6 +66,24 @@
       "writtenOn": "2022-08-16T08:04:31Z",
       "side": 1,
       "message": "nit: should there be some sort of unit test coverage over this parsing method? (if so, maybe better moved out of this main.go file?)",
+      "revId": "8a42149a74832707e806dfaf5a1aeffcaf73d080",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fd5a7ac_138821ea",
+        "filename": "go/src/infra/tools/pkgbuild/cmd/edge/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2022-08-17T08:06:57Z",
+      "side": 1,
+      "message": "Not sure...This is a temporary solution (for manual testing purpose) to make it work with cipd platform. Ideally we shouldn\u0027t pass cipd platform to this build system anyway. Leave it for now since there is a high chance that it will be moved into recipes.",
+      "parentUuid": "de54bb42_73736d62",
       "revId": "8a42149a74832707e806dfaf5a1aeffcaf73d080",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
