@@ -1138,9 +1138,9 @@ func crosRepairActions() map[string]*Action {
 			},
 			Conditions: []string{
 				"Stable version image is missing from servo usbkey",
+				"dut_servo_host_present",
 			},
 			Dependencies: []string{
-				"dut_servo_host_present",
 				"servo_servod_echo_host",
 			},
 			ExecName:    "servo_download_image_to_usb",
@@ -1153,9 +1153,9 @@ func crosRepairActions() map[string]*Action {
 			},
 			Conditions: []string{
 				"Stable version image is missing from servo usbkey",
+				"dut_servo_host_present",
 			},
 			Dependencies: []string{
-				"dut_servo_host_present",
 				"servo_servod_echo_host",
 			},
 			ExecName:               "servo_download_image_to_usb",
