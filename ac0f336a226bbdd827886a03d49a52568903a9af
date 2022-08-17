@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f94fa954_95f10964",
+        "filename": "go/src/infra/appengine/gofindit/server/analysis_result_queries.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-08-17T00:29:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ff24f2a_35f4fa6f",
+      "revId": "ac0f336a226bbdd827886a03d49a52568903a9af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "94bf2009_330bbfee",
@@ -52,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e01f1d8_d0cc7239",
+        "filename": "go/src/infra/appengine/gofindit/server/analysis_result_queries.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-08-17T00:29:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "94bf2009_330bbfee",
+      "revId": "ac0f336a226bbdd827886a03d49a52568903a9af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bff467b3_d8a1fa53",
@@ -65,6 +101,30 @@
       "writtenOn": "2022-08-16T23:54:07Z",
       "side": 1,
       "message": "nit: use",
+      "range": {
+        "startLine": 49,
+        "startChar": 14,
+        "endLine": 49,
+        "endChar": 18
+      },
+      "revId": "ac0f336a226bbdd827886a03d49a52568903a9af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "069175f3_daa43f22",
+        "filename": "go/src/infra/appengine/gofindit/server/analysis_result_queries.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-08-17T00:29:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bff467b3_d8a1fa53",
       "range": {
         "startLine": 49,
         "startChar": 14,
