@@ -880,6 +880,14 @@ func servoRepairPlan() *Plan {
 				},
 				ExecName: "sample_fail",
 			},
+			"Is servo v4 and not v4p1": {
+				Docs: []string{
+					"Verify that a servo has version v4 and not v4p1.",
+				},
+				Conditions:    []string{},
+				ExecName:      "servo_has_servo_version",
+				ExecExtraArgs: []string{"v4"},
+			},
 			"Is servo_v4(p1) with type-a connector": {
 				Docs: []string{
 					"Verify whether servo V4(p1) device is connect to DUT using Type-A connection.",
@@ -1502,8 +1510,6 @@ func servoRepairPlan() *Plan {
 					"Try to reset network controller of servo_v4p1 when smart usbhub not present.",
 				},
 				Conditions: []string{
-					// TODO(gregorynisbet): Can we make the servo v4p1 condition less strict?
-					"Is servo_v4(p1) used with type-c connector",
 					"Is not servo_v3",
 					"SmartHub is not present in setup",
 				},
