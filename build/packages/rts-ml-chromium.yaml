@@ -21,4 +21,6 @@ install_mode: copy
 root: ../../go/bin
 data:
   - file: rts-ml-chromium${exe_suffix}
+  - file: ml_cli_logit.py
+  - file: .vpython3
   - version_file: .versions/rts-ml-chromium${exe_suffix}.cipd_version
