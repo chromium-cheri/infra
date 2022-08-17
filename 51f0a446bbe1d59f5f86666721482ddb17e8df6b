@@ -33,6 +33,24 @@
       "message": "It can be placed before `Stable version image is missing from servo usbkey` as it is meaningless to do that check if the setup is servoless.",
       "revId": "51f0a446bbe1d59f5f86666721482ddb17e8df6b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df3f2c5e_31e40f7c",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1141,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-08-17T21:38:21Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a28bf18f_b6554613",
+      "revId": "51f0a446bbe1d59f5f86666721482ddb17e8df6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
