@@ -212,7 +212,11 @@ func loadConfiguration(ctx context.Context, dut *tlw.Dut, args *RunArgs) (rc *co
 			return nil, errors.Reason("load configuration: expected config to be provided for custom tasks").Err()
 		}
 		// Get default configuration if not provided.
-		if c, err := defaultConfiguration(args.TaskName, dut.SetupType); err != nil {
+		isBetty := false
+		if board := dut.GetChromeos().GetBoard(); board == "betty" {
+			isBetty = true
+		}
+		if c, err := defaultConfiguration(args.TaskName, dut.SetupType, isBetty); err != nil {
 			return nil, errors.Annotate(err, "load configuration").Err()
 
 		} else if cv, err := config.Validate(ctx, c, execs.Exist); err != nil {
@@ -231,7 +235,7 @@ func loadConfiguration(ctx context.Context, dut *tlw.Dut, args *RunArgs) (rc *co
 
 // ParsedDefaultConfiguration returns parsed default configuration for requested task and setup.
 func ParsedDefaultConfiguration(ctx context.Context, tn tasknames.TaskName, ds tlw.DUTSetupType) (*config.Configuration, error) {
-	if c, err := defaultConfiguration(tn, ds); err != nil {
+	if c, err := defaultConfiguration(tn, ds, false); err != nil {
 		return nil, errors.Annotate(err, "parse default configuration").Err()
 	} else if cv, err := config.Validate(ctx, c, execs.Exist); err != nil {
 		return nil, errors.Annotate(err, "parse default configuration").Err()
@@ -252,7 +256,10 @@ func parseConfiguration(ctx context.Context, cr io.Reader) (*config.Configuratio
 }
 
 // defaultConfiguration provides configuration based on type of setup and task name.
-func defaultConfiguration(tn tasknames.TaskName, ds tlw.DUTSetupType) (*config.Configuration, error) {
+func defaultConfiguration(tn tasknames.TaskName, ds tlw.DUTSetupType, isBetty bool) (*config.Configuration, error) {
+	if isBetty {
+		return config.BettyFakeRepairConfig(), nil
+	}
 	switch tn {
 	case tasknames.Recovery:
 		switch ds {
