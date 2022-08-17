@@ -134,7 +134,7 @@ func ImportPublicBoardsAndModels(ctx context.Context, goldenEyeDevices *ufspb.Go
 }
 
 func getValidPublicTestNames() []string {
-	return []string{"tast.lacros"}
+	return []string{"tast.lacros", "chromium"}
 }
 
 func validatePublicBoardModel(ctx context.Context, board string, model string) error {
