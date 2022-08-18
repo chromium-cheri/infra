@@ -16,6 +16,24 @@
       "message": "We have existing section of code for detecting specific servo versions:\nhttp://cs/chromium_infra/go/src/infra/cros/recovery/internal/execs/servo/servo_types_execs.go;l\u003d36;rcl\u003dad810ab271e1066105e1e5735eb1371674c616c4\n\nI would recommend to add a method there for servo v4p1 so that there is uniformity in the say we detect servo version in all places.",
       "revId": "d7c9d1f1ab0a09a675ae679cf221636e74a0f783",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3977e874_aa8a9b68",
+        "filename": "go/src/infra/cros/recovery/config/config_servo.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 887,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-08-18T18:50:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e3181595_e2692fc6",
+      "revId": "d7c9d1f1ab0a09a675ae679cf221636e74a0f783",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
