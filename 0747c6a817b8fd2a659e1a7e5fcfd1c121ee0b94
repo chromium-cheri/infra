@@ -33,6 +33,24 @@
       "message": "We have a function for getting the servo type:\nhttp://cs/chromium_infra/go/src/infra/cros/recovery/internal/execs/servo/servo.go;l\u003d74;rcl\u003d1d89f0d23fe4a54a4941fe6a304a41ec71b64074\n\nCan we reuse that here?",
       "revId": "0747c6a817b8fd2a659e1a7e5fcfd1c121ee0b94",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f826b817_98394a0b",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_version_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-08-18T18:50:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e7bb3a2_bdbe7fa7",
+      "revId": "0747c6a817b8fd2a659e1a7e5fcfd1c121ee0b94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
