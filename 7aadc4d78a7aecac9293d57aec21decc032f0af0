@@ -39,6 +39,30 @@
       },
       "revId": "7aadc4d78a7aecac9293d57aec21decc032f0af0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c60ce6f7_6e400ea4",
+        "filename": "go/src/infra/cmd/shivas/cmdhelp/description.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 2221,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-08-18T23:30:16Z",
+      "side": 1,
+      "message": "Ack, I think some of the other commands would also need fixing, I\u0027ll do a check over all of them later",
+      "parentUuid": "98211df8_2274b64f",
+      "range": {
+        "startLine": 2221,
+        "startChar": 38,
+        "endLine": 2221,
+        "endChar": 47
+      },
+      "revId": "7aadc4d78a7aecac9293d57aec21decc032f0af0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
