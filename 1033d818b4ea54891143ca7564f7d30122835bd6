@@ -16,6 +16,24 @@
       "message": "One more thing, could you split PARIS change(actual just this file) to another CL? So that you can land PARIS change after UFS change lives, otherwise it may break PARIS as they\u0027re on different release process.",
       "revId": "1033d818b4ea54891143ca7564f7d30122835bd6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7d13acc_9c3d2f02",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/dutinfo/dutinfo.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1360284
+      },
+      "writtenOn": "2022-08-18T23:25:28Z",
+      "side": 1,
+      "message": "I tried to split it out but the second CL isn\u0027t being given a change-id. And when I try to upload it just squashed the CLs together. Is there some manual way to generate a change-id for a CL? In platform development the change-id is auto generated.",
+      "parentUuid": "0a2fc788_6b2e0fd9",
+      "revId": "1033d818b4ea54891143ca7564f7d30122835bd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
