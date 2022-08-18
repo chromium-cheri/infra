@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7e29c53_c5e60bdc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-08-18T06:22:31Z",
+      "side": 1,
+      "message": "We have an implementation for servo versions V3, V4 etc in:\nhttp://cs/chromium_infra/go/src/infra/cros/recovery/internal/components/servo/servo_type.go;l\u003d60;rcl\u003d1d89f0d23fe4a54a4941fe6a304a41ec71b64074\n\nThis is used in execs such as:\nhttp://cs/chromium_infra/go/src/infra/cros/recovery/internal/execs/servo/servo_types_execs.go;l\u003d36;rcl\u003d1d89f0d23fe4a54a4941fe6a304a41ec71b64074\n\nPerhaps analogous implementation for servoV4P1 will be better since we already do it for other types of servo.",
+      "revId": "9c9a3a0fcb42ce9dbce68ff8e5ccf6cba1ae8854",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
