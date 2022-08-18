@@ -110,36 +110,44 @@ func GetLabelValuesStr(jsonGetPath string, pm proto.Message) (string, error) {
 	return ConstructLabelValuesString(labelVals)
 }
 
-// ConstructLabelValuesString takes label values and returns them as a string.
+// ParseLabelValuesToArray takes label values and returns a string array.
 //
 // It takes an interface of label values parsed from a json object and returns a
-// comma-separated string of the values. The interfaces supported are primitive
-// types and iterable interfaces.
-func ConstructLabelValuesString(labelVals interface{}) (string, error) {
-	var rsp string
+// an array of the values casted to string. The interfaces supported are
+// primitive types and iterable interfaces.
+func ParseLabelValuesToArray(labelVals interface{}) ([]string, error) {
+	var rsp []string
 	switch x := labelVals.(type) {
 	case []interface{}:
-		valsArr := []string{}
 		for _, i := range x {
 			i, ok := i.(string)
 			if !ok {
-				return "", fmt.Errorf("cannot cast to string: %s", i)
+				return []string{}, fmt.Errorf("cannot cast to string: %s", i)
 			}
-			valsArr = append(valsArr, i)
+			rsp = append(rsp, i)
 		}
-		rsp = strings.Join(valsArr, ",")
 	case bool:
-		rsp = strconv.FormatBool(labelVals.(bool))
+		rsp = append(rsp, strconv.FormatBool(labelVals.(bool)))
 	case float64:
-		rsp = strconv.FormatFloat(labelVals.(float64), 'f', -1, 64)
+		rsp = append(rsp, strconv.FormatFloat(labelVals.(float64), 'f', -1, 64))
 	default:
 		var ok bool
-		rsp, ok = labelVals.(string)
+		val, ok := labelVals.(string)
 		if !ok {
-			return "", fmt.Errorf("cannot cast to string: %s", rsp)
+			return []string{}, fmt.Errorf("cannot cast to string: %s", val)
 		}
+		rsp = append(rsp, val)
 	}
 	return rsp, nil
+}
+
+// ConstructLabelValuesString takes label values and returns them as a string.
+//
+// It takes an interface of label values parsed from a json object and returns a
+// comma-separated string of the values.
+func ConstructLabelValuesString(labelVals interface{}) (string, error) {
+	valsArr, err := ParseLabelValuesToArray(labelVals)
+	return strings.Join(valsArr, ","), err
 }
 
 // ConstructJsonPaths returns config paths defined by a DutAttribute.
