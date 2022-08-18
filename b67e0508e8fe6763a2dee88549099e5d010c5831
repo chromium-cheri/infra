@@ -85,6 +85,24 @@
       "parentUuid": "4bfbf877_53107aa6",
       "revId": "b67e0508e8fe6763a2dee88549099e5d010c5831",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa5a369b_163356a7",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/dutinfo/dutinfo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-08-18T20:48:13Z",
+      "side": 1,
+      "message": "Oh, `getUFSLabDataFromSpecs` converts a tlw.Dut(Paris format) to LabData(UFS format) while `adaptUfsLabstationToTLWDut` converts LabData to tlw.Dut. The former called while PARIS update DUT data to UFS and later is called when PARIS read DUT data from UFS.",
+      "parentUuid": "62ee14d9_071321ea",
+      "revId": "b67e0508e8fe6763a2dee88549099e5d010c5831",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
