@@ -16,6 +16,24 @@
       "message": "This will affect build_plan_generator as well, any concerns with that?",
       "revId": "8a761317b830eb759d42d6c7a240a598c982a761",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "efb61bfc_374055d3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2022-08-18T15:17:36Z",
+      "side": 1,
+      "message": "Thanks for raising this concern. I think only CQ uses the build_plan_genarator at this point, so let\u0027s just check some staging-cq-orchs before releasing this change to prod.",
+      "parentUuid": "f59cac50_8ffdf05f",
+      "revId": "8a761317b830eb759d42d6c7a240a598c982a761",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
