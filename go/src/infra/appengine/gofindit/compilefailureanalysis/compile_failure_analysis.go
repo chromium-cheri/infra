@@ -86,14 +86,17 @@ func AnalyzeFailure(
 	return analysis, nil
 }
 
-func verifyHeuristicResults(c context.Context, heuristicAnalysis *gfim.CompileHeuristicAnalysis, failedBuildId int64) error {
+func verifyHeuristicResults(c context.Context, heuristicAnalysis *gfim.CompileHeuristicAnalysis, failedBuildID int64, analysisID int64) error {
 	// TODO (nqmtuan): Move the verification into a task queue
 	suspects, err := getHeuristicSuspectsToVerify(c, heuristicAnalysis)
 	if err != nil {
 		return err
 	}
 	for _, suspect := range suspects {
-		culpritverification.VerifyCulprit(c, &suspect.GitilesCommit, failedBuildId)
+		err := culpritverification.VerifySuspect(c, suspect, failedBuildID, analysisID)
+		if err != nil {
+			return err
+		}
 	}
 	return nil
 }
