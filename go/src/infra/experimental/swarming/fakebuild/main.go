@@ -260,7 +260,10 @@ func waitChildBuilds(ctx context.Context, bbClient bbpb.BuildsClient, buildIds [
 		return nil
 	}
 
-	for idx := 0; idx < 100; idx++ {
+	step, ctx := build.StartStep(ctx, "wait children")
+	defer func() { step.End(nil) }()
+
+	for idx := 0; idx < 200; idx++ {
 		endedBuilds, err := waitOnce(ctx, bbClient, buildIds, cbs, idx)
 		if err != nil {
 			return err
