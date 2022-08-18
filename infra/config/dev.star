@@ -547,4 +547,4 @@ fakebuild_search_builder("fake-search", 100, 10, 2, 10, True)
 fakebuild_search_builder("fake-search-no-bn", 100, 10, 2, 10, False)
 
 fakebuild_tree_builder("fake-tree-2", 20, 2, "fake-search", 2, 10, True)
-fakebuild_tree_builder("fake-tree-2-no-bn", 20, 2, "fake-search-no-bn", 2, 10, False, wait_for_children = True)
+fakebuild_tree_builder("fake-tree-2-no-bn", 20, 2, "fake-search-no-bn", 2, 60, False, wait_for_children = True)
