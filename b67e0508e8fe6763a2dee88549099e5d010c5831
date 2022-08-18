@@ -103,6 +103,24 @@
       "parentUuid": "62ee14d9_071321ea",
       "revId": "b67e0508e8fe6763a2dee88549099e5d010c5831",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "038fbb3b_1b750b7b",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/dutinfo/dutinfo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1360284
+      },
+      "writtenOn": "2022-08-18T22:40:13Z",
+      "side": 1,
+      "message": "Ok I think I understand now, although the RO_VPD data isn\u0027t applicable to labstation devices. I think it this belongs in adaptUfsDutToTLWDut instead of adaptUfsLabstationToTLWDut.",
+      "parentUuid": "aa5a369b_163356a7",
+      "revId": "b67e0508e8fe6763a2dee88549099e5d010c5831",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
