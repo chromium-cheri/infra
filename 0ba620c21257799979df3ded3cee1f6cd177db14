@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ca0dd35_1066fbe8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-08-18T23:24:25Z",
+      "side": 1,
+      "message": "LGTM % 1 comment/question. ",
+      "revId": "0ba620c21257799979df3ded3cee1f6cd177db14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d70a5528_31a69903",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_deep_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-08-18T23:24:25Z",
+      "side": 1,
+      "message": "In light of this way to determine whether this is Servo V4P1, will we still need this:\nhttp://cs/chromium_infra/go/src/infra/cros/recovery/internal/execs/servo/servo_types_execs.go;l\u003d51;rcl\u003d4e8a8ec7077df4e1df2a840c251d08c8f9c03813\n\nIf not, then we can raise a future CL to clean this up.",
+      "revId": "0ba620c21257799979df3ded3cee1f6cd177db14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
