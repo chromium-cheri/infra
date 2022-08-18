@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d0c227d_90203606",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-08-18T06:22:35Z",
+      "side": 1,
+      "message": "Gregory, I see from the other CLs in this CL chain that the goal here is to detect if this is servo V4p1. \n\nWe have existing section of code for detecting specific servo versions:\nhttp://cs/chromium_infra/go/src/infra/cros/recovery/internal/execs/servo/servo_types_execs.go;l\u003d36;rcl\u003dad810ab271e1066105e1e5735eb1371674c616c4\n\nI would recommend to add a method there for servo v4p1 so that there is uniformity in the say we detect servo version in all places.\n",
+      "revId": "0747c6a817b8fd2a659e1a7e5fcfd1c121ee0b94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e7bb3a2_bdbe7fa7",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_version_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-08-18T06:22:35Z",
+      "side": 1,
+      "message": "We have a function for getting the servo type:\nhttp://cs/chromium_infra/go/src/infra/cros/recovery/internal/execs/servo/servo.go;l\u003d74;rcl\u003d1d89f0d23fe4a54a4941fe6a304a41ec71b64074\n\nCan we reuse that here?",
+      "revId": "0747c6a817b8fd2a659e1a7e5fcfd1c121ee0b94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
