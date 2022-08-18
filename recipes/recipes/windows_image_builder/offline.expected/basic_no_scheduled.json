@@ -140,6 +140,40 @@
       "@@@STEP_LOG_LINE@first.cfg@    }@@@",
       "@@@STEP_LOG_LINE@first.cfg@  }@@@",
       "@@@STEP_LOG_LINE@first.cfg@}@@@",
+      "@@@STEP_LOG_LINE@first.cfg@customizations {@@@",
+      "@@@STEP_LOG_LINE@first.cfg@  online_windows_customization {@@@",
+      "@@@STEP_LOG_LINE@first.cfg@    name: \"test_win\"@@@",
+      "@@@STEP_LOG_LINE@first.cfg@    online_customizations {@@@",
+      "@@@STEP_LOG_LINE@first.cfg@      name: \"test_boot1\"@@@",
+      "@@@STEP_LOG_LINE@first.cfg@      vm_config {@@@",
+      "@@@STEP_LOG_LINE@first.cfg@        qemu_vm {@@@",
+      "@@@STEP_LOG_LINE@first.cfg@          name: \"squidward\"@@@",
+      "@@@STEP_LOG_LINE@first.cfg@          version: \"latest\"@@@",
+      "@@@STEP_LOG_LINE@first.cfg@          smp: \"cores=8\"@@@",
+      "@@@STEP_LOG_LINE@first.cfg@          memory: 8192@@@",
+      "@@@STEP_LOG_LINE@first.cfg@          device: \"ide-cd,drive=newWin.iso\"@@@",
+      "@@@STEP_LOG_LINE@first.cfg@          drives {@@@",
+      "@@@STEP_LOG_LINE@first.cfg@            input_src {@@@",
+      "@@@STEP_LOG_LINE@first.cfg@              cipd_src {@@@",
+      "@@@STEP_LOG_LINE@first.cfg@                package: \"infra/labs/win10\"@@@",
+      "@@@STEP_LOG_LINE@first.cfg@                refs: \"latest\"@@@",
+      "@@@STEP_LOG_LINE@first.cfg@                platform: \"windows-amd64\"@@@",
+      "@@@STEP_LOG_LINE@first.cfg@                filename: \"WinXP.iso\"@@@",
+      "@@@STEP_LOG_LINE@first.cfg@              }@@@",
+      "@@@STEP_LOG_LINE@first.cfg@            }@@@",
+      "@@@STEP_LOG_LINE@first.cfg@            interface: \"none\"@@@",
+      "@@@STEP_LOG_LINE@first.cfg@            media: \"cdrom\"@@@",
+      "@@@STEP_LOG_LINE@first.cfg@            readonly: true@@@",
+      "@@@STEP_LOG_LINE@first.cfg@          }@@@",
+      "@@@STEP_LOG_LINE@first.cfg@        }@@@",
+      "@@@STEP_LOG_LINE@first.cfg@      }@@@",
+      "@@@STEP_LOG_LINE@first.cfg@      win_vm_config {@@@",
+      "@@@STEP_LOG_LINE@first.cfg@        boot_time: 300@@@",
+      "@@@STEP_LOG_LINE@first.cfg@        shutdown_time: 300@@@",
+      "@@@STEP_LOG_LINE@first.cfg@      }@@@",
+      "@@@STEP_LOG_LINE@first.cfg@    }@@@",
+      "@@@STEP_LOG_LINE@first.cfg@  }@@@",
+      "@@@STEP_LOG_LINE@first.cfg@}@@@",
       "@@@STEP_LOG_END@first.cfg@@@"
     ]
   },
@@ -166,6 +200,40 @@
       "@@@STEP_LOG_LINE@second.cfg@    name: \"test_cust\"@@@",
       "@@@STEP_LOG_LINE@second.cfg@    offline_customization {@@@",
       "@@@STEP_LOG_LINE@second.cfg@      name: \"tests\"@@@",
+      "@@@STEP_LOG_LINE@second.cfg@    }@@@",
+      "@@@STEP_LOG_LINE@second.cfg@  }@@@",
+      "@@@STEP_LOG_LINE@second.cfg@}@@@",
+      "@@@STEP_LOG_LINE@second.cfg@customizations {@@@",
+      "@@@STEP_LOG_LINE@second.cfg@  online_windows_customization {@@@",
+      "@@@STEP_LOG_LINE@second.cfg@    name: \"test_win\"@@@",
+      "@@@STEP_LOG_LINE@second.cfg@    online_customizations {@@@",
+      "@@@STEP_LOG_LINE@second.cfg@      name: \"test_boot1\"@@@",
+      "@@@STEP_LOG_LINE@second.cfg@      vm_config {@@@",
+      "@@@STEP_LOG_LINE@second.cfg@        qemu_vm {@@@",
+      "@@@STEP_LOG_LINE@second.cfg@          name: \"squidward\"@@@",
+      "@@@STEP_LOG_LINE@second.cfg@          version: \"latest\"@@@",
+      "@@@STEP_LOG_LINE@second.cfg@          smp: \"cores=8\"@@@",
+      "@@@STEP_LOG_LINE@second.cfg@          memory: 8192@@@",
+      "@@@STEP_LOG_LINE@second.cfg@          device: \"ide-cd,drive=newWin.iso\"@@@",
+      "@@@STEP_LOG_LINE@second.cfg@          drives {@@@",
+      "@@@STEP_LOG_LINE@second.cfg@            input_src {@@@",
+      "@@@STEP_LOG_LINE@second.cfg@              cipd_src {@@@",
+      "@@@STEP_LOG_LINE@second.cfg@                package: \"infra/labs/win10\"@@@",
+      "@@@STEP_LOG_LINE@second.cfg@                refs: \"latest\"@@@",
+      "@@@STEP_LOG_LINE@second.cfg@                platform: \"windows-amd64\"@@@",
+      "@@@STEP_LOG_LINE@second.cfg@                filename: \"WinXP.iso\"@@@",
+      "@@@STEP_LOG_LINE@second.cfg@              }@@@",
+      "@@@STEP_LOG_LINE@second.cfg@            }@@@",
+      "@@@STEP_LOG_LINE@second.cfg@            interface: \"none\"@@@",
+      "@@@STEP_LOG_LINE@second.cfg@            media: \"cdrom\"@@@",
+      "@@@STEP_LOG_LINE@second.cfg@            readonly: true@@@",
+      "@@@STEP_LOG_LINE@second.cfg@          }@@@",
+      "@@@STEP_LOG_LINE@second.cfg@        }@@@",
+      "@@@STEP_LOG_LINE@second.cfg@      }@@@",
+      "@@@STEP_LOG_LINE@second.cfg@      win_vm_config {@@@",
+      "@@@STEP_LOG_LINE@second.cfg@        boot_time: 300@@@",
+      "@@@STEP_LOG_LINE@second.cfg@        shutdown_time: 300@@@",
+      "@@@STEP_LOG_LINE@second.cfg@      }@@@",
       "@@@STEP_LOG_LINE@second.cfg@    }@@@",
       "@@@STEP_LOG_LINE@second.cfg@  }@@@",
       "@@@STEP_LOG_LINE@second.cfg@}@@@",
@@ -309,7 +377,72 @@
   },
   {
     "cmd": [],
+    "name": "Process the customizations.Pin resources from test_win",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "cipd.bat",
+      "describe",
+      "infra/labs/win10/windows-amd64",
+      "-version",
+      "latest",
+      "-json-output",
+      "/path/to/tmp/json"
+    ],
+    "name": "Process the customizations.Pin resources from test_win.cipd describe infra/labs/win10/windows-amd64",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@2@@@",
+      "@@@STEP_LOG_LINE@json.output@{@@@",
+      "@@@STEP_LOG_LINE@json.output@  \"result\": {@@@",
+      "@@@STEP_LOG_LINE@json.output@    \"pin\": {@@@",
+      "@@@STEP_LOG_LINE@json.output@      \"instance_id\": \"resolved-instance_id-of-latest----------\", @@@",
+      "@@@STEP_LOG_LINE@json.output@      \"package\": \"infra/labs/win10/windows-amd64\"@@@",
+      "@@@STEP_LOG_LINE@json.output@    }, @@@",
+      "@@@STEP_LOG_LINE@json.output@    \"refs\": [@@@",
+      "@@@STEP_LOG_LINE@json.output@      {@@@",
+      "@@@STEP_LOG_LINE@json.output@        \"instance_id\": \"resolved-instance_id-of-latest----------\", @@@",
+      "@@@STEP_LOG_LINE@json.output@        \"modified_by\": \"user:44-blablbla@developer.gserviceaccount.com\", @@@",
+      "@@@STEP_LOG_LINE@json.output@        \"modified_ts\": 1446574210, @@@",
+      "@@@STEP_LOG_LINE@json.output@        \"ref\": \"latest\"@@@",
+      "@@@STEP_LOG_LINE@json.output@      }@@@",
+      "@@@STEP_LOG_LINE@json.output@    ], @@@",
+      "@@@STEP_LOG_LINE@json.output@    \"registered_by\": \"user:44-blablbla@developer.gserviceaccount.com\", @@@",
+      "@@@STEP_LOG_LINE@json.output@    \"registered_ts\": 1446574210, @@@",
+      "@@@STEP_LOG_LINE@json.output@    \"tags\": [@@@",
+      "@@@STEP_LOG_LINE@json.output@      {@@@",
+      "@@@STEP_LOG_LINE@json.output@        \"registered_by\": \"user:44-blablbla@developer.gserviceaccount.com\", @@@",
+      "@@@STEP_LOG_LINE@json.output@        \"registered_ts\": 1446574210, @@@",
+      "@@@STEP_LOG_LINE@json.output@        \"tag\": \"buildbot_build:some.waterfall/builder/1234\"@@@",
+      "@@@STEP_LOG_LINE@json.output@      }, @@@",
+      "@@@STEP_LOG_LINE@json.output@      {@@@",
+      "@@@STEP_LOG_LINE@json.output@        \"registered_by\": \"user:44-blablbla@developer.gserviceaccount.com\", @@@",
+      "@@@STEP_LOG_LINE@json.output@        \"registered_ts\": 1446574210, @@@",
+      "@@@STEP_LOG_LINE@json.output@        \"tag\": \"git_repository:https://chromium.googlesource.com/some/repo\"@@@",
+      "@@@STEP_LOG_LINE@json.output@      }, @@@",
+      "@@@STEP_LOG_LINE@json.output@      {@@@",
+      "@@@STEP_LOG_LINE@json.output@        \"registered_by\": \"user:44-blablbla@developer.gserviceaccount.com\", @@@",
+      "@@@STEP_LOG_LINE@json.output@        \"registered_ts\": 1446574210, @@@",
+      "@@@STEP_LOG_LINE@json.output@        \"tag\": \"git_revision:397a2597cdc237f3026e6143b683be4b9ab60540\"@@@",
+      "@@@STEP_LOG_LINE@json.output@      }@@@",
+      "@@@STEP_LOG_LINE@json.output@    ]@@@",
+      "@@@STEP_LOG_LINE@json.output@  }@@@",
+      "@@@STEP_LOG_LINE@json.output@}@@@",
+      "@@@STEP_LOG_END@json.output@@@"
+    ]
+  },
+  {
+    "cmd": [],
     "name": "Process the customizations.Pin resources from test_cust (2)",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@"
+    ]
+  },
+  {
+    "cmd": [],
+    "name": "Process the customizations.Pin resources from test_win (2)",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@1@@@"
     ]
@@ -322,7 +455,7 @@
       "--json-output",
       "/path/to/tmp/json",
       "copy",
-      "arch: ARCH_X86\ncustomizations {\n  offline_winpe_customization {\n    image_src {\n    }\n    offline_customization {\n    }\n  }\n}\n",
+      "\u0010\u0002\u001a\u0006\n\u0004\u0012\u0000\"\u0000",
       "[CLEANUP]\\configs\\test-test_cust.cfg"
     ],
     "infra_step": true,
@@ -383,7 +516,86 @@
       "--json-output",
       "/path/to/tmp/json",
       "copy",
-      "arch: ARCH_X86\ncustomizations {\n  offline_winpe_customization {\n    image_src {\n    }\n    offline_customization {\n    }\n  }\n}\n",
+      "\u0010\u0002\u001a\ufffd\u0001\u0012\ufffd\u0001\u0012\ufffd\u0001\u0012\ufffd\u0001\n\ufffd\u0001*\u0007cores=80\ufffd@:\u0017ide-cd,drive=newWin.isoJi\u0012X\u0012V\n\u0010infra/labs/win10\u0012(resolved-instance_id-of-latest----------\u001a\rwindows-amd64\"\tWinXP.iso\"\u0004none2\u0005cdrom@\u0001",
+      "[CLEANUP]\\configs\\test-test_win.cfg"
+    ],
+    "infra_step": true,
+    "name": "Process the customizations.Write config [CLEANUP]\\configs\\test-test_win.cfg",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@",
+      "@@@STEP_LOG_LINE@test-test_win.cfg@arch: ARCH_X86@@@",
+      "@@@STEP_LOG_LINE@test-test_win.cfg@customizations {@@@",
+      "@@@STEP_LOG_LINE@test-test_win.cfg@  online_windows_customization {@@@",
+      "@@@STEP_LOG_LINE@test-test_win.cfg@    online_customizations {@@@",
+      "@@@STEP_LOG_LINE@test-test_win.cfg@      vm_config {@@@",
+      "@@@STEP_LOG_LINE@test-test_win.cfg@        qemu_vm {@@@",
+      "@@@STEP_LOG_LINE@test-test_win.cfg@          smp: \"cores=8\"@@@",
+      "@@@STEP_LOG_LINE@test-test_win.cfg@          memory: 8192@@@",
+      "@@@STEP_LOG_LINE@test-test_win.cfg@          device: \"ide-cd,drive=newWin.iso\"@@@",
+      "@@@STEP_LOG_LINE@test-test_win.cfg@          drives {@@@",
+      "@@@STEP_LOG_LINE@test-test_win.cfg@            input_src {@@@",
+      "@@@STEP_LOG_LINE@test-test_win.cfg@              cipd_src {@@@",
+      "@@@STEP_LOG_LINE@test-test_win.cfg@                package: \"infra/labs/win10\"@@@",
+      "@@@STEP_LOG_LINE@test-test_win.cfg@                refs: \"resolved-instance_id-of-latest----------\"@@@",
+      "@@@STEP_LOG_LINE@test-test_win.cfg@                platform: \"windows-amd64\"@@@",
+      "@@@STEP_LOG_LINE@test-test_win.cfg@                filename: \"WinXP.iso\"@@@",
+      "@@@STEP_LOG_LINE@test-test_win.cfg@              }@@@",
+      "@@@STEP_LOG_LINE@test-test_win.cfg@            }@@@",
+      "@@@STEP_LOG_LINE@test-test_win.cfg@            interface: \"none\"@@@",
+      "@@@STEP_LOG_LINE@test-test_win.cfg@            media: \"cdrom\"@@@",
+      "@@@STEP_LOG_LINE@test-test_win.cfg@            readonly: true@@@",
+      "@@@STEP_LOG_LINE@test-test_win.cfg@          }@@@",
+      "@@@STEP_LOG_LINE@test-test_win.cfg@        }@@@",
+      "@@@STEP_LOG_LINE@test-test_win.cfg@      }@@@",
+      "@@@STEP_LOG_LINE@test-test_win.cfg@    }@@@",
+      "@@@STEP_LOG_LINE@test-test_win.cfg@  }@@@",
+      "@@@STEP_LOG_LINE@test-test_win.cfg@}@@@",
+      "@@@STEP_LOG_END@test-test_win.cfg@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "vpython3",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]\\resources\\fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "file_hash",
+      "[CLEANUP]\\configs\\test-test_win.cfg"
+    ],
+    "infra_step": true,
+    "name": "Process the customizations.Compute file hash (2)",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@",
+      "@@@STEP_TEXT@Hash calculated: 0f796362b84871b7a0d65e9c3f3d00685614441a3490f64fb4b2a391b4fb9fc4@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "vpython3",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]\\resources\\fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "copy",
+      "[CLEANUP]\\configs\\test-test_win.cfg",
+      "[CLEANUP]\\configs\\0f796362b84871b7a0d65e9c3f3d00685614441a3490f64fb4b2a391b4fb9fc4.cfg"
+    ],
+    "infra_step": true,
+    "name": "Process the customizations.Copy [CLEANUP]\\configs\\test-test_win.cfg to [CLEANUP]\\configs\\0f796362b84871b7a0d65e9c3f3d00685614441a3490f64fb4b2a391b4fb9fc4.cfg",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "vpython3",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]\\resources\\fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "copy",
+      "\u0010\u0002\u001a\u0006\n\u0004\u0012\u0000\"\u0000",
       "[CLEANUP]\\configs\\test-test_cust.cfg"
     ],
     "infra_step": true,
@@ -413,7 +625,7 @@
       "[CLEANUP]\\configs\\test-test_cust.cfg"
     ],
     "infra_step": true,
-    "name": "Process the customizations.Compute file hash (2)",
+    "name": "Process the customizations.Compute file hash (3)",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@1@@@",
       "@@@STEP_TEXT@Hash calculated: 0ba325f4cf5356b9864719365a807f2c9d48bf882d333149cebd9d1ec0b64e7b@@@"
@@ -438,6 +650,85 @@
   },
   {
     "cmd": [
+      "vpython3",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]\\resources\\fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "copy",
+      "\u0010\u0002\u001a\ufffd\u0001\u0012\ufffd\u0001\u0012\ufffd\u0001\u0012\ufffd\u0001\n\ufffd\u0001*\u0007cores=80\ufffd@:\u0017ide-cd,drive=newWin.isoJi\u0012X\u0012V\n\u0010infra/labs/win10\u0012(resolved-instance_id-of-latest----------\u001a\rwindows-amd64\"\tWinXP.iso\"\u0004none2\u0005cdrom@\u0001",
+      "[CLEANUP]\\configs\\test-test_win.cfg"
+    ],
+    "infra_step": true,
+    "name": "Process the customizations.Write config [CLEANUP]\\configs\\test-test_win.cfg (2)",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@",
+      "@@@STEP_LOG_LINE@test-test_win.cfg@arch: ARCH_X86@@@",
+      "@@@STEP_LOG_LINE@test-test_win.cfg@customizations {@@@",
+      "@@@STEP_LOG_LINE@test-test_win.cfg@  online_windows_customization {@@@",
+      "@@@STEP_LOG_LINE@test-test_win.cfg@    online_customizations {@@@",
+      "@@@STEP_LOG_LINE@test-test_win.cfg@      vm_config {@@@",
+      "@@@STEP_LOG_LINE@test-test_win.cfg@        qemu_vm {@@@",
+      "@@@STEP_LOG_LINE@test-test_win.cfg@          smp: \"cores=8\"@@@",
+      "@@@STEP_LOG_LINE@test-test_win.cfg@          memory: 8192@@@",
+      "@@@STEP_LOG_LINE@test-test_win.cfg@          device: \"ide-cd,drive=newWin.iso\"@@@",
+      "@@@STEP_LOG_LINE@test-test_win.cfg@          drives {@@@",
+      "@@@STEP_LOG_LINE@test-test_win.cfg@            input_src {@@@",
+      "@@@STEP_LOG_LINE@test-test_win.cfg@              cipd_src {@@@",
+      "@@@STEP_LOG_LINE@test-test_win.cfg@                package: \"infra/labs/win10\"@@@",
+      "@@@STEP_LOG_LINE@test-test_win.cfg@                refs: \"resolved-instance_id-of-latest----------\"@@@",
+      "@@@STEP_LOG_LINE@test-test_win.cfg@                platform: \"windows-amd64\"@@@",
+      "@@@STEP_LOG_LINE@test-test_win.cfg@                filename: \"WinXP.iso\"@@@",
+      "@@@STEP_LOG_LINE@test-test_win.cfg@              }@@@",
+      "@@@STEP_LOG_LINE@test-test_win.cfg@            }@@@",
+      "@@@STEP_LOG_LINE@test-test_win.cfg@            interface: \"none\"@@@",
+      "@@@STEP_LOG_LINE@test-test_win.cfg@            media: \"cdrom\"@@@",
+      "@@@STEP_LOG_LINE@test-test_win.cfg@            readonly: true@@@",
+      "@@@STEP_LOG_LINE@test-test_win.cfg@          }@@@",
+      "@@@STEP_LOG_LINE@test-test_win.cfg@        }@@@",
+      "@@@STEP_LOG_LINE@test-test_win.cfg@      }@@@",
+      "@@@STEP_LOG_LINE@test-test_win.cfg@    }@@@",
+      "@@@STEP_LOG_LINE@test-test_win.cfg@  }@@@",
+      "@@@STEP_LOG_LINE@test-test_win.cfg@}@@@",
+      "@@@STEP_LOG_END@test-test_win.cfg@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "vpython3",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]\\resources\\fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "file_hash",
+      "[CLEANUP]\\configs\\test-test_win.cfg"
+    ],
+    "infra_step": true,
+    "name": "Process the customizations.Compute file hash (4)",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@",
+      "@@@STEP_TEXT@Hash calculated: 0f796362b84871b7a0d65e9c3f3d00685614441a3490f64fb4b2a391b4fb9fc4@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "vpython3",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]\\resources\\fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "copy",
+      "[CLEANUP]\\configs\\test-test_win.cfg",
+      "[CLEANUP]\\configs\\0f796362b84871b7a0d65e9c3f3d00685614441a3490f64fb4b2a391b4fb9fc4.cfg"
+    ],
+    "infra_step": true,
+    "name": "Process the customizations.Copy [CLEANUP]\\configs\\test-test_win.cfg to [CLEANUP]\\configs\\0f796362b84871b7a0d65e9c3f3d00685614441a3490f64fb4b2a391b4fb9fc4.cfg (2)",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@"
+    ]
+  },
+  {
+    "cmd": [
       "python3",
       "-u",
       "RECIPE_MODULE[depot_tools::gsutil]\\resources\\gsutil_smart_retry.py",
@@ -452,6 +743,27 @@
   },
   {
     "cmd": [
+      "0f796362b84871b7a0d65e9c3f3d00685614441a3490f64fb4b2a391b4fb9fc4",
+      "test_win"
+    ],
+    "name": "DEBUG"
+  },
+  {
+    "cmd": [
+      "python3",
+      "-u",
+      "RECIPE_MODULE[depot_tools::gsutil]\\resources\\gsutil_smart_retry.py",
+      "--",
+      "RECIPE_REPO[depot_tools]\\gsutil.py",
+      "----",
+      "stat",
+      "gs://chrome-gce-images/WIB-WIN/0f796362b84871b7a0d65e9c3f3d00685614441a3490f64fb4b2a391b4fb9fc4.iso"
+    ],
+    "infra_step": true,
+    "name": "gsutil stat gs://chrome-gce-images/WIB-WIN/0f796362b84871b7a0d65e9c3f3d00685614441a3490f64fb4b2a391b4fb9fc4.iso"
+  },
+  {
+    "cmd": [
       "python3",
       "-u",
       "RECIPE_MODULE[depot_tools::gsutil]\\resources\\gsutil_smart_retry.py",
@@ -463,6 +775,27 @@
     ],
     "infra_step": true,
     "name": "gsutil stat gs://chrome-gce-images/WIB-WIM/0ba325f4cf5356b9864719365a807f2c9d48bf882d333149cebd9d1ec0b64e7b.zip (2)"
+  },
+  {
+    "cmd": [
+      "0f796362b84871b7a0d65e9c3f3d00685614441a3490f64fb4b2a391b4fb9fc4",
+      "test_win"
+    ],
+    "name": "DEBUG (2)"
+  },
+  {
+    "cmd": [
+      "python3",
+      "-u",
+      "RECIPE_MODULE[depot_tools::gsutil]\\resources\\gsutil_smart_retry.py",
+      "--",
+      "RECIPE_REPO[depot_tools]\\gsutil.py",
+      "----",
+      "stat",
+      "gs://chrome-gce-images/WIB-WIN/0f796362b84871b7a0d65e9c3f3d00685614441a3490f64fb4b2a391b4fb9fc4.iso"
+    ],
+    "infra_step": true,
+    "name": "gsutil stat gs://chrome-gce-images/WIB-WIN/0f796362b84871b7a0d65e9c3f3d00685614441a3490f64fb4b2a391b4fb9fc4.iso (2)"
   },
   {
     "cmd": [],
