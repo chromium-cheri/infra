@@ -16,6 +16,91 @@
       "message": "Garry, can you please review this?\n\nThis CL migrates the badblocks based storage audit. The corresponding legacy audit is: http://cs/chromeos_public/src/third_party/labpack/files/server/cros/storage/storage_validate.py;l\u003d116;rcl\u003d41755e2e654a4a74e7fcf7a11dcc9c08ed470b84\n\nThe smart storage based audit had already been completed. This CL completes the badblocks piece.\n\nPlease let me know if you need me to break this into smaller CLs for ease of review.\n",
       "revId": "77c243f5ebdc702d9e8011ade3d043aeaec23fed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df390b36_f8d47dca",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-08-19T02:20:31Z",
+      "side": 1,
+      "message": "Just a quick check, assuming we intentionally make it a no-op here.",
+      "revId": "77c243f5ebdc702d9e8011ade3d043aeaec23fed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d3d7d53_3b928ea5",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 685,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-08-19T02:20:31Z",
+      "side": 1,
+      "message": "Q: Does this action belongs to repair or aduit(weekly) task in legacy?",
+      "revId": "77c243f5ebdc702d9e8011ade3d043aeaec23fed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0044564_e7146785",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/storage_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-08-19T02:20:31Z",
+      "side": 1,
+      "message": "Move this to below where we actually use `usbBootErr`?",
+      "revId": "77c243f5ebdc702d9e8011ade3d043aeaec23fed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d19f5bc1_75f4c849",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/storage_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-08-19T02:20:31Z",
+      "side": 1,
+      "message": "Better to add a comment here to describe we\u0027re intentionally allow `rw` overwrite `ro` bbMode.",
+      "revId": "77c243f5ebdc702d9e8011ade3d043aeaec23fed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c80edf00_a6057248",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/storage_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-08-19T02:20:31Z",
+      "side": 1,
+      "message": "In the case `usbBootErr` !\u003d nil and `bbMode` \u003d\u003d \"rw\", both if condition will be skipped silently, should we at least add some logging here?",
+      "revId": "77c243f5ebdc702d9e8011ade3d043aeaec23fed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
