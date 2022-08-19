@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f90f3fc1_bc55a10b",
+        "filename": "go/src/infra/appengine/gofindit/proto/gofindit.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-08-19T05:33:08Z",
+      "side": 1,
+      "message": "In the language guide for proto3, it mentions not changing the field numbers for an existing fields (https://developers.google.com/protocol-buffers/docs/proto3#updating). And above, there is a switch from `string` to `int64`. Is this fine in this instance because `UpdateAnalysisProgressRequest` is not yet used?\n\ne.g. for additional fields to the `Analysis` message, I have added the extra fields at the end, and used the next few field numbers.",
+      "revId": "747490316eed8275c82568d31a3b5d540c0103b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
