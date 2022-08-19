@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6bf3049c_5b6f7975",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-08-19T02:18:37Z",
+      "side": 1,
+      "message": "Thanks Garry. \n\nThis CL is good for merge.",
+      "revId": "0ba620c21257799979df3ded3cee1f6cd177db14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ba87260b_a118bd51",
@@ -120,6 +137,24 @@
       "side": 1,
       "message": "We can still use that one for other repair, the reason I use serial number to determine here is \"smart hub power cycle\" happens before starting servod, so in the first deployment `servoVerifyV4p1Exec` won\u0027t work in here as servod is not started yet and we don\u0027t have data cached in UFS either.",
       "parentUuid": "d70a5528_31a69903",
+      "revId": "0ba620c21257799979df3ded3cee1f6cd177db14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "945cbcba_8e7223f5",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_deep_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-08-19T02:18:37Z",
+      "side": 1,
+      "message": "Ah, I see. \n\nThanks for explaining.",
+      "parentUuid": "9d1b46e4_dba81df1",
       "revId": "0ba620c21257799979df3ded3cee1f6cd177db14",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
