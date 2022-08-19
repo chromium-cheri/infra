@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c97c5d3_f763ed31",
+        "filename": "go/src/infra/tools/git/retry_regexp.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2022-08-19T19:26:44Z",
+      "side": 1,
+      "message": "I\u0027d prefer [^/].+",
+      "revId": "af2db3228368377c18ca8c19a05ded1162b3150a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
