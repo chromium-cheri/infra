@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a694a2d4_ea30d7ff",
+        "filename": "go/src/infra/appengine/gofindit/compilefailureanalysis/compile_failure_analysis.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-08-19T05:20:12Z",
+      "side": 1,
+      "message": "Maybe add a comment that `analysisID` refers to the ID of the compile failure analysis (I think). As is, it\u0027s unclear and it could be the ID of the heuristic analysis.",
+      "revId": "fbe5a952eec88d3d20b1499f03ed2f584d858e08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e23d7024_c79e7cf9",
+        "filename": "go/src/infra/appengine/gofindit/model/model.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-08-19T05:20:12Z",
+      "side": 1,
+      "message": "Maybe \"Vindicated\" instead of \"False Positive\"?",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 54
+      },
+      "revId": "fbe5a952eec88d3d20b1499f03ed2f584d858e08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
