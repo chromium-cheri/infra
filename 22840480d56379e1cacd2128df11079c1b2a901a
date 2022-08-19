@@ -139,6 +139,24 @@
       "parentUuid": "77f20568_6850d042",
       "revId": "22840480d56379e1cacd2128df11079c1b2a901a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b8481b2_5a849838",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2022-08-19T03:07:34Z",
+      "side": 1,
+      "message": "Oh, that\u0027s actually quite helpful for debugging purpose. Thanks!",
+      "parentUuid": "fdb48df6_9739a342",
+      "revId": "22840480d56379e1cacd2128df11079c1b2a901a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
