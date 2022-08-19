@@ -70,6 +70,24 @@
       "parentUuid": "d362891c_4c543064",
       "revId": "7d5292a81d120a797b17dc618b94ec22ddb1fd0e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce030cdc_72c54e45",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-08-19T23:53:10Z",
+      "side": 1,
+      "message": "Oh, do you concerning that a servod process left from tests? It looks like test always start new servod and close at the end, https://chromium.googlesource.com/chromiumos/third_party/autotest/+/main/server/hosts/servo_host.py#1511",
+      "parentUuid": "4ce16186_ffee679d",
+      "revId": "7d5292a81d120a797b17dc618b94ec22ddb1fd0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
