@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "31c541d6_db7ed89c",
+        "filename": "go/src/infra/appengine/gofindit/compilefailureanalysis/compile_failure_analysis.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-08-19T05:25:32Z",
+      "side": 1,
+      "message": "Yes, it is the id of the compile failure analysis. Strictly speaking, we don\u0027t need it, as the recipe will send back the bbid so we will know which rerun build associated with the recipe run. But I think it\u0027s useful thing to have the analysis ID here because if we notice something go wrong in buildbucket, we can use the analysisID to get to GoFindit UI to investigate it.",
+      "parentUuid": "a694a2d4_ea30d7ff",
+      "revId": "fbe5a952eec88d3d20b1499f03ed2f584d858e08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e23d7024_c79e7cf9",
         "filename": "go/src/infra/appengine/gofindit/model/model.go",
         "patchSetId": 6
