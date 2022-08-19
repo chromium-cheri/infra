@@ -16,6 +16,24 @@
       "message": "In the language guide for proto3, it mentions not changing the field numbers for an existing fields (https://developers.google.com/protocol-buffers/docs/proto3#updating). And above, there is a switch from `string` to `int64`. Is this fine in this instance because `UpdateAnalysisProgressRequest` is not yet used?\n\ne.g. for additional fields to the `Analysis` message, I have added the extra fields at the end, and used the next few field numbers.",
       "revId": "747490316eed8275c82568d31a3b5d540c0103b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61d1446f_3401da4c",
+        "filename": "go/src/infra/appengine/gofindit/proto/gofindit.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-08-19T05:35:43Z",
+      "side": 1,
+      "message": "Yes, I planned to put a comment on that, but forgot. It is exactly the reason. If the API is in use, we should be more careful not to alternate the meaning of a field and may use the `reserved` keyword.",
+      "parentUuid": "f90f3fc1_bc55a10b",
+      "revId": "747490316eed8275c82568d31a3b5d540c0103b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
