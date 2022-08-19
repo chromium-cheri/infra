@@ -39,6 +39,8 @@ const (
 	MaxSwarmingPriority = int64(255)
 	// imageArchiveBaseURL is the base URL for the ChromeOS image archive.
 	imageArchiveBaseURL = "gs://chromeos-image-archive"
+	// chromiumImagePrefix is the prefix for the public ChromeOS image archive.
+	chromiumImagePrefix = "chromiumos-image-archive"
 	// containerMetadataURLSuffix is the URL suffix for the container metadata
 	// URL in the ChromeOS image archive.
 	containerMetadataURLSuffix = "metadata/containers.jsonpb"
@@ -446,6 +448,9 @@ func (l *ctpRunLauncher) testPlatformRequest(model string, buildTags map[string]
 		return nil, err
 	}
 	gsPath := imageArchiveBaseURL + "/" + l.cliFlags.image
+	if strings.Contains(l.cliFlags.image, chromiumImagePrefix) {
+		gsPath = "gs://" + l.cliFlags.image
+	}
 
 	request := &test_platform.Request{
 		TestPlan: l.testPlan,
