@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a9663c1b_a4b6925c",
+        "filename": "go/src/infra/cros/recovery/config/audit_usb.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-08-19T01:49:16Z",
+      "side": 1,
+      "message": "\"Power-cycle by smart-hub\" run as part of deployment and it executed before servod startup, so in the case a brand new device just added for deployment, we don\u0027t have its type recorded in UFS and also cannot query its type from servod.",
+      "parentUuid": "ba87260b_a118bd51",
+      "revId": "0ba620c21257799979df3ded3cee1f6cd177db14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d70a5528_31a69903",
         "filename": "go/src/infra/cros/recovery/config/config_cros_deep_repair.go",
         "patchSetId": 1
