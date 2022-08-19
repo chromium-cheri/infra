@@ -121,6 +121,24 @@
       "parentUuid": "b26f70eb_7eaced61",
       "revId": "22840480d56379e1cacd2128df11079c1b2a901a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdb48df6_9739a342",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-08-19T02:46:20Z",
+      "side": 1,
+      "message": "I was meaning that the recipe would need to specifically change to upload the produced packages via the cas module https://source.chromium.org/chromium/infra/infra/+/main:recipes-py/recipe_modules/cas/api.py",
+      "parentUuid": "77f20568_6850d042",
+      "revId": "22840480d56379e1cacd2128df11079c1b2a901a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
