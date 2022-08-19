@@ -34,6 +34,24 @@
       "parentUuid": "f90f3fc1_bc55a10b",
       "revId": "747490316eed8275c82568d31a3b5d540c0103b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70f35fc2_76e0ce98",
+        "filename": "go/src/infra/appengine/gofindit/proto/gofindit.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-08-19T05:36:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "61d1446f_3401da4c",
+      "revId": "747490316eed8275c82568d31a3b5d540c0103b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
