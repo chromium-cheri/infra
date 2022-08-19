@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ad415a71_83cf0c05",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-08-19T20:54:11Z",
+      "side": 1,
+      "message": "It was intentionally no-op earlier. \n\nNow (after addressing the other review comment in this file) that I have moved the call for this action to Audit (from Repair), this need not be no-op any more. Auto is the right choice, since, following the logic in legacy, we want to determine during execution whether or not we should run badblocks.",
+      "parentUuid": "df390b36_f8d47dca",
+      "revId": "77c243f5ebdc702d9e8011ade3d043aeaec23fed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9d3d7d53_3b928ea5",
         "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
         "patchSetId": 4
@@ -48,6 +66,24 @@
       "writtenOn": "2022-08-19T02:20:31Z",
       "side": 1,
       "message": "Q: Does this action belongs to repair or aduit(weekly) task in legacy?",
+      "revId": "77c243f5ebdc702d9e8011ade3d043aeaec23fed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d838754_7ff54fdd",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 685,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-08-19T20:54:11Z",
+      "side": 1,
+      "message": "Good point, thanks for bringing this up, I realized this does not belong in Repair.\n\nIn legacy repair, badblocks is implemented in the same method as smart check:\nhttp://cs/chromeos_public/src/third_party/labpack/files/server/cros/storage/storage_validate.py;l\u003d116;rcl\u003d41755e2e654a4a74e7fcf7a11dcc9c08ed470b84\n\nBut this is suppressed when called from repair by passing flag to the method:\nhttp://cs/chromeos_public/src/third_party/labpack/files/server/hosts/cros_repair.py;l\u003d1064;rcl\u003d4bd5ca1d2afad9ccbccd8fa78efe3c44b3d2c001\n\nIn Audit, no parameter is passed, and then badblocks execution will be decided based on last run:\nhttp://cs/chromeos_public/src/third_party/labpack/files/site_utils/admin_audit/main.py;l\u003d47;rcl\u003dd500859f955e9d13fecf6925acc47dfa1a49a256\n\nHence we don\u0027t need to make this dependency a part of the Repair. \n\nIt belongs only in Audit.",
+      "parentUuid": "9d3d7d53_3b928ea5",
       "revId": "77c243f5ebdc702d9e8011ade3d043aeaec23fed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "02655a18_a926cdc1",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/storage_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-08-19T20:54:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a0044564_e7146785",
+      "revId": "77c243f5ebdc702d9e8011ade3d043aeaec23fed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d19f5bc1_75f4c849",
@@ -86,6 +140,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c847aad_9f1bc929",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/storage_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-08-19T20:54:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d19f5bc1_75f4c849",
+      "revId": "77c243f5ebdc702d9e8011ade3d043aeaec23fed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c80edf00_a6057248",
@@ -99,6 +171,24 @@
       "writtenOn": "2022-08-19T02:20:31Z",
       "side": 1,
       "message": "In the case `usbBootErr` !\u003d nil and `bbMode` \u003d\u003d \"rw\", both if condition will be skipped silently, should we at least add some logging here?",
+      "revId": "77c243f5ebdc702d9e8011ade3d043aeaec23fed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ec4daea_5c943a92",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/storage_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-08-19T20:54:11Z",
+      "side": 1,
+      "message": "Done.\n\nThe badblocks mode is being logged above aright after we are done with determining it. If you think it needs to be mentioned again here for greater clarity, I will be happy to do so.",
+      "parentUuid": "c80edf00_a6057248",
       "revId": "77c243f5ebdc702d9e8011ade3d043aeaec23fed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
