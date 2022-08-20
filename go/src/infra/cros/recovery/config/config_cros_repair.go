@@ -611,7 +611,8 @@ func crosRepairActions() map[string]*Action {
 			Conditions: []string{
 				"is_servo_v3",
 			},
-			ExecName: "sample_fail",
+			ExecName:          "sample_fail",
+			SampleRatePercent: 1,
 		},
 		"servod_control_exist_for_mac_address": {
 			Conditions: []string{
