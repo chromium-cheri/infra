@@ -10,6 +10,7 @@ import (
 	"context"
 	"fmt"
 	"io"
+	"math/rand"
 	"strings"
 	"time"
 
@@ -175,14 +176,18 @@ func (r *recoveryEngine) runAction(ctx context.Context, actionName string, enabl
 		}
 	}()
 	var step *build.Step
+	a := r.getAction(actionName)
 	if r.args != nil {
-		// Keep this up to date with recovery.go
-		action := &metrics.Action{
-			SwarmingTaskID: r.args.SwarmingTaskID,
-			BuildbucketID:  r.args.BuildbucketID,
-		}
-		if actionCloser := r.recordAction(ctx, actionName, action); actionCloser != nil {
-			defer actionCloser(rErr)
+		score := rand.Int31n(1000)
+		if score == 0 || score < a.GetSampleRatePermille() {
+			// Keep this up to date with recovery.go
+			action := &metrics.Action{
+				SwarmingTaskID: r.args.SwarmingTaskID,
+				BuildbucketID:  r.args.BuildbucketID,
+			}
+			if actionCloser := r.recordAction(ctx, actionName, action); actionCloser != nil {
+				defer actionCloser(rErr)
+			}
 		}
 		if r.args.ShowSteps {
 			stepName := fmt.Sprintf("%s: %s", stepNamePrefix, actionName)
@@ -203,7 +208,6 @@ func (r *recoveryEngine) runAction(ctx context.Context, actionName string, enabl
 			log.Debugf(ctx, "Action %q: finished.", actionName)
 		}
 	}()
-	a := r.getAction(actionName)
 	if len(a.GetDocs()) > 0 && step != nil {
 		docLog := step.Log("docs")
 		if _, err := io.WriteString(docLog, strings.Join(a.GetDocs(), "\n")); err != nil {
