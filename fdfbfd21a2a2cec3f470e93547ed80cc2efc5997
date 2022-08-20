@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca8f1d32_7a941cca",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/testrunner/service/client.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2022-08-20T04:05:13Z",
+      "side": 1,
+      "message": "I am not sure there is a way to get the ScheduleBuild Response to return the invocation, so I just added a call to GetBuild.",
+      "parentUuid": "db28d01b_f487966b",
+      "range": {
+        "startLine": 293,
+        "startChar": 12,
+        "endLine": 293,
+        "endChar": 57
+      },
+      "revId": "fdfbfd21a2a2cec3f470e93547ed80cc2efc5997",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "13bc23bd_e11b4681",
@@ -97,6 +121,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bde57819_d88d8277",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/testrunner/service/client.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2022-08-20T04:05:13Z",
+      "side": 1,
+      "message": "I was wondering if maybe there was a way to configure the recorderClient such that all calls are retried. Maybe that doesn\u0027t make sense.\n\nIn reference to http://b/241328720#comment4, do I need to add my own retry code?",
+      "parentUuid": "3d4b8a36_a3bb87e5",
+      "range": {
+        "startLine": 297,
+        "startChar": 5,
+        "endLine": 297,
+        "endChar": 18
+      },
+      "revId": "fdfbfd21a2a2cec3f470e93547ed80cc2efc5997",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1c5a3611_008ab9f0",
         "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/testrunner/service/client_test.go",
         "patchSetId": 5
@@ -108,6 +156,24 @@
       "writtenOn": "2022-08-09T00:22:01Z",
       "side": 1,
       "message": "delete commented code?",
+      "revId": "fdfbfd21a2a2cec3f470e93547ed80cc2efc5997",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b98b935_a1b78541",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/testrunner/service/client_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2022-08-20T04:05:13Z",
+      "side": 1,
+      "message": "Deleted the unused mocks and added a test.",
+      "parentUuid": "1c5a3611_008ab9f0",
       "revId": "fdfbfd21a2a2cec3f470e93547ed80cc2efc5997",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
