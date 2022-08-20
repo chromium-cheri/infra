@@ -108,6 +108,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "352a6c3e_46bd1ab6",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/keyboard_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-08-20T00:23:20Z",
+      "side": 1,
+      "message": "I am creating keyboard hex as /tmp/_pid_keyboard.hex\n\nI am now also deleting this file upon return. This will ensure that keyboard hex files do not proliferate over time. \n\nCongbin, does this look okay to you?",
+      "parentUuid": "fa21d1ee_bdb90fab",
+      "revId": "bfbd7d303f8a19798890f573ee331a0fe9e0370d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4c63c6a0_f14d1958",
         "filename": "go/src/infra/cros/recovery/internal/execs/cros/keyboard_execs.go",
         "patchSetId": 2
