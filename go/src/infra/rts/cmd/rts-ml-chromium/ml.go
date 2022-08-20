@@ -86,14 +86,14 @@ func (r bqStabilityRow) mlExample() *mlExample {
 }
 
 // Trains a model by calling the cli with the provided file
-func trainMlModel(ctx context.Context, traingDataFile string, modelDir string) error {
+func trainMlModel(ctx context.Context, trainingDataFile string, modelDir string) error {
 	cmd := exec.Command("vpython3",
 		"-vpython-spec",
 		filepath.Join(modelDir, vpythonSpec),
 		filepath.Join(modelDir, mlCli),
 		"train",
 		"--train-data",
-		traingDataFile,
+		trainingDataFile,
 		"--output",
 		filepath.Join(modelDir, "saved_model"),
 	)
