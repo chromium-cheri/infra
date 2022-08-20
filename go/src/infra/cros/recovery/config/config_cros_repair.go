@@ -126,7 +126,8 @@ func crosRepairActions() map[string]*Action {
 				"Install OS in DEV mode by USB-drive (for special pools)",
 				"Reset power using servo if booted from USB",
 			},
-			RunControl: RunControl_ALWAYS_RUN,
+			RunControl:        RunControl_ALWAYS_RUN,
+			SampleRatePercent: 1000,
 		},
 		"Verify internal storage": {
 			Docs: []string{
