@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79ab073a_ec89a0f3",
+        "filename": "build/packages/rts-ml-chromium.yaml",
+        "patchSetId": 7
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-08-22T20:55:26Z",
+      "side": 1,
+      "message": "Where is it installed? Dropping .vpython3 file there may have negative consequences for all other Python scripts under the same directory tree.",
+      "range": {
+        "startLine": 1,
+        "startChar": 9,
+        "endLine": 1,
+        "endChar": 53
+      },
+      "revId": "51c66b2fe1f036bb1e7075321bd5dfac4f81aca8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a1bc1db_cefe6749",
+        "filename": "go/src/infra/rts/cmd/rts-ml-chromium/.vpython3",
+        "patchSetId": 7
+      },
+      "lineNbr": 719,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-08-22T20:55:26Z",
+      "side": 1,
+      "message": "this is A LOT of dependencies\n\nare they all really needed by ml_cli_logit.py?",
+      "revId": "51c66b2fe1f036bb1e7075321bd5dfac4f81aca8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
