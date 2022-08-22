@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e61694e6_5231f595",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-08-22T00:09:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ac098f2_187f6c19",
+      "revId": "7b44dcea4fccad87e6e7acfdfc0d735fb493a2d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c097fb9a_f16b16b9",
@@ -84,6 +102,24 @@
       "side": 1,
       "message": "\u003e For readability; why use the negation as opposed to an if statement.\nNot sure I understand this one?\n\n\u003e Is there a reason the function signature is (string) and not (string, sink)?\nWe don\u0027t use the second parameter, and the web.dev doesn\u0027t either but they included for completeness I assume.\n\n\u003e Also- can you add a README describing why you\u0027re creating a default policy here and what this does?\nI will add one.",
       "parentUuid": "c097fb9a_f16b16b9",
+      "revId": "7b44dcea4fccad87e6e7acfdfc0d735fb493a2d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5482e47f_520f7a8b",
+        "filename": "crdx/chopsui-npm/trusted-types-policy/src/create-policy.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-08-22T00:09:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e0814e8e_3fd03747",
       "revId": "7b44dcea4fccad87e6e7acfdfc0d735fb493a2d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
