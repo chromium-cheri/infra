@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "36f16b90_90177fd7",
+        "filename": "build/packages/rts-ml-chromium.yaml",
+        "patchSetId": 7
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2022-08-22T21:30:31Z",
+      "side": 1,
+      "message": "It\u0027s installed in \"src/testing/rts/rts-ml-chromium/{platform}\" on builders running the ml/experimental version of rts (1 builder atm) and will be in \"cleanup/{platform}\" on the packager I\u0027m trying to put together (WIP for that https://crrev.com/c/3834725)",
+      "parentUuid": "79ab073a_ec89a0f3",
+      "range": {
+        "startLine": 1,
+        "startChar": 9,
+        "endLine": 1,
+        "endChar": 53
+      },
+      "revId": "51c66b2fe1f036bb1e7075321bd5dfac4f81aca8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2a1bc1db_cefe6749",
@@ -37,6 +61,24 @@
       "writtenOn": "2022-08-22T20:55:26Z",
       "side": 1,
       "message": "this is A LOT of dependencies\n\nare they all really needed by ml_cli_logit.py?",
+      "revId": "51c66b2fe1f036bb1e7075321bd5dfac4f81aca8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b01fe8e9_1bf23391",
+        "filename": "go/src/infra/rts/cmd/rts-ml-chromium/.vpython3",
+        "patchSetId": 7
+      },
+      "lineNbr": 719,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2022-08-22T21:30:31Z",
+      "side": 1,
+      "message": "Yeah, adding tensorflow made me add these 1 by 1. I\u0027m pretty sure it\u0027s right because these were all already available wheels in cipd. It\u0027s also the reason I\u0027m adding the spec file to the experiment for now lol. I\u0027m hoping to eventually remove ml_cli_logit.py and just interface with tensorflow directly from go but they\u0027re weirdly incompatible for both being Google supported tech",
+      "parentUuid": "2a1bc1db_cefe6749",
       "revId": "51c66b2fe1f036bb1e7075321bd5dfac4f81aca8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
