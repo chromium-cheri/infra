@@ -33,6 +33,29 @@
       "message": "please correct me if I am wrong. Betty is VM device and we need separate flow for them.\n\nI would recomment to create new setup type as VM (http://cs/chromium_infra/go/src/infra/cros/recovery/tlw/interface.go?l\u003d65) and then create simple plan for them (as was done in CL, just call them VM plans)\nthe detection of the type probably good to do where we extract data from UFS (http://cs/chromium_infra/go/src/infra/cros/recovery/internal/localtlw/dutinfo/dutinfo.go?l\u003d143)",
       "revId": "80aaf2a61b378cddb3090d3f607cd03edd42fa1d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb9e06f3_48d7a900",
+        "filename": "go/src/infra/cros/recovery/config/config_betty_fake_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-08-22T18:53:44Z",
+      "side": 1,
+      "message": "I think everything can be done inside of single method to avoid extra methods \n```\nfunc BettyFakeRepairConfig() *Configuration {\n\treturn \u0026Configuration{\n\t\tPlanNames: []string{\n\t\t\tPlanCrOS,\n\t\t},\n\t\tPlans: map[string]*Plan{\n\t\t\tPlanCrOS: \u0026Plan{\n\t\t               CriticalActions: []string{\n\t\t\t              \"Set state: ready\",\n\t\t               },\n\t\t               Actions: map[string]*Action{\n\t\t                  \"Set state: ready\": {\n\t\t\t             Docs: []string{\n\t\t\t\t         \"The action set devices with state ready for the testing.\",\n\t\t\t             },\n\t\t\t             ExecName: \"dut_set_state\",\n\t\t\t             ExecExtraArgs: []string{\n\t\t\t\t          \"state:ready\",\n\t\t\t             },\n\t\t                  },\n\t                       },\n\t               },\n\t\t}}\n}\n```",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 1
+      },
+      "revId": "80aaf2a61b378cddb3090d3f607cd03edd42fa1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
