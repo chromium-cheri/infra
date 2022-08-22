@@ -34,6 +34,24 @@
       "parentUuid": "0a2fc788_6b2e0fd9",
       "revId": "1033d818b4ea54891143ca7564f7d30122835bd6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86a6c835_f28c0150",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/dutinfo/dutinfo.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-08-22T22:04:26Z",
+      "side": 1,
+      "message": "Uh.. sorry for that I somehow missed this comment. And thanks for split the CL.",
+      "parentUuid": "e7d13acc_9c3d2f02",
+      "revId": "1033d818b4ea54891143ca7564f7d30122835bd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
