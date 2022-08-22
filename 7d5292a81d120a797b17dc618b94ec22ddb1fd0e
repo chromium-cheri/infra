@@ -106,6 +106,23 @@
       "parentUuid": "ce030cdc_72c54e45",
       "revId": "7d5292a81d120a797b17dc618b94ec22ddb1fd0e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38a6c6b0_cc1c738a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-08-22T16:04:05Z",
+      "side": 1,
+      "message": "we planned to add it first as redundant for satlab and other places where we do not have smart-hubs. Also we saw that smart-hub power-sycle is not working in some cases even when it was reported as success. that was quick mitigation for now and ready action to test it again in the lab. ",
+      "revId": "7d5292a81d120a797b17dc618b94ec22ddb1fd0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
