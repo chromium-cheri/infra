@@ -11,6 +11,7 @@ import (
 	gfim "infra/appengine/gofindit/model"
 	gfipb "infra/appengine/gofindit/proto"
 
+	buildbucketpb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/gae/service/datastore"
 	"google.golang.org/grpc/codes"
@@ -51,6 +52,19 @@ func (server *GoFinditServer) QueryAnalysis(c context.Context, req *gfipb.QueryA
 	}
 	bbid := req.BuildFailure.GetBbid()
 	logging.Infof(c, "QueryAnalysis for build %d", bbid)
+
+	// TODO: remove the hardcoded response cases and eliminate this switch
+	switch bbid {
+	case 1:
+		res := getFauxEmptyAnalysis()
+		return res, nil
+	case 2:
+		res := getFauxAnalysis()
+		return res, nil
+	default:
+		// continue
+	}
+
 	analysis, err := GetAnalysisForBuild(c, bbid)
 	if err != nil {
 		logging.Errorf(c, "Could not query analysis for build %d: %s", bbid, err)
@@ -97,6 +111,19 @@ func GetAnalysisResult(c context.Context, analysis *gfim.CompileFailureAnalysis)
 		LastPassedBbid:  analysis.LastPassedBuildId,
 	}
 
+	// Check whether the analysis has an asssociated first failed build
+	if analysis.FirstFailedBuildId != 0 {
+		// Add details from first failed build
+		firstFailedBuild, err := GetBuild(c, analysis.FirstFailedBuildId)
+		if err != nil {
+			return nil, err
+		}
+		if firstFailedBuild != nil {
+			result.Builder = firstFailedBuild.Builder
+			result.FailureType = string(firstFailedBuild.FailureType)
+		}
+	}
+
 	heuristicAnalysis, err := GetHeuristicAnalysis(c, analysis)
 	if err != nil {
 		return nil, err
@@ -131,6 +158,10 @@ func GetAnalysisResult(c context.Context, analysis *gfim.CompileFailureAnalysis)
 	result.HeuristicResult = heuristicResult
 
 	// TODO (nqmtuan): query for nth-section result
+
+	// TODO (aredulla): get culprit actions, such as the revert CL for the culprit
+	//                  and any related bugs
+
 	return result, nil
 }
 
@@ -143,4 +174,102 @@ func validateQueryAnalysisRequest(req *gfipb.QueryAnalysisRequest) error {
 		return status.Errorf(codes.InvalidArgument, "BuildFailure bbid must not be empty")
 	}
 	return nil
+}
+
+func getFauxEmptyAnalysis() *gfipb.QueryAnalysisResponse {
+	return &gfipb.QueryAnalysisResponse{
+		Analyses: []*gfipb.Analysis{
+			{
+				AnalysisId:      10000000,
+				Status:          gfipb.AnalysisStatus_CREATED,
+				LastPassedBbid:  9,
+				FirstFailedBbid: 10,
+				Builder:         "android",
+				FailureType:     "Compile",
+			},
+		},
+	}
+}
+
+func getFauxAnalysis() *gfipb.QueryAnalysisResponse {
+	return &gfipb.QueryAnalysisResponse{
+		Analyses: []*gfipb.Analysis{
+			{
+				AnalysisId:      10000001,
+				Status:          gfipb.AnalysisStatus_RUNNING,
+				CreatedTime:     &timestamppb.Timestamp{Seconds: 100},
+				FirstFailedBbid: 20,
+				LastPassedBbid:  19,
+				Builder:         "android",
+				FailureType:     "Compile",
+				HeuristicResult: &gfipb.HeuristicAnalysisResult{
+					Status:    gfipb.AnalysisStatus_NOTFOUND,
+					StartTime: &timestamppb.Timestamp{Seconds: 102},
+					EndTime:   &timestamppb.Timestamp{Seconds: 126},
+					Suspects: []*gfipb.HeuristicSuspect{
+						{
+							GitilesCommit: &buildbucketpb.GitilesCommit{
+								Host:     "host.test",
+								Project:  "testProject",
+								Id:       "456def456def",
+								Ref:      "ref/main",
+								Position: 654,
+							},
+							ReviewUrl: "https://chromium-review.googlesource.com/placeholder1",
+							Score:     15,
+							Justification: `The file "dir/a/b/x.cc" was added and it was in the failure log.
+							The file "dir/a/b/y.cc" was added and it was in the failure log.
+							The file "dir/a/b/z.cc" was added and it was in the failure log.`,
+							ConfidenceLevel: heuristic.GetConfidenceLevel(9),
+						},
+						{
+							GitilesCommit: &buildbucketpb.GitilesCommit{
+								Host:     "host.test",
+								Project:  "testProject",
+								Id:       "123abc123abc",
+								Ref:      "ref/main",
+								Position: 345,
+							},
+							ReviewUrl:       "https://chromium-review.googlesource.com/placeholder2",
+							Score:           2,
+							Justification:   `The file "content/util.c" was modified. It was related to the file obj/content/util.o which was in the failure log.`,
+							ConfidenceLevel: heuristic.GetConfidenceLevel(6),
+						},
+					},
+				},
+				NthSectionResult: &gfipb.NthSectionAnalysisResult{
+					Status:          gfipb.AnalysisStatus_RUNNING,
+					StartTime:       &timestamppb.Timestamp{Seconds: 102},
+					LastUpdatedTime: &timestamppb.Timestamp{Seconds: 154},
+					RemainingNthSectionRange: &gfipb.RegressionRange{
+						LastPassed: &buildbucketpb.GitilesCommit{
+							Host:     "host.test",
+							Project:  "testProject",
+							Id:       "122abc122abc",
+							Ref:      "ref/main",
+							Position: 344,
+						},
+						FirstFailed: &buildbucketpb.GitilesCommit{
+							Host:     "host.test",
+							Project:  "testProject",
+							Id:       "456def456def",
+							Ref:      "ref/main",
+							Position: 654,
+						},
+						NumberOfRevisions: 3,
+					},
+				},
+				CulpritAction: []*gfipb.CulpritAction{
+					{
+						ActionType: gfipb.CulpritActionType_BUG_COMMENTED,
+						BugUrl:     "https://bugs.chromium.org/p/testProject/issues/detail?id=11223344",
+					},
+					{
+						ActionType: gfipb.CulpritActionType_BUG_COMMENTED,
+						BugUrl:     "https://issuetracker.google.com/issues/99887766",
+					},
+				},
+			},
+		},
+	}
 }

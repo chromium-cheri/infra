@@ -5,21 +5,22 @@
 import '@testing-library/jest-dom';
 import { render, screen } from '@testing-library/react';
 
-import { AnalysisOverview, AnalysisSummary } from './analysis_overview';
-import { getMockAnalysisSummary } from '../../testing_tools/mocks/analysis_summary_mock';
+import { Analysis } from '../../services/gofindit';
+import { AnalysisOverview } from './analysis_overview';
+import { getMockAnalysis } from '../../testing_tools/mocks/analysis_mock';
 
 describe('Test AnalysisOverview component', () => {
   test('if all analysis summary details are displayed', async () => {
-    const mockSummary = getMockAnalysisSummary('1');
+    const mockAnalysis = getMockAnalysis('1');
 
-    render(<AnalysisOverview analysis={mockSummary} />);
+    render(<AnalysisOverview analysis={mockAnalysis} />);
 
     await screen.findByTestId('analysis_overview_table_body');
 
     const expectedStaticFields = [
-      ['analysis ID', 'analysisID'],
+      ['analysis ID', 'analysisId'],
       ['status', 'status'],
-      ['buildbucket ID', 'buildID'],
+      ['buildbucket ID', 'firstFailedBbid'],
       ['builder', 'builder'],
       ['failure type', 'failureType'],
     ];
@@ -29,7 +30,7 @@ describe('Test AnalysisOverview component', () => {
       const fieldLabel = screen.getByText(new RegExp(`^(${label})$`, 'i'));
       expect(fieldLabel).toBeInTheDocument();
       expect(fieldLabel.nextSibling?.textContent).toBe(
-        `${mockSummary[property as keyof AnalysisSummary]}`
+        `${mockAnalysis[property as keyof Analysis]}`
       );
     });
 
@@ -38,28 +39,34 @@ describe('Test AnalysisOverview component', () => {
       new RegExp('^(suspect range)$', 'i')
     );
     expect(suspectRangeLabel).toBeInTheDocument();
-    const suspectRangeValue = mockSummary.suspectRange.linkText;
-    expect(suspectRangeLabel.nextElementSibling?.textContent).toBe(
-      suspectRangeValue
-    );
-    expect(screen.getByText(suspectRangeValue).getAttribute('href')).toBe(
-      mockSummary.suspectRange.url
-    );
+    // const suspectRange = mockAnalysis.nthSectionResult?.remainingNthSectionRange?.lastPassed;
+    // const suspectRangeEnd = mockAnalysis.nthSectionResult?.remainingNthSectionRange?.firstFailed;
+    // const suspectRangeValue = mockAnalysis.suspectRange.linkText;
+    // expect(suspectRangeLabel.nextElementSibling?.textContent).toBe(
+    //   suspectRangeValue
+    // );
+    // expect(screen.getByText(suspectRangeValue).getAttribute('href')).toBe(
+    //   mockAnalysis.suspectRange.url
+    // );
 
     // check related bug links are displayed
     expect(
       screen.getByText(new RegExp('^(related bugs)$', 'i'))
     ).toBeInTheDocument();
-    mockSummary.bugs.forEach((bug) => {
-      expect(screen.getByText(bug.linkText).getAttribute('href')).toBe(bug.url);
+    mockAnalysis.culpritAction?.forEach((action) => {
+      if (action.bugUrl) {
+        expect(screen.getByText(action.bugUrl).getAttribute('href')).toBe(
+          action.bugUrl
+        );
+      }
     });
   });
 
   test('if there are no bugs, then related bugs section is not shown', async () => {
-    let mockSummary = getMockAnalysisSummary('2');
-    mockSummary.bugs = [];
+    let mockAnalysis = getMockAnalysis('2');
+    mockAnalysis.culpritAction = [];
 
-    const { container } = render(<AnalysisOverview analysis={mockSummary} />);
+    const { container } = render(<AnalysisOverview analysis={mockAnalysis} />);
 
     await screen.findByTestId('analysis_overview_table_body');
 
