@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "99043a3a_261c2380",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2022-08-22T22:59:28Z",
+      "side": 1,
+      "message": "Added local crosfleet run details in the CL description.",
+      "parentUuid": "5975e08d_3ff859d9",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 23
+      },
+      "revId": "e778effff1a8c38142d0401c43ae9df423f8b5dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "f84f25b7_46754a0c",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -54,6 +78,24 @@
       "writtenOn": "2022-08-22T15:58:16Z",
       "side": 1,
       "message": "Did you try running this command with a chromiumos-image-archive image? AFAIK a lot of our stack is hard-coded to look in chromeos-image-archive so I would be surprised if this change worked.",
+      "revId": "e778effff1a8c38142d0401c43ae9df423f8b5dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c01e028b_13d18947",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2022-08-22T22:59:28Z",
+      "side": 1,
+      "message": "I ran a test using this change and it failed for a phosphorus pre job step - https://screenshot.googleplex.com/92n2nGrEYPceW2V\n\nI did a lot of code searches and identified at least couple more places where the default chromeos bucket situation needs to be addressed. This CL is just one of the places where we need to address this. It doesn\u0027t solve the problem completely but it is required for the test to progress.",
+      "parentUuid": "70b764a2_0359addc",
       "revId": "e778effff1a8c38142d0401c43ae9df423f8b5dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
