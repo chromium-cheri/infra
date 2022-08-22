@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ace45566_ceafd5ee",
+        "filename": "recipes/recipe_modules/windows_scripts_executor/examples/execute_online_customization.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-08-22T22:48:38Z",
+      "side": 1,
+      "message": "What is this key?",
+      "revId": "4438ea74cfa01b787b5f15de7131387e0ac5f514",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "516d725f_4d1ab0c8",
+        "filename": "recipes/recipes/windows_image_builder/offline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-08-22T22:48:38Z",
+      "side": 1,
+      "message": "Having two variables, one called `key_win` and one called `key_wim` feels like a bug waiting to happen. Can we increase the edit distance between these variables?",
+      "revId": "4438ea74cfa01b787b5f15de7131387e0ac5f514",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
