@@ -13,6 +13,15 @@ import Tab from '@mui/material/Tab';
 import Tabs from '@mui/material/Tabs';
 import Toolbar from '@mui/material/Toolbar';
 
+declare global {
+  interface Window {
+    avatar: string;
+    email: string;
+    fullName: string;
+    logoutURL: string;
+  }
+}
+
 function getCurrentLink(linkPatterns: string[]) {
   const { pathname } = useLocation();
 
@@ -66,7 +75,7 @@ export const BaseLayout = () => {
           {/* TODO: add login/logout links */}
         </Toolbar>
       </AppBar>
-      <Container>
+      <Container className='pageContent'>
         <Outlet />
       </Container>
     </Box>
