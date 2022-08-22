@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "5975e08d_3ff859d9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-08-22T17:06:21Z",
+      "side": 1,
+      "message": "similar to Jard\u0027s comment, the test should include a local `crosfleet` run with proper arguments.",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 23
+      },
+      "revId": "e778effff1a8c38142d0401c43ae9df423f8b5dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "f84f25b7_46754a0c",
