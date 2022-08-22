@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "411ceac2_836312da",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 977,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2022-08-22T23:58:49Z",
+      "side": 1,
+      "message": "Moved to different CL.",
+      "parentUuid": "64e3b0d6_bcf8cdaa",
+      "range": {
+        "startLine": 977,
+        "startChar": 5,
+        "endLine": 977,
+        "endChar": 25
+      },
+      "revId": "ef37e3852435ee11401db74541811aec85f6a9f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "052aa065_7514ce2f",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "33205218_fd855e9a",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 996,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2022-08-22T23:58:49Z",
+      "side": 1,
+      "message": "Moved to different CL.",
+      "parentUuid": "052aa065_7514ce2f",
+      "range": {
+        "startLine": 996,
+        "startChar": 1,
+        "endLine": 996,
+        "endChar": 31
+      },
+      "revId": "ef37e3852435ee11401db74541811aec85f6a9f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2737fa73_b36ab86b",
@@ -77,6 +125,30 @@
       "writtenOn": "2022-08-22T18:55:45Z",
       "side": 1,
       "message": "GetAll is a deprecated usage. OK for temp usage, but just be aware of that GetAll may fail if you fetch too many things in one try. You probably want to try something like:\n\nhttps://source.corp.google.com/chromium_infra/go/src/infra/unifiedfleet/app/dumper/utilization.go;l\u003d163?q\u003dListMachineLSEs",
+      "range": {
+        "startLine": 61,
+        "startChar": 1,
+        "endLine": 67,
+        "endChar": 2
+      },
+      "revId": "ef37e3852435ee11401db74541811aec85f6a9f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e8dfc4e_78abe1e2",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/compare_swarming.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2022-08-22T23:58:49Z",
+      "side": 1,
+      "message": "Ack. Will take care of this in a future CL. I haven\u0027t ran into any errors so far. Will monitor dev Dumper.",
+      "parentUuid": "2737fa73_b36ab86b",
       "range": {
         "startLine": 61,
         "startChar": 1,
