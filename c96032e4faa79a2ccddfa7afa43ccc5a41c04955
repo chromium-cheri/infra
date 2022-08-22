@@ -16,6 +16,24 @@
       "message": "Did we confirm that this has no side effects in monorail-dev?",
       "revId": "c96032e4faa79a2ccddfa7afa43ccc5a41c04955",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99ab53e4_363f8c09",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-08-22T18:59:10Z",
+      "side": 1,
+      "message": "What do you mean by side effects? I confirmed that the endpoint is unused in two ways:\n* Looking at the `HandleRequest()` method, the first thing it does is `post_data \u003d mr.request.values`. It doesn\u0027t handle GET requests.\n* Looking at Pantheon logs, there are no entries to `/_/clientmon`.",
+      "parentUuid": "0edd815e_8df3b7f6",
+      "revId": "c96032e4faa79a2ccddfa7afa43ccc5a41c04955",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
