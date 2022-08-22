@@ -159,6 +159,24 @@
       "parentUuid": "b181b91a_1cd018dd",
       "revId": "7d5292a81d120a797b17dc618b94ec22ddb1fd0e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13b3f86d_1e7bf14c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-08-22T20:29:40Z",
+      "side": 1,
+      "message": "\u003e I think we do not power-cycle network chip when you do reboot. i think that was separate always and it was the reason to bring smart-hub.\n\nThat\u0027s true for servo_v4, but for v4p1 the built-in reboot does power-cycle its ethernet dongle. You can verify this behavior by reboot a servo_v4p1 and check ethernet port down/up in messages log.\n\n\u003e in question of reboot that is part of satlab start script \n\nThen that will helps reset ethernet on satlab DUTs as well, as long as the DUT is connected with servo_v4p1.",
+      "parentUuid": "b9db1ee5_19b34568",
+      "revId": "7d5292a81d120a797b17dc618b94ec22ddb1fd0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
