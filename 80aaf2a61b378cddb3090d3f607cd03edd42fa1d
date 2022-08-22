@@ -74,6 +74,23 @@
       },
       "revId": "80aaf2a61b378cddb3090d3f607cd03edd42fa1d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bb96a3e_8fe3400e",
+        "filename": "go/src/infra/cros/recovery/recovery.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-08-22T22:44:37Z",
+      "side": 1,
+      "message": "This code is part of the core of recovery. I am against adding logic to here to handle a few devices that are uncommon.\n\nI have two questions:\n1) Is there a way that we can check if a DUT is a VM device or not besides checking if its board is betty?\n2) If (1) is not possible, can we change this to pass the board in to `defaultConfiguration` as a parameter and have a list of virtual boards?",
+      "revId": "80aaf2a61b378cddb3090d3f607cd03edd42fa1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
