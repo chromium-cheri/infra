@@ -33,6 +33,24 @@
       "message": "Should we make this a configuration setting instead?",
       "revId": "027b4f30b7f534d45f1f718264f29a55698624d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50c09eb2_69ae7d91",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/tracker.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-08-22T23:28:51Z",
+      "side": 1,
+      "message": "feel it\u0027s a pretty simple change which will be deleted later so I don\u0027t bother with configurations. Let me add a TODO here to re-check this after 6 month.",
+      "parentUuid": "0d08c0f8_edad4a9e",
+      "revId": "027b4f30b7f534d45f1f718264f29a55698624d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
