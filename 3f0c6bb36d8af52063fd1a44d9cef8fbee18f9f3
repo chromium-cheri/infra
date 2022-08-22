@@ -16,6 +16,23 @@
       "message": "Here are the test results for the led job: https://ci.chromium.org/ui/inv/task-chromeos-swarming.appspot.com-5cd22cb0c0f83e11/test-results",
       "revId": "3f0c6bb36d8af52063fd1a44d9cef8fbee18f9f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16c0ef18_30cb7184",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2022-08-22T10:07:15Z",
+      "side": 1,
+      "message": "LGTM. Seems like this and recipe change will need CTP and recipe release coordination. Let me know if you need any help in there.",
+      "revId": "3f0c6bb36d8af52063fd1a44d9cef8fbee18f9f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
