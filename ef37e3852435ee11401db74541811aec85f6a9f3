@@ -16,6 +16,75 @@
       "message": "ping",
       "revId": "ef37e3852435ee11401db74541811aec85f6a9f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64e3b0d6_bcf8cdaa",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 977,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-08-22T18:55:45Z",
+      "side": 1,
+      "message": "for this cron job, you don\u0027t need to modify getSchedulableLabels as it\u0027s not used?",
+      "range": {
+        "startLine": 977,
+        "startChar": 5,
+        "endLine": 977,
+        "endChar": 25
+      },
+      "revId": "ef37e3852435ee11401db74541811aec85f6a9f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "052aa065_7514ce2f",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 996,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-08-22T18:55:45Z",
+      "side": 1,
+      "message": "var mySlice []someType\n\nis the suggested way. It\u0027s recommended to only use make when you know the length.",
+      "range": {
+        "startLine": 996,
+        "startChar": 1,
+        "endLine": 996,
+        "endChar": 31
+      },
+      "revId": "ef37e3852435ee11401db74541811aec85f6a9f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2737fa73_b36ab86b",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/compare_swarming.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-08-22T18:55:45Z",
+      "side": 1,
+      "message": "GetAll is a deprecated usage. OK for temp usage, but just be aware of that GetAll may fail if you fetch too many things in one try. You probably want to try something like:\n\nhttps://source.corp.google.com/chromium_infra/go/src/infra/unifiedfleet/app/dumper/utilization.go;l\u003d163?q\u003dListMachineLSEs",
+      "range": {
+        "startLine": 61,
+        "startChar": 1,
+        "endLine": 67,
+        "endChar": 2
+      },
+      "revId": "ef37e3852435ee11401db74541811aec85f6a9f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
