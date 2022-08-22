@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ca14c56_83bc407d",
+        "filename": "go/src/infra/cros/recovery/config/planpb/plan.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-08-22T23:53:49Z",
+      "side": 1,
+      "message": "I leave a comment in the doc, could we simplify it to percentage instead of permille, e.g. 10 means 10%",
+      "range": {
+        "startLine": 74,
+        "startChar": 8,
+        "endLine": 74,
+        "endChar": 28
+      },
+      "revId": "bcac5ad798382c1ef068e4abefa12f6b967519ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
