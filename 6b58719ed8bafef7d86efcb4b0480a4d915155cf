@@ -16,6 +16,24 @@
       "message": "need to split the CL to 2 CLs at least.\n\nWhat I do is that I manually stacked all changes, e.g.\n\ngit new-branch CL1\ngit checkout CL1\ngit pull --rebase (\u003d\u003d git branch --set-upstream-to origin/main \u0026 rebase)\nmake some changes...\ngit commit -am commit\ngit commit -a --amend\ngit cl upload\n-------- CL1 is done ---------\n\ngit new-branch CL2\ngit checkout CL2\ngit branch --set-upstream-to CL1\ngit pull --rebase\ngit log -1 (you can see the head of CL2 is CL1)\nmake some changes ...\ngit commit -am commit\ngit commit -a --amend\ngit cl upload\n-------- CL2 is done ---------\n\nIf I modified CL1, I will go to CL2 to rebase again.\n",
       "revId": "6b58719ed8bafef7d86efcb4b0480a4d915155cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a610ea3_1ac2d37b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1360284
+      },
+      "writtenOn": "2022-08-22T19:49:08Z",
+      "side": 1,
+      "message": "Thank you for the steps. I have split the changes now.",
+      "parentUuid": "a20de5ee_aa25e5ac",
+      "revId": "6b58719ed8bafef7d86efcb4b0480a4d915155cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
