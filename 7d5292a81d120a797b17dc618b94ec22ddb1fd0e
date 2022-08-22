@@ -141,6 +141,24 @@
       "parentUuid": "38a6c6b0_cc1c738a",
       "revId": "7d5292a81d120a797b17dc618b94ec22ddb1fd0e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9db1ee5_19b34568",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-08-22T20:21:12Z",
+      "side": 1,
+      "message": "I think we do not power-cycle network chip when you do reboot. i think that was separate always and it was the reason to bring smart-hub.\n\nin question of reboot that is part of satlab start script (http://cs/chromeos_public/src/platform/xolabs-common-core/src/dockerfiles/servod/start_servod.sh)",
+      "parentUuid": "b181b91a_1cd018dd",
+      "revId": "7d5292a81d120a797b17dc618b94ec22ddb1fd0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
