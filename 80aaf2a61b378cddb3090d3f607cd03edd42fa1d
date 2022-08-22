@@ -16,6 +16,23 @@
       "message": "LGTM. Add PARIS stakeholders to double check. ",
       "revId": "80aaf2a61b378cddb3090d3f607cd03edd42fa1d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8daa798_e5dab202",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-08-22T18:50:00Z",
+      "side": 1,
+      "message": "please correct me if I am wrong. Betty is VM device and we need separate flow for them.\n\nI would recomment to create new setup type as VM (http://cs/chromium_infra/go/src/infra/cros/recovery/tlw/interface.go?l\u003d65) and then create simple plan for them (as was done in CL, just call them VM plans)\nthe detection of the type probably good to do where we extract data from UFS (http://cs/chromium_infra/go/src/infra/cros/recovery/internal/localtlw/dutinfo/dutinfo.go?l\u003d143)",
+      "revId": "80aaf2a61b378cddb3090d3f607cd03edd42fa1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
