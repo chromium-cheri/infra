@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e69126e2_6b136e4b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-08-22T22:35:34Z",
+      "side": 1,
+      "message": "LGTM % comment",
+      "revId": "027b4f30b7f534d45f1f718264f29a55698624d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d08c0f8_edad4a9e",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/tracker.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-08-22T22:35:34Z",
+      "side": 1,
+      "message": "Should we make this a configuration setting instead?",
+      "revId": "027b4f30b7f534d45f1f718264f29a55698624d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
