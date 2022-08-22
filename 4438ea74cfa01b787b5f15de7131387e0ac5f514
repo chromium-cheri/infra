@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8f982cbf_16c89a0c",
+        "filename": "recipes/recipe_modules/windows_scripts_executor/examples/execute_online_customization.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-08-22T23:53:35Z",
+      "side": 1,
+      "message": "That\u0027s the hash for the unit test image that is mocked to be built",
+      "parentUuid": "ace45566_ceafd5ee",
+      "revId": "4438ea74cfa01b787b5f15de7131387e0ac5f514",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "516d725f_4d1ab0c8",
         "filename": "recipes/recipes/windows_image_builder/offline.py",
         "patchSetId": 3
@@ -31,6 +49,24 @@
       "writtenOn": "2022-08-22T22:48:38Z",
       "side": 1,
       "message": "Having two variables, one called `key_win` and one called `key_wim` feels like a bug waiting to happen. Can we increase the edit distance between these variables?",
+      "revId": "4438ea74cfa01b787b5f15de7131387e0ac5f514",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e2aef4a_e98b2ca8",
+        "filename": "recipes/recipes/windows_image_builder/offline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-08-22T23:53:35Z",
+      "side": 1,
+      "message": "Meh, It\u0027s unit test.",
+      "parentUuid": "516d725f_4d1ab0c8",
       "revId": "4438ea74cfa01b787b5f15de7131387e0ac5f514",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
