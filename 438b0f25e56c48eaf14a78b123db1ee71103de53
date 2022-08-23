@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "efd5fbec_e4915789",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1414197
+      },
+      "writtenOn": "2022-08-23T01:11:49Z",
+      "side": 1,
+      "message": "LGTM with nits",
+      "revId": "438b0f25e56c48eaf14a78b123db1ee71103de53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "987f4fcf_610b6121",
@@ -21,6 +38,57 @@
         "endLine": 21,
         "endChar": 77
       },
+      "revId": "438b0f25e56c48eaf14a78b123db1ee71103de53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a3ff607_a9e13d8e",
+        "filename": "crdx/chopsui-npm/trusted-types-policy/src/create-policy.test.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1414197
+      },
+      "writtenOn": "2022-08-23T01:11:49Z",
+      "side": 1,
+      "message": "nit: s/Sanizing/Sanitizing",
+      "revId": "438b0f25e56c48eaf14a78b123db1ee71103de53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94f6ae4b_91565a0e",
+        "filename": "crdx/chopsui-npm/trusted-types-policy/src/create-policy.test.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1414197
+      },
+      "writtenOn": "2022-08-23T01:11:49Z",
+      "side": 1,
+      "message": "Consider also verifying that \u003cstyle\u003e is also forbidden",
+      "revId": "438b0f25e56c48eaf14a78b123db1ee71103de53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d52d420a_57b0e769",
+        "filename": "crdx/chopsui-npm/trusted-types-policy/src/create-policy.test.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1414197
+      },
+      "writtenOn": "2022-08-23T01:11:49Z",
+      "side": 1,
+      "message": "nit: swap actual and expected",
       "revId": "438b0f25e56c48eaf14a78b123db1ee71103de53",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
