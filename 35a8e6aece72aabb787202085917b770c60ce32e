@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f66ccf1_61f9cbcc",
+        "filename": "go/src/infra/cros/recovery/internal/engine/engine.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-08-23T14:42:21Z",
+      "side": 1,
+      "message": "i think random save the data is not the answer. I think we need another approach.\n\nI thinking of saving all fail actions and recovery actions. All passed action maybe collapsed to single record. Even that i think is not fully clear for solution. I think we have good good to tell the issue but we do not find the right solution to address it yet.",
+      "revId": "35a8e6aece72aabb787202085917b770c60ce32e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
