@@ -16,6 +16,23 @@
       "message": "Thanks for review :)",
       "revId": "3613c1db0149cb1af227e184735669a787816122",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2971634a_bbacad25",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2022-08-23T04:32:00Z",
+      "side": 1,
+      "message": "Hi Patrick, the +1 is revoked maybe because too many new changes for adding . to all TODOs. Do you mind check the CL again? Thanks.",
+      "revId": "3613c1db0149cb1af227e184735669a787816122",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
