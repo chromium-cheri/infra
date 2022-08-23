@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6484bd2_85c805a9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-08-23T05:28:50Z",
+      "side": 1,
+      "message": "I think this CL is doing more than one thing. Perhaps it would make it easier to read if you can split it in to 2 different CLs: one with the PRPC (and authorization), and another for the rest. It would make it easier for Vadim to review the PRPC part too. But if it is too much work, perhaps it\u0027s fine to leave it like this.\n\nJust FYI, you can \"stack\" CLs on top of each other https://g3doc.corp.google.com/company/teams/chrome/ops/core_infra/tfs/gerrit_git_tips.md#multi-cl-workflow",
+      "revId": "93eaf7c935a518d28315f4a87fbc36a9bce97f5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "fc062f6d_e441f17f",
@@ -14,6 +31,57 @@
       "writtenOn": "2022-08-23T03:15:38Z",
       "side": 1,
       "message": "Example page: https://51073-fd7f20b-aredul-gofindit-frontend-p-dot-chops-gofindit-dev.appspot.com/analysis/b/8805649486750528289",
+      "revId": "93eaf7c935a518d28315f4a87fbc36a9bce97f5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa72a259_0ab65886",
+        "filename": "go/src/infra/appengine/gofindit/frontend/handlers/auth_state_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-08-23T05:28:50Z",
+      "side": 1,
+      "message": "Do you need this? I think this is mostly for datastore",
+      "revId": "93eaf7c935a518d28315f4a87fbc36a9bce97f5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "803d1b78_3a278469",
+        "filename": "go/src/infra/appengine/gofindit/frontend/handlers/handlers.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-08-23T05:28:50Z",
+      "side": 1,
+      "message": "Nits: I think it is better to explicit say this is an error, like \"Error in marshalling JSON...\"",
+      "revId": "93eaf7c935a518d28315f4a87fbc36a9bce97f5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c7b6c8b_e19730c7",
+        "filename": "go/src/infra/appengine/gofindit/frontend/ui/src/components/analysis_overview/analysis_overview.test.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-08-23T05:28:50Z",
+      "side": 1,
+      "message": "Nits: is this commented on purpose?",
       "revId": "93eaf7c935a518d28315f4a87fbc36a9bce97f5b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
