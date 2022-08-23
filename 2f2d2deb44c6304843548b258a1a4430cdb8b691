@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e33db226_fe8dfe46",
+        "filename": "go/src/infra/tools/pkgbuild/pkg/spec/from_spec.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2022-08-23T01:12:49Z",
+      "side": 1,
+      "message": "Done. Updated all the TODOs :)",
+      "parentUuid": "19aaf951_dd9a1250",
+      "revId": "2f2d2deb44c6304843548b258a1a4430cdb8b691",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "152f3d70_afbe89f8",
@@ -76,6 +94,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "125bf829_fcc6737a",
+        "filename": "go/src/infra/tools/pkgbuild/pkg/stdenv/stdenv_linux.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2022-08-23T01:12:49Z",
+      "side": 1,
+      "message": "Thanks. Done. Also changed `getSource` to `fetchSource`.",
+      "parentUuid": "152f3d70_afbe89f8",
+      "range": {
+        "startLine": 25,
+        "startChar": 5,
+        "endLine": 25,
+        "endChar": 18
+      },
+      "revId": "2f2d2deb44c6304843548b258a1a4430cdb8b691",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a439dc64_ff49b4a2",
@@ -89,6 +131,24 @@
       "writtenOn": "2022-08-23T00:04:36Z",
       "side": 1,
       "message": "Should this constant be extracted somewhere?\nIt seems like this is subject to regular change.",
+      "revId": "2f2d2deb44c6304843548b258a1a4430cdb8b691",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47d57a00_6ddf89c9",
+        "filename": "go/src/infra/tools/pkgbuild/pkg/stdenv/stdenv_linux.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2022-08-23T01:12:49Z",
+      "side": 1,
+      "message": "The change to the image itself is quite rare (although it shouldn\u0027t be). It\u0027s also fixed in code in current implementation: https://source.chromium.org/chromium/infra/infra/+/main:infra/tools/dockerbuild/dockcross.py;l\u003d46;drc\u003d6155ae4dd226e76eac9811312c39974c58a876dd\n\nIt\u0027s kept in a function local because I do think we actually don\u0027t need the version if dockcross container is built in the pkgbuild, since input already contains hash value. We have a rough plan to avoid using cloud registry in the future.\n\nAdded a TODO.",
+      "parentUuid": "a439dc64_ff49b4a2",
       "revId": "2f2d2deb44c6304843548b258a1a4430cdb8b691",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
