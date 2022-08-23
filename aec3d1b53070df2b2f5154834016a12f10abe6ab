@@ -39,6 +39,30 @@
       },
       "revId": "aec3d1b53070df2b2f5154834016a12f10abe6ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69137c9f_f7927a27",
+        "filename": "go/src/infra/cmd/shivas/internal/swarming/cmds/audit_duts.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-08-23T18:17:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ec917e6d_9e6e399e",
+      "range": {
+        "startLine": 58,
+        "startChar": 37,
+        "endLine": 58,
+        "endChar": 42
+      },
+      "revId": "aec3d1b53070df2b2f5154834016a12f10abe6ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
