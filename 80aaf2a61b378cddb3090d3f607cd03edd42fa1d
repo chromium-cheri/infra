@@ -76,6 +76,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cfca81d_23594af6",
+        "filename": "go/src/infra/cros/recovery/config/config_betty_fake_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1137124
+      },
+      "writtenOn": "2022-08-23T13:42:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb9e06f3_48d7a900",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 1
+      },
+      "revId": "80aaf2a61b378cddb3090d3f607cd03edd42fa1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0bb96a3e_8fe3400e",
@@ -89,6 +113,24 @@
       "writtenOn": "2022-08-22T22:44:37Z",
       "side": 1,
       "message": "This code is part of the core of recovery. I am against adding logic to here to handle a few devices that are uncommon.\n\nI have two questions:\n1) Is there a way that we can check if a DUT is a VM device or not besides checking if its board is betty?\n2) If (1) is not possible, can we change this to pass the board in to `defaultConfiguration` as a parameter and have a list of virtual boards?",
+      "revId": "80aaf2a61b378cddb3090d3f607cd03edd42fa1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65edb1b0_7e042573",
+        "filename": "go/src/infra/cros/recovery/recovery.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1137124
+      },
+      "writtenOn": "2022-08-23T13:42:26Z",
+      "side": 1,
+      "message": "Unfortunately, there is no other good way than matching strings (board\u003dbetty is the most accurate, otherwise we can match bot name but it is less clean and can fail)\n\nBasically, betty prototype only need drone to provide a lxc environment to run test_runner.\n\nThe VM is created on demand inside test_runner, so the hostname is also fake and not-sshable.\n\nIn the long term, we hope to have the same environment that can run test_runner in GCP, but in short-term we would need such hack to prevent a bot for fake betty dut accidentally marked as needs_repair and then repair_failed.\n\nlet me update the parameter to board.",
+      "parentUuid": "0bb96a3e_8fe3400e",
       "revId": "80aaf2a61b378cddb3090d3f607cd03edd42fa1d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
