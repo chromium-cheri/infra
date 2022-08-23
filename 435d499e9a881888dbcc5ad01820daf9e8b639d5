@@ -22,6 +22,30 @@
       },
       "revId": "435d499e9a881888dbcc5ad01820daf9e8b639d5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "788e9357_2c0543f1",
+        "filename": "go/src/infra/cmd/crosfleet/internal/run/testcommon.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2022-08-23T14:45:02Z",
+      "side": 1,
+      "message": "Follow-up to my comment in crrev.com/c/3849046:\n\nWe should add a `-public` flag in `testcommon.go` which populates the `Request_Params_SoftwareDependency_ChromeosBuildGcsBucket` proto field when `softwareDependencies()` is called on line 446 above.",
+      "parentUuid": "b5458557_1f275028",
+      "range": {
+        "startLine": 451,
+        "startChar": 0,
+        "endLine": 451,
+        "endChar": 61
+      },
+      "revId": "435d499e9a881888dbcc5ad01820daf9e8b639d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
