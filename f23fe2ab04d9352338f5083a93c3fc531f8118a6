@@ -16,6 +16,40 @@
       "message": "Garry, I have addressed the changes.\n\nCan you please review this. I know you are in the middle of many things, please take your time, and if you want, I can also request Otabek about this. ",
       "revId": "f23fe2ab04d9352338f5083a93c3fc531f8118a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f377fb1e_7c209ec1",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/storage_execs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-08-23T19:04:48Z",
+      "side": 1,
+      "message": "Just noticed this, I don\u0027t see servo plan as well as any action that boot the DUT into usb, so the action is a no-op now?(as usbBootErr will be nonNil and",
+      "revId": "f23fe2ab04d9352338f5083a93c3fc531f8118a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9760f98_2637b39f",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/storage_execs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-08-23T19:04:48Z",
+      "side": 1,
+      "message": "Just noticed this, I don\u0027t see servo plan and any action to boot the device into usb. So assume this is a no-op action, as usbBootErr will be non-nil and bbMode is rw.",
+      "revId": "f23fe2ab04d9352338f5083a93c3fc531f8118a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fbe0a2c_1b614843",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-08-23T19:04:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad415a71_83cf0c05",
+      "revId": "77c243f5ebdc702d9e8011ade3d043aeaec23fed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9d3d7d53_3b928ea5",
@@ -84,6 +102,24 @@
       "side": 1,
       "message": "Good point, thanks for bringing this up, I realized this does not belong in Repair.\n\nIn legacy repair, badblocks is implemented in the same method as smart check:\nhttp://cs/chromeos_public/src/third_party/labpack/files/server/cros/storage/storage_validate.py;l\u003d116;rcl\u003d41755e2e654a4a74e7fcf7a11dcc9c08ed470b84\n\nBut this is suppressed when called from repair by passing flag to the method:\nhttp://cs/chromeos_public/src/third_party/labpack/files/server/hosts/cros_repair.py;l\u003d1064;rcl\u003d4bd5ca1d2afad9ccbccd8fa78efe3c44b3d2c001\n\nIn Audit, no parameter is passed, and then badblocks execution will be decided based on last run:\nhttp://cs/chromeos_public/src/third_party/labpack/files/site_utils/admin_audit/main.py;l\u003d47;rcl\u003dd500859f955e9d13fecf6925acc47dfa1a49a256\n\nHence we don\u0027t need to make this dependency a part of the Repair. \n\nIt belongs only in Audit.",
       "parentUuid": "9d3d7d53_3b928ea5",
+      "revId": "77c243f5ebdc702d9e8011ade3d043aeaec23fed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "315e3c4d_ee39042d",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 685,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-08-23T19:04:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d838754_7ff54fdd",
       "revId": "77c243f5ebdc702d9e8011ade3d043aeaec23fed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
