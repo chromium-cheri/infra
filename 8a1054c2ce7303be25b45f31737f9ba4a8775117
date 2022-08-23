@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85b7c5a4_760436dc",
+        "filename": "go/src/infra/cmd/package_index_cros/lib/util.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1380654
+      },
+      "writtenOn": "2022-08-23T17:00:43Z",
+      "side": 1,
+      "message": "Fount the problem: run needs to enter correct chroot with\n\n```\ncros_build_lib.run(cmd,\n                   enter_chroot\u003dTrue,\n                   shell\u003dshell,\n                   capture_output\u003dcapture_output,\n                   encoding\u003dencoding,\n                   check\u003dTrue,\n                   print_cmd\u003dFalse,\n                   chroot_args\u003d[\u0027--chroot\u0027, self.setup.chroot_dir])\n```",
+      "range": {
+        "startLine": 83,
+        "startChar": 25,
+        "endLine": 83,
+        "endChar": 28
+      },
+      "revId": "8a1054c2ce7303be25b45f31737f9ba4a8775117",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
