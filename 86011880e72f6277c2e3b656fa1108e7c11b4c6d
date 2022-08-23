@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b3fbf3c_f4df94ad",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/cmd/prejob.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 500,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2022-08-23T14:46:36Z",
+      "side": 0,
+      "message": "this logic should work without changes if you implement the suggested change at crrev.com/c/3843155",
+      "range": {
+        "startLine": 498,
+        "startChar": 1,
+        "endLine": 500,
+        "endChar": 2
+      },
+      "revId": "86011880e72f6277c2e3b656fa1108e7c11b4c6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
