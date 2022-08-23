@@ -38,6 +38,36 @@ func TestSoftwareDefaults(t *testing.T) {
 	}
 }
 
+func TestSoftwareDefaultsChromiumOSBucket(t *testing.T) {
+	swDeps := &test_platform.Request_Params{}
+	buildDep := &test_platform.Request_Params_SoftwareDependency{
+		Dep: &test_platform.Request_Params_SoftwareDependency_ChromeosBuild{
+			ChromeosBuild: "chromiumos-image-archive/eve-release",
+		},
+	}
+	swDeps.SoftwareDependencies = append(swDeps.SoftwareDependencies, buildDep)
+
+	res := chromeOSBuildDependencyOrEmpty(swDeps.SoftwareDependencies)
+	if res.ChromeOSBucket != ChromiumImageBucket {
+		t.Errorf("defaults not returned as expected for bucket, got %v", res.ChromeOSBucket)
+	}
+	if res.ChromeOSBuild != "eve-release" {
+		t.Errorf("defaults not returned as expected for build, got %v", res.ChromeOSBuild)
+	}
+
+	bucketDep := &test_platform.Request_Params_SoftwareDependency{
+		Dep: &test_platform.Request_Params_SoftwareDependency_ChromeosBuildGcsBucket{
+			ChromeosBuildGcsBucket: "chromeos-release-test",
+		},
+	}
+
+	swDeps.SoftwareDependencies = append(swDeps.SoftwareDependencies, bucketDep)
+	res = chromeOSBuildDependencyOrEmpty(swDeps.SoftwareDependencies)
+	if res.ChromeOSBucket != "gs://chromeos-release-test" {
+		t.Errorf("defaults not returned as expected, got %v", res.ChromeOSBucket)
+	}
+}
+
 func TestShouldRunTLSProvision(t *testing.T) {
 	cases := []struct {
 		Tag                          string
