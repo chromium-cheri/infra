@@ -109,6 +109,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "81b4158c_1dc9b3c2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1137124
+      },
+      "writtenOn": "2022-08-23T15:05:27Z",
+      "side": 1,
+      "message": "placeholder might be a better alternative name than \"fake\".  fake name / fake asset / fake servo is just a placeholder name which has nothing backing it.",
+      "parentUuid": "5c11442d_3d329cd4",
+      "revId": "80aaf2a61b378cddb3090d3f607cd03edd42fa1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "eb9e06f3_48d7a900",
         "filename": "go/src/infra/cros/recovery/config/config_betty_fake_repair.go",
         "patchSetId": 1
