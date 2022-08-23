@@ -16,6 +16,63 @@
       "message": "Some context: We use dockcross for cross-compile to other architectures from linux-amd64. This CL determine the dockcross container from host platform.",
       "revId": "2f2d2deb44c6304843548b258a1a4430cdb8b691",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c490127_bdb1e8e9",
+        "filename": "go/src/infra/tools/pkgbuild/pkg/spec/from_spec.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-08-23T00:04:36Z",
+      "side": 1,
+      "message": "micro nit: Prefer comment sentences (missing \".\")\nhttps://github.com/golang/go/wiki/CodeReviewComments#comment-sentences",
+      "revId": "2f2d2deb44c6304843548b258a1a4430cdb8b691",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "152f3d70_afbe89f8",
+        "filename": "go/src/infra/tools/pkgbuild/pkg/stdenv/stdenv_linux.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-08-23T00:04:36Z",
+      "side": 1,
+      "message": "nit: Function and method names should not use a Get or get prefix, unless the underlying concept uses the word \"get\" (e.g. an HTTP GET).\n\ngo/go-style/decisions#getters\n\nThere seem to be other violations in this file, it would be nice to fix those as well (but I\u0027m marking those optional).",
+      "range": {
+        "startLine": 25,
+        "startChar": 5,
+        "endLine": 25,
+        "endChar": 18
+      },
+      "revId": "2f2d2deb44c6304843548b258a1a4430cdb8b691",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a439dc64_ff49b4a2",
+        "filename": "go/src/infra/tools/pkgbuild/pkg/stdenv/stdenv_linux.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-08-23T00:04:36Z",
+      "side": 1,
+      "message": "Should this constant be extracted somewhere?\nIt seems like this is subject to regular change.",
+      "revId": "2f2d2deb44c6304843548b258a1a4430cdb8b691",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
