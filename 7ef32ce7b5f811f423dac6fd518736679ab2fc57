@@ -16,6 +16,24 @@
       "message": "We probably want to make this a structured log",
       "revId": "7ef32ce7b5f811f423dac6fd518736679ab2fc57",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad88cca9_aeef6888",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2022-08-23T19:59:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01e81f29_17a1cc02",
+      "revId": "7ef32ce7b5f811f423dac6fd518736679ab2fc57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
