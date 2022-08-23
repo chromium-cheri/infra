@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40039679_55b8372f",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/args/generator.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 611,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2022-08-23T14:43:39Z",
+      "side": 1,
+      "message": "Looking at the extractBuilds() function, it seems like this code is already in place to parse the bucket. Let\u0027s add the bucket with the `Request_Params_SoftwareDependency_ChromeosBuildGcsBucket` proto to `func (c *testCommonFlags) softwareDependencies()` in crosfleet rather than add extra string parsing here.\n\nWe can add a new flag in the `testcommon` file: `-public` which will automatically do this and save users from manually entering the bucket.",
+      "range": {
+        "startLine": 610,
+        "startChar": 0,
+        "endLine": 611,
+        "endChar": 37
+      },
+      "revId": "6123b1ee83028f90d86b1d898061bfbde2926356",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
