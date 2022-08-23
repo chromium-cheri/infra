@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "642728af_435faf01",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1380654
+      },
+      "writtenOn": "2022-08-23T17:04:58Z",
+      "side": 1,
+      "message": "Hi Gaving,\n\nPTAL at the custom chroot.\n\nArgument names from crrev.com/c/3824448 should work as well.",
+      "revId": "add37d4dc1374ebc48d1c680ec017f68c729aaa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
