@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "56c5d713_6edea4ca",
+        "filename": "go/src/infra/appengine/gofindit/frontend/handlers/auth_state_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-08-23T07:02:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa72a259_0ab65886",
+      "revId": "93eaf7c935a518d28315f4a87fbc36a9bce97f5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "803d1b78_3a278469",
@@ -69,6 +87,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "76bb6a53_966d8642",
+        "filename": "go/src/infra/appengine/gofindit/frontend/handlers/handlers.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-08-23T07:02:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "803d1b78_3a278469",
+      "revId": "93eaf7c935a518d28315f4a87fbc36a9bce97f5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0c7b6c8b_e19730c7",
@@ -82,6 +118,24 @@
       "writtenOn": "2022-08-23T05:28:50Z",
       "side": 1,
       "message": "Nits: is this commented on purpose?",
+      "revId": "93eaf7c935a518d28315f4a87fbc36a9bce97f5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0ecfc19_459ae9b6",
+        "filename": "go/src/infra/appengine/gofindit/frontend/ui/src/components/analysis_overview/analysis_overview.test.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-08-23T07:02:22Z",
+      "side": 1,
+      "message": "Good point, I had forgotten to update the test for the suspect range. Now checking the expected suspect range text and link target.",
+      "parentUuid": "0c7b6c8b_e19730c7",
       "revId": "93eaf7c935a518d28315f4a87fbc36a9bce97f5b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
