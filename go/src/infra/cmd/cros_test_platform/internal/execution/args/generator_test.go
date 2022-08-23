@@ -130,6 +130,57 @@ func TestSecondaryDevicesLabels(t *testing.T) {
 	})
 }
 
+func TestCFTTestSoftwareDependencies(t *testing.T) {
+	Convey("Given a request with software dependencies for image", t, func() {
+		ctx := context.Background()
+		inv := basicInvocation()
+		setTestName(inv, "foo-name")
+		var params test_platform.Request_Params
+		var dummyWorkerConfig = &config.Config_SkylabWorker{}
+		setRequestMaximumDuration(&params, 1000)
+		Convey("when generating a test runner request's for chrome os image args via CFT", func() {
+			expectedImage := "chromeos-image-archive/image"
+			deps := []*test_platform.Request_Params_SoftwareDependency{}
+			deps = append(deps, &test_platform.Request_Params_SoftwareDependency{
+				Dep: &test_platform.Request_Params_SoftwareDependency_ChromeosBuild{ChromeosBuild: "image"},
+			})
+			params.SoftwareDependencies = deps
+			params.RunViaCft = true
+
+			g := Generator{
+				Invocation:   inv,
+				Params:       &params,
+				WorkerConfig: dummyWorkerConfig,
+			}
+			got, err := g.GenerateArgs(ctx)
+			So(err, ShouldBeNil)
+			Convey("the System Image is generated correctly", func() {
+				So(*&got.CFTTestRunnerRequest.PrimaryDut.ProvisionState.SystemImage.SystemImagePath.Path, ShouldEndWith, expectedImage)
+			})
+		})
+		Convey("when generating a test runner request's for chromium os image args via CFT", func() {
+			expectedImage := "chromiumos-image-archive/image"
+			deps := []*test_platform.Request_Params_SoftwareDependency{}
+			deps = append(deps, &test_platform.Request_Params_SoftwareDependency{
+				Dep: &test_platform.Request_Params_SoftwareDependency_ChromeosBuild{ChromeosBuild: expectedImage},
+			})
+			params.SoftwareDependencies = deps
+			params.RunViaCft = true
+
+			g := Generator{
+				Invocation:   inv,
+				Params:       &params,
+				WorkerConfig: dummyWorkerConfig,
+			}
+			got, err := g.GenerateArgs(ctx)
+			So(err, ShouldBeNil)
+			Convey("the System Image is generated correctly", func() {
+				So(*&got.CFTTestRunnerRequest.PrimaryDut.ProvisionState.SystemImage.SystemImagePath.Path, ShouldEndWith, expectedImage)
+			})
+		})
+	})
+}
+
 func TestExperiments(t *testing.T) {
 	Convey("Given a request with experiments", t, func() {
 		ctx := context.Background()

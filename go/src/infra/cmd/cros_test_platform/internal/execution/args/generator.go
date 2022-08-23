@@ -332,9 +332,10 @@ func (g *Generator) displayName(ctx context.Context, kv map[string]string) strin
 }
 
 const (
-	suiteKey                   = "suite"
-	defaultSuiteName           = "cros_test_platform"
-	ChromeOSImageBucketDefault = "chromeos-image-archive"
+	suiteKey                     = "suite"
+	defaultSuiteName             = "cros_test_platform"
+	ChromeOSImageBucketDefault   = "chromeos-image-archive"
+	ChromiumOSImageBucketDefault = "chromiumos-image-archive"
 )
 
 // This is a hack to satisfy tko/parse's insistence on parsing the display name
@@ -612,7 +613,12 @@ func (g *Generator) cftTestRunnerRequest(ctx context.Context) (*skylab_test_runn
 	if builds.LacrosGCSPath != "" {
 		imagePath = builds.LacrosGCSPath
 	} else if builds.ChromeOS != "" {
-		imagePath = fmt.Sprintf("gs://%s/%s", imageBucket, builds.ChromeOS)
+		if strings.Contains(builds.ChromeOS, ChromiumOSImageBucketDefault) {
+			// Bucket name is included for chromiumos images to help distinguish from chromeos images
+			imagePath = fmt.Sprintf("gs://%s", builds.ChromeOS)
+		} else {
+			imagePath = fmt.Sprintf("gs://%s/%s", imageBucket, builds.ChromeOS)
+		}
 	}
 	if imagePath == "" {
 		return nil, errors.NewMultiError(errors.Reason("create cft test runner request: empty imagePath").Err())
