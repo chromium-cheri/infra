@@ -10,6 +10,7 @@ import (
 
 	"infra/appengine/gofindit/internal/gitiles"
 	gfim "infra/appengine/gofindit/model"
+	gofindit "infra/appengine/gofindit/proto"
 	"infra/appengine/gofindit/rerun"
 
 	buildbucketpb "go.chromium.org/luci/buildbucket/proto"
@@ -68,6 +69,21 @@ func createRerunBuildModel(c context.Context, build *buildbucketpb.Build, suspec
 		logging.Errorf(c, "Error in creating CompileRerunBuild model for build %d", build.GetId())
 		return nil, err
 	}
+
+	// Create the first SingleRerun for CompileRerunBuild
+	// It will be updated when we receive updates from recipe
+	singleRerun := &gfim.SingleRerun{
+		RerunBuild:    datastore.KeyForObj(c, rerunBuild),
+		Status:        gofindit.RerunStatus_IN_PROGRESS,
+		GitilesCommit: *build.GetInput().GetGitilesCommit(),
+		StartTime:     build.StartTime.AsTime(),
+	}
+	err = datastore.Put(c, singleRerun)
+	if err != nil {
+		logging.Errorf(c, "Error in creating SingleRerun model for build %d", build.GetId())
+		return nil, err
+	}
+
 	return rerunBuild, nil
 }
 
