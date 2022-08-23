@@ -127,6 +127,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3e9e3af5_f19d1b78",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1137124
+      },
+      "writtenOn": "2022-08-23T16:00:49Z",
+      "side": 1,
+      "message": "chatted over chat with more details. will try tomorrow.",
+      "parentUuid": "81b4158c_1dc9b3c2",
+      "revId": "80aaf2a61b378cddb3090d3f607cd03edd42fa1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "eb9e06f3_48d7a900",
         "filename": "go/src/infra/cros/recovery/config/config_betty_fake_repair.go",
         "patchSetId": 1
