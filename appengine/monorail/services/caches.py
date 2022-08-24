@@ -24,6 +24,7 @@ import logging
 from protorpc import protobuf
 
 from google.appengine.api import memcache
+import google.cloud.logging
 
 import settings
 from framework import framework_constants
@@ -253,6 +254,18 @@ class AbstractTwoLevelCache(object):
         self._WriteToMemcache(retrieved_dict)
 
     still_missing_keys = [key for key in keys if key not in result_dict]
+    if still_missing_keys:
+      # The keys were not found in the caches or the DB.
+      logging_client = google.cloud.logging.Client()
+      logger = logging_client.logger('python')
+      logger.log_struct(
+          {
+              'log_type': 'database/missing_keys',
+              'kind': self.cache.kind,
+              'prefix': self.prefix,
+              'count': len(still_missing_keys),
+              'keys': str(still_missing_keys)
+          })
     return result_dict, still_missing_keys
 
   def LocalInvalidateAll(self):
@@ -329,6 +342,16 @@ class AbstractTwoLevelCache(object):
   def _DeleteFromMemcache(self, keys):
     # type: (Sequence[str]) -> None
     """Delete key-values from memcache. """
+    logging_client = google.cloud.logging.Client()
+    logger = logging_client.logger('python')
+    logger.log_struct(
+        {
+            'log_type': 'cache/memcache/delete',
+            'kind': self.cache.kind,
+            'prefix': self.prefix,
+            'count': len(keys),
+            'keys': str(keys)
+        })
     memcache.delete_multi(
         [self._KeyToStr(key) for key in keys],
         seconds=5,
