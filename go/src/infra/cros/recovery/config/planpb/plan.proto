@@ -7,6 +7,7 @@ syntax = "proto3";
 package chromeos.recovery;
 
 import "google/protobuf/duration.proto";
+import "infra/cros/recovery/config/planpb/metric_config.proto";
 
 option go_package = "infra/cros/recovery/config;config";
 
@@ -71,7 +72,7 @@ message Action {
   //    backwards compatibility.
   // 2) It is still possible to completely suppress offloading of records by using
   //    an explicit value of -1.
-  int32 sample_rate_percent = 10;
+  MetricConfig sample_rate_percent = 10;
 }
 
 // RunControl describe when and how often an action runs per plan execution.

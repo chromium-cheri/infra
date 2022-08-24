@@ -1,0 +1,22 @@
+// Copyright 2021 The Chromium OS Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+syntax = "proto3";
+
+package chromeos.recovery;
+
+option go_package = "infra/cros/recovery/config;config";
+
+// MetricConfig configures a single action.
+message MetricConfig {
+  // upload_policy is the policy for uploading the individual action.
+  UploadPolicy upload_policy = 1;
+}
+
+// UploadPolicy controls under what circumstances records associated with
+// an action are uploaded to the metrics recording service.
+enum UploadPolicy {
+  DEFAULT_UPLOAD_POLICY = 0;
+  SKIP = 1;
+}
