@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4fa3f164_99496d7d",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-08-24T23:31:25Z",
+      "side": 1,
+      "message": "Right, if one of repair action succeed and DUT become pingable, I think there is no point to request the reboot?",
+      "parentUuid": "d0fdf098_84962a4c",
+      "revId": "c5eacb2a8323b829fd89c2f48375311a155c8aa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "171b2f64_6857bdd8",
         "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
         "patchSetId": 3
@@ -131,6 +149,30 @@
       "side": 1,
       "message": "I still need to create a run channel, and I should put the servo name in the run channel? I saw here https://source.corp.google.com/chromium_infra/go/src/infra/cros/recovery/internal/execs/servo/servo_power_cycle_execs.go;l\u003d51?q\u003dResetUsbkeyAuthorized\u0026sq\u003dpackage:%5Echromium_infra$ it use the default runner, I assume default runner is targeting the DUT instead of servo?",
       "parentUuid": "d5ab0b75_dbe6ed4c",
+      "range": {
+        "startLine": 40,
+        "startChar": 1,
+        "endLine": 40,
+        "endChar": 4
+      },
+      "revId": "c5eacb2a8323b829fd89c2f48375311a155c8aa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10da8491_39f11f4e",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_info_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-08-24T23:31:25Z",
+      "side": 1,
+      "message": "Correct, default runner is based on context(plan), so since this action will be executed in cros plan(instead of servo plan), use `info.GetChromeos().GetServo().GetName()` is right.",
+      "parentUuid": "9af64ad5_0f75e06c",
       "range": {
         "startLine": 40,
         "startChar": 1,
