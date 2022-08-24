@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6c99567b_301d52e0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1380654
+      },
+      "writtenOn": "2022-08-24T11:10:14Z",
+      "side": 1,
+      "message": "Should be fixed by adding chroot_args to exec arguments. As in crrev.com/c/3824448/8.",
+      "parentUuid": "fcac6d1f_a566846c",
+      "revId": "add37d4dc1374ebc48d1c680ec017f68c729aaa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2cd177e5_93c5cbd2",
         "filename": "go/src/infra/cmd/package_index_cros/main.py",
         "patchSetId": 5
@@ -48,6 +66,30 @@
       "writtenOn": "2022-08-24T05:48:49Z",
       "side": 1,
       "message": "I removed this flag from my recipe, feel free to remove here too",
+      "range": {
+        "startLine": 134,
+        "startChar": 25,
+        "endLine": 134,
+        "endChar": 40
+      },
+      "revId": "add37d4dc1374ebc48d1c680ec017f68c729aaa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f50c042b_af94aca5",
+        "filename": "go/src/infra/cmd/package_index_cros/main.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1380654
+      },
+      "writtenOn": "2022-08-24T11:10:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2cd177e5_93c5cbd2",
       "range": {
         "startLine": 134,
         "startChar": 25,
