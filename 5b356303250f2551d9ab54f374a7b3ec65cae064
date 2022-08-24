@@ -56,6 +56,30 @@
       },
       "revId": "5b356303250f2551d9ab54f374a7b3ec65cae064",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca8aa72e_1540054e",
+        "filename": "go/src/infra/appengine/gofindit/frontend/handlers/auth_state_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-08-24T01:51:53Z",
+      "side": 1,
+      "message": "Good point. I was following the same style from the analysis details test, but I don\u0027t have any other tests in mind. As such, removed the nesting and simplified this test.",
+      "parentUuid": "77cd8f67_af7eddf8",
+      "range": {
+        "startLine": 34,
+        "startChar": 15,
+        "endLine": 34,
+        "endChar": 20
+      },
+      "revId": "5b356303250f2551d9ab54f374a7b3ec65cae064",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
