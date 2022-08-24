@@ -30,6 +30,7 @@ import (
 	"go.chromium.org/luci/common/tsmon"
 	"go.chromium.org/luci/common/tsmon/target"
 
+	"infra/cmdsupport/service"
 	"infra/libs/infraenv"
 	"infra/tools/cloudtail"
 )
@@ -245,7 +246,12 @@ func projectIDFromServiceAccountJSON(path string) string {
 	return chunks[0]
 }
 
+// Allow Windows Service "Stop" request to call the same function
+var ctrlCHandler func() error
+
 func catchCtrlC(handler func() error) {
+	ctrlCHandler = handler
+
 	ctrlC := make(chan os.Signal, 1)
 	signal.Notify(ctrlC, os.Interrupt)
 	go func() {
@@ -556,5 +562,24 @@ func main() {
 		"https://www.googleapis.com/auth/logging.write",
 	}
 
-	os.Exit(subcommands.Run(getApplication(authOpts), nil))
+	// Support running as a Windows Service.
+	// Otherwise, just calls Start()
+	s := service.Service{
+		Start: func() int {
+			return subcommands.Run(getApplication(authOpts), nil)
+		},
+		Stop: func() {
+			if ctrlCHandler == nil {
+				// Can only happen in a race condition where the service is asked to Stop
+				// before it's finished initializing.
+				return
+			}
+
+			if err := ctrlCHandler(); err != nil {
+				// TODO: write to windows event log, or file on disk
+				// (stdout/stderr go to /dev/null in Windows Services)
+			}
+		},
+	}
+	os.Exit(service.Run(s))
 }
