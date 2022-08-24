@@ -12,6 +12,7 @@ func crosRepairPlan() *Plan {
 	return &Plan{
 		CriticalActions: []string{
 			"Set state: repair_failed",
+			"Repair CBI",
 			"Device is pingable",
 			"Device is SSHable",
 			"Verify internal storage",
@@ -43,6 +44,14 @@ func crosRepairPlan() *Plan {
 
 func crosRepairActions() map[string]*Action {
 	return map[string]*Action{
+		"Repair CBI": {
+			Docs: []string{
+				"Check if the CBI has been corrupted, and repair it if needed.",
+			},
+			ExecName:      "cros_cbi",
+			ExecExtraArgs: []string{},
+			RunControl:    RunControl_RUN_ONCE,
+		},
 		"Set state: ready": {
 			Docs: []string{
 				"The action set devices with state ready for the testing.",
