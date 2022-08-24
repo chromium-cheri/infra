@@ -96,6 +96,7 @@ func crosRepairActions() map[string]*Action {
 				Seconds: 15,
 			},
 			RecoveryActions: []string{
+				"Check if request labstation reboot",
 				"Power cycle DUT by RPM",
 				"Cold reset by servo and wait for SSH",
 				"Cr50 reset by servo wait for SSH",
@@ -116,6 +117,7 @@ func crosRepairActions() map[string]*Action {
 			ExecName:    "cros_ssh",
 			ExecTimeout: &durationpb.Duration{Seconds: 15},
 			RecoveryActions: []string{
+				"Check if request labstation reboot",
 				"Power cycle DUT by RPM",
 				"Cold reset by servo and wait for SSH",
 				"Cr50 reset by servo wait for SSH",
@@ -2314,6 +2316,33 @@ func crosRepairActions() map[string]*Action {
 			ExecExtraArgs: []string{
 				"camerabox_tablet",
 			},
+		},
+		"Check if request labstation reboot": {
+			Docs: []string{
+				"Check if there's a need to reboot the connected labstation.",
+			},
+			Conditions: []string{
+				"Check if servo isn't connected by hub",
+			},
+			Dependencies: []string{
+				"Create request to reboot labstation",
+			},
+			ExecName: "sample_fail",
+		},
+		"Check if servo is not connected by hub": {
+			Docs: []string{
+				"Check if the servo is not connected by hub.",
+			},
+			Conditions: []string{},
+			ExecName:   "servo_not_connected_by_hub",
+		},
+		"Create request to reboot labstation": {
+			Docs: []string{
+				"Try to create reboot flag file request in the connected labstation.",
+			},
+			Conditions: []string{},
+			ExecName:   "labstation_create_reboot_request",
+			RunControl: RunControl_RUN_ONCE,
 		},
 	}
 }
