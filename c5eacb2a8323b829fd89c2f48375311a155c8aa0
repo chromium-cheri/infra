@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d0fdf098_84962a4c",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-08-24T23:11:20Z",
+      "side": 1,
+      "message": "if one of the repair Action succeeds, no need to request labstation to reboot?",
+      "parentUuid": "736a3c5c_eccc7c7d",
+      "revId": "c5eacb2a8323b829fd89c2f48375311a155c8aa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "171b2f64_6857bdd8",
         "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
         "patchSetId": 3
@@ -89,6 +107,30 @@
       "side": 1,
       "message": "I think you can probably just make this action depends on `servod_echo` so you don\u0027t need to check ping/ssh to labstation yourself here.",
       "parentUuid": "a7b6bdaf_5b325ce6",
+      "range": {
+        "startLine": 40,
+        "startChar": 1,
+        "endLine": 40,
+        "endChar": 4
+      },
+      "revId": "c5eacb2a8323b829fd89c2f48375311a155c8aa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9af64ad5_0f75e06c",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_info_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-08-24T23:11:20Z",
+      "side": 1,
+      "message": "I still need to create a run channel, and I should put the servo name in the run channel? I saw here https://source.corp.google.com/chromium_infra/go/src/infra/cros/recovery/internal/execs/servo/servo_power_cycle_execs.go;l\u003d51?q\u003dResetUsbkeyAuthorized\u0026sq\u003dpackage:%5Echromium_infra$ it use the default runner, I assume default runner is targeting the DUT instead of servo?",
+      "parentUuid": "d5ab0b75_dbe6ed4c",
       "range": {
         "startLine": 40,
         "startChar": 1,
