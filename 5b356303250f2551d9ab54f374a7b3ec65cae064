@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "694fed9a_f89eeb8b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-08-24T00:24:06Z",
+      "side": 1,
+      "message": "I am splitting this CL into two as suggested. In this CL, I have added an `authState` endpoint to the back-end, and an authorized pRPC client in the front-end. The remaining changes to actually use the data from the pRPC service will be put in a separate CL.",
+      "revId": "5b356303250f2551d9ab54f374a7b3ec65cae064",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
