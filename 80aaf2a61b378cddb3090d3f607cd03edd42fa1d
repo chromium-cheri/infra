@@ -241,6 +241,24 @@
       "parentUuid": "0bb96a3e_8fe3400e",
       "revId": "80aaf2a61b378cddb3090d3f607cd03edd42fa1d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e71a2dbe_903291ec",
+        "filename": "go/src/infra/cros/recovery/recovery.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1137124
+      },
+      "writtenOn": "2022-08-24T11:02:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65edb1b0_7e042573",
+      "revId": "80aaf2a61b378cddb3090d3f607cd03edd42fa1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
