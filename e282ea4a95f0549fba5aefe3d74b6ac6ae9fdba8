@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "628eb934_083e37a8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-08-24T16:10:02Z",
+      "side": 1,
+      "message": "i think that is last comments and then we can merge",
+      "revId": "e282ea4a95f0549fba5aefe3d74b6ac6ae9fdba8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "513b900e_05617c58",
+        "filename": "go/src/infra/cros/recovery/config/config_betty_fake_repair.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-08-24T16:10:02Z",
+      "side": 1,
+      "message": "please rename the file and name of function to reflect that is the for cros-vm\n\nlike \nfile: config_cros_vm.go\nfunc: CrosVMSuccessConfig()\n\n\nthank you",
+      "revId": "e282ea4a95f0549fba5aefe3d74b6ac6ae9fdba8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3926fd38_f342b7c4",
+        "filename": "go/src/infra/cros/recovery/tlw/interface.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-08-24T16:10:02Z",
+      "side": 1,
+      "message": "please call it CrosVM not cloud as cloud can mean a lot of options \n\nDUTSetupTypeCrosVM\n\nI am assume that is chromeOS vm, right?",
+      "range": {
+        "startLine": 78,
+        "startChar": 1,
+        "endLine": 78,
+        "endChar": 18
+      },
+      "revId": "e282ea4a95f0549fba5aefe3d74b6ac6ae9fdba8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
