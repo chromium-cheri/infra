@@ -20,6 +20,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "736a3c5c_eccc7c7d",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-08-24T22:34:31Z",
+      "side": 1,
+      "message": "This probably should be the last repair action in this list, since it doesn\u0027t do anything meaningful immediately.",
+      "revId": "c5eacb2a8323b829fd89c2f48375311a155c8aa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "171b2f64_6857bdd8",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 2325,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-08-24T22:34:31Z",
+      "side": 1,
+      "message": "The action name mismatch, `Check if servo is not connected by hub` !\u003d `Check if servo isn\u0027t connected by hub`",
+      "revId": "c5eacb2a8323b829fd89c2f48375311a155c8aa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a7b6bdaf_5b325ce6",
         "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_info_execs.go",
         "patchSetId": 3
@@ -36,6 +70,53 @@
         "startChar": 1,
         "endLine": 40,
         "endChar": 4
+      },
+      "revId": "c5eacb2a8323b829fd89c2f48375311a155c8aa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5ab0b75_dbe6ed4c",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_info_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-08-24T22:34:31Z",
+      "side": 1,
+      "message": "I think you can probably just make this action depends on `servod_echo` so you don\u0027t need to check ping/ssh to labstation yourself here.",
+      "parentUuid": "a7b6bdaf_5b325ce6",
+      "range": {
+        "startLine": 40,
+        "startChar": 1,
+        "endLine": 40,
+        "endChar": 4
+      },
+      "revId": "c5eacb2a8323b829fd89c2f48375311a155c8aa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7388aae5_7770a447",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_info_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-08-24T22:34:31Z",
+      "side": 1,
+      "message": "Assuming you just want port number here, so just `info.GetChromeos().GetServo().GetServodPort()`?",
+      "range": {
+        "startLine": 60,
+        "startChar": 76,
+        "endLine": 60,
+        "endChar": 100
       },
       "revId": "c5eacb2a8323b829fd89c2f48375311a155c8aa0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
