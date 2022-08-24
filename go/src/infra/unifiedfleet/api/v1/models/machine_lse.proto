@@ -145,6 +145,7 @@ message ChromeBrowserMachineLSE {
    string virtual_datacenter = 4;
 }
 
+// Next tag: 21
 message VM {
     // A unique vm name
     string name = 1;
@@ -195,6 +196,18 @@ message VM {
 
     // Ownership information of the host like ResourceGroup, Security level etc.
     OwnershipData ownership = 16;
+
+    // Specify the short hostname of the swarming server to connect to
+    string swarming_server = 17;
+
+    // Number of CPUs or expected of guests
+    int32 num_cpu = 18;
+
+    // Amount of memory in GB assigned or expected of guests
+    int32 memory_gb = 19;
+
+    // Disk Capacity in GB assigned or expected of guests
+    int32 capacity_gb = 20;
 }
 
 // OSVersion refers to the version of Operating System
