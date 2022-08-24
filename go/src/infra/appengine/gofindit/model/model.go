@@ -116,6 +116,9 @@ type CompileFailureAnalysis struct {
 	LastPassedBuildId int64 `gae:"last_passed_build_id"`
 	// Initial regression range to find the culprit
 	InitialRegressionRange *gofinditpb.RegressionRange `gae:"initial_regression_range"`
+	// The list of output targets that failed to compile
+	// This is to speed up the compilation process, as we only want to rerun failed targets
+	FailedTargets []string `gae:"failed_targets"`
 }
 
 // CompileFailureInRerunBuild is a compile failure in a rerun build.
