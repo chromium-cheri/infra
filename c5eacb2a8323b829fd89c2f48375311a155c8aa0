@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "350ebbbe_25262409",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-08-24T17:30:04Z",
+      "side": 1,
+      "message": "You can test a plan locally using `./mallet local-recovery [name of device] -dev-jump-host [name of labstation]`.",
+      "revId": "c5eacb2a8323b829fd89c2f48375311a155c8aa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a7b6bdaf_5b325ce6",
         "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_info_execs.go",
         "patchSetId": 3
