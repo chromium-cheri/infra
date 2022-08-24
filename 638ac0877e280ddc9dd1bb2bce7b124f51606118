@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4a782fb_3790a3b5",
+        "filename": "go/src/infra/appengine/gofindit/culpritverification/verify_culprit.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-08-24T03:32:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cdbc360e_daa1b1a9",
+      "revId": "638ac0877e280ddc9dd1bb2bce7b124f51606118",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7efed0da_38c2c1c3",
@@ -48,6 +66,24 @@
       "writtenOn": "2022-08-24T03:12:43Z",
       "side": 1,
       "message": "Maybe have local vars for the gitiles commit and start time, then use them for both the `rerunBuild` and `singleRerun`.",
+      "revId": "638ac0877e280ddc9dd1bb2bce7b124f51606118",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d25c1b64_65b42288",
+        "filename": "go/src/infra/appengine/gofindit/culpritverification/verify_culprit.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-08-24T03:32:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7efed0da_38c2c1c3",
       "revId": "638ac0877e280ddc9dd1bb2bce7b124f51606118",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
