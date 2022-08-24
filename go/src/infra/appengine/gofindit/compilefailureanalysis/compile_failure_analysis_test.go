@@ -67,7 +67,13 @@ func TestAnalyzeFailure(t *testing.T) {
 
 	// Mock logdog
 	ninjaLogJson := map[string]interface{}{
-		"failures": []interface{}{},
+		"failures": []map[string]interface{}{
+			{
+				"output_nodes": []string{
+					"obj/net/net_unittests__library/ssl_server_socket_unittest.o",
+				},
+			},
+		},
 	}
 	ninjaLogStr, _ := json.Marshal(ninjaLogJson)
 	c = logdog.MockClientContext(c, map[string]string{
@@ -109,6 +115,7 @@ func TestAnalyzeFailure(t *testing.T) {
 		analyses := []*model.CompileFailureAnalysis{}
 		datastore.GetAll(c, q, &analyses)
 		So(len(analyses), ShouldEqual, 1)
+		So(analyses[0].FailedTargets, ShouldResemble, []string{"obj/net/net_unittests__library/ssl_server_socket_unittest.o"})
 
 		// Make sure the heuristic analysis and nthsection analysis are run
 		q = datastore.NewQuery("CompileHeuristicAnalysis").Ancestor(datastore.KeyForObj(c, compile_failure_analysis))
