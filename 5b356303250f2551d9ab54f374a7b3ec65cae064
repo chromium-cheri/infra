@@ -16,6 +16,46 @@
       "message": "I am splitting this CL into two as suggested. In this CL, I have added an `authState` endpoint to the back-end, and an authorized pRPC client in the front-end. The remaining changes to actually use the data from the pRPC service will be put in a separate CL.",
       "revId": "5b356303250f2551d9ab54f374a7b3ec65cae064",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "417b4045_f636361e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-08-24T01:22:04Z",
+      "side": 1,
+      "message": "LGTM, but please wait for Vadim to have a look as well.",
+      "revId": "5b356303250f2551d9ab54f374a7b3ec65cae064",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77cd8f67_af7eddf8",
+        "filename": "go/src/infra/appengine/gofindit/frontend/handlers/auth_state_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-08-24T01:22:04Z",
+      "side": 1,
+      "message": "Are there any reasons why you assigned the function to a variable and called it here, instead of in-lining it? Are you planning to use it in other tests?",
+      "range": {
+        "startLine": 34,
+        "startChar": 15,
+        "endLine": 34,
+        "endChar": 20
+      },
+      "revId": "5b356303250f2551d9ab54f374a7b3ec65cae064",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
