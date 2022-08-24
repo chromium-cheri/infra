@@ -16,6 +16,46 @@
       "message": "Hi Gaving,\n\nPTAL at the custom chroot.\n\nArgument names from crrev.com/c/3824448 should work as well.",
       "revId": "add37d4dc1374ebc48d1c680ec017f68c729aaa7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fcac6d1f_a566846c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1367998
+      },
+      "writtenOn": "2022-08-24T05:48:49Z",
+      "side": 1,
+      "message": "My recent led run on patchset 5 got this: https://ci.chromium.org/swarming/task/5ce5efa8b3890010?server\u003dchromeos-swarming.appspot.com",
+      "revId": "add37d4dc1374ebc48d1c680ec017f68c729aaa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2cd177e5_93c5cbd2",
+        "filename": "go/src/infra/cmd/package_index_cros/main.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1367998
+      },
+      "writtenOn": "2022-08-24T05:48:49Z",
+      "side": 1,
+      "message": "I removed this flag from my recipe, feel free to remove here too",
+      "range": {
+        "startLine": 134,
+        "startChar": 25,
+        "endLine": 134,
+        "endChar": 40
+      },
+      "revId": "add37d4dc1374ebc48d1c680ec017f68c729aaa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
