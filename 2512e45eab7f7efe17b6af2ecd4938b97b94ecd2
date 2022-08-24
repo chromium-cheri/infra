@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ddea07a7_0b0cab20",
+        "filename": "go/src/infra/cros/recovery/config/planpb/metric_config.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-08-24T17:31:59Z",
+      "side": 1,
+      "message": "Changed name of stuff.",
+      "parentUuid": "ddde76d8_1db6d984",
+      "revId": "2512e45eab7f7efe17b6af2ecd4938b97b94ecd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7abaf873_fbaf4942",
@@ -48,6 +66,30 @@
       "writtenOn": "2022-08-24T16:05:03Z",
       "side": 1,
       "message": "nit: `The metrics config specify how handler metrics related to this action.` \n\nas details of metrics need to be described inside. please ignore as absolute not critical.",
+      "range": {
+        "startLine": 62,
+        "startChar": 3,
+        "endLine": 63,
+        "endChar": 33
+      },
+      "revId": "2512e45eab7f7efe17b6af2ecd4938b97b94ecd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79a2f2c7_a6da1313",
+        "filename": "go/src/infra/cros/recovery/config/planpb/plan.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-08-24T17:31:59Z",
+      "side": 1,
+      "message": "Changed doc comment.",
+      "parentUuid": "7abaf873_fbaf4942",
       "range": {
         "startLine": 62,
         "startChar": 3,
