@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7b6bdaf_5b325ce6",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_info_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-08-24T08:37:45Z",
+      "side": 1,
+      "message": "I\u0027m a little bit confused about run \u0026 the following pinger, as I see in execs/servo, sometimes the code is using \"defaultRunner\" to talk to servo, e.g. get root servo path. I don\u0027t know whether the info.RunArgs (e.g. some runner uses info.RunArgs.ResourceName or info.RunArgs.Dut.Name) is changed or not when I call executions in execs/cros or execs/servo.",
+      "range": {
+        "startLine": 40,
+        "startChar": 1,
+        "endLine": 40,
+        "endChar": 4
+      },
+      "revId": "c5eacb2a8323b829fd89c2f48375311a155c8aa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
