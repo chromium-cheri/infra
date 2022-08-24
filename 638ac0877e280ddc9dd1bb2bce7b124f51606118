@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d896ea4_76702886",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-08-24T03:12:43Z",
+      "side": 1,
+      "message": "Minor comments, otherwise LGTM.",
+      "revId": "638ac0877e280ddc9dd1bb2bce7b124f51606118",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cdbc360e_daa1b1a9",
+        "filename": "go/src/infra/appengine/gofindit/culpritverification/verify_culprit.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-08-24T03:12:43Z",
+      "side": 1,
+      "message": "nit: for consistency, this could be `gfipb`, as in other files. Sort of moot given the renaming effort though.",
+      "revId": "638ac0877e280ddc9dd1bb2bce7b124f51606118",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7efed0da_38c2c1c3",
+        "filename": "go/src/infra/appengine/gofindit/culpritverification/verify_culprit.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-08-24T03:12:43Z",
+      "side": 1,
+      "message": "Maybe have local vars for the gitiles commit and start time, then use them for both the `rerunBuild` and `singleRerun`.",
+      "revId": "638ac0877e280ddc9dd1bb2bce7b124f51606118",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
