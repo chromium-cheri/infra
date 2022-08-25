@@ -107,6 +107,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9396b0e9_b8c1a47e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1367998
+      },
+      "writtenOn": "2022-08-25T22:16:23Z",
+      "side": 1,
+      "message": "What do you mean by \"Patches 7\"? If it\u0027s https://crrev.com/c/3824448/7, then this also does not work for some reason.\n\nI tried https://crrev.com/c/3850761/6 on a run and it worked with an old manifest hash https://ci.chromium.org/swarming/task/5cec0b752f14c110?server\u003dchromeos-swarming.appspot.com\n\nbut errors with `AssertionError: Unknown arg with possible path: //libchrome` on a recent run.\n\nI\u0027m going to LGTM this CL since it seems to work sometimes but we\u0027ll still need to investigate why libchrome fails like above.",
+      "parentUuid": "6958a1b4_b979bc1e",
+      "revId": "add37d4dc1374ebc48d1c680ec017f68c729aaa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2cd177e5_93c5cbd2",
