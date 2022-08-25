@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ed826f00_89e0b2d1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-08-25T19:19:31Z",
+      "side": 1,
+      "message": "Were you able to ssh to lab DUT from your workstation without `.cros`? If not you might want to try go through https://g3doc.corp.google.com/company/teams/chrome/ops/fleet/systems/access_lab_duts.md",
+      "parentUuid": "2acbaf65_3fe59a31",
+      "revId": "c5eacb2a8323b829fd89c2f48375311a155c8aa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "736a3c5c_eccc7c7d",
         "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
         "patchSetId": 3
@@ -251,6 +269,30 @@
       "side": 1,
       "message": "I tried servod_echo, seems it\u0027s too restricted as it needs servod working, but getting servo root path and requesting a reboot file only needs the servo sshable/pingable?",
       "parentUuid": "10da8491_39f11f4e",
+      "range": {
+        "startLine": 40,
+        "startChar": 1,
+        "endLine": 40,
+        "endChar": 4
+      },
+      "revId": "c5eacb2a8323b829fd89c2f48375311a155c8aa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d38e5a03_27ff5558",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_info_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-08-25T19:19:31Z",
+      "side": 1,
+      "message": "I see, I was thinking that if servod not working there will be a labstation reboot requested touch anyway. But I guess doing it in this way making the logic more clear.",
+      "parentUuid": "cd2ea013_a8df08eb",
       "range": {
         "startLine": 40,
         "startChar": 1,

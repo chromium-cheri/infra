@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "897dda45_b7a665d3",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 2325,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-08-25T19:19:31Z",
+      "side": 1,
+      "message": "I think you want put this as an dependency here since `Check if request labstation reboot` is used as recovery action, otherwise when condition fail then `Check if request labstation reboot` will be skipped but it treated as pass from the critical action that triggered it hence starting an unnecessary retry of that critical action.",
+      "revId": "3332bd55bfd67153b67d1f1ca1abf2fda0801861",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "970ba856_3c4e9989",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 2330,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-08-25T19:19:31Z",
+      "side": 1,
+      "message": "Leave a doc string above here to explain why we want it always fail? E.g. `Request labstation reboot may bring DUT back but it happens in an asynchronous task so we make this action always fail to avoid an unnecessary retry of critical actions that triggered this action.`",
+      "revId": "3332bd55bfd67153b67d1f1ca1abf2fda0801861",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
