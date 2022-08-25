@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4d5a2af_c4db6532",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-08-25T16:08:21Z",
+      "side": 1,
+      "message": "LGTM % comment",
+      "revId": "7808c2f7db9688dc59ac2d10db6bc27994a4d0dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd9800da_c8287c26",
+        "filename": "go/src/infra/libs/skylab/buildbucket/bb.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-08-25T16:08:21Z",
+      "side": 1,
+      "message": "please add detail why it is not provided to avoid future miss understanding and attempts to fix it.",
+      "range": {
+        "startLine": 115,
+        "startChar": 2,
+        "endLine": 115,
+        "endChar": 14
+      },
+      "revId": "7808c2f7db9688dc59ac2d10db6bc27994a4d0dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
