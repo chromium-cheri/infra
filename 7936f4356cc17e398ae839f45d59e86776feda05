@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac77da30_3b8e754d",
+        "filename": "go/src/infra/appengine/gofindit/compilefailureanalysis/heuristic/changelog_analyzer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-08-25T08:10:33Z",
+      "side": 1,
+      "message": "I think if for any reasons, we couldn\u0027t get the review title, we can use the review URL as the title instead of discarding the suspect altogether. WDYT?",
+      "revId": "7936f4356cc17e398ae839f45d59e86776feda05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
