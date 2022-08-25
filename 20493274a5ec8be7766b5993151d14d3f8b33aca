@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b473260a_3a7c9d5b",
+        "filename": "go/src/infra/libs/skylab/inventory/autotest/labels/basic.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-08-25T20:33:15Z",
+      "side": 1,
+      "message": "So, this CL is part of a stack containing the following CLs:\n\nhttps://chromium-review.googlesource.com/c/infra/infra/+/3855736\nhttps://chromium-review.googlesource.com/c/infra/infra/+/3855737\nhttps://chromium-review.googlesource.com/c/infra/infra/+/3855749\n\nI\u0027d like to propose a different approach for adding this functionality.\n\nCan you add stub implementations of `simInfoConverter` and `simInfoReverter` first, add simple tests for the functionality of these two functions in `convert_test.go`, and then gradually make these functions more complete and add new helper functions to `autotest/labels/basic.go` as necessary?\n\nRight now it is hard to tell how the helper functions being added to `basic.go` are intended to be used.",
+      "revId": "20493274a5ec8be7766b5993151d14d3f8b33aca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
