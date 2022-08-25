@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2acbaf65_3fe59a31",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-08-25T07:48:53Z",
+      "side": 1,
+      "message": "Thanks, I tried and faild part of it due to error \"GetContext: retrying connection to 127.0.0.1:2500\". I\u0027m not using a cloudtop.",
+      "parentUuid": "350ebbbe_25262409",
+      "revId": "c5eacb2a8323b829fd89c2f48375311a155c8aa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "736a3c5c_eccc7c7d",
         "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
         "patchSetId": 3
