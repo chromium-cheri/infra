@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4937e31_5633b572",
+        "filename": "go/src/infra/libs/skylab/inventory/autotest/labels/basic.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1441092
+      },
+      "writtenOn": "2022-08-25T22:34:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f23b8bb8_1e387318",
+      "revId": "2b1dc8a81717571538cfbc840546f77f2c4cb128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ddd2c3eb_a27405f6",
@@ -65,6 +83,24 @@
       "writtenOn": "2022-08-25T21:54:05Z",
       "side": 1,
       "message": "please document this function",
+      "revId": "2b1dc8a81717571538cfbc840546f77f2c4cb128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7621686_dd39bc28",
+        "filename": "go/src/infra/libs/skylab/inventory/autotest/labels/basic.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1441092
+      },
+      "writtenOn": "2022-08-25T22:34:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ddd2c3eb_a27405f6",
       "revId": "2b1dc8a81717571538cfbc840546f77f2c4cb128",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +122,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ae4400d_784d0bf2",
+        "filename": "go/src/infra/libs/skylab/inventory/autotest/labels/basic.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1441092
+      },
+      "writtenOn": "2022-08-25T22:34:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "91e65a31_1552adb1",
+      "revId": "2b1dc8a81717571538cfbc840546f77f2c4cb128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "10bafc8d_eff4b75f",
@@ -99,6 +153,24 @@
       "writtenOn": "2022-08-25T21:54:05Z",
       "side": 1,
       "message": "please document this function.",
+      "revId": "2b1dc8a81717571538cfbc840546f77f2c4cb128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5acf36a6_658847ba",
+        "filename": "go/src/infra/libs/skylab/inventory/autotest/labels/basic.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1441092
+      },
+      "writtenOn": "2022-08-25T22:34:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "10bafc8d_eff4b75f",
       "revId": "2b1dc8a81717571538cfbc840546f77f2c4cb128",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -120,6 +192,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "59befa83_85d24524",
+        "filename": "go/src/infra/libs/skylab/inventory/autotest/labels/basic.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1441092
+      },
+      "writtenOn": "2022-08-25T22:34:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "550aad24_62ae70d1",
+      "revId": "2b1dc8a81717571538cfbc840546f77f2c4cb128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "765d2196_c34f1cc4",
@@ -133,6 +223,24 @@
       "writtenOn": "2022-08-25T21:54:05Z",
       "side": 1,
       "message": "please document this function.",
+      "revId": "2b1dc8a81717571538cfbc840546f77f2c4cb128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9d3f0a0_746428c6",
+        "filename": "go/src/infra/libs/skylab/inventory/autotest/labels/basic.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1441092
+      },
+      "writtenOn": "2022-08-25T22:34:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "765d2196_c34f1cc4",
       "revId": "2b1dc8a81717571538cfbc840546f77f2c4cb128",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -154,6 +262,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "578cbe2e_06927e2d",
+        "filename": "go/src/infra/libs/skylab/inventory/autotest/labels/basic.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1441092
+      },
+      "writtenOn": "2022-08-25T22:34:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2107d3d2_b8214faa",
+      "revId": "2b1dc8a81717571538cfbc840546f77f2c4cb128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8a3377f2_c57e1934",
@@ -167,6 +293,24 @@
       "writtenOn": "2022-08-25T21:54:05Z",
       "side": 1,
       "message": "please document this function.",
+      "revId": "2b1dc8a81717571538cfbc840546f77f2c4cb128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcf0b4d8_9d9a643d",
+        "filename": "go/src/infra/libs/skylab/inventory/autotest/labels/basic.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1441092
+      },
+      "writtenOn": "2022-08-25T22:34:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8a3377f2_c57e1934",
       "revId": "2b1dc8a81717571538cfbc840546f77f2c4cb128",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -188,6 +332,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2340050_e9f0fe9b",
+        "filename": "go/src/infra/libs/skylab/inventory/autotest/labels/siminfo.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1441092
+      },
+      "writtenOn": "2022-08-25T22:34:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aa5a0633_49d77992",
+      "revId": "2b1dc8a81717571538cfbc840546f77f2c4cb128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d51696d9_5f2fa66e",
@@ -201,6 +363,24 @@
       "writtenOn": "2022-08-25T21:29:37Z",
       "side": 1,
       "message": "please place init down at the bottom.",
+      "revId": "2b1dc8a81717571538cfbc840546f77f2c4cb128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98a90b61_f0de85f3",
+        "filename": "go/src/infra/libs/skylab/inventory/autotest/labels/siminfo.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1441092
+      },
+      "writtenOn": "2022-08-25T22:34:00Z",
+      "side": 1,
+      "message": "All the other files have Init() at the top. Do you still want me to move it to the end?",
+      "parentUuid": "d51696d9_5f2fa66e",
       "revId": "2b1dc8a81717571538cfbc840546f77f2c4cb128",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -245,6 +425,48 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "953fd258_51284269",
+        "filename": "go/src/infra/libs/skylab/inventory/autotest/labels/siminfo.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1441092
+      },
+      "writtenOn": "2022-08-25T22:34:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a246c27b_a91e8a1c",
+      "revId": "2b1dc8a81717571538cfbc840546f77f2c4cb128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c38e995_188930e5",
+        "filename": "go/src/infra/libs/skylab/inventory/autotest/labels/siminfo.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1441092
+      },
+      "writtenOn": "2022-08-25T22:34:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "46211650_626548ef",
+      "range": {
+        "startLine": 16,
+        "startChar": 5,
+        "endLine": 16,
+        "endChar": 21
+      },
+      "revId": "2b1dc8a81717571538cfbc840546f77f2c4cb128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "028b16bf_975b5bce",
@@ -275,6 +497,48 @@
       "writtenOn": "2022-08-25T21:54:05Z",
       "side": 1,
       "message": "Please add a dedicated test for just this function.",
+      "range": {
+        "startLine": 61,
+        "startChar": 5,
+        "endLine": 61,
+        "endChar": 20
+      },
+      "revId": "2b1dc8a81717571538cfbc840546f77f2c4cb128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01aa7b20_7aff3466",
+        "filename": "go/src/infra/libs/skylab/inventory/autotest/labels/siminfo.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1441092
+      },
+      "writtenOn": "2022-08-25T22:34:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "028b16bf_975b5bce",
+      "revId": "2b1dc8a81717571538cfbc840546f77f2c4cb128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ef06106_ac0960d1",
+        "filename": "go/src/infra/libs/skylab/inventory/autotest/labels/siminfo.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1441092
+      },
+      "writtenOn": "2022-08-25T22:34:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "240fc4c5_7d96affa",
       "range": {
         "startLine": 61,
         "startChar": 5,
