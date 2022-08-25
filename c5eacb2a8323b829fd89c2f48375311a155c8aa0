@@ -88,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "677ee571_e29c8362",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 2325,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-08-25T07:45:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "171b2f64_6857bdd8",
+      "revId": "c5eacb2a8323b829fd89c2f48375311a155c8aa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a7b6bdaf_5b325ce6",
@@ -196,6 +214,30 @@
       "writtenOn": "2022-08-24T22:34:31Z",
       "side": 1,
       "message": "Assuming you just want port number here, so just `info.GetChromeos().GetServo().GetServodPort()`?",
+      "range": {
+        "startLine": 60,
+        "startChar": 76,
+        "endLine": 60,
+        "endChar": 100
+      },
+      "revId": "c5eacb2a8323b829fd89c2f48375311a155c8aa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "433c0148_01ed4a2b",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_info_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-08-25T07:45:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7388aae5_7770a447",
       "range": {
         "startLine": 60,
         "startChar": 76,
