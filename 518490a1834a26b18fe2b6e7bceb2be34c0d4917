@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b66984d2_8ac8194f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1441092
+      },
+      "writtenOn": "2022-08-25T05:47:59Z",
+      "side": 1,
+      "message": "Looks like it is not able to merge this commit over the previous commit. So we will have to merge the previous two commits and then merge this one.",
+      "revId": "518490a1834a26b18fe2b6e7bceb2be34c0d4917",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
