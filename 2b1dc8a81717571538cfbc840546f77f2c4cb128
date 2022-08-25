@@ -16,6 +16,74 @@
       "message": "Here\u0027s a cl which combines  https://crrev.com/c/3855736/2 and https://crrev.com/c/3855737/2\n\nThanks\nMadhav",
       "revId": "2b1dc8a81717571538cfbc840546f77f2c4cb128",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa5a0633_49d77992",
+        "filename": "go/src/infra/libs/skylab/inventory/autotest/labels/siminfo.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-08-25T21:29:37Z",
+      "side": 1,
+      "message": "Please move this function to its own line.",
+      "revId": "2b1dc8a81717571538cfbc840546f77f2c4cb128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d51696d9_5f2fa66e",
+        "filename": "go/src/infra/libs/skylab/inventory/autotest/labels/siminfo.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-08-25T21:29:37Z",
+      "side": 1,
+      "message": "please place init down at the bottom.",
+      "revId": "2b1dc8a81717571538cfbc840546f77f2c4cb128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a246c27b_a91e8a1c",
+        "filename": "go/src/infra/libs/skylab/inventory/autotest/labels/siminfo.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-08-25T21:29:37Z",
+      "side": 1,
+      "message": "please document this function.",
+      "revId": "2b1dc8a81717571538cfbc840546f77f2c4cb128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "028b16bf_975b5bce",
+        "filename": "go/src/infra/libs/skylab/inventory/autotest/labels/siminfo.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-08-25T21:29:37Z",
+      "side": 1,
+      "message": "please document this function.",
+      "revId": "2b1dc8a81717571538cfbc840546f77f2c4cb128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
