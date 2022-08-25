@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "793002fc_b5c22041",
+        "filename": "go/src/infra/libs/skylab/inventory/stable_versions.pb.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-08-25T20:27:59Z",
+      "side": 1,
+      "message": "protoc upgrade should be in a separate CL",
+      "range": {
+        "startLine": 7,
+        "startChar": 3,
+        "endLine": 7,
+        "endChar": 25
+      },
+      "revId": "ecedce97021d6ccd88b60ebcb60e085242179d59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
