@@ -23,7 +23,21 @@ import (
 // recipe, so we can identify the analysis in buildbucket.
 func VerifySuspect(c context.Context, suspect *gfim.Suspect, failedBuildID int64, analysisID int64) error {
 	logging.Infof(c, "Verifying suspect %d for build %d", datastore.KeyForObj(c, suspect).IntID())
-	suspectBuild, parentBuild, err := VerifyCommit(c, &suspect.GitilesCommit, failedBuildID, analysisID)
+	// Get the failed compile target
+	analysis := &gfim.CompileFailureAnalysis{
+		Id: analysisID,
+	}
+	err := datastore.Get(c, analysis)
+	if err != nil {
+		return err
+	}
+	compileFailure := &gfim.CompileFailure{
+		Id: analysis.CompileFailure.IntID(),
+	}
+	err = datastore.Get(c, compileFailure)
+	failedTargets := compileFailure.OutputTargets
+
+	suspectBuild, parentBuild, err := VerifyCommit(c, &suspect.GitilesCommit, failedBuildID, analysisID, failedTargets)
 	if err != nil {
 		logging.Errorf(c, "Error triggering rerun for build %d", failedBuildID)
 		return err
@@ -93,7 +107,7 @@ func createRerunBuildModel(c context.Context, build *buildbucketpb.Build, suspec
 // Returns 2 builds:
 // - The 1st build is the rerun build for the commit
 // - The 2nd build is the rerun build for the parent commit
-func VerifyCommit(c context.Context, commit *buildbucketpb.GitilesCommit, failedBuildID int64, analysisID int64) (*buildbucketpb.Build, *buildbucketpb.Build, error) {
+func VerifyCommit(c context.Context, commit *buildbucketpb.GitilesCommit, failedBuildID int64, analysisID int64, compileTargets []string) (*buildbucketpb.Build, *buildbucketpb.Build, error) {
 	// Query Gitiles to get parent commit
 	repoUrl := gitiles.GetRepoUrl(c, commit)
 	p, err := gitiles.GetParentCommit(c, repoUrl, commit.Id)
@@ -108,12 +122,12 @@ func VerifyCommit(c context.Context, commit *buildbucketpb.GitilesCommit, failed
 	}
 
 	// Trigger a rerun with commit and parent commit
-	build1, err := rerun.TriggerRerun(c, commit, failedBuildID, analysisID)
+	build1, err := rerun.TriggerRerun(c, commit, failedBuildID, analysisID, compileTargets)
 	if err != nil {
 		return nil, nil, err
 	}
 
-	build2, err := rerun.TriggerRerun(c, parentCommit, failedBuildID, analysisID)
+	build2, err := rerun.TriggerRerun(c, parentCommit, failedBuildID, analysisID, compileTargets)
 	if err != nil {
 		return nil, nil, err
 	}
