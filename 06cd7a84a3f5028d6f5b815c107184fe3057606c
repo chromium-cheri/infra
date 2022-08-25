@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a2be444_d51debae",
+        "filename": "go/src/infra/appengine/gofindit/compilefailureanalysis/compilelog/compile_log.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-08-25T01:53:06Z",
+      "side": 1,
+      "message": "Maybe add a TODO or a comment here that we rely on the step name being `\"compile\"` and may need to change this for build step tags.",
+      "revId": "06cd7a84a3f5028d6f5b815c107184fe3057606c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87ef329e_202241d9",
+        "filename": "go/src/infra/appengine/gofindit/compilefailureanalysis/compilelog/compile_log.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-08-25T01:53:06Z",
+      "side": 1,
+      "message": "Is the context `c` needed here - will it be used in the future?",
+      "revId": "06cd7a84a3f5028d6f5b815c107184fe3057606c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
