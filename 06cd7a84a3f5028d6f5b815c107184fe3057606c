@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0c7eb06_b27db16f",
+        "filename": "go/src/infra/appengine/gofindit/compilefailureanalysis/compilelog/compile_log.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-08-25T04:39:20Z",
+      "side": 1,
+      "message": "Good point. I made a helper function for this, so in the future we only need to change one place.",
+      "parentUuid": "7a2be444_d51debae",
+      "revId": "06cd7a84a3f5028d6f5b815c107184fe3057606c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "87ef329e_202241d9",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-08-25T01:53:06Z",
       "side": 1,
       "message": "Is the context `c` needed here - will it be used in the future?",
+      "revId": "06cd7a84a3f5028d6f5b815c107184fe3057606c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19c737ff_c17d4652",
+        "filename": "go/src/infra/appengine/gofindit/compilefailureanalysis/compilelog/compile_log.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-08-25T04:39:20Z",
+      "side": 1,
+      "message": "Not really. I tend to pass the context in case we need to do some logging. But for a small function, I think it\u0027s not needed.",
+      "parentUuid": "87ef329e_202241d9",
       "revId": "06cd7a84a3f5028d6f5b815c107184fe3057606c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
