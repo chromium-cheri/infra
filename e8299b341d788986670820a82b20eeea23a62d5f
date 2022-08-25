@@ -39,6 +39,30 @@
       },
       "revId": "e8299b341d788986670820a82b20eeea23a62d5f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f2355c5_be7cb27d",
+        "filename": "go/src/infra/cros/recovery/config/android_repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1549129
+      },
+      "writtenOn": "2022-08-25T14:30:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "11ec8204_8f65861d",
+      "range": {
+        "startLine": 49,
+        "startChar": 5,
+        "endLine": 49,
+        "endChar": 25
+      },
+      "revId": "e8299b341d788986670820a82b20eeea23a62d5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
