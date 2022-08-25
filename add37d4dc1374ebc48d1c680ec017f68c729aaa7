@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4ab65c16_f5ef56f9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1367998
+      },
+      "writtenOn": "2022-08-25T04:11:55Z",
+      "side": 1,
+      "message": "I\u0027m not sure if I understand. Doesn\u0027t patchset 5/6 on this CL have the chroot_args fix already? I\u0027m still getting the `AssertionError: Unknown arg with possible path: //libchrome` error on PS 6: https://ci.chromium.org/raw/build/logs.chromium.org/chromeos/led/gavinmak_google.com/16608a3a3056a3e18f8f506b1e779b85cc13907ca400f644e91f89ec434ac47c/+/build.proto?server\u003dchromeos-swarming.appspot.com",
+      "parentUuid": "6c99567b_301d52e0",
+      "revId": "add37d4dc1374ebc48d1c680ec017f68c729aaa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2cd177e5_93c5cbd2",
         "filename": "go/src/infra/cmd/package_index_cros/main.py",
         "patchSetId": 5
