@@ -37,6 +37,142 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f23b8bb8_1e387318",
+        "filename": "go/src/infra/libs/skylab/inventory/autotest/labels/basic.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-08-25T21:54:05Z",
+      "side": 1,
+      "message": "please document this function",
+      "revId": "2b1dc8a81717571538cfbc840546f77f2c4cb128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ddd2c3eb_a27405f6",
+        "filename": "go/src/infra/libs/skylab/inventory/autotest/labels/basic.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-08-25T21:54:05Z",
+      "side": 1,
+      "message": "please document this function",
+      "revId": "2b1dc8a81717571538cfbc840546f77f2c4cb128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91e65a31_1552adb1",
+        "filename": "go/src/infra/libs/skylab/inventory/autotest/labels/basic.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-08-25T21:54:05Z",
+      "side": 1,
+      "message": "please document this function.",
+      "revId": "2b1dc8a81717571538cfbc840546f77f2c4cb128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10bafc8d_eff4b75f",
+        "filename": "go/src/infra/libs/skylab/inventory/autotest/labels/basic.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-08-25T21:54:05Z",
+      "side": 1,
+      "message": "please document this function.",
+      "revId": "2b1dc8a81717571538cfbc840546f77f2c4cb128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "550aad24_62ae70d1",
+        "filename": "go/src/infra/libs/skylab/inventory/autotest/labels/basic.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-08-25T21:54:05Z",
+      "side": 1,
+      "message": "please document this function.",
+      "revId": "2b1dc8a81717571538cfbc840546f77f2c4cb128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "765d2196_c34f1cc4",
+        "filename": "go/src/infra/libs/skylab/inventory/autotest/labels/basic.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-08-25T21:54:05Z",
+      "side": 1,
+      "message": "please document this function.",
+      "revId": "2b1dc8a81717571538cfbc840546f77f2c4cb128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2107d3d2_b8214faa",
+        "filename": "go/src/infra/libs/skylab/inventory/autotest/labels/basic.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-08-25T21:54:05Z",
+      "side": 1,
+      "message": "please document this function.",
+      "revId": "2b1dc8a81717571538cfbc840546f77f2c4cb128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a3377f2_c57e1934",
+        "filename": "go/src/infra/libs/skylab/inventory/autotest/labels/basic.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-08-25T21:54:05Z",
+      "side": 1,
+      "message": "please document this function.",
+      "revId": "2b1dc8a81717571538cfbc840546f77f2c4cb128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "aa5a0633_49d77992",
         "filename": "go/src/infra/libs/skylab/inventory/autotest/labels/siminfo.go",
         "patchSetId": 3
@@ -88,6 +224,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "46211650_626548ef",
+        "filename": "go/src/infra/libs/skylab/inventory/autotest/labels/siminfo.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-08-25T21:54:05Z",
+      "side": 1,
+      "message": "Please add a dedicated test for just this function.",
+      "range": {
+        "startLine": 16,
+        "startChar": 5,
+        "endLine": 16,
+        "endChar": 21
+      },
+      "revId": "2b1dc8a81717571538cfbc840546f77f2c4cb128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "028b16bf_975b5bce",
         "filename": "go/src/infra/libs/skylab/inventory/autotest/labels/siminfo.go",
         "patchSetId": 3
@@ -99,6 +258,29 @@
       "writtenOn": "2022-08-25T21:29:37Z",
       "side": 1,
       "message": "please document this function.",
+      "revId": "2b1dc8a81717571538cfbc840546f77f2c4cb128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "240fc4c5_7d96affa",
+        "filename": "go/src/infra/libs/skylab/inventory/autotest/labels/siminfo.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-08-25T21:54:05Z",
+      "side": 1,
+      "message": "Please add a dedicated test for just this function.",
+      "range": {
+        "startLine": 61,
+        "startChar": 5,
+        "endLine": 61,
+        "endChar": 20
+      },
       "revId": "2b1dc8a81717571538cfbc840546f77f2c4cb128",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
