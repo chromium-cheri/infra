@@ -22,6 +22,30 @@
       },
       "revId": "65a70021bc145f83c64c0ae132d4bd9a98af1236",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c72b8bf2_328c9496",
+        "filename": "appengine/monorail/framework/sql.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-08-25T23:35:15Z",
+      "side": 1,
+      "message": "Yes, though there are a few differences. The one above is:\n* For every query, not just slow queries.\n* Tied to the request trace, while the structured log is not.\n* Unstructured.",
+      "parentUuid": "6543c1d7_dc04d1f6",
+      "range": {
+        "startLine": 270,
+        "startChar": 0,
+        "endLine": 270,
+        "endChar": 43
+      },
+      "revId": "65a70021bc145f83c64c0ae132d4bd9a98af1236",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
