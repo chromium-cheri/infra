@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b63c794a_0a2a9014",
+        "filename": "go/src/infra/appengine/gofindit/model/model.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-08-25T00:25:33Z",
+      "side": 1,
+      "message": "Actually I think this should belong to CompileFailure instead of CompileFailureAnalysis. I will update the CL.",
+      "revId": "44dd509f99fc033d870bdba1619597a5848c3070",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
