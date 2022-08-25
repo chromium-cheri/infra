@@ -44,7 +44,21 @@ func Put(ctx context.Context, src ...interface{}) error {
 	return datastore.Put(ctx, src...)
 }
 
-// Get gets new items from datastore.
+// Get gets items from a datastore query.
 func Get(ctx context.Context, dst ...interface{}) error {
 	return datastore.Get(ctx, dst...)
+}
+
+// GetAll gets items from a datastore query.
+func GetAll(ctx context.Context, q *Query, dst interface{}) error {
+	return datastore.GetAll(ctx, q, dst)
+}
+
+// GetBatch gets a batch of a given size.
+func GetBatch(ctx context.Context, batchSize int32, q *Query, dst interface{}) error {
+	const defaultBatchSize = 10000
+	if batchSize <= 0 {
+		batchSize = defaultBatchSize
+	}
+	return datastore.GetAll(ctx, q.Limit(batchSize), dst)
 }
