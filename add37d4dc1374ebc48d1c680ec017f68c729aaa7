@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cc4a5f0b_951f8f6b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1367998
+      },
+      "writtenOn": "2022-08-25T04:15:02Z",
+      "side": 1,
+      "message": "For what it\u0027s worth, I did get one run to work on PS 4: https://ci.chromium.org/raw/build/logs.chromium.org/chromeos/led/gavinmak_google.com/622bcdd81852cb3d33f7ae27ff9fe127adeaea07cd2f0a1c42f8915cd00a543a/+/build.proto?server\u003dchromeos-swarming.appspot.com\n\nBut I\u0027m not sure why I can\u0027t replicate that run now on PS 4: https://ci.chromium.org/raw/build/logs.chromium.org/chromeos/led/gavinmak_google.com/d5173a982b8dbd511125d8d084d7a8c7f07fda4fd94a5d8416207164755f4b28/+/build.proto?server\u003dchromeos-swarming.appspot.com\n\nNewer runs just get this `AssertionError: Unknown arg with possible path: //libchrome` error",
+      "parentUuid": "4ab65c16_f5ef56f9",
+      "revId": "add37d4dc1374ebc48d1c680ec017f68c729aaa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2cd177e5_93c5cbd2",
         "filename": "go/src/infra/cmd/package_index_cros/main.py",
         "patchSetId": 5
