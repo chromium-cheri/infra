@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e02f31f1_633d690b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-08-25T00:03:57Z",
+      "side": 1,
+      "message": "LGTM % comment",
+      "revId": "e8299b341d788986670820a82b20eeea23a62d5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11ec8204_8f65861d",
+        "filename": "go/src/infra/cros/recovery/config/android_repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-08-25T00:03:57Z",
+      "side": 1,
+      "message": "nit: i think that is `androidRepairDeployActions()`?",
+      "range": {
+        "startLine": 49,
+        "startChar": 5,
+        "endLine": 49,
+        "endChar": 25
+      },
+      "revId": "e8299b341d788986670820a82b20eeea23a62d5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
