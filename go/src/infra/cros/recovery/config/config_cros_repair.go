@@ -349,6 +349,25 @@ func crosRepairActions() map[string]*Action {
 				"Update FW from fw-image by servo and reboot",
 			},
 		},
+		"CBI is present": {
+			Docs: []string{
+				"Checks if CBI is present on the DUT (most devices manufactured after 2020 should have CBI)",
+			},
+			ExecName:               "cbi_is_present",
+			RunControl:             RunControl_RUN_ONCE,
+			AllowFailAfterRecovery: true,
+		},
+		"CBI contents are valid": {
+			Docs: []string{
+				"Check if the CBI contents have been corrupted, and restore backup contents from UFS if not. go/cbi-auto-recovery-dd",
+			},
+			Conditions: []string{
+				"CBI is present",
+			},
+			ExecName:               "repair_cbi",
+			RunControl:             RunControl_RUN_ONCE,
+			AllowFailAfterRecovery: true,
+		},
 		"Login UI is up": {
 			Docs: []string{
 				"Check the command 'stop ui' won't crash the DUT.",
