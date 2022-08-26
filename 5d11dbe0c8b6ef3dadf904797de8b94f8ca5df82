@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82dfb4c6_b5f363ab",
+        "filename": "go/src/infra/appengine/gofindit/culpritverification/verify_culprit.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-08-26T01:37:04Z",
+      "side": 1,
+      "message": "nit: (not for this CL) you are getting a lot of args here.  You might want to consider if some of these can be better organized as a struct that gets passed around.",
+      "revId": "5d11dbe0c8b6ef3dadf904797de8b94f8ca5df82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
