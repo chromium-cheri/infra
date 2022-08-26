@@ -16,6 +16,24 @@
       "message": "I think if for any reasons, we couldn\u0027t get the review title, we can use the review URL as the title instead of discarding the suspect altogether. WDYT?",
       "revId": "7936f4356cc17e398ae839f45d59e86776feda05",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9c93d7c_af9eede6",
+        "filename": "go/src/infra/appengine/gofindit/compilefailureanalysis/heuristic/changelog_analyzer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-08-26T03:14:30Z",
+      "side": 1,
+      "message": "I think it would be fine to just have the review title as an empty string `\"\"` and keep the suspect. I have removed the `continue` here so the suspect is still added.",
+      "parentUuid": "ac77da30_3b8e754d",
+      "revId": "7936f4356cc17e398ae839f45d59e86776feda05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
