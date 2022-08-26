@@ -37,6 +37,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f8b0d51b_734fd07f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545012
+      },
+      "writtenOn": "2022-08-26T20:21:16Z",
+      "side": 1,
+      "message": "Successfully tested this with Sean\u0027s help using test functions shared at: https://paste.googleplex.com/6335875360227328\n\nSean, you might consider throwing together a quick-and-dirty doc on how to run this with the info you shared with me.  You can use that as the basis of more complete \"how to\" docs later.",
+      "revId": "270442614134ea9a2afa613df860c78fbf452a85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3dfe8694_416e100b",
         "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_cbi.go",
         "patchSetId": 9
