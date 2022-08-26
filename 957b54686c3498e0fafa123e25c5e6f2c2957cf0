@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a62d929c_59748d28",
+        "filename": "go/src/infra/libs/skylab/inventory/autotest/labels/siminfo.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-08-26T05:41:40Z",
+      "side": 1,
+      "message": "Please add a paragraph comment here explaining how these functions differ from the ones at `go/src/infra/libs/skylab/inventory/swarming/siminfo.go`. I think this kind of context will help future readers of the code.",
+      "revId": "957b54686c3498e0fafa123e25c5e6f2c2957cf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d8d2015_c9096133",
+        "filename": "go/src/infra/libs/skylab/inventory/autotest/labels/siminfo.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-08-26T05:41:40Z",
+      "side": 1,
+      "message": "Please add a dedicated test for this function specifically.",
+      "revId": "957b54686c3498e0fafa123e25c5e6f2c2957cf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e2dde83_7586f7bb",
+        "filename": "go/src/infra/libs/skylab/inventory/autotest/labels/siminfo.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-08-26T05:41:40Z",
+      "side": 1,
+      "message": "Please add a dedicated test for this function specifically.",
+      "revId": "957b54686c3498e0fafa123e25c5e6f2c2957cf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
