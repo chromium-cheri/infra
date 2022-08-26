@@ -22,6 +22,30 @@
       },
       "revId": "ecedce97021d6ccd88b60ebcb60e085242179d59",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4705c762_1dc1fd0e",
+        "filename": "go/src/infra/libs/skylab/inventory/stable_versions.pb.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-08-26T05:25:33Z",
+      "side": 1,
+      "message": "We\u0027re updating the out of date pb.go files in the CL linked below.\n\nhttps://chromium-review.googlesource.com/c/infra/infra/+/3858130",
+      "parentUuid": "793002fc_b5c22041",
+      "range": {
+        "startLine": 7,
+        "startChar": 3,
+        "endLine": 7,
+        "endChar": 25
+      },
+      "revId": "ecedce97021d6ccd88b60ebcb60e085242179d59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
