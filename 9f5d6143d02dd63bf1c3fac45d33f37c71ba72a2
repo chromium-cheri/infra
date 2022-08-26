@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cb15aff_b1ea6a42",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/metadata/mr-edit-metadata/mr-edit-issue.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2022-08-26T20:16:36Z",
+      "side": 1,
+      "message": "Could we add a `.` at the end of this sentence and elsewhere for this string?",
+      "range": {
+        "startLine": 360,
+        "startChar": 61,
+        "endLine": 360,
+        "endChar": 92
+      },
+      "revId": "9f5d6143d02dd63bf1c3fac45d33f37c71ba72a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
