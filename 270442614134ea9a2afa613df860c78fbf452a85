@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57ed4fd2_99043194",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545012
+      },
+      "writtenOn": "2022-08-26T17:47:41Z",
+      "side": 1,
+      "message": "Pulled down CL and confirmed code builds.  One question for you.  Area experts (Otabek or Vineet) should review also.",
+      "revId": "270442614134ea9a2afa613df860c78fbf452a85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3dfe8694_416e100b",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_cbi.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1545012
+      },
+      "writtenOn": "2022-08-26T17:47:41Z",
+      "side": 1,
+      "message": "Does the infra repo have any standards related to documenting TODOs?  (Some repos/teams are opinionated on the subject of TODOs)",
+      "revId": "270442614134ea9a2afa613df860c78fbf452a85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
