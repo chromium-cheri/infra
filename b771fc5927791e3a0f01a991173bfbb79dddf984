@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c9394e5c_45d8de03",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2022-08-26T13:27:13Z",
+      "side": 1,
+      "message": "This is covered by new CL stack, yes? Ok to close?",
+      "revId": "b771fc5927791e3a0f01a991173bfbb79dddf984",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f3750a17_39714c6c",
         "filename": "go/src/infra/libs/skylab/inventory/autotest/labels/basic.go",
         "patchSetId": 6
