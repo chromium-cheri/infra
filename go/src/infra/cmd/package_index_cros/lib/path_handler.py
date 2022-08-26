@@ -407,6 +407,9 @@ class PathHandler:
     """
     match = re.match(PathHandler.g_argument_regexes, arg)
     if not match:
+      if arg.startswith('//'):
+        return ('', fixer_callback(arg))
+
       assert '/' not in arg, f"Unknown arg with possible path: {arg}"
       return (arg, '')
 
