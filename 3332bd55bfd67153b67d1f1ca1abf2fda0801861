@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4930ffb4_42343e6a",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 2325,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-08-26T04:40:48Z",
+      "side": 1,
+      "message": "Moved to dependency\n\n\"Check if request labstation reboot\"\u0027s condition is skipped \u003d\u003e \"Check if request labstation reboot\" passes \u003d\u003e \"device not pingable\" get fixed \u003d\u003e \"device not pingable\" will be retried?",
+      "parentUuid": "897dda45_b7a665d3",
+      "revId": "3332bd55bfd67153b67d1f1ca1abf2fda0801861",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "970ba856_3c4e9989",
         "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
         "patchSetId": 6
@@ -31,6 +49,24 @@
       "writtenOn": "2022-08-25T19:19:31Z",
       "side": 1,
       "message": "Leave a doc string above here to explain why we want it always fail? E.g. `Request labstation reboot may bring DUT back but it happens in an asynchronous task so we make this action always fail to avoid an unnecessary retry of critical actions that triggered this action.`",
+      "revId": "3332bd55bfd67153b67d1f1ca1abf2fda0801861",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4cf9334c_26305f65",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 2330,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-08-26T04:40:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "970ba856_3c4e9989",
       "revId": "3332bd55bfd67153b67d1f1ca1abf2fda0801861",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "31f2028b_b756a47f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-08-26T04:40:48Z",
+      "side": 1,
+      "message": "I choose a DUT which is not sshable/pingable, But I can ssh to the labstation (without `.cros`) or ping the labstation (with `.cros`). \n\nThe log shows\n\"\"\"\nAction \"Check if servo is not connected by hub\": started.\n\"\"\"\n\nBut I\u0027m not sure what happened, as it directly fails without logs...",
+      "parentUuid": "ed826f00_89e0b2d1",
+      "revId": "c5eacb2a8323b829fd89c2f48375311a155c8aa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "736a3c5c_eccc7c7d",
         "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
         "patchSetId": 3
