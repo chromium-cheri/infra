@@ -33,6 +33,12 @@ import (
 // If not set in the prejob requests we default to this bucket.
 const ChromeOSImageBucketDefault = "gs://chromeos-image-archive"
 
+// ChromiumImagePrefix is the prefix for the public ChromeOS image archive.
+const ChromiumImagePrefix = "chromiumos-image-archive/"
+
+// ChromiumOSImageArchive is used when the specified build contains the chromiumos prefix.
+const ChromiumImageBucket = "gs://chromiumos-image-archive"
+
 type ChromeOSBuildLocation struct {
 	ChromeOSBuild  string
 	ChromeOSBucket string
@@ -496,8 +502,16 @@ func chromeOSBuildDependencyOrEmpty(deps []*test_platform.Request_Params_Softwar
 
 	// If we haven't found a bucket, but have a build set the default.
 	if bLoc.ChromeOSBucket == "" && bLoc.ChromeOSBuild != "" {
-		bLoc.ChromeOSBucket = ChromeOSImageBucketDefault
+		if strings.Contains(bLoc.ChromeOSBuild, ChromiumImagePrefix) {
+			bLoc.ChromeOSBucket = ChromiumImageBucket
+		} else {
+			bLoc.ChromeOSBucket = ChromeOSImageBucketDefault
+		}
 	}
+	if strings.Contains(bLoc.ChromeOSBuild, ChromiumImagePrefix) {
+		bLoc.ChromeOSBuild = strings.TrimPrefix(bLoc.ChromeOSBuild, ChromiumImagePrefix)
+	}
+
 	return bLoc
 }
 
