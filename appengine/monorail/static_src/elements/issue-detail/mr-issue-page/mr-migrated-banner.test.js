@@ -4,6 +4,7 @@
 
 import {assert} from 'chai';
 import {MrMigratedBanner} from './mr-migrated-banner.js';
+import {migratedTypes} from 'shared/issue-fields.js';
 
 let element;
 
@@ -29,15 +30,50 @@ describe('mr-migrated-banner', () => {
 
   it('hides element when migratedId is empty', async () => {
     element.migratedId = '';
+    element.migratedType = migratedTypes.BUGANIZER_TYPE
     await element.updateComplete;
 
     assert.isTrue(element.hasAttribute('hidden'));
   });
 
-  it('shows element when migratedId is set', async () => {
+  it('hides element when migratedType is empty', async () => {
     element.migratedId = '1234';
     await element.updateComplete;
 
+    assert.isTrue(element.hasAttribute('hidden'));
+  });
+
+  it('hides element when migratedType is NONE', async () => {
+    element.migratedId = '1234';
+    element.migratedType = migratedTypes.NONE
+    await element.updateComplete;
+
+    assert.isTrue(element.hasAttribute('hidden'));
+  });
+
+  it('shows element when migratedId and migratedType is set', async () => {
+    element.migratedId = '1234';
+    element.migratedType = migratedTypes.BUGANIZER_TYPE
+    await element.updateComplete;
+
     assert.isFalse(element.hasAttribute('hidden'));
+  });
+
+  it('shows bugnizer link when migrate to bugnizer', async () => {
+    element.migratedId = '1234';
+    element.migratedType = migratedTypes.BUGANIZER_TYPE
+    await element.updateComplete;
+
+    const link = element.shadowRoot.querySelector('a');
+    assert.include(link.textContent, 'b/1234');
+  });
+
+  it('shows launch link when migrate to launch', async () => {
+    element.migratedId = '1234';
+    element.migratedType = migratedTypes.LAUNCH_TYPE
+    await element.updateComplete;
+
+    const link = element.shadowRoot.querySelector('p');
+    assert.include(link.textContent, 'This issue has been migrated to Launch, see link in final comment below');
   });
 });
