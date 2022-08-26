@@ -74,6 +74,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "be7fda46_7da53e5b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-08-26T18:06:45Z",
+      "side": 1,
+      "message": "Hmmmm.. not sure what happens here, but I tested your change with mallet and looks like it\u0027s WAI.",
+      "parentUuid": "31f2028b_b756a47f",
+      "revId": "c5eacb2a8323b829fd89c2f48375311a155c8aa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "736a3c5c_eccc7c7d",
         "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
         "patchSetId": 3

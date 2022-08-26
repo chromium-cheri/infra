@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6250cace_cf7bb87d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-08-26T18:06:45Z",
+      "side": 1,
+      "message": "SGMT % comment",
+      "revId": "43b4a7ab81f43c98dee095decb8af22a9583ee4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39e81685_09513eaa",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-08-26T18:06:45Z",
+      "side": 1,
+      "message": "Probably don\u0027t need this in here? As if the DUT is not pingable after all recovery action then the repair will stop. And in the case DUT is pingable but not sshable then that\u0027s a DUT issue not a networking issue and reboot labstation won\u0027t help here.",
+      "revId": "43b4a7ab81f43c98dee095decb8af22a9583ee4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
