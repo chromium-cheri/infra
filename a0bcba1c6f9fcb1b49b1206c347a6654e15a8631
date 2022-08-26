@@ -33,6 +33,24 @@
       "message": "In this test case, why are the numbers empty?",
       "revId": "a0bcba1c6f9fcb1b49b1206c347a6654e15a8631",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31e90e07_dde43296",
+        "filename": "go/src/infra/libs/skylab/inventory/autotest/labels/convert_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 674,
+      "author": {
+        "id": 1441092
+      },
+      "writtenOn": "2022-08-26T06:10:29Z",
+      "side": 1,
+      "message": "We have a few carriers who do not provide own numbers for data only sim, hence this test case",
+      "parentUuid": "8f1c4e35_b7078b60",
+      "revId": "a0bcba1c6f9fcb1b49b1206c347a6654e15a8631",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
