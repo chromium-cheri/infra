@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe1eff62_a772191c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545672
+      },
+      "writtenOn": "2022-08-26T18:35:42Z",
+      "side": 1,
+      "message": "\u0027",
+      "revId": "270442614134ea9a2afa613df860c78fbf452a85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3dfe8694_416e100b",
@@ -31,6 +48,24 @@
       "writtenOn": "2022-08-26T17:47:41Z",
       "side": 1,
       "message": "Does the infra repo have any standards related to documenting TODOs?  (Some repos/teams are opinionated on the subject of TODOs)",
+      "revId": "270442614134ea9a2afa613df860c78fbf452a85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7137ee0d_e2ea5697",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_cbi.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1545672
+      },
+      "writtenOn": "2022-08-26T18:35:42Z",
+      "side": 1,
+      "message": "That\u0027s a good question actually. I was just following the G3 standard at go/todont.",
+      "parentUuid": "3dfe8694_416e100b",
       "revId": "270442614134ea9a2afa613df860c78fbf452a85",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
