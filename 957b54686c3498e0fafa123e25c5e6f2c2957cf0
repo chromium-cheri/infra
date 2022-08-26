@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8e53a21_e72fe641",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2022-08-26T13:21:29Z",
+      "side": 1,
+      "message": "LGTM % nits",
+      "revId": "957b54686c3498e0fafa123e25c5e6f2c2957cf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a62d929c_59748d28",
@@ -65,6 +82,75 @@
       "writtenOn": "2022-08-26T05:41:40Z",
       "side": 1,
       "message": "Please add a dedicated test for this function specifically.",
+      "revId": "957b54686c3498e0fafa123e25c5e6f2c2957cf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "234443cf_17a87a9f",
+        "filename": "go/src/infra/libs/skylab/inventory/swarming/basic.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2022-08-26T13:21:29Z",
+      "side": 1,
+      "message": "Thanks for documenting these as well!",
+      "range": {
+        "startLine": 111,
+        "startChar": 0,
+        "endLine": 112,
+        "endChar": 19
+      },
+      "revId": "957b54686c3498e0fafa123e25c5e6f2c2957cf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b38abd0f_4e3dbb6d",
+        "filename": "go/src/infra/libs/skylab/inventory/swarming/siminfo.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2022-08-26T13:21:29Z",
+      "side": 1,
+      "message": "Should be Swarming",
+      "range": {
+        "startLine": 18,
+        "startChar": 64,
+        "endLine": 18,
+        "endChar": 72
+      },
+      "revId": "957b54686c3498e0fafa123e25c5e6f2c2957cf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc441890_6bb57d2b",
+        "filename": "go/src/infra/libs/skylab/inventory/swarming/siminfo.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2022-08-26T13:21:29Z",
+      "side": 1,
+      "message": "Should be Swarming",
+      "range": {
+        "startLine": 67,
+        "startChar": 28,
+        "endLine": 67,
+        "endChar": 36
+      },
       "revId": "957b54686c3498e0fafa123e25c5e6f2c2957cf0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
