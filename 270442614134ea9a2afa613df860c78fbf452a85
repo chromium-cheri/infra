@@ -70,6 +70,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "70845628_b01871f1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-08-27T21:32:20Z",
+      "side": 1,
+      "message": "I added a couple of minor suggestions. \n\nAlso, do you intend to merge this CL at this time? The functions added are placeholders, so it makes best to hold this as work-in-progress till the functionality is complete and the CL can be reviewed and submitted. ",
+      "revId": "270442614134ea9a2afa613df860c78fbf452a85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3dfe8694_416e100b",
@@ -101,6 +118,41 @@
       "side": 1,
       "message": "That\u0027s a good question actually. I was just following the G3 standard at go/todont.",
       "parentUuid": "3dfe8694_416e100b",
+      "revId": "270442614134ea9a2afa613df860c78fbf452a85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f2731ad_c69efcbc",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_cbi.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-08-27T21:32:20Z",
+      "side": 1,
+      "message": "Whenever it makes sense, we also attach the name/ldap of the person who can address the TODO.",
+      "parentUuid": "7137ee0d_e2ea5697",
+      "revId": "270442614134ea9a2afa613df860c78fbf452a85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4de8efa8_047a4dd7",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_cbi.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-08-27T21:32:20Z",
+      "side": 1,
+      "message": "Can we please add godocs for these functions?",
       "revId": "270442614134ea9a2afa613df860c78fbf452a85",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
