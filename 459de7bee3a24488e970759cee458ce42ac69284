@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bf5f34c_47716df4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-08-27T20:21:54Z",
+      "side": 1,
+      "message": "Otabek, this is the fix to the logic that checks whether the DUT is a VM. \n\nThe corresponding logic in legacy repair is:\nhttp://cs/chromeos_public/src/third_party/labpack/files/server/hosts/cros_repair.py;l\u003d2159;rcl\u003ddeed0adf05587bb45d2f79f914ec0d4fc5a08cb3\n\nCan you kindly review this? ",
+      "revId": "459de7bee3a24488e970759cee458ce42ac69284",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
