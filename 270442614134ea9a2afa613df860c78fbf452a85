@@ -89,6 +89,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4755adfa_30fb81eb",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-08-28T12:09:35Z",
+      "side": 1,
+      "message": "please do not allowed to fail for conditions",
+      "range": {
+        "startLine": 357,
+        "startChar": 3,
+        "endLine": 358,
+        "endChar": 32
+      },
+      "revId": "270442614134ea9a2afa613df860c78fbf452a85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3dfe8694_416e100b",
         "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_cbi.go",
         "patchSetId": 9
@@ -153,6 +176,29 @@
       "writtenOn": "2022-08-27T21:32:20Z",
       "side": 1,
       "message": "Can we please add godocs for these functions?",
+      "revId": "270442614134ea9a2afa613df860c78fbf452a85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "558271b8_9e8d2d0d",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_cbi.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-08-28T12:09:35Z",
+      "side": 1,
+      "message": "please keep prefix `cros_` as that related to chromeOS devices.\nlike \ncros_recover_cbi\ncros_cbi_is_present",
+      "range": {
+        "startLine": 24,
+        "startChar": 1,
+        "endLine": 25,
+        "endChar": 47
+      },
       "revId": "270442614134ea9a2afa613df860c78fbf452a85",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
