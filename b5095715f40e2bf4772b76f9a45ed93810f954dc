@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8f9112e_afacaa9a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-08-29T22:44:52Z",
+      "side": 1,
+      "message": "bq-export job is an exception. If we don\u0027t re-route it to Go, it will still be a blocker for us to refactor our data models (BuildInputProperties, BuildOutputProperties and BuildStep ) to solve the `property too large` error.",
+      "parentUuid": "e4be4b62_b552c696",
+      "range": {
+        "startLine": 7,
+        "startChar": 55,
+        "endLine": 7,
+        "endChar": 66
+      },
+      "revId": "b5095715f40e2bf4772b76f9a45ed93810f954dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "c114e07f_a20442ab",
