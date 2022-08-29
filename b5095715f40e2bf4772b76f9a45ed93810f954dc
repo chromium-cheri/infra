@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4be4b62_b552c696",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-08-29T22:01:26Z",
+      "side": 1,
+      "message": "Do we really want to re-route the bq-export jobs for v1 build to go? I think the plan is to make go code operate on v2 builds and py for v1?",
+      "range": {
+        "startLine": 7,
+        "startChar": 55,
+        "endLine": 7,
+        "endChar": 66
+      },
+      "revId": "b5095715f40e2bf4772b76f9a45ed93810f954dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "c114e07f_a20442ab",
