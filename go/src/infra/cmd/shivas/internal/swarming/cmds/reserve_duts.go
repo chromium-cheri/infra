@@ -21,7 +21,6 @@ import (
 	"infra/cmd/shivas/site"
 	"infra/cmd/shivas/utils"
 	"infra/cros/recovery/config"
-	"infra/cros/recovery/tasknames"
 	"infra/libs/skylab/buildbucket"
 	"infra/libs/skylab/buildbucket/labpack"
 )
@@ -111,7 +110,7 @@ func (c *reserveDuts) scheduleReserveBuilder(ctx context.Context, bc buildbucket
 	v := labpack.CIPDProd
 	p := &labpack.Params{
 		UnitName:     host,
-		TaskName:     string(tasknames.Custom),
+		TaskName:     host,
 		AdminService: e.AdminService,
 		// NOTE: We use the UFS service, not the Inventory service here.
 		InventoryService: e.UnifiedFleetService,
