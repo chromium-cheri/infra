@@ -16,6 +16,23 @@
       "message": "defer to Gregory/Otabek to review.",
       "revId": "43dc23af64fe866cbdbfa3e566f43ac80abb920a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad5b5ab0_8dcc204a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-08-29T21:01:48Z",
+      "side": 1,
+      "message": "The task name is \"custom\" as the plan used for that is custom. I think the first we need change the name of builder which used here. \n\nI think add new task name will take more effort and code changes",
+      "revId": "43dc23af64fe866cbdbfa3e566f43ac80abb920a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
