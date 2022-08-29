@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9beb64a6_cd5c392e",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-08-29T19:07:43Z",
+      "side": 1,
+      "message": "I am trying to understand a case where this can happen, and the \u0027err\u0027 is still nil. \n\nThe only possibility I could find is here: \nhttp://cs/chromium_infra/go/src/infra/cros/recovery/docker/docker.go;l\u003d299;rcl\u003d70a86d3a21b6acb3165f347b463719205fc8291c\n\nWanted to ask you since I haven\u0027t looked deeper into how docker behaves here: Are you seeing an actual case where the \u0027err\u0027 variable created on line 295 is nil, and still, the \"iresp.ExitCode\" is non-zero?\n\nIf this is not the case, then just annotating the error and returning should be fine. This handles both the cases - when err is nil and when it is not nil. With nil err, this just returns nil.",
+      "range": {
+        "startLine": 383,
+        "startChar": 0,
+        "endLine": 386,
+        "endChar": 0
+      },
+      "revId": "d3a3179813d348c29fd2a97edf9950175d4898fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
