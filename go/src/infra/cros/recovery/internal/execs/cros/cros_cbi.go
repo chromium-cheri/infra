@@ -29,6 +29,7 @@ func cbiIsCorrupt(ctx context.Context, info *execs.ExecInfo) error {
 // Checks if CBI is present on the DUT using the ectool locatechip utility.
 func cbiIsPresent(ctx context.Context, info *execs.ExecInfo) error {
 	return nil
+	// Something
 }
 
 func init() {
