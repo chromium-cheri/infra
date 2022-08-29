@@ -59,6 +59,10 @@ Partial update a vm by parameters. Only specified parameters will be updated in 
 		c.Flags.BoolVar(&c.deleteVlan, "delete-vlan", false, "if deleting the ip assignment for the vm")
 		c.Flags.StringVar(&c.ip, "ip", "", "the ip to assign the vm to")
 		c.Flags.StringVar(&c.state, "state", "", cmdhelp.StateHelp)
+		c.Flags.StringVar(&c.swarmingServer, "swarming-server", "", "the short hostname of the swarming server to connect to")
+		c.Flags.IntVar(&c.numCpu, "num-cpu", 0, "number of CPUs")
+		c.Flags.IntVar(&c.memoryGb, "memory-gb", 0, "amount of memory in GB assigned")
+		c.Flags.IntVar(&c.capacityGb, "capacity-gb", 0, "disk capacity in GB assigned")
 		return c
 	},
 }
@@ -83,6 +87,10 @@ type updateVM struct {
 	tags             []string
 	description      string
 	deploymentTicket string
+	swarmingServer   string
+	numCpu           int
+	memoryGb         int
+	capacityGb       int
 }
 
 func (c *updateVM) Run(a subcommands.Application, args []string, env subcommands.Env) int {
@@ -117,7 +125,7 @@ func (c *updateVM) innerRun(a subcommands.Application, args []string, env subcom
 		Options: site.DefaultPRPCOptions,
 	})
 
-	// Parse the josn input
+	// Parse the json input
 	var vm ufspb.VM
 	if c.newSpecsFile != "" {
 		if err = utils.ParseJSONFile(c.newSpecsFile, &vm); err != nil {
@@ -149,14 +157,18 @@ func (c *updateVM) innerRun(a subcommands.Application, args []string, env subcom
 		Vm:            &vm,
 		NetworkOption: nwOpt,
 		UpdateMask: utils.GetUpdateMask(&c.Flags, map[string]string{
-			"host":     "machineLseId",
-			"state":    "resourceState",
-			"mac":      "macAddress",
-			"os":       "osVersion",
-			"os-image": "osImage",
-			"tag":      "tags",
-			"desc":     "description",
-			"ticket":   "deploymentTicket",
+			"host":            "machineLseId",
+			"state":           "resourceState",
+			"mac":             "macAddress",
+			"os":              "osVersion",
+			"os-image":        "osImage",
+			"tag":             "tags",
+			"desc":            "description",
+			"ticket":          "deploymentTicket",
+			"swarming-server": "swarmingServer",
+			"num-cpu":         "numCpu",
+			"memory-gb":       "memoryGb",
+			"capacity-gb":     "capacityGb",
 		}),
 	})
 	if err != nil {
@@ -220,6 +232,32 @@ func (c *updateVM) parseArgs(vm *ufspb.VM) {
 	} else {
 		vm.DeploymentTicket = c.deploymentTicket
 	}
+	if c.swarmingServer == utils.ClearFieldValue {
+		vm.SwarmingServer = ""
+	} else {
+		vm.SwarmingServer = c.deploymentTicket
+	}
+	if c.numCpu != 0 {
+		if c.numCpu == -1 {
+			vm.NumCpu = 0
+		} else {
+			vm.NumCpu = int32(c.numCpu)
+		}
+	}
+	if c.memoryGb != 0 {
+		if c.memoryGb == -1 {
+			vm.MemoryGb = 0
+		} else {
+			vm.MemoryGb = int32(c.memoryGb)
+		}
+	}
+	if c.capacityGb != 0 {
+		if c.capacityGb == -1 {
+			vm.CapacityGb = 0
+		} else {
+			vm.CapacityGb = int32(c.capacityGb)
+		}
+	}
 }
 
 func (c *updateVM) validateArgs() error {
@@ -228,7 +266,8 @@ func (c *updateVM) validateArgs() error {
 			return cmdlib.NewQuietUsageError(c.Flags, "Wrong usage!!\n'-name' is required, no mode ('-f') is specified.")
 		}
 		if c.vlanName == "" && !c.deleteVlan && c.ip == "" && c.state == "" && c.deploymentTicket == "" &&
-			c.hostName == "" && c.osVersion == "" && c.osImage == "" && c.macAddress == "" && len(c.tags) == 0 && c.description == "" {
+			c.hostName == "" && c.osVersion == "" && c.osImage == "" && c.macAddress == "" && len(c.tags) == 0 && c.description == "" &&
+			c.swarmingServer == "" && c.numCpu == 0 && c.memoryGb == 0 && c.capacityGb == 0 {
 			return cmdlib.NewQuietUsageError(c.Flags, "Wrong usage!!\nNothing to update. Please provide any field to update")
 		}
 		if c.state != "" && !ufsUtil.IsUFSState(ufsUtil.RemoveStatePrefix(c.state)) {
@@ -261,6 +300,18 @@ func (c *updateVM) validateArgs() error {
 		}
 		if c.deploymentTicket != "" {
 			return cmdlib.NewQuietUsageError(c.Flags, "Wrong usage!!\nThe JSON input file is already specified. '-ticket' cannot be specified at the same time.")
+		}
+		if c.swarmingServer != "" {
+			return cmdlib.NewQuietUsageError(c.Flags, "Wrong usage!!\nThe interactive/JSON mode is specified. '-swarming-server' cannot be specified at the same time.")
+		}
+		if c.numCpu != 0 {
+			return cmdlib.NewQuietUsageError(c.Flags, "Wrong usage!!\nThe interactive/JSON mode is specified. '-num-cpu' cannot be specified at the same time.")
+		}
+		if c.memoryGb != 0 {
+			return cmdlib.NewQuietUsageError(c.Flags, "Wrong usage!!\nThe interactive/JSON mode is specified. '-memory-gb' cannot be specified at the same time.")
+		}
+		if c.capacityGb != 0 {
+			return cmdlib.NewQuietUsageError(c.Flags, "Wrong usage!!\nThe interactive/JSON mode is specified. '-capacity-gb' cannot be specified at the same time.")
 		}
 	}
 	return nil

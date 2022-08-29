@@ -55,6 +55,10 @@ Add a VM by parameters.`,
 		c.Flags.StringVar(&c.vlanName, "vlan", "", "name of the vlan to assign this vm to")
 		c.Flags.StringVar(&c.ip, "ip", "", "the ip to assign the vm to")
 		c.Flags.StringVar(&c.state, "state", "", cmdhelp.StateHelp)
+		c.Flags.StringVar(&c.swarmingServer, "swarming-server", "", "the short hostname of the swarming server to connect to")
+		c.Flags.IntVar(&c.numCpu, "num-cpu", 0, "number of CPUs")
+		c.Flags.IntVar(&c.memoryGb, "memory-gb", 0, "amount of memory in GB assigned")
+		c.Flags.IntVar(&c.capacityGb, "capacity-gb", 0, "disk capacity in GB assigned")
 		return c
 	},
 }
@@ -76,6 +80,10 @@ type addVM struct {
 	ip               string
 	deploymentTicket string
 	state            string
+	swarmingServer   string
+	numCpu           int
+	memoryGb         int
+	capacityGb       int
 }
 
 func (c *addVM) Run(a subcommands.Application, args []string, env subcommands.Env) int {
@@ -164,6 +172,10 @@ func (c *addVM) parseArgs(vm *ufspb.VM) {
 	vm.Tags = c.tags
 	vm.DeploymentTicket = c.deploymentTicket
 	vm.ResourceState = ufsUtil.ToUFSState(c.state)
+	vm.SwarmingServer = c.swarmingServer
+	vm.NumCpu = int32(c.numCpu)
+	vm.MemoryGb = int32(c.memoryGb)
+	vm.CapacityGb = int32(c.capacityGb)
 }
 
 func (c *addVM) parseNetworkOpt() *ufsAPI.NetworkOption {
@@ -208,6 +220,18 @@ func (c *addVM) validateArgs() error {
 		}
 		if c.state != "" {
 			return cmdlib.NewQuietUsageError(c.Flags, "Wrong usage!!\nThe interactive/JSON mode is specified. '-state' cannot be specified at the same time.")
+		}
+		if c.swarmingServer != "" {
+			return cmdlib.NewQuietUsageError(c.Flags, "Wrong usage!!\nThe interactive/JSON mode is specified. '-swarming-server' cannot be specified at the same time.")
+		}
+		if c.numCpu != 0 {
+			return cmdlib.NewQuietUsageError(c.Flags, "Wrong usage!!\nThe interactive/JSON mode is specified. '-num-cpu' cannot be specified at the same time.")
+		}
+		if c.memoryGb != 0 {
+			return cmdlib.NewQuietUsageError(c.Flags, "Wrong usage!!\nThe interactive/JSON mode is specified. '-memory-gb' cannot be specified at the same time.")
+		}
+		if c.capacityGb != 0 {
+			return cmdlib.NewQuietUsageError(c.Flags, "Wrong usage!!\nThe interactive/JSON mode is specified. '-capacity-gb' cannot be specified at the same time.")
 		}
 	} else {
 		if c.hostName == "" {
