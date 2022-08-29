@@ -30,6 +30,7 @@ import (
 	"go.chromium.org/luci/common/tsmon"
 	"go.chromium.org/luci/common/tsmon/target"
 
+	"infra/cmdsupport/service"
 	"infra/libs/infraenv"
 	"infra/tools/cloudtail"
 )
@@ -245,7 +246,14 @@ func projectIDFromServiceAccountJSON(path string) string {
 	return chunks[0]
 }
 
+// Allow Windows Service "Stop" request to call the same function,
+// The Stop handler will block waiting for this to exist on the rare chance it's
+// asked to stop before initialization of this is complete.
+var ctrlCHandler = make(chan func() error, 1)
+
 func catchCtrlC(handler func() error) {
+	ctrlCHandler <- handler
+
 	ctrlC := make(chan os.Signal, 1)
 	signal.Notify(ctrlC, os.Interrupt)
 	go func() {
@@ -556,5 +564,23 @@ func main() {
 		"https://www.googleapis.com/auth/logging.write",
 	}
 
-	os.Exit(subcommands.Run(getApplication(authOpts), nil))
+	// Support running as a Windows Service.
+	// Otherwise, just calls Start()
+	s := &service.Service{
+		Start: func() int {
+			return subcommands.Run(getApplication(authOpts), nil)
+		},
+		Stop: func() {
+			// If necessary, block and wait for the handler to be registered
+			handler := <-ctrlCHandler
+
+			if err := handler(); err != nil {
+				// Failed to stop
+				fmt.Fprintf(os.Stderr, "Failed to call ctrlCHandler to stop the service. Error: %s\n", err)
+				// TODO: write to windows event log, or file on disk
+				// (stdout/stderr go to /dev/null in Windows Services)
+			}
+		},
+	}
+	os.Exit(service.Run(s))
 }
