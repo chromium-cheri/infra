@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fae80965_7870a18a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-08-29T21:05:55Z",
+      "side": 1,
+      "message": "LGTM % comment.\n\nplease test it out before merging. if possible to add some unit test for that. ",
+      "revId": "9be23adf94339bd39a00b80844c584456976add9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d7a63dd_7f0c3bbe",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-08-29T21:05:55Z",
+      "side": 1,
+      "message": "please specify that error was wrapped here for better log reading.",
+      "range": {
+        "startLine": 386,
+        "startChar": 15,
+        "endLine": 386,
+        "endChar": 34
+      },
+      "revId": "9be23adf94339bd39a00b80844c584456976add9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
