@@ -33,6 +33,24 @@
       "message": "The task name is \"custom\" as the plan used for that is custom. I think the first we need change the name of builder which used here. \n\nI think add new task name will take more effort and code changes",
       "revId": "43dc23af64fe866cbdbfa3e566f43ac80abb920a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75b0e71a_6d905b54",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-08-29T21:36:12Z",
+      "side": 1,
+      "message": "I disagree, we have a reserve builder for this purpose.\nhttps://source.corp.google.com/chromeos_internal/infra/config/lab_platform/labpack/main.star;l\u003d86\nhttps://luci-milo.appspot.com/p/chromeos/builders/labpack_runner/reserve",
+      "parentUuid": "ad5b5ab0_8dcc204a",
+      "revId": "43dc23af64fe866cbdbfa3e566f43ac80abb920a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
