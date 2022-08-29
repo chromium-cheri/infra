@@ -3,6 +3,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f454a914_fd7a8e16",
+        "filename": "go/src/infra/appengine/gofindit/compilefailureanalysis/heuristic/changelog_analyzer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-08-29T00:53:54Z",
+      "side": 1,
+      "message": "optional: you might want to flip this around and make the intent clearer:\n\nif justification.GetScore() \u003c\u003d 0 {\n  continue\n}",
+      "revId": "7936f4356cc17e398ae839f45d59e86776feda05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0f98892_62ebe80f",
+        "filename": "go/src/infra/appengine/gofindit/compilefailureanalysis/heuristic/changelog_analyzer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-08-29T00:53:54Z",
+      "side": 1,
+      "message": "error checking should be outside the if statement (before you use justification)",
+      "revId": "7936f4356cc17e398ae839f45d59e86776feda05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ac77da30_3b8e754d",
         "filename": "go/src/infra/appengine/gofindit/compilefailureanalysis/heuristic/changelog_analyzer.go",
         "patchSetId": 1
