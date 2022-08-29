@@ -132,10 +132,6 @@ func (d *dockerClient) Start(ctx context.Context, containerName string, req *Con
 	if timeout < time.Second {
 		return nil, errors.Reason("start: timeout %v is less than 1 second", timeout).Err()
 	}
-	err := d.Pull(ctx, req.ImageName, timeout)
-	if err != nil {
-		return nil, errors.Reason("Fail to pull Docker image: %q", req.ImageName).Err()
-	}
 	config := &container.Config{
 		Image: req.ImageName,
 		Env:   req.EnvVar,

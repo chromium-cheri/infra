@@ -379,7 +379,10 @@ func dockerVerifyServodDaemonIsUp(ctx context.Context, dc docker.Client, contain
 		Timeout: 2 * time.Minute,
 		Cmd:     []string{"servodtool", "instance", "wait-for-active", "-p", fmt.Sprintf("%d", servodPort), "--timeout", fmt.Sprintf("%d", waitTime)},
 	}
-	_, err := dc.Exec(ctx, containerName, eReq)
+	res, err := dc.Exec(ctx, containerName, eReq)
+	if res != nil && res.ExitCode != 0 {
+		return errors.Reason(res.Stderr).Err()
+	}
 	return errors.Annotate(err, "docker verify servod daemon is up").Err()
 }
 
