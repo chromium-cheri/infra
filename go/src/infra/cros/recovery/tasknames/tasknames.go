@@ -27,6 +27,8 @@ const (
 	Recovery TaskName = "recovery"
 	// Task used to prepare device to be used in the lab.
 	Deploy TaskName = "deploy"
+	// Task used to run reserve dut in the lab.
+	Reserve TaskName = "reserve"
 	// Task used to execute custom plans.
 	// Configuration has to be provided by the user.
 	Custom TaskName = "custom"
@@ -49,6 +51,7 @@ var builderNameMap = map[TaskName]string{
 	AuditStorage: "audit-storage",
 	AuditUSB:     "audit-usb",
 	Recovery:     "repair",
+	Reserve:      "reserve",
 }
 
 // NormalizeTaskName takes a task name from anywhere and normalizes it.
@@ -69,6 +72,8 @@ func NormalizeTaskName(name string) (TaskName, error) {
 		return Deploy, nil
 	case "custom":
 		return Custom, nil
+	case "reserve":
+		return Reserve, nil
 	}
 	return InvalidTaskName, fmt.Errorf("normalize task name: unrecognized task name %q", name)
 }
@@ -85,6 +90,7 @@ func ValidateTaskName(tn TaskName) error {
 	case Recovery:
 	case Deploy:
 	case Custom:
+	case Reserve:
 	default:
 		return fmt.Errorf("validate task name: %q is not a valid task name", tn)
 	}
