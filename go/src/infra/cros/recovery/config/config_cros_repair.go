@@ -36,6 +36,7 @@ func crosRepairPlan() *Plan {
 			"Update special device labels",
 			"Collect dmesg logs from DUT",
 			"Record type C status",
+			"Repair CBI",
 		},
 		Actions: crosRepairActions(),
 	}
