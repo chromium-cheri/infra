@@ -46,6 +46,30 @@
       },
       "revId": "d3a3179813d348c29fd2a97edf9950175d4898fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9598d082_aa830e9c",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1346454
+      },
+      "writtenOn": "2022-08-29T19:22:42Z",
+      "side": 1,
+      "message": "response exit code and err need to be independents (you can have non-zero exit code and nil err) due to the logic https://source.corp.google.com/chromium_infra/go/src/infra/cros/recovery/internal/localtlw/tlwclient.go;l\u003d140 . If you match the err with exitcode (when exitcode is not 0 -\u003e must be an err), the output is not pass through (line 161). This would prevent the firmware repair as during this action PARIS use tar and try to find multiple firmwares binary. The exit code will be different than 0 since not all candidates are present, the stdout must be passed through which contains the binaries found.",
+      "parentUuid": "754ad970_88414c2b",
+      "range": {
+        "startLine": 383,
+        "startChar": 0,
+        "endLine": 386,
+        "endChar": 0
+      },
+      "revId": "d3a3179813d348c29fd2a97edf9950175d4898fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
