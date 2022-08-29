@@ -70,6 +70,30 @@
       },
       "revId": "d3a3179813d348c29fd2a97edf9950175d4898fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c26fd4b_c7050ab9",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-08-29T20:03:03Z",
+      "side": 1,
+      "message": "Please add notes and reason of that.",
+      "parentUuid": "9598d082_aa830e9c",
+      "range": {
+        "startLine": 383,
+        "startChar": 0,
+        "endLine": 386,
+        "endChar": 0
+      },
+      "revId": "d3a3179813d348c29fd2a97edf9950175d4898fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
