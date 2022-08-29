@@ -16,6 +16,23 @@
       "message": "sorry, somehow forgot to actually send these drafts...",
       "revId": "45ab22ae562fa6b524b529b2f4c20bb64c1220d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26c8214e_5f0c96d7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-08-29T03:46:17Z",
+      "side": 1,
+      "message": "Comments addressed in follow-up CL: https://chromium-review.googlesource.com/c/infra/infra/+/3861547",
+      "revId": "45ab22ae562fa6b524b529b2f4c20bb64c1220d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

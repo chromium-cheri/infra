@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f2f64a5_7c366d9c",
+        "filename": "go/src/infra/appengine/gofindit/compilefailureanalysis/heuristic/changelog_analyzer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-08-29T03:46:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f454a914_fd7a8e16",
+      "revId": "7936f4356cc17e398ae839f45d59e86776feda05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c0f98892_62ebe80f",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-08-29T00:53:54Z",
       "side": 1,
       "message": "error checking should be outside the if statement (before you use justification)",
+      "revId": "7936f4356cc17e398ae839f45d59e86776feda05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "179087ec_01cd0852",
+        "filename": "go/src/infra/appengine/gofindit/compilefailureanalysis/heuristic/changelog_analyzer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-08-29T03:46:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c0f98892_62ebe80f",
       "revId": "7936f4356cc17e398ae839f45d59e86776feda05",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
