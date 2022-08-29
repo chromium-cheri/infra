@@ -27,16 +27,21 @@ _SUCCESS, _TRANSIENT_FAILURE, _PERMANENT_FAILURE = range(3)
 
 
 def enqueue_bq_export_async(build):
-  """Enqueues a task to export a completed build to BigQuery."""
+  """Enqueues a task in Go queue to export a completed build to BigQuery."""
   assert ndb.in_transaction()
   assert build
   assert build.is_ended
 
+  # Go Cloud Tasks handler requires a special format as below.
   task_def = {
-      'url': '/internal/task/bq/export/%d' % build.key.id(),
-      'payload': {'id': build.key.id()},
+      'url': '/internal/tasks/t/export-bigquery-go',
+      'payload': {
+          'class': 'export-bigquery-go', 'type': 'taskdefs.ExportBigQueryGo',
+          'body': {'buildId': str(build.key.id()),}
+      },
   }
-  return tq.enqueue_async('backend-default', [task_def])
+
+  return tq.enqueue_async('backend-go-default', [task_def])
 
 
 class TaskExport(webapp2.RequestHandler):  # pragma: no cover
