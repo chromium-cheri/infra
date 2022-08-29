@@ -111,7 +111,7 @@ func (c *reserveDuts) scheduleReserveBuilder(ctx context.Context, bc buildbucket
 	v := labpack.CIPDProd
 	p := &labpack.Params{
 		UnitName:     host,
-		TaskName:     string(tasknames.Custom),
+		TaskName:     string(tasknames.Reserve),
 		AdminService: e.AdminService,
 		// NOTE: We use the UFS service, not the Inventory service here.
 		InventoryService: e.UnifiedFleetService,
