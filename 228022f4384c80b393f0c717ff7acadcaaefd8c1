@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5cf0d03_193da657",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545672
+      },
+      "writtenOn": "2022-08-29T18:04:35Z",
+      "side": 1,
+      "message": "Just an FYI: I split up the repair action into the repair, and a new condition to check if the CBI is corrupted. Will resolve this comment pending approval from everyone.",
+      "revId": "228022f4384c80b393f0c717ff7acadcaaefd8c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

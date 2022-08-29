@@ -110,6 +110,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "623b3f31_e79364ca",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1545672
+      },
+      "writtenOn": "2022-08-29T18:04:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4755adfa_30fb81eb",
+      "range": {
+        "startLine": 357,
+        "startChar": 3,
+        "endLine": 358,
+        "endChar": 32
+      },
+      "revId": "270442614134ea9a2afa613df860c78fbf452a85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3dfe8694_416e100b",
@@ -163,6 +187,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bc7c1cb_2cb3896f",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_cbi.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1545672
+      },
+      "writtenOn": "2022-08-29T18:04:35Z",
+      "side": 1,
+      "message": "Sounds good. The bug is assigned to me so this should probably be sufficient.",
+      "parentUuid": "7f2731ad_c69efcbc",
+      "revId": "270442614134ea9a2afa613df860c78fbf452a85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4de8efa8_047a4dd7",
@@ -180,6 +222,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "052da9fa_5bf81679",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_cbi.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1545672
+      },
+      "writtenOn": "2022-08-29T18:04:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4de8efa8_047a4dd7",
+      "revId": "270442614134ea9a2afa613df860c78fbf452a85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "558271b8_9e8d2d0d",
@@ -193,6 +253,30 @@
       "writtenOn": "2022-08-28T12:09:35Z",
       "side": 1,
       "message": "please keep prefix `cros_` as that related to chromeOS devices.\nlike \ncros_recover_cbi\ncros_cbi_is_present",
+      "range": {
+        "startLine": 24,
+        "startChar": 1,
+        "endLine": 25,
+        "endChar": 47
+      },
+      "revId": "270442614134ea9a2afa613df860c78fbf452a85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c2e0dfe_e9f0f6db",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_cbi.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1545672
+      },
+      "writtenOn": "2022-08-29T18:04:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "558271b8_9e8d2d0d",
       "range": {
         "startLine": 24,
         "startChar": 1,
