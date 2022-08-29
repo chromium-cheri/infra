@@ -22,6 +22,30 @@
       },
       "revId": "d3a3179813d348c29fd2a97edf9950175d4898fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "754ad970_88414c2b",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1346454
+      },
+      "writtenOn": "2022-08-29T19:15:22Z",
+      "side": 1,
+      "message": "yes, the command that creates this behavior is servodtool instance wait-for-active -p 9999 --timeout 60. The time out to docker to finish the command is hardcoded to 2 minutes in line 379. Within the command there is another timeout `60`. This command will be executed successfully with err \u003d\u003d nil but exit code is 1 since 60sec \u003c 2 minutes.",
+      "parentUuid": "9beb64a6_cd5c392e",
+      "range": {
+        "startLine": 383,
+        "startChar": 0,
+        "endLine": 386,
+        "endChar": 0
+      },
+      "revId": "d3a3179813d348c29fd2a97edf9950175d4898fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
