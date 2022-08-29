@@ -300,6 +300,14 @@ func processVMUpdateMask(ctx context.Context, oldVM *ufspb.VM, vm *ufspb.VM, mas
 			oldVM.Description = vm.Description
 		case "deploymentTicket":
 			oldVM.DeploymentTicket = vm.GetDeploymentTicket()
+		case "swarmingServer":
+			oldVM.SwarmingServer = vm.GetSwarmingServer()
+		case "numCpu":
+			oldVM.NumCpu = vm.GetNumCpu()
+		case "memoryGb":
+			oldVM.MemoryGb = vm.GetMemoryGb()
+		case "capacityGb":
+			oldVM.CapacityGb = vm.GetCapacityGb()
 		}
 	}
 	// return existing/old vm with new updated values
