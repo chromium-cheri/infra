@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "34957dbd_2ec8eed2",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-08-29T21:11:35Z",
+      "side": 1,
+      "message": "Thanks for this comment, and for your detailed response about the underlying purpose. This comment will help someone new who reads this program. \n\nFurther, please allow me to propose a verbiage that will make it clearer for someone like me upon reading this anew:\n\n\"When the wait time is less than the request timeout, the cmd can finish with nil error, and still the exit-code can be 1 if the wait time is exceeded. Hence, here we need to check the res.ExitCode instead of relying on err being nil\".\n\nBut accepting this or not is totally your choice.",
+      "range": {
+        "startLine": 384,
+        "startChar": 4,
+        "endLine": 384,
+        "endChar": 12
+      },
+      "revId": "9be23adf94339bd39a00b80844c584456976add9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0d7a63dd_7f0c3bbe",
         "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
         "patchSetId": 3
