@@ -7,14 +7,19 @@ package cros
 
 import (
 	"context"
+	"time"
 
 	"infra/cros/recovery/internal/execs"
+	"infra/cros/recovery/internal/log"
+
+	"go.chromium.org/luci/common/errors"
 )
 
 // TODO(b/235000813) Implement
 // Repairs CBI contents on the DUT by writing the CBI contents stored in UFS to
 // CBI EEPROM on the DUT.
 func repairCbi(ctx context.Context, info *execs.ExecInfo) error {
+	log.Infof(ctx, "Repairing CBI")
 	return nil
 }
 
@@ -22,12 +27,21 @@ func repairCbi(ctx context.Context, info *execs.ExecInfo) error {
 // Checks if the CBI contents on the DUT match what was previously
 // stored in UFS. If not, then the CBI contents have been corrupted.
 func cbiIsCorrupt(ctx context.Context, info *execs.ExecInfo) error {
+	log.Infof(ctx, "Checking if CBI is corrupt")
 	return nil
 }
 
 // TODO(b/235000813) Implement
 // Checks if CBI is present on the DUT using the ectool locatechip utility.
 func cbiIsPresent(ctx context.Context, info *execs.ExecInfo) error {
+	const locate_cbi_command = "ectool locatechip 0 0"
+	run := info.NewRunner(info.RunArgs.DUT.Name)
+	out, err := run(ctx, time.Minute, locate_cbi_command)
+	if err != nil {
+		return errors.Annotate(err, "log type C status").Err()
+	}
+	// Something
+	log.Infof(ctx, out)
 	return nil
 }
 
