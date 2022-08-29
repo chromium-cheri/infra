@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eddb6417_09851320",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-08-29T02:23:52Z",
+      "side": 1,
+      "message": "LGTM but it has been quite a while since I used this repo. Maybe have someone else review it as well.",
+      "revId": "cd7dccbe6bd0bfaebe9a480e322a6d6cf790f757",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f97d22b_468c1f74",
+        "filename": "crdx/chopsui-npm/lerna.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-08-29T02:23:52Z",
+      "side": 1,
+      "message": "nit: sort alphabetically",
+      "range": {
+        "startLine": 3,
+        "startChar": 4,
+        "endLine": 5,
+        "endChar": 16
+      },
+      "revId": "cd7dccbe6bd0bfaebe9a480e322a6d6cf790f757",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3977b0e7_c166b694",
+        "filename": "crdx/chopsui-npm/tsconfig.build.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-08-29T02:23:52Z",
+      "side": 1,
+      "message": "Will this have impact on the downstream consumers?\nOr does typescript/babel compiles/transpiles the dependencies according to the downstream project config automatically?",
+      "range": {
+        "startLine": 22,
+        "startChar": 15,
+        "endLine": 22,
+        "endChar": 21
+      },
+      "revId": "cd7dccbe6bd0bfaebe9a480e322a6d6cf790f757",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
