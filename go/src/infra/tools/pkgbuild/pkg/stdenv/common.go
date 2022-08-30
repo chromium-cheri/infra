@@ -99,7 +99,8 @@ type Source interface {
 }
 
 type SourceGit struct {
-	Repository string
+	URL string
+	Ref string
 }
 
 func (s *SourceGit) isSourceMethod() {}
