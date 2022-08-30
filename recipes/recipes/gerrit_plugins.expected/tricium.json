@@ -444,12 +444,37 @@
   {
     "cmd": [
       "bazel",
+      "build",
+      "release"
+    ],
+    "cwd": "[START_DIR]/gerrit",
+    "env": {
+      "CHROMIUM_BIN": "[CLEANUP]/chrome_tmp_1/zip/chrome-linux/chromium",
+      "PATH": "[CLEANUP]/bazel_tmp_1:[START_DIR]/packages/bin:[CLEANUP]/chrome_tmp_1/zip/chrome-linux:<PATH>"
+    },
+    "luci_context": {
+      "realm": {
+        "name": "infra/gerrit-plugins/tricium:try"
+      },
+      "resultdb": {
+        "current_invocation": {
+          "name": "invocations/build:8945511751514863184",
+          "update_token": "token"
+        },
+        "hostname": "rdbhost"
+      }
+    },
+    "name": "bazel build"
+  },
+  {
+    "cmd": [
+      "bazel",
       "test",
       "--test_output=all",
-      "web:karma_test",
+      "//plugins/tricium/web:karma_test",
       "--test_arg=ChromiumHeadless"
     ],
-    "cwd": "[START_DIR]/gerrit/plugins/tricium",
+    "cwd": "[START_DIR]/gerrit",
     "env": {
       "CHROMIUM_BIN": "[CLEANUP]/chrome_tmp_1/zip/chrome-linux/chromium",
       "PATH": "[CLEANUP]/bazel_tmp_1:[START_DIR]/packages/bin:[CLEANUP]/chrome_tmp_1/zip/chrome-linux:<PATH>"
