@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fb0eb68_888337d0",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1124,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-08-30T23:30:08Z",
+      "side": 1,
+      "message": "Will not work if it isn\u0027t validated",
+      "range": {
+        "startLine": 1124,
+        "startChar": 5,
+        "endLine": 1124,
+        "endChar": 30
+      },
+      "revId": "60ef02203fab498a34fcc67044799d51814a76fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
