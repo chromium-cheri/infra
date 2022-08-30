@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c903acd0_3e54edc1",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1545672
+      },
+      "writtenOn": "2022-08-30T21:09:55Z",
+      "side": 1,
+      "message": "Yup! This should only be invoked once (the result should be cached). In full disclosure, this should only really ever be called once, so its unlikely this will come into play.",
+      "parentUuid": "a0195844_a7a5eab5",
+      "range": {
+        "startLine": 382,
+        "startChar": 3,
+        "endLine": 382,
+        "endChar": 35
+      },
+      "revId": "f79d5fbe74ff99d8d7eda016254efdcbb38ff510",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "98c42dc3_c5555ed2",
@@ -54,6 +78,24 @@
       "writtenOn": "2022-08-30T17:22:50Z",
       "side": 1,
       "message": "i think the docs for the functions mostly go by template (https://tip.golang.org/doc/comment)\n\nplease ignore in any case as not so critical on this stage.\n\nexample:\n```\nFunc1 is doing bla bla bla bla\nbla bla bla bla bla\nTODO(b/785869): remove or something\nTODO(otabek@): created as needed bla bla\nFunc1(a string) error{\n...\n}\n```",
+      "revId": "f79d5fbe74ff99d8d7eda016254efdcbb38ff510",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b0a54fb_48abb8d0",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_cbi.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1545672
+      },
+      "writtenOn": "2022-08-30T21:09:55Z",
+      "side": 1,
+      "message": "No worries! I\u0027ve moved the TODO\u0027s to the bottom of the comment, and put the name of the function in the docs.",
+      "parentUuid": "98c42dc3_c5555ed2",
       "revId": "f79d5fbe74ff99d8d7eda016254efdcbb38ff510",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
