@@ -16,9 +16,9 @@ func CrosRepairConfig() *Configuration {
 		PlanNames: []string{
 			PlanServo,
 			PlanCrOS,
-			PlanChameleon,
-			PlanBluetoothPeer,
-			PlanWifiRouter,
+			// PlanChameleon,
+			// PlanBluetoothPeer,
+			// PlanWifiRouter,
 			PlanClosing,
 		},
 		Plans: map[string]*Plan{

@@ -7,23 +7,18 @@ package docker
 // TODO: Move package to common lib when developing finished.
 
 import (
-	"bytes"
 	"context"
-	"encoding/json"
 	base_error "errors"
 	"fmt"
-	"io"
 	"net"
 	"net/http"
 	"os"
+	"os/exec"
 	"strings"
 	"time"
 
 	"github.com/docker/docker/api/types"
-	"github.com/docker/docker/api/types/container"
-	"github.com/docker/docker/api/types/filters"
 	"github.com/docker/docker/client"
-	"github.com/docker/docker/pkg/stdcopy"
 	"go.chromium.org/luci/common/errors"
 
 	"infra/cros/recovery/internal/log"
@@ -50,6 +45,7 @@ type dockerClient struct {
 
 // NewClient creates client to work with docker client.
 func NewClient(ctx context.Context) (Client, error) {
+	return &dockerClient{}, nil
 	if client, err := createDockerClient(ctx); err != nil {
 		log.Debugf(ctx, "New docker client: failed to create docker client: %s", err)
 		if client != nil {
@@ -71,6 +67,8 @@ func NewClient(ctx context.Context) (Client, error) {
 func createDockerClient(ctx context.Context) (*client.Client, error) {
 	// If the dockerd socket exists, use the default option.
 	// Otherwise, try to use the tcp connection local host IP 192.168.231.1:2375
+	log.Debugf(ctx, "Docker client None")
+	return nil, nil
 	if _, err := os.Lstat(dockerSocketFilePath); err != nil {
 		if !base_error.Is(err, os.ErrNotExist) {
 			log.Debugf(ctx, "Docker file is not exist: %v", err)
@@ -107,18 +105,13 @@ func (d *dockerClient) Pull(ctx context.Context, imageName string, timeout time.
 	if timeout < time.Second {
 		return errors.Reason("pull: timeout %v is less than 1 second", timeout).Err()
 	}
-	ctx, cancel := context.WithTimeout(ctx, timeout)
-	defer cancel()
-	// Only able to pull image from public registry.
-	res, err := d.client.ImagePull(ctx, imageName, types.ImagePullOptions{})
+	res, err := runWithTimeout(ctx, timeout, "docker", "pull", "--", imageName)
+	log.Debugf(ctx, "Run docker pull %q: exitcode: %v", imageName, res.ExitCode)
+	log.Debugf(ctx, "Run docker pull %q: stdout: %v", imageName, res.Stdout)
+	log.Debugf(ctx, "Run docker pull %q: stderr: %v", imageName, res.Stderr)
 	if err != nil {
 		log.Debugf(ctx, "Run docker pull %q: err: %v", imageName, err)
-		return errors.Annotate(err, "pull image").Err()
 	}
-	defer res.Close()
-	buf := new(bytes.Buffer)
-	buf.ReadFrom(res)
-	log.Debugf(ctx, "Run docker pull %q: stdout: %v", imageName, buf.String())
 	return errors.Annotate(err, "pull image").Err()
 }
 
@@ -132,47 +125,20 @@ func (d *dockerClient) Start(ctx context.Context, containerName string, req *Con
 	if timeout < time.Second {
 		return nil, errors.Reason("start: timeout %v is less than 1 second", timeout).Err()
 	}
-	err := d.Pull(ctx, req.ImageName, timeout)
-	if err != nil {
-		return nil, errors.Reason("Fail to pull Docker image: %q", req.ImageName).Err()
-	}
-	config := &container.Config{
-		Image: req.ImageName,
-		Env:   req.EnvVar,
-		Cmd:   req.Exec,
-	}
-	hostConfig := &container.HostConfig{
-		Privileged:  true,
-		Binds:       req.Volumes,
-		NetworkMode: container.NetworkMode(req.Network),
-		AutoRemove:  true,
-	}
-	c, err := d.client.ContainerCreate(ctx, config, hostConfig, nil, nil, containerName)
-	if err != nil {
-		return nil, errors.Annotate(err, "Fail to pull Docker image: %q", req.ImageName).Err()
-	}
-	ctx, cancel := context.WithTimeout(ctx, timeout)
-	defer cancel()
-
-	outputDone := make(chan error, 1)
-
-	go func() {
-		// Demultiplexing the exec stdout into two buffers
-		err = d.client.ContainerStart(ctx, c.ID, types.ContainerStartOptions{})
-		outputDone <- err
-	}()
-	select {
-	case err := <-outputDone:
-		if err != nil {
-			log.Debugf(ctx, "Fail to start docker container %q with cmd %+v using image %q\n", containerName, req.Exec, req.ImageName)
-			return &StartResponse{ExitCode: 1}, err
-		}
-		break
-
-	case <-ctx.Done():
-		return &StartResponse{ExitCode: 124}, errors.Reason("Start container with timeout %s: exceeded timeout", timeout).Err()
-	}
-	return &StartResponse{}, err
+	// TODO: migrate to use docker SDK.
+	// TODO: move logic to separate method with tests.
+	args := generateCommandArray(containerName, req)
+	res, err := runWithTimeout(ctx, timeout, "docker", args...)
+	log.Debugf(ctx, "Executing docker run command\ndocker ")
+	log.Debugf(ctx, "Run docker exec %q: exitcode: %v", containerName, res.ExitCode)
+	log.Debugf(ctx, "Run docker exec %q: stdout: %v", containerName, res.Stdout)
+	log.Debugf(ctx, "Run docker exec %q: stderr: %v", containerName, res.Stderr)
+	log.Debugf(ctx, "Run docker exec %q: err: %v", containerName, err)
+	return &StartResponse{
+		ExitCode: res.ExitCode,
+		Stdout:   res.Stdout,
+		Stderr:   res.Stderr,
+	}, errors.Annotate(err, "run docker image %q: %s", containerName, res.Stderr).Err()
 }
 
 // generateCommandArray takes the raw ContainerArgs we get and convert to an array of strings used to form the docker run command in Start
@@ -202,9 +168,9 @@ func generateCommandArray(containerName string, req *ContainerArgs) []string {
 	}
 	// Always set to remove container when stop it.
 	args = append(args, "--rm")
-	if req.Network != "" {
-		args = append(args, "--network", req.Network)
-	}
+	// if req.Network != "" {
+	// 	args = append(args, "--network", req.Network)
+	// }
 	args = append(args, req.ImageName)
 	if len(req.Exec) > 0 {
 		args = append(args, req.Exec...)
@@ -216,8 +182,11 @@ func generateCommandArray(containerName string, req *ContainerArgs) []string {
 // Remove removes existed container.
 func (d *dockerClient) Remove(ctx context.Context, containerName string, force bool) error {
 	log.Debugf(ctx, "Removing container %q, using force:%v", containerName, force)
-	o := types.ContainerRemoveOptions{Force: force}
-	err := d.client.ContainerRemove(ctx, containerName, o)
+	args := []string{"rm", containerName}
+	if force {
+		args = append(args, "--force")
+	}
+	err := exec.CommandContext(ctx, "docker", args...).Run()
 	return errors.Annotate(err, "docker remove container  %s", containerName).Err()
 }
 
@@ -237,76 +206,25 @@ func (d *dockerClient) Exec(ctx context.Context, containerName string, req *Exec
 			ExitCode: -1,
 		}, errors.Reason("exec container: container is down").Err()
 	}
-	return d.execSDK(ctx, containerName, req)
-}
-
-// Run executes command on running container using docker SDK.
-func (d *dockerClient) execSDK(ctx context.Context, containerName string, req *ExecRequest) (*ExecResponse, error) {
-	ctx, cancel := context.WithTimeout(ctx, req.Timeout)
-	defer cancel()
-	c, err := json.Marshal(req.Cmd)
-	if err != nil {
-		log.Debugf(ctx, "Run docker exec using sdk %q: err: %v", containerName, err)
-		return nil, err
-	}
-	log.Debugf(ctx, "Docker exec using sdk cmd %s on container %q\n", c, containerName)
-	execConfig := types.ExecConfig{
-		AttachStdin:  true,
-		AttachStdout: true,
-		AttachStderr: true,
-		Privileged:   true,
-		Cmd:          req.Cmd,
-	}
-	cresp, err := d.client.ContainerExecCreate(ctx, containerName, execConfig)
-	if err != nil {
-		return nil, errors.Annotate(err, "exec container: Fail to create exec command.").Err()
-	}
-	execID := cresp.ID
-
-	aresp, err := d.client.ContainerExecAttach(ctx, execID, types.ExecStartCheck{})
-	if err != nil {
-		log.Debugf(ctx, "Fail to attach to PID %q", execID)
-		return &ExecResponse{ExitCode: -1}, errors.Reason("exec container: Fail to attach to exec process").Err()
-	}
-	defer aresp.Close()
-
-	var outBuf, errBuf bytes.Buffer
-	outputDone := make(chan error, 1)
-
-	go func() {
-		// Demultiplexing the exec stdout into two buffers
-		_, err = stdcopy.StdCopy(&outBuf, &errBuf, aresp.Reader)
-		outputDone <- err
-	}()
-
-	select {
-	case err := <-outputDone:
-		if err != nil {
-			log.Debugf(ctx, "Fail to get output docker exec cmd %+v on container %q\n", req.Cmd, containerName)
-			return &ExecResponse{ExitCode: 1}, err
-		}
-		break
-
-	case <-ctx.Done():
-		return &ExecResponse{ExitCode: 124}, errors.Reason("run with timeout %s: exceeded timeout", req.Timeout).Err()
-	}
-
-	// get the exit code
-	iresp, err := d.client.ContainerExecInspect(ctx, execID)
-	if err != nil {
-		return &ExecResponse{ExitCode: 1}, errors.Annotate(err, "docker exec: fail to get exit code").Err()
-	}
-	res := &ExecResponse{ExitCode: iresp.ExitCode, Stdout: outBuf.String(), Stderr: errBuf.String()}
-	log.Debugf(ctx, "Run docker exec using sdk %q: exitcode: %v", containerName, res.ExitCode)
-	log.Debugf(ctx, "Run docker exec using sdk %q: stdout: %v", containerName, res.Stdout)
-	log.Debugf(ctx, "Run docker exec using sdk %q: stderr: %v", containerName, res.Stderr)
-	log.Debugf(ctx, "Run docker exec using sdk %q: err: %v", containerName, err)
-	return res, nil
+	// The commands executed is not restricted by logic and it required to run them under sh without TTY.
+	args := []string{"exec", "-i", containerName}
+	args = append(args, req.Cmd...)
+	res, err := runWithTimeout(ctx, req.Timeout, "docker", args...)
+	log.Debugf(ctx, "Run docker exec %q: exitcode: %v", containerName, res.ExitCode)
+	log.Debugf(ctx, "Run docker exec %q: stdout: %v", containerName, res.Stdout)
+	log.Debugf(ctx, "Run docker exec %q: stderr: %v", containerName, res.Stderr)
+	log.Debugf(ctx, "Run docker exec %q: err: %v", containerName, err)
+	return &ExecResponse{
+		ExitCode: res.ExitCode,
+		Stdout:   res.Stdout,
+		Stderr:   res.Stderr,
+	}, errors.Annotate(err, "run docker image %q: %v", containerName, res.Stderr).Err()
 }
 
 // PrintAllContainers prints all active containers.
 func (d *dockerClient) PrintAll(ctx context.Context) error {
-	containers, err := d.client.ContainerList(ctx, types.ContainerListOptions{})
+	// containers, err := d.client.ContainerList(ctx, types.ContainerListOptions{})
+	containers, err := d.ContainerList(ctx)
 	if err != nil {
 		return errors.Annotate(err, "docker print all").Err()
 	}
@@ -318,7 +236,7 @@ func (d *dockerClient) PrintAll(ctx context.Context) error {
 
 // ContainerIsUp checks is container is up.
 func (d *dockerClient) IsUp(ctx context.Context, containerName string) (bool, error) {
-	containers, err := d.client.ContainerList(ctx, types.ContainerListOptions{})
+	containers, err := d.ContainerList(ctx)
 	if err != nil {
 		return false, errors.Annotate(err, "container is up: fail to get a list of containers").Err()
 	}
@@ -339,60 +257,80 @@ func (d *dockerClient) IsUp(ctx context.Context, containerName string) (bool, er
 // $ docker inspect '--format={{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' some_container
 // 192.168.27.4
 func (d *dockerClient) IPAddress(ctx context.Context, containerName string) (string, error) {
-	f := filters.NewArgs()
-	f.Add("name", containerName)
-	f.Add("status", "running")
-	// Get the list of containers based on the filter above.
-	containers, err := d.client.ContainerList(ctx, types.ContainerListOptions{Filters: f})
+	args := []string{"inspect", "--format={{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}", containerName}
+	res, err := runWithTimeout(ctx, time.Minute, "docker", args...)
+	log.Debugf(ctx, "Run docker exec %q: exitcode: %v", containerName, res.ExitCode)
+	log.Debugf(ctx, "Run docker exec %q: stdout: %v", containerName, res.Stdout)
+	log.Debugf(ctx, "Run docker exec %q: stderr: %v", containerName, res.Stderr)
+	log.Debugf(ctx, "Run docker exec %q: err: %v", containerName, err)
 	if err != nil {
-		return "", errors.Annotate(err, "container is up: fail to get a list of containers").Err()
+		return "", errors.Annotate(err, "ip address %q", containerName).Err()
+	} else if res.ExitCode != 0 {
+		return "", errors.Reason("ip address %q: fail with exit code %v", containerName, res.ExitCode).Err()
 	}
-	// Return error if the container is not found or is not in running state.
-	if len(containers) != 1 {
-		return "", errors.Reason("%s is not found or not running.", containerName).Err()
-	}
-	// Get the Docker network set to the container, this is set in the drone env variables.
-	// If not found then fall back to default network name.
-	cnet := os.Getenv("DOCKER_DEFAULT_NETWORK")
-	if cnet == "" {
-		cnet = "default_satlab"
-	}
-	if containers[0].NetworkSettings != nil {
-		sat_net := containers[0].NetworkSettings.Networks[cnet]
-		if sat_net != nil {
-			return sat_net.IPAddress, nil
-		}
-		return "", errors.Reason("Could not find the %s network for the container %s. Found networks: %v.", cnet, containerName, containers[0].NetworkSettings.Networks).Err()
-	}
-	return "", errors.Reason("Could not find IP address for the container '%s'.", containerName).Err()
-
+	addr := strings.TrimSpace(res.Stdout)
+	log.Debugf(ctx, "IPAddress %q: %v", containerName, addr)
+	return addr, nil
 }
 
 // CopyTo copies a file from the host to the container.
 func (d *dockerClient) CopyTo(ctx context.Context, containerName string, sourcePath, destinationPath string) error {
-	f, err := os.Open(sourcePath)
+	// Using `docker cp -- src desc`  where `--` used to avoid interpret src as argument.
+	res, err := runWithTimeout(ctx, time.Minute, "docker", "cp", "--", sourcePath, fmt.Sprintf("%s:%s", containerName, destinationPath))
+	log.Debugf(ctx, "Run docker copy to %q: exitcode: %v", containerName, res.ExitCode)
+	log.Debugf(ctx, "Run docker copy to %q: stdout: %v", containerName, res.Stdout)
+	log.Debugf(ctx, "Run docker copy to %q: stderr: %v", containerName, res.Stderr)
+	log.Debugf(ctx, "Run docker copy to %q: err: %v", containerName, err)
 	if err != nil {
-		return errors.Annotate(err, "copy to %q: could not open local file", containerName).Err()
+		return errors.Annotate(err, "copy to %q", containerName).Err()
+	} else if res.ExitCode != 0 {
+		return errors.Reason("copy to %q: fail with exit code %v", containerName, res.ExitCode).Err()
 	}
-	defer f.Close()
-	return d.client.CopyToContainer(ctx, containerName, destinationPath, f, types.CopyToContainerOptions{AllowOverwriteDirWithFile: true})
+	return nil
 }
 
 // CopyFrom copies a file from container to the host.
-func (d *dockerClient) CopyFrom(ctx context.Context, containerName string, sourcePath string, destinationPath string) error {
-	outFile, err := os.OpenFile(destinationPath, os.O_WRONLY|os.O_CREATE|os.O_APPEND, 0666)
+func (d *dockerClient) CopyFrom(ctx context.Context, containerName string, sourcePath, destinationPath string) error {
+	// Using `docker cp -- src desc`  where `--` used to avoid interpret src as argument.
+	res, err := runWithTimeout(ctx, time.Minute, "docker", "cp", "--", fmt.Sprintf("%s:%s", containerName, sourcePath), destinationPath)
+	log.Debugf(ctx, "Run docker copy from %q: exitcode: %v", containerName, res.ExitCode)
+	log.Debugf(ctx, "Run docker copy from %q: stdout: %v", containerName, res.Stdout)
+	log.Debugf(ctx, "Run docker copy from %q: stderr: %v", containerName, res.Stderr)
+	log.Debugf(ctx, "Run docker copy from %q: err: %v", containerName, err)
 	if err != nil {
-		return errors.Annotate(err, "copy from %q: could not create local file", containerName).Err()
+		return errors.Annotate(err, "copy from %q", containerName).Err()
+	} else if res.ExitCode != 0 {
+		return errors.Reason("copy from %q: fail with exit code %v", containerName, res.ExitCode).Err()
 	}
-	r, _, err := d.client.CopyFromContainer(ctx, containerName, sourcePath)
+	return nil
+}
+
+func (d *dockerClient) ContainerList(ctx context.Context) ([]types.Container, error) {
+	//docker ps --format "{{.ID}};{{.Image}};{{.ImageID}};{{.Command}};{{.Created}};{{.Ports}};{{.Names}}"
+	res, err := runWithTimeout(ctx, 10*time.Second, "docker", "ps", "--format", "{{.ID}};{{.Image}};{{.ImageID}};{{.Command}};{{.Names}}")
+	var ret []types.Container
+	log.Infof(ctx, "#########docker ps result", res.Stdout)
 	if err != nil {
-		return errors.Annotate(err, "copy from %q: could not copy remote file", containerName).Err()
+		return nil, errors.Annotate(err, "container list").Err()
+	} else if res.ExitCode != 0 {
+		return nil, errors.Reason("container list: fail with exit code %v", res.ExitCode).Err()
 	}
-	_, err = io.Copy(outFile, r)
-	if err != nil {
-		return errors.Annotate(err, "copy from %q: could not write to local file", containerName).Err()
+	for _, line := range strings.Split(res.Stdout, "\n") {
+		// log.Debugf(ctx, "docker ps: %s %s\n", container.ID[:10], container.Image)
+		sf := strings.Split(line, ";")
+		if len(sf) < 5 {
+			continue
+		}
+		log.Debugf(ctx, "sf: %s", sf)
+		ret = append(ret, types.Container{
+			ID:      sf[0],
+			Image:   sf[1],
+			ImageID: sf[2],
+			Command: sf[3],
+			Names:   strings.Split(sf[4], ","),
+		})
 	}
-	return outFile.Close()
+	return ret, nil
 }
 
 // StartCommandString prints the command used in Start to spin up a container
