@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bd7e527_1d903a4a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-08-30T17:22:50Z",
+      "side": 1,
+      "message": "LGTM % comments\n\nplease resolve comments before merge.",
+      "revId": "f79d5fbe74ff99d8d7eda016254efdcbb38ff510",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0195844_a7a5eab5",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-08-30T17:22:50Z",
+      "side": 1,
+      "message": "fyi: just in case RUN_ONCE means it will run only once at all in scope of whole repair and all attempts. not asking to do anything but just clarify that was expected.",
+      "range": {
+        "startLine": 382,
+        "startChar": 3,
+        "endLine": 382,
+        "endChar": 35
+      },
+      "revId": "f79d5fbe74ff99d8d7eda016254efdcbb38ff510",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98c42dc3_c5555ed2",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_cbi.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-08-30T17:22:50Z",
+      "side": 1,
+      "message": "i think the docs for the functions mostly go by template (https://tip.golang.org/doc/comment)\n\nplease ignore in any case as not so critical on this stage.\n\nexample:\n```\nFunc1 is doing bla bla bla bla\nbla bla bla bla bla\nTODO(b/785869): remove or something\nTODO(otabek@): created as needed bla bla\nFunc1(a string) error{\n...\n}\n```",
+      "revId": "f79d5fbe74ff99d8d7eda016254efdcbb38ff510",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
