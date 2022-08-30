@@ -1,6 +1,63 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "da05b239_8ed058a8",
+        "filename": "go/src/infra/tools/pkgbuild/cmd/edge/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-08-30T05:53:46Z",
+      "side": 1,
+      "message": "optional: As someone reading this code, a few comments describing what these methods do and what example inputs/outputs are might be nice.\nE.g. What is a \"target\"? Can you provide examples?",
+      "revId": "c2efbc4e7c5229b93d91b8c448b7fe9dabd882aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f97a4efc_356e282f",
+        "filename": "go/src/infra/tools/pkgbuild/pkg/spec/from_spec.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-08-30T05:53:46Z",
+      "side": 1,
+      "message": "clar: what is a seperated platform?",
+      "range": {
+        "startLine": 49,
+        "startChar": 31,
+        "endLine": 49,
+        "endChar": 40
+      },
+      "revId": "c2efbc4e7c5229b93d91b8c448b7fe9dabd882aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "693f3b6f_a65fea11",
+        "filename": "go/src/infra/tools/pkgbuild/pkg/spec/from_spec.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-08-30T05:53:46Z",
+      "side": 1,
+      "message": "optional: It might be nice to comment fields like this and provide an example of the value.",
+      "revId": "c2efbc4e7c5229b93d91b8c448b7fe9dabd882aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "d9df301e_c8f2ad44",
@@ -14,6 +71,40 @@
       "writtenOn": "2022-08-30T04:46:21Z",
       "side": 1,
       "message": "The script is extracted from https://source.chromium.org/chromium/infra/infra/+/main:recipes/recipe_modules/support_3pp/source.py.",
+      "revId": "c2efbc4e7c5229b93d91b8c448b7fe9dabd882aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd41e754_535ac742",
+        "filename": "go/src/infra/tools/pkgbuild/pkg/stdenv/common.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-08-30T05:53:46Z",
+      "side": 1,
+      "message": "Normally all public types should have at least a brief comment. In this case, it would be nice to document the format of the URL, e.g. by way of an example.\n\nThis will answer questions like: Does it point at the base of the repository? Should it include a trailing slash? What protocol should/can be used?",
+      "revId": "c2efbc4e7c5229b93d91b8c448b7fe9dabd882aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67fc065c_83cb31ae",
+        "filename": "go/src/infra/tools/pkgbuild/pkg/stdenv/common.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-08-30T05:53:46Z",
+      "side": 1,
+      "message": "It would be nice to document the format of the Ref. Is it 32 lowercase hexadecimal characters? The name of a branch? If so, does it include \"refs/\"? Something else?",
       "revId": "c2efbc4e7c5229b93d91b8c448b7fe9dabd882aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
