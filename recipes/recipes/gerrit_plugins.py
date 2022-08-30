@@ -79,9 +79,10 @@ def RunSteps(api):
 
   # TypeScript plugin tests require that the plugin be located within the
   # Gerrit repo. Move and rename the plugin.
+  gerrit_dir = api.path['start_dir'].join('gerrit')
   plugins_dir = None
   with api.step.nest('set up plugin layout'):
-    plugins_dir = api.path['start_dir'].join('gerrit', 'plugins')
+    plugins_dir = gerrit_dir.join('plugins')
     api.step('move test repo', ['mv', test_dir, plugins_dir])
     api.step('rename test repo',
              ['mv', plugins_dir.join(test_name),
@@ -99,10 +100,11 @@ def RunSteps(api):
                str(chrome_path), '%(PATH)s']),
   }
 
-  with api.context(env=env, cwd=plugins_dir.join(plugin)):
+  with api.context(env=env, cwd=gerrit_dir):
+    api.step('bazel build', ['bazel', 'build', 'release'])
     api.step('run karma tests', [
-        'bazel', 'test', '--test_output=all', 'web:karma_test',
-        '--test_arg=ChromiumHeadless'
+        'bazel', 'test', '--test_output=all',
+        '//plugins/%s/web:karma_test' % plugin, '--test_arg=ChromiumHeadless'
     ])
 
 
