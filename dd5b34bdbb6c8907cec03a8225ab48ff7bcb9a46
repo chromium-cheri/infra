@@ -16,6 +16,24 @@
       "message": "Seems this CL breaks `shivas reserve dut`, which means that the test is not enough or this libs have more users that you thought.",
       "revId": "dd5b34bdbb6c8907cec03a8225ab48ff7bcb9a46",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3639044a_eace35d2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-08-30T00:40:24Z",
+      "side": 1,
+      "message": "The test that was performed is given (with redactions) in the commit message. I didn\u0027t know before this CL that `shivas reserve` hit this code path.",
+      "parentUuid": "dbc5d42a_b36359cb",
+      "revId": "dd5b34bdbb6c8907cec03a8225ab48ff7bcb9a46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
