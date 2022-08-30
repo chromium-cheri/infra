@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9df301e_c8f2ad44",
+        "filename": "go/src/infra/tools/pkgbuild/pkg/spec/resolve_git.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2022-08-30T04:46:21Z",
+      "side": 1,
+      "message": "The script is extracted from https://source.chromium.org/chromium/infra/infra/+/main:recipes/recipe_modules/support_3pp/source.py.",
+      "revId": "c2efbc4e7c5229b93d91b8c448b7fe9dabd882aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
