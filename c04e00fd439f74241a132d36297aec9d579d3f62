@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b71b368e_008022db",
+        "filename": "go/src/infra/tools/cloudtail/cmd/cloudtail/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 585,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-08-30T00:48:03Z",
+      "side": 1,
+      "message": "This is super weird. We don\u0027t want to run e.g. \"cloudtail help\" or \"cloudtail send\" as a service. The servification should be happening inside tailRun.Run implementation (covering lines 512-519 and no more), perhaps even hidden behind \"-run-as-service\" flag. It would also allow to remove \u0027ctrlCHandler\u0027 hack.",
+      "range": {
+        "startLine": 585,
+        "startChar": 1,
+        "endLine": 585,
+        "endChar": 24
+      },
+      "revId": "c04e00fd439f74241a132d36297aec9d579d3f62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
