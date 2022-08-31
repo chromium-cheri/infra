@@ -151,21 +151,21 @@ func (w *whereClause) restrictionQuery(restriction *Restriction) (string, error)
 		}
 		return "(" + strings.Join(clauses, " OR ") + ")", nil
 	} else if restriction.Comparator == "=" {
-		arg, err := w.argValue(restriction.Arg)
+		column, err := w.table.FilterableColumnByName(restriction.Comparable.Member.Value)
 		if err != nil {
 			return "", err
 		}
-		column, err := w.table.FilterableColumnByName(restriction.Comparable.Member.Value)
+		arg, err := w.argValue(restriction.Arg, column)
 		if err != nil {
 			return "", err
 		}
 		return fmt.Sprintf("(%s = %s)", column.databaseName, arg), nil
 	} else if restriction.Comparator == "!=" {
-		arg, err := w.argValue(restriction.Arg)
+		column, err := w.table.FilterableColumnByName(restriction.Comparable.Member.Value)
 		if err != nil {
 			return "", err
 		}
-		column, err := w.table.FilterableColumnByName(restriction.Comparable.Member.Value)
+		arg, err := w.argValue(restriction.Arg, column)
 		if err != nil {
 			return "", err
 		}
@@ -188,25 +188,34 @@ func (w *whereClause) restrictionQuery(restriction *Restriction) (string, error)
 // argValue returns a SQL expression representing the value of the specified
 // arg.
 // The returned string is an injection-safe SQL expression.
-func (w *whereClause) argValue(arg *Arg) (string, error) {
+func (w *whereClause) argValue(arg *Arg, column *Column) (string, error) {
 	if arg.Composite != nil {
 		return "", fmt.Errorf("composite expressions in arguments not implemented yet")
 	}
 	if arg.Comparable == nil {
 		return "", fmt.Errorf("missing comparable in argument")
 	}
-	return w.comparableValue(arg.Comparable)
+	return w.comparableValue(arg.Comparable, column)
 }
 
 // argValue returns a SQL expression representing the value of the specified
 // comparable.
 // The returned string is an injection-safe SQL expression.
-func (w *whereClause) comparableValue(comparable *Comparable) (string, error) {
+func (w *whereClause) comparableValue(comparable *Comparable, column *Column) (string, error) {
 	if comparable.Member == nil {
 		return "", fmt.Errorf("invalid comparable")
 	}
 	if len(comparable.Member.Fields) > 0 {
 		return "", fmt.Errorf("fields not implemented yet")
+	}
+	if column.boolean {
+		if comparable.Member.Value == "TRUE" {
+			return "TRUE", nil
+		}
+		if comparable.Member.Value == "FALSE" {
+			return "FALSE", nil
+		}
+		return "", fmt.Errorf("boolean value must be either TRUE or FALSE")
 	}
 	// Bind unsanitised user input to a parameter to protect against SQL injection.
 	return w.bind(comparable.Member.Value), nil

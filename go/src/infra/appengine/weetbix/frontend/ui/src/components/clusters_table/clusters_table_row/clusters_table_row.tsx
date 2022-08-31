@@ -33,6 +33,8 @@ const ClustersTableRow = ({
       <TableCell className="number">{cluster.presubmitRejects || '0'}</TableCell>
       <TableCell className="number">{cluster.criticalFailuresExonerated || '0'}</TableCell>
       <TableCell className="number">{cluster.failures || '0'}</TableCell>
+      <TableCell className="number">{cluster.uniqueTestIds || '0'}</TableCell>
+      <TableCell className="number">{cluster.uniqueTestVariants || '0'}</TableCell>
     </TableRow>
   );
 };

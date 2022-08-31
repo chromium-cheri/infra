@@ -35,6 +35,8 @@ type Column struct {
 	// ImplicitFilter controls whether this field is searched implicitly
 	// in AIP-160 filter expressions.
 	implicitFilter bool
+
+	boolean bool
 }
 
 // Table represents the schema of a Database table, view or query.

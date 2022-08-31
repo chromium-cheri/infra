@@ -26,18 +26,23 @@ var ClusteredFailuresTable = aip.NewTable().WithColumns(
 	aip.NewColumn().WithName("cluster_id").WithDatabaseName("cluster_id").Filterable().Build(),
 	aip.NewColumn().WithName("variant_hash").WithDatabaseName("variant_hash").Filterable().Build(),
 	aip.NewColumn().WithName("test_run_id").WithDatabaseName("test_run_id").Filterable().Build(),
+	aip.NewColumn().WithName("is_test_run_blocked").WithDatabaseName("is_test_run_blocked").Bool().Filterable().Build(),
 ).Build()
 
 var ClusterSummariesTable = aip.NewTable().WithColumns(
 	aip.NewColumn().WithName("presubmit_rejects").WithDatabaseName("PresubmitRejects").Sortable().Build(),
 	aip.NewColumn().WithName("critical_failures_exonerated").WithDatabaseName("CriticalFailuresExonerated").Sortable().Build(),
 	aip.NewColumn().WithName("failures").WithDatabaseName("Failures").Sortable().Build(),
+	aip.NewColumn().WithName("unique_test_ids").WithDatabaseName("UniqueTestIds").Sortable().Build(),
+	aip.NewColumn().WithName("unique_test_variants").WithDatabaseName("UniqueTestVariants").Sortable().Build(),
 ).Build()
 
 var ClusterSummariesDefaultOrder = []aip.OrderBy{
 	{Name: "presubmit_rejects", Descending: true},
 	{Name: "critical_failures_exonerated", Descending: true},
 	{Name: "failures", Descending: true},
+	{Name: "unique_test_ids", Descending: true},
+	{Name: "unique_test_variants", Descending: true},
 }
 
 type QueryClusterSummariesOptions struct {
@@ -57,6 +62,7 @@ type ClusterSummary struct {
 	ExampleFailureReason       bigquery.NullString
 	ExampleTestID              string
 	UniqueTestIDs              int64
+	UniqueTestVariants         int64
 }
 
 // Queries a summary of clusters in the project.
@@ -103,6 +109,7 @@ func (c *Client) QueryClusterSummaries(ctx context.Context, luciProject string, 
 			ANY_VALUE(failure_reason.primary_error_message) AS ExampleFailureReason,
 			MIN(test_id) AS ExampleTestID,
 			APPROX_COUNT_DISTINCT(test_id) AS UniqueTestIDs,
+			APPROX_COUNT_DISTINCT(CONCAT(test_id, variant_hash)) AS UniqueTestVariants,
 			APPROX_COUNT_DISTINCT(presubmit_cl_blocked) AS PresubmitRejects,
 			APPROX_COUNT_DISTINCT(IF(is_critical_and_exonerated,unique_test_result_id, NULL)) AS CriticalFailuresExonerated,
 			APPROX_COUNT_DISTINCT(unique_test_result_id) AS Failures,
@@ -112,6 +119,7 @@ func (c *Client) QueryClusterSummaries(ctx context.Context, luciProject string, 
 				cluster_id,
 				test_id,
 				failure_reason,
+				variant_hash,
 				CONCAT(chunk_id, '/', COALESCE(chunk_index, 0)) as unique_test_result_id,
 				(build_critical AND
 				-- Exonerated for a reason other than NOT_CRITICAL or UNEXPECTED_PASS.

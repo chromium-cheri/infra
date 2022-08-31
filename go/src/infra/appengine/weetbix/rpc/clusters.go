@@ -507,6 +507,8 @@ func (c *clustersServer) QueryClusterSummaries(ctx context.Context, req *pb.Quer
 			PresubmitRejects:           c.PresubmitRejects,
 			CriticalFailuresExonerated: c.CriticalFailuresExonerated,
 			Failures:                   c.Failures,
+			UniqueTestIds:              c.UniqueTestIDs,
+			UniqueTestVariants:         c.UniqueTestVariants,
 		}
 		if c.ClusterID.IsBugCluster() {
 			ruleID := c.ClusterID.ID

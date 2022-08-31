@@ -134,7 +134,7 @@ export interface QueryClusterSummariesRequest {
   orderBy: string;
 }
 
-export type SortableMetricName = 'presubmit_rejects' | 'critical_failures_exonerated' | 'failures';
+export type SortableMetricName = 'presubmit_rejects' | 'critical_failures_exonerated' | 'failures' | 'unique_test_ids' | 'unique_test_variants';
 
 export interface QueryClusterSummariesResponse {
   clusterSummaries?: ClusterSummary[];
@@ -159,6 +159,9 @@ export interface ClusterSummary {
   // The total number of test results in the cluster.
   // 64-bit integer serialized as a string.
   failures?: string;
+
+  uniqueTestIds?: string;
+  uniqueTestVariants?: string;
 }
 
 export interface QueryClusterFailuresRequest {

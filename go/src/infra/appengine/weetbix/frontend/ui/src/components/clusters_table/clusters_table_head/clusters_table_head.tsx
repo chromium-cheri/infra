@@ -55,6 +55,28 @@ const ClustersTableHead = ({
               Total Failures
           </TableSortLabel>
         </TableCell>
+        <TableCell
+          sortDirection={sortMetric === 'unique_test_ids' ? (isAscending ? 'asc' : 'desc') : false}
+          sx={{ cursor: 'pointer', width: '100px' }}>
+          <TableSortLabel
+            aria-label="Sort by Unique Test Ids"
+            active={sortMetric === 'unique_test_ids'}
+            direction={isAscending ? 'asc' : 'desc'}
+            onClick={() => toggleSort('unique_test_ids')}>
+              Unique Test Ids
+          </TableSortLabel>
+        </TableCell>
+        <TableCell
+          sortDirection={sortMetric === 'unique_test_variants' ? (isAscending ? 'asc' : 'desc') : false}
+          sx={{ cursor: 'pointer', width: '100px' }}>
+          <TableSortLabel
+            aria-label="Sort by Unique Test Variants"
+            active={sortMetric === 'unique_test_variants'}
+            direction={isAscending ? 'asc' : 'desc'}
+            onClick={() => toggleSort('unique_test_variants')}>
+              Unique Test Variants
+          </TableSortLabel>
+        </TableCell>
       </TableRow>
     </TableHead>
   );

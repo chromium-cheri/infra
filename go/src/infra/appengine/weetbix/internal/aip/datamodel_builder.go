@@ -33,6 +33,12 @@ func (c *ColumnBuilder) WithDatabaseName(name string) *ColumnBuilder {
 }
 
 // Sortable specifies this column can be sorted on.
+func (c *ColumnBuilder) Bool() *ColumnBuilder {
+	c.column.boolean = true
+	return c
+}
+
+// Sortable specifies this column can be sorted on.
 func (c *ColumnBuilder) Sortable() *ColumnBuilder {
 	c.column.sortable = true
 	return c

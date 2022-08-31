@@ -374,6 +374,10 @@ message ClusterSummary {
     // clusters test results which are unexpected and have a status of crash,
     // abort or fail.
     int64 failures = 6;
+
+    int64 unique_test_ids = 7;
+
+    int64 unique_test_variants = 8;
 }
 
 message QueryClusterFailuresRequest {
