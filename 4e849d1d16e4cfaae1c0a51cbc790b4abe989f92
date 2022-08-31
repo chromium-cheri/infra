@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef53f0d3_ef035f57",
+        "filename": "go/src/infra/cmdsupport/service/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-08-31T17:44:30Z",
+      "side": 1,
+      "message": "nit: put this as a godoc comment into service.go. It is standard way to document packages:\n\n```\n// Package service allows running Go programs as Window services.\n//\n// To run a ...\npackage service\n```",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 139
+      },
+      "revId": "4e849d1d16e4cfaae1c0a51cbc790b4abe989f92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f452ebb3_2e760e5a",
+        "filename": "go/src/infra/tools/cloudtail/cmd/cloudtail/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-08-31T17:44:30Z",
+      "side": 1,
+      "message": "nit: break into multiple lines\n\n```\nLongDesc: \"Tails ..... \" +\n  \"...\" +\n  \"...\",\n```",
+      "range": {
+        "startLine": 438,
+        "startChar": 13,
+        "endLine": 438,
+        "endChar": 187
+      },
+      "revId": "4e849d1d16e4cfaae1c0a51cbc790b4abe989f92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
