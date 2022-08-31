@@ -22,6 +22,30 @@
       },
       "revId": "2e7dc9270583d875951191663396324cb619741a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd285bd2_6b2989a7",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/rack/delete_rack.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-08-31T22:57:50Z",
+      "side": 1,
+      "message": "Marking resolved based on in-person conversation. Adding a flag `-no-interaction` suggests that scripting `shivas` is encouraged. (It isn\u0027t)",
+      "parentUuid": "af4330be_969c6343",
+      "range": {
+        "startLine": 37,
+        "startChar": 31,
+        "endLine": 37,
+        "endChar": 34
+      },
+      "revId": "2e7dc9270583d875951191663396324cb619741a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
