@@ -22,6 +22,10 @@ luci-auth login -scopes "https://www.googleapis.com/auth/cloud-platform https://
 ```
 to setup local auth for the service.
 
+If you're using VSCode, you can attach to your locally running service through
+the debug menu. When prompted, find the `ufs-service` process and debug through
+VSCode as usual.
+
 ## Testing dumper service locally
 
 Run dumper locally on your workstation.
