@@ -1,0 +1,23 @@
+// Copyright 2022 The Chromium OS Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+syntax = "proto3";
+
+package chromeos.ethernethook;
+
+import "google/protobuf/timestamp.proto";
+
+option go_package = "infra/cros/ethernethook;ethernethookpb";
+
+message Event {
+  string name = 1;
+  google.protobuf.Timestamp time = 2;
+  string info_output = 3;
+  string info_output_gs_url = 4;
+  string critical_output = 5;
+  string critical_output_gsurl = 6;
+  string swarming_task_before = 7;
+  string swarming_task_during = 8;
+  string swarming_task_after = 9;
+}
