@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1cd4a71_d0b9c740",
+        "filename": "go/src/infra/tools/pkgbuild/cmd/edge/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2022-08-31T04:46:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da05b239_8ed058a8",
+      "revId": "c2efbc4e7c5229b93d91b8c448b7fe9dabd882aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f97a4efc_356e282f",
@@ -41,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed095006_d4097a42",
+        "filename": "go/src/infra/tools/pkgbuild/pkg/spec/from_spec.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2022-08-31T04:46:39Z",
+      "side": 1,
+      "message": "reworded.",
+      "parentUuid": "f97a4efc_356e282f",
+      "range": {
+        "startLine": 49,
+        "startChar": 31,
+        "endLine": 49,
+        "endChar": 40
+      },
+      "revId": "c2efbc4e7c5229b93d91b8c448b7fe9dabd882aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "693f3b6f_a65fea11",
@@ -54,6 +96,24 @@
       "writtenOn": "2022-08-30T05:53:46Z",
       "side": 1,
       "message": "optional: It might be nice to comment fields like this and provide an example of the value.",
+      "revId": "c2efbc4e7c5229b93d91b8c448b7fe9dabd882aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12d0ee3e_871594ae",
+        "filename": "go/src/infra/tools/pkgbuild/pkg/spec/from_spec.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2022-08-31T04:46:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "693f3b6f_a65fea11",
       "revId": "c2efbc4e7c5229b93d91b8c448b7fe9dabd882aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -92,6 +152,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c83b1ff1_bb60f25c",
+        "filename": "go/src/infra/tools/pkgbuild/pkg/stdenv/common.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2022-08-31T04:46:39Z",
+      "side": 1,
+      "message": "Updated. Although the answer is anything supported by git command line interface :/",
+      "parentUuid": "cd41e754_535ac742",
+      "revId": "c2efbc4e7c5229b93d91b8c448b7fe9dabd882aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "67fc065c_83cb31ae",
@@ -105,6 +183,24 @@
       "writtenOn": "2022-08-30T05:53:46Z",
       "side": 1,
       "message": "It would be nice to document the format of the Ref. Is it 32 lowercase hexadecimal characters? The name of a branch? If so, does it include \"refs/\"? Something else?",
+      "revId": "c2efbc4e7c5229b93d91b8c448b7fe9dabd882aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92ea1c46_11624792",
+        "filename": "go/src/infra/tools/pkgbuild/pkg/stdenv/common.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2022-08-31T04:46:39Z",
+      "side": 1,
+      "message": "It\u0027s passed to `git checkout` directly so any thing from \"refs/\" to hexadecimal character can be used here. Updated.",
+      "parentUuid": "67fc065c_83cb31ae",
       "revId": "c2efbc4e7c5229b93d91b8c448b7fe9dabd882aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
