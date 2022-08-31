@@ -22,6 +22,30 @@
       },
       "revId": "02676de6bd3a8ee76f1dd9c7ee655bdf1c6fa539",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68ab57ff_3b3dd249",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/asset/delete_asset.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-08-31T22:59:45Z",
+      "side": 1,
+      "message": "Same as before. I think we should not add this flag to avoid giving the false impression that scripting against `shivas` is encouraged.",
+      "parentUuid": "9b4eea4d_e9cc60a4",
+      "range": {
+        "startLine": 46,
+        "startChar": 31,
+        "endLine": 46,
+        "endChar": 34
+      },
+      "revId": "02676de6bd3a8ee76f1dd9c7ee655bdf1c6fa539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
