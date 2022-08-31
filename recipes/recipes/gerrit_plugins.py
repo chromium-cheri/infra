@@ -77,26 +77,45 @@ def RunSteps(api):
   chromium_bin = chrome_path.join('chromium')
   api.step('rename to chromium', ['mv', chrome_bin, chromium_bin])
 
-  # TypeScript plugin tests require that the plugin be located within the
-  # Gerrit repo. Move and rename the plugin.
-  plugins_dir = api.path['start_dir'].join('gerrit', 'plugins')
-  with api.step.nest('set up plugin layout'):
-    api.step('move test repo', ['mv', test_dir, plugins_dir])
-    api.step('rename test repo',
-             ['mv', plugins_dir.join(test_name),
-              plugins_dir.join(plugin)])
-
-  bazel_path = _getBazel(api)
+  # bazel_path = _getBazel(api)
 
   env = {
       'CHROMIUM_BIN':
           str(chromium_bin),
       'PATH':
           api.path.pathsep.join(
-              [str(bazel_path),
-               str(node_path),
+              [str(node_path),
                str(chrome_path), '%(PATH)s']),
   }
+
+  with api.context(env=env):
+    api.step('npm install @bazel/bazelisk',
+             ['npm', 'install', '-g', '@bazel/bazelisk'])
+
+  # TypeScript plugin tests require that the plugin be located within the
+  # Gerrit repo. Move and rename the plugin.
+  with api.context(cwd=api.path['cleanup']):
+    api.step('clone gerrit', ['git', 'clone', '--recurse-submodules', 'https://gerrit.googlesource.com/gerrit'])
+
+  gerrit_dir = api.path['cleanup'].join('gerrit')
+  with api.context(env=env, cwd=gerrit_dir):
+    api.step('bazel clean', ['bazel', 'clean', '--expunge'])
+    api.step('bazel sync', ['bazel', 'sync'])
+    api.step('bazel build', ['bazel', 'build', 'release'])
+    api.step('bazel fetch 1', ['bazel', 'fetch', '@npm//:node_modules'])
+    api.step('bazel fetch 2', ['bazel', 'fetch', '@ui_npm//:node_modules'])
+    api.step('bazel fetch 3', ['bazel', 'fetch', '@ui_dev_npm//:node_modules'])
+    api.step('bazel fetch 4', ['bazel', 'fetch', '@tools_npm//:node_modules'])
+    api.step('bazel fetch 5', ['bazel', 'fetch', '@plugins_npm//:node_modules'])
+
+      # api.step('npm start', ['npm', 'start'])
+
+  plugins_dir = gerrit_dir.join('plugins')
+  with api.step.nest('set up plugin layout'):
+    api.step('move test repo', ['mv', test_dir, plugins_dir])
+    api.step('rename test repo',
+             ['mv', plugins_dir.join(test_name),
+              plugins_dir.join(plugin)])
 
   with api.context(env=env, cwd=plugins_dir.join(plugin)):
     api.step('npm install @open-wc/testing',
