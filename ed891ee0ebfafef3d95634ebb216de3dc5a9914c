@@ -87,6 +87,41 @@
       "parentUuid": "c06148d6_94fea598",
       "revId": "ed891ee0ebfafef3d95634ebb216de3dc5a9914c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8991eb14_9ca6abc3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-08-31T17:29:27Z",
+      "side": 1,
+      "message": "You\u0027re right. The default is to inherit and you need `set noparent` to disable it.",
+      "parentUuid": "cb1320e7_10be69f6",
+      "revId": "ed891ee0ebfafef3d95634ebb216de3dc5a9914c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10e4d444_3e7241e4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-08-31T17:29:27Z",
+      "side": 1,
+      "message": "This change seems reasonable to me.\n\nPlease add some more people from CFS to the list, even if it\u0027s redundant, so that we don\u0027t accidentally imply that you\u0027re the best point of contact for changes touching these files.",
+      "revId": "ed891ee0ebfafef3d95634ebb216de3dc5a9914c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
