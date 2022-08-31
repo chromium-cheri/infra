@@ -36,5 +36,9 @@
   "dependencies": {
     "dompurify": "^2.3.10",
     "trusted-types": "^2.0.0"
-  }
+  },
+  "types": "./dist/create-policy.d.ts",
+  "keywords": [
+    "chopsui"
+  ]
 }
