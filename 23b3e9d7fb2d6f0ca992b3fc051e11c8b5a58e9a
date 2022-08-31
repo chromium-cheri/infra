@@ -22,6 +22,30 @@
       },
       "revId": "23b3e9d7fb2d6f0ca992b3fc051e11c8b5a58e9a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6961865_d4e56bcf",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/test_shivas.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-08-31T22:56:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d88907c4_ab59a36b",
+      "range": {
+        "startLine": 109,
+        "startChar": 2,
+        "endLine": 109,
+        "endChar": 75
+      },
+      "revId": "23b3e9d7fb2d6f0ca992b3fc051e11c8b5a58e9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
