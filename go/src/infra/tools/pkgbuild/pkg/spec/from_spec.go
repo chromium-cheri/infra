@@ -29,12 +29,12 @@ var fromSpecSupport embed.FS
 
 // Load 3pp Spec and convert it into a stdenv generator.
 type SpecLoader struct {
-	Directory string
+	Directory fs.FS
 
 	pkgs map[string]*stdenv.Generator
 }
 
-func NewSpecLoader(dir string) *SpecLoader {
+func NewSpecLoader(dir fs.FS) *SpecLoader {
 	return &SpecLoader{
 		Directory: dir,
 		pkgs:      make(map[string]*stdenv.Generator),
@@ -219,7 +219,7 @@ type tagInfo struct {
 
 // resolveGitTag require python3 and git in the PATH.
 func resolveGitRef(git *GitSource) (string, error) {
-	cmd := exec.Command("python3", "-c", resolveGitScript)
+	cmd := exec.Command("python3.8", "-c", resolveGitScript)
 	cmd.Stderr = os.Stderr
 
 	in, err := cmd.StdinPipe()
