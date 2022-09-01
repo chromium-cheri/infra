@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfee41bc_0d18ffbb",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/test_shivas.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-09-01T05:38:19Z",
+      "side": 1,
+      "message": "This is just the first step of a shivas-testing command. Later CLs will add more features to the test command.",
+      "revId": "5efeb8d7aee41af4963d471b33dbd7d2b083664e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
