@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72f97d19_edada468",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545012
+      },
+      "writtenOn": "2022-09-01T21:59:01Z",
+      "side": 1,
+      "message": "Could you add a brief description of how to run/test this?",
+      "revId": "3f327376ead4810808131f227399e9de92b8d001",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1b4f155_d408865a",
+        "filename": "go/src/infra/cros/recovery/tlw/models.pb.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 725,
+      "author": {
+        "id": 1545012
+      },
+      "writtenOn": "2022-09-01T21:59:01Z",
+      "side": 1,
+      "message": "Are we using a deprecated functions (looking at comment above these functions)?  If so, should we be and/or is the comment incorrect?",
+      "revId": "3f327376ead4810808131f227399e9de92b8d001",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f97e7ce8_ec7773c2",
+        "filename": "go/src/infra/cros/recovery/tlw/models.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 528,
+      "author": {
+        "id": 1545012
+      },
+      "writtenOn": "2022-09-01T21:59:01Z",
+      "side": 1,
+      "message": "Perhaps add a comment describing use similar to other variables above.",
+      "revId": "3f327376ead4810808131f227399e9de92b8d001",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
