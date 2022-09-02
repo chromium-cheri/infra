@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "23950ee8_2aaed894",
+        "filename": "go/src/infra/cmdsupport/service/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1529882
+      },
+      "writtenOn": "2022-09-02T11:15:16Z",
+      "side": 1,
+      "message": "Done, removed README file and put into service package godoc comment.",
+      "parentUuid": "ef53f0d3_ef035f57",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 139
+      },
+      "revId": "4e849d1d16e4cfaae1c0a51cbc790b4abe989f92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f452ebb3_2e760e5a",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-08-31T17:44:30Z",
       "side": 1,
       "message": "nit: break into multiple lines\n\n```\nLongDesc: \"Tails ..... \" +\n  \"...\" +\n  \"...\",\n```",
+      "range": {
+        "startLine": 438,
+        "startChar": 13,
+        "endLine": 438,
+        "endChar": 187
+      },
+      "revId": "4e849d1d16e4cfaae1c0a51cbc790b4abe989f92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9c1dbec_13a4d638",
+        "filename": "go/src/infra/tools/cloudtail/cmd/cloudtail/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 1529882
+      },
+      "writtenOn": "2022-09-02T11:15:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f452ebb3_2e760e5a",
       "range": {
         "startLine": 438,
         "startChar": 13,
