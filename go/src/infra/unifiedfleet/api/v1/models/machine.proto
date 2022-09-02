@@ -11,6 +11,7 @@ option go_package = "infra/unifiedfleet/api/v1/models;ufspb";
 import "google/protobuf/timestamp.proto";
 import "google/api/resource.proto";
 import "google/api/field_behavior.proto";
+import "infra/unifiedfleet/api/v1/models/chromeos/device/cbi.proto";
 import "infra/unifiedfleet/api/v1/models/location.proto";
 import "infra/unifiedfleet/api/v1/models/peripherals.proto";
 import "infra/unifiedfleet/api/v1/models/network.proto";
@@ -131,6 +132,8 @@ message ChromeOSMachine {
     string hwid = 10 [(google.api.field_behavior) = OUTPUT_ONLY];
     // GPN stands for Google Part Number, unique identifier for the device
     string gpn = 11;
+    // CBI contents on the DUT (go/cros-board-info, go/cbi-auto-recovery-dd)
+    models.chromeos.device.CBI cbi = 12;
 }
 
 // ChromeOSDeviceType refers to the different types of
