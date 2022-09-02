@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be5e35bd_a17e3663",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_cbi.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-09-02T07:09:59Z",
+      "side": 1,
+      "message": "We typically place the exec functions within recovery/internal/execs directory, and any functions etc that help the execs are placed in recovery/internal/components.\n\nIt looks like this function is a good candidate to be placed in recovery/internal/components/cros/cbi.go.",
+      "revId": "30df9508e86bdbe5a9e98f53e37c92b15952f661",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53805a9e_c0501b58",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_cbi.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-09-02T07:09:59Z",
+      "side": 1,
+      "message": "Same as above, this looks like a good candidate to belong in \"recovery/internal/components/cros/cbi.go\".",
+      "revId": "30df9508e86bdbe5a9e98f53e37c92b15952f661",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
