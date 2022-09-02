@@ -6,6 +6,7 @@ package stdenv
 import (
 	"embed"
 	"fmt"
+	"io/fs"
 
 	"infra/libs/cipkg"
 	"infra/libs/cipkg/builtins"
@@ -13,13 +14,22 @@ import (
 )
 
 var (
-	//go:embed setup_linux.py
-	setupLinuxFiles embed.FS
-	setupLinux      = &builtins.CopyFiles{
-		Name:  "setup_linux",
-		Files: setupLinuxFiles,
-	}
+	//go:embed resources/setup_linux.py
+	//go:embed resources/bin/realpath
+	setupFiles embed.FS
+	setup      cipkg.Generator
 )
+
+func init() {
+	files, err := fs.Sub(setupFiles, "resources")
+	if err != nil {
+		panic(err)
+	}
+	setup = &builtins.CopyFiles{
+		Name:  "setup",
+		Files: files,
+	}
+}
 
 // Return the dockcross image for the platform.
 // TODO(fancl): build the container using pkgbuild.
@@ -38,39 +48,6 @@ func containers(plat cipkg.Platform) string {
 		return prefix + "linux-armv6-py3" + version
 	default:
 		return ""
-	}
-}
-
-func (g *Generator) fetchSource() (gen cipkg.Generator, envs []string, err error) {
-	name := fmt.Sprintf("%s_source", g.Name)
-	switch s := g.Source.(type) {
-	case *SourceGit:
-		const gitCommand = `cd "${out}" && "$0" clone "$1" src && cd src && "$0" checkout "$2" `
-		return &utilities.BaseGenerator{
-				Name:    name,
-				Builder: "{{.posixUtils_import}}/bin/bash",
-				Args:    []string{"-c", gitCommand, "{{.stdenv_git}}/bin/git", s.URL, s.Ref},
-				Dependencies: append([]utilities.BaseDependency{
-					{Type: cipkg.DepsBuildHost, Generator: common.PosixUtils},
-					{Type: cipkg.DepsBuildHost, Generator: common.Git},
-				}),
-			}, []string{
-				// We don't need unpacking the source for git
-				"skipUnpack=1",
-				fmt.Sprintf("sourceRoot={{.%s_source}}/src", g.Name),
-			}, nil
-	case *SourceURL:
-		return &builtins.FetchURL{
-				Name:          name,
-				URL:           s.URL,
-				Filename:      s.Filename,
-				HashAlgorithm: s.HashAlgorithm,
-				HashString:    s.HashString,
-			}, []string{
-				fmt.Sprintf("srcs={{.%s_source}}", g.Name),
-			}, nil
-	default:
-		return nil, nil, fmt.Errorf("unknown source type %#v:", s)
 	}
 }
 
@@ -96,16 +73,16 @@ func (g *Generator) Generate(ctx *cipkg.BuildContext) (cipkg.Derivation, cipkg.P
 	base := &utilities.BaseGenerator{
 		Name:    g.Name,
 		Builder: "{{.stdenv_python3}}/bin/python3",
-		Args:    []string{"-I", "-B", "{{.setup_linux}}/setup_linux.py", "{{.stdenv}}"},
+		Args:    []string{"-I", "-B", "{{.setup}}/setup_linux.py", "{{.stdenv}}"},
 		Env:     envs,
 		Dependencies: append([]utilities.BaseDependency{
 			{Type: cipkg.DepsBuildHost, Generator: src},
 			{Type: cipkg.DepsBuildHost, Generator: common.Stdenv},
-			{Type: cipkg.DepsBuildHost, Generator: common.PosixUtils},
-			{Type: cipkg.DepsBuildHost, Generator: common.Docker},
 			{Type: cipkg.DepsBuildHost, Generator: common.Git},
 			{Type: cipkg.DepsBuildHost, Generator: common.Python3},
-			{Type: cipkg.DepsBuildHost, Generator: setupLinux},
+			{Type: cipkg.DepsBuildHost, Generator: common.PosixUtils},
+			{Type: cipkg.DepsBuildHost, Generator: common.Docker},
+			{Type: cipkg.DepsBuildHost, Generator: setup},
 		}, g.Dependencies...),
 	}
 	return base.Generate(ctx)
