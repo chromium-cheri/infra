@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dee350f2_c2e1b53d",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_cbi.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1545672
+      },
+      "writtenOn": "2022-09-02T18:58:21Z",
+      "side": 1,
+      "message": "Done! Ultimately I created a new `cbi` folder at `recovery/internal/components/cros/cbi` so that we could import it as `.../cbi` and to have a good place to put the unit tests.",
+      "parentUuid": "be5e35bd_a17e3663",
+      "revId": "30df9508e86bdbe5a9e98f53e37c92b15952f661",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "53805a9e_c0501b58",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-09-02T07:09:59Z",
       "side": 1,
       "message": "Same as above, this looks like a good candidate to belong in \"recovery/internal/components/cros/cbi.go\".",
+      "revId": "30df9508e86bdbe5a9e98f53e37c92b15952f661",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2aa8f8f_f32780c5",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_cbi.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1545672
+      },
+      "writtenOn": "2022-09-02T18:58:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53805a9e_c0501b58",
       "revId": "30df9508e86bdbe5a9e98f53e37c92b15952f661",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
