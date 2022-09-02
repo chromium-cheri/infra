@@ -57,6 +57,30 @@
       },
       "revId": "5efeb8d7aee41af4963d471b33dbd7d2b083664e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebf36837_f4727232",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/test_shivas.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-09-02T01:34:14Z",
+      "side": 1,
+      "message": "I ran into an odd problem trying to extend this command to inspect the output of the command to get the ID of the swarming task and then fling RPC calls at swarming to check whether the task in question is alive or not. \n\nhttps://docs.google.com/document/d/1o28OBO-AWA_mlcad-YCxBaAsr_QN4OzTYQ9uij5BRqU\n\nI\u0027m going to merge this now ... afterwards I\u0027ll investigate what\u0027s up with the `add dut` command.",
+      "parentUuid": "a55fd088_d2dc6cb5",
+      "range": {
+        "startLine": 118,
+        "startChar": 1,
+        "endLine": 120,
+        "endChar": 2
+      },
+      "revId": "5efeb8d7aee41af4963d471b33dbd7d2b083664e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
