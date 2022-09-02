@@ -491,6 +491,45 @@ func TestConvertModemInfo(t *testing.T) {
 	}
 }
 
+// Test cases for ModemInfo proto revert
+var modemInfoRevertTestCases = []struct {
+	labelValue           []string
+	expectType           inventory.ModemType
+	expectImei           string
+	expectSupportedBands string
+	expectSIMCount       int
+}{
+	{[]string{}, 0, "", "", 0},
+	{[]string{"modem_imei:imei"}, 0, "imei", "", 0},
+	{[]string{"modem_imei:imei", "modem_type:qualcomm_sc7180"}, 1, "imei", "", 0},
+	{[]string{"modem_imei:imei", "modem_type:qualcomm_sc7180", "modem_supported_bands:bands"}, 1, "imei", "bands", 0},
+	{[]string{"modem_imei:imei", "modem_type:qualcomm_sc7180", "modem_sim_count:1"}, 1, "imei", "", 1},
+}
+
+// TestRevertModemInfoLabels validates modeminfo revert
+func TestRevertModemInfoLabels(t *testing.T) {
+	for _, testCase := range modemInfoRevertTestCases {
+		t.Run(testCase.expectImei, func(t *testing.T) {
+			want := inventory.NewSchedulableLabels()
+			if len(testCase.labelValue) > 0 {
+				want.Modeminfo = inventory.NewModeminfo()
+				*want.Modeminfo.Type = testCase.expectType
+				*want.Modeminfo.Imei = testCase.expectImei
+				*want.Modeminfo.SupportedBands = testCase.expectSupportedBands
+				*want.Modeminfo.SimCount = int32(testCase.expectSIMCount)
+			}
+			got := Revert(testCase.labelValue)
+			t.Log(got)
+			if diff := prettyConfig.Compare(&want, got); diff != "" {
+				t.Errorf(
+					"Revert servo_state from %v made labels differ -want +got, %s",
+					testCase.labelValue,
+					diff)
+			}
+		})
+	}
+}
+
 func TestRevertEmpty(t *testing.T) {
 	t.Parallel()
 	want := inventory.NewSchedulableLabels()
