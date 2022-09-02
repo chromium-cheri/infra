@@ -394,6 +394,15 @@ message Chameleon {
   State state = 2;
 }
 
+// CBI (CROS Board Info) contains hardware identifiers stored in
+// EEPROM on the DUT (go/cros-board-info, go/cbi-auto-recovery-dd)
+message CBI {
+  // All CBI contents stored on the DUT (Up to 256 bytes represented
+  // in hex format "0x43 0x42 0x49 ...") as read directly from the DUT
+  // using the `ectool i2cxfer` utility.
+  string raw_contents = 1;
+}
+
 // BluetoothPeer models a Bluetooth peer device and its state as used by
 // recovery.
 message BluetoothPeer {
@@ -515,6 +524,8 @@ message ChromeOS {
   RPMOutlet rpm_outlet = 21;
   // Map of key value pairs from RO_VPD.
   map<string, string> ro_vpd_map = 22;
+  // CBI contents on the DUT
+  CBI cbi = 23;
 }
 
 // Android specific DUT details
