@@ -6,6 +6,8 @@ package stdenv
 import (
 	"crypto"
 	"embed"
+	"fmt"
+	"runtime"
 
 	"infra/libs/cipkg"
 	"infra/libs/cipkg/builtins"
@@ -22,13 +24,14 @@ var common struct {
 	// Static files
 	Stdenv cipkg.Generator
 
-	// Import from host environment
-	PosixUtils cipkg.Generator
-	Docker     cipkg.Generator
-
 	// Prebuilt binaries
 	Git     cipkg.Generator
 	Python3 cipkg.Generator
+
+	// Import from host environment
+	PosixUtils cipkg.Generator
+	Docker     cipkg.Generator
+	XCode      cipkg.Generator
 }
 
 var cipdPackages = []ensure.PackageDef{}
@@ -39,25 +42,6 @@ const (
 )
 
 func Init() (err error) {
-	common.PosixUtils, err = builtins.FromPathBatch("posixUtils_import",
-		"bash",
-		"chmod",
-		"cp",
-		"file",
-		"find",
-		"grep",
-		"id",
-		"mkdir",
-		"mktemp",
-		"rm",
-		"sed",
-		"touch",
-	)
-
-	if common.Docker, err = builtins.FromPath("docker"); err != nil {
-		return
-	}
-
 	common.Git = &builtins.CIPDEnsure{
 		Name: "stdenv_git",
 		Ensure: ensure.File{
@@ -84,6 +68,48 @@ func Init() (err error) {
 		Files: stdenv,
 	}
 
+	if common.PosixUtils, err = builtins.FromPathBatch("posixUtils_import",
+		"awk",
+		"basename",
+		"bash",
+		"cat",
+		"chmod",
+		"cp",
+		"expr",
+		"file",
+		"find",
+		"grep",
+		"id",
+		"ls",
+		"mkdir",
+		"mktemp",
+		"mv",
+		"rm",
+		"sed",
+		"sh",
+		"sort",
+		"touch",
+		"tr",
+	); err != nil {
+		return
+	}
+
+	// OS specified
+	switch runtime.GOOS {
+	case "linux":
+		if common.Docker, err = builtins.FromPath("docker"); err != nil {
+			return
+		}
+	case "darwin":
+		if common.XCode, err = builtins.FromPathBatch("xcode",
+			"gcc",
+			"g++",
+			"make",
+		); err != nil {
+			return
+		}
+	}
+
 	return
 }
 
@@ -92,6 +118,39 @@ type Generator struct {
 	Source       Source
 	Env          []string
 	Dependencies []utilities.BaseDependency
+}
+
+func (g *Generator) fetchSource() (gen cipkg.Generator, envs []string, err error) {
+	name := fmt.Sprintf("%s_source", g.Name)
+	switch s := g.Source.(type) {
+	case *SourceGit:
+		const gitCommand = `cd "${out}" && "$0" clone "$1" src && cd src && "$0" checkout "$2" `
+		return &utilities.BaseGenerator{
+				Name:    name,
+				Builder: "{{.posixUtils_import}}/bin/bash",
+				Args:    []string{"-c", gitCommand, "{{.stdenv_git}}/bin/git", s.URL, s.Ref},
+				Dependencies: append([]utilities.BaseDependency{
+					{Type: cipkg.DepsBuildHost, Generator: common.PosixUtils},
+					{Type: cipkg.DepsBuildHost, Generator: common.Git},
+				}),
+			}, []string{
+				// We don't need unpacking the source for git
+				"skipUnpack=1",
+				fmt.Sprintf("sourceRoot={{.%s_source}}/src", g.Name),
+			}, nil
+	case *SourceURL:
+		return &builtins.FetchURL{
+				Name:          name,
+				URL:           s.URL,
+				Filename:      s.Filename,
+				HashAlgorithm: s.HashAlgorithm,
+				HashString:    s.HashString,
+			}, []string{
+				fmt.Sprintf("srcs={{.%s_source}}", g.Name),
+			}, nil
+	default:
+		return nil, nil, fmt.Errorf("unknown source type %#v:", s)
+	}
 }
 
 type Source interface {
