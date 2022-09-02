@@ -43,6 +43,8 @@ def setup(exe):
   """Copy all libraries into a single directory."""
   import itertools
   import os
+  import pathlib
+  import stat
   import shutil
 
   d = os.path.join(os.getcwd(), '3pp_prefix')
@@ -59,6 +61,15 @@ def setup(exe):
     for pkg in itertools.chain(pkgs('depsHostHost'), pkgs('depsHostTarget')):
       shutil.copytree(pkg, exe.env['_3PP_PREFIX'],
                       symlinks=True, dirs_exist_ok=True)
+
+    # Add executable for all files under bin because golang's embed strip the
+    # mode bits.
+    # It's better if build script can source the common environment script.
+    if (bin_dir := pathlib.Path(exe.env['_3PP_PREFIX'], 'bin')).exists():
+      for p in bin_dir.iterdir():
+        if not p.is_symlink() and p.is_file():
+          p.chmod(p.stat().st_mode | stat.S_IEXEC)
+      exe.add_to_search_path(Execution.ENV_PATH, bin_dir)
     return True
 
   exe.add_hook('preUnpack', pre_unpack)
