@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38ef0c0d_91b49bb1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-09-03T00:58:25Z",
+      "side": 1,
+      "message": "LGTM % comment",
+      "revId": "0c656590c2dba7d7a2346d5df43e9e8d37cf83aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "162ff9df_c26c1805",
+        "filename": "go/src/infra/cros/karte/internal/frontend/persist.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-09-03T00:58:25Z",
+      "side": 1,
+      "message": "do we expected to receive the error and do anything if that happened?",
+      "range": {
+        "startLine": 150,
+        "startChar": 2,
+        "endLine": 150,
+        "endChar": 15
+      },
+      "revId": "0c656590c2dba7d7a2346d5df43e9e8d37cf83aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f01e4752_4326857d",
+        "filename": "go/src/infra/cros/karte/internal/frontend/persist_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-09-03T00:58:25Z",
+      "side": 1,
+      "message": "nit: i think that is \u0027ChromiumOS\u0027",
+      "range": {
+        "startLine": 1,
+        "startChar": 22,
+        "endLine": 1,
+        "endChar": 34
+      },
+      "revId": "0c656590c2dba7d7a2346d5df43e9e8d37cf83aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd940542_48a0c10c",
+        "filename": "go/src/infra/cros/karte/internal/frontend/persist_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-09-03T00:58:25Z",
+      "side": 1,
+      "message": "can we create more items to check the logic that we saving all of them (not single item)?",
+      "revId": "0c656590c2dba7d7a2346d5df43e9e8d37cf83aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
