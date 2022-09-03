@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd179774_57cd70a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-09-03T00:39:20Z",
+      "side": 1,
+      "message": "LGTM % comment",
+      "revId": "7f5aa01dbf51dd0ce9c4aa39f963c26f28b2382f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db688b8f_4ddab2b7",
+        "filename": "go/src/infra/cros/karte/internal/frontend/datastore.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-09-03T00:39:20Z",
+      "side": 1,
+      "message": "nit: can be simplified\n```\nq :\u003d datastore.NewQuery(ObservationKind).Gte(\"action_id\", start).Lt(\"action_id\", end)\n```",
+      "range": {
+        "startLine": 427,
+        "startChar": 1,
+        "endLine": 429,
+        "endChar": 27
+      },
+      "revId": "7f5aa01dbf51dd0ce9c4aa39f963c26f28b2382f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
