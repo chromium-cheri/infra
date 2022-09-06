@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c317540c_9b13bb15",
+        "filename": "go/src/infra/unifiedfleet/app/controller/fleet_tests_policy.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2022-09-06T19:49:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "036f4789_4f14a77b",
+      "revId": "1557d8264829b53d6b4e842476cedf93f5413757",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "26ff0cdf_2a99ac82",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-09-06T19:15:46Z",
       "side": 1,
       "message": "Is there a location in the source code that can be used to check that these values are correct? (For example, to check that `lacros_fyi` is `lacros_fyi` and not `lacros-fyi`?)",
+      "revId": "1557d8264829b53d6b4e842476cedf93f5413757",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0afa0f87_60ee4213",
+        "filename": "go/src/infra/unifiedfleet/app/controller/fleet_tests_policy.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2022-09-06T19:49:47Z",
+      "side": 1,
+      "message": "At this point no, for now the goal is to have this as a prototype pipeline and have these hard-coded values in UFS. Eventually though these will be moved to a separate config file and at that point we can probably add some checks to ensure that the qs accounts added are actually valid.",
+      "parentUuid": "26ff0cdf_2a99ac82",
       "revId": "1557d8264829b53d6b4e842476cedf93f5413757",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
