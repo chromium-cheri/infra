@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3e15bce_e35af059",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 44
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2022-09-06T07:20:28Z",
+      "side": 1,
+      "message": "Code under go/src/infra/tools/pkgbuild/cmd/edge/tests/ are copied from infra/3pp/ for testing purpose.",
+      "revId": "e7aaee74feef15963688122cca4289934f27ba50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2a8b7ee_59ce7b82",
+        "filename": "go/src/infra/tools/pkgbuild/pkg/stdenv/resources/bin/python",
+        "patchSetId": 43
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2022-09-06T07:20:28Z",
+      "side": 1,
+      "message": "python is added for https://github.com/ninja-build/ninja/blob/master/configure.py\n\nother options are: 1. using python3 explicitly when invoking configure.py 2. change the script in ninja\n\nSomehow I\u0027m leaning to add this script since python-is-python3 is a thing on linux and in other cases we may have to patch the code if a third-party libary invoked python for python3 compatible code. At the end of the day if a libary do want to use python2, I suspect we should fix that first?",
+      "revId": "c3a55590b02f1472d8dd6b75b47ff0e6d27e7e91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
