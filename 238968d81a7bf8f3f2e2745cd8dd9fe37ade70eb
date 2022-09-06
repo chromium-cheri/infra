@@ -16,6 +16,23 @@
       "message": "Need to land in order to unblock releases due to these failures, more details on bug.",
       "revId": "238968d81a7bf8f3f2e2745cd8dd9fe37ade70eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60765402_899cb879",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-09-06T22:25:18Z",
+      "side": 1,
+      "message": "It looks like the original issue is a legit failure, would loosen check in here causing false positive test result? ",
+      "revId": "238968d81a7bf8f3f2e2745cd8dd9fe37ade70eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
