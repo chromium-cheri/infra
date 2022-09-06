@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d862ebf_52817f55",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/cbi/cbi.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1545672
+      },
+      "writtenOn": "2022-09-06T18:40:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a0ed740e_2ea305a8",
+      "range": {
+        "startLine": 27,
+        "startChar": 1,
+        "endLine": 27,
+        "endChar": 17
+      },
+      "revId": "70fbca4a2f0049422cc45aa82d637b690137a862",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1b573933_55803de8",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-09-02T23:01:10Z",
       "side": 1,
       "message": "please do not pass ExecINfo to components only logger, servod and runners.",
+      "range": {
+        "startLine": 34,
+        "startChar": 41,
+        "endLine": 34,
+        "endChar": 61
+      },
+      "revId": "70fbca4a2f0049422cc45aa82d637b690137a862",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "756134fb_bf94a0f9",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/cbi/cbi.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1545672
+      },
+      "writtenOn": "2022-09-06T18:40:57Z",
+      "side": 1,
+      "message": "Sure. Fixed.",
+      "parentUuid": "1b573933_55803de8",
       "range": {
         "startLine": 34,
         "startChar": 41,
@@ -118,6 +166,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d8d1d2f_9951bae5",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/cbi/cbi.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1545672
+      },
+      "writtenOn": "2022-09-06T18:40:57Z",
+      "side": 1,
+      "message": "Totally! Happy to make this change. Looking at the internal google Go style guide, they actually recommend what Otabek is saying here: https://g3doc.corp.google.com/go/g3doc/style/guide.md?cl\u003dhead#line-length\n\nUnlike other languages at Google that have strict line length limits, Go does not. \n\nAs for linters, only Gofmt (the default linter for Go) is used. Failing to run Gofmt will actually prevent you from committing your changes via presubmits.",
+      "parentUuid": "7113a75f_1b228844",
+      "range": {
+        "startLine": 38,
+        "startChar": 2,
+        "endLine": 39,
+        "endChar": 60
+      },
+      "revId": "70fbca4a2f0049422cc45aa82d637b690137a862",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "addfeff0_aff63cd7",
@@ -131,6 +203,30 @@
       "writtenOn": "2022-09-02T23:01:10Z",
       "side": 1,
       "message": "same",
+      "range": {
+        "startLine": 58,
+        "startChar": 2,
+        "endLine": 59,
+        "endChar": 49
+      },
+      "revId": "70fbca4a2f0049422cc45aa82d637b690137a862",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aaf56833_6098ba30",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/cbi/cbi.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1545672
+      },
+      "writtenOn": "2022-09-06T18:40:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "addfeff0_aff63cd7",
       "range": {
         "startLine": 58,
         "startChar": 2,
@@ -164,6 +260,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ef69587_9e7ae573",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_cbi.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1545672
+      },
+      "writtenOn": "2022-09-06T18:40:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "57715fd5_42b99849",
+      "range": {
+        "startLine": 30,
+        "startChar": 1,
+        "endLine": 30,
+        "endChar": 2
+      },
+      "revId": "70fbca4a2f0049422cc45aa82d637b690137a862",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cdcd43be_a277cf6c",
@@ -177,6 +297,30 @@
       "writtenOn": "2022-09-02T23:01:10Z",
       "side": 1,
       "message": "please just return error with annotatation of it.\n```\nretrun errros.Annotate(err, \"is cbi present\").Err()\n```",
+      "range": {
+        "startLine": 31,
+        "startChar": 1,
+        "endLine": 34,
+        "endChar": 11
+      },
+      "revId": "70fbca4a2f0049422cc45aa82d637b690137a862",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ef00f3c_3b03a880",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_cbi.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1545672
+      },
+      "writtenOn": "2022-09-06T18:40:57Z",
+      "side": 1,
+      "message": "Got it. Good to know that annotate just returns nil if err \u003d\u003d nil. Unfortunately I can\u0027t shorten this line as suggested however as I\u0027ve added an additional check for the situation where CBI is not found but no error is encountered.",
+      "parentUuid": "cdcd43be_a277cf6c",
       "range": {
         "startLine": 31,
         "startChar": 1,
