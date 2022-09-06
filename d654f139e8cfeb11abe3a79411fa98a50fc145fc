@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "28a58ca1_8b259cf3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 18
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1545672
+      },
+      "writtenOn": "2022-09-06T23:37:27Z",
+      "side": 1,
+      "message": "Done: Added to description.",
+      "parentUuid": "d533654f_e3d3fb67",
+      "revId": "d654f139e8cfeb11abe3a79411fa98a50fc145fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "61706f6d_af6186b2",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1a3a973_dedc7733",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/cbi/cros_cbi_test.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1545672
+      },
+      "writtenOn": "2022-09-06T23:37:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "61706f6d_af6186b2",
+      "revId": "d654f139e8cfeb11abe3a79411fa98a50fc145fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bbf119f1_c9a141b1",
@@ -48,6 +84,24 @@
       "writtenOn": "2022-09-06T21:36:49Z",
       "side": 1,
       "message": "Please add a comment above this test explaining how the test works and what kinds of errors it checks ... and also what kinds of errors one might falsely assume that it checks for.",
+      "revId": "d654f139e8cfeb11abe3a79411fa98a50fc145fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5500b7a7_fa40c153",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/cbi/cros_cbi_test.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1545672
+      },
+      "writtenOn": "2022-09-06T23:37:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bbf119f1_c9a141b1",
       "revId": "d654f139e8cfeb11abe3a79411fa98a50fc145fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
