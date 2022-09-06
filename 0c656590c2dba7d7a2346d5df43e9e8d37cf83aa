@@ -64,6 +64,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d196e88_93de0851",
+        "filename": "go/src/infra/cros/karte/internal/frontend/persist_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-09-06T21:55:24Z",
+      "side": 1,
+      "message": "https://chromium-review.googlesource.com/c/infra/infra/+/3877728/",
+      "parentUuid": "f01e4752_4326857d",
+      "range": {
+        "startLine": 1,
+        "startChar": 22,
+        "endLine": 1,
+        "endChar": 34
+      },
+      "revId": "0c656590c2dba7d7a2346d5df43e9e8d37cf83aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bd940542_48a0c10c",
@@ -77,6 +101,24 @@
       "writtenOn": "2022-09-03T00:58:25Z",
       "side": 1,
       "message": "can we create more items to check the logic that we saving all of them (not single item)?",
+      "revId": "0c656590c2dba7d7a2346d5df43e9e8d37cf83aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b80a0aa8_ff0dc586",
+        "filename": "go/src/infra/cros/karte/internal/frontend/persist_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-09-06T21:55:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd940542_48a0c10c",
       "revId": "0c656590c2dba7d7a2346d5df43e9e8d37cf83aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
