@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22bd8b51_292a39c7",
+        "filename": "go/src/infra/cmd/package_index/package_index_unix_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1367998
+      },
+      "writtenOn": "2022-09-06T21:34:39Z",
+      "side": 1,
+      "message": "Also for `TestPackageIndexWindows`",
+      "range": {
+        "startLine": 38,
+        "startChar": 6,
+        "endLine": 38,
+        "endChar": 14
+      },
+      "revId": "3fac4547879050417bed72d6403bde100958636c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
