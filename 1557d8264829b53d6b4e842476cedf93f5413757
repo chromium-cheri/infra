@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "036f4789_4f14a77b",
+        "filename": "go/src/infra/unifiedfleet/app/controller/fleet_tests_policy.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-09-06T19:15:46Z",
+      "side": 1,
+      "message": "In a comment, please add a link to the full `gs://` link to these artifacts. This will make it easier to spot-check the data in the future.",
+      "revId": "1557d8264829b53d6b4e842476cedf93f5413757",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26ff0cdf_2a99ac82",
+        "filename": "go/src/infra/unifiedfleet/app/controller/fleet_tests_policy.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-09-06T19:15:46Z",
+      "side": 1,
+      "message": "Is there a location in the source code that can be used to check that these values are correct? (For example, to check that `lacros_fyi` is `lacros_fyi` and not `lacros-fyi`?)",
+      "revId": "1557d8264829b53d6b4e842476cedf93f5413757",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
