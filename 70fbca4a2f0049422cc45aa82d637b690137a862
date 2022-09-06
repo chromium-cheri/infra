@@ -96,6 +96,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7113a75f_1b228844",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/cbi/cbi.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-09-06T17:24:59Z",
+      "side": 1,
+      "message": "no aware about that. but looking based on mostly pattern infra code. mostly we do not split the line like in python.",
+      "parentUuid": "b2503a9b_ddf637d1",
+      "range": {
+        "startLine": 38,
+        "startChar": 2,
+        "endLine": 39,
+        "endChar": 60
+      },
+      "revId": "70fbca4a2f0049422cc45aa82d637b690137a862",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "addfeff0_aff63cd7",
         "filename": "go/src/infra/cros/recovery/internal/components/cros/cbi/cbi.go",
         "patchSetId": 16
