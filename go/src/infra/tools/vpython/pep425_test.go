@@ -259,12 +259,12 @@ func TestPEP425TagSelector(t *testing.T) {
 	}
 
 	Convey(`Testing PEP425 tag selection`, t, func() {
-		for i, tc := range testCases {
+		for _, tc := range testCases {
 			tagsStr := make([]string, len(tc.tags))
 			for i, tag := range tc.tags {
 				tagsStr[i] = tag.TagString()
 			}
-			t.Logf("Test case #%d, using tags: %v", i, tagsStr)
+			//t.Logf("Test case #%d, using tags: %v", i, tagsStr)
 
 			tagsList := strings.Join(tagsStr, ", ")
 			Convey(fmt.Sprintf(`Generates template for [%s]`, tagsList), func() {
