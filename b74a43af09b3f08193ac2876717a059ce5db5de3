@@ -16,6 +16,24 @@
       "message": "luci-releases seems to be a lot of routine release announcements. If there is a breaking change, I\u0027m wondering if we should go higher-visibility and send to luci-announce ?",
       "revId": "b74a43af09b3f08193ac2876717a059ce5db5de3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0b88876_f0affc83",
+        "filename": "go/src/infra/tools/vpython/deployment.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2022-09-07T05:25:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f657f13a_caa726e1",
+      "revId": "b74a43af09b3f08193ac2876717a059ce5db5de3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
