@@ -10,7 +10,7 @@ import (
 	"sort"
 	"testing"
 
-	"github.com/google/go-cmp/cmp"
+	"google.golang.org/protobuf/proto"
 	ufspb "infra/unifiedfleet/api/v1/models"
 	ufsapi "infra/unifiedfleet/api/v1/rpc"
 )
@@ -61,7 +61,10 @@ func TestGetSubnets_single(t *testing.T) {
 	sort.Slice(got, func(i, j int) bool {
 		return bytes.Compare(got[i].IPNet.IP, got[j].IPNet.IP) > 0
 	})
-	if diff := cmp.Diff(want, got); diff != "" {
-		t.Errorf("getSubnets() mismatch (-want +got):\n%s", diff)
+	for i := 0; i < len(want); i++ {
+		if !proto.Equal(want[i], got[i]) {
+			t.Errorf("getSubnets() mismatch (-want +got):\n%s\n%s", want[i], got[i])
+		}
 	}
+
 }
