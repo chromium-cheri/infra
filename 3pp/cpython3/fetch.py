@@ -59,7 +59,7 @@ def get_installer_suffix(platform):
 
 
 # Only look at versions in 3.9.x for now.
-_VERSION_LIMIT = parse_version("3.10.0a0")
+_VERSION_LIMIT = parse_version("3.11.0a0")
 
 
 def do_latest(platform):
