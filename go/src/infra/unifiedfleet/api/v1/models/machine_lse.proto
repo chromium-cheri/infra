@@ -31,7 +31,7 @@ import "infra/unifiedfleet/api/v1/models/ownership.proto";
 // It refers to the entity in the lab which has Machine(s) associated
 // with it. It also has other components associated with it.
 //
-// Next tag: 23
+// Next tag: 26
 message MachineLSE {
     option (google.api.resource) = {
         type: "unified-fleet-system.appspot.com/MachineLSE"
@@ -130,6 +130,15 @@ message MachineLSE {
 
     // Ownership information of the host like ResourceGroup, Security level etc.
     OwnershipData ownership = 22;
+
+    // Number of CPUs expected of guests
+    int32 num_cpu = 23;
+
+    // Amount of memory in GB expected of guests
+    int32 memory_gb = 24;
+
+    // Disk Capacity in MB expected of guests
+    int32 storage_mb = 25;
 }
 
 // ChromeBrowserMachineLSE refers to the entity
@@ -196,6 +205,15 @@ message VM {
 
     // Ownership information of the host like ResourceGroup, Security level etc.
     OwnershipData ownership = 16;
+
+    // Number of CPUs
+    int32 num_cpu = 17;
+
+    // Amount of memory in GB assigned
+    int32 memory_gb = 18;
+
+    // Disk Capacity in MB assigned
+    int32 storage_mb = 19;
 }
 
 // OSVersion refers to the version of Operating System
