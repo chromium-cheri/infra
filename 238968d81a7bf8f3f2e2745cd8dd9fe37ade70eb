@@ -69,6 +69,24 @@
       "parentUuid": "e6f34894_53dd6cf9",
       "revId": "238968d81a7bf8f3f2e2745cd8dd9fe37ade70eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14578974_439997b5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2022-09-07T00:46:00Z",
+      "side": 1,
+      "message": "\u003eAnother question, does not failed to clear TPM has any implication in provision itself?\n\nAt the moment it does + allowed catching issues like jumping from normal variants to kernelnext to showcase issues in flashrom, which would have not been caught if it were to be ignored.\n\nBut overall, since we wipe stateful ourselves, clearing TPM to clear enrollment is \"overkill\".",
+      "parentUuid": "9e52d36e_abbb03c1",
+      "revId": "238968d81a7bf8f3f2e2745cd8dd9fe37ade70eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
