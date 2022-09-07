@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e08ce236_8bf8a6eb",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/backfill/compute_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-09-07T22:20:11Z",
+      "side": 1,
+      "message": "nit: move into a separate import group, don\u0027t mix with stdlib imports",
+      "revId": "fe7474c23bf3ed4d17bca32a7afa0df8b3e956cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
