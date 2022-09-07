@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "01af04fb_cbcbbf37",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-09-07T20:57:43Z",
+      "side": 1,
+      "message": "Yeah. Might be a good idea to add some tests for this.",
+      "parentUuid": "f433bc2d_5a9ea728",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 16
+      },
+      "revId": "6c8e873b6c4523ddb516e0706210998950b6b710",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2b22b981_850bbed2",
         "filename": "go/src/infra/unifiedfleet/api/v1/rpc/pb.discovery.go",
         "patchSetId": 1
@@ -79,6 +103,24 @@
       "side": 1,
       "message": "I believe so? I ran make dev + make build to generate the pb.discovery.go changes and just committed the changed file. Are there any sort of extra checks I should do?",
       "parentUuid": "2b22b981_850bbed2",
+      "revId": "6c8e873b6c4523ddb516e0706210998950b6b710",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08c01c4b_45b8bdee",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/pb.discovery.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 4757,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-09-07T20:57:43Z",
+      "side": 1,
+      "message": "That\u0027s weird. Could you verify that this happens on a new ToT branch by just copying `validation.go`?",
+      "parentUuid": "1b4abe49_1993b92e",
       "revId": "6c8e873b6c4523ddb516e0706210998950b6b710",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
