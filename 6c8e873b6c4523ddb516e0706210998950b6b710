@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f433bc2d_5a9ea728",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2022-09-07T20:53:26Z",
+      "side": 1,
+      "message": "I ran make test and did a simple manual test through dev-shivas. I feel like unit tests would make this better, but I don\u0027t see any existing tests for this part of the code. Should I try to add some?",
+      "parentUuid": "fdf88b20_b0c8591d",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 16
+      },
+      "revId": "6c8e873b6c4523ddb516e0706210998950b6b710",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2b22b981_850bbed2",
         "filename": "go/src/infra/unifiedfleet/api/v1/rpc/pb.discovery.go",
         "patchSetId": 1
@@ -37,6 +61,24 @@
       "writtenOn": "2022-09-07T20:36:10Z",
       "side": 1,
       "message": "Was this expected?",
+      "revId": "6c8e873b6c4523ddb516e0706210998950b6b710",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b4abe49_1993b92e",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/pb.discovery.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 4757,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2022-09-07T20:53:26Z",
+      "side": 1,
+      "message": "I believe so? I ran make dev + make build to generate the pb.discovery.go changes and just committed the changed file. Are there any sort of extra checks I should do?",
+      "parentUuid": "2b22b981_850bbed2",
       "revId": "6c8e873b6c4523ddb516e0706210998950b6b710",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
