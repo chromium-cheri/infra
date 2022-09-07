@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef596e07_5b43f665",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-09-07T23:29:43Z",
+      "side": 1,
+      "message": "LGTM + nits",
+      "revId": "67f3a75745e529be219d042c1156ddc204b73818",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0002dc50_59324e37",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/devboard/update_devboard_machine.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-09-07T23:29:43Z",
+      "side": 1,
+      "message": "Does UFS allow devboards to exist in `undefined` zones?",
+      "range": {
+        "startLine": 132,
+        "startChar": 1,
+        "endLine": 134,
+        "endChar": 2
+      },
+      "revId": "67f3a75745e529be219d042c1156ddc204b73818",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
