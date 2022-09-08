@@ -34,6 +34,24 @@
       "parentUuid": "d67db883_eceb6beb",
       "revId": "0db329e84ba9825cdae5d6c4548cef2867c21ed5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "395f448a_6c0cbce9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1367998
+      },
+      "writtenOn": "2022-09-08T15:50:24Z",
+      "side": 1,
+      "message": "BTW I submitted this because it\u0027s not straightforward to verify package_index changes. I forgot that package_index is uploaded to cipd after submission:\n\nhttps://chrome-infra-packages.appspot.com/p/infra/tools/package_index/linux-amd64/+/\n\nand the recipe uses this package",
+      "parentUuid": "522a8ca1_5ef974b9",
+      "revId": "0db329e84ba9825cdae5d6c4548cef2867c21ed5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
