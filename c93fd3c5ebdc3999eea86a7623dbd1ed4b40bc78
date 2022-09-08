@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08bd6ac5_25097b55",
+        "filename": "appengine/monorail/features/inboundemail.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-09-08T01:38:15Z",
+      "side": 0,
+      "message": "The webapp2 code used `self.request.POST`. The `BounceNotification` documentation says that \"`webob.Request.POST` can be used for single values\" and that the Flask equivalent for single values is `flask.request.form`. But really the documentation says that it accepts both single values or lists of values. If we want to pass in lists, we\u0027d use `flask.request.form.to_dict(flat\u003dFalse)`\n\nhttps://cloud.google.com/appengine/docs/standard/python3/reference/services/bundled/google/appengine/api/mail/BounceNotification#args",
+      "range": {
+        "startLine": 311,
+        "startChar": 0,
+        "endLine": 311,
+        "endChar": 46
+      },
+      "revId": "c93fd3c5ebdc3999eea86a7623dbd1ed4b40bc78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7d050ba_2d0962f6",
+        "filename": "appengine/monorail/features/inboundemail.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-09-08T01:38:15Z",
+      "side": 0,
+      "message": "`self.form_dict` is set here, but it\u0027s not reset for subsequent requests. `self` is shared across all requests since the object instance is created at startup time. Removing the instance variable alleviates this issue.",
+      "range": {
+        "startLine": 311,
+        "startChar": 6,
+        "endLine": 311,
+        "endChar": 46
+      },
+      "revId": "c93fd3c5ebdc3999eea86a7623dbd1ed4b40bc78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83760c0e_971760f6",
+        "filename": "appengine/monorail/features/inboundemail.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-09-08T01:38:15Z",
+      "side": 0,
+      "message": "This assumes that `self.form_dict` contains single values and not lists.",
+      "range": {
+        "startLine": 318,
+        "startChar": 6,
+        "endLine": 318,
+        "endChar": 53
+      },
+      "revId": "c93fd3c5ebdc3999eea86a7623dbd1ed4b40bc78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b45fc32_332b0f70",
+        "filename": "appengine/monorail/features/inboundemail.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-09-08T01:38:15Z",
+      "side": 0,
+      "message": "The webapp2 code was not a recursive call, but rather called `super(BouncedEmail, self).post()`, which is `self.receive(BounceNotification(self.request.POST))`\n\nSince it\u0027s no longer a recursive call, we no longer need to store `self.form_dict`, so I\u0027ve changed it to a local variable.\n\nhttps://cloud.google.com/appengine/docs/legacy/standard/python/refdocs/modules/google/appengine/ext/webapp/mail_handlers#BounceNotificationHandler",
+      "range": {
+        "startLine": 326,
+        "startChar": 0,
+        "endLine": 326,
+        "endChar": 56
+      },
+      "revId": "c93fd3c5ebdc3999eea86a7623dbd1ed4b40bc78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
