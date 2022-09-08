@@ -39,6 +39,30 @@
       },
       "revId": "67f3a75745e529be219d042c1156ddc204b73818",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dee1691f_d190ceb4",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/devboard/update_devboard_machine.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-09-08T00:05:56Z",
+      "side": 1,
+      "message": "Not sure, this should be using the same logic on both the UFS and shivas side that I referenced.  So if there\u0027s an issue here, it probably affects attached devices and some other commands.\n\nIf a problem comes up, it should be trivial to fix later since this is just client side.",
+      "parentUuid": "0002dc50_59324e37",
+      "range": {
+        "startLine": 132,
+        "startChar": 1,
+        "endLine": 134,
+        "endChar": 2
+      },
+      "revId": "67f3a75745e529be219d042c1156ddc204b73818",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
