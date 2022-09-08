@@ -52,6 +52,24 @@
       "parentUuid": "8ea1a162_bea4828a",
       "revId": "0d0a57eee2d5620dcb6e4c2cb9fa9052f7e5fce3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fce5073_bff1df32",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2022-09-08T04:40:28Z",
+      "side": 1,
+      "message": "Yeah I thought so too, this decision is mostly left up to author\u0027s discretion. Hence adding Yulan on this CL instead.\n\nThis particular instance can also be a module level constant but I\u0027ll leave it up to Yulan.",
+      "parentUuid": "114c7d8f_d2ad58f6",
+      "revId": "0d0a57eee2d5620dcb6e4c2cb9fa9052f7e5fce3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
