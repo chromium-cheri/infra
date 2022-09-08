@@ -16,6 +16,24 @@
       "message": "Seems fine, but is there any larger context to this change?",
       "revId": "800afc42f59ec27d540fd2af4e5e13fc587f185a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5614bec1_ff73a666",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-09-08T03:40:41Z",
+      "side": 1,
+      "message": "There is no additional context. I was browsing some unrelated code and saw that I wasn\u0027t using `const` as often as I could, so I decided to check the infra tree for cases where `const` wasn\u0027t being used even though it could be.",
+      "parentUuid": "9d0c104d_19c00774",
+      "revId": "800afc42f59ec27d540fd2af4e5e13fc587f185a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
