@@ -17,7 +17,7 @@ func TestGetRun(t *testing.T) {
 	t.Parallel()
 
 	Convey("Get run", t, func() {
-		rID := "projects/chromium/runs/run-id"
+		const rID = "projects/chromium/runs/run-id"
 		runs := map[string]*cvv0.Run{
 			rID: {},
 		}
