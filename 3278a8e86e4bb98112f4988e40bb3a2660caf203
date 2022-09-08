@@ -52,6 +52,24 @@
       "parentUuid": "ef3db4b1_6e7c5bfe",
       "revId": "3278a8e86e4bb98112f4988e40bb3a2660caf203",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9b50fb8_a6eb3351",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2022-09-08T17:43:37Z",
+      "side": 1,
+      "message": "I created a bug and added it to the CL description",
+      "parentUuid": "6cec1f3b_345b441c",
+      "revId": "3278a8e86e4bb98112f4988e40bb3a2660caf203",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
