@@ -147,6 +147,24 @@
       "parentUuid": "1b4abe49_1993b92e",
       "revId": "6c8e873b6c4523ddb516e0706210998950b6b710",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf1ccfdd_61e0e7b1",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/pb.discovery.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 4757,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2022-09-08T18:38:58Z",
+      "side": 1,
+      "message": "Will rebase and update this CL after another CL adds these generated file changes: crrev.com/c/3879669",
+      "parentUuid": "08c01c4b_45b8bdee",
+      "revId": "6c8e873b6c4523ddb516e0706210998950b6b710",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
