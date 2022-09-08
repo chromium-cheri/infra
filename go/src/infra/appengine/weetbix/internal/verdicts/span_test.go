@@ -27,9 +27,9 @@ func TestComputeTestVariantStatusFromVerdicts(t *testing.T) {
 	Convey(`ComputeTestVariantStatusFromVerdicts`, t, func() {
 		ctx := testutil.SpannerTestContext(t)
 
-		realm := "chromium:ci"
+		const realm = "chromium:ci"
 		status := atvpb.Status_FLAKY
-		vh := "varianthash"
+		const vh = "varianthash"
 
 		// Insert parent AnalyzedTestVariants.
 		ms := []*spanner.Mutation{
@@ -56,7 +56,7 @@ func TestComputeTestVariantStatusFromVerdicts(t *testing.T) {
 		}
 
 		Convey(`still_flaky`, func() {
-			tID := "ninja://still_flaky"
+			const tID = "ninja://still_flaky"
 			ms := []*spanner.Mutation{
 				insert.Verdict(realm, tID, vh, "build-0", internal.VerdictStatus_EXPECTED, clock.Now(ctx).UTC().Add(-time.Hour), nil),
 				insert.Verdict(realm, tID, vh, "build-1", internal.VerdictStatus_VERDICT_FLAKY, clock.Now(ctx).UTC().Add(-2*time.Hour), nil),
@@ -69,7 +69,7 @@ func TestComputeTestVariantStatusFromVerdicts(t *testing.T) {
 		})
 
 		Convey(`no_new_results`, func() {
-			tID := "ninja://no_new_results"
+			const tID = "ninja://no_new_results"
 			ms := []*spanner.Mutation{
 				insert.Verdict(realm, tID, vh, "build-0", internal.VerdictStatus_EXPECTED, clock.Now(ctx).UTC().Add(-25*time.Hour), nil),
 			}
@@ -78,7 +78,7 @@ func TestComputeTestVariantStatusFromVerdicts(t *testing.T) {
 		})
 
 		Convey(`consistently_unexpected`, func() {
-			tID := "ninja://consistently_unexpected"
+			const tID = "ninja://consistently_unexpected"
 			ms := []*spanner.Mutation{
 				insert.Verdict(realm, tID, vh, "build-0", internal.VerdictStatus_VERDICT_FLAKY, clock.Now(ctx).UTC().Add(-26*time.Hour), nil),
 				insert.Verdict(realm, tID, vh, "build-1", internal.VerdictStatus_UNEXPECTED, clock.Now(ctx).UTC().Add(-time.Hour), nil),
@@ -89,7 +89,7 @@ func TestComputeTestVariantStatusFromVerdicts(t *testing.T) {
 		})
 
 		Convey(`consistently_expected`, func() {
-			tID := "ninja://consistently_expected"
+			const tID = "ninja://consistently_expected"
 			ms := []*spanner.Mutation{
 				insert.Verdict(realm, tID, vh, "build-0", internal.VerdictStatus_EXPECTED, clock.Now(ctx).UTC().Add(-time.Hour), nil),
 				insert.Verdict(realm, tID, vh, "build-1", internal.VerdictStatus_EXPECTED, clock.Now(ctx).UTC().Add(-2*time.Hour), nil),
@@ -99,7 +99,7 @@ func TestComputeTestVariantStatusFromVerdicts(t *testing.T) {
 		})
 
 		Convey(`has_unexpected_results`, func() {
-			tID := "ninja://has_unexpected_results"
+			const tID = "ninja://has_unexpected_results"
 			ms := []*spanner.Mutation{
 				insert.Verdict(realm, tID, vh, "build-0", internal.VerdictStatus_EXPECTED, clock.Now(ctx).UTC().Add(-time.Hour), nil),
 				insert.Verdict(realm, tID, vh, "build-1", internal.VerdictStatus_UNEXPECTED, clock.Now(ctx).UTC().Add(-2*time.Hour), nil),

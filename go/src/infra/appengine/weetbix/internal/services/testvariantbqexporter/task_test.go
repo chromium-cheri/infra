@@ -34,10 +34,10 @@ func TestSchedule(t *testing.T) {
 	Convey(`TestSchedule`, t, func() {
 		ctx, skdr := tq.TestingContext(testutil.TestingContext(), nil)
 
-		realm := "realm"
-		cloudProject := "cloudProject"
-		dataset := "dataset"
-		table := "table"
+		const realm = "realm"
+		const cloudProject = "cloudProject"
+		const dataset = "dataset"
+		const table = "table"
 		predicate := &atvpb.Predicate{
 			Status: atvpb.Status_FLAKY,
 		}
