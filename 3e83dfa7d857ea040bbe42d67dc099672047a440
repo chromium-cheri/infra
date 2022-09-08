@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6eb0914_f5de77da",
+        "filename": "go/src/infra/cmd/package_index_cros/lib/cros_sdk.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1367998
+      },
+      "writtenOn": "2022-09-08T20:19:44Z",
+      "side": 1,
+      "message": "I think this was supposed to be indented: https://logs.chromium.org/logs/chromeos/buildbucket/cr-buildbucket/8803575778736855281/+/u/run_package_index_cros/stdout",
+      "range": {
+        "startLine": 172,
+        "startChar": 0,
+        "endLine": 172,
+        "endChar": 9
+      },
+      "revId": "3e83dfa7d857ea040bbe42d67dc099672047a440",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
