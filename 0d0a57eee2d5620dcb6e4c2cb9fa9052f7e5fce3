@@ -34,6 +34,24 @@
       "parentUuid": "9404a1eb_d251000d",
       "revId": "0d0a57eee2d5620dcb6e4c2cb9fa9052f7e5fce3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "114c7d8f_d2ad58f6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-09-08T04:36:12Z",
+      "side": 1,
+      "message": "I added a paragraph of justification. The motivation for this was catching unintended variable modifications and weirdly scoped variables.\n\nInterestingly, the go style guide is explicit about how to name constants (same as non-constant identifiers), but doesn\u0027t take a position on whether to make things constant or not.\n\nIt does not mention non-package-scoped constants at all.",
+      "parentUuid": "8ea1a162_bea4828a",
+      "revId": "0d0a57eee2d5620dcb6e4c2cb9fa9052f7e5fce3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
