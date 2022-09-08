@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "236f5045_a76111e6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-09-08T06:47:46Z",
+      "side": 1,
+      "message": "It would be great to apply this to https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/analysis/\n\nThis source is in process of deletion.",
+      "revId": "e52b2e50cd014b4b63a0b100ce0abb7ea206dafd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
