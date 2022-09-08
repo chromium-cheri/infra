@@ -187,10 +187,10 @@ func TestIngestTestResults(t *testing.T) {
 			mbc := buildbucket.NewMockedClient(mrc.Ctx, ctl)
 			ctx = mbc.Ctx
 
-			bHost := "host"
-			bID := int64(87654321)
-			inv := "invocations/build-87654321"
-			realm := "project:ci"
+			const bHost = "host"
+			const bID = 87654321
+			const inv = "invocations/build-87654321"
+			const realm = "project:ci"
 			partitionTime := clock.Now(ctx).Add(-1 * time.Hour)
 
 			expectedGitReference := &gitreferences.GitReference{

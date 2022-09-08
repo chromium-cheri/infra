@@ -38,9 +38,9 @@ func TestSchedule(t *testing.T) {
 	Convey(`TestSchedule`, t, func() {
 		ctx, skdr := tq.TestingContext(testutil.SpannerTestContext(t), nil)
 
-		realm := "chromium:ci"
-		testID := "ninja://test"
-		variantHash := "deadbeef"
+		const realm = "chromium:ci"
+		const testID = "ninja://test"
+		const variantHash = "deadbeef"
 		now := clock.Now(ctx)
 		task := &taskspb.UpdateTestVariant{
 			TestVariantKey: &taskspb.TestVariantKey{
@@ -62,9 +62,9 @@ func TestSchedule(t *testing.T) {
 func TestCheckTask(t *testing.T) {
 	Convey(`checkTask`, t, func() {
 		ctx := testutil.SpannerTestContext(t)
-		realm := "chromium:ci"
-		tID := "ninja://test"
-		vh := "varianthash"
+		const realm = "chromium:ci"
+		const tID = "ninja://test"
+		const vh = "varianthash"
 		now := clock.Now(ctx)
 		ms := []*spanner.Mutation{
 			insert.AnalyzedTestVariant(realm, tID, vh, atvpb.Status_CONSISTENTLY_EXPECTED,
@@ -126,11 +126,11 @@ func TestUpdateTestVariantStatus(t *testing.T) {
 		ctx, skdr := tq.TestingContext(testutil.SpannerTestContext(t), nil)
 		ctx = memory.Use(ctx)
 		config.SetTestProjectConfig(ctx, createProjectsConfig())
-		realm := "chromium:ci"
-		vh := "varianthash"
+		const realm = "chromium:ci"
+		const vh = "varianthash"
 		now := clock.Now(ctx).UTC()
-		tID1 := "ninja://test1"
-		tID2 := "ninja://test2"
+		const tID1 = "ninja://test1"
+		const tID2 = "ninja://test2"
 		statuses := []atvpb.Status{
 			atvpb.Status_FLAKY,
 			atvpb.Status_CONSISTENTLY_UNEXPECTED,
