@@ -16,6 +16,24 @@
       "message": "Are the proto files already submitted?",
       "revId": "3278a8e86e4bb98112f4988e40bb3a2660caf203",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef3db4b1_6e7c5bfe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2022-09-08T14:17:32Z",
+      "side": 1,
+      "message": "These changes were caused by a new version of libprotoc rather than any proto changes.",
+      "parentUuid": "2fb94b21_1b90a6a5",
+      "revId": "3278a8e86e4bb98112f4988e40bb3a2660caf203",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
