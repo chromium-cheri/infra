@@ -16,6 +16,40 @@
       "message": "looks like we need to update the receiver func also",
       "revId": "2c4f54dc112edc3ab01e46769e2cfbb1f4978839",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a443005_20daba94",
+        "filename": "appengine/monorail/features/inboundemail.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2022-09-08T16:55:08Z",
+      "side": 1,
+      "message": "what will be return type be here?",
+      "revId": "2c4f54dc112edc3ab01e46769e2cfbb1f4978839",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7144854_8036d191",
+        "filename": "appengine/monorail/features/inboundemail.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1530767
+      },
+      "writtenOn": "2022-09-08T16:55:08Z",
+      "side": 1,
+      "message": "flask.request",
+      "revId": "2c4f54dc112edc3ab01e46769e2cfbb1f4978839",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
