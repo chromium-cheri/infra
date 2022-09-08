@@ -1,0 +1,118 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fc6d22b_eee87c05",
+        "filename": "go/src/infra/libs/skylab/inventory/autotest/labels/convert_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 459,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-09-08T04:53:44Z",
+      "side": 1,
+      "message": "Please move these test cases inside the function that uses them.",
+      "revId": "7094cfc28221ea571f6dc10ab43ff3db620a89be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e30afa0_1a1a66d9",
+        "filename": "go/src/infra/libs/skylab/inventory/autotest/labels/convert_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 460,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-09-08T04:53:44Z",
+      "side": 1,
+      "message": "please give this test a `name` field.",
+      "revId": "7094cfc28221ea571f6dc10ab43ff3db620a89be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "014d62cc_687e027a",
+        "filename": "go/src/infra/libs/skylab/inventory/autotest/labels/convert_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 472,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-09-08T04:53:44Z",
+      "side": 1,
+      "message": "Optional: consider binding the loop variable here and including in the error message. (i.e. `test case 1 \"something\" failed`)",
+      "range": {
+        "startLine": 472,
+        "startChar": 5,
+        "endLine": 472,
+        "endChar": 6
+      },
+      "revId": "7094cfc28221ea571f6dc10ab43ff3db620a89be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18175043_c8868380",
+        "filename": "go/src/infra/libs/skylab/inventory/autotest/labels/convert_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 472,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-09-08T04:53:44Z",
+      "side": 1,
+      "message": "Please use `t.Parallel()`.",
+      "revId": "7094cfc28221ea571f6dc10ab43ff3db620a89be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57c30c98_9b723cf9",
+        "filename": "go/src/infra/libs/skylab/inventory/autotest/labels/convert_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-09-08T04:53:44Z",
+      "side": 1,
+      "message": "This case is unnecessary",
+      "range": {
+        "startLine": 473,
+        "startChar": 25,
+        "endLine": 473,
+        "endChar": 51
+      },
+      "revId": "7094cfc28221ea571f6dc10ab43ff3db620a89be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e00fc7c8_58159489",
+        "filename": "go/src/infra/libs/skylab/inventory/autotest/labels/convert_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-09-08T04:53:44Z",
+      "side": 1,
+      "message": "Please use `protoText :\u003d \"\"`.",
+      "revId": "7094cfc28221ea571f6dc10ab43ff3db620a89be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
