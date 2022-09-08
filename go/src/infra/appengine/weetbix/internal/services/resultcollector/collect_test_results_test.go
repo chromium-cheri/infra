@@ -71,9 +71,9 @@ func TestSaveVerdicts(t *testing.T) {
 		mrc := resultdb.NewMockedClient(testutil.SpannerTestContext(t), ctl)
 		ctx := mrc.Ctx
 
-		realm := "chromium:ci"
-		builder := "builder"
-		vh := "variant_hash"
+		const realm = "chromium:ci"
+		const builder = "builder"
+		const vh = "variant_hash"
 		builderField := map[string]interface{}{
 			"Builder": builder,
 		}
@@ -91,7 +91,7 @@ func TestSaveVerdicts(t *testing.T) {
 		}
 		testutil.MustApply(ctx, ms...)
 
-		invID := "build-87654321"
+		const invID = "build-87654321"
 		invName := fmt.Sprintf("invocations/%s", invID)
 		req := &rdbpb.BatchGetTestVariantsRequest{
 			Invocation: invName,

@@ -168,7 +168,7 @@ func UpdateClustering(ctx context.Context, previous *Entry, update *clustering.C
 // called in the context of a Spanner transaction. If no clustering
 // state exists, the method returns the error NotFound.
 func Read(ctx context.Context, project, chunkID string) (*Entry, error) {
-	whereClause := "ChunkID = @chunkID"
+	const whereClause = "ChunkID = @chunkID"
 	params := make(map[string]interface{})
 	params["chunkID"] = chunkID
 

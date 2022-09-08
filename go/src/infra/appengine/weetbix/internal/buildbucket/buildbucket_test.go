@@ -28,8 +28,8 @@ func TestGetBuild(t *testing.T) {
 		defer ctl.Finish()
 		mc := NewMockedClient(context.Background(), ctl)
 
-		bID := int64(87654321)
-		inv := "invocations/build-87654321"
+		const bID = 87654321
+		const inv = "invocations/build-87654321"
 
 		req := &bbpb.GetBuildRequest{
 			Id: bID,
