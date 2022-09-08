@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a01bcb9a_4981866c",
+        "filename": "appengine/monorail/features/inboundemail.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-09-08T20:39:55Z",
+      "side": 1,
+      "message": "`flask.request.form` is a `werkzeug.datastructures.ImmutableMultiDict`\n`MultiDict.get()` returns a single value (in this case, a string).\n`MultiDict.getlist()` to get a list.\n\nhttps://werkzeug.palletsprojects.com/en/2.0.x/datastructures/#werkzeug.datastructures.MultiDict.get",
+      "parentUuid": "0a443005_20daba94",
+      "revId": "2c4f54dc112edc3ab01e46769e2cfbb1f4978839",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e7144854_8036d191",
@@ -48,6 +66,24 @@
       "writtenOn": "2022-09-08T16:55:08Z",
       "side": 1,
       "message": "flask.request",
+      "revId": "2c4f54dc112edc3ab01e46769e2cfbb1f4978839",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "365fcfe1_8ca9263f",
+        "filename": "appengine/monorail/features/inboundemail.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-09-08T20:39:55Z",
+      "side": 1,
+      "message": "Done! Thanks for catching that",
+      "parentUuid": "e7144854_8036d191",
       "revId": "2c4f54dc112edc3ab01e46769e2cfbb1f4978839",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
