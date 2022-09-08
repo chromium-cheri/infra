@@ -16,6 +16,24 @@
       "message": "So, I don\u0027t have any context on this tool. I was browsing some unrelated code and saw that I wasn\u0027t using `const` as often as I could, so I decided to search the whole infra tree for cases where `const` could be used.",
       "revId": "0d0a57eee2d5620dcb6e4c2cb9fa9052f7e5fce3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ea1a162_bea4828a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2022-09-08T03:49:53Z",
+      "side": 1,
+      "message": "Well it looks fine to me, but a little explanation of the motivation on the CL description would have been very helpful, for e.g. \"this change makes the code faster\" etc, even better if you have a style guide link recommending this.",
+      "parentUuid": "9404a1eb_d251000d",
+      "revId": "0d0a57eee2d5620dcb6e4c2cb9fa9052f7e5fce3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
