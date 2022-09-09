@@ -109,7 +109,7 @@ func getBucketForBotInfo(bi *swarming.SwarmingRpcsBotInfo) bucket {
 
 func getStatusForBotInfo(bi *swarming.SwarmingRpcsBotInfo) status {
 	// dutState values are defined at
-	// https://chromium.googlesource.com/infra/infra/+/e70c5ed1f9dddec833fad7e87567c0ded19fd565/go/src/infra/cmd/skylab_swarming_worker/internal/botinfo/botinfo.go#32
+	// https://chromium.googlesource.com/infra/infra/+/2ad71b4b38dc8af0725b045aab56a338520ef80b/go/src/infra/cros/dutstate/dutstate.go
 	dutState := ""
 	for _, d := range bi.Dimensions {
 		switch d.Key {
@@ -146,6 +146,8 @@ func getStatusForBotInfo(bi *swarming.SwarmingRpcsBotInfo) status {
 		return "NeedsRepair"
 	case "repair_failed":
 		return "RepairFailed"
+	case "needs_manual_repair":
+		return "NeedsManualRepair"
 
 	default:
 		return "[None]"
