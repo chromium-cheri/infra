@@ -22,6 +22,30 @@
       },
       "revId": "3e83dfa7d857ea040bbe42d67dc099672047a440",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f55f1772_f6713909",
+        "filename": "go/src/infra/cmd/package_index_cros/lib/cros_sdk.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1380654
+      },
+      "writtenOn": "2022-09-09T10:00:31Z",
+      "side": 1,
+      "message": "Whoopsie daisy, relanding now.",
+      "parentUuid": "d6eb0914_f5de77da",
+      "range": {
+        "startLine": 172,
+        "startChar": 0,
+        "endLine": 172,
+        "endChar": 9
+      },
+      "revId": "3e83dfa7d857ea040bbe42d67dc099672047a440",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
