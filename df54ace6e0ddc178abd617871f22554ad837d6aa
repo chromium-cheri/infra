@@ -16,6 +16,46 @@
       "message": "Gregory could you test it out in the lab",
       "revId": "df54ace6e0ddc178abd617871f22554ad837d6aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92eee1ec_f0eb1464",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_usb.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-09-09T18:01:24Z",
+      "side": 1,
+      "message": "please group all const in single block",
+      "revId": "df54ace6e0ddc178abd617871f22554ad837d6aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54a7a23d_7061fef5",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_usb.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-09-09T18:01:24Z",
+      "side": 1,
+      "message": "probably that need to be move it to cal function as in future it can be extendend for more",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 35
+      },
+      "revId": "df54ace6e0ddc178abd617871f22554ad837d6aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

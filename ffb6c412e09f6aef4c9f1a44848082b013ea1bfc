@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "757f31d1_5a8e0a1f",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_usb.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-09-09T18:01:24Z",
+      "side": 1,
+      "message": "i think we do not need bool as error means false and we can proceed if we do not have any error.\n \ni think, single result value is easier to understand",
+      "range": {
+        "startLine": 51,
+        "startChar": 88,
+        "endLine": 51,
+        "endChar": 92
+      },
+      "revId": "ffb6c412e09f6aef4c9f1a44848082b013ea1bfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eae000ef_c0c06180",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_usb.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-09-09T18:01:24Z",
+      "side": 1,
+      "message": "i think it need to be splitted as if we have error then we annotate it and if the vendor id not mentioed then we need generate error like errors.Reason(\"get usb drive vendor on dut failed: vendor is not specified\").Err()\n\t}",
+      "range": {
+        "startLine": 56,
+        "startChar": 1,
+        "endLine": 58,
+        "endChar": 2
+      },
+      "revId": "ffb6c412e09f6aef4c9f1a44848082b013ea1bfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "140d86a0_6aac7dc9",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_usb.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-09-09T18:01:24Z",
+      "side": 1,
+      "message": "error messages should not finished with period(.) at the end as that is part of final error message. mostle final message looks like list of messages separated with `:`",
+      "range": {
+        "startLine": 61,
+        "startChar": 72,
+        "endLine": 61,
+        "endChar": 73
+      },
+      "revId": "ffb6c412e09f6aef4c9f1a44848082b013ea1bfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
