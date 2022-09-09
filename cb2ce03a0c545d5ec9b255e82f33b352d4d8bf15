@@ -16,6 +16,46 @@
       "message": "LGTM ",
       "revId": "cb2ce03a0c545d5ec9b255e82f33b352d4d8bf15",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb557a8e_529d766f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-09-09T17:13:47Z",
+      "side": 1,
+      "message": "LGTM % nit",
+      "revId": "cb2ce03a0c545d5ec9b255e82f33b352d4d8bf15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cdd20393_e9f28d79",
+        "filename": "go/src/infra/cros/recovery/config/labstation_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-09-09T17:13:47Z",
+      "side": 1,
+      "message": "nit: please bug info to the doc of the action for users",
+      "range": {
+        "startLine": 297,
+        "startChar": 7,
+        "endLine": 297,
+        "endChar": 48
+      },
+      "revId": "cb2ce03a0c545d5ec9b255e82f33b352d4d8bf15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
