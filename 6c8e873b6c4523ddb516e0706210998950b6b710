@@ -96,6 +96,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "973290ef_5d139366",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2022-09-09T18:29:59Z",
+      "side": 1,
+      "message": "Added unit tests for CreateAssetRequest.Validate",
+      "parentUuid": "0bcf9da8_abd39bd8",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 16
+      },
+      "revId": "6c8e873b6c4523ddb516e0706210998950b6b710",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2b22b981_850bbed2",
