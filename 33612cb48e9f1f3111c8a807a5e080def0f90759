@@ -16,6 +16,46 @@
       "message": "ping of friendliness",
       "revId": "33612cb48e9f1f3111c8a807a5e080def0f90759",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3653c13_4744a53c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2022-09-09T20:08:58Z",
+      "side": 1,
+      "message": "LGTM % nit",
+      "revId": "33612cb48e9f1f3111c8a807a5e080def0f90759",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39976fc6_478acb6a",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/test_shivas.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2022-09-09T20:08:58Z",
+      "side": 1,
+      "message": "\"add remove dut\"",
+      "range": {
+        "startLine": 78,
+        "startChar": 44,
+        "endLine": 78,
+        "endChar": 54
+      },
+      "revId": "33612cb48e9f1f3111c8a807a5e080def0f90759",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
