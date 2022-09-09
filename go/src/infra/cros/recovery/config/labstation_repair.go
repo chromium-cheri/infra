@@ -28,6 +28,8 @@ func LabstationRepairConfig() *Configuration {
 					"Update provisioned info",
 					"booted_from_right_kernel",
 					"reboot_by_request",
+					// TODO(b/245824583): remove this action once the bug fixed.
+					"Power off bluetooth",
 					"Update inventory info",
 					"dut_state_ready",
 				},
@@ -288,6 +290,19 @@ func LabstationRepairConfig() *Configuration {
 							"Device is SSHable",
 						},
 						ExecName:               "cros_log_clean_up",
+						AllowFailAfterRecovery: true,
+					},
+					"Power off bluetooth": {
+						Docs: []string{
+							"Power off bluetooth on the labstation.",
+						},
+						Dependencies: []string{
+							"Device is SSHable",
+						},
+						ExecName: "cros_run_shell_command",
+						ExecExtraArgs: []string{
+							"bluetoothctl power off",
+						},
 						AllowFailAfterRecovery: true,
 					},
 				},
