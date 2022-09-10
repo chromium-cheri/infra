@@ -141,6 +141,13 @@ var DefaultAuthOptions = auth.Options{
 	Scopes:       []string{auth.OAuthScopeEmail, gitiles.OAuthScope},
 }
 
+// EthernetHookCallbackOptions includes OAuth scopes that include, at minimum, the ability to read from Google Storage.
+var EthernetHookCallbackOptions = func() auth.Options {
+	o := DefaultAuthOptions
+	o.Scopes = append(o.Scopes, CloudOAuthScope)
+	return o
+}()
+
 // VersionNumber is the version number for the tool. It follows the Semantic
 // Versioning Specification (http://semver.org) and the format is:
 // "MAJOR.MINOR.0+BUILD_TIME".
