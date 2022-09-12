@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "35a826d3_541a7b10",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/ethernet_hook.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-09-12T22:59:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1eaaf0d6_bd0f1c5a",
+      "revId": "da37d6ab742a8174432a00ce5cbb6b805b169df1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "01f87ce2_4c969ab9",
@@ -48,6 +66,30 @@
       "writtenOn": "2022-09-12T22:39:59Z",
       "side": 1,
       "message": "please add description",
+      "range": {
+        "startLine": 26,
+        "startChar": 12,
+        "endLine": 26,
+        "endChar": 27
+      },
+      "revId": "da37d6ab742a8174432a00ce5cbb6b805b169df1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "561e322e_9202513a",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/ethernet_hook.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-09-12T22:59:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01f87ce2_4c969ab9",
       "range": {
         "startLine": 26,
         "startChar": 12,
@@ -81,6 +123,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d4c3e1e_39c56562",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/ethernet_hook.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-09-12T22:59:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b81aa317_0fe5c805",
+      "range": {
+        "startLine": 39,
+        "startChar": 1,
+        "endLine": 39,
+        "endChar": 5
+      },
+      "revId": "da37d6ab742a8174432a00ce5cbb6b805b169df1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "38de3971_135daed4",
@@ -94,6 +160,30 @@
       "writtenOn": "2022-09-12T22:39:59Z",
       "side": 1,
       "message": "nit: can we add ad default value for param of the tool?",
+      "range": {
+        "startLine": 79,
+        "startChar": 16,
+        "endLine": 79,
+        "endChar": 36
+      },
+      "revId": "da37d6ab742a8174432a00ce5cbb6b805b169df1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f90dae65_9c275c15",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/ethernet_hook.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-09-12T22:59:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "38de3971_135daed4",
       "range": {
         "startLine": 79,
         "startChar": 16,
