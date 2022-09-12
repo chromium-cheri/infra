@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6e49aed_13fc160c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-09-12T22:39:59Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "da37d6ab742a8174432a00ce5cbb6b805b169df1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1eaaf0d6_bd0f1c5a",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/ethernet_hook.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-09-12T22:39:59Z",
+      "side": 1,
+      "message": "please add description",
+      "revId": "da37d6ab742a8174432a00ce5cbb6b805b169df1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01f87ce2_4c969ab9",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/ethernet_hook.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-09-12T22:39:59Z",
+      "side": 1,
+      "message": "please add description",
+      "range": {
+        "startLine": 26,
+        "startChar": 12,
+        "endLine": 26,
+        "endChar": 27
+      },
+      "revId": "da37d6ab742a8174432a00ce5cbb6b805b169df1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b81aa317_0fe5c805",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/ethernet_hook.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-09-12T22:39:59Z",
+      "side": 1,
+      "message": "please specify what format is it",
+      "range": {
+        "startLine": 39,
+        "startChar": 1,
+        "endLine": 39,
+        "endChar": 5
+      },
+      "revId": "da37d6ab742a8174432a00ce5cbb6b805b169df1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38de3971_135daed4",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/ethernet_hook.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-09-12T22:39:59Z",
+      "side": 1,
+      "message": "nit: can we add ad default value for param of the tool?",
+      "range": {
+        "startLine": 79,
+        "startChar": 16,
+        "endLine": 79,
+        "endChar": 36
+      },
+      "revId": "da37d6ab742a8174432a00ce5cbb6b805b169df1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
