@@ -16,6 +16,63 @@
       "message": "Added one more action that remove BT device before power off per recommendation from BT team.",
       "revId": "70a6e66ee8957e5673ccaf9dbc884289dbef3d25",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13cfc949_841de28d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-09-12T22:44:08Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "70a6e66ee8957e5673ccaf9dbc884289dbef3d25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5149f27_72d14303",
+        "filename": "go/src/infra/cros/recovery/config/labstation_repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-09-12T22:44:08Z",
+      "side": 1,
+      "message": "nit: do we want to call it also as `Attemp`?",
+      "revId": "70a6e66ee8957e5673ccaf9dbc884289dbef3d25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6a511c7_1d4691c8",
+        "filename": "go/src/infra/cros/recovery/config/labstation_repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-09-12T22:44:08Z",
+      "side": 1,
+      "message": "type /adpater/adapter?",
+      "range": {
+        "startLine": 305,
+        "startChar": 26,
+        "endLine": 305,
+        "endChar": 33
+      },
+      "revId": "70a6e66ee8957e5673ccaf9dbc884289dbef3d25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
