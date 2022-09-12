@@ -73,6 +73,48 @@
       },
       "revId": "70a6e66ee8957e5673ccaf9dbc884289dbef3d25",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74583059_453b3cfd",
+        "filename": "go/src/infra/cros/recovery/config/labstation_repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-09-12T22:55:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b5149f27_72d14303",
+      "revId": "70a6e66ee8957e5673ccaf9dbc884289dbef3d25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2fe6fe9_a6ce1112",
+        "filename": "go/src/infra/cros/recovery/config/labstation_repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-09-12T22:55:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d6a511c7_1d4691c8",
+      "range": {
+        "startLine": 305,
+        "startChar": 26,
+        "endLine": 305,
+        "endChar": 33
+      },
+      "revId": "70a6e66ee8957e5673ccaf9dbc884289dbef3d25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
