@@ -22,6 +22,30 @@
       },
       "revId": "f9b1c570183c4a2f26dc0f3e6dd3c1d9f84ecce1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd8c3343_9dfb03c8",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/validateconfig/querygs/querygs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-09-12T22:27:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e49378a0_86556b27",
+      "range": {
+        "startLine": 315,
+        "startChar": 14,
+        "endLine": 315,
+        "endChar": 41
+      },
+      "revId": "f9b1c570183c4a2f26dc0f3e6dd3c1d9f84ecce1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
