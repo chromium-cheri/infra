@@ -16,6 +16,23 @@
       "message": "Hi Gavin,\n\nSorry I missed your comment, not should be alright.",
       "revId": "86a206d8924cebfaeb1e55fa91dd67935a8a0f05",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4598fbd_0731d69a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1367998
+      },
+      "writtenOn": "2022-09-12T17:27:54Z",
+      "side": 1,
+      "message": "This CL LGTM but my team is prepping a big launch this week. Could we wait until next week to merge?\n\nWe\u0027re adding xrefs to chromiumos: e.g. http://chromiumcs-staging/chromiumos/chromiumos/codesearch/+/main:src/platform2/diagnostics/common/system/powerd_adapter_impl.cc;l\u003d16",
+      "revId": "86a206d8924cebfaeb1e55fa91dd67935a8a0f05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
