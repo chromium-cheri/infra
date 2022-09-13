@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6eedc0ba_816df11a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-09-13T22:25:32Z",
+      "side": 1,
+      "message": "yeah, this should be the right way otherwise CV has to make GetBuild req for every single pubsub msg.\n\nFYI, we\u0027re going to migrate the pubsub to Go and change the message schema to contain the entire Build proto instead of the stale BuildMessage.",
+      "parentUuid": "663daaa7_16e4a19d",
+      "revId": "b786579e950150d7a55ba5fa2295a9fb62560b99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ad2407a7_5f46c589",
