@@ -45,14 +45,13 @@ var Jobs = []*cron.CronTab{
 		TrigType: cron.DAILY,
 		Job:      exportToPubSub,
 	},
-	// TODO(juahurta|b/220373240): Add back once the daily cron job has been verified.
-	// {
-	// 	// Dump configs, registrations, inventory and states to BQ
-	// 	Name:     util.CronJobNames["pubSubCronHourly"],
-	// 	Time:     30 * time.Minute,
-	// 	TrigType: cron.HOURLY,
-	// 	Job:      exportToPubSubHourly,
-	// },
+	{
+		// Dump configs, registrations, inventory and states to BQ
+		Name:     util.CronJobNames["pubSubCronHourly"],
+		Time:     30 * time.Minute,
+		TrigType: cron.HOURLY,
+		Job:      exportToPubSubHourly,
+	},
 	{
 		// Dump change events to BQ
 		Name:     util.CronJobNames["changeEventToBQCron"],
