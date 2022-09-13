@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23f1462d_e1c8dc7a",
+        "filename": "go/src/infra/tools/pkgbuild/cmd/edge/application.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-09-13T03:35:16Z",
+      "side": 1,
+      "message": "I guess the implementation of this will be in a future CL, but perhaps this should also keep the old behavior of uploading to experimental/\u003cemail address\u003e",
+      "revId": "8caa0fb5ec74d23c31fb14f1fcf7d95ad12294d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4016e9d4_64cff9c0",
+        "filename": "go/src/infra/tools/pkgbuild/cmd/edge/application.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-09-13T03:35:16Z",
+      "side": 1,
+      "message": "Should this default to \u0027all packages\u0027? Otherwise we will have to update the arguments whenever we add packages.",
+      "revId": "8caa0fb5ec74d23c31fb14f1fcf7d95ad12294d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7989274d_c51bda40",
+        "filename": "go/src/infra/tools/pkgbuild/cmd/edge/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-09-13T03:35:16Z",
+      "side": 1,
+      "message": "Seems like this should do an early exit?",
+      "revId": "8caa0fb5ec74d23c31fb14f1fcf7d95ad12294d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db775457_7a22e72a",
+        "filename": "go/src/infra/tools/pkgbuild/cmd/edge/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-09-13T03:35:16Z",
+      "side": 1,
+      "message": "Same here",
+      "revId": "8caa0fb5ec74d23c31fb14f1fcf7d95ad12294d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
