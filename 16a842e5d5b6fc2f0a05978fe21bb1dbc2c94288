@@ -51,6 +51,24 @@
       "message": "What is the difference between an empty standardConvereter vs one that has a prefix as empty string?",
       "revId": "16a842e5d5b6fc2f0a05978fe21bb1dbc2c94288",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4c8c5b5_3ca9f48f",
+        "filename": "go/src/infra/unifiedfleet/app/controller/tle_sources.jsonproto",
+        "patchSetId": 2
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2022-09-13T22:25:52Z",
+      "side": 1,
+      "message": "This is just more a personal reminder that this will later be truncated. This gets fixed in a later CL.",
+      "parentUuid": "c6ddc96a_a984b1fe",
+      "revId": "16a842e5d5b6fc2f0a05978fe21bb1dbc2c94288",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
