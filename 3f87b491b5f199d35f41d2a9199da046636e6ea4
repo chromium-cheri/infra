@@ -52,6 +52,24 @@
       "parentUuid": "a3e15c2c_d1c1bc7a",
       "revId": "3f87b491b5f199d35f41d2a9199da046636e6ea4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84075845_db0dd6fa",
+        "filename": "go/src/infra/tools/pkgbuild/cmd/edge/application.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2022-09-13T07:03:56Z",
+      "side": 1,
+      "message": "No it won\u0027t...also for now 3pp/ is not supported. I found the implementation (https://source.chromium.org/chromium/infra/infra/+/main:recipes/recipe_modules/support_3pp/api.py;l\u003d647;drc\u003d96ed5075fa5f39a741ec7d075aaaa4143e41b349). Changing the SpecLoader to match the behaviour is slightly complex. Do you mind me having a seperate CL for this?",
+      "parentUuid": "895f4384_fed872f9",
+      "revId": "3f87b491b5f199d35f41d2a9199da046636e6ea4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
