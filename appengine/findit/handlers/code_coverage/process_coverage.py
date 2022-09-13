@@ -35,6 +35,10 @@ from waterfall import waterfall_config
 
 # The regex to extract the build id from the url path.
 _BUILD_ID_REGEX = re.compile(r'.*/build/(\d+)$')
+_ALLOWED_PROJECTS_FOR_LOW_COVERAGE_WARNING = ['chromium/src']
+_MINIMUM_LINES_CHANGE_FOR_LOW_COVERAGE_WARNING = 10
+_MINIMUM_DESIRED_UNIT_TEST_COVERAGE = 75
+_CHROMIUM_GOB_HOST = 'chromium-review.googlesource.com'
 
 
 def _AddDependencyToManifest(path, url, revision,
@@ -243,7 +247,7 @@ def _IsReportSuspicious(report):
 
 
 class ProcessCodeCoverageData(BaseHandler):
-  PERMISSION_LEVEL = Permission.APP_SELF
+  PERMISSION_LEVEL = Permission.ANYONE
 
   def _ProcessFullRepositoryData(self, commit, data, full_gs_metadata_dir,
                                  builder, build_id, mimic_builder_name):
@@ -440,7 +444,7 @@ class ProcessCodeCoverageData(BaseHandler):
         queue_name='code-coverage-fetch-source-file',
         params=params)
 
-  def _ProcessCLPatchData(self, mimic_builder, patch, coverage_data):
+  def _ProcessCLPatchData(self, project, mimic_builder, patch, coverage_data):
     """Processes and updates coverage data for per-cl build.
 
     Part of the responsibility of this method is to calculate per-file coverage
@@ -450,6 +454,7 @@ class ProcessCodeCoverageData(BaseHandler):
     2. For metrics tracking to understand the impact of the coverage data.
 
     Args:
+      project (string): Name of the repo e.g. chromium/src
       mimic_builder (string): Name of the builder that we are mimicking coverage
                               data belongs to. For example, if linux-rel is
                               producing unit tests coverage, mimic_builder name
@@ -499,12 +504,39 @@ class ProcessCodeCoverageData(BaseHandler):
                 entity.data_unit))
         return entity
 
+      def _MayBeAddRobotCommentToChange(entity):
+        url = 'https://%s/changes/%d/revisions/%d/review' % (
+            _CHROMIUM_GOB_HOST, patch.change, patch.patchset)
+        msg = ('Incremental Coverage (Unit Tests) '
+               'for this file is %.1f %% which is below the bar(%d %%). '
+               'Please add tests for uncovered lines.')
+        robot_comments = {}
+        for percentage in entity.incremental_percentages_unit:
+          coverage = (percentage.covered_lines * 100.0) / percentage.total_lines
+          if (percentage.total_lines >
+              _MINIMUM_LINES_CHANGE_FOR_LOW_COVERAGE_WARNING and
+              coverage < _MINIMUM_DESIRED_UNIT_TEST_COVERAGE):
+            robot_comments[percentage.path] = {
+                'line':
+                    0,  # file level comment
+                'message':
+                    msg % (coverage, _MINIMUM_DESIRED_UNIT_TEST_COVERAGE),
+                'robot_id':
+                    'Chrome Coverage Checker',
+                'robot_run_id':
+                    '%s~%d~%d' % (project, patch.change, patch.patchset)
+            }
+        data = {'robot_comments': robot_comments}
+        FinditHttpClient().Post(url, data)
+
       entity = yield PresubmitCoverageData.GetAsync(
           server_host=patch.host, change=patch.change, patchset=patch.patchset)
       # Update/Create entity with unit test coverage fields populated
       # if mimic_builder represents a unit tests only builder.
       if mimic_builder.endswith('_unit'):
         entity = _GetEntityForUnit(entity)
+        #TODO(pasthana): this should be done asynchronously
+        _MayBeAddRobotCommentToChange(entity)
       else:
         entity = _GetEntity(entity)
       yield entity.put_async()
@@ -604,7 +636,8 @@ class ProcessCodeCoverageData(BaseHandler):
         all_json_gs_path = '%s/all.json.gz' % full_gs_metadata_dir
         data = _GetValidatedData(all_json_gs_path)
         patch = build.input.gerrit_changes[0]
-        self._ProcessCLPatchData(mimic_builder_name, patch, data['files'])
+        self._ProcessCLPatchData(build.builder.project, mimic_builder_name,
+                                 patch, data['files'])
     else:
       if (properties.get('coverage_override_gitiles_commit', False) or
           not self._IsGitilesCommitAvailable(build.input.gitiles_commit)):
@@ -648,7 +681,29 @@ class ProcessCodeCoverageData(BaseHandler):
       return
 
     build_id = int(match.group(1))
-    return self._ProcessCodeCoverageData(build_id)
+
+    logging.info("Processing coverage")
+
+    #self._ProcessCodeCoverageData(build_id)
+
+    url = 'https://%s/changes/%d/revisions/%d/review' % (_CHROMIUM_GOB_HOST,
+                                                         3763513, 3)
+    msg = ('Incremental Coverage (Unit Tests) '
+           'for this file is %.1f %% which is below the bar(%d %%). '
+           'Please add tests for uncovered lines.')
+    robot_comments = {}
+    robot_comments['build/android/docs/coverage.md'] = [{
+        'line': 0,  # file level comment
+        'message': msg % (35.5, _MINIMUM_DESIRED_UNIT_TEST_COVERAGE),
+        'robot_id': 'Chrome Coverage Checker',
+        'robot_run_id': '%s~%d~%d' % ('chromium/src', 3763513, 3),
+        'path':'build/android/docs/coverage.md'
+    }]
+    data = {'robot_comments': robot_comments}
+    headers = {'Content-Type': 'application/json; charset=UTF-8'}
+    FinditHttpClient().Post(url, str(data), headers=headers)
+    return
 
   def HandleGet(self):
     return self.HandlePost()  # For local testing purpose.
+# /coverage/task/process-data/build/8805638384091893217
