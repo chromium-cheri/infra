@@ -16,6 +16,23 @@
       "message": "Hi, I\u0027m trying to make a change to Buildbucket so that it sends ancestor_ids, in order to help CV to handle indirectly triggered builds.\n\nFor example, I\u0027d like CV to receive ancestor builds from pubsub notifications so that it can easily check ancestor tryjobs that are tracked in CV.\n\nIs this the right place to change? Where else should I be changing or looking? Thanks.",
       "revId": "b786579e950150d7a55ba5fa2295a9fb62560b99",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "663daaa7_16e4a19d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-09-13T22:09:33Z",
+      "side": 1,
+      "message": "(As per conversation, I wanted to ask, *if* we want to add ancestor_ids to buildbucket pubsub message, is this generally the right place to do it?)",
+      "revId": "b786579e950150d7a55ba5fa2295a9fb62560b99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
