@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fd2f758_29d6e609",
+        "filename": "go/src/infra/tools/pkgbuild/cmd/edge/application.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2022-09-13T06:39:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4016e9d4_64cff9c0",
+      "revId": "8caa0fb5ec74d23c31fb14f1fcf7d95ad12294d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7989274d_c51bda40",
