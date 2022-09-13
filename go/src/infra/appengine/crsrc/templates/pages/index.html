@@ -1,0 +1,40 @@
+{{define "title"}}crsrc.org{{end}}
+
+{{define "content"}}
+<h1>Chromium</h1>
+<p style="font-family:courier; white-space: pre;">
+	Example:
+	crsrc.org/LICENSE
+
+	Optional:
+	crsrc.org/$A/$B
+	A = {, c, i, b, d, o, g, s}
+	B = path
+
+	$A:
+	  = chromium/src
+	c = chromium/src
+	i = infra
+	b = tools/build
+	d = depot_tools
+	o = chromiumos
+	g = gn
+	s = search
+
+</p>
+<p>Source</p>
+<table border=1 cellpadding=6 cellspacing=3>
+<tr><th>short</th><th>base</th></tr>
+<tr><td>crsrc.org</td><td>https://source.chromium.org/chromium/chromium/src</td></tr>
+<tr><td>crsrc.org/c</td><td>https://source.chromium.org/chromium/chromium/src</td></tr>
+<tr><td>crsrc.org/i</td><td>https://source.chromium.org/chromium/infra/infra</td></tr>
+<tr><td>crsrc.org/b</td><td>https://source.chromium.org/chromium/chromium/tools/build</td></tr>
+<tr><td>crsrc.org/d</td><td>https://source.chromium.org/chromium/chromium/tools/depot_tools</td></tr>
+<tr><td>crsrc.org/o</td><td>https://source.chromium.org/chromiumos/chromiumos/codesearch</td></tr>
+<tr><td>crsrc.org/g</td><td>https://source.chromium.org/gn/gn</td></tr>
+<tr><td>crsrc.org/s</td><td>https://source.chromium.org/search</td></tr>
+</table>
+
+<p>Search example:</p>
+<pre>crsrc.org/s?q=query</pre>
+{{end}}
