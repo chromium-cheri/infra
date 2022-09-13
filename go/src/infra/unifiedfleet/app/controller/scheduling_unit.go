@@ -133,6 +133,11 @@ func validateCreateSchedulingUnit(ctx context.Context, su *ufspb.SchedulingUnit)
 	// Check if DUTs/MachineLSEs already used in other SchedulingUnit or specified more than once
 	seenDuts := make(map[string]bool)
 	for _, lse := range su.GetMachineLSEs() {
+		if seenDuts[lse] {
+			return status.Errorf(codes.InvalidArgument, fmt.Sprintf("DUT %s was specified more than once", lse))
+		}
+		seenDuts[lse] = true
+
 		schedulingUnits, err := inventory.QuerySchedulingUnitByPropertyNames(ctx, map[string]string{"machinelses": lse}, true)
 		if err != nil {
 			return errors.Annotate(err, "failed to query SchedulingUnit for machinelses %s", lse).Err()
@@ -140,10 +145,6 @@ func validateCreateSchedulingUnit(ctx context.Context, su *ufspb.SchedulingUnit)
 		if len(schedulingUnits) > 0 {
 			return status.Errorf(codes.FailedPrecondition, fmt.Sprintf("DUT %s is already associated with SchedulingUnit %s.", lse, schedulingUnits[0].GetName()))
 		}
-		if seenDuts[lse] {
-			return status.Errorf(codes.InvalidArgument, fmt.Sprintf("DUT %s was specified more than once", lse))
-		}
-		seenDuts[lse] = true
 	}
 	return nil
 }
@@ -161,6 +162,11 @@ func validateUpdateSchedulingUnit(ctx context.Context, oldsu *ufspb.SchedulingUn
 	// Check if DUTs/MachineLSEs already used in other SchedulingUnit or specified more than once
 	seenDuts := make(map[string]bool)
 	for _, lse := range su.GetMachineLSEs() {
+		if seenDuts[lse] {
+			return status.Errorf(codes.InvalidArgument, fmt.Sprintf("DUT %s was specified more than once", lse))
+		}
+		seenDuts[lse] = true
+
 		schedulingUnits, err := inventory.QuerySchedulingUnitByPropertyNames(ctx, map[string]string{"machinelses": lse}, true)
 		if err != nil {
 			return errors.Annotate(err, "failed to query SchedulingUnit for machinelses %s", lse).Err()
@@ -170,10 +176,6 @@ func validateUpdateSchedulingUnit(ctx context.Context, oldsu *ufspb.SchedulingUn
 				return status.Errorf(codes.FailedPrecondition, fmt.Sprintf("DUT %s is already associated with SchedulingUnit %s.", lse, schedulingUnit.GetName()))
 			}
 		}
-		if seenDuts[lse] {
-			return status.Errorf(codes.InvalidArgument, fmt.Sprintf("DUT %s was specified more than once", lse))
-		}
-		seenDuts[lse] = true
 	}
 	return nil
 }
