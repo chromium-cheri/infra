@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "efb529ca_b5ad0868",
+        "filename": "go/src/infra/unifiedfleet/app/controller/scheduling_unit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2022-09-13T20:20:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e752f57c_9470fec1",
+      "revId": "ea6f53ce3f150c945b55cac5530b452e2ba99f12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "99fd0b2a_f04d5f3b",
@@ -48,6 +66,24 @@
       "writtenOn": "2022-09-13T20:15:32Z",
       "side": 1,
       "message": "Same, please rename this var.",
+      "revId": "ea6f53ce3f150c945b55cac5530b452e2ba99f12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5939af19_062c937a",
+        "filename": "go/src/infra/unifiedfleet/app/controller/scheduling_unit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2022-09-13T20:20:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "99fd0b2a_f04d5f3b",
       "revId": "ea6f53ce3f150c945b55cac5530b452e2ba99f12",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
