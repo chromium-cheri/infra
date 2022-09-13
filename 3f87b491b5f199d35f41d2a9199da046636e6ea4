@@ -70,6 +70,24 @@
       "parentUuid": "895f4384_fed872f9",
       "revId": "3f87b491b5f199d35f41d2a9199da046636e6ea4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e3a6cbd_b3c43bc5",
+        "filename": "go/src/infra/tools/pkgbuild/cmd/edge/application.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-09-13T07:08:03Z",
+      "side": 1,
+      "message": "Sure, that\u0027s ok. Please just add a TODO describing what\u0027s left to do.",
+      "parentUuid": "84075845_db0dd6fa",
+      "revId": "3f87b491b5f199d35f41d2a9199da046636e6ea4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
