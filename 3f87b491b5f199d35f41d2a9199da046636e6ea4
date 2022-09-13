@@ -34,6 +34,24 @@
       "parentUuid": "55e721ac_3f5c1f0f",
       "revId": "3f87b491b5f199d35f41d2a9199da046636e6ea4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "895f4384_fed872f9",
+        "filename": "go/src/infra/tools/pkgbuild/cmd/edge/application.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-09-13T06:46:14Z",
+      "side": 1,
+      "message": "Sorry, this was a bad example. But chromium/src does use the model where the package definition lives in a 3pp/ directory under each package, and the top-level directory is just https://source.chromium.org/chromium/chromium/src/+/main:third_party/ . Will that work?",
+      "parentUuid": "a3e15c2c_d1c1bc7a",
+      "revId": "3f87b491b5f199d35f41d2a9199da046636e6ea4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
