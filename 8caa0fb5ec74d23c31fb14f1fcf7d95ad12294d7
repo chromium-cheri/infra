@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "de7b6425_64771c62",
+        "filename": "go/src/infra/tools/pkgbuild/cmd/edge/application.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-09-13T06:31:16Z",
+      "side": 1,
+      "message": "As discussed, this is a feature of run_locally.sh, not of the current recipe. I think we can delegate it to a higher level call site here as well.",
+      "parentUuid": "23f1462d_e1c8dc7a",
+      "revId": "8caa0fb5ec74d23c31fb14f1fcf7d95ad12294d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4016e9d4_64cff9c0",
@@ -52,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c145bb0_cbc357bf",
+        "filename": "go/src/infra/tools/pkgbuild/cmd/edge/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-09-13T06:31:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7989274d_c51bda40",
+      "revId": "8caa0fb5ec74d23c31fb14f1fcf7d95ad12294d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "db775457_7a22e72a",
@@ -65,6 +101,24 @@
       "writtenOn": "2022-09-13T03:35:16Z",
       "side": 1,
       "message": "Same here",
+      "revId": "8caa0fb5ec74d23c31fb14f1fcf7d95ad12294d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "065f9854_102f9218",
+        "filename": "go/src/infra/tools/pkgbuild/cmd/edge/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-09-13T06:31:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db775457_7a22e72a",
       "revId": "8caa0fb5ec74d23c31fb14f1fcf7d95ad12294d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
