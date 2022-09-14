@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad2adfe4_0ff73cb3",
+        "filename": "go/src/infra/unifiedfleet/app/controller/rack.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-09-14T23:23:40Z",
+      "side": 1,
+      "message": "Please wrap the error with `errors.Annotate(err, ...).Err()`",
+      "range": {
+        "startLine": 400,
+        "startChar": 14,
+        "endLine": 400,
+        "endChar": 17
+      },
+      "revId": "5bbe5cc2938483610df038889018d6c4d63ecd6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0de80df3_a891de98",
+        "filename": "go/src/infra/unifiedfleet/app/controller/rack.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-09-14T23:23:40Z",
+      "side": 1,
+      "message": "I have a few questions about the error handling here?\n\n1) Should we handle all errors? Should we have an `if err !\u003d nil { ... }` block and then have an `if status.Code(err) \u003d\u003d codes.Internal { ... }` block inside of it?\n2) Are errors with status code `Internal` the only errors we want to toss up the stack? Are we also interested in errors with no code at all?",
+      "range": {
+        "startLine": 398,
+        "startChar": 0,
+        "endLine": 404,
+        "endChar": 2
+      },
+      "revId": "5bbe5cc2938483610df038889018d6c4d63ecd6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "962798ca_923f521b",
+        "filename": "go/src/infra/unifiedfleet/app/controller/rack.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-09-14T23:23:40Z",
+      "side": 1,
+      "message": "Please wrap the error with `errors.Annotate(err, ...).Err()`.",
+      "revId": "5bbe5cc2938483610df038889018d6c4d63ecd6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3690d694_48173b12",
+        "filename": "go/src/infra/unifiedfleet/app/controller/rack.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-09-14T23:23:40Z",
+      "side": 1,
+      "message": "Please wrap the error.",
+      "range": {
+        "startLine": 425,
+        "startChar": 10,
+        "endLine": 425,
+        "endChar": 14
+      },
+      "revId": "5bbe5cc2938483610df038889018d6c4d63ecd6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79071aea_541c2068",
+        "filename": "go/src/infra/unifiedfleet/app/controller/rack_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 920,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-09-14T23:23:40Z",
+      "side": 1,
+      "message": "Please update the commit message to document the fact that we\u0027re changing this behavior too.",
+      "revId": "5bbe5cc2938483610df038889018d6c4d63ecd6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
