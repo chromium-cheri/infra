@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a793ead7_fab112c5",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/compare_mfgcfg.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-09-14T18:19:21Z",
+      "side": 1,
+      "message": "As UFS already is able to connect HWID server, are these codes duplicated from somewhere?",
+      "range": {
+        "startLine": 116,
+        "startChar": 0,
+        "endLine": 137,
+        "endChar": 0
+      },
+      "revId": "d5384c5f5011e0f505e39bd591885f71a03739d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
