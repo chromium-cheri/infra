@@ -33,6 +33,24 @@
       "message": "To double check: you\u0027ve confirmed that CV needs ancestor_ids from the pubsub messages, right?",
       "revId": "6395ea87a9ef3bee2d2cd96c00f109fd59d283e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c4380a8_bc9d4dbb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-09-14T23:31:39Z",
+      "side": 1,
+      "message": "Yep, I\u0027m pretty sure we\u0027ll need to, because:\n\nCV pubsub listener (https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/buildbucket/listener/listener.go) decides whether any tracked tryjobs need to be updated; if it can look at ancestor_ids it will be able to check if there\u0027s a tracked root/parent build quickly without making any extra requests.\n\nOtherwise (I believe) we might have to make extra SearchBuilds requests using predicate \"child_of\" or \"descendant_of\" for every tracked tryjob in order to check whether there are any children builds to track.\n\nRelevant doc:\nhttps://docs.google.com/document/d/1r7KDJ1j4Y1kmoItYU4MoVR-U7saN2Ns2Am2XVMe2nU8/edit?usp\u003dsharing\u0026resourcekey\u003d0-Ph7z-riodXxrd3F74tP7OQ",
+      "parentUuid": "da9fa066_55918500",
+      "revId": "6395ea87a9ef3bee2d2cd96c00f109fd59d283e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
