@@ -16,8 +16,11 @@ import (
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 
+	"infra/cros/hwid"
 	ufspb "infra/unifiedfleet/api/v1/models"
 	chromeosLab "infra/unifiedfleet/api/v1/models/chromeos/lab"
+	"infra/unifiedfleet/app/config"
+	"infra/unifiedfleet/app/external"
 	"infra/unifiedfleet/app/model/caching"
 	"infra/unifiedfleet/app/model/configuration"
 	ufsds "infra/unifiedfleet/app/model/datastore"
@@ -26,7 +29,7 @@ import (
 	"infra/unifiedfleet/app/util"
 )
 
-//Generalized error messages for resources in the system
+// Generalized error messages for resources in the system
 var (
 	NotFoundErrorMessage      string = "There is no %s with %sID %s in the system.\n"
 	AlreadyExistsErrorMessage string = "%s %s already exists in the system.\n"
@@ -74,7 +77,7 @@ func GetRackLSEProtoTypeResource(rackLSEProtoTypeID string) *Resource {
 	}
 }
 
-//GetMachineResource returns a Resource with MachineEntity
+// GetMachineResource returns a Resource with MachineEntity
 func GetMachineResource(machineID string) *Resource {
 	return &Resource{
 		Kind: registration.MachineKind,
@@ -85,7 +88,7 @@ func GetMachineResource(machineID string) *Resource {
 	}
 }
 
-//GetVMResource returns a Resource with VMEntity
+// GetVMResource returns a Resource with VMEntity
 func GetVMResource(vmID string) *Resource {
 	return &Resource{
 		Kind: inventory.VMKind,
@@ -96,7 +99,7 @@ func GetVMResource(vmID string) *Resource {
 	}
 }
 
-//GetMachineLSEResource returns a Resource with MachineLSEEntity
+// GetMachineLSEResource returns a Resource with MachineLSEEntity
 func GetMachineLSEResource(machinelseID string) *Resource {
 	return &Resource{
 		Kind: inventory.MachineLSEKind,
@@ -107,7 +110,7 @@ func GetMachineLSEResource(machinelseID string) *Resource {
 	}
 }
 
-//GetRackResource returns a Resource with RackEntity
+// GetRackResource returns a Resource with RackEntity
 func GetRackResource(rackID string) *Resource {
 	return &Resource{
 		Kind: registration.RackKind,
@@ -118,7 +121,7 @@ func GetRackResource(rackID string) *Resource {
 	}
 }
 
-//GetKVMResource returns a Resource with KVMEntity
+// GetKVMResource returns a Resource with KVMEntity
 func GetKVMResource(kvmID string) *Resource {
 	return &Resource{
 		Kind: registration.KVMKind,
@@ -628,4 +631,22 @@ func parseIntTypeFilter(filterMap map[string][]interface{}, filterName string) (
 		filterMap[filterName] = v
 	}
 	return filterMap, nil
+}
+
+// Returns a client for interacting with Inv v2 service
+func GetInventoryV2Client(ctx context.Context) (external.CrosInventoryClient, error) {
+	es, err := external.GetServerInterface(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return es.NewCrosInventoryInterfaceFactory(ctx, config.Get(ctx).GetCrosInventoryHost())
+}
+
+// Returns a client for interacting with HWID service
+func GetHwidClient(ctx context.Context) (hwid.ClientInterface, error) {
+	es, err := external.GetServerInterface(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return es.NewHwidClientInterface(ctx)
 }
