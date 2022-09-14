@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3190538f_313e0788",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2022-09-14T00:59:21Z",
+      "side": 1,
+      "message": "https://ci.chromium.org/ui/p/infra-internal/builders/try/Linux%20ARM%20wheel%20builder/b8803089811290114769/overview\n\nlinux-armv6 is replaced by linux-armv6-py3 months ago in crrev/c/3694896. Not sure what happened here. Trying rebase and rerun the try job.",
+      "revId": "26f5da77e4fb9be325664adbbd0598380592be9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
