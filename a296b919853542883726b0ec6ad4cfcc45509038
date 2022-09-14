@@ -52,6 +52,24 @@
       "parentUuid": "48c25185_15aec5dd",
       "revId": "a296b919853542883726b0ec6ad4cfcc45509038",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2600ad29_5e39cf80",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1423280
+      },
+      "writtenOn": "2022-09-14T03:38:47Z",
+      "side": 1,
+      "message": "I\u0027m trying to find the distribution of number of times a patchset\u0027s coverage gets updated. The goal is to see if we can have a simpler design by not checking for pending coverage builds before we can show robot comment\n\n- If most patchsets\u0027 coverage data never get updated, we need not check if there are pending coverage builds, and can display robot comment right after data from first coverage builder is available. \n- In case some patchsets\u0027 coverage data gets updated once, we can then perhaps show robot comment only when coverage is too low(lets say \u003c50%), as compared to usual threshold(75%), with assumption that any further data updates won\u0027t increase coverage by much(or if required we can do a further study of how much variation do we observe after data from further coverage builders is merged). \n\nI think this would be easier to do if we track how many times a patchset get\u0027s updated as a property of patchset\u0027s coverage data(can do a simple sql query), as compared to scanning logs",
+      "parentUuid": "fc209c60_81586d6a",
+      "revId": "a296b919853542883726b0ec6ad4cfcc45509038",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
