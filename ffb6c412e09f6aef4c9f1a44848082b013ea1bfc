@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d0a179c_e3d1d70b",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_usb.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-09-14T22:02:23Z",
+      "side": 1,
+      "message": "ack. thank you for details.",
+      "parentUuid": "3747e921_a86883b3",
+      "range": {
+        "startLine": 51,
+        "startChar": 88,
+        "endLine": 51,
+        "endChar": 92
+      },
+      "revId": "ffb6c412e09f6aef4c9f1a44848082b013ea1bfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eae000ef_c0c06180",
