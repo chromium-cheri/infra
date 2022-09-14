@@ -20,6 +20,7 @@ import (
 
 	ufspb "infra/unifiedfleet/api/v1/models"
 	chromeosLab "infra/unifiedfleet/api/v1/models/chromeos/lab"
+	ufsmfg "infra/unifiedfleet/api/v1/models/chromeos/manufacturing"
 )
 
 const (
@@ -1092,4 +1093,27 @@ func ValidModemTypeStr() []string {
 		ks = append(ks, k)
 	}
 	return ks
+}
+
+// StrToDevicePhase refers to a map between a string and the ManufacturingConfig
+// Phase type.
+var StrToDevicePhase = map[string]string{
+	"invalid": "PHASE_INVALID",
+	"evt":     "PHASE_EVT",
+	"evt2":    "PHASE_EVT2",
+	"dvt":     "PHASE_DVT",
+	"dvt2":    "PHASE_DVT2",
+	"pvt":     "PHASE_PVT",
+	"pvt2":    "PHASE_PVT2",
+	"pvt3":    "PHASE_PVT3",
+	"mp":      "PHASE_MP",
+}
+
+// ToUFSDevicePhase converts type string to a UFS attached device type enum.
+func ToUFSDevicePhase(devicePhase string) ufsmfg.ManufacturingConfig_Phase {
+	v, ok := StrToDevicePhase[devicePhase]
+	if !ok {
+		return ufsmfg.ManufacturingConfig_PHASE_INVALID
+	}
+	return ufsmfg.ManufacturingConfig_Phase(ufsmfg.ManufacturingConfig_Phase_value[v])
 }
