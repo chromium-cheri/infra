@@ -70,6 +70,29 @@
       "parentUuid": "fc209c60_81586d6a",
       "revId": "a296b919853542883726b0ec6ad4cfcc45509038",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3fd9c80b_5937793c",
+        "filename": "appengine/findit/handlers/code_coverage/process_coverage.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2022-09-14T09:25:13Z",
+      "side": 1,
+      "message": "Any reasons why we only update if the number is non zero?",
+      "range": {
+        "startLine": 470,
+        "startChar": 20,
+        "endLine": 470,
+        "endChar": 33
+      },
+      "revId": "a296b919853542883726b0ec6ad4cfcc45509038",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
