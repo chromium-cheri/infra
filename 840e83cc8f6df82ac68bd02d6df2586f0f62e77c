@@ -33,6 +33,24 @@
       "message": "generally I think there\u0027s no need to revert this CL (from my own perspective) as it\u0027s not wrong, just landing the other CL is good enough.",
       "revId": "840e83cc8f6df82ac68bd02d6df2586f0f62e77c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18e413f1_4fbfe4e4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2022-09-14T18:33:19Z",
+      "side": 1,
+      "message": "Ack.\n\nI had originally opened another CL (crrev.com/c/3893262), and I was asked through gChat to revert + resubmit. After I had done so, I got another message that they misunderstood the purpose of the 2nd CL and that the revert was ultimately unnecessary.",
+      "parentUuid": "3865fac2_f88c5017",
+      "revId": "840e83cc8f6df82ac68bd02d6df2586f0f62e77c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
