@@ -6,6 +6,7 @@ package storage
 
 import (
 	"context"
+	"fmt"
 	"regexp"
 	"strconv"
 	"strings"
@@ -15,7 +16,9 @@ import (
 
 	"infra/cros/dutstate"
 	"infra/cros/recovery/internal/components"
+	"infra/cros/recovery/internal/components/cros"
 	"infra/cros/recovery/internal/log"
+	"infra/cros/recovery/logger/metrics"
 	"infra/cros/recovery/tlw"
 )
 
@@ -349,6 +352,141 @@ func CheckStorageSMART(ctx context.Context, r components.Runner, storage *tlw.St
 		log.Debugf(ctx, "Audit Storage Smart: setting the dut state to :%s", string(dutstate.NeedsReplacement))
 		dut.State = dutstate.NeedsReplacement
 		return errors.Reason("audit storage smart: hardware state need replacement").Err()
+	}
+	return nil
+}
+
+// isItTimeToRunBadBlocksRO determines if it is time to run the RO
+// badblock again on this device.
+func isItTimeToRunBadBlocksRO(ctx context.Context, metrics metrics.Metrics) error {
+	// TODO: complete the implementation of this function using the
+	// information about when the last time RO bad-blocks was run for
+	// this device. This is captured by bug b/242584223. The default
+	// value of 'nil' returned here will cause the badblocks check to
+	// always be run. This does not have any affect on the correctness
+	// of badblocks audit, it just will execute the audit even when it
+	// is not required.
+	return nil
+}
+
+// isItTimeToRunBadBlocksRW determines if it is time to run the RW
+// badblock again on this device.
+func isItTimeToRunBadBlocksRW(ctx context.Context, metrics metrics.Metrics) error {
+	// TODO: complete the implementation of this function using the
+	// information about when the last time RW bad-blocks was run for
+	// this device. This is captured by bug b/242584223. The default
+	// value of 'nil' returned here will cause the badblocks check to
+	// always be run. This does not have any affect on the correctness
+	// of badblocks audit, it just will execute the audit even when it
+	// is not required.
+	return nil
+}
+
+// Commands for RO and RW badblock execution.
+var badBlockCommands = map[string]string{
+	"rw": "badblocks -e 100 -nsv -b 4096 %s",
+	"ro": "badblocks -e 100 -s -b 512 %s",
+}
+
+// runBadBlocksCheck executes the badblocks check on device.
+func runBadBlocksCheck(ctx context.Context, run components.Runner, timeout time.Duration, mainStorage string, badBlocksMode string) (string, error) {
+	if badBlockCommands[badBlocksMode] == "" {
+		return "", errors.Reason("run bad blocks check: unknown badblocks mode %q", badBlocksMode).Err()
+	}
+	badBlocksCmd := fmt.Sprintf(badBlockCommands[badBlocksMode], mainStorage)
+	log.Debugf(ctx, "Run Bad Blocks Check: executing command %q", badBlocksCmd)
+	cmdResult, err := run(ctx, timeout, badBlocksCmd)
+	if err != nil {
+		return "", errors.Annotate(err, "run bad blocks check").Err()
+	}
+	if cmdResult != "" {
+		// Following the logic from legacy repair, a non-empty result
+		// from execution of badblocks is not good.
+		log.Debugf(ctx, "Run Bad Blocks Check: non-empty result of badblocks command is %q", badBlocksCmd)
+		return cmdResult, errors.Reason("run bad blocks check: badblocks output is non empty: %q", cmdResult).Err()
+	}
+	return "", nil
+}
+
+// Possible modes for badblocks execution on the DUT.
+var badBlockModes = map[string]bool{
+	"auto": true,
+	"not":  true,
+	"rw":   true,
+	"ro":   true,
+}
+
+// CheckBadblocks executes the bad-blocks check on the storage device.
+// func CheckBadblocks(ctx context.Context, bbMode string, run components.Runner, metrics metrics.Metrics, timeoutRW time.Duration, timeoutRO time.Duration) (bool, error) {
+func CheckBadblocks(ctx context.Context, bbMode string, run components.Runner, storage *tlw.Storage, dut *tlw.Dut, metrics metrics.Metrics, timeoutRW time.Duration, timeoutRO time.Duration) error {
+	if !badBlockModes[bbMode] {
+		errors.Reason("audit storage badblocks: unknown badblocks mode %q", bbMode).Err()
+	}
+	if bbMode == "not" {
+		log.Debugf(ctx, "Audit Storage Badblocks: badblock mode : %q: skipping badblocks.", bbMode)
+		return nil
+	}
+	if bbMode == "auto" {
+		// We will determine the appropriate mode for badblocks
+		// ourselves.
+		if err := isItTimeToRunBadBlocksRO(ctx, metrics); err == nil {
+			bbMode = "ro"
+		}
+		// Here, we might end up overwriting bbMode after also setting
+		// it to "ro" above. This is intentional. The "rw" badblocks
+		// is a stronger check, and if it the right time for it, it
+		// will supercede any "ro" checks.
+		if err := isItTimeToRunBadBlocksRW(ctx, metrics); err == nil {
+			bbMode = "rw"
+		}
+	}
+	log.Debugf(ctx, "Audit Storage Badblocks: badblock mode is :%q", bbMode)
+	mainStorage, err := cros.DeviceMainStoragePath(ctx, run)
+	if err != nil {
+		return errors.Annotate(err, "audit storage badblocks").Err()
+	}
+	if mainStorage == "" {
+		log.Debugf(ctx, "Audit Storage Badblocks: path to main storage is empty, hence cannot run any type of badblocks check (non-critical).")
+		// We return without error if the path of main storage device
+		// is empty. This following the logic in legacy repair.
+		return nil
+	}
+	// TODO: (vkjoshi): We shouldn't have to create a new logger to
+	// pass to IsBootedFromExternalStorage. The method should be able
+	// to obtain the logger from ctx. This will be addressed in
+	// b/242570493. This function currently does not make use of the
+	// logger. Hence we are passing a value of nil. When this bug is
+	// resolve, we will not pass the logger at all.
+	usbBootErr := cros.IsBootedFromExternalStorage(ctx, run, nil)
+	if usbBootErr != nil {
+		log.Debugf(ctx, "Audit Storage Badblocks: not booted from USB device, RW badblocks on main storage cannot be done even if selected (non-critical).")
+	}
+	if usbBootErr == nil && bbMode == "rw" {
+		if out, err := runBadBlocksCheck(ctx, run, timeoutRW, mainStorage, bbMode); err != nil {
+			if out != "" {
+				storage.State = tlw.HardwareState_HARDWARE_NEED_REPLACEMENT
+				dut.State = dutstate.NeedsReplacement
+			}
+			return errors.Annotate(err, "audit storage badblocks").Err()
+		}
+		// TODO: (vkjoshi): record this execution of badblocks for RW
+		// as well as RO, since RO badblocks check is subset of RW
+		// badblocks check. This is being tracked in b/242584223. This
+		// does not have any affect on the correctness of badblocks
+		// audit, it will only avoid any unnecessary execution.
+	}
+	if bbMode == "ro" {
+		if out, err := runBadBlocksCheck(ctx, run, timeoutRO, mainStorage, bbMode); err != nil {
+			if out != "" {
+				storage.State = tlw.HardwareState_HARDWARE_NEED_REPLACEMENT
+				dut.State = dutstate.NeedsReplacement
+			}
+			return errors.Annotate(err, "audit storage badblocks").Err()
+		}
+		// TODO: (vkjoshi): record this execution of badblocks for
+		// RO. This is being tracked in b/242584223. This does not
+		// have any affect on the correctness of badblocks audit, it
+		// will only avoid any unnecessary execution.
 	}
 	return nil
 }
