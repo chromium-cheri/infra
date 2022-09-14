@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c2cd15f_f5cdd3c0",
+        "filename": "go/src/infra/tricium/appengine/backend/rpc_report_results.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-09-14T23:03:24Z",
+      "side": 1,
+      "message": "nit: I\u0027d increase it to warning",
+      "range": {
+        "startLine": 92,
+        "startChar": 4,
+        "endLine": 92,
+        "endChar": 9
+      },
+      "revId": "6ee9126a81684610b3201988a10358dd13e97539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cce97005_aabdf68c",
+        "filename": "go/src/infra/tricium/appengine/backend/rpc_report_results_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-09-14T23:03:24Z",
+      "side": 1,
+      "message": "Please update the test case name",
+      "range": {
+        "startLine": 198,
+        "startChar": 10,
+        "endLine": 198,
+        "endChar": 65
+      },
+      "revId": "6ee9126a81684610b3201988a10358dd13e97539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
