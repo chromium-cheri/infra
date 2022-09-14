@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dd65a8a3_447620a0",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/storage_execs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-09-14T03:18:26Z",
+      "side": 1,
+      "message": "Same, I have created helper functions that encapsulate the core logic of smart-info based audit as well as the badblocks based audit. \n\nThe call to these helper functions from repair is being done in the next CL in this chain.",
+      "parentUuid": "f377fb1e_7c209ec1",
+      "revId": "f23fe2ab04d9352338f5083a93c3fc531f8118a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c9760f98_2637b39f",
         "filename": "go/src/infra/cros/recovery/internal/execs/cros/storage_execs.go",
         "patchSetId": 5
@@ -48,6 +66,24 @@
       "writtenOn": "2022-08-23T19:04:48Z",
       "side": 1,
       "message": "Just noticed this, I don\u0027t see servo plan and any action to boot the device into usb. So assume this is a no-op action, as usbBootErr will be non-nil and bbMode is rw.",
+      "revId": "f23fe2ab04d9352338f5083a93c3fc531f8118a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75602f54_af46a238",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/storage_execs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-09-14T03:18:26Z",
+      "side": 1,
+      "message": "Thanks for pointing this out, Garry.\n\nI have done a bit of refactoring here. The core logic for smart-info based audit as well as the badblocks audit has been moved to helper functions. These functions will be called from the audit exec, as well as from the repair. \n\nThe call from repair has been deferred to the next CL in this CL chain. The overall changes were getting too much for a single CL, so I have split this into pieces. \n\nPlease let me know if this looks okay.",
+      "parentUuid": "c9760f98_2637b39f",
       "revId": "f23fe2ab04d9352338f5083a93c3fc531f8118a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
