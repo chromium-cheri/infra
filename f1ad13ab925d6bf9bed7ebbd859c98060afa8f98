@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2da4ca6c_5aec42cf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2022-09-14T08:16:18Z",
+      "side": 1,
+      "message": "This compiles and runs but I can\u0027t seem to access the HWID service locally through Dumper. Running into IAM issues. Also, not sure if this cron will be useful in Dev. We have to run it in Prod to get the full data.",
+      "revId": "f1ad13ab925d6bf9bed7ebbd859c98060afa8f98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
