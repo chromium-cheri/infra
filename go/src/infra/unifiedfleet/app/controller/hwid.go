@@ -30,12 +30,16 @@ const cacheAge = time.Hour
 // 3. If HWID server data available, cache into datastore and return data.
 // 4. If server fails, return expired datastore data if present. If not, return
 // nil and error.
-func GetHwidData(ctx context.Context, c hwid.ClientInterface, hwid string) (data *ufspb.HwidData, err error) {
+func GetHwidData(ctx context.Context, hwid string) (data *ufspb.HwidData, err error) {
 	defer func() {
 		if r := recover(); r != nil {
 			err = errors.Reason("Recovered from %v\n%s", r, debug.Stack()).Err()
 		}
 	}()
+	hwidClient, err := GetHwidClient(ctx)
+	if err != nil {
+		return nil, err
+	}
 
 	hwidEnt, err := configuration.GetHwidData(ctx, hwid)
 	if err != nil && !util.IsNotFoundError(err) {
@@ -49,7 +53,7 @@ func GetHwidData(ctx context.Context, c hwid.ClientInterface, hwid string) (data
 
 	hwidServerOk := rand.Float32() < config.Get(ctx).GetHwidServiceTrafficRatio()
 	if hwidServerOk && (hwidEnt == nil || cacheExpired) {
-		hwidEntNew, err := fetchHwidData(ctx, c, hwid)
+		hwidEntNew, err := fetchHwidData(ctx, hwidClient, hwid)
 		if err != nil {
 			logging.Warningf(ctx, "Error fetching HWID server data: %s", err)
 		}
