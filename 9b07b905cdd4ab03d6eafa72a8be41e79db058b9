@@ -16,6 +16,63 @@
       "message": "Otabek, this CL is a part of the change for storage audit.\n\nI needed to refactor the smart audit logic so that it can also be called from repair. \n\nIn this CL, I have moved most of the smart-info based audit to the helper function in components so that it can be called from the audit exec, as well as during repair.\n\nCan you please review this? ",
       "revId": "9b07b905cdd4ab03d6eafa72a8be41e79db058b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c07f8d2a_a263a84d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-09-14T16:59:38Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "9b07b905cdd4ab03d6eafa72a8be41e79db058b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3773474_889ade38",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/storage/storage_checks.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-09-14T16:59:38Z",
+      "side": 1,
+      "message": "do we want to call it as annotate message `AuditStorageSMART`?",
+      "range": {
+        "startLine": 325,
+        "startChar": 5,
+        "endLine": 325,
+        "endChar": 22
+      },
+      "revId": "9b07b905cdd4ab03d6eafa72a8be41e79db058b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f263a1b_687caccd",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/storage_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-09-14T16:59:38Z",
+      "side": 1,
+      "message": "nit: is it possible to print previous and new state of storage for logging to quickly understand process?",
+      "revId": "9b07b905cdd4ab03d6eafa72a8be41e79db058b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
