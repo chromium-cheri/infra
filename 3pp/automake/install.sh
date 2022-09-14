@@ -13,3 +13,24 @@ PREFIX="$1"
   --prefix "$PREFIX" \
   --host "$CROSS_TRIPLE"
 make install -j $(nproc)
+
+mkdir -p "$PREFIX/build-support"
+cat > "$PREFIX/build-support/setup-hook.py" << EOF
+def setup(exe):
+  import os
+
+  def activate_pkg(exe) -> bool:
+    ctx = exe.current_context
+    if (aclocal := ctx.pkg.joinpath('share', 'aclocal')).is_dir():
+      print(aclocal)
+      if path := exe.env.get('ACLOCAL_PATH'):
+        exe.env['ACLOCAL_PATH'] = os.path.pathsep.join([path, str(aclocal)])
+      else:
+        exe.env['ACLOCAL_PATH'] = str(aclocal)
+    return True
+
+  exe.add_hook('activatePkg', activate_pkg)
+  pass
+
+setup(exe)
+EOF
