@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13eab1f1_4b872281",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-09-14T03:18:36Z",
+      "side": 1,
+      "message": "Otabek, this is the last CL in the CL chain for storage audit. Here, the smart-info as well as badblocks based audit is being done after the repair. \n\nCan you please review this? ",
+      "revId": "35b1bdff9ca9bb06623ceb88e22eb92cc6467aa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
