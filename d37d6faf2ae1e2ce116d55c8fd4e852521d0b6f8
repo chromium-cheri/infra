@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3091e0ac_c38fccd7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-09-14T03:18:07Z",
+      "side": 1,
+      "message": "Otabek, this CL is a part of the change for storage audit.\n\nI needed to refactor the smart audit logic so that it can also be called from repair. \n\nIn this CL, I have moved the helper function to components. The next CLs in this chain then modify this further. \n\nCan you please review this? ",
+      "revId": "d37d6faf2ae1e2ce116d55c8fd4e852521d0b6f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
