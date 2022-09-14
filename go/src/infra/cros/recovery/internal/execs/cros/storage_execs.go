@@ -8,6 +8,7 @@ import (
 	"context"
 	"strconv"
 	"strings"
+	"time"
 
 	"go.chromium.org/luci/common/errors"
 
@@ -21,6 +22,19 @@ import (
 func auditStorageSMARTExec(ctx context.Context, info *execs.ExecInfo) error {
 	if err := storage.CheckStorageSMART(ctx, info.DefaultRunner(), info.GetChromeos().GetStorage(), info.RunArgs.DUT); err != nil {
 		return errors.Annotate(err, "audit storage smart").Err()
+	}
+	return nil
+}
+
+// auditStorageBadblocksExec confirms that it is able to audit storage
+// using badblocks, and mark the DUT if it needs replacement.
+func auditStorageBadblocksExec(ctx context.Context, info *execs.ExecInfo) error {
+	argsMap := info.GetActionArgs(ctx)
+	bbMode := argsMap.AsString(ctx, "badblocks_mode", "auto")
+	timeoutRO := argsMap.AsDuration(ctx, "rw_badblocks_timeout", 5400, time.Second)
+	timeoutRW := argsMap.AsDuration(ctx, "ro_badblocks_timeout", 3600, time.Second)
+	if err := storage.CheckBadblocks(ctx, bbMode, info.DefaultRunner(), info.GetChromeos().GetStorage(), info.RunArgs.DUT, info.RunArgs.Metrics, timeoutRW, timeoutRO); err != nil {
+		return errors.Annotate(err, "audit storage bad blocks").Err()
 	}
 	return nil
 }
