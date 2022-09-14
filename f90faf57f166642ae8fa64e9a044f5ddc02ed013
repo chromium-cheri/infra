@@ -16,6 +16,23 @@
       "message": "LGTM, let try to merge and see if that is not causing anything",
       "revId": "f90faf57f166642ae8fa64e9a044f5ddc02ed013",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83a3b07f_51ba5e4c",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_usb.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-09-14T22:12:31Z",
+      "side": 1,
+      "message": "please add example of output when driver is good.",
+      "revId": "f90faf57f166642ae8fa64e9a044f5ddc02ed013",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
