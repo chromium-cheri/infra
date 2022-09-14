@@ -35,6 +35,11 @@ from waterfall import waterfall_config
 
 # The regex to extract the build id from the url path.
 _BUILD_ID_REGEX = re.compile(r'.*/build/(\d+)$')
+_ALLOWED_PROJECTS_FOR_LOW_COVERAGE_WARNING = ['chromium/src']
+_ROBOT_COMMENT_LINE_CHANGE_THRESHOLD = 10
+_ROBOT_COMMENT_COVERAGE_THRESHOLD = 50
+_MINIMUM_DESIRED_UNIT_TEST_COVERAGE = 75
+_CHROMIUM_GOB_HOST = 'chromium-review.googlesource.com'
 
 
 def _AddDependencyToManifest(path, url, revision,
@@ -499,12 +504,41 @@ class ProcessCodeCoverageData(BaseHandler):
                 entity.data_unit))
         return entity
 
+      def _AddRobotCommentForLowCoverage(entity, files_with_existing_comments):
+        url = 'https://%s/changes/%d/revisions/%d/review' % (
+            _CHROMIUM_GOB_HOST, patch.change, patch.patchset)
+        msg = ('Incremental Coverage (Unit Tests) '
+               'for this file is %.1f %% which is below the bar(%d %%). '
+               'Please add tests for uncovered lines.')
+        robot_comments = {}
+        for percentage in entity.incremental_percentages_unit:
+          if percentage.path in files_with_existing_comments:
+            continue
+          coverage = (percentage.covered_lines * 100.0) / percentage.total_lines
+          if (percentage.total_lines > _ROBOT_COMMENT_LINE_CHANGE_THRESHOLD and
+              coverage < _ROBOT_COMMENT_COVERAGE_THRESHOLD):
+            robot_comments[percentage.path] = [{
+                'line':
+                    0,  # file level comment
+                'message':
+                    msg % (coverage, _MINIMUM_DESIRED_UNIT_TEST_COVERAGE),
+                'robot_id':
+                    'Chromium Coverage Checker',
+                'robot_run_id':
+                    '%s~%d~%d' % (patch.project, patch.change, patch.patchset)
+            }]
+        data = {'robot_comments': robot_comments}
+        headers = {'Content-Type': 'application/json; charset=UTF-8'}
+        FinditHttpClient().Post(url, str(data), headers=headers)
+
       entity = yield PresubmitCoverageData.GetAsync(
           server_host=patch.host, change=patch.change, patchset=patch.patchset)
       # Update/Create entity with unit test coverage fields populated
       # if mimic_builder represents a unit tests only builder.
       if mimic_builder.endswith('_unit'):
         entity = _GetEntityForUnit(entity)
+        #TODO(pasthana): this should be done asynchronously
+        _MayBeAddRobotCommentToChange(entity)
       else:
         entity = _GetEntity(entity)
       yield entity.put_async()
@@ -652,3 +686,6 @@ class ProcessCodeCoverageData(BaseHandler):
 
   def HandleGet(self):
     return self.HandlePost()  # For local testing purpose.
+
+
+# /coverage/task/process-data/build/8805638384091893217
