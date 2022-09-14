@@ -196,6 +196,15 @@ message VM {
 
     // Ownership information of the host like ResourceGroup, Security level etc.
     OwnershipData ownership = 16;
+
+    // Number of CPUs
+    int32 cpu_cores = 17;
+
+    // Amount of memory in bytes assigned
+    int64 memory = 18;
+
+    // Disk Capacity in bytes assigned
+    int64 storage = 19;
 }
 
 // OSVersion refers to the version of Operating System
