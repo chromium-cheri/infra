@@ -22,6 +22,30 @@
       },
       "revId": "e2bdc11c723a146682ad46f0d61d41891f25d153",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6e589f5_1c0c9091",
+        "filename": "go/src/infra/unifiedfleet/app/controller/hwid.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2022-09-14T21:28:46Z",
+      "side": 0,
+      "message": "Makes sense. I changed the refactor. Not sure if it\u0027s actually better but I wanted to remove unnecessarily wrapping the methods when the code is already easy enough to follow.",
+      "parentUuid": "0e0f037f_e8251222",
+      "range": {
+        "startLine": 33,
+        "startChar": 38,
+        "endLine": 33,
+        "endChar": 61
+      },
+      "revId": "e2bdc11c723a146682ad46f0d61d41891f25d153",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
