@@ -16,6 +16,46 @@
       "message": "Garry, I have addressed the review comment. \n\nI have refactored the code to create helper functions, and these are being called from the exec, as well as from the repair logic in the next CL in this chain. \n\nCan you please review this? ",
       "revId": "86e3aabd59cbaa59a3b78bd79d9ae8defecbad74",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "773d8945_5565e46a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-09-14T17:09:30Z",
+      "side": 1,
+      "message": "sorry add one comment as function used in another cl.",
+      "revId": "86e3aabd59cbaa59a3b78bd79d9ae8defecbad74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "582afabe_8d94984b",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/storage/storage_checks.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-09-14T17:09:30Z",
+      "side": 1,
+      "message": "i think it is better to create simple type and use it for internal switch and expouse for usage as string force to look inside always to try to understand the code before call it. also please add description for each mode.",
+      "range": {
+        "startLine": 421,
+        "startChar": 41,
+        "endLine": 421,
+        "endChar": 54
+      },
+      "revId": "86e3aabd59cbaa59a3b78bd79d9ae8defecbad74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
