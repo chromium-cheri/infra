@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96f08218_03aa8239",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-09-14T03:18:17Z",
+      "side": 1,
+      "message": "Otabek, this CL is a part of the change for storage audit.\n\nI needed to refactor the smart audit logic so that it can also be called from repair. \n\nIn this CL, I have moved most of the smart-info based audit to the helper function in components so that it can be called from the audit exec, as well as during repair.\n\nCan you please review this? ",
+      "revId": "9b07b905cdd4ab03d6eafa72a8be41e79db058b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
