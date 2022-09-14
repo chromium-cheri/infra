@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3747e921_a86883b3",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_usb.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1163784
+      },
+      "writtenOn": "2022-09-14T19:36:36Z",
+      "side": 1,
+      "message": "I understand that a single result value is easier to understand, but I think that it makes more sense in this case to return a bool and an error. The vendor and model files should always exist, so if we are unable to read them it is a real problem and we should return an error, regardless of what USB drive we are looking for. If the device does not support SMART, it is not an error, we just want the function to return false to indicate that.",
+      "parentUuid": "757f31d1_5a8e0a1f",
+      "range": {
+        "startLine": 51,
+        "startChar": 88,
+        "endLine": 51,
+        "endChar": 92
+      },
+      "revId": "ffb6c412e09f6aef4c9f1a44848082b013ea1bfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "eae000ef_c0c06180",
         "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_usb.go",
         "patchSetId": 2
@@ -37,6 +61,30 @@
       "writtenOn": "2022-09-09T18:01:24Z",
       "side": 1,
       "message": "i think it need to be splitted as if we have error then we annotate it and if the vendor id not mentioed then we need generate error like errors.Reason(\"get usb drive vendor on dut failed: vendor is not specified\").Err()\n\t}",
+      "range": {
+        "startLine": 56,
+        "startChar": 1,
+        "endLine": 58,
+        "endChar": 2
+      },
+      "revId": "ffb6c412e09f6aef4c9f1a44848082b013ea1bfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "abb79b01_c278df93",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_usb.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1163784
+      },
+      "writtenOn": "2022-09-14T19:36:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eae000ef_c0c06180",
       "range": {
         "startLine": 56,
         "startChar": 1,
@@ -60,6 +108,30 @@
       "writtenOn": "2022-09-09T18:01:24Z",
       "side": 1,
       "message": "error messages should not finished with period(.) at the end as that is part of final error message. mostle final message looks like list of messages separated with `:`",
+      "range": {
+        "startLine": 61,
+        "startChar": 72,
+        "endLine": 61,
+        "endChar": 73
+      },
+      "revId": "ffb6c412e09f6aef4c9f1a44848082b013ea1bfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62577208_b462d19c",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_usb.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1163784
+      },
+      "writtenOn": "2022-09-14T19:36:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "140d86a0_6aac7dc9",
       "range": {
         "startLine": 61,
         "startChar": 72,

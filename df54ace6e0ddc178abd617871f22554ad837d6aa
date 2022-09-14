@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6fe57b79_24ec2321",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_usb.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1163784
+      },
+      "writtenOn": "2022-09-14T19:36:36Z",
+      "side": 1,
+      "message": "gofmt separates these with a newline between them. gofmt is part of the preupload check so I\u0027m not sure it makes sense to force it to be a single block.",
+      "parentUuid": "92eee1ec_f0eb1464",
+      "revId": "df54ace6e0ddc178abd617871f22554ad837d6aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "54a7a23d_7061fef5",
         "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_usb.go",
         "patchSetId": 1
@@ -48,6 +66,30 @@
       "writtenOn": "2022-09-09T18:01:24Z",
       "side": 1,
       "message": "probably that need to be move it to cal function as in future it can be extendend for more",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 35
+      },
+      "revId": "df54ace6e0ddc178abd617871f22554ad837d6aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41c2916e_9119e9ed",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_usb.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1163784
+      },
+      "writtenOn": "2022-09-14T19:36:36Z",
+      "side": 1,
+      "message": "Moved to using a map of vendor to model pairings. Any new drives that support smart can be added to the map.",
+      "parentUuid": "54a7a23d_7061fef5",
       "range": {
         "startLine": 42,
         "startChar": 0,
