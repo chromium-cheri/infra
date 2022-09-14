@@ -33,6 +33,29 @@
       "message": "LGTM % comment",
       "revId": "7a977739c0d6b2abf37ec88d7ccad41bd0648708",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e36eb337_ebfae2e8",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/machine_lse.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-09-14T21:29:15Z",
+      "side": 1,
+      "message": "sorry mark this as -1 in case you submit it before my comment.\n\nCould you add example value for all these fields? e.g. max value, min value. Why they\u0027re int64 not enum if there\u0027re only certain grades of cpu_cores/memory/storage, i.e. not any arbitrary value is valid. If this assumption is not true, could you also add it to comment?",
+      "range": {
+        "startLine": 200,
+        "startChar": 0,
+        "endLine": 207,
+        "endChar": 23
+      },
+      "revId": "7a977739c0d6b2abf37ec88d7ccad41bd0648708",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
