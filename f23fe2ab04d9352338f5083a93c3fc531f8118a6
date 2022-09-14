@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b47d717_02008241",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/storage_execs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-09-14T20:43:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd65a8a3_447620a0",
+      "revId": "f23fe2ab04d9352338f5083a93c3fc531f8118a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c9760f98_2637b39f",
@@ -84,6 +102,24 @@
       "side": 1,
       "message": "Thanks for pointing this out, Garry.\n\nI have done a bit of refactoring here. The core logic for smart-info based audit as well as the badblocks audit has been moved to helper functions. These functions will be called from the audit exec, as well as from the repair. \n\nThe call from repair has been deferred to the next CL in this CL chain. The overall changes were getting too much for a single CL, so I have split this into pieces. \n\nPlease let me know if this looks okay.",
       "parentUuid": "c9760f98_2637b39f",
+      "revId": "f23fe2ab04d9352338f5083a93c3fc531f8118a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7791345_9efe70bf",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/storage_execs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-09-14T20:43:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "75602f54_af46a238",
       "revId": "f23fe2ab04d9352338f5083a93c3fc531f8118a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
