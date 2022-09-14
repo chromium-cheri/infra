@@ -93,6 +93,30 @@
       },
       "revId": "a296b919853542883726b0ec6ad4cfcc45509038",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a639efea_44e4f9d3",
+        "filename": "appengine/findit/handlers/code_coverage/process_coverage.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1423280
+      },
+      "writtenOn": "2022-09-14T19:41:30Z",
+      "side": 1,
+      "message": "This is a mistake, we don\u0027t need this check. Removed",
+      "parentUuid": "3fd9c80b_5937793c",
+      "range": {
+        "startLine": 470,
+        "startChar": 20,
+        "endLine": 470,
+        "endChar": 33
+      },
+      "revId": "a296b919853542883726b0ec6ad4cfcc45509038",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
