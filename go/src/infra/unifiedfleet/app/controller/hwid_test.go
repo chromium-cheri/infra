@@ -154,11 +154,7 @@ func TestGetHwidData(t *testing.T) {
 	ctx = useTestingCfg(ctx)
 	datastore.GetTestable(ctx).Consistent(true)
 
-	es, err := external.GetServerInterface(ctx)
-	if err != nil {
-		t.Fatalf("Failed to get server interface: %s", err)
-	}
-	client, err := es.NewHwidClientInterface(ctx)
+	client, err := GetHwidClient(ctx)
 	if err != nil {
 		t.Fatalf("Failed to get fake hwid client interface: %s", err)
 	}
@@ -184,7 +180,7 @@ func TestGetHwidData(t *testing.T) {
 			t.Fatalf("fakeUpdateHwidData failed: %s", err)
 		}
 		want := mockHwidData()
-		got, err := GetHwidData(ctx, client, id)
+		got, err := GetHwidData(ctx, id)
 		if err != nil {
 			t.Fatalf("GetHwidData failed: %s", err)
 		}
@@ -233,7 +229,7 @@ func TestGetHwidData(t *testing.T) {
 				},
 			},
 		}
-		got, err := GetHwidData(ctx, client, id)
+		got, err := GetHwidData(ctx, id)
 		if err != nil {
 			t.Fatalf("GetHwidData failed: %s", err)
 		}
@@ -267,7 +263,7 @@ func TestGetHwidData(t *testing.T) {
 			t.Fatalf("UpdateHwidData failed: %s", err)
 		}
 		want := mockHwidDataNoServer()
-		got, err := GetHwidData(ctx, client, id)
+		got, err := GetHwidData(ctx, id)
 		if err != nil {
 			t.Fatalf("GetHwidData failed: %s", err)
 		}
@@ -290,7 +286,7 @@ func TestGetHwidData(t *testing.T) {
 
 		// Test method and get data from server.
 		want := mockHwidData()
-		got, err := GetHwidData(ctx, client, id)
+		got, err := GetHwidData(ctx, id)
 		if err != nil {
 			t.Fatalf("GetHwidData failed: %s", err)
 		}
@@ -361,7 +357,7 @@ func TestGetHwidData(t *testing.T) {
 		// Calling GetHwidData should immediately cache new data into datastore
 		// and return the new data.
 		want := mockHwidData()
-		got, err := GetHwidData(ctx, client, id)
+		got, err := GetHwidData(ctx, id)
 		if err != nil {
 			t.Fatalf("GetHwidData failed: %s", err)
 		}
@@ -388,7 +384,7 @@ func TestGetHwidData(t *testing.T) {
 	})
 
 	t.Run("no data in datastore and hwid server errors", func(t *testing.T) {
-		got, err := GetHwidData(ctx, client, "test-err")
+		got, err := GetHwidData(ctx, "test-err")
 		if err != nil {
 			t.Fatalf("GetHwidData unknown error: %s", err)
 		}
@@ -403,7 +399,7 @@ func TestGetHwidData(t *testing.T) {
 		}
 		trafficCtx := config.Use(ctx, cfgLst)
 
-		got, err := GetHwidData(trafficCtx, client, "test-no-data")
+		got, err := GetHwidData(trafficCtx, "test-no-data")
 		if err != nil {
 			t.Fatalf("GetHwidData unknown error: %s", err)
 		}
