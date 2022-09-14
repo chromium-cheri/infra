@@ -71,6 +71,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6ff36d1_85c258b1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-09-14T22:44:55Z",
+      "side": 1,
+      "message": "Got it, thanks",
+      "parentUuid": "59aab891_7ab4f3a7",
+      "revId": "b786579e950150d7a55ba5fa2295a9fb62560b99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ad2407a7_5f46c589",
@@ -84,6 +102,30 @@
       "writtenOn": "2022-09-13T22:16:20Z",
       "side": 1,
       "message": "Can you add a test to make sure this line is covered? Otherwise, the coverage check will fail.  You can add into the api_common_test.py - ApiCommonTests.test_build_to_dict",
+      "range": {
+        "startLine": 290,
+        "startChar": 5,
+        "endLine": 290,
+        "endChar": 38
+      },
+      "revId": "b786579e950150d7a55ba5fa2295a9fb62560b99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "475f6535_85d220be",
+        "filename": "appengine/cr-buildbucket/legacy/api_common.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-09-14T22:44:55Z",
+      "side": 1,
+      "message": "Thanks; done.",
+      "parentUuid": "ad2407a7_5f46c589",
       "range": {
         "startLine": 290,
         "startChar": 5,
