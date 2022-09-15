@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6fbcb42_47fbdb22",
+        "filename": "appengine/monorail/flaskregisterpages.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-09-15T21:05:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "02fd3132_bf358164",
+      "revId": "1fbb788c8ef67963b10da45e8a95ed6a011ba507",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "936473e5_45d53834",
@@ -31,6 +49,30 @@
       "writtenOn": "2022-07-12T00:13:19Z",
       "side": 1,
       "message": "not needed",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 46
+      },
+      "revId": "1fbb788c8ef67963b10da45e8a95ed6a011ba507",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72dfe57e_35609a82",
+        "filename": "appengine/monorail/flaskregisterpages.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-09-15T21:05:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "936473e5_45d53834",
       "range": {
         "startLine": 9,
         "startChar": 0,
