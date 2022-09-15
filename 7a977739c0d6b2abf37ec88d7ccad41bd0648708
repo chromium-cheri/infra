@@ -38,6 +38,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "95572517_6ece1bf7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 13
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2022-09-15T19:42:34Z",
+      "side": 1,
+      "message": "Added the doc to the CL description",
+      "parentUuid": "6148d1f7_5bf00a4d",
+      "revId": "7a977739c0d6b2abf37ec88d7ccad41bd0648708",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "dccb8669_23cc3172",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 13
