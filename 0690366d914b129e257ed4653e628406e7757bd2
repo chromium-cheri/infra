@@ -49,6 +49,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "04558a31_3eb37d62",
+        "filename": "go/src/infra/unifiedfleet/app/controller/rack.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-09-15T01:38:39Z",
+      "side": 1,
+      "message": "I\u0027m not sure I get the question here...what other validation you want to take? currently realm check is the only check but I\u0027d rather prefer it to be a helper function.\n\nWhat\u0027s \"putting realm in the context\"? as must-have-realm is different for different functions, and the rack\u0027s realm is different for different entity. Do you suggest to put must-have-realm to context?",
+      "parentUuid": "177e653c_dcc51661",
+      "range": {
+        "startLine": 407,
+        "startChar": 11,
+        "endLine": 407,
+        "endChar": 42
+      },
+      "revId": "0690366d914b129e257ed4653e628406e7757bd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "76eaeebd_8b77bf48",
         "filename": "go/src/infra/unifiedfleet/app/controller/rack.go",
         "patchSetId": 3
@@ -60,6 +84,30 @@
       "writtenOn": "2022-09-15T01:16:28Z",
       "side": 1,
       "message": "Consider `errors.Annotate(err, \"validate old rack %q\", oldName).Err()`.",
+      "range": {
+        "startLine": 408,
+        "startChar": 36,
+        "endLine": 408,
+        "endChar": 66
+      },
+      "revId": "0690366d914b129e257ed4653e628406e7757bd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae07f511_b6a4f1a5",
+        "filename": "go/src/infra/unifiedfleet/app/controller/rack.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-09-15T01:38:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "76eaeebd_8b77bf48",
       "range": {
         "startLine": 408,
         "startChar": 36,
