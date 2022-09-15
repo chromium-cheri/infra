@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c01e6124_7e29f6c0",
+        "filename": "go/src/infra/unifiedfleet/app/controller/rack.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-09-15T02:53:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c05e745e_e46552be",
+      "range": {
+        "startLine": 399,
+        "startChar": 1,
+        "endLine": 404,
+        "endChar": 2
+      },
+      "revId": "0690366d914b129e257ed4653e628406e7757bd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "177e653c_dcc51661",
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "I\u0027m not sure I get the question here...what other validation you want to take? currently realm check is the only check but I\u0027d rather prefer it to be a helper function.\n\nWhat\u0027s \"putting realm in the context\"? as must-have-realm is different for different functions, and the rack\u0027s realm is different for different entity. Do you suggest to put must-have-realm to context?",
       "parentUuid": "177e653c_dcc51661",
+      "range": {
+        "startLine": 407,
+        "startChar": 11,
+        "endLine": 407,
+        "endChar": 42
+      },
+      "revId": "0690366d914b129e257ed4653e628406e7757bd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5aa4a8dd_891aae5d",
+        "filename": "go/src/infra/unifiedfleet/app/controller/rack.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-09-15T02:53:00Z",
+      "side": 1,
+      "message": "This was my idea:\n\nhttps://chromium-review.googlesource.com/c/infra/infra/+/3897500\n\nI was also wondering exactly how realms work and whether they are usually passed through the context or not.\n\nI\u0027m going to mark this comment resolved since I don\u0027t think it\u0027s on the critical path for this CL.",
+      "parentUuid": "04558a31_3eb37d62",
       "range": {
         "startLine": 407,
         "startChar": 11,

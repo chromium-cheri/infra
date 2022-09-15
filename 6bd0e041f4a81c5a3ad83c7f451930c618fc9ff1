@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0cfe9160_f05f7a0e",
+        "filename": "go/src/infra/unifiedfleet/app/controller/rack.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-09-15T02:53:00Z",
+      "side": 1,
+      "message": "Nit: sentence is incomplete.",
+      "range": {
+        "startLine": 399,
+        "startChar": 4,
+        "endLine": 399,
+        "endChar": 42
+      },
+      "revId": "6bd0e041f4a81c5a3ad83c7f451930c618fc9ff1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
