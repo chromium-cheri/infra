@@ -46,6 +46,30 @@
       },
       "revId": "eff99392b356d8ebdc59ffce0dc2b2724876c186",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "473aed6b_12800c99",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/machine_lse.proto",
+        "patchSetId": 14
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2022-09-15T19:45:10Z",
+      "side": 1,
+      "message": "I forgot to hit reply.\n\nI reached out to the browser labs team, and they confirmed that they want arbitrary values for these fields (as opposed to enums). Please let me know if that\u0027s fine with you too.",
+      "parentUuid": "1cdfaf29_8f5992fc",
+      "range": {
+        "startLine": 200,
+        "startChar": 0,
+        "endLine": 207,
+        "endChar": 23
+      },
+      "revId": "eff99392b356d8ebdc59ffce0dc2b2724876c186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
