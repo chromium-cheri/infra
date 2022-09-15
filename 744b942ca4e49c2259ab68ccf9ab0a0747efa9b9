@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fc05caf_157dc20e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-09-15T19:01:28Z",
+      "side": 1,
+      "message": "LGTM with a minor suggestion. ",
+      "revId": "744b942ca4e49c2259ab68ccf9ab0a0747efa9b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47553854_dc84330b",
+        "filename": "go/src/infra/unifiedfleet/app/model/configuration/hwid.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-09-15T19:01:28Z",
+      "side": 1,
+      "message": "Perhaps we can drop this empty line.",
+      "revId": "744b942ca4e49c2259ab68ccf9ab0a0747efa9b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
