@@ -95,6 +95,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4871e25_3eecbba4",
+        "filename": "go/src/infra/unifiedfleet/app/controller/rack.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-09-15T01:16:28Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7e72a179_023e4c11",
+      "range": {
+        "startLine": 398,
+        "startChar": 0,
+        "endLine": 404,
+        "endChar": 2
+      },
+      "revId": "5bbe5cc2938483610df038889018d6c4d63ecd6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "962798ca_923f521b",
@@ -167,6 +191,30 @@
       "side": 1,
       "message": "wrapped error in line #434.",
       "parentUuid": "3690d694_48173b12",
+      "range": {
+        "startLine": 425,
+        "startChar": 10,
+        "endLine": 425,
+        "endChar": 14
+      },
+      "revId": "5bbe5cc2938483610df038889018d6c4d63ecd6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41ee66f9_cf72f171",
+        "filename": "go/src/infra/unifiedfleet/app/controller/rack.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-09-15T01:16:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "514b96e9_eb9fcf24",
       "range": {
         "startLine": 425,
         "startChar": 10,

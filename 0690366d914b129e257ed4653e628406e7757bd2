@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee21e7ba_1edb0aaf",
+        "filename": "go/src/infra/unifiedfleet/app/controller/rack.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-09-15T01:16:28Z",
+      "side": 1,
+      "message": "I think these two blocks are in the wrong order. If we encounter an error, then `oldRack` will definitely be nil.\n\nAlso, if we successfully determine that the old rack does *not* exist, will `err` be nil or a specific non-nil value?",
+      "range": {
+        "startLine": 399,
+        "startChar": 1,
+        "endLine": 404,
+        "endChar": 2
+      },
+      "revId": "0690366d914b129e257ed4653e628406e7757bd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "177e653c_dcc51661",
+        "filename": "go/src/infra/unifiedfleet/app/controller/rack.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-09-15T01:16:28Z",
+      "side": 1,
+      "message": "For `validateRenameRack`, do we need any information about the `oldRack` besides the realm?\n\nCan we change the function signature to just take the realm directly?\n\nAlternatively, can we put the realm in the context?",
+      "range": {
+        "startLine": 407,
+        "startChar": 11,
+        "endLine": 407,
+        "endChar": 42
+      },
+      "revId": "0690366d914b129e257ed4653e628406e7757bd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76eaeebd_8b77bf48",
+        "filename": "go/src/infra/unifiedfleet/app/controller/rack.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-09-15T01:16:28Z",
+      "side": 1,
+      "message": "Consider `errors.Annotate(err, \"validate old rack %q\", oldName).Err()`.",
+      "range": {
+        "startLine": 408,
+        "startChar": 36,
+        "endLine": 408,
+        "endChar": 66
+      },
+      "revId": "0690366d914b129e257ed4653e628406e7757bd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
