@@ -16,6 +16,24 @@
       "message": "IMO it will be better to deduce the values in this map directly from the proto enum. Ex:ufsmfg.ManufacturingConfig_PHASE_INVALID.String()",
       "revId": "f3997466fea7f6dc62976ebaf30d4aae4ca3657c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fe4e460_f7315bde",
+        "filename": "go/src/infra/unifiedfleet/app/util/input.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 1101,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2022-09-15T22:45:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "68bc13fa_35a34da6",
+      "revId": "f3997466fea7f6dc62976ebaf30d4aae4ca3657c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
