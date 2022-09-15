@@ -69,6 +69,24 @@
       "parentUuid": "9aa239a4_d4b8eab9",
       "revId": "6e43452e038f45b0f4f544dfc954f263892da882",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c23aa6d_1d87248e",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/pubsub_component.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2022-09-15T19:11:37Z",
+      "side": 1,
+      "message": "Sounds good to me, I think this is a good solution for now until we get more information on the failures. If it looks like it\u0027s a common issue due to a mistake i made in the code I would be in favor of having it return the error later on rather than just logging.",
+      "parentUuid": "69bfc8c4_294c6430",
+      "revId": "6e43452e038f45b0f4f544dfc954f263892da882",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
