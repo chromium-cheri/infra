@@ -196,6 +196,15 @@ message VM {
 
     // Ownership information of the host like ResourceGroup, Security level etc.
     OwnershipData ownership = 16;
+
+    // Number of CPUs. Can be any arbitrary value (eg. cpu_cores = 8)
+    int32 cpu_cores = 17;
+
+    // Amount of memory in bytes assigned. Can be any arbitrary value (eg. memory = 8 000 000)
+    int64 memory = 18;
+
+    // Disk Capacity in bytes assigned. Can be any arbitrary value (eg. storage = 512 000 000 000)
+    int64 storage = 19;
 }
 
 // OSVersion refers to the version of Operating System
