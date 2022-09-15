@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e31f6ed7_8e27df4e",
+        "filename": "go/src/infra/unifiedfleet/app/controller/rack.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-09-15T01:06:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad2adfe4_0ff73cb3",
+      "range": {
+        "startLine": 400,
+        "startChar": 14,
+        "endLine": 400,
+        "endChar": 17
+      },
+      "revId": "5bbe5cc2938483610df038889018d6c4d63ecd6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0de80df3_a891de98",
@@ -64,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "997a2b42_efa0a355",
+        "filename": "go/src/infra/unifiedfleet/app/controller/rack.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-09-15T01:06:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "962798ca_923f521b",
+      "revId": "5bbe5cc2938483610df038889018d6c4d63ecd6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3690d694_48173b12",
@@ -89,6 +131,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "514b96e9_eb9fcf24",
+        "filename": "go/src/infra/unifiedfleet/app/controller/rack.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-09-15T01:06:34Z",
+      "side": 1,
+      "message": "wrapped error in line #434.",
+      "parentUuid": "3690d694_48173b12",
+      "range": {
+        "startLine": 425,
+        "startChar": 10,
+        "endLine": 425,
+        "endChar": 14
+      },
+      "revId": "5bbe5cc2938483610df038889018d6c4d63ecd6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "79071aea_541c2068",
         "filename": "go/src/infra/unifiedfleet/app/controller/rack_test.go",
         "patchSetId": 1
@@ -100,6 +166,24 @@
       "writtenOn": "2022-09-14T23:23:40Z",
       "side": 1,
       "message": "Please update the commit message to document the fact that we\u0027re changing this behavior too.",
+      "revId": "5bbe5cc2938483610df038889018d6c4d63ecd6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6aa59051_b5a6becd",
+        "filename": "go/src/infra/unifiedfleet/app/controller/rack_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 920,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-09-15T01:06:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79071aea_541c2068",
       "revId": "5bbe5cc2938483610df038889018d6c4d63ecd6f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
