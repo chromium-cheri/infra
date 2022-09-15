@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03e8084a_549253fb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2022-09-15T12:19:07Z",
+      "side": 1,
+      "message": "lgtm % nit",
+      "revId": "85ba1dc4ffd76cdc477a8dd60a0bc285e96d5536",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b8ef89c_be6d70a9",
+        "filename": "appengine/findit/handlers/code_coverage/process_coverage.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 553,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2022-09-15T12:19:07Z",
+      "side": 1,
+      "message": "nit: The return value of this is a dict, however |files_with_existing_comments| in |_AddRobotCommentForLowCoverage| indicates it\u0027s a sequence like type. Would suggest sending a sequence like object to the method for readability.",
+      "range": {
+        "startLine": 553,
+        "startChar": 33,
+        "endLine": 553,
+        "endChar": 62
+      },
+      "revId": "85ba1dc4ffd76cdc477a8dd60a0bc285e96d5536",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
