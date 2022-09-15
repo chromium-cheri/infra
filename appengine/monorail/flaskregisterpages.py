@@ -4,6 +4,7 @@
 # https://developers.google.com/open-source/licenses/bsd
 """This file sets up all the urls for monorail pages."""
 
+from framework import csp_report
 import logging
 import settings
 
@@ -242,6 +243,13 @@ class ServletRegistry(object):
       return flask.redirect(url)
 
     return flaskapp_project_redirect
+
+  def RegisterCspUrl(self):
+    flaskapp_csp = flask.Flask(__name__)
+    flaskapp_csp.add_url_rule(
+        '/', view_func=csp_report.postCsp, methods=['POST'])
+
+    return flaskapp_csp
 
   def RegisterProjectUrls(self, service):
     flaskapp_project = flask.Flask(__name__)
