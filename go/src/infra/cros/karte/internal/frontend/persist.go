@@ -105,7 +105,7 @@ func (*karteFrontend) persistActionRangeImpl(ctx context.Context, client bqPersi
 		return nil, status.Errorf(codes.Aborted, "persist action range impl: failed to build query: %s", err)
 	}
 
-	const stride = 1000
+	const stride = 100 * 1000 * 1000
 
 	logging.Infof(ctx, "Beginning to insert record to bigquery")
 
