@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5bf6a363_6299c2f6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-09-16T22:18:50Z",
+      "side": 1,
+      "message": "LGTM % comment",
+      "revId": "701619a403606020af9f325eda8ac595389b666b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3341434b_309fa578",
+        "filename": "go/src/infra/cros/karte/internal/frontend/persist.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-09-16T22:18:50Z",
+      "side": 1,
+      "message": "please add details why 10_000_000 used. maybe link to the bug. could we use single number instead multiplication?",
+      "range": {
+        "startLine": 108,
+        "startChar": 1,
+        "endLine": 108,
+        "endChar": 33
+      },
+      "revId": "701619a403606020af9f325eda8ac595389b666b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
