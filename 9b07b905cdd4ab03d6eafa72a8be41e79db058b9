@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2a9a881_64732f5c",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/storage/storage_checks.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-09-16T23:51:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d3773474_889ade38",
+      "range": {
+        "startLine": 325,
+        "startChar": 5,
+        "endLine": 325,
+        "endChar": 22
+      },
+      "revId": "9b07b905cdd4ab03d6eafa72a8be41e79db058b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2f263a1b_687caccd",
@@ -71,6 +95,24 @@
       "writtenOn": "2022-09-14T16:59:38Z",
       "side": 1,
       "message": "nit: is it possible to print previous and new state of storage for logging to quickly understand process?",
+      "revId": "9b07b905cdd4ab03d6eafa72a8be41e79db058b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75df8f61_dc68aebc",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/storage_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-09-16T23:51:28Z",
+      "side": 1,
+      "message": "Done.\n\nI have added statement to log the initial and final storage and dut states within the function \"AuditStorageSMART\". This will enable the states to be logged no matter where this function is called from - whether this exec, or from any other place.",
+      "parentUuid": "2f263a1b_687caccd",
       "revId": "9b07b905cdd4ab03d6eafa72a8be41e79db058b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
