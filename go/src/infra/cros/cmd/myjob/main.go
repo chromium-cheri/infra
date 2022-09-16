@@ -19,6 +19,7 @@ func newApplication() *cli.Application {
 		Title: "cros myjob CLI",
 		Commands: []*subcommands.Command{
 			subcommands.CmdHelp,
+			getCmdRelease(),
 		},
 	}
 }
