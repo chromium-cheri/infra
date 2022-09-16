@@ -34,6 +34,24 @@
       "parentUuid": "f9312032_5da69b8b",
       "revId": "4e71ac97f38a2cadeaf7773af2d6defd763b7645",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d83e3ec3_35288ab0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1541237
+      },
+      "writtenOn": "2022-09-16T19:40:01Z",
+      "side": 1,
+      "message": "Everything here looks reasonable, but I agree that a quick GVC walkthrough would be useful for the Go code.",
+      "parentUuid": "a070ab26_958182c8",
+      "revId": "4e71ac97f38a2cadeaf7773af2d6defd763b7645",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
