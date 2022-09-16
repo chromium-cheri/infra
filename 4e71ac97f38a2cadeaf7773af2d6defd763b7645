@@ -16,6 +16,24 @@
       "message": "Spin, spin, spin the Wheel of Code Review! Welcome to our Go codebase.",
       "revId": "4e71ac97f38a2cadeaf7773af2d6defd763b7645",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a070ab26_958182c8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1326157
+      },
+      "writtenOn": "2022-09-16T19:33:40Z",
+      "side": 1,
+      "message": "Lmk if it would be preferable to do a lil GVC walkthrough of the code. Go code may be unfamiliar to y\u0027all; I\u0027m uses a third-party Go library with some unique idioms (`subcommands`); and mocking shell command output in Go is shockingly cursed.",
+      "parentUuid": "f9312032_5da69b8b",
+      "revId": "4e71ac97f38a2cadeaf7773af2d6defd763b7645",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
