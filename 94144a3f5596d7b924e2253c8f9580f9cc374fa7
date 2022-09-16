@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "743bb076_73604363",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-09-16T04:02:10Z",
+      "side": 1,
+      "message": "Two asks:\n1. Can we have a link to the analysis details page in LUCI bisection for each analysis we are showing\n2. Can we have some indication of the LUCI Bisection status if there is an analysis for the failure but it is still in progress/nothing found\n\nThese can be follow up CLs if they are a bit more complicated, but I think these are important missing features.",
+      "revId": "94144a3f5596d7b924e2253c8f9580f9cc374fa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
