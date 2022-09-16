@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ab94dfb_a7d11f7b",
+        "filename": "go/src/infra/unifiedfleet/app/util/osutil/exporting_adapter.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 759,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-09-16T00:47:10Z",
+      "side": 1,
+      "message": "What is the difference between attributes and labels?",
+      "range": {
+        "startLine": 758,
+        "startChar": 3,
+        "endLine": 759,
+        "endChar": 24
+      },
+      "revId": "9674adc43f73928dc170d0115789ba58290419c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
