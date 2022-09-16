@@ -16,6 +16,24 @@
       "message": "Two asks:\n1. Can we have a link to the analysis details page in LUCI bisection for each analysis we are showing\n2. Can we have some indication of the LUCI Bisection status if there is an analysis for the failure but it is still in progress/nothing found\n\nThese can be follow up CLs if they are a bit more complicated, but I think these are important missing features.",
       "revId": "94144a3f5596d7b924e2253c8f9580f9cc374fa7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f04198ed_bde2a0d4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-09-16T04:14:53Z",
+      "side": 1,
+      "message": "For \n1. I actually planned to link to the analysis detail page once we populate the culprit information there. At the moment, it would be a bit confusing for the sheriffs if we show the culprit and when they click on the link to the detail page, there is no culprit information there. So yes, it is in plan.\n\n2. At the moment, heuristic analysis is very fast and most likely come together with the analysis data and will be displayed. Do you mean we should inform the sheriffs even if the heuristic analysis could not find anything? Or do you mean we we should display \"Being verified\" for heuristic suspects when the culprit verification is running?",
+      "parentUuid": "743bb076_73604363",
+      "revId": "94144a3f5596d7b924e2253c8f9580f9cc374fa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
