@@ -549,6 +549,9 @@ func AdaptToV1DutSpec(data *ufspb.ChromeOSDeviceData) (dut *inventory.DeviceUnde
 	if data.GetLabConfig().GetChromeosMachineLse().GetDeviceLse().GetLabstation() != nil {
 		return adaptV2LabstationToV1DutSpec(data)
 	}
+	if data.GetLabConfig().GetChromeosMachineLse().GetDeviceLse().GetDevboard() != nil {
+		return adaptV2DevboardToV1DutSpec(data)
+	}
 	panic("We should never reach here!")
 }
 
@@ -704,6 +707,59 @@ func adaptV2LabstationToV1DutSpec(data *ufspb.ChromeOSDeviceData) (*inventory.De
 			Hostname:     &hostname,
 			Attributes:   attrs,
 			Labels:       labels,
+		},
+	}
+	return deviceUnderTest, nil
+}
+
+func adaptV2DevboardToV1DutSpec(data *ufspb.ChromeOSDeviceData) (*inventory.DeviceUnderTest, error) {
+	lse := data.GetLabConfig()
+	machine := data.GetMachine()
+	devboard := lse.GetChromeosMachineLse().GetDeviceLse().GetDevboard()
+	servo := devboard.GetServo()
+	sn := machine.GetSerialNumber()
+	var attrs attributes
+	attrs.
+		append("serial_number", sn).
+		append("servo_host", servo.GetServoHostname()).
+		append("servod_docker", servo.GetDockerContainerName()).
+		append("servo_port", fmt.Sprintf("%v", servo.GetServoPort())).
+		append("servo_serial", servo.GetServoSerial()).
+		append("servo_type", servo.GetServoType()).
+		append("servo_setup", servo.GetServoSetup().String()[len("SERVO_SETUP_"):]).
+		append("servo_fw_channel", servo.GetServoFwChannel().String()[len("SERVO_FW_"):])
+
+	if machine.GetDevboard() != nil {
+		if andreiBoard := machine.GetDevboard().GetAndreiboard(); andreiBoard != nil {
+			attrs.append("devboard_type", "andreiboard")
+			attrs.append("ultradebug_serial", andreiBoard.GetUltradebugSerial())
+		}
+		if icetower := machine.GetDevboard().GetIcetower(); icetower != nil {
+			attrs.append("devboard_type", "icetower")
+			attrs.append("fingerprint_id", icetower.GetFingerprintId())
+		}
+	}
+	osType := inventory.SchedulableLabels_OS_TYPE_CROS
+	labels := &inventory.SchedulableLabels{
+		OsType: &osType,
+	}
+	setDutPools(labels, devboard.GetPools())
+	setDutState(labels, data.GetDutState())
+	setManufacturingConfig(labels, data.GetManufacturingConfig())
+	setHwidData(labels, data.GetHwidData())
+
+	id := machine.GetName()
+	hostname := lse.GetName()
+	hwid := machine.GetChromeosMachine().GetHwid()
+	deviceUnderTest := &inventory.DeviceUnderTest{
+		Common: &inventory.CommonDeviceSpecs{
+			Id:           &id,
+			SerialNumber: &sn,
+			Hostname:     &hostname,
+			Attributes:   attrs,
+			Labels:       labels,
+			// Duplicating hwid here for populating hwid to swarming dimensions in internal-print-bot-info
+			Hwid: &hwid,
 		},
 	}
 	return deviceUnderTest, nil
