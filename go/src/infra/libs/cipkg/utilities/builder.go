@@ -10,8 +10,35 @@ import (
 	"os/exec"
 )
 
+type builderPackage struct {
+	cipkg.Package
+	locked bool
+}
+
+func (p *builderPackage) EnsureRLock() error {
+	if p.locked {
+		return nil
+	}
+	if err := p.RLock(); err != nil {
+		return err
+	}
+	p.locked = true
+	return nil
+}
+
+func (p *builderPackage) EnsureRUnlock() error {
+	if !p.locked {
+		return nil
+	}
+	if err := p.RUnlock(); err != nil {
+		return err
+	}
+	p.locked = false
+	return nil
+}
+
 type Builder struct {
-	pkgs    []cipkg.Package
+	pkgs    []*builderPackage
 	added   map[string]struct{}
 	storage cipkg.Storage
 }
@@ -39,7 +66,7 @@ func (b *Builder) Add(pkg cipkg.Package) error {
 		}
 	}
 
-	b.pkgs = append(b.pkgs, pkg)
+	b.pkgs = append(b.pkgs, &builderPackage{Package: pkg})
 	b.added[id] = struct{}{}
 	return nil
 }
@@ -49,8 +76,8 @@ func (b *Builder) BuildAll(builder func(cipkg.Package) error) error {
 		// if package has been built, we don't need to build it again - but we still
 		// need to RLock the package since its content may be used by others.
 		if ok, _ := pkg.Available(); ok {
-			if err := pkg.RLock(); err != nil {
-				return fmt.Errorf("failed to acquire read lock for package: %#v: %w", pkg.Derivation(), err)
+			if err := pkg.EnsureRLock(); err != nil {
+				return fmt.Errorf("failed to acquire read lock for package: %#v: %w", pkg.Derivation().ID(), err)
 			}
 			continue
 		}
@@ -58,8 +85,8 @@ func (b *Builder) BuildAll(builder func(cipkg.Package) error) error {
 		if err := pkg.Build(builder); err != nil {
 			return fmt.Errorf("failed to build package : %#v: %w", pkg.Derivation(), err)
 		}
-		if err := pkg.RLock(); err != nil {
-			return fmt.Errorf("failed to acquire read lock for package: %#v: %w", pkg.Derivation(), err)
+		if err := pkg.EnsureRLock(); err != nil {
+			return fmt.Errorf("failed to acquire read lock for package: %#v: %w", pkg.Derivation().ID(), err)
 		}
 	}
 
@@ -69,8 +96,8 @@ func (b *Builder) BuildAll(builder func(cipkg.Package) error) error {
 	// last accessed timestamp and pruning is based on a reasonable TTL, this is
 	// highly unlikely. And even if it's happened, we can retry the process.
 	for _, pkg := range b.pkgs {
-		if err := pkg.RUnlock(); err != nil {
-			return fmt.Errorf("failed to release read lock for package: %#v: %w", pkg.Derivation(), err)
+		if err := pkg.EnsureRUnlock(); err != nil {
+			return fmt.Errorf("failed to release read lock for package: %#v: %w", pkg.Derivation().ID(), err)
 		}
 	}
 	return nil
