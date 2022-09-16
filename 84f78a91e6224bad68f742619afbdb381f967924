@@ -16,6 +16,24 @@
       "message": "Discussed earlier today. I believe that nobody needs this and nobody has used it any time recently.",
       "revId": "84f78a91e6224bad68f742619afbdb381f967924",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ef12f3f_babe15c9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-09-16T16:50:47Z",
+      "side": 1,
+      "message": "Thank you. I looked at the response of rpc and I don\u0027t feel like it leaking too much information. Probably just the existence of the internal project if that\u0027s the security concern you are talking about.\n\nHowever, I think the Results rpc is more concerning as it will return the actual comment data back. Should we delete Results RPC as well?",
+      "parentUuid": "010a8aa2_ce9a41e0",
+      "revId": "84f78a91e6224bad68f742619afbdb381f967924",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
