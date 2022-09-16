@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7cc1e0a_91eb11fe",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/src/gofindit_result.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-09-16T00:17:38Z",
+      "side": 1,
+      "message": "It seems the review titles are not populated in datastore for some reasons. It needs to be investigated, but I think it\u0027s good to have a fallback to the URL",
+      "revId": "2da3ced9b31185b27d0950183b865c290b47888d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
