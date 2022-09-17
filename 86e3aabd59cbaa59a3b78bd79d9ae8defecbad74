@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "baf852b3_169d5e2e",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/storage/storage_checks.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-09-17T22:39:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df80a3bf_10ab5818",
+      "revId": "86e3aabd59cbaa59a3b78bd79d9ae8defecbad74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b23581cd_b6529b7f",
@@ -65,6 +83,30 @@
       "writtenOn": "2022-09-14T20:43:00Z",
       "side": 1,
       "message": "Maybe rename to auditModes? Trying to avoid future reader confuse this with `badBlocksMode` in above function context, which expect to only accept value of `rw` and `ro`.",
+      "range": {
+        "startLine": 412,
+        "startChar": 4,
+        "endLine": 412,
+        "endChar": 17
+      },
+      "revId": "86e3aabd59cbaa59a3b78bd79d9ae8defecbad74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfca2baf_c6bf921c",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/storage/storage_checks.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-09-17T22:39:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b23581cd_b6529b7f",
       "range": {
         "startLine": 412,
         "startChar": 4,
@@ -98,6 +140,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed9ba451_328b322a",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/storage/storage_checks.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-09-17T22:39:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "582afabe_8d94984b",
+      "range": {
+        "startLine": 421,
+        "startChar": 41,
+        "endLine": 421,
+        "endChar": 54
+      },
+      "revId": "86e3aabd59cbaa59a3b78bd79d9ae8defecbad74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "93ad5859_70b17540",
@@ -111,6 +177,30 @@
       "writtenOn": "2022-09-14T20:43:00Z",
       "side": 1,
       "message": "Consider make a them a struct(e.g. CheckBadblockRequest) given the number of args you need to pass here?",
+      "range": {
+        "startLine": 36,
+        "startChar": 39,
+        "endLine": 36,
+        "endChar": 162
+      },
+      "revId": "86e3aabd59cbaa59a3b78bd79d9ae8defecbad74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5bb67dae_e7e4650b",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/storage_execs.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-09-17T22:39:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "93ad5859_70b17540",
       "range": {
         "startLine": 36,
         "startChar": 39,
