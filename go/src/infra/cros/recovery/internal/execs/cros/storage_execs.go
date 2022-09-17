@@ -59,7 +59,7 @@ func auditStorageSMARTExec(ctx context.Context, info *execs.ExecInfo) error {
 		log.Debugf(ctx, "Detected issue with storage on the DUT")
 		info.GetChromeos().GetStorage().State = tlw.HardwareState_HARDWARE_NEED_REPLACEMENT
 		log.Debugf(ctx, "Audit Storage Smart: setting the dut state to :%s", string(dutstate.NeedsReplacement))
-		info.RunArgs.DUT.State = dutstate.NeedsReplacement
+		info.GetDut().State = dutstate.NeedsReplacement
 		return errors.Reason("audit storage smart: hardware state need replacement").Err()
 	}
 	return nil
