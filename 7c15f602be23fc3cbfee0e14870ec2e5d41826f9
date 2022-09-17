@@ -16,6 +16,24 @@
       "message": "I can\u0027t be a reviewer. I am CL co-author.",
       "revId": "7c15f602be23fc3cbfee0e14870ec2e5d41826f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a14eaa8e_d743d0f6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-09-17T05:06:18Z",
+      "side": 1,
+      "message": "Although technically, I suppose, I just rebased it, resolved a merge conflict, and updated the commit message. I still think I\u0027m technically a co-author.",
+      "parentUuid": "485c8c41_14e52dab",
+      "revId": "7c15f602be23fc3cbfee0e14870ec2e5d41826f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
