@@ -18,6 +18,29 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "d178e1ae_bf608c17",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-09-19T17:35:49Z",
+      "side": 1,
+      "message": "please specify that is devices storage.",
+      "range": {
+        "startLine": 167,
+        "startChar": 9,
+        "endLine": 167,
+        "endChar": 16
+      },
+      "revId": "ed7b21c24cada7e9510c43ccf7adeae9b68d7bc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "dfba2a30_c25196cb",
@@ -61,6 +84,52 @@
         "startChar": 5,
         "endLine": 459,
         "endChar": 15
+      },
+      "revId": "ed7b21c24cada7e9510c43ccf7adeae9b68d7bc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eaf3321e_d630fc22",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/storage/storage_checks.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-09-19T17:35:49Z",
+      "side": 1,
+      "message": "please print err as it can tell why it is not time to run ro(read-only) run.",
+      "range": {
+        "startLine": 468,
+        "startChar": 2,
+        "endLine": 468,
+        "endChar": 3
+      },
+      "revId": "ed7b21c24cada7e9510c43ccf7adeae9b68d7bc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f66b3e87_02ad89b3",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/storage/storage_checks.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-09-19T17:35:49Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 475,
+        "startChar": 2,
+        "endLine": 475,
+        "endChar": 3
       },
       "revId": "ed7b21c24cada7e9510c43ccf7adeae9b68d7bc9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
