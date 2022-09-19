@@ -96,6 +96,24 @@ func connectToWiFiNetwork(ctx context.Context, info *execs.ExecInfo) error {
 	return nil
 }
 
+func resetPublicKey(ctx context.Context, info *execs.ExecInfo) error {
+	actionArgs := info.GetActionArgs(ctx)
+	if !actionArgs.Has("public_key_file") {
+		return errors.Reason("invalid number of arguments: adb public key location is required").Err()
+	}
+	if !actionArgs.Has("public_key") {
+		return errors.Reason("invalid number of arguments: adb public key is required").Err()
+	}
+	serialNumber := info.GetAndroid().GetSerialNumber()
+	publicKeyFile := actionArgs.AsString(ctx, "public_key_file", "")
+	publicKey := actionArgs.AsString(ctx, "public_key", "")
+	err := adb.ResetADBDPublicKey(ctx, newRunner(info), info.NewLogger(), serialNumber, publicKeyFile, publicKey)
+	if err != nil {
+		return errors.Annotate(err, "reset public key").Err()
+	}
+	return nil
+}
+
 func init() {
 	execs.Register("android_restart_adbd_as_root", restartADBDAsRoot)
 	execs.Register("android_dut_reset", resetDutExec)
@@ -103,4 +121,5 @@ func init() {
 	execs.Register("android_wait_for_online_dut", waitTillDutOnlineExec)
 	execs.Register("android_enable_wifi", enableWiFi)
 	execs.Register("android_connect_wifi_network", connectToWiFiNetwork)
+	execs.Register("android_reset_public_key", resetPublicKey)
 }
