@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f9c4d6d9_3afa485e",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/extended_gs_client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-09-19T22:55:20Z",
+      "side": 1,
+      "message": "nit: sorry i mean something like gs package as you doing some adjustment for that. please disregards if that is planning to be extend only fo rspecific cases which cannot be used outside networkhook project.",
+      "parentUuid": "38cdc9d7_0059a54f",
+      "revId": "824cea6543f7450684b8ddd37f43db3f468b5040",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ac8e29f2_ab6153e9",
         "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/extended_gs_client.go",
         "patchSetId": 1
