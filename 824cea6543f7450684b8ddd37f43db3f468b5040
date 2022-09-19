@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "38cdc9d7_0059a54f",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/extended_gs_client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-09-19T21:16:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f05a6c9c_b6debc30",
+      "revId": "824cea6543f7450684b8ddd37f43db3f468b5040",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ac8e29f2_ab6153e9",
@@ -48,6 +66,30 @@
       "writtenOn": "2022-09-19T20:56:38Z",
       "side": 1,
       "message": "maybe create a separate type for matching codes or add description to describe possible values to return?",
+      "range": {
+        "startLine": 37,
+        "startChar": 44,
+        "endLine": 37,
+        "endChar": 49
+      },
+      "revId": "824cea6543f7450684b8ddd37f43db3f468b5040",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c127a41d_fc294002",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/extended_gs_client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-09-19T21:16:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac8e29f2_ab6153e9",
       "range": {
         "startLine": 37,
         "startChar": 44,
