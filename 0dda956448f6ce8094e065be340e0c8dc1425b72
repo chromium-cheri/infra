@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1fd0aba_8832f092",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-09-19T22:52:08Z",
+      "side": 1,
+      "message": "please provide more details how does the changes tested.",
+      "range": {
+        "startLine": 10,
+        "startChar": 5,
+        "endLine": 10,
+        "endChar": 11
+      },
+      "revId": "0dda956448f6ce8094e065be340e0c8dc1425b72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b0b298c_246dc6fc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-09-19T22:52:08Z",
+      "side": 1,
+      "message": "LGTM % comment",
+      "revId": "0dda956448f6ce8094e065be340e0c8dc1425b72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6b67207_fff311c3",
+        "filename": "go/src/infra/cros/recovery/internal/components/android/adb/adb.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-09-19T22:52:08Z",
+      "side": 1,
+      "message": "can we have cascade execution with error for more reading. also for complicated command is good to add small description as details. like\n```\ncmd :\u003d fmt.Sprintf(\"adb -s %s shell cat %s | grep %q\", serialNumber, publicKeyFile, publicKey)\nif _, err :\u003d run(ctx, time.Minute, cmd); err \u003d\u003d nil {\n      log.Debugf(\"adb public vendor key is present: %q\", serialNumber)\n      return nil\n}\ncmd \u003d fmt.Sprintf(\"adb -s %s shell echo %q \u003e\u003e %s\", serialNumber, publicKey, publicKeyFile)\n _, err \u003d run(ctx, time.Minute, cmd)\nreturn errors.Annotate(err, \"reset adb public key\").Err()\n```\n\nsorry for coding in comment.",
+      "revId": "0dda956448f6ce8094e065be340e0c8dc1425b72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3bd5f488_5ebee7be",
+        "filename": "go/src/infra/cros/recovery/internal/execs/android/dut_reset_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-09-19T22:52:08Z",
+      "side": 1,
+      "message": "i think first part of error describe the place it triggered and then the message to describe the functionality. i think in that case it would be like `reset public key: path to public key is not provided by argument public_key_file`\n\n\none more maybe it is good to read the  value and the to check of existing of it? like\n```\npublicKeyFile :\u003d actionArgs.AsString(ctx, \"public_key_file\", \"\")\nif publicKeyFile \u003d\u003d \"\" {\n  return error...\n} \n```",
+      "range": {
+        "startLine": 102,
+        "startChar": 24,
+        "endLine": 102,
+        "endChar": 51
+      },
+      "revId": "0dda956448f6ce8094e065be340e0c8dc1425b72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48245a17_1af5443f",
+        "filename": "go/src/infra/cros/recovery/internal/execs/android/dut_reset_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-09-19T22:52:08Z",
+      "side": 1,
+      "message": "i think annotate will annotate if error is exist otherwise return nil so the it can be simplified to \n```\nerr :\u003d adb.ResetADBDPublicKey....\nreturn errors.Annotate(err, \"reset public key\").Err()\n```",
+      "range": {
+        "startLine": 111,
+        "startChar": 1,
+        "endLine": 114,
+        "endChar": 11
+      },
+      "revId": "0dda956448f6ce8094e065be340e0c8dc1425b72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
