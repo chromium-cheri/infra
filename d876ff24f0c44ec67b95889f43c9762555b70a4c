@@ -56,6 +56,30 @@
       },
       "revId": "d876ff24f0c44ec67b95889f43c9762555b70a4c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "313e165e_08f96f9d",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1792,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-09-19T17:55:19Z",
+      "side": 1,
+      "message": "Indeed!\n\nI have increased the timeout to 7500.\n\nAll other timeouts for this task add up to 1930. This when added to the max among RW and RO badblocks timeout (5400) comes out to be 7330. I have bumped it up to 7500.\n\nDoes this look reasonable?",
+      "parentUuid": "d2e5b9f1_b560817f",
+      "range": {
+        "startLine": 1789,
+        "startChar": 4,
+        "endLine": 1792,
+        "endChar": 51
+      },
+      "revId": "d876ff24f0c44ec67b95889f43c9762555b70a4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
