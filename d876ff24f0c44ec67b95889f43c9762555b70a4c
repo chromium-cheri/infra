@@ -16,6 +16,29 @@
       "message": "I have addressed the review comments. I will submit this CL once its parent CLs get submitted. ",
       "revId": "d876ff24f0c44ec67b95889f43c9762555b70a4c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2e5b9f1_b560817f",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1792,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-09-19T16:43:14Z",
+      "side": 1,
+      "message": "Do we want to do RW within this repair action? If so probably need to adjust timeout of the action here, given the bad block timeout \u003e\u003d action timeout.",
+      "range": {
+        "startLine": 1789,
+        "startChar": 4,
+        "endLine": 1792,
+        "endChar": 51
+      },
+      "revId": "d876ff24f0c44ec67b95889f43c9762555b70a4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
