@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "97f6ba4d_ebf851e6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2022-09-20T01:06:54Z",
+      "side": 1,
+      "message": "I validated that the action does not break DUT when public key is present. If public key is missing, repair process will try to restore the key before rebooting the device. If it fails, nothing can be done here and DUT must be restored manually.",
+      "parentUuid": "b1fd0aba_8832f092",
+      "range": {
+        "startLine": 10,
+        "startChar": 5,
+        "endLine": 10,
+        "endChar": 11
+      },
+      "revId": "0dda956448f6ce8094e065be340e0c8dc1425b72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "4b0b298c_246dc6fc",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -58,6 +82,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d01cf027_3e3ffa7f",
+        "filename": "go/src/infra/cros/recovery/internal/components/android/adb/adb.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2022-09-20T01:06:54Z",
+      "side": 1,
+      "message": "If a public key was restored, we also want to log that the key is present at the end of action. The code in CL already does it. I added two comments to make the code a bit more readable. Please refer to my comment below regarding shielding nil values vs relying on the underlying code.\n\nAdditionally, `err \u003d\u003d nil` checks should follow go/go-style/best-practices#signal-boost since they are less common.",
+      "parentUuid": "f6b67207_fff311c3",
+      "revId": "0dda956448f6ce8094e065be340e0c8dc1425b72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3bd5f488_5ebee7be",
@@ -81,6 +123,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c53330b_37cfda7e",
+        "filename": "go/src/infra/cros/recovery/internal/execs/android/dut_reset_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2022-09-20T01:06:54Z",
+      "side": 1,
+      "message": "Good idea. Done. Thanks!",
+      "parentUuid": "3bd5f488_5ebee7be",
+      "range": {
+        "startLine": 102,
+        "startChar": 24,
+        "endLine": 102,
+        "endChar": 51
+      },
+      "revId": "0dda956448f6ce8094e065be340e0c8dc1425b72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "48245a17_1af5443f",
@@ -94,6 +160,30 @@
       "writtenOn": "2022-09-19T22:52:08Z",
       "side": 1,
       "message": "i think annotate will annotate if error is exist otherwise return nil so the it can be simplified to \n```\nerr :\u003d adb.ResetADBDPublicKey....\nreturn errors.Annotate(err, \"reset public key\").Err()\n```",
+      "range": {
+        "startLine": 111,
+        "startChar": 1,
+        "endLine": 114,
+        "endChar": 11
+      },
+      "revId": "0dda956448f6ce8094e065be340e0c8dc1425b72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ebe35a0_b4745bcf",
+        "filename": "go/src/infra/cros/recovery/internal/execs/android/dut_reset_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2022-09-20T01:06:54Z",
+      "side": 1,
+      "message": "It is a good practice to shield the nil value from accidental (mis)use. Nil checks are common/idiomatic in Golang. It does not complicate the code. For example, a person who is not familiar with the luci errors module will have to check whether the nil value is properly handled or not in the underlying code.",
+      "parentUuid": "48245a17_1af5443f",
       "range": {
         "startLine": 111,
         "startChar": 1,
