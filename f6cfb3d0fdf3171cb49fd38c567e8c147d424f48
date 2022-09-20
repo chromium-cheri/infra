@@ -33,6 +33,24 @@
       "message": "Nit: seems there is an extra space before \"enc\" on this line.",
       "revId": "f6cfb3d0fdf3171cb49fd38c567e8c147d424f48",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9396c1a_2a9327fb",
+        "filename": "go/src/infra/unifiedfleet/app/config/config.cfg",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2022-09-20T20:27:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "11826f18_0a75e0da",
+      "revId": "f6cfb3d0fdf3171cb49fd38c567e8c147d424f48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
