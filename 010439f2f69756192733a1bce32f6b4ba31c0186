@@ -1,0 +1,129 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbcfa2ef_3b8de339",
+        "filename": "go/src/infra/tools/pkgbuild/cmd/edge/application.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-09-20T00:16:37Z",
+      "side": 1,
+      "message": "It\u0027s not directly related to this CL, but do we stop as soon as one package has an error? IMO it might be better to try to build any remaining packages (that don\u0027t require the error package as a dependency) ... though we\u0027d still want to annotate the error in the final output somehow.",
+      "revId": "010439f2f69756192733a1bce32f6b4ba31c0186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "010e4b72_78f4ad61",
+        "filename": "go/src/infra/tools/pkgbuild/cmd/edge/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-09-20T00:16:37Z",
+      "side": 1,
+      "message": "I wonder if we should use logging.Fatalf() in all these cases to reduce code duplication?",
+      "revId": "010439f2f69756192733a1bce32f6b4ba31c0186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61f3e362_22deca1c",
+        "filename": "go/src/infra/tools/pkgbuild/pkg/spec/from_spec.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-09-20T00:16:37Z",
+      "side": 1,
+      "message": "Is there a more descriptive name we could use for this field?",
+      "range": {
+        "startLine": 37,
+        "startChar": 1,
+        "endLine": 37,
+        "endChar": 12
+      },
+      "revId": "010439f2f69756192733a1bce32f6b4ba31c0186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11f258fd_de034b10",
+        "filename": "go/src/infra/tools/pkgbuild/pkg/spec/from_spec.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-09-20T00:16:37Z",
+      "side": 1,
+      "message": "Comment that the package names are returned in sorted order? (I think this is good as it makes the execution deterministic)",
+      "revId": "010439f2f69756192733a1bce32f6b4ba31c0186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f33bd1f4_7461b9de",
+        "filename": "go/src/infra/tools/pkgbuild/pkg/spec/from_spec.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-09-20T00:16:37Z",
+      "side": 1,
+      "message": "Should we also set _3PP_TOOL_PLATFORM? (full list of environment vars is in spec.proto)",
+      "revId": "010439f2f69756192733a1bce32f6b4ba31c0186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6bc860a_d388bd11",
+        "filename": "go/src/infra/tools/pkgbuild/pkg/spec/from_spec.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-09-20T00:16:37Z",
+      "side": 1,
+      "message": "More comments would help.",
+      "revId": "010439f2f69756192733a1bce32f6b4ba31c0186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa32d3ce_f3bc39ad",
+        "filename": "go/src/infra/tools/pkgbuild/pkg/spec/from_spec.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-09-20T00:16:37Z",
+      "side": 1,
+      "message": "Same here, it\u0027s mostly straightforward but some comments would help tie together what\u0027s happening here.",
+      "revId": "010439f2f69756192733a1bce32f6b4ba31c0186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
