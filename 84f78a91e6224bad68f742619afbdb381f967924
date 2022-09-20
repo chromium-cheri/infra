@@ -34,6 +34,24 @@
       "parentUuid": "010a8aa2_ce9a41e0",
       "revId": "84f78a91e6224bad68f742619afbdb381f967924",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e90ae9fe_71dac63a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-09-20T03:08:23Z",
+      "side": 1,
+      "message": "That\u0027s a good point -- the Results RPC should also be unnecessary at this time, as Results are either posted to Gerrit or visible on the build page.\n\nWDYT about deleting that RPC method in a separate CL, so that it\u0027s easier to revert if it turns out one of these methods is actually needed (unexpectedly)?",
+      "parentUuid": "9ef12f3f_babe15c9",
+      "revId": "84f78a91e6224bad68f742619afbdb381f967924",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
