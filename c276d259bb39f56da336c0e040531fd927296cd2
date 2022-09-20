@@ -69,6 +69,24 @@
       "parentUuid": "23b57211_b68d3182",
       "revId": "c276d259bb39f56da336c0e040531fd927296cd2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "340c1702_472f9117",
+        "filename": "go/src/infra/cros/cmd/myjob/run_base.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1326157
+      },
+      "writtenOn": "2022-09-20T22:59:37Z",
+      "side": 1,
+      "message": "okay _technically_ #2 actually creates a Command object and then runs the method Command.Run().",
+      "parentUuid": "5a25c722_0640ef43",
+      "revId": "c276d259bb39f56da336c0e040531fd927296cd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
