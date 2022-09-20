@@ -818,8 +818,7 @@ class ServletRegistry(object):
         ('/reap', reap.Reap(services=service).GetReap, ['GET']),
         ('/reap.do', reap.Reap(services=service).PostReap, ['POST']),
         (
-            '/loadApiClientConfigs',
-            client_config_svc.LoadApiClientConfigs().GetLoadApiClientConfigs,
+            '/loadApiClientConfigs', client_config_svc.GetLoadApiClientConfigs,
             ['GET']),
         (
             '/trimVisitedPages',
