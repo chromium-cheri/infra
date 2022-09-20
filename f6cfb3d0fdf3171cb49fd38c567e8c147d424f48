@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e749fde3_0bf29592",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-09-20T07:26:27Z",
+      "side": 1,
+      "message": "LGTM % minor comment. ",
+      "revId": "f6cfb3d0fdf3171cb49fd38c567e8c147d424f48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11826f18_0a75e0da",
+        "filename": "go/src/infra/unifiedfleet/app/config/config.cfg",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-09-20T07:26:27Z",
+      "side": 1,
+      "message": "Nit: seems there is an extra space before \"enc\" on this line.",
+      "revId": "f6cfb3d0fdf3171cb49fd38c567e8c147d424f48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
