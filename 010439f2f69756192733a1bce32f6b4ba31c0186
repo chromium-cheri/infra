@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b02b168_34e32ff5",
+        "filename": "go/src/infra/tools/pkgbuild/cmd/edge/application.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-09-20T06:03:14Z",
+      "side": 1,
+      "message": "Hm, interesting. Well what you have now is the more conservative approach, let\u0027s deal with this later if we decide we need to support uploading just the successful packages.",
+      "parentUuid": "d659308d_a20293c6",
+      "revId": "010439f2f69756192733a1bce32f6b4ba31c0186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "010e4b72_78f4ad61",
@@ -67,6 +85,24 @@
       "side": 1,
       "message": "I didn\u0027t find the Fatalf in `go.chromium.org/luci/common/logging`. Is there any other libs we can use with the luci logging?",
       "parentUuid": "010e4b72_78f4ad61",
+      "revId": "010439f2f69756192733a1bce32f6b4ba31c0186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2ceeaa4_81d35bb3",
+        "filename": "go/src/infra/tools/pkgbuild/cmd/edge/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-09-20T06:03:14Z",
+      "side": 1,
+      "message": "Ah, my mistake, I was looking at the built-in golang logging. It\u0027s fine to leave this as-is (or we could add this to luci logging, I guess, but I don\u0027t feel strongly about it)",
+      "parentUuid": "aae98542_57fa5e9c",
       "revId": "010439f2f69756192733a1bce32f6b4ba31c0186",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -108,6 +144,30 @@
       "side": 1,
       "message": "fromSpecHelperDrv?",
       "parentUuid": "61f3e362_22deca1c",
+      "range": {
+        "startLine": 37,
+        "startChar": 1,
+        "endLine": 37,
+        "endChar": 12
+      },
+      "revId": "010439f2f69756192733a1bce32f6b4ba31c0186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "926e4976_4f2399b2",
+        "filename": "go/src/infra/tools/pkgbuild/pkg/spec/from_spec.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-09-20T06:03:14Z",
+      "side": 1,
+      "message": "I think the name should convey that it\u0027s for copying embedded files.\n\ncopyFilesFromSpecSupport, perhaps?",
+      "parentUuid": "08d753d3_b8c47d48",
       "range": {
         "startLine": 37,
         "startChar": 1,
