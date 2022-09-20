@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c75c51c9_fa856380",
+        "filename": "go/src/infra/tools/pkgbuild/pkg/spec/from_spec.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2022-09-20T05:30:31Z",
+      "side": 1,
+      "message": "\u003e \"Cach\" is a possible misspelling of \"Catch\" or \"Cache\".\n\nPlease fix.",
+      "parentUuid": "9643530b_0f1badda",
+      "range": {
+        "startLine": 238,
+        "startChar": 33,
+        "endLine": 238,
+        "endChar": 37
+      },
+      "revId": "fc8019bee4bd43f6ba86d0da671d3164e3abd890",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
