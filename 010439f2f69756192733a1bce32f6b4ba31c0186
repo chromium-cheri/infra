@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d659308d_a20293c6",
+        "filename": "go/src/infra/tools/pkgbuild/cmd/edge/application.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2022-09-20T05:24:09Z",
+      "side": 1,
+      "message": "I\u0027m not sure...If all packages are in the same recipe task, it should be marked as failed because one package has an error, while other packages will be uploaded in this case. Uploading packages from a failed task seems confusing to me.\n\nAlso if we want to refer a consistent set of packages, a set that only includes part of the packages creates an invalid reference. Although having inconsistent set is fine for tip version rolling release.",
+      "parentUuid": "dbcfa2ef_3b8de339",
+      "revId": "010439f2f69756192733a1bce32f6b4ba31c0186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "010e4b72_78f4ad61",
         "filename": "go/src/infra/tools/pkgbuild/cmd/edge/main.go",
         "patchSetId": 4
@@ -31,6 +49,24 @@
       "writtenOn": "2022-09-20T00:16:37Z",
       "side": 1,
       "message": "I wonder if we should use logging.Fatalf() in all these cases to reduce code duplication?",
+      "revId": "010439f2f69756192733a1bce32f6b4ba31c0186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aae98542_57fa5e9c",
+        "filename": "go/src/infra/tools/pkgbuild/cmd/edge/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2022-09-20T05:24:09Z",
+      "side": 1,
+      "message": "I didn\u0027t find the Fatalf in `go.chromium.org/luci/common/logging`. Is there any other libs we can use with the luci logging?",
+      "parentUuid": "010e4b72_78f4ad61",
       "revId": "010439f2f69756192733a1bce32f6b4ba31c0186",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -60,6 +96,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "08d753d3_b8c47d48",
+        "filename": "go/src/infra/tools/pkgbuild/pkg/spec/from_spec.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2022-09-20T05:24:09Z",
+      "side": 1,
+      "message": "fromSpecHelperDrv?",
+      "parentUuid": "61f3e362_22deca1c",
+      "range": {
+        "startLine": 37,
+        "startChar": 1,
+        "endLine": 37,
+        "endChar": 12
+      },
+      "revId": "010439f2f69756192733a1bce32f6b4ba31c0186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "11f258fd_de034b10",
         "filename": "go/src/infra/tools/pkgbuild/pkg/spec/from_spec.go",
         "patchSetId": 4
@@ -71,6 +131,24 @@
       "writtenOn": "2022-09-20T00:16:37Z",
       "side": 1,
       "message": "Comment that the package names are returned in sorted order? (I think this is good as it makes the execution deterministic)",
+      "revId": "010439f2f69756192733a1bce32f6b4ba31c0186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3615274_d09b836b",
+        "filename": "go/src/infra/tools/pkgbuild/pkg/spec/from_spec.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2022-09-20T05:24:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "11f258fd_de034b10",
       "revId": "010439f2f69756192733a1bce32f6b4ba31c0186",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -92,6 +170,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2aca5af9_0903ecf7",
+        "filename": "go/src/infra/tools/pkgbuild/pkg/spec/from_spec.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2022-09-20T05:24:09Z",
+      "side": 1,
+      "message": "Done. We haven\u0027t covered all of the environment vars yet.",
+      "parentUuid": "f33bd1f4_7461b9de",
+      "revId": "010439f2f69756192733a1bce32f6b4ba31c0186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a6bc860a_d388bd11",
@@ -109,6 +205,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "effec86d_ca9933bc",
+        "filename": "go/src/infra/tools/pkgbuild/pkg/spec/from_spec.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2022-09-20T05:24:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a6bc860a_d388bd11",
+      "revId": "010439f2f69756192733a1bce32f6b4ba31c0186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fa32d3ce_f3bc39ad",
@@ -122,6 +236,24 @@
       "writtenOn": "2022-09-20T00:16:37Z",
       "side": 1,
       "message": "Same here, it\u0027s mostly straightforward but some comments would help tie together what\u0027s happening here.",
+      "revId": "010439f2f69756192733a1bce32f6b4ba31c0186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d55601ae_36e95984",
+        "filename": "go/src/infra/tools/pkgbuild/pkg/spec/from_spec.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2022-09-20T05:24:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa32d3ce_f3bc39ad",
       "revId": "010439f2f69756192733a1bce32f6b4ba31c0186",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

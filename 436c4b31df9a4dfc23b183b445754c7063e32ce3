@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e90cd94_b73efbb6",
+        "filename": "3pp/git/3pp.pb",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2022-09-20T05:24:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2b96640_24790aca",
+      "revId": "436c4b31df9a4dfc23b183b445754c7063e32ce3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c70038ad_08c5a3b2",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-09-20T00:16:37Z",
       "side": 1,
       "message": "typo",
+      "revId": "436c4b31df9a4dfc23b183b445754c7063e32ce3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a63ed82_5d41a577",
+        "filename": "go/src/infra/tools/pkgbuild/pkg/spec/from_spec.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2022-09-20T05:24:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c70038ad_08c5a3b2",
       "revId": "436c4b31df9a4dfc23b183b445754c7063e32ce3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
