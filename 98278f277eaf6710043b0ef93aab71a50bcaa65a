@@ -33,6 +33,24 @@
       "message": "Is there any ambiguity here, for example could \u0027uri\u0027 contain a \u0027@\u0027 character?",
       "revId": "98278f277eaf6710043b0ef93aab71a50bcaa65a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fffd51e3_02e0f78e",
+        "filename": "go/src/infra/tools/pkgbuild/pkg/spec/from_spec.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2022-09-20T06:35:33Z",
+      "side": 1,
+      "message": "No. uri is part of the cipd path and \u0027@\u0027 is not a valid character for CIPD path. See https://chromium.googlesource.com/infra/luci/luci-go/+/refs/heads/main/cipd/common/common.go#45",
+      "parentUuid": "99dbc962_9f5afede",
+      "revId": "98278f277eaf6710043b0ef93aab71a50bcaa65a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

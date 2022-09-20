@@ -180,6 +180,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9a5e6e79_d66e39aa",
+        "filename": "go/src/infra/tools/pkgbuild/pkg/spec/from_spec.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2022-09-20T06:35:33Z",
+      "side": 1,
+      "message": "Well, I will say fromSpec is a bad naming at the begining :/\nIt\u0027s difficult to tell whether it\u0027s \"copy files from spec\" or \"copy files fromSpec\".\n\nI\u0027m thinking using embedSupportDrv or embedSupportFilesDrv. WDYT?",
+      "parentUuid": "926e4976_4f2399b2",
+      "range": {
+        "startLine": 37,
+        "startChar": 1,
+        "endLine": 37,
+        "endChar": 12
+      },
+      "revId": "010439f2f69756192733a1bce32f6b4ba31c0186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "11f258fd_de034b10",
         "filename": "go/src/infra/tools/pkgbuild/pkg/spec/from_spec.go",
         "patchSetId": 4
