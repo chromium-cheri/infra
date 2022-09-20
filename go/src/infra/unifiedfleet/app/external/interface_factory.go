@@ -13,6 +13,7 @@ import (
 	authclient "go.chromium.org/luci/auth"
 	gitilesapi "go.chromium.org/luci/common/api/gitiles"
 	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/common/logging"
 	luciconfig "go.chromium.org/luci/config"
 	"go.chromium.org/luci/config/impl/remote"
 	"go.chromium.org/luci/grpc/prpc"
@@ -142,6 +143,7 @@ func (es *InterfaceFactory) NewGitInterface(ctx context.Context, gitilesHost, pr
 func gitInterfaceFactoryImpl(ctx context.Context, gitilesHost, project, branch string) (git.ClientInterface, error) {
 	t, err := auth.GetRPCTransport(ctx, auth.AsSelf, auth.WithScopes(authclient.OAuthScopeEmail, gitilesapi.OAuthScope))
 	if err != nil {
+		logging.Infof(ctx, "Got error when creating transport : %s", err.Error())
 		return nil, err
 	}
 	return git.NewClient(ctx, &http.Client{Transport: t}, "", gitilesHost, project, branch)
