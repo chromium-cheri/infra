@@ -1,0 +1,158 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9568e4fc_65384539",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-09-20T17:11:25Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "cb84766040f2ac64bacf91d6546ba60eb4720c12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f253a91_ea43a12d",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/enc_bot_configs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-09-20T17:11:25Z",
+      "side": 1,
+      "message": "please add a line between the standard library imports and the first-party imports.",
+      "revId": "cb84766040f2ac64bacf91d6546ba60eb4720c12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97ce1e8f_18337c1e",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/enc_bot_configs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-09-20T17:11:25Z",
+      "side": 1,
+      "message": "Please document this function.",
+      "revId": "cb84766040f2ac64bacf91d6546ba60eb4720c12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc24a0fb_067a57ca",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/enc_bot_configs_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-09-20T17:11:25Z",
+      "side": 1,
+      "message": "Please put the first-party imports at the bottom.",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 34
+      },
+      "revId": "cb84766040f2ac64bacf91d6546ba60eb4720c12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2c6e6b5_32e6cbad",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/enc_bot_configs_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-09-20T17:11:25Z",
+      "side": 1,
+      "message": "Please document this function and explain which services are mocked in a comment.",
+      "revId": "cb84766040f2ac64bacf91d6546ba60eb4720c12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad958bd4_aa67cce1",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/enc_bot_configs_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-09-20T17:11:25Z",
+      "side": 1,
+      "message": "Please call the context var `ctx`.",
+      "range": {
+        "startLine": 17,
+        "startChar": 1,
+        "endLine": 17,
+        "endChar": 3
+      },
+      "revId": "cb84766040f2ac64bacf91d6546ba60eb4720c12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7039c6e4_91c6e40b",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/enc_bot_configs_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-09-20T17:11:25Z",
+      "side": 1,
+      "message": "Please document this test.",
+      "revId": "cb84766040f2ac64bacf91d6546ba60eb4720c12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af5119b9_5e1a2441",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/enc_bot_configs_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-09-20T17:11:25Z",
+      "side": 1,
+      "message": "Consider `So(..., ShouldBeNil)`",
+      "range": {
+        "startLine": 43,
+        "startChar": 3,
+        "endLine": 44,
+        "endChar": 28
+      },
+      "revId": "cb84766040f2ac64bacf91d6546ba60eb4720c12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
