@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f6ec271_038ecac2",
+        "filename": "go/src/infra/cros/cmd/myjob/auth.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1524007
+      },
+      "writtenOn": "2022-09-20T22:53:50Z",
+      "side": 1,
+      "message": "I understand the motivation behind this decision but thinking as a user I feel like this would frustrate me. The line of code in `release.go` checks auth for `bb` and then `led`. If I were a user with neither of those authed, my workflow would be:\n\n- run the tool\n- get error \"bb is not authed\"\n- figure out how to auth bb\n- run the tool again\n- get error \"led is not authed\"\n- curse \n- figure out how to auth led\n- run the tool again again \n- finally profit\n\nconsider instead the alternative:\n\n- run the tool\n- get error \"bb, led are not authed\"\n- authenticate both of them\n- run the tool again\n- profit",
+      "revId": "c276d259bb39f56da336c0e040531fd927296cd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23b57211_b68d3182",
+        "filename": "go/src/infra/cros/cmd/myjob/run_base.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1524007
+      },
+      "writtenOn": "2022-09-20T22:53:50Z",
+      "side": 1,
+      "message": "I feel like \"cmd\" is overloaded/ambiguous. How do you feel about renaming this to `RunShellCmd`?",
+      "revId": "c276d259bb39f56da336c0e040531fd927296cd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
