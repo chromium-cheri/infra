@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93c362a6_6074366a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1326157
+      },
+      "writtenOn": "2022-09-20T22:23:17Z",
+      "side": 1,
+      "message": "I don\u0027t make the rules, I just run the script.\n\n    ❯ ~/scripts/wheel_of_code_review.py --exclude_oncaller jackneus\n    [\u0027bshai\u0027, \u0027gerb\u0027]\n    \nThat said, I apologize for the 500-line diff. I hope it is of consolation that 60% of it is test code.",
+      "revId": "763c4a13bd4c1b7730373a9e3a9cebaca4136b8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
