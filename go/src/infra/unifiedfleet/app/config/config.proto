@@ -45,6 +45,8 @@ message Config {
   repeated UserAgent clients = 19;
   // Allow unrecognized clients
   bool allow_unrecognized_clients = 20;
+  // Ownership config files
+  OwnershipConfig ownership_config = 21;
 }
 
 message OSNetworkConfig {
@@ -59,6 +61,19 @@ message OSNetworkConfig {
   }
 
   repeated OSNetworkTopology cros_network_topology = 4;
+}
+
+message OwnershipConfig {
+  string gitiles_host = 1;
+  string project = 2;
+  string branch = 3;
+
+  message ENCConfigFile {
+    string name = 1;
+    string remote_path = 2;
+  }
+
+  repeated ENCConfigFile enc_config = 4;
 }
 
 message PubSub {
