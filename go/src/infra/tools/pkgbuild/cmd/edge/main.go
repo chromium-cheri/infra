@@ -9,6 +9,7 @@ import (
 	"os"
 	"time"
 
+	"infra/libs/cipkg"
 	"infra/tools/pkgbuild/pkg/stdenv"
 
 	"go.chromium.org/luci/cipd/client/cipd/platform"
@@ -45,14 +46,30 @@ func main() {
 		os.Exit(1)
 	}
 
-	for _, name := range app.Packages {
-		pkg, err := b.Build(ctx, name)
-		if err != nil {
-			logging.WithError(err).Errorf(ctx, "failed to build %s", name)
-			os.Exit(1)
-		}
+	// Build all packages by default
+	names := app.Packages
+	if len(names) == 0 {
+		names = b.SpecLoader.ListAllByName()
+	}
 
-		fmt.Println(pkg.Directory()) // (TODO): Upload package here
+	var pkgs []cipkg.Package
+	for _, name := range names {
+		pkg, err := b.Add(ctx, name)
+		if err != nil {
+			logging.WithError(err).Errorf(ctx, "failed to add %s", name)
+			os.Exit(1)
+		} else {
+			pkgs = append(pkgs, pkg)
+		}
+	}
+
+	if err := b.BuildAll(ctx); err != nil {
+		logging.WithError(err).Errorf(ctx, "failed to build packages")
+		os.Exit(1)
+	}
+
+	for _, pkg := range pkgs {
+		fmt.Println(pkg.Metadata().CacheKey, pkg.Metadata().Version) // (TODO): Upload package here
 	}
 
 	b.Storage.Prune(ctx, time.Hour*24, 256)

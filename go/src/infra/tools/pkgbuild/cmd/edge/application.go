@@ -60,18 +60,7 @@ func (a *Application) Parse(args []string) error {
 	}
 
 	a.Packages = fs.Args()
-	if len(a.Packages) == 0 {
-		// TODO(fancl): Support 3pp/ and packages defined in subdir.
-		fs, err := os.ReadDir(a.SpecPoolDir)
-		if err != nil {
-			return err
-		}
-		for _, f := range fs {
-			if f.IsDir() {
-				a.Packages = append(a.Packages, f.Name())
-			}
-		}
-	}
+
 	return nil
 }
 
@@ -87,6 +76,11 @@ func (a *Application) NewBuilder(ctx context.Context) (*PackageBuilder, error) {
 		return nil, errors.Annotate(err, "failed to parse cipd platform").Err()
 	}
 
+	loader, err := spec.NewSpecLoader(os.DirFS(a.SpecPoolDir), nil)
+	if err != nil {
+		return nil, errors.Annotate(err, "failed to load specs").Err()
+	}
+
 	return &PackageBuilder{
 		Storage: s,
 		Platforms: cipkg.Platforms{
@@ -96,7 +90,7 @@ func (a *Application) NewBuilder(ctx context.Context) (*PackageBuilder, error) {
 		},
 
 		CIPDTarget: a.TargetPlatform,
-		SpecLoader: spec.NewSpecLoader(os.DirFS(a.SpecPoolDir), nil),
+		SpecLoader: loader,
 
 		BuildTempDir:      filepath.Join(a.StorageDir, "temp"),
 		DerivationBuilder: utilities.NewBuilder(s),
@@ -114,8 +108,8 @@ type PackageBuilder struct {
 	DerivationBuilder *utilities.Builder
 }
 
-func (b *PackageBuilder) Build(ctx context.Context, name string) (cipkg.Package, error) {
-	g, err := b.SpecLoader.FromSpec(name, b.CIPDTarget)
+func (b *PackageBuilder) Add(ctx context.Context, name string) (cipkg.Package, error) {
+	g, err := b.SpecLoader.FromSpecByName(name, b.CIPDTarget)
 	if err != nil {
 		return nil, err
 	}
@@ -133,15 +127,19 @@ func (b *PackageBuilder) Build(ctx context.Context, name string) (cipkg.Package,
 	}
 	pkg := b.Storage.Add(drv, meta)
 
-	// Build derivations
 	if err := b.DerivationBuilder.Add(pkg); err != nil {
 		return nil, errors.Annotate(err, "failed to add package to builder").Err()
 	}
+
+	return pkg, nil
+}
+
+func (b *PackageBuilder) BuildAll(ctx context.Context) error {
 	if err := os.RemoveAll(b.BuildTempDir); err != nil {
-		return nil, err
+		return err
 	}
 	if err := os.Mkdir(b.BuildTempDir, os.ModePerm); err != nil {
-		return nil, err
+		return err
 	}
 	if err := b.DerivationBuilder.BuildAll(func(p cipkg.Package) error {
 		id := p.Derivation().ID()
@@ -161,8 +159,8 @@ func (b *PackageBuilder) Build(ctx context.Context, name string) (cipkg.Package,
 		logging.Debugf(ctx, "%s", out.String())
 		return nil
 	}); err != nil {
-		return nil, errors.Annotate(err, "failed to build package").Err()
+		return errors.Annotate(err, "failed to build package").Err()
 	}
 
-	return pkg, nil
+	return nil
 }
