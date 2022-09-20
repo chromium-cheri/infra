@@ -16,6 +16,24 @@
       "message": "I don\u0027t make the rules, I just run the script.\n\n    ❯ ~/scripts/wheel_of_code_review.py --exclude_oncaller jackneus\n    [\u0027bshai\u0027, \u0027gerb\u0027]\n    \nThat said, I apologize for the 500-line diff. I hope it is of consolation that 60% of it is test code.",
       "revId": "763c4a13bd4c1b7730373a9e3a9cebaca4136b8d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32e203cd_5617e26c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1326157
+      },
+      "writtenOn": "2022-09-20T22:37:51Z",
+      "side": 1,
+      "message": "For your reviewing convenience, I recommend reviewing in the following order:\n\n1. util.go and util_test.go. Those don\u0027t rely on anything.\n2. bb.go and run_base.go. The change to run_base alters the function signature of RunCmd, and the change to bb.go demonstrates how that looks in practice. (The old IsBBAuthed function has been moved into auth.go, and its test in bb_test.go went with it.)\n3. auth.go and auth_test.go. Note the similarity to the deleted bb_test.go.\n4. release.go. Yes, this relies on input_properties.go , which you haven\u0027t read yet. But I think it\u0027s going to be easier this way, because you can stop thinking about the auth stuff. Besides, the way it uses input_properties.go should be straightforward enough to read.\n5. input_properties.go. This is the most complicated logic in the CL.\n6. input_properties_test.go, the longest test in the CL (although 70 lines of it are mock JSON data).\n7. return_codes.go and release_test.go, because they\u0027re trivial. And maybe review release.go again, now that you have more context.\n\nSome other services I offer upon request: GVC code walkthroughs, and refactoring this CL into multiple smaller CLs.",
+      "parentUuid": "93c362a6_6074366a",
+      "revId": "763c4a13bd4c1b7730373a9e3a9cebaca4136b8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
