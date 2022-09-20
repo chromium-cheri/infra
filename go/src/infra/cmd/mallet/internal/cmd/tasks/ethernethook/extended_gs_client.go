@@ -70,3 +70,9 @@ func (e *extendedGSClient) Ls(ctx context.Context, bucket string, query *storage
 	}
 	return res
 }
+
+// LsSmall synchronously grabs a small number of records.
+func (e *extendedGSClient) LsSmall(ctx context.Context, bucket string, query *storage.Query, limit int) ([]*storage.ObjectAttrs, error) {
+	const smallQueryLimit = 10000
+	return nil, nil
+}
