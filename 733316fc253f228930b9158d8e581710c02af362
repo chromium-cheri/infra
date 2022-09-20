@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17cb12d2_92a24041",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-09-20T20:57:53Z",
+      "side": 1,
+      "message": "explicit re +2",
+      "revId": "733316fc253f228930b9158d8e581710c02af362",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff7d38aa_83f7f697",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/enc_bot_configs_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-09-20T20:57:53Z",
+      "side": 1,
+      "message": "\u003e \"sepcified\" is a possible misspelling of \"specified\".\n\nPlease fix.",
+      "parentUuid": "de64a5d9_664dde0f",
+      "range": {
+        "startLine": 43,
+        "startChar": 30,
+        "endLine": 43,
+        "endChar": 39
+      },
+      "revId": "733316fc253f228930b9158d8e581710c02af362",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
