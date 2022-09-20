@@ -327,13 +327,10 @@ type OwnershipConfig struct {
 	sizeCache     protoimpl.SizeCache
 	unknownFields protoimpl.UnknownFields
 
-	// Git host where the config files should be read from. Ex: chrome-internal.googlesource.com.
-	GitilesHost string `protobuf:"bytes,1,opt,name=gitiles_host,json=gitilesHost,proto3" json:"gitiles_host,omitempty"`
-	// Project for the config files. Ex: infradata/config.
-	Project string `protobuf:"bytes,2,opt,name=project,proto3" json:"project,omitempty"`
-	// Git branch from which the files should be fetched. Ex: master, main etc
-	Branch    string                           `protobuf:"bytes,3,opt,name=branch,proto3" json:"branch,omitempty"`
-	EncConfig []*OwnershipConfig_ENCConfigFile `protobuf:"bytes,4,rep,name=enc_config,json=encConfig,proto3" json:"enc_config,omitempty"`
+	GitilesHost string                           `protobuf:"bytes,1,opt,name=gitiles_host,json=gitilesHost,proto3" json:"gitiles_host,omitempty"`
+	Project     string                           `protobuf:"bytes,2,opt,name=project,proto3" json:"project,omitempty"`
+	Branch      string                           `protobuf:"bytes,3,opt,name=branch,proto3" json:"branch,omitempty"`
+	EncConfig   []*OwnershipConfig_ENCConfigFile `protobuf:"bytes,4,rep,name=enc_config,json=encConfig,proto3" json:"enc_config,omitempty"`
 }
 
 func (x *OwnershipConfig) Reset() {
@@ -589,9 +586,7 @@ type OwnershipConfig_ENCConfigFile struct {
 	sizeCache     protoimpl.SizeCache
 	unknownFields protoimpl.UnknownFields
 
-	// Name of the config file
-	Name string `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
-	// Config file location in the given project
+	Name       string `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
 	RemotePath string `protobuf:"bytes,2,opt,name=remote_path,json=remotePath,proto3" json:"remote_path,omitempty"`
 }
 

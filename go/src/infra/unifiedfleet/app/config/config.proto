@@ -64,17 +64,12 @@ message OSNetworkConfig {
 }
 
 message OwnershipConfig {
-  // Git host where the config files should be read from. Ex: chrome-internal.googlesource.com.
   string gitiles_host = 1;
-  // Project for the config files. Ex: infradata/config.
   string project = 2;
-  // Git branch from which the files should be fetched. Ex: master, main etc
   string branch = 3;
 
   message ENCConfigFile {
-    // Name of the config file
     string name = 1;
-    // Config file location in the given project
     string remote_path = 2;
   }
 
