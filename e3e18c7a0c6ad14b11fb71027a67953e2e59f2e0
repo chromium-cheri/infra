@@ -16,6 +16,24 @@
       "message": "you don\u0027t want to have a test for the new functionality?",
       "revId": "e3e18c7a0c6ad14b11fb71027a67953e2e59f2e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d83ad18b_87ee23c4",
+        "filename": "go/src/infra/cros/cmd/myjob/bb_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1326157
+      },
+      "writtenOn": "2022-09-20T22:58:20Z",
+      "side": 0,
+      "message": "No I don\u0027t! My logic is that the two new functions are so trivial that there\u0027s nothing worth testing. WDYT?",
+      "parentUuid": "06157a9b_a08ab335",
+      "revId": "e3e18c7a0c6ad14b11fb71027a67953e2e59f2e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
