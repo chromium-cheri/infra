@@ -34,6 +34,24 @@
       "parentUuid": "743bb076_73604363",
       "revId": "94144a3f5596d7b924e2253c8f9580f9cc374fa7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebfd3e4d_2575b2f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-09-21T03:06:49Z",
+      "side": 1,
+      "message": "For 2, I think for any failure where LUCI Bisection is able to analyze at all (ie every compile failure), there should always be a LUCI Bisection section with whatever the current state is.\n\nSo, yes, inform sheriffs if heuristic analysis didn\u0027t find anything, and also inform if culprit verification is still in progress.\n\nI also think that as the Bisection UI is more complete we can shrink this section down to 1 or two lines, with links for more details.\n\nedit: somehow I didn\u0027t send this 5 days ago...",
+      "parentUuid": "f04198ed_bde2a0d4",
+      "revId": "94144a3f5596d7b924e2253c8f9580f9cc374fa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
