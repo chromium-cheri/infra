@@ -16,6 +16,29 @@
       "message": "miss unittest",
       "revId": "ba8ef7263f790ac28976c6b259f4471f1af5afa9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd0fbbad_a6306c7e",
+        "filename": "go/src/infra/unifiedfleet/app/model/inventory/vm.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-09-21T21:23:47Z",
+      "side": 1,
+      "message": "miss the new field names",
+      "range": {
+        "startLine": 296,
+        "startChar": 99,
+        "endLine": 296,
+        "endChar": 127
+      },
+      "revId": "ba8ef7263f790ac28976c6b259f4471f1af5afa9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
