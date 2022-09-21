@@ -226,6 +226,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae9824fb_85ed8f5f",
+        "filename": "go/src/infra/tools/pkgbuild/pkg/spec/from_spec.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2022-09-21T00:57:19Z",
+      "side": 1,
+      "message": "Changed to embedSupportFilesDerivation",
+      "parentUuid": "661b947f_6bedad44",
+      "range": {
+        "startLine": 37,
+        "startChar": 1,
+        "endLine": 37,
+        "endChar": 12
+      },
+      "revId": "010439f2f69756192733a1bce32f6b4ba31c0186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "11f258fd_de034b10",
