@@ -204,6 +204,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "661b947f_6bedad44",
+        "filename": "go/src/infra/tools/pkgbuild/pkg/spec/from_spec.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-09-21T00:07:42Z",
+      "side": 1,
+      "message": "I\u0027d be fine with embedSupportFilesDerivation (per go/go-style/decisions#variable-names , \"do not simply drop letters to save typing\" -- I couldn\u0027t find a chromium version of this guide)",
+      "parentUuid": "9a5e6e79_d66e39aa",
+      "range": {
+        "startLine": 37,
+        "startChar": 1,
+        "endLine": 37,
+        "endChar": 12
+      },
+      "revId": "010439f2f69756192733a1bce32f6b4ba31c0186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "11f258fd_de034b10",
         "filename": "go/src/infra/tools/pkgbuild/pkg/spec/from_spec.go",
         "patchSetId": 4
