@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "751821d6_1dce805e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2022-09-21T22:48:53Z",
+      "side": 1,
+      "message": "Yes, updated.",
+      "parentUuid": "6268053a_2f38cfb0",
+      "range": {
+        "startLine": 12,
+        "startChar": 6,
+        "endLine": 12,
+        "endChar": 14
+      },
+      "revId": "23b2aed6ffd92df343af350031fa9d64676a6d56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "ab465bdc_ecca5c3a",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 6
@@ -54,6 +78,30 @@
       "writtenOn": "2022-09-21T20:35:50Z",
       "side": 1,
       "message": "2022",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "23b2aed6ffd92df343af350031fa9d64676a6d56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53fc0192_0a5d67e7",
+        "filename": "go/src/infra/unifiedfleet/app/controller/bot_config_reader.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2022-09-21T22:48:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "538b3f22_88b2fd54",
       "range": {
         "startLine": 1,
         "startChar": 13,
