@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "114c0042_c792cd70",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/ethernethook/extended_gs_client.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-09-21T19:49:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "818bf8a8_8c6ef96a",
+      "revId": "03a9e55c7f544017618bff96619541671282c353",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a43d0853_0686aad3",
@@ -48,6 +66,30 @@
       "writtenOn": "2022-09-21T18:55:20Z",
       "side": 1,
       "message": "do we want o return at that time?",
+      "range": {
+        "startLine": 100,
+        "startChar": 1,
+        "endLine": 102,
+        "endChar": 2
+      },
+      "revId": "03a9e55c7f544017618bff96619541671282c353",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98e6e12d_75d1944c",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/ethernethook/extended_gs_client.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-09-21T19:49:11Z",
+      "side": 1,
+      "message": "Yes we do. I added .Prefix and .Name are alternatives for this object. I added a comment explaining this.",
+      "parentUuid": "a43d0853_0686aad3",
       "range": {
         "startLine": 100,
         "startChar": 1,
