@@ -16,6 +16,46 @@
       "message": "ping of friendliness.",
       "revId": "03a9e55c7f544017618bff96619541671282c353",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "818bf8a8_8c6ef96a",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/ethernethook/extended_gs_client.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-09-21T18:55:20Z",
+      "side": 1,
+      "message": "please include limit to the description.",
+      "revId": "03a9e55c7f544017618bff96619541671282c353",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a43d0853_0686aad3",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/ethernethook/extended_gs_client.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-09-21T18:55:20Z",
+      "side": 1,
+      "message": "do we want o return at that time?",
+      "range": {
+        "startLine": 100,
+        "startChar": 1,
+        "endLine": 102,
+        "endChar": 2
+      },
+      "revId": "03a9e55c7f544017618bff96619541671282c353",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
