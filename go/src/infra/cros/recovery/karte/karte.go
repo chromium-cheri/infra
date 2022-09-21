@@ -48,9 +48,20 @@ func (c *client) Create(ctx context.Context, action *metrics.Action) error {
 }
 
 // Update takes an action and updates the entry in the Karte service, the source of truth.
-// TODO(gregorynisbet): This implementation is not complete. A metrics action has observations attached to it.
 // Updating Karte will require inspecting those observations and potentially updating or replacing them.
 func (c *client) Update(ctx context.Context, action *metrics.Action) error {
+	for _, observation := range action.Observations {
+		obs, err := makeKarteObservation(action.Name, observation)
+		if err != nil {
+			return errors.Annotate(err, "karte update").Err()
+		}
+		c.impl.CreateObservation(
+			ctx,
+			&kartepb.CreateObservationRequest{
+				Observation: obs,
+			},
+		)
+	}
 	a := convertActionToKarteAction(action)
 	karteResp, err := c.impl.UpdateAction(
 		ctx,
