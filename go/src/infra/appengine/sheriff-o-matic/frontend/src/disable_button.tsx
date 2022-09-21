@@ -8,6 +8,7 @@ import { CacheProvider } from '@emotion/react';
 import createCache, { EmotionCache } from '@emotion/cache';
 
 interface DisableTestButtonProps {
+  failure_bbid: string;
   testName: string;
   bugs: Bug[];
 }
@@ -51,6 +52,7 @@ export class SomDisableButton extends HTMLElement {
   cache: EmotionCache;
   child: HTMLSpanElement;
   props: DisableTestButtonProps = {
+    failure_bbid: '',
     testName: '',
     bugs: [],
   };
