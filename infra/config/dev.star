@@ -562,3 +562,23 @@ fakebuild_search_builder("fake-search-no-bn", 100, 10, 2, 10, False)
 
 fakebuild_tree_builder("fake-tree-2", 20, 2, "fake-search", 2, 10, True)
 fakebuild_tree_builder("fake-tree-2-no-bn", 20, 2, "fake-search-no-bn", 2, 10, False, wait_for_children = True)
+
+# Generate a large number of buckets as a load test for one-bucket-per-model in CrOS.
+# TODO(b/245193301): remove this.
+def _generate_many_buckets():
+    for i in range(450):
+        luci.bucket(
+            name = "cros-model-realm" + str(i),
+            bindings = [
+                luci.binding(
+                    roles = "role/buildbucket.reader",
+                    groups = "project-infra-tryjob-access",
+                ),
+                luci.binding(
+                    roles = "role/buildbucket.limitedReader",
+                    groups = "all",
+                ),
+            ],
+        )
+
+_generate_many_buckets()
