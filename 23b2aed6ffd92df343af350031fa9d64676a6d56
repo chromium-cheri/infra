@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "6268053a_2f38cfb0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-09-21T20:36:06Z",
+      "side": 1,
+      "message": "make test also?",
+      "range": {
+        "startLine": 12,
+        "startChar": 6,
+        "endLine": 12,
+        "endChar": 14
+      },
+      "revId": "23b2aed6ffd92df343af350031fa9d64676a6d56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "ab465bdc_ecca5c3a",
