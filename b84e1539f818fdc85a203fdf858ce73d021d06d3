@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5673c9ae_57426e81",
+        "filename": "go/src/infra/cros/recovery/karte/convert.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-09-21T23:34:38Z",
+      "side": 1,
+      "message": "can we use ValueTypeNumber to avoid hardcoded values?\n\nnit: maybe use switch for flexibility?",
+      "range": {
+        "startLine": 120,
+        "startChar": 29,
+        "endLine": 120,
+        "endChar": 37
+      },
+      "revId": "b84e1539f818fdc85a203fdf858ce73d021d06d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbc83c5d_307dbfb1",
+        "filename": "go/src/infra/cros/recovery/karte/karte.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-09-21T23:34:38Z",
+      "side": 1,
+      "message": "please include it as part of create in case we will not use update.",
+      "revId": "b84e1539f818fdc85a203fdf858ce73d021d06d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86170d93_598444d4",
+        "filename": "go/src/infra/cros/recovery/karte/karte.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-09-21T23:34:38Z",
+      "side": 1,
+      "message": "please verify that action name is present before proceed.",
+      "revId": "b84e1539f818fdc85a203fdf858ce73d021d06d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1816dfca_3912008d",
+        "filename": "go/src/infra/cros/recovery/karte/karte.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-09-21T23:34:38Z",
+      "side": 1,
+      "message": "nit:\n\n1) why we do it before action? is there is reason to do it before?\n2) do we need to try to update already existing observation if they was created before?\n\nfeel free to address. it as separate follow up CL.",
+      "revId": "b84e1539f818fdc85a203fdf858ce73d021d06d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
