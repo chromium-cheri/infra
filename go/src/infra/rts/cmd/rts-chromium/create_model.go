@@ -165,37 +165,19 @@ func (r *createModelRun) writeFileGraph(ctx context.Context, fileName string) er
 
 // writeStrategyConfig computes and writes the GitBasedStrategyConfig.
 func (r *createModelRun) writeStrategyConfig(ctx context.Context, fileName string) error {
-	// Compute max distance for change-log-based strategy.
-	logging.Infof(ctx, "Computing stats for the change-log-based strategy...")
-	changeLogRes, err := r.ev.EvaluateSafety(ctx, r.evalStrategy(&git.EdgeReader{
-		ChangeLogDistanceFactor: 1,
-	}))
-	if err != nil {
-		return err
-	}
-
-	// Compute max distance for file-structured-based strategy.
-	logging.Infof(ctx, "Computing stats for the file-structure-based strategy...")
-	fsRes, err := r.ev.EvaluateSafety(ctx, r.evalStrategy(&git.EdgeReader{
-		FileStructureDistanceFactor: 1,
-	}))
-	if err != nil {
-		return err
-	}
-
 	// Use both strategies with normalized distances.
 	logging.Infof(ctx, "Evaluating the combined strategy...")
 	er := &git.EdgeReader{
 		// Normalize distances, but also use the scale [0, 100] for readability.
-		ChangeLogDistanceFactor:     100 / float64(changeLogRes.RejectionClosestDistanceStats.MaxNonInf),
-		FileStructureDistanceFactor: 100 / float64(fsRes.RejectionClosestDistanceStats.MaxNonInf),
+		ChangeLogDistanceFactor:     1,
+		FileStructureDistanceFactor: 1,
 	}
 	res, err := r.ev.Run(ctx, r.evalStrategy(er))
 	if err != nil {
 		return err
 	}
 
-	eval.PrintResults(res, os.Stdout, 0.97)
+	eval.PrintResults(res, os.Stdout, 0.0)
 	cfgBytes, err := protojson.Marshal(&chromium.GitBasedStrategyConfig{
 		ChangeLogDistanceFactor:     float32(er.ChangeLogDistanceFactor),
 		FileStructureDistanceFactor: float32(er.FileStructureDistanceFactor),
