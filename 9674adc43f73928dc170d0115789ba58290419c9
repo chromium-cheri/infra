@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "18f67957_f1a3ca64",
+        "filename": "go/src/infra/unifiedfleet/app/util/osutil/exporting_adapter.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 742,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-09-22T22:46:02Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "34e7cc45_01fef3b7",
+      "revId": "9674adc43f73928dc170d0115789ba58290419c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cf26c32c_18e070ce",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-09-22T00:02:44Z",
       "side": 1,
       "message": "drop mfg config and hwid data",
+      "revId": "9674adc43f73928dc170d0115789ba58290419c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd76fc42_4c35505d",
+        "filename": "go/src/infra/unifiedfleet/app/util/osutil/exporting_adapter.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 748,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-09-22T22:46:02Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "cf26c32c_18e070ce",
       "revId": "9674adc43f73928dc170d0115789ba58290419c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -72,6 +108,30 @@
       "side": 1,
       "message": "Labels are schedulable.  We want the devboard stuff to be labels.",
       "parentUuid": "5ab94dfb_a7d11f7b",
+      "range": {
+        "startLine": 758,
+        "startChar": 3,
+        "endLine": 759,
+        "endChar": 24
+      },
+      "revId": "9674adc43f73928dc170d0115789ba58290419c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc561168_2e00bc36",
+        "filename": "go/src/infra/unifiedfleet/app/util/osutil/exporting_adapter.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 759,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-09-22T22:46:02Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "cf5d6835_8d3fb779",
       "range": {
         "startLine": 758,
         "startChar": 3,
