@@ -10,6 +10,7 @@ details on the presubmit API built into gcl.
 
 import os
 
+USE_PYTHON3 = True
 
 DISABLED_TESTS = [
     '.*appengine/chromium_status/tests/main_test.py',
@@ -366,7 +367,7 @@ def EmptiedFilesCheck(input_api, output_api): # pragma: no cover
 
 def BrokenLinksChecks(input_api, output_api):  # pragma: no cover
   """Complains if there are broken committed symlinks."""
-  stdout = input_api.subprocess.check_output(['git', 'ls-files'])
+  stdout = input_api.subprocess.check_output(['git', 'ls-files'], text=True)
   files = stdout.splitlines()
   output = []
   infra_root = input_api.PresubmitLocalPath()
@@ -416,7 +417,15 @@ def PylintChecksForPython3(input_api, output_api, exclude):  # pragma: no cover
       r'go/src/infra/tricium/functions/pylint/test/.*\.py$',
 
       # TODO(phajdan.jr): pylint recipes-py code (http://crbug.com/617939).
-      r'^recipes/recipes\.py$'
+      r'^recipes/recipes\.py$',
+
+      # These are not managed in this repository.
+      r'^cipd/.*',
+      r'^go/src/go.chromium.org/.*',
+      r'^luci/.*',
+      r'^packages/expect_tests/.*',
+      r'^recipes-py/.*',
+      r'^recipes/.recipe_deps/.*',
   ]
 
   return input_api.canned_checks.GetPylint(
