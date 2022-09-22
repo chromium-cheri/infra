@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31134778_e0dead9b",
+        "filename": "go/src/infra/rts/cmd/rts-chromium/strategy.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2022-09-22T00:25:59Z",
+      "side": 1,
+      "message": "Does this need to be done here? Could it be done as a completely different main.go similar to https://source.chromium.org/chromium/infra/infra/+/main:go/src/infra/rts/cmd/rts-random/main.go ?",
+      "revId": "60fa0d377ccc49bf4460262f25a03c4ca8500e7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
