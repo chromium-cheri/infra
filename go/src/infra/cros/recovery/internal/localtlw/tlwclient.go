@@ -922,7 +922,7 @@ func (c *tlwClient) Provision(ctx context.Context, req *tlw.ProvisionRequest) er
 
 // dockerClient provides docker client for target container by expected name of container.
 func (c *tlwClient) dockerClient(ctx context.Context) (docker.Client, error) {
-	d, err := docker.NewClient(ctx)
+	d, err := docker.NewPodmanConn(ctx)
 	return d, errors.Annotate(err, "docker client").Err()
 }
 

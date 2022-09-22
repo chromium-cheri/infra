@@ -10,96 +10,54 @@ import (
 	"bytes"
 	"context"
 	"encoding/json"
-	base_error "errors"
 	"fmt"
-	"io"
-	"net"
-	"net/http"
 	"os"
 	"strings"
 	"time"
 
-	"github.com/docker/docker/api/types"
-	"github.com/docker/docker/api/types/container"
-	"github.com/docker/docker/api/types/filters"
-	"github.com/docker/docker/client"
-	"github.com/docker/docker/pkg/stdcopy"
 	"go.chromium.org/luci/common/errors"
+
+	"github.com/containers/podman/v4/pkg/api/handlers"
+	"github.com/containers/podman/v4/pkg/bindings"
+	"github.com/containers/podman/v4/pkg/bindings/containers"
+	"github.com/containers/podman/v4/pkg/bindings/images"
+	"github.com/containers/podman/v4/pkg/specgen"
+	"github.com/docker/docker/api/types"
 
 	"infra/cros/recovery/internal/log"
 )
 
-// TODO (otabek): Add basic unittest for each method.
-
 const (
-	// Connection to docker service can be set by socket or by open tcp connection.
-	dockerSocketFilePath = "/var/run/docker.sock"
-	dockerTcpPath        = "tcp://192.168.231.1:2375"
-
-	// Enable more debug logs to triage issue.
-	// Will be set to false after stabilize work with container.
-	// TODO(otabek): Set false after testing in the prod.
-	enablePrintAllContainers = false
+	podmanSocket = "unix:/run/podman/podman.sock"
 )
 
-// Proxy wraps a Servo object and forwards connections to the servod instance
-// over SSH if needed.
-type dockerClient struct {
-	client *client.Client
+type podmanConn struct {
+	conn context.Context
 }
 
-// NewClient creates client to work with docker client.
-func NewClient(ctx context.Context) (Client, error) {
-	if client, err := createDockerClient(ctx); err != nil {
-		log.Debugf(ctx, "New docker client: failed to create docker client: %s", err)
-		if client != nil {
-			client.Close()
-		}
-		return nil, errors.Annotate(err, "new docker client").Err()
+// GetPodmanConn creates podman binding context, if does not exist yet.
+// If it already exists, it returns existsing context.
+func NewPodmanConn(ctx context.Context) (*podmanConn, error) {
+	client, _ := bindings.GetClient(ctx)
+	var conn context.Context
+	if client != nil {
+		log.Debugf(ctx, "NewConn GetClient already exists client connection context.")
+		conn = ctx
 	} else {
-		d := &dockerClient{
-			client: client,
+		var err error
+		conn, err = bindings.NewConnection(ctx, podmanSocket)
+		if err != nil {
+			return nil, errors.Annotate(err, "NewPodmanConn error:").Err()
 		}
-		if enablePrintAllContainers {
-			d.PrintAll(ctx)
-		}
-		return d, nil
 	}
-}
-
-// Create Docker Client.
-func createDockerClient(ctx context.Context) (*client.Client, error) {
-	// If the dockerd socket exists, use the default option.
-	// Otherwise, try to use the tcp connection local host IP 192.168.231.1:2375
-	if _, err := os.Lstat(dockerSocketFilePath); err != nil {
-		if !base_error.Is(err, os.ErrNotExist) {
-			log.Debugf(ctx, "Docker file is not exist: %v", err)
-			return nil, err
-		}
-		log.Debugf(ctx, "Docker file check fail: %v", err)
-		log.Debugf(ctx, "Docker client connecting over TCP")
-		// Default HTTPClient inside the Docker Client object fails to
-		// connects to docker daemon. Create the transport with DialContext and use
-		// this while initializing new docker client object.
-		timeout := time.Duration(1 * time.Second)
-		transport := &http.Transport{
-			DialContext: (&net.Dialer{
-				Timeout: timeout,
-			}).DialContext,
-		}
-		c := http.Client{Transport: transport}
-
-		return client.NewClientWithOpts(client.WithHost(dockerTcpPath), client.WithHTTPClient(&c), client.WithAPIVersionNegotiation())
-	}
-	log.Debugf(ctx, "Docker client connecting over docker.sock")
-	return client.NewClientWithOpts(client.FromEnv, client.WithAPIVersionNegotiation())
+	return &podmanConn{conn}, nil
 }
 
 // Pull is pulling docker image.
 //
-// The pull is guaranty by docker that it will verify is image is latest version with required tag.
+// The pull that it will verify is image is latest version with required tag.
 // If image is already latest the process will finished without any errors.
-func (d *dockerClient) Pull(ctx context.Context, imageName string, timeout time.Duration) error {
+func (d *podmanConn) Pull(ctx context.Context, imageName string, timeout time.Duration) error {
 	if imageName == "" {
 		return errors.Reason("pull: name is not provided").Err()
 	}
@@ -109,22 +67,21 @@ func (d *dockerClient) Pull(ctx context.Context, imageName string, timeout time.
 	}
 	ctx, cancel := context.WithTimeout(ctx, timeout)
 	defer cancel()
+
 	// Only able to pull image from public registry.
-	res, err := d.client.ImagePull(ctx, imageName, types.ImagePullOptions{})
+	resStr, err := images.Pull(ctx, imageName, &images.PullOptions{})
 	if err != nil {
-		log.Debugf(ctx, "Run docker pull %q: err: %v", imageName, err)
+		log.Debugf(ctx, "Run image pull %q: err: %v", imageName, err)
 		return errors.Annotate(err, "pull image").Err()
 	}
-	defer res.Close()
-	buf := new(bytes.Buffer)
-	buf.ReadFrom(res)
-	log.Debugf(ctx, "Run docker pull %q: stdout: %v", imageName, buf.String())
-	return errors.Annotate(err, "pull image").Err()
+
+	log.Debugf(ctx, "Run image pull %q: stdout: %v", imageName, resStr)
+	return nil
 }
 
-// StartContainer pull and start container by request.
-// More details https://docs.docker.com/engine/reference/run/
-func (d *dockerClient) Start(ctx context.Context, containerName string, req *ContainerArgs, timeout time.Duration) (*StartResponse, error) {
+// Start pull and start container by request.
+// More details https://github.com/containers/podman/blob/main/pkg/bindings/README.md
+func (d *podmanConn) Start(ctx context.Context, containerName string, req *ContainerArgs, timeout time.Duration) (*StartResponse, error) {
 	if containerName == "" {
 		return nil, errors.Reason("start: containerName is not provided").Err()
 	}
@@ -134,22 +91,18 @@ func (d *dockerClient) Start(ctx context.Context, containerName string, req *Con
 	}
 	err := d.Pull(ctx, req.ImageName, timeout)
 	if err != nil {
-		return nil, errors.Reason("Fail to pull Docker image: %q", req.ImageName).Err()
+		return nil, errors.Reason("Fail to pull image: %q", req.ImageName).Err()
 	}
-	config := &container.Config{
-		Image: req.ImageName,
-		Env:   req.EnvVar,
-		Cmd:   req.Exec,
-	}
-	hostConfig := &container.HostConfig{
-		Privileged:  true,
-		Binds:       req.Volumes,
-		NetworkMode: container.NetworkMode(req.Network),
-		AutoRemove:  true,
-	}
-	c, err := d.client.ContainerCreate(ctx, config, hostConfig, nil, nil, containerName)
+
+	s := specgen.NewSpecGenerator(req.ImageName, false)
+	s.Name = containerName
+	createResponse, err := containers.CreateWithSpec(d.conn, s, nil)
 	if err != nil {
-		return nil, errors.Annotate(err, "Fail to pull Docker image: %q", req.ImageName).Err()
+		return nil, errors.Reason("Fail to create start spec for %s: %q", req.ImageName, err).Err()
+	}
+
+	if err != nil {
+		return nil, errors.Annotate(err, "Fail to start container: %q", req.ImageName).Err()
 	}
 	ctx, cancel := context.WithTimeout(ctx, timeout)
 	defer cancel()
@@ -158,13 +111,13 @@ func (d *dockerClient) Start(ctx context.Context, containerName string, req *Con
 
 	go func() {
 		// Demultiplexing the exec stdout into two buffers
-		err = d.client.ContainerStart(ctx, c.ID, types.ContainerStartOptions{})
+		err := containers.Start(ctx, createResponse.ID, &containers.StartOptions{})
 		outputDone <- err
 	}()
 	select {
 	case err := <-outputDone:
 		if err != nil {
-			log.Debugf(ctx, "Fail to start docker container %q with cmd %+v using image %q\n", containerName, req.Exec, req.ImageName)
+			log.Debugf(ctx, "Fail to start container %q with cmd %+v using image %q\n", containerName, req.Exec, req.ImageName)
 			return &StartResponse{ExitCode: 1}, err
 		}
 		break
@@ -214,15 +167,15 @@ func generateCommandArray(containerName string, req *ContainerArgs) []string {
 }
 
 // Remove removes existed container.
-func (d *dockerClient) Remove(ctx context.Context, containerName string, force bool) error {
+func (d *podmanConn) Remove(ctx context.Context, containerName string, force bool) error {
 	log.Debugf(ctx, "Removing container %q, using force:%v", containerName, force)
-	o := types.ContainerRemoveOptions{Force: force}
-	err := d.client.ContainerRemove(ctx, containerName, o)
+	o := &containers.RemoveOptions{Force: &force}
+	_, err := containers.Remove(ctx, containerName, o)
 	return errors.Annotate(err, "docker remove container  %s", containerName).Err()
 }
 
 // Run executes command on running container.
-func (d *dockerClient) Exec(ctx context.Context, containerName string, req *ExecRequest) (*ExecResponse, error) {
+func (d *podmanConn) Exec(ctx context.Context, containerName string, req *ExecRequest) (*ExecResponse, error) {
 	if len(req.Cmd) == 0 {
 		return &ExecResponse{
 			ExitCode: -1,
@@ -241,7 +194,7 @@ func (d *dockerClient) Exec(ctx context.Context, containerName string, req *Exec
 }
 
 // Run executes command on running container using docker SDK.
-func (d *dockerClient) execSDK(ctx context.Context, containerName string, req *ExecRequest) (*ExecResponse, error) {
+func (d *podmanConn) execSDK(ctx context.Context, containerName string, req *ExecRequest) (*ExecResponse, error) {
 	ctx, cancel := context.WithTimeout(ctx, req.Timeout)
 	defer cancel()
 	c, err := json.Marshal(req.Cmd)
@@ -250,49 +203,55 @@ func (d *dockerClient) execSDK(ctx context.Context, containerName string, req *E
 		return nil, err
 	}
 	log.Debugf(ctx, "Docker exec using sdk cmd %s on container %q\n", c, containerName)
-	execConfig := types.ExecConfig{
-		AttachStdin:  true,
-		AttachStdout: true,
-		AttachStderr: true,
-		Privileged:   true,
-		Cmd:          req.Cmd,
+	execConfig := &handlers.ExecCreateConfig{
+		ExecConfig: types.ExecConfig{
+			AttachStdin:  true,
+			AttachStdout: true,
+			AttachStderr: true,
+			Privileged:   true,
+			Cmd:          req.Cmd,
+		},
 	}
-	cresp, err := d.client.ContainerExecCreate(ctx, containerName, execConfig)
+	execID, err := containers.ExecCreate(ctx, containerName, execConfig)
 	if err != nil {
 		return nil, errors.Annotate(err, "exec container: Fail to create exec command.").Err()
 	}
-	execID := cresp.ID
-
-	aresp, err := d.client.ContainerExecAttach(ctx, execID, types.ExecStartCheck{})
-	if err != nil {
-		log.Debugf(ctx, "Fail to attach to PID %q", execID)
-		return &ExecResponse{ExitCode: -1}, errors.Reason("exec container: Fail to attach to exec process").Err()
-	}
-	defer aresp.Close()
 
 	var outBuf, errBuf bytes.Buffer
-	outputDone := make(chan error, 1)
+	attachErr := make(chan error, 1)
+	execErr := make(chan error, 1)
+	attachReady := make(chan bool, 1)
 
 	go func() {
-		// Demultiplexing the exec stdout into two buffers
-		_, err = stdcopy.StdCopy(&outBuf, &errBuf, aresp.Reader)
-		outputDone <- err
+		err = containers.Attach(ctx, execID, nil, &outBuf, &errBuf, attachReady, &containers.AttachOptions{})
+		attachErr <- err
 	}()
 
 	select {
-	case err := <-outputDone:
+	case err := <-attachErr:
+		log.Debugf(ctx, "Fail to attach to PID %q, %s", execID, err)
+		return &ExecResponse{ExitCode: -1}, errors.Annotate(err, "exec container: Fail to attach to exec process").Err()
+
+	case <-attachReady:
+		err = containers.ExecStart(ctx, execID, &containers.ExecStartOptions{})
 		if err != nil {
-			log.Debugf(ctx, "Fail to get output docker exec cmd %+v on container %q\n", req.Cmd, containerName)
-			return &ExecResponse{ExitCode: 1}, err
+			log.Debugf(ctx, "Fail to exec start PID %q, %s", execID, err)
+			return &ExecResponse{ExitCode: -1}, errors.Annotate(err, "exec : Fail to exec start ").Err()
+		}
+	case err := <-execErr:
+		if err != nil {
+			log.Debugf(ctx, "Fail to exec cmd %+v on container %q: %s\n", req.Cmd, containerName, err)
+			return &ExecResponse{ExitCode: 1}, errors.Annotate(err, "exec error:").Err()
 		}
 		break
 
 	case <-ctx.Done():
+		// TODO check if that is the case for podman when container exec command failed due to timeout
 		return &ExecResponse{ExitCode: 124}, errors.Reason("run with timeout %s: exceeded timeout", req.Timeout).Err()
 	}
 
 	// get the exit code
-	iresp, err := d.client.ContainerExecInspect(ctx, execID)
+	iresp, err := containers.ExecInspect(ctx, execID, nil)
 	if err != nil {
 		return &ExecResponse{ExitCode: 1}, errors.Annotate(err, "docker exec: fail to get exit code").Err()
 	}
@@ -305,20 +264,20 @@ func (d *dockerClient) execSDK(ctx context.Context, containerName string, req *E
 }
 
 // PrintAllContainers prints all active containers.
-func (d *dockerClient) PrintAll(ctx context.Context) error {
-	containers, err := d.client.ContainerList(ctx, types.ContainerListOptions{})
+func (d *podmanConn) PrintAll(ctx context.Context) error {
+	containers, err := containers.List(ctx, &containers.ListOptions{})
 	if err != nil {
-		return errors.Annotate(err, "docker print all").Err()
+		return errors.Annotate(err, "PrintAll").Err()
 	}
 	for _, container := range containers {
-		log.Debugf(ctx, "docker ps: %s %s\n", container.ID[:10], container.Image)
+		log.Debugf(ctx, "print container: %s %s\n", container.ID[:10], container.Image)
 	}
 	return nil
 }
 
 // ContainerIsUp checks is container is up.
-func (d *dockerClient) IsUp(ctx context.Context, containerName string) (bool, error) {
-	containers, err := d.client.ContainerList(ctx, types.ContainerListOptions{})
+func (d *podmanConn) IsUp(ctx context.Context, containerName string) (bool, error) {
+	containers, err := containers.List(ctx, &containers.ListOptions{})
 	if err != nil {
 		return false, errors.Annotate(err, "container is up: fail to get a list of containers").Err()
 	}
@@ -338,18 +297,10 @@ func (d *dockerClient) IsUp(ctx context.Context, containerName string) (bool, er
 // Execution will use docker CLI:
 // $ docker inspect '--format={{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' some_container
 // 192.168.27.4
-func (d *dockerClient) IPAddress(ctx context.Context, containerName string) (string, error) {
-	f := filters.NewArgs()
-	f.Add("name", containerName)
-	f.Add("status", "running")
-	// Get the list of containers based on the filter above.
-	containers, err := d.client.ContainerList(ctx, types.ContainerListOptions{Filters: f})
+func (d *podmanConn) IPAddress(ctx context.Context, containerName string) (string, error) {
+	inspectData, err := containers.Inspect(ctx, containerName, &containers.InspectOptions{})
 	if err != nil {
-		return "", errors.Annotate(err, "container is up: fail to get a list of containers").Err()
-	}
-	// Return error if the container is not found or is not in running state.
-	if len(containers) != 1 {
-		return "", errors.Reason("%s is not found or not running.", containerName).Err()
+		return "", errors.Annotate(err, "container fail to inspect").Err()
 	}
 	// Get the Docker network set to the container, this is set in the drone env variables.
 	// If not found then fall back to default network name.
@@ -357,39 +308,40 @@ func (d *dockerClient) IPAddress(ctx context.Context, containerName string) (str
 	if cnet == "" {
 		cnet = "default_satlab"
 	}
-	if containers[0].NetworkSettings != nil {
-		sat_net := containers[0].NetworkSettings.Networks[cnet]
-		if sat_net != nil {
-			return sat_net.IPAddress, nil
+	if inspectData.NetworkSettings != nil {
+		//TODO find out what a IP is it refering to and if it has IPAddress
+		//https://github.com/containers/podman/blob/30231d0da7e6dcf3d6d1f45b10150baae35aaf28/libpod/define/container_inspect.go#L634
+		ip := inspectData.NetworkSettings.InspectBasicNetworkConfig.IPAddress
+		if ip != "" {
+			return ip, nil
 		}
-		return "", errors.Reason("Could not find the %s network for the container %s. Found networks: %v.", cnet, containerName, containers[0].NetworkSettings.Networks).Err()
+		return "", errors.Reason("Could not find the ip for the container %s", containerName).Err()
 	}
-	return "", errors.Reason("Could not find IP address for the container '%s'.", containerName).Err()
-
+	return "", errors.Reason("Could not find network settting for the container '%s'.", containerName).Err()
 }
 
 // CopyTo copies a file from the host to the container.
-func (d *dockerClient) CopyTo(ctx context.Context, containerName string, sourcePath, destinationPath string) error {
+func (d *podmanConn) CopyTo(ctx context.Context, containerName string, sourcePath, destinationPath string) error {
 	f, err := os.Open(sourcePath)
 	if err != nil {
 		return errors.Annotate(err, "copy to %q: could not open local file", containerName).Err()
 	}
 	defer f.Close()
-	return d.client.CopyToContainer(ctx, containerName, destinationPath, f, types.CopyToContainerOptions{AllowOverwriteDirWithFile: true})
+	_, err = containers.CopyFromArchive(ctx, containerName, destinationPath, f)
+	return err
 }
 
 // CopyFrom copies a file from container to the host.
-func (d *dockerClient) CopyFrom(ctx context.Context, containerName string, sourcePath string, destinationPath string) error {
+func (d *podmanConn) CopyFrom(ctx context.Context, containerName string, sourcePath string, destinationPath string) error {
 	outFile, err := os.OpenFile(destinationPath, os.O_WRONLY|os.O_CREATE|os.O_APPEND, 0666)
 	if err != nil {
 		return errors.Annotate(err, "copy from %q: could not create local file", containerName).Err()
 	}
-	r, _, err := d.client.CopyFromContainer(ctx, containerName, sourcePath)
+	copyErr, err := containers.CopyToArchive(ctx, containerName, sourcePath, outFile)
 	if err != nil {
 		return errors.Annotate(err, "copy from %q: could not copy remote file", containerName).Err()
 	}
-	_, err = io.Copy(outFile, r)
-	if err != nil {
+	if copyErr != nil {
 		return errors.Annotate(err, "copy from %q: could not write to local file", containerName).Err()
 	}
 	return outFile.Close()
