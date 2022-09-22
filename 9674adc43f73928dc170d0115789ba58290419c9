@@ -3,6 +3,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "34e7cc45_01fef3b7",
+        "filename": "go/src/infra/unifiedfleet/app/util/osutil/exporting_adapter.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 742,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-09-22T00:02:44Z",
+      "side": 1,
+      "message": "drop OS type since these aren\u0027t cros devices.",
+      "revId": "9674adc43f73928dc170d0115789ba58290419c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf26c32c_18e070ce",
+        "filename": "go/src/infra/unifiedfleet/app/util/osutil/exporting_adapter.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 748,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-09-22T00:02:44Z",
+      "side": 1,
+      "message": "drop mfg config and hwid data",
+      "revId": "9674adc43f73928dc170d0115789ba58290419c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5ab94dfb_a7d11f7b",
         "filename": "go/src/infra/unifiedfleet/app/util/osutil/exporting_adapter.go",
         "patchSetId": 3
@@ -14,6 +48,30 @@
       "writtenOn": "2022-09-16T00:47:10Z",
       "side": 1,
       "message": "What is the difference between attributes and labels?",
+      "range": {
+        "startLine": 758,
+        "startChar": 3,
+        "endLine": 759,
+        "endChar": 24
+      },
+      "revId": "9674adc43f73928dc170d0115789ba58290419c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf5d6835_8d3fb779",
+        "filename": "go/src/infra/unifiedfleet/app/util/osutil/exporting_adapter.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 759,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-09-22T00:02:44Z",
+      "side": 1,
+      "message": "Labels are schedulable.  We want the devboard stuff to be labels.",
+      "parentUuid": "5ab94dfb_a7d11f7b",
       "range": {
         "startLine": 758,
         "startChar": 3,
