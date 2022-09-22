@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "09245b9d_e6cc0941",
+        "filename": "go/src/infra/cros/recovery/karte/convert.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-09-22T02:30:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5673c9ae_57426e81",
+      "range": {
+        "startLine": 120,
+        "startChar": 29,
+        "endLine": 120,
+        "endChar": 37
+      },
+      "revId": "b84e1539f818fdc85a203fdf858ce73d021d06d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fbc83c5d_307dbfb1",
@@ -37,6 +61,24 @@
       "writtenOn": "2022-09-21T23:34:38Z",
       "side": 1,
       "message": "please include it as part of create in case we will not use update.",
+      "revId": "b84e1539f818fdc85a203fdf858ce73d021d06d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7da728a9_2e158a78",
+        "filename": "go/src/infra/cros/recovery/karte/karte.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-09-22T02:30:56Z",
+      "side": 1,
+      "message": "refactored into separate method.",
+      "parentUuid": "fbc83c5d_307dbfb1",
       "revId": "b84e1539f818fdc85a203fdf858ce73d021d06d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -58,6 +100,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e975246_9adb7abe",
+        "filename": "go/src/infra/cros/recovery/karte/karte.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-09-22T02:30:56Z",
+      "side": 1,
+      "message": "Done via refactor.",
+      "parentUuid": "86170d93_598444d4",
+      "revId": "b84e1539f818fdc85a203fdf858ce73d021d06d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1816dfca_3912008d",
@@ -71,6 +131,24 @@
       "writtenOn": "2022-09-21T23:34:38Z",
       "side": 1,
       "message": "nit:\n\n1) why we do it before action? is there is reason to do it before?\n2) do we need to try to update already existing observation if they was created before?\n\nfeel free to address. it as separate follow up CL.",
+      "revId": "b84e1539f818fdc85a203fdf858ce73d021d06d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "331796a1_55b840ea",
+        "filename": "go/src/infra/cros/recovery/karte/karte.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-09-22T02:30:56Z",
+      "side": 1,
+      "message": "Changed.",
+      "parentUuid": "1816dfca_3912008d",
       "revId": "b84e1539f818fdc85a203fdf858ce73d021d06d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
