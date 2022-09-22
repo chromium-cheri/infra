@@ -16,6 +16,23 @@
       "message": "I think you should write unittest for this function: https://source.corp.google.com/chromium_infra/go/src/infra/unifiedfleet/app/controller/vm.go;l\u003d354?q\u003dGetVMIndexedFieldName\u0026sq\u003dpackage:%5Echromium_infra$, as ListVMs in controller-level actually call your modified function GetVMIndexedFieldName().",
       "revId": "f6df5877aa0f530d9afb9d6f26dd60f156f329a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f011ca5_3ca990c5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-09-22T22:42:11Z",
+      "side": 1,
+      "message": "looks like you\u0027re testing the ListVM in the model-level, which is not related to what you modified.",
+      "revId": "f6df5877aa0f530d9afb9d6f26dd60f156f329a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
