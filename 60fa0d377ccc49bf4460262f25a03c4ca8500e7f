@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "991c7fd5_3a442aa1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128941
+      },
+      "writtenOn": "2022-09-22T18:42:24Z",
+      "side": 1,
+      "message": "Yeah, I\u0027m excited about the results but also how quickly you were able to get an accurate number! Paying 0.04% recall cost for some big savings is definitely worth it if it holds.",
+      "parentUuid": "25f8c3c2_4daa9d1e",
+      "revId": "60fa0d377ccc49bf4460262f25a03c4ca8500e7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "31134778_e0dead9b",
@@ -83,6 +101,24 @@
       "side": 1,
       "message": "Oh, like as a more permanent tool for analysis? I don\u0027t think that should be too bad, I\u0027ll make that change and we can actually land this",
       "parentUuid": "31134778_e0dead9b",
+      "revId": "60fa0d377ccc49bf4460262f25a03c4ca8500e7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f518df76_582b184a",
+        "filename": "go/src/infra/rts/cmd/rts-chromium/strategy.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1128941
+      },
+      "writtenOn": "2022-09-22T18:42:24Z",
+      "side": 1,
+      "message": "+1, that would be great.",
+      "parentUuid": "04f58f59_f7ccbaf5",
       "revId": "60fa0d377ccc49bf4460262f25a03c4ca8500e7f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
