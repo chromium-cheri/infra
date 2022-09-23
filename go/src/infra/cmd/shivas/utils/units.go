@@ -23,6 +23,13 @@ var units = map[string]int64{
 	"GiB": 1 << (10 * 3),
 }
 
+func VerifyByteUnit(s string) error {
+	if _, present := units[s]; !present {
+		return errors.New("Invalid byte unit.")
+	}
+	return nil
+}
+
 func TrimByteString(s string) string {
 	s = strings.TrimSpace(s)
 	return separators.ReplaceAllLiteralString(s, "")
@@ -49,4 +56,22 @@ func ConvertToBytes(s string) (num int64, err error) {
 	} else {
 		return 0, errors.New("unrecognized unit suffix")
 	}
+}
+
+func GetMultipleForByteUnit(s string) (int64, error) {
+	if err := VerifyByteUnit(s); err != nil {
+		return 0, err
+	}
+	return units[s], nil
+}
+
+func ConvertFiltersToBytes(fs []string) ([]string, error) {
+	for i, f := range fs {
+		num, err := ConvertToBytes(f)
+		if err != nil {
+			return nil, err
+		}
+		fs[i] = strconv.FormatInt(num, 10)
+	}
+	return fs, nil
 }
