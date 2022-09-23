@@ -22,6 +22,30 @@
       },
       "revId": "c5a892fe9bd9e2cbd7412390b553bc8241377170",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c5a4d15_cd86f440",
+        "filename": "go/src/infra/cros/cmd/setup_project/setup_project.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2022-09-23T17:17:25Z",
+      "side": 1,
+      "message": "I added wrapping quotes.",
+      "parentUuid": "1046602a_439f4aad",
+      "range": {
+        "startLine": 210,
+        "startChar": 60,
+        "endLine": 210,
+        "endChar": 76
+      },
+      "revId": "c5a892fe9bd9e2cbd7412390b553bc8241377170",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
