@@ -55,6 +55,9 @@ Add a VM by parameters.`,
 		c.Flags.StringVar(&c.vlanName, "vlan", "", "name of the vlan to assign this vm to")
 		c.Flags.StringVar(&c.ip, "ip", "", "the ip to assign the vm to")
 		c.Flags.StringVar(&c.state, "state", "", cmdhelp.StateHelp)
+		c.Flags.IntVar(&c.cpuCores, "cpu-cores", 0, "number of CPU cores")
+		c.Flags.StringVar(&c.memory, "memory", "0", "amount of memory in bytes assigned. "+cmdhelp.ByteUnitsAcceptedText)
+		c.Flags.StringVar(&c.storage, "storage", "0", "disk storage capacity in bytes assigned. "+cmdhelp.ByteUnitsAcceptedText)
 		return c
 	},
 }
@@ -76,6 +79,9 @@ type addVM struct {
 	ip               string
 	deploymentTicket string
 	state            string
+	cpuCores         int
+	memory           string
+	storage          string
 }
 
 func (c *addVM) Run(a subcommands.Application, args []string, env subcommands.Env) int {
@@ -119,8 +125,8 @@ func (c *addVM) innerRun(a subcommands.Application, args []string, env subcomman
 		if vm.GetMachineLseId() == "" {
 			return errors.New(fmt.Sprintf("machineLseId field is empty in json. It is a required parameter for json input."))
 		}
-	} else {
-		c.parseArgs(&vm)
+	} else if err := c.parseArgs(&vm); err != nil {
+		return err
 	}
 	if !ufsUtil.ValidateTags(vm.Tags) {
 		return fmt.Errorf(ufsAPI.InvalidTags)
@@ -153,7 +159,7 @@ func (c *addVM) printRes(ctx context.Context, ic ufsAPI.FleetClient, res *ufspb.
 	}
 }
 
-func (c *addVM) parseArgs(vm *ufspb.VM) {
+func (c *addVM) parseArgs(vm *ufspb.VM) error {
 	vm.Name = c.vmName
 	vm.Hostname = c.vmName
 	vm.MacAddress = c.macAddress
@@ -164,6 +170,15 @@ func (c *addVM) parseArgs(vm *ufspb.VM) {
 	vm.Tags = c.tags
 	vm.DeploymentTicket = c.deploymentTicket
 	vm.ResourceState = ufsUtil.ToUFSState(c.state)
+	vm.CpuCores = int32(c.cpuCores)
+	var err error = nil
+	if vm.Memory, err = utils.ConvertToBytes(c.memory); err != nil {
+		return cmdlib.NewQuietUsageError(c.Flags, "Wrong usage!!\nThe -memory flag was used incorrectly: %w", err)
+	}
+	if vm.Storage, err = utils.ConvertToBytes(c.storage); err != nil {
+		return cmdlib.NewQuietUsageError(c.Flags, "Wrong usage!!\nThe -storage flag was used incorrectly: %w", err)
+	}
+	return nil
 }
 
 func (c *addVM) parseNetworkOpt() *ufsAPI.NetworkOption {
@@ -208,6 +223,15 @@ func (c *addVM) validateArgs() error {
 		}
 		if c.state != "" {
 			return cmdlib.NewQuietUsageError(c.Flags, "Wrong usage!!\nThe interactive/JSON mode is specified. '-state' cannot be specified at the same time.")
+		}
+		if c.cpuCores != 0 {
+			return cmdlib.NewQuietUsageError(c.Flags, "Wrong usage!!\nThe interactive/JSON mode is specified. '-cpu-cores' cannot be specified at the same time.")
+		}
+		if c.memory != "0" {
+			return cmdlib.NewQuietUsageError(c.Flags, "Wrong usage!!\nThe interactive/JSON mode is specified. '-memoryb' cannot be specified at the same time.")
+		}
+		if c.storage != "0" {
+			return cmdlib.NewQuietUsageError(c.Flags, "Wrong usage!!\nThe interactive/JSON mode is specified. '-storage' cannot be specified at the same time.")
 		}
 	} else {
 		if c.hostName == "" {
