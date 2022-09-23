@@ -215,7 +215,11 @@ def BuildPackageFromPyPiWheel(system, wheel):
     # SetupPythonPackages doesn't know this, and infers that we need it for
     # docker based on the platform, and hence copies it to the temporary
     # directory.
-    interpreter, env = SetupPythonPackages(system, wheel, tdir)
+    #
+    # Ignore the environment returned by SetupPythonPackages.
+    # Setting PYTHONHOME interferes with pip invoking lsb_release_info,
+    # and we don't need this anyway since we aren't compiling.
+    interpreter, _ = SetupPythonPackages(system, wheel, tdir)
     util.check_run(
         system,
         None,
@@ -232,8 +236,7 @@ def BuildPackageFromPyPiWheel(system, wheel):
         ] + ['--platform=%s' % p for p in wheel.download_platform] + [
             '%s==%s' % (wheel.spec.name, wheel.spec.version),
         ],
-        cwd=tdir,
-        env=env)
+        cwd=tdir)
 
     wheel_name = StageWheelForPackage(system, tdir, wheel)
 
@@ -464,6 +467,11 @@ def BuildPackageFromSource(system,
         util.check_run(
             system, dx, tdir, [interpreter] + cmd, cwd=build_dir, env=extra_env)
 
+      # TODO(crbug/1366221) setuptools 62.4.0 requires us to have correct
+      # prefixes set in the cpython sysconfig data. Until we have that fixed,
+      # constrain setuptools to a working version.
+      util.copy_to(util.resource_path('constraints.txt'), build_dir)
+
       # TODO: Perhaps we should pass --build-option --universal for universal
       # py2.py3 wheels, to ensure the filename is right even if the wheel
       # setup.cfg isn't configured correctly.
@@ -476,6 +484,8 @@ def BuildPackageFromSource(system,
           '--only-binary=:all:',
           '--wheel-dir',
           tdir,
+          '-c',
+          'constraints.txt',
           '.',
       ]
 
