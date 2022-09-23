@@ -16,6 +16,24 @@
       "message": "Looks great can you also add a README.md that describes how to run this?",
       "revId": "2c87e706ab4c28739fb3a8952b113b1021258955",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1c156a7_f144b315",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2022-09-23T21:07:09Z",
+      "side": 1,
+      "message": "As in, each step needed. So the command to dump CL history, then feed it in, etc.",
+      "parentUuid": "e1ec2bc4_82ee1e68",
+      "revId": "2c87e706ab4c28739fb3a8952b113b1021258955",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
