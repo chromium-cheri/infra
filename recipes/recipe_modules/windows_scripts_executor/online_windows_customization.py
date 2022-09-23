@@ -34,18 +34,37 @@ class OnlineWindowsCustomization(customization.Customization):
     self._scratchpad = self.m.path['cleanup'].join(self._name, 'sp')
     self._canon_cust = None
 
-  def pin_sources(self):
+  @property
+  def inputs(self):
+    """ inputs returns the input(s) required for this customization.
+
+    inputs here refer to any external refs that might be required for this
+    customization
+    """
+    inputs = []
+    owc = self.customization().online_windows_customization
+    for boot in owc.online_customizations:
+      for drive in boot.vm_config.qemu_vm.drives:
+        if drive.input_src.WhichOneof('src'):
+          inputs.append(drive.input_src)
+      # pin the refs in the actions
+      for online_action in boot.online_actions:
+        for action in online_action.actions:
+          inputs.extend(helper.get_src_from_action(action))
+    return inputs
+
+  def pin_sources(self, ctx):
     """ pins the given config by replacing the sources in customization """
     # pin the input images
     owc = self.customization().online_windows_customization
     for boot in owc.online_customizations:
       for drive in boot.vm_config.qemu_vm.drives:
         if drive.input_src.WhichOneof('src'):
-          drive.input_src.CopyFrom(self._source.pin(drive.input_src))
+          drive.input_src.CopyFrom(self._source.pin(drive.input_src, ctx))
       # pin the refs in the actions
       for online_action in boot.online_actions:
         for action in online_action.actions:
-          helper.pin_src_from_action(action, self._source)
+          helper.pin_src_from_action(action, self._source, ctx)
 
   def download_sources(self):
     """ download_sources downloads the sources in the given config to disk"""
@@ -226,16 +245,41 @@ class OnlineWindowsCustomization(customization.Customization):
   def get_output(self):
     """ return the output of executing this config. Doesn't guarantee that the
     output exists"""
+    outputs = []
     if self.get_key():
-      self.m.step('DEBUG', cmd=[self.get_key(), self._name])
-      output = src_pb.GCSSrc(
-          bucket='chrome-gce-images',
-          source='WIB-WIN/{}.iso'.format(self.get_key()))
-      return dest_pb.Dest(
-          gcs_src=output,
-          tags={'orig': self._source.get_url(src_pb.Src(gcs_src=output))},
-      )
-    return None  # pragma: no cover
+      owc = self.customization().online_windows_customization
+      for boot in owc.online_customizations:
+        for drive in boot.vm_config.qemu_vm.drives:
+          if not drive.readonly:
+            output = src_pb.GCSSrc(
+                bucket='chrome-gce-images',
+                source='WIB-ONLINE-CACHE/{}-{}'.format(self.get_key(),
+                                                       drive.name))
+            outputs.append(
+                dest_pb.Dest(
+                    gcs_src=output,
+                    tags={
+                        'orig': self._source.get_url(
+                            src_pb.Src(gcs_src=output))
+                    }))
+    return outputs
+
+  def context(self):
+    """ context returns a dict contaning the map to image id to output dest
+    """
+    outputs = {}
+    if self.get_key():
+      owc = self.customization().online_windows_customization
+      for boot in owc.online_customizations:
+        for drive in boot.vm_config.qemu_vm.drives:
+          if not drive.readonly:
+            key = customization.NAME_SEP.join([self.id, boot.name, drive.name])
+            outputs[key] = src_pb.Src(
+                gcs_src=src_pb.GCSSrc(
+                    bucket='chrome-gce-images',
+                    source='WIB-ONLINE-CACHE/{}-{}'.format(
+                        self.get_key(), drive.name)))
+    return outputs
 
   def process_disks(self, drive, include=None):
     ''' process_disks processes the disk and prepares them to be used on a VM.
