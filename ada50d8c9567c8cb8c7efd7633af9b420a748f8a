@@ -39,6 +39,48 @@
       },
       "revId": "ada50d8c9567c8cb8c7efd7633af9b420a748f8a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e439b52a_6c496718",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/tle_source.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2022-09-23T22:29:09Z",
+      "side": 1,
+      "message": "An example is Servo. If the PeripheralState is `UNKNOWN` or `NOT_CONNECTED`, then a Servo is considered to not be usable/non-existent (for the purpose of scheduling labels).",
+      "parentUuid": "af6bab72_5962c0ca",
+      "revId": "ada50d8c9567c8cb8c7efd7633af9b420a748f8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12c3f090_63b79437",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/tle_source.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2022-09-23T22:29:09Z",
+      "side": 1,
+      "message": "Right now, most of the current checks use invalid states. We could augment the implementation to use `valid_states` too eventually.",
+      "parentUuid": "60d916ff_a61618ca",
+      "range": {
+        "startLine": 89,
+        "startChar": 20,
+        "endLine": 89,
+        "endChar": 39
+      },
+      "revId": "ada50d8c9567c8cb8c7efd7633af9b420a748f8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
