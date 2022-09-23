@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e4a42cb_78376ae2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2022-09-23T18:24:13Z",
+      "side": 1,
+      "message": "Original failed build: https://ci.chromium.org/ui/p/chrome-m106/builders/try/linux-chrome/595/overview\nled build: https://luci-milo.appspot.com/raw/build/logs.chromium.org/chrome/led/gbeaty_google.com/72200f278c269c48a45798f799342563169a50af057852cd7323036c5b683549/+/build.proto?server\u003dchrome-swarming.appspot.com",
+      "revId": "e2432fcc5e3df2f6874d227722ceea0577bfc730",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
