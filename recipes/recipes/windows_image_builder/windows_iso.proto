@@ -6,6 +6,7 @@ syntax = "proto3";
 
 package recipes.infra.windows_image_builder.windows_iso;
 
+import "recipes/infra/windows_image_builder/sources.proto";
 
 /* WinISOImage describes generating a bootable windows iso. You can use an
  * existing iso image and copy new files to it, or you can generate one from
@@ -36,7 +37,7 @@ message WinISOImage {
 // source is copied. The dest is given relative to the staging dir.
 message CopyArtifact {
   // The file/dir to be copied on to the image.
-  source.Src artifact = 1;
+  sources.Src artifact = 1;
 
   // If mount is set then artifact is expected to be a mountable image.
   bool mount = 2;

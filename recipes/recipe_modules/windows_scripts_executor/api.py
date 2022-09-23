@@ -11,6 +11,7 @@ from . import sources
 from . import helper
 from PB.recipes.infra.windows_image_builder import windows_image_builder as wib
 from PB.recipes.infra.windows_image_builder import sources as src_pb
+from PB.recipes.infra.windows_image_builder import dest as dest_pb
 
 
 class WindowsPSExecutorAPI(recipe_api.RecipeApi):
@@ -22,9 +23,19 @@ class WindowsPSExecutorAPI(recipe_api.RecipeApi):
     self._workdir = ''
     self._sources = None
     self._configs_dir = None
+    self._iso_dir = None
+    self._key = 'DEADBEEF'
     self._customizations = []
     self._executable_cust = []
     self._config = wib.Image()
+
+  @property
+  def key(self):
+    return self._key
+
+  @key.setter
+  def key(self, key):
+    self._key = key
 
   def init(self):
     """ init initializes all the dirs and sub modules required.
@@ -33,7 +44,8 @@ class WindowsPSExecutorAPI(recipe_api.RecipeApi):
       self._sources = sources.Source(self.m.path['cache'].join('Pkgs'), self.m)
 
       self._configs_dir = self.m.path['cleanup'].join('configs')
-      helper.ensure_dirs(self.m.file, [self._configs_dir])
+      self._iso_dir = self.m.path['cleanup'].join('isos')
+      helper.ensure_dirs(self.m.file, [self._configs_dir, self._iso_dir])
 
   def init_customizations(self, config):
     """ init_customizations initializes the given config and returns
@@ -207,6 +219,44 @@ class WindowsPSExecutorAPI(recipe_api.RecipeApi):
 
     return customizations
 
+  def gen_canonical_config(self, image, custs):
+    canon_image = wib.Image(arch=image.arch,
+                            customizations=[cust.get_canonical_cfg() for cust in custs],
+                            output=image.output)
+    cfg_file = self._configs_dir.join('canon-{}.cfg'.format(image.name))
+    self.m.file.write_proto('Write Config {}'.format(image.name),
+                            cfg_file,
+                            canon_image,
+                            codec='BINARY')
+    key = self.m.file.file_hash(cfg_file)
+    self.key = key
+    return canon_image
+
+  def gen_canonical_output_config(self, image):
+    canon_image = wib.Image(arch=image.arch,
+                            output=image.output)
+    cfg_file = self._configs_dir.join('canon-{}.cfg'.format(image.name))
+    self.m.file.write_proto('Write Config {}'.format(image.name),
+                            cfg_file,
+                            canon_image,
+                            codec='BINARY')
+    key = self.m.file.file_hash(cfg_file)
+    self.key = key
+    return canon_image
+
+  def get_output(self):
+    """ return the output of executing this config. Doesn't guarantee that the
+    output exists"""
+    if self.key:
+      output = src_pb.GCSSrc(
+          bucket='chrome-gce-images',
+          source='WIB/{}.iso'.format(self.key))
+      return dest_pb.Dest(
+          gcs_src=output,
+          tags={'orig': self._sources.get_url(src_pb.Src(gcs_src=output))},
+      )
+    return None  # pragma: no cover
+
   def filter_executable_customizations(self, customizations):
     """ filter_executable_customizations generates a list of customizations
     that need to be executed.
@@ -259,3 +309,92 @@ class WindowsPSExecutorAPI(recipe_api.RecipeApi):
       image.customizations.append(cust.customization())
       images.append(image)
     return images
+
+  def generate_output(self, output):
+    """ generate_output creates a output image using wib.Output
+
+    Args;
+      * output: wib.Output proto object representing an iso image
+    """
+    output = output.windows_output
+    with self.m.step.nest('Generate Output {}'.format(output.name)):
+      iso_dir = self._iso_dir.join(output.name)
+      # Download all the required artifacts
+      if output.base_image:
+        # Download the base image if given
+        self._sources.download(output.base_image)
+      for f in output.copy_files:
+        # Download all the artifacts required
+        self._sources.download(output.artifact)
+      if output.boot_image:
+        self._sources.download(output.boot_image)
+      if output.base_image:
+        loop, mount_loc = self.m.qemu.mount_disk_image(self._sources.get_local_src(output.base_image), partitions=None)
+        # Copy the base image to the staging dir (iso_dir)
+        self.m.file.copytree('Copy base image', mount_loc[0], iso_dir)
+        self.m.qemu.unmount_disk_image(loop, partitions=None)
+      for cf in output.copy_files:
+        src = self._sources.get_local_src(cf.artifact)
+        partitions = None
+        loop=''
+        if cf.mount:
+          image = self._sources.get_local_src(output.base_image)
+          # If we are copying from an iso. There are no partitions
+          partitions = None if str(image).endswith('iso') else [1]
+          loop, mount_loc = self.m.qemu.mount_disk(image,
+                                                   partitions=partitions)
+          # Copy the file from mounted location
+          src = mount_loc[0] + cf.source
+        dest = iso_dir.join(cf.dest)
+        if self.m.path.isdir(src):
+          self.m.file.copytree('Add {}'.format(src), src, dest)
+        else:
+          self.m.file.copy('Add {}'.format(src), src, dest)
+        if cf.mount:
+          self.m.qemu.unmount_disk_image(loop, partitions=partitions)
+      if output.boot_image.WhichOneof('src'):
+        src = self._sources.download(output.boot_image)
+        # Copy the boot_image to /boot dir
+        self.m.file.copy('Add {}'.format(src), src, iso_dir.join('boot'))
+      output_image = self._iso_dir.join(output.name+'.iso')
+      # package everything into an iso
+      self.generate_iso_image(output.name, boot=None, directory=iso_dir, output=output_image)
+      self.upload_output(self.get_output(), output_image)
+
+  def generate_iso_image(self, name, boot, directory, output):
+    """ generate_iso_image creates an iso image (output) from the given
+    directory
+
+    Args:
+      * name: The name of the image
+      * boot: The bootloader for the iso image
+      * directory: The staging directory for the image
+      * output: The output image to be generated
+    """
+    if not boot:
+      # If no boot image is given, use the windows default
+      boot='boot/etfsboot.com'
+    # For info regarding el-torito boot image and genisoimage
+    # See: https://wiki.osdev.org/El-Torito
+    # See: https://wiki.osdev.org/Genisoimage
+    cmd=['genisoimage', # use genisoimage to generate the iso image
+         '-b{}'.format(boot), # use this as the bootloader image
+         '-no-emul-boot', # dont emulate boot image as floppy
+         '-boot-load-seg', '0', # load segment address for boot image
+         '-boot-load-size', '8', # size of the bios image
+         '-iso-level', '2', # Use level 2
+         '-J', # Generate Joliet directory records
+         '-l', # Allow full 31 character filenames
+         '-D', # disable deep directory relocation
+         '-N', # omit version numbers
+         '-joliet-long', # Allow joliet filenames to be 103 unicode chars
+         '-allow-limited-size', # support files larger than 2 GB
+         '-relaxed-filenames', # allow filenames to include all 7-bit ASCII
+         '-V', '"{}"'.format(name), # name for the iso being generated
+         '-o', output, # write to this file
+         directory # directory to be used for this image
+         ]
+    self.m.step('Generate iso image', cmd=cmd)
+
+  def upload_output(self, dest, image_file):
+    self._sources.upload_package(dest, image_file)
