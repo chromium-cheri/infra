@@ -121,6 +121,24 @@
       "parentUuid": "04f58f59_f7ccbaf5",
       "revId": "60fa0d377ccc49bf4460262f25a03c4ca8500e7f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07cb8f6c_e6822083",
+        "filename": "go/src/infra/rts/cmd/rts-chromium/strategy.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2022-09-23T22:42:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f518df76_582b184a",
+      "revId": "60fa0d377ccc49bf4460262f25a03c4ca8500e7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
