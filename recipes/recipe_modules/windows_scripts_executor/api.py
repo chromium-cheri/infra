@@ -86,29 +86,45 @@ class WindowsPSExecutorAPI(recipe_api.RecipeApi):
 
     return custs
 
-  def process_customizations(self, custs):
+  def process_customizations(self, custs, ctx):
     """ process_customizations pins all the volatile srcs, generates
     canonnical configs, filters customizations that need to be executed.
 
     Args:
       * custs: List of customizations from customization.py
+      * ctx: dict containing the context for the customization
 
-    Returns list of customizations that can be executed.
+    Returns updated context after processing the customizations
     """
     with self.m.step.nest('Process the customizations'):
-      self.pin_customizations(custs)
+      self.pin_customizations(custs, ctx)
       self.gen_canonical_configs(custs)
-      return custs
+      return self.update_context(custs, ctx)
 
-  def pin_customizations(self, customizations):
+  def update_context(self, custs, ctx):
+    """ update_context returns an updated dict with all the contexts
+    updated
+
+    Args:
+      * custs: List of customizations from customization.py
+      * ctx: Current context
+
+    Returns updated context dict
+    """
+    for cust in custs:
+      ctx.update(cust.context())
+    return ctx
+
+  def pin_customizations(self, customizations, ctx):
     """ pin_customizations pins all the sources in the customizations
 
     Args:
       * customizations: List of Customizations object from customizations.py
+      * ctx: dict containing the context for the customization
     """
     for cust in customizations:
       with self.m.step.nest('Pin resources from {}'.format(cust.name())):
-        cust.pin_sources()
+        cust.pin_sources(ctx)
 
   def gen_canonical_configs(self, customizations):
     """ gen_canonical_configs strips all the names in the config and returns
@@ -266,10 +282,12 @@ class WindowsPSExecutorAPI(recipe_api.RecipeApi):
     """
     exec_customizations = []
     for cust in customizations:
-      output = cust.get_output()
-      if output and not self._sources.exists(output):
-        # add to executable list if the output doesn't exist
-        exec_customizations.append(cust)
+      outputs = cust.get_output()
+      for output in outputs:
+        if output and not self._sources.exists(output):
+          # add to executable list if the output doesn't exist
+          exec_customizations.append(cust)
+          break
     return exec_customizations
 
   def download_all_packages(self, custs):

@@ -138,13 +138,73 @@ def RunSteps(api, inputs):
   # initialize the recipe_module
   api.windows_scripts_executor.init()
 
+  #############################################################################
+  # Each customization takes one or more inputs and produces one or more      #
+  # outputs. A customization can depend on another for its input. This is     #
+  # indicated by setting the input `src` to `local_src=$image-$customization`,#
+  # where `$image` is the image name and `$customization` is the name given   #
+  # to the customization. In case of online customization one would target    #
+  # disk image as `local_src=$image-$customization-$sub-customization-$drive`.#
+  #                                                                           #
+  # This means once we read all the configs, we have a (if configs are not    #
+  # wrong) Directed Acyclic Graph [DAG]. An example is shown below            #
+  #                                                                           #
+  #   ____________                                  ____________              #
+  #  | img1-cust1 |------------------------------->| img3-cust1 |             #
+  #  |____________|                                |____________|             #
+  #        |                                              |                   #
+  #   _____v______            ____________          ______v___________        #
+  #  | img1-cust2 |--------->| img2-cust1 |   |--->| img3-cust2-boot1 |       #
+  #  |____________|          |____________|   |    |__________________|       #
+  #        |                                  |           |                   #
+  #   _____v_______                           |     ______v______             #
+  #  | img1-output |--------------------------|    | img3-output |            #
+  #  |_____________|                               |_____________|            #
+  #                                                                           #
+  # If the configs are wrong then there is a cyclical dependency and we can't #
+  # evaluate the configs. In order to execute these customizations such that  #
+  # we don't trigger a build without all the pre-requisites built first. To   #
+  # ensure that, we have to topologically sort the customizations and build   #
+  # them in order.                                                            #
+  #############################################################################
   # collect all the customizations from all the configs
   custs = []
+  # map of customizations to their inputs
+  cust_to_input = {}
   for config in configs:
-    custs.extend(api.windows_scripts_executor.init_customizations(config))
+    customizations = api.windows_scripts_executor.init_customizations(config)
+    # collect all customizations into a list
+    custs.extend(customizations)
+    for cust in customizations:
+      if cust.id in cust_to_input:
+        # cannot have the same id. There will be no way to differentiate them
+        raise api.step.StepFailure("{} declared multiple times".format(cust.id))
+      cust_to_input[cust.id] = cust.inputs
 
-  # process all the customizations (pin artifacts, generate hash)
-  api.windows_scripts_executor.process_customizations(custs)
+  ctx = {}
+  #############################################################################
+  # We can only start executing those customizations whose inputs are all     #
+  # resolved/available. Check for those customizations where no input is of   #
+  # local_src type.                                                           #
+  #############################################################################
+  resolved_custs = []
+  while resolved_custs:
+    resolved_custs = []
+    for cust in custs:
+      inputs = cust_to_input[cust.id]
+      # filter out all the unresolved inputs
+      unresolved_inputs = []
+      for x in inputs:
+        if x.WhichOneof('src') == 'local_src' and x.local_src not in ctx:
+          unresolved_inputs.append(x)
+      if not unresolved_inputs:
+        # This customization is not dependent on anything
+        resolved_custs.append(cust)
+
+    # process all the resolved customizations (pin artifacts, generate hash)
+    ctx = api.windows_scripts_executor.process_customizations(resolved_custs,
+                                                              ctx)
+
   # Get the list of customizations that need to be executed
   custs = api.windows_scripts_executor.filter_executable_customizations(custs)
 
