@@ -38,8 +38,8 @@ const (
 	MinSwarmingPriority = int64(50)
 	// MaxSwarmingPriority is the highest-allowed priority for a Swarming task.
 	MaxSwarmingPriority = int64(255)
-	// defaultImageBucket is the GS bucket for the ChromeOS image archive.
-	defaultImageBucket = "chromeos-image-archive"
+	// imageArchiveBaseURL is the base URL for the ChromeOS image archive.
+	imageArchiveBaseURL = "gs://chromeos-image-archive"
 	// containerMetadataURLSuffix is the URL suffix for the container metadata
 	// URL in the ChromeOS image archive.
 	containerMetadataURLSuffix = "metadata/containers.jsonpb"
@@ -458,7 +458,7 @@ func (l *ctpRunLauncher) testPlatformRequest(model string, buildTags map[string]
 	if err != nil {
 		return nil, err
 	}
-	gsPath := fmt.Sprintf("gs://%s/%s", l.cliFlags.bucket, l.cliFlags.image)
+	gsPath := imageArchiveBaseURL + "/" + l.cliFlags.image
 
 	request := &test_platform.Request{
 		TestPlan: l.testPlan,

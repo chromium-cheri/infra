@@ -425,9 +425,12 @@ func TestTestOrSuiteNamesLabel(t *testing.T) {
 	}
 }
 
-func TestTestPlatformRequest(t *testing.T) {
-	t.Parallel()
-	cliFlags := &testCommonFlags{
+var testTestPlatformRequestData = []struct {
+	testCommonFlags
+	wantDeps test_platform.Request
+}{
+	{
+		testCommonFlags{
 		board:           "sample-board",
 		bucket:          "sample-bucket",
 		image:           "sample-image",
@@ -440,9 +443,8 @@ func TestTestPlatformRequest(t *testing.T) {
 		addedDims:       map[string]string{"foo-dim": "bar-dim"},
 		keyvals:         map[string]string{"foo-key": "foo-val"},
 		cft:             true,
-	}
-	buildTags := map[string]string{"foo-tag": "bar-tag"}
-	wantRequest := &test_platform.Request{
+		},
+		test_platform.Request{
 		TestPlan: &test_platform.Request_TestPlan{},
 		Params: &test_platform.Request_Params{
 			Scheduling: &test_platform.Request_Params_Scheduling{
@@ -482,7 +484,72 @@ func TestTestPlatformRequest(t *testing.T) {
 			},
 			RunViaCft: true,
 		},
+		},
+	},
+	{
+		testCommonFlags{
+			board:           "sample-board",
+			image:           "chromiumos-image-archive/sample-image",
+			pool:            "MANAGED_POOL_SUITES",
+			qsAccount:       "sample-qs-account",
+			priority:        100,
+			maxRetries:      0,
+			timeoutMins:     30,
+			provisionLabels: map[string]string{"cros-version": "foo-cros"},
+			addedDims:       map[string]string{"foo-dim": "bar-dim"},
+			keyvals:         map[string]string{"foo-key": "foo-val"},
+			cft:             true,
+		},
+		test_platform.Request{
+			TestPlan: &test_platform.Request_TestPlan{},
+			Params: &test_platform.Request_Params{
+				Scheduling: &test_platform.Request_Params_Scheduling{
+					Pool:      &test_platform.Request_Params_Scheduling_ManagedPool_{ManagedPool: 3},
+					QsAccount: "sample-qs-account",
+				},
+				FreeformAttributes: &test_platform.Request_Params_FreeformAttributes{
+					SwarmingDimensions: []string{"foo-dim:bar-dim"},
+				},
+				HardwareAttributes: &test_platform.Request_Params_HardwareAttributes{
+					Model: "sample-model",
+				},
+				SoftwareAttributes: &test_platform.Request_Params_SoftwareAttributes{
+					BuildTarget: &chromiumos.BuildTarget{Name: "sample-board"},
+				},
+				SoftwareDependencies: []*test_platform.Request_Params_SoftwareDependency{
+					{Dep: &test_platform.Request_Params_SoftwareDependency_ChromeosBuild{ChromeosBuild: "foo-cros"}},
+					{Dep: &test_platform.Request_Params_SoftwareDependency_ChromeosBuild{ChromeosBuild: "chromiumos-image-archive/sample-image"}},
+				},
+				Decorations: &test_platform.Request_Params_Decorations{
+					AutotestKeyvals: map[string]string{"foo-key": "foo-val"},
+					Tags:            []string{"foo-tag:bar-tag"},
+				},
+				Retry: &test_platform.Request_Params_Retry{
+					Max:   0,
+					Allow: false,
+				},
+				Metadata: &test_platform.Request_Params_Metadata{
+					TestMetadataUrl:        "gs://chromiumos-image-archive/sample-image",
+					DebugSymbolsArchiveUrl: "gs://chromiumos-image-archive/sample-image",
+					ContainerMetadataUrl:   "gs://chromiumos-image-archive/sample-image/metadata/containers.jsonpb",
+				},
+				Time: &test_platform.Request_Params_Time{
+					MaximumDuration: ptypes.DurationProto(
+						time.Duration(1800000000000)),
+				},
+				RunViaCft: true,
+			},
+		},
+	},
 	}
+
+func TestTestPlatformRequest(t *testing.T) {
+	t.Parallel()
+	for _, tt := range testTestPlatformRequestData {
+		tt := tt
+		cliFlags := &tt.testCommonFlags
+		buildTags := map[string]string{"foo-tag": "bar-tag"}
+		wantRequest := &tt.wantDeps
 	runLauncher := ctpRunLauncher{
 		testPlan: &test_platform.Request_TestPlan{},
 		cliFlags: cliFlags,
@@ -494,6 +561,7 @@ func TestTestPlatformRequest(t *testing.T) {
 	if diff := cmp.Diff(wantRequest, gotRequest, common.CmpOpts); diff != "" {
 		t.Errorf("unexpected diff (%s)", diff)
 	}
+}
 }
 
 var testSecondaryDevicesData = []struct {
