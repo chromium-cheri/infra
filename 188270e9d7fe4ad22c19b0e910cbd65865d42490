@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "413e3da7_70376680",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-09-23T20:19:42Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "188270e9d7fe4ad22c19b0e910cbd65865d42490",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94c26c4a_71141514",
+        "filename": "go/src/infra/unifiedfleet/app/controller/tle_converter_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-09-23T20:19:42Z",
+      "side": 1,
+      "message": "Please document this test in a separate CL.",
+      "revId": "188270e9d7fe4ad22c19b0e910cbd65865d42490",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a89c4d67_84021d81",
+        "filename": "go/src/infra/unifiedfleet/app/controller/tle_converter_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-09-23T20:19:42Z",
+      "side": 1,
+      "message": "Is the old test invalid now? Why are modifying the old state instead of adding an additional test?",
+      "range": {
+        "startLine": 156,
+        "startChar": 0,
+        "endLine": 158,
+        "endChar": 60
+      },
+      "revId": "188270e9d7fe4ad22c19b0e910cbd65865d42490",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
