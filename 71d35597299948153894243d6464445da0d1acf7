@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92f291cf_e8a55394",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1144530
+      },
+      "writtenOn": "2022-09-23T09:03:59Z",
+      "side": 1,
+      "message": "Note: this requires XCode 14.\nDo we know if it is possible to make it available in mac_toolchain?",
+      "revId": "71d35597299948153894243d6464445da0d1acf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
