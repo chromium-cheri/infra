@@ -321,7 +321,7 @@ SPECS.update({
             '1.5.0',
             build_deps=BuildDependencies(
                 remote=[
-                    'setuptools >= 40.8.0',
+                    'setuptools >= 40.8.0,<62.4.0',
                     'wheel',
                     'Cython == 3.0a1',
                 ],
@@ -578,7 +578,7 @@ SPECS.update({
             '4.5.3.56',
             build_deps=BuildDependencies(
                 remote=[
-                    'setuptools==44.1.1',
+                    'setuptools==44.1.1,<62.4.0',
                     'wheel==0.37.1',
                     'scikit-build==0.13.1',
                     'cmake==3.22.4',
@@ -613,7 +613,7 @@ SPECS.update({
             '1.3.2',
             build_deps=BuildDependencies(
                 remote=[
-                    'setuptools>=51.0.0',
+                    'setuptools>=51.0.0,<62.4.0',
                     'wheel',
                     'Cython>=0.29.21,<3',
                 ],
@@ -630,7 +630,6 @@ SPECS.update({
             ],
             skip_plat=[
                 'linux-armv6-py3',
-                'linux-arm64-py3',
             ],
             patch_version='chromium.1',
             pyversions=['py3'],
@@ -709,7 +708,7 @@ SPECS.update({
             '1.4.0',
             build_deps=BuildDependencies(
                 remote=[
-                    'setuptools >= 40.8.0',
+                    'setuptools >= 40.8.0,<62.4.0',
                     'wheel',
                 ],
                 local=[
@@ -897,11 +896,13 @@ SPECS.update({
             [
                 'manylinux-x64-py3',
                 'manylinux-x64-py3.9',
+                'linux-arm64-py3',
                 'mac-x64-cp38',
                 'mac-arm64-cp38',
                 'windows-x64-py3',
                 'windows-x86-py3',
             ],
+            arch_map={'linux-arm64-py3': ['manylinux2014_aarch64']},
         ),
         Prebuilt(
             'pywin32',
