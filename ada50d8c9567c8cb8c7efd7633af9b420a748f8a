@@ -16,6 +16,29 @@
       "message": "Please include some examples of different kinds of invalid states for different kinds of devices.\n\nAlso, please explain why it is not the case that the sole invalid state is `\"\"`.",
       "revId": "ada50d8c9567c8cb8c7efd7633af9b420a748f8a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60d916ff_a61618ca",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/tle_source.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-09-23T20:17:51Z",
+      "side": 1,
+      "message": "Also, please explain why we\u0027re enumerating the invalid states rather than enumerating the valid ones.",
+      "range": {
+        "startLine": 89,
+        "startChar": 20,
+        "endLine": 89,
+        "endChar": 39
+      },
+      "revId": "ada50d8c9567c8cb8c7efd7633af9b420a748f8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
