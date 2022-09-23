@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be19aba0_91cac598",
+        "filename": "go/src/infra/rts/cmd/rts-suite-analysis/README.md",
+        "patchSetId": 8
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2022-09-23T23:30:47Z",
+      "side": 1,
+      "message": "Interesting that these dates don\u0027t have to match the rejections date. Might be worth adding some language about why that\u0027s the case and what it means if they don\u0027t match.",
+      "revId": "f8bf9fb81c7fe071c4c95183059fe76ad6663a6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24421057_334fec11",
+        "filename": "go/src/infra/rts/cmd/rts-suite-analysis/README.md",
+        "patchSetId": 8
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2022-09-23T23:30:47Z",
+      "side": 1,
+      "message": "Is there a different command that will print out the list of CLs that failed recall?",
+      "revId": "f8bf9fb81c7fe071c4c95183059fe76ad6663a6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "525e702b_d0bb268e",
+        "filename": "go/src/infra/rts/cmd/rts-suite-analysis/README.md",
+        "patchSetId": 8
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2022-09-23T23:30:47Z",
+      "side": 1,
+      "message": "Add a bit of a blurb here about what recall/savings means, and how to read the output. Like, it might be helpful to paste the output of these commands and explain the important parts and what they mean.",
+      "revId": "f8bf9fb81c7fe071c4c95183059fe76ad6663a6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
