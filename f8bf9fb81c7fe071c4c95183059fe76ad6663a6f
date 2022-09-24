@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2080c92a_6c23ac56",
+        "filename": "go/src/infra/rts/cmd/rts-suite-analysis/README.md",
+        "patchSetId": 8
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2022-09-24T18:24:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be19aba0_91cac598",
+      "revId": "f8bf9fb81c7fe071c4c95183059fe76ad6663a6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "24421057_334fec11",
@@ -52,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4483e1ad_42c30892",
+        "filename": "go/src/infra/rts/cmd/rts-suite-analysis/README.md",
+        "patchSetId": 8
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2022-09-24T18:24:43Z",
+      "side": 1,
+      "message": "I\u0027m realizing the -log-furthest command is applicable to tests, not CLs (and with a binary value for distance it doesn\u0027t make sense). If we want to implement this I can, I\u0027ll just need more time. I think it\u0027s worth adding.",
+      "parentUuid": "24421057_334fec11",
+      "revId": "f8bf9fb81c7fe071c4c95183059fe76ad6663a6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "525e702b_d0bb268e",
@@ -65,6 +101,24 @@
       "writtenOn": "2022-09-23T23:30:47Z",
       "side": 1,
       "message": "Add a bit of a blurb here about what recall/savings means, and how to read the output. Like, it might be helpful to paste the output of these commands and explain the important parts and what they mean.",
+      "revId": "f8bf9fb81c7fe071c4c95183059fe76ad6663a6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cba371d3_5bced1a2",
+        "filename": "go/src/infra/rts/cmd/rts-suite-analysis/README.md",
+        "patchSetId": 8
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2022-09-24T18:24:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "525e702b_d0bb268e",
       "revId": "f8bf9fb81c7fe071c4c95183059fe76ad6663a6f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
