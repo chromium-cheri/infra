@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "20ae4194_af6eaef3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2022-09-24T17:56:41Z",
+      "side": 1,
+      "message": "Output from this latest patchset:\nChangeRecall | Savings\n----------------------\n 99.78%      |  14.45% \n100.00%      |   0.00% \n\nbased on 6878 rejections, 8066798 test failures, 913690h51m52.584049s testing time\n\nBased on rejects over 3 months: go run . fetch-rejections -from 2022-06-23 -to 2022-09-23 -out /usr/local/google/home/sshrimp/chromium-checkouts/chrome_go/cr-infra-go-area/infra/go/src/infra/rts/cmd/temp_model/test_3m.rej\n\nMuch higher than 1 months and fetching the rejects takes a very long time. Adding a note to the readme",
+      "revId": "f8bf9fb81c7fe071c4c95183059fe76ad6663a6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "be19aba0_91cac598",
