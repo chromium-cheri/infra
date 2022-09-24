@@ -262,6 +262,7 @@ SPECS.update({
             '5.4.3',
             packaged=(),
             pyversions=['py3'],
+            skip_auditwheel=True,  # We don't build the optional C backend
         ),
         SourceOrPrebuilt(
             'cffi',
@@ -461,6 +462,7 @@ SPECS.update({
                 'mac-x64-cp38',
             ],
             pyversions=['py2', 'py3'],
+            skip_auditwheel=True,
         ),
         SourceOrPrebuilt(
             'lazy-object-proxy',
@@ -472,6 +474,7 @@ SPECS.update({
                 'linux-arm64-py3',
             ],
             pyversions=['py3'],
+            skip_auditwheel=True,
         ),
         SourceOrPrebuilt(
             'lxml',
@@ -630,7 +633,6 @@ SPECS.update({
             ],
             skip_plat=[
                 'linux-armv6-py3',
-                'linux-arm64-py3',
             ],
             patch_version='chromium.1',
             pyversions=['py3'],
@@ -897,11 +899,13 @@ SPECS.update({
             [
                 'manylinux-x64-py3',
                 'manylinux-x64-py3.9',
+                'linux-arm64-py3',
                 'mac-x64-cp38',
                 'mac-arm64-cp38',
                 'windows-x64-py3',
                 'windows-x86-py3',
             ],
+            arch_map={'linux-arm64-py3': ['manylinux2014_aarch64']},
         ),
         Prebuilt(
             'pywin32',

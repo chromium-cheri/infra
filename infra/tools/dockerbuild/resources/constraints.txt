@@ -1,0 +1,6 @@
+# Constraints file used for 'pip wheel'.
+
+# TODO(crbug/1366221) setuptools 62.4.0 requires us to have correct prefixes
+# set in the cpython sysconfig data. Until we have that fixed, constrain
+# setuptools to a working version.
+setuptools<62.4.0
