@@ -10,6 +10,7 @@ details on the presubmit API built into gcl.
 
 import os
 
+USE_PYTHON3 = True
 
 DISABLED_TESTS = [
     '.*appengine/chromium_status/tests/main_test.py',
@@ -153,7 +154,7 @@ def GoCheckers(input_api, output_api):
           input_api, output_api,
           name='Check %s (%d files)' % (tool_name, len(affected_files)),
           cmd=cmd,
-          kwargs={'stdin': stdin}),
+          kwargs={'stdin': stdin, 'text': True}),
     )
   return ret
 
@@ -266,7 +267,7 @@ def PylintFiles(input_api, output_api, files, pylint_root, disabled_warnings,
       cmd=['vpython',
            pytlint_path,
            '--args-on-stdin'],
-      kwargs={'env': env, 'stdin': '\n'.join(pylint_args + files)},
+      kwargs={'env': env, 'stdin': '\n'.join(pylint_args + files), 'text': True},
       message=output_api.PresubmitError)
 
 
@@ -274,7 +275,7 @@ def IgnoredPaths(input_api): # pragma: no cover
   # This computes the list if repository-root-relative paths which are
   # ignored by .gitignore files. There is probably a faster way to do this.
   status_output = input_api.subprocess.check_output(
-      ['git', 'status', '--porcelain', '--ignored'])
+      ['git', 'status', '--porcelain', '--ignored'], text=True)
   statuses = [(line[:2], line[3:]) for line in status_output.splitlines()]
   return [
     input_api.re.escape(path) for (mode, path) in statuses
@@ -366,7 +367,7 @@ def EmptiedFilesCheck(input_api, output_api): # pragma: no cover
 
 def BrokenLinksChecks(input_api, output_api):  # pragma: no cover
   """Complains if there are broken committed symlinks."""
-  stdout = input_api.subprocess.check_output(['git', 'ls-files'])
+  stdout = input_api.subprocess.check_output(['git', 'ls-files'], text=True)
   files = stdout.splitlines()
   output = []
   infra_root = input_api.PresubmitLocalPath()
