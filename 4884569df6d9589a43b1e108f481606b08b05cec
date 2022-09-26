@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "732edfc3_5aa503c5",
+        "filename": "go/src/infra/tools/pkgbuild/cmd/edge/application.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2022-09-26T06:40:07Z",
+      "side": 1,
+      "message": "There is no format for the package name. It\u0027s the directory which contains 3pp.pb. Adding this to help message is tricky. AFAIK we need to craft the help message ourselves :/. Updated the Parse() to do that.",
+      "parentUuid": "f091fdb6_ff4613d4",
+      "revId": "4884569df6d9589a43b1e108f481606b08b05cec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1545be7d_76bacf9c",
         "filename": "go/src/infra/tools/pkgbuild/cmd/edge/application.go",
         "patchSetId": 7
@@ -52,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4f14f3f_5d47bef4",
+        "filename": "go/src/infra/tools/pkgbuild/cmd/edge/main.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2022-09-26T06:40:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a931490_2e0eb968",
+      "revId": "4884569df6d9589a43b1e108f481606b08b05cec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c2581632_26b5c387",
@@ -71,6 +107,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a8f82ba3_71d8bb26",
+        "filename": "go/src/infra/tools/pkgbuild/cmd/edge/main_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2022-09-26T06:40:07Z",
+      "side": 1,
+      "message": "Although we can, tests are not executed on linux in try-job because of the absence of the docker. Added.",
+      "parentUuid": "c2581632_26b5c387",
+      "revId": "4884569df6d9589a43b1e108f481606b08b05cec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0641dafb_7d6e2542",
         "filename": "go/src/infra/tools/pkgbuild/pkg/spec/from_spec.go",
         "patchSetId": 7
@@ -82,6 +136,24 @@
       "writtenOn": "2022-09-26T05:34:23Z",
       "side": 1,
       "message": "This CL seems to introduce the notion of a package definition URI, but it\u0027s not really described or defined anywhere. It\u0027s not clear to me yet why we need a second identifier in addition to the package name. Could you add some comments explaining this?",
+      "revId": "4884569df6d9589a43b1e108f481606b08b05cec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d3cb3f2_b73c8646",
+        "filename": "go/src/infra/tools/pkgbuild/pkg/spec/from_spec.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2022-09-26T06:40:07Z",
+      "side": 1,
+      "message": "It\u0027s an existing concept in our spec without a name (Or maybe I missed some docs). We use \u003cpkg_prefix\u003e/\u003cpackage_name\u003e to refer a package in the spec pool which is not a CIPD path nor a URL. Added a comment on PackageDef.URI()",
+      "parentUuid": "0641dafb_7d6e2542",
       "revId": "4884569df6d9589a43b1e108f481606b08b05cec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
