@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bb5fbc11_651bf792",
+        "filename": "go/src/infra/tools/pkgbuild/cmd/edge/application.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2022-09-26T07:24:46Z",
+      "side": 1,
+      "message": "hmmm...maybe we should use \u003cpkg_prefix\u003e/\u003cpkg_name\u003e as current recipe? It can be confusing since pkg_name can be overrided in the spec. We have to use grep to findout which spec it\u0027s building.",
+      "parentUuid": "0f76767d_5ce46796",
+      "revId": "4884569df6d9589a43b1e108f481606b08b05cec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1545be7d_76bacf9c",
         "filename": "go/src/infra/tools/pkgbuild/cmd/edge/application.go",
         "patchSetId": 7
@@ -67,6 +85,24 @@
       "writtenOn": "2022-09-26T05:34:23Z",
       "side": 1,
       "message": "Please add some comments about PackageBuilder, what the methods do, and what they return.",
+      "revId": "4884569df6d9589a43b1e108f481606b08b05cec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a86c4d2_2f297134",
+        "filename": "go/src/infra/tools/pkgbuild/cmd/edge/application.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2022-09-26T07:24:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1545be7d_76bacf9c",
       "revId": "4884569df6d9589a43b1e108f481606b08b05cec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -161,6 +197,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a13026aa_449c9b46",
+        "filename": "go/src/infra/tools/pkgbuild/cmd/edge/main_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2022-09-26T07:24:46Z",
+      "side": 1,
+      "message": "We can - I\u0027m planning to generate all commands without executing similar to what we done in the recipe tests. Added a todo here for a seperate CL.",
+      "parentUuid": "6c7e57ce_aad98512",
+      "revId": "4884569df6d9589a43b1e108f481606b08b05cec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0641dafb_7d6e2542",
         "filename": "go/src/infra/tools/pkgbuild/pkg/spec/from_spec.go",
         "patchSetId": 7
@@ -208,6 +262,24 @@
       "side": 1,
       "message": "I see. I don\u0027t think this actually fits the definition of a URI, because it doesn\u0027t have a scheme ( https://datatracker.ietf.org/doc/html/rfc3986#section-1.1.1 )\n\nI wonder if we can simplify terminology here and just define \"package name\" to be \u003cpkg_prefix\u003e/\u003cdirectory name\u003e. If we need to refer to just the last component for some reason, \"leaf package name\" could be used -- but I think this should be rare.\n\nWDYT?",
       "parentUuid": "8d3cb3f2_b73c8646",
+      "revId": "4884569df6d9589a43b1e108f481606b08b05cec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67648b58_f6625af5",
+        "filename": "go/src/infra/tools/pkgbuild/pkg/spec/from_spec.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2022-09-26T07:24:46Z",
+      "side": 1,
+      "message": "I found it\u0027s called CIPDPackageName when parsing the spec (https://source.chromium.org/chromium/infra/infra/+/main:recipes/recipe_modules/support_3pp/api.py;l\u003d664;drc\u003d96ed5075fa5f39a741ec7d075aaaa4143e41b349). TBH \u0027package name\u0027 and \u0027leaf package name\u0027 may be better? Do you want to keep the CIPDPackageName?",
+      "parentUuid": "3618a9c6_f8ae9809",
       "revId": "4884569df6d9589a43b1e108f481606b08b05cec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
