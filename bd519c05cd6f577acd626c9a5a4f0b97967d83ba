@@ -16,6 +16,24 @@
       "message": "Is there any way to fetch a list of the missed rejections?",
       "revId": "bd519c05cd6f577acd626c9a5a4f0b97967d83ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "484c4d42_b2c19787",
+        "filename": "go/src/infra/rts/cmd/rts-suite-analysis/README.md",
+        "patchSetId": 10
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2022-09-26T16:46:34Z",
+      "side": 1,
+      "message": "Unfortunately no, this is something I would have to add. The current utility for this is focused on getting individual test accuracy and so the most it does is saves the furthest individual tests that failed and wouldn\u0027t be selected, which in this case would just be random tests from the removed suite since they\u0027re all set to +inf",
+      "parentUuid": "9b999787_08fb57ef",
+      "revId": "bd519c05cd6f577acd626c9a5a4f0b97967d83ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
