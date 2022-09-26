@@ -129,6 +129,7 @@ func GetProtoExistence(jsonGetPath string, pm proto.Message) (bool, error) {
 	if err != nil {
 		return false, err
 	}
+
 	return !isNil(res), nil
 }
 
