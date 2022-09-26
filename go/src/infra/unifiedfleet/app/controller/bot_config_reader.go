@@ -11,10 +11,13 @@ import (
 	"strings"
 
 	"go.chromium.org/luci/common/logging"
+	"google.golang.org/grpc/codes"
+	"google.golang.org/grpc/status"
 	"google.golang.org/protobuf/encoding/prototext"
 
 	"infra/unifiedfleet/app/config"
 	"infra/unifiedfleet/app/external"
+	"infra/unifiedfleet/app/model/inventory"
 	"infra/unifiedfleet/app/model/registration"
 
 	ufspb "infra/unifiedfleet/api/v1/models"
@@ -26,7 +29,7 @@ const (
 	POOL_PREFIX = "pool:"
 )
 
-// Imports Bot Config files and stores the bot configs for wonership data in the DataStore.
+// ImportENCBotConfig imports Bot Config files and stores the bot configs for ownership data in the DataStore.
 func ImportENCBotConfig(ctx context.Context) error {
 	es, err := external.GetServerInterface(ctx)
 	if err != nil {
@@ -54,7 +57,7 @@ func ImportENCBotConfig(ctx context.Context) error {
 	return nil
 }
 
-// Parses the Bot Config files and stores the ownership data in the Data store for every bot in the config.
+// ParseBotConfig parses the Bot Config files and stores the ownership data in the Data store for every bot in the config.
 func ParseBotConfig(ctx context.Context, config *configpb.BotsCfg, swarmingInstance string) {
 	for _, botGroup := range config.BotGroup {
 		if len(botGroup.BotId) == 0 {
@@ -88,7 +91,12 @@ func ParseBotConfig(ctx context.Context, config *configpb.BotsCfg, swarmingInsta
 		for _, botId := range botsIds {
 			// TODO - Bot can be one of machine, machine_lse or vm. Store ownership accordingly
 			_, err := registration.UpdateMachineOwnership(ctx, botId, ownershipData)
-			logging.Debugf(ctx, "Failed to update ownership for bot id %s - %v", botId, err)
+			if err != nil && status.Code(err) == codes.NotFound {
+				_, err = inventory.UpdateVMOwnership(ctx, botId, ownershipData)
+			}
+			if err != nil {
+				logging.Debugf(ctx, "Failed to update ownership for bot id %s - %v", botId, err)
+			}
 		}
 	}
 }
