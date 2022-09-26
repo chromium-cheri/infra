@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba90dabe_a6e7a7f4",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/provision/provision.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2022-09-26T20:27:46Z",
+      "side": 1,
+      "message": "why localhost here? Is the name of the dutservice is always going to be localhost?",
+      "range": {
+        "startLine": 98,
+        "startChar": 12,
+        "endLine": 98,
+        "endChar": 23
+      },
+      "revId": "06e7b96b28cfa5407bef9bbbe2fe304695ed4f54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
