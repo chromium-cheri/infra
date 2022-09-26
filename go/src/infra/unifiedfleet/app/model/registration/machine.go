@@ -115,6 +115,18 @@ func newMachineEntity(ctx context.Context, pm proto.Message) (ufsds.FleetEntity,
 	}, nil
 }
 
+func newMachineEntityWithOwnership(ctx context.Context, pm proto.Message) (ufsds.FleetEntity, error) {
+	entity, err := newMachineEntity(ctx, pm)
+	if err != nil {
+		return entity, err
+	}
+	machineEntity := entity.(*MachineEntity)
+	p := pm.(*ufspb.Machine)
+	machineEntity.Pool = p.GetOwnership().GetPoolName()
+	machineEntity.SwarmingServer = p.GetOwnership().GetSwarmingInstance()
+	return machineEntity, nil
+}
+
 // QueryMachineByPropertyName queries Machine Entity in the datastore
 // If keysOnly is true, then only key field is populated in returned machines
 func QueryMachineByPropertyName(ctx context.Context, propertyName, id string, keysOnly bool) ([]*ufspb.Machine, error) {
@@ -164,7 +176,7 @@ func UpdateMachineOwnership(ctx context.Context, id string, ownership *ufspb.Own
 
 // GetMachine returns machine for the given id from datastore.
 func GetMachine(ctx context.Context, id string) (*ufspb.Machine, error) {
-	pm, err := ufsds.Get(ctx, &ufspb.Machine{Name: id}, newMachineEntity)
+	pm, err := ufsds.Get(ctx, &ufspb.Machine{Name: id}, newMachineEntityWithOwnership)
 	if err == nil {
 		return pm.(*ufspb.Machine), err
 	}
@@ -182,7 +194,7 @@ func BatchGetMachines(ctx context.Context, ids []string) ([]*ufspb.Machine, erro
 	for i, n := range ids {
 		protos[i] = &ufspb.Machine{Name: n}
 	}
-	pms, err := ufsds.BatchGet(ctx, protos, newMachineEntity, getMachineID)
+	pms, err := ufsds.BatchGet(ctx, protos, newMachineEntityWithOwnership, getMachineID)
 	if err != nil {
 		return nil, err
 	}
@@ -285,12 +297,12 @@ func DeleteMachines(ctx context.Context, resourceNames []string) *ufsds.OpResult
 			Name: m,
 		}
 	}
-	return ufsds.DeleteAll(ctx, protos, newMachineEntity)
+	return ufsds.DeleteAll(ctx, protos, newMachineEntityWithOwnership)
 }
 
 // DeleteMachine deletes the machine in datastore
 func DeleteMachine(ctx context.Context, id string) error {
-	return ufsds.Delete(ctx, &ufspb.Machine{Name: id}, newMachineEntity)
+	return ufsds.Delete(ctx, &ufspb.Machine{Name: id}, newMachineEntityWithOwnership)
 }
 
 // ImportMachines creates or updates a batch of machines in datastore
