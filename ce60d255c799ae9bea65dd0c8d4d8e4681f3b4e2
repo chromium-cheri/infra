@@ -39,6 +39,30 @@
       },
       "revId": "ce60d255c799ae9bea65dd0c8d4d8e4681f3b4e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "439a8c17_6bc52e95",
+        "filename": "appengine/cr-buildbucket/legacy/api_common.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-09-27T20:19:35Z",
+      "side": 1,
+      "message": "Oops! Removed.\n\n(BTW I had experimented with the above; it also works but seemed unnecessarily verbose when ancestor_ids is the only repeated int64 field.)",
+      "parentUuid": "f1f33eb4_fc9a344a",
+      "range": {
+        "startLine": 328,
+        "startChar": 0,
+        "endLine": 331,
+        "endChar": 32
+      },
+      "revId": "ce60d255c799ae9bea65dd0c8d4d8e4681f3b4e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
