@@ -310,10 +310,12 @@ def build_to_dict(build_bundle, include_lease_key=False):
 
   msg = build_to_message(build_bundle, include_lease_key=include_lease_key)
 
-  # Special cases
+  # Special cases.
   result = {
-      'tags': msg.tags,  # a list
-      'ancestor_ids': msg.ancestor_ids,  # a list
+      # tags is a list of strings, no need to change.
+      'tags': msg.tags,
+      # ancestor_ids are build IDs, which are represented in JSON as strings.
+      'ancestor_ids': [str(x) for x in msg.ancestor_ids]
   }
 
   for f in msg.all_fields():
@@ -323,6 +325,10 @@ def build_to_dict(build_bundle, include_lease_key=False):
       continue
     if isinstance(v, messages.Enum):
       v = str(v)
+    #elif f.repeated and len(v) > 0:  # Repeated field, i.e. a list.
+    #  if (isinstance(f, messages.IntegerField) and
+    #      f.variant == messages.Variant.INT64):  # Repeated int64 field.
+    #    v = [str(x) for x in v]
     else:
       assert isinstance(v, (basestring, int, long, bool)), v
       if (isinstance(f, messages.IntegerField) and
