@@ -16,6 +16,29 @@
       "message": "depends on: https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/3922976/2",
       "revId": "9a3c01ffa3b0e986714fbc800801398ed464428e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a96f3ff6_217d5bbe",
+        "filename": "build/packages/orchestrator.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2022-09-27T20:55:28Z",
+      "side": 1,
+      "message": "This path is different from the package path above.",
+      "range": {
+        "startLine": 13,
+        "startChar": 4,
+        "endLine": 13,
+        "endChar": 66
+      },
+      "revId": "9a3c01ffa3b0e986714fbc800801398ed464428e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
