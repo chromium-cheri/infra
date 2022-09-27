@@ -1,0 +1,182 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a06665e_04503213",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/vm/add_vm.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2022-09-27T19:47:57Z",
+      "side": 1,
+      "message": "`parseArgs` does not have to return anything if the checks are moved to `validateArgs`. See below.",
+      "revId": "1afaefde321482ff26fdc0177fae4ff5c3e1c7c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06a2b66c_d6e5a908",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/vm/add_vm.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2022-09-27T19:47:57Z",
+      "side": 1,
+      "message": "I think these should be moved to `validateArgs`. For example, line 243 checks for state emptiness and also whether it is a valid UFS state or not. The memory and storage flags can be checked in a similar way.",
+      "range": {
+        "startLine": 174,
+        "startChar": 0,
+        "endLine": 181,
+        "endChar": 11
+      },
+      "revId": "1afaefde321482ff26fdc0177fae4ff5c3e1c7c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8aa09cd0_56638e48",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/vm/update_vm.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2022-09-27T19:47:57Z",
+      "side": 1,
+      "message": "Same comment as other file. Should move all the validate logic to `validateArgs`. `parseArgs` is called after `validateArgs` so your `else` condition should have guaranteed working values.",
+      "range": {
+        "startLine": 237,
+        "startChar": 1,
+        "endLine": 253,
+        "endChar": 11
+      },
+      "revId": "1afaefde321482ff26fdc0177fae4ff5c3e1c7c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c2153c8_02317934",
+        "filename": "go/src/infra/cmd/shivas/utils/units.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2022-09-27T19:47:57Z",
+      "side": 1,
+      "message": "Please write a docstring to document function.",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 19
+      },
+      "revId": "1afaefde321482ff26fdc0177fae4ff5c3e1c7c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9afea250_2c8e1d24",
+        "filename": "go/src/infra/cmd/shivas/utils/units.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2022-09-27T19:47:57Z",
+      "side": 1,
+      "message": "Same as above.",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 19
+      },
+      "revId": "1afaefde321482ff26fdc0177fae4ff5c3e1c7c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "487c784f_e613f614",
+        "filename": "go/src/infra/cmd/shivas/utils/units_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2022-09-27T19:47:57Z",
+      "side": 1,
+      "message": "Please use the same copyright message as other file.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 3,
+        "endChar": 29
+      },
+      "revId": "1afaefde321482ff26fdc0177fae4ff5c3e1c7c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d28ba92_56e1b644",
+        "filename": "go/src/infra/cmd/shivas/utils/units_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2022-09-27T19:47:57Z",
+      "side": 1,
+      "message": "Make assertion on all the return values. Can check if this is 0.",
+      "range": {
+        "startLine": 45,
+        "startChar": 3,
+        "endLine": 45,
+        "endChar": 4
+      },
+      "revId": "1afaefde321482ff26fdc0177fae4ff5c3e1c7c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "744479d1_36daf8ea",
+        "filename": "go/src/infra/cmd/shivas/utils/units_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2022-09-27T19:47:57Z",
+      "side": 1,
+      "message": "Same as above.",
+      "range": {
+        "startLine": 49,
+        "startChar": 3,
+        "endLine": 49,
+        "endChar": 4
+      },
+      "revId": "1afaefde321482ff26fdc0177fae4ff5c3e1c7c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
