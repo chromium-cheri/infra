@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "208c5f0d_0c832a15",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/ethernethook/regex_downloader.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-09-27T16:57:01Z",
+      "side": 1,
+      "message": "Can we make it map or list of some struct with fields?",
+      "range": {
+        "startLine": 18,
+        "startChar": 75,
+        "endLine": 18,
+        "endChar": 85
+      },
+      "revId": "b923120f95fa06a8f2c3ff66ab83b6770361a18c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9aaffa9_37db1ebe",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/ethernethook/single_task_downloader.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-09-27T16:57:01Z",
+      "side": 1,
+      "message": "please validate input params",
+      "range": {
+        "startLine": 29,
+        "startChar": 1,
+        "endLine": 30,
+        "endChar": 20
+      },
+      "revId": "b923120f95fa06a8f2c3ff66ab83b6770361a18c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc5fa0c8_4e41b6b4",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/ethernethook/single_task_downloader.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-09-27T16:57:01Z",
+      "side": 1,
+      "message": "please add description",
+      "range": {
+        "startLine": 45,
+        "startChar": 1,
+        "endLine": 46,
+        "endChar": 15
+      },
+      "revId": "b923120f95fa06a8f2c3ff66ab83b6770361a18c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
