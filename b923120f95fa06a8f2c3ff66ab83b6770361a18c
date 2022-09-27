@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a140e2e_214d705a",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/ethernethook/regex_downloader.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-09-27T21:28:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "208c5f0d_0c832a15",
+      "range": {
+        "startLine": 18,
+        "startChar": 75,
+        "endLine": 18,
+        "endChar": 85
+      },
+      "revId": "b923120f95fa06a8f2c3ff66ab83b6770361a18c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e9aaffa9_37db1ebe",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-09-27T16:57:01Z",
       "side": 1,
       "message": "please validate input params",
+      "range": {
+        "startLine": 29,
+        "startChar": 1,
+        "endLine": 30,
+        "endChar": 20
+      },
+      "revId": "b923120f95fa06a8f2c3ff66ab83b6770361a18c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca8817ac_98623226",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/ethernethook/single_task_downloader.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-09-27T21:28:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e9aaffa9_37db1ebe",
       "range": {
         "startLine": 29,
         "startChar": 1,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "595b9565_3aab217d",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/ethernethook/single_task_downloader.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-09-27T21:28:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc5fa0c8_4e41b6b4",
+      "range": {
+        "startLine": 45,
+        "startChar": 1,
+        "endLine": 46,
+        "endChar": 15
+      },
+      "revId": "b923120f95fa06a8f2c3ff66ab83b6770361a18c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2cede658_2a96d924",
@@ -83,6 +155,30 @@
       "writtenOn": "2022-09-27T17:28:10Z",
       "side": 1,
       "message": "please make a struct with field instead the map? or we have reason to keep it as ma as we do not predict the data which will add to it?",
+      "range": {
+        "startLine": 54,
+        "startChar": 12,
+        "endLine": 54,
+        "endChar": 28
+      },
+      "revId": "b923120f95fa06a8f2c3ff66ab83b6770361a18c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c732605e_6dc4ca04",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/ethernethook/single_task_downloader.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-09-27T21:28:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2cede658_2a96d924",
       "range": {
         "startLine": 54,
         "startChar": 12,
