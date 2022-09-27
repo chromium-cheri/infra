@@ -10,6 +10,28 @@ import (
 	. "github.com/smartystreets/goconvey/convey"
 )
 
+func TestVerifyByteUnit(t *testing.T) {
+	Convey("Test Valid Byte Unit String", t, func() {
+		byteUnits := []string{
+			"B",
+			"KiB",
+		}
+		for _, bu := range byteUnits {
+			So(VerifyByteUnit(bu), ShouldBeNil)
+		}
+	})
+	Convey("Test Invalid Byte Unit String", t, func() {
+		byteUnits := []string{
+			"",
+			"mb",
+			"chrome",
+		}
+		for _, bu := range byteUnits {
+			So(VerifyByteUnit(bu), ShouldNotBeNil)
+		}
+	})
+}
+
 func TestTrimByteString(t *testing.T) {
 	Convey("Test Trimming", t, func() {
 		byteStrings := map[string]string{
@@ -49,5 +71,22 @@ func TestConvertToBytes(t *testing.T) {
 			_, err := ConvertToBytes("100Giraffe")
 			So(err, ShouldNotBeNil)
 		})
+	})
+}
+
+func TestGetMultipleForByteUnit(t *testing.T) {
+	Convey("Test Fetching Multiple for Byte Unit", t, func() {
+		byteUnits := map[string]int64{
+			"B":      1,
+			"KiB":    1024,
+			"MiB":    1024 * 1024,
+			"":       0,
+			"mb":     0,
+			"chrome": 0,
+		}
+		for k, v := range byteUnits {
+			multiple, _ := GetMultipleForByteUnit(k)
+			So(multiple, ShouldEqual, v)
+		}
 	})
 }
