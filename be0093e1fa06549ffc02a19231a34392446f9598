@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "76084a09_219e73ce",
+        "filename": "go/src/infra/unifiedfleet/app/util/osutil/exporting_adapter.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 722,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-09-27T23:48:06Z",
+      "side": 1,
+      "message": "handle the case if servo is missing?",
+      "revId": "be0093e1fa06549ffc02a19231a34392446f9598",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5ab6b3f1_dc7081f8",
         "filename": "go/src/infra/unifiedfleet/app/util/osutil/exporting_adapter.go",
         "patchSetId": 6
@@ -14,6 +31,30 @@
       "writtenOn": "2022-09-27T22:08:23Z",
       "side": 1,
       "message": "Added devboard type as a label",
+      "range": {
+        "startLine": 747,
+        "startChar": 2,
+        "endLine": 747,
+        "endChar": 29
+      },
+      "revId": "be0093e1fa06549ffc02a19231a34392446f9598",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6076e960_c16c9c3d",
+        "filename": "go/src/infra/unifiedfleet/app/util/osutil/exporting_adapter.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 747,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-09-27T23:48:06Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5ab6b3f1_dc7081f8",
       "range": {
         "startLine": 747,
         "startChar": 2,
