@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30acdea8_79caff1b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-09-27T17:57:02Z",
+      "side": 1,
+      "message": "we should not accept another one. we can detect and say that is wrong as many placed is hard code with that assuption.",
+      "revId": "c353ec46ba5a45f7ed29bab487a04943aa55a4e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
