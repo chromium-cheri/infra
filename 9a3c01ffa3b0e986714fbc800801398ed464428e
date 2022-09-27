@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8880e7df_fa67325f",
+        "filename": "build/packages/orchestrator.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-09-27T21:00:36Z",
+      "side": 1,
+      "message": "do note that this repo is publically visible, but go links are not.",
+      "revId": "9a3c01ffa3b0e986714fbc800801398ed464428e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a96f3ff6_217d5bbe",
         "filename": "build/packages/orchestrator.yaml",
         "patchSetId": 1
@@ -31,6 +48,30 @@
       "writtenOn": "2022-09-27T20:55:28Z",
       "side": 1,
       "message": "This path is different from the package path above.",
+      "range": {
+        "startLine": 13,
+        "startChar": 4,
+        "endLine": 13,
+        "endChar": 66
+      },
+      "revId": "9a3c01ffa3b0e986714fbc800801398ed464428e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "256d2679_2fed0c63",
+        "filename": "build/packages/orchestrator.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-09-27T21:00:36Z",
+      "side": 1,
+      "message": "this is the Go package path; the one above is the CIPD package path.\n\nFor historical reasons they don\u0027t align (but it would be nice if they did... however that ship has currently sailed)",
+      "parentUuid": "a96f3ff6_217d5bbe",
       "range": {
         "startLine": 13,
         "startChar": 4,
