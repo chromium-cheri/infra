@@ -12,6 +12,7 @@ import (
 
 	cloudBQ "cloud.google.com/go/bigquery"
 	"go.chromium.org/luci/common/clock"
+	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/gae/service/datastore"
 	"google.golang.org/grpc/codes"
@@ -19,7 +20,6 @@ import (
 
 	kartepb "infra/cros/karte/api"
 	kbqpb "infra/cros/karte/api/bigquery"
-	"infra/cros/karte/internal/errors"
 	"infra/cros/karte/internal/filterexp"
 	"infra/cros/karte/internal/idserialize"
 	"infra/cros/karte/internal/scalars"
