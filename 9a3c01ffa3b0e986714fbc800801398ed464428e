@@ -80,6 +80,47 @@
       },
       "revId": "9a3c01ffa3b0e986714fbc800801398ed464428e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b404c0ff_d1b5cc8f",
+        "filename": "build/packages/orchestrator.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2022-09-27T21:00:50Z",
+      "side": 1,
+      "message": "my understanding is that these can be different, ex. https://chromium.googlesource.com/infra/infra/+/refs/heads/main/build/packages/cipd_client.yaml\n\nfor `package` i wanted it to be organized more semantically (lets us ACL by project for example) vs `go_package` which seems to be more flat in structure",
+      "parentUuid": "a96f3ff6_217d5bbe",
+      "range": {
+        "startLine": 13,
+        "startChar": 4,
+        "endLine": 13,
+        "endChar": 66
+      },
+      "revId": "9a3c01ffa3b0e986714fbc800801398ed464428e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81eacf0c_9dce50b6",
+        "filename": "build/packages/orchestrator.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2022-09-27T21:00:50Z",
+      "side": 1,
+      "message": "i had trouble understanding what this does but it seems like most packages have this and i was able to run the local flow for a package successfully so i assume this is okay",
+      "revId": "9a3c01ffa3b0e986714fbc800801398ed464428e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
