@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc9e48e2_f96c3c89",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-09-27T20:03:14Z",
+      "side": 1,
+      "message": "lgtm w/ a comment",
+      "revId": "ce60d255c799ae9bea65dd0c8d4d8e4681f3b4e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1f33eb4_fc9a344a",
+        "filename": "appengine/cr-buildbucket/legacy/api_common.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-09-27T20:03:14Z",
+      "side": 1,
+      "message": "remove?",
+      "range": {
+        "startLine": 328,
+        "startChar": 0,
+        "endLine": 331,
+        "endChar": 32
+      },
+      "revId": "ce60d255c799ae9bea65dd0c8d4d8e4681f3b4e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
