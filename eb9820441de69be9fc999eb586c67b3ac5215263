@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "972b27d5_ed354a11",
+        "filename": "go/src/infra/unifiedfleet/app/controller/bot_config_reader.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2022-09-27T01:08:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2129a948_20f71905",
+      "range": {
+        "startLine": 68,
+        "startChar": 30,
+        "endLine": 68,
+        "endChar": 42
+      },
+      "revId": "eb9820441de69be9fc999eb586c67b3ac5215263",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "60a3bb4a_50eaf454",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-09-26T16:43:46Z",
       "side": 1,
       "message": "Is an empty pool allowed? What if for some reason the dimensions do not contain pool?",
+      "range": {
+        "startLine": 83,
+        "startChar": 21,
+        "endLine": 83,
+        "endChar": 25
+      },
+      "revId": "eb9820441de69be9fc999eb586c67b3ac5215263",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b19bd792_e2b3335c",
+        "filename": "go/src/infra/unifiedfleet/app/controller/bot_config_reader.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2022-09-27T01:08:42Z",
+      "side": 1,
+      "message": "Pool is a trusted dimension in these files and should not be empty. But if it is empty there is nothing we can do except store it as empty. At some point as we are adding metrics and alerts for ownership we can probably re-visit this and see if a metric can be added here.",
+      "parentUuid": "60a3bb4a_50eaf454",
       "range": {
         "startLine": 83,
         "startChar": 21,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b42ec2b_2f48616c",
+        "filename": "go/src/infra/unifiedfleet/app/controller/bot_config_reader.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2022-09-27T01:08:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "68760750_ac6095ea",
+      "range": {
+        "startLine": 89,
+        "startChar": 6,
+        "endLine": 89,
+        "endChar": 10
+      },
+      "revId": "eb9820441de69be9fc999eb586c67b3ac5215263",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "11e14739_633364e4",
@@ -83,6 +155,30 @@
       "writtenOn": "2022-09-26T16:43:46Z",
       "side": 1,
       "message": "Is this supposed to be in an `if err !\u003d nil` block?",
+      "range": {
+        "startLine": 91,
+        "startChar": 3,
+        "endLine": 91,
+        "endChar": 83
+      },
+      "revId": "eb9820441de69be9fc999eb586c67b3ac5215263",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32e313ec_1e8e6cc2",
+        "filename": "go/src/infra/unifiedfleet/app/controller/bot_config_reader.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2022-09-27T01:08:42Z",
+      "side": 1,
+      "message": "Yes, fixed it in the child CL for this change.",
+      "parentUuid": "11e14739_633364e4",
       "range": {
         "startLine": 91,
         "startChar": 3,
@@ -116,6 +212,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d07a81a3_d519c34f",
+        "filename": "go/src/infra/unifiedfleet/app/controller/bot_config_reader.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2022-09-27T01:08:42Z",
+      "side": 1,
+      "message": "No, there is no guarantee but we don\u0027t need to check for that as UFS\u0027s job is to strictly consume and store the data and not to verify its validity. If the bot configs contain an invalid id then it is probably a bigger issue.",
+      "parentUuid": "7754c961_5c171816",
+      "range": {
+        "startLine": 112,
+        "startChar": 37,
+        "endLine": 112,
+        "endChar": 40
+      },
+      "revId": "eb9820441de69be9fc999eb586c67b3ac5215263",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c4a692d1_156fc59f",
@@ -129,6 +249,30 @@
       "writtenOn": "2022-09-26T16:43:46Z",
       "side": 1,
       "message": "These should be under line 10 in the same block.",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 54
+      },
+      "revId": "eb9820441de69be9fc999eb586c67b3ac5215263",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba1cd5c8_a721a1a0",
+        "filename": "go/src/infra/unifiedfleet/app/controller/bot_config_reader_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2022-09-27T01:08:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4a692d1_156fc59f",
       "range": {
         "startLine": 17,
         "startChar": 0,
@@ -162,6 +306,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5eaf70b_f075909b",
+        "filename": "go/src/infra/unifiedfleet/app/controller/bot_config_reader_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2022-09-27T01:08:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a96980d2_e290a444",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 58
+      },
+      "revId": "eb9820441de69be9fc999eb586c67b3ac5215263",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b1e4c2e4_f95fa781",
@@ -175,6 +343,30 @@
       "writtenOn": "2022-09-26T16:43:46Z",
       "side": 1,
       "message": "Should check against the actually id values rather than just the length.",
+      "range": {
+        "startLine": 112,
+        "startChar": 5,
+        "endLine": 112,
+        "endChar": 20
+      },
+      "revId": "eb9820441de69be9fc999eb586c67b3ac5215263",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91fdfabf_fb7b54b7",
+        "filename": "go/src/infra/unifiedfleet/app/controller/bot_config_reader_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2022-09-27T01:08:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b1e4c2e4_f95fa781",
       "range": {
         "startLine": 112,
         "startChar": 5,
