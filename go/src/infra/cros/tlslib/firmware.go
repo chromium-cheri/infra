@@ -66,7 +66,7 @@ func getAvailableFirmwareVersion(c *ssh.Client) (string, error) {
 
 // getFirmwareTarget returns firmware target of the DUT, which will be used to as key to fetch expected firmware from manifest.
 func getFirmwareTarget(c *ssh.Client) (string, error) {
-	out, err := runCmdOutput(c, "crosid | grep FIRMWARE_MANIFEST_KEY | cut -d\"'\" -f2")
+	out, err := runCmdOutput(c, "crosid | grep -E FIRMWARE_MANIFEST_KEY='.' | cut -d \"'\" -f2")
 	if err == nil && out != "" {
 		return strings.TrimSuffix(out, "\n"), nil
 	}
