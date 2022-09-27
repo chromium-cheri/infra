@@ -10,6 +10,7 @@ import (
 	"context"
 	"fmt"
 	"log"
+	"os"
 	"os/exec"
 	"strings"
 	"time"
@@ -173,6 +174,13 @@ func (d *Docker) runDockerImage(ctx context.Context, block bool) (string, error)
 	if d.Detach {
 		args = append(args, "-d")
 	}
+
+	// Satlab has local DNS server for the DUTs; passing DNS IP via environemnt variable.
+	dnsIP := os.Getenv("DOCKER_DNS_SERVER")
+	if dnsIP != "" {
+		args = append(args, "--dns", dnsIP)
+	}
+
 	args = append(args, "--name", d.Name)
 	for _, v := range d.Volumes {
 		args = append(args, "-v")
