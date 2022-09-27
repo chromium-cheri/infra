@@ -328,9 +328,16 @@ func looksLikeFakeServo(hostname string) bool {
 
 // looksLikeServod is a heuristic to detect whether a servod entry.
 // Historically, these used "localhost" as a hostname.
-// Currently, they look like satlab-0⬛⬛⬛⬛⬛⬛⬛⬛⬛-host1-docker_servod.
+// Currently, they look like satlab-0⬛⬛⬛⬛⬛⬛⬛⬛⬛-host1-docker_servod or satlab-0⬛⬛⬛⬛⬛⬛⬛⬛⬛-host1-docker-servod.
+//
+// The suffix can be "docker_servod" or "docker-servod".
+// I am intentionally keeping the number of supported suffixes small so that misnamed devices are surfaced in a reasonably
+// intuitive way.
+// See b/187895178 comment #13 for details.
 func looksLikeServod(hostname string) bool {
-	return hostname == "localhost" || strings.Contains(hostname, "docker_servod")
+	return hostname == "localhost" ||
+		strings.Contains(hostname, "docker_servod") ||
+		strings.Contains(hostname, "docker-servod")
 }
 
 // getCrosVersionFromServoHost returns the cros version associated with a particular servo host
