@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e93a60ef_1afb5813",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-09-28T17:36:13Z",
+      "side": 1,
+      "message": "LGTM % some comments.",
+      "revId": "423414800757fc4350364e38453d2fa2cb61466a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7a005cc_cb2ab1a6",
+        "filename": "go/src/infra/cros/karte/internal/filterexp/datastore_query.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-09-28T17:36:13Z",
+      "side": 1,
+      "message": "I think errors.Reason is the conventional way of creating a new error.",
+      "revId": "423414800757fc4350364e38453d2fa2cb61466a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e411b647_8afa101c",
+        "filename": "go/src/infra/cros/karte/internal/filterexp/expression.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-09-28T17:36:13Z",
+      "side": 1,
+      "message": "Same, the convention is errors.Reason. \n\nSuggesting this change to maintain uniformity in the source code.",
+      "revId": "423414800757fc4350364e38453d2fa2cb61466a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c17bf1b1_b7bc9a50",
+        "filename": "go/src/infra/cros/karte/internal/filterexp/expression.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-09-28T17:36:13Z",
+      "side": 1,
+      "message": "Same, requesting use of errors.Reason.",
+      "revId": "423414800757fc4350364e38453d2fa2cb61466a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71d25d2c_a646b4ce",
+        "filename": "go/src/infra/cros/karte/internal/filterexp/expression.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-09-28T17:36:13Z",
+      "side": 1,
+      "message": "Same, request using errors.Reason",
+      "revId": "423414800757fc4350364e38453d2fa2cb61466a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81f41a50_b9033daf",
+        "filename": "go/src/infra/cros/karte/internal/filterexp/expression.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-09-28T17:36:13Z",
+      "side": 1,
+      "message": "Same, request using errors.Reason",
+      "revId": "423414800757fc4350364e38453d2fa2cb61466a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
