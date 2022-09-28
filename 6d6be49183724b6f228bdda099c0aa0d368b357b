@@ -16,6 +16,159 @@
       "message": "Friendly Ping!",
       "revId": "6d6be49183724b6f228bdda099c0aa0d368b357b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5542f00_3e5d327d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-09-28T00:26:46Z",
+      "side": 1,
+      "message": "LGTM, though there are some very minor suggestions. \n\nThis CL is good for merge.",
+      "revId": "6d6be49183724b6f228bdda099c0aa0d368b357b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57892d79_8f782ac0",
+        "filename": "go/src/infra/unifiedfleet/app/model/registration/machine.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-09-28T00:26:46Z",
+      "side": 1,
+      "message": "Minor: Perhaps drop the empty line.",
+      "revId": "6d6be49183724b6f228bdda099c0aa0d368b357b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "279b120d_5432b7fd",
+        "filename": "go/src/infra/unifiedfleet/app/model/registration/machine.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-09-28T00:26:46Z",
+      "side": 1,
+      "message": "Same.",
+      "revId": "6d6be49183724b6f228bdda099c0aa0d368b357b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35676d25_916bbb43",
+        "filename": "go/src/infra/unifiedfleet/app/model/registration/machine.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-09-28T00:26:46Z",
+      "side": 1,
+      "message": "Same: should we drop the extra line?",
+      "revId": "6d6be49183724b6f228bdda099c0aa0d368b357b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1987539b_3b8b8d73",
+        "filename": "go/src/infra/unifiedfleet/app/model/registration/machine.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-09-28T00:26:46Z",
+      "side": 1,
+      "message": "Same.",
+      "revId": "6d6be49183724b6f228bdda099c0aa0d368b357b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efba1c60_ed9afc14",
+        "filename": "go/src/infra/unifiedfleet/app/model/registration/machine.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-09-28T00:26:46Z",
+      "side": 1,
+      "message": "Sorry for bothering you about such a minor thing: Empty line can be dropped?",
+      "revId": "6d6be49183724b6f228bdda099c0aa0d368b357b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d759b35_22d4fb2b",
+        "filename": "go/src/infra/unifiedfleet/app/model/registration/machine.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-09-28T00:26:46Z",
+      "side": 1,
+      "message": "Will it be useful to log this non-nil err here for any future debugging?",
+      "revId": "6d6be49183724b6f228bdda099c0aa0d368b357b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9eaf7351_b0ea7469",
+        "filename": "go/src/infra/unifiedfleet/app/model/registration/machine.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-09-28T00:26:46Z",
+      "side": 1,
+      "message": "Can the empty line be dropped?",
+      "revId": "6d6be49183724b6f228bdda099c0aa0d368b357b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27d46cbc_574200c3",
+        "filename": "go/src/infra/unifiedfleet/app/model/registration/machine.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-09-28T00:26:46Z",
+      "side": 1,
+      "message": "Same, can we drop the empty line?",
+      "revId": "6d6be49183724b6f228bdda099c0aa0d368b357b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
