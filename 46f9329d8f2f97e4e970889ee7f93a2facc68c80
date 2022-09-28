@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b3cba6f_d1924710",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-09-28T06:28:06Z",
+      "side": 1,
+      "message": "It looks like the try job decided nothing needed to be rebuilt. Can we maybe improve its handling of build_deps, or at the very least, increment the patch_version so that we\u0027re sure this builds correctly?",
+      "revId": "46f9329d8f2f97e4e970889ee7f93a2facc68c80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2431fdfd_e41211b8",
+        "filename": "infra/tools/dockerbuild/wheels.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-09-28T06:28:06Z",
+      "side": 1,
+      "message": "Can this BuildDependencies object be factored out into a constant to reduce duplication?",
+      "revId": "46f9329d8f2f97e4e970889ee7f93a2facc68c80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
