@@ -22,6 +22,30 @@
       },
       "revId": "52684a04c2d57bf5c0c0d541bf6d0222eb5a9af2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "388ab34f_4bf1e9de",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/cmd/run-test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2022-09-28T00:25:30Z",
+      "side": 1,
+      "message": "Are you suggesting that this value should be 105? I led ran against 102 and it seemed to have passed: https://luci-milo.appspot.com/raw/build/logs.chromium.org/chromeos/led/azrahman_google.com/29ebe15e4365d79043bfae9a8b8c265230f9f40f848654d7523be399a2295766/+/build.proto?server\u003dchromeos-swarming.appspot.com",
+      "parentUuid": "eef58c39_a0313c10",
+      "range": {
+        "startLine": 30,
+        "startChar": 37,
+        "endLine": 30,
+        "endChar": 40
+      },
+      "revId": "52684a04c2d57bf5c0c0d541bf6d0222eb5a9af2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
