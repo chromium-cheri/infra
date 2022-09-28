@@ -139,6 +139,13 @@ def select_numpy(_system, wheel):
   return SourceOrPrebuilt(
       'numpy',
       '1.21.1',
+      build_deps=BuildDependencies(
+          remote=[
+              'setuptools==59.2.0',
+              'wheel==0.37.0',
+              'Cython>=0.29.30,<3.0',
+          ],
+          local=[]),
       packaged=[
           'mac-arm64-cp38',
       ],
@@ -502,42 +509,14 @@ SPECS.update({
         ),
         SourceOrPrebuilt(
             'numpy',
-            '1.18.5',
-            skip_plat=[
-                'mac-arm64-cp38',
-            ],
-            packaged=[],
-            pyversions=['py3'],
-        ),
-        SourceOrPrebuilt(
-            'numpy',
-            '1.19.2',
-            skip_plat=[
-                'mac-arm64-cp38',
-                'windows-x86-py3',
-                'windows-x64-py3',
-            ],
-            packaged=[],
-            pyversions=['py3'],
-        ),
-        SourceOrPrebuilt(
-            'numpy',
-            '1.19.5',
-            packaged=[],
-            only_plat=[
-                'manylinux-x64-py3',
-                'manylinux-x64-py3.9',
-                'linux-armv6-py3',
-                'linux-arm64-py3',
-                'mac-x64-cp38',
-                'windows-x86-py3',
-                'windows-x64-py3',
-            ],
-            pyversions=['py3'],
-        ),
-        SourceOrPrebuilt(
-            'numpy',
             '1.20.3',
+            build_deps=BuildDependencies(
+                remote=[
+                    'setuptools==59.2.0',
+                    'wheel==0.37.0',
+                    'Cython>=0.29.30,<3.0',
+                ],
+                local=[]),
             packaged=[
                 'mac-x64-cp38',
             ],
@@ -550,6 +529,13 @@ SPECS.update({
         SourceOrPrebuilt(
             'numpy',
             '1.21.1',
+            build_deps=BuildDependencies(
+                remote=[
+                    'setuptools==59.2.0',
+                    'wheel==0.37.0',
+                    'Cython>=0.29.30,<3.0',
+                ],
+                local=[]),
             packaged=[
                 'mac-arm64-cp38',
             ],
@@ -561,6 +547,13 @@ SPECS.update({
         SourceOrPrebuilt(
             'numpy',
             '1.22.1',
+            build_deps=BuildDependencies(
+                remote=[
+                    'setuptools==59.2.0',
+                    'wheel==0.37.0',
+                    'Cython>=0.29.30,<3.0',
+                ],
+                local=[]),
             packaged=[
                 'mac-arm64-cp38',
             ],
