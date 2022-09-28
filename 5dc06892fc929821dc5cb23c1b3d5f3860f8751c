@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "72cd1c34_ec375659",
+        "filename": "go/src/infra/cros/recovery/config/android_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-09-28T02:24:03Z",
+      "side": 1,
+      "message": "1. Only a small portion of labstations are hosting andorid devices.\n2. Labstation repair run as an independent task which won\u0027t fix immediate problem.(e.g. a unit would waste 4 hours for next repair task).",
+      "parentUuid": "f9a5815b_5e63d993",
+      "range": {
+        "startLine": 193,
+        "startChar": 0,
+        "endLine": 202,
+        "endChar": 0
+      },
+      "revId": "5dc06892fc929821dc5cb23c1b3d5f3860f8751c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7b6821e6_d6dbbc81",
@@ -88,6 +112,78 @@
         "startChar": 0,
         "endLine": 176,
         "endChar": 2
+      },
+      "revId": "5dc06892fc929821dc5cb23c1b3d5f3860f8751c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38ca5153_a5cb679f",
+        "filename": "go/src/infra/cros/recovery/internal/execs/android/associated_host_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-09-28T02:24:03Z",
+      "side": 1,
+      "message": "This action won\u0027t be triggered in such scenario.",
+      "parentUuid": "92c3828b_d330b3ac",
+      "range": {
+        "startLine": 176,
+        "startChar": 0,
+        "endLine": 176,
+        "endChar": 1
+      },
+      "revId": "5dc06892fc929821dc5cb23c1b3d5f3860f8751c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3a43e61_b4f53c11",
+        "filename": "go/src/infra/cros/recovery/internal/execs/android/associated_host_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-09-28T02:24:03Z",
+      "side": 1,
+      "message": "For simple action logic, we usually put it directly in exec directly. We use internal lib for complex logic and helper function that maybe reused in other actions.",
+      "parentUuid": "4c91d3dc_ce6addf7",
+      "range": {
+        "startLine": 171,
+        "startChar": 0,
+        "endLine": 176,
+        "endChar": 2
+      },
+      "revId": "5dc06892fc929821dc5cb23c1b3d5f3860f8751c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7011bcb2_c32b5f8b",
+        "filename": "go/src/infra/cros/recovery/internal/execs/android/associated_host_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-09-28T02:24:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b6821e6_d6dbbc81",
+      "range": {
+        "startLine": 176,
+        "startChar": 0,
+        "endLine": 176,
+        "endChar": 1
       },
       "revId": "5dc06892fc929821dc5cb23c1b3d5f3860f8751c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
