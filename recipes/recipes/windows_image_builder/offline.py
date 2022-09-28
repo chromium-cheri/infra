@@ -144,7 +144,7 @@ def RunSteps(api, inputs):
     custs.extend(api.windows_scripts_executor.init_customizations(config))
 
   # process all the customizations (pin artifacts, generate hash)
-  api.windows_scripts_executor.process_customizations(custs)
+  api.windows_scripts_executor.process_customizations(custs, {})
   # Get the list of customizations that need to be executed
   custs = api.windows_scripts_executor.filter_executable_customizations(custs)
 
@@ -266,8 +266,6 @@ def GenTests(api):
       api.properties(input_pb.Inputs(config_path="test_config")) +
       t.MOCK_CUST_OUTPUT(
           api, 'gs://chrome-gce-images/WIB-WIM/{}.zip'.format(key_wim), False) +
-      t.MOCK_CUST_OUTPUT(
-          api, 'gs://chrome-gce-images/WIB-WIN/{}.iso'.format(key_win), False) +
       # mock schedule output to test builds scheduled state
       api.buildbucket.simulated_schedule_output(
           BATCH_RESPONSE,
@@ -281,8 +279,6 @@ def GenTests(api):
       api.properties(input_pb.Inputs(config_path="test_config")) +
       t.MOCK_CUST_OUTPUT(
           api, 'gs://chrome-gce-images/WIB-WIM/{}.zip'.format(key_wim), True) +
-      t.MOCK_CUST_OUTPUT(
-          api, 'gs://chrome-gce-images/WIB-WIN/{}.iso'.format(key_win), True) +
       api.post_process(post_process.StatusSuccess) +
       api.post_process(post_process.DropExpectation))
 
