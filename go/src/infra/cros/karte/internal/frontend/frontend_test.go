@@ -248,12 +248,16 @@ func TestListObservations(t *testing.T) {
 }
 
 type fakeClient struct {
-	items [][]cloudBQ.ValueSaver
+	items        [][]cloudBQ.ValueSaver
+	observations [][]cloudBQ.ValueSaver
 }
 
 func (c *fakeClient) getInserter(dataset string, table string) bqInserter {
 	return func(ctx context.Context, item []cloudBQ.ValueSaver) error {
 		c.items = append(c.items, item)
+		if table == "observations" {
+			c.observations = append(c.observations, item)
+		}
 		return nil
 	}
 }
@@ -262,6 +266,15 @@ func (c *fakeClient) getInserter(dataset string, table string) bqInserter {
 func (c *fakeClient) size() int {
 	out := 0
 	for _, row := range c.items {
+		out += len(row)
+	}
+	return out
+}
+
+// observationsSize returns the total number of observations.
+func (c *fakeClient) observationsSize() int {
+	out := 0
+	for _, row := range c.observations {
 		out += len(row)
 	}
 	return out
