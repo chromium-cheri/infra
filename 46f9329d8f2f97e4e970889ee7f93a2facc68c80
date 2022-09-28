@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "27bbef8d_fd46b31c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2022-09-28T07:15:28Z",
+      "side": 1,
+      "message": "IDK if there is an easy way to make it detecting build_deps changes since this is not part of the metadata. Bump patch version instead.",
+      "parentUuid": "9b3cba6f_d1924710",
+      "revId": "46f9329d8f2f97e4e970889ee7f93a2facc68c80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2431fdfd_e41211b8",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-09-28T06:28:06Z",
       "side": 1,
       "message": "Can this BuildDependencies object be factored out into a constant to reduce duplication?",
+      "revId": "46f9329d8f2f97e4e970889ee7f93a2facc68c80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18684e8e_5339b22f",
+        "filename": "infra/tools/dockerbuild/wheels.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2022-09-28T07:15:28Z",
+      "side": 1,
+      "message": "Done. Numpy dominates the constants :/",
+      "parentUuid": "2431fdfd_e41211b8",
       "revId": "46f9329d8f2f97e4e970889ee7f93a2facc68c80",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
