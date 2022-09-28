@@ -70,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d66bb3e_5b1f0a6e",
+        "filename": "go/src/infra/unifiedfleet/app/model/registration/machine.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-09-28T17:30:44Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7e9f6f2a_df38379c",
+      "revId": "6d6be49183724b6f228bdda099c0aa0d368b357b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "279b120d_5432b7fd",
@@ -83,6 +101,24 @@
       "writtenOn": "2022-09-28T00:26:46Z",
       "side": 1,
       "message": "Same.",
+      "revId": "6d6be49183724b6f228bdda099c0aa0d368b357b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78b6babd_e5ed40aa",
+        "filename": "go/src/infra/unifiedfleet/app/model/registration/machine.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-09-28T17:30:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "279b120d_5432b7fd",
       "revId": "6d6be49183724b6f228bdda099c0aa0d368b357b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -104,6 +140,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "297d13c0_ce974fe6",
+        "filename": "go/src/infra/unifiedfleet/app/model/registration/machine.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-09-28T17:30:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "35676d25_916bbb43",
+      "revId": "6d6be49183724b6f228bdda099c0aa0d368b357b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1987539b_3b8b8d73",
@@ -117,6 +171,24 @@
       "writtenOn": "2022-09-28T00:26:46Z",
       "side": 1,
       "message": "Same.",
+      "revId": "6d6be49183724b6f228bdda099c0aa0d368b357b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4cb221fb_e917f368",
+        "filename": "go/src/infra/unifiedfleet/app/model/registration/machine.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-09-28T17:30:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1987539b_3b8b8d73",
       "revId": "6d6be49183724b6f228bdda099c0aa0d368b357b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -191,6 +263,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a70a44bf_19cfaef3",
+        "filename": "go/src/infra/unifiedfleet/app/model/registration/machine.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-09-28T17:30:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6087cc59_2930327c",
+      "revId": "6d6be49183724b6f228bdda099c0aa0d368b357b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9eaf7351_b0ea7469",
@@ -208,6 +298,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5284f03_bb67c98a",
+        "filename": "go/src/infra/unifiedfleet/app/model/registration/machine.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-09-28T17:30:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9eaf7351_b0ea7469",
+      "revId": "6d6be49183724b6f228bdda099c0aa0d368b357b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "27d46cbc_574200c3",
@@ -221,6 +329,24 @@
       "writtenOn": "2022-09-28T00:26:46Z",
       "side": 1,
       "message": "Same, can we drop the empty line?",
+      "revId": "6d6be49183724b6f228bdda099c0aa0d368b357b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b49641a_8ab89b84",
+        "filename": "go/src/infra/unifiedfleet/app/model/registration/machine.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-09-28T17:30:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "27d46cbc_574200c3",
       "revId": "6d6be49183724b6f228bdda099c0aa0d368b357b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
