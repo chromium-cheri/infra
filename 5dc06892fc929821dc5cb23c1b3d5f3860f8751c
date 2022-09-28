@@ -235,6 +235,54 @@
       },
       "revId": "5dc06892fc929821dc5cb23c1b3d5f3860f8751c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37f96e0c_84dd5cab",
+        "filename": "go/src/infra/cros/recovery/internal/execs/android/associated_host_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2022-09-28T05:37:35Z",
+      "side": 1,
+      "message": "Right. My bad - the `Associated host has vendor key` action is already covers this case. If public key is missing or invalid, it will fail.",
+      "parentUuid": "2bf53650_da1a3d2d",
+      "range": {
+        "startLine": 176,
+        "startChar": 0,
+        "endLine": 176,
+        "endChar": 1
+      },
+      "revId": "5dc06892fc929821dc5cb23c1b3d5f3860f8751c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1b8b23b_38c7c3f2",
+        "filename": "go/src/infra/cros/recovery/internal/execs/android/associated_host_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2022-09-28T05:37:35Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b3a43e61_b4f53c11",
+      "range": {
+        "startLine": 171,
+        "startChar": 0,
+        "endLine": 176,
+        "endChar": 2
+      },
+      "revId": "5dc06892fc929821dc5cb23c1b3d5f3860f8751c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
