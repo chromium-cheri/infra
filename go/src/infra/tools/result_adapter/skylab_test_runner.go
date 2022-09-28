@@ -10,11 +10,19 @@ import (
 	"fmt"
 	"html"
 	"io"
+	"strings"
 	"time"
 
 	pb "go.chromium.org/luci/resultdb/proto/v1"
 	sinkpb "go.chromium.org/luci/resultdb/sink/proto/v1"
 	"google.golang.org/protobuf/types/known/timestamppb"
+)
+
+const (
+	// Failure reason prefix for incomplete test result.
+	IncompleteTestFailurePrefix = "Incomplete result caused by"
+	// Failure reason prefix for initial test result.
+	NotRunTestFailurePrefix = "Test is not run yet"
 )
 
 // Following CrOS test_runner's convention, test_case represents a single test
@@ -55,9 +63,14 @@ func (r *TestRunnerResult) ToProtos(ctx context.Context) ([]*sinkpb.TestResult, 
 		status := genTestCaseStatus(c)
 		tr := &sinkpb.TestResult{
 			TestId: c.Name,
-			// Phosphorus treats any status other than PASS as a failure.
-			// http://cs/chromeos_public/infra/recipes/recipe_modules/dut_interface/phosphorus_results.py?l=100
-			Expected: status == pb.TestStatus_PASS,
+			// Sets the ResultId the same as TestId so that a second call from
+			// an invocation can update the previous test result instead of
+			// inserting a new row. Test_runner build will upload an initial
+			// result with unexpected SKIP first and then upload it with the
+			// actual status if the test execution finishes successfully.
+			ResultId: c.Name,
+			// The status is expected if the test passed or was skipped expectedly.
+			Expected: status == pb.TestStatus_PASS || checkExpectedSkipStatus(c),
 			Status:   status,
 		}
 		if c.HumanReadableSummary != "" {
@@ -81,7 +94,7 @@ func (r *TestRunnerResult) ToProtos(ctx context.Context) ([]*sinkpb.TestResult, 
 	return ret, nil
 }
 
-// Convert a TestCase Verdict into a ResultSink Status.
+// Converts a TestCase Verdict into a ResultSink Status.
 func genTestCaseStatus(c TestRunnerTestCase) pb.TestStatus {
 	if c.Verdict == "VERDICT_PASS" {
 		return pb.TestStatus_PASS
@@ -93,4 +106,14 @@ func genTestCaseStatus(c TestRunnerTestCase) pb.TestStatus {
 		return pb.TestStatus_ABORT
 	}
 	return pb.TestStatus_FAIL
+}
+
+// Checks if the test was skipped expectedly. If a skip test contains failure
+// reason for incomplete test run or initial test result, it's skipped
+// unexpectedly. Expected skip corresponds to TEST_NA while unexpected skip
+// corresponds to NOT_RUN in Stainless.
+func checkExpectedSkipStatus(c TestRunnerTestCase) bool {
+	status := genTestCaseStatus(c)
+	failureReason := c.HumanReadableSummary
+	return status == pb.TestStatus_SKIP && !strings.Contains(failureReason, IncompleteTestFailurePrefix) && !strings.Contains(failureReason, NotRunTestFailurePrefix)
 }
