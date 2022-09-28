@@ -211,6 +211,30 @@
       },
       "revId": "5dc06892fc929821dc5cb23c1b3d5f3860f8751c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2bf53650_da1a3d2d",
+        "filename": "go/src/infra/cros/recovery/internal/execs/android/associated_host_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-09-28T04:32:28Z",
+      "side": 1,
+      "message": "Note, this is the recover action, so these check improvements can be made into the \"check action\" `Associated host has vendor key`, but that should be a separated CL.",
+      "parentUuid": "832fd734_e7d3cb07",
+      "range": {
+        "startLine": 176,
+        "startChar": 0,
+        "endLine": 176,
+        "endChar": 1
+      },
+      "revId": "5dc06892fc929821dc5cb23c1b3d5f3860f8751c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
