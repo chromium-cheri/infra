@@ -1,0 +1,161 @@
+// Copyright 2022 The ChromiumOS Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+package frontend
+
+import (
+	"testing"
+	"time"
+
+	. "github.com/smartystreets/goconvey/convey"
+	"go.chromium.org/luci/appengine/gaetesting"
+	"go.chromium.org/luci/common/clock"
+	"go.chromium.org/luci/common/clock/testclock"
+	. "go.chromium.org/luci/common/testing/assertions"
+	"go.chromium.org/luci/gae/service/datastore"
+
+	kartepb "infra/cros/karte/api"
+	"infra/cros/karte/internal/idserialize"
+	"infra/cros/karte/internal/idstrategy"
+)
+
+// TestActionRangePersisterInsufficientInput tests that invoking actionRangePersister without
+// specifying a time range fails with an error message telling you that the action that you took
+// is perhaps technically valid, but is so likely to be an error that we're rejecting it for you
+// as a favor.
+func TestActionRangePersisterInsufficientInput(t *testing.T) {
+	t.Parallel()
+	Convey("insufficient input", t, func() {
+		ctx := gaetesting.TestingContext()
+		ctx = idstrategy.Use(ctx, idstrategy.NewNaive())
+		testClock := testclock.New(time.Unix(10, 0))
+		ctx = clock.Set(ctx, testClock)
+		datastore.GetTestable(ctx).Consistent(true)
+
+		a := &actionRangePersister{}
+		So(a.makeQuery(), ShouldErrLike, "rejecting likely erroneous call")
+	})
+}
+
+// TestActionRangePersisterSmokeTest tests that attempting to persist data in cases where no data
+// actually exists, successfully does nothing.
+func TestActionRangePersisterSmokeTest(t *testing.T) {
+	t.Parallel()
+	Convey("smoke test", t, func() {
+		ctx := gaetesting.TestingContext()
+		ctx = idstrategy.Use(ctx, idstrategy.NewNaive())
+		testClock := testclock.New(time.Unix(10, 0))
+		ctx = clock.Set(ctx, testClock)
+		datastore.GetTestable(ctx).Consistent(true)
+
+		a := &actionRangePersister{}
+		a.start = idserialize.IDInfo{
+			Version:    "zzzz",
+			CoarseTime: 0,
+			FineTime:   0,
+		}
+		a.stop = idserialize.IDInfo{
+			Version:    "zzzz",
+			CoarseTime: 20,
+			FineTime:   0,
+		}
+		So(a.makeQuery(), ShouldBeNil)
+		So(a.persistActions(ctx), ShouldBeNil)
+		var actions []*ActionEntity
+		So(datastore.GetAll(ctx, datastore.NewQuery(ActionKind), &actions), ShouldBeNil)
+		So(len(actions), ShouldEqual, 0)
+		_, err := a.persistObservations(ctx)
+		So(err, ShouldBeNil)
+		var observations []*ObservationEntity
+		So(datastore.GetAll(ctx, datastore.NewQuery(ObservationKind), &observations), ShouldBeNil)
+		So(len(observations), ShouldEqual, 0)
+	})
+}
+
+// TestActionRangePersister tests persisting two actions and two observations.
+func TestActionRangePersister(t *testing.T) {
+	t.Parallel()
+	Convey("test with several actions", t, func() {
+		ctx := gaetesting.TestingContext()
+		ctx = idstrategy.Use(ctx, idstrategy.NewNaive())
+		testClock := testclock.New(time.Unix(10, 0))
+		ctx = clock.Set(ctx, testClock)
+		datastore.GetTestable(ctx).Consistent(true)
+		fake := &fakeClient{}
+
+		k := NewKarteFrontend()
+
+		action1 := func() string {
+			resp, err := k.CreateAction(ctx, &kartepb.CreateActionRequest{
+				Action: &kartepb.Action{
+					Name: "",
+					Kind: "ssh-attempt",
+				},
+			})
+			So(err, ShouldBeNil)
+			return resp.GetName()
+		}()
+		So(action1, ShouldNotBeEmpty)
+
+		action2 := func() string {
+			resp, err := k.CreateAction(ctx, &kartepb.CreateActionRequest{
+				Action: &kartepb.Action{
+					Name: "",
+					Kind: "ssh-attempt",
+				},
+			})
+			So(err, ShouldBeNil)
+			return resp.GetName()
+		}()
+		So(action2, ShouldNotBeEmpty)
+
+		observation1 := func() string {
+			resp, err := k.CreateObservation(ctx, &kartepb.CreateObservationRequest{
+				Observation: &kartepb.Observation{
+					ActionName: action1,
+				},
+			})
+			So(err, ShouldBeNil)
+			return resp.GetName()
+		}()
+		So(observation1, ShouldNotBeEmpty)
+
+		observation2 := func() string {
+			resp, err := k.CreateObservation(ctx, &kartepb.CreateObservationRequest{
+				Observation: &kartepb.Observation{
+					ActionName: action2,
+				},
+			})
+			So(err, ShouldBeNil)
+			return resp.GetName()
+		}()
+		So(observation2, ShouldNotBeEmpty)
+
+		a := &actionRangePersister{}
+		a.start = idserialize.IDInfo{
+			Version:    "zzzz",
+			CoarseTime: 0,
+			FineTime:   0,
+		}
+		a.stop = idserialize.IDInfo{
+			Version:    "zzzz",
+			CoarseTime: 20,
+			FineTime:   0,
+		}
+		a.bq = fake
+		So(a.makeQuery(), ShouldBeNil)
+		So(a.persistActions(ctx), ShouldBeNil)
+		var actions []*ActionEntity
+		So(datastore.GetAll(ctx, datastore.NewQuery(ActionKind), &actions), ShouldBeNil)
+		So(len(actions), ShouldEqual, 2)
+		tally, err := a.persistObservations(ctx)
+		So(err, ShouldBeNil)
+		So(tally, ShouldEqual, 2)
+		var observations []*ObservationEntity
+		So(datastore.GetAll(ctx, datastore.NewQuery(ObservationKind), &observations), ShouldBeNil)
+		So(len(observations), ShouldEqual, 2)
+		So(fake.size(), ShouldEqual, 4)
+		So(fake.observationsSize(), ShouldEqual, 2)
+	})
+}
