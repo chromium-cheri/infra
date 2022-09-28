@@ -60,6 +60,7 @@ func TestPersistObservations(t *testing.T) {
 		})
 		So(err, ShouldBeNil)
 		So(fake.size(), ShouldEqual, 2)
+		So(fake.observationsSize(), ShouldEqual, 1)
 	})
 
 	Convey("test persisting multiple observations associated with single observation", t, func() {
@@ -99,5 +100,6 @@ func TestPersistObservations(t *testing.T) {
 		})
 		So(err, ShouldBeNil)
 		So(fake.size(), ShouldEqual, 1+times)
+		So(fake.observationsSize(), ShouldEqual, times)
 	})
 }

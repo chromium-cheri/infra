@@ -105,9 +105,6 @@ func (*karteFrontend) persistActionRangeImpl(ctx context.Context, client bqPersi
 		return nil, status.Errorf(codes.Aborted, "persist action range impl: failed to build query: %s", err)
 	}
 
-	// Set the stride size to ten million. Each record is very small, less than 2kB, so this value should be safe.
-	const stride = 10_000_000
-
 	logging.Infof(ctx, "Beginning to insert record to bigquery")
 
 	// TODO(b/248629687): This function doesn't need to exist.
@@ -124,12 +121,17 @@ func (*karteFrontend) persistActionRangeImpl(ctx context.Context, client bqPersi
 
 	tally := 0
 
+	var ad ActionQueryAncillaryData
+
+	const stride = 10000
+
 	for q.Token != stopToken {
 		batch, ancillaryData, err := q.Next(ctx, stride)
 		if err != nil {
 			return nil, errors.Annotate(err, "persist action range").Err()
 		}
 
+		ad.updateWith(&ancillaryData)
 		tally += len(batch)
 
 		// TODO(b/248629691): A batch length of zero signals the successful end of the offload attempt.
@@ -143,29 +145,39 @@ func (*karteFrontend) persistActionRangeImpl(ctx context.Context, client bqPersi
 			logging.Errorf(ctx, "cannot insert action: %s", err)
 			return nil, status.Errorf(codes.Aborted, "error persisting single record: %s", err)
 		}
+	}
 
-		// Add the observations associated with this batch to bigquery in a batch of 1000.
-		var hopper []cloudBQ.ValueSaver
-		big := ancillaryData.BiggestVersion
-		query := datastore.NewQuery(ObservationKind).Gt("action_id", big)
-		if rErr := datastore.Run(ctx, query, func(o *ObservationEntity) error {
-			hopper = append(hopper, o.ConvertToValueSaver())
-			if len(hopper) >= stride {
-				if err := client.getInserter("entities", "observations")(ctx, hopper); err != nil {
-					return errors.Annotate(err, "offloading records").Err()
-				}
-				hopper = nil
-			}
-			return nil
-		}); rErr != nil {
-			return nil, errors.Annotate(rErr, "persist action range implementation: persisting observations").Err()
+	// TODO(b/248629687): This function doesn't need to exist.
+	//                    Remove this function eventually as part of using ValueSaver everywhere.
+	observationsInsertCb := func(ctx context.Context, ents []*ObservationEntity) error {
+		valueSavers := make([]cloudBQ.ValueSaver, 0, len(ents))
+		for _, ent := range ents {
+			valueSavers = append(valueSavers, ent.ConvertToValueSaver())
 		}
-		if len(hopper) > 0 {
-			if err := client.getInserter("entities", "observations")(ctx, hopper); err != nil {
-				return nil, errors.Annotate(err, "offloading records").Err()
+		f := client.getInserter("entities", "actions")
+		err := f(ctx, valueSavers)
+		return errors.Annotate(err, "insert rows").Err()
+	}
+
+	var hopper []*ObservationEntity
+	query := datastore.NewQuery(ObservationKind).Gte("action_id", ad.SmallestVersion).Lte("action_id", ad.BiggestVersion)
+	if rErr := datastore.Run(ctx, query, func(o *ObservationEntity) error {
+		hopper = append(hopper, o)
+		if len(hopper) >= stride {
+			if err := observationsInsertCb(ctx, hopper); err != nil {
+				return errors.Annotate(err, "offloading records").Err()
 			}
 			hopper = nil
 		}
+		return nil
+	}); rErr != nil {
+		return nil, errors.Annotate(rErr, "persist action range implementation: persisting observations").Err()
+	}
+	if len(hopper) > 0 {
+		if err := observationsInsertCb(ctx, hopper); err != nil {
+			return nil, errors.Annotate(err, "offloading records").Err()
+		}
+		hopper = nil
 	}
 
 	return &kartepb.PersistActionRangeResponse{
