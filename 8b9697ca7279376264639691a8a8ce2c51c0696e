@@ -1,0 +1,174 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a70efed_daf2b79f",
+        "filename": "go/src/infra/tools/result_adapter/cmd_cros_test_result.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2022-09-28T23:08:32Z",
+      "side": 1,
+      "message": "skylab_test_runner results -\u003e ChromeOS test results?",
+      "revId": "8b9697ca7279376264639691a8a8ce2c51c0696e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a92b4f1_10dab388",
+        "filename": "go/src/infra/tools/result_adapter/cmd_cros_test_result.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2022-09-28T23:08:32Z",
+      "side": 1,
+      "message": "Can it include what file it\u0027s trying to open or the err already captures it?",
+      "revId": "8b9697ca7279376264639691a8a8ce2c51c0696e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18d080d0_a2372919",
+        "filename": "go/src/infra/tools/result_adapter/cmd_cros_test_result.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2022-09-28T23:08:32Z",
+      "side": 1,
+      "message": "nit: Usually prefer not to capitalize the error strings in go since it might appear in context.\n\nDitto below.\n\nIs the f filename captured in the error?",
+      "revId": "8b9697ca7279376264639691a8a8ce2c51c0696e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89ffb0e4_138a39f3",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2022-09-28T23:08:32Z",
+      "side": 1,
+      "message": "Is this needed?",
+      "revId": "8b9697ca7279376264639691a8a8ce2c51c0696e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11bd2f9e_95cf052e",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2022-09-28T23:08:32Z",
+      "side": 1,
+      "message": "link to to the public cs?",
+      "revId": "8b9697ca7279376264639691a8a8ce2c51c0696e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74dd6e3b_88050540",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2022-09-28T23:08:32Z",
+      "side": 1,
+      "message": "Should it try to clear only if there\u0027s no error below? Or it\u0027s expected that once the convert is called, the data should be expected to be cleared.",
+      "revId": "8b9697ca7279376264639691a8a8ce2c51c0696e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "817535e6_4edea6ab",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2022-09-28T23:08:32Z",
+      "side": 1,
+      "message": "nit: ToProtos or ToProto?",
+      "revId": "8b9697ca7279376264639691a8a8ce2c51c0696e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7645f4f1_5b10dd69",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2022-09-28T23:08:32Z",
+      "side": 1,
+      "message": "is this expected to be changed in the future?",
+      "revId": "8b9697ca7279376264639691a8a8ce2c51c0696e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "098f2a09_97648543",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2022-09-28T23:08:32Z",
+      "side": 1,
+      "message": "add todo to split this?",
+      "revId": "8b9697ca7279376264639691a8a8ce2c51c0696e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cdeebfa_236d9692",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2022-09-28T23:08:32Z",
+      "side": 1,
+      "message": "Are you planning to add the other fields e.g. milestone, version later?",
+      "revId": "8b9697ca7279376264639691a8a8ce2c51c0696e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
