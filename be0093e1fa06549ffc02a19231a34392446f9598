@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c01297fd_c13492ef",
+        "filename": "go/src/infra/unifiedfleet/app/util/osutil/exporting_adapter.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 722,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-09-28T00:42:48Z",
+      "side": 1,
+      "message": "DUTS currently are not handling it separately for missing servo. But we can skip the servo attributes if servohostname is empty.\n\nI am missing servo labels for devboard though. They are embedded inside peripheral for duts. I\u0027m also adding servo labels to devboards in the new patch set.\n\n```\n\tif servo :\u003d d.GetServo(); servo !\u003d nil {\n\t\tservoType :\u003d servo.GetServoType()\n\t\tp.ServoType \u003d \u0026servoType\n\t\tp.ServoComponent \u003d servo.GetServoComponent()\n\t\tsetServoTopology(p, servo.GetServoTopology())\n\t}\n```",
+      "parentUuid": "76084a09_219e73ce",
+      "revId": "be0093e1fa06549ffc02a19231a34392446f9598",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5ab6b3f1_dc7081f8",
         "filename": "go/src/infra/unifiedfleet/app/util/osutil/exporting_adapter.go",
         "patchSetId": 6
