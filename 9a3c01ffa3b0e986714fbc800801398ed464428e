@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "84f66f5e_1b87d0fc",
+        "filename": "build/packages/orchestrator.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2022-09-28T15:32:39Z",
+      "side": 1,
+      "message": "Ack. Going to leave as is for now, if external visibility is needed we can go back and update",
+      "parentUuid": "8880e7df_fa67325f",
+      "revId": "9a3c01ffa3b0e986714fbc800801398ed464428e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a96f3ff6_217d5bbe",
@@ -96,6 +114,30 @@
       "side": 1,
       "message": "my understanding is that these can be different, ex. https://chromium.googlesource.com/infra/infra/+/refs/heads/main/build/packages/cipd_client.yaml\n\nfor `package` i wanted it to be organized more semantically (lets us ACL by project for example) vs `go_package` which seems to be more flat in structure",
       "parentUuid": "a96f3ff6_217d5bbe",
+      "range": {
+        "startLine": 13,
+        "startChar": 4,
+        "endLine": 13,
+        "endChar": 66
+      },
+      "revId": "9a3c01ffa3b0e986714fbc800801398ed464428e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "363c927a_ad295983",
+        "filename": "build/packages/orchestrator.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2022-09-28T15:32:39Z",
+      "side": 1,
+      "message": "updated to align slightly more (although still not perfectly- there are no cipd packages starting with either `luci` or `go.chromium.org` so i thought the `infra/` prefix was appropriate",
+      "parentUuid": "b404c0ff_d1b5cc8f",
       "range": {
         "startLine": 13,
         "startChar": 4,
