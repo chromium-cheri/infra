@@ -211,8 +211,19 @@ type ActionEntitiesQuery struct {
 //
 // Currently, we return the biggest (earliest) and smallest (latest) version seen.
 type ActionQueryAncillaryData struct {
+	BiggestID       string
+	SmallestID      string
 	BiggestVersion  string
 	SmallestVersion string
+}
+
+// UpdateWith takes an action entity query and a list of queries to update from and applies them.
+func (a *ActionQueryAncillaryData) updateWith(d *ActionQueryAncillaryData) *ActionQueryAncillaryData {
+	a.BiggestID = minVersion(a.BiggestID, d.BiggestID)
+	a.SmallestID = maxVersion(a.SmallestID, d.SmallestID)
+	a.BiggestVersion = maxVersion(a.BiggestVersion, d.BiggestVersion)
+	a.SmallestVersion = minVersion(a.SmallestVersion, d.SmallestVersion)
+	return a
 }
 
 // minVersion computes the minimum of two Karte version strings lexicographically.
