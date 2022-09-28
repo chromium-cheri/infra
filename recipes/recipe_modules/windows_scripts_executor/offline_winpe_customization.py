@@ -42,14 +42,18 @@ class OfflineWinPECustomization(customization.Customization):
     self._canon_cust = None
     helper.ensure_dirs(self.m.file, [self._workdir])
 
-  def pin_sources(self):
-    """ pins the given config by replacing the sources in customization """
+  def pin_sources(self, ctx):
+    """ pins the given config by replacing the sources in customization
+
+    Args:
+      * ctx: dict containing the context for the customization
+    """
     wpec = self._customization.offline_winpe_customization
     if wpec.image_src.WhichOneof('src'):
-      wpec.image_src.CopyFrom(self._source.pin(wpec.image_src))
+      wpec.image_src.CopyFrom(self._source.pin(wpec.image_src, ctx))
     for off_action in wpec.offline_customization:
       for action in off_action.actions:
-        helper.pin_src_from_action(action, self._source)
+        helper.pin_src_from_action(action, self._source, ctx)
 
   def download_sources(self):
     """ download_sources downloads the sources in the given config to disk"""
@@ -102,17 +106,25 @@ class OfflineWinPECustomization(customization.Customization):
     return self._canon_cust
 
   def get_output(self):
-    """ return the output of executing this config. Doesn't guarantee that the
+    """ return the output(s) of executing this config. Doesn't guarantee that the
     output exists"""
     if self.get_key():
       output = src_pb.GCSSrc(
           bucket='chrome-gce-images',
           source='WIB-WIM/{}.zip'.format(self.get_key()))
-      return dest_pb.Dest(
-          gcs_src=output,
-          tags={'orig': self._source.get_url(src_pb.Src(gcs_src=output))},
-      )
+      return [
+          dest_pb.Dest(
+              gcs_src=output,
+              tags={'orig': self._source.get_url(src_pb.Src(gcs_src=output))},
+          )
+      ]
     return None  # pragma: no cover
+
+  def context(self):
+    """ context returns a dict containing the local_src id mapping to output
+    src.
+    """
+    return {self.id: self._source.dest_to_src(self.get_output()[0])}
 
   def execute_customization(self):
     """ execute_customization initializes the winpe image, runs the given
@@ -212,7 +224,8 @@ class OfflineWinPECustomization(customization.Customization):
           save=save)
       if save:
         with self.m.step.nest('Upload the output of {}'.format(self.name())):
-          def_dest = self.get_output()
+          # There is only one output for offine customization
+          def_dest = self.get_output()[0]
           # upload the output to default bucket for offline_winpe_customization
           self._source.upload_package(def_dest, self._workdir)
           # upload to any custom destinations that might be given
