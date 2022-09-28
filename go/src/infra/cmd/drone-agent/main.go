@@ -12,6 +12,8 @@ package main
 
 import (
 	"context"
+	"flag"
+	"io"
 	"log"
 	"os"
 	"path/filepath"
@@ -22,6 +24,7 @@ import (
 
 	"go.chromium.org/luci/auth"
 	"go.chromium.org/luci/grpc/prpc"
+	"google.golang.org/grpc/metadata"
 
 	"infra/appengine/drone-queen/api"
 	"infra/cmd/drone-agent/internal/agent"
@@ -62,7 +65,11 @@ var (
 	tsmonCredentialPath = os.Getenv("DRONE_AGENT_TSMON_CREDENTIAL_PATH")
 )
 
+var versionFilePath = flag.String("version-file", "", "Path for drone-agent version file."+
+	"  This is reported to drone queen for analytics.")
+
 func main() {
+	flag.Parse()
 	if err := innerMain(); err != nil {
 		log.Fatal(err)
 	}
@@ -71,6 +78,16 @@ func main() {
 func innerMain() error {
 	// TODO(ayatane): Add environment validation.
 	ctx, cancel := context.WithCancel(context.Background())
+	defer cancel()
+
+	version, err := readVersionFile(*versionFilePath)
+	if err != nil {
+		return err
+	}
+
+	// append metadata to context
+	ctx = metadata.AppendToOutgoingContext(ctx, "drone-agent-version", version)
+
 	ctx = notifySIGTERM(ctx)
 	ctx = notifyDraining(ctx, filepath.Join(workingDirPath, drainingFile))
 
@@ -80,7 +97,6 @@ func innerMain() error {
 
 	var wg sync.WaitGroup
 	defer wg.Wait()
-	defer cancel()
 	defer metrics.Shutdown(ctx)
 
 	authn := auth.NewAuthenticator(ctx, auth.SilentLogin, authOptions)
@@ -102,7 +118,6 @@ func innerMain() error {
 	if err := os.MkdirAll(workingDirPath, 0777); err != nil {
 		return err
 	}
-
 	a := agent.Agent{
 		Client: api.NewDronePRPCClient(&prpc.Client{
 			C:    h,
@@ -117,6 +132,29 @@ func innerMain() error {
 	}
 	a.Run(ctx)
 	return nil
+}
+
+// readVersionFile returns drone agent version if a path to version file
+// is passed as a command line argument. returns "unknown" otherwise.
+// This function will not error out if no version is found for compatibility reason.
+func readVersionFile(versionFilePath string) (string, error) {
+	// version should be exactly 5 chars
+	const versionLength = 5
+
+	versionFile, err := os.Open(versionFilePath)
+	defer versionFile.Close()
+	if err != nil {
+		return "unknown", nil
+	}
+	fileContent := make([]byte, versionLength)
+	_, err = io.ReadAtLeast(versionFile, fileContent, versionLength)
+	if err != nil {
+		return "unknown", nil
+	}
+
+	version := string(fileContent)
+
+	return version, nil
 }
 
 const checkDrainingInterval = time.Minute
