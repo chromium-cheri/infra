@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7e9f6f2a_df38379c",
+        "filename": "go/src/infra/unifiedfleet/app/model/registration/machine.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2022-09-28T04:41:36Z",
+      "side": 1,
+      "message": "I prefer having an empty line before a comment. IMO it improves the readability. Also not having an empty line after a commented block makes it seem like the comment applies to unrelated code. I was looking to see if there an official recommendation and found one for C++ - go/cstyle#Vertical_Whitespace. They do recommend fewer blank lines but suggest having blank line before a comment. \n\nI know this a lot of discussion over blank lines :-) . Please let me know your thoughts on this.",
+      "parentUuid": "57892d79_8f782ac0",
+      "revId": "6d6be49183724b6f228bdda099c0aa0d368b357b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "279b120d_5432b7fd",
         "filename": "go/src/infra/unifiedfleet/app/model/registration/machine.go",
         "patchSetId": 9
@@ -120,6 +138,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "621dfb5c_8015c592",
+        "filename": "go/src/infra/unifiedfleet/app/model/registration/machine.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2022-09-28T04:41:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "efba1c60_ed9afc14",
+      "revId": "6d6be49183724b6f228bdda099c0aa0d368b357b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8d759b35_22d4fb2b",
@@ -133,6 +169,24 @@
       "writtenOn": "2022-09-28T00:26:46Z",
       "side": 1,
       "message": "Will it be useful to log this non-nil err here for any future debugging?",
+      "revId": "6d6be49183724b6f228bdda099c0aa0d368b357b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6087cc59_2930327c",
+        "filename": "go/src/infra/unifiedfleet/app/model/registration/machine.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2022-09-28T04:41:36Z",
+      "side": 1,
+      "message": "I guess it will be useful to track if someone is misusing the system. But we probably will need to add more information if we want to know who is misusing it.",
+      "parentUuid": "8d759b35_22d4fb2b",
       "revId": "6d6be49183724b6f228bdda099c0aa0d368b357b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
