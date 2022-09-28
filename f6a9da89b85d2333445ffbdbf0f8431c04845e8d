@@ -39,6 +39,30 @@
       },
       "revId": "f6a9da89b85d2333445ffbdbf0f8431c04845e8d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1317fa09_ccf5860c",
+        "filename": "go/src/infra/cros/tlslib/firmware.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-09-28T02:56:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4bfecc81_f3a74d3e",
+      "range": {
+        "startLine": 71,
+        "startChar": 2,
+        "endLine": 71,
+        "endChar": 57
+      },
+      "revId": "f6a9da89b85d2333445ffbdbf0f8431c04845e8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
