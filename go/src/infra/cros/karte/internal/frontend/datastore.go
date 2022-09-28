@@ -213,8 +213,48 @@ type ActionEntitiesQuery struct {
 //
 // Currently, we return the biggest (earliest) and smallest (latest) version seen.
 type ActionQueryAncillaryData struct {
+	BiggestID       string
+	SmallestID      string
 	BiggestVersion  string
 	SmallestVersion string
+}
+
+// countNonZero counts the number of non-zero fields in the thing.
+func (d ActionQueryAncillaryData) countNonZero() int {
+	f := func(b bool) int {
+		if b {
+			return 1
+		}
+		return 0
+	}
+	return (f(d.BiggestID != "") +
+		f(d.SmallestID != "") +
+		f(d.BiggestVersion != "") +
+		f(d.SmallestVersion != ""))
+}
+
+// IsZero returns whether or not the ActionQueryAncillaryData value given is zero.
+// It also distinguishes records that are in an invalid state. A record is in an invalid
+// state if and only if some-but-not-all fields have their zero value.
+func (d ActionQueryAncillaryData) IsZero() (bool, error) {
+	v := d.countNonZero()
+	switch v {
+	case 0:
+		return false, nil
+	case 4:
+		return true, nil
+	default:
+		return false, errors.Reason("is zero: action query ancillary data has intermediate value %d", v).Err()
+	}
+}
+
+// UpdateWith takes an action entity query and a list of queries to update from and applies them.
+func (a *ActionQueryAncillaryData) updateWith(d *ActionQueryAncillaryData) *ActionQueryAncillaryData {
+	a.BiggestID = maxVersion(a.BiggestID, d.BiggestID)
+	a.SmallestID = minVersion(a.SmallestID, d.SmallestID)
+	a.BiggestVersion = maxVersion(a.BiggestVersion, d.BiggestVersion)
+	a.SmallestVersion = minVersion(a.SmallestVersion, d.SmallestVersion)
+	return a
 }
 
 // minVersion computes the minimum of two Karte version strings lexicographically.
@@ -281,8 +321,12 @@ func (q *ActionEntitiesQuery) Next(ctx context.Context, batchSize int32) ([]*Act
 	err := datastore.Run(ctx, rootedQuery, func(ent *ActionEntity, cb datastore.CursorCB) error {
 		// Record the ancillary info! What versions did we see?
 		version := idserialize.GetIDVersion(ent.ID)
-		d.SmallestVersion = minVersion(d.SmallestVersion, version)
-		d.BiggestVersion = maxVersion(d.BiggestVersion, version)
+		d.updateWith(&ActionQueryAncillaryData{
+			SmallestVersion: version,
+			BiggestVersion:  version,
+			SmallestID:      ent.ID,
+			BiggestID:       ent.ID,
+		})
 		entities = append(entities, ent)
 		// This inequality is weak because this block must run on the last iteration
 		// when the query is successful.
