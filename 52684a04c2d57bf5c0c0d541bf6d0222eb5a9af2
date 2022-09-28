@@ -46,6 +46,30 @@
       },
       "revId": "52684a04c2d57bf5c0c0d541bf6d0222eb5a9af2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cdd6eb8a_32686bff",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/cmd/run-test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2022-09-28T00:38:35Z",
+      "side": 1,
+      "message": "I believe Kyle is saying we need to NON-SSP \u003c105, not just for 102",
+      "parentUuid": "388ab34f_4bf1e9de",
+      "range": {
+        "startLine": 30,
+        "startChar": 37,
+        "endLine": 30,
+        "endChar": 40
+      },
+      "revId": "52684a04c2d57bf5c0c0d541bf6d0222eb5a9af2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
