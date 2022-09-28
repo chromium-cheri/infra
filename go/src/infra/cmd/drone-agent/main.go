@@ -12,6 +12,7 @@ package main
 
 import (
 	"context"
+	"io"
 	"log"
 	"os"
 	"path/filepath"
@@ -22,6 +23,7 @@ import (
 
 	"go.chromium.org/luci/auth"
 	"go.chromium.org/luci/grpc/prpc"
+	"google.golang.org/grpc/metadata"
 
 	"infra/appengine/drone-queen/api"
 	"infra/cmd/drone-agent/internal/agent"
@@ -71,6 +73,16 @@ func main() {
 func innerMain() error {
 	// TODO(ayatane): Add environment validation.
 	ctx, cancel := context.WithCancel(context.Background())
+	defer cancel()
+
+	version, err := readVersionFile()
+	if err != nil {
+		return err
+	}
+
+	// append metada to context
+	ctx = metadata.AppendToOutgoingContext(ctx, "drone-agent-version", version)
+
 	ctx = notifySIGTERM(ctx)
 	ctx = notifyDraining(ctx, filepath.Join(workingDirPath, drainingFile))
 
@@ -80,7 +92,6 @@ func innerMain() error {
 
 	var wg sync.WaitGroup
 	defer wg.Wait()
-	defer cancel()
 	defer metrics.Shutdown(ctx)
 
 	authn := auth.NewAuthenticator(ctx, auth.SilentLogin, authOptions)
@@ -102,7 +113,6 @@ func innerMain() error {
 	if err := os.MkdirAll(workingDirPath, 0777); err != nil {
 		return err
 	}
-
 	a := agent.Agent{
 		Client: api.NewDronePRPCClient(&prpc.Client{
 			C:    h,
@@ -117,6 +127,34 @@ func innerMain() error {
 	}
 	a.Run(ctx)
 	return nil
+}
+
+// readVersionFile returns drone agent version if a path to version file
+// is passed as a command line argument. returns "unknown" otherwise.
+// This function will not error out if no version is found for compatibility reason.
+func readVersionFile() (string, error) {
+	// version should be exactly 5 chars
+	const versionLentgh = 5
+
+	if len(os.Args) != 2 {
+		return "unknown", nil
+	}
+
+	versionFilePath := os.Args[1]
+	versionFile, err := os.Open(versionFilePath)
+	defer versionFile.Close()
+	if err != nil {
+		return "unknown", nil
+	}
+	fileContent := make([]byte, versionLentgh)
+	_, err = io.ReadAtLeast(versionFile, fileContent, versionLentgh)
+	if err != nil {
+		return "unknown", nil
+	}
+
+	version := string(fileContent)
+
+	return version, nil
 }
 
 const checkDrainingInterval = time.Minute
