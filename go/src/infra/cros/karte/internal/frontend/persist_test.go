@@ -60,9 +60,10 @@ func TestPersistObservations(t *testing.T) {
 		})
 		So(err, ShouldBeNil)
 		So(fake.size(), ShouldEqual, 2)
+		So(fake.observationsSize(), ShouldEqual, 1)
 	})
 
-	Convey("test persisting multiple observations associated with single observation", t, func() {
+	Convey("test persisting multiple observations associated with single action", t, func() {
 		ctx := gaetesting.TestingContext()
 		ctx = idstrategy.Use(ctx, idstrategy.NewNaive())
 		testClock := testclock.New(time.Unix(10, 0))
@@ -99,5 +100,6 @@ func TestPersistObservations(t *testing.T) {
 		})
 		So(err, ShouldBeNil)
 		So(fake.size(), ShouldEqual, 1+times)
+		So(fake.observationsSize(), ShouldEqual, times)
 	})
 }
