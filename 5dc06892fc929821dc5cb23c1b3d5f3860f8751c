@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b6821e6_d6dbbc81",
+        "filename": "go/src/infra/cros/recovery/internal/execs/android/associated_host_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2022-09-28T00:59:37Z",
+      "side": 1,
+      "message": "After writing the key, please update permissions of the file to 0600 (`chmod 600`). It should be a part of ResetADBDPrivateKey(..) function.",
+      "range": {
+        "startLine": 176,
+        "startChar": 0,
+        "endLine": 176,
+        "endChar": 1
+      },
+      "revId": "5dc06892fc929821dc5cb23c1b3d5f3860f8751c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92c3828b_d330b3ac",
+        "filename": "go/src/infra/cros/recovery/internal/execs/android/associated_host_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2022-09-28T00:59:37Z",
+      "side": 1,
+      "message": "Please also validate that this action does not fail if the vendor key file already exists and has permissions set to 0600 (-rw-------).",
+      "range": {
+        "startLine": 176,
+        "startChar": 0,
+        "endLine": 176,
+        "endChar": 1
+      },
+      "revId": "5dc06892fc929821dc5cb23c1b3d5f3860f8751c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c91d3dc_ce6addf7",
+        "filename": "go/src/infra/cros/recovery/internal/execs/android/associated_host_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1529627
+      },
+      "writtenOn": "2022-09-28T00:59:37Z",
+      "side": 1,
+      "message": "Please move it to go/src/infra/cros/recovery/internal/components/android/adb/adb.go\ne.g. something like `func ResetADBDPrivateKey(...)`",
+      "range": {
+        "startLine": 171,
+        "startChar": 0,
+        "endLine": 176,
+        "endChar": 2
+      },
+      "revId": "5dc06892fc929821dc5cb23c1b3d5f3860f8751c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
