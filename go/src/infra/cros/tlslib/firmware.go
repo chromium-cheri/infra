@@ -10,6 +10,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"log"
+	"regexp"
 	"strings"
 
 	"golang.org/x/crypto/ssh"
@@ -66,9 +67,12 @@ func getAvailableFirmwareVersion(c *ssh.Client) (string, error) {
 
 // getFirmwareTarget returns firmware target of the DUT, which will be used to as key to fetch expected firmware from manifest.
 func getFirmwareTarget(c *ssh.Client) (string, error) {
-	out, err := runCmdOutput(c, "crosid | grep FIRMWARE_MANIFEST_KEY | cut -d\"'\" -f2")
-	if err == nil && out != "" {
-		return strings.TrimSuffix(out, "\n"), nil
+	if out, err := runCmdOutput(c, "crosid"); err == nil {
+		r := regexp.MustCompile("FIRMWARE_MANIFEST_KEY='(.*)'")
+		fwLine := r.FindString(out)
+		if fwLine != "" {
+			return strings.TrimLeft(strings.TrimRight(fwLine, "'"), "FIRMWARE_MANIFEST_KEY='"), nil
+		}
 	}
 	log.Printf("getFirmwareTarget: failed to get FIRMWARE_MANIFEST_KEY from crosid, fallback to use cros_config.")
 	return runCmdOutput(c, "cros_config / name")
