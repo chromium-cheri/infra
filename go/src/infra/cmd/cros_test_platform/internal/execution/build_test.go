@@ -14,7 +14,6 @@ import (
 	"regexp"
 	"strings"
 	"testing"
-	"time"
 
 	"infra/cmd/cros_test_platform/internal/execution"
 	trservice "infra/cmd/cros_test_platform/internal/execution/testrunner/service"
@@ -322,11 +321,11 @@ const exampleTestRunnerURL = "https://ci.chromium.org/p/chromeos/builders/test_r
 //
 // Typical usage:
 //
-//   ba := newBuildAccumulator()
-//   err := runWithBuildAccumulator(..., ba, ...)
-//   So(err, ShouldBeNil)
-//   So(ba.GetLatestBuild(), ShouldNotBeNil)
-//   ...
+//  ba := newBuildAccumulator()
+//  err := runWithBuildAccumulator(..., ba, ...)
+//  So(err, ShouldBeNil)
+//  So(ba.GetLatestBuild(), ShouldNotBeNil)
+//  ...
 type buildAccumulator struct {
 	Input *bbpb.Build
 	Sent  []*bbpb.Build
@@ -360,7 +359,6 @@ func runWithBuildAccumulator(ctx context.Context, skylab trservice.Client, ba *b
 			LogDogHost:  "foo-logdog-host",
 		},
 		ParentTaskID: "foo-parent-task-id",
-		Deadline:     time.Now().Add(time.Hour),
 	}
 	return execution.Run(ctx, skylab, args)
 }
