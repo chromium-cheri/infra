@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f95f7b28_f53e633e",
+        "filename": "go/src/infra/tools/pkgbuild/pkg/spec/from_spec.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2022-09-29T07:16:46Z",
+      "side": 1,
+      "message": "Nice cache. I guess I were lost in the 3pp recipes. package_prefix is set outside the recipe (except for experimental mode: https://source.chromium.org/chromium/infra/infra/+/main:recipes/recipe_modules/support_3pp/api.py;l\u003d426)\n\ninfra/3pp probobally shoud be the packagePrefix and must be set from the command line: https://source.chromium.org/chromium/infra/infra/+/main:recipes/recipe_modules/support_3pp/api.py;l\u003d276\n\nRenamed it to CIPDPackagePrefix since we are using CIPDPath in other places. Hope that\u0027s a better name -_-",
+      "parentUuid": "58fa80e4_20a4d6ce",
+      "revId": "16d2827aaefd3db6100dc5e8d8b23e793ab19ffd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4efb82a3_671ca225",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2905b18_92cb98f6",
+        "filename": "go/src/infra/tools/pkgbuild/pkg/spec/from_spec.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2022-09-29T07:16:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4efb82a3_671ca225",
+      "revId": "16d2827aaefd3db6100dc5e8d8b23e793ab19ffd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a1dca8a0_df720a34",
@@ -48,6 +84,24 @@
       "writtenOn": "2022-09-29T05:48:22Z",
       "side": 1,
       "message": "This is really the FullName, right? If so, rename the function accordingly?",
+      "revId": "16d2827aaefd3db6100dc5e8d8b23e793ab19ffd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89d8777a_93ffc2af",
+        "filename": "go/src/infra/tools/pkgbuild/pkg/spec/from_spec.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2022-09-29T07:16:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a1dca8a0_df720a34",
       "revId": "16d2827aaefd3db6100dc5e8d8b23e793ab19ffd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -71,6 +125,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8567c4b5_8a300eb7",
+        "filename": "go/src/infra/tools/pkgbuild/pkg/spec/from_spec.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2022-09-29T07:16:46Z",
+      "side": 1,
+      "message": "Updated. Not sure if the comment about \u0027host\u0027 is clear enough",
+      "parentUuid": "7e940b2a_91319c0e",
+      "revId": "16d2827aaefd3db6100dc5e8d8b23e793ab19ffd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "58c6b6fc_2644ed96",
         "filename": "go/src/infra/tools/pkgbuild/pkg/spec/from_spec.go",
         "patchSetId": 10
@@ -82,6 +154,24 @@
       "writtenOn": "2022-09-29T05:48:22Z",
       "side": 1,
       "message": "In the example, a package prefix should appear before go117, shouldn\u0027t it?",
+      "revId": "16d2827aaefd3db6100dc5e8d8b23e793ab19ffd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "895a90cb_e6e316dc",
+        "filename": "go/src/infra/tools/pkgbuild/pkg/spec/from_spec.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2022-09-29T07:16:46Z",
+      "side": 1,
+      "message": "It should. Thanks.",
+      "parentUuid": "58c6b6fc_2644ed96",
       "revId": "16d2827aaefd3db6100dc5e8d8b23e793ab19ffd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
