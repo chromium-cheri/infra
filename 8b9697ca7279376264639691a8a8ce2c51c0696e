@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c68e9c8f_a5aa9322",
+        "filename": "go/src/infra/tools/result_adapter/cmd_cros_test_result.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2022-09-29T03:42:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a70efed_daf2b79f",
+      "revId": "8b9697ca7279376264639691a8a8ce2c51c0696e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6a92b4f1_10dab388",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-09-28T23:08:32Z",
       "side": 1,
       "message": "Can it include what file it\u0027s trying to open or the err already captures it?",
+      "revId": "8b9697ca7279376264639691a8a8ce2c51c0696e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f271dee_35ff08cb",
+        "filename": "go/src/infra/tools/result_adapter/cmd_cros_test_result.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2022-09-29T03:42:47Z",
+      "side": 1,
+      "message": "The err object has already captured the file path. See example: https://logs.chromium.org/logs/chromeos/buildbucket/cr-buildbucket/8806213808769211761/+/u/execution_steps/original_test/upload_test_results_to_rdb/run_rdb/stdout",
+      "parentUuid": "6a92b4f1_10dab388",
       "revId": "8b9697ca7279376264639691a8a8ce2c51c0696e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4326736e_178831e8",
+        "filename": "go/src/infra/tools/result_adapter/cmd_cros_test_result.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2022-09-29T03:42:47Z",
+      "side": 1,
+      "message": "Modified the error strings.\n\nAs my comment shown above, I am sure that the previous error includes the filename if the file doesn\u0027t exist.",
+      "parentUuid": "18d080d0_a2372919",
+      "revId": "8b9697ca7279376264639691a8a8ce2c51c0696e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "89ffb0e4_138a39f3",
@@ -65,6 +119,24 @@
       "writtenOn": "2022-09-28T23:08:32Z",
       "side": 1,
       "message": "Is this needed?",
+      "revId": "8b9697ca7279376264639691a8a8ce2c51c0696e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00130bc0_4d64f3d1",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2022-09-29T03:42:47Z",
+      "side": 1,
+      "message": "Removed.",
+      "parentUuid": "89ffb0e4_138a39f3",
       "revId": "8b9697ca7279376264639691a8a8ce2c51c0696e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +158,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "00676e5b_6e9f86ef",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2022-09-29T03:42:47Z",
+      "side": 1,
+      "message": "Good point. Replace with the chromium cs: https://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/config/proto/chromiumos/test/artifact/test_result.proto",
+      "parentUuid": "11bd2f9e_95cf052e",
+      "revId": "8b9697ca7279376264639691a8a8ce2c51c0696e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "74dd6e3b_88050540",
@@ -99,6 +189,24 @@
       "writtenOn": "2022-09-28T23:08:32Z",
       "side": 1,
       "message": "Should it try to clear only if there\u0027s no error below? Or it\u0027s expected that once the convert is called, the data should be expected to be cleared.",
+      "revId": "8b9697ca7279376264639691a8a8ce2c51c0696e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "525650c7_0be026a9",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2022-09-29T03:42:47Z",
+      "side": 1,
+      "message": "The ConvertFromJSON method is the first call, so naturally the CrosTestResult r object here is empty at the beginning and we need to initialize it with an instance. Once this convert method is called, it should either fetch the data successfully or clear the content to imply that the convert is failed. Leaving old content in the object will cause confusion. \n\nThis behaviors is aligned with other adapters.",
+      "parentUuid": "74dd6e3b_88050540",
       "revId": "8b9697ca7279376264639691a8a8ce2c51c0696e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -120,6 +228,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f5ef579_6c6d92db",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2022-09-29T03:42:47Z",
+      "side": 1,
+      "message": "Changed it to ToProtos to align with other adapters.",
+      "parentUuid": "817535e6_4edea6ab",
+      "revId": "8b9697ca7279376264639691a8a8ce2c51c0696e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7645f4f1_5b10dd69",
@@ -133,6 +259,24 @@
       "writtenOn": "2022-09-28T23:08:32Z",
       "side": 1,
       "message": "is this expected to be changed in the future?",
+      "revId": "8b9697ca7279376264639691a8a8ce2c51c0696e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b78e9bd0_d483192e",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2022-09-29T03:42:47Z",
+      "side": 1,
+      "message": "Probably. It depends on our future status design. Testhaus doesn\u0027t rely on the expected field right now. If we can add a new status for NOT_RUN, then we don\u0027t need to leverage the expected field. However, if we want to keep the same behavior as my current proposal for MVP, then we would need to support expected SKIP and unexpected SKIP here as well.",
+      "parentUuid": "7645f4f1_5b10dd69",
       "revId": "8b9697ca7279376264639691a8a8ce2c51c0696e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -154,6 +298,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fa92ff0_1f07323f",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2022-09-29T03:42:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "098f2a09_97648543",
+      "revId": "8b9697ca7279376264639691a8a8ce2c51c0696e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4cdeebfa_236d9692",
@@ -167,6 +329,24 @@
       "writtenOn": "2022-09-28T23:08:32Z",
       "side": 1,
       "message": "Are you planning to add the other fields e.g. milestone, version later?",
+      "revId": "8b9697ca7279376264639691a8a8ce2c51c0696e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5de53c5_ffb091cd",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2022-09-29T03:42:47Z",
+      "side": 1,
+      "message": "Yes, the Tags here mainly aims to meet the parity of Stainless/Testhaus MVP. The contract proto itself does have much more info. I am thinking to add a JSON column to RDB schema first and then store all the info there instead of extracting each piece of info to the key-val tag right now.\n\nThe CL is mainly to build a base framework of the new adapter.",
+      "parentUuid": "4cdeebfa_236d9692",
       "revId": "8b9697ca7279376264639691a8a8ce2c51c0696e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
