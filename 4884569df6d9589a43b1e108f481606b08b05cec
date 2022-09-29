@@ -90,6 +90,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d05c7a05_a44af1d5",
+        "filename": "go/src/infra/tools/pkgbuild/cmd/edge/application.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2022-09-29T04:35:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ecefec3_ef9525e9",
+      "revId": "4884569df6d9589a43b1e108f481606b08b05cec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1545be7d_76bacf9c",
@@ -334,6 +352,24 @@
       "side": 1,
       "message": "I guess there are a few different concepts here:\n\n(1) pkg_name (or \"leaf package name\" as I referred to it), defaults to the final directory component (possibly omitting the \u00273pp\u0027 directory), and can be overridden in the spec with pkg_name_override.\n\n(2) pkg_prefix is part of the Upload message in the spec. In the current recipe, packages are uniquely identified by pkg_prefix/pkg_name, for example in the to_build property.\n\n(3) The full CIPD package name also uses the package_prefix recipe property, as a prefix to all package names in CIPD.  For example, in the infra repo, the package_prefix property is set to \"infra/3pp\". This seems like it could be easy to confuse with the per-package pkg_prefix field.\n\n(4) The current recipe calls pkg_prefix/pkg_name cipd_pkg_name.\n\nI don\u0027t want to spend too much time on the naming, but I think it\u0027s an opportunity to untangle this a bit.\n\nI\u0027d propose the following:\n\n- In the new system, have the equivalent of the package_prefix property be called something clearer like \"cipd_package_root\".\n\n- Let\u0027s leave \"package name\" to mean the name without any prefix, since we have existing proto fields and docs that use these terms.\n\n- We could use a term like \"full package name\" or \"qualified package name\" to mean the prefix/pkg_name, as used when giving a list of packages to build. But this definitely needs to include an example of what it means.\n\n- In terms of this code change, it seems like we have these maps that go from package name to \"qualified package name\" -- why do we need these? Can we just expand each package name using the prefix at the time the spec is loaded, and always refer to them by these qualified names?",
       "parentUuid": "67648b58_f6625af5",
+      "revId": "4884569df6d9589a43b1e108f481606b08b05cec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06e3ef5b_df17d630",
+        "filename": "go/src/infra/tools/pkgbuild/pkg/spec/from_spec.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2022-09-29T04:35:20Z",
+      "side": 1,
+      "message": "- Replace URI with FullName (prefix/name).\n- Avoid exposing package name. It\u0027s not a useful concept anyway.",
+      "parentUuid": "1b197744_a82d6b06",
       "revId": "4884569df6d9589a43b1e108f481606b08b05cec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
