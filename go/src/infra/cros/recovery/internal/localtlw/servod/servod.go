@@ -32,6 +32,8 @@ const (
 	ImageUsbkeyDirection = "image_usbkey_direction"
 	// GPIO control value that causes USB drive to be attached to DUT.
 	ImageUsbkeyTowardsDUT = "dut_sees_usbkey"
+	// WaitForActiveTime controls many seconds to wait for a servo to be active.
+	WaitForActiveTime = 120
 )
 
 // status of servod daemon on servo-host.
@@ -113,7 +115,7 @@ func (s *servod) start(ctx context.Context, pool *sshpool.Pool) error {
 	}
 	// Use servodtool to check whether the servod is started.
 	log.Debugf(ctx, "Start servod: use servodtool to check and wait the servod on labstation device to be fully started.")
-	if r := ssh.Run(ctx, pool, s.host, fmt.Sprintf("servodtool instance wait-for-active -p %d --timeout 60", s.port)); r.ExitCode != 0 {
+	if r := ssh.Run(ctx, pool, s.host, fmt.Sprintf("servodtool instance wait-for-active -p %d --timeout %d", s.port, WaitForActiveTime)); r.ExitCode != 0 {
 		return errors.Reason("start servod: servodtool check: %s", r.Stderr).Err()
 	}
 	return nil
