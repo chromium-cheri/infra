@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77ba3c2b_4ce614b0",
+        "filename": "go/src/infra/tools/result_adapter/skylab_test_runner.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2022-09-29T22:27:21Z",
+      "side": 1,
+      "message": "Since this seems to be used to check prefix, would it be worth to add some sort of tagging e.g. \"[...] Incomplete result caused by\" to make it more robust?",
+      "revId": "0027481008f408eb90db126c332705359d0cdbc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf05f6e4_601267e9",
+        "filename": "go/src/infra/tools/result_adapter/skylab_test_runner.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2022-09-29T22:27:21Z",
+      "side": 1,
+      "message": "nit: has not run",
+      "revId": "0027481008f408eb90db126c332705359d0cdbc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0da36f79_b28e8f57",
+        "filename": "go/src/infra/tools/result_adapter/skylab_test_runner.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2022-09-29T22:27:21Z",
+      "side": 1,
+      "message": "not sure we want to reference Stainless here. Is there a way to describe it without making such reference? If not then it\u0027s fine.",
+      "revId": "0027481008f408eb90db126c332705359d0cdbc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fac476e_5318045c",
+        "filename": "go/src/infra/tools/result_adapter/skylab_test_runner.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2022-09-29T22:27:21Z",
+      "side": 1,
+      "message": "check -\u003e is?\nWonder if there\u0027s a slightly better name for this?",
+      "revId": "0027481008f408eb90db126c332705359d0cdbc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
