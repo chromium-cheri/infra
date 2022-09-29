@@ -7,7 +7,11 @@ package cache
 import (
 	"fmt"
 	"hash/fnv"
+	"log"
 	"net"
+	"sync"
+
+	ufsmodels "infra/unifiedfleet/api/v1/models"
 )
 
 // Environment is the runtime dependencies, e.g. networking, etc. of the
@@ -17,6 +21,13 @@ type Environment interface {
 	// The slice returned may be shared, so do not modify it.
 	// This function is concurrency safe.
 	Subnets() []Subnet
+	// Zones returns the caching zones.
+	// The slice returned may be shared, so do not modify it.
+	// This function is concurrency safe.
+	Zones() map[ufsmodels.Zone][]string
+
+	// ZoneByName returns UFS zone for the given name.
+	ZoneByName(string) (ufsmodels.Zone, error)
 }
 
 // Subnet is a network in labs (i.e. test VLAN).
@@ -29,17 +40,52 @@ type Subnet struct {
 // Frontend manages caching backends and assigns backends for client requests.
 type Frontend struct {
 	env Environment
+	// dutZone is a local cache for DUT zones.
+	dutZone   map[string]ufsmodels.Zone
+	dutZoneMu sync.Mutex
 }
 
 // NewFrontend creates a new cache frontend.
 func NewFrontend(env Environment) *Frontend {
-	return &Frontend{env: env}
+	return &Frontend{env: env, dutZone: map[string]ufsmodels.Zone{}}
 }
 
 // AssignBackend assigns a healthy backend to the request from `dutName` on
 // `filename`.
 // This function is concurrency safe.
 func (f *Frontend) AssignBackend(dutName, filename string) (string, error) {
+	b, err := f.assignBackendByZone(dutName, filename)
+	if err == nil {
+		return b, nil
+	}
+	log.Printf("Assign caching backend: fall back to subnet based: %s", err)
+	b, err = f.assignBackendBySubnet(dutName, filename)
+	if err != nil {
+		return "", fmt.Errorf("assign backend: %s", err)
+	}
+	return b, nil
+}
+
+func (f *Frontend) assignBackendByZone(dutName, filename string) (string, error) {
+	f.dutZoneMu.Lock()
+	defer f.dutZoneMu.Unlock()
+	z, ok := f.dutZone[dutName]
+	if !ok {
+		var err error
+		z, err = f.env.ZoneByName(dutName)
+		if err != nil {
+			return "", fmt.Errorf("assign backend by zone for %q: %s", dutName, err)
+		}
+		f.dutZone[dutName] = z
+	}
+	cs, ok := f.env.Zones()[z]
+	if !ok {
+		return "", fmt.Errorf("assign bakcend by zone for %q: zone %q has no caching services", dutName, z)
+	}
+	return findOneBackend(filename, cs), nil
+
+}
+func (f *Frontend) assignBackendBySubnet(dutName, filename string) (string, error) {
 	dutAddr, err := lookupHost(dutName)
 	if err != nil {
 		return "", fmt.Errorf("assign backend to %q: %s", dutName, err)
