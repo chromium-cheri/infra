@@ -283,6 +283,30 @@
       },
       "revId": "b923120f95fa06a8f2c3ff66ab83b6770361a18c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9aa36f9c_c6a9e86f",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/ethernethook/single_task_downloader.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-09-29T17:23:14Z",
+      "side": 1,
+      "message": "Sorry i do not see it and do we expect more data provided here?",
+      "parentUuid": "dc71f488_e6826a56",
+      "range": {
+        "startLine": 54,
+        "startChar": 12,
+        "endLine": 54,
+        "endChar": 28
+      },
+      "revId": "b923120f95fa06a8f2c3ff66ab83b6770361a18c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
