@@ -16,6 +16,23 @@
       "message": "This CL is going to remove the dual pending-execution deadline. I sent a follow up CL to clean up deadline usage if this works fine and doesn\u0027t break everything in staging.",
       "revId": "9eb887eba750e0a1106884015272b30c93655619",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "354fd8dc_a8987b7c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2022-09-29T22:17:34Z",
+      "side": 1,
+      "message": "I believe your previous CL at crrev.com/c/3433771 already removed pending time from the calculation?",
+      "revId": "9eb887eba750e0a1106884015272b30c93655619",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
