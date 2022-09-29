@@ -33,6 +33,24 @@
       "message": "I believe your previous CL at crrev.com/c/3433771 already removed pending time from the calculation?",
       "revId": "9eb887eba750e0a1106884015272b30c93655619",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a072528_3941e93b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2022-09-29T22:21:58Z",
+      "side": 1,
+      "message": "Looking on this now I believe that what I removed was a small amount amount of CTP overhead and not all pending. As i understand it, this execute.go file launches test_runner builders so that last cl starts the deadline calculation at the moment of builder creation and not builder execution.",
+      "parentUuid": "354fd8dc_a8987b7c",
+      "revId": "9eb887eba750e0a1106884015272b30c93655619",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
