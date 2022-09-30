@@ -33,6 +33,24 @@
       "message": "Minor: Will it be okay to drop this empty line?",
       "revId": "75ae8db856330be9b23a94a12a90f04883c73f3b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e5d2964_2e2744cb",
+        "filename": "go/src/infra/unifiedfleet/app/model/inventory/machine_lse.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 432,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2022-09-30T17:42:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ff031e9_60ad2b12",
+      "revId": "75ae8db856330be9b23a94a12a90f04883c73f3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
