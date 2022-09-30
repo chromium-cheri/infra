@@ -17,6 +17,8 @@ import (
 type Option func(*config)
 
 // NewClient creates a new Client instance to access UFS.
+// The ctx is used by authenticator, so please MUST not cancel it when we still
+// need the authentication.
 // Usage example:
 // c, err:= NewClient(ctx, ServiceAccountJSONPath("/path/to/json"), UserAgent("agent/3.0.0"))
 // It's the caller's responsibility to specify the namespace in metadata of an
