@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0c4f6f7_6a9846c6",
+        "filename": "go/src/infra/tools/result_adapter/skylab_test_runner.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2022-09-30T01:07:54Z",
+      "side": 1,
+      "message": "Good idea. I replace both with a single prefix tag `[UNEXPECTED SKIP]` so that we don\u0027t need to maintain various error message for unexpected skip results.",
+      "parentUuid": "77ba3c2b_4ce614b0",
+      "revId": "0027481008f408eb90db126c332705359d0cdbc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bf05f6e4_601267e9",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-09-29T22:27:21Z",
       "side": 1,
       "message": "nit: has not run",
+      "revId": "0027481008f408eb90db126c332705359d0cdbc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55baf0d6_7fa74a83",
+        "filename": "go/src/infra/tools/result_adapter/skylab_test_runner.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2022-09-30T01:07:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf05f6e4_601267e9",
       "revId": "0027481008f408eb90db126c332705359d0cdbc1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "497e32ee_82eb3961",
+        "filename": "go/src/infra/tools/result_adapter/skylab_test_runner.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2022-09-30T01:07:54Z",
+      "side": 1,
+      "message": "Removed the Stainless part since it might imply too much domain knowledge.",
+      "parentUuid": "0da36f79_b28e8f57",
+      "revId": "0027481008f408eb90db126c332705359d0cdbc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1fac476e_5318045c",
@@ -65,6 +119,24 @@
       "writtenOn": "2022-09-29T22:27:21Z",
       "side": 1,
       "message": "check -\u003e is?\nWonder if there\u0027s a slightly better name for this?",
+      "revId": "0027481008f408eb90db126c332705359d0cdbc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71be01af_c41e0346",
+        "filename": "go/src/infra/tools/result_adapter/skylab_test_runner.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2022-09-30T01:07:54Z",
+      "side": 1,
+      "message": "Changed it to \"is\".\n\nI also checked what func prefix is commonly used in resultdb codebase for bool func and it seems \"is\" and \"has\" are the convention.\n\nhttps://source.chromium.org/search?q\u003d%22bool%20%7B%22\u0026sq\u003d\u0026ss\u003dchromium%2Finfra%2Finfra:go%2Fsrc%2Fgo.chromium.org%2Fluci%2Fresultdb%2F",
+      "parentUuid": "1fac476e_5318045c",
       "revId": "0027481008f408eb90db126c332705359d0cdbc1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
