@@ -50,6 +50,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "552d10a6_5f88930c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-09-30T23:58:40Z",
+      "side": 1,
+      "message": "Yeah, we own it.",
+      "parentUuid": "c3074fa6_2bf86b40",
+      "range": {
+        "startLine": 7,
+        "startChar": 41,
+        "endLine": 7,
+        "endChar": 59
+      },
+      "revId": "ad2976c1914b5a039d1b77a17c87fbe9dd8019bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "fa444b86_3cc9f4f9",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -61,6 +85,24 @@
       "writtenOn": "2022-09-30T23:00:21Z",
       "side": 1,
       "message": "I\u0027m not sure what this recipe is for, but I guess it looks like a random testing one?",
+      "revId": "ad2976c1914b5a039d1b77a17c87fbe9dd8019bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87d225cc_558b1215",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-09-30T23:58:40Z",
+      "side": 1,
+      "message": "It hasn\u0027t been used by anyone else except me for a long time. Since it\u0027s only triggered manually, I like to use it when doing the test. \n\nhttps://luci-scheduler-dev.appspot.com/jobs/infra/gerrit-hello-world-bionic-64",
+      "parentUuid": "fa444b86_3cc9f4f9",
       "revId": "ad2976c1914b5a039d1b77a17c87fbe9dd8019bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
