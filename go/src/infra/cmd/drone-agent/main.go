@@ -3,7 +3,6 @@
 // found in the LICENSE file.
 
 //go:build !windows
-// +build !windows
 
 // Command drone-agent is the client that talks to the drone queen
 // service to provide Swarming bots for running tasks against test
@@ -12,6 +11,9 @@ package main
 
 import (
 	"context"
+	"flag"
+	"fmt"
+	"io"
 	"log"
 	"os"
 	"path/filepath"
@@ -22,6 +24,7 @@ import (
 
 	"go.chromium.org/luci/auth"
 	"go.chromium.org/luci/grpc/prpc"
+	"google.golang.org/grpc/metadata"
 
 	"infra/appengine/drone-queen/api"
 	"infra/cmd/drone-agent/internal/agent"
@@ -62,7 +65,13 @@ var (
 	tsmonCredentialPath = os.Getenv("DRONE_AGENT_TSMON_CREDENTIAL_PATH")
 )
 
+// versionFilePath is the path to a drone-agent version file.
+// file should only contain the version (5 chars exactly) i.e. 12345
+var versionFilePath = flag.String("version-file", "unknown", "Path for drone-agent version file."+
+	"  This is reported to drone queen for analytics.")
+
 func main() {
+	flag.Parse()
 	if err := innerMain(); err != nil {
 		log.Fatal(err)
 	}
@@ -71,6 +80,15 @@ func main() {
 func innerMain() error {
 	// TODO(ayatane): Add environment validation.
 	ctx, cancel := context.WithCancel(context.Background())
+	defer cancel()
+
+	version, err := readVersionFile(*versionFilePath)
+	if err != nil {
+		return err
+	}
+	fmt.Printf("version: %v\n", version)
+	ctx = metadata.AppendToOutgoingContext(ctx, "drone-agent-version", version)
+
 	ctx = notifySIGTERM(ctx)
 	ctx = notifyDraining(ctx, filepath.Join(workingDirPath, drainingFile))
 
@@ -80,7 +98,6 @@ func innerMain() error {
 
 	var wg sync.WaitGroup
 	defer wg.Wait()
-	defer cancel()
 	defer metrics.Shutdown(ctx)
 
 	authn := auth.NewAuthenticator(ctx, auth.SilentLogin, authOptions)
@@ -102,7 +119,6 @@ func innerMain() error {
 	if err := os.MkdirAll(workingDirPath, 0777); err != nil {
 		return err
 	}
-
 	a := agent.Agent{
 		Client: api.NewDronePRPCClient(&prpc.Client{
 			C:    h,
@@ -117,6 +133,38 @@ func innerMain() error {
 	}
 	a.Run(ctx)
 	return nil
+}
+
+// readVersionFile returns drone agent version if a path to version file
+// is passed as a command line argument. This function do not error out,
+// if the version cannot be read, "unknown" will be returned.
+func readVersionFile(versionFilePath string) (string, error) {
+	// version should be exactly 5 chars
+	const versionLength = 5
+	const unknownVersion = "unknown"
+
+	versionFileStat, err := os.Stat(versionFilePath)
+	if err != nil {
+		return unknownVersion, nil
+	}
+	size := versionFileStat.Size()
+	if size != versionLength {
+		return unknownVersion, nil
+	}
+	versionFile, err := os.Open(versionFilePath)
+	defer versionFile.Close()
+	if err != nil {
+		return unknownVersion, nil
+	}
+
+	fileContent := make([]byte, versionLength)
+	_, err = io.ReadFull(versionFile, fileContent)
+	if err != nil {
+		return unknownVersion, nil
+	}
+
+	version := string(fileContent)
+	return version, nil
 }
 
 const checkDrainingInterval = time.Minute
