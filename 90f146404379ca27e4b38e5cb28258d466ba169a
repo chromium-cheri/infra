@@ -16,6 +16,29 @@
       "message": "Need a owner\u0027s blessing",
       "revId": "90f146404379ca27e4b38e5cb28258d466ba169a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be8be1ec_f52b68ae",
+        "filename": "go/src/infra/unifiedfleet/app/util/osutil/exporting_adapter.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 755,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-09-30T21:38:35Z",
+      "side": 1,
+      "message": "nit: indent.",
+      "range": {
+        "startLine": 755,
+        "startChar": 2,
+        "endLine": 755,
+        "endChar": 3
+      },
+      "revId": "90f146404379ca27e4b38e5cb28258d466ba169a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
