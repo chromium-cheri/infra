@@ -143,6 +143,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9af1bfc6_317564ac",
+        "filename": "go/src/infra/tools/pkgbuild/pkg/spec/from_spec.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-09-30T03:49:31Z",
+      "side": 1,
+      "message": "Suggest to just name the argument hostCipdPlatform. \"cipd platform\" is fairly well understood within LUCI.",
+      "parentUuid": "8567c4b5_8a300eb7",
+      "revId": "16d2827aaefd3db6100dc5e8d8b23e793ab19ffd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "58c6b6fc_2644ed96",
         "filename": "go/src/infra/tools/pkgbuild/pkg/spec/from_spec.go",
         "patchSetId": 10
