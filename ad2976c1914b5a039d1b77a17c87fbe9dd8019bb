@@ -74,6 +74,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "0f729146_90fad1a9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-10-01T00:01:03Z",
+      "side": 1,
+      "message": "(I was assuming this was because there\u0027s a conveniently set up builder for this already?)",
+      "parentUuid": "c3074fa6_2bf86b40",
+      "range": {
+        "startLine": 7,
+        "startChar": 41,
+        "endLine": 7,
+        "endChar": 59
+      },
+      "revId": "ad2976c1914b5a039d1b77a17c87fbe9dd8019bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "fa444b86_3cc9f4f9",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -103,6 +127,24 @@
       "side": 1,
       "message": "It hasn\u0027t been used by anyone else except me for a long time. Since it\u0027s only triggered manually, I like to use it when doing the test. \n\nhttps://luci-scheduler-dev.appspot.com/jobs/infra/gerrit-hello-world-bionic-64",
       "parentUuid": "fa444b86_3cc9f4f9",
+      "revId": "ad2976c1914b5a039d1b77a17c87fbe9dd8019bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39c0b656_e7be4e94",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-10-01T00:01:03Z",
+      "side": 1,
+      "message": "sgtm 😊",
+      "parentUuid": "87d225cc_558b1215",
       "revId": "ad2976c1914b5a039d1b77a17c87fbe9dd8019bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
