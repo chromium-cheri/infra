@@ -22,6 +22,30 @@
       },
       "revId": "c68081db9b322f580c5d4eaa6bb4e0fa385a710f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84bc9ce4_629e34bc",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/release_info.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-10-03T21:41:31Z",
+      "side": 1,
+      "message": "ready for review.\nhttps://chromium-review.googlesource.com/c/infra/infra/+/3929506",
+      "parentUuid": "d31940af_5db18e67",
+      "range": {
+        "startLine": 70,
+        "startChar": 19,
+        "endLine": 70,
+        "endChar": 44
+      },
+      "revId": "c68081db9b322f580c5d4eaa6bb4e0fa385a710f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
