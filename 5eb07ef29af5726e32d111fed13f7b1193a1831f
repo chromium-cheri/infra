@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39037d08_d74ed624",
+        "filename": "build/packages/orchestrator.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-10-03T18:54:32Z",
+      "side": 1,
+      "message": "I would definitely prefer that the description here (and the docs in the code) focus on what this does, rather that its initial use case. It\u0027s fine to mention sfp at the end (but again, be aware that this is a public repo and so go links will not work for external folks looking at this)",
+      "revId": "5eb07ef29af5726e32d111fed13f7b1193a1831f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c94516c8_0b8e8510",
+        "filename": "build/packages/orchestrator.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-10-03T18:54:32Z",
+      "side": 1,
+      "message": "it looks like this design wasn\u0027t sent for review yet?",
+      "range": {
+        "startLine": 9,
+        "startChar": 31,
+        "endLine": 9,
+        "endChar": 48
+      },
+      "revId": "5eb07ef29af5726e32d111fed13f7b1193a1831f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
