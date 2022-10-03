@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cca3e53a_be894553",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1326157
+      },
+      "writtenOn": "2022-10-03T20:45:27Z",
+      "side": 1,
+      "message": "We should have tests for this cmd...",
+      "revId": "ff647eda95feeba28a0f7e355a60a7fb56510a92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91c3c0ba_e7e6a40e",
+        "filename": "go/src/infra/cros/cmd/test_plan_generator/test_plan_generator.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1326157
+      },
+      "writtenOn": "2022-10-03T20:45:27Z",
+      "side": 1,
+      "message": "`strings.TrimPrefix()`? https://pkg.go.dev/strings#TrimPrefix",
+      "range": {
+        "startLine": 310,
+        "startChar": 29,
+        "endLine": 310,
+        "endChar": 39
+      },
+      "revId": "ff647eda95feeba28a0f7e355a60a7fb56510a92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
