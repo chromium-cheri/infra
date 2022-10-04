@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3a3f88c_f11e4ba0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-10-04T07:18:45Z",
+      "side": 1,
+      "message": "Otabek, this CL makes the exec for copying logs from servo-host more generic. It now works for DUTs also. Further, it will also copy directories.\n\nThis change will allow this same exec to be reused for other copy tasks for log collection. \n\nCan you kindly review this?",
+      "revId": "464b56096c399bc84a2bb1d87a5ec8fe34838eb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
