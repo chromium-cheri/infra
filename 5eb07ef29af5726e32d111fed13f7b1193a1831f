@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "acdc8b71_372bd3d3",
+        "filename": "build/packages/orchestrator.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2022-10-04T14:37:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "39037d08_d74ed624",
+      "revId": "5eb07ef29af5726e32d111fed13f7b1193a1831f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c94516c8_0b8e8510",
@@ -31,6 +49,30 @@
       "writtenOn": "2022-10-03T18:54:32Z",
       "side": 1,
       "message": "it looks like this design wasn\u0027t sent for review yet?",
+      "range": {
+        "startLine": 9,
+        "startChar": 31,
+        "endLine": 9,
+        "endChar": 48
+      },
+      "revId": "5eb07ef29af5726e32d111fed13f7b1193a1831f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1ca4849_8a859c10",
+        "filename": "build/packages/orchestrator.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2022-10-04T14:37:38Z",
+      "side": 1,
+      "message": "Yes- the doc is a bit stale in that it has been discussed within the team/consensus reached but not formally reviewed. For now we want to start prototyping in parallel",
+      "parentUuid": "c94516c8_0b8e8510",
       "range": {
         "startLine": 9,
         "startChar": 31,
