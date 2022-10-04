@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "841d3768_175131fd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2022-10-04T18:59:24Z",
+      "side": 1,
+      "message": "Please add tests",
+      "revId": "e96f93ae58e1474ced2ca002a130d2ab301e11ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36b4ef81_6bf19c90",
+        "filename": "recipes/recipe_modules/windows_scripts_executor/offline_winpe_customization.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2022-10-04T18:59:24Z",
+      "side": 1,
+      "message": "Since `outputs` can be `None`, this may error, right?",
+      "range": {
+        "startLine": 148,
+        "startChar": 42,
+        "endLine": 148,
+        "endChar": 57
+      },
+      "revId": "e96f93ae58e1474ced2ca002a130d2ab301e11ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53beb483_71905a95",
+        "filename": "recipes/recipe_modules/windows_scripts_executor/online_windows_customization.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2022-10-04T18:59:24Z",
+      "side": 1,
+      "message": "No return statement?",
+      "range": {
+        "startLine": 257,
+        "startChar": 2,
+        "endLine": 257,
+        "endChar": 19
+      },
+      "revId": "e96f93ae58e1474ced2ca002a130d2ab301e11ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
