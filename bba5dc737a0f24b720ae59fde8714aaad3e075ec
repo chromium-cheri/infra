@@ -1,0 +1,143 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd0ad439_2f6c9784",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/request_task_set.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-10-04T20:52:13Z",
+      "side": 1,
+      "message": "nit; a popular convention is to group imports for golang stdlib from others.\n\ne.g.,\n\n```\nimport (\n  \"context\"\n  \"fmt\"\n  \"time\"\n  \n  \"infra/...\"\n  \"infra/...\"\n  ...\n)\n```",
+      "range": {
+        "startLine": 17,
+        "startChar": 1,
+        "endLine": 17,
+        "endChar": 7
+      },
+      "revId": "bba5dc737a0f24b720ae59fde8714aaad3e075ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00edf549_ff736824",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/request_task_set.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-10-04T20:52:13Z",
+      "side": 1,
+      "message": "golint would give a warning for this.\n\n```\nexported const RetryCountOnTransientError should have comment or be unexported\n```",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 36
+      },
+      "revId": "bba5dc737a0f24b720ae59fde8714aaad3e075ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18330a61_7250b861",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/request_task_set.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-10-04T20:52:13Z",
+      "side": 1,
+      "message": "\u003e \"occurrs\" is a possible misspelling of \"occurs\".\n\nPlease fix.",
+      "parentUuid": "a984a6d6_fac67847",
+      "range": {
+        "startLine": 149,
+        "startChar": 99,
+        "endLine": 149,
+        "endChar": 106
+      },
+      "revId": "bba5dc737a0f24b720ae59fde8714aaad3e075ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f63e1fee_cbfcfc47",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/request_task_set.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-10-04T20:52:13Z",
+      "side": 1,
+      "message": "Unnecessary annotation. Transient.Tag itself already indicates that it\u0027s a transient error. You can apply the transient tag to the error instead.\n\n```\nif r.isTransientError(err) {\n  return `transient.Tag.Apply(err)`\n}\n```",
+      "range": {
+        "startLine": 154,
+        "startChar": 4,
+        "endLine": 154,
+        "endChar": 78
+      },
+      "revId": "bba5dc737a0f24b720ae59fde8714aaad3e075ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65b17315_e757f616",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/request_task_set.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-10-04T20:52:13Z",
+      "side": 1,
+      "message": "this wouldn\u0027t work, as L153 passes err. It should be ctx.Err() if the intent was to catch the context deadline.",
+      "range": {
+        "startLine": 165,
+        "startChar": 1,
+        "endLine": 165,
+        "endChar": 36
+      },
+      "revId": "bba5dc737a0f24b720ae59fde8714aaad3e075ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "236db690_fe88717b",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/request_task_set.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-10-04T20:52:13Z",
+      "side": 1,
+      "message": "This will make all the other transient error codes as non transient. This should return true if a given error itself was already marked as transient.",
+      "range": {
+        "startLine": 169,
+        "startChar": 2,
+        "endLine": 169,
+        "endChar": 43
+      },
+      "revId": "bba5dc737a0f24b720ae59fde8714aaad3e075ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
