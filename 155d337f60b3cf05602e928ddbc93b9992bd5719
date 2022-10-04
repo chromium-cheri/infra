@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01a86224_634d1c39",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2022-10-04T23:10:02Z",
+      "side": 1,
+      "message": "I think we probably ought to add functional tests for the CLI (should we cut a new bug)?",
+      "revId": "155d337f60b3cf05602e928ddbc93b9992bd5719",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
