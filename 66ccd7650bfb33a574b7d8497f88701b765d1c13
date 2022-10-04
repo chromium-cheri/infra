@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b352718_4d6a9ffe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-10-04T22:46:57Z",
+      "side": 1,
+      "message": "please reword doc per comment, otherwise lgtm",
+      "revId": "66ccd7650bfb33a574b7d8497f88701b765d1c13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f75de2a_659a198e",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-10-04T22:46:57Z",
+      "side": 1,
+      "message": "The context is saved and used internally by the authenticator.  Canceling it will cause request authentication to fail.",
+      "revId": "66ccd7650bfb33a574b7d8497f88701b765d1c13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
