@@ -25,6 +25,7 @@ func getCmdRelease() *subcommands.Command {
 			c.addBranchFlag()
 			c.addStagingFlag()
 			c.addPatchesFlag()
+			c.Flags.BoolVar(&m.useProdConfig, "prod_tests", false, "Use the production testing config even if staging.")
 			return c
 		},
 	}
@@ -33,7 +34,8 @@ func getCmdRelease() *subcommands.Command {
 // releaseRun tracks relevant info for a given `try release` run.
 type releaseRun struct {
 	tryRunBase
-	args []string
+	args          []string
+	useProdConfig bool
 }
 
 func (r *releaseRun) validate(ctx context.Context) error {
@@ -74,6 +76,13 @@ func (r *releaseRun) Run(_ subcommands.Application, _ []string, _ subcommands.En
 		}
 		for _, patch := range r.patches {
 			r.args = append(r.args, []string{"-cl", patch}...)
+		}
+	}
+
+	if r.useProdConfig {
+		if err := setProperty(propsStruct, "$chromeos/cros_test_plan.use_prod_config", true); err != nil {
+			fmt.Println(err)
+			return CmdError
 		}
 	}
 
