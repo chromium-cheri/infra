@@ -44,43 +44,57 @@ func dmesgExec(ctx context.Context, info *execs.ExecInfo) error {
 	return nil
 }
 
-// copyFileToLogExec grabs the file from the host and copy to the log directory.
-//
-// For now implementation support only servo-host.
-func copyFileToLogExec(ctx context.Context, info *execs.ExecInfo) error {
-	resource := info.GetChromeos().GetServo().GetName()
+// copyToLogsExec grabs a file or directory from the host and copy to
+// the log directory.
+func copyToLogsExec(ctx context.Context, info *execs.ExecInfo) error {
+	argMap := info.GetActionArgs(ctx)
+	srcHostType := argMap.AsString(ctx, "src_host_type", "servo_host")
+	resourceType := map[string]string{
+		"dut":        info.GetDut().Name,
+		"servo_host": info.GetChromeos().GetServo().GetName(),
+	}
+	resource := resourceType[srcHostType]
 	run := info.NewRunner(resource)
 	log := info.NewLogger()
 	logRoot := info.GetLogRoot()
-	argMap := info.GetActionArgs(ctx)
-	fullPath := strings.TrimSpace(argMap.AsString(ctx, "filepath", ""))
+	fullPath := strings.TrimSpace(argMap.AsString(ctx, "src_path", ""))
 	if fullPath == "" {
-		return errors.Reason("copy file to logs: filepath is empty or not provided").Err()
+		return errors.Reason("copy to logs: src_path is empty or not provided").Err()
 	}
-	if _, err := run(ctx, time.Minute, "test", "-f", fullPath); err != nil {
-		return errors.Annotate(err, "copy file to logs: the file is not exist or it is directory").Err()
+	srcTypeArg := strings.TrimSpace(argMap.AsString(ctx, "src_type", "file"))
+	testSwitch := map[string]string{
+		"file": "-f",
+		"dir":  "-d",
+	}
+	if _, err := run(ctx, time.Minute, "test", testSwitch[srcTypeArg], fullPath); err != nil {
+		return errors.Annotate(err, "copy to logs: the src_file %s does not exist or it not a %s", fullPath, srcTypeArg).Err()
 	}
 	newName := strings.TrimSpace(argMap.AsString(ctx, "filename", ""))
 	if newName == "" {
 		newName = filepath.Base(fullPath)
 	}
 	if newName == "" {
-		return errors.Reason("copy file to logs: filename is empty and could not extracted from filepath").Err()
+		return errors.Reason("copy to logs: filename is empty and could not extracted from filepath").Err()
 	}
 	// Logs will be saved to the resource folder.
 	if argMap.AsBool(ctx, "use_host_dir", false) {
 		logRoot := filepath.Join(logRoot, resource)
 		if err := exec.CommandContext(ctx, "mkdir", "-p", logRoot).Run(); err != nil {
-			return errors.Annotate(err, "copy file to logs").Err()
+			return errors.Annotate(err, "copy to logs").Err()
 		}
 	}
+	type copyFunction func(context.Context, string, string, string) error
+	funcTable := map[string]copyFunction{
+		"file": info.CopyFrom,
+		"dir":  info.CopyDirectoryFrom,
+	}
 	destFile := filepath.Join(logRoot, newName)
-	log.Debugf("Try to collect servod log %q to %q!", fullPath, destFile)
-	err := info.CopyFrom(ctx, resource, fullPath, destFile)
-	return errors.Annotate(err, "copy file to logs").Err()
+	log.Debugf("Copy to Logs: Try to collect servod log %q to %q!", fullPath, destFile)
+	err := funcTable[srcTypeArg](ctx, resource, fullPath, destFile)
+	return errors.Annotate(err, "copy to logs").Err()
 }
 
 func init() {
 	execs.Register("cros_dmesg", dmesgExec)
-	execs.Register("cros_copy_file_to_log", copyFileToLogExec)
+	execs.Register("cros_copy_to_logs", copyToLogsExec)
 }
