@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b253fc1e_b48ea894",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2022-10-04T19:06:24Z",
+      "side": 1,
+      "message": "Please add tests if applicable.",
+      "revId": "2c625bc8869ed215d29f4db96f8316e783b1f1a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "046b73dd_85881a1b",
+        "filename": "recipes/README.recipes.md",
+        "patchSetId": 8
+      },
+      "lineNbr": 1264,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2022-10-04T19:06:24Z",
+      "side": 1,
+      "message": "Delete space",
+      "range": {
+        "startLine": 1264,
+        "startChar": 0,
+        "endLine": 1264,
+        "endChar": 4
+      },
+      "revId": "2c625bc8869ed215d29f4db96f8316e783b1f1a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56bdaf09_66133fb5",
+        "filename": "recipes/recipe_modules/windows_scripts_executor/sources.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2022-10-04T19:06:24Z",
+      "side": 1,
+      "message": "Use f string",
+      "range": {
+        "startLine": 64,
+        "startChar": 24,
+        "endLine": 64,
+        "endChar": 65
+      },
+      "revId": "2c625bc8869ed215d29f4db96f8316e783b1f1a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80a7cf7e_0ad944e4",
+        "filename": "recipes/recipe_modules/windows_scripts_executor/sources.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2022-10-04T19:06:24Z",
+      "side": 1,
+      "message": "Is there a default case? Or are those two the only ones?",
+      "range": {
+        "startLine": 145,
+        "startChar": 2,
+        "endLine": 145,
+        "endChar": 29
+      },
+      "revId": "2c625bc8869ed215d29f4db96f8316e783b1f1a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
