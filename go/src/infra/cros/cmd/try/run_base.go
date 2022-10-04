@@ -7,19 +7,26 @@ import (
 	"bytes"
 	"context"
 	"fmt"
+	"regexp"
 	"strings"
+
+	"infra/cros/internal/cmd"
 
 	"github.com/maruel/subcommands"
 	"go.chromium.org/luci/common/errors"
-	"infra/cros/internal/cmd"
 )
 
 // tryRunBase contains data for a single `try` command run.
 type tryRunBase struct {
 	subcommands.CommandRunBase
-	branch    string
-	staging   bool
+	gitCookiesPath string
+	branch         string
+	staging        bool
+	// Patches of the form of "crrev.com/c/1234567", "crrev.com/i/1234567".
+	patchStr  string
+	patches   []string
 	cmdRunner cmd.CommandRunner
+	// Map of hosts to gerrit clients.
 }
 
 // addBranchFlag creates a `-branch` command-line flag to specify the branch.
@@ -30,6 +37,29 @@ func (m *tryRunBase) addBranchFlag() {
 // addStagingFlag creates a `-staging` command-line flag for a try subcommand.
 func (m *tryRunBase) addStagingFlag() {
 	m.Flags.BoolVar(&m.staging, "staging", false, "Run a staging builder instead of a prod builder.")
+}
+
+// addStagingFlag creates a `-staging` command-line flag for a try subcommand.
+func (m *tryRunBase) addPatchesFlag() {
+	m.Flags.StringVar(&m.patchStr, "patches", "", "(comma-separated) patches to apply to the build, e.g. crrev.com/c/1234567,crrev.com/i/1234567.")
+}
+
+func (m *tryRunBase) validate(ctx context.Context) error {
+	if strings.TrimSpace(m.patchStr) != "" {
+		m.patches = strings.Split(m.patchStr, ",")
+
+		patchSpec := regexp.MustCompile(`^crrev\.com\/(?P<host>[ci])\/(?P<number>\d{7})$`)
+		for _, patch := range m.patches {
+			if !patchSpec.MatchString(patch) {
+				return fmt.Errorf("invalid patch \"%s\"", patch)
+			}
+		}
+
+		if !m.staging {
+			return fmt.Errorf("-patches is only supported with -staging")
+		}
+	}
+	return nil
 }
 
 // RunCmd executes a shell command.
