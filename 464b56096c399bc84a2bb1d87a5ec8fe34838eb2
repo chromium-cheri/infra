@@ -16,6 +16,184 @@
       "message": "Otabek, this CL makes the exec for copying logs from servo-host more generic. It now works for DUTs also. Further, it will also copy directories.\n\nThis change will allow this same exec to be reused for other copy tasks for log collection. \n\nCan you kindly review this?",
       "revId": "464b56096c399bc84a2bb1d87a5ec8fe34838eb2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ce01e6c_9d08039f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-10-04T07:53:29Z",
+      "side": 1,
+      "message": "did we tested it in the run from local?",
+      "revId": "464b56096c399bc84a2bb1d87a5ec8fe34838eb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b2415ee_c88dd883",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_logs_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-10-04T07:53:29Z",
+      "side": 1,
+      "message": "maybe to keep empty default value so it will skip if it not provide?",
+      "range": {
+        "startLine": 51,
+        "startChar": 54,
+        "endLine": 51,
+        "endChar": 66
+      },
+      "revId": "464b56096c399bc84a2bb1d87a5ec8fe34838eb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd2d45f5_243bb574",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_logs_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-10-04T07:53:29Z",
+      "side": 1,
+      "message": "wonder if instead creating the map we can just create a switch to extract the name? maybe that will be common for extract it to exec info also later? (just question how to deal with btpeers and wifi-routers)",
+      "range": {
+        "startLine": 52,
+        "startChar": 1,
+        "endLine": 56,
+        "endChar": 38
+      },
+      "revId": "464b56096c399bc84a2bb1d87a5ec8fe34838eb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a927cea4_60511088",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_logs_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-10-04T07:53:29Z",
+      "side": 1,
+      "message": "trim is part of parsing logic, we do not need to do it again. Probably i left them a long time ago and did not removed when we made it in the parser.",
+      "range": {
+        "startLine": 60,
+        "startChar": 13,
+        "endLine": 60,
+        "endChar": 30
+      },
+      "revId": "464b56096c399bc84a2bb1d87a5ec8fe34838eb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6dccf33_7d6258cb",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_logs_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-10-04T07:53:29Z",
+      "side": 1,
+      "message": "i think we can have switch to check for the value and report about unsupported cases and what is expected?",
+      "range": {
+        "startLine": 65,
+        "startChar": 1,
+        "endLine": 69,
+        "endChar": 0
+      },
+      "revId": "464b56096c399bc84a2bb1d87a5ec8fe34838eb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55df8eba_677a44c7",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_logs_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-10-04T07:53:29Z",
+      "side": 1,
+      "message": "let keep it as direct call (maybe as part of switch) without extract abstraction to keep code more readable?",
+      "range": {
+        "startLine": 86,
+        "startChar": 1,
+        "endLine": 90,
+        "endChar": 2
+      },
+      "revId": "464b56096c399bc84a2bb1d87a5ec8fe34838eb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fae01b8_a831d426",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_logs_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-10-04T07:53:29Z",
+      "side": 1,
+      "message": "that became incorrect as the files/dirs are need to be corrected.",
+      "range": {
+        "startLine": 92,
+        "startChar": 42,
+        "endLine": 92,
+        "endChar": 52
+      },
+      "revId": "464b56096c399bc84a2bb1d87a5ec8fe34838eb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "393d96c9_020ecd71",
+        "filename": "go/src/infra/cros/recovery/internal/execs/logger.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-10-04T07:53:29Z",
+      "side": 1,
+      "message": "maybe use srcDir to specify that we provide path to directory?\nthe same for destination directory?",
+      "range": {
+        "startLine": 34,
+        "startChar": 73,
+        "endLine": 34,
+        "endChar": 80
+      },
+      "revId": "464b56096c399bc84a2bb1d87a5ec8fe34838eb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
