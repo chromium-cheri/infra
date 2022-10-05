@@ -266,6 +266,7 @@ class OnlineWindowsCustomization(customization.Customization):
       for drive in boot.vm_config.qemu_vm.drives:
         if drive.input_src.WhichOneof('src'):
           inputs.append(drive.input_src)
+    return inputs
 
   @property
   def context(self):

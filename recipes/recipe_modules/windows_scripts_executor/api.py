@@ -7,10 +7,12 @@ from recipe_engine.recipe_api import Property
 # Windows command helpers
 from . import offline_winpe_customization as offwinpecust
 from . import online_windows_customization as onwincust
+from . import windows_iso_customization as winiso
 from . import sources
 from . import helper
 from PB.recipes.infra.windows_image_builder import windows_image_builder as wib
 from PB.recipes.infra.windows_image_builder import sources as src_pb
+from PB.recipes.infra.windows_image_builder import dest as dest_pb
 
 
 class WindowsPSExecutorAPI(recipe_api.RecipeApi):
@@ -64,6 +66,16 @@ class WindowsPSExecutorAPI(recipe_api.RecipeApi):
       if cust.WhichOneof('customization') == 'online_windows_customization':
         custs.append(
             onwincust.OnlineWindowsCustomization(
+                image=config,
+                cust=cust,
+                arch=arch,
+                scripts=self._scripts,
+                configs=self._configs_dir,
+                module=self.m,
+                source=self._sources))
+      if cust.WhichOneof('customization') == 'windows_iso_customization':
+        custs.append(
+            winiso.WinISOCustomization(
                 image=config,
                 cust=cust,
                 arch=arch,
@@ -234,6 +246,45 @@ class WindowsPSExecutorAPI(recipe_api.RecipeApi):
                        key_file)
 
     return customizations
+
+  def gen_canonical_config(self, image, custs):
+    canon_image = wib.Image(
+        arch=image.arch,
+        customizations=[cust.get_canonical_cfg() for cust in custs],
+        output=image.output)
+    cfg_file = self._configs_dir.join('canon-{}.cfg'.format(image.name))
+    self.m.file.write_proto(
+        'Write Config {}'.format(image.name),
+        cfg_file,
+        canon_image,
+        codec='BINARY')
+    key = self.m.file.file_hash(cfg_file)
+    self.key = key
+    return canon_image
+
+  def gen_canonical_output_config(self, image):
+    canon_image = wib.Image(arch=image.arch, output=image.output)
+    cfg_file = self._configs_dir.join('canon-{}.cfg'.format(image.name))
+    self.m.file.write_proto(
+        'Write Config {}'.format(image.name),
+        cfg_file,
+        canon_image,
+        codec='BINARY')
+    key = self.m.file.file_hash(cfg_file)
+    self.key = key
+    return canon_image
+
+  def get_output(self):
+    """ return the output of executing this config. Doesn't guarantee that the
+    output exists"""
+    if self.key:
+      output = src_pb.GCSSrc(
+          bucket='chrome-gce-images', source='WIB/{}.iso'.format(self.key))
+      return dest_pb.Dest(
+          gcs_src=output,
+          tags={'orig': self._sources.get_url(src_pb.Src(gcs_src=output))},
+      )
+    return None  # pragma: no cover
 
   def filter_executable_customizations(self, customizations):
     """ filter_executable_customizations generates a list of customizations
