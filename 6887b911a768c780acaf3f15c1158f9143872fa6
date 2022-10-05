@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30fe12da_b0a3826e",
+        "filename": "go/src/infra/cros/cmd/try/release.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1355298
+      },
+      "writtenOn": "2022-10-05T23:08:21Z",
+      "side": 1,
+      "message": "Do we need a file or is there some in memory file like thing we can use? Tests that write files can be difficult to keep from leaking.",
+      "revId": "6887b911a768c780acaf3f15c1158f9143872fa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
