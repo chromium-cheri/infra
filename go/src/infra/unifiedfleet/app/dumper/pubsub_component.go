@@ -7,13 +7,40 @@ package dumper
 import (
 	"context"
 	"fmt"
-	"os"
 	"sync"
+	"sync/atomic"
 
 	"cloud.google.com/go/pubsub"
 	"github.com/golang/protobuf/proto"
 	"go.chromium.org/luci/common/logging"
 )
+
+func createPubSubTopicClient(ctx context.Context, projectID, topicID string) (*pubsub.Topic, *pubsub.Client, error) {
+	// Create client for Pub/Sub publishing.
+	client, err := pubsub.NewClient(ctx, projectID)
+	if err != nil {
+		return nil, nil, fmt.Errorf("Failed to create Pub/Sub client for project %s", projectID)
+	}
+
+	// Associate the Pub/Sub client with the correct topicID.
+	topic := client.Topic(topicID)
+
+	// Check if the topic exists on the project.
+	exists, err := topic.Exists(ctx)
+	if err != nil {
+		return nil, nil, fmt.Errorf("Error when checking if topic %s on project %s. error: %s", topicID, projectID, err.Error())
+	}
+
+	// Attempt to create the topic if it doesn't exist.
+	if !exists {
+		topic, err = client.CreateTopic(ctx, topicID)
+		if err != nil {
+			return nil, nil, fmt.Errorf("Topic %s doesn't exist and failed to be created. error: %s", topicID, err.Error())
+		}
+	}
+
+	return topic, client, nil
+}
 
 // publishToTopic publishToTopic upload objects to a given pub/sub topic.
 //
@@ -21,15 +48,31 @@ import (
 // them to the given pub/sub topic.
 func publishToTopic(ctx context.Context, msgs []proto.Message, projectID, topicID string) error {
 	// Send the messages to Pub/Sub in parallel.
-	errChan := make(chan error)
+	errChan := make(chan error, len(msgs))
+
 	var wg sync.WaitGroup
 	logging.Infof(ctx, "dumping %d messages to pubsub", len(msgs))
-	for _, msg := range msgs {
+
+	workerCount := uint32(0)
+	const maxWorkers = 500
+
+	for i := 0; i < len(msgs); i++ {
+		// Continue the loop on the same index until space opens up for another goroutine.
+		if workerCount >= maxWorkers {
+			i -= 1
+			continue
+		}
+
 		wg.Add(1)
+		atomic.AddUint32(&workerCount, uint32(1))
 		go func(msg proto.Message) {
 			publish(ctx, projectID, topicID, msg, errChan)
-			defer wg.Done()
-		}(msg)
+			defer func() {
+				// Remove the routine from the waitgroup and decrement the current workerCount.
+				wg.Done()
+				atomic.AddUint32(&workerCount, ^uint32(0))
+			}()
+		}(msgs[i])
 	}
 
 	// Wait for publishing attempts to finish.
@@ -58,41 +101,15 @@ func publishToTopic(ctx context.Context, msgs []proto.Message, projectID, topicI
 }
 
 // publish wraps all the steps required to send a message to a Pub/Sub topic.
-func publish(ctx context.Context, projectID, topicID string, msg proto.Message, retChan chan error) {
-	// Create client for Pub/Sub publishing.
-	client, err := pubsub.NewClient(ctx, projectID)
-	defer func() {
-		if err := client.Close(); err != nil {
-			logging.Errorf(ctx, "fatal error when closing client: %s", err)
-			os.Exit(1)
-		}
-	}()
-	if err != nil {
-		retChan <- fmt.Errorf("Failed to create Pub/Sub client for project %s", projectID)
-		return
-	}
-
-	// Associate the Pub/Sub client with the correct topicID.
-	topic := client.Topic(topicID)
-
-	// Check if the topic exists on the project.
-	exists, err := topic.Exists(ctx)
-	if err != nil {
-		retChan <- fmt.Errorf("Error when checking if topic %s is on project %s. error: %s", topicID, projectID, err.Error())
-		return
-	}
-
-	// Attempt to create the topic if it doesn't exist.
-	if !exists {
-		topic, err = client.CreateTopic(ctx, topicID)
-		if err != nil {
-			retChan <- fmt.Errorf("Topic %s doesn't exist and failed to be created. error: %s", topicID, err.Error())
-			return
-		}
-	}
-
+func publish(ctx context.Context, projectID, topicId string, msg proto.Message, retChan chan error) {
 	// Convert the proto representation of the row into a JSON.
 	data, err := proto.Marshal(msg)
+	if err != nil {
+		retChan <- err
+		return
+	}
+	topic, client, err := createPubSubTopicClient(ctx, projectID, topicId)
+	defer client.Close()
 	if err != nil {
 		retChan <- err
 		return
@@ -104,7 +121,7 @@ func publish(ctx context.Context, projectID, topicID string, msg proto.Message, 
 	// Block and wait to check for publishing errors.
 	_, err = result.Get(ctx)
 	if err != nil {
-		retChan <- fmt.Errorf("failed to get publishing ID from server\nget: %s", err.Error())
+		retChan <- err
 		return
 	}
 }
