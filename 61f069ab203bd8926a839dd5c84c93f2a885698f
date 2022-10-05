@@ -16,6 +16,24 @@
       "message": "I\u0027m told that global vars are a code smell, although I don\u0027t truly think these will cause a problem... WDYT about making these attributes of tryRunBase, and likewise making LogOut and LogErr methods of tryRunBase?",
       "revId": "61f069ab203bd8926a839dd5c84c93f2a885698f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b79f49b9_5b385aac",
+        "filename": "go/src/infra/cros/cmd/try/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2022-10-05T21:36:48Z",
+      "side": 1,
+      "message": "I looked a bit more and IIRC the current pattern is an artifact of the old style of branch_util tests, where we actually made real command-line invocations of the `branch_util` tool. In the new model, we directly instantiate the equivalent of the `tryRunBase` struct and then just call `.Run()`, skipping validation and other steps. In the old model we needed the ability to mock out StdoutLog and StderrLog from the test, which is why I think they were global.\n\nWe can strive for better in this CLI, so I updated LogOut and LogErr to be methods of tryRunBase",
+      "parentUuid": "486f928b_9d2390d1",
+      "revId": "61f069ab203bd8926a839dd5c84c93f2a885698f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
