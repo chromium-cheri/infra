@@ -673,6 +673,14 @@ class ProcessCodeCoverageData(BaseHandler):
 
       for gs_metadata_dir, mimic_builder_name in zip(gs_metadata_dirs,
                                                      mimic_builder_names):
+        if "android" not in mimic_builder_name:
+          url = '/coverage/task/create-file-coverage?build_id=%d' % build_id
+          taskqueue.add(
+              method='GET',
+              url=url,
+              name=str(build_id),
+              queue_name=constants.CREATE_FILE_COVERAGE_QUEUE,
+              target=constants.CODE_COVERAGE_BACKEND)
         full_gs_metadata_dir = '/%s/%s' % (gs_bucket, gs_metadata_dir)
         all_json_gs_path = '%s/all.json.gz' % full_gs_metadata_dir
         data = _GetValidatedData(all_json_gs_path)

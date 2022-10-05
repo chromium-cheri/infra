@@ -8,6 +8,7 @@ import gae_ts_mon
 
 from gae_libs import appengine_util
 
+from handlers.code_coverage import create_file_coverage
 from handlers.code_coverage import create_referenced_coverage
 from handlers.code_coverage import export_absolute_coverage
 from handlers.code_coverage import export_gerrit_filter_coverage
@@ -42,6 +43,8 @@ code_coverage_backend_handler_mappings = [
     ('.*/coverage/task/fetch-source-file', fetch_source_file.FetchSourceFile),
     ('.*/coverage/task/process-data/.*',
      process_coverage.ProcessCodeCoverageData),
+    ('.*/coverage/task/create-file-coverage',
+     create_file_coverage.CreateFileCoverageMetrics),
     ('.*/coverage/cron/files-absolute-coverage',
      export_absolute_coverage.ExportFilesAbsoluteCoverageMetricsCron),
     ('.*/coverage/task/files-absolute-coverage',
