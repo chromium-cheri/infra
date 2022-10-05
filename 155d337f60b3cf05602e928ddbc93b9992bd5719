@@ -16,6 +16,47 @@
       "message": "I think we probably ought to add functional tests for the CLI (should we cut a new bug)?",
       "revId": "155d337f60b3cf05602e928ddbc93b9992bd5719",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a84b2c95_bcd3e962",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1326157
+      },
+      "writtenOn": "2022-10-05T15:14:55Z",
+      "side": 1,
+      "message": "yes, we should",
+      "parentUuid": "01a86224_634d1c39",
+      "revId": "155d337f60b3cf05602e928ddbc93b9992bd5719",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79584437_f85c636f",
+        "filename": "go/src/infra/cros/cmd/try/release.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1326157
+      },
+      "writtenOn": "2022-10-05T15:14:55Z",
+      "side": 1,
+      "message": "Please use a more specific name -- there are lots of \"configs\" around. Maybe useProdTests?",
+      "range": {
+        "startLine": 38,
+        "startChar": 1,
+        "endLine": 38,
+        "endChar": 14
+      },
+      "revId": "155d337f60b3cf05602e928ddbc93b9992bd5719",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
