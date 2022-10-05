@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "591936c5_4a19ae8e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-10-05T22:42:56Z",
+      "side": 1,
+      "message": "FYI. Pub/Sub permissions are still not enabled for prod. Need to do that before pushing.",
+      "revId": "744e506dbac09ad3182b1ce3e5b6fa33b6db141a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
