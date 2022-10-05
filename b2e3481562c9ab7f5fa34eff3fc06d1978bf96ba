@@ -22,6 +22,30 @@
       },
       "revId": "b2e3481562c9ab7f5fa34eff3fc06d1978bf96ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e141d66e_aa604f3d",
+        "filename": "go/src/infra/cros/karte/internal/frontend/datastore.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-10-05T20:17:01Z",
+      "side": 1,
+      "message": "The valuesaver interface is defined here https://pkg.go.dev/cloud.google.com/go/bigquery#ValueSaver ... \n\nI suspect it\u0027s called a valuesaver because it produces a data payload (map from string to Value (Value is just interface{}, but by using it you are promising that your scalar type is bq-comaptible)). The official BigQuery API knows what to do with a map[string]Value, so they are giving you are interface that you can implement so you can tell your type how to be saved into bigquery.",
+      "parentUuid": "0661f7bf_31afabfd",
+      "range": {
+        "startLine": 122,
+        "startChar": 3,
+        "endLine": 122,
+        "endChar": 22
+      },
+      "revId": "b2e3481562c9ab7f5fa34eff3fc06d1978bf96ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
