@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70bbf77f_da55c56a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2022-10-05T22:22:56Z",
+      "side": 1,
+      "message": "I feel the amount of boilerplate is larger than expected.\nI hardcoded the values to what I think is sane, 100ms initial, 1.5x exponential, 10s limit. I don\u0027t think we need to make this configurable for now. I suspect the number of retries will be low because the HTTP 500 will sometimes take a while to be replied back.\n\nI did not add a test because upload() did not have a test and I wasn\u0027t sure how to mock the client. :(\n\nI need to figure out how to do a quick test locally.",
+      "revId": "e78731d5fe676af8c02f8653787aa6b84877e8d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
