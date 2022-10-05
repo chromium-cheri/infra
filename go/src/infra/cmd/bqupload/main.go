@@ -24,23 +24,28 @@ import (
 	"flag"
 	"fmt"
 	"io"
+	"net"
+	"net/http"
 	"os"
 	"strings"
+	"time"
 
 	"cloud.google.com/go/bigquery"
-	"golang.org/x/oauth2"
-	"google.golang.org/api/option"
-
 	"go.chromium.org/luci/auth"
 	"go.chromium.org/luci/auth/client/authcli"
 	"go.chromium.org/luci/common/data/rand/mathrand"
+	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/logging/gologger"
-
+	"go.chromium.org/luci/common/retry"
+	"go.chromium.org/luci/common/retry/transient"
 	"go.chromium.org/luci/hardcoded/chromeinfra"
+	"golang.org/x/oauth2"
+	"google.golang.org/api/googleapi"
+	"google.golang.org/api/option"
 )
 
-const userAgent = "bqupload v1.2"
+const userAgent = "bqupload v1.3"
 
 func usage() {
 	fmt.Fprintf(os.Stderr,
@@ -190,7 +195,11 @@ func upload(ctx context.Context, opts *uploadOpts) error {
 		"Inserting %d rows into table `%s.%s.%s`",
 		len(rows), opts.project, opts.dataset, opts.table)
 
-	if err := inserter.Put(ctx, rows); err != nil {
+	f := func() error {
+		return inserter.Put(ctx, rows)
+	}
+	err = retry.Retry(ctx, transient.Only(retryParams), tagErrIfTransient(f), retry.LogCallback(ctx, "upload"))
+	if err != nil {
 		if merr, ok := err.(bigquery.PutMultiError); ok {
 			fmt.Fprintf(os.Stderr, "Failed to upload some rows:\n")
 			for _, rowErr := range merr {
@@ -247,4 +256,55 @@ func parseRow(data []byte, insertID string) (*tableRow, error) {
 
 func (r *tableRow) Save() (map[string]bigquery.Value, string, error) {
 	return r.data, r.insertID, nil
+}
+
+var retryParams = &retry.ExponentialBackoff{
+	Limited: retry.Limited{
+		Delay:    100 * time.Millisecond,
+		MaxTotal: 10 * time.Second,
+	},
+	Multiplier: 1.5,
+}
+
+func tagErrIfTransient(f func() error) func() error {
+	return func() error {
+		err := f()
+		tag := false
+		errors.Walk(
+			err,
+			func(ierr error) bool {
+				if errIsTransient(ierr) {
+					tag = true
+					return false
+				}
+				return true
+			},
+		)
+		if tag {
+			return transient.Tag.Apply(err)
+		}
+		return err
+	}
+}
+
+var retryableCodes = map[int]struct{}{
+	http.StatusInternalServerError: {}, // 500
+	http.StatusBadGateway:          {}, // 502
+	http.StatusServiceUnavailable:  {}, // 503
+	http.StatusGatewayTimeout:      {}, // 504
+	http.StatusInsufficientStorage: {}, // 507
+}
+
+func errIsTransient(err error) bool {
+	if err == nil {
+		return false
+	}
+	if e, ok := err.(net.Error); ok && e.Temporary() {
+		return true
+	}
+	if e, ok := err.(*googleapi.Error); ok {
+		_, ok = retryableCodes[e.Code]
+		return ok
+	}
+	return false
 }
