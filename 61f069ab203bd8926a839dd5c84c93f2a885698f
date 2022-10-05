@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "486f928b_9d2390d1",
+        "filename": "go/src/infra/cros/cmd/try/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1326157
+      },
+      "writtenOn": "2022-10-05T18:39:27Z",
+      "side": 1,
+      "message": "I\u0027m told that global vars are a code smell, although I don\u0027t truly think these will cause a problem... WDYT about making these attributes of tryRunBase, and likewise making LogOut and LogErr methods of tryRunBase?",
+      "revId": "61f069ab203bd8926a839dd5c84c93f2a885698f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
