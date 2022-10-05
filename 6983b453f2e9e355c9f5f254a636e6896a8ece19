@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fc1de34_1c2dc7f7",
+        "filename": "go/src/infra/cros/cmd/try/release.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2022-10-05T16:38:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d46e6555_7bdb4301",
+      "revId": "6983b453f2e9e355c9f5f254a636e6896a8ece19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "46014a2b_65556a12",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "686e44f0_7b5e037f",
+        "filename": "go/src/infra/cros/cmd/try/release.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2022-10-05T16:38:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "46014a2b_65556a12",
+      "revId": "6983b453f2e9e355c9f5f254a636e6896a8ece19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "16dc49db_24c72ed7",
@@ -48,6 +84,24 @@
       "writtenOn": "2022-10-04T23:19:32Z",
       "side": 1,
       "message": "Add a comment explaining why? In fact, this should probably be a separate CL.",
+      "revId": "6983b453f2e9e355c9f5f254a636e6896a8ece19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6227f643_97acefe4",
+        "filename": "go/src/infra/cros/cmd/try/release.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2022-10-05T16:38:11Z",
+      "side": 1,
+      "message": "What should be a separate CL?",
+      "parentUuid": "16dc49db_24c72ed7",
       "revId": "6983b453f2e9e355c9f5f254a636e6896a8ece19",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -75,6 +129,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "29e13bca_fc5a4bda",
+        "filename": "go/src/infra/cros/cmd/try/release.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2022-10-05T16:38:11Z",
+      "side": 1,
+      "message": "Yes! See initial exploration in the bug.",
+      "parentUuid": "2511ea0c_e61ae787",
+      "range": {
+        "startLine": 76,
+        "startChar": 27,
+        "endLine": 76,
+        "endChar": 49
+      },
+      "revId": "6983b453f2e9e355c9f5f254a636e6896a8ece19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "58f327ef_162b2a83",
@@ -88,6 +166,24 @@
       "writtenOn": "2022-10-04T23:19:32Z",
       "side": 1,
       "message": "This might be simpler inverted: `r.args \u003d append(r.args, \"-p\", fmt.Sprintf(\"@%s\", propsFile.Name()))`",
+      "revId": "6983b453f2e9e355c9f5f254a636e6896a8ece19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0948345b_000d5536",
+        "filename": "go/src/infra/cros/cmd/try/release.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2022-10-05T16:38:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "58f327ef_162b2a83",
       "revId": "6983b453f2e9e355c9f5f254a636e6896a8ece19",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -115,6 +211,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "14fb00cf_21b92317",
+        "filename": "go/src/infra/cros/cmd/try/run_base.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2022-10-05T16:38:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f1883292_8c5e3341",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 19
+      },
+      "revId": "6983b453f2e9e355c9f5f254a636e6896a8ece19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "08b12406_1b6392d8",
@@ -128,6 +248,24 @@
       "writtenOn": "2022-10-04T23:19:32Z",
       "side": 1,
       "message": "Unused/delete?",
+      "revId": "6983b453f2e9e355c9f5f254a636e6896a8ece19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c4e7661_8cd7d5c0",
+        "filename": "go/src/infra/cros/cmd/try/run_base.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2022-10-05T16:38:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08b12406_1b6392d8",
       "revId": "6983b453f2e9e355c9f5f254a636e6896a8ece19",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -155,6 +293,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "11b5ed57_31f96575",
+        "filename": "go/src/infra/cros/cmd/try/run_base.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2022-10-05T16:38:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d8b79a2f_ff47096f",
+      "range": {
+        "startLine": 44,
+        "startChar": 33,
+        "endLine": 44,
+        "endChar": 40
+      },
+      "revId": "6983b453f2e9e355c9f5f254a636e6896a8ece19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "79cb23a7_779ae9e6",
@@ -168,6 +330,24 @@
       "writtenOn": "2022-10-04T23:19:32Z",
       "side": 1,
       "message": "Add docstring please",
+      "revId": "6983b453f2e9e355c9f5f254a636e6896a8ece19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97bc6824_e04c7427",
+        "filename": "go/src/infra/cros/cmd/try/run_base.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2022-10-05T16:38:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79cb23a7_779ae9e6",
       "revId": "6983b453f2e9e355c9f5f254a636e6896a8ece19",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -189,6 +369,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7bd33db_ce146f72",
+        "filename": "go/src/infra/cros/cmd/try/run_base.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2022-10-05T16:38:11Z",
+      "side": 1,
+      "message": "moot",
+      "parentUuid": "656849eb_b313b7a2",
+      "revId": "6983b453f2e9e355c9f5f254a636e6896a8ece19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "089cd10f_1568807b",
@@ -202,6 +400,30 @@
       "writtenOn": "2022-10-04T23:19:32Z",
       "side": 1,
       "message": "We\u0027re 39% of the way to 8 digits... let\u0027s make this `{7,8}`",
+      "range": {
+        "startLine": 51,
+        "startChar": 57,
+        "endLine": 51,
+        "endChar": 58
+      },
+      "revId": "6983b453f2e9e355c9f5f254a636e6896a8ece19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47a5bbc8_aa96d00d",
+        "filename": "go/src/infra/cros/cmd/try/run_base.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2022-10-05T16:38:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "089cd10f_1568807b",
       "range": {
         "startLine": 51,
         "startChar": 57,
@@ -258,6 +480,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d710a391_009128ce",
+        "filename": "go/src/infra/cros/cmd/try/run_base.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2022-10-05T16:38:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6dafe055_a00e58e0",
+      "range": {
+        "startLine": 54,
+        "startChar": 22,
+        "endLine": 54,
+        "endChar": 23
+      },
+      "revId": "6983b453f2e9e355c9f5f254a636e6896a8ece19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "528dde8c_bdec3cdd",
+        "filename": "go/src/infra/cros/cmd/try/run_base.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2022-10-05T16:38:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "644a1774_36fc706e",
+      "range": {
+        "startLine": 54,
+        "startChar": 42,
+        "endLine": 54,
+        "endChar": 43
+      },
+      "revId": "6983b453f2e9e355c9f5f254a636e6896a8ece19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "daf6bcd0_efb87598",
@@ -271,6 +541,30 @@
       "writtenOn": "2022-10-04T23:19:32Z",
       "side": 1,
       "message": "Please reference args in two-dash style (`--patches is only supported with --staging`). (I need to change another one of my error messages like this, too.)",
+      "range": {
+        "startLine": 59,
+        "startChar": 22,
+        "endLine": 59,
+        "endChar": 23
+      },
+      "revId": "6983b453f2e9e355c9f5f254a636e6896a8ece19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5063d8a_2aabfcbb",
+        "filename": "go/src/infra/cros/cmd/try/run_base.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2022-10-05T16:38:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "daf6bcd0_efb87598",
       "range": {
         "startLine": 59,
         "startChar": 22,
