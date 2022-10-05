@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3ff86fb_d2f73b14",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/request_task_set.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2022-10-05T01:08:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd0ad439_2f6c9784",
+      "range": {
+        "startLine": 17,
+        "startChar": 1,
+        "endLine": 17,
+        "endChar": 7
+      },
+      "revId": "bba5dc737a0f24b720ae59fde8714aaad3e075ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "00edf549_ff736824",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-10-04T20:52:13Z",
       "side": 1,
       "message": "golint would give a warning for this.\n\n```\nexported const RetryCountOnTransientError should have comment or be unexported\n```",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 36
+      },
+      "revId": "bba5dc737a0f24b720ae59fde8714aaad3e075ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51c30478_00a711a5",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/request_task_set.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2022-10-05T01:08:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "00edf549_ff736824",
       "range": {
         "startLine": 30,
         "startChar": 0,
@@ -71,6 +119,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "17046823_af86696f",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/request_task_set.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2022-10-05T01:08:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "18330a61_7250b861",
+      "range": {
+        "startLine": 149,
+        "startChar": 99,
+        "endLine": 149,
+        "endChar": 106
+      },
+      "revId": "bba5dc737a0f24b720ae59fde8714aaad3e075ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f63e1fee_cbfcfc47",
@@ -84,6 +156,30 @@
       "writtenOn": "2022-10-04T20:52:13Z",
       "side": 1,
       "message": "Unnecessary annotation. Transient.Tag itself already indicates that it\u0027s a transient error. You can apply the transient tag to the error instead.\n\n```\nif r.isTransientError(err) {\n  return `transient.Tag.Apply(err)`\n}\n```",
+      "range": {
+        "startLine": 154,
+        "startChar": 4,
+        "endLine": 154,
+        "endChar": 78
+      },
+      "revId": "bba5dc737a0f24b720ae59fde8714aaad3e075ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a9af31a_7d62dd87",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/request_task_set.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2022-10-05T01:08:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f63e1fee_cbfcfc47",
       "range": {
         "startLine": 154,
         "startChar": 4,
@@ -117,6 +213,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "751f202f_4aca48ec",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/request_task_set.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2022-10-05T01:08:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65b17315_e757f616",
+      "range": {
+        "startLine": 165,
+        "startChar": 1,
+        "endLine": 165,
+        "endChar": 36
+      },
+      "revId": "bba5dc737a0f24b720ae59fde8714aaad3e075ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "236db690_fe88717b",
@@ -130,6 +250,30 @@
       "writtenOn": "2022-10-04T20:52:13Z",
       "side": 1,
       "message": "This will make all the other transient error codes as non transient. This should return true if a given error itself was already marked as transient.",
+      "range": {
+        "startLine": 169,
+        "startChar": 2,
+        "endLine": 169,
+        "endChar": 43
+      },
+      "revId": "bba5dc737a0f24b720ae59fde8714aaad3e075ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a859787_de538964",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/request_task_set.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2022-10-05T01:08:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "236db690_fe88717b",
       "range": {
         "startLine": 169,
         "startChar": 2,
