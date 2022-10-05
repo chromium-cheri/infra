@@ -41,6 +41,48 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "39650b65_384a6e2e",
+        "filename": "go/src/infra/cros/cmd/try/release.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2022-10-05T22:58:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee24dd92_c99a426d",
+      "revId": "3260ad1680b1939bc61f83f66d3f98d2bd9f0848",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e815074_f877174f",
+        "filename": "go/src/infra/cros/cmd/try/release.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2022-10-05T22:58:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cde61976_09faa16a",
+      "range": {
+        "startLine": 29,
+        "startChar": 49,
+        "endLine": 29,
+        "endChar": 72
+      },
+      "revId": "3260ad1680b1939bc61f83f66d3f98d2bd9f0848",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "84d27721_0f6433ad",
@@ -54,6 +96,24 @@
       "writtenOn": "2022-10-05T21:14:38Z",
       "side": 1,
       "message": "Hmm, I\u0027m not sure about this, since there are times when we\u0027ll want to launch all standard build targets (ex. a release TPM just wants to rerun release). I have two ideas:\n\n1. Not specifying build targets launches the orchestrator with standard build targets\n2. Add some special option, like \u0027--build_targets all\u0027, to use the standard build targets",
+      "revId": "3260ad1680b1939bc61f83f66d3f98d2bd9f0848",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6d227de_50bb5e90",
+        "filename": "go/src/infra/cros/cmd/try/release.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2022-10-05T22:58:06Z",
+      "side": 1,
+      "message": "I like the first option. Switched.",
+      "parentUuid": "84d27721_0f6433ad",
       "revId": "3260ad1680b1939bc61f83f66d3f98d2bd9f0848",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
