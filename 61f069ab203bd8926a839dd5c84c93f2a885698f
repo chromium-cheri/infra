@@ -34,6 +34,24 @@
       "parentUuid": "486f928b_9d2390d1",
       "revId": "61f069ab203bd8926a839dd5c84c93f2a885698f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e69a6c51_fe28cc17",
+        "filename": "go/src/infra/cros/cmd/try/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2022-10-05T21:37:38Z",
+      "side": 1,
+      "message": "Note that we will need to do some more refactoring if we want tests to assert on the contents of stdout/stderr.",
+      "parentUuid": "b79f49b9_5b385aac",
+      "revId": "61f069ab203bd8926a839dd5c84c93f2a885698f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
