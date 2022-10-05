@@ -42,15 +42,20 @@ func (r *CrosTestResult) ConvertFromJSON(reader io.Reader) error {
 // ToProtos converts ChromeOS test results in r to []*sinkpb.TestResult.
 func (r *CrosTestResult) ToProtos(ctx context.Context) ([]*sinkpb.TestResult, error) {
 	var ret []*sinkpb.TestResult
+	testInvocation := r.TestResult.TestInvocation
 	for _, testRun := range r.TestResult.TestRuns {
 		testCaseMatadata := testRun.TestCaseInfo.TestCaseMetadata
 		testCaseResult := testRun.TestCaseInfo.TestCaseResult
 		status := genTestResultStatus(testCaseResult)
 		tr := &sinkpb.TestResult{
+			// Sets TestId as the same as ResultId so that multiple upload calls
+			// from the same invocation can update the same test result instead
+			// of inserting a new one.
 			TestId:   testCaseMatadata.TestCase.Name,
+			ResultId: testCaseMatadata.TestCase.Name,
 			Status:   status,
 			Expected: status == pb.TestStatus_PASS,
-			Tags:     genTestResultTags(testRun),
+			Tags:     genTestResultTags(testRun, testInvocation),
 		}
 
 		if testCaseResult.GetReason() != "" {
@@ -93,11 +98,13 @@ func genTestResultStatus(result *apipb.TestCaseResult) pb.TestStatus {
 	return pb.TestStatus_STATUS_UNSPECIFIED
 }
 
+// TODO(b/240897202): Remove the tags when a JSON type field is supported in
+// ResultDB schema.
 // Generates test result tags based on the structured ChromeOS test run proto.
-func genTestResultTags(testRun *artifactpb.TestRun) []*pb.StringPair {
+func genTestResultTags(testRun *artifactpb.TestRun, testInvocation *artifactpb.TestInvocation) []*pb.StringPair {
 	tags := []*pb.StringPair{}
 
-	primaryExecInfo := testRun.PrimaryExecutionInfo
+	primaryExecInfo := testInvocation.PrimaryExecutionInfo
 	primaryBuildInfo := primaryExecInfo.BuildInfo
 	tags = append(tags, pbutil.StringPair("image", primaryBuildInfo.Name))
 	tags = append(tags, pbutil.StringPair("build", strings.Split(primaryBuildInfo.Name, "/")[1]))
