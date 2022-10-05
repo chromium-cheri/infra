@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25a1c5b4_38673a16",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/execution_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-10-05T03:31:13Z",
+      "side": 1,
+      "message": "seems an incomplete message. `because with` doesn\u0027t make sense.",
+      "range": {
+        "startLine": 245,
+        "startChar": 22,
+        "endLine": 245,
+        "endChar": 34
+      },
+      "revId": "f1a9b96cf117b628708fe65eb8ad0963b6318e20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4af48fff_6281679d",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/request_task_set.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-10-05T03:31:13Z",
+      "side": 1,
+      "message": "why does this pass c as a value? It\u0027s not safe in many cases, and many structs offer Clone() or Copy() if that\u0027s necessary.",
+      "range": {
+        "startLine": 156,
+        "startChar": 39,
+        "endLine": 156,
+        "endChar": 41
+      },
+      "revId": "f1a9b96cf117b628708fe65eb8ad0963b6318e20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
