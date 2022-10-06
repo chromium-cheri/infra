@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99213cd9_6d98b937",
+        "filename": "go/src/infra/cros/cmd/try/release.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1355298
+      },
+      "writtenOn": "2022-10-06T03:38:06Z",
+      "side": 1,
+      "message": "Is `fmt.Println` the pattern in luci tools? Not sending things to stderr?",
+      "range": {
+        "startLine": 95,
+        "startChar": 7,
+        "endLine": 95,
+        "endChar": 14
+      },
+      "revId": "1d170555b17ed81ae8f1a9d58d79e474a04012af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
