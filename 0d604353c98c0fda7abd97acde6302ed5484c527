@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59955e2f_10313a93",
+        "filename": "go/src/infra/cros/karte/internal/frontend/action_range_persister.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-10-06T16:46:21Z",
+      "side": 1,
+      "message": "thanks, could you make them inline for every variables?\n\n// ...\nstartID ..\n// ...\nstopID ...",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 135
+      },
+      "revId": "0d604353c98c0fda7abd97acde6302ed5484c527",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb129219_b42f2895",
+        "filename": "go/src/infra/cros/karte/internal/frontend/action_range_persister.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-10-06T16:46:21Z",
+      "side": 1,
+      "message": "double think about it, we probably should follow the \"Avoid incomplete initalisation\" policy to completely initialize actionRangePersister(). \n\nPlus a is just a struct of input option, probably just\n\na :\u003d \u0026actionRangePersistOptions{\n    startID: start,\n    stopID:  stop,\n    bq:      client,\n    batchSize: defaultBatchSize,\n}\ntally, err :\u003d persistActionRange(\u0026a)\n\n\nfunc persistActionRange ... {\n    q \u003d makeQuery(a.startID, stopID)\n    ad \u003d persistActions(q, a.bq, a.batchSize)\n    persistObjections(ad, a.bq, a.batchSize)\n}",
+      "range": {
+        "startLine": 39,
+        "startChar": 1,
+        "endLine": 41,
+        "endChar": 2
+      },
+      "revId": "0d604353c98c0fda7abd97acde6302ed5484c527",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2eea1d48_ec5d140b",
+        "filename": "go/src/infra/cros/karte/internal/frontend/action_range_persister.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-10-06T16:46:21Z",
+      "side": 1,
+      "message": "seems no need to updateWith? you could directly let \n\nbatch, out, err :\u003d q.Next(...)?",
+      "range": {
+        "startLine": 103,
+        "startChar": 2,
+        "endLine": 103,
+        "endChar": 21
+      },
+      "revId": "0d604353c98c0fda7abd97acde6302ed5484c527",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "778f6354_58fcbca1",
+        "filename": "go/src/infra/cros/karte/internal/frontend/action_range_persister.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-10-06T16:46:21Z",
+      "side": 1,
+      "message": "tally is not needed to return as you don\u0027t use it?",
+      "range": {
+        "startLine": 122,
+        "startChar": 1,
+        "endLine": 122,
+        "endChar": 11
+      },
+      "revId": "0d604353c98c0fda7abd97acde6302ed5484c527",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
