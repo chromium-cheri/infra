@@ -255,6 +255,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "963de907_ea2fc179",
+        "filename": "go/src/infra/cros/karte/internal/frontend/action_range_persister.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-10-06T23:16:13Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7373e79c_c01d2673",
+      "range": {
+        "startLine": 103,
+        "startChar": 2,
+        "endLine": 103,
+        "endChar": 21
+      },
+      "revId": "0d604353c98c0fda7abd97acde6302ed5484c527",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "778f6354_58fcbca1",
