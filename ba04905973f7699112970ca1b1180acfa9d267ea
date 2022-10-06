@@ -22,6 +22,30 @@
       },
       "revId": "ba04905973f7699112970ca1b1180acfa9d267ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8b5fd25_e6cde0a8",
+        "filename": "go/src/infra/tools/result_adapter/skylab_test_runner.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2022-10-06T02:21:57Z",
+      "side": 1,
+      "message": "This skylab_test_runner adapter is only used for Tauto test results and Autotest wrapper result for Tast. As far as I observed, one test_runner build would only keep track of the final verdict/result of Autotest test results after the test execution. In addition, test_runner recipe doesn\u0027t have any test execution retry step.\n\nWill also loop Aziz and Navil in the comment to see if they have any concerns.",
+      "parentUuid": "26136c5a_51025311",
+      "range": {
+        "startLine": 64,
+        "startChar": 15,
+        "endLine": 64,
+        "endChar": 42
+      },
+      "revId": "ba04905973f7699112970ca1b1180acfa9d267ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
