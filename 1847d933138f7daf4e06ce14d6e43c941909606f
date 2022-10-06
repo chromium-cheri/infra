@@ -52,6 +52,24 @@
       "parentUuid": "626ed25f_1338626b",
       "revId": "1847d933138f7daf4e06ce14d6e43c941909606f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ce2a1e6_de497c04",
+        "filename": "go/src/infra/cros/cmd/try/run_base.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1355298
+      },
+      "writtenOn": "2022-10-06T17:42:01Z",
+      "side": 1,
+      "message": "Hu. Seems wrong but \"ok\".",
+      "parentUuid": "f76520e5_2c72b571",
+      "revId": "1847d933138f7daf4e06ce14d6e43c941909606f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
