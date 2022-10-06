@@ -63,6 +63,30 @@
       },
       "revId": "e4d972cfb1b753ce30b02632b91d6bc8dee416d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54c4958c_e0e8f8c4",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/dut/update_dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1062,
+      "author": {
+        "id": 1441092
+      },
+      "writtenOn": "2022-10-06T16:08:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97663cf8_d5adaf9d",
+      "range": {
+        "startLine": 1058,
+        "startChar": 0,
+        "endLine": 1062,
+        "endChar": 52
+      },
+      "revId": "e4d972cfb1b753ce30b02632b91d6bc8dee416d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
