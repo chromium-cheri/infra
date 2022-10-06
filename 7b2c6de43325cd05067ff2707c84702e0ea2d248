@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8e478f2_230c5c63",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-10-06T08:50:02Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "7b2c6de43325cd05067ff2707c84702e0ea2d248",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6cbf994e_63d0a5e0",
+        "filename": "go/src/infra/cros/karte/internal/frontend/datastore.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-10-06T08:50:02Z",
+      "side": 1,
+      "message": "I would suggest to rename this function to \"maxValue\", and rename its conjugate function \"minVersion\" to \"minValue\".\n\nReason: the same pair of functions is being used for ID as well as version, so the function name should be more generic too, to accommodate both of these uses.",
+      "range": {
+        "startLine": 224,
+        "startChar": 15,
+        "endLine": 224,
+        "endChar": 25
+      },
+      "revId": "7b2c6de43325cd05067ff2707c84702e0ea2d248",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
