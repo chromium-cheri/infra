@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d97edd6a_ab70127b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-10-06T18:47:33Z",
+      "side": 1,
+      "message": "As actionRangePersister is already a struct historically, I don\u0027t want this CL to entirely change the structure. LGTM to go ahead.",
+      "revId": "8c520752591ff0708e643605ac562cbd43ee195b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
