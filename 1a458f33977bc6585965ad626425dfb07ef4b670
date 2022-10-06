@@ -1,0 +1,251 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b113ab67_1c043945",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-10-06T06:55:28Z",
+      "side": 1,
+      "message": "sorry that as it\u0027s a long CL, I don\u0027t take a full look at it as I think I already leave enough comments...",
+      "revId": "1a458f33977bc6585965ad626425dfb07ef4b670",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf8991d9_ab88fef4",
+        "filename": "go/src/infra/cros/karte/internal/frontend/action_range_persister.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-10-06T06:55:28Z",
+      "side": 1,
+      "message": "need comment for parameters",
+      "range": {
+        "startLine": 23,
+        "startChar": 5,
+        "endLine": 23,
+        "endChar": 25
+      },
+      "revId": "1a458f33977bc6585965ad626425dfb07ef4b670",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90e9fa71_97856907",
+        "filename": "go/src/infra/cros/karte/internal/frontend/action_range_persister.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-10-06T06:55:28Z",
+      "side": 1,
+      "message": "startID",
+      "range": {
+        "startLine": 25,
+        "startChar": 1,
+        "endLine": 25,
+        "endChar": 6
+      },
+      "revId": "1a458f33977bc6585965ad626425dfb07ef4b670",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f5aa086_b323333c",
+        "filename": "go/src/infra/cros/karte/internal/frontend/action_range_persister.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-10-06T06:55:28Z",
+      "side": 1,
+      "message": "endID",
+      "range": {
+        "startLine": 26,
+        "startChar": 1,
+        "endLine": 26,
+        "endChar": 5
+      },
+      "revId": "1a458f33977bc6585965ad626425dfb07ef4b670",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ab921ce_9089e36f",
+        "filename": "go/src/infra/cros/karte/internal/frontend/action_range_persister.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-10-06T06:55:28Z",
+      "side": 1,
+      "message": "could we use name like batchSize?",
+      "range": {
+        "startLine": 28,
+        "startChar": 1,
+        "endLine": 28,
+        "endChar": 7
+      },
+      "revId": "1a458f33977bc6585965ad626425dfb07ef4b670",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fab158b0_aa80cb8f",
+        "filename": "go/src/infra/cros/karte/internal/frontend/action_range_persister.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-10-06T06:55:28Z",
+      "side": 1,
+      "message": "why this is needed as a parameter?",
+      "range": {
+        "startLine": 32,
+        "startChar": 1,
+        "endLine": 32,
+        "endChar": 25
+      },
+      "revId": "1a458f33977bc6585965ad626425dfb07ef4b670",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "193df313_8d6bfca9",
+        "filename": "go/src/infra/cros/karte/internal/frontend/action_range_persister.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-10-06T06:55:28Z",
+      "side": 1,
+      "message": "it\u0027s a little bit weird. init usually only initialize the parameters, and maybe actionRangePersister.run() is doing what you current do in init()\n\nActually I don\u0027t get why actionRangePersister should include output in the struct. It should be a struct only with (startID, endID, bqClient, batchSize). What\u0027s the point to put output like ancillaryData in the struct? it can just be the return of the functions if needed.",
+      "range": {
+        "startLine": 36,
+        "startChar": 31,
+        "endLine": 36,
+        "endChar": 35
+      },
+      "revId": "1a458f33977bc6585965ad626425dfb07ef4b670",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8e0cb3f_3d7c9a9c",
+        "filename": "go/src/infra/cros/karte/internal/frontend/action_range_persister.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-10-06T06:55:28Z",
+      "side": 1,
+      "message": "should be a const outside of the function",
+      "range": {
+        "startLine": 52,
+        "startChar": 1,
+        "endLine": 52,
+        "endChar": 28
+      },
+      "revId": "1a458f33977bc6585965ad626425dfb07ef4b670",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18d5e87d_f767653d",
+        "filename": "go/src/infra/cros/karte/internal/frontend/action_range_persister.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-10-06T06:55:28Z",
+      "side": 1,
+      "message": "stride should be initialized in init(), and if user doesn\u0027t specify it, it\u0027s defaultStride. no need to have getStride() func.",
+      "range": {
+        "startLine": 53,
+        "startChar": 1,
+        "endLine": 55,
+        "endChar": 2
+      },
+      "revId": "1a458f33977bc6585965ad626425dfb07ef4b670",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a48cd19d_bebd0dcf",
+        "filename": "go/src/infra/cros/karte/internal/frontend/datastore.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-10-06T06:55:28Z",
+      "side": 1,
+      "message": "are these 2 functions used?",
+      "range": {
+        "startLine": 222,
+        "startChar": 1,
+        "endLine": 239,
+        "endChar": 41
+      },
+      "revId": "1a458f33977bc6585965ad626425dfb07ef4b670",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "543c837a_9c4c214a",
+        "filename": "go/src/infra/cros/karte/internal/frontend/datastore.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-10-06T06:55:28Z",
+      "side": 1,
+      "message": "no need to return?",
+      "range": {
+        "startLine": 257,
+        "startChar": 0,
+        "endLine": 257,
+        "endChar": 9
+      },
+      "revId": "1a458f33977bc6585965ad626425dfb07ef4b670",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
