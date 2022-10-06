@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "961c5974_49584a59",
+        "filename": "go/src/infra/cros/karte/internal/frontend/action_range_persister.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-10-06T07:30:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf8991d9_ab88fef4",
+      "range": {
+        "startLine": 23,
+        "startChar": 5,
+        "endLine": 23,
+        "endChar": 25
+      },
+      "revId": "1a458f33977bc6585965ad626425dfb07ef4b670",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "90e9fa71_97856907",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-10-06T06:55:28Z",
       "side": 1,
       "message": "startID",
+      "range": {
+        "startLine": 25,
+        "startChar": 1,
+        "endLine": 25,
+        "endChar": 6
+      },
+      "revId": "1a458f33977bc6585965ad626425dfb07ef4b670",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cfba6aa_45599900",
+        "filename": "go/src/infra/cros/karte/internal/frontend/action_range_persister.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-10-06T07:30:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "90e9fa71_97856907",
       "range": {
         "startLine": 25,
         "startChar": 1,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c001a0de_75d82364",
+        "filename": "go/src/infra/cros/karte/internal/frontend/action_range_persister.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-10-06T07:30:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f5aa086_b323333c",
+      "range": {
+        "startLine": 26,
+        "startChar": 1,
+        "endLine": 26,
+        "endChar": 5
+      },
+      "revId": "1a458f33977bc6585965ad626425dfb07ef4b670",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1ab921ce_9089e36f",
@@ -110,6 +182,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "048f16db_09ad2514",
+        "filename": "go/src/infra/cros/karte/internal/frontend/action_range_persister.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-10-06T07:30:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ab921ce_9089e36f",
+      "range": {
+        "startLine": 28,
+        "startChar": 1,
+        "endLine": 28,
+        "endChar": 7
+      },
+      "revId": "1a458f33977bc6585965ad626425dfb07ef4b670",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fab158b0_aa80cb8f",
@@ -123,6 +219,30 @@
       "writtenOn": "2022-10-06T06:55:28Z",
       "side": 1,
       "message": "why this is needed as a parameter?",
+      "range": {
+        "startLine": 32,
+        "startChar": 1,
+        "endLine": 32,
+        "endChar": 25
+      },
+      "revId": "1a458f33977bc6585965ad626425dfb07ef4b670",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a13d2db0_56d950bb",
+        "filename": "go/src/infra/cros/karte/internal/frontend/action_range_persister.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-10-06T07:30:04Z",
+      "side": 1,
+      "message": "It is not input. The tally field is not provided when the struct is first created. I\u0027m closing this comment and will discuss whether to put output fields inside the struct itself or move them outside on comment on the init method.",
+      "parentUuid": "fab158b0_aa80cb8f",
       "range": {
         "startLine": 32,
         "startChar": 1,
@@ -158,6 +278,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c7261649_d57b2cf8",
+        "filename": "go/src/infra/cros/karte/internal/frontend/action_range_persister.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-10-06T07:30:04Z",
+      "side": 1,
+      "message": "I renamed this function from `init` to `run`.\n\nRight now there are three non-inputs: the query object, the ancillary data, the tally (which is needed to construct the RPC response).\n\nThere are exactly one of each of these during a single attempt to upload records to bigquery, so I put them on the object because they\u0027re associated with the request as a whole.\n\nThat\u0027s the original reason.\n\nFor functions that return multiple outputs and errors, I find it easier to follow if they just modify the object rather than returning something like `(int, int, error)` or creating a new struct type just to hold the response.",
+      "parentUuid": "193df313_8d6bfca9",
+      "range": {
+        "startLine": 36,
+        "startChar": 31,
+        "endLine": 36,
+        "endChar": 35
+      },
+      "revId": "1a458f33977bc6585965ad626425dfb07ef4b670",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b8e0cb3f_3d7c9a9c",
         "filename": "go/src/infra/cros/karte/internal/frontend/action_range_persister.go",
         "patchSetId": 8
@@ -169,6 +313,30 @@
       "writtenOn": "2022-10-06T06:55:28Z",
       "side": 1,
       "message": "should be a const outside of the function",
+      "range": {
+        "startLine": 52,
+        "startChar": 1,
+        "endLine": 52,
+        "endChar": 28
+      },
+      "revId": "1a458f33977bc6585965ad626425dfb07ef4b670",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d22aea53_9989cfe4",
+        "filename": "go/src/infra/cros/karte/internal/frontend/action_range_persister.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-10-06T07:30:04Z",
+      "side": 1,
+      "message": "Deleted method. Done.",
+      "parentUuid": "b8e0cb3f_3d7c9a9c",
       "range": {
         "startLine": 52,
         "startChar": 1,
@@ -192,6 +360,30 @@
       "writtenOn": "2022-10-06T06:55:28Z",
       "side": 1,
       "message": "stride should be initialized in init(), and if user doesn\u0027t specify it, it\u0027s defaultStride. no need to have getStride() func.",
+      "range": {
+        "startLine": 53,
+        "startChar": 1,
+        "endLine": 55,
+        "endChar": 2
+      },
+      "revId": "1a458f33977bc6585965ad626425dfb07ef4b670",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4eb421f_53ef30a2",
+        "filename": "go/src/infra/cros/karte/internal/frontend/action_range_persister.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-10-06T07:30:04Z",
+      "side": 1,
+      "message": "Renamed init to run. I now initialize a.stride (renamed to a.batchSize) inside run. I don\u0027t think a separate init method is necessary if it only sets a.batchSize.",
+      "parentUuid": "18d5e87d_f767653d",
       "range": {
         "startLine": 53,
         "startChar": 1,
