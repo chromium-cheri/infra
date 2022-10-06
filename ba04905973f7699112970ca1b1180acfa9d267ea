@@ -46,6 +46,30 @@
       },
       "revId": "ba04905973f7699112970ca1b1180acfa9d267ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "873b6579_37527c03",
+        "filename": "go/src/infra/tools/result_adapter/skylab_test_runner.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-10-06T02:24:21Z",
+      "side": 1,
+      "message": "Please add this to the comment at least.\n\nIt would be good if you work out some way to detect this case and error/warn about it in case it changes in the future.",
+      "parentUuid": "d8b5fd25_e6cde0a8",
+      "range": {
+        "startLine": 64,
+        "startChar": 15,
+        "endLine": 64,
+        "endChar": 42
+      },
+      "revId": "ba04905973f7699112970ca1b1180acfa9d267ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
