@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e5dde131_75f82839",
+        "filename": "go/src/infra/cros/cmd/try/release.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1541237
+      },
+      "writtenOn": "2022-10-06T13:33:04Z",
+      "side": 1,
+      "message": "nit: For human readable output should we spell this out (\"payload generation\")?",
+      "range": {
+        "startLine": 31,
+        "startChar": 62,
+        "endLine": 31,
+        "endChar": 68
+      },
+      "revId": "bbe0c6bec68925bda21a1b79dc0c4eb2f2bc6af1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bcb86bec_344f7a4e",
         "filename": "go/src/infra/cros/cmd/try/release.go",
         "patchSetId": 2
