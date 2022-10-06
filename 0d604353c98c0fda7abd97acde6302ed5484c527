@@ -90,6 +90,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "44284cf9_8fd91a67",
+        "filename": "go/src/infra/cros/karte/internal/frontend/action_range_persister.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-10-06T18:30:40Z",
+      "side": 1,
+      "message": "I don\u0027t think this refactor will make the code easier to follow. I decided to remove the `batchSize` field instead.\n\nI\u0027m also using the type `actionRangePersister` as a namespacing mechanism to group related functionality together.\n\nThe only other way to do this would be to make another package, but I think adding another package is too heavyweight and slices the logic too finely.",
+      "parentUuid": "bb129219_b42f2895",
+      "range": {
+        "startLine": 39,
+        "startChar": 1,
+        "endLine": 41,
+        "endChar": 2
+      },
+      "revId": "0d604353c98c0fda7abd97acde6302ed5484c527",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2eea1d48_ec5d140b",
         "filename": "go/src/infra/cros/karte/internal/frontend/action_range_persister.go",
         "patchSetId": 16
