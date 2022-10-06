@@ -114,6 +114,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "600cb1d8_69aeb7ba",
+        "filename": "go/src/infra/cros/karte/internal/frontend/action_range_persister.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-10-06T18:46:47Z",
+      "side": 1,
+      "message": "As it\u0027s just a one-time persist (no intermediate state needs to be stored inside actionRangePersister) and actionRangePersister only contains all the input args, I don\u0027t get the advantage of group related functionality together. The function like persistActions, makerangeQuery doesn\u0027t seems like strictly binded with this actionRangePersister.",
+      "parentUuid": "44284cf9_8fd91a67",
+      "range": {
+        "startLine": 39,
+        "startChar": 1,
+        "endLine": 41,
+        "endChar": 2
+      },
+      "revId": "0d604353c98c0fda7abd97acde6302ed5484c527",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2eea1d48_ec5d140b",
         "filename": "go/src/infra/cros/karte/internal/frontend/action_range_persister.go",
         "patchSetId": 16
@@ -149,6 +173,30 @@
       "side": 1,
       "message": "`updateWith` does not directly change the value of the fields to a new value. It \"joins\" two records together (using `maxValue` and `minValue` as appropriate).\n\n```\n// UpdateWith takes an action entity query and a list of queries to update from and applies them.\nfunc (a *ActionQueryAncillaryData) updateWith(d *ActionQueryAncillaryData) {\n        a.BiggestID \u003d maxValue(a.BiggestID, d.BiggestID)\n        a.SmallestID \u003d minValue(a.SmallestID, d.SmallestID)\n        a.BiggestVersion \u003d maxValue(a.BiggestVersion, d.BiggestVersion)\n        a.SmallestVersion \u003d minValue(a.SmallestVersion, d.SmallestVersion)\n}\n```",
       "parentUuid": "2eea1d48_ec5d140b",
+      "range": {
+        "startLine": 103,
+        "startChar": 2,
+        "endLine": 103,
+        "endChar": 21
+      },
+      "revId": "0d604353c98c0fda7abd97acde6302ed5484c527",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7373e79c_c01d2673",
+        "filename": "go/src/infra/cros/karte/internal/frontend/action_range_persister.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-10-06T18:46:47Z",
+      "side": 1,
+      "message": "oops right.",
+      "parentUuid": "056b6342_5f232a8d",
       "range": {
         "startLine": 103,
         "startChar": 2,
