@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bcb86bec_344f7a4e",
+        "filename": "go/src/infra/cros/cmd/try/release.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1355298
+      },
+      "writtenOn": "2022-10-06T03:41:42Z",
+      "side": 1,
+      "message": "Needs impl no? How certain are we that this will live in orch_menu?",
+      "range": {
+        "startLine": 106,
+        "startChar": 58,
+        "endLine": 106,
+        "endChar": 69
+      },
+      "revId": "bbe0c6bec68925bda21a1b79dc0c4eb2f2bc6af1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
