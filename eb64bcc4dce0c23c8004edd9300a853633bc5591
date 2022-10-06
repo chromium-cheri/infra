@@ -70,6 +70,24 @@
       "parentUuid": "b831befd_2603fb14",
       "revId": "eb64bcc4dce0c23c8004edd9300a853633bc5591",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38770e6e_3b4c6d9a",
+        "filename": "appengine/cr-buildbucket/model.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-10-06T23:56:08Z",
+      "side": 1,
+      "message": "Well, after thinking it again, I\u0027d like to minimize the changes. I\u0027d like to be conservative and change the BuildOutputProperties only, by considering the situation mentioned in crrev.com/c/3936737. Also I\u0027ll release this together with that CL. And then release Go new outputProperties version.",
+      "parentUuid": "82749858_03551e19",
+      "revId": "eb64bcc4dce0c23c8004edd9300a853633bc5591",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
