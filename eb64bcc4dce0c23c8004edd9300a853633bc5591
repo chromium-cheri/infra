@@ -34,6 +34,24 @@
       "parentUuid": "55df83e3_fee8afe3",
       "revId": "eb64bcc4dce0c23c8004edd9300a853633bc5591",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b831befd_2603fb14",
+        "filename": "appengine/cr-buildbucket/model.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-10-06T19:27:11Z",
+      "side": 1,
+      "message": "We plan to support input properties in the future, right? Why bother move it in the future?\n\nI think we could add the field to input properties in go as well, although not use it yet.",
+      "parentUuid": "b6c7c23b_a142564f",
+      "revId": "eb64bcc4dce0c23c8004edd9300a853633bc5591",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
