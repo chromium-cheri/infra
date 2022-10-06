@@ -34,6 +34,24 @@
       "parentUuid": "168890f9_ab4a200f",
       "revId": "1847d933138f7daf4e06ce14d6e43c941909606f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f76520e5_2c72b571",
+        "filename": "go/src/infra/cros/cmd/try/run_base.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2022-10-06T17:36:32Z",
+      "side": 1,
+      "message": "I tried implementing this, but it\u0027s fixed to file/http/https",
+      "parentUuid": "626ed25f_1338626b",
+      "revId": "1847d933138f7daf4e06ce14d6e43c941909606f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
