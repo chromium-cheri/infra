@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "168890f9_ab4a200f",
+        "filename": "go/src/infra/cros/cmd/try/run_base.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1355298
+      },
+      "writtenOn": "2022-10-06T03:43:44Z",
+      "side": 1,
+      "message": "Might also try to parse via: https://pkg.go.dev/go.lsp.dev/uri#Parse as validation?",
+      "revId": "1847d933138f7daf4e06ce14d6e43c941909606f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
