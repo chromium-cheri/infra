@@ -36,27 +36,33 @@ def RunSteps(api, image):
 
   # this recipe will only execute the online_windows_customization
   for cust in image.customizations:
-    assert (cust.WhichOneof('customization') == 'online_windows_customization')
+    assert (
+        cust.WhichOneof('customization') == 'online_windows_customization') or (
+            cust.WhichOneof('customization') == 'windows_iso_customization')
 
   # initialize the image to scripts executor
   api.windows_scripts_executor.init()
 
-  custs = api.windows_scripts_executor.init_customizations(image)
+  custs = []
 
-  # pinning all the refs and generating unique keys
-  custs = api.windows_scripts_executor.process_customizations(custs, {})
+  if image.customizations:
+    custs = api.windows_scripts_executor.init_customizations(image)
 
-  # download all the required refs
-  api.windows_scripts_executor.download_all_packages(custs)
+    # pinning all the refs and generating unique keys
+    custs = api.windows_scripts_executor.process_customizations(custs, {})
 
-  # execute the customizations given
-  api.windows_scripts_executor.execute_customizations(custs)
+    # download all the required refs
+    api.windows_scripts_executor.download_all_packages(custs)
 
-  summary = 'Built:\n'
-  for cust in custs:
-    summary += '{}\n'.format(cust.get_key())
-  # looks like everything executed properly, return result
-  return RawResult(status=common.SUCCESS, summary_markdown=summary)
+    # execute the customizations given
+    api.windows_scripts_executor.execute_customizations(custs)
+
+  if image.customizations:
+    summary = 'Built:\n'
+    for cust in custs:
+      summary += '{}\n'.format(cust.get_key())
+    # looks like everything executed properly, return result
+    return RawResult(status=common.SUCCESS, summary_markdown=summary)
 
 
 image = 'Win10'

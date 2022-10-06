@@ -1,0 +1,477 @@
+[
+  {
+    "cmd": [],
+    "name": "Initialize the config engine"
+  },
+  {
+    "cmd": [
+      "vpython3",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "ensure-directory",
+      "--mode",
+      "0777",
+      "[CACHE]/Pkgs/CIPDPkgs"
+    ],
+    "infra_step": true,
+    "name": "Initialize the config engine.Ensure [CACHE]/Pkgs/CIPDPkgs",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "vpython3",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "ensure-directory",
+      "--mode",
+      "0777",
+      "[CACHE]/Pkgs/GITPkgs"
+    ],
+    "infra_step": true,
+    "name": "Initialize the config engine.Ensure [CACHE]/Pkgs/GITPkgs",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "vpython3",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "ensure-directory",
+      "--mode",
+      "0777",
+      "[CACHE]/Pkgs/GCSPkgs"
+    ],
+    "infra_step": true,
+    "name": "Initialize the config engine.Ensure [CACHE]/Pkgs/GCSPkgs",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "vpython3",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "ensure-directory",
+      "--mode",
+      "0777",
+      "[CACHE]/Pkgs/GCSPkgs/chrome-gce-images/WIB-WIM"
+    ],
+    "infra_step": true,
+    "name": "Initialize the config engine.Ensure [CACHE]/Pkgs/GCSPkgs/chrome-gce-images/WIB-WIM",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "vpython3",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "ensure-directory",
+      "--mode",
+      "0777",
+      "[CLEANUP]/configs"
+    ],
+    "infra_step": true,
+    "name": "Initialize the config engine.Ensure [CLEANUP]/configs",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "vpython3",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "ensure-directory",
+      "--mode",
+      "0777",
+      "[CLEANUP]/gen_iso/workdir"
+    ],
+    "infra_step": true,
+    "name": "Ensure [CLEANUP]/gen_iso/workdir"
+  },
+  {
+    "cmd": [],
+    "name": "Process the customizations"
+  },
+  {
+    "cmd": [],
+    "name": "Process the customizations.Pin resources from gen_iso",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "python3",
+      "-u",
+      "RECIPE_MODULE[depot_tools::gsutil]/resources/gsutil_smart_retry.py",
+      "--",
+      "RECIPE_REPO[depot_tools]/gsutil.py",
+      "----",
+      "stat",
+      "gs://chrome-gce-images/WIN-ISO/win10_vanilla.iso"
+    ],
+    "infra_step": true,
+    "name": "Process the customizations.Pin resources from gen_iso.gsutil stat gs://chrome-gce-images/WIN-ISO/win10_vanilla.iso",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@2@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "python3",
+      "-u",
+      "RECIPE_MODULE[depot_tools::gsutil]/resources/gsutil_smart_retry.py",
+      "--",
+      "RECIPE_REPO[depot_tools]/gsutil.py",
+      "----",
+      "stat",
+      "gs://chrome-gce-images/WIN-WIM/win10_gce.wim"
+    ],
+    "infra_step": true,
+    "name": "Process the customizations.Pin resources from gen_iso.gsutil stat gs://chrome-gce-images/WIN-WIM/win10_gce.wim",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@2@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "python3",
+      "-u",
+      "RECIPE_MODULE[depot_tools::gsutil]/resources/gsutil_smart_retry.py",
+      "--",
+      "RECIPE_REPO[depot_tools]/gsutil.py",
+      "----",
+      "stat",
+      "gs://chrome-gce-images/WIN-ISO/win10_gce.iso"
+    ],
+    "infra_step": true,
+    "name": "Process the customizations.Pin resources from gen_iso.gsutil stat gs://chrome-gce-images/WIN-ISO/win10_gce.iso",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@2@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "vpython3",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "copy",
+      "\u0010\u0001\u001a\ufffd\u0001\u001a\ufffd\u0001\u00120\".\n\u0011chrome-gce-images\u0012\u0019WIN-ISO/win10_vanilla.iso\u001aZ\n,\"*\n\u0011chrome-gce-images\u0012\u0015WIN-ISO/win10_gce.iso\u0010\u0001\u001a\u0013sources/install.wim\"\u0013sources/install.wim\",\"*\n\u0011chrome-gce-images\u0012\u0015WIN-WIM/win10_gce.wim",
+      "[CLEANUP]/configs/test_iso_generation-gen_iso.cfg"
+    ],
+    "infra_step": true,
+    "name": "Process the customizations.Write config [CLEANUP]/configs/test_iso_generation-gen_iso.cfg",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@",
+      "@@@STEP_LOG_LINE@test_iso_generation-gen_iso.cfg@arch: ARCH_AMD64@@@",
+      "@@@STEP_LOG_LINE@test_iso_generation-gen_iso.cfg@customizations {@@@",
+      "@@@STEP_LOG_LINE@test_iso_generation-gen_iso.cfg@  windows_iso_customization {@@@",
+      "@@@STEP_LOG_LINE@test_iso_generation-gen_iso.cfg@    base_image {@@@",
+      "@@@STEP_LOG_LINE@test_iso_generation-gen_iso.cfg@      gcs_src {@@@",
+      "@@@STEP_LOG_LINE@test_iso_generation-gen_iso.cfg@        bucket: \"chrome-gce-images\"@@@",
+      "@@@STEP_LOG_LINE@test_iso_generation-gen_iso.cfg@        source: \"WIN-ISO/win10_vanilla.iso\"@@@",
+      "@@@STEP_LOG_LINE@test_iso_generation-gen_iso.cfg@      }@@@",
+      "@@@STEP_LOG_LINE@test_iso_generation-gen_iso.cfg@    }@@@",
+      "@@@STEP_LOG_LINE@test_iso_generation-gen_iso.cfg@    copy_files {@@@",
+      "@@@STEP_LOG_LINE@test_iso_generation-gen_iso.cfg@      artifact {@@@",
+      "@@@STEP_LOG_LINE@test_iso_generation-gen_iso.cfg@        gcs_src {@@@",
+      "@@@STEP_LOG_LINE@test_iso_generation-gen_iso.cfg@          bucket: \"chrome-gce-images\"@@@",
+      "@@@STEP_LOG_LINE@test_iso_generation-gen_iso.cfg@          source: \"WIN-ISO/win10_gce.iso\"@@@",
+      "@@@STEP_LOG_LINE@test_iso_generation-gen_iso.cfg@        }@@@",
+      "@@@STEP_LOG_LINE@test_iso_generation-gen_iso.cfg@      }@@@",
+      "@@@STEP_LOG_LINE@test_iso_generation-gen_iso.cfg@      mount: true@@@",
+      "@@@STEP_LOG_LINE@test_iso_generation-gen_iso.cfg@      source: \"sources/install.wim\"@@@",
+      "@@@STEP_LOG_LINE@test_iso_generation-gen_iso.cfg@      dest: \"sources/install.wim\"@@@",
+      "@@@STEP_LOG_LINE@test_iso_generation-gen_iso.cfg@    }@@@",
+      "@@@STEP_LOG_LINE@test_iso_generation-gen_iso.cfg@    boot_image {@@@",
+      "@@@STEP_LOG_LINE@test_iso_generation-gen_iso.cfg@      gcs_src {@@@",
+      "@@@STEP_LOG_LINE@test_iso_generation-gen_iso.cfg@        bucket: \"chrome-gce-images\"@@@",
+      "@@@STEP_LOG_LINE@test_iso_generation-gen_iso.cfg@        source: \"WIN-WIM/win10_gce.wim\"@@@",
+      "@@@STEP_LOG_LINE@test_iso_generation-gen_iso.cfg@      }@@@",
+      "@@@STEP_LOG_LINE@test_iso_generation-gen_iso.cfg@    }@@@",
+      "@@@STEP_LOG_LINE@test_iso_generation-gen_iso.cfg@  }@@@",
+      "@@@STEP_LOG_LINE@test_iso_generation-gen_iso.cfg@}@@@",
+      "@@@STEP_LOG_END@test_iso_generation-gen_iso.cfg@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "vpython3",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "file_hash",
+      "[CLEANUP]/configs/test_iso_generation-gen_iso.cfg"
+    ],
+    "infra_step": true,
+    "name": "Process the customizations.Compute file hash",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@",
+      "@@@STEP_TEXT@Hash calculated: 6d1f9fdab5c27a6b86389c89ed3dce53067eaadcfd7b5e8fc18028a59c00b0b1@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "vpython3",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "copy",
+      "[CLEANUP]/configs/test_iso_generation-gen_iso.cfg",
+      "[CLEANUP]/configs/6d1f9fdab5c27a6b86389c89ed3dce53067eaadcfd7b5e8fc18028a59c00b0b1.cfg"
+    ],
+    "infra_step": true,
+    "name": "Process the customizations.Copy [CLEANUP]/configs/test_iso_generation-gen_iso.cfg to [CLEANUP]/configs/6d1f9fdab5c27a6b86389c89ed3dce53067eaadcfd7b5e8fc18028a59c00b0b1.cfg",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "python3",
+      "-u",
+      "RECIPE_MODULE[depot_tools::gsutil]/resources/gsutil_smart_retry.py",
+      "--",
+      "RECIPE_REPO[depot_tools]/gsutil.py",
+      "----",
+      "stat",
+      "gs://chrome-gce-images/WIB-ISO/6d1f9fdab5c27a6b86389c89ed3dce53067eaadcfd7b5e8fc18028a59c00b0b1.iso"
+    ],
+    "infra_step": true,
+    "name": "gsutil stat gs://chrome-gce-images/WIB-ISO/6d1f9fdab5c27a6b86389c89ed3dce53067eaadcfd7b5e8fc18028a59c00b0b1.iso"
+  },
+  {
+    "cmd": [],
+    "name": "execute config test_iso_generation"
+  },
+  {
+    "cmd": [],
+    "name": "execute config test_iso_generation.Windows iso customization gen_iso",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "udisksctl",
+      "loop-setup",
+      "-f",
+      "[CACHE]/Pkgs/GCSPkgs/chrome-gce-images/WIN-ISO/win10_vanilla.iso",
+      "-r"
+    ],
+    "name": "execute config test_iso_generation.Windows iso customization gen_iso.Setup loop",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@2@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "udisksctl",
+      "mount",
+      "-b",
+      "/dev/loop6"
+    ],
+    "name": "execute config test_iso_generation.Windows iso customization gen_iso.Mount loop",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@2@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "vpython3",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "copytree",
+      "/media/chrome-bot/test",
+      "[CLEANUP]/gen_iso/workdir"
+    ],
+    "infra_step": true,
+    "name": "execute config test_iso_generation.Windows iso customization gen_iso.Copy base image",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@2@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "udisksctl",
+      "unmount",
+      "-b",
+      "/dev/loop6"
+    ],
+    "name": "execute config test_iso_generation.Windows iso customization gen_iso.Unmount loop",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@2@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "udisksctl",
+      "loop-delete",
+      "-b",
+      "/dev/loop6"
+    ],
+    "name": "execute config test_iso_generation.Windows iso customization gen_iso.Delete loop",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@2@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "udisksctl",
+      "loop-setup",
+      "-f",
+      "[CACHE]/Pkgs/GCSPkgs/chrome-gce-images/WIN-ISO/win10_vanilla.iso",
+      "-r"
+    ],
+    "name": "execute config test_iso_generation.Windows iso customization gen_iso.Setup loop (2)",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@2@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "udisksctl",
+      "mount",
+      "-b",
+      "/dev/loop6"
+    ],
+    "name": "execute config test_iso_generation.Windows iso customization gen_iso.Mount loop (2)",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@2@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "vpython3",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "copy",
+      "/media/chrome-bot/testsources/install.wim",
+      "[CLEANUP]/gen_iso/workdir/sources/install.wim"
+    ],
+    "infra_step": true,
+    "name": "execute config test_iso_generation.Windows iso customization gen_iso.Add /media/chrome-bot/testsources/install.wim",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@2@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "udisksctl",
+      "unmount",
+      "-b",
+      "/dev/loop6"
+    ],
+    "name": "execute config test_iso_generation.Windows iso customization gen_iso.Unmount loop (2)",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@2@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "udisksctl",
+      "loop-delete",
+      "-b",
+      "/dev/loop6"
+    ],
+    "name": "execute config test_iso_generation.Windows iso customization gen_iso.Delete loop (2)",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@2@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "python3",
+      "-u",
+      "RECIPE_MODULE[depot_tools::gsutil]/resources/gsutil_smart_retry.py",
+      "--",
+      "RECIPE_REPO[depot_tools]/gsutil.py",
+      "----",
+      "cp",
+      "gs://chrome-gce-images/WIN-WIM/win10_gce.wim",
+      "[CACHE]/Pkgs/GCSPkgs/chrome-gce-images/WIN-WIM/win10_gce.wim"
+    ],
+    "infra_step": true,
+    "name": "execute config test_iso_generation.Windows iso customization gen_iso.gsutil download gs://chrome-gce-images/WIN-WIM/win10_gce.wim",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@2@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "vpython3",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "copy",
+      "[CACHE]/Pkgs/GCSPkgs/chrome-gce-images/WIN-WIM/win10_gce.wim",
+      "[CLEANUP]/gen_iso/workdir/boot"
+    ],
+    "infra_step": true,
+    "name": "execute config test_iso_generation.Windows iso customization gen_iso.Add [CACHE]/Pkgs/GCSPkgs/chrome-gce-images/WIN-WIM/win10_gce.wim",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@2@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "genisoimage",
+      "-b[CACHE]/Pkgs/GCSPkgs/chrome-gce-images/WIN-WIM/win10_gce.wim",
+      "-no-emul-boot",
+      "-boot-load-seg",
+      "0",
+      "-boot-load-size",
+      "8",
+      "-iso-level",
+      "2",
+      "-J",
+      "-l",
+      "-D",
+      "-N",
+      "-joliet-long",
+      "-allow-limited-size",
+      "-relaxed-filenames",
+      "-V",
+      "\"gen_iso\"",
+      "-o",
+      "[CLEANUP]/gen_iso/workdir/gen_iso.iso",
+      "[CLEANUP]/gen_iso/workdir"
+    ],
+    "name": "execute config test_iso_generation.Windows iso customization gen_iso.Generate iso image",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@2@@@"
+    ]
+  },
+  {
+    "name": "$result"
+  }
+]
