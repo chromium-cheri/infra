@@ -157,8 +157,17 @@ func handleDownloadGET(ctx context.Context, w http.ResponseWriter, r *http.Reque
 	if err != nil {
 		return
 	}
-
-	rc, err := gsObject.NewReader(ctx)
+	var lower, upper int64
+	var rc io.ReadCloser
+	if r.Header.Get("Range") != "" {
+		lower, upper, err = parseRange(r.Header.Get("Range"))
+		if err != nil {
+			log.Printf("%s parseRange error: %s", reqID, err)
+		}
+		rc, err = gsObject.NewRangeReader(ctx, lower, upper-lower)
+	} else {
+		rc, err = gsObject.NewReader(ctx)
+	}
 	if err != nil {
 		log.Printf("%s NewReader error: %s", reqID, err)
 		return
@@ -209,6 +218,29 @@ func parseURL(url string) (*gsObjectName, error) {
 		return nil, fmt.Errorf("object cannot be empty")
 	}
 	return &gsObjectName{bucket: fields[2], path: path}, nil
+}
+
+// parseRange parse range value and return range lower, upper bound.
+// It only support single range bytes=lower-upper format.
+// Not yet support multiple range bytes=lower1-upper1,lower2-upper2
+func parseRange(s string) (lower int64, upper int64, err error) {
+	//s should be bytes=lower-upper
+	i := strings.Index(s, "-")
+	if s[:6] != "bytes=" || i == -1 {
+		return lower, upper, fmt.Errorf("invalid range format")
+	}
+	lower, err = strconv.ParseInt(s[6:i], 10, 64)
+	if err != nil {
+		return lower, upper, fmt.Errorf("invalid lower value")
+	}
+	upper, err = strconv.ParseInt(s[i+1:], 10, 64)
+	if err != nil {
+		return lower, upper, fmt.Errorf("invalid upper value")
+	}
+	if lower > upper {
+		return lower, upper, fmt.Errorf("invalid lower, upper values")
+	}
+	return lower, upper, nil
 }
 
 // extractHandler handles /extract/bucket/path/to/file?file=target_file requests.
