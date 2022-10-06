@@ -462,6 +462,15 @@ class BuildProperties(BuildDetailEntity):
   # google.protobuf.Struct message in binary form.
   properties = ndb.BlobProperty()
 
+  # The number of chunks this properties has been splitted into.
+  # Go side handles all related stuff. Py side doesn't need to worry about any
+  # assembling or disassembling chunks. Because builds remained on Py side are
+  # small enough to store into the original `properties` field.
+  #
+  # Note: only BuildOutputProperties are currently chunked. May add the same
+  # support to BuildInputProperties in future.
+  chunk_count = ndb.IntegerProperty(default=0, indexed=False)
+
   def parse(self):  # pragma: no cover
     s = struct_pb2.Struct()
     s.ParseFromString(self.properties or '')
