@@ -16,6 +16,24 @@
       "message": "Add this to BuildProperties instead?",
       "revId": "eb64bcc4dce0c23c8004edd9300a853633bc5591",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6c7c23b_a142564f",
+        "filename": "appengine/cr-buildbucket/model.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-10-06T19:18:39Z",
+      "side": 1,
+      "message": "But BuildInputProperties hasn\u0027t the `chunk_count` yet. I\u0027m thinking we can move to the parent class if we actually expand chunk_count to BuildInputProperties",
+      "parentUuid": "55df83e3_fee8afe3",
+      "revId": "eb64bcc4dce0c23c8004edd9300a853633bc5591",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
