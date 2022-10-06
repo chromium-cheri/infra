@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf63eee9_f323f455",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 23
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-10-06T22:44:35Z",
+      "side": 1,
+      "message": "Please take another look if you have a chance. I refactored the CL again to remove the unnecessary struct and make it into an options stuct as suggested in one of the comments. Thanks.",
+      "revId": "eb80faac986f04897fe34c8432c173a4d279eb2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
