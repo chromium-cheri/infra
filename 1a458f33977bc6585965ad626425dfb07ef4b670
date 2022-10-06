@@ -417,6 +417,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c2554d6_abbc7ce1",
+        "filename": "go/src/infra/cros/karte/internal/frontend/datastore.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-10-06T07:33:00Z",
+      "side": 1,
+      "message": "fixed here: https://chromium-review.googlesource.com/c/infra/infra/+/3937355",
+      "parentUuid": "a48cd19d_bebd0dcf",
+      "range": {
+        "startLine": 222,
+        "startChar": 1,
+        "endLine": 239,
+        "endChar": 41
+      },
+      "revId": "1a458f33977bc6585965ad626425dfb07ef4b670",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "543c837a_9c4c214a",
