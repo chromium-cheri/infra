@@ -16,6 +16,24 @@
       "message": "Might also try to parse via: https://pkg.go.dev/go.lsp.dev/uri#Parse as validation?",
       "revId": "1847d933138f7daf4e06ce14d6e43c941909606f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "626ed25f_1338626b",
+        "filename": "go/src/infra/cros/cmd/try/run_base.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1541237
+      },
+      "writtenOn": "2022-10-06T14:26:56Z",
+      "side": 1,
+      "message": "I really like George\u0027s idea here. Will be interested to hear how that goes.",
+      "parentUuid": "168890f9_ab4a200f",
+      "revId": "1847d933138f7daf4e06ce14d6e43c941909606f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
