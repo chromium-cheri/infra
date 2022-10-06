@@ -561,6 +561,13 @@ func (c *fakeGSObject) NewReader(ctx context.Context) (io.ReadCloser, error) {
 	return io.NopCloser(strings.NewReader(c.content)), nil
 }
 
+func (c *fakeGSObject) NewRangeReader(ctx context.Context, offset, length int64) (io.ReadCloser, error) {
+	if !c.exists {
+		return nil, fmt.Errorf("storage: object doesn't exist")
+	}
+	return io.NopCloser(strings.NewReader(c.content[offset : offset+length])), nil
+}
+
 type fakeGSClient struct {
 	objects map[string]*fakeGSObject
 }
