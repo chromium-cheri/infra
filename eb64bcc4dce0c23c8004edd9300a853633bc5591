@@ -52,6 +52,24 @@
       "parentUuid": "b6c7c23b_a142564f",
       "revId": "eb64bcc4dce0c23c8004edd9300a853633bc5591",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82749858_03551e19",
+        "filename": "appengine/cr-buildbucket/model.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-10-06T20:57:11Z",
+      "side": 1,
+      "message": "We can/will support the input properties, it\u0027s a low priority though. The bug you mentioned last time is actually an issue on BuildOutputProperties side not on BuildInputProperties. So there is no evidence that any users are bothered with input limit right now. It\u0027s a nice-to-have, not a must-to-have.\n\n\n I don\u0027t have a strong option . There is no harm to move it to BuildProperties right now. Moved.",
+      "parentUuid": "b831befd_2603fb14",
+      "revId": "eb64bcc4dce0c23c8004edd9300a853633bc5591",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
