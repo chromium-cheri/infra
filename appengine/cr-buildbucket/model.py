@@ -479,6 +479,12 @@ class BuildInputProperties(BuildProperties):
 class BuildOutputProperties(BuildProperties):
   """Stores buildbucket.v2.Build.output.properties."""
 
+  # The number of chunks this properties has been splitted into.
+  # Go side handles all related stuff. Py side doesn't need to worry about any
+  # assembling or disassembling chunks. Because builds remained on Py side are
+  # small enough to store into the original `properties` field.
+  chunk_count = ndb.IntegerProperty(default=0, indexed=False)
+
   @classmethod
   def _use_memcache(cls, _):
     # See main.py for reasons why memcache is being disabled.
