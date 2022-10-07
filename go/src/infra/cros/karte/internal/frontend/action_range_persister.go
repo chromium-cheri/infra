@@ -9,9 +9,11 @@ import (
 
 	cloudBQ "cloud.google.com/go/bigquery"
 	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/gae/service/datastore"
 
 	"infra/cros/karte/internal/idserialize"
+	"infra/libs/skylab/common/heuristics"
 )
 
 // actionRangePersistOptions is a structure that can be used to manage an attempt to persist a range of actions.
@@ -82,6 +84,10 @@ func persistActions(ctx context.Context, a *actionRangePersistOptions, q *Action
 	out := &ActionQueryAncillaryData{}
 	tally := 0
 	for q.Token != stopToken {
+		if heuristics.IsMilestoneSignedInteger(int64(tally)) {
+			logging.Infof(ctx, "Persist actions: finished processing %d actions so far", tally)
+		}
+
 		batch, ad, err := q.Next(ctx, defaultBatchSize)
 		if err != nil {
 			return nil, 0, errors.Annotate(err, "persist actions").Err()

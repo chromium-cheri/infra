@@ -6,6 +6,7 @@ package heuristics
 
 import (
 	"io/fs"
+	"math"
 	"os"
 	"regexp"
 	"strings"
@@ -70,6 +71,122 @@ var LooksLikeValidPool = regexp.MustCompile(`\A[A-Za-z_][-A-Za-z0-9_]*\z`).Match
 // NormalizeTextualData lowercases data and removes leading and trailing whitespace.
 func NormalizeTextualData(data string) string {
 	return strings.ToLower(strings.TrimSpace(data))
+}
+
+// IsMilestoneSignedInteger detects whether an integer is a "milestone" integer, in this a milestone
+// is defined to be one of the following:
+//
+//	a) a power of 2
+//	b) a power of 10
+//	c) one less than an (a) or a (b)
+//	d) one more than an (a) or a (b)
+//
+// The reason for this is to enable us to emit log messages inside a loop and very quickly estimate the
+// size of the dataset.
+//
+// > i := 0
+// > datastore.Run(ctx, ..., func () {
+// >   if IsMilestoneSignedInteger(int64(i)) {
+// >     log.Infof(ctx, "saw index %d!", i)
+// >   }
+// >   i++
+// > })
+//
+// There are two reasonable types of indices to use, one of which is "0" when processing the first record
+// the other is "1" when processing the first record. We want to enable the user to just pass the raw index
+// into the IsMilestoneSignedInteger(...) function without needing to worry about off by one errors.
+//
+// Also, perfect powers of two or powers of ten are likely to appear in the wild, so we want to make it easy to
+// see when we've hit one exactly.
+func IsMilestoneSignedInteger(x int64) bool {
+	if 0 <= x && x <= 5 {
+		return true
+	}
+	return x == math.MaxInt64 || isMilestonePower(x-1) || isMilestonePower(x) || isMilestonePower(x+1)
+}
+
+// isMilestonePower checks whether an int64 is a power of 2 or a power of 10.
+func isMilestonePower(x int64) bool {
+	return (x == 1 ||
+		x == 2 ||
+		x == 4 ||
+		x == 8 ||
+		x == 16 ||
+		x == 32 ||
+		x == 64 ||
+		x == 128 ||
+		x == 256 ||
+		x == 512 ||
+		x == 1024 ||
+		x == 2048 ||
+		x == 4096 ||
+		x == 8192 ||
+		x == 16384 ||
+		x == 32768 ||
+		x == 65536 ||
+		x == 131072 ||
+		x == 262144 ||
+		x == 524288 ||
+		x == 1048576 ||
+		x == 2097152 ||
+		x == 4194304 ||
+		x == 8388608 ||
+		x == 16777216 ||
+		x == 33554432 ||
+		x == 67108864 ||
+		x == 134217728 ||
+		x == 268435456 ||
+		x == 536870912 ||
+		x == 1073741824 ||
+		x == 2147483648 ||
+		x == 4294967296 ||
+		x == 8589934592 ||
+		x == 17179869184 ||
+		x == 34359738368 ||
+		x == 68719476736 ||
+		x == 137438953472 ||
+		x == 274877906944 ||
+		x == 549755813888 ||
+		x == 1099511627776 ||
+		x == 2199023255552 ||
+		x == 4398046511104 ||
+		x == 8796093022208 ||
+		x == 17592186044416 ||
+		x == 35184372088832 ||
+		x == 70368744177664 ||
+		x == 140737488355328 ||
+		x == 281474976710656 ||
+		x == 562949953421312 ||
+		x == 1125899906842624 ||
+		x == 2251799813685248 ||
+		x == 4503599627370496 ||
+		x == 9007199254740992 ||
+		x == 18014398509481984 ||
+		x == 36028797018963968 ||
+		x == 72057594037927936 ||
+		x == 144115188075855872 ||
+		x == 288230376151711744 ||
+		x == 576460752303423488 ||
+		x == 1152921504606846976 ||
+		x == 2305843009213693952 ||
+		x == 10 ||
+		x == 100 ||
+		x == 1000 ||
+		x == 10000 ||
+		x == 100000 ||
+		x == 1000000 ||
+		x == 10000000 ||
+		x == 100000000 ||
+		x == 1000000000 ||
+		x == 10000000000 ||
+		x == 100000000000 ||
+		x == 1000000000000 ||
+		x == 10000000000000 ||
+		x == 100000000000000 ||
+		x == 1000000000000000 ||
+		x == 10000000000000000 ||
+		x == 100000000000000000 ||
+		x == 1000000000000000000)
 }
 
 // LooksLikeFieldMask checks whether a given string looks like a field mask.
