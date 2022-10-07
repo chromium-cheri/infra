@@ -94,6 +94,30 @@
       },
       "revId": "ba04905973f7699112970ca1b1180acfa9d267ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e4ce00f_e4a8a7ce",
+        "filename": "go/src/infra/tools/result_adapter/skylab_test_runner.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2022-10-07T03:59:50Z",
+      "side": 1,
+      "message": "Thanks Aziz for the confirmation.\n\nI expanded the comment to explain this behavior. According to my knowledge, we don\u0027t keep track of the retries in both Stainless and CPCon. The upstream text execution environments (e.g. Internal lab test execution step, Moblab testing) don\u0027t report any retries results but only the final ones.",
+      "parentUuid": "c1a621ed_893d35e8",
+      "range": {
+        "startLine": 64,
+        "startChar": 15,
+        "endLine": 64,
+        "endChar": 42
+      },
+      "revId": "ba04905973f7699112970ca1b1180acfa9d267ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
