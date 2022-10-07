@@ -22,6 +22,7 @@ from .build_types import Wheel
 class PlatformNotSupported(Exception):
   """Exception raised by Builder.build when the specified wheel's platform is
   not support."""
+  pass
 
 
 class Builder(object):
