@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37d26727_d68d75f9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2022-10-07T18:40:28Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "5428d966099aa84283c518968705bee8d2f0cbd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7d8e739_ffe8170a",
+        "filename": "appengine/findit/handlers/code_coverage/test/export_incremental_coverage_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2022-10-07T18:40:28Z",
+      "side": 1,
+      "message": "2022",
+      "range": {
+        "startLine": 1,
+        "startChar": 12,
+        "endLine": 1,
+        "endChar": 16
+      },
+      "revId": "5428d966099aa84283c518968705bee8d2f0cbd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b0aca05_347517a7",
+        "filename": "appengine/findit/services/code_coverage/incremental_coverage.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2022-10-07T18:40:28Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 1,
+        "startChar": 12,
+        "endLine": 1,
+        "endChar": 16
+      },
+      "revId": "5428d966099aa84283c518968705bee8d2f0cbd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "801c2e14_7fbe26e2",
+        "filename": "appengine/findit/services/code_coverage/test/incremental_coverage_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2022-10-07T18:40:28Z",
+      "side": 1,
+      "message": "ditto.",
+      "range": {
+        "startLine": 1,
+        "startChar": 12,
+        "endLine": 1,
+        "endChar": 16
+      },
+      "revId": "5428d966099aa84283c518968705bee8d2f0cbd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
