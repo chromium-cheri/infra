@@ -1,0 +1,52 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "340b1715_2df13237",
+        "filename": "recipes/recipe_modules/qemu/api.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-10-07T23:42:18Z",
+      "side": 1,
+      "message": "\u003e \"partitons\" is a possible misspelling of \"partitions\".\n\nPlease fix.",
+      "parentUuid": "17d69e35_11a14cd2",
+      "range": {
+        "startLine": 172,
+        "startChar": 28,
+        "endLine": 172,
+        "endChar": 37
+      },
+      "revId": "be9b7304cfbdb08a68e4ea7e7831207d60894389",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c7ecd4c_3ccbaa99",
+        "filename": "recipes/recipe_modules/windows_scripts_executor/windows_iso_customization.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-10-07T23:42:18Z",
+      "side": 1,
+      "message": "\u003e \"arhive\" is a possible misspelling of \"archive\".\n\nPlease fix.",
+      "parentUuid": "ec36c440_0e264770",
+      "range": {
+        "startLine": 172,
+        "startChar": 30,
+        "endLine": 172,
+        "endChar": 36
+      },
+      "revId": "be9b7304cfbdb08a68e4ea7e7831207d60894389",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
