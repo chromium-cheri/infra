@@ -5,6 +5,7 @@
 package heuristics
 
 import (
+	"fmt"
 	"testing"
 
 	"github.com/google/go-cmp/cmp"
@@ -232,6 +233,87 @@ func TestLooksLikeFieldMask(t *testing.T) {
 			t.Parallel()
 			expected := tt.out
 			actual := LooksLikeFieldMask(tt.in)
+			if diff := cmp.Diff(expected, actual); diff != "" {
+				t.Errorf("unexpected diff (-want +got): %s", diff)
+			}
+		})
+	}
+}
+
+// TestIsMilestoneSignedInteger checks whether is milestone signed integer correctly classifies integers.
+func TestIsMilestoneSignedInteger(t *testing.T) {
+	cases := []struct {
+		in  int64
+		out bool
+	}{
+		{
+			in:  -1,
+			out: false,
+		},
+		{
+			in:  0,
+			out: true,
+		},
+		{
+			in:  1,
+			out: true,
+		},
+		{
+			in:  2,
+			out: true,
+		},
+		{
+			in:  3,
+			out: true,
+		},
+		{
+			in:  -2 + 64*64*64,
+			out: false,
+		},
+		{
+			in:  -1 + 64*64*64,
+			out: true,
+		},
+		{
+			in:  64 * 64 * 64,
+			out: true,
+		},
+		{
+			in:  1 + 64*64*64,
+			out: true,
+		},
+		{
+			in:  2 + 64*64*64,
+			out: false,
+		},
+		{
+			in:  -2 + 100*100*100,
+			out: false,
+		},
+		{
+			in:  -1 + 100*100*100,
+			out: true,
+		},
+		{
+			in:  100 * 100 * 100,
+			out: true,
+		},
+		{
+			in:  1 + 100*100*100,
+			out: true,
+		},
+		{
+			in:  2 + 100*100*100,
+			out: false,
+		},
+	}
+
+	for _, tt := range cases {
+		tt := tt
+		t.Run(fmt.Sprintf("IsMilestoneSignedInteger(%d)", tt.in), func(t *testing.T) {
+			t.Parallel()
+			expected := tt.out
+			actual := IsMilestoneSignedInteger(tt.in)
 			if diff := cmp.Diff(expected, actual); diff != "" {
 				t.Errorf("unexpected diff (-want +got): %s", diff)
 			}
