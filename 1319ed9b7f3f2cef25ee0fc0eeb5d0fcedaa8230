@@ -34,6 +34,24 @@
       "parentUuid": "b6891a94_39a60762",
       "revId": "1319ed9b7f3f2cef25ee0fc0eeb5d0fcedaa8230",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0208873e_a036732e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-10-07T18:10:09Z",
+      "side": 1,
+      "message": "we\u0027re worried about the log is too much like one repair job will cause 100 lines of logging? otherwise I don\u0027t see why we make it this complicated, just log every 100 records?",
+      "parentUuid": "85e17c9c_767b0887",
+      "revId": "1319ed9b7f3f2cef25ee0fc0eeb5d0fcedaa8230",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
