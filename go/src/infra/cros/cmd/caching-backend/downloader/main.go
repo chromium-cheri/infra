@@ -33,6 +33,7 @@ import (
 	"fmt"
 	"io"
 	"log"
+	"math"
 	"net/http"
 	"path/filepath"
 	"strconv"
@@ -98,6 +99,14 @@ func innerMain() error {
 func (c *archiveServer) downloadHandler(w http.ResponseWriter, r *http.Request) {
 	startTime := time.Now()
 	id := fmt.Sprintf("%s%s", r.Method, r.URL.RequestURI())
+	if r.Header.Get("Range") != "" {
+		lower, upper, err := parseRange(r.Header.Get("Range"))
+		id += fmt.Sprintf(", Range=%v-%v", lower, upper)
+		if err != nil {
+			log.Printf("%s parseRange error: %s", id, err)
+			return
+		}
+	}
 	log.Printf("%s request started", id)
 	defer func() { log.Printf("%s request completed in %s", id, time.Since(startTime)) }()
 
@@ -146,7 +155,7 @@ func handleDownloadHEAD(ctx context.Context, w http.ResponseWriter, r *http.Requ
 		return nil, err
 	}
 
-	writeHeaderAndStatusOK(gsAttrs, w)
+	writeHeaderAndStatusOK(gsAttrs, r, w)
 	return gsObject, nil
 }
 
@@ -158,7 +167,13 @@ func handleDownloadGET(ctx context.Context, w http.ResponseWriter, r *http.Reque
 		return
 	}
 
-	rc, err := gsObject.NewReader(ctx)
+	var rc io.ReadCloser
+	if r.Header.Get("Range") != "" {
+		lower, upper, _ := parseRange(r.Header.Get("Range"))
+		rc, err = gsObject.NewRangeReader(ctx, lower, upper-lower+1)
+	} else {
+		rc, err = gsObject.NewReader(ctx)
+	}
 	if err != nil {
 		log.Printf("%s NewReader error: %s", reqID, err)
 		return
@@ -171,16 +186,25 @@ func handleDownloadGET(ctx context.Context, w http.ResponseWriter, r *http.Reque
 }
 
 // writeHeaderAndStatusOK writes various attributes to response header.
-func writeHeaderAndStatusOK(objAttr *storage.ObjectAttrs, w http.ResponseWriter) {
+func writeHeaderAndStatusOK(objAttr *storage.ObjectAttrs, r *http.Request, w http.ResponseWriter) {
 	w.Header().Set("Accept-Ranges", "bytes")
+	w.Header().Set("Content-Type", objAttr.ContentType)
 	w.Header().Set("Content-Hash-CRC32C", convertCRC32CToString(objAttr.CRC32C))
 	// Object may or may not have MD5. https://cloud.google.com/storage/docs/hashes-etags
 	if objAttr.MD5 != nil {
 		w.Header().Set("Content-Hash-MD5", base64.StdEncoding.EncodeToString(objAttr.MD5))
 	}
-	w.Header().Set("Content-Length", strconv.FormatInt(objAttr.Size, 10))
-	w.Header().Set("Content-Type", objAttr.ContentType)
-	w.WriteHeader(http.StatusOK)
+
+	if r.Header.Get("Range") != "" {
+		lower, upper, _ := parseRange(r.Header.Get("Range"))
+		upper = int64(math.Min(float64(upper), float64(objAttr.Size)-1))
+		w.Header().Set("Content-Range", fmt.Sprintf("bytes %v-%v/%v", lower, upper, objAttr.Size))
+		w.Header().Set("Content-Length", strconv.FormatInt(upper-lower+1, 10))
+		w.WriteHeader(http.StatusPartialContent)
+	} else {
+		w.Header().Set("Content-Length", strconv.FormatInt(objAttr.Size, 10))
+		w.WriteHeader(http.StatusOK)
+	}
 }
 
 func convertCRC32CToString(i uint32) string {
@@ -209,6 +233,29 @@ func parseURL(url string) (*gsObjectName, error) {
 		return nil, fmt.Errorf("object cannot be empty")
 	}
 	return &gsObjectName{bucket: fields[2], path: path}, nil
+}
+
+// parseRange parse range value and return range lower, upper bound.
+// It only support single range bytes=lower-upper format.
+// Not yet support multiple range bytes=lower1-upper1,lower2-upper2
+func parseRange(s string) (lower int64, upper int64, err error) {
+	//s should be bytes=lower-upper
+	i := strings.Index(s, "-")
+	if s[:6] != "bytes=" || i == -1 {
+		return lower, upper, fmt.Errorf("invalid range format")
+	}
+	lower, err = strconv.ParseInt(s[6:i], 10, 64)
+	if err != nil {
+		return lower, upper, fmt.Errorf("invalid lower value")
+	}
+	upper, err = strconv.ParseInt(s[i+1:], 10, 64)
+	if err != nil {
+		return lower, upper, fmt.Errorf("invalid upper value")
+	}
+	if lower > upper {
+		return lower, upper, fmt.Errorf("invalid lower, upper values")
+	}
+	return lower, upper, nil
 }
 
 // extractHandler handles /extract/bucket/path/to/file?file=target_file requests.
