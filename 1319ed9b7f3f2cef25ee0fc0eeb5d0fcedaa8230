@@ -16,6 +16,24 @@
       "message": "the context is a repair job generates too many actions that needs to be recorded, and you want to log how many actions are actually recorded to get where\u0027s the limit?",
       "revId": "1319ed9b7f3f2cef25ee0fc0eeb5d0fcedaa8230",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85e17c9c_767b0887",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-10-07T17:45:38Z",
+      "side": 1,
+      "message": "The original motivation was that the job that writes records from datastore to bigquery was timing out. And because it was timing out, I could not tell how many records were processed.\n\nThe idea behind having this function is to be able to put more logging inside of loops that process many events. Especially RPCs that might time out.\n\nWith this code, if the RPC times out, we can still get the size of the dataset to within a power of 2.",
+      "parentUuid": "b6891a94_39a60762",
+      "revId": "1319ed9b7f3f2cef25ee0fc0eeb5d0fcedaa8230",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
