@@ -52,6 +52,24 @@
       "parentUuid": "85e17c9c_767b0887",
       "revId": "1319ed9b7f3f2cef25ee0fc0eeb5d0fcedaa8230",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c3bd6dc_c79bd624",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-10-07T18:24:15Z",
+      "side": 1,
+      "message": "Karte persists hundreds of thousands of actions from datastore to bigquery at a time. The motivation behind checking if the number is close to a power of 10 or a power of 2 is to remove the need for the user to guess how many records are likely to be generated when logging inside a for loop.",
+      "parentUuid": "0208873e_a036732e",
+      "revId": "1319ed9b7f3f2cef25ee0fc0eeb5d0fcedaa8230",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
