@@ -115,7 +115,12 @@ func persistObservations(ctx context.Context, a *actionRangePersistOptions, ad *
 	query := datastore.NewQuery(ObservationKind).
 		Gte("action_id", ad.SmallestID).
 		Lte("action_id", ad.BiggestID)
+	tally := 0
 	rErr := datastore.Run(ctx, query, func(o *ObservationEntity) error {
+		if heuristics.IsMilestoneSignedInteger(int64(tally)) {
+			logging.Infof(ctx, "Persist actions: finished processing %d observations so far", tally)
+		}
+		tally++
 		hopper = append(hopper, o)
 		if len(hopper) >= defaultBatchSize {
 			if err := insertObservationBatch(ctx, a, hopper); err != nil {
