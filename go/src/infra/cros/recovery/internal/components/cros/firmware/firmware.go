@@ -301,6 +301,7 @@ func InstallFirmwareImage(ctx context.Context, req *InstallFirmwareImageRequest,
 	)
 	run := req.targetHostRunner()
 	clearDirectory := func() {
+		log.Debugf("Cleaning up download directory %q.", req.DownloadDir)
 		if _, err := run(ctx, time.Minute, "rm", "-rf", req.DownloadDir); err != nil {
 			log.Debugf("Failed to remove download directory %q, Error: %s", req.DownloadDir, err)
 		}
@@ -315,8 +316,10 @@ func InstallFirmwareImage(ctx context.Context, req *InstallFirmwareImageRequest,
 	// construct filename for file to download.
 	tarballPath := filepath.Join(req.DownloadDir, downloadFilename)
 	if out, err := run(ctx, req.DownloadImageTimeout, "curl", req.DownloadImagePath, "--output", tarballPath); err != nil {
-		log.Debugf("Output to download fw-image: %s", out)
+		log.Debugf("Download fw-image %q: output", out)
 		return errors.Annotate(err, "install firmware image").Err()
+	} else {
+		log.Debugf("Download fw-image %q: output", out)
 	}
 	log.Infof("Successful download tarbar %q from %q", tarballPath, req.DownloadImagePath)
 	if ecExemptedModels[req.Model] {
@@ -536,9 +539,16 @@ func extractFromTarball(ctx context.Context, tarballPath, destDirPath string, ca
 	if _, err := run(ctx, extractFileTimeout, "mkdir", "-p", destDirPath); err != nil {
 		return "", errors.Annotate(err, "extract from tarball: fail to create a destination directory %s", destDirPath).Err()
 	}
+	// Extend list of names for edge cases fo some old images.
+	newCandidates := make([]string, len(candidates))
+	for _, candidate := range candidates {
+		newCandidates = append(newCandidates, candidate)
+		newCandidates = append(newCandidates, fmt.Sprintf("./%s", candidate))
+	}
+	log.Debugf("File condidates for extraction: %s", newCandidates)
 	// Generate a list of all tarball files
 	tarballFiles := make(map[string]bool, 50)
-	cmd := fmt.Sprintf(tarballListTheFileGlob, tarballPath, strings.Join(candidates, " "))
+	cmd := fmt.Sprintf(tarballListTheFileGlob, tarballPath, strings.Join(newCandidates, " "))
 	out, err := run(ctx, extractFileTimeout, cmd)
 	if err != nil {
 		log.Debugf("Fail with error: %s", err)
@@ -548,11 +558,12 @@ func extractFromTarball(ctx context.Context, tarballPath, destDirPath string, ca
 		tarballFiles[fn] = true
 	}
 	// Check if image candidates are in the list of tarball files.
-	for _, cf := range candidates {
+	for _, cf := range newCandidates {
 		if !tarballFiles[cf] {
-			log.Debugf("Extract from tarball: candidate file %q is not in tarball.", cf)
+			log.Debugf("Extract candidate file %q from tarball:  is not in tarball.", cf)
 			continue
 		}
+		log.Debugf("Extract candidate file %q from tarball: starting.", cf)
 		cmd := fmt.Sprintf(tarballExtractTheFileGlob, tarballPath, destDirPath, cf)
 		if _, err := run(ctx, extractFileTimeout, cmd); err != nil {
 			log.Debugf("Extract from tarball: candidate %q fail to be extracted from tarball.", cf)
