@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "14f52b8f_05d87198",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-10-07T20:46:55Z",
+      "side": 1,
+      "message": "Suggest to create a type for the range request, e.g.\n\n```\nfunc parseRange(rangeRequestHeader string) (range, error) {\n...\n}\n\ntype range struct{\n  lower, upper int\n}\n\nfunc (r *range) updateUpper(realSize int) {\n  r.upper \u003d math.Min(r.upper, realSize)\n}\n\nfunc (r *range) length() int{\n  return r.upper - r.lower + 1\n}\n\nfunc (r *range) formatContentRange(totalSize int) string {\n  return fmt.Sprintf(\"bytes %v-%v/%v\", r.lower, r.upper, totalSize)\n}\n```\n\nRegarding where to parse the range header, I will add inline comment.",
+      "revId": "2b5c8f5d2195282c453894260cec4a078ec45c76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6d782eeb_6c73a450",
         "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
         "patchSetId": 5
@@ -14,6 +31,98 @@
       "writtenOn": "2022-10-07T17:12:07Z",
       "side": 1,
       "message": "include range in ID if range exists",
+      "revId": "2b5c8f5d2195282c453894260cec4a078ec45c76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02813e1f_23991d24",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-10-07T20:46:55Z",
+      "side": 1,
+      "message": "You could add it as a code comment. The same to your other comments.",
+      "parentUuid": "6d782eeb_6c73a450",
+      "revId": "2b5c8f5d2195282c453894260cec4a078ec45c76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46cf6e2c_35981f5a",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-10-07T20:46:55Z",
+      "side": 1,
+      "message": "Can we do something like\n\n    if range :\u003d r.Header.Get(\"Range\"); range !\u003d \"\" {\n        id \u003d fmt.Sprintf(\"%s, %s\", id, range)\n    }\n    \nAlso, since you call `fmt.Sprintf`, then don\u0027t use \u0027+\u003d\u0027 to join strings.",
+      "revId": "2b5c8f5d2195282c453894260cec4a078ec45c76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47c2b4ff_170cb1fb",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-10-07T20:46:55Z",
+      "side": 1,
+      "message": "We can change the returns of this function to \u0027(gsObject, range, error)\u0027.\n\nThen we parse range header here\n\n```\nif range, err:\u003d parseRange(...); err!\u003dnil{\n  ...\n  return nil, nil, err\n}\n\nwriteHeaderAndStatusOK(gsAttrs, range, w)\n```",
+      "revId": "2b5c8f5d2195282c453894260cec4a078ec45c76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0dbb8b33_c3c0eaa5",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-10-07T20:46:55Z",
+      "side": 1,
+      "message": "With the changes above, we have `gsObject` and `range`, so it can be\n\n```\nif range !\u003d nil{\n  rc, err \u003d gsObject.NewRangeHeader(ctx, range.lower, range.length())\n} else {...}\n```",
+      "revId": "2b5c8f5d2195282c453894260cec4a078ec45c76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ecf9e5a1_63d91f6b",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-10-07T20:46:55Z",
+      "side": 1,
+      "message": "Instead of add an input of request, we can use `range` as an input, so\n\n```\nif range !\u003dnil{\n  w.Header().Set(\"content-range\", range.formatContentRange())\n  w.Header().Set(\"content-length\", range.length())\n  w.WriteHeader(http.StatusPartialContent)\n}\n```",
+      "range": {
+        "startLine": 189,
+        "startChar": 58,
+        "endLine": 189,
+        "endChar": 73
+      },
       "revId": "2b5c8f5d2195282c453894260cec4a078ec45c76",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -53,6 +162,138 @@
         "startChar": 18,
         "endLine": 201,
         "endChar": 31
+      },
+      "revId": "2b5c8f5d2195282c453894260cec4a078ec45c76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "289ecda1_8533aead",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-10-07T20:46:55Z",
+      "side": 1,
+      "message": "Make this function as a constructor of the type `range`.",
+      "revId": "2b5c8f5d2195282c453894260cec4a078ec45c76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68732d5f_4ae3edf7",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-10-07T20:46:55Z",
+      "side": 1,
+      "message": "The error message can be more user friendly, e.g.\n\n    fmt.Errorf(\"%q not in format of \u0027bytes\u003d\u003cstart\u003e-\u003cend\u003e\u0027\", s)",
+      "range": {
+        "startLine": 245,
+        "startChar": 35,
+        "endLine": 245,
+        "endChar": 55
+      },
+      "revId": "2b5c8f5d2195282c453894260cec4a078ec45c76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "019a0133_4fb4e0eb",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-10-07T20:46:55Z",
+      "side": 1,
+      "message": "We should return zero value explicitly in case of errors, i.e.\n\n    return 0, 0, fmt.Errorf(...)",
+      "range": {
+        "startLine": 245,
+        "startChar": 9,
+        "endLine": 245,
+        "endChar": 21
+      },
+      "revId": "2b5c8f5d2195282c453894260cec4a078ec45c76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6be53a2f_cdd1a010",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-10-07T20:46:55Z",
+      "side": 1,
+      "message": "Try to make it more friendly, e.g. `fmt.Errorf(\"lower value %q is not a positive integer\", s[6:1])`",
+      "range": {
+        "startLine": 249,
+        "startChar": 35,
+        "endLine": 249,
+        "endChar": 54
+      },
+      "revId": "2b5c8f5d2195282c453894260cec4a078ec45c76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82d40125_167c162f",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-10-07T20:46:55Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 253,
+        "startChar": 35,
+        "endLine": 253,
+        "endChar": 54
+      },
+      "revId": "2b5c8f5d2195282c453894260cec4a078ec45c76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5cbd4681_532ecbe2",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-10-07T20:46:55Z",
+      "side": 1,
+      "message": "Similar to others, try to make it like `fmt.Errorf(\"lower value %d cannot bigger than upper value %d\", lower, upper)`",
+      "range": {
+        "startLine": 256,
+        "startChar": 35,
+        "endLine": 256,
+        "endChar": 62
       },
       "revId": "2b5c8f5d2195282c453894260cec4a078ec45c76",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
