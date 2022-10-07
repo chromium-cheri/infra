@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f94d702_e914687f",
+        "filename": "appengine/findit/handlers/code_coverage/test/export_incremental_coverage_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1423280
+      },
+      "writtenOn": "2022-10-07T19:36:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c7d8e739_ffe8170a",
+      "range": {
+        "startLine": 1,
+        "startChar": 12,
+        "endLine": 1,
+        "endChar": 16
+      },
+      "revId": "5428d966099aa84283c518968705bee8d2f0cbd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3b0aca05_347517a7",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fc5b5ea_0d817e94",
+        "filename": "appengine/findit/services/code_coverage/incremental_coverage.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1423280
+      },
+      "writtenOn": "2022-10-07T19:36:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b0aca05_347517a7",
+      "range": {
+        "startLine": 1,
+        "startChar": 12,
+        "endLine": 1,
+        "endChar": 16
+      },
+      "revId": "5428d966099aa84283c518968705bee8d2f0cbd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "801c2e14_7fbe26e2",
@@ -77,6 +125,30 @@
       "writtenOn": "2022-10-07T18:40:28Z",
       "side": 1,
       "message": "ditto.",
+      "range": {
+        "startLine": 1,
+        "startChar": 12,
+        "endLine": 1,
+        "endChar": 16
+      },
+      "revId": "5428d966099aa84283c518968705bee8d2f0cbd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0642c3c3_bf06a452",
+        "filename": "appengine/findit/services/code_coverage/test/incremental_coverage_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1423280
+      },
+      "writtenOn": "2022-10-07T19:36:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "801c2e14_7fbe26e2",
       "range": {
         "startLine": 1,
         "startChar": 12,
