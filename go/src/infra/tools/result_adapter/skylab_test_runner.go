@@ -10,11 +10,17 @@ import (
 	"fmt"
 	"html"
 	"io"
+	"strings"
 	"time"
 
 	pb "go.chromium.org/luci/resultdb/proto/v1"
 	sinkpb "go.chromium.org/luci/resultdb/sink/proto/v1"
 	"google.golang.org/protobuf/types/known/timestamppb"
+)
+
+const (
+	// Failure reason prefix for unexpected skip test result.
+	UnexpectedSkipFailureReasonPrefix = "[UNEXPECTED SKIP]"
 )
 
 // Following CrOS test_runner's convention, test_case represents a single test
@@ -55,9 +61,23 @@ func (r *TestRunnerResult) ToProtos(ctx context.Context) ([]*sinkpb.TestResult, 
 		status := genTestCaseStatus(c)
 		tr := &sinkpb.TestResult{
 			TestId: c.Name,
-			// Phosphorus treats any status other than PASS as a failure.
-			// http://cs/chromeos_public/infra/recipes/recipe_modules/dut_interface/phosphorus_results.py?l=100
-			Expected: status == pb.TestStatus_PASS,
+			// Sets the ResultId the same as TestId so that a subsequent call
+			// from the same invocation can update the existing test result
+			// instead of inserting a new test result. In other words, retries
+			// of the test in the same invocation won't be recorded in ResultDB.
+			//
+			// This behavior is intended for test_runner build in both CFT and
+			// Non-CFT cases. Even if test retries happen, they are done in the
+			// test execution and only the last try's results will be reported
+			// to test_runner, so test_runner can only see and upload the final
+			// results to ResultDB.
+			//
+			// For example, test_runner build can upload an initial result for
+			// each test before the test execution first and then update it with
+			// the final status after the test execution.
+			ResultId: c.Name,
+			// The status is expected if the test passed or was skipped expectedly.
+			Expected: status == pb.TestStatus_PASS || isExpectedSkipStatus(c),
 			Status:   status,
 		}
 		if c.HumanReadableSummary != "" {
@@ -81,7 +101,7 @@ func (r *TestRunnerResult) ToProtos(ctx context.Context) ([]*sinkpb.TestResult, 
 	return ret, nil
 }
 
-// Convert a TestCase Verdict into a ResultSink Status.
+// Converts a TestCase Verdict into a ResultSink Status.
 func genTestCaseStatus(c TestRunnerTestCase) pb.TestStatus {
 	if c.Verdict == "VERDICT_PASS" {
 		return pb.TestStatus_PASS
@@ -93,4 +113,13 @@ func genTestCaseStatus(c TestRunnerTestCase) pb.TestStatus {
 		return pb.TestStatus_ABORT
 	}
 	return pb.TestStatus_FAIL
+}
+
+// Checks if the test was skipped expectedly. If a skip test contains failure
+// reason for incomplete test run or initial test result, it's skipped
+// unexpectedly.
+func isExpectedSkipStatus(c TestRunnerTestCase) bool {
+	status := genTestCaseStatus(c)
+	failureReason := c.HumanReadableSummary
+	return status == pb.TestStatus_SKIP && !strings.HasPrefix(strings.ToUpper(failureReason), UnexpectedSkipFailureReasonPrefix)
 }
