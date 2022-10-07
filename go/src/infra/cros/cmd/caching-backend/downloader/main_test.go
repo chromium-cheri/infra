@@ -297,7 +297,8 @@ func TestWriteHeaderAndStatusOK(t *testing.T) {
 		CRC32C:      uint32(123),
 	}
 	w := httptest.NewRecorder()
-	writeHeaderAndStatusOK(objAttrs, w)
+	r := httptest.NewRequest("GET", "http://testrequest", nil)
+	writeHeaderAndStatusOK(objAttrs, r, w)
 	wantResponseWriterHeaders := []struct {
 		header string
 		want   string
@@ -559,6 +560,13 @@ func (c *fakeGSObject) NewReader(ctx context.Context) (io.ReadCloser, error) {
 		return nil, fmt.Errorf("storage: object doesn't exist")
 	}
 	return io.NopCloser(strings.NewReader(c.content)), nil
+}
+
+func (c *fakeGSObject) NewRangeReader(ctx context.Context, offset, length int64) (io.ReadCloser, error) {
+	if !c.exists {
+		return nil, fmt.Errorf("storage: object doesn't exist")
+	}
+	return io.NopCloser(strings.NewReader(c.content[offset : offset+length+1])), nil
 }
 
 type fakeGSClient struct {
