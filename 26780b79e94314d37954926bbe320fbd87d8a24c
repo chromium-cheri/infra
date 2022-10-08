@@ -22,6 +22,30 @@
       },
       "revId": "26780b79e94314d37954926bbe320fbd87d8a24c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9418df7_80925b6f",
+        "filename": "go/src/infra/cmd/gaedeploy/cmdmodule.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-10-08T03:09:49Z",
+      "side": 1,
+      "message": "It breaks the alignment of \":   %s\" strings. Unacceptable.",
+      "parentUuid": "dd1166de_555fe0dd",
+      "range": {
+        "startLine": 116,
+        "startChar": 22,
+        "endLine": 116,
+        "endChar": 27
+      },
+      "revId": "26780b79e94314d37954926bbe320fbd87d8a24c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
