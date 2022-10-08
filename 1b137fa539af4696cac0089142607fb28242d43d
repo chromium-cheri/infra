@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "559be80d_127212eb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-10-08T02:56:36Z",
+      "side": 1,
+      "message": "I believe that python doesn\u0027t even need this change? By default ndb will keep unknown properties in a hidden field.",
+      "revId": "1b137fa539af4696cac0089142607fb28242d43d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
