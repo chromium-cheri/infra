@@ -16,6 +16,40 @@
       "message": "My only comment would be to be cognizant of the logging load itself — I/O + space for storage. I can\u0027t do the analysis because now aware enough.",
       "revId": "6d01a58ad6727619ada116f1b969db268f566115",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4e9f4c9_ac2e9fdd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-10-10T19:25:10Z",
+      "side": 1,
+      "message": "LGTM % comment",
+      "revId": "6d01a58ad6727619ada116f1b969db268f566115",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a83df87_92ccd0aa",
+        "filename": "go/src/infra/cros/karte/internal/frontend/action_range_persister.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-10-10T19:25:10Z",
+      "side": 1,
+      "message": "nit: if possible add information what is the next batch size will.",
+      "revId": "6d01a58ad6727619ada116f1b969db268f566115",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
