@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "97b2a4f7_6c635516",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-10-10T21:40:12Z",
+      "side": 1,
+      "message": "No cannot test this yet. This is API change for scheduler. I can only add tests for the scheduler CL",
+      "parentUuid": "b253fc1e_b48ea894",
+      "revId": "2c625bc8869ed215d29f4db96f8316e783b1f1a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "046b73dd_85881a1b",
         "filename": "recipes/README.recipes.md",
         "patchSetId": 8
@@ -31,6 +49,30 @@
       "writtenOn": "2022-10-04T19:06:24Z",
       "side": 1,
       "message": "Delete space",
+      "range": {
+        "startLine": 1264,
+        "startChar": 0,
+        "endLine": 1264,
+        "endChar": 4
+      },
+      "revId": "2c625bc8869ed215d29f4db96f8316e783b1f1a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab6b7fa0_37987df8",
+        "filename": "recipes/README.recipes.md",
+        "patchSetId": 8
+      },
+      "lineNbr": 1264,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-10-10T21:40:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "046b73dd_85881a1b",
       "range": {
         "startLine": 1264,
         "startChar": 0,
@@ -66,6 +108,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a20beba3_21eb9f06",
+        "filename": "recipes/recipe_modules/windows_scripts_executor/sources.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-10-10T21:40:12Z",
+      "side": 1,
+      "message": "Doesn\u0027t work 😞",
+      "parentUuid": "56bdaf09_66133fb5",
+      "range": {
+        "startLine": 64,
+        "startChar": 24,
+        "endLine": 64,
+        "endChar": 65
+      },
+      "revId": "2c625bc8869ed215d29f4db96f8316e783b1f1a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "80a7cf7e_0ad944e4",
         "filename": "recipes/recipe_modules/windows_scripts_executor/sources.py",
         "patchSetId": 8
@@ -77,6 +143,30 @@
       "writtenOn": "2022-10-04T19:06:24Z",
       "side": 1,
       "message": "Is there a default case? Or are those two the only ones?",
+      "range": {
+        "startLine": 145,
+        "startChar": 2,
+        "endLine": 145,
+        "endChar": 29
+      },
+      "revId": "2c625bc8869ed215d29f4db96f8316e783b1f1a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ca01686_058ea833",
+        "filename": "recipes/recipe_modules/windows_scripts_executor/sources.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-10-10T21:40:12Z",
+      "side": 1,
+      "message": "Yeah. https://source.corp.google.com/chromium_infra/recipes/recipes/windows_image_builder/dest.proto",
+      "parentUuid": "80a7cf7e_0ad944e4",
       "range": {
         "startLine": 145,
         "startChar": 2,
