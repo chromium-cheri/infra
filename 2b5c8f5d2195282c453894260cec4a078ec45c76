@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1d27afd_74803fa0",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-10-10T22:01:48Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "14f52b8f_05d87198",
+      "revId": "2b5c8f5d2195282c453894260cec4a078ec45c76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6d782eeb_6c73a450",
@@ -70,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "726fe5e0_53a2baea",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-10-10T22:01:48Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "46cf6e2c_35981f5a",
+      "revId": "2b5c8f5d2195282c453894260cec4a078ec45c76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "47c2b4ff_170cb1fb",
@@ -87,6 +123,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "65fdf482_20d4a93d",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-10-10T22:01:48Z",
+      "side": 1,
+      "message": "instead of returning range, I chose to passing range down from top, since range is parsed at the beginning of downloadHandler.",
+      "parentUuid": "47c2b4ff_170cb1fb",
+      "revId": "2b5c8f5d2195282c453894260cec4a078ec45c76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0dbb8b33_c3c0eaa5",
@@ -100,6 +154,24 @@
       "writtenOn": "2022-10-07T20:46:55Z",
       "side": 1,
       "message": "With the changes above, we have `gsObject` and `range`, so it can be\n\n```\nif range !\u003d nil{\n  rc, err \u003d gsObject.NewRangeHeader(ctx, range.lower, range.length())\n} else {...}\n```",
+      "revId": "2b5c8f5d2195282c453894260cec4a078ec45c76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3dcd5a33_c8717e28",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-10-10T22:01:48Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0dbb8b33_c3c0eaa5",
       "revId": "2b5c8f5d2195282c453894260cec4a078ec45c76",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -127,6 +199,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8e29cf4_c4c917cf",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-10-10T22:01:48Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ecf9e5a1_63d91f6b",
+      "range": {
+        "startLine": 189,
+        "startChar": 58,
+        "endLine": 189,
+        "endChar": 73
+      },
+      "revId": "2b5c8f5d2195282c453894260cec4a078ec45c76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f828bbc7_f9b97be4",
@@ -140,6 +236,24 @@
       "writtenOn": "2022-10-07T17:12:07Z",
       "side": 1,
       "message": "upper is last byte if requested upper is larger than the file size",
+      "revId": "2b5c8f5d2195282c453894260cec4a078ec45c76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c257bef_cb92cbcf",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-10-10T22:01:48Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f828bbc7_f9b97be4",
       "revId": "2b5c8f5d2195282c453894260cec4a078ec45c76",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -167,6 +281,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "936c1667_237d0fbf",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-10-10T22:01:48Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5960a42b_0fe73c7c",
+      "range": {
+        "startLine": 201,
+        "startChar": 18,
+        "endLine": 201,
+        "endChar": 31
+      },
+      "revId": "2b5c8f5d2195282c453894260cec4a078ec45c76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "289ecda1_8533aead",
@@ -180,6 +318,24 @@
       "writtenOn": "2022-10-07T20:46:55Z",
       "side": 1,
       "message": "Make this function as a constructor of the type `range`.",
+      "revId": "2b5c8f5d2195282c453894260cec4a078ec45c76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59718d15_d05f509b",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-10-10T22:01:48Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "289ecda1_8533aead",
       "revId": "2b5c8f5d2195282c453894260cec4a078ec45c76",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -230,6 +386,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "25ed72f4_a3f715cf",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-10-10T22:01:48Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "68732d5f_4ae3edf7",
+      "range": {
+        "startLine": 245,
+        "startChar": 35,
+        "endLine": 245,
+        "endChar": 55
+      },
+      "revId": "2b5c8f5d2195282c453894260cec4a078ec45c76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e832b9f_5c42211a",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-10-10T22:01:48Z",
+      "side": 1,
+      "message": "Ack.  Returning nil byteRange pointer if there is error.",
+      "parentUuid": "019a0133_4fb4e0eb",
+      "range": {
+        "startLine": 245,
+        "startChar": 9,
+        "endLine": 245,
+        "endChar": 21
+      },
+      "revId": "2b5c8f5d2195282c453894260cec4a078ec45c76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6be53a2f_cdd1a010",
@@ -243,6 +447,30 @@
       "writtenOn": "2022-10-07T20:46:55Z",
       "side": 1,
       "message": "Try to make it more friendly, e.g. `fmt.Errorf(\"lower value %q is not a positive integer\", s[6:1])`",
+      "range": {
+        "startLine": 249,
+        "startChar": 35,
+        "endLine": 249,
+        "endChar": 54
+      },
+      "revId": "2b5c8f5d2195282c453894260cec4a078ec45c76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f63f9c1f_a666f063",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-10-10T22:01:48Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6be53a2f_cdd1a010",
       "range": {
         "startLine": 249,
         "startChar": 35,
@@ -276,6 +504,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b8d8a0e_a0239e7c",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-10-10T22:01:48Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "82d40125_167c162f",
+      "range": {
+        "startLine": 253,
+        "startChar": 35,
+        "endLine": 253,
+        "endChar": 54
+      },
+      "revId": "2b5c8f5d2195282c453894260cec4a078ec45c76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5cbd4681_532ecbe2",
@@ -289,6 +541,30 @@
       "writtenOn": "2022-10-07T20:46:55Z",
       "side": 1,
       "message": "Similar to others, try to make it like `fmt.Errorf(\"lower value %d cannot bigger than upper value %d\", lower, upper)`",
+      "range": {
+        "startLine": 256,
+        "startChar": 35,
+        "endLine": 256,
+        "endChar": 62
+      },
+      "revId": "2b5c8f5d2195282c453894260cec4a078ec45c76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "218e325d_9da14825",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-10-10T22:01:48Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5cbd4681_532ecbe2",
       "range": {
         "startLine": 256,
         "startChar": 35,
