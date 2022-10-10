@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "27a07c08_880bf5b0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2022-10-10T21:57:50Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "97b2a4f7_6c635516",
+      "revId": "2c625bc8869ed215d29f4db96f8316e783b1f1a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "046b73dd_85881a1b",
@@ -130,6 +148,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6477b6d_1cfbb7fe",
+        "filename": "recipes/recipe_modules/windows_scripts_executor/sources.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2022-10-10T21:57:50Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a20beba3_21eb9f06",
+      "range": {
+        "startLine": 64,
+        "startChar": 24,
+        "endLine": 64,
+        "endChar": 65
+      },
+      "revId": "2c625bc8869ed215d29f4db96f8316e783b1f1a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "80a7cf7e_0ad944e4",
@@ -167,6 +209,30 @@
       "side": 1,
       "message": "Yeah. https://source.corp.google.com/chromium_infra/recipes/recipes/windows_image_builder/dest.proto",
       "parentUuid": "80a7cf7e_0ad944e4",
+      "range": {
+        "startLine": 145,
+        "startChar": 2,
+        "endLine": 145,
+        "endChar": 29
+      },
+      "revId": "2c625bc8869ed215d29f4db96f8316e783b1f1a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0700e87_e8854e6f",
+        "filename": "recipes/recipe_modules/windows_scripts_executor/sources.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2022-10-10T21:57:50Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1ca01686_058ea833",
       "range": {
         "startLine": 145,
         "startChar": 2,
