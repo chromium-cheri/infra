@@ -1,0 +1,205 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "961d36f5_a161d65d",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-10-10T20:07:23Z",
+      "side": 1,
+      "message": "Missed `type` field here?",
+      "range": {
+        "startLine": 129,
+        "startChar": 23,
+        "endLine": 129,
+        "endChar": 24
+      },
+      "revId": "0e677e890fab471775364c2770bf2c5f0ae8adff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64e9f4fa_3747c1d8",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-10-10T20:07:23Z",
+      "side": 1,
+      "message": "Metric is not logging/tracing, so I don\u0027t think we need to instrument the code here.",
+      "revId": "0e677e890fab471775364c2770bf2c5f0ae8adff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9bee184d_654dfab8",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 526,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-10-10T20:07:23Z",
+      "side": 1,
+      "message": "The term of skylab should refer to the drone architecture based on Swarming. Caching should not have relationship with skylab. Maybe you could rename the metrics to `chromeos/fleet/caching-backend/...\u0027.",
+      "range": {
+        "startLine": 526,
+        "startChar": 41,
+        "endLine": 526,
+        "endChar": 47
+      },
+      "revId": "0e677e890fab471775364c2770bf2c5f0ae8adff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa2b6662_d4a65565",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 526,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-10-10T20:07:23Z",
+      "side": 1,
+      "message": "Not sure what the count is for? request? or something else?",
+      "range": {
+        "startLine": 526,
+        "startChar": 75,
+        "endLine": 526,
+        "endChar": 80
+      },
+      "revId": "0e677e890fab471775364c2770bf2c5f0ae8adff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c281f9ae_12cbb205",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 526,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-10-10T20:07:23Z",
+      "side": 1,
+      "message": "The count metric seems redundant since we can count the metric like \u0027data_download\u0027 to know the count of requests. (count it, not sum it which tells us the total bytes)",
+      "range": {
+        "startLine": 526,
+        "startChar": 1,
+        "endLine": 526,
+        "endChar": 10
+      },
+      "revId": "0e677e890fab471775364c2770bf2c5f0ae8adff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b75c218_b4697dc9",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 529,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-10-10T20:07:23Z",
+      "side": 1,
+      "message": "I think I see what you want to do. IIUC, we could use two fields, one is \"http_method\" (whose values can be \u0027GET\u0027, \u0027HEAD\u0027, etc.) and another is \"rpc\" (whose values can be \u0027download\u0027, \u0027extract\u0027 etc.)",
+      "range": {
+        "startLine": 529,
+        "startChar": 16,
+        "endLine": 529,
+        "endChar": 20
+      },
+      "revId": "0e677e890fab471775364c2770bf2c5f0ae8adff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "197440ce_f7c42bc1",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 531,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-10-10T20:07:23Z",
+      "side": 1,
+      "message": "Keep consistent of \"-\" and \"_\" in the metric name.",
+      "range": {
+        "startLine": 531,
+        "startChar": 91,
+        "endLine": 531,
+        "endChar": 92
+      },
+      "revId": "0e677e890fab471775364c2770bf2c5f0ae8adff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3125799c_d05cfe45",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 535,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-10-10T20:07:23Z",
+      "side": 1,
+      "message": "Can we re-use the HTTP status code as the field of \"status\"?",
+      "range": {
+        "startLine": 535,
+        "startChar": 8,
+        "endLine": 535,
+        "endChar": 14
+      },
+      "revId": "0e677e890fab471775364c2770bf2c5f0ae8adff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a02d9b39_136adcfa",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 567,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-10-10T20:07:23Z",
+      "side": 1,
+      "message": "Not needed per our discussion.",
+      "range": {
+        "startLine": 564,
+        "startChar": 0,
+        "endLine": 567,
+        "endChar": 3
+      },
+      "revId": "0e677e890fab471775364c2770bf2c5f0ae8adff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
