@@ -104,7 +104,7 @@ See: [Monorail Triage Guide](doc/triage.md).
 
 ## Release process
 
-See: [Monorail Deployment](doc/deployment.md)
+See: [Monorail Deployment](https://g3doc.corp.google.com/company/teams/chrome/ops/core_infra/workflow/monorail/releases.md?cl=head#howto)
 
 # User guide
 
