@@ -6,6 +6,7 @@ package spec
 import (
 	"embed"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"io/fs"
 	"net/url"
@@ -192,6 +193,10 @@ type createParser struct {
 	create *Spec_Create
 }
 
+var (
+	ErrPackageNotAvailable = errors.New("package not available on the target platform")
+)
+
 // Merge create specs for the host platform. Return a parser with the merged
 // spec.
 func newCreateParser(host string, creates []*Spec_Create) (*createParser, error) {
@@ -217,7 +222,7 @@ func newCreateParser(host string, creates []*Spec_Create) (*createParser, error)
 	}
 
 	if p.create == nil || p.create.GetUnsupported() == true {
-		return nil, fmt.Errorf("package not available on %s", host)
+		return nil, ErrPackageNotAvailable
 	}
 
 	return p, nil

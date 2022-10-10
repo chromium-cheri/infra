@@ -74,7 +74,7 @@ func TestBuildPackagesFromSpec(t *testing.T) {
 			BuildFunc: mockBuild.Build,
 		}
 
-		Convey("Build packages", func() {
+		Convey("Build ninja", func() {
 			pkg, err := b.Add(ctx, "tools/ninja")
 			So(err, ShouldBeNil)
 			err = b.BuildAll(ctx)
@@ -135,6 +135,43 @@ func TestBuildPackagesFromSpec(t *testing.T) {
 			So(drv.Name, ShouldEqual, "ninja")
 			So(drv.Platform, ShouldEqual, buildPlatform.String())
 			So(builtins.GetEnv("_3PP_PLATFORM", drv.Env), ShouldEqual, cipdPlatform)
+		})
+	})
+
+	Convey("Not available", t, func() {
+		buildPlatform := utilities.CurrentPlatform()
+		hostPlatform := utilities.NewPlatform("unknown", "unknown")
+		cipdPlatform := "unknown-unknown"
+
+		mockBuild := NewMockBuild()
+		mockStorage := NewMockStorage()
+		b := &PackageBuilder{
+			Storage: mockStorage,
+			Platforms: cipkg.Platforms{
+				Build:  buildPlatform,
+				Host:   hostPlatform,
+				Target: hostPlatform,
+			},
+			CIPDTarget:        cipdPlatform,
+			SpecLoader:        loader,
+			BuildTempDir:      buildTemp,
+			DerivationBuilder: utilities.NewBuilder(mockStorage),
+
+			BuildFunc: mockBuild.Build,
+		}
+
+		// Ninja has a create section available on all platform.
+		Convey("Build ninja", func() {
+			_, err := b.Add(ctx, "tools/ninja")
+			So(err, ShouldNotBeNil)
+			So(err, ShouldNotEqual, spec.ErrPackageNotAvailable)
+		})
+
+		// Zlib is only available on linux and mac.
+		Convey("Build zlib", func() {
+			_, err := b.Add(ctx, "static_libs/zlib")
+			So(err, ShouldNotBeNil)
+			So(err, ShouldEqual, spec.ErrPackageNotAvailable)
 		})
 	})
 }
