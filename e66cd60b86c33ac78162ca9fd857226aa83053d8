@@ -16,6 +16,24 @@
       "message": "I\u0027m confused by this line. What does it mean that the err is not equal to ErrPackageNotAvailable, but it \"Is\" ErrPackageNotAvailable?",
       "revId": "e66cd60b86c33ac78162ca9fd857226aa83053d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fab2a3b4_827cb2b9",
+        "filename": "go/src/infra/tools/pkgbuild/cmd/edge/main_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2022-10-11T02:53:51Z",
+      "side": 1,
+      "message": "Go support wrapping errors (https://go.dev/blog/go1.13-errors). That means your error may include an inner error (which may also include another inner error). `errors.Is` will check all layers and return true if any inner layer is the error provided.\n\nAt the same time equal is only checking the first layer.",
+      "parentUuid": "6c4e09c2_6c8e459b",
+      "revId": "e66cd60b86c33ac78162ca9fd857226aa83053d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
