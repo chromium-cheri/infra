@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a4f7fd9_e75c1d21",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2022-10-11T23:54:40Z",
+      "side": 1,
+      "message": "Blocking from push because of b/253105058. Going to add in batching so that this does DOS the system.",
+      "revId": "32271952ca658d4ddba804b4067f912daaf58342",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
