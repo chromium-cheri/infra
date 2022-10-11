@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1993e53a_4c4e44c5",
+        "filename": "go/src/infra/cros/recovery/internal/execs/rpm/rpm_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-10-11T19:27:56Z",
+      "side": 1,
+      "message": "yes, that also will work. I am happy that we started using power of engine :)",
+      "parentUuid": "6b9b97cf_b611a098",
+      "range": {
+        "startLine": 54,
+        "startChar": 1,
+        "endLine": 56,
+        "endChar": 2
+      },
+      "revId": "84119bdadbc0c2c71096b86683996fddc363e9e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5834fb7f_44264f8c",
         "filename": "go/src/infra/cros/recovery/internal/execs/rpm/rpm_execs.go",
         "patchSetId": 1
