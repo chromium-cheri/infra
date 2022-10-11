@@ -6,12 +6,17 @@ package rpm
 
 import (
 	"context"
+	"time"
 
 	"go.chromium.org/luci/common/errors"
 
 	"infra/cros/recovery/internal/execs"
 	"infra/cros/recovery/internal/log"
 	"infra/cros/recovery/tlw"
+)
+
+const (
+	rpmPowerCycleDefaultInterval = 15
 )
 
 // hasRpmInfoExec verifies if rpm info is present for DUT.
@@ -27,11 +32,29 @@ func hasRpmInfoExec(ctx context.Context, info *execs.ExecInfo) error {
 }
 
 // rpmPowerCycleExec performs power cycle the device by RPM.
+// This function use RPM service built-in cycle interface which has an 5 seconds interval between power state change.
 func rpmPowerCycleExec(ctx context.Context, info *execs.ExecInfo) error {
 	if err := info.RPMAction(ctx, info.GetDut().Name, info.GetChromeos().GetRpmOutlet(), tlw.RunRPMActionRequest_CYCLE); err != nil {
 		return errors.Annotate(err, "rpm power cycle").Err()
 	}
 	log.Debugf(ctx, "RPM power cycle finished with success.")
+	return nil
+}
+
+// rpmPowerCycleWithSleepExec performs power cycle the device by RPM with customized interval.
+// This function calls RPM service OFF and ON interface separately with a customized interval args in between.
+func rpmPowerCycleWithIntervalExec(ctx context.Context, info *execs.ExecInfo) error {
+	actionArgs := info.GetActionArgs(ctx)
+	interval := actionArgs.AsInt(ctx, "interval", rpmPowerCycleDefaultInterval)
+	log.Debugf(ctx, "Power cycling through RPM with %d seconds interval.", interval)
+	if err := info.RPMAction(ctx, info.GetDut().Name, info.GetChromeos().GetRpmOutlet(), tlw.RunRPMActionRequest_OFF); err != nil {
+		return errors.Annotate(err, "rpm power cycle with interval").Err()
+	}
+	time.Sleep(time.Duration(interval))
+	if err := info.RPMAction(ctx, info.GetDut().Name, info.GetChromeos().GetRpmOutlet(), tlw.RunRPMActionRequest_ON); err != nil {
+		return errors.Annotate(err, "rpm power cycle with interval").Err()
+	}
+	log.Debugf(ctx, "RPM power cycle with interval finished with success.")
 	return nil
 }
 
@@ -58,4 +81,5 @@ func init() {
 	execs.Register("rpm_power_cycle", rpmPowerCycleExec)
 	execs.Register("rpm_power_off", rpmPowerOffExec)
 	execs.Register("rpm_power_on", rpmPowerOnExec)
+	execs.Register("rpm_power_cycke_with_interval", rpmPowerCycleWithIntervalExec)
 }
