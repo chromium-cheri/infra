@@ -34,6 +34,24 @@
       "parentUuid": "6c4e09c2_6c8e459b",
       "revId": "e66cd60b86c33ac78162ca9fd857226aa83053d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94c4f6c2_54c30720",
+        "filename": "go/src/infra/tools/pkgbuild/cmd/edge/main_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-10-11T02:57:15Z",
+      "side": 1,
+      "message": "Ah, interesting. I don\u0027t find the naming all that intuitive but nobody asked me :-)",
+      "parentUuid": "fab2a3b4_827cb2b9",
+      "revId": "e66cd60b86c33ac78162ca9fd857226aa83053d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
