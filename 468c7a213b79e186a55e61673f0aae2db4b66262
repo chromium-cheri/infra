@@ -1,0 +1,170 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76e7e895_ab665fc7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-10-11T23:41:49Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "468c7a213b79e186a55e61673f0aae2db4b66262",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08cf4cb5_31181ebe",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/cache/cache.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-10-11T23:41:49Z",
+      "side": 1,
+      "message": "s/slice/map/.  IIUC the map should also not be mutated.",
+      "range": {
+        "startLine": 25,
+        "startChar": 4,
+        "endLine": 25,
+        "endChar": 13
+      },
+      "revId": "468c7a213b79e186a55e61673f0aae2db4b66262",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ceb2d26f_a97c2440",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/cache/cache.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-10-11T23:41:49Z",
+      "side": 1,
+      "message": "nit s/By/From/ more natural English I think",
+      "range": {
+        "startLine": 31,
+        "startChar": 5,
+        "endLine": 31,
+        "endChar": 7
+      },
+      "revId": "468c7a213b79e186a55e61673f0aae2db4b66262",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f7620d6_8a747cf1",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/cache/cache_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-10-11T23:41:49Z",
+      "side": 1,
+      "message": "nit: machineZone or hostZone?",
+      "range": {
+        "startLine": 20,
+        "startChar": 1,
+        "endLine": 20,
+        "endChar": 8
+      },
+      "revId": "468c7a213b79e186a55e61673f0aae2db4b66262",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ff3cbb3_dabe887d",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/cache/cache_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-10-11T23:41:49Z",
+      "side": 1,
+      "message": "There are better alternatives than initializing empty maps for every mock env.\n\nYou can make the method return a map if nil.  Or you can just return a nil.  nil maps function the same as empty maps as long as you only read and not write, and users shouldn\u0027t be writing because of the interface API.",
+      "revId": "468c7a213b79e186a55e61673f0aae2db4b66262",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e3de89f_f885bf71",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/cache/ufsenv.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-10-11T23:41:49Z",
+      "side": 1,
+      "message": "nit: move this up so that the public methods for ufsEnv are all together.\n\nHaving public method, public method, private refresh method, public method is less expected for reader",
+      "revId": "468c7a213b79e186a55e61673f0aae2db4b66262",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45a12307_63ad31a3",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/cache/ufsenv.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-10-11T23:41:49Z",
+      "side": 1,
+      "message": "you don\u0027t need to convert to string to compare since the base type is still string.\n\nhttps://go.dev/play/p/rQTxIGgLEgS",
+      "range": {
+        "startLine": 190,
+        "startChar": 64,
+        "endLine": 190,
+        "endChar": 65
+      },
+      "revId": "468c7a213b79e186a55e61673f0aae2db4b66262",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a584a22_fd179628",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/cache/ufsenv.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-10-11T23:41:49Z",
+      "side": 1,
+      "message": "Do you need stable sort?  regular sort is theoretically better performance and doesn\u0027t confuse the user whether stable sort makes a difference.",
+      "range": {
+        "startLine": 190,
+        "startChar": 7,
+        "endLine": 190,
+        "endChar": 18
+      },
+      "revId": "468c7a213b79e186a55e61673f0aae2db4b66262",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
