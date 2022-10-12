@@ -16,12 +16,17 @@ import (
 	"infra/cros/recovery/internal/execs"
 	"infra/cros/recovery/internal/execs/servo/topology"
 	"infra/cros/recovery/internal/log"
+	"infra/cros/recovery/internal/retry"
 	"infra/cros/recovery/logger/metrics"
 
 	timestamppb "google.golang.org/protobuf/types/known/timestamppb"
 )
 
 func servoUSBHasCROSStableImageExec(ctx context.Context, info *execs.ExecInfo) error {
+	// This is the max number of times we'll try fetching the usb-key path
+	const servodUSBKeyPathReadRetryLimit = 10
+	// This is the max number of times we'll try reading the ChromeOS image
+	const servodReadCROSImageRetryLimit = 3
 	sv, err := info.Versioner().Cros(ctx, info.GetDut().Name)
 	if err != nil {
 		return errors.Annotate(err, "servo usb-key has cros stable image").Err()
@@ -34,15 +39,25 @@ func servoUSBHasCROSStableImageExec(ctx context.Context, info *execs.ExecInfo) e
 	if sh.GetName() == "" {
 		return errors.Reason("servo usb-key has cros stable image: servo is not present as part of dut info").Err()
 	}
+	log.Debugf(ctx, "servo_usbkey_has_stable_image with retries\n")
 	run := info.NewRunner(sh.GetName())
 	servod := info.NewServod()
 	logger := info.NewLogger()
-	usbPath, err := servo.USBDrivePath(ctx, false, run, servod, logger)
-	if err != nil {
+	var usbPath, imageName string
+	var getUsbPath = func() (err error) {
+		usbPath, err = servo.USBDrivePath(ctx, false, run, servod, logger)
+		return err
+	}
+	var getImageName = func() (err error) {
+		imageName, err = servo.ChromeOSImageNameFromUSBDrive(ctx, usbPath, run, servod, logger)
+		return err
+	}
+	if err := retry.LimitCount(ctx, servodUSBKeyPathReadRetryLimit, 1*time.Second, getUsbPath, "get usb-key path"); err != nil {
+		log.Debugf(ctx, "Servo USB Has CROS Stable Image: could not get usb-key path despite trying %d times", servodUSBKeyPathReadRetryLimit)
 		return errors.Annotate(err, "servo usb-key has cros stable image").Err()
 	}
-	imageName, err := servo.ChromeOSImageNameFromUSBDrive(ctx, usbPath, run, servod, logger)
-	if err != nil {
+	if err := retry.LimitCount(ctx, servodReadCROSImageRetryLimit, 1*time.Second, getImageName, "get ChromeOS image name from usb"); err != nil {
+		log.Debugf(ctx, "Servo USB Has CROS Stable Image: could not read ChromeOS image name despite trying %d times", servodReadCROSImageRetryLimit)
 		return errors.Annotate(err, "servo usb-key has cros stable image").Err()
 	}
 	if strings.Contains(expectedImage, imageName) {
