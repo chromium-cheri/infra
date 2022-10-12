@@ -180,7 +180,8 @@ WITH
 			# which isn't in src.git.
 			# As of January 2021, this excludes ~2% of test results.
 			AND (
-				test_metadata.location.file_name NOT LIKE '%/third_party/%'
+				@ignoreFile
+				OR test_metadata.location.file_name NOT LIKE '%/third_party/%'
 				OR test_metadata.location.file_name LIKE '//third_party/blink/%'
 			)
 	),
