@@ -36,6 +36,46 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "71f8c2dd_c02e6391",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1367998
+      },
+      "writtenOn": "2022-10-12T23:39:01Z",
+      "side": 1,
+      "message": "foobar in box",
+      "revId": "08f4023d22c66b6fd45496083d11cf0c10e9c81a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "738fc038_264fd018",
+        "filename": "recipes/recipes/update_submodules_mirror.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1367998
+      },
+      "writtenOn": "2022-10-12T23:39:01Z",
+      "side": 1,
+      "message": "foobar1",
+      "range": {
+        "startLine": 71,
+        "startChar": 21,
+        "endLine": 72,
+        "endChar": 9
+      },
+      "revId": "08f4023d22c66b6fd45496083d11cf0c10e9c81a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "af98f001_1bc1ab8d",
@@ -97,6 +137,30 @@
       "side": 1,
       "message": "lgtm testf",
       "parentUuid": "e8933d18_2dcd498b",
+      "range": {
+        "startLine": 80,
+        "startChar": 11,
+        "endLine": 80,
+        "endChar": 20
+      },
+      "revId": "08f4023d22c66b6fd45496083d11cf0c10e9c81a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ec85e24_350a05a2",
+        "filename": "recipes/recipes/update_submodules_mirror.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1367998
+      },
+      "writtenOn": "2022-10-12T23:39:01Z",
+      "side": 1,
+      "message": "foobar2",
+      "parentUuid": "fd441cc0_8a27eb0c",
       "range": {
         "startLine": 80,
         "startChar": 11,
