@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a59bc7a6_17c8d082",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/cache/cache.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-10-12T17:04:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08cf4cb5_31181ebe",
+      "range": {
+        "startLine": 25,
+        "startChar": 4,
+        "endLine": 25,
+        "endChar": 13
+      },
+      "revId": "468c7a213b79e186a55e61673f0aae2db4b66262",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ceb2d26f_a97c2440",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-10-11T23:41:49Z",
       "side": 1,
       "message": "nit s/By/From/ more natural English I think",
+      "range": {
+        "startLine": 31,
+        "startChar": 5,
+        "endLine": 31,
+        "endChar": 7
+      },
+      "revId": "468c7a213b79e186a55e61673f0aae2db4b66262",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f5ccccd_c4ba1f5d",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/cache/cache.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-10-12T17:04:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ceb2d26f_a97c2440",
       "range": {
         "startLine": 31,
         "startChar": 5,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "601797e7_d3638e58",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/cache/cache_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-10-12T17:04:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f7620d6_8a747cf1",
+      "range": {
+        "startLine": 20,
+        "startChar": 1,
+        "endLine": 20,
+        "endChar": 8
+      },
+      "revId": "468c7a213b79e186a55e61673f0aae2db4b66262",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9ff3cbb3_dabe887d",
@@ -104,6 +176,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e92216e_f48ac52b",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/cache/cache_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-10-12T17:04:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ff3cbb3_dabe887d",
+      "revId": "468c7a213b79e186a55e61673f0aae2db4b66262",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9e3de89f_f885bf71",
@@ -117,6 +207,24 @@
       "writtenOn": "2022-10-11T23:41:49Z",
       "side": 1,
       "message": "nit: move this up so that the public methods for ufsEnv are all together.\n\nHaving public method, public method, private refresh method, public method is less expected for reader",
+      "revId": "468c7a213b79e186a55e61673f0aae2db4b66262",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "619eae7c_8f83313d",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/cache/ufsenv.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-10-12T17:04:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e3de89f_f885bf71",
       "revId": "468c7a213b79e186a55e61673f0aae2db4b66262",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -162,6 +270,54 @@
         "startChar": 7,
         "endLine": 190,
         "endChar": 18
+      },
+      "revId": "468c7a213b79e186a55e61673f0aae2db4b66262",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5eac6097_0e0dd8b7",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/cache/ufsenv.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-10-12T17:04:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a584a22_fd179628",
+      "range": {
+        "startLine": 190,
+        "startChar": 7,
+        "endLine": 190,
+        "endChar": 18
+      },
+      "revId": "468c7a213b79e186a55e61673f0aae2db4b66262",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef5e2c42_8681bae2",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/cache/ufsenv.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-10-12T17:04:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "45a12307_63ad31a3",
+      "range": {
+        "startLine": 190,
+        "startChar": 64,
+        "endLine": 190,
+        "endChar": 65
       },
       "revId": "468c7a213b79e186a55e61673f0aae2db4b66262",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
