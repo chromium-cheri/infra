@@ -16,6 +16,24 @@
       "message": "Don\u0027t need to wrap this anymore, should just send extreme opts. Also need to check for other invocations...",
       "revId": "7c654aa5f9ac677b36844aab55ea87c8df20525b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "609df3e5_3d158896",
+        "filename": "go/src/infra/cros/cmd/pointless_build_checker/pointless_build_checker.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1355298
+      },
+      "writtenOn": "2022-10-13T02:25:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ef881a0_506e5382",
+      "revId": "7c654aa5f9ac677b36844aab55ea87c8df20525b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
