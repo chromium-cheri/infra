@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13d161d0_409d3d6d",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 606,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-10-13T20:33:06Z",
+      "side": 1,
+      "message": "don\u0027t use \"-\" as field use \"_\".  It wouldn\u0027t populate the data to monarch for \"-\".  Don\u0027t know why yet.",
+      "range": {
+        "startLine": 606,
+        "startChar": 15,
+        "endLine": 606,
+        "endChar": 28
+      },
+      "revId": "2d3655a04166443d6e3b81be46bd66b3bf0d7a82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
