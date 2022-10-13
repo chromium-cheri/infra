@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0325dee_d3196cae",
+        "filename": "go/src/infra/cros/karte/internal/identifiers/idserialize.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-10-13T18:33:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1edb20e0_37468a1f",
+      "revId": "a649569f179af90d7c983faca53d7dbf15650eeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "82271504_4357aa11",
@@ -31,6 +49,30 @@
       "writtenOn": "2022-10-13T18:28:36Z",
       "side": 1,
       "message": "nit: can we annotate errors of the file?",
+      "range": {
+        "startLine": 52,
+        "startChar": 13,
+        "endLine": 52,
+        "endChar": 16
+      },
+      "revId": "a649569f179af90d7c983faca53d7dbf15650eeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "806bca2d_53719cea",
+        "filename": "go/src/infra/cros/karte/internal/identifiers/idserialize.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-10-13T18:33:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "82271504_4357aa11",
       "range": {
         "startLine": 52,
         "startChar": 13,
