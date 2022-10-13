@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9879113_aa04cf6a",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/bigquery/bq.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-10-13T18:19:21Z",
+      "side": 1,
+      "message": "Please document this proto.",
+      "revId": "0910cf78a2c6fa6feec9e2c6b7b336a403ca0b03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfbb02d1_09824fb9",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/bq_component.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 520,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-10-13T18:19:21Z",
+      "side": 1,
+      "message": "Please document this function.",
+      "revId": "0910cf78a2c6fa6feec9e2c6b7b336a403ca0b03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f4771b6_5f0de33c",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/bq_component.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 520,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-10-13T18:19:21Z",
+      "side": 1,
+      "message": "Please add a test for this function if feasible.",
+      "range": {
+        "startLine": 520,
+        "startChar": 0,
+        "endLine": 520,
+        "endChar": 67
+      },
+      "revId": "0910cf78a2c6fa6feec9e2c6b7b336a403ca0b03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1cf62b3_da0f9c84",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/bq_component.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 522,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-10-13T18:19:21Z",
+      "side": 1,
+      "message": "I slightly prefer something like the following for setting up initial state before the beginning of the loop. What do you think?\n\n```\nstartToken :\u003d \"\"\nfor {\n  ...\n}\n```",
+      "range": {
+        "startLine": 522,
+        "startChar": 1,
+        "endLine": 522,
+        "endChar": 26
+      },
+      "revId": "0910cf78a2c6fa6feec9e2c6b7b336a403ca0b03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
