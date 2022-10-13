@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1edb20e0_37468a1f",
+        "filename": "go/src/infra/cros/karte/internal/identifiers/idserialize.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-10-13T18:28:36Z",
+      "side": 1,
+      "message": "i think the order used in other files\n\n1) golang public packages\n2) extrenal dependencies\n3) internal dependencies",
+      "revId": "a649569f179af90d7c983faca53d7dbf15650eeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82271504_4357aa11",
+        "filename": "go/src/infra/cros/karte/internal/identifiers/idserialize.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-10-13T18:28:36Z",
+      "side": 1,
+      "message": "nit: can we annotate errors of the file?",
+      "range": {
+        "startLine": 52,
+        "startChar": 13,
+        "endLine": 52,
+        "endChar": 16
+      },
+      "revId": "a649569f179af90d7c983faca53d7dbf15650eeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
