@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2db272d_f5d9373a",
+        "filename": "go/src/infra/cros/internal/gerrit/client.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2022-10-13T14:07:12Z",
+      "side": 1,
+      "message": "Is this worth making optional with a generic options type, like andrewlamb@ did for the git module?\n\nhttps://source.corp.google.com/chromium_infra/go/src/infra/cros/internal/git/options.go",
+      "range": {
+        "startLine": 54,
+        "startChar": 87,
+        "endLine": 54,
+        "endChar": 113
+      },
+      "revId": "f82c8fddd15a0ec8036edbdce7c2dcc99d04a543",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
