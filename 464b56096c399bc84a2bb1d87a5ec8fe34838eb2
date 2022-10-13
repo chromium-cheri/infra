@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9721350_0661f374",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-10-13T03:30:42Z",
+      "side": 1,
+      "message": "Yes, I tested this from local. \n\nThe underlying helper function that copies files from remote to local needed a fix. That has been done in the parent commit. \n\nI have also updated the commit message to indicate that manual testing was done.",
+      "parentUuid": "7ce01e6c_9d08039f",
+      "revId": "464b56096c399bc84a2bb1d87a5ec8fe34838eb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6b2415ee_c88dd883",
@@ -48,6 +66,30 @@
       "writtenOn": "2022-10-04T07:53:29Z",
       "side": 1,
       "message": "maybe to keep empty default value so it will skip if it not provide?",
+      "range": {
+        "startLine": 51,
+        "startChar": 54,
+        "endLine": 51,
+        "endChar": 66
+      },
+      "revId": "464b56096c399bc84a2bb1d87a5ec8fe34838eb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dac3c258_71db1228",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_logs_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-10-13T03:30:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b2415ee_c88dd883",
       "range": {
         "startLine": 51,
         "startChar": 54,
@@ -81,6 +123,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ac7d96c_eff7bc64",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_logs_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-10-13T03:30:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd2d45f5_243bb574",
+      "range": {
+        "startLine": 52,
+        "startChar": 1,
+        "endLine": 56,
+        "endChar": 38
+      },
+      "revId": "464b56096c399bc84a2bb1d87a5ec8fe34838eb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a927cea4_60511088",
@@ -94,6 +160,30 @@
       "writtenOn": "2022-10-04T07:53:29Z",
       "side": 1,
       "message": "trim is part of parsing logic, we do not need to do it again. Probably i left them a long time ago and did not removed when we made it in the parser.",
+      "range": {
+        "startLine": 60,
+        "startChar": 13,
+        "endLine": 60,
+        "endChar": 30
+      },
+      "revId": "464b56096c399bc84a2bb1d87a5ec8fe34838eb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a02c17c2_3c8b2c45",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_logs_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-10-13T03:30:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a927cea4_60511088",
       "range": {
         "startLine": 60,
         "startChar": 13,
@@ -127,6 +217,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c041ab3_0f4a1e3e",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_logs_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-10-13T03:30:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b6dccf33_7d6258cb",
+      "range": {
+        "startLine": 65,
+        "startChar": 1,
+        "endLine": 69,
+        "endChar": 0
+      },
+      "revId": "464b56096c399bc84a2bb1d87a5ec8fe34838eb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "55df8eba_677a44c7",
@@ -140,6 +254,30 @@
       "writtenOn": "2022-10-04T07:53:29Z",
       "side": 1,
       "message": "let keep it as direct call (maybe as part of switch) without extract abstraction to keep code more readable?",
+      "range": {
+        "startLine": 86,
+        "startChar": 1,
+        "endLine": 90,
+        "endChar": 2
+      },
+      "revId": "464b56096c399bc84a2bb1d87a5ec8fe34838eb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "effd25eb_a5a92616",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_logs_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-10-13T03:30:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "55df8eba_677a44c7",
       "range": {
         "startLine": 86,
         "startChar": 1,
@@ -173,6 +311,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1da5c05b_48fc4530",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_logs_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-10-13T03:30:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1fae01b8_a831d426",
+      "range": {
+        "startLine": 92,
+        "startChar": 42,
+        "endLine": 92,
+        "endChar": 52
+      },
+      "revId": "464b56096c399bc84a2bb1d87a5ec8fe34838eb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "393d96c9_020ecd71",
@@ -186,6 +348,30 @@
       "writtenOn": "2022-10-04T07:53:29Z",
       "side": 1,
       "message": "maybe use srcDir to specify that we provide path to directory?\nthe same for destination directory?",
+      "range": {
+        "startLine": 34,
+        "startChar": 73,
+        "endLine": 34,
+        "endChar": 80
+      },
+      "revId": "464b56096c399bc84a2bb1d87a5ec8fe34838eb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42074c4e_4cf13bdd",
+        "filename": "go/src/infra/cros/recovery/internal/execs/logger.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-10-13T03:30:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "393d96c9_020ecd71",
       "range": {
         "startLine": 34,
         "startChar": 73,
