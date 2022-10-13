@@ -1589,3 +1589,11 @@ func (r *GetDeviceDataRequest) Validate() error {
 	}
 	return nil
 }
+
+// Validate validates input requests of ListHwidDataRequest.
+func (r *ListHwidDataRequest) Validate() error {
+	if err := ValidateFilter(r.Filter); err != nil {
+		return err
+	}
+	return validatePageSize(r.PageSize)
+}

@@ -2135,3 +2135,20 @@ func (s *DecoratedFleet) CheckFleetTestsPolicy(ctx context.Context, req *CheckFl
 	}
 	return
 }
+
+func (s *DecoratedFleet) ListHwidData(ctx context.Context, req *ListHwidDataRequest) (rsp *ListHwidDataResponse, err error) {
+	if s.Prelude != nil {
+		var newCtx context.Context
+		newCtx, err = s.Prelude(ctx, "ListHwidData", req)
+		if err == nil {
+			ctx = newCtx
+		}
+	}
+	if err == nil {
+		rsp, err = s.Service.ListHwidData(ctx, req)
+	}
+	if s.Postlude != nil {
+		err = s.Postlude(ctx, "ListHwidData", rsp, err)
+	}
+	return
+}

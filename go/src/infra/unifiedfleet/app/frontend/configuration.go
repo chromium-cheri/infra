@@ -534,3 +534,22 @@ func (fs *FleetServerImpl) UpdateConfigBundle(ctx context.Context, req *ufsAPI.U
 		ConfigBundle: cb,
 	}, err
 }
+
+// ListHwidData lists the HwidData information from datastore.
+func (fs *FleetServerImpl) ListHwidData(ctx context.Context, req *ufsAPI.ListHwidDataRequest) (rsp *ufsAPI.ListHwidDataResponse, err error) {
+	defer func() {
+		err = grpcutil.GRPCifyAndLogErr(ctx, err)
+	}()
+	if err := req.Validate(); err != nil {
+		return nil, err
+	}
+	pageSize := util.GetPageSize(req.PageSize)
+	result, nextPageToken, err := controller.ListHwidData(ctx, pageSize, req.PageToken, req.Filter, req.KeysOnly)
+	if err != nil {
+		return nil, err
+	}
+	return &ufsAPI.ListHwidDataResponse{
+		HwidData:      result,
+		NextPageToken: nextPageToken,
+	}, nil
+}
