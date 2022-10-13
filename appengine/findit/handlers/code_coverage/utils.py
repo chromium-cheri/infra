@@ -216,3 +216,94 @@ def GetFileContentFromGs(gs_path):  # pragma: no cover.
       return f.read()
   except cloudstorage.NotFoundError:
     return None
+
+
+def ExtractLineCoverageFromLlvmData(segments):  # pragma: no cover
+  """Returns the line coverage info based on the segments.
+
+  A segment is a llvm construct signifying an area of code. Each segment is
+  another list with five values in the following order:
+  /// The line where this segment begins.
+  unsigned Line;
+  /// The column where this segment begins.
+  unsigned Col;
+  /// The execution count, or zero if no count was recorded.
+  uint64_t Count;
+  /// When false, the segment was uninstrumented or skipped.
+  bool HasCount;
+  /// Whether this enters a new region or returns to a previous count.
+  bool IsRegionEntry;
+
+  Args:
+    segments(list): A list of segments for a file.
+
+  Returns:
+    A mapping from line number to a boolean indicating line is covered or not.
+  """
+
+  def _get_line_num(segment):
+    """Returns line number."""
+    return segment[0]
+
+  def _get_col_num(segment):
+    """Returns column number."""
+    return segment[1]
+
+  def _get_count(segment):
+    """Returns number of times this segment is executed."""
+    return segment[2]
+
+  def _has_count(segment):
+    """Returns True if this segment was instrumented and *not* skipped."""
+    return segment[3]
+
+  def _is_region_entry(segment):
+    """Returns True if segment enters a new region."""
+    return segment[4]
+
+  line_data = {}
+
+  # The most recent segment that starts from a previous line.
+  wrap_segment = None
+
+  current_line_num = 0
+  current_line_segments = []
+  next_segment_index = 0
+
+  while current_line_num <= _get_line_num(segments[-1]):
+    # Calculate the execution count for each line. Follow the logic in llvm-cov:
+    # https://github.com/llvm-mirror/llvm/blob/3b35e17b21e388832d7b560a06a4f9eeaeb35330/lib/ProfileData/Coverage/CoverageMapping.cpp#L686
+    current_line_num += 1
+    if current_line_segments:
+      wrap_segment = current_line_segments[-1]
+
+    current_line_segments = []
+    while (next_segment_index < len(segments) and
+           _get_line_num(segments[next_segment_index]) == current_line_num):
+      current_line_segments.append(segments[next_segment_index])
+      next_segment_index += 1
+
+    def _is_start_of_region(segment):
+      return _has_count(segment) and _is_region_entry(segment)
+
+    line_starts_new_region = any(
+        [_is_start_of_region(segment) for segment in current_line_segments])
+    is_start_of_skipped_region = (
+        current_line_segments and not _has_count(current_line_segments[0]) and
+        _is_region_entry(current_line_segments[0]))
+    is_coverable = not is_start_of_skipped_region and (
+        (wrap_segment and _has_count(wrap_segment)) or line_starts_new_region)
+    if not is_coverable:
+      continue
+
+    execution_count = 0
+    if wrap_segment:
+      execution_count = _get_count(wrap_segment)
+
+    for segment in current_line_segments:
+      if _is_start_of_region(segment):
+        execution_count = max(execution_count, _get_count(segment))
+
+    line_data[current_line_num] = execution_count > 0
+
+  return line_data

@@ -70,6 +70,7 @@ class ExportAllCoverageMetrics(BaseHandler):
                    (modifier_id, modifier.gerrit_hashtag, modifier.author))
       url = '/coverage/task/gerrit-filter-coverage?modifier_id=%d' % (
           modifier_id)
+      #special characters are not allowed in task name
       author = modifier.author.replace('@', '_') if modifier.author else None
       author = author.replace('.', '_') if author else None
       taskqueue.add(
