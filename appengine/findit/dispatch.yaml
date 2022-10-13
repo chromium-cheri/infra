@@ -26,6 +26,9 @@ dispatch:
   - url: "*/waterfall/*"
     module: frontend
 
+  - url: "*/coverage/task/create-file-coverage*"
+    module: code-coverage-experimental-coverage-worker
+
   - url: "*/coverage/task/gerrit-filter-coverage*"
     module: code-coverage-experimental-coverage-worker
 
