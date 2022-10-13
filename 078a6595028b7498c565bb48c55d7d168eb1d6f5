@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "8df1b792_7381d877",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-10-13T22:17:27Z",
+      "side": 1,
+      "message": "if it\u0027s only used by cron dump function, then having it in controller-side is good enough. No need to expose as an RPC. Only if we have a real users, then we consider expose this as an RPC, as once it\u0027s exposed as RPC, the hwid data is exposed to someone which may not have permission to read as I don\u0027t know if there\u0027s per-entity realm is applied to hwid data record. This looks like a completely internal data to me.",
+      "parentUuid": "c713709c_8f22da02",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 31
+      },
+      "revId": "078a6595028b7498c565bb48c55d7d168eb1d6f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "b36327e2_fabc61ec",
