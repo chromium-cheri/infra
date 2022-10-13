@@ -2,6 +2,7 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.from datetime import datetime
 
+import datetime
 import json
 import logging
 import re
@@ -673,6 +674,25 @@ class ProcessCodeCoverageData(BaseHandler):
 
       for gs_metadata_dir, mimic_builder_name in zip(gs_metadata_dirs,
                                                      mimic_builder_names):
+        full_gs_metadata_dir = '/%s/%s' % (gs_bucket, gs_metadata_dir)
+        if "android" not in mimic_builder_name:
+          shard_index = 0
+          while True:
+            coverage_json_shard_path = '%s/coverage%d.json' % (
+                full_gs_metadata_dir, shard_index)
+            if not _IsFileAvailableInGs(coverage_json_shard_path):
+              break
+            url = ('/coverage/task/create-file-coverage?build_id=%d'
+                   '&coverage_json_shard_index=%d') % (build_id, shard_index)
+            taskqueue.add(
+                method='GET',
+                url=url,
+                name="%s_%d_%s" %
+                (mimic_builder_name, build_id,
+                 datetime.datetime.now().strftime('%d%m%Y-%H%M%S')),
+                queue_name=constants.EXPERIMENTAL_COVERAGE_QUEUE,
+                target=constants.CODE_COVERAGE_EXPERIMENTAL_COVERAGE_WORKER)
+
         full_gs_metadata_dir = '/%s/%s' % (gs_bucket, gs_metadata_dir)
         all_json_gs_path = '%s/all.json.gz' % full_gs_metadata_dir
         data = _GetValidatedData(all_json_gs_path)
