@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27992d32_8381a3ae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-10-13T03:12:47Z",
+      "side": 1,
+      "message": "It is running as the primary staging instance now.\n\nUI seems fine, will have to check the sceduled job results tomorrow.",
+      "revId": "02d8d44f811672bd962f9404bbab509a309a7a61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
