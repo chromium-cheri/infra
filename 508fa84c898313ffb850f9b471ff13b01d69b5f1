@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6230eb9_f8cfa0ee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-10-13T03:09:09Z",
+      "side": 1,
+      "message": "Otabek, this commit fixes an underlying issue with the helper function to copy files from remote host.\n\nI have tested is using a custom plan. \n\nCan you please review this?",
+      "revId": "508fa84c898313ffb850f9b471ff13b01d69b5f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
