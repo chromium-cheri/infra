@@ -41,6 +41,11 @@ import (
 
 	"cloud.google.com/go/storage"
 	"github.com/ulikunitz/xz"
+	"go.chromium.org/luci/common/tsmon"
+	"go.chromium.org/luci/common/tsmon/field"
+	"go.chromium.org/luci/common/tsmon/metric"
+	"go.chromium.org/luci/common/tsmon/target"
+	"go.chromium.org/luci/common/tsmon/types"
 )
 
 var (
@@ -48,6 +53,8 @@ var (
 	archiveServerAddress = flag.String("address", ":8080", "archive server address with listening port.")
 	cacheServerURL       = flag.String("cache-server-url", "http://127.0.0.1:8082", "cache-server url.")
 	shutdownGracePeriod  = flag.Duration("shutdown-grace-period", 30*time.Minute, "The time duration allowed for tasks to complete before completely shutdown archive-server.")
+	tsmonEndpoint        = flag.String("tsmon-endpoint", "", "URL (including file://, https://, // pubsub://project/topic) to post monitoring metrics to.")
+	tsmonCredentialPath  = flag.String("tsmon-credential", "", "The credentail file for tsmon client")
 )
 
 type archiveServer struct {
@@ -70,6 +77,11 @@ func innerMain() error {
 		return fmt.Errorf("google storage client error: %s", err)
 	}
 	defer gsClient.close()
+
+	if err = metricsInit(ctx, *tsmonEndpoint, *tsmonCredentialPath); err != nil {
+		log.Printf("metrics init: %s", err)
+	}
+	defer metricsShutdown(ctx)
 
 	c := &archiveServer{
 		gsClient:       gsClient,
@@ -98,6 +110,12 @@ func innerMain() error {
 func (c *archiveServer) downloadHandler(w http.ResponseWriter, r *http.Request) {
 	startTime := time.Now()
 	id := fmt.Sprintf("%s%s", r.Method, r.URL.RequestURI())
+	defer func() { log.Printf("%s request completed in %s", id, time.Since(startTime)) }()
+
+	ctx, cancel := context.WithTimeout(r.Context(), 30*time.Minute)
+	defer cancel()
+
+	mf := metricField{httpMethod: r.Method, rpc: "download"}
 	var bRange *byteRange
 	var err error
 	// Include range in ID if range exists
@@ -105,40 +123,44 @@ func (c *archiveServer) downloadHandler(w http.ResponseWriter, r *http.Request) 
 		bRange, err = parseRange(headerRange)
 		id = fmt.Sprintf("%s, %s", id, headerRange)
 		if err != nil {
-			log.Printf("%s parseRange error: %s", id, err)
+			errStr := fmt.Sprintf("%s parseRange error: %s", id, err)
+			log.Printf(errStr)
+			http.Error(w, errStr, http.StatusBadRequest)
+			mf.status = http.StatusBadRequest
 			return
 		}
 	}
+	defer func() {
+		dataDownloadBytes.Add(ctx, mf.size, r.Method, mf.rpc, mf.status)
+		dataDownloadTime.Add(ctx, float64(time.Since(startTime).Seconds()), r.Method, mf.rpc, mf.status)
+		dataDownloadRate.Set(ctx, float64(float64(mf.size)/time.Since(startTime).Seconds()), r.Method, mf.rpc, mf.status)
+	}()
 	log.Printf("%s request started", id)
-	defer func() { log.Printf("%s request completed in %s", id, time.Since(startTime)) }()
-
-	ctx, cancel := context.WithTimeout(r.Context(), 30*time.Minute)
-	defer cancel()
-
 	gsClient := c.gsClient
 
 	switch r.Method {
 	case http.MethodHead:
-		handleDownloadHEAD(ctx, w, r, gsClient, bRange, id)
+		_, mf.status, mf.size, _ = handleDownloadHEAD(ctx, w, r, gsClient, bRange, id)
 	case http.MethodGet:
-		handleDownloadGET(ctx, w, r, gsClient, bRange, id)
+		mf.status, mf.size = handleDownloadGET(ctx, w, r, gsClient, bRange, id)
 	default:
 		errStr := fmt.Sprintf("%s unsupported method", id)
 		http.Error(w, errStr, http.StatusBadRequest)
 		log.Printf(errStr)
+		mf.status = http.StatusBadRequest
 	}
 }
 
 // handleDownloadHEAD handles download HEAD request.
 // It writes file stat to ResponseWriter.
 // It returns gsObject which is used by handleDownloadGET to send file content.
-func handleDownloadHEAD(ctx context.Context, w http.ResponseWriter, r *http.Request, gsClient gsClient, br *byteRange, reqID string) (gsObject, error) {
+func handleDownloadHEAD(ctx context.Context, w http.ResponseWriter, r *http.Request, gsClient gsClient, br *byteRange, reqID string) (gsObject, int, int64, error) {
 	objectName, err := parseURL(r.URL.Path)
 	if err != nil {
 		err := fmt.Errorf("%s parseURL error: %w", reqID, err)
 		http.Error(w, err.Error(), http.StatusBadRequest)
 		log.Printf(err.Error())
-		return nil, err
+		return nil, http.StatusBadRequest, 0, err
 	}
 
 	gsObject := gsClient.getObject(objectName)
@@ -154,19 +176,19 @@ func handleDownloadHEAD(ctx context.Context, w http.ResponseWriter, r *http.Requ
 		err := fmt.Errorf("%s Attrs error: %w", reqID, err)
 		http.Error(w, err.Error(), retStatus)
 		log.Printf(err.Error())
-		return nil, err
+		return nil, retStatus, 0, err
 	}
 
 	writeHeaderAndStatusOK(gsAttrs, br, w, reqID)
-	return gsObject, nil
+	return gsObject, http.StatusOK, 0, nil
 }
 
 // handleDownloadGET handles download GET request.
 // It writes file stat to ResponseWriter header, and content to body.
-func handleDownloadGET(ctx context.Context, w http.ResponseWriter, r *http.Request, gsClient gsClient, br *byteRange, reqID string) {
-	gsObject, err := handleDownloadHEAD(ctx, w, r, gsClient, br, reqID)
+func handleDownloadGET(ctx context.Context, w http.ResponseWriter, r *http.Request, gsClient gsClient, br *byteRange, reqID string) (int, int64) {
+	gsObject, status, size, err := handleDownloadHEAD(ctx, w, r, gsClient, br, reqID)
 	if err != nil {
-		return
+		return status, size
 	}
 
 	var rc io.ReadCloser
@@ -177,13 +199,17 @@ func handleDownloadGET(ctx context.Context, w http.ResponseWriter, r *http.Reque
 	}
 	if err != nil {
 		log.Printf("%s NewReader error: %s", reqID, err)
-		return
+		return http.StatusInternalServerError, 0
 	}
 	defer rc.Close()
 
-	if n, err := io.Copy(w, rc); err != nil {
+	n, err := io.Copy(w, rc)
+	if err != nil {
 		log.Printf("%s copy to body failed at byte %v: %s", reqID, n, err)
+		return http.StatusInternalServerError, n
 	}
+	return http.StatusOK, n
+
 }
 
 // writeHeaderAndStatusOK writes various attributes to response header.
@@ -291,14 +317,22 @@ func (c *archiveServer) extractHandler(w http.ResponseWriter, r *http.Request) {
 	ctx, cancel := context.WithTimeout(r.Context(), 30*time.Minute)
 	defer cancel()
 
+	mf := metricField{httpMethod: r.Method, rpc: "extract"}
+	defer func() {
+		dataDownloadBytes.Add(ctx, mf.size, r.Method, mf.rpc, mf.status)
+		dataDownloadTime.Add(ctx, float64(time.Since(startTime).Seconds()), r.Method, mf.rpc, mf.status)
+		dataDownloadRate.Set(ctx, float64(float64(mf.size)/time.Since(startTime).Seconds()), r.Method, mf.rpc, mf.status)
+	}()
+
 	switch r.Method {
 	case http.MethodHead:
-		handleExtract(ctx, w, r, c.cacheServerURL, id, false)
+		mf.status, mf.size = handleExtract(ctx, w, r, c.cacheServerURL, id, false)
 	case http.MethodGet:
-		handleExtract(ctx, w, r, c.cacheServerURL, id, true)
+		mf.status, mf.size = handleExtract(ctx, w, r, c.cacheServerURL, id, true)
 	default:
 		errStr := fmt.Sprintf("%s unsupported method", id)
 		http.Error(w, errStr, http.StatusBadRequest)
+		mf.status = http.StatusBadRequest
 		log.Printf(errStr)
 	}
 }
@@ -308,13 +342,13 @@ func (c *archiveServer) extractHandler(w http.ResponseWriter, r *http.Request) {
 // the target file and writes stat to ResponseWriter header.
 // If wantBody is true which essentially is GET, it will copy content to
 // ResponseWriter body.
-func handleExtract(ctx context.Context, w http.ResponseWriter, r *http.Request, cacheServerURL string, reqID string, wantBody bool) {
+func handleExtract(ctx context.Context, w http.ResponseWriter, r *http.Request, cacheServerURL string, reqID string, wantBody bool) (int, int64) {
 	objectName, err := parseURL(r.URL.Path)
 	if err != nil {
 		errStr := fmt.Sprintf("%s parseURL error: %s", reqID, err)
 		http.Error(w, errStr, http.StatusBadRequest)
 		log.Printf(errStr)
-		return
+		return http.StatusBadRequest, 0
 	}
 
 	queryFile := r.URL.Query().Get("file")
@@ -322,7 +356,7 @@ func handleExtract(ctx context.Context, w http.ResponseWriter, r *http.Request, 
 		errStr := fmt.Sprintf("%s extract file query not specified from %s", reqID, objectName.path)
 		http.Error(w, errStr, http.StatusBadRequest)
 		log.Printf(errStr)
-		return
+		return http.StatusBadRequest, 0
 	}
 
 	action := "download"
@@ -330,35 +364,40 @@ func handleExtract(ctx context.Context, w http.ResponseWriter, r *http.Request, 
 		action = "decompress"
 	}
 	reqURL := fmt.Sprintf("%s/%s/%s/%s", cacheServerURL, action, objectName.bucket, objectName.path)
-	res, err := downloadURL(ctx, w, reqURL, reqID)
+	res, status, err := downloadURL(ctx, w, reqURL, reqID)
 	if err != nil {
-		return
+		return status, 0
 	}
 	defer res.Body.Close()
 
-	tarReader, err := extractTarAndWriteHeader(ctx, res.Body, queryFile, w)
+	tarReader, status, err := extractTarAndWriteHeader(ctx, res.Body, queryFile, w)
 	if err != nil {
 		log.Printf(fmt.Sprintf("%s extractTarAndWriteHeader failed: %s", reqID, err))
-		return
+		return status, 0
 	}
 
+	n := int64(0)
 	if wantBody {
-		if n, err := io.Copy(w, tarReader); err != nil {
+		n, err = io.Copy(w, tarReader)
+		if err != nil {
 			log.Printf("%s copy to body failed at byte %v: %s", reqID, n, err)
+			status = http.StatusInternalServerError
 		}
 	}
+	return status, n
+
 }
 
 // downloadURL downloads the reqURL and returns the content in response.
 // It writes to client header if error occurs or relays non 200 status code
 // from upstream.
-func downloadURL(ctx context.Context, w http.ResponseWriter, reqURL string, reqID string) (*http.Response, error) {
+func downloadURL(ctx context.Context, w http.ResponseWriter, reqURL string, reqID string) (*http.Response, int, error) {
 	req, err := http.NewRequestWithContext(ctx, http.MethodGet, reqURL, nil)
 	if err != nil {
 		err := fmt.Errorf("%s download request %q: %w", reqID, reqURL, err)
 		http.Error(w, err.Error(), http.StatusInternalServerError)
 		log.Printf(err.Error())
-		return nil, err
+		return nil, http.StatusInternalServerError, err
 	}
 
 	res, err := http.DefaultClient.Do(req)
@@ -366,7 +405,7 @@ func downloadURL(ctx context.Context, w http.ResponseWriter, reqURL string, reqI
 		err := fmt.Errorf("%s download %q: %w", reqID, reqURL, err)
 		http.Error(w, err.Error(), http.StatusInternalServerError)
 		log.Printf(err.Error())
-		return nil, err
+		return nil, http.StatusInternalServerError, err
 	}
 
 	if res.StatusCode != http.StatusOK {
@@ -379,15 +418,15 @@ func downloadURL(ctx context.Context, w http.ResponseWriter, reqURL string, reqI
 		}
 		http.Error(w, err.Error(), res.StatusCode)
 		log.Printf(err.Error())
-		return nil, err
+		return nil, res.StatusCode, err
 	}
-	return res, nil
+	return res, http.StatusOK, nil
 }
 
 // extractTarAndWriteHeader extracts file from r reader.
 // It writes file stat to the header and returns
 // the tar reader for GET handling.
-func extractTarAndWriteHeader(ctx context.Context, r io.Reader, fileName string, w http.ResponseWriter) (*tar.Reader, error) {
+func extractTarAndWriteHeader(ctx context.Context, r io.Reader, fileName string, w http.ResponseWriter) (*tar.Reader, int, error) {
 	tarReader := tar.NewReader(r)
 	for {
 		select {
@@ -400,12 +439,12 @@ func extractTarAndWriteHeader(ctx context.Context, r io.Reader, fileName string,
 		if err == io.EOF {
 			err = fmt.Errorf("tarReader: %q not found in the tar file", fileName)
 			http.Error(w, err.Error(), http.StatusNotFound)
-			return nil, err
+			return nil, http.StatusNotFound, err
 		}
 		if err != nil {
 			err = fmt.Errorf("tarReader error: %w", err)
 			http.Error(w, err.Error(), http.StatusBadRequest)
-			return nil, err
+			return nil, http.StatusBadRequest, err
 		}
 
 		if header.Typeflag == tar.TypeReg && header.Name == fileName {
@@ -413,8 +452,7 @@ func extractTarAndWriteHeader(ctx context.Context, r io.Reader, fileName string,
 			w.Header().Set("Content-Length", strconv.FormatInt(header.Size, 10))
 			w.Header().Set("Content-Type", "application/octet-stream")
 			w.WriteHeader(http.StatusOK)
-
-			return tarReader, nil
+			return tarReader, http.StatusOK, nil
 		}
 	}
 }
@@ -430,12 +468,20 @@ func (c *archiveServer) decompressHandler(w http.ResponseWriter, r *http.Request
 	ctx, cancel := context.WithTimeout(r.Context(), 30*time.Minute)
 	defer cancel()
 
+	mf := metricField{httpMethod: r.Method, rpc: "decompress"}
+	defer func() {
+		dataDownloadBytes.Add(ctx, mf.size, r.Method, mf.rpc, mf.status)
+		dataDownloadTime.Add(ctx, float64(time.Since(startTime).Seconds()), r.Method, mf.rpc, mf.status)
+		dataDownloadRate.Set(ctx, float64(float64(mf.size)/time.Since(startTime).Seconds()), r.Method, mf.rpc, mf.status)
+	}()
+
 	switch r.Method {
 	case http.MethodGet:
-		handleDecompressGET(ctx, w, r, c.cacheServerURL, id)
+		mf.status, mf.size = handleDecompressGET(ctx, w, r, c.cacheServerURL, id)
 	default:
 		errStr := fmt.Sprintf("%s unsupported method", id)
 		http.Error(w, errStr, http.StatusBadRequest)
+		mf.status = http.StatusBadRequest
 		log.Printf(errStr)
 	}
 }
@@ -469,13 +515,13 @@ var compressReaderMap = map[string]compressReaderFunc{
 // It supports file types in allowedCompressExt.
 // Due to the content-size requirement, it decompresses the downloaded file
 // into the memory to get the size, then copies content to ResonpseWriter.
-func handleDecompressGET(ctx context.Context, w http.ResponseWriter, r *http.Request, cacheServerURL string, reqID string) {
+func handleDecompressGET(ctx context.Context, w http.ResponseWriter, r *http.Request, cacheServerURL string, reqID string) (int, int64) {
 	objectName, err := parseURL(r.URL.Path)
 	if err != nil {
 		errStr := fmt.Sprintf("%s parseURL error: %s", reqID, err)
 		http.Error(w, errStr, http.StatusBadRequest)
 		log.Printf(errStr)
-		return
+		return http.StatusBadRequest, 0
 	}
 
 	fileExt := filepath.Ext(objectName.path)
@@ -484,13 +530,13 @@ func handleDecompressGET(ctx context.Context, w http.ResponseWriter, r *http.Req
 		errStr := fmt.Sprintf("%s decompress does not support %s extension", reqID, fileExt)
 		http.Error(w, errStr, http.StatusBadRequest)
 		log.Printf(errStr)
-		return
+		return http.StatusBadRequest, 0
 	}
 
 	reqURL := fmt.Sprintf("%s/download/%s/%s", cacheServerURL, objectName.bucket, objectName.path)
-	res, err := downloadURL(ctx, w, reqURL, reqID)
+	res, status, err := downloadURL(ctx, w, reqURL, reqID)
 	if err != nil {
-		return
+		return status, 0
 	}
 	defer res.Body.Close()
 
@@ -499,7 +545,7 @@ func handleDecompressGET(ctx context.Context, w http.ResponseWriter, r *http.Req
 		errStr := fmt.Sprintf("%s newReader error: %s", reqID, err)
 		http.Error(w, errStr, http.StatusInternalServerError)
 		log.Printf(errStr)
-		return
+		return http.StatusInternalServerError, 0
 	}
 	defer dReader.Close()
 
@@ -508,16 +554,19 @@ func handleDecompressGET(ctx context.Context, w http.ResponseWriter, r *http.Req
 		errStr := fmt.Sprintf("%s ReadAll failed after %v bytes: %s", reqID, len(rMem), err)
 		http.Error(w, errStr, http.StatusInternalServerError)
 		log.Printf(errStr)
-		return
+		return http.StatusInternalServerError, 0
 	}
 
-	if err := decompressWrite(ctx, w, rMem); err != nil {
+	n, err := decompressWrite(ctx, w, rMem)
+	if err != nil {
 		log.Printf("%s decompressWrite failed: %s", reqID, err)
+		status = http.StatusInternalServerError
 	}
+	return status, int64(n)
 }
 
 // decompressWrite writes memory buffer to w Response
-func decompressWrite(ctx context.Context, w http.ResponseWriter, mem []byte) error {
+func decompressWrite(ctx context.Context, w http.ResponseWriter, mem []byte) (int, error) {
 	w.Header().Set("Accept-Ranges", "bytes")
 	w.Header().Set("Content-Type", "application/octet-stream")
 	w.Header().Set("Content-Length", strconv.Itoa(len(mem)))
@@ -525,7 +574,67 @@ func decompressWrite(ctx context.Context, w http.ResponseWriter, mem []byte) err
 
 	n, err := w.Write(mem)
 	if err != nil {
-		return fmt.Errorf("write to client failed at byte %v: %w", n, err)
+		return n, fmt.Errorf("write to client failed at byte %v: %w", n, err)
 	}
+
+	return n, nil
+}
+
+type metricField struct {
+	httpMethod string
+	rpc        string
+	status     int
+	size       int64
+}
+
+var (
+	dataDownloadTime = metric.NewFloatCounter("chromeos/skylab/caching-backend/downloader/time_download",
+		"The total number of download time",
+		&types.MetricMetadata{Units: types.Seconds},
+		field.String("http-method"),
+		field.String("rpc"),
+		field.Int("status"))
+	dataDownloadBytes = metric.NewCounter("chromeos/skylab/caching-backend/downloader/data_download",
+		"The total number of download bytes",
+		&types.MetricMetadata{Units: types.Bytes},
+		field.String("http-method"),
+		field.String("rpc"),
+		field.Int("status"))
+	dataDownloadRate = metric.NewFloat("chromeos/skylab/caching-backend/downloader/rate_download",
+		"The download rate byte per second",
+		&types.MetricMetadata{},
+		field.String("http-method"),
+		field.String("rpc"),
+		field.Int("status"))
+)
+
+// metricsInit sets up the metrics.
+func metricsInit(ctx context.Context, tsmonEndpoint, tsmonCredentialPath string) error {
+	log.Printf("Setting up cache-downloader tsmon...")
+	fl := tsmon.NewFlags()
+	fl.Endpoint = tsmonEndpoint
+	fl.Credentials = tsmonCredentialPath
+	fl.Flush = tsmon.FlushAuto
+	fl.Target.SetDefaultsFromHostname()
+	fl.Target.TargetType = target.TaskType
+	fl.Target.TaskServiceName = "cache-downloader"
+	fl.Target.TaskJobName = "cache-downloader"
+
+	if err := tsmon.InitializeFromFlags(ctx, &fl); err != nil {
+		return fmt.Errorf("metrics: error setup tsmon: %s", err)
+	}
+
+	// The registered functions run automatically when tsmon flush every time.
+	tsmon.RegisterCallback(func(c context.Context) {
+		log.Printf("Updating tsmon")
+	})
 	return nil
+}
+
+// metricsShutdown stops the metrics.
+func metricsShutdown(ctx context.Context) {
+	ctx, cancel := context.WithTimeout(ctx, 5*time.Second)
+	defer cancel()
+	log.Printf("Shutting down metrics...")
+	tsmon.Shutdown(ctx)
 }
