@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f13e786d_28e7c900",
+        "filename": "go/src/infra/unifiedfleet/app/controller/hwid_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2022-10-13T21:36:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "31fd9bdf_5aec0dad",
+      "revId": "078a6595028b7498c565bb48c55d7d168eb1d6f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f5cd5c75_2119c633",
@@ -48,6 +66,30 @@
       "writtenOn": "2022-10-13T18:23:01Z",
       "side": 1,
       "message": "Should we organize these parameters into a struct?",
+      "range": {
+        "startLine": 208,
+        "startChar": 39,
+        "endLine": 208,
+        "endChar": 122
+      },
+      "revId": "078a6595028b7498c565bb48c55d7d168eb1d6f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "802bf591_2efdd7be",
+        "filename": "go/src/infra/unifiedfleet/app/model/configuration/hwid.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2022-10-13T21:36:35Z",
+      "side": 1,
+      "message": "We can probably do that. Basically all our CRUD RPCs have these parameters.",
+      "parentUuid": "f5cd5c75_2119c633",
       "range": {
         "startLine": 208,
         "startChar": 39,
