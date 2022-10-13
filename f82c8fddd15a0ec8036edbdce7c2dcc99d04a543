@@ -22,6 +22,30 @@
       },
       "revId": "f82c8fddd15a0ec8036edbdce7c2dcc99d04a543",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5cab6487_3f547b7c",
+        "filename": "go/src/infra/cros/internal/gerrit/client.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1355298
+      },
+      "writtenOn": "2022-10-13T16:04:58Z",
+      "side": 1,
+      "message": "I can think of two reasons I\u0027m hesitant:\n\n* I sort of like making callers consider their retry/timeout story for the calls they\u0027re making.\n* The impl of that \u0027options\u0027 type is a little strange imho.\n\nWDTY? Can we just ship as is?",
+      "parentUuid": "b2db272d_f5d9373a",
+      "range": {
+        "startLine": 54,
+        "startChar": 87,
+        "endLine": 54,
+        "endChar": 113
+      },
+      "revId": "f82c8fddd15a0ec8036edbdce7c2dcc99d04a543",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
