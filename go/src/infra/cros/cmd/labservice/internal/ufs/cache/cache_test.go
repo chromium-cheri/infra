@@ -6,10 +6,12 @@ package cache
 
 import (
 	"context"
+	"fmt"
 	"testing"
 
 	ufspb "infra/unifiedfleet/api/v1/models"
 	ufsapi "infra/unifiedfleet/api/v1/rpc"
+	ufsutil "infra/unifiedfleet/app/util"
 
 	labapi "go.chromium.org/chromiumos/config/go/test/lab/api"
 	"google.golang.org/grpc"
@@ -46,11 +48,62 @@ func TestFindCacheServer_single(t *testing.T) {
 	}
 }
 
+func TestFindCacheServer_zone(t *testing.T) {
+	t.Parallel()
+
+	c := &fakeClient{
+		CachingServices: &ufsapi.ListCachingServicesResponse{
+			CachingServices: []*ufspb.CachingService{
+				{
+					Name:  "cachingservice/200.200.200.208",
+					Port:  55,
+					Zones: []ufspb.Zone{ufspb.Zone_ZONE_CHROMEOS2},
+					State: ufspb.State_STATE_SERVING,
+				},
+				{
+					Name:  "cachingservice/100.100.100.108",
+					Port:  55,
+					Zones: []ufspb.Zone{ufspb.Zone_ZONE_SFO36_OS},
+					State: ufspb.State_STATE_SERVING,
+				},
+			},
+		},
+		Machines: map[string]*ufspb.MachineLSE{
+			"SU-name": {
+				Name: "SU-name",
+				Zone: "ZONE_SFO36_OS",
+			},
+		},
+	}
+
+	locator := NewLocator()
+	got, err := locator.FindCacheServer("SU-name", c)
+	if err != nil {
+		t.Fatal(err)
+	}
+	want := &labapi.IpEndpoint{
+		Address: "100.100.100.108",
+		Port:    55,
+	}
+	if !proto.Equal(want, got) {
+		t.Errorf("FindCacheServer() mismatch (-want +got):\n%s\n%s", want, got)
+	}
+}
+
 type fakeClient struct {
 	ufsapi.FleetClient
 	CachingServices *ufsapi.ListCachingServicesResponse
+	Machines        map[string]*ufspb.MachineLSE
 }
 
 func (s fakeClient) ListCachingServices(context.Context, *ufsapi.ListCachingServicesRequest, ...grpc.CallOption) (*ufsapi.ListCachingServicesResponse, error) {
 	return proto.Clone(s.CachingServices).(*ufsapi.ListCachingServicesResponse), nil
+}
+
+func (s fakeClient) GetMachineLSE(_ context.Context, req *ufsapi.GetMachineLSERequest, o ...grpc.CallOption) (*ufspb.MachineLSE, error) {
+	n := ufsutil.RemovePrefix(req.GetName())
+	if e, ok := s.Machines[n]; ok {
+		return e, nil
+	}
+	return nil, fmt.Errorf("zone for %q not found", req.GetName())
 }
