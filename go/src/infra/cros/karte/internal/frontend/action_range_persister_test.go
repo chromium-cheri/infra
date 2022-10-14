@@ -5,6 +5,7 @@
 package frontend
 
 import (
+	"strings"
 	"testing"
 	"time"
 
@@ -12,7 +13,6 @@ import (
 	"go.chromium.org/luci/appengine/gaetesting"
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/clock/testclock"
-	. "go.chromium.org/luci/common/testing/assertions"
 	"go.chromium.org/luci/gae/service/datastore"
 
 	kartepb "infra/cros/karte/api"
@@ -25,44 +25,58 @@ import (
 // as a favor.
 func TestActionRangePersisterInsufficientInput(t *testing.T) {
 	t.Parallel()
-	Convey("insufficient input", t, func() {
-		ctx := gaetesting.TestingContext()
-		ctx = identifiers.Use(ctx, identifiers.NewNaive())
-		testClock := testclock.New(time.Unix(10, 0).UTC())
-		ctx = clock.Set(ctx, testClock)
-		datastore.GetTestable(ctx).Consistent(true)
+	ctx := gaetesting.TestingContext()
+	ctx = identifiers.Use(ctx, identifiers.NewNaive())
+	testClock := testclock.New(time.Unix(10, 0).UTC())
+	ctx = clock.Set(ctx, testClock)
+	datastore.GetTestable(ctx).Consistent(true)
 
-		_, err := makeQuery(&actionRangePersistOptions{})
-		So(err, ShouldErrLike, "rejecting likely erroneous call")
-	})
+	_, err := makeQuery(&actionRangePersistOptions{})
+	if err == nil {
+		t.Errorf("expected make query to fail, but it didn't")
+	} else if ok := strings.Contains(err.Error(), "rejecting likely erroneous call"); !ok {
+		t.Errorf("unexpected error message %s", err)
+	}
 }
 
 // TestActionRangePersisterSmokeTest tests that attempting to persist data in cases where no data
 // actually exists, successfully does nothing.
 func TestActionRangePersisterSmokeTest(t *testing.T) {
 	t.Parallel()
-	Convey("smoke test", t, func() {
-		ctx := gaetesting.TestingContext()
-		ctx = identifiers.Use(ctx, identifiers.NewNaive())
-		testClock := testclock.New(time.Unix(10, 0).UTC())
-		ctx = clock.Set(ctx, testClock)
-		datastore.GetTestable(ctx).Consistent(true)
-		a := &actionRangePersistOptions{
-			startID: time.Unix(0, 0).UTC(),
-			stopID:  time.Unix(20, 0).UTC(),
-		}
-		q, err := makeQuery(a)
-		So(err, ShouldBeNil)
-		_, _, err = persistActions(ctx, a, q.Query)
-		So(err, ShouldBeNil)
-		var actions []*ActionEntity
-		So(datastore.GetAll(ctx, datastore.NewQuery(ActionKind), &actions), ShouldBeNil)
-		So(len(actions), ShouldEqual, 0)
-		So(persistObservations(ctx, a), ShouldBeNil)
-		var observations []*ObservationEntity
-		So(datastore.GetAll(ctx, datastore.NewQuery(ObservationKind), &observations), ShouldBeNil)
-		So(len(observations), ShouldEqual, 0)
-	})
+	ctx := gaetesting.TestingContext()
+	ctx = identifiers.Use(ctx, identifiers.NewNaive())
+	testClock := testclock.New(time.Unix(10, 0).UTC())
+	ctx = clock.Set(ctx, testClock)
+	datastore.GetTestable(ctx).Consistent(true)
+
+	a := &actionRangePersistOptions{
+		startID: time.Unix(0, 0).UTC(),
+		stopID:  time.Unix(20, 0).UTC(),
+	}
+	q, err := makeQuery(a)
+	if err != nil {
+		t.Errorf("unexpected error %s", err)
+	}
+	if _, _, err := persistActions(ctx, a, q.Query); err != nil {
+		t.Errorf("unexpected error %s", err)
+	}
+	count, err := datastore.Count(ctx, datastore.NewQuery(ActionKind))
+	if count != 0 {
+		t.Errorf("unexpected count %d", count)
+	}
+	if err != nil {
+		t.Errorf("unexpected error %s", err)
+	}
+	if err := persistObservations(ctx, a); err != nil {
+		t.Errorf("unexpected error %s", err)
+	}
+	count, err = datastore.Count(ctx, datastore.NewQuery(ObservationKind))
+	if count != 0 {
+		t.Errorf("unexpected count %d", count)
+	}
+	if err != nil {
+		t.Errorf("unexpected error %s", err)
+	}
 }
 
 // TestActionRangePersister tests persisting two actions and two observations.
