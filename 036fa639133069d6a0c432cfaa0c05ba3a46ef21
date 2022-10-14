@@ -16,6 +16,23 @@
       "message": "Rationale: https://bugs.chromium.org/p/chromium/issues/detail?id\u003d1363444#c4",
       "revId": "036fa639133069d6a0c432cfaa0c05ba3a46ef21",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8361055a_6f57e07e",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/experiment_telemetry.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2022-10-14T00:51:04Z",
+      "side": 1,
+      "message": "Thanks for adding this comment to clarify. Is this the same or the opposite of how \"priority\" values are interpreted by borg when you schedule jobs there? https://g3doc.corp.google.com/borg/g3doc/concepts/priorities.md?cl\u003dhead (borg jobs with priority 200 can pre-empt and evict borg jobs running with priority 10, e.g.)",
+      "revId": "036fa639133069d6a0c432cfaa0c05ba3a46ef21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
