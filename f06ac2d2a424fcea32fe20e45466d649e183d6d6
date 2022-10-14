@@ -72,6 +72,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "51bbb0f3_ad730ccf",
+        "filename": "appengine/findit/handlers/code_coverage/utils.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1497962
+      },
+      "writtenOn": "2022-10-14T22:19:59Z",
+      "side": 1,
+      "message": "Why mapping instead of a list or bitmap. It might taking more memory to store a dict.",
+      "range": {
+        "startLine": 241,
+        "startChar": 6,
+        "endLine": 241,
+        "endChar": 13
+      },
+      "revId": "f06ac2d2a424fcea32fe20e45466d649e183d6d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "92afae9b_a13848c6",
         "filename": "appengine/findit/handlers/code_coverage/utils.py",
         "patchSetId": 15
