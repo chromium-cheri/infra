@@ -3,19 +3,20 @@
 @@ -31,9 +31,9 @@
  	-Wall -Wextra -Werror \
  	-Ikafel/include
- 
+
 -CXXFLAGS += $(USER_DEFINES) $(COMMON_FLAGS) $(shell pkg-config --cflags protobuf) \
-+CXXFLAGS += $(USER_DEFINES) $(COMMON_FLAGS) $(PROTOBUF_CXXFLAGS) \
- 	-std=c++11 -fno-exceptions -Wno-unused -Wno-unused-parameter
+-	-std=c++14 -fno-exceptions -Wno-unused -Wno-unused-parameter
 -LDFLAGS += -pie -Wl,-z,noexecstack -lpthread $(shell pkg-config --libs protobuf)
++CXXFLAGS += $(USER_DEFINES) $(COMMON_FLAGS) $(PROTOBUF_CXXFLAGS) \
++	-std=c++11 -fno-exceptions -Wno-unused -Wno-unused-parameter
 +LDFLAGS += -pie -Wl,-z,noexecstack -lpthread $(PROTOBUF_LDFLAGS)
- 
+
  BIN = nsjail
  LIBS = kafel/libkafel.a
 @@ -48,11 +48,8 @@
  	CXXFLAGS += -g -ggdb -gdwarf-4
  endif
- 
+
 -NL3_EXISTS := $(shell pkg-config --exists libnl-route-3.0 && echo yes)
 -ifeq ($(NL3_EXISTS), yes)
 -	CXXFLAGS += $(shell pkg-config --cflags libnl-route-3.0)
@@ -23,12 +24,12 @@
 -endif
 +CXXFLAGS += $(LIBNL_CXXFLAGS)
 +LDFLAGS += $(LIBNL_LDFLAGS)
- 
+
  .PHONY: all clean depend indent
- 
+
 @@ -62,11 +59,6 @@
  all: $(BIN)
- 
+
  $(BIN): $(LIBS) $(OBJS)
 -ifneq ($(NL3_EXISTS), yes)
 -	$(warning "============================================================")
@@ -36,5 +37,5 @@
 -	$(warning "============================================================")
 -endif
  	$(CXX) -o $(BIN) $(OBJS) $(LIBS) $(LDFLAGS)
- 
+
  .PHONY: kafel_init
