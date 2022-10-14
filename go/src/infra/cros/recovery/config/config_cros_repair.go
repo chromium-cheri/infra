@@ -1347,9 +1347,19 @@ func crosRepairActions() map[string]*Action {
 				"If this action fails, it means the servo usbkey already have required stable_version OS image cached.",
 			},
 			Conditions: []string{
-				"servo_usbkey_has_stable_image",
+				"Servo usbkey has stable image",
 			},
 			ExecName: "sample_fail",
+		},
+		"Servo usbkey has stable image": {
+			Docs: []string{
+				"Check if the usbkey has the stable_version OS image.",
+			},
+			ExecExtraArgs: []string{
+				"count:3",
+				"retry_interval:1",
+			},
+			ExecName: "servo_usbkey_has_stable_image",
 		},
 		"Download stable version OS image to servo usbkey if necessary": {
 			Docs: []string{
