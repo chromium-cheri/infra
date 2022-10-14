@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f874413_1e4ee997",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2022-10-14T21:27:58Z",
+      "side": 1,
+      "message": "The stabilize branch release builders are doomed until crrev.com/c/3956026 is released, but given that this tool is not yet in use I think we\u0027re OK to land this.",
+      "revId": "772ed171c2e91e1ca953172a6d923982e3667c5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
