@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75ce18da_be1a5e15",
+        "filename": "appengine/findit/handlers/code_coverage/create_file_coverage.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2022-10-14T09:35:56Z",
+      "side": 1,
+      "message": "IIRC, the findit code coverage service is used for other poojects as well. Should we consider it or it\u0027s fine in the experiment?",
+      "range": {
+        "startLine": 82,
+        "startChar": 29,
+        "endLine": 82,
+        "endChar": 46
+      },
+      "revId": "f06ac2d2a424fcea32fe20e45466d649e183d6d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0958c72a_4002a189",
+        "filename": "appengine/findit/handlers/code_coverage/process_coverage.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 678,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2022-10-14T09:35:56Z",
+      "side": 1,
+      "message": "nit: `crbug.com` to make it open source friendly.",
+      "range": {
+        "startLine": 678,
+        "startChar": 15,
+        "endLine": 678,
+        "endChar": 20
+      },
+      "revId": "f06ac2d2a424fcea32fe20e45466d649e183d6d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa254c68_48a3efa8",
+        "filename": "appengine/findit/handlers/code_coverage/utils.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2022-10-14T09:35:56Z",
+      "side": 1,
+      "message": "Can you add definition of `region` so readers can understand easier?",
+      "range": {
+        "startLine": 234,
+        "startChar": 32,
+        "endLine": 234,
+        "endChar": 38
+      },
+      "revId": "f06ac2d2a424fcea32fe20e45466d649e183d6d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92afae9b_a13848c6",
+        "filename": "appengine/findit/handlers/code_coverage/utils.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2022-10-14T09:35:56Z",
+      "side": 1,
+      "message": "Might this produce index error?",
+      "range": {
+        "startLine": 273,
+        "startChar": 42,
+        "endLine": 273,
+        "endChar": 54
+      },
+      "revId": "f06ac2d2a424fcea32fe20e45466d649e183d6d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
