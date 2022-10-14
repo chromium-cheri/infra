@@ -290,13 +290,10 @@ func TestPersistActionRangeImpl_SmokeTest(t *testing.T) {
 	datastore.GetTestable(ctx).Consistent(true)
 	fake := &fakeClient{}
 
-	resp, err := k.persistActionRangeImpl(ctx, fake, &kartepb.PersistActionRangeRequest{
+	_, err := k.persistActionRangeImpl(ctx, fake, &kartepb.PersistActionRangeRequest{
 		StartTime: scalars.ConvertTimeToTimestampPtr(time.Unix(1, 0).UTC()),
 		StopTime:  scalars.ConvertTimeToTimestampPtr(time.Unix(2, 0).UTC()),
 	})
-	if resp == nil {
-		t.Errorf("expected resp not to be nil")
-	}
 	if err != nil {
 		t.Errorf("expected resp to be nil not %s", err)
 	}
