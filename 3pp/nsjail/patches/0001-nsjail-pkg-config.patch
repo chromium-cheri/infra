@@ -1,21 +1,35 @@
---- nsjail.orig/Makefile	2021-07-22 01:39:14.151934478 -0700
-+++ nsjail/Makefile	2021-07-22 09:54:04.223060728 -0700
-@@ -31,9 +31,9 @@
+From 7480295f0451c4f450df31641420fc03d1dee027 Mon Sep 17 00:00:00 2001
+From: Oliver Newman <olivernewman@google.com>
+Date: Fri, 14 Oct 2022 17:19:53 -0400
+Subject: [PATCH] Patch Makefile
+
+Point to install.sh-specified variables.
+
+---
+ Makefile | 17 +++++------------
+ 1 file changed, 5 insertions(+), 12 deletions(-)
+
+diff --git a/Makefile b/Makefile
+index 4c4417c..a3be2b8 100644
+--- a/Makefile
++++ b/Makefile
+@@ -31,9 +31,10 @@ COMMON_FLAGS += -O2 -c \
  	-Wall -Wextra -Werror \
  	-Ikafel/include
- 
+
 -CXXFLAGS += $(USER_DEFINES) $(COMMON_FLAGS) $(shell pkg-config --cflags protobuf) \
 +CXXFLAGS += $(USER_DEFINES) $(COMMON_FLAGS) $(PROTOBUF_CXXFLAGS) \
- 	-std=c++11 -fno-exceptions -Wno-unused -Wno-unused-parameter
+ 	-std=c++14 -fno-exceptions -Wno-unused -Wno-unused-parameter
 -LDFLAGS += -pie -Wl,-z,noexecstack -lpthread $(shell pkg-config --libs protobuf)
++unexport LDFLAGS
 +LDFLAGS += -pie -Wl,-z,noexecstack -lpthread $(PROTOBUF_LDFLAGS)
- 
+
  BIN = nsjail
  LIBS = kafel/libkafel.a
-@@ -48,11 +48,8 @@
+@@ -48,11 +49,8 @@ ifdef DEBUG
  	CXXFLAGS += -g -ggdb -gdwarf-4
  endif
- 
+
 -NL3_EXISTS := $(shell pkg-config --exists libnl-route-3.0 && echo yes)
 -ifeq ($(NL3_EXISTS), yes)
 -	CXXFLAGS += $(shell pkg-config --cflags libnl-route-3.0)
@@ -23,12 +37,12 @@
 -endif
 +CXXFLAGS += $(LIBNL_CXXFLAGS)
 +LDFLAGS += $(LIBNL_LDFLAGS)
- 
+
  .PHONY: all clean depend indent
- 
-@@ -62,11 +59,6 @@
+
+@@ -62,11 +60,6 @@ endif
  all: $(BIN)
- 
+
  $(BIN): $(LIBS) $(OBJS)
 -ifneq ($(NL3_EXISTS), yes)
 -	$(warning "============================================================")
@@ -36,5 +50,8 @@
 -	$(warning "============================================================")
 -endif
  	$(CXX) -o $(BIN) $(OBJS) $(LIBS) $(LDFLAGS)
- 
+
  .PHONY: kafel_init
+--
+2.38.0.413.g74048e4d9e-goog
+
