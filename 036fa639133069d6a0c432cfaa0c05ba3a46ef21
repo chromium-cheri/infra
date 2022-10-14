@@ -33,6 +33,24 @@
       "message": "Thanks for adding this comment to clarify. Is this the same or the opposite of how \"priority\" values are interpreted by borg when you schedule jobs there? https://g3doc.corp.google.com/borg/g3doc/concepts/priorities.md?cl\u003dhead (borg jobs with priority 200 can pre-empt and evict borg jobs running with priority 10, e.g.)",
       "revId": "036fa639133069d6a0c432cfaa0c05ba3a46ef21",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a24a4b1_77d4f70f",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/experiment_telemetry.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1521022
+      },
+      "writtenOn": "2022-10-14T00:55:17Z",
+      "side": 1,
+      "message": "Borg looks like higher priority takes precedence over lower priority jobs.\n\nPinpoint is the opposite. Very unintuitive.",
+      "parentUuid": "8361055a_6f57e07e",
+      "revId": "036fa639133069d6a0c432cfaa0c05ba3a46ef21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
