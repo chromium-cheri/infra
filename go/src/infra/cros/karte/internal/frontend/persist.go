@@ -94,17 +94,29 @@ func (*karteFrontend) persistActionRangeImpl(ctx context.Context, client bqPersi
 		return nil, errors.Reason("unsupported version %q", req.GetStopVersion()).Err()
 	}
 
-	tally, err := persistActionRangeImpl(ctx, &actionRangePersistOptions{
-		startID: scalars.ConvertTimestampPtrToTime(req.GetStartTime()),
-		stopID:  scalars.ConvertTimestampPtrToTime(req.GetStopTime()),
-		bq:      client,
-	})
-	if err != nil {
+	start := req.GetStartTime()
+	stop := req.GetStopTime()
+	times, err := splitTimeRange(scalars.ConvertTimestampPtrToTime(start), scalars.ConvertTimestampPtrToTime(stop), 10)
+	if err == nil {
 		return nil, errors.Annotate(err, "persist action range impl").Err()
 	}
+
+	createdRecords := 0
+	for _, t := range times {
+		tally, err := persistActionRangeImpl(ctx, &actionRangePersistOptions{
+			startID: t.start,
+			stopID:  t.stop,
+			bq:      client,
+		})
+		if err != nil {
+			return nil, errors.Annotate(err, "persist action range impl").Err()
+		}
+		createdRecords += tally
+	}
+
 	return &kartepb.PersistActionRangeResponse{
 		Succeeded:      true,
-		CreatedRecords: int32(tally),
+		CreatedRecords: int32(createdRecords),
 	}, nil
 }
 
