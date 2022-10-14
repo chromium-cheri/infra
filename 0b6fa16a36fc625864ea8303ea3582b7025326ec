@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9915e751_3955159f",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/pubsub_component.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2022-10-14T21:01:34Z",
+      "side": 1,
+      "message": "I think this will lead to a race condition. A simple test shows that it\u0027s very easy to have more than `maxWorkers` at any given time\nhttps://go.dev/play/p/0mbLDpXn-0L",
+      "range": {
+        "startLine": 60,
+        "startChar": 84,
+        "endLine": 64,
+        "endChar": 3
+      },
+      "revId": "0b6fa16a36fc625864ea8303ea3582b7025326ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
