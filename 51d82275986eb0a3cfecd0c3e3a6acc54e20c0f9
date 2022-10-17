@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1fc37d48_b12178c4",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_logs_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-10-17T05:41:20Z",
+      "side": 1,
+      "message": "I am not sure I understand. Is the ask here to place all the parameters read from argMap (such as srcHostType, srcTypeArg etc) at the beginning of the exec here? \n\nI thought that the right location for declarations is just before their use. So in this CL all the arguments we read from argMap have been placed as close as possible to their use.",
+      "parentUuid": "f0876608_909c8f7b",
+      "revId": "51d82275986eb0a3cfecd0c3e3a6acc54e20c0f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dd047e25_c85a4ba4",
         "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_logs_execs.go",
         "patchSetId": 4
@@ -48,6 +66,30 @@
       "writtenOn": "2022-10-13T18:12:39Z",
       "side": 1,
       "message": "nit: if possible move it up",
+      "range": {
+        "startLine": 64,
+        "startChar": 1,
+        "endLine": 68,
+        "endChar": 55
+      },
+      "revId": "51d82275986eb0a3cfecd0c3e3a6acc54e20c0f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c255a58_bd22a820",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_logs_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-10-17T05:41:20Z",
+      "side": 1,
+      "message": "Again, not sure I understand the ask. If I move this above, this declaration will become ever more far from it use.\n\nI have moved this closer to is use below, instead. \n\nPlease let me know if this looks reasonable.",
+      "parentUuid": "dd047e25_c85a4ba4",
       "range": {
         "startLine": 64,
         "startChar": 1,
@@ -81,6 +123,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "49d19d95_5a979134",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_logs_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-10-17T05:41:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "90b2e061_6983669c",
+      "range": {
+        "startLine": 71,
+        "startChar": 6,
+        "endLine": 71,
+        "endChar": 12
+      },
+      "revId": "51d82275986eb0a3cfecd0c3e3a6acc54e20c0f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2ef74dbb_038dc519",
@@ -104,6 +170,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c773ac93_90adba19",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_logs_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-10-17T05:41:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ef74dbb_038dc519",
+      "range": {
+        "startLine": 85,
+        "startChar": 1,
+        "endLine": 85,
+        "endChar": 19
+      },
+      "revId": "51d82275986eb0a3cfecd0c3e3a6acc54e20c0f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f50d9751_f9468424",
@@ -117,6 +207,30 @@
       "writtenOn": "2022-10-13T18:12:39Z",
       "side": 1,
       "message": "could we split it by separate like as inline is confuzing.",
+      "range": {
+        "startLine": 99,
+        "startChar": 25,
+        "endLine": 99,
+        "endChar": 73
+      },
+      "revId": "51d82275986eb0a3cfecd0c3e3a6acc54e20c0f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f99cfcce_208a9ba2",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_logs_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-10-17T05:41:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f50d9751_f9468424",
       "range": {
         "startLine": 99,
         "startChar": 25,
