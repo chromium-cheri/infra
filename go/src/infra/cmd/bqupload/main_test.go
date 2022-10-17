@@ -5,8 +5,10 @@
 package main
 
 import (
+	"context"
 	"encoding/json"
 	"fmt"
+	"io"
 	"strings"
 	"testing"
 
@@ -97,6 +99,92 @@ func TestReadInput(t *testing.T) {
 		So(err, ShouldBeNil)
 		So(vals, ShouldResemble, []savedValue{
 			value("seed:0", huge),
+		})
+	})
+}
+
+type fakeInserter struct {
+	calls            [][]*tableRow
+	failingInsertIDs []string
+}
+
+func (i *fakeInserter) Put(_ context.Context, src interface{}) error {
+	rows := src.([]*tableRow)
+	i.calls = append(i.calls, rows)
+
+	var multiErr bigquery.PutMultiError
+	for _, row := range rows {
+		for _, id := range i.failingInsertIDs {
+			if id == row.insertID {
+				multiErr = append(multiErr, bigquery.RowInsertionError{InsertID: id})
+			}
+		}
+	}
+	if len(multiErr) > 0 {
+		return multiErr
+	}
+	return nil
+}
+
+func TestDoInsert(t *testing.T) {
+	ctx := context.Background()
+
+	opts := uploadOpts{batchSize: 3}
+
+	Convey("One batch", t, func() {
+		rows := []*tableRow{
+			{insertID: "1"},
+			{insertID: "2"},
+			{insertID: "3"},
+		}
+		var ins fakeInserter
+		err := doInsert(ctx, io.Discard, &opts, &ins, rows)
+		So(err, ShouldBeNil)
+		So(ins.calls, ShouldResemble, [][]*tableRow{rows})
+	})
+
+	Convey("Multiple batches", t, func() {
+		rows := []*tableRow{
+			{insertID: "1"},
+			{insertID: "2"},
+			{insertID: "3"},
+			{insertID: "4"},
+			{insertID: "5"},
+			{insertID: "6"},
+			{insertID: "7"},
+		}
+		var ins fakeInserter
+		err := doInsert(ctx, io.Discard, &opts, &ins, rows)
+		So(err, ShouldBeNil)
+		So(ins.calls, ShouldResemble, [][]*tableRow{
+			rows[0:3],
+			rows[3:6],
+			rows[6:7],
+		})
+	})
+
+	Convey("Multiple batches with failures", t, func() {
+		rows := []*tableRow{
+			{insertID: "1"},
+			{insertID: "2"},
+			{insertID: "3"},
+			{insertID: "4"},
+			{insertID: "5"},
+			{insertID: "6"},
+			{insertID: "7"},
+		}
+		ins := fakeInserter{
+			failingInsertIDs: []string{"1", "5"},
+		}
+		err := doInsert(ctx, io.Discard, &opts, &ins, rows)
+		So(err, ShouldResemble, bigquery.PutMultiError{
+			bigquery.RowInsertionError{InsertID: "1"},
+			bigquery.RowInsertionError{InsertID: "5"},
+		})
+		So(ins.calls, ShouldResemble, [][]*tableRow{
+			rows[0:3],
+			rows[3:6],
+			rows[6:7],
 		})
 	})
 }
