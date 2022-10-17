@@ -1,0 +1,170 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5922890b_d3da2b0a",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-10-17T20:28:06Z",
+      "side": 1,
+      "message": "We can see there\u0027s a lot of instances like\n```\n_, status, size, _ :\u003d foo(...)\n```\nor\n```\nstatus, size :\u003d bar(...)\n```\nI think we can reuse `http.Response` struct to store and return those data, e.g.\n```\nfunc downloadHandler() {\n  var r * http.Response\n  defer updateMetrics(ctx, \"download\", r.Method, r, startTime)\n  ...\n  switch r.Method{\n  case http.MethodHead:\n    _, r, _ :\u003d handleDownloadHEAD(...)\n  case http.MethodGet:\n    r :\u003d handleDownloadGET(...)\n  ...\n \n}\n\nfunc updateMetrics(ctx context.Context, rpc, method string, r *http.Response, startTime time.Time) {\n   ...\n}\n\nfunc handleDownloadGET(...) *http.Resonse{\n   ....\n   if somethingBad{\n     return \u0026http.Response{ StatusCode: http.StatusBadRequest, ContentLength: 0}\n   }\n   ...\n   return \u0026http.Response{StatusCode: http.StatusOK, ContentLength: size}\n}\n```",
+      "revId": "5aeeecc7a6df980260f5ab76d1f8c8cbc634eb55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d648e38f_2f244046",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-10-17T20:28:06Z",
+      "side": 1,
+      "message": "A deferred function won\u0027t be executed if we return before it. Do you want to move it to above line 130?",
+      "revId": "5aeeecc7a6df980260f5ab76d1f8c8cbc634eb55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7afa8ad2_abb597ba",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-10-17T20:28:06Z",
+      "side": 1,
+      "message": "Define a helper function, e.g.\n```\nfunc updateMetrics(ctx context.Context, method, rpc string, r *http.Reseponse, startTime time.Time)\n```\n\nSee my \"file comment\" regarding why using http.Response here.",
+      "range": {
+        "startLine": 134,
+        "startChar": 0,
+        "endLine": 137,
+        "endChar": 0
+      },
+      "revId": "5aeeecc7a6df980260f5ab76d1f8c8cbc634eb55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68f79227_39c74377",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-10-17T20:28:06Z",
+      "side": 1,
+      "message": "If we return an object of http.Response, maybe we don\u0027t need to return an error anymore, because we can set the error status in the response object, i.e. if the response status code is 2xx (that should be safer than just checking equality to 200 since we are adding 206).",
+      "range": {
+        "startLine": 157,
+        "startChar": 156,
+        "endLine": 157,
+        "endChar": 161
+      },
+      "revId": "5aeeecc7a6df980260f5ab76d1f8c8cbc634eb55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92210442_b687e88e",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-10-17T20:28:06Z",
+      "side": 1,
+      "message": "If we follow my \"file comment\", this part can be\n```\ngsObject, rsp :\u003d handleDownloadHEAD(...)\nif rsp.StatusCode \u003e\u003d http.StatusOK \u0026\u0026 rsp.StatusCode \u003c http.StatusMultipleChoices { // between 200 and 300.\n  return rsp\n}\n...\n```",
+      "range": {
+        "startLine": 189,
+        "startChar": 1,
+        "endLine": 192,
+        "endChar": 2
+      },
+      "revId": "5aeeecc7a6df980260f5ab76d1f8c8cbc634eb55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29442515_c6a286f6",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-10-17T20:28:06Z",
+      "side": 1,
+      "message": "Follow my \"file comment\" and change the return value to http.Response.",
+      "range": {
+        "startLine": 345,
+        "startChar": 132,
+        "endLine": 345,
+        "endChar": 144
+      },
+      "revId": "5aeeecc7a6df980260f5ab76d1f8c8cbc634eb55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c9d58a3_68709fdc",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-10-17T20:28:06Z",
+      "side": 1,
+      "message": "go/go-style/best-practices#vardeclinitialization\n\nFor zero value, we use `var n int64`.",
+      "revId": "5aeeecc7a6df980260f5ab76d1f8c8cbc634eb55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f6bc73c_6a2af9c8",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-10-17T20:28:06Z",
+      "side": 1,
+      "message": "Follow my \"file comment\", we may just need http.Response.",
+      "range": {
+        "startLine": 394,
+        "startChar": 90,
+        "endLine": 394,
+        "endChar": 118
+      },
+      "revId": "5aeeecc7a6df980260f5ab76d1f8c8cbc634eb55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

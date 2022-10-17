@@ -22,6 +22,30 @@
       },
       "revId": "2d3655a04166443d6e3b81be46bd66b3bf0d7a82",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8aff9620_86d49b9f",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 606,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2022-10-17T20:28:06Z",
+      "side": 1,
+      "message": "Did some moma search, but couldn\u0027t find any official description on the field names, though some docs mention it must be a valid C identifier.",
+      "parentUuid": "13d161d0_409d3d6d",
+      "range": {
+        "startLine": 606,
+        "startChar": 15,
+        "endLine": 606,
+        "endChar": 28
+      },
+      "revId": "2d3655a04166443d6e3b81be46bd66b3bf0d7a82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
