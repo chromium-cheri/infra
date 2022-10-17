@@ -13,23 +13,15 @@ import webapp2
 import settings
 
 from features import autolink
-from features import dateaction
 from features import banspammer
 from features import hotlistdetails
 from features import hotlistissues
 from features import hotlistissuescsv
 from features import hotlistpeople
-from features import filterrules
-from features import pubsub
 from features import userhotlists
-from features import notify
 from features import rerankhotlist
 from features import savedqueries
 
-from framework import csp_report
-from framework import deleteusers
-from framework import trimvisitedpages
-from framework import reap
 from framework import registerpages_helpers
 from framework import urls
 
@@ -42,9 +34,6 @@ from project import projectexport
 from project import projectsummary
 from project import projectupdates
 from project import redirects
-
-from services import cachemanager_svc
-from services import client_config_svc
 
 from sitewide import custom_404
 from sitewide import userprofile
@@ -71,10 +60,6 @@ from tracker import issuereindex
 from tracker import issuetips
 from tracker import templatecreate
 from tracker import templatedetail
-from tracker import fltconversion
-
-from api import api_routes as api_routes_v0
-from api.v3 import api_routes as api_routes_v3
 
 
 class ServletRegistry(object):
@@ -140,7 +125,6 @@ class ServletRegistry(object):
 
   def Register(self, services):
     """Register all the monorail request handlers."""
-    self._RegisterFrameworkHandlers()
     self._RegisterSitewideHandlers()
     self._RegisterProjectHandlers()
     self._RegisterIssueHandlers()
@@ -278,15 +262,6 @@ class ServletRegistry(object):
         '/': list_redir,
         '/issues': list_redir,
         '/issues/': list_redir,
-        })
-
-
-  def _RegisterFrameworkHandlers(self):
-    """Register page and form handlers for framework functionality."""
-    self._SetupServlets(
-        {
-            urls.CSP_REPORT:
-                csp_report.CSPReportPage,
         })
 
   def _RegisterSitewideHandlers(self):
