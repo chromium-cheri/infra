@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7913a43a_b4815ed7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-10-17T17:59:13Z",
+      "side": 1,
+      "message": "I accidentally stumbled on this CL. Consider reusing PubSub client between individual publish operations to avoid creating and destroying thousands of clients. Also consider using some existing semaphore implementation e.g. https://pkg.go.dev/golang.org/x/sync/semaphore or https://pkg.go.dev/golang.org/x/sync/errgroup with SetLimit.",
+      "revId": "f6ea0c83bc36f3d65ca5ef7b3bd5455211f52ea4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
