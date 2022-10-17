@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "00ad5b07_40160012",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_logs_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-10-17T15:54:47Z",
+      "side": 1,
+      "message": "Sorry, my bad.\n\nthe ask to list the args like `src_host_type` in the description of the function as they used along the function and it is complicated to find them without reading all code. if all args will be read from top of the function then we do not need list them in the description.",
+      "parentUuid": "1fc37d48_b12178c4",
+      "revId": "51d82275986eb0a3cfecd0c3e3a6acc54e20c0f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dd047e25_c85a4ba4",
         "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_logs_execs.go",
         "patchSetId": 4
@@ -90,6 +108,30 @@
       "side": 1,
       "message": "Again, not sure I understand the ask. If I move this above, this declaration will become ever more far from it use.\n\nI have moved this closer to is use below, instead. \n\nPlease let me know if this looks reasonable.",
       "parentUuid": "dd047e25_c85a4ba4",
+      "range": {
+        "startLine": 64,
+        "startChar": 1,
+        "endLine": 68,
+        "endChar": 55
+      },
+      "revId": "51d82275986eb0a3cfecd0c3e3a6acc54e20c0f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c4f1678_aa7adfd9",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_logs_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-10-17T15:54:47Z",
+      "side": 1,
+      "message": "sorry again.\n\nthe ask it to move \n```\nfullPath :\u003d argMap.AsString(ctx, \"src_path\", \"\")\nif fullPath \u003d\u003d \"\" {\n\treturn errors.Reason(\"copy to logs: src_path is empty or not provided\").Err()\n}\nsrcTypeArg :\u003d argMap.AsString(ctx, \"src_type\", \"file\")\n```\n\nto the top of the function so all arguments will be read at the beginning and basic validation will be first before all other logics.",
+      "parentUuid": "8c255a58_bd22a820",
       "range": {
         "startLine": 64,
         "startChar": 1,
