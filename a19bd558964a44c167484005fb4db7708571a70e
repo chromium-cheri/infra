@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cdf5a5e7_bb3e5fe6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-10-17T16:02:54Z",
+      "side": 1,
+      "message": "this is update for slice download. How do we only do partial enable for acs-prod but not atl-{prod,cnary,dev}",
+      "revId": "a19bd558964a44c167484005fb4db7708571a70e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
