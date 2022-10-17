@@ -46,6 +46,30 @@
       },
       "revId": "0b6fa16a36fc625864ea8303ea3582b7025326ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43fad36f_e1c4bf24",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/pubsub_component.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2022-10-17T19:22:46Z",
+      "side": 1,
+      "message": "Following back up with this. I implemented the semaphore logic as suggest by vadim. This was a much simpler and secure method of achieving what I was attempting. I attached a go playground showing that it locks it at 8 threads which is, presumably, how many cores it gives us access to run on.\n\nPlayground:\nhttps://go.dev/play/p/eQPuhIRQwjd",
+      "parentUuid": "f94811d7_3300a56c",
+      "range": {
+        "startLine": 60,
+        "startChar": 84,
+        "endLine": 64,
+        "endChar": 3
+      },
+      "revId": "0b6fa16a36fc625864ea8303ea3582b7025326ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
