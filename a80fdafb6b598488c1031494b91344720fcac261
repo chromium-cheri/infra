@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "615f5d76_370fa472",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-10-17T22:14:48Z",
+      "side": 1,
+      "message": "I tried this in local dev server and got a bunch of 308 errors:\nhttps://screenshot.googleplex.com/BVspwQUQwxVVKD3\nhttps://screenshot.googleplex.com/37YDn6wCL8Rg7GP\n\nI think Flask redirects `/csp.do` to `csp.do/` in this case and Chrome doesn\u0027t like it for some reason",
+      "revId": "a80fdafb6b598488c1031494b91344720fcac261",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
