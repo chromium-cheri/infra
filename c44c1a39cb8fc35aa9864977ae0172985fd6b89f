@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aea55c7e_81cc5d3e",
+        "filename": "go/src/infra/unifiedfleet/app/controller/bot_config_reader.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-10-17T23:42:32Z",
+      "side": 1,
+      "message": "Can you please, in a separate CL, collect the errors in an `errors.MultiError`? I think that would make the logic in this loop easier to follow.\n\nHere is an example with a MultiError.\n\nhttps://chromium.googlesource.com/infra/infra/+/refs/heads/main/go/src/infra/cmd/skylab/internal/cmd/tasks/release-duts.go#77 .",
+      "range": {
+        "startLine": 91,
+        "startChar": 2,
+        "endLine": 91,
+        "endChar": 31
+      },
+      "revId": "c44c1a39cb8fc35aa9864977ae0172985fd6b89f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30006bfe_7a2ce59b",
+        "filename": "go/src/infra/unifiedfleet/app/controller/bot_config_reader.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-10-17T23:42:32Z",
+      "side": 1,
+      "message": "Is `status.Code` nil-safe? Would it be possible to use `if status.Code(err) \u003d\u003d codes.NotFound { ... }` ?",
+      "range": {
+        "startLine": 95,
+        "startChar": 7,
+        "endLine": 95,
+        "endChar": 20
+      },
+      "revId": "c44c1a39cb8fc35aa9864977ae0172985fd6b89f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21033b10_c45d9518",
+        "filename": "go/src/infra/unifiedfleet/app/controller/bot_config_reader.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-10-17T23:42:32Z",
+      "side": 1,
+      "message": "Please don\u0027t name your return values if you don\u0027t modify them by name or inspect them in a defer block.",
+      "range": {
+        "startLine": 107,
+        "startChar": 61,
+        "endLine": 107,
+        "endChar": 101
+      },
+      "revId": "c44c1a39cb8fc35aa9864977ae0172985fd6b89f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8950f58_92ed2ea7",
+        "filename": "go/src/infra/unifiedfleet/app/controller/bot_config_reader_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-10-17T23:42:32Z",
+      "side": 1,
+      "message": "Please put this comment above the test itself. Also please make the comment a bit more detailed and describe a little bit about how the test works or what assumptions it makes (and maybe what functionality it does not test).",
+      "revId": "c44c1a39cb8fc35aa9864977ae0172985fd6b89f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
