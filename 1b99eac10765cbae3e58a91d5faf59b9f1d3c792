@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cdc64805_fa0541ad",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-10-17T16:04:21Z",
+      "side": 1,
+      "message": "please specify if you tested again good/bad cases or used just repair plan for that as mallet is not explain any thing.",
+      "range": {
+        "startLine": 10,
+        "startChar": 6,
+        "endLine": 10,
+        "endChar": 14
+      },
+      "revId": "1b99eac10765cbae3e58a91d5faf59b9f1d3c792",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7243655c_957fabeb",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1358,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-10-17T16:04:21Z",
+      "side": 1,
+      "message": "nit: please put args after exec_name it will be easy to read.",
+      "range": {
+        "startLine": 1358,
+        "startChar": 3,
+        "endLine": 1358,
+        "endChar": 17
+      },
+      "revId": "1b99eac10765cbae3e58a91d5faf59b9f1d3c792",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78af9d46_7046dc5b",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1359,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-10-17T16:04:21Z",
+      "side": 1,
+      "message": "please use `retry_count` for readability of params.",
+      "range": {
+        "startLine": 1359,
+        "startChar": 5,
+        "endLine": 1359,
+        "endChar": 10
+      },
+      "revId": "1b99eac10765cbae3e58a91d5faf59b9f1d3c792",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "623e2ce6_6b86ec0b",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_usbkey_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-10-17T16:04:21Z",
+      "side": 1,
+      "message": "please keep default value 1 as we do not need to retry it by default.",
+      "range": {
+        "startLine": 28,
+        "startChar": 62,
+        "endLine": 28,
+        "endChar": 63
+      },
+      "revId": "1b99eac10765cbae3e58a91d5faf59b9f1d3c792",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09c4ab7d_7ae58aef",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_usbkey_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-10-17T16:04:21Z",
+      "side": 1,
+      "message": "retryInterval already is Duration type and not need to convert it again.",
+      "range": {
+        "startLine": 56,
+        "startChar": 77,
+        "endLine": 56,
+        "endChar": 89
+      },
+      "revId": "1b99eac10765cbae3e58a91d5faf59b9f1d3c792",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39b5c393_b0e5f7dc",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_usbkey_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-10-17T16:04:21Z",
+      "side": 1,
+      "message": "nit: i think it printed to the log when using retry with the number attempt run now.",
+      "range": {
+        "startLine": 57,
+        "startChar": 2,
+        "endLine": 57,
+        "endChar": 145
+      },
+      "revId": "1b99eac10765cbae3e58a91d5faf59b9f1d3c792",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
