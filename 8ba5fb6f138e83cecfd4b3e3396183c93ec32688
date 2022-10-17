@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ebe1e4d_66b75b33",
+        "filename": "go/src/infra/cros/cmd/try/release.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1326157
+      },
+      "writtenOn": "2022-10-17T21:12:19Z",
+      "side": 1,
+      "message": "nit: unused var, use _",
+      "range": {
+        "startLine": 74,
+        "startChar": 7,
+        "endLine": 74,
+        "endChar": 8
+      },
+      "revId": "8ba5fb6f138e83cecfd4b3e3396183c93ec32688",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
