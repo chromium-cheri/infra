@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a77a4f8_a4ba299e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2022-10-17T23:52:49Z",
+      "side": 1,
+      "message": "I have a question, please take a look.\n\nThanks",
+      "revId": "c52c3fd7ca37c1b42c90ffa60f0dca38389ab62b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0305ba3_cd4a3a37",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/provision/provision.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2022-10-17T23:52:49Z",
+      "side": 1,
+      "message": "How much work is it to use artifact_dir instead of /var/tmp?\n\nhttps://source.corp.google.com/chromeos_public/src/config/proto/chromiumos/test/api/cros_tool_runner_cli.proto;rcl\u003db1237034fdb4606ed151f260fff04a7a3ddab9e3;l\u003d35",
+      "revId": "c52c3fd7ca37c1b42c90ffa60f0dca38389ab62b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
