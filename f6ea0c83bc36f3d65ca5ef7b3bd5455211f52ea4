@@ -16,6 +16,24 @@
       "message": "I accidentally stumbled on this CL. Consider reusing PubSub client between individual publish operations to avoid creating and destroying thousands of clients. Also consider using some existing semaphore implementation e.g. https://pkg.go.dev/golang.org/x/sync/semaphore or https://pkg.go.dev/golang.org/x/sync/errgroup with SetLimit.",
       "revId": "f6ea0c83bc36f3d65ca5ef7b3bd5455211f52ea4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb15493e_615c0f15",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2022-10-17T18:52:19Z",
+      "side": 1,
+      "message": "I was finding that the client was timing out after large amounts of publishes. Not sure exactly why but that issue was resolved once I went to a single client per message model.",
+      "parentUuid": "7913a43a_b4815ed7",
+      "revId": "f6ea0c83bc36f3d65ca5ef7b3bd5455211f52ea4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
