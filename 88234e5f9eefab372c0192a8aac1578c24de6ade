@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f0e7d75_6d37321e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-10-17T16:21:46Z",
+      "side": 1,
+      "message": "LGTM % nit",
+      "revId": "88234e5f9eefab372c0192a8aac1578c24de6ade",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ccce3ec_4dcb96bb",
+        "filename": "go/src/infra/cros/karte/internal/frontend/persist.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-10-17T16:21:46Z",
+      "side": 1,
+      "message": "nit: please add description as not understand the value. \n\nis it range split size?",
+      "revId": "88234e5f9eefab372c0192a8aac1578c24de6ade",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
