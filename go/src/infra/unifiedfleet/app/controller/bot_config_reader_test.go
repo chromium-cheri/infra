@@ -16,6 +16,7 @@ import (
 
 	"infra/unifiedfleet/app/config"
 	"infra/unifiedfleet/app/external"
+	"infra/unifiedfleet/app/model/inventory"
 	"infra/unifiedfleet/app/model/registration"
 )
 
@@ -132,6 +133,65 @@ func TestParseBotIds(t *testing.T) {
 		Convey("Parse non digit characters in range - ignores", func() {
 			ids := parseBotIds("mac{9,10,11..a}-483")
 			So(ids, ShouldResemble, []string{"mac9-483", "mac10-483"})
+		})
+	})
+}
+
+func TestGetOwnershipData(t *testing.T) {
+	// Tests the functionality for getting ownership data
+	t.Parallel()
+	ctx := encTestingContext()
+	Convey("GetOwnership Data", t, func() {
+		Convey("happy path - machine", func() {
+			resp, err := registration.CreateMachine(ctx, mockChromeBrowserMachine("test1-1", "test1"))
+			So(resp, ShouldNotBeNil)
+			So(err, ShouldBeNil)
+
+			ParseBotConfig(ctx, mockBotConfig("test{1,2}-1", "abc"), "testSwarming")
+			ownership, err := GetOwnershipData(ctx, "test1-1")
+
+			So(ownership, ShouldNotBeNil)
+			So(err, ShouldBeNil)
+			So(ownership.PoolName, ShouldEqual, "abc")
+			So(ownership.SwarmingInstance, ShouldEqual, "testSwarming")
+		})
+		Convey("happy path - vm", func() {
+			resp, err := inventory.BatchUpdateVMs(ctx, []*ufspb.VM{{
+				Name: "test2-1",
+			}})
+			So(resp, ShouldNotBeNil)
+			So(err, ShouldBeNil)
+
+			ParseBotConfig(ctx, mockBotConfig("test{1,2}-1", "abc"), "testSwarming")
+			ownership, err := GetOwnershipData(ctx, "test2-1")
+
+			So(ownership, ShouldNotBeNil)
+			So(err, ShouldBeNil)
+			So(ownership.PoolName, ShouldEqual, "abc")
+			So(ownership.SwarmingInstance, ShouldEqual, "testSwarming")
+		})
+		Convey("happy path - machineLSE", func() {
+			resp, err := inventory.CreateMachineLSE(ctx, &ufspb.MachineLSE{
+				Name: "test3-1",
+			})
+			So(resp, ShouldNotBeNil)
+			So(err, ShouldBeNil)
+
+			ParseBotConfig(ctx, mockBotConfig("test{1,2,3}-1", "abc"), "testSwarming")
+			ownership, err := GetOwnershipData(ctx, "test3-1")
+
+			So(ownership, ShouldNotBeNil)
+			So(err, ShouldBeNil)
+			So(ownership.PoolName, ShouldEqual, "abc")
+			So(ownership.SwarmingInstance, ShouldEqual, "testSwarming")
+		})
+		Convey("missing host in inventory", func() {
+			ParseBotConfig(ctx, mockBotConfig("test{4}-1", "abc"), "testSwarming")
+			ownership, err := GetOwnershipData(ctx, "test4-1")
+
+			So(ownership, ShouldBeNil)
+			So(err, ShouldNotBeNil)
+			So(err.Error(), ShouldContainSubstring, "Invalid input")
 		})
 	})
 }
