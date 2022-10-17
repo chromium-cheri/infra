@@ -16,6 +16,7 @@ package frontend
 
 import (
 	"context"
+	"fmt"
 	"sort"
 	"testing"
 	"time"
@@ -28,6 +29,7 @@ import (
 	"github.com/google/go-cmp/cmp"
 	"go.chromium.org/luci/appengine/gaetesting"
 	"go.chromium.org/luci/gae/service/datastore"
+	"google.golang.org/grpc/metadata"
 )
 
 func TestDroneQueenImpl_DeclareDuts(t *testing.T) {
@@ -375,6 +377,23 @@ func TestDroneQueenImpl_ReportDrone(t *testing.T) {
 		res, err := d.ReportDrone(ctx, &api.ReportDroneRequest{
 			DroneUuid:        "nelo",
 			DroneDescription: "nelo",
+		})
+		if err != nil {
+			t.Fatal(err)
+		}
+		if s := res.Status; s != api.ReportDroneResponse_UNKNOWN_UUID {
+			t.Errorf("Got report status %v; want UNKNOWN_UUID", s)
+		}
+	})
+	t.Run("unknown version", func(t *testing.T) {
+		ctx := gaetesting.TestingContextWithAppID("go-test")
+		ctx = metadata.AppendToOutgoingContext(ctx, "version", "unknown")
+		fmt.Printf("ctx: %v\n", ctx)
+		datastore.GetTestable(ctx).Consistent(true)
+		d := DroneQueenImpl{}
+		res, err := d.ReportDrone(ctx, &api.ReportDroneRequest{
+			DroneUuid:        "unicorn",
+			DroneDescription: "unicorn",
 		})
 		if err != nil {
 			t.Fatal(err)

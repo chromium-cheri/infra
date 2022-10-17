@@ -16,12 +16,14 @@ package frontend
 
 import (
 	"context"
+	"fmt"
 	"time"
 
 	"github.com/golang/protobuf/ptypes"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/gae/service/datastore"
 	"go.chromium.org/luci/grpc/grpcutil"
+	"google.golang.org/grpc/metadata"
 
 	"infra/appengine/drone-queen/api"
 	"infra/appengine/drone-queen/internal/config"
@@ -43,6 +45,16 @@ func (q *DroneQueenImpl) ReportDrone(ctx context.Context, req *api.ReportDroneRe
 		Status: api.ReportDroneResponse_OK,
 	}
 	id := entities.DroneID(req.GetDroneUuid())
+	// Reject service if version not supported
+	md, ok := metadata.FromIncomingContext(ctx)
+	if !ok {
+		// return nil, errors.Reason("failed to get metadata").Err()
+		fmt.Println("No metadata")
+	}
+	if version, ok := md["drone-agent-version"]; ok {
+		fmt.Printf("version: %v\n", version)
+	}
+
 	// Assign a new UUID if needed.
 	if id == "" {
 		id, err = queries.CreateNewDrone(ctx, q.now())
