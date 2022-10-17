@@ -22,6 +22,30 @@
       },
       "revId": "0b6fa16a36fc625864ea8303ea3582b7025326ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f94811d7_3300a56c",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/pubsub_component.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2022-10-17T17:22:23Z",
+      "side": 1,
+      "message": "Tried a few strategies but looks like the way to do it was just move the wg.add and worker count increment outside of the goroutine. \n\ngo Playground example:\nhttps://go.dev/play/p/BDiGRjd6RDq",
+      "parentUuid": "9915e751_3955159f",
+      "range": {
+        "startLine": 60,
+        "startChar": 84,
+        "endLine": 64,
+        "endChar": 3
+      },
+      "revId": "0b6fa16a36fc625864ea8303ea3582b7025326ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
