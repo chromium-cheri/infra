@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b8eff5b_f65d8e02",
+        "filename": "go/src/infra/unifiedfleet/app/controller/bot_config_reader.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2022-10-18T06:16:02Z",
+      "side": 1,
+      "message": "Ok, will makes these changes in a subsequent CL.",
+      "parentUuid": "aea55c7e_81cc5d3e",
+      "range": {
+        "startLine": 91,
+        "startChar": 2,
+        "endLine": 91,
+        "endChar": 31
+      },
+      "revId": "c44c1a39cb8fc35aa9864977ae0172985fd6b89f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "30006bfe_7a2ce59b",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-10-17T23:42:32Z",
       "side": 1,
       "message": "Is `status.Code` nil-safe? Would it be possible to use `if status.Code(err) \u003d\u003d codes.NotFound { ... }` ?",
+      "range": {
+        "startLine": 95,
+        "startChar": 7,
+        "endLine": 95,
+        "endChar": 20
+      },
+      "revId": "c44c1a39cb8fc35aa9864977ae0172985fd6b89f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d3ff4a8_02af47cd",
+        "filename": "go/src/infra/unifiedfleet/app/controller/bot_config_reader.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2022-10-18T06:16:02Z",
+      "side": 1,
+      "message": "Thanks for the suggestion. Looks like status.Code is nil safe. Will make the changes in a subsequent CL along with the changes mentioned in the comment above.",
+      "parentUuid": "30006bfe_7a2ce59b",
       "range": {
         "startLine": 95,
         "startChar": 7,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "60d356ae_4e36ad61",
+        "filename": "go/src/infra/unifiedfleet/app/controller/bot_config_reader.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2022-10-18T06:16:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "21033b10_c45d9518",
+      "range": {
+        "startLine": 107,
+        "startChar": 61,
+        "endLine": 107,
+        "endChar": 101
+      },
+      "revId": "c44c1a39cb8fc35aa9864977ae0172985fd6b89f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e8950f58_92ed2ea7",
@@ -83,6 +155,24 @@
       "writtenOn": "2022-10-17T23:42:32Z",
       "side": 1,
       "message": "Please put this comment above the test itself. Also please make the comment a bit more detailed and describe a little bit about how the test works or what assumptions it makes (and maybe what functionality it does not test).",
+      "revId": "c44c1a39cb8fc35aa9864977ae0172985fd6b89f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9180ad1d_0cbad659",
+        "filename": "go/src/infra/unifiedfleet/app/controller/bot_config_reader_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2022-10-18T06:16:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e8950f58_92ed2ea7",
       "revId": "c44c1a39cb8fc35aa9864977ae0172985fd6b89f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
