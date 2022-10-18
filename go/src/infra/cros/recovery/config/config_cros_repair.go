@@ -387,7 +387,18 @@ func crosRepairActions() map[string]*Action {
 				"CBI contents do not match",
 			},
 			ExecName:               "cros_repair_cbi",
-			RunControl:             RunControl_RUN_ONCE,
+			RunControl:             RunControl_ALWAYS_RUN,
+			AllowFailAfterRecovery: true,
+		},
+		"Backup CBI": {
+			Docs: []string{
+				"Store CBI contents in UFS",
+			},
+			ExecName:   "cros_backup_cbi",
+			RunControl: RunControl_ALWAYS_RUN,
+			Conditions: []string{
+				"UFS does not contain CBI contents",
+			},
 			AllowFailAfterRecovery: true,
 		},
 		"CBI contents do not match": {
@@ -399,6 +410,7 @@ func crosRepairActions() map[string]*Action {
 			Conditions: []string{
 				"UFS contains CBI contents",
 			},
+			AllowFailAfterRecovery: true,
 		},
 		"UFS contains CBI contents": {
 			Docs: []string{
@@ -411,12 +423,24 @@ func crosRepairActions() map[string]*Action {
 			RunControl:             RunControl_RUN_ONCE,
 			AllowFailAfterRecovery: true,
 		},
+		"UFS does not contain CBI contents": {
+			Docs: []string{
+				"Check if UFS contents are not stored in UFS.",
+			},
+			Conditions: []string{
+				"CBI is present",
+			},
+			ExecName:               "cros_ufs_does_not_contain_cbi_contents",
+			RunControl:             RunControl_RUN_ONCE,
+			AllowFailAfterRecovery: true,
+		},
 		"CBI is present": {
 			Docs: []string{
 				"Check if CBI is present on the DUT (most devices manufactured after 2020 should have CBI) go/cros-board-info",
 			},
-			ExecName:   "cros_cbi_is_present",
-			RunControl: RunControl_RUN_ONCE,
+			ExecName:               "cros_cbi_is_present",
+			RunControl:             RunControl_RUN_ONCE,
+			AllowFailAfterRecovery: true,
 		},
 		"Login UI is up": {
 			Docs: []string{
