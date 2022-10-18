@@ -28,6 +28,7 @@ import (
 	"github.com/google/go-cmp/cmp"
 	"go.chromium.org/luci/appengine/gaetesting"
 	"go.chromium.org/luci/gae/service/datastore"
+	"google.golang.org/grpc/metadata"
 )
 
 func TestDroneQueenImpl_DeclareDuts(t *testing.T) {
@@ -383,6 +384,33 @@ func TestDroneQueenImpl_ReportDrone(t *testing.T) {
 			t.Errorf("Got report status %v; want UNKNOWN_UUID", s)
 		}
 	})
+}
+
+func TestIsVersionSupported(t *testing.T) {
+	t.Parallel()
+	const threshold = 3000
+	cases := []struct {
+		name  string
+		input string
+		want  bool
+	}{
+		{name: "unknown", input: "unknown", want: true},
+		{name: "supported", input: "4000", want: true},
+		{name: "unsupported", input: "2000", want: false},
+		{name: "equal (supported)", input: "3000", want: true},
+	}
+	for _, c := range cases {
+		c := c
+		t.Run(c.input, func(t *testing.T) {
+			t.Parallel()
+			ctx := gaetesting.TestingContextWithAppID("go-test")
+			md := metadata.Pairs("drone-agent-version", c.input)
+			ctx = metadata.NewIncomingContext(ctx, md)
+			if supported := isVersionSupported(ctx, threshold); supported != c.want {
+				t.Errorf("For %v; got %v; want %v", c.name, supported, c.want)
+			}
+		})
+	}
 }
 
 func TestDroneQueenImpl_workflows(t *testing.T) {
