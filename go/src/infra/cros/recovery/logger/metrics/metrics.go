@@ -223,3 +223,36 @@ type Metrics interface {
 	// a limit on the number of returned actions.
 	Search(ctx context.Context, q *Query) (*QueryResult, error)
 }
+
+// CountFailedRepairFromMetrics determines the number of failed PARIS repair task
+// since the last successful PARIS repair task.
+func CountFailedRepairFromMetrics(ctx context.Context, dutName, taskName string, metricsService Metrics) (int, error) {
+	if metricsService == nil {
+		return 0, errors.Reason("count failed repair from karte: karte metric has not been initialized").Err()
+	}
+	karteQuery := &Query{
+		//TODO(gregorynisbet): When karte's Search API is capable of taking in asset tag,
+		// change the query to use asset tag instead of using hostname.
+		Hostname:   dutName,
+		ActionKind: fmt.Sprintf(PerResourceTaskKindGlob, taskName),
+	}
+	queryRes, err := metricsService.Search(ctx, karteQuery)
+	if err != nil {
+		return 0, errors.Annotate(err, "count failed repair from karte").Err()
+	}
+	matchedQueryResCount := len(queryRes.Actions)
+	if matchedQueryResCount == 0 {
+		return 0, nil
+	}
+	var failedRepairCount int
+	for i := 0; i < matchedQueryResCount; i++ {
+		if queryRes.Actions[i].Status == ActionStatusSuccess {
+			// since we are counting the number of failed repair tasks after last successful task.
+			// when we are encountering the successful record,that mean we reached latest success task
+			// and we need stop counting it.
+			break
+		}
+		failedRepairCount += 1
+	}
+	return failedRepairCount, nil
+}
