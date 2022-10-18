@@ -8,11 +8,31 @@ import (
 	"context"
 	"time"
 
+	"go.chromium.org/luci/common/errors"
+
 	"infra/cros/recovery/internal/log"
 	"infra/cros/recovery/logger/metrics"
-
-	"go.chromium.org/luci/common/errors"
 )
+
+func (i *ExecInfo) AddObservation(observation *metrics.Observation) {
+	// TODO(otabek): Send observation to up for saving.
+	i.NewLogger().Infof("Add observation: %#v", observation)
+}
+
+// NewMetric creates a new custom metric.
+func (i *ExecInfo) NewMetric(kind string) *metrics.Action {
+	// We do not check kind here as if it is empty then it will be rejected before saving.
+	a := &metrics.Action{
+		// TODO(b/248635230): Set asset tag instead of hostname.
+		Hostname:   i.GetDut().Name,
+		ActionKind: kind,
+		StartTime:  time.Now(),
+		// We do not set state as we maybe not finished the creating a metric
+		// Status:     metrics.ActionStatusFail,
+	}
+	// TODO(otabek): Send observation to up for saving.
+	return a
+}
 
 // CloserFunc is a function that updates an action and is NOT safe to use in a defer block WITHOUT CHECKING FOR NIL.
 // The following ways of using a CloserFunc are both correct.
