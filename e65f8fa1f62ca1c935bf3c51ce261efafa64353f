@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "956db768_697b6d31",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-10-18T23:07:30Z",
+      "side": 1,
+      "message": "Otabek, this CL is for addressing the issue of converting the integer literals to int32 so that they can be compared to the error code. \n\nCan you please review this?",
+      "revId": "e65f8fa1f62ca1c935bf3c51ce261efafa64353f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
