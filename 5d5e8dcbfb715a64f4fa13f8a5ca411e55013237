@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4977e26a_f1e88e96",
+        "filename": "go/src/infra/unifiedfleet/app/controller/bot_config_reader.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-10-18T23:35:51Z",
+      "side": 1,
+      "message": "What are the reasons that `registration.GetMachine(...)` can fail? Does it reach out over the network?\n\nI think that instead of returning an answer precisely when the error is nil, we should only fall through if the error is known to be benign, for example.\n\n```\nhost, err :\u003d registration.GetMachine(ctx, hostName)\nif err !\u003d nil \u0026\u0026 errors.Is(err, datastore.NoSuchEntity) {\n   // keep going\n} else {\n   return host, errors.Annotate(err, \"...\").Err()\n}\n```\n\nThis way transient errors or network errors or other things are not silently hidden.",
+      "range": {
+        "startLine": 109,
+        "startChar": 1,
+        "endLine": 112,
+        "endChar": 2
+      },
+      "revId": "5d5e8dcbfb715a64f4fa13f8a5ca411e55013237",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
