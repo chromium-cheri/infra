@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2c82e4c_318e3b0a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-10-18T19:36:55Z",
+      "side": 1,
+      "message": "Why do you have a single CL with different capitalization here?  Consistency etc.",
+      "range": {
+        "startLine": 7,
+        "startChar": 15,
+        "endLine": 7,
+        "endChar": 23
+      },
+      "revId": "4078938b200712e3ee38dff00481037d14133094",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ad23527_5d84f5b2",
+        "filename": "go/src/infra/cros/karte/api/bigquery/action_valuesaver_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-10-18T19:36:55Z",
+      "side": 1,
+      "message": "Should be subtests for each of these IIUC.  Minor complaint due to small test",
+      "revId": "4078938b200712e3ee38dff00481037d14133094",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
