@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "58ca097a_b0d671ed",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-10-18T23:45:47Z",
+      "side": 1,
+      "message": "Can you trigger a deep repair locally using `mallet` using this change?\n\nRight now, we do not have the ability to mock a DUT so our unit test net has many holes in it.",
+      "revId": "709a6a8685507437d5a80afae4b16933ba239685",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2f078a02_1292aaa0",
         "filename": "go/src/infra/cros/recovery/config/config_cros_deep_repair.go",
         "patchSetId": 2
