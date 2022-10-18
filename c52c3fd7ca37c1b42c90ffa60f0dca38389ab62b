@@ -33,6 +33,24 @@
       "message": "How much work is it to use artifact_dir instead of /var/tmp?\n\nhttps://source.corp.google.com/chromeos_public/src/config/proto/chromiumos/test/api/cros_tool_runner_cli.proto;rcl\u003db1237034fdb4606ed151f260fff04a7a3ddab9e3;l\u003d35",
       "revId": "c52c3fd7ca37c1b42c90ffa60f0dca38389ab62b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e902dc2_57bfd1f6",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/provision/provision.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2022-10-18T01:42:17Z",
+      "side": 1,
+      "message": "Will require proto changes and the value will only be used to create temp dir. This shouldn\u0027t be problem in CTRv2 and hence don\u0027t think the extra effort and introduction of a new proto field just to support it is worth it.\n\nEven if we wanna have a longer term solution for this issue, I would like to get this merged to mitigate the P0 asap.",
+      "parentUuid": "d0305ba3_cd4a3a37",
+      "revId": "c52c3fd7ca37c1b42c90ffa60f0dca38389ab62b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
