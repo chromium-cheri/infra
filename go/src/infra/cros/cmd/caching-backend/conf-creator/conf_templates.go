@@ -105,7 +105,7 @@ http {
       proxy_cache_valid     200 206 720h;
       proxy_cache_key       $request_method$uri$is_args$args$slice_range;
       proxy_set_header      Range $slice_range;
-      proxy_force_ranges on;
+      proxy_force_ranges    on;
     }
 
 	# TODO(b/232995369) The most recent 500 errors were caused by the two URI
@@ -126,6 +126,7 @@ http {
     # "proxy_cache_valid" which is much shorter than a release build.
     # A CQ build URL is like "/download/chromeos-image-archive/coral-cq/R92-13913.0.0-46943-8850024658050820208/...".
     location ~ ^/[^/]+/[^/]+/\S+-cq/ {
+      slice 10m;
       proxy_cache_lock on;
       proxy_cache_lock_age 900s;
       proxy_cache_lock_timeout 900s;
@@ -140,8 +141,10 @@ http {
       proxy_set_header      X-Forwarded-Host {{ .VirtualIP }}:$server_port;
       proxy_set_header      X-Forwarded-For $proxy_add_x_forwarded_for;
       proxy_cache           google-storage;
-      proxy_cache_valid     200 48h;
-      proxy_cache_key       $request_method$uri$is_args$args;
+      proxy_cache_valid     200 206 48h;
+      proxy_cache_key       $request_method$uri$is_args$args$slice_range;
+      proxy_set_header      Range $slice_range;
+      proxy_force_ranges    on;
     }
     # Rewrite rules converting devserver client requests to gs_cache.
     location @gs_cache {
