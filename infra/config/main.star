@@ -152,7 +152,31 @@ luci.bucket(
     ],
 )
 
+# Config realms for infra pools.
+
 luci.realm(name = "pools/cron")
+
+luci.realm(
+    name = "pools/ci",
+    bindings = [
+        luci.binding(
+            roles = "role/swarming.poolUser",
+            groups = ["mdb/chrome-troopers"],
+            projects = ["infra"],
+        ),
+    ],
+)
+
+luci.realm(
+    name = "pools/try",
+    bindings = [
+        luci.binding(
+            roles = "role/swarming.poolUser",
+            groups = ["mdb/chrome-troopers"],
+            projects = ["infra"],
+        ),
+    ],
+)
 
 luci.notifier_template(
     name = "status",
