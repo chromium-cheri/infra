@@ -33,6 +33,8 @@ const (
 	// Specify if we want to print the DUT info to the logs.
 	// In some cases DUT info is too big and to avoid noise in the log you can block it.
 	logDutInfo = true
+	// The retry times for a normal cros repair job. Re-use 49 for now.
+	crosRepairRetryCount = 49
 )
 
 // Run runs the recovery tasks against the provided unit.
@@ -212,7 +214,7 @@ func loadConfiguration(ctx context.Context, dut *tlw.Dut, args *RunArgs) (rc *co
 			return nil, errors.Reason("load configuration: expected config to be provided for custom tasks").Err()
 		}
 		// Get default configuration if not provided.
-		if c, err := defaultConfiguration(args.TaskName, dut.SetupType); err != nil {
+		if c, err := defaultConfiguration(ctx, args.TaskName, args.Metrics, dut.Name, dut.SetupType); err != nil {
 			return nil, errors.Annotate(err, "load configuration").Err()
 
 		} else if cv, err := config.Validate(ctx, c, execs.Exist); err != nil {
@@ -231,7 +233,7 @@ func loadConfiguration(ctx context.Context, dut *tlw.Dut, args *RunArgs) (rc *co
 
 // ParsedDefaultConfiguration returns parsed default configuration for requested task and setup.
 func ParsedDefaultConfiguration(ctx context.Context, tn buildbucket.TaskName, ds tlw.DUTSetupType) (*config.Configuration, error) {
-	if c, err := defaultConfiguration(tn, ds); err != nil {
+	if c, err := defaultConfiguration(ctx, tn, nil, "", ds); err != nil {
 		return nil, errors.Annotate(err, "parse default configuration").Err()
 	} else if cv, err := config.Validate(ctx, c, execs.Exist); err != nil {
 		return nil, errors.Annotate(err, "parse default configuration").Err()
@@ -251,12 +253,25 @@ func parseConfiguration(ctx context.Context, cr io.Reader) (*config.Configuratio
 	}
 }
 
+func ifDeepRepair(ctx context.Context, dutName string, metricsService metrics.Metrics) bool {
+	if metricsService != nil {
+		repairFailedCount, err := metrics.CountFailedRepairFromMetrics(ctx, dutName, buildbucket.Recovery.String(), metricsService)
+		if err == nil && repairFailedCount >= crosRepairRetryCount {
+			return true
+		}
+	}
+	return false
+}
+
 // defaultConfiguration provides configuration based on type of setup and task name.
-func defaultConfiguration(tn buildbucket.TaskName, ds tlw.DUTSetupType) (*config.Configuration, error) {
+func defaultConfiguration(ctx context.Context, tn buildbucket.TaskName, metricsService metrics.Metrics, dutName string, ds tlw.DUTSetupType) (*config.Configuration, error) {
 	switch tn {
 	case buildbucket.Recovery:
 		switch ds {
 		case tlw.DUTSetupTypeCros:
+			if ifDeepRepair(ctx, dutName, metricsService) {
+				return config.DeepRepairConfig(), nil
+			}
 			return config.CrosRepairConfig(), nil
 		case tlw.DUTSetupTypeLabstation:
 			return config.LabstationRepairConfig(), nil

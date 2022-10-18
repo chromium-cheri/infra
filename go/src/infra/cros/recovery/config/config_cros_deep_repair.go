@@ -268,6 +268,7 @@ func deepRepairClosingPlan() *Plan {
 	return &Plan{
 		CriticalActions: []string{
 			"Remove in-use flag on servo-host",
+			"Update DUT state for failures more than threshold",
 			"Turn off servo usbkey power",
 			"Stop servod",
 		},
@@ -321,6 +322,42 @@ func deepRepairClosingPlan() *Plan {
 					"is_servo_v3",
 				},
 				ExecName: "sample_fail",
+			},
+			"Deep-repair Failure count above threshold": {
+				Docs: []string{
+					"Check if the number of times the recovery task ",
+					"has failed is greater than a threshold value or ",
+					"not.",
+				},
+				ExecName: "metrics_check_task_failures",
+				ExecExtraArgs: []string{
+					"task_name:recovery",
+					"repair_failed_count:2",
+				},
+			},
+			"Update DUT state for failures more than threshold": {
+				Docs: []string{
+					"Set the DUT state to the value passed in the ",
+					"extra args.",
+				},
+				Conditions: []string{
+					"DUT state is repair_failed",
+					"Deep-repair Failure count above threshold",
+				},
+				ExecName: "dut_set_state",
+				ExecExtraArgs: []string{
+					"state:needs_manual_repair",
+				},
+				AllowFailAfterRecovery: true,
+			},
+			"DUT state is repair_failed": {
+				Docs: []string{
+					"Check if the DUT's state is in repair_failed state, if not then fail.",
+				},
+				ExecName: "dut_state_match",
+				ExecExtraArgs: []string{
+					"state:repair_failed",
+				},
 			},
 		},
 	}
