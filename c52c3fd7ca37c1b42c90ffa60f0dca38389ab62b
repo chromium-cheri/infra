@@ -51,6 +51,24 @@
       "parentUuid": "d0305ba3_cd4a3a37",
       "revId": "c52c3fd7ca37c1b42c90ffa60f0dca38389ab62b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb2211e6_0b12c962",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/provision/provision.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2022-10-18T02:21:49Z",
+      "side": 1,
+      "message": "Not sure if I understand what proto changes are needed because I thought the proto already has the artifact_dir in CrosToolRunnerProvisionRequest\n\nhttps://source.corp.google.com/chromeos_public/src/config/proto/chromiumos/test/api/cros_tool_runner_cli.proto;rcl\u003db1237034fdb4606ed151f260fff04a7a3ddab9e3;l\u003d35\n\nAnyway, let\u0027s fix the P0 issue first.",
+      "parentUuid": "0e902dc2_57bfd1f6",
+      "revId": "c52c3fd7ca37c1b42c90ffa60f0dca38389ab62b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
