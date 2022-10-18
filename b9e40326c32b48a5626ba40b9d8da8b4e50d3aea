@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1449f21_41952b74",
+        "filename": "go/src/infra/cros/karte/internal/frontend/action_range_persister_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2022-10-18T19:39:55Z",
+      "side": 1,
+      "message": "What\u0027s up with this way of organizing things?  (I know you\u0027re preserving the original)",
+      "range": {
+        "startLine": 93,
+        "startChar": 1,
+        "endLine": 93,
+        "endChar": 25
+      },
+      "revId": "b9e40326c32b48a5626ba40b9d8da8b4e50d3aea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
