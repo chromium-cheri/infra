@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d0df8ce_18c5b4f4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2022-10-18T19:01:30Z",
+      "side": 1,
+      "message": "Running this for ios-simulator (with durations from ios-simulator*\nbuilders) and \"ios_chrome_ui_eg2tests_module iPhone 8 16.0\" test\nsuite I get:\n\nChangeRecall | Savings\n----------------------\n 99.97%      |  24.69%\n \nI\u0027m nervous about how promising these results are, but this eval did prove itself with RTS and so far asan seems to be working as predicted",
+      "revId": "83cfc15754cc88584c80fdf8cb55e15f31d060a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
