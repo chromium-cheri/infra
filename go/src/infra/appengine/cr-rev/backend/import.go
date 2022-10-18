@@ -51,7 +51,7 @@ func setupImport(ctx context.Context, cfg *config.Config) {
 			logging.Errorf(ctx, "Couldn't subscribe to host %s, pubsub: %s", host.GetName(), pubsubSubscription)
 			continue
 		}
-		go pubsub.Subscribe(ctx, pubsubClient, pubsub.Processor(host))
+		go pubsub.Subscribe(ctx, pubsubClient, pubsub.Processor(host), nil)
 	}
 }
 

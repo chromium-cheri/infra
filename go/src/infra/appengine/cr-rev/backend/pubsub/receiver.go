@@ -18,6 +18,13 @@ import (
 // be available for consumptions again.
 type ProcessPubsubMessage func(context.Context, *SourceRepoEvent) error
 
+// XXX: remove me
+
+type pubsubMessageObserver interface {
+	Nack()
+	Ack()
+}
+
 type pubsubReceiver interface {
 	Receive(context.Context, func(context.Context, *pubsub.Message)) error
 }
@@ -34,7 +41,7 @@ func NewClient(ctx context.Context, gaeProject, subscriptionName string) (*pubsu
 
 // Subscribe subscribes to pubsub and blocks until context is cancelled.
 func Subscribe(ctx context.Context, sub pubsubReceiver,
-	messageProcessor ProcessPubsubMessage) error {
+	messageProcessor ProcessPubsubMessage, o pubsubMessageObserver) error {
 	err := sub.Receive(ctx, func(ctx context.Context, m *pubsub.Message) {
 		var event SourceRepoEvent
 		err := jsonpb.Unmarshal(bytes.NewReader(m.Data), &event)
@@ -42,14 +49,23 @@ func Subscribe(ctx context.Context, sub pubsubReceiver,
 			logging.WithError(err).Errorf(
 				ctx, "Error unmarshaling pubsub message")
 			m.Nack()
+			if o != nil {
+				o.Nack()
+			}
 			return
 		}
 		err = messageProcessor(ctx, &event)
 		if err != nil {
 			logging.WithError(err).Errorf(
 				ctx, "Error processing pubsub message")
+			if o != nil {
+				o.Nack()
+			}
 			m.Nack()
 			return
+		}
+		if o != nil {
+			o.Ack()
 		}
 		m.Ack()
 	})
