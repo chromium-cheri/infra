@@ -22,6 +22,30 @@
       },
       "revId": "b9e40326c32b48a5626ba40b9d8da8b4e50d3aea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7081a89_179905c5",
+        "filename": "go/src/infra/cros/karte/internal/frontend/action_range_persister_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-10-18T21:17:04Z",
+      "side": 1,
+      "message": "So, I wrote the original code that I\u0027m replacing and the motivation here was to keep the response and error named `resp` and `err` respectively for different RPC calls. \n\nAll of these tests are, in general, too big and test too many distinct things. I plan to refactor them to be smaller and to use some test fixtures for repeated setup, but these changes is out of scope for this stack of CLs.",
+      "parentUuid": "a1449f21_41952b74",
+      "range": {
+        "startLine": 93,
+        "startChar": 1,
+        "endLine": 93,
+        "endChar": 25
+      },
+      "revId": "b9e40326c32b48a5626ba40b9d8da8b4e50d3aea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
