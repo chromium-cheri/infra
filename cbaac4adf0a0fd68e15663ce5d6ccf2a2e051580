@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9db07127_f7996ca2",
+        "filename": "go/src/infra/unifiedfleet/app/controller/bot_config_reader.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-10-18T23:47:46Z",
+      "side": 1,
+      "message": "Just out of curiosity, in general, in UFS, where in the call stack do errors get assigned a Google-Cloud-level status code?\n\nI\u0027m asking because I don\u0027t know whether it is right here to use `status.Code(err) !\u003d ...` or whether it would be better to use `errors.Is(err, ...)` with a specific error.",
+      "revId": "cbaac4adf0a0fd68e15663ce5d6ccf2a2e051580",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
