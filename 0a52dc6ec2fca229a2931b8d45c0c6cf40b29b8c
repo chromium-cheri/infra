@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2296f7b0_8aa7be80",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_install_exec.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-10-19T21:53:29Z",
+      "side": 1,
+      "message": "Hm, okay. Please consider fixing it in another CL.",
+      "parentUuid": "db747679_fa6b9e66",
+      "range": {
+        "startLine": 187,
+        "startChar": 83,
+        "endLine": 187,
+        "endChar": 87
+      },
+      "revId": "0a52dc6ec2fca229a2931b8d45c0c6cf40b29b8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0da3c5e7_76861e6b",
@@ -102,6 +126,30 @@
       "side": 1,
       "message": "I don\u0027t know as this is just a move of the old function. I prefer to have any changes outside of this CL if you like.",
       "parentUuid": "0da3c5e7_76861e6b",
+      "range": {
+        "startLine": 243,
+        "startChar": 1,
+        "endLine": 246,
+        "endChar": 2
+      },
+      "revId": "0a52dc6ec2fca229a2931b8d45c0c6cf40b29b8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ac97e73_e17c9ddf",
+        "filename": "go/src/infra/cros/recovery/logger/metrics/metrics.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-10-19T21:53:29Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a0627fce_24dc85c3",
       "range": {
         "startLine": 243,
         "startChar": 1,
