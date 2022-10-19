@@ -10,7 +10,6 @@ import (
 	"bytes"
 	"context"
 	"encoding/json"
-	base_error "errors"
 	"fmt"
 	"io"
 	"net"
@@ -71,25 +70,33 @@ func NewClient(ctx context.Context) (Client, error) {
 func createDockerClient(ctx context.Context) (*client.Client, error) {
 	// If the dockerd socket exists, use the default option.
 	// Otherwise, try to use the tcp connection local host IP 192.168.231.1:2375
-	if _, err := os.Lstat(dockerSocketFilePath); err != nil {
-		if !base_error.Is(err, os.ErrNotExist) {
-			log.Debugf(ctx, "Docker file is not exist: %v", err)
-			return nil, err
-		}
-		log.Debugf(ctx, "Docker file check fail: %v", err)
+	if _, err := os.Lstat(dockerSocketFilePath); err != nil || true {
+		// if !base_error.Is(err, os.ErrNotExist) {
+		// 	log.Debugf(ctx, "Docker file is not exist: %v", err)
+		// 	return nil, err
+		// }
+		// log.Debugf(ctx, "Docker file check fail: %v", err)
 		log.Debugf(ctx, "Docker client connecting over TCP")
 		// Default HTTPClient inside the Docker Client object fails to
 		// connects to docker daemon. Create the transport with DialContext and use
 		// this while initializing new docker client object.
-		timeout := time.Duration(1 * time.Second)
-		transport := &http.Transport{
-			DialContext: (&net.Dialer{
-				Timeout: timeout,
-			}).DialContext,
+		httpClient := &http.Client{
+			// No tls
+			// No proxy
+			Transport: &http.Transport{
+				DialContext: (&net.Dialer{
+					Timeout: time.Duration(10 * time.Second),
+				}).DialContext,
+			},
 		}
-		c := http.Client{Transport: transport}
 
-		return client.NewClientWithOpts(client.WithHost(dockerTcpPath), client.WithHTTPClient(&c), client.WithAPIVersionNegotiation())
+		// path := dockerTcpPath
+		clientOpts := []client.Opt{
+			client.WithHTTPClient(httpClient),
+			client.WithHost("tcp://127.0.0.1:2275"), //dockerTcpPath
+			client.WithAPIVersionNegotiation(),
+		}
+		return client.NewClientWithOpts(clientOpts...)
 	}
 	log.Debugf(ctx, "Docker client connecting over docker.sock")
 	return client.NewClientWithOpts(client.FromEnv, client.WithAPIVersionNegotiation())
