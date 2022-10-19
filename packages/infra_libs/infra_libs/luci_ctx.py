@@ -13,6 +13,7 @@ import sys
 import threading
 
 from infra_libs import utils
+from six import ensure_text
 
 
 # LUCI_CONTEXT is immutable, so cache it the global state.
@@ -61,7 +62,7 @@ def _load(environ=None):
   path = environ.get('LUCI_CONTEXT')
   if not path:
     return {}
-  path = path.decode(sys.getfilesystemencoding())
+  path = ensure_text(path, sys.getfilesystemencoding())
   try:
     loaded = utils.read_json_as_utf8(filename=path)
   except (OSError, IOError, ValueError) as e:
