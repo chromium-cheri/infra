@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06ab9460_1acdf91d",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-10-19T05:46:42Z",
+      "side": 1,
+      "message": "It looks like there is now a possibility that these important tags will not be placed on a test result.  Under what circumstances can this happen?",
+      "revId": "12ed1c67a5b9a49b0dc0ea3d8816f4d5d8d23775",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
