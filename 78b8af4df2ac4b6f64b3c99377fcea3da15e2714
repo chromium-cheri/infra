@@ -16,6 +16,69 @@
       "message": "Gentle ping",
       "revId": "78b8af4df2ac4b6f64b3c99377fcea3da15e2714",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "204ddf0f_af1f8721",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-10-19T23:41:47Z",
+      "side": 1,
+      "message": "Sorry, didn\u0027t see this CL.",
+      "revId": "78b8af4df2ac4b6f64b3c99377fcea3da15e2714",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db1807b8_beaecb47",
+        "filename": "infra/config/main.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-10-19T23:41:47Z",
+      "side": 1,
+      "message": "drop these...",
+      "range": {
+        "startLine": 161,
+        "startChar": 0,
+        "endLine": 167,
+        "endChar": 6
+      },
+      "revId": "78b8af4df2ac4b6f64b3c99377fcea3da15e2714",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fcbb8bc5_5b4aeceb",
+        "filename": "infra/config/main.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-10-19T23:41:47Z",
+      "side": 1,
+      "message": "...and instead add `pool_realm \u003d \"pools/ci\"` here\n\n(and same for try)\n\nIt will be roughly the same, but with less duplication of group names (also more consistent).",
+      "range": {
+        "startLine": 192,
+        "startChar": 0,
+        "endLine": 195,
+        "endChar": 1
+      },
+      "revId": "78b8af4df2ac4b6f64b3c99377fcea3da15e2714",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
