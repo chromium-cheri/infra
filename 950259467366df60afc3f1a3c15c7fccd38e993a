@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e11c6a3_d1a387a3",
+        "filename": "go/src/infra/cros/cmd/caching-backend/conf-creator/conf_templates.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-10-19T22:03:21Z",
+      "side": 1,
+      "message": "/download/* cq/ regexp match directive is defined before /download/ to have precedence.",
+      "revId": "950259467366df60afc3f1a3c15c7fccd38e993a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
