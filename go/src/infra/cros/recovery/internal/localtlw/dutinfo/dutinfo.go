@@ -264,7 +264,7 @@ func createServoHost(p *ufslab.Peripherals, ds *ufslab.DutState) *tlw.ServoHost 
 		return nil
 	}
 	return &tlw.ServoHost{
-		Name:               p.GetServo().GetServoHostname(),
+		Name:               "127.0.0.1:2237", //p.GetServo().GetServoHostname(),
 		UsbkeyState:        convertHardwareState(ds.GetServoUsbState()),
 		ServodPort:         p.GetServo().GetServoPort(),
 		State:              convertServoState(ds.GetServo()),

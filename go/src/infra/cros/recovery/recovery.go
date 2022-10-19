@@ -415,11 +415,22 @@ func runDUTPlans(ctx context.Context, dut *tlw.Dut, c *config.Configuration, arg
 		for _, planName := range planNames {
 			resources := collectResourcesForPlan(planName, execArgs.DUT)
 			for _, resource := range resources {
-				if sh := execArgs.DUT.GetChromeos().GetServo(); sh.GetName() == resource && sh.GetContainerName() != "" {
-					continue
+				if sh := execArgs.DUT.GetChromeos().GetServo(); sh.GetName() == resource {
+					switch {
+					case sh.GetContainerName() == "":
+						// regular
+					case sh.GetContainerName() == sh.GetName():
+						// No neet to create as it is docker API.
+						continue
+					case sh.GetContainerName() != sh.GetName():
+						// Continue to create a proxy for remote host.
+						continue
+					default:
+						panic("register proxy: unsupported servo-host case")
+					}
 				}
-				if associatedHostname := execArgs.DUT.GetAndroid().GetAssociatedHostname(); associatedHostname != "" {
-					resource = associatedHostname
+				if ah := execArgs.DUT.GetAndroid().GetAssociatedHostname(); ah != "" {
+					resource = ah
 				}
 				if err := localproxy.RegHost(ctx, resource, jumpHostForLocalProxy); err != nil {
 					return errors.Annotate(err, "run plans: create proxy for %q", resource).Err()
