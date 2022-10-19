@@ -394,7 +394,7 @@ func defaultDockerNetwork() string {
 	network := os.Getenv("DOCKER_DEFAULT_NETWORK")
 	// If not provided then use host network.
 	if network == "" {
-		network = "host"
+		network = "default_satlab"
 	}
 	return network
 }
@@ -479,11 +479,13 @@ func (c *tlwClient) callServodOnContainer(ctx context.Context, req *tlw.CallServ
 	if err != nil {
 		return generateFailCallServodResponse(req.GetResource(), err)
 	}
-	addr, err := d.IPAddress(ctx, servoContainerName(dut))
+	containerName := servoContainerName(dut)
+	addr, err := d.IPAddress(ctx, containerName)
 	if err != nil {
 		return generateFailCallServodResponse(req.GetResource(), err)
 	}
 	timeout := req.GetTimeout().AsDuration()
+	addr = "127.0.0.1"
 	rpc := tlw_xmlrpc.New(addr, int(dut.GetChromeos().GetServo().GetServodPort()))
 	if val, err := servod.Call(ctx, rpc, timeout, req.Method, req.Args); err != nil {
 		return generateFailCallServodResponse(req.GetResource(), err)
