@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdf8971d_9e210165",
+        "filename": "go/src/infra/cros/recovery/logger/metrics/metrics.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-10-19T18:56:39Z",
+      "side": 1,
+      "message": "this comes from `gofmt -s -w ...`",
+      "revId": "12e324569e8d072828adc775f45f361ca6f59152",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
