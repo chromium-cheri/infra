@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0418fb25_f381e974",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-10-19T00:56:44Z",
+      "side": 1,
+      "message": "synced offline. reusing metricData struct.",
+      "parentUuid": "cf8864bd_1c3c541b",
+      "revId": "5aeeecc7a6df980260f5ab76d1f8c8cbc634eb55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d648e38f_2f244046",
@@ -53,6 +71,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffb7d10b_9a15e988",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-10-19T00:56:44Z",
+      "side": 1,
+      "message": "Good catch CB!",
+      "parentUuid": "d648e38f_2f244046",
+      "revId": "5aeeecc7a6df980260f5ab76d1f8c8cbc634eb55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7afa8ad2_abb597ba",
@@ -66,6 +102,30 @@
       "writtenOn": "2022-10-17T20:28:06Z",
       "side": 1,
       "message": "Define a helper function, e.g.\n```\nfunc updateMetrics(ctx context.Context, method, rpc string, r *http.Reseponse, startTime time.Time)\n```\n\nSee my \"file comment\" regarding why using http.Response here.",
+      "range": {
+        "startLine": 134,
+        "startChar": 0,
+        "endLine": 137,
+        "endChar": 0
+      },
+      "revId": "5aeeecc7a6df980260f5ab76d1f8c8cbc634eb55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6a9d09e_edc9d8dc",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-10-19T00:56:44Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7afa8ad2_abb597ba",
       "range": {
         "startLine": 134,
         "startChar": 0,
@@ -99,6 +159,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2dbccf44_061c171f",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-10-19T00:56:44Z",
+      "side": 1,
+      "message": "synced offline. using internal defined struct instead of response. dropping this for now.",
+      "parentUuid": "68f79227_39c74377",
+      "range": {
+        "startLine": 157,
+        "startChar": 156,
+        "endLine": 157,
+        "endChar": 161
+      },
+      "revId": "5aeeecc7a6df980260f5ab76d1f8c8cbc634eb55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "92210442_b687e88e",
@@ -112,6 +196,30 @@
       "writtenOn": "2022-10-17T20:28:06Z",
       "side": 1,
       "message": "If we follow my \"file comment\", this part can be\n```\ngsObject, rsp :\u003d handleDownloadHEAD(...)\nif rsp.StatusCode \u003e\u003d http.StatusOK \u0026\u0026 rsp.StatusCode \u003c http.StatusMultipleChoices { // between 200 and 300.\n  return rsp\n}\n...\n```",
+      "range": {
+        "startLine": 189,
+        "startChar": 1,
+        "endLine": 192,
+        "endChar": 2
+      },
+      "revId": "5aeeecc7a6df980260f5ab76d1f8c8cbc634eb55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29cfad9f_2fa750d9",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-10-19T00:56:44Z",
+      "side": 1,
+      "message": "ditto",
+      "parentUuid": "92210442_b687e88e",
       "range": {
         "startLine": 189,
         "startChar": 1,
@@ -145,6 +253,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d662fcc0_27409424",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-10-19T00:56:44Z",
+      "side": 1,
+      "message": "ditto",
+      "parentUuid": "29442515_c6a286f6",
+      "range": {
+        "startLine": 345,
+        "startChar": 132,
+        "endLine": 345,
+        "endChar": 144
+      },
+      "revId": "5aeeecc7a6df980260f5ab76d1f8c8cbc634eb55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0c9d58a3_68709fdc",
@@ -162,6 +294,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ca02899_245333fa",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-10-19T00:56:44Z",
+      "side": 1,
+      "message": "so many style rules to remember!.",
+      "parentUuid": "0c9d58a3_68709fdc",
+      "revId": "5aeeecc7a6df980260f5ab76d1f8c8cbc634eb55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7f6bc73c_6a2af9c8",
@@ -175,6 +325,30 @@
       "writtenOn": "2022-10-17T20:28:06Z",
       "side": 1,
       "message": "Follow my \"file comment\", we may just need http.Response.",
+      "range": {
+        "startLine": 394,
+        "startChar": 90,
+        "endLine": 394,
+        "endChar": 118
+      },
+      "revId": "5aeeecc7a6df980260f5ab76d1f8c8cbc634eb55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb91cfe5_c4111ea8",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2022-10-19T00:56:44Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7f6bc73c_6a2af9c8",
       "range": {
         "startLine": 394,
         "startChar": 90,
