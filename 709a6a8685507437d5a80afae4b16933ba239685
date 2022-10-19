@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7edc2c7e_c1f06d7e",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_deep_repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-10-19T20:07:00Z",
+      "side": 1,
+      "message": "Assuming what you want is trigger this after 2 deep-repair failure? But this looks like it will always triggered at deep-repair given deep-repair triggered only when repair_failed_count \u003e\u003d 49(based on other change in this CL).",
+      "revId": "709a6a8685507437d5a80afae4b16933ba239685",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2f078a02_1292aaa0",
         "filename": "go/src/infra/cros/recovery/config/config_cros_deep_repair.go",
         "patchSetId": 2
@@ -31,6 +48,23 @@
       "writtenOn": "2022-10-18T23:44:29Z",
       "side": 1,
       "message": "I think that this action is probably low value and can be skipped to make the number of records smaller, see https://chromium-review.googlesource.com/c/infra/infra/+/3964932 for an example.",
+      "revId": "709a6a8685507437d5a80afae4b16933ba239685",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb806c9d_6b1ecd0c",
+        "filename": "go/src/infra/cros/recovery/recovery.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2022-10-19T20:07:00Z",
+      "side": 1,
+      "message": "One thing here is a success deep repair doesn\u0027t update state of DUT, so we need a follow up normal repair for success deep repair.",
       "revId": "709a6a8685507437d5a80afae4b16933ba239685",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
