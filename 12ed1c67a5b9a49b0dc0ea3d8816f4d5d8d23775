@@ -16,6 +16,24 @@
       "message": "It looks like there is now a possibility that these important tags will not be placed on a test result.  Under what circumstances can this happen?",
       "revId": "12ed1c67a5b9a49b0dc0ea3d8816f4d5d8d23775",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "556f4ee8_25934676",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2022-10-19T07:44:38Z",
+      "side": 1,
+      "message": "CFT will have all the information. According to this proto (https://source.corp.google.com/chromeos_public/src/config/proto/chromiumos/test/artifact/test_result.proto;l\u003d20-29), I just separate the inv-level info from the result-level info.\n\nBefore RDB supports a JSON column in the invocation RECORD columns (exported and parent), CFT will upload both inv-level info and result-level info to test results via this new adapter. Once they\u0027re supported, CFT can upload inv-level info to RDB via RPC while result-level info via this adapter.",
+      "parentUuid": "06ab9460_1acdf91d",
+      "revId": "12ed1c67a5b9a49b0dc0ea3d8816f4d5d8d23775",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
