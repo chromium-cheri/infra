@@ -26,6 +26,9 @@ _LUCI_PROJECT_REGEX = re.compile(r'^/coverage/p/([^/]+)')
 # The regex to extract the year since which referenced coverage is desired
 _REFERENCED_COVERAGE_YEAR_REGEX = re.compile(r'.*/referenced([0-9]+)')
 
+# Regex to identify test files
+_EXCLUDED_FILE_REGEX = r'(^|.+\/)test(s|ing)?\/.+|.+(T|t)ests?\..*'
+
 
 def _GetPostsubmitDefaultReportConfig(luci_project):
   """Returns a tuple of (host, project, ref, platform) to serve default report.
@@ -325,6 +328,9 @@ class ServeCodeCoverageData(BaseHandler):
       formatted_data = {'files': []}
       for p in set(abs_coverage_per_file.keys() +
                    abs_unit_tests_coverage_per_file.keys()):
+        # Do not return results for test files
+        if re.match(_EXCLUDED_FILE_REGEX, p):
+          continue
         formatted_data['files'].append({
             'path':
                 p[2:],
