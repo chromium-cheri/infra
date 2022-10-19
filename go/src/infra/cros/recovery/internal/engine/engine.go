@@ -229,7 +229,7 @@ func (r *recoveryEngine) runAction(ctx context.Context, actionName string, enabl
 				defer actionCloser(rErr)
 			}
 		case config.MetricsConfig_SKIP_ALL:
-			log.Debugf(ctx, "Action %q: skipping metrics upload")
+			log.Debugf(ctx, "Action %q: skipping metrics upload", actionName)
 		default:
 			return errors.Reason("bad policy %q %d", policy.String(), policy.Number()).Err()
 		}
