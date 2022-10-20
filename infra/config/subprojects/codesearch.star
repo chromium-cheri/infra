@@ -31,7 +31,7 @@ led.users(
         "flex-try-led-users",
     ],
     task_realm = "codesearch",
-    pool_realm = "pools/codesearch",
+    pool_realms = "pools/codesearch",
 )
 
 luci.console_view(

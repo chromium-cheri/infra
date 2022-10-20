@@ -152,7 +152,29 @@ luci.bucket(
     ],
 )
 
+# Config realms for infra pools.
+
 luci.realm(name = "pools/cron")
+
+luci.realm(
+    name = "pools/ci",
+    bindings = [
+        luci.binding(
+            roles = "role/swarming.poolUser",
+            projects = ["infra"],
+        ),
+    ],
+)
+
+luci.realm(
+    name = "pools/try",
+    bindings = [
+        luci.binding(
+            roles = "role/swarming.poolUser",
+            projects = ["infra"],
+        ),
+    ],
+)
 
 luci.notifier_template(
     name = "status",
@@ -173,12 +195,13 @@ led.users(
 led.users(
     groups = "flex-try-led-users",
     task_realm = "try",
+    pool_realms = ["pools/ci", "pools/try"],
 )
 
 led.users(
     groups = "mdb/chrome-troopers",
     task_realm = "cron",
-    pool_realm = "pools/cron",
+    pool_realms = "pools/cron",
 )
 
 # Per-subproject resources. They may refer to the shared resources defined
