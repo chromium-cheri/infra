@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6438d4e_fe25ba40",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/bot_ownership.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2022-10-20T23:51:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e792afc_c9018d97",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "379adea3cb26a70305ded4bb7d2b945d42c789e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dd5f8f40_6ea30057",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-10-19T00:10:52Z",
       "side": 1,
       "message": "Delete `whether`.",
+      "range": {
+        "startLine": 14,
+        "startChar": 28,
+        "endLine": 14,
+        "endChar": 35
+      },
+      "revId": "379adea3cb26a70305ded4bb7d2b945d42c789e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d44227e_863a99e9",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/bot_ownership.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2022-10-20T23:51:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd5f8f40_6ea30057",
       "range": {
         "startLine": 14,
         "startChar": 28,
