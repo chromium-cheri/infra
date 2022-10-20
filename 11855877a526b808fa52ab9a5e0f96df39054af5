@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "09c8f554_4d52f9e2",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/create_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-10-20T22:59:26Z",
+      "side": 1,
+      "message": "Is there a karte API to use for getting the failure count for an action?",
+      "parentUuid": "48a1d3e5_244c9577",
+      "range": {
+        "startLine": 24,
+        "startChar": 1,
+        "endLine": 25,
+        "endChar": 37
+      },
+      "revId": "11855877a526b808fa52ab9a5e0f96df39054af5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8f32ac48_f0a6d23f",
         "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/create_repair.go",
         "patchSetId": 1
