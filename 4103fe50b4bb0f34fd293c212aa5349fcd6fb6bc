@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dcd031a8_de7f898b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2022-10-20T15:07:33Z",
+      "side": 1,
+      "message": "lgtm % nit",
+      "revId": "4103fe50b4bb0f34fd293c212aa5349fcd6fb6bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9c178a0_eba394c1",
+        "filename": "appengine/findit/handlers/code_coverage/serve_coverage.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2022-10-20T15:07:33Z",
+      "side": 1,
+      "message": "nit: Reuse what\u0027s in `process_coverage.py` by making it a public constant in utils.py?\n\nhttps://source.chromium.org/chromium/infra/infra/+/main:appengine/findit/handlers/code_coverage/process_coverage.py;drc\u003d9457dc6e64ff3e4bf8d382dc7a071c9e44a328de;l\u003d42",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 20
+      },
+      "revId": "4103fe50b4bb0f34fd293c212aa5349fcd6fb6bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
