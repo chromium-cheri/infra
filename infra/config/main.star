@@ -152,7 +152,29 @@ luci.bucket(
     ],
 )
 
+# Config realms for infra pools.
+
 luci.realm(name = "pools/cron")
+
+luci.realm(
+    name = "pools/ci",
+    bindings = [
+        luci.binding(
+            roles = "role/swarming.poolUser",
+            projects = ["infra"],
+        ),
+    ],
+)
+
+luci.realm(
+    name = "pools/try",
+    bindings = [
+        luci.binding(
+            roles = "role/swarming.poolUser",
+            projects = ["infra"],
+        ),
+    ],
+)
 
 luci.notifier_template(
     name = "status",
@@ -173,6 +195,13 @@ led.users(
 led.users(
     groups = "flex-try-led-users",
     task_realm = "try",
+    pool_realm = "pools/ci",
+)
+
+led.users(
+    groups = "flex-try-led-users",
+    task_realm = "try",
+    pool_realm = "pools/try",
 )
 
 led.users(
