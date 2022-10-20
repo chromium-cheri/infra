@@ -38,9 +38,11 @@ type ufsErrorPolicy string
 // Lax      -- if we do not need the UFS response to make a decision, do not fail the request.
 const (
 	// The strict policy causes all UFS error requests to be treated as fatal and causes the request to fail.
-	ufsErrorPolicyStrict   ufsErrorPolicy = "strict"
-	ufsErrorPolicyFallback                = "fallback"
-	ufsErrorPolicyLax                     = "lax"
+	ufsErrorPolicyStrict             ufsErrorPolicy = "strict"
+	ufsErrorPolicyFallback                          = "fallback"
+	ufsErrorPolicyLax                               = "lax"
+	maxConsequentRecFailureCount                    = 49
+	maxConsequentDeepRecFailureCount                = 2
 )
 
 // NormalizeError policy normalizes a string into the canonical name for a policy.
@@ -96,7 +98,19 @@ func createKarteClient(ctx context.Context) (metrics.Metrics, error) {
 }
 
 func findProperRecoveryTask(ctx context.Context, dutName string, karteC metrics.Metrics) buildbucket.TaskName {
-	// TODO: fill in the strategy to find the right recovery task to trigger.
+	recFailCount, err := metrics.CountFailedRepairFromMetrics(ctx, dutName, buildbucket.Recovery.String(), karteC)
+	if err != nil {
+		logging.Infof(ctx, "Fail to get consequent failure count for recovery task: %s", err)
+		return buildbucket.Recovery
+	}
+	deepRecFailCount, err := metrics.CountFailedRepairFromMetrics(ctx, dutName, buildbucket.DeepRecovery.String(), karteC)
+	if err != nil {
+		logging.Infof(ctx, "Fail to get consequent failure count for recovery task: %s", err)
+		return buildbucket.Recovery
+	}
+	if recFailCount >= maxConsequentRecFailureCount && deepRecFailCount < maxConsequentDeepRecFailureCount {
+		return buildbucket.DeepRecovery
+	}
 	return buildbucket.Recovery
 }
 
