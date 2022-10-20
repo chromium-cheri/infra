@@ -1,0 +1,12 @@
+cbl_launcher
+
+This stub was created with the intent to built as a signed binary and be able
+inherit particular permissions when executing on macOS. With these permissions
+execute predefined scripts (that are incapable of inheriting these permissions)
+
+This was originally and specifically written to execute puppet client as it is
+a ruby script, but should be easily exensible to add more scripts and/or
+command line arguments.
+
+This stub will only execute commands and arguments that exactly match
+a predefined set for security purposes.
