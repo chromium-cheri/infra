@@ -50,6 +50,24 @@
       "message": "Is this \"the job\" M-A mentioned in https://chromium-review.googlesource.com/c/infra/infra/+/3933320?",
       "revId": "1f685a99af5b93c4eb4518d970c924c857dc3789",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db05e891_b5e0c13d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1347995
+      },
+      "writtenOn": "2022-10-20T00:50:16Z",
+      "side": 1,
+      "message": "We initially thought that using a job would automatically give us retries on 500s, but I looked at the code and it turned out to be wrong. When uploading a local file media will always be a non-nil reader [here](https://github.com/googleapis/google-cloud-go/blob/92243e770489f11cbd79d28240b4e7f0b23d3061/bigquery/bigquery.go#L133) so 500s (and in fact any error) won\u0027t result in a retry. Only jobs that upload to BQ from GCS get automatically retries.\n\nSo we\u0027ll need to either add retries for 500s in this code after all, or change the upstream code.",
+      "parentUuid": "b6ba5cc9_4651fdb7",
+      "revId": "1f685a99af5b93c4eb4518d970c924c857dc3789",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
