@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1a1ed750_ef51eb85",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/create_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-10-20T23:20:32Z",
+      "side": 1,
+      "message": "after checking the code, I think it\u0027s hard to depend on Karte for now without copying codes. I don\u0027t get why we have such a heavy wrapper though. Some functions in the wrapper shouldn\u0027t be there.",
+      "parentUuid": "09c8f554_4d52f9e2",
+      "range": {
+        "startLine": 24,
+        "startChar": 1,
+        "endLine": 25,
+        "endChar": 37
+      },
+      "revId": "11855877a526b808fa52ab9a5e0f96df39054af5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8f32ac48_f0a6d23f",
         "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/create_repair.go",
         "patchSetId": 1
@@ -61,6 +85,24 @@
       "writtenOn": "2022-10-20T22:19:28Z",
       "side": 1,
       "message": "Consider using the code to create Karte clients.\n https://chromium.googlesource.com/infra/infra/+/refs/heads/main/go/src/infra/cros/karte/client/client.go",
+      "revId": "11855877a526b808fa52ab9a5e0f96df39054af5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b2f9f15_2b0d9b19",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/create_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-10-20T23:20:32Z",
+      "side": 1,
+      "message": "loginMode is not proper here.",
+      "parentUuid": "8f32ac48_f0a6d23f",
       "revId": "11855877a526b808fa52ab9a5e0f96df39054af5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
