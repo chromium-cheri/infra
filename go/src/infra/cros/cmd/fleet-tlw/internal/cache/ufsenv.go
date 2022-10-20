@@ -63,7 +63,7 @@ func (e *ufsEnv) CacheZones() map[ufsmodels.Zone][]CachingService {
 }
 
 // ZoneFromMachineName implements the Environment interface.
-func (e *ufsEnv) ZoneFromMachineName(name string) (ufsmodels.Zone, error) {
+func (e *ufsEnv) ZoneFromMachineName(name string, k UFSEntityKind) (ufsmodels.Zone, error) {
 	e.zonesMu.Lock()
 	defer e.zonesMu.Unlock()
 
@@ -76,13 +76,22 @@ func (e *ufsEnv) ZoneFromMachineName(name string) (ufsmodels.Zone, error) {
 	md := metadata.Pairs("namespace", "os")
 	ctx = metadata.NewOutgoingContext(ctx, md)
 
-	lse, err := e.client.GetMachineLSE(ctx, &ufsapi.GetMachineLSERequest{
-		Name: ufsutil.AddPrefix(ufsutil.MachineLSECollection, name),
-	})
-	if err != nil {
-		return ufsmodels.Zone_ZONE_UNSPECIFIED, fmt.Errorf("get zone by name %q: %s", name, err)
+	switch k {
+	case machineKind:
+		m, err := e.client.GetMachine(ctx, &ufsapi.GetMachineRequest{Name: ufsutil.AddPrefix(ufsutil.MachineCollection, name)})
+		if err != nil {
+			return ufsmodels.Zone_ZONE_UNSPECIFIED, fmt.Errorf("get zone by name %q (kind %v): %s", name, k, err)
+		}
+		e.zones[name] = m.GetLocation().GetZone()
+	case machineLSEKind:
+		lse, err := e.client.GetMachineLSE(ctx, &ufsapi.GetMachineLSERequest{
+			Name: ufsutil.AddPrefix(ufsutil.MachineLSECollection, name),
+		})
+		if err != nil {
+			return ufsmodels.Zone_ZONE_UNSPECIFIED, fmt.Errorf("get zone by name %q (kind %v): %s", name, k, err)
+		}
+		e.zones[name] = ufsmodels.Zone(ufsmodels.Zone_value[lse.GetZone()])
 	}
-	e.zones[name] = ufsmodels.Zone(ufsmodels.Zone_value[lse.GetZone()])
 	return e.zones[name], nil
 }
 
@@ -180,7 +189,7 @@ func getCachingZones(env Environment, ss []*ufsmodels.CachingService) (map[ufsmo
 		// secondary node is always set even the service only has one active
 		// node.
 		node := s.GetSecondaryNode()
-		z, err := env.ZoneFromMachineName(node)
+		z, err := env.ZoneFromMachineName(node, machineKind)
 		if err != nil {
 			return nil, fmt.Errorf("get caching zones of %q (using node %q): %s", svc, node, err)
 		}

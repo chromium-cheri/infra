@@ -28,11 +28,19 @@ type Environment interface {
 
 	// ZoneFromMachineName returns UFS zone for the given machine (server or SU)
 	// name.
-	ZoneFromMachineName(string) (ufsmodels.Zone, error)
+	ZoneFromMachineName(string, UFSEntityKind) (ufsmodels.Zone, error)
 }
 
 // CachingService represents a caching service.
 type CachingService string
+
+// UFSEntityKind specifies the UFS entity kind of the server or SU.
+type UFSEntityKind int
+
+const (
+	machineKind UFSEntityKind = iota
+	machineLSEKind
+)
 
 // Subnet is a network in labs (i.e. test VLAN).
 // DUTs can only access caching backends in the same Subnet.
@@ -68,7 +76,7 @@ func (f *Frontend) AssignBackend(dutName, filename string) (string, error) {
 }
 
 func (f *Frontend) assignBackendByZone(dutName, filename string) (string, error) {
-	z, err := f.env.ZoneFromMachineName(dutName)
+	z, err := f.env.ZoneFromMachineName(dutName, machineLSEKind)
 	if err != nil {
 		return "", fmt.Errorf("assign backend by zone for %q: %s", dutName, err)
 	}
