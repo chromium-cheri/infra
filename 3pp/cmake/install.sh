@@ -28,16 +28,31 @@ cmake .. \
 # Build all the stuffs.
 cmake --build . -j "$(nproc)"
 
+env
+which pax
+
 # Run the test suite, if not cross-compiling.
 # TODO(fancl): Fix tests on windows.
 if [[ "$_3PP_PLATFORM" == "$_3PP_TOOL_PLATFORM" && "$_3PP_PLATFORM" != windows-* ]]; then
+  # RunCMake.CPack_STGZ use pax instead of tar if possible, which may break the
+  # test in dockcross.
   # Unset CMAKE_TOOLCHAIN_FILE to avoid using host cmake libraries in tests
   env -u CMAKE_TOOLCHAIN_FILE \
     ./bin/ctest --parallel "$(nproc)" \
     --force-new-ctest-process \
     --stop-on-failure \
     --output-on-failure \
-    --exclude-regex '(CTestLimitDashJ|BootstrapTest)' # CTestLimitDashJ doesn't work well with parallel
+    --exclude-regex '(CTestLimitDashJ|BootstrapTest|FileDownload)'
+    #--exclude-regex '(CTestLimitDashJ|BootstrapTest|RunCMake.CPack_STGZ)'
+
+  # CTestLimitDashJ doesn't work well with parallel.
+  # FileDownload can be flaky in parallel because it relies on execution order.
+  env -u CMAKE_TOOLCHAIN_FILE \
+    ./bin/ctest \
+    --force-new-ctest-process \
+    --stop-on-failure \
+    --output-on-failure \
+    --tests-regex '(CTestLimitDashJ|FileDownload)'
 fi
 
 # Use the system cmake to actually do the install. Otherwise it will use the
