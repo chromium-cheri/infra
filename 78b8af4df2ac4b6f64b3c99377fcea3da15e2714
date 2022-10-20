@@ -60,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "36e2daf0_c8b0534c",
+        "filename": "infra/config/main.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-10-20T22:59:02Z",
+      "side": 1,
+      "message": "I dropped groups \u003d [\"mdb/chrome-troopers\"], but I think project infra should still be there for the infra builders?",
+      "parentUuid": "db1807b8_beaecb47",
+      "range": {
+        "startLine": 161,
+        "startChar": 0,
+        "endLine": 167,
+        "endChar": 6
+      },
+      "revId": "78b8af4df2ac4b6f64b3c99377fcea3da15e2714",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fcbb8bc5_5b4aeceb",
         "filename": "infra/config/main.star",
         "patchSetId": 2
@@ -71,6 +95,30 @@
       "writtenOn": "2022-10-19T23:41:47Z",
       "side": 1,
       "message": "...and instead add `pool_realm \u003d \"pools/ci\"` here\n\n(and same for try)\n\nIt will be roughly the same, but with less duplication of group names (also more consistent).",
+      "range": {
+        "startLine": 192,
+        "startChar": 0,
+        "endLine": 195,
+        "endChar": 1
+      },
+      "revId": "78b8af4df2ac4b6f64b3c99377fcea3da15e2714",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4718cfd_7be290e9",
+        "filename": "infra/config/main.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-10-20T22:59:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fcbb8bc5_5b4aeceb",
       "range": {
         "startLine": 192,
         "startChar": 0,
