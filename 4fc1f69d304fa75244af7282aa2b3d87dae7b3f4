@@ -39,6 +39,30 @@
       },
       "revId": "4fc1f69d304fa75244af7282aa2b3d87dae7b3f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b4cfd17_aaa90483",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/machine_lse_deployment.pb.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-10-20T00:25:44Z",
+      "side": 1,
+      "message": "How should I avoid this? I can *make* protoc call `gofmt` explicitly from the environment inside the `gen.go` file, but that seems like a weird solution to the problem and uses some shell logic.",
+      "parentUuid": "58a9524f_81eebb97",
+      "range": {
+        "startLine": 86,
+        "startChar": 5,
+        "endLine": 86,
+        "endChar": 6
+      },
+      "revId": "4fc1f69d304fa75244af7282aa2b3d87dae7b3f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
