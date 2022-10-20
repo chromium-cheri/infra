@@ -16,18 +16,24 @@ package frontend
 
 import (
 	"context"
+	"fmt"
+	"strconv"
 	"time"
 
 	"github.com/golang/protobuf/ptypes"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/gae/service/datastore"
 	"go.chromium.org/luci/grpc/grpcutil"
+	"google.golang.org/grpc/metadata"
 
 	"infra/appengine/drone-queen/api"
 	"infra/appengine/drone-queen/internal/config"
 	"infra/appengine/drone-queen/internal/entities"
 	"infra/appengine/drone-queen/internal/queries"
 )
+
+// last supported version of drone agent
+const lastSupportedVersion = 0
 
 // DroneQueenImpl implements service interfaces.
 type DroneQueenImpl struct {
@@ -43,6 +49,12 @@ func (q *DroneQueenImpl) ReportDrone(ctx context.Context, req *api.ReportDroneRe
 		Status: api.ReportDroneResponse_OK,
 	}
 	id := entities.DroneID(req.GetDroneUuid())
+
+	// Check drone agent version and reject service
+	if !isVersionSupported(ctx, lastSupportedVersion) {
+		return nil, errors.Reason("drone version not supported").Err()
+	}
+
 	// Assign a new UUID if needed.
 	if id == "" {
 		id, err = queries.CreateNewDrone(ctx, q.now())
@@ -106,6 +118,31 @@ func (q *DroneQueenImpl) ReportDrone(ctx context.Context, req *api.ReportDroneRe
 		}
 	}
 	return res, nil
+}
+
+// isVersionSupported reads drone-agent version from context metadata
+// return false ONLY if version is lower than threshold
+func isVersionSupported(ctx context.Context, threshold int) bool {
+	md, ok := metadata.FromIncomingContext(ctx)
+	if !ok {
+		fmt.Println("No metadata found in Report_drone incoming context")
+		return true
+	}
+	versions, ok := md["drone-agent-version"]
+	if !ok {
+		fmt.Println("Cannot read version from metadata")
+		return true
+	}
+	if versions[0] == "unknown" {
+		fmt.Println("Unknown drone agent version was found")
+		return true
+	}
+	version, err := strconv.Atoi(versions[0])
+	if err != nil {
+		fmt.Printf("%v \n", err)
+		return true
+	}
+	return version >= threshold
 }
 
 // ReleaseDuts implements service interfaces.
