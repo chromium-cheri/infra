@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a1b394b_1a401c7b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2022-10-20T17:16:31Z",
+      "side": 1,
+      "message": "FYI, you also are duplicating b/249618127. (But, TLS seems like a better place for this IMO.)",
+      "revId": "1ff69e43b770b3be7d2b94443ab7d1652dfdc41b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3e5a9db0_d096c37a",
