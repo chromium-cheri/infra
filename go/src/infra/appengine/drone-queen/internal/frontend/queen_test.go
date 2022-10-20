@@ -28,6 +28,7 @@ import (
 	"github.com/google/go-cmp/cmp"
 	"go.chromium.org/luci/appengine/gaetesting"
 	"go.chromium.org/luci/gae/service/datastore"
+	"google.golang.org/grpc/metadata"
 )
 
 func TestDroneQueenImpl_DeclareDuts(t *testing.T) {
@@ -381,6 +382,41 @@ func TestDroneQueenImpl_ReportDrone(t *testing.T) {
 		}
 		if s := res.Status; s != api.ReportDroneResponse_UNKNOWN_UUID {
 			t.Errorf("Got report status %v; want UNKNOWN_UUID", s)
+		}
+	})
+}
+
+func TestIsVersionSupported(t *testing.T) {
+	t.Parallel()
+	const threshold = 3000
+	cases := []struct {
+		name  string
+		input string
+		want  bool
+	}{
+		{name: "unknown", input: "unknown", want: true},
+		{name: "supported", input: "4000", want: true},
+		{name: "equal (supported)", input: "3000", want: true},
+		{name: "empty", input: "", want: true},
+		{name: "unsupported", input: "2000", want: false},
+	}
+	for _, c := range cases {
+		c := c
+		t.Run(c.name, func(t *testing.T) {
+			t.Parallel()
+			ctx := gaetesting.TestingContextWithAppID("go-test")
+			md := metadata.Pairs("drone-agent-version", c.input)
+			ctx = metadata.NewIncomingContext(ctx, md)
+			if supported := isVersionSupported(ctx, threshold); supported != c.want {
+				t.Errorf("Got %v; want %v", supported, c.want)
+			}
+		})
+	}
+	t.Run("No metadata", func(t *testing.T) {
+		t.Parallel()
+		ctx := gaetesting.TestingContextWithAppID("go-test")
+		if supported := isVersionSupported(ctx, threshold); supported != true {
+			t.Errorf("Got %v; want true", supported)
 		}
 	})
 }
