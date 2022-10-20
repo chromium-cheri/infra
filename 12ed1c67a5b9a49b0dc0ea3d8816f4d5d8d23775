@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3452f74e_04ddc335",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2022-10-20T04:16:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "72fa8a5e_a68ff575",
+      "revId": "12ed1c67a5b9a49b0dc0ea3d8816f4d5d8d23775",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "06ab9460_1acdf91d",
@@ -67,6 +85,24 @@
       "side": 1,
       "message": "This is not currently in use right? Since this will read it through the invocation which is fine unless the inv-level one is not available yet.",
       "parentUuid": "556f4ee8_25934676",
+      "revId": "12ed1c67a5b9a49b0dc0ea3d8816f4d5d8d23775",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4626732_6675ca2f",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2022-10-20T04:16:38Z",
+      "side": 1,
+      "message": "Right. I synced with Aziz early this week and he is still working on the test provisioning in CFT (no data to upload) so the CrosPublish is not ready for end-to-end testing.",
+      "parentUuid": "be1f2953_25608bf4",
       "revId": "12ed1c67a5b9a49b0dc0ea3d8816f4d5d8d23775",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
