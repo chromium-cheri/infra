@@ -28,7 +28,7 @@ func (e mockEnv) CacheZones() map[ufsmodels.Zone][]CachingService {
 	return e.zones
 }
 
-func (e mockEnv) ZoneFromMachineName(n string) (ufsmodels.Zone, error) {
+func (e mockEnv) ZoneFromMachineName(n string, _ UFSEntityKind) (ufsmodels.Zone, error) {
 	return e.machineZone[n], nil
 }
 
