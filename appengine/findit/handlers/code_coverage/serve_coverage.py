@@ -27,6 +27,7 @@ _LUCI_PROJECT_REGEX = re.compile(r'^/coverage/p/([^/]+)')
 _REFERENCED_COVERAGE_YEAR_REGEX = re.compile(r'.*/referenced([0-9]+)')
 
 
+
 def _GetPostsubmitDefaultReportConfig(luci_project):
   """Returns a tuple of (host, project, ref, platform) to serve default report.
 
@@ -325,6 +326,9 @@ class ServeCodeCoverageData(BaseHandler):
       formatted_data = {'files': []}
       for p in set(abs_coverage_per_file.keys() +
                    abs_unit_tests_coverage_per_file.keys()):
+        # Do not return results for test files
+        if re.match(utils.TEST_FILE_REGEX, p):
+          continue
         formatted_data['files'].append({
             'path':
                 p[2:],
