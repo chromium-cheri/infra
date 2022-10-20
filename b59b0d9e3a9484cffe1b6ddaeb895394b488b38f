@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2bfa2579_a3d87662",
+        "filename": "packages/infra_libs/infra_libs/utils.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-10-20T20:29:31Z",
+      "side": 1,
+      "message": "so this is a wierd function; it returns a dict which uses byte strings.... the luci_ctx use is also the ONLY use of this function within infra_libs (aside from tests).\n\nI can\u0027t imagine why you would actually want bytes... From the docstring I think it was written for py2 and was trying to convert `unicode` objects to `str`, so I think in that spirit, just skipping the conversion step on py3 is actually true to what it was intending.",
+      "revId": "b59b0d9e3a9484cffe1b6ddaeb895394b488b38f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
