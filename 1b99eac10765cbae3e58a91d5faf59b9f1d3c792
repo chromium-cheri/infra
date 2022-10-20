@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dec571f2_7ed99259",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2022-10-20T18:14:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cdc64805_fa0541ad",
+      "range": {
+        "startLine": 10,
+        "startChar": 6,
+        "endLine": 10,
+        "endChar": 14
+      },
+      "revId": "1b99eac10765cbae3e58a91d5faf59b9f1d3c792",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7243655c_957fabeb",
@@ -47,6 +71,47 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "41ac9ffc_ae53c30e",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1358,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2022-10-20T18:14:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7243655c_957fabeb",
+      "range": {
+        "startLine": 1358,
+        "startChar": 3,
+        "endLine": 1358,
+        "endChar": 17
+      },
+      "revId": "1b99eac10765cbae3e58a91d5faf59b9f1d3c792",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "012ab598_3a66dd68",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1358,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2022-10-20T18:14:48Z",
+      "side": 1,
+      "message": "Right now, we retry 3 times with a 1 second interval between each. Is there a good way to determine these numbers, or should we just go with it and tweak it as needed?",
+      "revId": "1b99eac10765cbae3e58a91d5faf59b9f1d3c792",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "78af9d46_7046dc5b",
@@ -60,6 +125,30 @@
       "writtenOn": "2022-10-17T16:04:21Z",
       "side": 1,
       "message": "please use `retry_count` for readability of params.",
+      "range": {
+        "startLine": 1359,
+        "startChar": 5,
+        "endLine": 1359,
+        "endChar": 10
+      },
+      "revId": "1b99eac10765cbae3e58a91d5faf59b9f1d3c792",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1e3ac25_a3f628a1",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1359,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2022-10-20T18:14:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78af9d46_7046dc5b",
       "range": {
         "startLine": 1359,
         "startChar": 5,
@@ -93,6 +182,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "076be7be_8007a627",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_usbkey_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2022-10-20T18:14:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "623e2ce6_6b86ec0b",
+      "range": {
+        "startLine": 28,
+        "startChar": 62,
+        "endLine": 28,
+        "endChar": 63
+      },
+      "revId": "1b99eac10765cbae3e58a91d5faf59b9f1d3c792",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "09c4ab7d_7ae58aef",
@@ -116,6 +229,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "18d7d540_441195c4",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_usbkey_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2022-10-20T18:14:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "09c4ab7d_7ae58aef",
+      "range": {
+        "startLine": 56,
+        "startChar": 77,
+        "endLine": 56,
+        "endChar": 89
+      },
+      "revId": "1b99eac10765cbae3e58a91d5faf59b9f1d3c792",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "39b5c393_b0e5f7dc",
@@ -129,6 +266,30 @@
       "writtenOn": "2022-10-17T16:04:21Z",
       "side": 1,
       "message": "nit: i think it printed to the log when using retry with the number attempt run now.",
+      "range": {
+        "startLine": 57,
+        "startChar": 2,
+        "endLine": 57,
+        "endChar": 145
+      },
+      "revId": "1b99eac10765cbae3e58a91d5faf59b9f1d3c792",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84d231d9_de4994f2",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_usbkey_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2022-10-20T18:14:48Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "39b5c393_b0e5f7dc",
       "range": {
         "startLine": 57,
         "startChar": 2,
