@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ba0cc4e_27d93f4c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-10-20T02:26:33Z",
+      "side": 1,
+      "message": "Thanks, this looks like a useful improvement.\n\nPlease be aware that not all gtests are uploaded via result adapter. In particular, Android gtests are not. I believe you are coming from Chrome OS, so I assume this does not matter to you.\n\ncc\u0027ing mwarton@ for visibility as this looks related to efforts around Test Metadata.",
+      "revId": "5c13fc9fde996f85d1e3ffe78d43193e12111301",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
