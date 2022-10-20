@@ -11,7 +11,8 @@
 // were any insert errors it prints the errors to stderr.
 //
 // Usage:
-//    bqupload <project>.<dataset>.<table> [<file>]
+//
+//	bqupload <project>.<dataset>.<table> [<file>]
 package main
 
 import (

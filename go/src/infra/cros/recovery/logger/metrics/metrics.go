@@ -181,15 +181,14 @@ func NewLastActionBeforeTimeQuery(assetTag string, kind string, stopTime time.Ti
 //
 // Sample usage:
 //
-//   q := NewListActionsInRangeQuery(..., "token1", 10)
-//   res, err := metrics.Search(ctx, q)
-//   if err != nil {
-//      ...
-//   }
-//   q = NewListActionsInRangeQuery(..., res.PageToken, 10)
-//   res, err = metrics.Search(ctx, q)
-//   ...
-//
+//	q := NewListActionsInRangeQuery(..., "token1", 10)
+//	res, err := metrics.Search(ctx, q)
+//	if err != nil {
+//	   ...
+//	}
+//	q = NewListActionsInRangeQuery(..., res.PageToken, 10)
+//	res, err = metrics.Search(ctx, q)
+//	...
 func NewListActionsInRangeQuery(assetTag string, kind string, startTime time.Time, stopTime time.Time, pageToken string, limit int) *Query {
 	return &Query{
 		AssetTag:   assetTag,
