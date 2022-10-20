@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e5a9db0_d096c37a",
+        "filename": "go/src/infra/cros/tlslib/provision.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 630,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2022-10-20T17:15:17Z",
+      "side": 1,
+      "message": "this is not the right way to check. verification can be disabled and still have a read-only filesystem. (in fact, that\u0027s what we do by default -- it\u0027s best to keep RO as much as possible, and only remount RW when needed.)\n\nSee my verity-disabled system:\n\n```\n# awk \u0027$2\u003d\u003d\"/\"{print}\u0027 /proc/mounts \n/dev/root / ext2 ro,seclabel,relatime 0 0\n```\n\nOthers do things more like this:\n\nhttps://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/scripts/update_kernel.sh;l\u003d83;drc\u003df55ebe45e6ff4f6bfdb1f5467299051bee6011f0\n\nhttps://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/platform2/installer/chromeos-install-kernel;l\u003d43;drc\u003dc45309cb38427af1c0b42cffc3fa180d08c7128e\n\nhttps://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/platform/tast-tests/src/chromiumos/tast/remote/bundles/cros/platform/boot_perf.go;l\u003d67;drc\u003df9868847ec5aacb81caf1b80a47d98badeed41b1\n\ni.e., check kernel cmdline for root\u003d/dev/dm or similar. One could also use `rootdev` tool.",
+      "range": {
+        "startLine": 630,
+        "startChar": 0,
+        "endLine": 630,
+        "endChar": 29
+      },
+      "revId": "1ff69e43b770b3be7d2b94443ab7d1652dfdc41b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
