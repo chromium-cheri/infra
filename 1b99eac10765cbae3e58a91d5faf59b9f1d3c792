@@ -132,6 +132,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7f3dff91_daea1dfc",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1358,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-10-21T02:14:51Z",
+      "side": 1,
+      "message": "I agree with 3. please add todo to collect later which attempt worked.",
+      "parentUuid": "1bcbf231_2ac4f11a",
+      "revId": "1b99eac10765cbae3e58a91d5faf59b9f1d3c792",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "78af9d46_7046dc5b",
         "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
         "patchSetId": 3
