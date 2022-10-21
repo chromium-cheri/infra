@@ -96,6 +96,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cef616e7_b1f16bb0",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/create_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-10-21T02:29:20Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b14c9c9f_3261601c",
+      "range": {
+        "startLine": 24,
+        "startChar": 1,
+        "endLine": 25,
+        "endChar": 37
+      },
+      "revId": "11855877a526b808fa52ab9a5e0f96df39054af5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8f32ac48_f0a6d23f",
@@ -127,6 +151,24 @@
       "side": 1,
       "message": "loginMode is not proper here.",
       "parentUuid": "8f32ac48_f0a6d23f",
+      "revId": "11855877a526b808fa52ab9a5e0f96df39054af5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b0d4297_dde79664",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/create_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-10-21T02:29:20Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1b2f9f15_2b0d9b19",
       "revId": "11855877a526b808fa52ab9a5e0f96df39054af5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
