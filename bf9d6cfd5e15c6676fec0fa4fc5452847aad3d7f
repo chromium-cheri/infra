@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffe94771_841ff333",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/bot_ownership.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2022-10-21T00:32:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e52ef6f9_a34aec04",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 37
+      },
+      "revId": "bf9d6cfd5e15c6676fec0fa4fc5452847aad3d7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "648255b5_bd4b0f2b",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-10-19T00:13:06Z",
       "side": 1,
       "message": "Please add copyright statement.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 16
+      },
+      "revId": "bf9d6cfd5e15c6676fec0fa4fc5452847aad3d7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6a46900_bb292bbe",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/bot_ownership_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2022-10-21T00:32:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "648255b5_bd4b0f2b",
       "range": {
         "startLine": 1,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "483c553b_70a21dc0",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/bot_ownership_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2022-10-21T00:32:24Z",
+      "side": 1,
+      "message": "Done. Also do you know if there is a plugin for vscode that automatically fixes the imports? I have gotten so used to smart code ides fixing the imports that I don\u0027t pay any attention to the order anymore.",
+      "parentUuid": "1b040286_4ac0abe5",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 44
+      },
+      "revId": "bf9d6cfd5e15c6676fec0fa4fc5452847aad3d7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ca5c0f12_6bb9a6cd",
@@ -83,6 +155,30 @@
       "writtenOn": "2022-10-19T00:13:06Z",
       "side": 1,
       "message": "Please move this above method definition as docstring.",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 44
+      },
+      "revId": "bf9d6cfd5e15c6676fec0fa4fc5452847aad3d7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab097b5d_7f9a3cb5",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/bot_ownership_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2022-10-21T00:32:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca5c0f12_6bb9a6cd",
       "range": {
         "startLine": 18,
         "startChar": 0,
