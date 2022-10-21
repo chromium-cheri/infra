@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc367d69_438d46e5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1309389
+      },
+      "writtenOn": "2022-10-21T13:52:15Z",
+      "side": 1,
+      "message": "This should be moved to infra_internal. This is not meant to be an open source tool.",
+      "revId": "1eb543ed66cb76f8311342fd7f7066ade7515e1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
