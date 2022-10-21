@@ -63,6 +63,30 @@
       },
       "revId": "9432804b73d002cf144b55b42ac4b5a7f9931bd4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eec53172_fd43b7f0",
+        "filename": "go/src/infra/unifiedfleet/app/controller/bot_config_reader.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-10-21T18:51:54Z",
+      "side": 1,
+      "message": "SGTM. Explicit Re +2.",
+      "parentUuid": "45192ef0_d3c17832",
+      "range": {
+        "startLine": 91,
+        "startChar": 3,
+        "endLine": 100,
+        "endChar": 4
+      },
+      "revId": "9432804b73d002cf144b55b42ac4b5a7f9931bd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
