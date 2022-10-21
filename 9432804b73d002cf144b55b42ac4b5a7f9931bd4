@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "309de61e_398474d4",
+        "filename": "go/src/infra/unifiedfleet/app/controller/bot_config_reader.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-10-21T05:20:45Z",
+      "side": 1,
+      "message": "We\u0027re trying to update a machine, a VM, and then a MachineLSE ... in that order based on which thing exists.\n\nI think this would be slightly cleaner in its own function because then you can just stop after the first success.\n\nConsider extracting this update to a helper function.",
+      "range": {
+        "startLine": 91,
+        "startChar": 3,
+        "endLine": 100,
+        "endChar": 4
+      },
+      "revId": "9432804b73d002cf144b55b42ac4b5a7f9931bd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
