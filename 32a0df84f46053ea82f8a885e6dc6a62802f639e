@@ -16,6 +16,23 @@
       "message": "diff is a bit messy, but i basically added `ContainerList` method and return empty dockerClient when NewClient is called.  Also removed -network flag. ",
       "revId": "32a0df84f46053ea82f8a885e6dc6a62802f639e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f880bedb_865d46a5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-10-21T03:00:56Z",
+      "side": 1,
+      "message": "that looks like we rollback to use dockerCli logic instead of API",
+      "revId": "32a0df84f46053ea82f8a885e6dc6a62802f639e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
