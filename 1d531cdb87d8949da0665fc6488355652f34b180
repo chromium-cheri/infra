@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "1d531cdb87d8949da0665fc6488355652f34b180",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "502988a8_7f24bd6a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-10-21T16:19:40Z",
+      "side": 1,
+      "message": "actually, can you just remove the option and switch it to py3?",
+      "revId": "1d531cdb87d8949da0665fc6488355652f34b180",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
