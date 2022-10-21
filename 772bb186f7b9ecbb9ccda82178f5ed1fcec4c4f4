@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a6c25b2e_212902e4",
+        "filename": "3pp/cmake/install.sh",
+        "patchSetId": 12
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2022-10-21T00:10:34Z",
+      "side": 1,
+      "message": "cmake support STGZ (Self extracting Tar GZip compression) which will generate a shell script with binary data appended at the end. It calls pax or tar to unpack itself.\n\npax only support restricted-pax format, which is fine since STGZ supposed to generate restricted-pax format. But libarchive will automatically change format to pax (non-restricted) if restricted-pax can\u0027t store the file metadata (e.g. uid/gid too big, path too long...).\n\nThis will result in pax unpacking extra PaxHeader in the unittest.",
+      "parentUuid": "52e54f0b_75ac60b2",
+      "revId": "772bb186f7b9ecbb9ccda82178f5ed1fcec4c4f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5a001532_6a6703c9",
         "filename": "3pp/cmake/install.sh",
         "patchSetId": 12
@@ -48,6 +66,24 @@
       "writtenOn": "2022-10-20T18:06:47Z",
       "side": 1,
       "message": "nit: extra blank line",
+      "revId": "772bb186f7b9ecbb9ccda82178f5ed1fcec4c4f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37e15b41_12ac7d80",
+        "filename": "3pp/cmake/install.sh",
+        "patchSetId": 12
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2022-10-21T00:10:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a001532_6a6703c9",
       "revId": "772bb186f7b9ecbb9ccda82178f5ed1fcec4c4f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
