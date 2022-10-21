@@ -24,7 +24,7 @@ func getCmdRelease() *subcommands.Command {
 			c := &releaseRun{}
 			c.tryRunBase.cmdRunner = cmd.RealCommandRunner{}
 			c.addDryrunFlag()
-			c.addBranchFlag()
+			c.addBranchFlag("main")
 			c.addProductionFlag()
 			c.addPatchesFlag()
 			c.addBuildTargetsFlag()
