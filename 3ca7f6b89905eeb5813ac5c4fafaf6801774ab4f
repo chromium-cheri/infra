@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a065469_fd5db580",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-10-22T05:08:06Z",
+      "side": 1,
+      "message": "Overall, please follow go/small-cl to separate this CL to small CLs.\n\nIn addition to that:\n\n* all cron job should be added in https://source.corp.google.com/chromium_infra/go/src/infra/unifiedfleet/app/dumper/dumper.go\n* the content in assetTypes should be a proto \u0026 add comments like what\u0027s OData.",
+      "revId": "3ca7f6b89905eeb5813ac5c4fafaf6801774ab4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "90d47a96_6aaa309d",
