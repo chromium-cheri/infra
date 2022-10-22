@@ -68,15 +68,6 @@ service Karte {
       get: "/v1/options"
     };
   }
-
-  // UpdateAction creates or updates an action in place.
-  // This API is based on https://google.aip.dev/134.
-  rpc UpdateAction(UpdateActionRequest) returns (Action) {
-    option (google.api.http) = {
-      patch: "/v1/actions"
-      body: "action"
-    };
-  }
 }
 
 // CreateActionRequest creates a single action.
