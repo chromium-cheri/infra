@@ -52,6 +52,24 @@
       "parentUuid": "b95dd0c0_8d153a72",
       "revId": "6e8b4541f906e85da70d39ee21f7083df93be665",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d6c8707_f8e3e4b0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-10-22T04:58:47Z",
+      "side": 1,
+      "message": "I think we don\u0027t need to verify all aspects (like if it\u0027s working with servod container) as it\u0027s just scheduled after X failed repair jobs. So  cannot make things worse as the DUT can not be fixed anyway.\n\nThe key point here is whether we merge it to cros_repair or not. If not we need to update the DUT state. Let\u0027s check that with Garry then.",
+      "parentUuid": "12e0bee2_b4a118f4",
+      "revId": "6e8b4541f906e85da70d39ee21f7083df93be665",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
