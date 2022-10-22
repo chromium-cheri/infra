@@ -49,6 +49,7 @@ type Observation struct {
 	// a number.
 	//
 	// Types that are assignable to Value:
+	//
 	//	*Observation_ValueString
 	//	*Observation_ValueNumber
 	Value isObservation_Value `protobuf_oneof:"value"`
