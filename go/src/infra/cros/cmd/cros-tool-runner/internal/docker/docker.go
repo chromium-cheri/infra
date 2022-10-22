@@ -8,12 +8,18 @@ package docker
 
 import (
 	"context"
+	"encoding/base64"
+	"encoding/json"
 	"fmt"
+	"io/ioutil"
 	"log"
+	"os"
 	"os/exec"
 	"strings"
 	"time"
 
+	"github.com/gofrs/flock"
+	"github.com/mitchellh/go-homedir"
 	"go.chromium.org/chromiumos/config/go/test/api"
 	"go.chromium.org/luci/common/errors"
 
@@ -32,7 +38,7 @@ type Docker struct {
 	// Registry to auth for docker interactions.
 	Registry string
 	// token to token
-	Token string
+	TokenFile string
 	// Fall back docker image name. Used if RequestedImageName is empty or image not found.
 	FallbackImageName string
 	// ServicePort tells which port need to bing bind from docker to the host.
@@ -109,7 +115,7 @@ func pullImage(ctx context.Context, image string) error {
 
 // Auth with docker registry so that pulling and stuff works.
 func (d *Docker) Auth(ctx context.Context) (err error) {
-	if d.Token == "" {
+	if d.TokenFile == "" {
 		log.Printf("no token was provided so skipping docker auth.")
 		return nil
 	}
@@ -117,8 +123,17 @@ func (d *Docker) Auth(ctx context.Context) (err error) {
 		return errors.Reason("docker auth: failed").Err()
 	}
 
-	if err = auth(ctx, d.Registry, d.Token); err != nil {
-		return errors.Annotate(err, "docker auth").Err()
+	token, err := GCloudToken(ctx, d.TokenFile, false)
+	if err = auth(ctx, d.Registry, token); err != nil {
+		// If the login fails, force a full token regen.
+		token, err := GCloudToken(ctx, d.TokenFile, true)
+		if err != nil {
+			return errors.Annotate(err, "GCloudToken force").Err()
+		}
+		// Then try to auth again, and if THAT fails, err time.
+		if err = auth(ctx, d.Registry, token); err != nil {
+			return errors.Annotate(err, "docker auth").Err()
+		}
 	}
 	return nil
 }
@@ -229,4 +244,119 @@ func CreateImageNameFromInputInfo(di *api.DutInput_DockerImage, defaultRepoPath,
 		panic("Default repository path or tag for docker image was not passed.")
 	}
 	return CreateImageName(repoPath, tag)
+}
+
+// GCloudToken will try to return the gcloud token for `docker login`.
+func GCloudToken(ctx context.Context, keyfile string, forceNewAuth bool) (string, error) {
+	// This method will first try to get an existing login token from the known token files.
+	// If it does not exist it will gcloud auth, then get the token.
+	// the `gcloud auth` commands will be a system level lock command to avoid DB races (thus crashes).
+	// thus other CTR instances will be held in line until the one with the lock finishes.
+	// Only the first execution on the drone (or after a 24hr expiration time) should ever need to `auth`.
+	err, authFileDir := authFile(forceNewAuth)
+	if err == nil && authFileDir != "" {
+		fmt.Println("Using previously auth'd token.")
+		return readToken(authFileDir)
+	}
+
+	// Get the lock, which is a blocking call to wait for the lock.
+	fileLock := flock.New("/var/lock/go-lock.lock")
+	err = fileLock.Lock()
+	if err != nil {
+		return "", errors.Annotate(err, "failed to get flock prior to gcloud calls").Err()
+	}
+	defer fileLock.Unlock()
+	fmt.Println("flock obtained")
+
+	// Check the Auth again. Its possible someone else was authing as we waited for the lock.
+	err, authFileDir = authFile(forceNewAuth)
+	if err == nil && authFileDir != "" {
+		fmt.Println("Using previously auth'd token.")
+		return readToken(authFileDir)
+	}
+	// Finally, if nothing was there, and we have the lock, auth/return the str.
+	return gcloudAuth(ctx, keyfile)
+}
+
+func gcloudAuth(ctx context.Context, keyfile string) (string, error) {
+	err := activateAccount(ctx, keyfile)
+	if err != nil {
+		return "", fmt.Errorf("could not activate account last error: %s", err)
+	}
+
+	cmd := exec.Command("gcloud", "auth", "print-access-token")
+	out, _, err := common.RunWithTimeout(ctx, cmd, time.Minute, true)
+	if err != nil {
+		return "", errors.Annotate(err, "failed running 'gcloud auth print-access-token'").Err()
+	}
+	return out, nil
+}
+
+func authFile(forceNewAuth bool) (error, string) {
+	if forceNewAuth {
+		return nil, ""
+	}
+	localDirPath, _ := homedir.Expand("~/.docker/config.json")
+	droneDirPath, _ := homedir.Expand("~/.docker/config.json")
+
+	for _, dir := range []string{localDirPath, droneDirPath} {
+		if f, err := os.Stat(dir); err == nil {
+			modifiedtime := f.ModTime()
+			fmt.Println(modifiedtime)
+			// TODO, check this time.
+			return nil, dir
+		} else if errors.Is(err, os.ErrNotExist) {
+			continue
+		} else {
+			return err, ""
+		}
+	}
+	return nil, ""
+}
+
+func readToken(dir string) (string, error) {
+	jsonFile, err := os.Open(dir)
+	if err != nil {
+		fmt.Println(err)
+		return "", err
+	}
+	defer jsonFile.Close()
+
+	byteValue, _ := ioutil.ReadAll(jsonFile)
+	var result map[string]interface{}
+	json.Unmarshal([]byte(byteValue), &result)
+
+	// ugly parse the json.
+	f := result["auths"].(map[string]interface{})["us-docker.pkg.dev"].(map[string]interface{})["auth"]
+	str := fmt.Sprintf("%v", f)
+
+	// convert magic to the usable str for dockerLogin.
+	decode, _ := base64.StdEncoding.DecodeString(str)
+	s := string(decode)
+	s = strings.ReplaceAll(s, "oauth2accesstoken:", "")
+
+	return s, nil
+}
+
+func activateAccount(ctx context.Context, keyfile string) error {
+	if _, err := os.Stat(keyfile); err == nil {
+		// keyfile exists
+		cmd := exec.Command("gcloud", "auth", "activate-service-account",
+			fmt.Sprintf("--key-file=%v", keyfile))
+		out, stderr, err := common.RunWithTimeout(ctx, cmd, time.Minute, true)
+		if err != nil {
+			log.Printf("Failed running gcloud auth: %s\n%s", err, stderr)
+			return errors.Annotate(err, "gcloud auth").Err()
+		}
+		log.Printf("gcloud auth done. Result: %s", out)
+	} else if os.IsNotExist(err) {
+		// keyfile doesn't exist.
+		// For this case, we will assume that env has account with proper permissions.
+		log.Printf("Skipping gcloud auth as keyfile does not exist")
+	} else {
+		// keyfile may or may not exist. See err for details.
+		return errors.Annotate(err, "error with keyfile").Err()
+	}
+	return nil
+
 }
