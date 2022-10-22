@@ -1,0 +1,507 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95f9792a_ddf20152",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-10-22T04:45:55Z",
+      "side": 1,
+      "message": "Overall I the CL\n\nSorry for making a lot comments. That is just a big CL.",
+      "revId": "3ca7f6b89905eeb5813ac5c4fafaf6801774ab4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90d47a96_6aaa309d",
+        "filename": "go/src/infra/go.mod",
+        "patchSetId": 4
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-10-22T04:45:55Z",
+      "side": 1,
+      "message": "Do we required to update it. please split to separate CL and assign to vadimsh@ or iannucci@",
+      "revId": "3ca7f6b89905eeb5813ac5c4fafaf6801774ab4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07941813_5b74c3fc",
+        "filename": "go/src/infra/unifiedfleet/app/nlytesyncer/assetTypes.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-10-22T04:45:55Z",
+      "side": 1,
+      "message": "please add copy rights here and other new files.",
+      "revId": "3ca7f6b89905eeb5813ac5c4fafaf6801774ab4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61aa87b6_99f323e4",
+        "filename": "go/src/infra/unifiedfleet/app/nlytesyncer/assetTypes.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-10-22T04:45:55Z",
+      "side": 1,
+      "message": "nit: if possible add example of the data",
+      "revId": "3ca7f6b89905eeb5813ac5c4fafaf6801774ab4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40fed84d_1728fe80",
+        "filename": "go/src/infra/unifiedfleet/app/nlytesyncer/locations.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-10-22T04:45:55Z",
+      "side": 1,
+      "message": "is it test data? or something hard-code values for the project?",
+      "revId": "3ca7f6b89905eeb5813ac5c4fafaf6801774ab4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dcdc8eec_ae2235c7",
+        "filename": "go/src/infra/unifiedfleet/app/nlytesyncer/nlytesyncer.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-10-22T04:45:55Z",
+      "side": 1,
+      "message": "please rename to `nlyteApiBaseURL`\n\nplease add todo to move it to the configs as that is expected to be configured on environment level.\n\nI think we also need some kill switch flag in config for cron or functionality as we do not want to enable it on prod, only on dev for now.",
+      "revId": "3ca7f6b89905eeb5813ac5c4fafaf6801774ab4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d091663_7ed28233",
+        "filename": "go/src/infra/unifiedfleet/app/nlytesyncer/nlytesyncer.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-10-22T04:45:55Z",
+      "side": 1,
+      "message": "@xixuan@google.com is that how we register a cron in UFS?",
+      "revId": "3ca7f6b89905eeb5813ac5c4fafaf6801774ab4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2b35782_389bf5fc",
+        "filename": "go/src/infra/unifiedfleet/app/nlytesyncer/nlytesyncer.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-10-22T04:45:55Z",
+      "side": 1,
+      "message": "test data or comments?",
+      "range": {
+        "startLine": 21,
+        "startChar": 2,
+        "endLine": 22,
+        "endChar": 32
+      },
+      "revId": "3ca7f6b89905eeb5813ac5c4fafaf6801774ab4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1c60fe1_fa8be67f",
+        "filename": "go/src/infra/unifiedfleet/app/nlytesyncer/nlytesyncer.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-10-22T04:45:55Z",
+      "side": 1,
+      "message": "Sorru for gramma correction. I am still can be wrong. I think it need to be \n```\nnlyteSync fetches asset entries of assets modified/updated since last fetch.\n```\nperiod at the end of sentence is also important.",
+      "range": {
+        "startLine": 28,
+        "startChar": 13,
+        "endLine": 28,
+        "endChar": 18
+      },
+      "revId": "3ca7f6b89905eeb5813ac5c4fafaf6801774ab4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf03b4b5_cc0877ea",
+        "filename": "go/src/infra/unifiedfleet/app/nlytesyncer/nlytesyncer.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-10-22T04:45:55Z",
+      "side": 1,
+      "message": "please annotate return error.",
+      "range": {
+        "startLine": 36,
+        "startChar": 9,
+        "endLine": 36,
+        "endChar": 12
+      },
+      "revId": "3ca7f6b89905eeb5813ac5c4fafaf6801774ab4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4239fc19_5362cafe",
+        "filename": "go/src/infra/unifiedfleet/app/nlytesyncer/nlytesyncer.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-10-22T04:45:55Z",
+      "side": 1,
+      "message": "please include details what is `CabinetUNumber`.",
+      "range": {
+        "startLine": 40,
+        "startChar": 53,
+        "endLine": 40,
+        "endChar": 67
+      },
+      "revId": "3ca7f6b89905eeb5813ac5c4fafaf6801774ab4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07212818_3bca683d",
+        "filename": "go/src/infra/unifiedfleet/app/nlytesyncer/nlytesyncer.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-10-22T04:45:55Z",
+      "side": 1,
+      "message": "i think it is good to add todo to add descriptions for operation to explain what we try to extract.",
+      "revId": "3ca7f6b89905eeb5813ac5c4fafaf6801774ab4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ee5a103_51487633",
+        "filename": "go/src/infra/unifiedfleet/app/nlytesyncer/query.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-10-22T04:45:55Z",
+      "side": 1,
+      "message": "I fill the type used for parsing and also to generate a query. Maybe we call it something like `NlyteResultParameters` or `NlyteQueryParams` or what for we use it. if that is not fianl please addd todo to rename it and some name which is closer to usage. Is it better to avoid high level abstracted names.\n\nDo we need this type and methods to be public?",
+      "revId": "3ca7f6b89905eeb5813ac5c4fafaf6801774ab4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff589301_b30332f5",
+        "filename": "go/src/infra/unifiedfleet/app/nlytesyncer/query.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-10-22T04:45:55Z",
+      "side": 1,
+      "message": "please provide a description for all public types and methods. sometimes for field if the name is not clear for readers.\n\nDo we need this type to be public?",
+      "revId": "3ca7f6b89905eeb5813ac5c4fafaf6801774ab4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "504842ce_8160a032",
+        "filename": "go/src/infra/unifiedfleet/app/nlytesyncer/query.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-10-22T04:45:55Z",
+      "side": 1,
+      "message": "can we return `*OData` to return nil when we have an err?",
+      "range": {
+        "startLine": 84,
+        "startChar": 50,
+        "endLine": 84,
+        "endChar": 55
+      },
+      "revId": "3ca7f6b89905eeb5813ac5c4fafaf6801774ab4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de3a9e0e_b3c895ce",
+        "filename": "go/src/infra/unifiedfleet/app/nlytesyncer/query.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-10-22T04:45:55Z",
+      "side": 1,
+      "message": "nit: it is good to extract to a const",
+      "range": {
+        "startLine": 90,
+        "startChar": 17,
+        "endLine": 90,
+        "endChar": 70
+      },
+      "revId": "3ca7f6b89905eeb5813ac5c4fafaf6801774ab4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83f70bca_3f8600e5",
+        "filename": "go/src/infra/unifiedfleet/app/nlytesyncer/query.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-10-22T04:45:55Z",
+      "side": 1,
+      "message": "nit: do we need check return err if it fails. if not critical we still can print to the logs.",
+      "range": {
+        "startLine": 101,
+        "startChar": 1,
+        "endLine": 101,
+        "endChar": 24
+      },
+      "revId": "3ca7f6b89905eeb5813ac5c4fafaf6801774ab4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf4a9fd3_86fe8018",
+        "filename": "go/src/infra/unifiedfleet/app/nlytesyncer/query.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-10-22T04:45:55Z",
+      "side": 1,
+      "message": "please remove empty line or if possible use scop for err like\n```\nif err :\u003d someMethodsCall(); err !\u003d nil {\n   ... work with error\n}\ncontinue if everything is good.\n```",
+      "revId": "3ca7f6b89905eeb5813ac5c4fafaf6801774ab4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35e68624_551520ee",
+        "filename": "go/src/infra/unifiedfleet/app/nlytesyncer/query.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-10-22T04:45:55Z",
+      "side": 1,
+      "message": "please annotate return errors here and other places.",
+      "range": {
+        "startLine": 106,
+        "startChar": 18,
+        "endLine": 106,
+        "endChar": 21
+      },
+      "revId": "3ca7f6b89905eeb5813ac5c4fafaf6801774ab4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c98d8409_7a4391bc",
+        "filename": "go/src/infra/unifiedfleet/app/nlytesyncer/query.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-10-22T04:45:55Z",
+      "side": 1,
+      "message": "niT: it is possibel to extract duplicate logic from this, fetchAssets and other methods to minimize it? or have TODO for that.",
+      "revId": "3ca7f6b89905eeb5813ac5c4fafaf6801774ab4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bab41f24_4327cfb1",
+        "filename": "go/src/infra/unifiedfleet/app/nlytesyncer/query.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-10-22T04:45:55Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 133,
+        "startChar": 1,
+        "endLine": 133,
+        "endChar": 24
+      },
+      "revId": "3ca7f6b89905eeb5813ac5c4fafaf6801774ab4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6cdf3fe3_a211c6d7",
+        "filename": "go/src/infra/unifiedfleet/app/nlytesyncer/query.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-10-22T04:45:55Z",
+      "side": 1,
+      "message": "i think casting interface need to be used like \n```\nv, ok :\u003d value.(time.Time)\n```\nand then we need to have `ok\u003d\u003dtrue`\n\ndo we have right value if ok is false?",
+      "range": {
+        "startLine": 145,
+        "startChar": 12,
+        "endLine": 145,
+        "endChar": 29
+      },
+      "revId": "3ca7f6b89905eeb5813ac5c4fafaf6801774ab4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3583aa0_344211d2",
+        "filename": "go/src/infra/unifiedfleet/app/nlytesyncer/query.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-10-22T04:45:55Z",
+      "side": 1,
+      "message": "please use `var assets []Asset` btw why not `[]*Asset`?",
+      "range": {
+        "startLine": 156,
+        "startChar": 1,
+        "endLine": 156,
+        "endChar": 23
+      },
+      "revId": "3ca7f6b89905eeb5813ac5c4fafaf6801774ab4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e8daba7_a0eddc6d",
+        "filename": "go/src/infra/unifiedfleet/app/nlytesyncer/query.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-10-22T04:45:55Z",
+      "side": 1,
+      "message": "test data?",
+      "range": {
+        "startLine": 160,
+        "startChar": 4,
+        "endLine": 161,
+        "endChar": 123
+      },
+      "revId": "3ca7f6b89905eeb5813ac5c4fafaf6801774ab4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bda758e4_ceff779e",
+        "filename": "go/src/infra/unifiedfleet/app/nlytesyncer/query.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-10-22T04:45:55Z",
+      "side": 1,
+      "message": "please verify casting to avoid panics?",
+      "range": {
+        "startLine": 177,
+        "startChar": 24,
+        "endLine": 177,
+        "endChar": 35
+      },
+      "revId": "3ca7f6b89905eeb5813ac5c4fafaf6801774ab4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
