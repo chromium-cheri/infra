@@ -9,6 +9,8 @@ import (
 	"hash/fnv"
 	"log"
 	"net"
+	"sort"
+	"strings"
 
 	ufsmodels "infra/unifiedfleet/api/v1/models"
 )
@@ -51,19 +53,35 @@ type Subnet struct {
 
 // Frontend manages caching backends and assigns backends for client requests.
 type Frontend struct {
-	env Environment
+	preferredServices []string
+	env               Environment
 }
 
 // NewFrontend creates a new cache frontend.
-func NewFrontend(env Environment) *Frontend {
-	return &Frontend{env: env}
+func NewFrontend(preferredServices string, env Environment) *Frontend {
+	var ss []string
+	if preferredServices != "" {
+		ss = strings.Split(preferredServices, ",")
+		sort.Strings(ss)
+		log.Printf("Preferred caching services: %#v", ss)
+	} else {
+		log.Printf("No preferred caching services specified.")
+	}
+	return &Frontend{preferredServices: ss, env: env}
 }
 
 // AssignBackend assigns a healthy backend to the request from `dutName` on
 // `filename`.
 // This function is concurrency safe.
 func (f *Frontend) AssignBackend(dutName, filename string) (string, error) {
-	b, err := f.assignBackendByZone(dutName, filename)
+	log.Printf("Assign caching backend: try preferred services")
+	b, err := f.assignPreferredBackend(dutName, filename)
+	if err == nil {
+		return b, nil
+	}
+
+	log.Printf("Assign caching backend: try UFS zone based: %s", err)
+	b, err = f.assignBackendByZone(dutName, filename)
 	if err == nil {
 		return b, nil
 	}
@@ -73,6 +91,13 @@ func (f *Frontend) AssignBackend(dutName, filename string) (string, error) {
 		return "", fmt.Errorf("assign backend: %s", err)
 	}
 	return b, nil
+}
+
+func (f *Frontend) assignPreferredBackend(dutName, filename string) (string, error) {
+	if len(f.preferredServices) == 0 {
+		return "", fmt.Errorf("assign preferred backend for %q: no preferred services", dutName)
+	}
+	return findOneBackend(filename, f.preferredServices), nil
 }
 
 func (f *Frontend) assignBackendByZone(dutName, filename string) (string, error) {

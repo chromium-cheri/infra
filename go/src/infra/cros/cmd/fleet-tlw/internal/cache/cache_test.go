@@ -52,7 +52,7 @@ func TestAssignBackend_dutInASubnet(t *testing.T) {
 		},
 	}
 
-	fe := NewFrontend(env)
+	fe := NewFrontend("", env)
 	const dutAddr, filename = "1.1.3.128", "path/to/file"
 	r, err := fe.AssignBackend(dutAddr, filename)
 	if err != nil {
@@ -76,7 +76,7 @@ func TestAssignBackend_balancedLoad(t *testing.T) {
 			},
 		},
 	}
-	fe := NewFrontend(env)
+	fe := NewFrontend("", env)
 	m := make(map[string]int)
 	const dutAddr, filename = "1.1.3.128", "path/to/file"
 	for i := 0; i < 101; i++ {
@@ -103,7 +103,7 @@ func TestAssignBackend_balancedLoad(t *testing.T) {
 func TestAssignBackend_dutNotInAnySubnets(t *testing.T) {
 	t.Parallel()
 	env := mockEnv{}
-	fe := NewFrontend(env)
+	fe := NewFrontend("", env)
 	const dutAddr = "100.1.1.1"
 	r, err := fe.AssignBackend(dutAddr, "path/to/file")
 	if err == nil {
@@ -122,7 +122,7 @@ func TestAssignBackend_dutInAZone(t *testing.T) {
 			"dutname": ufsmodels.Zone_ZONE_SFO36_OS,
 		},
 	}
-	fe := NewFrontend(env)
+	fe := NewFrontend("", env)
 	got, err := fe.AssignBackend("dutname", "path/to/file")
 	if err != nil {
 		t.Errorf("AssignBackend() err %v, want %v", err, nil)
@@ -149,7 +149,7 @@ func TestAssignBackend_fallBackToSubnet(t *testing.T) {
 			"1.1.1.100": ufsmodels.Zone_ZONE_CHROMEOS6,
 		},
 	}
-	fe := NewFrontend(env)
+	fe := NewFrontend("", env)
 	got, err := fe.AssignBackend("1.1.1.100", "path/to/file")
 	if err != nil {
 		t.Errorf("AssignBackend() err %v, want %v", err, nil)
@@ -175,9 +175,23 @@ func TestAssignBackend_dutNotInZoneOrSubnet(t *testing.T) {
 			"2.2.2.2": ufsmodels.Zone_ZONE_CHROMEOS6,
 		},
 	}
-	fe := NewFrontend(env)
+	fe := NewFrontend("", env)
 	_, err := fe.AssignBackend("2.2.2.2", "path/to/file")
 	if err == nil {
 		t.Errorf("AssignBackend() err nil, want not nil")
+	}
+}
+
+func TestAssignBackend_preferred(t *testing.T) {
+	t.Parallel()
+	env := mockEnv{}
+	want := "http://1.1.1.1:8000"
+	fe := NewFrontend(want, env)
+	got, err := fe.AssignBackend("2.2.2.2", "path/to/file")
+	if err != nil {
+		t.Errorf("AssignBackend() err %v, want %v", err, nil)
+	}
+	if got != want {
+		t.Errorf("AssignBackend() = %q, want %q", got, want)
 	}
 }
