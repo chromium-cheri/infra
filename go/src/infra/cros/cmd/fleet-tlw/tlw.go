@@ -11,6 +11,7 @@ import (
 	"math/rand"
 	"net"
 	"net/url"
+	"os"
 	"strconv"
 	"strings"
 	"time"
@@ -31,6 +32,13 @@ import (
 	"infra/libs/sshpool"
 	ufsapi "infra/unifiedfleet/api/v1/rpc"
 	ufsUtil "infra/unifiedfleet/app/util"
+)
+
+var (
+	// PREFERRED_CACHING_SERVICES is a comma separated list of caching services
+	// (each in format of 'http://<server name or IP>:<port>'). When specified,
+	// it bypasses the normal cache server selection.
+	preferredCachingServices = os.Getenv("PREFERRED_CACHING_SERVICES")
 )
 
 type tlwServer struct {
@@ -58,7 +66,7 @@ func newTLWServer(ufsService string, proxySSHSigner ssh.Signer, serviceAcctJSON 
 		dutPool:   sshpool.New(getSSHClientConfig()),
 		proxyPool: sshpool.New(getSSHClientConfigForProxy(proxySSHSigner)),
 		tMgr:      newTunnelManager(),
-		cFrontend: cache.NewFrontend(ce),
+		cFrontend: cache.NewFrontend(preferredCachingServices, ce),
 		ufsClient: ufsClient,
 	}
 	return s, nil
