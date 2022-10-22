@@ -113,7 +113,7 @@ func reflashCr50FwExec(ctx context.Context, info *execs.ExecInfo) error {
 		// Recoding cr 50 fw reflash to Karte.
 		log.Debugf(ctx, "Updating cr 50 fw reflash record in Karte.")
 		karteAction.StopTime = time.Now()
-		if mErr := info.GetMetrics().Update(ctx, karteAction); mErr != nil {
+		if mErr := info.GetMetrics().Create(ctx, karteAction); mErr != nil {
 			log.Debugf(ctx, "Reflash cr 50 fw: Metrics error: %s", mErr)
 		}
 	}()
