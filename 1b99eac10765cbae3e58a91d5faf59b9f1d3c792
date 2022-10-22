@@ -96,6 +96,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe41ec18_7bb1bf64",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2022-10-22T05:09:32Z",
+      "side": 1,
+      "message": "you can only update the commit message from UI (not locally then git cl upload...). It\u0027s at least my experience.",
+      "parentUuid": "0a035120_09baaca8",
+      "range": {
+        "startLine": 10,
+        "startChar": 6,
+        "endLine": 10,
+        "endChar": 14
+      },
+      "revId": "1b99eac10765cbae3e58a91d5faf59b9f1d3c792",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7243655c_957fabeb",
