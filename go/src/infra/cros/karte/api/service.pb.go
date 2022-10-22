@@ -850,7 +850,7 @@ var file_infra_cros_karte_api_service_proto_rawDesc = []byte{
 	0x6b, 0x18, 0x02, 0x20, 0x01, 0x28, 0x0b, 0x32, 0x1a, 0x2e, 0x67, 0x6f, 0x6f, 0x67, 0x6c, 0x65,
 	0x2e, 0x70, 0x72, 0x6f, 0x74, 0x6f, 0x62, 0x75, 0x66, 0x2e, 0x46, 0x69, 0x65, 0x6c, 0x64, 0x4d,
 	0x61, 0x73, 0x6b, 0x52, 0x0a, 0x75, 0x70, 0x64, 0x61, 0x74, 0x65, 0x4d, 0x61, 0x73, 0x6b, 0x32,
-	0xce, 0x06, 0x0a, 0x05, 0x4b, 0x61, 0x72, 0x74, 0x65, 0x12, 0x68, 0x0a, 0x0c, 0x43, 0x72, 0x65,
+	0xe4, 0x05, 0x0a, 0x05, 0x4b, 0x61, 0x72, 0x74, 0x65, 0x12, 0x68, 0x0a, 0x0c, 0x43, 0x72, 0x65,
 	0x61, 0x74, 0x65, 0x41, 0x63, 0x74, 0x69, 0x6f, 0x6e, 0x12, 0x23, 0x2e, 0x63, 0x68, 0x72, 0x6f,
 	0x6d, 0x65, 0x6f, 0x73, 0x2e, 0x6b, 0x61, 0x72, 0x74, 0x65, 0x2e, 0x43, 0x72, 0x65, 0x61, 0x74,
 	0x65, 0x41, 0x63, 0x74, 0x69, 0x6f, 0x6e, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x16,
@@ -896,16 +896,9 @@ var file_infra_cros_karte_api_service_proto_rawDesc = []byte{
 	0x6f, 0x73, 0x2e, 0x6b, 0x61, 0x72, 0x74, 0x65, 0x2e, 0x4c, 0x69, 0x73, 0x74, 0x4f, 0x62, 0x73,
 	0x65, 0x72, 0x76, 0x61, 0x74, 0x69, 0x6f, 0x6e, 0x73, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73,
 	0x65, 0x22, 0x13, 0x82, 0xd3, 0xe4, 0x93, 0x02, 0x0d, 0x12, 0x0b, 0x2f, 0x76, 0x31, 0x2f, 0x6f,
-	0x70, 0x74, 0x69, 0x6f, 0x6e, 0x73, 0x12, 0x68, 0x0a, 0x0c, 0x55, 0x70, 0x64, 0x61, 0x74, 0x65,
-	0x41, 0x63, 0x74, 0x69, 0x6f, 0x6e, 0x12, 0x23, 0x2e, 0x63, 0x68, 0x72, 0x6f, 0x6d, 0x65, 0x6f,
-	0x73, 0x2e, 0x6b, 0x61, 0x72, 0x74, 0x65, 0x2e, 0x55, 0x70, 0x64, 0x61, 0x74, 0x65, 0x41, 0x63,
-	0x74, 0x69, 0x6f, 0x6e, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x16, 0x2e, 0x63, 0x68,
-	0x72, 0x6f, 0x6d, 0x65, 0x6f, 0x73, 0x2e, 0x6b, 0x61, 0x72, 0x74, 0x65, 0x2e, 0x41, 0x63, 0x74,
-	0x69, 0x6f, 0x6e, 0x22, 0x1b, 0x82, 0xd3, 0xe4, 0x93, 0x02, 0x15, 0x32, 0x0b, 0x2f, 0x76, 0x31,
-	0x2f, 0x61, 0x63, 0x74, 0x69, 0x6f, 0x6e, 0x73, 0x3a, 0x06, 0x61, 0x63, 0x74, 0x69, 0x6f, 0x6e,
-	0x42, 0x1e, 0x5a, 0x1c, 0x69, 0x6e, 0x66, 0x72, 0x61, 0x2f, 0x63, 0x72, 0x6f, 0x73, 0x2f, 0x6b,
-	0x61, 0x72, 0x74, 0x65, 0x2f, 0x61, 0x70, 0x69, 0x3b, 0x6b, 0x61, 0x72, 0x74, 0x65, 0x70, 0x62,
-	0x62, 0x06, 0x70, 0x72, 0x6f, 0x74, 0x6f, 0x33,
+	0x70, 0x74, 0x69, 0x6f, 0x6e, 0x73, 0x42, 0x1e, 0x5a, 0x1c, 0x69, 0x6e, 0x66, 0x72, 0x61, 0x2f,
+	0x63, 0x72, 0x6f, 0x73, 0x2f, 0x6b, 0x61, 0x72, 0x74, 0x65, 0x2f, 0x61, 0x70, 0x69, 0x3b, 0x6b,
+	0x61, 0x72, 0x74, 0x65, 0x70, 0x62, 0x62, 0x06, 0x70, 0x72, 0x6f, 0x74, 0x6f, 0x33,
 }
 
 var (
@@ -953,16 +946,14 @@ var file_infra_cros_karte_api_service_proto_depIdxs = []int32{
 	3,  // 11: chromeos.karte.Karte.PersistActionRange:input_type -> chromeos.karte.PersistActionRangeRequest
 	4,  // 12: chromeos.karte.Karte.ListActions:input_type -> chromeos.karte.ListActionsRequest
 	8,  // 13: chromeos.karte.Karte.ListObservations:input_type -> chromeos.karte.ListObservationsRequest
-	10, // 14: chromeos.karte.Karte.UpdateAction:input_type -> chromeos.karte.UpdateActionRequest
-	11, // 15: chromeos.karte.Karte.CreateAction:output_type -> chromeos.karte.Action
-	12, // 16: chromeos.karte.Karte.CreateObservation:output_type -> chromeos.karte.Observation
-	5,  // 17: chromeos.karte.Karte.PersistAction:output_type -> chromeos.karte.PersistActionResponse
-	6,  // 18: chromeos.karte.Karte.PersistActionRange:output_type -> chromeos.karte.PersistActionRangeResponse
-	7,  // 19: chromeos.karte.Karte.ListActions:output_type -> chromeos.karte.ListActionsResponse
-	9,  // 20: chromeos.karte.Karte.ListObservations:output_type -> chromeos.karte.ListObservationsResponse
-	11, // 21: chromeos.karte.Karte.UpdateAction:output_type -> chromeos.karte.Action
-	15, // [15:22] is the sub-list for method output_type
-	8,  // [8:15] is the sub-list for method input_type
+	11, // 14: chromeos.karte.Karte.CreateAction:output_type -> chromeos.karte.Action
+	12, // 15: chromeos.karte.Karte.CreateObservation:output_type -> chromeos.karte.Observation
+	5,  // 16: chromeos.karte.Karte.PersistAction:output_type -> chromeos.karte.PersistActionResponse
+	6,  // 17: chromeos.karte.Karte.PersistActionRange:output_type -> chromeos.karte.PersistActionRangeResponse
+	7,  // 18: chromeos.karte.Karte.ListActions:output_type -> chromeos.karte.ListActionsResponse
+	9,  // 19: chromeos.karte.Karte.ListObservations:output_type -> chromeos.karte.ListObservationsResponse
+	14, // [14:20] is the sub-list for method output_type
+	8,  // [8:14] is the sub-list for method input_type
 	8,  // [8:8] is the sub-list for extension type_name
 	8,  // [8:8] is the sub-list for extension extendee
 	0,  // [0:8] is the sub-list for field type_name
@@ -1159,9 +1150,6 @@ type KarteClient interface {
 	// ListObservations lists all the observations that Karte knows about.
 	// The order in which the observations are returned is undefined.
 	ListObservations(ctx context.Context, in *ListObservationsRequest, opts ...grpc.CallOption) (*ListObservationsResponse, error)
-	// UpdateAction creates or updates an action in place.
-	// This API is based on https://google.aip.dev/134.
-	UpdateAction(ctx context.Context, in *UpdateActionRequest, opts ...grpc.CallOption) (*Action, error)
 }
 type kartePRPCClient struct {
 	client *prpc.Client
@@ -1219,15 +1207,6 @@ func (c *kartePRPCClient) ListActions(ctx context.Context, in *ListActionsReques
 func (c *kartePRPCClient) ListObservations(ctx context.Context, in *ListObservationsRequest, opts ...grpc.CallOption) (*ListObservationsResponse, error) {
 	out := new(ListObservationsResponse)
 	err := c.client.Call(ctx, "chromeos.karte.Karte", "ListObservations", in, out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *kartePRPCClient) UpdateAction(ctx context.Context, in *UpdateActionRequest, opts ...grpc.CallOption) (*Action, error) {
-	out := new(Action)
-	err := c.client.Call(ctx, "chromeos.karte.Karte", "UpdateAction", in, out, opts...)
 	if err != nil {
 		return nil, err
 	}
@@ -1296,15 +1275,6 @@ func (c *karteClient) ListObservations(ctx context.Context, in *ListObservations
 	return out, nil
 }
 
-func (c *karteClient) UpdateAction(ctx context.Context, in *UpdateActionRequest, opts ...grpc.CallOption) (*Action, error) {
-	out := new(Action)
-	err := c.cc.Invoke(ctx, "/chromeos.karte.Karte/UpdateAction", in, out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
 // KarteServer is the server API for Karte service.
 type KarteServer interface {
 	// CreateAction creates an action and returns the action just created.
@@ -1325,9 +1295,6 @@ type KarteServer interface {
 	// ListObservations lists all the observations that Karte knows about.
 	// The order in which the observations are returned is undefined.
 	ListObservations(context.Context, *ListObservationsRequest) (*ListObservationsResponse, error)
-	// UpdateAction creates or updates an action in place.
-	// This API is based on https://google.aip.dev/134.
-	UpdateAction(context.Context, *UpdateActionRequest) (*Action, error)
 }
 
 // UnimplementedKarteServer can be embedded to have forward compatible implementations.
@@ -1351,9 +1318,6 @@ func (*UnimplementedKarteServer) ListActions(context.Context, *ListActionsReques
 }
 func (*UnimplementedKarteServer) ListObservations(context.Context, *ListObservationsRequest) (*ListObservationsResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method ListObservations not implemented")
-}
-func (*UnimplementedKarteServer) UpdateAction(context.Context, *UpdateActionRequest) (*Action, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method UpdateAction not implemented")
 }
 
 func RegisterKarteServer(s prpc.Registrar, srv KarteServer) {
@@ -1468,24 +1432,6 @@ func _Karte_ListObservations_Handler(srv interface{}, ctx context.Context, dec f
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Karte_UpdateAction_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(UpdateActionRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(KarteServer).UpdateAction(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: "/chromeos.karte.Karte/UpdateAction",
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(KarteServer).UpdateAction(ctx, req.(*UpdateActionRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
 var _Karte_serviceDesc = grpc.ServiceDesc{
 	ServiceName: "chromeos.karte.Karte",
 	HandlerType: (*KarteServer)(nil),
@@ -1513,10 +1459,6 @@ var _Karte_serviceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ListObservations",
 			Handler:    _Karte_ListObservations_Handler,
-		},
-		{
-			MethodName: "UpdateAction",
-			Handler:    _Karte_UpdateAction_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},
