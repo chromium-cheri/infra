@@ -101,7 +101,7 @@ func createMetric(ctx context.Context, m metrics.Metrics, action *metrics.Action
 			action.Status = metrics.ActionStatusSuccess
 			log.Debugf(ctx, "Updating metric kind %q: close was successful", action.ActionKind)
 		}
-		if uErr := m.Update(ctx, action); uErr != nil {
+		if uErr := m.Create(ctx, action); uErr != nil {
 			log.Errorf(ctx, "Updating metric kind %q: failed to update with error: %s", action.ActionKind, uErr.Error())
 		}
 	}
