@@ -91,13 +91,13 @@ func (a *RunArgs) NewMetric(ctx context.Context, kind string, action *metrics.Ac
 		BuildbucketID:  a.BuildbucketID,
 		Hostname:       dutName,
 	}
-	c := createMetric(ctx, a.Metrics, action)
+	c := createDeferredMetric(ctx, a.Metrics, action)
 	return c, nil
 }
 
-// CreateMetric creates a metric with an actionKind, and a startTime.
+// createDeferredMetric creates a metric with an actionKind, and a startTime.
 // It returns an action and a closer function.
-// CreateMetric mutates its argument action.
+// createDeferredMetric mutates its argument action.
 //
 // Intended usage:
 //
@@ -112,12 +112,9 @@ func (a *RunArgs) NewMetric(ctx context.Context, kind string, action *metrics.Ac
 //	    closer(ctx, err)
 //	  }()
 //	}
-func createMetric(ctx context.Context, m metrics.Metrics, action *metrics.Action) func(context.Context, error) {
+func createDeferredMetric(ctx context.Context, m metrics.Metrics, action *metrics.Action) func(context.Context, error) {
 	if m == nil {
 		return nil
-	}
-	if err := m.Create(ctx, action); err != nil {
-		log.Errorf(ctx, err.Error())
 	}
 	closer := func(ctx context.Context, e error) {
 		if m == nil {
@@ -138,7 +135,7 @@ func createMetric(ctx context.Context, m metrics.Metrics, action *metrics.Action
 			action.Status = metrics.ActionStatusSuccess
 			log.Debugf(ctx, "Updating metric kind %q: close was successful", action.ActionKind)
 		}
-		if uErr := m.Update(ctx, action); uErr != nil {
+		if uErr := m.Create(ctx, action); uErr != nil {
 			log.Errorf(ctx, "Updating metric kind %q: failed to update with error: %s", action.ActionKind, uErr.Error())
 		}
 	}

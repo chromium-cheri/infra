@@ -23,10 +23,6 @@ func TestRecordAction(t *testing.T) {
 			ActionKind: "action:aaaa",
 			Status:     "success",
 		},
-		{
-			ActionKind: "action:aaaa",
-			Status:     "success",
-		},
 	}
 	ctx := context.Background()
 	m := newFakeMetrics()
