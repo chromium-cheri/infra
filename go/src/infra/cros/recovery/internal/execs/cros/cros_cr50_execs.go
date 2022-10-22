@@ -98,22 +98,16 @@ func reflashCr50FwExec(ctx context.Context, info *execs.ExecInfo) error {
 	} else {
 		updateCmd = fmt.Sprintf(updateCmd, "prod")
 	}
-	karteAction := &metrics.Action{
-		// TODO(b/248635230): When karte' Search API is capable of taking in asset tag,
-		// change the query to use asset tag instead of using hostname.
-		Hostname:   info.GetDut().Name,
-		ActionKind: metrics.Cr50FwReflashKind,
-		StartTime:  time.Now(),
-		Status:     metrics.ActionStatusFail,
-	}
-	if mErr := info.GetMetrics().Create(ctx, karteAction); mErr != nil {
-		log.Debugf(ctx, "Reflash cr50 firmware: cannot create karte metrics: %s", mErr)
-	}
+	karteAction := info.NewMetric(metrics.Cr50FwReflashKind)
+	// TODO(b/248635230): When karte' Search API is capable of taking in asset tag,
+	// change the query to use asset tag instead of using hostname.
+	karteAction.ActionKind = metrics.Cr50FwReflashKind
+	karteAction.Status = metrics.ActionStatusFail
 	defer func() {
 		// Recoding cr 50 fw reflash to Karte.
 		log.Debugf(ctx, "Updating cr 50 fw reflash record in Karte.")
 		karteAction.StopTime = time.Now()
-		if mErr := info.GetMetrics().Update(ctx, karteAction); mErr != nil {
+		if mErr := info.GetMetrics().Create(ctx, karteAction); mErr != nil {
 			log.Debugf(ctx, "Reflash cr 50 fw: Metrics error: %s", mErr)
 		}
 	}()
