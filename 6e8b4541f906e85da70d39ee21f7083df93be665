@@ -34,6 +34,24 @@
       "parentUuid": "c7c75f3a_c66aa079",
       "revId": "6e8b4541f906e85da70d39ee21f7083df93be665",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12e0bee2_b4a118f4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-10-22T03:44:00Z",
+      "side": 1,
+      "message": "Created b/254939131. Deep repair was created as experimental and we do not want to enable it before we will verify all aspects and come to conclusion how we want o run it in the lab.\n\nI think a few questions here are:\n1) Can deep repair update state for DUT? if yes, then it need to have the same stack of verifiers which we have in repair.\n2) Do we want to mix it/with repair or only run separate? \n\nWe were talking with Garry about that and the idea was to merge it, if i am not mistaken.",
+      "parentUuid": "b95dd0c0_8d153a72",
+      "revId": "6e8b4541f906e85da70d39ee21f7083df93be665",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
