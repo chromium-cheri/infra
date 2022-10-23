@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38cbc82b_752b4fa9",
+        "filename": "go/src/infra/cros/recovery/logger/metrics/provider.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-10-23T17:42:10Z",
+      "side": 1,
+      "message": "This interface commits you to a synchronous API. I suggest something like the following API.\n\n```\ntype MetricsProvider interface {\n  Save(metrics ...*Action)\n  Errs() error.MultiError\n  Wait()\n}\n```",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 1
+      },
+      "revId": "4a0af3262d2374721938953cab5e2fa027842be6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f76678c9_4071ab4c",
+        "filename": "go/src/infra/cros/recovery/logger/metrics/provider.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-10-23T17:42:10Z",
+      "side": 1,
+      "message": "Saving the context in a struct is against the Go style guide:\nhttps://go.dev/blog/context-and-structs .\n\nOne possible solution is to just pass two contexts.\n\n```\nfunc SomeFunction(cleanupCtx context.Context, actionCtx context.Context, ...) {\n  // do stuff\n}\n```\n\nAnother possible solution is to use a closure instead of the context\n\n```\ntype actionFunc func (context.Context, *metrics.Action) error\n\ntype provider {\n  save    actionFunc\n  log     logger.Logger\n  metrics Metrics\n}\n```",
+      "revId": "4a0af3262d2374721938953cab5e2fa027842be6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c184ad7_c8c5a39f",
+        "filename": "go/src/infra/cros/recovery/logger/metrics/provider.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-10-23T17:42:10Z",
+      "side": 1,
+      "message": "Please rename this method to `NewProvider`.",
+      "range": {
+        "startLine": 44,
+        "startChar": 5,
+        "endLine": 44,
+        "endChar": 15
+      },
+      "revId": "4a0af3262d2374721938953cab5e2fa027842be6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
