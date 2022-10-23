@@ -17,10 +17,10 @@ import (
 	"go.chromium.org/luci/common/sync/parallel"
 )
 
-// ChangedFiles returns the list of files differing in sinceRef and the working
-// directory. Example of sinceRev: "origin/main".
-func ChangedFiles(repo, sinceRev string) ([]string, error) {
-	out, err := Exec(repo)("diff", "--name-only", "--cached", sinceRev)
+// ChangedFiles returns the list of files differing in the working
+// directory.
+func ChangedFiles(repo string) ([]string, error) {
+	out, err := Exec(repo)("diff", "--name-only", "--cached")
 	if err != nil {
 		return nil, err
 	}

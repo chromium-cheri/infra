@@ -164,7 +164,7 @@ func (r *BaseSelectRun) LoadTestFileSet(fileName string) error {
 
 // LoadChangedFiles initializes r.changedFiles.
 func (r *BaseSelectRun) LoadChangedFiles() error {
-	changedFiles, err := gitutil.ChangedFiles(r.Checkout, "origin/main")
+	changedFiles, err := gitutil.ChangedFiles(r.Checkout)
 	if err != nil {
 		return err
 	}
