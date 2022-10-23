@@ -74,15 +74,20 @@ type ExecInfo struct {
 	actionArgs []string
 	// Timeout specified per action.
 	actionTimeout time.Duration
+	// Metric assigned for the exec.
+	metric *metrics.Action
+	// Additional metrics created by the exec.
+	additionalMetrics []*metrics.Action
 }
 
 // NewExecInfo creates new instance of ExecInfo.
-func NewExecInfo(runArgs *RunArgs, name string, actionArgs []string, actionTimeout time.Duration) *ExecInfo {
+func NewExecInfo(runArgs *RunArgs, name string, actionArgs []string, actionTimeout time.Duration, metric *metrics.Action) *ExecInfo {
 	return &ExecInfo{
 		runArgs:       runArgs,
 		name:          name,
 		actionArgs:    actionArgs,
 		actionTimeout: actionTimeout,
+		metric:        metric,
 	}
 }
 
