@@ -15,9 +15,14 @@ func crosRepairPlan() *Plan {
 			"dut_has_board_name",
 			"dut_has_model_name",
 			"Device is pingable",
-			// Critical actions above this line are linearized. See b:255051938 for details.
 			"Device is SSHable",
+			"Internal storage is responsive",
+			"Kernel does not know issues",
+			"Stateful partition has enough free index nodes",
+			"Stateful partition has enough free space",
+			"Stateful partition (encrypted) has enough free space",
 			"Verify internal storage",
+			// Critical actions above this line are linearized. See b:255051938 for details.
 			"Check if last provision was good",
 			"Check if OS on required version for camerabox tablet",
 			"Verify system info",
