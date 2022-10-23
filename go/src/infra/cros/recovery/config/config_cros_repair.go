@@ -37,10 +37,12 @@ func crosRepairPlan() *Plan {
 			"Verify tmp_fwver is updated correctly",
 			"Verify tpm_kernver is updated correctly",
 			"Verify system info",
-			// Critical actions above this line are linearized. See b:255051938 for details.
 			"Python is present",
 			"Verify that device is not enrolled",
+			"Power is recognized by DUT",
+			"Battery is changing or have accepted level",
 			"Check power sources",
+			// Critical actions above this line are linearized. See b:255051938 for details.
 			"Check TPM statuses",
 			"Verify present of gsctool",
 			"Audit",
