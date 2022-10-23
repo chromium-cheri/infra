@@ -16,6 +16,24 @@
       "message": "Does this change race with this stack: https://chromium-review.googlesource.com/c/infra/infra/+/3973132/ ?",
       "revId": "9f5f6efb34240e0df783e9e00411f32dd2eef78e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0721fb81_a1b3bb54",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-10-23T17:42:42Z",
+      "side": 1,
+      "message": "It does not, they address different issues. Resolving comment.",
+      "parentUuid": "154b2e76_178fb72a",
+      "revId": "9f5f6efb34240e0df783e9e00411f32dd2eef78e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
