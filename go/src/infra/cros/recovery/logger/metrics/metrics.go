@@ -207,6 +207,9 @@ type QueryResult struct {
 	PageToken string
 }
 
+// MetricSaver a function to provide contextless saver of metrics.
+type MetricSaver func(action *Action) error
+
 // Metrics is a simple interface for logging
 // structured events and metrics.
 type Metrics interface {
