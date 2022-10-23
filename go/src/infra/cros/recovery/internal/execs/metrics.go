@@ -8,11 +8,42 @@ import (
 	"context"
 	"time"
 
+	"go.chromium.org/luci/common/errors"
+
 	"infra/cros/recovery/internal/log"
 	"infra/cros/recovery/logger/metrics"
-
-	"go.chromium.org/luci/common/errors"
 )
+
+// AddObservation addes observation to the metric assigned to the current exec.
+func (i *ExecInfo) AddObservation(observation *metrics.Observation) {
+	logger := i.NewLogger()
+	if i.metric == nil {
+		logger.Debugf("Metric is not specified for the action.")
+	}
+	logger.Infof("Add observation: %#v", observation)
+	i.metric.Observations = append(i.metric.Observations, observation)
+}
+
+// NewMetric creates a new custom metric.
+func (i *ExecInfo) NewMetric(kind string) *metrics.Action {
+	// We do not check kind here as if it is empty then it will be rejected before saving.
+	a := &metrics.Action{
+		// TODO(b/248635230): Set asset tag instead of hostname.
+		Hostname:   i.GetDut().Name,
+		ActionKind: kind,
+		StartTime:  time.Now(),
+		// We do not set state as we maybe not finished the creating a metric
+		Status: metrics.ActionStatusUnspecified,
+	}
+	i.NewLogger().Debugf("Created new metrics for exec %q: %#v", i.name, a)
+	i.additionalMetrics = append(i.additionalMetrics, a)
+	return a
+}
+
+// GetAdditionalMetrics returns additional metrics created by execs.
+func (i *ExecInfo) GetAdditionalMetrics() []*metrics.Action {
+	return i.additionalMetrics
+}
 
 // CloserFunc is a function that updates an action and is NOT safe to use in a defer block WITHOUT CHECKING FOR NIL.
 // The following ways of using a CloserFunc are both correct.
