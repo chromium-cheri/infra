@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "387d231e_06209947",
+        "filename": "go/src/infra/cros/recovery/logger/metrics/provider.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-10-23T23:31:24Z",
+      "side": 1,
+      "message": "changing approach. thank you advice.",
+      "parentUuid": "38cbc82b_752b4fa9",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 1
+      },
+      "revId": "4a0af3262d2374721938953cab5e2fa027842be6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f76678c9_4071ab4c",
@@ -41,6 +65,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9d5202b_4a8475b9",
+        "filename": "go/src/infra/cros/recovery/logger/metrics/provider.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-10-23T23:31:24Z",
+      "side": 1,
+      "message": "changing approach. thank you advice.",
+      "parentUuid": "f76678c9_4071ab4c",
+      "revId": "4a0af3262d2374721938953cab5e2fa027842be6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4c184ad7_c8c5a39f",
@@ -54,6 +96,30 @@
       "writtenOn": "2022-10-23T17:42:10Z",
       "side": 1,
       "message": "Please rename this method to `NewProvider`.",
+      "range": {
+        "startLine": 44,
+        "startChar": 5,
+        "endLine": 44,
+        "endChar": 15
+      },
+      "revId": "4a0af3262d2374721938953cab5e2fa027842be6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "640a544f_1908f6c3",
+        "filename": "go/src/infra/cros/recovery/logger/metrics/provider.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-10-23T23:31:24Z",
+      "side": 1,
+      "message": "removed.",
+      "parentUuid": "4c184ad7_c8c5a39f",
       "range": {
         "startLine": 44,
         "startChar": 5,
