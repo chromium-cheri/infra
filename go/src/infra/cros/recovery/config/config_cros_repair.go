@@ -24,8 +24,9 @@ func crosRepairPlan() *Plan {
 			"Stateful partition (encrypted) has enough free space",
 			// TODO(gregorynisbet): Drop Verify internal storage.
 			"Verify internal storage",
-			// Critical actions above this line are linearized. See b:255051938 for details.
+			"Read OS version",
 			"Check if last provision was good",
+			// Critical actions above this line are linearized. See b:255051938 for details.
 			"Check if OS on required version for camerabox tablet",
 			"Verify system info",
 			"Python is present",
