@@ -50,8 +50,13 @@ func crosRepairPlan() *Plan {
 			"Audit bluetooth",
 			"Check DUT state and fail if needs replacement",
 			"Audit",
-			// Critical actions above this line are linearized. See b:255051938 for details.
+			"Ensure firmware is in good state",
+			"RO Firmware version matches the recovery-version",
+			"servo_init_usb_keyboard",
+			"lufa_keyboard_found",
+			"Verify servo keyboard firmware",
 			"Firmware validations",
+			// Critical actions above this line are linearized. See b:255051938 for details.
 			"Login UI is up",
 			"Can list RW VPD Keys",
 			"Verify keys of RW_VPD",
